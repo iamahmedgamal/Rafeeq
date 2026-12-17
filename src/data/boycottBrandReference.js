@@ -23493,6 +23493,1346 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
+    id: 'BX732-001',
+    brand: 'Fit',
+    company: 'No owner page found for «Fit»; the pack\'s barcode is 725765236852',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fit» (5 records: Fit Bar / Fit Bar coffee). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-002',
+    brand: 'Madina',
+    company: 'No owner page found for «Madina»; the pack\'s barcode is 5060192447279',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Madina» (2 records: Madina Ajwa Dates Jumbo Gift Box 300g / Agwa Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-003',
+    brand: 'Bio skincare',
+    company: 'No owner page found for «Bio skincare»; the pack\'s barcode is 5060040701034',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Bio skincare» (1 record: Olive face & body scrub). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-004',
+    brand: 'Organic company',
+    company: 'No owner page found for «Organic company»; the pack\'s barcode is 5796424211034',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Organic company» (1 record: Baladi eggs). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-005',
+    brand: 'Al Yassin',
+    company: 'No owner page found for «Al Yassin»; the pack\'s barcode is 616050684918',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Al Yassin» (1 record: تشکر سکری). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-006',
+    brand: 'dr. vitamin',
+    company: 'No owner page found for «dr. vitamin»; the pack\'s barcode is 4580546017268',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «dr. vitamin» (1 record: ALOE VERA). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-007',
+    brand: 'DWARF SKIPJACK',
+    company: 'No owner page found for «DWARF SKIPJACK»; the pack\'s barcode is 8852111003751',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «DWARF SKIPJACK» (1 record: Light Meat Tuna). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-008',
+    brand: 'Farmhouse Biscuits',
+    company: 'No owner page found for «Farmhouse Biscuits»; the pack\'s barcode is 5017162007605',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Farmhouse Biscuits» (1 record: Caramel Fudge Biscuits). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-009',
+    brand: 'Fikra cheese',
+    company: 'No owner page found for «Fikra cheese»; the pack\'s barcode is 5202390017247',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fikra cheese» (1 record: Fikra cheese). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-010',
+    brand: 'Flor de Mayo',
+    company: 'No owner page found for «Flor de Mayo»; the pack\'s barcode is 8428390829209',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Flor de Mayo» (1 record: Mini eau de parfum mujer Ms Mistery). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-011',
+    brand: 'Gelato Factory',
+    company: 'No owner page found for «Gelato Factory»; the pack\'s barcode is 3505000050538',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Gelato Factory» (1 record: Chocolate Ice cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-012',
+    brand: 'GLS Pharmaceuticals',
+    company: 'No owner page found for «GLS Pharmaceuticals»; the pack\'s barcode is 4640033073617',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «GLS Pharmaceuticals» (1 record: Multi Vitamins). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-013',
+    brand: 'Go Fresh',
+    company: 'No owner page found for «Go Fresh»; the pack\'s barcode is 8691707095127',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Go Fresh» (1 record: Chocolate Coated Waver). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-014',
+    brand: 'Go On Nutrition',
+    company: 'No owner page found for «Go On Nutrition»; the pack\'s barcode is 5900617034809',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Go On Nutrition» (1 record: GoOn vitamin l-carnitine magnesium 7 vitamins). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-015',
+    brand: 'Good Seoul',
+    company: 'No owner page found for «Good Seoul»; the pack\'s barcode is 8809950200117',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Good Seoul» (1 record: Tobokki). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-016',
+    brand: 'Gourmet kitchen',
+    company: 'No owner page found for «Gourmet kitchen»; the pack\'s barcode is 5055566971603',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Gourmet kitchen» (1 record: Strawberry Extra Jam). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-017',
+    brand: 'Granville St',
+    company: 'No owner page found for «Granville St»; the pack\'s barcode is 745178143394',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Granville St» (1 record: Double Chocolate Rice Crispy Square). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-018',
+    brand: 'Granville ST Egypt',
+    company: 'No owner page found for «Granville ST Egypt»; the pack\'s barcode is 745178143424',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Granville ST Egypt» (1 record: Matcha Rose Rice Crispy Square). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-019',
+    brand: 'he shun yuan',
+    company: 'No owner page found for «he shun yuan»; the pack\'s barcode is 6926064108190',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «he shun yuan» (1 record: hoisin sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-020',
+    brand: 'Healthy choice',
+    company: 'No owner page found for «Healthy choice»; the pack\'s barcode is 72655000841',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Healthy choice» (1 record: Power bowl roasted red pepper & egg white shakshuka). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-021',
+    brand: 'Kevin Levrone',
+    company: 'No owner page found for «Kevin Levrone»; the pack\'s barcode is 5903719249829',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kevin Levrone» (1 record: Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-022',
+    brand: 'Magic Chef',
+    company: 'No owner page found for «Magic Chef»; the pack\'s barcode is 14940191612',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Magic Chef» (1 record: Blue Cheese Dressing). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-023',
+    brand: 'Magical Marchzone',
+    company: 'No owner page found for «Magical Marchzone»; the pack\'s barcode is 6223011330803',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Magical Marchzone» (1 record: Mini Marshmallows). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-024',
+    brand: 'Mamma’s Choice',
+    company: 'No owner page found for «Mamma’s Choice»; the pack\'s barcode is 5283000511263',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mamma’s Choice» (1 record: Allunettes). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-025',
+    brand: 'Mayoka Juice',
+    company: 'No owner page found for «Mayoka Juice»; the pack\'s barcode is 4260646291132',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mayoka Juice» (1 record: Mayoka). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-026',
+    brand: 'Mega Chips',
+    company: 'No owner page found for «Mega Chips»; the pack\'s barcode is 4810279004830',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mega Chips» (1 record: Mega chips hot). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-027',
+    brand: 'Morning Fresh',
+    company: 'No owner page found for «Morning Fresh»; the pack\'s barcode is 5000101510816',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Morning Fresh» (1 record: Cussons Morning Fresh Original Fresh Dishwashing Liquid 450ml). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-028',
+    brand: 'Mr. Brownie',
+    company: 'No owner page found for «Mr. Brownie»; the pack\'s barcode is 8411037885218',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mr. Brownie» (1 record: Cookies). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-029',
+    brand: 'Od gourmet',
+    company: 'No owner page found for «Od gourmet»; the pack\'s barcode is 4711476617109',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Od gourmet» (1 record: Ice coffe). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-030',
+    brand: 'organic smile',
+    company: 'No owner page found for «organic smile»; the pack\'s barcode is 20062026',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «organic smile» (1 record: بودر بنجر مجفف). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-031',
+    brand: 'Own Snacks',
+    company: 'No owner page found for «Own Snacks»; the pack\'s barcode is 745760017638',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Own Snacks» (1 record: Almond Granola). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-032',
+    brand: 'Paradox Chocolate',
+    company: 'No owner page found for «Paradox Chocolate»; the pack\'s barcode is 4850043640284',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Paradox Chocolate» (1 record: Chocolate bonbons &quot;Paradox Chocolate&quot;). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-033',
+    brand: 'redcorn 1',
+    company: 'No owner page found for «redcorn 1»; the pack\'s barcode is 810044572285',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «redcorn 1» (1 record: preworkou). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-034',
+    brand: 'Rich Cut',
+    company: 'No owner page found for «Rich Cut»; the pack\'s barcode is 60383064631',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Rich Cut» (1 record: Lamb T Bone Loin Steak). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-035',
+    brand: 'RIO PROFESSIONAL',
+    company: 'No owner page found for «RIO PROFESSIONAL»; the pack\'s barcode is 736542035506',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «RIO PROFESSIONAL» (1 record: protien). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-036',
+    brand: 'Rizi World',
+    company: 'No owner page found for «Rizi World»; the pack\'s barcode is 6252016103013',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Rizi World» (1 record: Coconut Milk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-037',
+    brand: 'Salaam Cola',
+    company: 'No owner page found for «Salaam Cola»; the pack\'s barcode is 5060900684828',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Salaam Cola» (1 record: Salaam Cola). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-038',
+    brand: 'Schokolade Am Stiel',
+    company: 'No owner page found for «Schokolade Am Stiel»; the pack\'s barcode is 4002996001029',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Schokolade Am Stiel» (1 record: Vollmilch). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-039',
+    brand: 'Shirakiku Brand',
+    company: 'No owner page found for «Shirakiku Brand»; the pack\'s barcode is 74410490041',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Shirakiku Brand» (1 record: Dry Wakame). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-040',
+    brand: 'sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك',
+    company: 'No owner page found for «sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك»; the pack\'s barcode is 721820241694',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك» (1 record: مسحوق سيسان 2كيلو عادي وفوق اوتوماتك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-041',
+    brand: 'Smoke House',
+    company: 'No owner page found for «Smoke House»; the pack\'s barcode is 123456789135',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Smoke House» (1 record: Fully Cooked Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-042',
+    brand: 'Sour Pink',
+    company: 'No owner page found for «Sour Pink»; the pack\'s barcode is 8850632603689',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Sour Pink» (1 record: ساور بانك كولا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-043',
+    brand: 'Spready To Go',
+    company: 'No owner page found for «Spready To Go»; the pack\'s barcode is 744556016886',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Spready To Go» (1 record: Peanut Butter Powder). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-044',
+    brand: 'Start BROOK',
+    company: 'No owner page found for «Start BROOK»; the pack\'s barcode is 654542222330',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Start BROOK» (1 record: منتج غير مسمّى). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-045',
+    brand: 'Superior 14',
+    company: 'No owner page found for «Superior 14»; the pack\'s barcode is 5999860880721',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Superior 14» (1 record: 100% Hydro Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-046',
+    brand: 'T\'chew crew',
+    company: 'No owner page found for «T\'chew crew»; the pack\'s barcode is 512484414124',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «T\'chew crew» (1 record: Maamoul). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-047',
+    brand: 'Taj El Tomoor',
+    company: 'No owner page found for «Taj El Tomoor»; the pack\'s barcode is 6291100191789',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Taj El Tomoor» (1 record: Arabian Golden Date). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-048',
+    brand: 'tanour elsham',
+    company: 'No owner page found for «tanour elsham»; the pack\'s barcode is 6335003120603',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «tanour elsham» (1 record: Hummus bread). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-049',
+    brand: 'Whey Core By Superior 14',
+    company: 'No owner page found for «Whey Core By Superior 14»; the pack\'s barcode is 5999886994426',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Whey Core By Superior 14» (1 record: Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-050',
+    brand: 'النيل الابيض white nile',
+    company: 'No owner page found for «النيل الابيض white nile»; the pack\'s barcode is 273698206058',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «النيل الابيض white nile» (1 record: خبز دقيق كامل بالردة). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-051',
+    brand: 'bin',
+    company: 'No owner page found for «bin»; the pack\'s barcode is 8697433165448',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «bin» (1 record: Dried Apricots). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-052',
+    brand: 'Carfor',
+    company: 'No owner page found for «Carfor»; the pack\'s barcode is 7622201640613',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Carfor» (1 record: OREO). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-053',
+    brand: 'Checkers',
+    company: 'No owner page found for «Checkers»; the pack\'s barcode is 9555540004823',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Checkers» (1 record: Hazelnut Chocolate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-054',
+    brand: 'Chocoloco',
+    company: 'No owner page found for «Chocoloco»; the pack\'s barcode is 8855044048332',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Chocoloco» (1 record: Pineapple Coconut Milk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-055',
+    brand: 'Club',
+    company: 'No owner page found for «Club»; the pack\'s barcode is 5391521835642',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Club» (1 record: Orange With Real Bits 1.75l). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-056',
+    brand: 'Cocoloco',
+    company: 'No owner page found for «Cocoloco»; the pack\'s barcode is 8855044049711',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Cocoloco» (1 record: Coconut Milk Drink). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-057',
+    brand: 'Dados',
+    company: 'No owner page found for «Dados»; the pack\'s barcode is 721820229777',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Dados» (1 record: Korean Coleology powder drink mix - strawberry). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-058',
+    brand: 'Daniz',
+    company: 'No owner page found for «Daniz»; the pack\'s barcode is 745125149257',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Daniz» (1 record: No Sugar Higher Protein Ice cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-059',
+    brand: 'dermolab',
+    company: 'No owner page found for «dermolab»; the pack\'s barcode is 8009518323948',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «dermolab» (1 record: maschera peel off). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-060',
+    brand: 'Digs',
+    company: 'No owner page found for «Digs»; the pack\'s barcode is 735745000229',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Digs» (1 record: Double fudge brownie). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-061',
+    brand: 'Distingo',
+    company: 'No owner page found for «Distingo»; the pack\'s barcode is 6625000351057',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Distingo» (1 record: Angel Hair Pistachio). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-062',
+    brand: 'EARPHONES',
+    company: 'No owner page found for «EARPHONES»; the pack\'s barcode is 8695871026413',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «EARPHONES» (1 record: سماعه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-063',
+    brand: 'elanco',
+    company: 'No owner page found for «elanco»; the pack\'s barcode is 724089202161',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «elanco» (1 record: Small Cat). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-064',
+    brand: 'Elephant',
+    company: 'No owner page found for «Elephant»; the pack\'s barcode is 6292758627071',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Elephant» (1 record: Chicken Prawn Dumpling). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-065',
+    brand: 'Emmentaler',
+    company: 'No owner page found for «Emmentaler»; the pack\'s barcode is 2114851004501',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Emmentaler» (1 record: Emmental Cheese NZ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-066',
+    brand: 'Everbuild',
+    company: 'No owner page found for «Everbuild»; the pack\'s barcode is 850052404048',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Everbuild» (1 record: Iso Bulid Whey Chocolate Hazelnut). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-067',
+    brand: 'Fettarm',
+    company: 'No owner page found for «Fettarm»; the pack\'s barcode is 2987027189285',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fettarm» (1 record: Dhbukk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-068',
+    brand: 'figs',
+    company: 'No owner page found for «figs»; the pack\'s barcode is 8697433165455',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «figs» (1 record: Dried Figs). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-069',
+    brand: 'Freeway',
+    company: 'No owner page found for «Freeway»; the pack\'s barcode is 4056489787600',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Freeway» (1 record: Tropical Crush). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-070',
+    brand: 'Freyma\'s',
+    company: 'No owner page found for «Freyma\'s»; the pack\'s barcode is 3800225340410',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Freyma\'s» (1 record: Snack Cheese & Onion). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-071',
+    brand: 'gipoy',
+    company: 'No owner page found for «gipoy»; the pack\'s barcode is 5281001118702',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «gipoy» (1 record: sanita). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-072',
+    brand: 'Harison',
+    company: 'No owner page found for «Harison»; the pack\'s barcode is 6291103541710',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Harison» (1 record: Italian Premium Chocolate Truffles). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-073',
+    brand: 'Harva',
+    company: 'No owner page found for «Harva»; the pack\'s barcode is 6363367732439',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Harva» (1 record: Harva German capsules natural Weight Loss support 400 ml 30 Capsule). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-074',
+    brand: 'Higher',
+    company: 'No owner page found for «Higher»; the pack\'s barcode is 3228021060040',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Higher» (1 record: Tub). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-075',
+    brand: 'Hormuz',
+    company: 'No owner page found for «Hormuz»; the pack\'s barcode is 8938504246049',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hormuz» (1 record: Fresh Fillet Fish). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-076',
+    brand: 'Karin',
+    company: 'No owner page found for «Karin»; the pack\'s barcode is 9850225265477',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Karin» (1 record: Crazy Colors أزرق). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-077',
+    brand: 'Ketonista',
+    company: 'No owner page found for «Ketonista»; the pack\'s barcode is 6774433200903',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ketonista» (1 record: Zero Sugar Ice Cream Choco Chips Peanut Butter). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-078',
+    brand: 'Kings',
+    company: 'No owner page found for «Kings»; the pack\'s barcode is 70601947',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kings» (1 record: Ana Syllinum). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-079',
+    brand: 'Kinza',
+    company: 'No owner page found for «Kinza»; the pack\'s barcode is 6287034101277',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kinza» (1 record: Pomegranate Soda). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-080',
+    brand: 'korees',
+    company: 'No owner page found for «korees»; the pack\'s barcode is 9023800431011',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «korees» (1 record: koores). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-081',
+    brand: 'Lactima',
+    company: 'No owner page found for «Lactima»; the pack\'s barcode is 5901126011404',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lactima» (1 record: Cheddar Slices). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-082',
+    brand: 'Liliom',
+    company: 'No owner page found for «Liliom»; the pack\'s barcode is 6214961209257',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Liliom» (1 record: Pistachio Chocolate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-083',
+    brand: 'locão',
+    company: 'No owner page found for «locão»; the pack\'s barcode is 420660795298',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «locão» (1 record: pure urea). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-084',
+    brand: 'mahmoud',
+    company: 'No owner page found for «mahmoud»; the pack\'s barcode is 725765711731',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «mahmoud» (1 record: moahe). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-085',
+    brand: 'Marsa',
+    company: 'No owner page found for «Marsa»; the pack\'s barcode is 769503575353',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Marsa» (1 record: Morceaux De Maquereaux À La Sauce Tomate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-086',
+    brand: 'Marvelous',
+    company: 'No owner page found for «Marvelous»; the pack\'s barcode is 634240129599',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Marvelous» (1 record: Hydro Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-087',
+    brand: 'medi-peel',
+    company: 'No owner page found for «medi-peel»; the pack\'s barcode is 8809409343082',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «medi-peel» (1 record: luxury). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-088',
+    brand: 'Milkyfood',
+    company: 'No owner page found for «Milkyfood»; the pack\'s barcode is 6111246722176',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Milkyfood» (1 record: منتج غير مسمّى). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-089',
+    brand: 'Mozn',
+    company: 'No owner page found for «Mozn»; the pack\'s barcode is 6772504535039',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mozn» (1 record: Pistachio cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-090',
+    brand: 'Nabtah',
+    company: 'No owner page found for «Nabtah»; the pack\'s barcode is 745110276500',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Nabtah» (1 record: Buckwheat Pasta). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-091',
+    brand: 'Nutzzi',
+    company: 'No owner page found for «Nutzzi»; the pack\'s barcode is 735202421123',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Nutzzi» (1 record: Cashews). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-092',
+    brand: 'OVO',
+    company: 'No owner page found for «OVO»; the pack\'s barcode is 6625000433098',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «OVO» (1 record: Egg Whites). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-093',
+    brand: 'OYO',
+    company: 'No owner page found for «OYO»; the pack\'s barcode is 6772504766259',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «OYO» (1 record: Cheese Popcorn). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-094',
+    brand: 'packt',
+    company: 'No owner page found for «packt»; the pack\'s barcode is 9781784392512',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «packt» (1 record: Selenium testing tools). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-095',
+    brand: 'Plyms',
+    company: 'No owner page found for «Plyms»; the pack\'s barcode is 6281055704516',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Plyms» (1 record: Light Meat Tuna). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-096',
+    brand: 'Poppin',
+    company: 'No owner page found for «Poppin»; the pack\'s barcode is 9310273211838',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Poppin» (1 record: Microwave popcorn raw). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-097',
+    brand: 'Puidor',
+    company: 'No owner page found for «Puidor»; the pack\'s barcode is 5281010941452',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Puidor» (1 record: Ranch Dressing). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-098',
+    brand: 'Ricarica',
+    company: 'No owner page found for «Ricarica»; the pack\'s barcode is 8050999570918',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ricarica» (1 record: Box ricarica sapone mani Argan, 900 ml). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-099',
+    brand: 'Rigamonti',
+    company: 'No owner page found for «Rigamonti»; the pack\'s barcode is 8004147917339',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Rigamonti» (1 record: tr). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-100',
+    brand: 'Safawi',
+    company: 'No owner page found for «Safawi»; the pack\'s barcode is 6287010990611',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Safawi» (1 record: Premium Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-101',
+    brand: 'samehmadig',
+    company: 'No owner page found for «samehmadig»; the pack\'s barcode is 6934177707452',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «samehmadig» (1 record: samehmadig). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-102',
+    brand: 'Sedjet',
+    company: 'No owner page found for «Sedjet»; the pack\'s barcode is 6241201030500',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Sedjet» (1 record: Honey Mustard). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-103',
+    brand: 'Siafa',
+    company: 'No owner page found for «Siafa»; the pack\'s barcode is 6281106253826',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Siafa» (1 record: Sukkary Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-104',
+    brand: 'ss2322440@gmail.com',
+    company: 'No owner page found for «ss2322440@gmail.com»; the pack\'s barcode is 1097361203',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «ss2322440@gmail.com» (1 record: ss2322440@gmail.com). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-105',
+    brand: 'Strawberry',
+    company: 'No owner page found for «Strawberry»; the pack\'s barcode is 6224008528012',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Strawberry» (1 record: Marshzone). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-106',
+    brand: 'SUISSE',
+    company: 'No owner page found for «SUISSE»; the pack\'s barcode is 7898934739010',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «SUISSE» (1 record: Chocolate Quente). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-107',
+    brand: 'Taanayel',
+    company: 'No owner page found for «Taanayel»; the pack\'s barcode is 5283003404715',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Taanayel» (1 record: ca). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-108',
+    brand: 'TOTO',
+    company: 'No owner page found for «TOTO»; the pack\'s barcode is 8695504172388',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «TOTO» (1 record: TOTO Biscuits). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-109',
+    brand: 'VAND',
+    company: 'No owner page found for «VAND»; the pack\'s barcode is 5712873374434',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «VAND» (1 record: VAND Salling | 0,5 l | 4,40/L.). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-110',
+    brand: 'Verona',
+    company: 'No owner page found for «Verona»; the pack\'s barcode is 6975420287277',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Verona» (1 record: Pad PU transparent). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-111',
+    brand: 'Vive',
+    company: 'No owner page found for «Vive»; the pack\'s barcode is 4088600572956',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Vive» (1 record: Vive Lemon 2l). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-112',
+    brand: 'Wafee',
+    company: 'No owner page found for «Wafee»; the pack\'s barcode is 7622202350092',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Wafee» (1 record: Mandolin). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-113',
+    brand: 'Welatain',
+    company: 'No owner page found for «Welatain»; the pack\'s barcode is 6624000699275',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Welatain» (1 record: Spicy chicken strips). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-114',
+    brand: 'Yasmeen',
+    company: 'No owner page found for «Yasmeen»; the pack\'s barcode is 6253501821788',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Yasmeen» (1 record: Peanuts With Cranberry Sweet Bar). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-115',
+    brand: 'أبو عمر',
+    company: 'No owner page found for «أبو عمر»; the pack\'s barcode is 1040500000079',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «أبو عمر» (1 record: سودانية). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-116',
+    brand: 'الصقر للصناعات الغذائيو',
+    company: 'No owner page found for «الصقر للصناعات الغذائيو»; the pack\'s barcode is 225403695121',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «الصقر للصناعات الغذائيو» (1 record: بشاير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-117',
+    brand: 'العراب بيور',
+    company: 'No owner page found for «العراب بيور»; the pack\'s barcode is 6772504408081',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «العراب بيور» (1 record: rose water). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-118',
+    brand: 'بيت جدي',
+    company: 'No owner page found for «بيت جدي»; the pack\'s barcode is 6335003120511',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «بيت جدي» (1 record: Barley Bread خبز الشعير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-119',
+    brand: 'دواجن الوفاء',
+    company: 'No owner page found for «دواجن الوفاء»; the pack\'s barcode is 2397500015985',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «دواجن الوفاء» (1 record: Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-120',
+    brand: 'سلاح التلميذ',
+    company: 'No owner page found for «سلاح التلميذ»; the pack\'s barcode is 7220057128233',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «سلاح التلميذ» (1 record: سلاح التلميذ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-121',
+    brand: 'شركة ‏ارض ‏الواحة',
+    company: 'No owner page found for «شركة ‏ارض ‏الواحة»; the pack\'s barcode is 6772504789111',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «شركة ‏ارض ‏الواحة» (1 record: LA Vista sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-122',
+    brand: 'غسول للفم',
+    company: 'No owner page found for «غسول للفم»; the pack\'s barcode is 8433295052843',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «غسول للفم» (1 record: AGRAD-o). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-123',
+    brand: 'من تركيا',
+    company: 'No owner page found for «من تركيا»; the pack\'s barcode is 659833',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «من تركيا» (1 record: تركيا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-124',
+    brand: 'الكبوس',
+    company: 'No owner page found for «الكبوس»; the pack\'s barcode is 6253505463298',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «الكبوس» (1 record: شهاب الكبوس). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-125',
+    brand: 'المتحدة',
+    company: 'No owner page found for «المتحدة»; the pack\'s barcode is 9614000462044',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «المتحدة» (1 record: Rice Cake). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-126',
+    brand: 'تتبتبن',
+    company: 'No owner page found for «تتبتبن»; the pack\'s barcode is 8683522295820',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «تتبتبن» (1 record: ممبم). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-127',
+    brand: 'رويال',
+    company: 'No owner page found for «رويال»; the pack\'s barcode is 6040391219678',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «رويال» (1 record: شاي كركديه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-128',
+    brand: 'كيتكو',
+    company: 'No owner page found for «كيتكو»; the pack\'s barcode is 6271001330456',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «كيتكو» (1 record: كيتكو ستيكس بطاطس بابريكا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-129',
+    brand: 'منضفات',
+    company: 'No owner page found for «منضفات»; the pack\'s barcode is 6281105682252',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «منضفات» (1 record: كيك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-130',
+    brand: 'نعناع',
+    company: 'No owner page found for «نعناع»; the pack\'s barcode is 14120930',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «نعناع» (1 record: سكوتش). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX732-131',
+    brand: '24',
+    company: 'No owner page found for «24»; the pack\'s barcode is 6281008107517',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «24» (1 record: TeeMo). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX732)'
+  },
+  {
+    id: 'BX733-001',
+    brand: 'Phillip Morr',
+    company: 'Philip Morris International (US) — Merit is a Philip Morris cigarette brand',
+    tier: 'bds-priority',
+    source: 'https://bdsmovement.net/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Phillip Morr» is a Merit cigarette pack. Philip Morris brand, so boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX733)'
+  },
+  {
+    id: 'BX733-002',
+    brand: 'Seven-Up',
+    company: 'PepsiCo (US) — Seven-Up is bottled in Egypt under PepsiCo, which sits on the boycott lists',
+    tier: 'bds-priority',
+    source: 'https://bdsmovement.net/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Seven-Up» is the Egyptian-bottled Seven-Up. PepsiCo brand, so boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX733)'
+  },
+  {
+    id: 'BX733-003',
+    brand: 'Volvic',
+    company: 'Danone (France) — Volvic is a Danone water brand; Ahmed ruled Danone boycotted on its stake in Strauss',
+    tier: 'bds-priority',
+    source: 'https://bdsmovement.net/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Volvic» is the Danone water. Danone brand, so boycotted under the any-stake rule.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX733)'
+  },
+  {
     id: 'BX74-001',
     brand: 'Veet',
     company: 'Reckitt plc (UK)',

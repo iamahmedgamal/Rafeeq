@@ -1,0 +1,69 @@
+{
+ "batch": "BX733",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX733-001",
+   "name": "Phillip Morr (Merit cigarettes)",
+   "display": "Phillip Morr",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Philip Morris International (US) — Merit is a Philip Morris cigarette brand",
+   "sources": [
+    "https://bdsmovement.net/",
+    "https://albadeel.org/"
+   ],
+   "price_source": null,
+   "tier": "bds-priority",
+   "tier_basis": "YES. The pack is Merit, a Philip Morris cigarette brand, and Philip Morris sits on the published boycott lists (BDS and albadeel, checked 17 December 2026). The printed brand decides.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Phillip Morr» is a Merit cigarette pack. Philip Morris brand, so boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX733)",
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "The printed brand is on the published boycott lists checked 17 December 2026; confidence high"
+  },
+  {
+   "id": "BX733-002",
+   "name": "Seven-Up (PepsiCo, made in Egypt)",
+   "display": "Seven-Up",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "PepsiCo (US) — Seven-Up is bottled in Egypt under PepsiCo, which sits on the boycott lists",
+   "sources": [
+    "https://bdsmovement.net/",
+    "https://albadeel.org/"
+   ],
+   "price_source": null,
+   "tier": "bds-priority",
+   "tier_basis": "YES. Seven-Up is a PepsiCo brand and PepsiCo sits on the published boycott lists (BDS and albadeel, checked 17 December 2026). The Egyptian bottling noted on the pack is production, not ownership.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Seven-Up» is the Egyptian-bottled Seven-Up. PepsiCo brand, so boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX733)",
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "The printed brand is on the published boycott lists checked 17 December 2026; confidence high"
+  },
+  {
+   "id": "BX733-003",
+   "name": "Volvic (Danone water)",
+   "display": "Volvic",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Danone (France) — Volvic is a Danone water brand; Ahmed ruled Danone boycotted on its stake in Strauss",
+   "sources": [
+    "https://bdsmovement.net/",
+    "https://albadeel.org/"
+   ],
+   "price_source": null,
+   "tier": "bds-priority",
+   "tier_basis": "YES. Volvic is a Danone brand, and Danone is boycotted on Ahmed's ruling (1 December 2026) over its holding in Israel's Strauss; the brand is also carried on the published lists checked 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Volvic» is the Danone water. Danone brand, so boycotted under the any-stake rule.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX733)",
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "The printed brand is on the published boycott lists checked 17 December 2026; confidence high"
+  }
+ ]
+}
