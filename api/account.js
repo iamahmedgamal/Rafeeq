@@ -183,6 +183,13 @@ async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) 
     for (const grant of await listChildren(base, headers, `rewardGrants/${uid}`, 'items', fetcher)) del(grant.name)
     del(`${root}/rewardGrants/${uid}`)
 
+    // The opt-in encrypted vault cloud copy lives under users/{uid} (vaultCloud.js:
+    // vaultDocs, vaultLock, vaultDeletes). Deleting users/{uid} above is not recursive,
+    // so without this the sealed documents and lock would outlive the account.
+    for (const sub of ['vaultDocs', 'vaultLock', 'vaultDeletes', 'sync', 'expenses', 'budgets', 'khatma', 'family', 'meds']) {
+      for (const d of await listChildren(base, headers, `users/${uid}`, sub, fetcher)) del(d.name)
+    }
+
     // Support tickets and their message threads
     for (const t of await runQuery(base, headers, 'tickets', 'uid', 'EQUAL', uid, false, '', fetcher)) {
       const tPath = t.name.slice(t.name.indexOf('/documents/') + 11)

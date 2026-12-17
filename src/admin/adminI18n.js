@@ -781,6 +781,7 @@ export const ADMIN_EN = {
   "أسعار Google Play في مصر (تتظبط من Play Console): شهري {m} ج.م · 3 شهور {q} ج.م · سنوي {y} ج.م": "Google Play prices in Egypt (set from Play Console): monthly {m} EGP · 3 months {q} EGP · yearly {y} EGP",
   "اعرض الإيصال بالحجم الكامل": "View the receipt full size",
   "،": ",",
+  "الخادم رفض الطلب، ومفيش حاجة اتأكدت. حدّث الصفحة وجرّب تاني.": "The server refused the request and nothing was confirmed. Refresh the page and try again.",
 }
 export function adminText(lang, ar, vars) {
   const text = lang === 'en' ? (ADMIN_EN[ar] || ar) : ar
@@ -788,3 +789,20 @@ export function adminText(lang, ar, vars) {
   return text.replace(/\{(\w+)\}/g, (whole, name) => (name in vars ? String(vars[name]) : whole))
 }
 export const adminDir = lang => (lang === 'en' ? 'ltr' : 'rtl')
+
+// What an error is allowed to say on the dashboard. Helpers and the server throw Arabic; a known
+// sentence translates through the dictionary, and an unknown Arabic sentence on an English screen
+// becomes the caller's fallback (or the generic refusal) instead of a mixed screen. Arabic screens
+// keep the specific sentence, which is the most useful thing we have.
+export function adminErrorText(lang, error, fallbackAr = '') {
+  const raw = String(error?.message ?? error ?? '').trim()
+  if (lang !== 'en') return raw || fallbackAr
+  const status = /^خطأ (\d+)$/.exec(raw)
+  if (status) return adminText('en', 'خطأ {status}', { status: status[1] })
+  const translated = adminText('en', raw)
+  if (translated && !/[\u0600-\u06FF]/.test(translated)) return translated
+  const fallback = fallbackAr ? adminText('en', fallbackAr) : ''
+  return fallback && !/[\u0600-\u06FF]/.test(fallback)
+    ? fallback
+    : adminText('en', 'الخادم رفض الطلب، ومفيش حاجة اتأكدت. حدّث الصفحة وجرّب تاني.')
+}

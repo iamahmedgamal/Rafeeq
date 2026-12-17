@@ -34,7 +34,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
     const on = tab === k
     return (
       <li key={k}>
-        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? String(badge) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
+        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? at('العدد: {n}', { n: badge }) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
           <Icon size={16} aria-hidden="true" className={'shrink-0 ' + (on ? 'text-brand-light' : 'text-white/50')} />
           {!sidebarCollapsed && <span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}
           {!sidebarCollapsed && badge > 0 && <span className="rounded bg-brass px-1.5 py-0.5 text-xs font-bold text-nile rf-num">{badge}</span>}
@@ -49,8 +49,8 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
         <img src={app.icon} alt="" className="h-8 w-8 rounded-lg" />
         {!sidebarCollapsed && (
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="text-[14px] font-semibold text-white">{app.name}</p>
-            <p className="text-xs text-white/50">{app.subtitle}</p>
+            <p className="text-[14px] font-semibold text-white">{at(app.name)}</p>
+            <p className="text-xs text-white/50">{at(app.subtitle)}</p>
           </div>
         )}
       </div>
@@ -107,7 +107,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
           return (
             <div key={gl}>
               {!sidebarCollapsed && !selfNamed && (
-                <button type="button" aria-expanded={expanded} onClick={() => setToggledGroups(o => ({ ...o, [gl]: !expanded }))} className="rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 px-2.5 pt-1 text-start text-[12px] font-bold text-white/55">
+                <button type="button" aria-expanded={expanded} onClick={() => setToggledGroups(o => ({ ...o, [gl]: !expanded }))} className="rf-nav-group-head mb-1 flex min-h-11 w-full items-center justify-between gap-2 px-2.5 pt-1 text-start text-[12px] font-bold text-white/55">
                   {gl}
                   <ChevronDown size={14} aria-hidden="true" className={'shrink-0 transition-transform ' + (expanded ? '' : '-rotate-90 rtl:rotate-90')} />
                 </button>
@@ -123,11 +123,11 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
           {!sidebarCollapsed && (
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-xs font-medium text-white/85" dir="ltr" style={{ textAlign: 'start' }}>{user.email}</p>
-              <p className="text-xs text-white/45">{{ owner: 'المالك', superadmin: 'مدير عام', admin: 'مشرف', moderator: 'مراقب', community_mod: 'مشرف مجتمع' }[role] || role}</p>
+              <p className="text-xs text-white/45">{at({ owner: 'المالك', superadmin: 'مدير عام', admin: 'مشرف', moderator: 'مراقب', community_mod: 'مشرف مجتمع' }[role] || role)}</p>
             </div>
           )}
           <button type="button" onClick={onSignOut} title={at('تسجيل الخروج')} aria-label={at('تسجيل الخروج')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-1.5 text-white/50 hover:bg-white/10 hover:text-white sm:min-h-9 sm:min-w-9">
-            <LogOut size={15} />
+            <LogOut size={15} aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -165,7 +165,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
   return (
     <div>
       {cardRender&&<ul className="divide-y divide-line/70 md:hidden dark:divide-night-line/70" aria-label={label || adminText(lang,'جدول البيانات')} data-testid="data-cards">
-        {view.map(r=><li key={rowKey(r)}><div role={onRowClick?'button':undefined} tabIndex={onRowClick?0:undefined} onClick={onRowClick?()=>onRowClick(r):undefined} onKeyDown={onRowClick?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onRowClick(r)}}:undefined} className={cx('min-h-11 px-4 py-3 sm:min-h-0',onRowClick&&'cursor-pointer active:bg-paper dark:active:bg-night')}>{cardRender(r)}</div></li>)}
+        {view.map(r=><li key={rowKey(r)}><div role={onRowClick?'button':undefined} tabIndex={onRowClick?0:undefined} onClick={onRowClick?()=>onRowClick(r):undefined} onKeyDown={onRowClick?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onRowClick(r)}}:undefined} className={cx('px-4 py-3',onRowClick&&'cursor-pointer active:bg-paper dark:active:bg-night')}>{cardRender(r)}</div></li>)}
       </ul>}
       <div role="region" aria-label={label || adminText(lang,'جدول البيانات')} tabIndex={0} className={cx(cardRender&&'hidden md:block','max-w-full overflow-x-auto focus-visible:outline-offset-[-2px]')}>
         <table className="w-full min-w-[640px] border-collapse text-[13px]">
@@ -184,7 +184,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
           </thead>
           <tbody>
             {view.map(r => (
-              <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cx('min-h-11 border-b border-line/70 last:border-0 sm:min-h-0 dark:border-night-line/70', onRowClick && 'rf-press-row cursor-pointer hover:bg-paper dark:hover:bg-night')}>
+              <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cx('border-b border-line/70 last:border-0 dark:border-night-line/70', onRowClick && 'rf-press-row cursor-pointer hover:bg-paper dark:hover:bg-night')}>
                 {columns.map(c => <td key={c.key} className={cx('px-4 text-nile dark:text-slate-200', dense ? 'py-2' : 'py-3', c.align === 'end' && 'text-end')}>{c.render ? c.render(r) : (r[c.key] === null || r[c.key] === undefined || r[c.key] === '' ? adminText(lang, 'لسه') : r[c.key])}</td>)}
               </tr>
             ))}
@@ -294,9 +294,9 @@ export function Toggle({ checked, onChange, label, hint }) {
 
 export function Segmented({ value, onChange, options }) {
   return (
-    <div className="inline-flex rounded-lg border border-line bg-paper p-0.5 dark:border-night-line dark:bg-night" role="tablist">
+    <div className="inline-flex rounded-lg border border-line bg-paper p-0.5 dark:border-night-line dark:bg-night" role="group">
       {options.map(([k, l]) => (
-        <button key={k} type="button" role="tab" aria-selected={value === k} onClick={() => onChange(k)} className={cx('min-h-11 rounded-md px-3 py-1.5 text-xs font-semibold transition sm:min-h-9', value === k ? 'bg-white text-nile shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
+        <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)} className={cx('min-h-11 rounded-md px-3 py-1.5 text-xs font-semibold transition sm:min-h-9', value === k ? 'bg-white text-nile shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
       ))}
     </div>
   )
