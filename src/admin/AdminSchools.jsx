@@ -1,4 +1,5 @@
 import {catalogText,catalogLookupEditable} from './catalogIdentity.js'
+import { useUiState } from './sessionUiState'
 import CatalogExactLookup from './CatalogExactLookup'
 import LoadedDirectorySearch from './LoadedDirectorySearch.jsx'
 import SchoolHistory from './SchoolHistory.jsx'
@@ -19,7 +20,7 @@ import { failureText } from '../utils/failureText'
 import { adminDir, adminText } from './adminI18n'
 export default function AdminSchools({canEdit,lang='ar'}){
  const at=(ar,vars)=>adminText(lang,ar,vars)
- const[rows,setRows]=useState([]),[state,setState]=useState('idle'),[search,setSearch]=useState(''),[more,setMore]=useState(false),[cursor,setCursor]=useState(null),[picked,setPicked]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[editing,setEditing]=useState(null),[review,setReview]=useState(null),[builtinId,setBuiltinId]=useState('')
+ const[rows,setRows]=useState([]),[state,setState]=useState('idle'),[search,setSearch]=useUiState('schools.search',''),[more,setMore]=useState(false),[cursor,setCursor]=useState(null),[picked,setPicked]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[editing,setEditing]=useState(null),[review,setReview]=useState(null),[builtinId,setBuiltinId]=useState('')
  const [historyReview,setHistoryReview]=useState(false)
  const lock=useRef(false),failedRequest=useRef(null)
  useAdminDraftProtection(!!editing||historyReview,busy)
@@ -27,7 +28,7 @@ export default function AdminSchools({canEdit,lang='ar'}){
  const choose=row=>{if(state!=='ready'||editing)return;setError('');setPicked(row)}
  const remove=async()=>{if(lock.current||!picked||!canEdit)return;lock.current=true;setBusy(true);setError('');try{const ref=doc(db,'schoolsCatalog',picked.id);await runTransaction(db,transaction=>commitSchoolChange({lang,transaction,ref,versionRef:doc(collection(db,'schoolVersions')),auditRef:doc(collection(db,'auditLog')),expected:picked.data,after:null,action:'delete',actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));setRows(old=>old.filter(row=>row.id!==picked.id));setPicked(null);setMessage(at('اتشال السجل السحابي فقط. الدليل المدمج والمصدر الخارجي وسجل التدقيق مش بيتحذفوا.'))}catch(e){setError(failureText(e, lang, at('تعذر الحذف. راجع المصدر قبل إعادة المحاولة.')))}finally{lock.current=false;setBusy(false)}}
  const editBuiltin=()=>openBuiltin(builtinId)
- const [find,setFind]=useState('')
+ const [find,setFind]=useUiState('schools.find','')
  const findKey=catalogSearchKey(find)
  // One search over the directory the picker already holds: name, area and governorate. Results open the record,
  // so a person no longer has to find a school inside a 160-item dropdown to reach it.

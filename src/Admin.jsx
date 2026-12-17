@@ -811,6 +811,7 @@ function AdminSession({s}){
         return
       }
       acceptedNavigation.current={...incoming,rafeeqAdminTab:nextTab}
+      scrollMemory.current[tabRef.current]=window.scrollY
       setTab(nextTab)
     }
     window.addEventListener('popstate',restoreTab)
@@ -1013,6 +1014,17 @@ function AdminSession({s}){
   // Which screens the reader has asked for. A tab that is not in here is not mounted, so it reads nothing.
   // The choice is remembered for the session: leaving a section and coming back must not ask again, or the
   // same button gets pressed ten times in a minute and the console feels like a wall of prompts.
+  // Muse's dashboard review, item 4: a section must come back where it was left, not at the top. The sections
+  // unmount when they leave the screen, so the browser forgets the position; this remembers it per section for the
+  // session, the same lifetime as the opened-tabs memory below. The scroll is read before the section changes, so
+  // the value is the reader's own position and not the clamped one the shorter screen would report.
+  const scrollMemory=useRef({})
+  const tabRef=useRef(tab)
+  tabRef.current=tab
+  useEffect(()=>{
+    const frame=requestAnimationFrame(()=>window.scrollTo({top:scrollMemory.current[tab]||0}))
+    return()=>cancelAnimationFrame(frame)
+  },[tab])
   const OPENED_KEY='admin_opened_tabs'
   const [openedTabs,setOpenedTabs]=useState(()=>{try{return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))}catch{return new Set()}})
   const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);try{sessionStorage.setItem(OPENED_KEY,JSON.stringify([...next]))}catch{};return next})
@@ -1029,9 +1041,9 @@ function AdminSession({s}){
       acceptedNavigation.current=next
     }
     setRecentSections(prev=>[k,...prev.filter(id=>id!==k)].slice(0,4))
+    scrollMemory.current[tabRef.current]=window.scrollY
     setTab(k)
     setMobileNavOpen(false)
-    window.scrollTo({top:0})
   }
   const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} lang={lang} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={adminDir(lang)}>

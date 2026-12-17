@@ -1,4 +1,5 @@
 import {sourceHasData, sourceMessage} from './sourceStatus'
+import { useUiState } from './sessionUiState'
 import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
 import {arDateTime} from '../utils/dateFormat.js'
 import {computeSubscriptionStatus} from '../utils/proLogic.js'
@@ -56,7 +57,7 @@ const byLastSeen = (a, b) => {
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging, lang='ar' }) {
   const at=(ar,vars)=>adminText(lang,ar,vars)
   const metricNow = useMetricClock()
-  const [q, setQ] = useState('')
+  const [q, setQ] = useUiState('users.q', '')
   // Opens on Google. Ahmed asked for this on 9 Dec 2026: «عايز الديفولت هو جوجل يظهرلي بدال كله». A review series
   // flipped it back to «الكل» on 15 Dec on the argument that a filter applied on open hides the rest of the records;
   // the owner asked for Google, so Google is the default and the test that records his words pins it. The count line
@@ -67,7 +68,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   // count over every loaded record; until it finishes, the line says pages are still missing.
   const autoLoadRef = useRef(0)
   const { summary, state: summaryState, reload: reloadSummary } = useAdminSummary()
-  const [seg, setSeg] = useState('all')
+  const [seg, setSeg] = useUiState('users.seg', 'all')
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
   // Pro comes from the subscription record. The profile's isPro flag is written on grant and never cleared on
   // expiry, so counting it would show lapsed accounts as Pro.

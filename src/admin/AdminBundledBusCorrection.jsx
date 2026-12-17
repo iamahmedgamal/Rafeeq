@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import { useUiState } from './sessionUiState'
 import {collection,doc,runTransaction,serverTimestamp} from 'firebase/firestore'
 import {db,auth} from '../firebase'
 import {PUBLIC_BUSES} from '../data/transit'
@@ -20,7 +21,7 @@ const searchKey = (value) => norm(value).toLowerCase()
 
 export default function AdminBundledBusCorrection({disabled,lang='ar'}){
  const at=(ar,vars)=>adminText(lang,ar,vars)
- const [q,setQ]=useState(''),[picked,setPicked]=useState(null),[form,setForm]=useState(null),[review,setReview]=useState(false),[saved,setSaved]=useState(null),[publish,setPublish]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false)
+ const [q,setQ]=useUiState('bundledBus.q',''),[picked,setPicked]=useState(null),[form,setForm]=useState(null),[review,setReview]=useState(false),[saved,setSaved]=useState(null),[publish,setPublish]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false)
  const needle=searchKey(q)
  const results=needle?PUBLIC_BUSES.filter(row=>[row.no,row.type,row.route].some(value=>searchKey(value).includes(needle))).slice(0,20):[]
  const sameNumber=(row)=>PUBLIC_BUSES.filter(other=>other.no===row.no)

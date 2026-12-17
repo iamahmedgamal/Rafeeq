@@ -1,4 +1,5 @@
 import {catalogText,catalogLookupEditable} from './catalogIdentity.js'
+import { useUiState } from './sessionUiState'
 import CatalogExactLookup from './CatalogExactLookup'
 import {TRAIN_EDIT_FIELDS,trainForm,trainDraft} from './trainEditor'
 import TransportHistory from './TransportHistory.jsx'
@@ -28,7 +29,7 @@ const FARE_IN_APP_AFTER_BUILD=405
 export default function AdminTransitRecords(props){return <TransitCollectionEditor key={props.collectionName} {...props}/>}
 function TransitCollectionEditor({canEdit,collectionName,label,bundled,publishedBuild,lang='ar'}){
  const at=(ar,vars)=>adminText(lang,ar,vars)
- const[rows,setRows]=useState([]),[state,setState]=useState('idle'),[search,setSearch]=useState(''),[more,setMore]=useState(false),[cursor,setCursor]=useState(null),[picked,setPicked]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('')
+ const[rows,setRows]=useState([]),[state,setState]=useState('idle'),[search,setSearch]=useUiState('transit.search',''),[more,setMore]=useState(false),[cursor,setCursor]=useState(null),[picked,setPicked]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('')
  const [historyReview,setHistoryReview]=useState(false)
  const lock=useRef(false),failedRequest=useRef(null)
  const[editing,setEditing]=useState(null),[form,setForm]=useState(null),[review,setReview]=useState(null)
