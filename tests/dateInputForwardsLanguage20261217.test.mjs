@@ -16,11 +16,14 @@ test('DateInput passes the caller language to the picker instead of pinning Arab
 })
 
 test('every admin date field names its language', () => {
-  const dir = 'src/admin'
+  // Both places admin screens live: src/admin/ and the two root files Admin.jsx and AdminPromos.jsx. The first
+  // version of this test only scanned src/admin, which is why General settings kept its Arabic placeholder.
+  const files = fs.readdirSync('src/admin').filter(n => n.endsWith('.jsx')).map(n => path.join('src/admin', n))
+    .concat(fs.readdirSync('src').filter(n => /^Admin.*\.jsx$/.test(n)).map(n => path.join('src', n)))
   const offenders = []
-  for (const name of fs.readdirSync(dir)) {
-    if (!name.endsWith('.jsx')) continue
-    const src = fs.readFileSync(path.join(dir, name), 'utf8')
+  for (const file of files) {
+    const src = fs.readFileSync(file, 'utf8')
+    const name = path.basename(file)
     let i = 0
     while ((i = src.indexOf('<DateInput', i)) > -1) {
       const tag = src.slice(i, src.indexOf('>', i))

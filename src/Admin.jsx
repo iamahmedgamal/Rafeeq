@@ -1451,7 +1451,7 @@ function AdminSession({s}){
                 {[['elec','الكهرباء'],['water','المياه'],['gas','الغاز']].map(([id,title])=><fieldset key={id} className="grid min-w-0 gap-2 sm:grid-cols-2">
                   <legend className="text-xs font-semibold">{at(title)}</legend>
                   <label className="text-xs">{at(at('رابط المصدر'))}<input type="url" dir="ltr" className={inp} value={tariffsSources[id]?.url||''} onChange={event=>setTariffsSources(old=>({...old,[id]:{...old[id],url:event.target.value}}))}/></label>
-                  <label className="text-xs">{at(at('تاريخ المراجعة'))}<DateInput  className={inp} value={tariffsSources[id]?.verifiedAt||''} onChange={event=>setTariffsSources(old=>({...old,[id]:{...old[id],verifiedAt:event.target.value}}))}/></label>
+                  <label className="text-xs">{at(at('تاريخ المراجعة'))}<DateInput lang={lang}  className={inp} value={tariffsSources[id]?.verifiedAt||''} onChange={event=>setTariffsSources(old=>({...old,[id]:{...old[id],verifiedAt:event.target.value}}))}/></label>
                 </fieldset>)}
               </div>
 

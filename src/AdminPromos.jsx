@@ -525,7 +525,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {count === 1 && <div><label className={lbl}>{at('كود مخصص (اختياري — مثل WELCOME7)')}</label><input aria-label={at('كود مخصص (اختياري — مثل WELCOME7)')} className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder={at('اتركه فارغاً للتوليد التلقائي')} /></div>}
-          <div><label className={lbl}>{at('تاريخ انتهاء صلاحية الكود (اختياري)')}</label><DateInput ariaLabel={at('التاريخ')} className={inp}  value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
+          <div><label className={lbl}>{at('تاريخ انتهاء صلاحية الكود (اختياري)')}</label><DateInput lang={lang} ariaLabel={at('التاريخ')} className={inp}  value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
         </div>
         <button type="submit" className="min-h-11 rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white sm:min-h-9">{at('مراجعة إنشاء الأكواد')}</button>
       </fieldset></form>
