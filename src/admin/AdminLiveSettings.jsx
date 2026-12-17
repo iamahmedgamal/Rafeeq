@@ -3,7 +3,7 @@ import { versionPublishedAt, versionIdText, versionStamp } from './versionRowTex
 import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { auth, db } from '../firebase'
-import { entitlementPolicy, entitlementIssues, ENTITLEMENT_BOUNDS } from '../utils/entitlements'
+import { entitlementPolicy, entitlementIssues, ENTITLEMENT_BOUNDS, UNWIRED_ENTITLEMENT_KEYS } from '../utils/entitlements'
 import { liveConfiguration, liveNeedsSource, liveSourceIssues, LIVE_SECTION_IDS, LIVE_STATES, stampLiveReview } from '../utils/liveControl'
 import { adminApi } from './api'
 import LiveLimitRow from './LiveLimitRow'
@@ -131,7 +131,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{at('مسودة')}</span><p className="text-xs text-slate-500 dark:text-slate-400">{at('التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.')}</p></div>
         <table className="w-full text-sm">
           <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">{at('الحد')}</th><th className="p-1 text-start">{at('الحيّ (شغال للمستخدمين)')}</th><th className="p-1 text-start">{at('المسودة')}</th></tr></thead>
-          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=><LiveLimitRow key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
+          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
         <p className="text-xs text-slate-500 dark:text-slate-400">{at('آخر نشر: {date}',{date:history[0]?at(versionPublishedAt(history[0].publishedAt)):at('مفيش نسخة منشورة مقروءة لسه')})}</p>
       </div>:<div className="space-y-3">

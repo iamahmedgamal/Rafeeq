@@ -7,7 +7,7 @@
 import { getNotifPrefs } from './notificationPrefs.js'
 import { syncGroup } from './reminders.js'
 
-export function proExpiryReminders(expiresAt, graceDays, policy = {}, opts = {}) {
+export function proExpiryReminders(expiresAt, policy = {}, opts = {}) {
   const end = Date.parse(expiresAt)
   if (!Number.isFinite(end)) return []
   const day = 86400000
@@ -23,4 +23,4 @@ export function proExpiryReminders(expiresAt, graceDays, policy = {}, opts = {})
 
 // Independent of the prayer/general notification toggle: only the opt-in switch controls the extra notice.
 export const syncProExpiryNotices = (expiresAt, policy) =>
-  syncGroup('pro', proExpiryReminders(expiresAt, policy.reminderGraceDays, policy, { optIn: getNotifPrefs().renewalReminders === true }))
+  syncGroup('pro', proExpiryReminders(expiresAt, policy, { optIn: getNotifPrefs().renewalReminders === true }))
