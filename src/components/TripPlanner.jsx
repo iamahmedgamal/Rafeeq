@@ -9,6 +9,11 @@ import { haptic } from '../utils/haptics'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
+// A train whose price was never read carries the words «غير مؤكد» in its price field, and the badge above
+// already says exactly that. Printing the same words a second time under the badge reads like a second,
+// different problem, so the price line stays away and the badge carries the one message.
+const PRICE_IS_UNCONFIRMED = /^\s*غير مؤكد\s*$/
+
 // Trip planner (Ahmed, 17 Dec 2026): pick where you are going and when, and
 // every recorded way to get there sits on one screen — trains, coaches by
 // company, microbus stands, metro. Times and prices print exactly as the
@@ -75,7 +80,7 @@ export default function TripPlanner() {
         </div>
         <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{t.boardAt} ← {t.alightAt}</p>
         <p className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><Clock size={13} aria-hidden="true" />{ts(t.boardIsOrigin ? 'قيام' : 'قيام أول الخط')} {t.dep} · {ts(t.alightIsTerminus ? 'وصول' : 'وصول آخر الخط')} {t.arr}</p>
-        {t.price && <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{t.price}</p>}
+        {t.price && !PRICE_IS_UNCONFIRMED.test(String(t.price)) && <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{t.price}</p>}
         {(t.sampleDate || t.checkedAt) && <p className="text-xs text-slate-400">{ts('اتسجل ليوم')} {t.sampleDate || t.checkedAt}</p>}
       </div>)}
     </section>}
