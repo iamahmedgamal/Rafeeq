@@ -17,13 +17,12 @@ test('the product and brand counts are pinned to the data', () => {
   // (17 December 2026) added 124 rows, the BX541 batch added 207 the BX701 pass added 12 and BX702 retired two duplicate rows (Veet Pure, Wilkinson), so the numbers below moved with them.
   assert.equal(data.brands.length, 2017)
   assert.equal(data.brands.filter(r => r.read).length, 2017)
-  // Two brands have no page and say so: «صنع في مصر» and «السركه», whose first source is a plain-http
-  // page on a host that serves no TLS (badawygroup.net, expoegypt.gov.eg — both already in the
-  // brand-reference allowlist), so the sources page prints no link even though the row cites a page.
-  // Puritan's Pride left this set on 17 December 2026 when BX702 sourced it to Nestlé Health Science's
-  // own brand page; Flake and Milky Way left it the same day with real pages, and four duplicate rows
-  // (Veet Pure, Wilkinson, Dacco bello, Iliaa) were retired into the rows that already answered them.
-  assert.equal(data.brands.filter(r => !r.url).length, 2, 'two brands have no page and say so')
+  // No brand is left without a page: «صنع في مصر» and «السركه» used to print none because their first
+  // source was a plain-http page on a host that also answers over https (badawygroup.net,
+  // expoegypt.gov.eg). Both were switched to https on 17 December 2026 and read live, so the sources
+  // page prints a link for every brand row it lists. The assertion stays so a future row that loses its
+  // page has to say so here rather than quietly shipping a verdict with no link.
+  assert.equal(data.brands.filter(r => !r.url).length, 0, 'every brand row prints a page')
   assert.equal(data.offSummary.count, 2562)
   assert.equal(data.offSummary.read, '2026-12-01')
   assert.deepEqual(data.offSummary.earlier, ['2026-11-21', '2026-11-22', '2026-11-26'])

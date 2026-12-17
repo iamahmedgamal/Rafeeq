@@ -56898,14 +56898,14 @@
    "owner": "Badawy Group for Food Industries (Egypt) - El Arosa tea",
    "action": "add",
    "sources": [
-    "http://www.badawygroup.net/",
+    "https://www.badawygroup.net/",
     "https://foodsfromegypt.org/exhibitors/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. nationality: Egyptian company",
    "checkedAt": "2026-12-16",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 2026-12-17 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.",
    "tierSource": "transcript",
    "sourceGrade": "owner site + Egyptian export council exhibitor list",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -57837,14 +57837,14 @@
    "owner": "Qaha for Preserved Foods, subsidiary of the Holding Company for Food Industries (Egyptian state)",
    "action": "add",
    "sources": [
-    "http://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9",
+    "https://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9",
     "https://kahafoods.com/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. nationality: Egyptian state-owned food company",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 2026-12-17 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.",
    "tierSource": "transcript",
    "sourceGrade": "registry-or-filing",
    "sourceGradeBasis": "source_grade recorded by the previous pass"

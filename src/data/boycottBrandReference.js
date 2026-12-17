@@ -15442,9 +15442,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'صنع في مصر',
     company: 'Qaha for Preserved Foods, subsidiary of the Holding Company for Food Industries (Egyptian state)',
     tier: 'egypt-local-verified',
-    source: 'http://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9',
+    source: 'https://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 17 December 2026 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.',
     tierSource: 'transcript'
   },
   {
@@ -16862,9 +16862,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'السركه',
     company: 'Badawy Group for Food Industries (Egypt) - El Arosa tea',
     tier: 'egypt-local-verified',
-    source: 'http://www.badawygroup.net/',
+    source: 'https://www.badawygroup.net/',
     checkedAt: '2026-12-16',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 17 December 2026 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.',
     tierSource: 'transcript'
   },
   {
