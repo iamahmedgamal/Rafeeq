@@ -1,4 +1,5 @@
 import { afterRefChange } from './admin/packAutoPublish'
+import { errorText } from '../admin/serverErrorText'
 import { Button, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
 import {collection,doc,documentId,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'
@@ -81,7 +82,7 @@ export default function AdminPrices({lang='ar'}={}){
         tx.set(auditRef,{action:'تحديث سعر',target:approved.id,detail:approved.name,by:auth.currentUser.email,ts:serverTimestamp()})
       })
       afterRefChange('services');setReview(null);setVals({});setSrc('');setSt({text:at('تم تحديث السعر وتسجيله كغير مؤكد. دليل مراجعة الرسوم القديم ما انتقلش للمبلغ الجديد.'),tone:'ok'});await load()
-    }catch(e){setReviewError(e.message||at('تعذر حفظ الأسعار. ألغِ المراجعة وحدّث المصدر قبل المحاولة.'))}
+    }catch(e){setReviewError(errorText(lang, e, at('تعذر حفظ الأسعار. ألغِ المراجعة وحدّث المصدر قبل المحاولة.'), at))}
     finally{lock.current=false;setSaving(false)}
   }
 

@@ -1,4 +1,5 @@
 import { arDateTime } from './utils/dateFormat.js'
+import { errorText } from './admin/serverErrorText'
 import OsmSourceReview from './admin/OsmSourceReview'
 import { useEffect, useRef, useState } from 'react'
 import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
@@ -169,7 +170,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
         else setMsg(at('«{name}»: {state}، راجع التقرير.',{name:at(job.name),state:at(report.status === 'warning' ? 'تحذير' : 'غير متاح')}))
       }
     } catch (e) {
-      if (setMsg) setMsg(at('فشل تشغيل المهمة: {error}',{error:e.message}))
+      if (setMsg) setMsg(at('فشل تشغيل المهمة: {error}',{error:errorText(lang, e, at('خطأ غير معروف'), at)}))
     } finally {
       operationLock.current=false;setBusyJob('')
     }

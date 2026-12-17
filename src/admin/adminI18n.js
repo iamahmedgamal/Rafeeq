@@ -580,6 +580,8 @@ export const ADMIN_EN = {
   "من {count} سجل محمّل، حتى 50. بناء معروف: {known}؛ بناء غير معروف: {missing}. مش إجمالي المستخدمين أو الأجهزة.": "From {count} loaded records, up to 50. Known build: {known}; unknown build: {missing}. Not total users or devices.",
   "اتحفظت إعدادات الإصدار وسجل المراجعة مع بعض. ده مش نشر APK أو إرسال إشعار.": "Release settings and the audit log were saved together. This does not publish an APK or send a notification.",
   "تعذر الحفظ. المسودة موجودة.": "Could not save. The draft is kept.",
+  "تعذر تنفيذ الطلب.": "Could not carry out the request.",
+  "خطأ غير معروف": "Unknown error",
   "هيتبعت إشعار لكل الرموز المفعّلة. قبول خدمة الإرسال مش تأكيد الوصول. متأكد؟": "A notification will be sent to all active tokens. Send-service acceptance is not delivery confirmation. Are you sure?",
   "تعذر الإرسال: ": "Could not send: ",
   "مفيش حساب مسجّل دخوله هنا، فمفيش جهاز يتبعتله الإشعار التجريبي.": "No account is signed in here, so there is no device to send the test notification to.",

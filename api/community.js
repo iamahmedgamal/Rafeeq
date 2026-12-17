@@ -659,7 +659,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         const reviewId=`review_${postId}`
         const held=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[{currentDocument:postRlRaw?.updateTime?{updateTime:postRlRaw.updateTime}:{exists:false},update:{name:`${filterRoot}/rateLimits/${postRlId}`,fields:toFsDoc({uid:user.uid,lastAttemptMs:now,updatedAt:nowIso})}},{currentDocument:{exists:false},update:{name:`${filterRoot}/communityPosts/${postId}`,fields:toFsDoc(postFields)}},filterReviewWrite(filterRoot,{id:reviewId,type:'post',postId,uid:user.uid,email:user.email,matchedWord:profCheck.matchedWord,text:cleanBody,title:cleanTitle,nowIso})]})})
         if(!held.ok)return res.status(409).json({error:'تعذر حفظ النص للمراجعة. النص ما اتنشرش، جرّب تاني.'})
-        return res.status(202).json({ok:true,reviewRequired:true,reviewId,message:FILTER_REVIEW_WARNING})
+        return res.status(202).json({ok:true,reviewRequired:true,reviewId,code:'filter_review_required',message:FILTER_REVIEW_WARNING})
       }
       const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
       const postDelta = nextPoints - (Number(curProf.points) || 0)
@@ -777,7 +777,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         const reviewId=`review_${commentId}`
         const held=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[{currentDocument:rlRaw?.updateTime?{updateTime:rlRaw.updateTime}:{exists:false},update:{name:`${filterRoot}/rateLimits/${rlId}`,fields:toFsDoc({uid:user.uid,lastAttemptMs:now,updatedAt:nowIso})}},{currentDocument:{exists:false},update:{name:`${filterRoot}/communityPosts/${postId}/comments/${commentId}`,fields:toFsDoc(cFields)}},filterReviewWrite(filterRoot,{id:reviewId,type:'comment',postId,commentId,uid:user.uid,email:user.email,matchedWord:profCheck.matchedWord,text:cleanBody,nowIso})]})})
         if(!held.ok)return res.status(409).json({error:'تعذر حفظ التعليق للمراجعة. التعليق ما اتنشرش، جرّب تاني.'})
-        return res.status(202).json({ok:true,reviewRequired:true,reviewId,message:FILTER_REVIEW_WARNING})
+        return res.status(202).json({ok:true,reviewRequired:true,reviewId,code:'filter_review_required',message:FILTER_REVIEW_WARNING})
       }
       const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
       const commentDelta = nextPoints - (Number(curProf.points) || 0)

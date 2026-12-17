@@ -1,4 +1,5 @@
 import { COMMENT_PAGE_SIZE, commentPage, commentThreads } from '../utils/communityComments.js'
+import { serverErrorText } from '../admin/serverErrorText'
 import { arDateTime } from '../utils/dateFormat.js'
 import { arabicCount, COMMENT_COUNT, DAY_COUNT, HOUR_COUNT, MINUTE_COUNT } from '../utils/arabicCount.js'
 import { postEditAllowed } from '../utils/postEditWindow'
@@ -542,7 +543,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     try {
       const res = await withRequestDeadline(signal => callApi({ action: 'create_post', room, tag: newTag, title: newTitle.trim(), body: newBody.trim(), asOfficialRafeeq: isAdminUser && asOfficial }, signal))
       if (savedState.current !== operation.scope || postWrite.current !== operation) return
-      if (res?.reviewRequired) { setMsg(res.message); clearSentDraft() }
+      if (res?.reviewRequired) { setMsg(res.code ? serverErrorText(lang, res.code) : res.message); clearSentDraft() }
       if (res?.post) {
         haptic(12); playPostSound()
         setPosts(p => mergeSavedPosts([res.post], p))
@@ -562,7 +563,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     setBusy(true)
     try {
       const res = await callApi({ action: 'edit_own_post', postId: draft.id, title: draft.title, body: draft.body, tag: draft.tag, expectedBody:draft.expectedBody, expectedTitle:draft.expectedTitle })
-      if (res?.reviewRequired) {setMsg(res.message);setEditingPost(null);return}
+      if (res?.reviewRequired) {setMsg(res.code ? serverErrorText(lang, res.code) : res.message);setEditingPost(null);return}
       if (res?.ok) {
         changePosts(p => p.map(x => x.id === draft.id ? { ...x, title: res.title, body: res.body, tag:res.tag, editedAt: res.editedAt } : x))
         setEditingPost(null)
@@ -634,7 +635,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     try {
       const res = await withRequestDeadline(signal => callApi({ action: 'create_comment', postId, body, parentCommentId: parentId, replyToUsername, asOfficialRafeeq: isAdminUser && commentOfficial }, signal))
       if (savedState.current !== operation.scope || commentWrite.current !== operation) return
-      if (res?.reviewRequired) { setMsg(res.message); clearSentDraft(); if (parentId) setReplyTarget(null) }
+      if (res?.reviewRequired) { setMsg(res.code ? serverErrorText(lang, res.code) : res.message); clearSentDraft(); if (parentId) setReplyTarget(null) }
       if (res?.comment) {
         haptic(10); playReplySound()
         setCommentsByPost(p => ({ ...p, [postId]: mergeSavedPosts(p[postId] || [], [res.comment]) }))

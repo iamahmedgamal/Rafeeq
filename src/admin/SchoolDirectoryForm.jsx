@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import { errorText } from './serverErrorText'
 import {SCHOOL_EDIT_FIELDS,schoolEditorForm,schoolEditorDraft} from './schoolEditor'
 import {Button,Card,Field,inputCls} from './ui'
 import {useModal} from '../utils/useModal'
@@ -6,7 +7,7 @@ import { adminDir, adminText } from './adminI18n'
 export default function SchoolDirectoryForm({editing,busy,error,onCancel,onReview,review,onConfirm,lang='ar'}){
  const at=(ar,vars)=>adminText(lang,ar,vars)
  const [form,setForm]=useState(()=>schoolEditorForm(editing.effective||editing.data)),[message,setMessage]=useState('')
- const propose=()=>{try{onReview(schoolEditorDraft(form,editing.effective||editing.data));setMessage('')}catch(e){setMessage(e.message)}}
+ const propose=()=>{try{onReview(schoolEditorDraft(form,editing.effective||editing.data));setMessage('')}catch(e){setMessage(errorText(lang, e, at('تعذر تنفيذ الطلب.'), at))}}
  return <Card title={at(editing.data||editing.builtin?'تعديل بيانات المدرسة':'إضافة مدرسة مستقلة')}><p dir="ltr" className="break-all text-xs">{editing.id||at('هوية سحابية جديدة')}</p><p className="text-xs leading-6">{at('إدخال بمصدر، مش تحقق رسمي. الهوية والحقول الإضافية محفوظة. إضافة مستقلة لا تعدّل مدرسة مدمجة مشابهة؛ لتصحيح سجل قائم استخدم هويته الحالية. مصدر الجهة السابق للحقول المعدلة لا يُنسب إلى الإدخال الجديد. الحقول القديمة غير الفارغة لا تُمسح بحقل فارغ.')}</p><fieldset disabled={busy||!!review} className="grid gap-3 sm:grid-cols-2">{Object.entries({...SCHOOL_EDIT_FIELDS,sourceUrl:'مصدر إدخال المدرسة HTTPS',sourceDate:'تاريخ قراءة مصدر المدرسة'}).map(([k,label])=><Field key={k} label={at(label)}><input aria-label={at(label)} type={k==='sourceDate'?'date':'text'} dir={['phone','url','sourceUrl'].includes(k)?'ltr':undefined} className={inputCls} maxLength={1200} value={form[k]} onChange={e=>setForm({...form,[k]:e.target.value})}/></Field>)}<Button variant="primary" onClick={propose}>{at('مراجعة بيانات المدرسة')}</Button><Button onClick={onCancel}>{at('إلغاء تعديل المدرسة')}</Button></fieldset>{message&&<p role="alert">{message}</p>}{review&&<SchoolReview lang={lang} before={editing.effective||editing.data} review={review} busy={busy} error={error} cancel={onCancel} confirm={onConfirm}/>}</Card>
 }
 function SchoolReview({before,review,busy,error,cancel,confirm,lang='ar'}){

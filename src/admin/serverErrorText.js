@@ -12,6 +12,7 @@ const TEXTS = {
   request_not_executable: { ar: 'الطلب مش قابل للتنفيذ دلوقتي', en: 'The request cannot be executed now' },
   request_not_cancellable: { ar: 'الطلب مش قابل للإلغاء دلوقتي', en: 'The request cannot be cancelled now' },
   preview_readonly: { ar: 'النسخة دي للقراءة بس', en: 'This build is read-only' },
+  filter_review_required: { ar: 'المشاركة محتاجة مراجعة قبل ما تظهر', en: 'This post needs review before it appears' },
   http_error: { ar: 'الطلب ما نجحش', en: 'The request failed' },
 }
 
@@ -35,8 +36,15 @@ export class UserFacingError extends Error {
 }
 export function userFacing(message) { return new UserFacingError(message) }
 
-export function errorText(lang, error, fallbackAr) {
+// at is the screen's own translator. A validator in this app throws the Arabic key it wants shown, and at() turns it
+// into the interface language; anything at() does not recognise is not ours and is replaced, not printed.
+export function errorText(lang, error, fallbackAr, at) {
   if (error && error.userFacing && error.message) return error.message
+  const message = error && error.message
+  if (message && typeof at === 'function') {
+    const translated = at(message)
+    if (translated && translated !== message) return translated
+  }
   if (error) console.error(error)
   return serverErrorText(lang, error && error.code, fallbackAr)
 }

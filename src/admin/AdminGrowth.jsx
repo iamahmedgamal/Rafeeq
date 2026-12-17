@@ -1,4 +1,5 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
+import { errorText } from './serverErrorText'
 import {PAGE_SIZE,pageFootText} from './pagedSources'
 import FootLine from './FootLine'
 import { apiUrl } from '../utils/apiBase'
@@ -361,7 +362,7 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
     if(releaseLock.current||!releaseReview||releaseError)return
     releaseLock.current=true;setSaving(true)
     try{const approved=releaseReview;await runTransaction(db,transaction=>commitReleaseSettings({transaction,ref:doc(db,'settings','app'),auditRef:doc(collection(db,'auditLog')),expected:approved.expected,after:approved.after,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));setReleaseBaseline(approved.after);setReleaseInitial({...r});setReleaseReview(null);setMsg?.(at('اتحفظت إعدادات الإصدار وسجل المراجعة مع بعض. ده مش نشر APK أو إرسال إشعار.'))}
-    catch(e){setReleaseError(e.message||at('تعذر الحفظ. المسودة موجودة.'))}
+    catch(e){setReleaseError(errorText(lang, e, at('تعذر الحفظ. المسودة موجودة.'), at))}
     finally{releaseLock.current=false;setSaving(false)}
   }
   const announce = async () => {

@@ -50,3 +50,10 @@ test('text this app wrote for a person is kept', () => {
   const ours = userFacing('التشغيل والأجرة لازم يتطابقوا')
   assert.equal(errorText('en', ours, 'تعذر الحفظ.'), 'التشغيل والأجرة لازم يتطابقوا')
 })
+
+test('a validator key is translated, an unknown message is replaced', () => {
+  const at = m => (m === 'التشغيل مطلوب' ? 'The journey is required' : m)
+  assert.equal(errorText('en', new Error('التشغيل مطلوب'), 'تعذر.', at), 'The journey is required')
+  assert.equal(errorText('en', new Error('Firebase: permission denied'), 'تعذر.', at), 'The request failed')
+  assert.equal(errorText('ar', new Error('Firebase: permission denied'), 'تعذر.', at), 'تعذر.')
+})
