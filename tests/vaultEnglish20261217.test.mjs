@@ -73,20 +73,38 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every vault string in web + native has an English entry', () => {
+// The native half of this gate reads a sibling checkout that only exists on a machine
+// with both repos side by side. Cross-repo coverage must never be a condition for the web
+// build: without the checkout the native half skips with the reason stated, and the web half
+// keeps running. With it present, both halves are enforced.
+const NATIVE_PRESENT = fs.existsSync(new URL(NATIVE_ROOT, import.meta.url))
+const NATIVE_OPTS = NATIVE_PRESENT ? {} : {
+  skip: `the native checkout (${NATIVE_ROOT} beside this repo) is not present, so the native vault screens cannot be scanned here; the web half of this gate still runs`,
+}
+const scanAll = files => {
   const dictNorm = new Set(Object.keys(EN_VAULT).map(norm))
   const missing = []
   let checked = 0
-  const scan = (label, text) => {
-    for (const s of new Set(literals(text, label.endsWith('.jsx')))) {
+  for (const f of files) {
+    const text = fs.readFileSync(new URL(f.startsWith('src/') ? `../${f}` : `${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8')
+    for (const s of new Set(literals(text, f.endsWith('.jsx')))) {
       if (isFragment(s)) continue
       checked += 1
-      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
+      if (!dictNorm.has(norm(s))) missing.push(`${f}: ${s}`)
     }
   }
-  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
-  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
-  assert.ok(checked >= 250, `only ${checked} vault strings scanned — extractor broke`)
+  return { checked, missing }
+}
+
+test('every vault string in the web has an English entry', () => {
+  const { checked, missing } = scanAll(WEB_FILES)
+  assert.ok(checked >= 200, `only ${checked} web vault strings scanned — extractor broke`)
+  assert.deepEqual(missing, [])
+})
+
+test('every vault string in the native vault screens has an English entry', NATIVE_OPTS, () => {
+  const { checked, missing } = scanAll(NATIVE_FILES)
+  assert.ok(checked >= 20, `only ${checked} native vault strings scanned — extractor broke`)
   assert.deepEqual(missing, [])
 })
 
@@ -117,7 +135,7 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
     'The backup has 9 documents, and your plan opens 1.')
 })
 
-test('native mirror carries the same entries as the web dictionary', () => {
+test('native mirror carries the same entries as the web dictionary', NATIVE_OPTS, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/VaultChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
