@@ -663,7 +663,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               </div>
               {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="min-h-11 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{ts('+ سجل التكلفة')}</button>}
             </div>
-            {lrtSolved.otherFareUnpublished&&<p data-testid="lrt-interchange-note" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{lrtSolved.interchangeStations.join(ts('، '))} تبادلية مع المونوريل، وتعريفة المونوريل مش معلنة على صفحة رسمية — السعر فوق تذكرة {lrtSolved.operatorLabel} لوحده، ولو كملت بالمونوريل دي تذكرة تانية.</p>}
+            {lrtSolved.otherFareUnpublished&&<p data-testid="lrt-interchange-note" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('{stations} تبادلية مع المونوريل، وتعريفة المونوريل مش معلنة على صفحة رسمية — السعر فوق تذكرة {operator} لوحده، ولو كملت بالمونوريل دي تذكرة تانية.', {stations: lrtSolved.interchangeStations.join(ts('، ')), operator: ts(lrtSolved.operatorLabel)})}</p>}
           </div>
         )}
       </div>
