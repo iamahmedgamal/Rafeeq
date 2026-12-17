@@ -19206,6 +19206,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX707)'
   },
   {
+    id: 'BX709-001',
+    brand: 'Wrap & Roll',
+    company: 'Flour Masters Bakery, part of HMH Holding — flatbread manufacturing and distribution across the UAE and the GCC',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.flourmasters.com/our-brands',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Wrap & Roll» is Flour Masters\' tortilla brand. Held since the 17 December pass as a question about the rule itself; Muse answered it on 17 December 2026: «Wrap & Roll إماراتية، والقاعدة بالمنشأ والعمليات مش مكان التسجيل». Delaware is recorded here as the place of registration and nothing more.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX709)'
+  },
+  {
     id: 'BX71-001',
     brand: 'Pampers',
     company: 'Procter & Gamble Co. (US)',

@@ -1480,6 +1480,7 @@ export const BRAND_ALIASES = {
   'lasvegan': ['LAS VEGAB'],
   'nile': ['Nile Egyptian', 'نيل المصرية'],
   'ajwan': ['Ajwan Dates'],
+  'wraproll': ['Wrap and Roll'],
   'pampers': ['بامبرز', 'Pampers'],
   'olay': ['أولاي', 'Olay'],
   'lenor': ['لينور', 'Lenor'],

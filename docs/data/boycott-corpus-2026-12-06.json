@@ -59974,6 +59974,29 @@
    "tierSource": "verdict pass 17 Dec 2026 (BX707)",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "The company's own site with its New Cairo factory address; confidence high"
+  },
+  {
+   "id": "BX709-001",
+   "name": "Wrap & Roll (tortillas, Flour Masters / HMH Holding)",
+   "display": "Wrap & Roll",
+   "aliases": [
+    "Wrap and Roll"
+   ],
+   "bo": "no",
+   "owner": "Flour Masters Bakery, part of HMH Holding — flatbread manufacturing and distribution across the UAE and the GCC",
+   "action": "add",
+   "sources": [
+    "https://www.flourmasters.com/our-brands",
+    "https://hmhholding.com/business-verticals/flour-masters/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. origin and operations: the brand belongs to Flour Masters, whose tortilla manufacturing, distribution and brand portfolio are run out of the United Arab Emirates and the GCC (Flour Masters' own brands page and HMH Holding's own vertical page). The group keeps a corporate office in Delaware, which is a place of registration, not the company's origin or where it operates; under the rule Muse set on 17 December 2026 (origin and operations, not place of registration) the Emirati origin and operations decide.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Wrap & Roll» is Flour Masters' tortilla brand. Held since the 17 December pass as a question about the rule itself; Muse answered it on 17 December 2026: «Wrap & Roll إماراتية، والقاعدة بالمنشأ والعمليات مش مكان التسجيل». Delaware is recorded here as the place of registration and nothing more.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX709)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Flour Masters' own brands page and HMH Holding's own vertical page; confidence medium-high"
   }
  ],
  "batch": "BX522",
@@ -60314,15 +60337,6 @@
    "evidence": [
     "https://hajarafa.com/en/products/maamoul-dates-%D9%85%D8%B9%D9%85%D9%88%D9%84-%D8%AA%D9%85%D8%B1"
    ]
-  },
-  {
-   "name": "Wrap & Roll (tortillas)",
-   "reason": "The brand belongs to Flour Masters, part of HMH Holding, whose own about page says the group keeps a corporate office in Delaware with subsidiaries in Mexico, the United Kingdom and the United Arab Emirates and factories in the UAE. Whether a Delaware corporate office makes the brand an American company under Ahmed's rule, or the UAE manufacturing decides it, is a question about the rule itself. Held for his answer, not guessed.",
-   "evidence": [
-    "https://hmhholding.com/about/",
-    "https://www.flourmasters.com/our-brands"
-   ],
-   "kind": "decision"
   },
   {
    "name": "Taanayel (dairy)",
