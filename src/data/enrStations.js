@@ -124,14 +124,17 @@ export function rememberOfficialStations(names) {
   return added
 }
 
-// The official list is a service-point list, not a station list: of its 4,058 named entries, 450 are
-// ticket offices, subscription offices and collecting offices (verified against the live feed and three
-// days of trips, 16 Dec 2026 — none of the 450 ever appears as a trip stop). A rider searching «شبرا»
-// wants a train, not an office, so the picker never offers them. They stay in BY_KEY: a name the
-// timetable prints must still resolve, and the data is official — it is classified, not deleted.
+// The official list is a service-point list, not a station list: of its 4,058 named entries, 456 are
+// ticket offices, subscription offices and collecting offices (441 caught by the office markers plus 15
+// rows that say only «تذاكر» / TOM; measured on the live list, and none of the 456 appears as a trip stop
+// in the feed's 796 trips and 667 stops, 16–17 Dec 2026). A rider searching «شبرا» wants a train, not an
+// office, so the picker never offers them. They stay in BY_KEY: a name the timetable prints must still
+// resolve, and the data is official — it is classified, not deleted.
 // «صرف» alone is not a marker (it can be part of a place name); «مكتب صرف» is caught by «مكتب».
-const SERVICE_POINT_AR = /مكتب|مكاتب|اشتراكات|متحصلات/
-const SERVICE_POINT_EN = /\b(offices?\d*|subscription)\b/i
+// «تذاكر» and TOM are the ticket-selling points that carry no office word at all: «تذاكر شبرا 2» and
+// «تذاكر شبرا الخيمة» reached a «شبرا» search before this marker, and neither is a station.
+const SERVICE_POINT_AR = /مكتب|مكاتب|اشتراكات|متحصلات|تذاكر/
+const SERVICE_POINT_EN = /\b(offices?\d*|subscription|tom)\b/i
 export function isEnrServicePoint(station) {
   return SERVICE_POINT_AR.test(String(station?.ar || '')) || SERVICE_POINT_EN.test(String(station?.en || ''))
 }
