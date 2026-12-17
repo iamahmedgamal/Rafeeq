@@ -39,7 +39,7 @@ test('a missing published release or a missing count reads as unrecorded, never 
   // 2026-12-11: the two install counts moved to the lead row of the home screen, so the card stopped repeating them.
   // The guarantee follows them: an unread count is the tile's «لسه», never a dash and never a zero.
   for (const tile of ['headline.latest', 'headline.previous']) {
-    assert.ok(card.includes(`value={${tile} == null ? 'لسه' : fmtNum(${tile})}`), tile + ' names an unread count')
+    assert.ok(card.includes(`value={${tile} == null ? at('لسه') : fmtNum(${tile})}`), tile + ' names an unread count')
   }
   // What the card keeps is what the tiles cannot say: the web sessions are a separate number, and they are named.
   assert.ok(card.includes('جلسات الويب (native false) مش محسوبة هنا'))
@@ -56,7 +56,8 @@ test('every read of versionCompare in the markup sits behind a guard', () => {
   const reads = [...card.matchAll(/versionCompare\./g)].map(m => m.index)
   assert.ok(reads.length)
   for (const at of reads) {
-    const before = card.slice(Math.max(0, at - 220), at)
+    // 320, not 220: the at() wrapping lengthened the guarded sentence, so its guard sits further back.
+    const before = card.slice(Math.max(0, at - 320), at)
     assert.ok(/versionCompare\s*&&/.test(before) || /versionCompare\?\./.test(before), 'unguarded read at ' + at + ': ' + before.slice(-90))
   }
 })

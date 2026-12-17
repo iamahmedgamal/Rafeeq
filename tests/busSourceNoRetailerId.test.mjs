@@ -26,6 +26,14 @@ test('no row carries a third-party retailer id anywhere in it', () => {
   assert.deepEqual(offenders, [], 'retailer ids belong to the carriers, not to us: ' + offenders.slice(0, 5).join(', '))
 })
 
+// The intercity catalogue and the trip-price file carry the same kind of source links and were
+// outside the scan above: 26 retailer numbers sat in them (found 2026-12-17). They are in the scan now.
+test('the intercity catalogue and trip prices carry no retailer id either', () => {
+  for (const file of ['src/data/transit.js', 'src/data/intercityTripPrices.json']) {
+    assert.ok(!/retailerPartnerNumber/i.test(readFileSync(file, 'utf8')), `${file} carries a carrier retailer id`)
+  }
+})
+
 
 // 12 Dec 2026: the Super Jet chunk that used to prove the stripping behaviour left the tree with the 2026-12-07 set.
 // The rule is the same and it is now pinned on fixtures made here, so it holds whether or not the data happens to

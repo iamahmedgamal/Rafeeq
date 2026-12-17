@@ -8,16 +8,16 @@ const clean = value => {
 
 export const guestTail = uid => clean(uid).slice(-6)
 
-export const accountLabel = row => {
+export const accountLabel = (row, lang='ar') => {
   const name = clean(row?.displayName)
   const email = clean(row?.email)
   if (name) return { name, sub: email }
   const username = clean(row?.username)
   if (clean(row?.provider) === 'anonymous') {
     const tail = guestTail(row?.uid)
-    return { name: 'زائر', sub: tail ? `زائر · ${tail}` : 'زائر' }
+    return lang==='en'?{name:'Guest',sub:tail?`Guest · ${tail}`:'Guest'}:{ name: 'زائر', sub: tail ? `زائر · ${tail}` : 'زائر' }
   }
-  return { name: username || 'بدون اسم', sub: email }
+  return { name: username || (lang==='en'?'No name':'بدون اسم'), sub: email }
 }
 
 // A platform or version cell prints a named state, never the word null the data happened to carry.

@@ -1,5 +1,9 @@
 import { useRef, useState } from 'react'
+import { getSavedLang } from '../utils/i18nData'
+import { trEn } from '../utils/i18nContent'
 import { Map, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
   const [open, setOpen] = useState(false)
@@ -30,10 +34,10 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
   const onTouchEnd = () => { dragRef.current = null; pinchRef.current = null }
 
   const title =
-    mode === 'metro' ? 'خريطة شبكة مترو القاهرة' :
-    mode === 'brt' ? 'خريطة مسار الأتوبيس الترددي (BRT — الدائري)' :
-    mode === 'lrt' ? 'خريطة LRT والمونوريل (شرق وغرب النيل)' :
-    'خريطة توزيع المواقف الكبرى'
+    mode === 'metro' ? ts('خريطة شبكة مترو القاهرة') :
+    mode === 'brt' ? ts('خريطة مسار الأتوبيس الترددي (BRT — الدائري)') :
+    mode === 'lrt' ? ts('خريطة LRT والمونوريل (شرق وغرب النيل)') :
+    ts('خريطة توزيع المواقف الكبرى')
 
   return (
     <div className="rounded-3xl border border-line bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2">
@@ -46,21 +50,21 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
           <Map size={16} className="shrink-0 text-brand" />
           <span>{title}</span>
           <span className="mr-auto shrink-0 whitespace-nowrap rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night">
-            {open ? 'إخفاء ▲' : 'عرض الخريطة ▼'}
+            {open ? ts('إخفاء ▲') : ts('عرض الخريطة ▼')}
           </span>
         </button>
         {open && (
           <div className="flex items-center gap-1">
-            <button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.25).toFixed(2))))} aria-label="تصغير" className="min-h-11 rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomOut size={13} /></button>
-            <button type="button" onClick={() => setZoom(z => Math.min(3, Number((z + 0.3).toFixed(2))))} aria-label="تكبير" className="min-h-11 rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomIn size={13} /></button>
-            <button type="button" onClick={() => { setFull(true); setZoom(1.2); setPan({ x: 0, y: 0 }) }} aria-label="ملء الشاشة" className="min-h-11 rounded-lg bg-brand/15 p-1.5 text-brand-ink"><Maximize2 size={13} /></button>
+            <button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.25).toFixed(2))))} aria-label={ts("تصغير")} className="min-h-11 rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomOut size={13} /></button>
+            <button type="button" onClick={() => setZoom(z => Math.min(3, Number((z + 0.3).toFixed(2))))} aria-label={ts("تكبير")} className="min-h-11 rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomIn size={13} /></button>
+            <button type="button" onClick={() => { setFull(true); setZoom(1.2); setPan({ x: 0, y: 0 }) }} aria-label={ts("ملء الشاشة")} className="min-h-11 rounded-lg bg-brand/15 p-1.5 text-brand-ink"><Maximize2 size={13} /></button>
           </div>
         )}
       </div>
 
       {open && (
-        <div onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} className={(full ? "fixed inset-0 z-[9998] flex flex-col justify-center bg-white p-3 dark:bg-night" : "mt-3 overflow-auto rounded-2xl border border-line bg-[#F8FAFC] p-2 text-slate-900 dark:border-night-line dark:bg-night-2 dark:text-slate-100")}>
-          {full && <div className="fixed inset-x-0 top-0 z-10 flex items-center justify-between border-b bg-white/95 px-4 py-3 text-xs font-extrabold text-nile dark:border-night-line dark:bg-night/95 dark:text-white"><button type="button" onClick={() => { setFull(false); setZoom(1); setPan({ x: 0, y: 0 }) }} className="min-h-11 shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 dark:bg-night-2"><X size={14} />إغلاق</button><span>{title} (حرّك وزوّم بصباعك)</span><div className="flex gap-1"><button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.3).toFixed(2))))} className="min-h-11 rounded-lg bg-slate-100 p-1.5"><ZoomOut size={14} /></button><button type="button" onClick={() => setZoom(z => Math.min(3.5, Number((z + 0.3).toFixed(2))))} className="min-h-11 rounded-lg bg-slate-100 p-1.5"><ZoomIn size={14} /></button></div></div>}
+        <div onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} className={(full ? "fixed inset-0 z-[9998] flex flex-col justify-center bg-white p-3 dark:bg-night" : "mt-3 overflow-auto rounded-2xl border border-line bg-[#F6F9F7] p-2 text-slate-900 dark:border-night-line dark:bg-night-2 dark:text-slate-100")}>
+          {full && <div className="fixed inset-x-0 top-0 z-10 flex items-center justify-between border-b bg-white/95 px-4 py-3 text-xs font-extrabold text-nile dark:border-night-line dark:bg-night/95 dark:text-white"><button type="button" onClick={() => { setFull(false); setZoom(1); setPan({ x: 0, y: 0 }) }} className="min-h-11 shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 dark:bg-night-2"><X size={14} />{ts('إغلاق')}</button><span>{title} (حرّك وزوّم بصباعك)</span><div className="flex gap-1"><button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.3).toFixed(2))))} className="min-h-11 rounded-lg bg-slate-100 p-1.5"><ZoomOut size={14} /></button><button type="button" onClick={() => setZoom(z => Math.min(3.5, Number((z + 0.3).toFixed(2))))} className="min-h-11 rounded-lg bg-slate-100 p-1.5"><ZoomIn size={14} /></button></div></div>}
           <div style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: 'center center' }} className="transition-transform duration-75">
             {mode === 'metro' && (
               <svg viewBox="0 0 360 240" className="w-full h-auto text-xs font-bold">
@@ -97,7 +101,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
                 {includeLine4 && (
                   <g>
                     <circle cx="28" cy="190" r="4.5" fill="#fff" stroke="#D97706" strokeWidth="2.5" />
-                    <text x="65" y="202" textAnchor="middle" fill="#D97706">حدائق الأشجار (خط 4)</text>
+                    <text x="65" y="202" textAnchor="middle" fill="#D97706">{ts('حدائق الأشجار (خط 4)')}</text>
                   </g>
                 )}
               </svg>
@@ -120,7 +124,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
                     <text x={cx} y={cy - 8} textAnchor="middle" fill="currentColor" className="text-nile dark:text-white">{lbl}</text>
                   </g>
                 ))}
-                <text x="180" y="103" textAnchor="middle" fill="#168B78" className="text-xs">الطريق الدائري — 30 محطة BRT</text>
+                <text x="180" y="103" textAnchor="middle" fill="#168B78" className="text-xs">{ts('الطريق الدائري — 30 محطة BRT')}</text>
               </svg>
             )}
 
@@ -150,7 +154,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
 
             {mode !== 'metro' && mode !== 'brt' && mode !== 'lrt' && (
               <svg viewBox="0 0 360 190" className="w-full h-auto text-xs font-bold">
-                <rect x="12" y="12" width="336" height="166" rx="14" fill="none" stroke="#CBD5E1" strokeDasharray="4 3" />
+                <rect x="12" y="12" width="336" height="166" rx="14" fill="none" stroke="#C4D6D2" strokeDasharray="4 3" />
                 <path d="M 180 18 Q 175 95 168 175" fill="none" stroke="#38BDF8" strokeWidth="6" opacity="0.45" />
                 {[
                   [185, 65, 'رمسيس / العتبة'],
@@ -169,7 +173,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
               </svg>
             )}
           </div>
-          <p className="mt-1.5 text-center text-xs text-slate-500">خريطة تخطيطية مدمجة — تعمل أوفلاين بالكامل</p>
+          <p className="mt-1.5 text-center text-xs text-slate-500">{ts('خريطة تخطيطية مدمجة — تعمل أوفلاين بالكامل')}</p>
         </div>
       )}
     </div>

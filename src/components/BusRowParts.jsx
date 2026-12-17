@@ -1,15 +1,19 @@
 import { fareDisplay, fareAmountChunks } from '../utils/fareDisplay'
+import { getSavedLang } from '../utils/i18nData'
+import { trEn } from '../utils/i18nContent'
 import { busProvenanceKey, busProvenanceRowText } from '../utils/provenance.js'
 import { busBadgeNumber } from '../utils/busBadge.js'
 import { printedRouteForBusRow } from '../utils/cairoPrinted.js'
 import { arDate } from '../utils/dateFormat'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 // An amount that is only digits and separators prints left to right, so «25 - 13» cannot come out
 // as «13 - 25» in an RTL line. An amount with words in it keeps the paragraph's own direction.
 const NUMERIC_ONLY = /^[\d\s.\-–—/×:]+$/u
 
 // Which day a date under a price is. fareDisplay says the kind, and the label follows the kind alone.
-const FARE_DATE_LABEL = { document: 'الوثيقة بتاريخ ', read: 'اتقرأت ', review: 'مراجعة ' }
+const FARE_DATE_LABEL = { document: ts('الوثيقة بتاريخ '), read: ts('اتقرأت '), review: ts('مراجعة ') }
 
 // A document date is printed unless the document's own stamp already printed that same day.
 const showFareDate = fare => !!fare.date && !(fare.dateKind === 'document' && fare.documentStamp)
@@ -44,7 +48,7 @@ export function BusFare({ row }) {
 // Which operator the line belongs to, printed beside the number. Two operators can number a line the
 // same way, so the number on its own does not say whose line this is: the operator travels with it.
 export function BusOperator({ row }) {
-  const operator = String(row?.type || '').trim() || 'نقل جماعي'
+  const operator = String(row?.type || '').trim() || ts('نقل جماعي')
   // Some rows carry the operator's own name inside the badge text, and printing it again beside the
   // same words reads as a stutter. The operator appears once on every card either way.
   if (String(busBadgeNumber(row)).includes(operator)) return null
@@ -65,7 +69,7 @@ export function BusPrintedRoute({ row }) {
     <div data-testid="bus-printed" className="space-y-1 rounded-xl border border-softgray bg-paper px-2 py-1.5 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
       {printed.pathDiffersFromCatalog
         ? <p>{printed.path}</p>
-        : <p className="text-slate-500 dark:text-slate-400">المسار المطبوع مطابق للمسار أعلاه.</p>}
+        : <p className="text-slate-500 dark:text-slate-400">{ts('المسار المطبوع مطابق للمسار أعلاه.')}</p>}
     </div>
   )
 }
@@ -86,7 +90,7 @@ export function CompactBusRow({ row }) {
       <p className="mt-1 truncate text-xs text-slate-600 dark:text-slate-300">{row.from} {'←'} {row.to}</p>
       <BusSourceTierLine row={row}/>
       <details className="mt-1 text-xs">
-        <summary className="cursor-pointer font-bold text-slate-600 dark:text-slate-300">التفاصيل</summary>
+        <summary className="cursor-pointer font-bold text-slate-600 dark:text-slate-300">{ts('التفاصيل')}</summary>
         <p className="mt-1 leading-5 text-slate-600 dark:text-slate-300">{row.route}</p>
       </details>
     </div>
@@ -162,7 +166,7 @@ export function BusSourceStatus({ row }) {
   if (row?.sourceStatus !== 'unsourced') return null
   return (
     <p data-testid="bus-unsourced" className="text-xs text-amber-800 dark:text-amber-200">
-      مسار بلا مصدر رسمي مسجّل، مش من صفحات الأحياء ولا من وثائق المحافظة.
+      {ts('مسار بلا مصدر رسمي مسجّل، مش من صفحات الأحياء ولا من وثائق المحافظة.')}
     </p>
   )
 }

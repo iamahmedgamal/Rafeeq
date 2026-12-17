@@ -12,17 +12,17 @@ const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
 
 test('the reward-policy subtitle does not promise an unnamed publish step', () => {
   assert.equal(/المسار المتوافق/.test(policy), false, 'the unnamed step is gone')
-  assert.match(policy, /subtitle="قيم الخادم للمكافآت الجديدة فقط\. تغييرها لا يحتاج تحديث التطبيق\."/)
+  assert.match(policy, /subtitle=\{at\('قيم الخادم للمكافآت الجديدة فقط\. تغييرها لا يحتاج تحديث التطبيق\.'\)\}/)
 })
 
 test('the note about what stopping the grants does not stop is open, not collapsed', () => {
-  assert.match(policy, /<details className="my-2 text-sm" open><summary className="cursor-pointer font-bold">لو أوقفت المنح<\/summary>/)
+  assert.match(policy, /<details className="my-2 text-sm" open><summary className="cursor-pointer font-bold">\{at\('لو أوقفت المنح'\)\}<\/summary>/)
 })
 
 test('the screen says whether what it shows is what the server has, and when that last changed', () => {
   assert.match(policy, /data-testid="answer-policy-state"/, 'there is a state line')
-  assert.match(policy, /منشور على الخادم: \{source\.policy\.enabled\?'منح مفعل':'منح موقوف'\} · \{source\.policy\.bonus\} نقطة/, 'it names the live value')
-  assert.match(policy, /آخر تحديث <bdi>\{versionPublishedAt\(source\.revision\)\}<\/bdi>/, 'it dates the live value through the shared formatter')
+  assert.match(policy, /at\('منشور على الخادم: \{state\} · \{bonus\} نقطة',\{state:at\(source\.policy\.enabled\?'منح مفعل':'منح موقوف'\),bonus:source\.policy\.bonus\}\)/, 'it names the live value')
+  assert.match(policy, /\{at\('· آخر تحديث'\)\} <bdi>\{versionPublishedAt\(source\.revision\)\}<\/bdi>/, 'it dates the live value through the shared formatter')
   assert.match(policy, /مسودة على الجهاز، لسه مش منشورة\./, 'a changed draft is named as a draft')
   assert.match(policy, /مفيش سياسة مكافآت محفوظة على الخادم، والمسار القديم شغال زي ما هو\./, 'an unconfigured server is named too')
 })
@@ -33,21 +33,18 @@ test('the fixed bonus rules read one rule per line', () => {
   assert.equal((block.match(/<li>/g) || []).length, 7, 'seven rules, seven lines')
 })
 
-test('the inherited site text is printed, not left in a placeholder, and English is gone on purpose', () => {
-  // Ahmed 2026-12-15: «الموقع عربي بس». The English inherited line and its
-  // fields were removed from the dashboard on purpose; this asserts they stay
-  // removed rather than quietly dropping the old expectation.
+test('the inherited site text is printed in both languages (Ahmed 2026-12-17: full English site)', () => {
   assert.equal(/المكتوب فوق/.test(admin), false, 'the note no longer points at something above it')
-  assert.match(admin, /الموروث: «<bdi>\{arDefault\}<\/bdi>» — ده اللي الزائر بيشوفه دلوقتي\./, 'the Arabic inherited value is shown')
-  assert.equal(/الموروث بالإنجليزي/.test(admin), false, 'no English inherited line: Arabic only by decision')
-  assert.equal(/enDefault/.test(admin), false, 'no English inherited value is computed or shown')
-  assert.equal(/landingTitleEn/.test(admin), false, 'no English landing fields in site settings')
+  assert.match(admin, /\{at\('الموروث:'\)\} «<bdi>\{arDefault\}<\/bdi>» \{at\('— ده اللي الزائر بيشوفه دلوقتي\.'\)\}/, 'the Arabic inherited value is shown')
+  assert.match(admin, /الموروث بالإنجليزي/, 'the English inherited line is shown')
+  assert.match(admin, /landingCopyDefault\(key,'en'\)/, 'the English inherited value is computed and shown')
+  assert.match(admin, /key\+'En'/, 'English landing fields exist in site settings')
 })
 
 test('the landing section switches are a labelled group that says what a tick means', () => {
-  assert.match(admin, /<fieldset className="mb-3" data-testid="landing-sections-toggle">\s*<legend className="mb-1 text-xs font-bold">اللي بيظهر للزوّار<\/legend>/, 'the group has a legend')
+  assert.match(admin, /<fieldset className="mb-3" data-testid="landing-sections-toggle">\s*<legend className="mb-1 text-xs font-bold">\{at\(at\('اللي بيظهر للزوّار'\)\)\}<\/legend>/, 'the group has a legend')
   assert.match(admin, /المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي\. دي مش تنقّل بين أقسام\./, 'the legend explains the tick')
-  assert.match(admin, /\{checked\?'ظاهر':'مخفي'\}/, 'each switch names its own state')
+  assert.match(admin, /checked\?at\('ظاهر'\):at\('مخفي'\)/, 'each switch names its own state')
 })
 
 test('the link fields carry a format hint, and the invite message says what {CODE} is', () => {

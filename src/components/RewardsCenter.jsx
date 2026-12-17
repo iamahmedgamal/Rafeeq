@@ -7,12 +7,15 @@ import { cosmeticTargets } from '../utils/cosmetics'
 import AvatarSvg from './AvatarSvg'
 import { ChevronDown, Trophy } from 'lucide-react'
 
-export default function RewardsCenter({ lang='ar' }) {
+// Muse, 17 Dec: the rewards store lives in Profile only; the contributors
+// leaderboard stays in Community. One component, one surface each — the two
+// are never tabbed together again.
+export default function RewardsCenter({ lang='ar', surface='profile' }) {
   const en=lang==='en'
   const t=(ar,eng)=>en?eng:ar
   const [opened,setOpened]=useState(false)
   const [authorized,setAuthorized]=useState(()=>!!auth.currentUser?.email)
-  const [view,setView]=useState('board')
+  const view=surface==='community'?'board':'store'
   const [period,setPeriod]=useState('month')
   const [data,setData]=useState(null)
   const [storeError,setStoreError]=useState(false)
@@ -60,7 +63,7 @@ export default function RewardsCenter({ lang='ar' }) {
       const out=await adminApi('/api/community',body)
       if(out.ok&&refresh){
         const latest=await adminApi('/api/community',{action:'points_store'})
-        if(latest.ok){setData(latest);setStoreError(false);if(!latest.rewards.length)setView('board')}
+        if(latest.ok){setData(latest);setStoreError(false);}
         else {setData(null);setStoreError(true)}
       }
       setMessage(out.ok?t('تم الحفظ.','Saved.'):out.error)
@@ -70,17 +73,16 @@ export default function RewardsCenter({ lang='ar' }) {
   return <section className="space-y-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
     <button type="button" aria-expanded={opened} onClick={()=>setOpened(!opened)} className="flex min-h-11 w-full items-center gap-3 text-start text-sm font-bold text-nile dark:text-white">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Trophy size={17} aria-hidden="true"/></span>
-      <span className="flex-1">{t('المكافآت وترتيب المساهمين','Rewards and leaderboard')}</span>
+      <span className="flex-1">{surface==='community'?t('ترتيب المساهمين','Contributors leaderboard'):t('متجر المكافآت','Rewards store')}</span>
       <ChevronDown size={17} className={opened?'rotate-180':''} aria-hidden="true"/>
     </button>
     {opened&&(!authorized?<p className="text-sm">{t('سجّل دخول بجوجل عشان تتابع نقاطك.','Sign in with Google to see your points.')}</p>:<>
       {storeError?<div role="alert" className="space-y-2 text-sm"><p>{t('تعذر تحميل رصيدك والمكافآت. الرصيد غير مؤكد. أعد التحميل قبل أي استبدال.','Could not load your balance and rewards. Your balance is unconfirmed. Reload before redeeming.')}</p><button type="button" className={choice} onClick={()=>setStoreAttempt(value=>value+1)}>{t('إعادة التحميل','Retry loading')}</button></div>:!data&&<p role="status" className="text-sm">{t('جاري تحميل رصيدك والمكافآت…','Loading your balance and rewards…')}</p>}
       {data&&<div className="space-y-2 text-sm">
         <dl className="grid grid-cols-2 gap-2">{[[t('رصيد المكافآت','Reward balance'),data.balance],[t('السمعة','Reputation XP'),data.xp]].map(([label,value])=><div key={label} className="rounded-xl bg-paper p-2.5 dark:bg-night"><dt className="text-xs">{label}</dt><dd className="mt-1 text-lg font-bold">{value}</dd></div>)}</dl>
-        <label className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={data.visible} onChange={e=>submit({action:'points_visibility',visible:e.target.checked})}/>{t('إظهار اسم المستخدم في الترتيب','Show my username on the leaderboard')}</label>
+        {surface==='community'&&<label className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={data.visible} onChange={e=>submit({action:'points_visibility',visible:e.target.checked})}/>{t('إظهار اسم المستخدم في الترتيب','Show my username on the leaderboard')}</label>}
       </div>}
-      {!!data?.rewards.length&&<div className="flex flex-wrap gap-2">{[['board',t('الترتيب','Leaderboard')],['store',t('المتجر','Store')]].map(([key,label])=><button key={key} type="button" aria-pressed={view===key} onClick={()=>{setMessage('');setView(key)}} className={choice}>{label}</button>)}</div>}
-      {view==='store'&&(data?<div className="space-y-3 text-sm">
+      {view==='store'&&(data?(data.rewards.length?<div className="space-y-3 text-sm">
         {data.rewards.map(row=>{
           const preview=cosmeticTargets(row.kind).find(item=>item.id===row.target)
           return <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 dark:bg-night">
@@ -92,7 +94,7 @@ export default function RewardsCenter({ lang='ar' }) {
             }} className="rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{t('استبدال','Redeem')}</button>
           </div>
         })}
-      </div>:!message&&<p role="status">{t('جاري تحميل المتجر…','Loading rewards…')}</p>)}
+      </div>:<p>{t('مفيش مكافآت متاحة دلوقتي.','No rewards available right now.')}</p>):!message&&<p role="status">{t('جاري تحميل المتجر…','Loading rewards…')}</p>)}
       {view==='board'&&<div className="space-y-2 text-sm">
         <div className="flex flex-wrap gap-2">{[['month',t('الشهر الحالي','This month')],['all',t('من البداية','All time')]].map(([key,label])=><button type="button" key={key} aria-pressed={period===key} onClick={()=>{if(period!==key){setBoard(null);setMessage('');setPeriod(key)}}} className={choice}>{label}</button>)}</div>
         {board?(board.rows.length?<ol className="list-inside list-decimal space-y-1">{board.rows.map(row=><li key={row.name} className="rounded-lg bg-paper p-2 dark:bg-night"><bdi>@{row.name}</bdi> · {row.xp} XP</li>)}</ol>:<p>{t('مفيش مساهمين ظاهرين في الفترة دي.','No visible contributors in this period.')}</p>):!message&&<p role="status">{t('جاري تحميل الترتيب…','Loading leaderboard…')}</p>}

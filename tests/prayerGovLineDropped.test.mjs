@@ -12,8 +12,8 @@ test('the governorate is not printed a second time under the picker',()=>{
 })
 
 test('the picker still offers the location default and the governorate list',()=>{
-  assert.ok(src.includes("'حسب موقعي'"),'«حسب موقعي» is still the default option')
-  assert.ok(src.includes('aria-label="مدينة مواقيت الصلاة"'),'the governorate picker is still there')
+  assert.ok(src.includes('wt("حسب موقعي")'),'«حسب موقعي» is still the default option')
+  assert.ok(src.includes('aria-label={wt("مدينة مواقيت الصلاة")}'),'the governorate picker is still there')
 })
 
 test('the place the times were computed for is still named where it explains a fallback',()=>{

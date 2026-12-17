@@ -23,14 +23,14 @@ test('a negative accuracy is not a heading, and the card says how to fix it', ()
   const c = card(s)
   assert.equal(c.mode, 'no-heading')
   assert.equal(c.rotationDeg, null)
-  assert.ok(c.sentenceAr.includes('٨'), 'the card says how to calibrate')
+  assert.ok(c.sentenceAr.includes('على شكل 8'), 'the card says how to calibrate')
 })
 
 test('an accuracy of 16, which is what a working iPhone reports, still draws the needle', () => {
   const s = sample(16)
   assert.equal(s.quality, 'good')
   assert.equal(card(s).mode, 'needle')
-  assert.ok(!card(s).sentenceAr.includes('٨'), 'and does not nag a compass that is fine')
+  assert.ok(!card(s).sentenceAr.includes('على شكل 8'), 'and does not nag a compass that is fine')
 })
 
 test('an accuracy of 30 keeps the needle and adds the hint as advice', () => {
@@ -38,7 +38,7 @@ test('an accuracy of 30 keeps the needle and adds the hint as advice', () => {
   assert.equal(s.quality, 'rough')
   const c = card(s)
   assert.equal(c.mode, 'needle', 'the person still gets a direction')
-  assert.ok(c.sentenceAr.includes('٨'), 'and knows it may be rough')
+  assert.ok(c.sentenceAr.includes('على شكل 8'), 'and knows it may be rough')
 })
 
 test('a device that reports no accuracy gets the needle and no hint', () => {
@@ -46,7 +46,7 @@ test('a device that reports no accuracy gets the needle and no hint', () => {
   assert.equal(s.quality, 'good')
   const c = card(s)
   assert.equal(c.mode, 'needle')
-  assert.ok(!c.sentenceAr.includes('٨'))
+  assert.ok(!c.sentenceAr.includes('على شكل 8'))
 })
 
 test('coming back to the foreground re-attaches both listeners', () => {

@@ -29,8 +29,15 @@ test('unverified rows blank their times and fares instead of borrowing the porta
     if (t.sampleDate) {
       // Dated official ENR booking sample: confirmed values carry source, check date and sample date.
       assert.ok(t.source?.startsWith('https://'), t.no)
-      assert.equal(t.checkedAt, '2026-11-26')
+      assert.ok(['2026-11-26','2026-12-17'].includes(t.checkedAt), t.no)
       assert.equal(t.unconfirmed, undefined)
+    } else if (String(t.source || '').includes('trainWorkOrders/timeTable')) {
+      // Official timetable times, no published fare (Tahya Misr ordinary trains are not sold online):
+      // the times are the railway's own, the price stays blank rather than borrowing an unofficial number.
+      assert.notEqual(t.dep, 'غير مؤكد', t.no)
+      assert.notEqual(t.arr, 'غير مؤكد', t.no)
+      assert.equal(t.price, 'غير مؤكد', t.no)
+      assert.equal(t.unconfirmed, true, t.no)
     } else {
     assert.equal(t.dep, 'غير مؤكد')
     assert.equal(t.arr, 'غير مؤكد')

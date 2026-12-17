@@ -115,6 +115,7 @@ test('no removal from a synced list happens without a tombstone', () => {
       // longer ones are written, so the statement is the unit rather than the line.
       const statement = lines.slice(index, index + 6).join('\n')
       if (statement.includes('tombstoneNow')) return
+      if (line.includes('useState(()=>')) return // initializer sanitising loaded rows is not a removal (17 Dec)
       for (const source of LOCAL_SOURCES) {
         if (line.includes(source.key) && removal.test(line)) {
           offenders.push(`${relative(path)} removes records from ${source.key}: ${line.trim().slice(0, 130)}`)

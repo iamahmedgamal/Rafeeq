@@ -15,5 +15,5 @@ test('local-only fallback has report identity and no invented health score',()=>
 })
 test('automation operation is locked and source fields use actual catalog shape',()=>{
  const s=fs.readFileSync(new URL('../src/AdminAutomation.jsx',import.meta.url),'utf8')
- assert.match(s,/operationLock.current=true/);assert.match(s,/response.report.jobId===job.id/);assert.match(s,/href=\{src.url\}/);assert.match(s,/\{src.label\}/);assert.doesNotMatch(s,/src.officialUrl|src.sourceName|Cron:/)
+ assert.match(s,/operationLock.current=true/);assert.match(s,/response.report.jobId===job.id/);assert.match(s,/href=\{src.url\}/);assert.match(s,/\{at\(src\.label\)\}/);assert.doesNotMatch(s,/src.officialUrl|src.sourceName|Cron:/)
 })

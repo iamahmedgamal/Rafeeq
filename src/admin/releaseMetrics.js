@@ -1,4 +1,5 @@
 import { isValidHttpsUrl } from '../utils/dataValidation.js'
+import { adminText } from './adminI18n.js'
 
 export const validReleaseManifest = value => !!value && typeof value === 'object' && !Array.isArray(value) && typeof value.version === 'string' && /^\d+\.\d+\.\d+$/.test(value.version) && Number.isSafeInteger(value.build) && value.build > 0 && isValidHttpsUrl(value.apkUrl) && (value.notes === undefined || typeof value.notes === 'string' || Array.isArray(value.notes) && value.notes.every(note => typeof note === 'string'))
 export const validAndroidRelease = value => validReleaseManifest(value) && value.packageName === 'eg.rafeeq.app' && (value.publishedAt === undefined || typeof value.publishedAt === 'string' && Number.isFinite(Date.parse(value.publishedAt))) && (value.workflowRunId === undefined || /^\d{1,20}$/.test(value.workflowRunId))
@@ -23,32 +24,34 @@ export function releaseSample(d, minimum) {
   return { state: 'ready', count: users.length, knownBuilds: known.length, missingBuilds: users.length - known.length, unversioned, outdated: validBuild(minimum) ? known.filter(user => Number(user.appBuild) < Number(minimum)).length : null, versions: [...versions].map(([label, value]) => ({ label, value })) }
 }
 
-export function releaseFormError(r, published) {
+export function releaseFormError(r, published, lang = 'ar') {
+  const at = (ar, vars) => adminText(lang, ar, vars)
   // One message per field. The three used to share one sentence, so a reader whose version number was fine got a
   // complaint about the version number when the missing piece was the download link.
-  if (!/^\d+\.\d+\.\d+$/.test(String(r.latestVersion || ''))) return 'رقم إصدار لازم يكون تلات أرقام مفصولة بنقط، زي 2.10.58.'
-  if (!validBuild(r.latestBuild)) return 'رقم بناء لازم يكون رقم صحيح أكبر من صفر.'
-  if (!isValidHttpsUrl(r.apkUrl)) return 'رابط تحميل التطبيق ناقص أو مش رابط آمن.'
+  if (!/^\d+\.\d+\.\d+$/.test(String(r.latestVersion || ''))) return at('رقم إصدار لازم يكون تلات أرقام مفصولة بنقط، زي 2.10.58.')
+  if (!validBuild(r.latestBuild)) return at('رقم بناء لازم يكون رقم صحيح أكبر من صفر.')
+  if (!isValidHttpsUrl(r.apkUrl)) return at('رابط تحميل التطبيق ناقص أو مش رابط آمن.')
   const minimum = r.minSupportedBuild
-  if (minimum !== '' && minimum !== 0 && minimum !== '0' && (!validBuild(minimum) || Number(minimum) > Number(r.latestBuild))) return 'أقل بناء مدعوم لازم يكون صفراً أو عدداً صحيحاً لا يتجاوز بناء الإصدار.'
-  if (!['optional', 'mandatory', 'silent'].includes(r.updateMode)) return 'طريقة التحديث غير صالحة.'
-  if (typeof r.showWhatsNew !== 'boolean') return 'إعداد عرض الجديد غير صالح.'
-  if (r.apkSha256 && !/^[a-fA-F0-9]{64}$/.test(r.apkSha256)) return 'بصمة الملف لازم تكون 64 خانة سداسية عشرية.'
-  if (typeof r.releaseNotesAr !== 'string' || typeof r.releaseNotesEn !== 'string') return 'ملاحظات الإصدار لازم تكون نصاً.'
+  if (minimum !== '' && minimum !== 0 && minimum !== '0' && (!validBuild(minimum) || Number(minimum) > Number(r.latestBuild))) return at('أقل بناء مدعوم لازم يكون صفراً أو عدداً صحيحاً لا يتجاوز بناء الإصدار.')
+  if (!['optional', 'mandatory', 'silent'].includes(r.updateMode)) return at('طريقة التحديث غير صالحة.')
+  if (typeof r.showWhatsNew !== 'boolean') return at('إعداد عرض الجديد غير صالح.')
+  if (r.apkSha256 && !/^[a-fA-F0-9]{64}$/.test(r.apkSha256)) return at('بصمة الملف لازم تكون 64 خانة سداسية عشرية.')
+  if (typeof r.releaseNotesAr !== 'string' || typeof r.releaseNotesEn !== 'string') return at('ملاحظات الإصدار لازم تكون نصاً.')
   // The save writes a build the published release has to have. An unread published release is a refusal of its
   // own: comparing the draft against a number nobody read would write a build that does not exist.
   if (published) {
-    if (published.state !== 'ready' || !published.build) return 'الحفظ متوقف لحد ما يتقرا الإصدار المنشور: مش هنقارن بناء المسودة بإصدار مش معروف.'
-    if (Number(r.latestBuild) !== Number(published.build)) return `بناء المسودة ${Number(r.latestBuild)}، والبناء المنشور ${Number(published.build)}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.`
+    if (published.state !== 'ready' || !published.build) return at('الحفظ متوقف لحد ما يتقرا الإصدار المنشور: مش هنقارن بناء المسودة بإصدار مش معروف.')
+    if (Number(r.latestBuild) !== Number(published.build)) return at('بناء المسودة {draft}، والبناء المنشور {published}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.', { draft: Number(r.latestBuild), published: Number(published.build) })
     // A fingerprint the server already knows must not be dropped by the form. An empty field here is not "no
     // fingerprint exists"; it is a release record that loses the one the published APK already has.
-    if (published.apkSha256 && !String(r.apkSha256 || '').trim()) return `الإصدار المنشور مسجّل ببصمة (${String(published.apkSha256).slice(0, 12)}…)، والفورم بلا بصمة. الحفظ متوقف: إصدار بلا بصمة معناه جهاز مش قادر يتحقق من الملف. اضغط «قراءة من الإصدار المنشور» عشان تنقل البصمة.`
+    if (published.apkSha256 && !String(r.apkSha256 || '').trim()) return at('الإصدار المنشور مسجّل ببصمة ({sha}…)، والفورم بلا بصمة. الحفظ متوقف: إصدار بلا بصمة معناه جهاز مش قادر يتحقق من الملف. اضغط «قراءة من الإصدار المنشور» عشان تنقل البصمة.', { sha: String(published.apkSha256).slice(0, 12) })
   }
   return ''
 }
 
-export function notificationAcceptance(result) {
-  if (result?.skipped) return 'لم يُرسل إشعار. لا توجد رموز مستهدفة أو إعداد الإرسال غير متاح.'
-  if (!Number.isSafeInteger(result?.sent) || result.sent < 0) return 'الخادم لم يؤكد عدد طلبات الإرسال المقبولة.'
-  return `قبلت خدمة FCM ${result.sent} طلب إرسال. ده مش تأكيد وصول الإشعار أو عدد أجهزة فريد.`
+export function notificationAcceptance(result, lang = 'ar') {
+  const at = (ar, vars) => adminText(lang, ar, vars)
+  if (result?.skipped) return at('لم يُرسل إشعار. لا توجد رموز مستهدفة أو إعداد الإرسال غير متاح.')
+  if (!Number.isSafeInteger(result?.sent) || result.sent < 0) return at('الخادم لم يؤكد عدد طلبات الإرسال المقبولة.')
+  return at('قبلت خدمة FCM {sent} طلب إرسال. ده مش تأكيد وصول الإشعار أو عدد أجهزة فريد.', { sent: result.sent })
 }

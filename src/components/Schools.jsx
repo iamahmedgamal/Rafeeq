@@ -2,6 +2,7 @@ import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeSchoolPortalOverrides} from '../utils/appContent'
 import { SCHOOL_FLOWS } from '../data/schoolFlows'
 import { telHref } from '../utils/telHref'
+import { latinDigitsDeep } from '../utils/digits.js'
 import { mergeSchoolTextOverrides, mergeSchoolDocumentOverrides, schoolDocumentKey } from '../utils/schoolContent'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
@@ -17,7 +18,7 @@ import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
 import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
 import { arDate } from '../utils/dateFormat.js'
-import { trEn } from '../utils/i18nContent'
+import { trEn, schoolDisplayNameEn } from '../utils/i18nContent'
 import PlaceLocationQuality from './PlaceLocationQuality'
 import { fixHamza } from '../utils/arabicHamza'
 import { schoolPortalLabel } from '../utils/officialGovernmentHost'
@@ -176,7 +177,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
     return () => { active = false }
   }, [sourceRetry])
 
-  const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, egyptRows, syncedSchools?.items, managedSchools), [egyptRows, syncedSchools, managedSchools])
+  const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, egyptRows, syncedSchools?.items, managedSchools).map(row => latinDigitsDeep(row)), [egyptRows, syncedSchools, managedSchools])
 
   const types = useMemo(() => {
     // Options come only from schools that match the other active filters, so no option leads to an empty list.
@@ -396,7 +397,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
             <div key={s.id || i} className="rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
               <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{schoolDisplayName(s.name)}</h4>
+                  <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{en?schoolDisplayNameEn(s,lang):schoolDisplayName(s.name)}</h4>
                   {s.type && <span className="mt-0.5 inline-block text-xs font-semibold text-brand">{s.type}</span>}
                   <div className="mt-1"><PlaceLocationQuality place={s} areaLabel={s.area} lang={lang} showHint={false} testId="school-row-quality"/></div>
                 </div>

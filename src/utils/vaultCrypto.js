@@ -5,6 +5,8 @@ import { VAULT_KEY_NAMES, getVaultScope, vaultDbName, vaultKey } from './vaultSc
 const enc = new TextEncoder()
 const dec = new TextDecoder()
 export const PBKDF2_ITERATIONS = 310000
+// A tampered meta must not weaken the key: same floor the native derive enforces.
+export const PBKDF2_MIN_ITERATIONS = 100000
 export const VERIFIER_TEXT = 'rafeeq-vault-ok'
 export const VAULT_META_KEY = VAULT_KEY_NAMES.meta
 export const LEGACY_PIN_KEY = VAULT_KEY_NAMES.legacyPin
@@ -25,7 +27,7 @@ export function randomSaltB64() {
 export async function deriveVaultKey(pin, saltB64, iterations = PBKDF2_ITERATIONS) {
   const base = await crypto.subtle.importKey('raw', enc.encode(String(pin)), 'PBKDF2', false, ['deriveKey'])
   return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt: fromB64(saltB64), iterations, hash: 'SHA-256' },
+    { name: 'PBKDF2', salt: fromB64(saltB64), iterations: Math.max(Number(iterations) || PBKDF2_ITERATIONS, PBKDF2_MIN_ITERATIONS), hash: 'SHA-256' },
     base,
     { name: 'AES-GCM', length: 256 },
     false, // non-extractable: the raw key can never be read back out of the browser

@@ -4,6 +4,7 @@ import { attachOrientationListeners, headingSample, qiblaCardState, qiblaPermiss
 import { declinationDeg } from '../utils/geomag.js'
 import { PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { haptic } from '../utils/haptics'
+import { wt } from '../utils/worshipI18n.js'
 
 // The card is a compass card, not a picture of one. Everything printed on the dial turns with the phone and
 // the top mark stays still, so the mark is the direction the phone is pointing and the Kaaba on the rim is
@@ -66,7 +67,7 @@ function dialCardinals(shown) {
     const x = C + r * Math.sin(a)
     const y = C - r * Math.cos(a)
     return <text key={d} x={x} y={y} transform={`rotate(${-shown} ${x} ${y})`} textAnchor="middle" dominantBaseline="central"
-      fontSize="9" fontWeight="700" fill="currentColor" fillOpacity={d === 0 ? 1 : 0.75}>{label}</text>
+      fontSize="9" fontWeight="700" fill="currentColor" fillOpacity={d === 0 ? 1 : 0.75}>{wt(label)}</text>
   })
 }
 
@@ -76,20 +77,20 @@ function dialCardinals(shown) {
 // thing is how the card contradicted itself before.
 function turnWords(diff, en) {
   const n = Math.round(Math.abs(diff))
-  if (n <= ALIGNED_WITHIN) return en ? 'Hold still: the qibla is straight ahead.' : 'ثبّت الموبايل، القبلة قدامك.'
-  if (n <= 12) return en ? `A little ${diff > 0 ? 'right' : 'left'}: ${n}°.` : `قرّب شوية ${diff > 0 ? 'يمين' : 'شمال'} ${n}°.`
-  return en ? `Turn ${diff > 0 ? 'right' : 'left'} about ${n}°.` : `لفّ ${diff > 0 ? 'يمين' : 'شمال'} حوالي ${n}°.`
+  if (n <= ALIGNED_WITHIN) return en ? 'Hold still: the qibla is straight ahead.' : wt("ثبّت الموبايل، القبلة قدامك.")
+  if (n <= 12) return en ? `A little ${diff > 0 ? 'right' : 'left'}: ${n}°.` : wt("قرّب شوية {dir} {n}°.", {dir: (diff > 0 ? wt("يمين") : wt("شمال")), n: (n)})
+  return en ? `Turn ${diff > 0 ? 'right' : 'left'} about ${n}°.` : wt("لفّ {dir} حوالي {n}°.", {dir: (diff > 0 ? wt("يمين") : wt("شمال")), n: (n)})
 }
 
 const CHIP = {
-  live: ['بتدوّر', 'Turning'],
-  rough: ['مش دقيقة', 'Rough'],
-  calibrate: ['بتتضبط', 'Calibrating'],
-  permission: ['محتاجة ضغطة', 'One tap needed'],
-  denied: ['الصلاحية مقفولة', 'Permission off'],
-  'no-sensor': ['بدون حساس', 'No sensor'],
-  silent: ['مفيش قراءة', 'No reading'],
-  stalled: ['وقفت', 'Stopped']
+  live: [wt("بتدوّر"), 'Turning'],
+  rough: [wt("مش دقيقة"), 'Rough'],
+  calibrate: [wt("بتتضبط"), 'Calibrating'],
+  permission: [wt("محتاجة ضغطة"), 'One tap needed'],
+  denied: [wt("الصلاحية مقفولة"), 'Permission off'],
+  'no-sensor': [wt("بدون حساس"), 'No sensor'],
+  silent: [wt("مفيش قراءة"), 'No reading'],
+  stalled: [wt("وقفت"), 'Stopped']
 }
 
 export default function QiblaCard({ coordTag = '', city = '', country = '', lang = 'ar' }) {
@@ -99,7 +100,7 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
   const cityCoords = country === 'EG' ? PRAYER_CITY_COORDS[city] : null
   const placeTag = coordTag || (Array.isArray(cityCoords) ? `${cityCoords[0]},${cityCoords[1]}` : '')
   const en = lang === 'en'
-  const enableLabel = en ? 'Turn the compass on' : 'فعّل البوصلة'
+  const enableLabel = en ? 'Turn the compass on' : wt("فعّل البوصلة")
   const [sample, setSample] = useState(null)
   const [permission, setPermission] = useState('unknown') // unknown | granted | denied | unsupported
   const [, tick] = useState(0)
@@ -250,13 +251,13 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
   const instruction = live ? turnWords(diff, en) : null
   const ring = aligned ? 'border-mint' : 'border-line dark:border-night-line'
   const dialInk = calibrating ? 'text-slate-400 dark:text-slate-600' : 'text-nile dark:text-mint'
-  const chip = aligned ? ['مظبوطة', 'Aligned'] : CHIP[state.reason] || CHIP.live
+  const chip = aligned ? [wt("مظبوطة"), 'Aligned'] : CHIP[state.reason] || CHIP.live
 
   return <section data-testid="qibla-card" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
     <div className="flex items-center justify-between gap-2">
       <h3 className="flex items-center gap-2 text-sm font-extrabold text-nile dark:text-white">
         <Compass size={16} aria-hidden="true" className="text-brand dark:text-mint" />
-        {en ? 'Qibla' : 'القبلة'}
+        {en ? 'Qibla' : wt("القبلة")}
       </h3>
       <span data-testid="qibla-state" className={'rounded-full border px-2 py-0.5 text-xs font-bold ' + (aligned
         ? 'border-mint/60 bg-mint/10 text-brand dark:text-mint'
@@ -326,11 +327,11 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
       <p data-testid="qibla-angle" className="py-0.5 text-4xl font-extrabold leading-[1.15] text-brand dark:text-mint" dir="ltr">{state.bearing}°</p>
       <p className="mt-1 text-xs font-bold text-slate-600 dark:text-slate-300">
         {live && state.trueHeading != null
-          ? <span>{en ? 'You are facing ' : 'اتجاهك '}<span dir="ltr" className="tabular-nums">{Math.round(state.trueHeading)}°</span></span>
-          : <span>{en ? 'Heading unavailable' : 'اتجاهك مش متاح'}</span>}
+          ? <span>{en ? 'You are facing ' : wt("اتجاهك ")}<span dir="ltr" className="tabular-nums">{Math.round(state.trueHeading)}°</span></span>
+          : <span>{en ? 'Heading unavailable' : wt("اتجاهك مش متاح")}</span>}
       </p>
       <p data-testid="qibla-distance" className="mt-0.5 text-xs font-bold text-slate-500 dark:text-slate-400">
-        {String(state.distanceKm ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')} {en ? 'km to the Kaaba' : 'كم للكعبة'}
+        {String(state.distanceKm ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')} {en ? 'km to the Kaaba' : wt("كم للكعبة")}
       </p>
     </div>
 
@@ -344,7 +345,7 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
       </button>}
     {state.action === 'retry' &&
       <button type="button" onClick={retryCompass} data-testid="qibla-retry" className="w-full rounded-2xl bg-brand px-4 py-2 text-sm font-extrabold text-white dark:bg-mint dark:text-night">
-        {en ? 'Try again' : 'جرّب تاني'}
+        {en ? 'Try again' : wt("جرّب تاني")}
       </button>}
   </section>
 }

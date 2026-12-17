@@ -2,6 +2,7 @@ import { serviceReviewStatus } from './serviceReviewStatus.js'
 import { isValidHttpsUrl } from '../utils/dataValidation.js'
 import { channelBadge } from '../utils/serviceTemplate.js'
 import { mergeServiceCatalog } from '../utils/serviceCatalog.js'
+const T=(lang,ar,en)=>lang==='en'?en:ar
 export const EMPTY_SERVICE_FORM={name:'',nameEn:'',online:'',channel:'',channelNote:'',where:'',office:'',duration:'',warning:'',sourceNote:'',sources:'',options:'',docs:'',steps:'',fees:'',link:'',note:'',source:'',verdictLabel:'',verdictText:'',verdictSource:'',verdictsMore:''}
 // The researched fields used to be a bundled layer the dashboard could not touch. They are catalogue fields now, and
 // they are edited as text in the same shape the fee rows already use. Nothing is invented: a row whose label, amount,
@@ -11,24 +12,24 @@ const CHANNEL_IDS=['online','office','both']
 export const channelCode=word=>CHANNEL_IDS.find(id=>channelBadge(id)===String(word||'').trim())||''
 export const optionsText=options=>(Array.isArray(options)?options:[]).map(o=>[o&&o.label||'',o&&o.feeEgp==null?'':o.feeEgp,o&&o.duration||'',o&&channelBadge(o.channel)||''].join('|')).join('\n')
 export const sourcesText=sources=>(Array.isArray(sources)?sources:[]).map(s=>[s&&s.label||'',s&&s.url||''].join('|')).join('\n')
-export function optionLines(text,baseline=[]){
+export function optionLines(text,baseline=[],lang='ar'){
  const kept=Array.isArray(baseline)?baseline:[]
  return String(text||'').split('\n').map(v=>v.trim()).filter(Boolean).map(line=>{
   const [label,price,duration,channel]=line.split('|').map(v=>String(v??'').trim())
-  if(!label)throw Error('كل نوع خدمة لازم يبدأ بالاسم.')
+  if(!label)throw Error(T(lang,'كل نوع خدمة لازم يبدأ بالاسم.','Every service type must start with name.'))
   const fee=price===''?null:Number(price)
-  if(price!==''&&!Number.isFinite(fee))throw Error('سعر نوع الخدمة لازم يكون رقم أو فاضي.')
+  if(price!==''&&!Number.isFinite(fee))throw Error(T(lang,'سعر نوع الخدمة لازم يكون رقم أو فاضي.','Service type price must be a number or empty.'))
   const id=channelCode(channel)
   const old=kept.find(o=>o&&o.label===label&&(o.feeEgp??null)===fee&&String(o.duration||'')===(duration||'')&&(o.channel||'')===(id||''))
   return old?{...old}:{label,feeEgp:fee,duration:duration||'',...(id?{channel:id}:{}),feeState:'unconfirmed'}
  })
 }
-export function sourceLines(text,baseline=[]){
+export function sourceLines(text,baseline=[],lang='ar'){
  const kept=Array.isArray(baseline)?baseline:[]
  return String(text||'').split('\n').map(v=>v.trim()).filter(Boolean).map(line=>{
   const at=line.indexOf('|')
   const label=(at<0?'':line.slice(0,at)).trim(),url=(at<0?line:line.slice(at+1)).trim()
-  if(!isValidHttpsUrl(url))throw Error('كل مصدر لازم رابط HTTPS صحيح.')
+  if(!isValidHttpsUrl(url))throw Error(T(lang,'كل مصدر لازم رابط HTTPS صحيح.','Every source must be a correct HTTPS link.'))
   const old=kept.find(s=>s&&s.url===url)
   return old?{...old}:{label,url}
  })
@@ -57,15 +58,15 @@ const nameableVerdict=row=>Boolean(row)&&typeof row==='object'&&typeof row.state
 // validServiceEditorRow stays exactly as it was. This asks the narrower question the form actually needs answered:
 // every row it will load must be editable, and every row it will not load must be a verdict it can name. A third
 // shape is refused with the row's own label and what it was missing.
-export function serviceEditorProblem(row){
+export function serviceEditorProblem(row,lang='ar'){
  const fees=row?.fees
  const priced=Array.isArray(fees)?fees.filter(feeHasPrice):fees
- if(!validServiceEditorRow({...row,fees:priced}))return 'السجل فيه بيانات غير مدعومة. مفيش تعديل قبل مراجعة البنية، علشان ما نفقدش بيانات.'
+ if(!validServiceEditorRow({...row,fees:priced}))return T(lang,'السجل فيه بيانات غير مدعومة. مفيش تعديل قبل مراجعة البنية، علشان ما نفقدش بيانات.','Record has unsupported data. No editing before reviewing structure, so we do not lose data.')
  const unknown=(Array.isArray(fees)?fees:[]).filter(entry=>!feeHasPrice(entry)&&!nameableVerdict(entry))
  if(!unknown.length)return ''
  const bad=unknown[0]||{}
- const missing=[typeof bad.state!=='string'||!bad.state.trim()?'حالة':'',typeof bad.verdictText!=='string'||!bad.verdictText.trim()?'نص حكم':''].filter(Boolean).join(' و')
- return `صف رسم من غير سعر ومش حكم معروف: «${String(bad.label||'')}» ناقص ${missing||'بيانات'}. مفيش تعديل قبل ما يتصلح.`
+ const missing=[typeof bad.state!=='string'||!bad.state.trim()?T(lang,'حالة','state'):'',typeof bad.verdictText!=='string'||!bad.verdictText.trim()?T(lang,'نص حكم','verdict text'):''].filter(Boolean).join(T(lang,' و',' and '))
+ return lang==='en'?`Fee row without price and not a known verdict: “${String(bad.label||'')}” missing ${missing||'data'}. No editing before it is fixed.`:`صف رسم من غير سعر ومش حكم معروف: «${String(bad.label||'')}» ناقص ${missing||'بيانات'}. مفيش تعديل قبل ما يتصلح.`
 }
 // What the editor shows is what the screen shows: the row it edits is the merged row, so a fees replacement the merge
 // refused cannot be invisible here while the built-in prices are what a reader sees.
@@ -93,23 +94,23 @@ export const serviceForm=row=>{const verdict=firstVerdict(row);return Object.fro
 // of the same unchanged doc differ), so compare with sorted keys. Arrays keep their order.
 const stable=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item)
 export const sameService=(a,b)=>stable(a)===stable(b)
-export function serviceDraft(form,baseline=null,now=new Date().toISOString(),passThrough=[]){
+export function serviceDraft(form,baseline=null,now=new Date().toISOString(),passThrough=[],lang='ar'){
  // The baseline is the merged row, so it can hold a verdict row the box does not edit. The narrower question is the
  // one to ask here too: everything the save will load must be editable, and everything it will not load must be a
  // verdict it can name. validServiceEditorRow itself is unchanged.
- const baselineProblem=serviceEditorProblem(baseline)
+ const baselineProblem=serviceEditorProblem(baseline,lang)
  if(baselineProblem)throw Error(baselineProblem)
  const value=Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,String(form[key]??'').trim()]))
- if(!value.name||!value.source||value.name.length>300||value.nameEn.length>300||value.source.length>600||value.note.length>2000||value.online.length>2000||[value.channelNote,value.where,value.office,value.duration,value.warning,value.sourceNote].some(v=>v.length>600))throw Error('اكتب اسم الخدمة ومصدرها، وراجع طول النصوص.')
- if(value.link&&!isValidHttpsUrl(value.link))throw Error('الرابط لازم يبقى HTTPS صح، أو سيبه فاضي.')
+ if(!value.name||!value.source||value.name.length>300||value.nameEn.length>300||value.source.length>600||value.note.length>2000||value.online.length>2000||[value.channelNote,value.where,value.office,value.duration,value.warning,value.sourceNote].some(v=>v.length>600))throw Error(T(lang,'اكتب اسم الخدمة ومصدرها، وراجع طول النصوص.','Write service name and source, and review text lengths.'))
+ if(value.link&&!isValidHttpsUrl(value.link))throw Error(T(lang,'الرابط لازم يبقى HTTPS صح، أو سيبه فاضي.','Link must be correct HTTPS, or leave it empty.'))
  const lines=text=>text.split('\n').map(v=>v.trim()).filter(Boolean)
  const docs=lines(value.docs),steps=lines(value.steps),feeLines=lines(value.fees)
- if([...docs,...steps,...feeLines,...lines(value.options),...lines(value.sources)].some(v=>v.length>1000)||Math.max(docs.length,steps.length,feeLines.length,lines(value.options).length,lines(value.sources).length)>60)throw Error('كل قائمة لحد60سطر، والسطر لحد1000حرف.')
+ if([...docs,...steps,...feeLines,...lines(value.options),...lines(value.sources)].some(v=>v.length>1000)||Math.max(docs.length,steps.length,feeLines.length,lines(value.options).length,lines(value.sources).length)>60)throw Error(T(lang,'كل قائمة لحد60سطر، والسطر لحد1000حرف.','Each list up to 60 lines, line up to 1000 characters.'))
  const pricedBaseline=pricedFees(baseline)
  // The split is on the last colon, because a label can carry one: the built-in income-tax row «... جنيه: الضريبة ٢٥٪ ...»
  // would otherwise be read as a shorter label with the rest of its own text for a price, and saving an untouched record
  // would rewrite a sourced row. The price is the last segment, the label is everything before it.
- const fees=feeLines.map((line,index)=>{const split=line.lastIndexOf(':');if(split<1||!line.slice(split+1).trim())throw Error('كل رسم لازم يكون البند:السعر، من غير سطر ناقص.')
+ const fees=feeLines.map((line,index)=>{const split=line.lastIndexOf(':');if(split<1||!line.slice(split+1).trim())throw Error(T(lang,'كل رسم لازم يكون البند:السعر، من غير سطر ناقص.','Every fee must be item:price, no incomplete line.'))
  const label=line.slice(0,split).trim(),price=line.slice(split+1).trim(),old=pricedBaseline[index]
  return old&&old.label===label&&String(old.price)===price?{...old}:{...(old?.label===label?old:{}),label,price,state:'unconfirmed'} })
  // A verdict row is a claim, so it is authored here in its own fields: a label, the sentence a person will read, and a
@@ -121,10 +122,10 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  const verdictPool=(Array.isArray(passThrough)&&passThrough.some(entry=>entry&&!feeHasPrice(entry)))?passThrough:(Array.isArray(baseline?.fees)?baseline.fees:[])
  const authoredVerdicts=[]
  const authorVerdict=(label,text,source,where)=>{
-  if(!label)throw Error(`${where}لازم يبقى له بند، زي «رسم البطاقة».`)
-  if(!text)throw Error(`${where}اكتب الجملة اللي المستخدم هيقراها.`)
-  if(text.length>600)throw Error(`${where}الجملة طويلة؛ خليها أقل من 600 حرف.`)
-  if(!isValidHttpsUrl(source))throw Error(`${where}الحكم من غير مصدر مش حكم: لازم رابط HTTPS تقدر تفتحه.`)
+  if(!label)throw Error(lang==='en'?`${where}must have an item, like “card fee”.`:`${where}لازم يبقى له بند، زي «رسم البطاقة».`)
+  if(!text)throw Error(lang==='en'?`${where}write the sentence user will read.`:`${where}اكتب الجملة اللي المستخدم هيقراها.`)
+  if(text.length>600)throw Error(lang==='en'?`${where}sentence too long; keep it under 600 characters.`:`${where}الجملة طويلة؛ خليها أقل من 600 حرف.`)
+  if(!isValidHttpsUrl(source))throw Error(lang==='en'?`${where}verdict without source is not a verdict: HTTPS link you can open required.`:`${where}الحكم من غير مصدر مش حكم: لازم رابط HTTPS تقدر تفتحه.`)
   const previousVerdict=verdictPool.find(entry=>entry&&!feeHasPrice(entry)&&String(entry.label||'')===label)
   // A row nobody edited is the row that was already stored, kept as it is: re-shaping it here would drop the fields the
   // record carries (when it was read, whether the page answered) and turn an untouched save into an edit.
@@ -132,18 +133,18 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
   const untouched=previousVerdict&&String(previousVerdict.verdictText||'')===text&&String(previousVerdict.source||previousVerdict.sourceUrl||'')===source
   authoredVerdicts.push(untouched?{...previousVerdict}:{...(previousVerdict||{}),label,price:'',state:'not_published',verdictText:text,source})
  }
- if(verdictLabel||verdictText||verdictSource)authorVerdict(verdictLabel,verdictText,verdictSource,'الحكم ')
+ if(verdictLabel||verdictText||verdictSource)authorVerdict(verdictLabel,verdictText,verdictSource,T(lang,'الحكم ','Verdict '))
  // More than one verdict per record: a service can publish two different "no tariff here" answers - one for the
  // office channel, one for the online one - and the panel has to be able to write both. One line per verdict, the
  // same label | sentence | source the fields above hold, so the second is authored under the same rules as the first.
  for(const [index,line] of String(value.verdictsMore||'').split('\n').map(l=>l.trim()).filter(Boolean).entries()){
   const parts=line.split('|').map(part=>part.trim())
-  if(parts.length!==3)throw Error(`الحكم الإضافي رقم ${index+2} لازم يبقى «بند | جملة | رابط مصدر».`)
-  authorVerdict(parts[0],parts[1],parts[2],`الحكم الإضافي رقم ${index+2}: `)
+  if(parts.length!==3)throw Error(lang==='en'?`Additional verdict number ${index+2} must be “item | sentence | source link”.`:`الحكم الإضافي رقم ${index+2} لازم يبقى «بند | جملة | رابط مصدر».`)
+  authorVerdict(parts[0],parts[1],parts[2],lang==='en'?`Additional verdict number ${index+2}: `:`الحكم الإضافي رقم ${index+2}: `)
  }
  const seenLabels=new Set()
  for(const row of authoredVerdicts){
-  if(seenLabels.has(row.label))throw Error(`الحكم «${row.label}» مكتوب مرتين.`)
+  if(seenLabels.has(row.label))throw Error(lang==='en'?`Verdict “${row.label}” written twice.`:`الحكم «${row.label}» مكتوب مرتين.`)
   seenLabels.add(row.label)
  }
  // Which stored verdicts the screen is still showing: the first one in the three fields, the rest as box lines. A
@@ -154,7 +155,7 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  // still shows them.
  const keptVerdicts=verdictPool.filter(entry=>entry&&!feeHasPrice(entry)&&!seenLabels.has(String(entry.label||''))&&shownVerdictLabels.has(String(entry.label||'')))
  const feesWithVerdicts=[...fees,...keptVerdicts,...authoredVerdicts]
- const options=optionLines(value.options,baseline?.options),sources=sourceLines(value.sources,baseline?.sources)
+ const options=optionLines(value.options,baseline?.options,lang),sources=sourceLines(value.sources,baseline?.sources,lang)
  const patch={...value,docs,steps,fees:feesWithVerdicts}
  delete patch.options
  delete patch.sources
@@ -169,7 +170,7 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  // substantive edit by itself, so ticking it without changing a row is not a change.
  // Taking every price away is a replacement, and the merge refuses a record that swaps prices for a verdict unless a
  // person said so. Saying it here, beside the box, beats a refused record after the save.
- if(baseline&&servicePricedFeeCount(baseline.fees)>0&&!fees.length&&form.feesReplaced!==true)throw Error('مسحت كل الصفوف المسعّرة. لو الحكم هو اللي المفروض يظهر بدلها، علّم على «استبدال الصفوف المسعّرة»؛ لو مش قاصد، رجّع الصفوف.')
+ if(baseline&&servicePricedFeeCount(baseline.fees)>0&&!fees.length&&form.feesReplaced!==true)throw Error(T(lang,'مسحت كل الصفوف المسعّرة. لو الحكم هو اللي المفروض يظهر بدلها، علّم على «استبدال الصفوف المسعّرة»؛ لو مش قاصد، رجّع الصفوف.','You deleted all priced rows. If verdict should show instead, tick “Replace priced rows”; if unintended, restore rows.'))
  if(form.feesReplaced===true)patch.feesReplaced=true
  // A field the row never had and the editor left empty is not written at all, so an empty box never becomes a
  // dashboard value that hides the sourced research underneath it.
@@ -196,7 +197,7 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  // A verdict row carries its own source on the row, so that link counts too: it is the link the user will see under
  // the sentence, and requiring a second one elsewhere would be asking for the same thing twice.
  const linkedSource=sources.map(entry=>entry&&entry.url).find(url=>isValidHttpsUrl(url))||(isValidHttpsUrl(value.source)?value.source:'')||(authoredVerdicts.map(row=>row.source).find(url=>isValidHttpsUrl(url))||'')
- if((changed.includes('fees')||changed.includes('options'))&&!linkedSource)throw Error('تعديل سعر أو رسم محتاج رابط HTTPS للمصدر. حطه في قائمة المصادر أو في خانة المصدر، أو سيب السعر زي ما هو.')
+ if((changed.includes('fees')||changed.includes('options'))&&!linkedSource)throw Error(T(lang,'تعديل سعر أو رسم محتاج رابط HTTPS للمصدر. حطه في قائمة المصادر أو في خانة المصدر، أو سيب السعر زي ما هو.','Price or fee edit needs HTTPS source link. Put it in sources list or source field, or leave price as is.'))
  const scopes={fees:['fees','current-tariff'],docs:['docs','general-passport-documents','renewal-specific-documents','in-person-docs','online-docs'],steps:['steps','notary-steps','online-process','in-person-route'],online:['online','online-conditions','online-copy-conditions'],link:['online'],name:[],source:[],note:[],nameEn:['nameEn'],channel:['channel','online-conditions'],channelNote:['channelNote'],where:['where'],office:['office'],duration:['duration'],warning:['warning'],sourceNote:['sourceNote'],sources:['sources'],options:['options']}
  // A broad form edit cannot claim to verify any previously scoped content. Preserve
  // old provenance but invalidate its scope, including specialized field labels.

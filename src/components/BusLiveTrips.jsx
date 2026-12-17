@@ -1,4 +1,5 @@
 import { arDate } from '../utils/dateFormat.js'
+import { getSavedLang } from '../utils/i18nData'
 import { useEffect, useMemo, useState } from 'react'
 import { Clock, Coins, ExternalLink, Search } from 'lucide-react'
 import DateInput from './ui/DateInput'
@@ -8,6 +9,8 @@ import CairoTerminalsCard from './CairoTerminalsCard'
 import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
 import { fixHamza } from '../utils/arabicHamza'
 import SourcesLink from './SourcesLink'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 const clockLabel = value => {
@@ -20,8 +23,8 @@ const durationLine = minutes => {
   if (!Number.isSafeInteger(minutes) || minutes <= 0) return ''
   const hours = Math.floor(minutes / 60)
   const rest = minutes % 60
-  if (!hours) return `${rest} دقيقة`
-  return rest ? `${hours} س ${rest} د` : `${hours} ساعة`
+  if (!hours) return ts('{minutes} دقيقة', {minutes: rest})
+  return rest ? ts('{hours} س {minutes} د', {hours: hours, minutes: rest}) : ts('{hours} ساعة', {hours: hours})
 }
 const readLine = iso => {
   if (!iso) return ''
@@ -72,7 +75,7 @@ function PlacePicker({ label, value, places, onPick, placeholder, testId }) {
         </div>
       )}
       {open && matches.length === 0 && (
-        <p role="status" className="absolute z-20 mt-1 w-full rounded-2xl border border-line bg-white px-3 py-2 text-xs font-semibold text-slate-500 shadow-lg dark:border-night-line dark:bg-night-2 dark:text-slate-400">مفيش محطة بالاسم ده في قايمة الشركة.</p>
+        <p role="status" className="absolute z-20 mt-1 w-full rounded-2xl border border-line bg-white px-3 py-2 text-xs font-semibold text-slate-500 shadow-lg dark:border-night-line dark:bg-night-2 dark:text-slate-400">{ts('مفيش محطة بالاسم ده في قايمة الشركة.')}</p>
       )}
     </div>
   )
@@ -142,7 +145,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div>
           <h3 className="text-sm font-bold text-nile dark:text-mint">{trEn('أتوبيسات السفر — قراءة مباشرة من الشركة', lang)}</h3>
-          <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">اختار الشركة والمحطتين واليوم، واقرأ الرحلات والأسعار والمقاعد من موقع الشركة نفسه وقت ما تطلبها.</p>
+          <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('اختار الشركة والمحطتين واليوم، واقرأ الرحلات والأسعار والمقاعد من موقع الشركة نفسه وقت ما تطلبها.')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {BUS_LIVE_OPERATORS.map(op => (
@@ -156,26 +159,26 @@ export default function BusLiveTrips({ lang = 'ar' }) {
           ))}
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <PlacePicker label="من" value={from} places={places} onPick={setFrom} placeholder="ابحث باسم المحطة" testId="bus-live-from" />
-          <PlacePicker label="إلى" value={to} places={places} onPick={setTo} placeholder="ابحث باسم المحطة" testId="bus-live-to" />
+          <PlacePicker label={ts("من")} value={from} places={places} onPick={setFrom} placeholder={ts("ابحث باسم المحطة")} testId="bus-live-from" />
+          <PlacePicker label={ts("إلى")} value={to} places={places} onPick={setTo} placeholder={ts("ابحث باسم المحطة")} testId="bus-live-to" />
           <div>
-            <label className="mb-1 block text-xs font-bold text-slate-500 dark:text-slate-400">يوم السفر</label>
+            <label className="mb-1 block text-xs font-bold text-slate-500 dark:text-slate-400">{ts('يوم السفر')}</label>
             <DateInput data-testid="bus-live-date" value={date} min={todayCairo()} onChange={event => setDate(event.target.value)} className="w-full rounded-2xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
           </div>
         </div>
-        {networkFailed && <p role="status" className="text-xs font-semibold text-amber-800 dark:text-amber-200">قايمة محطات الشركة مش راضية تفتح دلوقتي. جرّب تاني، أو احجز من موقع الشركة اللي تحت.</p>}
+        {networkFailed && <p role="status" className="text-xs font-semibold text-amber-800 dark:text-amber-200">{ts('قايمة محطات الشركة مش راضية تفتح دلوقتي. جرّب تاني، أو احجز من موقع الشركة اللي تحت.')}</p>}
         <button
           type="button"
           onClick={ask}
           disabled={!canAsk || busy}
           className="min-h-11 w-full rounded-2xl bg-brand px-3 py-2.5 text-xs font-extrabold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"
-        >{busy ? 'بنسأل موقع الشركة…' : 'اعرض رحلات اليوم ده'}</button>
-        {!canAsk && <p className="text-xs text-slate-500 dark:text-slate-400">اختار محطتين مختلفتين ويوم من النهاردة أو بعده.</p>}
+        >{busy ? ts('بنسأل موقع الشركة…') : ts('اعرض رحلات اليوم ده')}</button>
+        {!canAsk && <p className="text-xs text-slate-500 dark:text-slate-400">{ts('اختار محطتين مختلفتين ويوم من النهاردة أو بعده.')}</p>}
       </div>
 
       {classes.length > 1 && (
         <div className="flex flex-wrap gap-2" data-testid="bus-live-classes">
-          <button type="button" onClick={() => setClassName('')} aria-pressed={!className} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (!className ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>كل الدرجات</button>
+          <button type="button" onClick={() => setClassName('')} aria-pressed={!className} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (!className ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{ts('كل الدرجات')}</button>
           {classes.map(name => (
             <button key={name} type="button" onClick={() => setClassName(name)} aria-pressed={className === name} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (className === name ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{name}</button>
           ))}
@@ -184,7 +187,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
 
       {answer?.state === 'error' && (
         <div data-testid="bus-live-error" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
-          <p className="text-xs font-bold text-amber-800 dark:text-amber-200">موقع الشركة مردّش علينا دلوقتي، فالتوافر مش متأكد.</p>
+          <p className="text-xs font-bold text-amber-800 dark:text-amber-200">{ts('موقع الشركة مردّش علينا دلوقتي، فالتوافر مش متأكد.')}</p>
           <a href={BUS_LIVE_OPERATORS.find(op => op.id === operator)?.site} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand underline dark:text-mint">{trEn('افتح موقع الشركة الرسمي', lang)} <ExternalLink size={12} aria-hidden="true" /></a>
         </div>
       )}
@@ -195,17 +198,17 @@ export default function BusLiveTrips({ lang = 'ar' }) {
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{shown.length} رحلة يوم <bdi dir="auto">{arDate(date)}</bdi></p>
             {readLine(answer.readAt) && <p className="text-xs text-slate-500 dark:text-slate-400">اتقرأ من موقع الشركة {readLine(answer.readAt)}</p>}
           </div>
-          {answer.windowClosed && <p role="status" data-testid="bus-live-window" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">الشركة بتفتح البيع لنافذة حوالي 30 يوم قدام. اليوم ده برّاها، فمفيش قراءة بنعملها — ده مش معناها إن الخط موقوف.</p>}
-          {!shown.length && <p role="status" data-testid="bus-live-empty" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">مفيش رحلات ظاهرة بالشكل ده. ده مش دليل إن الخط موقوف — يمكن اليوم ده مفيش رحلة أو الحجز لسه مفتحش. راجع موقع الشركة للتأكيد.</p>}
-          {!shown.length && unsoldStations.length > 0 && <p data-testid="bus-live-unsold" className="rounded-2xl bg-amber-50 p-3 text-xs font-semibold leading-6 text-amber-900 dark:bg-night dark:text-amber-200">ومحطة «{unsoldStations.map(place => place.name).join('» و«')}» الشركة بتعرضها في قايمتها بس مش بتعرض البيع منها أونلاين، فممكن تفضل فاضية على طول. جرّب محطة تانية في نفس المدينة.</p>}
+          {answer.windowClosed && <p role="status" data-testid="bus-live-window" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">{ts('الشركة بتفتح البيع لنافذة حوالي 30 يوم قدام. اليوم ده برّاها، فمفيش قراءة بنعملها — ده مش معناها إن الخط موقوف.')}</p>}
+          {!shown.length && <p role="status" data-testid="bus-live-empty" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">{ts('مفيش رحلات ظاهرة بالشكل ده. ده مش دليل إن الخط موقوف — يمكن اليوم ده مفيش رحلة أو الحجز لسه مفتحش. راجع موقع الشركة للتأكيد.')}</p>}
+          {!shown.length && unsoldStations.length > 0 && <p data-testid="bus-live-unsold" className="rounded-2xl bg-amber-50 p-3 text-xs font-semibold leading-6 text-amber-900 dark:bg-night dark:text-amber-200">ومحطة «{unsoldStations.map(place => place.name).join(ts('» و«'))}» الشركة بتعرضها في قايمتها بس مش بتعرض البيع منها أونلاين، فممكن تفضل فاضية على طول. جرّب محطة تانية في نفس المدينة.</p>}
           {shown.map(trip => {
             const stops = busRouteStops(routes, trip.routeId)
             const nextDay = trip.arriveAt && dayOf(trip.arriveAt) !== dayOf(trip.departAt)
             return (
               <div key={trip.id} data-testid="bus-live-trip" className="rounded-2xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-sm font-extrabold text-nile dark:text-white">{clockOf(trip.departAt)} ← {trip.arriveAt ? clockOf(trip.arriveAt) : '—'}{nextDay ? ' (اليوم اللي بعده)' : ''}</span>
-                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{trip.className || 'الدرجة مش معلنة على موقعهم'}</span>
+                  <span className="text-sm font-extrabold text-nile dark:text-white">{clockOf(trip.departAt)} ← {trip.arriveAt ? clockOf(trip.arriveAt) : '—'}{nextDay ? ts(' (اليوم اللي بعده)') : ''}</span>
+                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{trip.className || ts('الدرجة مش معلنة على موقعهم')}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                   <span><Coins size={13} className="ml-1 inline-block align-[-2px]" aria-hidden="true" /> <strong className="text-brand">{fareLine(trip.fareEgp)}</strong></span>
@@ -216,22 +219,22 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                   <a href={answer.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand-ink">{trEn('احجز في موقع الشركة', lang)} <ExternalLink size={12} aria-hidden="true" /></a>
                   {trip.operator === 'gobus' && trip.tripDataId && trip.tripSubDataId && (
                     <button type="button" data-testid="bus-seat-ask" onClick={() => askSeats(trip)} disabled={seatBusy === trip.id} className="min-h-11 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand disabled:opacity-60 dark:bg-night">
-                      {seatBusy === trip.id ? 'بنقرأ المقاعد...' : seatOpen === trip.id ? 'اقفل المقاعد' : 'اعرض المقاعد'}
+                      {seatBusy === trip.id ? ts('بنقرأ المقاعد...') : seatOpen === trip.id ? ts('اقفل المقاعد') : ts('اعرض المقاعد')}
                     </button>
                   )}
                   {stops.length > 0 && (
                     <button type="button" onClick={() => setOpenStops(openStops === trip.id ? '' : trip.id)} className="min-h-11 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand dark:bg-night">
-                      {openStops === trip.id ? 'اقفل المحطات' : 'عرض المحطات'}
+                      {openStops === trip.id ? ts('اقفل المحطات') : ts('عرض المحطات')}
                     </button>
                   )}
                 </div>
                 {seatOpen === trip.id && seatAnswer?.tripId === trip.id && (
                   <div data-testid="bus-seat-map" className="space-y-1 rounded-xl bg-white p-2 text-xs dark:bg-night-2">
-                    <p className="font-bold">{seatAnswer.state === 'ok' ? seatCountsLine(seatAnswer.counts) : 'التوافر مش متأكد'}</p>
+                    <p className="font-bold">{seatAnswer.state === 'ok' ? seatCountsLine(seatAnswer.counts) : ts('التوافر مش متأكد')}</p>
                     <p className="text-slate-500 dark:text-slate-400">
                       {seatAnswer.state === 'ok' && seatAnswer.readAt
-                        ? `اتقرأ ${clockLabel(seatAnswer.readAt)} — المقاعد بتتغير، اسأل تاني قبل ما تنزل. `
-                        : 'مقدرناش نقرا المقاعد دلوقتي، واللي فوق مش بديل عن السؤال. '}
+                        ? ts('اتقرأ {time} — المقاعد بتتغير، اسأل تاني قبل ما تنزل. ', {time: clockLabel(seatAnswer.readAt)})
+                        : ts('مقدرناش نقرا المقاعد دلوقتي، واللي فوق مش بديل عن السؤال. ')}
                     </p>
                   </div>
                 )}
@@ -240,10 +243,10 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                     {stops.map((stop, index) => (
                       <li key={`${trip.id}-${stop.name}-${index}`} className="flex items-center justify-between gap-2">
                         <span className="font-bold">{stop.name}</span>
-                        <span className="text-slate-500 dark:text-slate-400">{stop.canBoard ? 'تركب' : ''}{stop.canBoard && stop.canAlight ? ' · ' : ''}{stop.canAlight ? 'تنزل' : ''}</span>
+                        <span className="text-slate-500 dark:text-slate-400">{stop.canBoard ? ts('تركب') : ''}{stop.canBoard && stop.canAlight ? ' · ' : ''}{stop.canAlight ? ts('تنزل') : ''}</span>
                       </li>
                     ))}
-                    <li className="pt-1 text-xs text-slate-500 dark:text-slate-400">الشركة بتنشر ترتيب المحطات بس، مش ميعاد الوصول والقيام عند كل محطة.</li>
+                    <li className="pt-1 text-xs text-slate-500 dark:text-slate-400">{ts('الشركة بتنشر ترتيب المحطات بس، مش ميعاد الوصول والقيام عند كل محطة.')}</li>
                   </ol>
                 )}
               </div>
@@ -256,12 +259,12 @@ export default function BusLiveTrips({ lang = 'ar' }) {
         أسعار {BUS_FARE_COVERAGE.operatorAr} المتوثقة عندنا بتغطي {BUS_FARE_COVERAGE.pairsCovered} خط من {BUS_FARE_COVERAGE.pairsPossible} خط ممكن على شبكتهم ({BUS_FARE_COVERAGE.stationsSellable} محطة بتتبيع أونلاين من {BUS_FARE_COVERAGE.stationsListed}، قايمة المشغل المقروءة يوم {arDate(BUS_FARE_COVERAGE.stationsListedReadAt)})، اتقرت من موقعهم يوم {arDate(BUS_FARE_COVERAGE.readAt)} لرحلات {arDate(BUS_FARE_COVERAGE.travelDate)}، وهو يوم السفر الوحيد اللي جوباص ظاهر فيه عندنا. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.
       </p>
       <div data-testid="bus-handoffs" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
-        <h4 className="text-xs font-extrabold text-nile dark:text-mint">شركات مفيش قراءة مباشرة لمصدرها</h4>
+        <h4 className="text-xs font-extrabold text-nile dark:text-mint">{ts('شركات مفيش قراءة مباشرة لمصدرها')}</h4>
         {BUS_HANDOFFS.map(item => (
           <div key={item.id} className="rounded-2xl bg-paper p-2.5 dark:bg-night space-y-1">
-            <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.nameAr}</p>
-            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{item.whyAr}. مفيش أرقام بنعرضها من عندنا.</p>
-            <a href={item.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand underline dark:text-mint">{item.bookLabelAr} <ExternalLink size={12} aria-hidden="true" /></a>
+            <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{ts(item.nameAr)}</p>
+            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts(item.whyAr)}. {ts('مفيش أرقام بنعرضها من عندنا.')}</p>
+            <a href={item.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand underline dark:text-mint">{ts(item.bookLabelAr)} <ExternalLink size={12} aria-hidden="true" /></a>
           </div>
         ))}
       </div>

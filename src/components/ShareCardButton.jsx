@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Share2, Loader2 } from 'lucide-react'
 import { generateInfoCardPng } from '../utils/shareCards'
+import { specShareText } from '../utils/shareCardSpecs'
 import { shareOrDownloadPngBlob } from '../utils/familyCard'
 
 // `spec` is a card spec object or a function returning one (called on tap, so the card shows current data).
@@ -11,9 +12,11 @@ export default function ShareCardButton({ spec, filename = 'rafeeq-card.png', ti
     if (busy) return
     setBusy(true); setErr('')
     try {
-      const blob = await generateInfoCardPng(typeof spec === 'function' ? spec() : spec)
+      const built = typeof spec === 'function' ? spec() : spec
+      const blob = await generateInfoCardPng(built)
       if (!blob) throw new Error('empty')
-      await shareOrDownloadPngBlob(blob, filename, title)
+      // The image and its words travel together, both carrying the download link.
+      await shareOrDownloadPngBlob(blob, filename, title, { text: specShareText(built) })
     } catch {
       setErr('الكارت ما اتجهزش. جرّب تاني.')
     } finally { setBusy(false) }

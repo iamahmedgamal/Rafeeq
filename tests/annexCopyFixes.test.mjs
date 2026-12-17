@@ -23,5 +23,5 @@ test('the products loading line no longer says «السجلات»', () => {
 
 test('the solved chip only shows a count when there is one', () => {
   assert.ok(!community.includes('تم الحل ({posts.filter(p => !!p.acceptedCommentId).length})'), 'the chip still prints (0)')
-  assert.match(community, /تم الحل\{\(\(\) => \{ const n = posts\.filter\(p => !!p\.acceptedCommentId\)\.length; return n > 0 \? ` \(\$\{n\}\)` : '' \}\)\(\)\}/)
+  assert.match(community, /\{communityText\(lang,'تم الحل'\)\}\{\(\(\) => \{ const n = posts\.filter\(p => !!p\.acceptedCommentId\)\.length; return n > 0 \? ` \(\$\{n\}\)` : '' \}\)\(\)\}/)
 })

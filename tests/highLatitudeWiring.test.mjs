@@ -13,7 +13,7 @@ const read = p => readFileSync(join(root, p), 'utf8')
 test('the schedule loader runs every day through the chosen rule', () => {
   const schedule = read('src/utils/prayerSchedule.js')
   assert.match(schedule, /import \{ applyHighLatitudeToDays, readHighLatitudeRule \} from '\.\/highLatitude\.js'/)
-  assert.match(schedule, /days = applyHighLatitudeToDays\(days, \{ latitude: location\.latitude, longitude: location\.longitude, rule: readHighLatitudeRule\(\) \}\)/)
+  assert.match(schedule, /days = applyHighLatitudeToDays\(days, \{ latitude: location\.latitude, longitude: location\.longitude, rule: readHighLatitudeRule\(\)/)
 })
 
 test('a day whose times cannot be stood behind is never scheduled and never called to', () => {
@@ -31,7 +31,7 @@ test('the screen offers the four rules with a note and a source each, and shows 
   assert.match(worship, /بتوصي بيها \{rule\.source\}/)
   assert.match(worship, /saveHighLatitudeRule\(rule\.id\);setHlRule\(rule\.id\)/)
   // The rule is a dependency of the load: changing it has to recompute the times.
-  assert.match(worship, /prayerResume, methodOverride, hlRule\]\)/)
+  assert.match(worship, /prayerResume, methodOverride, hlRule, asrSchool\]\)/)
 })
 
 test('the stored rule survives a restart, and an unknown value falls back to the seventh', async () => {
@@ -60,4 +60,14 @@ test('a warned day prints no clock and no countdown, on the prayer screen and on
   assert.match(worship, /const prayerProg = timesUsable \? dated\.progress : null/)
   assert.match(worship, /timesUsable\?formatPrayerTime\(prayerToday\.timings\[k\],lang\):'—'/)
   assert.match(home, /const np=dayTimesUsable\(pt\)\?dated\.next:null/)
+})
+
+test('changing the rule breaks the cached schedule instead of re-showing the old division', () => {
+  const schedule = read('src/utils/prayerSchedule.js')
+  // The snapshot is stamped with the rule that divided its days, the cache read compares it,
+  // and the in-flight request key carries it: picking another rule recomputes, it does not
+  // re-serve a calendar the previous rule already divided.
+  assert.match(schedule, /highLatitudeRule: readHighLatitudeRule\(\)/)
+  assert.match(schedule, /\(snapshot\.highLatitudeRule \|\| 'seventh'\) === readHighLatitudeRule\(\)/)
+  assert.match(schedule, /location\.asrSchool \|\| '', readHighLatitudeRule\(\)\]\)/)
 })

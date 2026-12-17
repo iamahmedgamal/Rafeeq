@@ -79,7 +79,7 @@ test('every override row carries a published source, a read date and its evidenc
 test('the screen names the country table only when those times are the ones shown', () => {
   const src = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
   assert.match(src, /const countryTable = countryOverride\(prayers\?\.countryTable\)/, 'the line follows the snapshot, not the country picker')
-  assert.match(src, /المواقيت على طريقة \$\{countryTable\.bodyPhrase\}/, 'the line names the body')
+  assert.match(src, /wt\("المواقيت على طريقة \{body\} \(\{detail\}\)\.", \{body: \(countryTable\.bodyPhrase\), detail: \(overrideDetail\(countryTable\)\)\}\)/, 'the line names the body')
   assert.match(src, /overrideDetail\(countryTable\)/, 'and says what the table adds')
   assert.match(src, /مفيش طريقة منشورة لبلدك عند AlAdhan/, 'the default is a fact about the provider, not about the country')
   assert.doesNotMatch(src, /مفيش جهة منشورة لبلدك\)/, 'the old claim about the country is gone')

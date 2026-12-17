@@ -14,11 +14,11 @@ test('the empty month list is only claimed once the read has answered', () => {
 })
 
 test('a read in flight says so', () => {
-  assert.match(source, /loadState === 'loading' \? 'جاري تحميل الشهور من الخادم…'/)
+  assert.match(source, /loadState === 'loading' \? at\('جاري تحميل الشهور من الخادم…'\)/)
 })
 
 test('a failed read does not read as an empty list', () => {
-  assert.match(source, /loadState === 'error' \? 'الشهور مش مقروءة من الخادم/)
+  assert.match(source, /loadState === 'error' \? at\('الشهور مش مقروءة من الخادم/)
   assert.match(source, /setLoadState\('error'\)/)
 })
 
@@ -29,6 +29,6 @@ test('the month the save will write is named with its year', () => {
   // 2026-12-10 (r9): the parent asked for the whole sentence before the click - month, year and the first day in
   // words («هتحفظ شعبان 1448، أول يومه 8 فبراير 2027») - so the line is now built from formMonthName and arDate.
   // The guarantee kept: the line names the month and the year the click will write, and the day it starts.
-  assert.match(source, /هتحفظ \$\{formMonthName\} \$\{form\.hy\}، أول يومه \$\{arDate\(startIso\)\}/)
+  assert.match(source, /at\('هتحفظ \{month\} \{year\}، أول يومه \{date\}\.',\{month:at\(formMonthName\),year:form\.hy,date:arDate\(startIso,lang\)\}\)/)
   assert.match(source, /const formMonthName = form\.hm \? HIJRI_MONTHS_AR\[Number\(form\.hm\) - 1\]/, 'the name still comes from the app table')
 })

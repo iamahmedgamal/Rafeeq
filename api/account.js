@@ -313,7 +313,9 @@ return async function handler(req, res) {
   let user = null
   if (['request_deletion', 'delete_account', 'deletion_status', 'cancel_deletion'].includes(action)) {
     user = await verifyToken(req)
-    if (!user || !isSafeId(user.uid)) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+    // An anonymous session has no account to delete: the queue is for a signed-in
+    // email account only, same gate both clients apply before they call.
+    if (!user || !isSafeId(user.uid) || user.isAnonymous || !user.email) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
   }
   try {
     const { root, base, headers } = await fsContext(sa, accessToken)
@@ -328,6 +330,9 @@ return async function handler(req, res) {
       const st = cur.data.state
       const staleExecuting = st === 'executing' && Date.parse(cur.data.lastAttemptAt || 0) < now.getTime() - 60 * 60 * 1000
       if (!['requested', 'failed'].includes(st) && !staleExecuting) return { error: 409, state: st }
+      // The 7-day grace is the user's cancel window: no path (admin included) may execute a
+      // requested deletion before scheduledFor. Failed/stale retries already passed it.
+      if (st === 'requested' && Date.parse(cur.data.scheduledFor) > now.getTime()) return { error: 409, state: st }
       if (!cur.updateTime) return { error: 409, state: st }
       const attempts = (cur.data.attempts || 0) + 1
       try {

@@ -16,7 +16,7 @@ export function localSmartAnswer(value, lang='ar') {
     return say('اسأل الطبيب أو الصيدلي عن الجرعة والعلاج.','Ask your doctor or pharmacist about doses or treatments.')
   }
   if (/طوارئ|اسعاف|نجده|مطافي|حريق|emergency|ambulance/.test(question)) {
-    return say('أهم أرقام الطوارئ في مصر:','Emergency contacts in Egypt:')+'\n'+EMERGENCY.slice(0,5).map(([name,number])=>`• ${name}: ${number}`).join('\n')
+    return say('أهم أرقام الطوارئ في مصر:','Emergency contacts in Egypt:')+'\n'+EMERGENCY.map(([name,number])=>`• ${name}: ${number}`).join('\n')
   }
   const serviceId=[
     ['id',/بطاقتي|بطاقه|رقم قومي|سجل مدني|national id/],

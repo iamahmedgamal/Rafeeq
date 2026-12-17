@@ -124,6 +124,6 @@ test('editor and review share one module-scope fee refusal, and the same inputs 
   const admin=readFileSync(new URL('../src/admin/AdminServices.jsx',import.meta.url),'utf8')
   assert.match(admin,/import \{feeReplacementRefusal,refusedFeeReplacements\} from '\.\.\/utils\/serviceCatalog'/)
   assert.match(admin,/feesRefusal=picked\?feeReplacementRefusal\(builtinRow,picked\.data\):null/)
-  assert.match(admin,/<ServiceReview review=\{review\} feesRefusal=\{review\.feesRefusal\}/)
-  assert.match(admin,/function ServiceReview\(\{review,feesRefusal,busy,error,cancel,confirm\}\)/)
+  assert.match(admin,/<ServiceReview lang=\{lang\} review=\{review\} feesRefusal=\{review\.feesRefusal\}/)
+  assert.match(admin,/function ServiceReview\(\{review,feesRefusal,busy,error,cancel,confirm,lang='ar'\}\)/)
 })

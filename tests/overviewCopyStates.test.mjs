@@ -8,7 +8,7 @@ const source = readFileSync(new URL('../src/admin/AdminOverview.jsx', import.met
 
 test('a usage metric with no number names its state', () => {
   assert.ok(!source.includes('{item.text || fmtNum(item.value)}'), 'no bare dash from an empty metric')
-  assert.match(source, /item\.value == null \? 'مش متاح' : fmtNum\(item\.value\)/, 'the cell says it is unavailable')
+  assert.match(source, /item\.text \? at\(item\.text\) : \(item\.value == null \? at\('لسه'\) : fmtNum\(item\.value\)\)/, 'the cell says it is not read yet')
 })
 
 test('the queue card says the shared state once, not once per row', () => {
@@ -19,5 +19,5 @@ test('the queue card says the shared state once, not once per row', () => {
   assert.ok(!source.includes('{queueNote && <p className="px-5 pt-3'), 'no paragraph between the card title and its rows')
   // Changed on purpose: the pending marker went from the bare word 'لسه' to the short phrase 'لسه ما اتقرأش' in a dashed
   // pill, so five pending rows read as placeholders rather than as counts. It must stay short, never the whole sentence.
-  assert.match(source, /count\?\.value == null \? \(queueAllPending \? 'لسه ما اتقرأش' : sourceMessage/, 'a pending row carries a short phrase, not the whole sentence again')
+  assert.match(source, /count\?\.value == null \? \(queueAllPending \? at\('لسه ما اتقرأش'\) : at\(sourceMessage\(/, 'a pending row carries a short phrase, not the whole sentence again')
 })

@@ -32,8 +32,20 @@ function SvgLineChart({title,data=[],labels=[],stroke='#4F8D71',fill='rgba(79,14
   </div>
 }
 
-export default function AdminCharts({ users = [], tickets = [], events = [], redemptions = [], lang = 'ar' }) {
+export default function AdminCharts({ users = [], tickets = [], events = [], redemptions = [], lang = 'ar', state, onRetry }) {
   const isEn = lang === 'en'
+  // Empty arrays are also what a failed or unfinished read looks like. When the caller names a
+  // state, say it plainly with a retry instead of drawing flat zero charts as if they were read.
+  if (state === 'loading' || state === 'error') {
+    return <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+      <p role={state === 'loading' ? 'status' : 'alert'} className="text-sm text-slate-500 dark:text-slate-400">
+        {state === 'loading' ? (isEn ? 'Loading charts…' : 'جاري تحميل الرسوم…') : (isEn ? 'Charts could not be loaded. The zeros are not real readings.' : 'الرسوم ما اتحمّلتش. الأصفار دي مش قراءات حقيقية.')}
+      </p>
+      {onRetry && <button type="button" onClick={onRetry} disabled={state === 'loading'}
+        className="mt-2 inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-50 sm:min-h-9 dark:border-night-line dark:text-mint">
+        {state === 'loading' ? (isEn ? 'Loading…' : 'بيتحمّل…') : (isEn ? 'Try again' : 'حاول تاني')}</button>}
+    </div>
+  }
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(Date.now() - (6 - i) * 86400000)
     return d.toISOString().slice(0, 10)

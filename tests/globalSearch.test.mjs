@@ -8,7 +8,7 @@ import {
 const SECTIONS = [
   { id: 'services', title: 'خلّص ورقك', desc: 'خلّص ورقك الأوراق والرسوم وأقرب مكتب' },
   { id: 'transit', title: 'أروح إزاي؟', desc: 'أروح إزاي؟ مترو، ترددي، وقطارات' },
-  { id: 'products', title: 'بدّل منتجك', desc: 'بدّل منتجك ابحث بالاسم أو الباركود' }
+  { id: 'products', title: 'دليل المنتجات', desc: 'دليل المنتجات ابحث بالاسم أو الباركود' }
 ]
 const index = buildGlobalSearchIndex({ lang: 'ar', sections: SECTIONS })
 const find = (q, opts) => searchGlobalIndex(index, foldSearchText(q), opts)

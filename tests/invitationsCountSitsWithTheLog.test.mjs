@@ -10,15 +10,15 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 test('the invitations count names itself as the log and sits in the log card', () => {
   const src = read('src/admin/AdminGrowth.jsx')
   assert.doesNotMatch(src, /محمّل \{fmtNum\(ledger\.length\)\} سجل دعوة/, 'the old unlabelled sentence is gone')
-  assert.match(src, /سجل الدعوات المحمّل: \{ledger===null\?'—'/)
-  const card = src.indexOf('title="سجل الدعوات التفصيلي"')
+  assert.match(src, /\{at\('سجل الدعوات المحمّل:'\)\} \{ledger===null\?at\('لسه'\):at\('\{n\} سجل',\{n:fmtNum\(ledger\.length,lang\)\}\)\}/)
+  const card = src.indexOf("title={at('سجل الدعوات التفصيلي')}")
   const count = src.indexOf('سجل الدعوات المحمّل:')
   const more = src.indexOf("ledgerMore&&<Button")
   assert.ok(card > -1 && count > card, 'the count is inside the detailed ledger card')
   assert.ok(more > card, 'the paging button moved with it')
-  // A count is never printed before its read: the line shows a dash, and «بيتحمّل» only while the read is
+  // A count is never printed before its read: the line says «لسه», and «بيتحمّل» only while the read is
   // actually running, so a failed read is not described as loading.
-  assert.match(src, /ledger===null&&ledgerState==='loading'&&<span[^>]*>بيتحمّل<\/span>/)
+  assert.match(src, /ledger===null&&ledgerState==='loading'&&<span[^>]*>\{at\('بيتحمّل'\)\}<\/span>/)
 })
 
 test('the overview chart toggles and the dashboard tools row are phone-sized', () => {

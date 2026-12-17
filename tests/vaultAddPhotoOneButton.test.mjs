@@ -9,12 +9,12 @@ const src = readFileSync(new URL('../src/components/Vault.jsx', import.meta.url)
 test('one button adds a photo', () => {
   assert.ok(!src.includes('رفع صور المستند (صورة أو أكثر)'), 'the old gallery label is still there')
   assert.ok(!src.includes("'صوّر صفحة'"), 'the old camera label is still there')
-  assert.match(src, /\(en\?'Add a photo':'أضف صورة'\)/)
+  assert.match(src, /vt\('أضف صورة'\)/)
 })
 
 test('it opens the two choices, both at 44px', () => {
-  assert.match(src, /\{en\?'Camera':'الكاميرا'\}/)
-  assert.match(src, /\{en\?'Gallery':'المعرض'\}/)
+  assert.match(src, /\{vt\('الكاميرا'\)\}/)
+  assert.match(src, /\{vt\('المعرض'\)\}/)
   assert.match(src, /<summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1\.5 font-bold">/)
 })
 

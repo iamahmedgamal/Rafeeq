@@ -312,7 +312,7 @@ export default async function handler(req, res) {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
       // Anonymous sessions are unlimited and free, so they would bypass the per-account attempt limit.
-      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول عشان تفعّل الكود', code: 'login_required' })
+      if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول عشان تفعّل الكود', code: 'login_required' })
       const now = Date.now()
       const nowIso = new Date(now).toISOString()
 
@@ -369,7 +369,11 @@ export default async function handler(req, res) {
       if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
       const subDoc = subRes.ok ? await subRes.json() : null
       const curSub = subDoc ? fromFsDoc(subDoc) : null
-      const days = Math.max(1, Number(promo.durationDays || 30))
+      // The create path caps a code at 365 days (promoDaysGuard), but redemption must not trust the
+      // stored document: a legacy or hand-edited row with a huge or fractional duration would grant
+      // a term nobody approved. Anything outside the create-time bounds is refused, not clamped.
+      const days = Number(promo.durationDays || 30)
+      if (!Number.isInteger(days) || days < 1 || days > 365) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
       const active = curSub?.tier === 'pro' && curSub.status === 'active' && Date.parse(curSub.expiresAt) > now
       const baseStart = active ? Date.parse(curSub.expiresAt) : now
       const startsAt = (active && curSub.startsAt) || nowIso
@@ -392,23 +396,20 @@ export default async function handler(req, res) {
               }
             }
           },
-          {
-            currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false },
-            update: {
-              name: `projects/${sa.project_id}/databases/(default)/documents/subscriptions/${user.uid}`,
-              fields: {
-                uid: toFsValue(user.uid),
-                email: toFsValue(user.email),
-                tier: toFsValue('pro'),
-                packageName: toFsValue(promo.packageName || 'Pro'),
-                status: toFsValue('active'),
-                startsAt: toFsValue(startsAt),
-                expiresAt: toFsValue(expiresAt),
-                lastCode: toFsValue(code),
-                updatedAt: toFsValue(nowIso)
-              }
-            }
-          },
+          // Partial update, not a document replace: a full write here wiped the Play fields
+          // (playTokenId, carried term, ackPending) off a paying account that redeemed a code,
+          // and the ack-retry/refund accounting lost the purchase it was tracking.
+          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/subscriptions/${user.uid}`, {
+            uid: user.uid,
+            email: user.email,
+            tier: 'pro',
+            packageName: promo.packageName || 'Pro',
+            status: 'active',
+            startsAt,
+            expiresAt,
+            lastCode: code,
+            updatedAt: nowIso
+          }, subDoc ? { updateTime: subDoc.updateTime } : { exists: false }),
           partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`,{isPro:true,proAppearanceUntil:expiresAt})
         ]
       }
@@ -416,7 +417,10 @@ export default async function handler(req, res) {
       const commitRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify(commitBody) })
       if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
       await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
-    return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
+      // The web client syncs the family itself, the native client does not; the server does it
+      // for both and reports it, so a family never silently keeps the old expiry.
+      const familySync = await syncUserFamiliesPro(base, fsHeaders, user.uid, expiresAt)
+    return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt, familySynced: familySync.ok })
     }
 
     if(action==='reply_payment_request'){
@@ -555,8 +559,11 @@ export default async function handler(req, res) {
       const days = requestedDays
       const uses = Math.max(1, Math.min(10000, Math.floor(Number(maxUses) || 1)))
       const validIso = s => (s && Number.isFinite(Date.parse(s)) ? new Date(s).toISOString() : '')
-      const cleanList = codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32).slice(0, 50)
+      const cleanList = [...new Set(codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32))].slice(0, 50)
       if (!cleanList.length) return res.status(400).json({ error: 'لا توجد أكواد صالحة' })
+      // A window that ends before it starts mints codes that can never redeem; refuse at mint time.
+      const startIso = validIso(startsAt), endIso = validIso(expiresAt)
+      if (startIso && endIso && Date.parse(endIso) <= Date.parse(startIso)) return res.status(400).json({ error: 'تاريخ انتهاء الكود لازم يكون بعد تاريخ بدايته.' })
       const nowIso = new Date().toISOString()
       const writes = cleanList.map(code => ({
         currentDocument: { exists: false },

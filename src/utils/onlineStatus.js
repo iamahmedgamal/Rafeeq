@@ -31,7 +31,7 @@ export const OFFLINE_ESSENTIALS = Object.freeze([
   { id: 'adhkar',   tab: 'worship',  ar: 'الأذكار والمسبحة',                        en: 'Adhkar and tasbih' },
   { id: 'transit',  tab: 'transit',  ar: 'المواصلات: مترو وقطارات ومواقف وخطوط',     en: 'Transport: metro, trains, stops and lines' },
   { id: 'services', tab: 'services', ar: 'أدلة المصالح الحكومية والرسوم',            en: 'Government service guides and fees' },
-  { id: 'products', tab: 'products', ar: 'دليل المنتجات والبدائل',                   en: 'Products and alternatives directory' },
+  { id: 'products', tab: 'products', ar: 'دليل المنتجات',                   en: 'Products directory' },
   { id: 'schools',  tab: 'schools',  ar: 'دليل المدارس',                            en: 'Schools directory' },
   { id: 'bills',    tab: 'bills',    ar: 'حاسبة الفواتير',                          en: 'Bill calculator' },
   { id: 'local',    tab: 'expenses', ar: 'بياناتك على الموبايل: مصروفاتك والخزنة', en: 'On-device data: expenses and vault' }

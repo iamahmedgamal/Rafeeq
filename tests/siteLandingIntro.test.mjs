@@ -45,6 +45,10 @@ test('support is two big buttons at the foot of the page, with the real logos an
 test('no removed section and no paid-tier wording on the public site', () => {
   assert.ok(!landing.includes('بيتك'))
   assert.ok(!/\bPro\b/.test(landing.replace(/Provider|Proof/g, '')))
+  // Ahmed 2026-12-17: no prices and no plans on the public site either
+  for (const gone of ['باقات', '34.99', '89.99', '299.99', 'PLAN_PRICES', 'proPrice', 'landingShowPlans', 'id="plans"', '#plans', 'rs-plans'])
+    assert.ok(!landing.includes(gone) && !css.includes(gone), gone)
+  assert.ok(landing.includes('أيوه، رفيق مجاني وبيشتغل من غير حساب.'))
   assert.ok(!/[٠-٩]/.test(landing), 'western digits only')
 })
 

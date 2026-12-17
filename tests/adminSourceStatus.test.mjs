@@ -66,9 +66,9 @@ test('Users Pro filtering and export require the matching profile source, not on
   // Pro is derived from the subscription now, so the filter needs the subscription source, not the profile source.
   assert.ok(src.includes('const unreadRecords = rows.filter(r => !r.recordsRead).length'))
   assert.ok(src.includes("const proFilterUnavailable = seg === 'pro' && unreadRecords > 0"),'the Pro filter is unavailable while any shown row still has an unread record, not merely when a page source failed')
-  assert.ok(src.includes('<Button disabled={proFilterUnavailable} onClick={() => exportCsv('))
+  assert.ok(src.includes('<Button disabled={proFilterUnavailable || !filtered.length} title={proFilterUnavailable?at('))
   assert.ok(src.includes('{proFilterUnavailable ? <p role="alert"'))
-  assert.ok(src.includes(': <DataTable label="جدول المستخدمين"'))
+  assert.ok(src.includes(": <DataTable label={at('جدول المستخدمين')}"))
 })
 
 

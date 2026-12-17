@@ -3,7 +3,17 @@
 // The server total and the number of rows loaded on this page are two different facts and are named separately, so a
 // paged list of 100 never reads as the whole catalog. 2026-12-09: when the server total was not read the line used to
 // just drop it, which read as "the loaded page is the catalog"; it now says the server total was not read.
-export function schoolCatalogCountText({ state, loaded, more, total }) {
+export function schoolCatalogCountText({ state, loaded, more, total, lang = 'ar' }) {
+  if (lang === 'en') {
+    const serverTotal = Number.isFinite(total) ? `${total} schools on the server` : ''
+    if (state === 'ready') {
+      const page = `${loaded} loaded${more ? ' · another batch available' : ''}`
+      return serverTotal ? `${serverTotal} · ${page}` : `${loaded} cloud schools loaded${more ? ' · another batch available' : ''} · server count not read`
+    }
+    if (state === 'error') return 'Reading cloud schools failed, so there is no count'
+    if (state === 'loading') return 'Reading cloud schools…'
+    return 'Cloud school count not read yet'
+  }
   const serverTotal = Number.isFinite(total) ? `${total} مدرسة على الخادم` : ''
   if (state === 'ready') {
     const page = `${loaded} محمّلة${more ? ' · فيه دفعة تانية' : ''}`

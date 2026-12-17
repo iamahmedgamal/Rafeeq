@@ -12,7 +12,7 @@ test('the audience page reads what the screen shows, not a thousand documents', 
   assert.doesNotMatch(screen, /1001|1000/, 'no thousand-row read is left in the audience loader')
   assert.match(screen, /limit\(AUDIENCE_PAGE\+1\)\)\)/, 'one extra row tells the screen whether another page exists')
   assert.match(screen, /setAudienceMore\(snapshot\.size>AUDIENCE_PAGE\)/, 'more is decided by the page size')
-  assert.match(screen, /\{AUDIENCE_PAGE\} في الدفعة/, 'the note under the list states the real page size')
+  assert.match(screen, /at\('\{page\} في الدفعة[^']*',\{page:AUDIENCE_PAGE\}\)/, 'the note under the list states the real page size')
 })
 
 test('the total is an indexed count, and a failed count says so instead of reading as zero', () => {
