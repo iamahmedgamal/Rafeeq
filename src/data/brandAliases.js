@@ -946,7 +946,7 @@ export const BRAND_ALIASES = {
   'donlopez': ['دون لوبيز', 'Don Lopez'],
   'obourland': ['عبور لاند', 'عبورلاند', 'Obour Land'],
   'katilo': ['قتيلو', 'عبد المنعم قتيلو', 'Katilo'],
-  'harvest': ['هارفيست', 'هارفست', 'Harvest', 'Harvest Foods', 'هارفست فوودز'],
+  'harvest': ['هارفيست', 'هارفست', 'Harvest', 'Harvest Foods', 'هارفست فوودز', 'هارفست فوودز (ش.م.م)'],
   'americangarden': ['أمريكان جاردن', 'امريكان جاردن', 'American Garden'],
   'almarai': ['المراعي', 'Almarai'],
   'italiano': ['إيطاليانو', 'ايطاليانو', 'Italiano', 'Italiano Plus'],

@@ -17,9 +17,9 @@
    "yes": 952,
    "not_ruled": 1
   },
-  "pending_brands": 5,
-  "pending_records": 7,
-  "single_record_brands": 4,
+  "pending_brands": 4,
+  "pending_records": 6,
+  "single_record_brands": 3,
   "non_brand_tokens": 36,
   "non_brand_records": 43,
   "fragment_tokens": 7
@@ -3453,6 +3453,8 @@
   }
  ],
  "notes_for_the_next_agent": [
+  "Arabic legal-form parentheses were a matching hole, now closed: the alias fold keeps parentheses while the patch writer's fold strips them, so «هارفست فوودز (ش.م.م)» never reached BX284-003. The token is an explicit alias on that row and tests/brandAliasSpelling.test.mjs pins it. Check any Arabic company token with a legal form the same way.",
+  "Streets (sample «Matzah») is a data case, not a verdict: the only Streets brand with a page is Unilever's ice cream, which does not match a matzah pack, so the token and the product disagree. Leave it pending until someone can read the actual pack. 17 December 2026.",
   "The queue is down to a handful of tokens. «Streets» (sample Matzah) is still open: the only Streets brand with a page is the Unilever ice-cream line, which does not fit a matzah pack, so it needs a real source before a verdict. «هارفست فوودز (ش.م.م)» is the same company as BX284-003 but the Arabic parentheses keep the token from folding to the alias key, so it stays pending until the fold is fixed.",
   "Before running the list-absence pass over the next chunk, hold back any token whose product is a listed foreign brand, even when the token name looks local: Seven-Up (PepsiCo), Volvic (Danone), Streets and كنور/Knorr (Unilever) sit in the next 100 and take the brand's verdict, not «no». Check the sample product, not just the token.",
   "BX727 answered the two Starbucks-branded wafer tokens YES on the printed brand (main ruling 17 Dec 2026): a pack that prints a listed foreign brand takes that brand, and the Egyptian factory is a note, not the verdict.",
