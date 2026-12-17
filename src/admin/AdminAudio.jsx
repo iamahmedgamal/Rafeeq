@@ -33,7 +33,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 <p className="text-xs font-extrabold text-nile dark:text-mint">{at('أصوات الصلوات الخمس (روابط بديلة اختيارية + معاينة):')}</p>
                 {Object.entries(PRAYER_VOICES).map(([pk,pv])=><div key={pk} className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="w-14 font-bold">{at(pv.label)}</span>
-                  <input className={inp+' flex-1'} dir="ltr" value={prayerAudioOverrides[pk]||''} onChange={e=>setPrayerAudioOverrides(p=>({...p,[pk]:e.target.value}))} placeholder={at('افتراضي مدمج: {url}',{url:pv.url})}/>
+                  <input aria-label={at('رابط صوت {voice}',{voice:at(pv.label)})} className={inp+' flex-1'} dir="ltr" value={prayerAudioOverrides[pk]||''} onChange={e=>setPrayerAudioOverrides(p=>({...p,[pk]:e.target.value}))} placeholder={at('افتراضي مدمج: {url}',{url:pv.url})}/>
                   <button type="button" onClick={()=>previewAdhanSound('cairo_abdulbasit','voice',undefined,pk,prayerAudioOverrides[pk])} className="min-h-11 sm:min-h-9 rounded-xl bg-brand/10 px-2.5 py-1.5 font-bold text-brand">{at('استماع')} 🔊</button>
                 </div>)}
               </div>
@@ -103,9 +103,9 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                       <input aria-label={at('عنوان الإشعار')} className={inp+' sm:col-span-2'} value={tpl.title||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,title:e.target.value}:x))} placeholder={at('عنوان الإشعار')}/>
                       <div className="flex items-center gap-1">
                         <span className="text-xs font-bold">{at('الساعة:')}</span>
-                        <input type="number" min="0" max="23" className={inp} dir="ltr" value={tpl.hour??8} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,hour:Number(e.target.value)||0}:x))}/>
+                        <input aria-label={at('الساعة')} type="number" min="0" max="23" className={inp} dir="ltr" value={tpl.hour??8} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,hour:Number(e.target.value)||0}:x))}/>
                         <span>:</span>
-                        <input type="number" min="0" max="59" className={inp} dir="ltr" value={tpl.minute??0} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,minute:Number(e.target.value)||0}:x))}/>
+                        <input aria-label={at('الدقيقة')} type="number" min="0" max="59" className={inp} dir="ltr" value={tpl.minute??0} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,minute:Number(e.target.value)||0}:x))}/>
                       </div>
                       <select className={inp} value={tpl.targetTab||'worship'} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,targetTab:e.target.value}:x))}>
                         {[['worship','يفتح: صلاتك والأذكار'],['services','يفتح: خلّص ورقك'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات'],['community','يفتح: المجتمع']].map(([k,l])=><option key={k} value={k}>{at(l)}</option>)}

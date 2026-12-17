@@ -1148,7 +1148,7 @@ function AdminSession({s}){
             <label className="block text-xs font-bold text-slate-500">{at('إدارة اشتراك Pro (حدد عدد الأيام):')}</label>
             <div className="flex flex-wrap items-center gap-1.5">
               {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'min-h-11 sm:min-h-9 rounded-lg px-2 py-1 text-xs font-bold '+(Number(u360Days)===dn?'bg-brand/15 text-brand ring-1 ring-brand/40 dark:text-mint':'bg-white dark:bg-night-2')}>{at('{n} يوم',{n:dn})}</button>)}
-              <input type="number" min="1" max="365" value={u360Days} onChange={e=>setU360Days(Math.max(1,Math.min(365,Number(e.target.value)||1)))} className="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-night-line dark:bg-night-2"/>
+              <input aria-label={at('حدد عدد الأيام')} type="number" min="1" max="365" value={u360Days} onChange={e=>setU360Days(Math.max(1,Math.min(365,Number(e.target.value)||1)))} className="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-night-line dark:bg-night-2"/>
             </div>
             <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
               <button type="button" disabled={saving} onClick={()=>changeUserSubscription('admin_extend')} className={btn+' bg-brand-deep text-brand-gold'}>{at('منح Pro ({n} يوم) ★',{n:u360Days})}</button>
@@ -1455,7 +1455,7 @@ function AdminSession({s}){
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {[['services','قسم المصالح (افتراضي: خلّص ورقك)'],['transit','قسم المواصلات (افتراضي: أروح إزاي؟)'],['worship','قسم العبادات (افتراضي: صلاتك ومصحفك)'],['community','اسم المجتمع (افتراضي: المجتمع)'],['bills','قسم الفواتير (افتراضي: فواتيرك بكام؟)'],['vault','قسم الخزنة (افتراضي: خزنة أوراقك)'],['schools','قسم المدارس (افتراضي: مدارس ولادك)'],['abroad','قسم الخارج (افتراضي: السفر والعملات)'],['room_services','غرفة مجتمع المصالح'],['room_transit','غرفة مجتمع المواصلات']].map(([k,ph])=>(
-                    <input key={k} className={inp} value={labelsCfg[k]||''} onChange={e=>setLabelsCfg(p=>({...p,[k]:e.target.value}))} placeholder={at(ph)}/>
+                    <input key={k} aria-label={at(ph)} className={inp} value={labelsCfg[k]||''} onChange={e=>setLabelsCfg(p=>({...p,[k]:e.target.value}))} placeholder={at(ph)}/>
                   ))}
                 </div>
               </div>
