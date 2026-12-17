@@ -14280,7 +14280,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://yemensnackfood.com/',
     checkedAt: '2026-12-07',
-    note: 'Ruled from the company\'s own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company\'s own name; the products it carries are بطاطس نعمان, which this site shows as its own.',
+    note: 'Ruled from the company\'s own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company\'s own name; the products it carries are بطاطس نعمان, which this site shows as its own. 17 December 2026 (BX705): the catalogue carries the company name in a second spelling; it was added as an alias, and the company\'s own site as a second source. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -19134,6 +19134,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-17',
     note: 'Catalogue token «Tea Break» is Marassi Group\'s chai line. Turkish, so not boycotted.',
     tierSource: 'verdict pass 17 Dec 2026 (BX704)'
+  },
+  {
+    id: 'BX705-001',
+    brand: 'Mitra',
+    company: 'Mitra for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.mitraegypt.com/ar/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mitra» is Mitra\'s FreeGo drink. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX705)'
+  },
+  {
+    id: 'BX705-003',
+    brand: 'Ajwan',
+    company: 'Ajwan Dates (Saudi Arabia)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.ajwandates.com/index.php/product/ajwan-dates-900g-saudi-rotab-sokary-dates',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ajwan» is Ajwan Dates\' date packs. Saudi, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX705)'
   },
   {
     id: 'BX71-001',

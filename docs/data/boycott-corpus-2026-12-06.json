@@ -50950,9 +50950,10 @@
     "نعمان",
     "بطاطس نعمان",
     "الشركة اليمنية لصناعة الأغذية الخفيفة",
-    "الشركة اليمنية لصناعة المواد الغذائية"
+    "الشركة اليمنية لصناعة المواد الغذائية",
+    "Yemeni Company for Snack Food Industries"
    ],
-   "note": "Ruled from the company's own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company's own name; the products it carries are بطاطس نعمان, which this site shows as its own.",
+   "note": "Ruled from the company's own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company's own name; the products it carries are بطاطس نعمان, which this site shows as its own. 2026-12-17 (BX705): the catalogue carries the company name in a second spelling; it was added as an alias, and the company's own site as a second source. Verdict unchanged.",
    "tier_basis": "No leg of Ahmed's criteria is met: the owner named here is not Israeli and no Israeli parent, stake or registered entity is claimed on the row.",
    "ruling_quote": "«شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة» — the making of children's snacks drew the attention of the Al Aqel trading group, and for that purpose the Yemeni Company for Light Food Industries was established.",
    "ruling_source_page": "Yemeni Company for Light Food Industries, عن الشركة (About the company), read live"
@@ -59805,6 +59806,72 @@
    "tierSource": "verdict pass 17 Dec 2026 (BX704)",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Marassi Group's own product page and Turkish contact line; confidence medium"
+  },
+  {
+   "id": "BX705-001",
+   "name": "Mitra (Mitra for Food Industries, Egypt)",
+   "display": "Mitra",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Mitra for Food Industries (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://www.mitraegypt.com/ar/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Mitra for Food Industries' own site carries the FreeGo drinks the catalogue lists, as an Egyptian food manufacturer.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Mitra» is Mitra's FreeGo drink. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX705)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own Arabic site; confidence medium-high"
+  },
+  {
+   "id": "BX705-002",
+   "name": "الشركة اليمنية لصناعة المواد الغذائية الخفيفة (Yemeni snack food)",
+   "display": "الشركة اليمنية لصناعة المواد الغذائية الخفيفة",
+   "aliases": [
+    "الشركة اليمنية لصناعة الأغذية الخفيفة",
+    "Yemeni Company for Snack Food Industries"
+   ],
+   "bo": "no",
+   "owner": "الشركة اليمنية لصناعة الأغذية الخفيفة — a Al-Aqel trading group company (Yemen)",
+   "action": "retire",
+   "sources": [
+    "https://yemensnackfood.com/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Yemeni — the company's own site says it was set up by the Al-Aqel trading group to make children's snack foods in Yemen, and carries the Naaman chips the catalogue lists.",
+   "checkedAt": "2026-12-17",
+   "note": "RETIRED, duplicate: BX511-016 already answers this company (the Yemeni Company for Light Food Industries, Al-Aqel group) with the same verdict and a source. The retirement moves the catalogue spelling onto that row.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX705)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own Arabic site naming the Al-Aqel group; confidence medium-high",
+   "retired_into": "BX511-016"
+  },
+  {
+   "id": "BX705-003",
+   "name": "Ajwan (Saudi dates)",
+   "display": "Ajwan",
+   "aliases": [
+    "Ajwan Dates"
+   ],
+   "bo": "no",
+   "owner": "Ajwan Dates (Saudi Arabia)",
+   "action": "add",
+   "sources": [
+    "https://www.ajwandates.com/index.php/product/ajwan-dates-900g-saudi-rotab-sokary-dates"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Saudi — Ajwan Dates' own store sells Saudi Rotab Sokary dates under the Ajwan name. Saudi company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Ajwan» is Ajwan Dates' date packs. Saudi, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX705)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own store page naming the Saudi dates; confidence medium"
   }
  ],
  "batch": "BX522",
