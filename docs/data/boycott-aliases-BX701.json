@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX701-aliases",
+ "note": "Two tokens that the app cannot reach today although their row already exists: an Arabic spelling and a Latin brand name that lives only inside a row whose display name is Arabic. No verdict is changed by either.",
+ "aliases": [
+  {
+   "token": "مزارع دينا",
+   "target_row": "BX285-004",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://world.openfoodfacts.org/product/6221073011821",
+   "note": "Arabic spelling of Dina Farms, the row's own English name and alias set. Ahmed ruled Dina Farms not boycotted on 2 December 2026 («معتقدش ان مزارع دينا ولا رشيد الميزان مقاطعة»). Access fix only: the verdict, owner and sources on BX285-004 are untouched."
+  },
+  {
+   "token": "Ehrmann",
+   "target_row": "BX540-1476",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.ehrmann.com/en/company/",
+   "note": "Row BX540-1476 carries the brand name inside its corpus name (Ehrmann هاي بروتين شوكولاته) but its display is Arabic only, so the catalogue token «Ehrmann» (High Protein Drink Banana, هاي بروتين شوكولاته) resolves to nothing. Alias added so the existing row is reachable. Verdict, owner and sources untouched."
+  },
+  {
+   "token": "Reedy",
+   "target_row": "BX316-003",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.carrefouregypt.com/mafegy/ar/yogurt-drink/reefy-rayeb-850-ml/p/579163",
+   "note": "Catalogue spelling of Reefy / ريفي. Carrefour Egypt lists the ريفي rayeb among The Milkman (Milky's) products, which is the owner already recorded on BX316-003. Access fix only; verdict and sources untouched."
+  },
+  {
+   "token": "ReallyGood",
+   "target_row": "BX127-006",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://breadfast.com/blog/a-complete-guide-to-breadfasts-private-label-products/",
+   "note": "Catalogue spelling of «Really Good by Breadfast», already an alias on BX127-006 (Breadfast, Egypt). Access fix only."
+  },
+  {
+   "token": "Abo auf",
+   "target_row": "BX283-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.abuauf.com/products/snacks-protein-onions-cream-60-gm",
+   "note": "Catalogue spelling of Abu Auf (أبو عوف), already a row at BX283-001. Access fix only; the verdict, owner and sources on that row are untouched."
+  }
+ ]
+}

@@ -18900,6 +18900,126 @@ export const BOYCOTT_BRAND_REFERENCE = [
     cardLineAr: 'لها فرع مسجل في إسرائيل'
   },
   {
+    id: 'BX701-001',
+    brand: 'Gusto',
+    company: 'Phoenixy S.R.L., Baicoi, Romania — Gusto is its corn-puff brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.pufuletigusto.com/our-company/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Gusto» is the Romanian pufuleti brand (product «Gusto - Pufuleti cu Cascaval», plus its protein rings). Romanian company, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-002',
+    brand: 'KICK.',
+    company: 'KICK Nutrition (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.kicknutritionegypt.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «KICK.» is KICK Nutrition\'s chocolate and brownie protein line. Egyptian brand, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-003',
+    brand: 'Mero',
+    company: 'Al Wefak Al Saudi for Food Industries (Saudi Arabia) — Mero is its Egyptian-market brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.masralyoum.net/9518327',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mero» is Mero Egypt (ketchup, fig jam). Owner is the Saudi Al Wefak group, so not boycotted under the recorded criteria.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-004',
+    brand: 'The Egyptian Food Company',
+    company: 'Faragalla Group (Egypt) — The Egyptian Food Company is its frozen-vegetables factory',
+    tier: 'egypt-local-verified',
+    source: 'https://faragalla.com/companies/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «The Egyptian Food Company» (frozen okra, artichoke) is Faragalla\'s frozen-vegetables company. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-005',
+    brand: 'Naso Healthy',
+    company: 'NASO HEALTHY (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://commoditymarkts.com/%d8%b4%d8%b1%d9%83%d8%a9-naso-healthy-%d8%aa%d9%8c%d8%b5%d8%af%d8%b1-25-%d9%85%d9%86-%d8%a5%d8%ac%d9%85%d8%a7%d9%84%d9%8a-%d8%a5%d9%86%d8%aa%d8%a7%d8%ac%d9%87%d8%a7/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Naso Healthy» is the Egyptian rice-cake brand. Egyptian company, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-006',
+    brand: 'Emma',
+    company: 'El Rashidi El Mizan Confectionery S.A.E. (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/0851260006017/emma-preserves-raspberry-el-rashidi-el-mizan-confectionery-s-a-e',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Emma» is the Emma jam line (Confiture de fraise, Egyptian barcode 6223000056639). Owner taken from the product record; the parent company\'s own verdict is already in the corpus.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-009',
+    brand: 'Eve\'s',
+    company: 'Add-Me (Egypt) — EVE\'s is its dressing and vinegar line',
+    tier: 'egypt-local-verified',
+    source: 'https://www.add-me-eg.com/catalogue/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Eves» is Eve\'s Caesar Dressing, an Add-Me line. Egyptian manufacturer, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-010',
+    brand: 'Healthy Spread',
+    company: 'Healthy Spread (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://healthyspread.com/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Healthy Spread» is the Egyptian chocolate-spread brand. Egyptian company, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-011',
+    brand: 'Not Fried',
+    company: 'Not Fried Foods (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://notfriedfoods.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Not Fried» is Not Fried Foods (chicken tenders, nuggets, falafel). Egyptian brand, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-012',
+    brand: 'هنترز',
+    company: 'Hunter Foods LLC (Dubai, UAE) — Hunter\'s Gourmet',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.hunterfoods.com/overview/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «هنترز» is Hunter\'s Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-013',
+    brand: 'Skin Clinic',
+    company: 'Eva Cosmetics / EVA Group (Cairo, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://eva-cosmetics.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Skin Clinic» is Eva Skin Clinic collagen (the product record also names Eva). Egyptian company, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
+    id: 'BX701-015',
+    brand: 'Florentine',
+    company: 'Florentine Foods (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://florentinefoods.com/products/%D8%AD%D9%84%D8%A7%D9%88%D8%A9-%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9-%D9%81%D9%84%D9%88%D8%B1%D9%86%D8%AA%D9%8A%D9%86-400-%D8%AC%D8%B1%D8%A7%D9%85-%D8%B2%D9%8A%D8%B1%D9%88-%D8%B3%D9%83%D8%B1-1',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Florentine» is Florentine Foods\' sugar-free halva. Egyptian brand, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
+  },
+  {
     id: 'BX71-001',
     brand: 'Pampers',
     company: 'Procter & Gamble Co. (US)',
