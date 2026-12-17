@@ -65,6 +65,7 @@ export const EN_PRO_TRAVEL_CHROME = {
   "سجّل الدخول بحساب جوجل الأول عشان تفعّل الكود": "Sign in with your Google account first to activate the code",
   "الاشتراك مش متاح دلوقتي — جرّب بعدين.": "Subscriptions are not available right now — try again later.",
   "مش قادرين نوصل لمتجر جوجل بلاي دلوقتي — اتأكد من النت وجرّب تاني.": "We cannot reach the Google Play store right now — check your connection and try again.",
+  "الاشتراك في النسخة دي بيتم من جوجل بلاي. اتأكد إن النت شغال وإن حساب جوجل مسجل على الجهاز، وبعدين جرّب تاني. لو اشتركت قبل كده، استرجع مشترياتك من الزرار اللي تحت.": "This version's subscription goes through Google Play. Make sure the internet works and a Google account is signed in on the device, then try again. If you subscribed before, restore your purchase from the button below.",
   "حوّلت على إيه؟": "Where did you transfer?",
   "حوّل على {route}": "Transfer via {route}",
   "افتح الرابط ↗": "Open the link ↗",

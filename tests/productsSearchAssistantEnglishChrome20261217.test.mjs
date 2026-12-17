@@ -25,6 +25,8 @@ const NATIVE_FILES = [
 ]
 // Matching machinery only: keywords, stopwords, regexes, normalization, one nested-template fragment.
 const ALLOW = new Set([
+  // Regexes the assistant matches against, never displayed: the dose-safety branch added 17 Dec.
+  'جرعه|جرعات|وصفه طبي|dose|dosage|prescription|diagnos',
   ' و ', '،\u00A0', 'ا', 'ه', 'ي', 'و', '، ', 'من', '؟',
   "انت ",
   "مقاطعة مقاطعه منتجات",
