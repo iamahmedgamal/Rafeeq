@@ -40,7 +40,10 @@ test('receipt-only Pro form sends no transaction-number field and keeps a requir
   assert.doesNotMatch(src, /file\.size > 1000000/)
   assert.match(promo, /if \(!cleanReceipt\).*ارفق صورة إيصال أو PDF صالح/)
   assert.doesNotMatch(promo, /اكتب رقم عملية صحيح من الإيصال/)
-  assert.match(src, /لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال/)
+  // Ahmed, 17 December 2026: the mailto fallback and its «لا تنس كتابة حساب إنستا باي» line came off the form, so
+  // the guard now pins the absence of any mail path instead of one sentence. Everything above still holds: no
+  // transaction-number field, the receipt is required, and the size verdict comes after the shrink.
+  assert.doesNotMatch(src, /mailto:/)
   assert.doesNotMatch(src, /لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال.*رقم/)
 })
 
