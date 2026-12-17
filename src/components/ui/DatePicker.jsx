@@ -22,7 +22,7 @@ export default function DatePicker({ value = '', onChange, min = '', max = '', l
   return <>
     <button type="button" id={id} title={title} disabled={disabled} aria-required={required || undefined} onClick={() => { setView(monthKey(value) || view); setOpen(true) }} aria-label={label} data-testid="date-picker-open" className={`inline-flex min-h-11 items-center justify-center gap-1.5 ${className}`}>
       <CalendarDays size={14} aria-hidden="true" />
-      <bdi dir="auto" className="font-extrabold">{value ? arDate(value) : 'يوم/شهر/سنة'}</bdi>
+      <bdi dir="auto" className="font-extrabold">{value ? arDate(value) : (lang === 'en' ? 'dd/mm/yyyy' : 'يوم/شهر/سنة')}</bdi>
     </button>
     {/* The sheet goes to the body, not into the page: the page wrapper carries a filled page-enter animation,
         and a filled transform (even the identity matrix) makes that wrapper the containing block for a
