@@ -38,6 +38,16 @@ function kotlinStrings(src) {
   while (i < src.length) {
     if (src.startsWith('//', i)) { const j = src.indexOf('\n', i); i = j < 0 ? src.length : j + 1; continue }
     if (src.startsWith('/*', i)) { const j = src.indexOf('*/', i); i = j < 0 ? src.length : j + 2; continue }
+    // A character literal such as '"' or '\'' holds a quote that is not a string opener. Without this the reader
+    // treated the rest of BudgetScreen as one long string: it invented two Arabic "strings" that were code, and it
+    // could equally swallow real ones (found 18 Dec 2026).
+    if (src[i] === "'") {
+      let j = i + 1
+      while (j < src.length && src[j] !== "'") { if (src[j] === '\\') j += 1; j += 1 }
+      i = j + 1; continue
+    }
+    // A raw string is one string, not a run of quoted fragments.
+    if (src.startsWith('"""', i)) { const j = src.indexOf('"""', i + 3); out.push(src.slice(i + 3, j < 0 ? src.length : j)); i = j < 0 ? src.length : j + 3; continue }
     if (src[i] !== '"') { i += 1; continue }
     i += 1
     let buf = '', depth = 0
