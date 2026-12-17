@@ -57,6 +57,18 @@ export function normalizeSiteContent(raw) {
   return out
 }
 
+// A published train note, or nothing. The dashboard has edited these since the site content screen shipped and no
+// screen rendered them: the note was validated, stored, published, and never shown. Only a note with words in it
+// comes back, so an empty row cannot print an empty line or a lone heading on the card.
+export function trainNoteFor(content, no) {
+  const key = String(no || '').trim()
+  if (!key) return null
+  const row = content?.trainNotes?.[key]
+  const note = typeof row?.note === 'string' ? row.note.trim() : ''
+  if (!note) return null
+  return { note, source: typeof row?.source === 'string' ? row.source.trim() : '', reviewedAt: row?.reviewedAt || '' }
+}
+
 export function featureCopy(content, id, lang, base) {
   const row = content?.features?.[id]
   if (!row) return base

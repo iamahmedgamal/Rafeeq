@@ -1,3 +1,5 @@
+import { adminText } from './adminI18n.js'
+
 // The panel used to read a whole collection to draw one screen: 1,000 users for a table that shows a page, plus 300
 // profiles and 300 subscriptions behind it. A screen shows a page, so the panel reads a page; "more" is a second read
 // with a cursor, not a bigger first read. The numbers on the screen still come from count() aggregations, which cost
@@ -25,19 +27,19 @@ export const PAGE_SEARCH_NOTE = 'البحث في المحمّل بس'
 
 // «محمّل 50 من أصل 426 · فيه المزيد». The loaded count and the server total are two different numbers and both are
 // named. A total the server has not answered yet prints as unknown, never as zero.
-export function pageFootParts({ loaded, total, hasMore, done } = {}) {
+export function pageFootParts({ loaded, total, hasMore, done } = {}, lang = 'ar') {
   const have = Number.isFinite(loaded) ? loaded : 0
   // «من أصل مش معروف» is a sentence where a number should be, and reads as a number that is nothing. When the
   // counter has not answered, the loaded count stands alone and the missing total is named as missing.
-  const count = Number.isFinite(total) ? `محمّل ${have} من أصل ${total}` : `محمّل ${have} · الإجمالي مش متاح دلوقتي`
-  const state = hasMore && !done ? 'فيه المزيد' : done ? 'خلص' : ''
+  const count = Number.isFinite(total) ? adminText(lang, 'محمّل {have} من أصل {total}', { have, total }) : adminText(lang, 'محمّل {have} · الإجمالي مش متاح دلوقتي', { have })
+  const state = hasMore && !done ? adminText(lang, 'فيه المزيد') : done ? adminText(lang, 'خلص') : ''
   return { count, state }
 }
 
 // The same line as one string, for tests and for anywhere that cannot lay out parts. On a phone the parts are
 // rendered as separate no-wrap spans, so «خلص» never lands alone on a line of its own.
-export function pageFootText(foot = {}) {
-  const { count, state } = pageFootParts(foot)
+export function pageFootText(foot = {}, lang = 'ar') {
+  const { count, state } = pageFootParts(foot, lang)
   return state ? `${count} · ${state}` : count
 }
 
@@ -62,10 +64,10 @@ export function mergePage(existing, page, keyOf = row => row?.uid || row?.id) {
 }
 
 // «آخر قراءة 07:31». A cache that hides its age is the problem; the cache itself is fine.
-export function lastReadText(at) {
-  if (!Number.isFinite(at) || at <= 0) return 'لسه ما اتقرأش'
+export function lastReadText(at, lang = 'ar') {
+  if (!Number.isFinite(at) || at <= 0) return adminText(lang, 'لسه ما اتقرأش')
   const d = new Date(at)
-  return `آخر قراءة ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  return adminText(lang, 'آخر قراءة {time}', { time: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` })
 }
 
 

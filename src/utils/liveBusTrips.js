@@ -9,9 +9,11 @@
 // - A seat count of zero is «نفدت المقاعد» because the operator said zero, not because a trip was
 //   missing from the answer. A trip missing from the answer is «التوافر مش متأكد».
 // - No count is ever cached here. Every call is a fresh read and carries the time it was read.
-// - Blue Bus sells on Distribusion's white-label engine and the public-sector companies (East Delta,
-//   West Delta, Upper Egypt) sell only through the «سهل» app and 5900. There is nothing to read for
-//   them, so they are handoffs with no numbers attached.
+// - Blue Bus sells on Distribusion's white-label engine, which only answers with the carrier's own
+//   retailer number — a number that belongs to the carrier, not to us, and that this app never sends
+//   (see sourceQuery.js). The public-sector companies (East Delta, West Delta, Upper Egypt) book
+//   through the «سهل» app and 5900, White Bus and Golden Horse publish no public reading endpoint.
+//   They are handoffs with no numbers attached.
 // - Super Jet answers on its OWN api and sends `Access-Control-Allow-Origin: *`, so it is read here
 //   directly with no relay. It is the one operator whose unit is a STATION pair: one city pair is
 //   several calls, the same bus answers from several boarding stations, and the answers are merged.
@@ -39,14 +41,28 @@ export const BUS_HANDOFFS = [
   {
     id: 'bluebus',
     nameAr: 'بلو باص',
-    whyAr: 'نفس محرك Distribusion، فمفيش قراءة مباشرة للأسعار أو المقاعد',
+    whyAr: 'محرك حجزها ما بيردش غير برقم شريك الشركة نفسها، والرقم ده مش بتاعنا ومش بنبعته، فمفيش قراءة مباشرة للأسعار أو المقاعد',
     bookUrl: 'https://booking.bluebus.com.eg',
     bookLabelAr: 'موقع بلو باص للحجز'
   },
   {
+    id: 'whitebus',
+    nameAr: 'وايت باص',
+    whyAr: 'ملهاش واجهة برمجية عامة للحجز أو المقاعد، فالرحلات والأسعار الحية مش متاحة هنا',
+    bookUrl: 'https://whitebusegypt.com',
+    bookLabelAr: 'موقع وايت باص للحجز'
+  },
+  {
+    id: 'goldenhorse',
+    nameAr: 'الحصان الذهبي',
+    whyAr: 'ملهاش واجهة برمجية عامة للحجز أو المقاعد، فالرحلات والأسعار الحية مش متاحة هنا',
+    bookUrl: 'https://goldenhorse-eg.com/',
+    bookLabelAr: 'موقع الحصان الذهبي للحجز'
+  },
+  {
     id: 'public-sector',
     nameAr: 'الصعيد · شرق الدلتا · غرب الدلتا',
-    whyAr: 'الحجز عندهم على تطبيق «سهل» والخط الساخن 5900، ومفيش موقع حجز عام نقراه',
+    whyAr: 'الحجز عندهم على تطبيق «سهل» والخط الساخن 5900، ومفيش قراءة مباشرة لأسعارهم أو مقاعدهم',
     bookUrl: 'tel:5900',
     bookLabelAr: 'الخط الساخن 5900'
   }

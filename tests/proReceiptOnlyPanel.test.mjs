@@ -21,8 +21,8 @@ test('the activation card shows the receipt beside the amount and the method', (
   assert.match(src, /const requestHasReceipt = rq =>/, 'one predicate decides whether a request has proof')
   assert.match(src, /إيصال التحويل/, 'the receipt has its own titled block')
   assert.match(src, /max-h-72 w-full rounded-lg border object-contain/, 'the image is shown large enough to read, not as a thumbnail')
-  assert.match(src, /المبلغ: /, 'the amount sits beside it')
-  assert.match(src, /طريقة الدفع: /, 'so does the payment method')
+  assert.match(src, /\{at\('المبلغ:'\)\}/, 'the amount sits beside it')
+  assert.match(src, /\{at\('طريقة الدفع:'\)\}/, 'so does the payment method')
   assert.doesNotMatch(src, /rq\.txRef/, 'no transaction number is printed on the card')
 })
 

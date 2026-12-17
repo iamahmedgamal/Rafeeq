@@ -12,6 +12,22 @@ export default {
         display: ["'Alexandria'", 'system-ui', 'sans-serif']
       },
       colors: {
+        // slate, re-tinted to the brand's greenish grey at the same luminance tier per step
+        // (designer review 2026-12-17): class names stay, the blue cast goes. Alpha form kept
+        // so slate-200/70 and friends still work.
+        slate: {
+          50: 'rgb(246 249 247 / <alpha-value>)',   // was #F8FAFC
+          100: 'rgb(239 244 242 / <alpha-value>)',  // was #F1F5F9
+          200: 'rgb(223 233 230 / <alpha-value>)',  // was #E2E8F0
+          300: 'rgb(196 214 210 / <alpha-value>)',  // was #CBD5E1
+          400: 'rgb(143 168 172 / <alpha-value>)',  // was #94A3B8
+          500: 'rgb(94 120 125 / <alpha-value>)',   // was #64748B
+          600: 'rgb(64 86 91 / <alpha-value>)',     // was #475569
+          700: 'rgb(46 68 73 / <alpha-value>)',     // was #334155
+          800: 'rgb(24 43 48 / <alpha-value>)',     // was #1E293B
+          900: 'rgb(11 28 32 / <alpha-value>)',     // was #0F172A
+          950: 'rgb(4 16 20 / <alpha-value>)'       // was #020617
+        },
         brand: v('brand'),          // actions, links, active states
         'brand-ink': v('brand-ink'),// brand as text on a brand tint, a shade darker so it clears AA
         nile: v('nile'),            // headings, primary dark surfaces

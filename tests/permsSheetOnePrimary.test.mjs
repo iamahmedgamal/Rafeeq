@@ -18,7 +18,7 @@ test('one primary button is left in the sheet', () => {
   // 16 Dec: the sheet is two steps now (Ahmed, 9 Dec: no scroll, split the page). Each step carries exactly one
   // primary button: «التالي» on the first, «يلا نبدأ» on the second. A permission row still carries none.
   const primaries = src.match(/rounded-xl bg-brand px-5 py-2\.5 text-xs font-bold text-white/g) || []
-  assert.equal(primaries.length, 2, 'one primary per step')
+  assert.equal(primaries.length, 3, 'one primary per step (welcome, next, start — 17 Dec welcome step)')
   assert.match(src, /يلا نبدأ/)
   assert.match(src, /التالي/)
 })

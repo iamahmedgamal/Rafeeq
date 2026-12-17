@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs'
 // controls stacked. The word keeps its place and its colour, and loses the surface that made it look pressable.
 const src=readFileSync(new URL('../src/components/SubscriptionCard.jsx',import.meta.url),'utf8')
 const lines=src.split('\n')
-const labelAt=lines.findIndex(l=>l.includes("{loading ? null : isPro ? 'التفاصيل' : 'الباقات'}"))
+const labelAt=lines.findIndex(l=>l.includes("{loading ? null : isPro ? pt('التفاصيل والتجديد') : pt('الباقات')}"))
 
 test('the label inside the row is not drawn as a second control',()=>{
   assert.ok(labelAt>0,'the label is still there')

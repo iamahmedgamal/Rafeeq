@@ -11,6 +11,7 @@ import { loadEgyptSchoolsInfo } from '../data/schools'
 import { pushRecentSearch } from '../utils/recentSections'
 import { answerRouteQuery } from '../utils/routePlanner'
 import RouteAnswerCard from './RouteAnswerCard'
+import { productsSearchAssistantText as psa } from '../utils/productsSearchAssistantI18n'
 
 const GROUP_ICONS = {
   services: Landmark, offices: MapPin, products: ShoppingBag, schools: GraduationCap,
@@ -201,8 +202,8 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
                 <button type="button" onMouseDown={e => e.preventDefault()} onMouseEnter={() => setActiveIdx(myIdx)} onClick={() => choose(record)}
                   className={'flex min-h-11 w-full items-center justify-between gap-2 rounded-xl ps-3 pr-[60px] py-2 text-start text-sm ' + (active ? 'bg-mint-wash dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
                   <span className="min-w-0">
-                    <span className="block break-words font-semibold" dir="auto">{primaryLine}</span>
-                    {!!secondaryLine && !primaryLine.includes(secondaryLine) && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400" dir="auto">{secondaryLine}</span>}
+                    <span className="block break-words font-semibold" dir="auto">{psa(lang, primaryLine)}</span>
+                    {!!secondaryLine && !primaryLine.includes(secondaryLine) && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400" dir="auto">{psa(lang, secondaryLine)}</span>}
                   </span>
                 </button>
               </li>

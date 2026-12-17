@@ -19,7 +19,7 @@ test('the skip button in the permissions sheet is 44px tall', () => {
   // The target is the 44px hit area and the label, not the full class list: on 15 Dec the sheet moved to the dark
   // first-run card, so its colour changed while the target did not. min-h-11 is what this test is about, and it
   // still fails the moment the button drops below it.
-  assert.match(src, /<button type="button" onClick=\{\(\) => onClose\('skip'\)\} className="inline-flex min-h-11 [^"]*">\{en \? 'Skip' : 'تخطي'\}<\/button>/)
+  assert.match(src, /<button type="button" onClick=\{\(\) => onClose\('skip'\)\} className="inline-flex min-h-11 [^"]*">\{en \? 'Skip for now' : 'تخطى دلوقتي'\}<\/button>/)
 })
 
 test('the three home controls that were under 44px carry a 44px hit area', () => {
@@ -30,5 +30,5 @@ test('the three home controls that were under 44px carry a 44px hit area', () =>
   assert.match(css, /\.rf-hit::after \{[^}]*inset-block: calc\(\(44px - 100%\) \/ -2\)/, 'the 44px hit area is not defined in the stylesheet')
   assert.match(read('src/App.jsx'), /aria-label="إغلاق" onClick=\{\(\)=>setLiveNotice\(null\)\} className="rf-hit shrink-0/, 'the live-notice close lost its hit area')
   assert.match(read('src/components/HomeSectionsHeader.jsx'), /className="rf-hit rf-tap rf-reorder-enter inline-flex h-7/, '«ترتيب» lost its hit area')
-  assert.match(read('src/components/HomeHub.jsx'), /className="rf-hit rf-tap inline-flex min-h-9 shrink-0[^"]*">سجّل مصروف/, '«سجّل مصروف» lost its hit area')
+  assert.match(read('src/components/HomeHub.jsx'), /className="rf-hit rf-tap inline-flex min-h-11 min-w-11 shrink-0[^"]*" aria-label=\{homeProfileText\(lang, "سجّل مصروف"\)\}>/, '«سجّل مصروف» lost its hit area')
 })

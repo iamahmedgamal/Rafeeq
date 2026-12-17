@@ -14,10 +14,10 @@ const explainerLine=()=>growth.split('\n').find(row=>row.includes('كل رقم �
 test('each build number on the screen is named with what it actually is',()=>{
   const explainer=explainerLine()
   assert.ok(explainer,'the screen says the build numbers on it each mean something different')
-  const panel=explainer.indexOf('بناء {APP_BUILD}')
-  const published=explainer.indexOf('بناء {published')
-  const draft=explainer.indexOf('بناء {r.latestBuild')
-  const preview=explainer.indexOf('بناء {previewCurrentBuild}')
+  const panel=explainer.indexOf('{APP_BUILD}')
+  const published=explainer.indexOf('{publishedRelease}')
+  const draft=explainer.indexOf('{r.latestBuild')
+  const preview=explainer.indexOf('{previewCurrentBuild}')
   assert.ok(panel>=0&&published>=0&&draft>=0&&preview>=0,'all four numbers appear in the sentence')
   assert.ok(panel<published&&published<draft&&draft<preview,'they are named in the order they appear on the screen')
   assert.match(explainer.slice(panel,published),/نسخة اللوحة/,'the first number is the panel reading this')
@@ -38,12 +38,12 @@ test('the build sample is one sentence: the count when it is known, the reason w
   // The card became a line (the parent's ruling: a card that only says «not applicable» is noise, but «we cannot
   // read this» is information). The guarantees stay: no bare number before the read, and a reason for every state.
   assert.ok(!/label="سجلات بناء غير مدعومة"/.test(growth),'the not-applicable tile is gone')
-  assert.match(growth,/settingsState !== 'ready'\) sentence = `مش مقروءة \(\$\{sourceMessage\(settingsState\)\}\)/,'unread settings say so and why')
-  assert.match(growth,/sample\.state !== 'ready'\) sentence = `مش مقروءة \(\$\{sourceMessage\(sample\.state\)\}\)/,'an unread sample says so and why')
+  assert.match(growth,/settingsState !== 'ready'\) sentence = at\('مش مقروءة \(\{msg\}\)، فمفيش عدد\.',\{msg:at\(sourceMessage\(settingsState\)\)\}\)/,'unread settings say so and why')
+  assert.match(growth,/sample\.state !== 'ready'\) sentence = at\('مش مقروءة \(\{msg\}\)، فمفيش عدد\.',\{msg:at\(sourceMessage\(sample\.state\)\)\}\)/,'an unread sample says so and why')
   assert.match(growth,/'مفيش حد أدنى للبناء محدد في الإعدادات، فمفيش حاجة تتقارن\.'/,'no minimum build is its own sentence')
-  assert.match(growth,/fmtNum\(sample\.outdated \?\? 0\)/,'a read sample shows the count, not a dash')
+  assert.match(growth,/fmtNum\(sample\.outdated \?\? null,lang\)/,'a read sample shows the count, not a dash')
 })
 
 test('the saved release fields say they are the server copy, not the running panel',()=>{
-  assert.match(growth,/title="بيانات الإصدار" subtitle="[^"]*مش نسخة اللوحة اللي شغالة/,'the card says which build it holds')
+  assert.match(growth,/title=\{at\('بيانات الإصدار'\)\} subtitle=\{at\('[^']*مش نسخة اللوحة اللي شغالة/,'the card says which build it holds')
 })

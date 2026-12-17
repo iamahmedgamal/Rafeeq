@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs'
 import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../src/utils/entitlements.js'
 
 const screen = readFileSync('src/components/Vault.jsx', 'utf8')
+// English vault copy lives in the dictionary since 17 Dec 2026 (vaultI18n.js).
+const dict = readFileSync('src/utils/vaultI18n.js', 'utf8')
 const free = ENTITLEMENT_DEFAULTS.freeDocuments
 
 test('an empty choice on a fresh install does not lock every document', () => {
@@ -20,7 +22,7 @@ test('an empty choice on a fresh install does not lock every document', () => {
 test('a locked document says the export still works, so the lock is not a surprise', () => {
   assert.match(screen, /التصدير متاح لكل المستندات، بس العرض والتعديل جوه التطبيق محتاج رفيق Pro/,
     'the locked document does not say that export is still open')
-  assert.match(screen, /Export works on every document\. Viewing and editing inside the app needs Rafeeq Pro\./)
+  assert.match(dict, /Export works on every document\. Viewing and editing inside the app needs Rafeeq Pro\./)
 })
 
 test('a stored choice still wins over the fallback', () => {

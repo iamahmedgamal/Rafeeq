@@ -68,7 +68,8 @@ test('white prayer-card text clears AA contrast against every Nile token in ever
 
 test('the two runs are isolated and the currency label cannot separate from its number', () => {
   assert.ok(home.includes('const LRI=\'\\u2066\', PDI=\'\\u2069\''), 'the isolate pair is written as escapes, not invisible characters')
-  assert.ok(home.includes('{LRI}{weather.temp}°{PDI}'), 'the temperature is isolated, degree sign U+00B0')
+  assert.ok(home.includes('{LRI}{stripTemp.temp}°{PDI}'), 'the temperature is isolated with its degree sign U+00B0, from the place-matched reading')
+  assert.ok(home.includes("{PDI}{stripTemp.stale?"), 'the stale label stays outside the isolate')
   assert.ok(home.includes('= {LRI}{homeRate}{PDI} ج.م'), 'the rate is isolated and stays one unit')
   assert.equal(/\.rf-prayer-strip-rate/.test(css), false, 'no style claims a rate on a strip')
   assert.equal(/\.rf-strip-rate-label/.test(css), false, 'and no style for its label either')

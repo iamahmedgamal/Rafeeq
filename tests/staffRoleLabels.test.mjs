@@ -7,6 +7,6 @@ test('the staff screen names every role in Arabic, never the stored key', () => 
     assert.ok(!src.includes(latin), `the role select no longer shows ${latin}`)
   }
   assert.match(src, /community_mod:'مشرف مجتمع'/)
-  assert.match(src, /<span>\{roleLabel\(row\.role\)\}<\/span>/)
-  assert.match(src, /\{roleLabel\(form\.role\)\} · دور قديم غير مدعوم للتعديل/)
+  assert.match(src, /<span>\{at\(roleLabel\(row\.role\)\)\}<\/span>/)
+  assert.match(src, /\{at\(roleLabel\(form\.role\)\)\} · \{at\('دور قديم غير مدعوم للتعديل'\)\}/)
 })

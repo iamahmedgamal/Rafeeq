@@ -12,17 +12,17 @@ const presence = () => fs.readFileSync(new URL('../src/admin/ManualPresence.jsx'
 test('the chart says clean counting has not started instead of printing a bare zero', () => {
   const src = overview()
   assert.ok(src.includes('const prodCountingStarted = !summary || !Number.isFinite(summary.eventsProd) || summary.eventsProd > 0'))
-  assert.ok(src.includes("'العدّ النضيف لسه ما بدأش'"))
+  assert.ok(src.includes("at('العدّ النضيف لسه ما بدأش')"))
   assert.ok(src.includes('حدث مسجّل من كل البيئات — الرقم ده مش نضيف وفيه المتصفح والتجارب'))
   assert.ok(src.includes('العدّ النضيف بيبدأ مع أول بناء للتطبيق بيختم'))
   // The all-environment figure is what gets drawn while the clean one is empty.
-  assert.ok(src.includes('fmtNum(prodCountingStarted ? chartTotal : (summary?.eventsTotal ?? null))'))
+  assert.ok(src.includes('fmtNum(prodCountingStarted ? chartTotal : (summary?.eventsTotal ?? null), lang)'))
 })
 
 test('the first-opens tile names the state, and the all-environment figure carries its label', () => {
   const src = overview()
-  assert.ok(src.includes("summary.installsProd > 0 ? fmtNum(summary.installsProd) : 'لسه ما بدأش'"))
-  assert.ok(src.includes('مفيش أول فتح مسجّل بيئة إنتاجه لحد الآن. كل البيئات:'))
+  assert.ok(src.includes("summary.installsProd > 0 ? fmtNum(summary.installsProd) : at('لسه ما بدأش')"))
+  assert.ok(src.includes('مفيش أول فتح مسجّل بيئة إنتاجه لحد الآن. كل البيئات: {all}'))
   assert.ok(src.includes('(مش نضيف، فيه المتصفح والتجارب)'))
 })
 

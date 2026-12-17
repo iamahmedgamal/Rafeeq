@@ -38,10 +38,10 @@ test('the content picker opens with the sidebar query already typed', () => {
 
 test('an empty sidebar search names the content screen and carries the query there', () => {
   assert.equal(/مفيش أقسام بالاسم ده\.<\/p>/.test(nav), false, 'the dead-end message is gone')
-  assert.match(nav, /مفيش أقسام بالاسم ده\.\{canSearchContent\s*\?\s*' جرّب البحث جوه «محتوى التطبيق»\.'\s*:\s*''\}/, 'it names the next step')
+  assert.match(nav, /at\('مفيش أقسام بالاسم ده\.'\)\}\{canSearchContent \? ' ' \+ at\('جرّب البحث جوه «محتوى التطبيق»\.'\) : ''\}/, 'it names the next step')
   assert.match(nav, /const canSearchContent\s*=\s*NAV\.some\(\(\[key\]\)\s*=>\s*key\s*===\s*'appContent'\)/, 'the offer only appears to a role that can open that screen')
   assert.match(nav, /setPendingContentSearch\(search\);\s*go\('appContent'\)/, 'the button opens the content screen with the query handed over')
-  assert.match(nav, /ابحث في محتوى التطبيق عن «\{search\.trim\(\)\}»/, 'the button carries the query in its own words')
+  assert.match(nav, /at\('ابحث في محتوى التطبيق عن «\{query\}»', \{ query: search\.trim\(\) \}\)/, 'the button carries the query in its own words')
 })
 
 test('the visa cost editor counts the types its picker offers', () => {
@@ -49,5 +49,5 @@ test('the visa cost editor counts the types its picker offers', () => {
   assert.equal(offered, 32, 'the guides offer 32 types')
   assert.equal(/نفس 12 نوع تأشيرة/.test(practical), false, 'the fixed twelve is gone')
   assert.match(practical, /const visaTypeCount=VISA_GUIDES\.reduce\(\(n,g\)=>n\+\(g\.types\?\.length\|\|0\),0\)/, 'the count is derived from the same guides the pickers read')
-  assert.match(practical, /subtitle=\{`نفس \$\{visaTypeCount\} نوع تأشيرة\./, 'the subtitle prints the derived count')
+  assert.match(practical, /subtitle=\{at\('نفس \{n\} نوع تأشيرة\.[^']*',\{n:visaTypeCount\}\)\}/, 'the subtitle prints the derived count')
 })

@@ -13,7 +13,7 @@ test('one shared entry point names the locked thing and opens the subscription d
   assert.match(upsell, /«\$\{label\}» ضمن رفيق Pro/)
 })
 
-test('every locked control says «للبرو» and routes to the subscription dialog', () => {
+test('every locked control says «Pro» and routes to the subscription dialog', () => {
   const places = {
     'src/components/CardsGallery.jsx': 'cards-style-label',
     'src/components/Expenses.jsx': 'تصدير المصروفات'
@@ -33,7 +33,7 @@ test('a locked control is never a dead tap: no locked control stays hidden or di
 })
 
 test('the dialog still carries the way to buy and the benefits', () => {
-  assert.match(upsell, /proBenefits\(policy\)\.map/)
+  assert.match(upsell, /proBenefits\(policy, lang\)\.map/)
   assert.match(upsell, /requestOpenSubscription\(\)/)
 })
 

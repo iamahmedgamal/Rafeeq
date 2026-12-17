@@ -146,15 +146,38 @@ async function openPhone({ ownDatabase = false, locks = true } = {}) {
   return dom
 }
 
+// The screen settles when its text stops changing: a fixed sleep is a race on a loaded machine, where
+// the esbuild bundle and the storage read take longer than any number picked in advance. Poll for a still
+// screen, with a hard ceiling so a real hang fails loudly with what the screen actually said. The waits
+// that deliberately time a race (the __FS_DELAY__ windows below) are left alone: those are the test's
+// subject, not a guess about how long a render takes.
+const SETTLE_QUIET_MS = 300
+const SETTLE_CEILING_MS = 5000
+async function settled(w, label) {
+  const text = () => w.document.body.textContent.replace(/\s+/g, ' ')
+  const started = Date.now()
+  let last = text()
+  let quietSince = Date.now()
+  for (;;) {
+    await new Promise(resolve => setTimeout(resolve, 25))
+    const now = text()
+    if (now !== last) { last = now; quietSince = Date.now(); continue }
+    if (now.trim() !== '' && Date.now() - quietSince >= SETTLE_QUIET_MS) return w
+    if (Date.now() - started >= SETTLE_CEILING_MS) {
+      throw new Error(`the screen never settled while waiting for ${label} (${SETTLE_CEILING_MS}ms ceiling); screen said: ${now.slice(0, 500)}`)
+    }
+  }
+}
+
 async function mount(w, user) {
   w.confirm = () => true
   const root = createRoot(w.document.getElementById('root'))
   root.render(React.createElement(Vault))
-  await new Promise(resolve => setTimeout(resolve, 80))
+  await settled(w, 'the vault screen to render')
   const auth = globalThis.__AUTH__
   auth.currentUser = user
   if (auth._ready) auth._ready()
-  await new Promise(resolve => setTimeout(resolve, 500))
+  await settled(w, 'the vault screen to read the session')
   w.__root = root
   return w
 }
@@ -173,7 +196,7 @@ async function click(w, pattern) {
   const button = findButton(w, pattern)
   assert.ok(button, `no button matching ${pattern}; screen said: ${screenText(w).slice(0, 400)}`)
   button.click()
-  await new Promise(resolve => setTimeout(resolve, 400))
+  await settled(w, `the screen after clicking ${pattern}`)
 }
 
 const PIN = '123456'
@@ -186,12 +209,12 @@ async function unlock(w, pin = PIN, during = null) {
   const setter = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set
   setter.call(field, pin)
   field.dispatchEvent(new w.Event('input', { bubbles: true }))
-  await new Promise(resolve => setTimeout(resolve, 50))
+  await settled(w, 'the PIN field to take the digits')
   const form = w.document.querySelector('form')
   assert.ok(form, 'the PIN screen has no form to submit')
   form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }))
   if (during) during()
-  await new Promise(resolve => setTimeout(resolve, 900))
+  await settled(w, 'the vault to open after the PIN')
 }
 
 // A phone that already has a vault of its own: a real lock and one sealed document in a private store.
@@ -260,11 +283,10 @@ test('when the list cannot be reloaded, the screen offers a refresh instead of g
   const setter = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set
   setter.call(field, PIN)
   field.dispatchEvent(new w.Event('input', { bubbles: true }))
-  await new Promise(resolve => setTimeout(resolve, 50))
+  await settled(w, 'the PIN field to take the digits')
   w.document.querySelector('form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }))
   await new Promise(resolve => setTimeout(resolve, 250))
   w.localStorage.setItem(metaKey, JSON.stringify({ v: 2, salt: 'c2FsdA==', iterations: 1000, verifier: { iv: 'aXY=', ct: 'Y3Q=' } }))
-  await new Promise(resolve => setTimeout(resolve, 1500))
   globalThis.__FS_DELAY__ = 0
 
   assert.ok(await waitFor(w, /حدّث القايمة/, 8000), `no refresh was offered; screen said: ${screenText(w).slice(0, 700)}`)
@@ -298,7 +320,7 @@ test('a reload refused once is retried, and the list ends up right without offer
   const setter = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set
   setter.call(field, PIN)
   field.dispatchEvent(new w.Event('input', { bubbles: true }))
-  await new Promise(resolve => setTimeout(resolve, 50))
+  await settled(w, 'the PIN field to take the digits')
   w.document.querySelector('form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }))
   await new Promise(resolve => setTimeout(resolve, 250))
   w.localStorage.setItem(metaKey, JSON.stringify({ v: 2, salt: 'c2FsdA==', iterations: 1000, verifier: { iv: 'aXY=', ct: 'Y3Q=' } }))

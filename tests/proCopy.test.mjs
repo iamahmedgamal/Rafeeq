@@ -16,14 +16,16 @@ test('limit messages name both limits and reassure that data stays', () => {
 })
 import { shouldShowPayment } from '../src/utils/proCopy.js'
 import { readFileSync } from 'node:fs'
-test('payment UI hidden for active Pro, shown for Free, expired, grace and near expiry', () => {
-  assert.equal(shouldShowPayment({ isPro: true }), false)
+test('plans stay visible for active Pro as renewal/extension, and expiry alert leads to them', () => {
+  assert.equal(shouldShowPayment({ isPro: true }), true)
   assert.equal(shouldShowPayment({ isPro: false }), true)
-  assert.equal(shouldShowPayment({ isPro: true, isExpiringSoon: true }), false)
-  assert.equal(shouldShowPayment({ isPro: false, isExpiringSoon: false }), true)
+  assert.equal(shouldShowPayment({ isPro: true, isExpiringSoon: true }), true)
   assert.equal(shouldShowPayment({ isPro: true, inRenewalGrace: true }), true)
   const src = readFileSync('src/components/SubscriptionCard.jsx', 'utf8')
   assert.ok(src.includes('{showPayment && <>') && src.includes('if (!expanded || !showPayment || !LEGACY_MANUAL_PAYMENT) return'))
+  assert.ok(src.includes('data-pro-plans') && src.includes("querySelector('[data-pro-plans]')"))
+  assert.ok(src.indexOf('اشتراكك قرب ينتهي') < src.indexOf('<section data-pro-plans'))
+  assert.ok(src.includes('جدّد أو مدّد'))
 })
 test('inline upsell card is wired to the vault limit for Free only', () => {
   const vault = readFileSync(new URL('../src/components/Vault.jsx', import.meta.url), 'utf8')

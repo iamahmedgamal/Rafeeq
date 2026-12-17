@@ -57,7 +57,7 @@ test('23 countries carry a published body and the other 227 read as a default', 
 test('the screen prints a method only when it is published for that country', () => {
   const src = readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
   assert.match(src, /isPublishedForCountry\(methodCountry, shownMethodId\)/)
-  assert.match(src, /const methodPhrase = methodPublished \? prayerMethodLabel\(prayers\?\.method\) : 'افتراضية/)
+  assert.match(src, /const methodPhrase = methodPublished \? prayerMethodLabel\(prayers\?\.method\) : wt\(\"افتراضية/)
   assert.match(src, /methodsForCountry\(methodCountry\)/)
   // The panel offers what the scope allows and nothing else: no hardcoded method id list.
   assert.doesNotMatch(src, /methodChoices\s*=\s*\[/)

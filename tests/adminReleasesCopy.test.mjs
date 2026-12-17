@@ -9,15 +9,15 @@ const { releaseFormError } = await import('../src/admin/releaseMetrics.js')
 test('a missing published version names its state instead of showing a dash', () => {
   const source = readFileSync(new URL('../src/admin/AdminGrowth.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(source, /value=\{manifest \? `v\$\{manifest\.version\}` : '—'\}/, 'no dash stands in for the version')
-  assert.match(source, /manifestState === 'loading' \? 'جاري'/, 'a read in flight says so, in one word')
-  assert.match(source, /manifestState === 'not_requested' \? 'لسه'/, 'an unrun read says it has not run')
-  assert.match(source, /: 'مش متاح'\}/, 'a failed read says it is unavailable')
+  assert.match(source, /manifestState === 'loading' \? at\('جاري'\)/, 'a read in flight says so, in one word')
+  assert.match(source, /manifestState === 'not_requested' \? at\('لسه'\)/, 'an unrun read says it has not run')
+  assert.match(source, /: at\('مش متاح'\)\}/, 'a failed read says it is unavailable')
 })
 
 test('the English notes field is labelled in Arabic', () => {
   const source = readFileSync(new URL('../src/admin/AdminGrowth.jsx', import.meta.url), 'utf8')
   assert.ok(!source.includes("What's new (English)"), 'no English label on an Arabic screen')
-  assert.match(source, /label="النص الإنجليزي اللي هيظهر في «الجديد في رفيق»"/, 'it says in Arabic that the content is English')
+  assert.match(source, /label=\{at\('النص الإنجليزي اللي هيظهر في «الجديد في رفيق»'\)\}/, 'it says in Arabic that the content is English')
 })
 
 test('the release form warnings are Arabic with no Latin inside', () => {
@@ -41,8 +41,8 @@ test('a state word in a stat fits on one line, and a number keeps the big type',
 
 test('the stat values are short state words, with the reason in the foot', () => {
   const source = readFileSync(new URL('../src/admin/AdminGrowth.jsx', import.meta.url), 'utf8')
-  assert.match(source, /manifestState === 'loading' \? 'جاري'/, 'a read in flight is one short word')
-  assert.match(source, /manifestState === 'not_requested' \? 'لسه'/, 'an unrun read is one short word')
+  assert.match(source, /manifestState === 'loading' \? at\('جاري'\)/, 'a read in flight is one short word')
+  assert.match(source, /manifestState === 'not_requested' \? at\('لسه'\)/, 'an unrun read is one short word')
   assert.ok(!/\? 'مش مقروء'/.test(source), 'no long state word in a value slot')
 })
 
@@ -51,12 +51,12 @@ test('the build number is Arabic everywhere a person reads it', () => {
   const shown = source.split('\n').filter(line => !/latestBuild|previewBuild|minSupportedBuild|previewCurrentBuild|APP_BUILD|EMPTY_RELEASE|knownBuilds|missingBuilds/.test(line))
   const latin = shown.filter(line => /Build/.test(line))
   assert.deepEqual(latin, [], 'no Latin «Build» left in displayed copy')
-  assert.match(source, /label="أقل بناء مدعوم"/, 'the field label is Arabic')
+  assert.match(source, /label=\{at\('أقل بناء مدعوم'\)\}/, 'the field label is Arabic')
 })
 
 test('the build sample is a sentence, not concatenated fields', () => {
   const source = readFileSync(new URL('../src/admin/AdminGrowth.jsx', import.meta.url), 'utf8')
-  assert.match(source, /سجلات البناء: \{sentence\}/, 'one line a person can read')
-  assert.match(source, /\$\{fmtNum\(sample\.outdated \?\? 0\)\} من \$\{fmtNum\(sample\.count\)\} سجل محمّل/, 'the numbers are one sentence with the threshold')
+  assert.match(source, /at\('سجلات البناء: \{sentence\}',\{sentence\}\)/, 'one line a person can read')
+  assert.match(source, /at\('\{outdated\} من \{count\} سجل محمّل بناءهم أقدم من \{min\}/, 'the numbers are one sentence with the threshold')
   assert.match(source, /مفيش حد أدنى للبناء محدد في الإعدادات، فمفيش حاجة تتقارن/, 'and no threshold is its own sentence')
 })

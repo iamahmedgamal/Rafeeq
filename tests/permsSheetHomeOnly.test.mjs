@@ -10,3 +10,7 @@ test('the permissions sheet only renders on the home screen', () => {
   assert.match(src, /\{ok&&!themeIntro&&permsIntro&&tab==='home'&&<FirstRunPermissions onClose=\{closePermsIntro\} lang=\{lang\}\/>\}/)
   assert.ok(!/\{ok&&!themeIntro&&permsIntro&&<FirstRunPermissions/.test(src), 'the sheet still renders on any tab')
 })
+
+test('reopening permissions from Account goes home first, where the sheet renders', () => {
+  assert.ok(src.includes("onOpenPermissions={()=>{setTab('home');ls.set('rfq_last_tab','home');setPermsIntro(true)}}"))
+})

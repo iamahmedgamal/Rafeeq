@@ -10,6 +10,17 @@ export const ENTITLEMENT_BOUNDS = Object.freeze({
   proNoticeLeadDays:[0,30], proNoticeFinalDays:[0,14], proNoticeAtExpiry:[0,1], proNoticeFollowUpDays:[0,30]
 })
 
+// Limits the dashboard used to publish as live that no code reads. They stay in the schema so older published
+// versions still validate, and they are no longer shown on the screen: a limit the operator can set and nothing
+// enforces reads as control the operator does not have (the same rule that removed the site banner switch).
+//   freeReminders, proReminders   the medication counters of the health hub, removed on 2026-12-11
+//   proNoticeLeadDays, proNoticeAtExpiry, proNoticeFollowUpDays
+//                                 proNotices.js reads proNoticeFinalDays only, so these three change nothing
+//   freeChildren                  nothing enforces it: the app never reads it, and api/family.js checks proMembers
+//                                 alone. Whether Free has a child limit at all is a product decision, so the number
+//                                 is off the screen until that is answered rather than pretending to be live.
+export const UNWIRED_ENTITLEMENT_KEYS = Object.freeze(['freeChildren', 'freeReminders', 'proReminders', 'proNoticeLeadDays', 'proNoticeAtExpiry', 'proNoticeFollowUpDays'])
+
 // What the limits screen must not publish: a value that is not a number, or one outside the bounds the field itself
 // declares. Clearing a number input sets the draft to 0, so this is reachable by one keystroke and the screen used to
 // show that 0 as a chosen limit.

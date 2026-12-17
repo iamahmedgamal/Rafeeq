@@ -1,4 +1,5 @@
 import {sourceHasData, sourceMessage} from './sourceStatus'
+import { useUiState } from './sessionUiState'
 import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
 import {arDateTime} from '../utils/dateFormat.js'
 import {computeSubscriptionStatus} from '../utils/proLogic.js'
@@ -16,19 +17,21 @@ import { accountLabel, shownOr } from './userRowLabel'
 import { PAGE_SEARCH_NOTE, PAGE_SIZE, countContradiction, pageFootText } from './pagedSources'
 import { usersEmptyCopy } from './usersEmptyState.js'
 import FootLine from './FootLine'
+import { adminDir, adminText } from './adminI18n.js'
 
-const rel = v => {
-  const d = toDate(v); if (!d) return '—'
-  if (d.getTime() > Date.now()) return 'تاريخ مستقبلي'
+const rel = (v, lang='ar') => {
+  const at=(ar,vars)=>adminText(lang,ar,vars)
+  const d = toDate(v); if (!d) return at('مش مسجل')
+  if (d.getTime() > Date.now()) return at('تاريخ مستقبلي')
   const mins = Math.floor((Date.now() - d.getTime()) / 6e4)
-  if (mins < 1) return 'من أقل من دقيقة'
+  if (mins < 1) return at('من أقل من دقيقة')
   // Arabic spells out one and two, so the numeral is dropped there and kept from three up: «من ساعتين», «من 3 ساعات».
   // The unit word already carries the dual, so «من 2 ساعتين» reads as machine Arabic.
-  if (mins < 60) return mins === 1 ? 'من دقيقة' : mins === 2 ? 'من دقيقتين' : `من ${mins} ${mins <= 10 ? 'دقايق' : 'دقيقة'}`
+  if (mins < 60) return mins === 1 ? at('من دقيقة') : mins === 2 ? at('من دقيقتين') : at('من {n} دقيقة',{n:mins})
   const h = Math.floor(mins / 60)
-  if (h < 24) return h === 1 ? 'من ساعة' : h === 2 ? 'من ساعتين' : `من ${h} ${h <= 10 ? 'ساعات' : 'ساعة'}`
+  if (h < 24) return h === 1 ? at('من ساعة') : h === 2 ? at('من ساعتين') : at('من {n} ساعة',{n:h})
   const dd = Math.round(h / 24)
-  return dd < 60 ? (dd === 1 ? 'من يوم' : dd === 2 ? 'من يومين' : `من ${dd} ${dd <= 10 ? 'أيام' : 'يوم'}`) : arDateTime(d, { time: false })
+  return dd < 60 ? (dd === 1 ? at('من يوم') : dd === 2 ? at('من يومين') : at('من {n} يوم',{n:dd})) : arDateTime(d, { time: false, lang })
 }
 
 // The read pages the whole collection by document id, so the table would otherwise open in id order. The admin wants
@@ -51,9 +54,10 @@ const byLastSeen = (a, b) => {
   return right - left
 }
 
-export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
+export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging, lang='ar' }) {
+  const at=(ar,vars)=>adminText(lang,ar,vars)
   const metricNow = useMetricClock()
-  const [q, setQ] = useState('')
+  const [q, setQ] = useUiState('users.q', '')
   // Opens on Google. Ahmed asked for this on 9 Dec 2026: «عايز الديفولت هو جوجل يظهرلي بدال كله». A review series
   // flipped it back to «الكل» on 15 Dec on the argument that a filter applied on open hides the rest of the records;
   // the owner asked for Google, so Google is the default and the test that records his words pins it. The count line
@@ -64,7 +68,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   // count over every loaded record; until it finishes, the line says pages are still missing.
   const autoLoadRef = useRef(0)
   const { summary, state: summaryState, reload: reloadSummary } = useAdminSummary()
-  const [seg, setSeg] = useState('all')
+  const [seg, setSeg] = useUiState('users.seg', 'all')
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
   // Pro comes from the subscription record. The profile's isPro flag is written on grant and never cleared on
   // expiry, so counting it would show lapsed accounts as Pro.
@@ -74,7 +78,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const recordsRead = useMemo(() => new Set(d.recordUids || []), [d.recordUids])
   const rows = useMemo(() => (d.users || []).map(u => {
     const cp = profiles.get(u.uid) || {}
-    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, recordsRead: recordsRead.has(u.uid), pro: computeSubscriptionStatus(subs.get(u.uid)), points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
+    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, recordsRead: recordsRead.has(u.uid), pro: computeSubscriptionStatus(subs.get(u.uid)), points: cp.points==null||!Number.isFinite(Number(cp.points))?null:Number(cp.points), referrals: cp.referralsCount==null||!Number.isFinite(Number(cp.referralsCount))?null:Number(cp.referralsCount), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
   }).sort(byLastSeen), [d.users, profiles, subs, recordsRead])
 
   const usersPage = (pageInfo && pageInfo('users')) || {}
@@ -107,82 +111,82 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     : prov === 'anonymous' ? (Number.isFinite(summary?.usersAnonymous) ? summary.usersAnonymous : null)
       : prov === 'password' ? (Number.isFinite(summary?.usersPassword) ? summary.usersPassword : null) : null
   // A filter that matched nothing is not an empty database. Say which page the filter ran on and what to try.
-  const emptyCopy = usersEmptyCopy({ prov, seg, search: q, loaded: loadedUsers, total: d.st?.usersTotal })
+  const emptyCopy = usersEmptyCopy({ prov, seg, search: q, loaded: loadedUsers, total: d.st?.usersTotal, lang })
 
   const columns = [
-    { key: 'displayName', label: 'الحساب', render: r => { const label = accountLabel(r); return (
+    { key: 'displayName', label: at('الحساب'), render: r => { const label = accountLabel(r,lang); return (
       <div className="min-w-0">
-        <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{label.name}{r.username && <span className="mx-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
+        <button type="button" className="flex min-h-11 max-w-full items-center truncate text-start font-semibold text-brand hover:underline dark:text-mint sm:min-h-9" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{label.name}{r.username && <span className="mx-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
         {label.sub && <p className="truncate text-sm text-slate-500 dark:text-slate-400" dir="auto" style={{ textAlign: 'start' }}>{label.sub}</p>}
       </div>) } },
-    { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={PROVIDER_LABELS[providerOf(r)] && providerOf(r) !== 'anonymous' ? 'brand' : 'neutral'}>{PROVIDER_LABELS[providerOf(r)] || `قيمة غير معروفة: ${providerOf(r)}`}</Badge> },
-    { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''}</span> },
-    { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{r.recordsRead ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + arDateTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : <span title="سجل الاشتراك لسه ما اتقراش">لسه ما اتقراش</span>}</span>) },
-    { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
-    { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen)}</span> },
-    { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen)}</span> },
-    { key: 'open', label: '', sortable: false, render: () => <span className="whitespace-nowrap text-xs font-bold text-brand dark:text-mint">افتح الملف ›</span> }
+    { key: 'provider', label: at('طريقة محفوظة'), render: r => <Badge tone={PROVIDER_LABELS[providerOf(r)] && providerOf(r) !== 'anonymous' ? 'brand' : 'neutral'}>{at(PROVIDER_LABELS[providerOf(r)]||'') || at('قيمة غير معروفة: {value}',{value:providerOf(r)})}</Badge> },
+    { key: 'platform', label: at('نظام جهاز آخر دخول'), render: r => <span className="text-sm">{at(shownOr(PLATFORM_LABELS[r.platform] || r.platform))}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''}</span> },
+    { key: 'isPro', label: at('الباقة'), sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{r.recordsRead ? (r.sub ? (r.pro.tier === 'expired' ? at('منتهي{when}',{when:r.pro.expiresAt?' '+arDateTime(r.pro.expiresAt,{time:false,timeZone:'Africa/Cairo',lang}):''}) : at('مجاني')) : at('مفيش سجل اشتراك')) : <span title={at('سجل الاشتراك لسه ما اتقراش')}>{at('لسه ما اتقراش')}</span>}</span>) },
+    { key: 'points', label: at('النقاط'), align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null,lang)}</span> },
+    { key: 'firstAt', label: at('أول دخول'), render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen,lang)}</span> },
+    { key: 'lastAt', label: at('آخر ظهور'), render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen,lang)}</span> },
+    { key: 'open', label: '', sortable: false, render: () => <span className="whitespace-nowrap text-xs font-bold text-brand dark:text-mint">{at('افتح الملف ›')}</span> }
   ]
 
-  if (!d.usersLoaded) return <div>
-    <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
-    {isOwner&&<details className="mt-4 rounded-xl border border-line p-3 dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">أدوات متقدمة</summary><UserDirectory onOpen={openUser360}/></details>}<Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{sourceMessage(d.sources?.users)||'سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.'}</p>}</Card>
+  if (!d.usersLoaded) return <div dir={adminDir(lang)}>
+    <PageHeader title={at(at('المستخدمون'))} actions={<Button onClick={reload} disabled={loading}>{at(at('تحديث البيانات'))}</Button>} />
+    {isOwner&&<details className="mt-4 rounded-xl border border-line p-3 dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at(at('أدوات متقدمة'))}</summary><UserDirectory lang={lang} onOpen={openUser360}/></details>}<Card>{loading?<p role="status" className="text-sm">{at(at('جاري تحميل المستخدمين…'))}</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{at(sourceMessage(d.sources?.users))||at('سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.')}</p>}</Card>
   </div>
 
   return (
-    <div>
-      <PageHeader title="المستخدمون" subtitle="كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه."
-        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="inline-flex min-h-11 cursor-pointer select-none items-center px-1 text-xs font-bold text-brand underline-offset-4 hover:underline dark:text-mint sm:min-h-0">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
+    <div dir={adminDir(lang)}>
+      <PageHeader title={at(at('المستخدمون'))} subtitle={at('كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه.')}
+        actions={<><Button onClick={reload} disabled={loading}>{at(at('تحديث البيانات'))}</Button><details className="relative"><summary className="inline-flex min-h-11 cursor-pointer select-none items-center px-1 text-xs font-bold text-brand underline-offset-4 hover:underline dark:text-mint sm:min-h-0">{at(at('المزيد'))}</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable || !filtered.length} title={proFilterUnavailable?at('ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.'):!filtered.length?at('بحث في المحمّل: بالاسم أو البريد أو المعرّف'):undefined} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS.map(h=>at(h)), filtered.map(publicUserRow))}><Download size={14} />{at('تصدير المعروض في المحمّل ({n} سجل، CSV)',{n:fmtNum(filtered.length)})}</Button></div></details></>} />
       {/* Only the two numbers counted on the whole set get a card. Google and 30-day activity are read off the loaded
           page, so they sit together on one sample line that says so, instead of wearing a card that reads as a total. */}
       <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
-        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? 'عدّاد الخادم: pro + active' : sourceMessage(d.sources?.subsCount) || '—'} />
+        <Stat label={at('سجلات محمّلة')} value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum, lang)} />
+        <Stat label={at('اشتراكات Pro فعّالة')} value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? at('عدّاد الخادم: pro + active') : at(sourceMessage(d.sources?.subsCount)) || at('لسه')} />
       </div>
-      <p className="mt-3 rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs leading-6 text-slate-600 dark:border-slate-600 dark:text-slate-300" role="status">المحمّل ({fmtNum(rows.length)}): Google {fmtNum(google)} ({loadedShareFoot(rows.length, google, fmtNum)}) · نشطين النهاردة {fmtNum(act.dau)}</p>
+      <p className="mt-3 rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs leading-6 text-slate-600 dark:border-slate-600 dark:text-slate-300" role="status">{at('المحمّل ({n}): Google {google} ({share}) · نشطين النهاردة {dau}',{n:fmtNum(rows.length),google:fmtNum(google),share:loadedShareFoot(rows.length,google,fmtNum,lang),dau:fmtNum(act.dau)})}</p>
       <Card className="mt-4" pad={false}>
         {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
-          <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {arDateTime(summary.asOf) || 'مفيش وقت مسجل'}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
-          {!summary.live && <Button variant="ghost" onClick={reloadSummary} disabled={summaryState === 'loading'}>{summaryState === 'loading' ? 'بيتحمّل…' : 'حدّث الملخص'}</Button>}
+          <span>{summary.live ? at('الملخص العام: قراءة حالية من الخادم') : at('الملخص العام: أرقام محفوظة من قراءة سابقة')} · {at('آخر تحديث')} {arDateTime(summary.asOf,{lang}) || at('مفيش وقت مسجل')}{!summary.live && isStale(summary) ? at(' · قديم') : ''}</span>
+          {!summary.live && <Button variant="ghost" onClick={reloadSummary} disabled={summaryState === 'loading'}>{summaryState === 'loading' ? at('بيتحمّل…') : at('حدّث الملخص')}</Button>}
         </p>}
-        {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.</p>}
+        {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">{at(at('حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.'))}</p>}
         <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
-          <FootLine at={usersPage.at} label="المستخدمون" foot={{ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }} />
-          <Button variant="ghost" onClick={reload} disabled={loading}>{loading ? 'بيتحمّل…' : 'تحديث'}</Button>
+          <FootLine at={usersPage.at} label={at('المستخدمون')} lang={lang} foot={{ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }} />
+          <Button variant="ghost" onClick={reload} disabled={loading}>{loading ? at('بيتحمّل…') : at('تحديث')}</Button>
         </p>
         <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-600 [inset-inline-start:12px]" />
-            <input type="search" dir="auto" aria-label="بحث في السجلات المحمّلة" value={q} onChange={e => setQ(e.target.value)} placeholder="بحث في المحمّل: بالاسم أو البريد أو المعرّف" className={inputCls + ' ps-9'} />
+            <input type="search" dir="auto" aria-label={at('بحث في السجلات المحمّلة')} value={q} onChange={e => setQ(e.target.value)} placeholder={at('بحث في المحمّل: بالاسم أو البريد أو المعرّف')} className={inputCls + ' ps-9'} />
           </div>
-          <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-full sm:w-auto sm:min-w-[170px]')} aria-label="طريقة التسجيل">
-            <option value="all">كل طرق التسجيل</option><option value="google.com">حسابات Google بس</option>
-            {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'google.com').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-full sm:w-auto sm:min-w-[170px]')} aria-label={at('طريقة التسجيل')}>
+            <option value="all">{at(at('كل طرق التسجيل'))}</option><option value="google.com">{at(at('حسابات Google بس'))}</option>
+            {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'google.com').map(([k, l]) => <option key={k} value={k}>{at(l)}</option>)}
           </select>
-          <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:overflow-visible sm:px-0"><Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} /></div>
+          <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:overflow-visible sm:px-0"><Segmented value={seg} onChange={setSeg} options={[['all', at('الكل')], ['active', at('نشط')], ['dormant', at('خامل')], ['pro', 'Pro']]} /></div>
         </div>
-{prov !== 'all' && <p data-testid="users-count-line" className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300"><span>{`${PROVIDER_LABELS[prov] || prov}: ${fmtNum(provRows)} من ${fmtNum(rows.length)} محمّل${rows.length ? ` · ${fmtNum(Math.round((provRows / rows.length) * 100))}%` : ''}${providerServerCount != null ? ` · على الخادم ${fmtNum(providerServerCount)}` : ''} · ${Number.isFinite(d.st?.usersTotal) ? `من ${fmtNum(d.st.usersTotal)} إجمالي` : 'الإجمالي مش متاح دلوقتي'}${usersPage.done ? '' : ' · لسه فيه صفحات مش محمّلة'}`}</span><Button variant="ghost" onClick={() => setProv('all')}>شوف الكل</Button></p>}
-        {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{sourceMessage(d.recordsError)}</p>}
-        {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} loading={loading && !loadedUsers} empty={!loading && emptyCopy ? <Empty title={emptyCopy.title} body={emptyCopy.body} /> : undefined} onRowClick={r => openUser360(r.uid)} cardRender={r => (
+{prov !== 'all' && <p data-testid="users-count-line" className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300"><span>{at('{provider}: {rows} من {loaded} محمّل{share}{server} · {total}{more}',{provider:at(PROVIDER_LABELS[prov]||prov),rows:fmtNum(provRows),loaded:fmtNum(rows.length),share:rows.length?` · ${fmtNum(Math.round((provRows/rows.length)*100))}%`:'',server:providerServerCount!=null?at(' · على الخادم {n}',{n:fmtNum(providerServerCount)}):'',total:Number.isFinite(d.st?.usersTotal)?at('من {n} إجمالي',{n:fmtNum(d.st.usersTotal)}):at('الإجمالي مش متاح دلوقتي'),more:usersPage.done?'':at(' · لسه فيه صفحات مش محمّلة')})}</span><Button variant="ghost" onClick={() => setProv('all')}>{at(at('شوف الكل'))}</Button></p>}
+        {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{at(sourceMessage(d.recordsError))}</p>}
+        {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">{at(at('ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.'))}</p> : <DataTable label={at('جدول المستخدمين')} columns={columns} rows={filtered} loading={loading && !loadedUsers} empty={!loading && emptyCopy ? <Empty title={emptyCopy.title} body={emptyCopy.body} /> : undefined} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold text-brand dark:text-mint">{accountLabel(r).name}</p>
-              {accountLabel(r).sub && <p className="block max-w-full break-all text-sm text-slate-500 dark:text-slate-400" dir={/@/.test(accountLabel(r).sub) ? 'ltr' : 'auto'} style={{ textAlign: 'start' }}>{accountLabel(r).sub}</p>}
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''} · {r.native ? 'التطبيق مثبّت' : 'جلسة ويب'} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
+              <p className="truncate font-semibold text-brand dark:text-mint">{accountLabel(r,lang).name}</p>
+              {accountLabel(r,lang).sub && <p className="block max-w-full break-all text-sm text-slate-500 dark:text-slate-400" dir={/@/.test(accountLabel(r,lang).sub) ? 'ltr' : 'auto'} style={{ textAlign: 'start' }}>{accountLabel(r,lang).sub}</p>}
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{at(shownOr(PLATFORM_LABELS[r.platform] || r.platform))}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''} · {r.native ? at('التطبيق مثبّت') : at('جلسة ويب')} · {at('آخر ظهور')} {rel(r.lastSeen || r.firstSeen,lang)}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">
-              <Badge tone={PROVIDER_LABELS[providerOf(r)] && providerOf(r) !== 'anonymous' ? 'brand' : 'neutral'}>{PROVIDER_LABELS[providerOf(r)] || `قيمة غير معروفة: ${providerOf(r)}`}</Badge>
+              <Badge tone={PROVIDER_LABELS[providerOf(r)] && providerOf(r) !== 'anonymous' ? 'brand' : 'neutral'}>{at(PROVIDER_LABELS[providerOf(r)]||'') || at('قيمة غير معروفة: {value}',{value:providerOf(r)})}</Badge>
               {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} pageSize={PAGE_SIZE} />}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3 text-xs dark:border-night-line">
-          <span role="status">{pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done })}</span>
-          {!usersPage.done && <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || !usersPage.cursor}>{paging === 'users' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>}
+          <span role="status">{pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }, lang)}</span>
+          {!usersPage.done && <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || !usersPage.cursor} title={!onLoadMore||!usersPage.cursor?at('لسه ما اتقراش'):paging&&paging!=='users'?at('بيتحمّل…'):undefined}>{paging === 'users' ? at('بيتحمّل…') : at('حمّل 50 كمان')}</Button>}
         </div>
-        {countContradiction({ loaded: loadedUsers, total: d.st?.usersTotal }) && <p role="alert" className="border-t border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">العدّاد رجع {fmtNum(d.st?.usersTotal)} والصفوف المحمّلة {fmtNum(loadedUsers)}: العدّاد أقل من المحمّل، وده تناقض مش رقم بيتعرض كأنه صح.</p>}
+        {countContradiction({ loaded: loadedUsers, total: d.st?.usersTotal }) && <p role="alert" className="border-t border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{at('العدّاد رجع {total} والصفوف المحمّلة {loaded}: العدّاد أقل من المحمّل، وده تناقض مش رقم بيتعرض كأنه صح.',{total:fmtNum(d.st?.usersTotal),loaded:fmtNum(loadedUsers)})}</p>}
       </Card>
-      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">بيتحمّل 50 سجل في المرة على كل الكولكشن بترتيب معرّف السجل، و«حمّل 50 كمان» بيكمّل من نفس المكان لحد آخر سجل — فمفيش سجل مستثنى، لا قديم ولا من غير تاريخ أول ظهور. الترتيب على الشاشة بالأحدث نشاطًا (آخر ظهور)، واللي من غير تاريخ ظهور بييجي في الآخر. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
-      {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">أدوات متقدمة</summary><div className="mt-3"><UserDirectory onOpen={openUser360}/></div></details>}
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at(at('عن الأرقام وحدودها'))}</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{at(at('بيتحمّل 50 سجل في المرة على كل الكولكشن بترتيب معرّف السجل، و«حمّل 50 كمان» بيكمّل من نفس المكان لحد آخر سجل — فمفيش سجل مستثنى، لا قديم ولا من غير تاريخ أول ظهور. الترتيب على الشاشة بالأحدث نشاطًا (آخر ظهور)، واللي من غير تاريخ ظهور بييجي في الآخر. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.'))}</p></details>
+      {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at(at('أدوات متقدمة'))}</summary><div className="mt-3"><UserDirectory lang={lang} onOpen={openUser360}/></div></details>}
     </div>
   )
 }

@@ -176,7 +176,20 @@ test('the app screen renders without a ReferenceError', async () => {
     }
 
     createRoot(w.document.getElementById('root')).render(React.createElement(Boundary, null, React.createElement(SuperApp, { theme: 'light', setTheme() {} })))
-    await new Promise(resolve => setTimeout(resolve, 1500))
+    // The app settles when its text stops changing. A fixed 1.5s sleep is a guess: on a loaded machine the
+    // bundle and the first paint take longer, and the smoke check then reads an empty body. Poll instead,
+    // with a 5s ceiling so a real hang fails with what the screen actually said.
+    const settleText = () => w.document.body.textContent.replace(/\s+/g, ' ')
+    const settleStarted = Date.now()
+    let settleLast = settleText()
+    let settleQuiet = Date.now()
+    for (;;) {
+      await new Promise(resolve => setTimeout(resolve, 25))
+      const now = settleText()
+      if (now !== settleLast) { settleLast = now; settleQuiet = Date.now(); continue }
+      if (now.trim() !== '' && Date.now() - settleQuiet >= 500) break
+      if (Date.now() - settleStarted >= 5000) throw new Error(`the app screen never settled (5000ms ceiling); it said: ${now.slice(0, 500)}`)
+    }
   } finally {
     process.off('uncaughtException', onUncaught)
     process.off('unhandledRejection', onUncaught)

@@ -1,9 +1,18 @@
 // icon is a lucide-react component name, so it looks the same on every device (no emoji fonts needed).
 // Manual expense log for the standalone "مصروفاتك" section. Local only: nothing here talks to a server.
 import { parseAmount, budgetPeriod, budgetSummary } from './budgetTotals.js'
+import { et } from './expensesI18n.js'
 
 export const EXPENSES_KEY = 'rfq_expenses_v1'
 export const EXPENSES_SETTINGS_KEY = 'rfq_expenses_settings_v1'
+/** Per-row deletion tombstones, the same key and shape the native app writes
+ *  (ExpensesLog.EXPENSES_DELETED_KEY): a JSON array of {"id","deletedAt"}.
+ *  A row deleted here stays deleted when another device's copy is restored
+ *  back into the local log. Ids are unique per row (re-adding mints a new
+ *  id), so a tombstone wins for its id. The account learns about the delete
+ *  through syncDeletion's Firestore tombstone; this sidecar is what stops
+ *  the local log itself from resurrecting the row. */
+export const EXPENSES_DELETED_KEY = 'rfq_expenses_deleted_v1'
 export const EXPENSES_TZ = 'Africa/Cairo'
 export const MAX_AMOUNT = 10000000
 
@@ -110,6 +119,41 @@ export function updateExpense(rows, id, { amount, category, note, date } = {}) {
 
 const store = storage => storage || (typeof localStorage !== 'undefined' ? localStorage : null)
 
+/** Deleted row ids with their deletion millis. An unreadable sidecar means no tombstones known. */
+export function expenseTombstones(storage) {
+  try {
+    const rows = JSON.parse(store(storage)?.getItem(EXPENSES_DELETED_KEY) || '[]')
+    const out = new Map()
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (row && typeof row.id === 'string' && row.id) {
+        const at = Number(row.deletedAt)
+        out.set(row.id, Math.max(out.get(row.id) || 0, Number.isFinite(at) ? at : 0))
+      }
+    }
+    return out
+  } catch { return new Map() }
+}
+
+/** Records id as deleted at nowMillis in the sidecar. Keeps the newest stamp per id. */
+export function recordExpenseDeletion(id, storage, nowMillis = Date.now()) {
+  const st = store(storage)
+  if (!st || !id) return false
+  try {
+    const next = expenseTombstones(st)
+    next.set(String(id), Math.max(next.get(String(id)) || 0, Number(nowMillis) || 0))
+    st.setItem(EXPENSES_DELETED_KEY, JSON.stringify(
+      [...next.entries()].sort((a, b) => a[1] - b[1]).map(([rowId, deletedAt]) => ({ id: rowId, deletedAt }))
+    ))
+    return true
+  } catch { return false }
+}
+
+/** Deletes row id: tombstone first, then the filtered list for the caller to persist. */
+export function deleteExpense(rows, id, storage, nowMillis = Date.now()) {
+  recordExpenseDeletion(id, storage, nowMillis)
+  return clean(rows).filter(r => r.id !== id)
+}
+
 export const LEGACY_EXPENSES_KEY = 'rfq_smart_expenses'
 export const LEGACY_MIGRATED_KEY = 'rfq_expenses_merged_v1'
 export const EXPENSES_CHANGED_EVENT = 'rfq-expenses-changed'
@@ -190,7 +234,8 @@ export function migrateLegacyExpenses(storage) {
         ...(old.categoryLabel ? { categoryLabel: String(old.categoryLabel).slice(0, 40) } : {})
       })
     }
-    st.setItem(EXPENSES_KEY, JSON.stringify([...current, ...added]))
+    const deleted = expenseTombstones(st)
+    st.setItem(EXPENSES_KEY, JSON.stringify([...current, ...added].filter(r => !deleted.has(r.id))))
     st.setItem(LEGACY_MIGRATED_KEY, '1')
     return added.length
   } catch { return 0 }
@@ -198,11 +243,15 @@ export function migrateLegacyExpenses(storage) {
 
 export function loadExpenses(storage) {
   migrateLegacyExpenses(storage)
-  try { return clean(JSON.parse(store(storage)?.getItem(EXPENSES_KEY) || '[]')) } catch { return [] }
+  try {
+    const deleted = expenseTombstones(storage)
+    return clean(JSON.parse(store(storage)?.getItem(EXPENSES_KEY) || '[]')).filter(r => !deleted.has(r.id))
+  } catch { return [] }
 }
 export function saveExpenses(rows, storage) {
   try {
-    store(storage)?.setItem(EXPENSES_KEY, JSON.stringify(clean(rows)))
+    const deleted = expenseTombstones(storage)
+    store(storage)?.setItem(EXPENSES_KEY, JSON.stringify(clean(rows).filter(r => !deleted.has(r.id))))
     if (typeof window !== 'undefined' && window.dispatchEvent) window.dispatchEvent(new Event(EXPENSES_CHANGED_EVENT))
     return true
   } catch { return false }
@@ -241,7 +290,7 @@ export function fmtMoney(n) {
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 /** "5 نوفمبر" for a yyyy-mm-dd key. */
 export function fmtDay(key) {
-  return isDateKey(key) ? `${+key.slice(8, 10)} ${MONTHS[+key.slice(5, 7) - 1]}` : ''
+  return isDateKey(key) ? `${+key.slice(8, 10)} ${et(MONTHS[+key.slice(5, 7) - 1])}` : ''
 }
 
 /** Strings the Android expenses widget shows. The widget zeroes itself after expPeriodEnd, because entries can only be added inside the app. */
@@ -252,10 +301,10 @@ export function expensesWidgetData(storage, now = new Date()) {
   if (!period) return {}
   const s = summarize(loadExpenses(storage), period, todayKey)
   return {
-    expTitle: '💸 مصروفاتك',
-    expMain: `${fmtMoney(s.spent)} ج.م`,
-    expSub: s.count ? `من ${fmtDay(period.start)} · ${s.count} عملية` : `من ${fmtDay(period.start)} · لسه مفيش مصروفات`,
-    expToday: `النهارده ${fmtMoney(s.today)} ج.م`,
+    expTitle: et('💸 مصروفاتك'),
+    expMain: et('{amount} ج.م', { amount: fmtMoney(s.spent) }),
+    expSub: s.count ? et('من {start} · {count} عملية', { start: fmtDay(period.start), count: s.count }) : et('من {start} · لسه مفيش مصروفات', { start: fmtDay(period.start) }),
+    expToday: et('النهارده {amount} ج.م', { amount: fmtMoney(s.today) }),
     expPeriodEnd: period.end,
     expPeriodStart: period.start,
     expSpentNum: String(s.spent),
@@ -267,7 +316,6 @@ export function expensesWidgetData(storage, now = new Date()) {
 /** The home card counts the period the widget counts: it starts on the day the user chose, so the card
     may not call it a month, and it is a cycle sum, not a lifetime total. */
 export function expensesCardCaption(widget,empty){
-  const from=fmtDay(widget?.expPeriodStart)
-  const base=from?`مصروف الدورة من ${from}`:'مصروف الدورة'
-  return empty?`${base} · لسه مفيش مصروفات`:`${base} · والتفاصيل في Pro`
+  // Ahmed: the home card is today's number only; the cycle/month detail lives inside Expenses.
+  return empty?et('مصروفات النهارده · لسه مفيش مصروفات'):et('مصروفات النهارده')
 }

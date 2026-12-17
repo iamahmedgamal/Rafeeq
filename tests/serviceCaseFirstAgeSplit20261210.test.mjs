@@ -15,7 +15,7 @@ test('the case comes before the price and the papers', () => {
   assert.ok(needCase > 0, 'the screen still computes whether a case is missing')
   assert.ok(gate > needCase, 'and hides the rest behind that answer')
   const chooser = app.indexOf('data-testid="service-pick-case"')
-  assert.ok(chooser > 0 && chooser < app.indexOf('aria-label="نوع الطلب والسعر"'), 'the line above the chooser comes before the price section')
+  assert.ok(chooser > 0 && chooser < app.indexOf('aria-label={ts("نوع الطلب والسعر")}'), 'the line above the chooser comes before the price section')
 })
 
 test('the passport cases are the age split, in the data', () => {

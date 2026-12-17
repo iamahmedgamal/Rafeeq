@@ -23,14 +23,14 @@ test('every summary key the strip renders is a key summaryModel carries', () => 
 })
 
 test('every number appears once, and the heading names what the big number actually holds', () => {
-  const people = strip.slice(strip.indexOf('الاستخدام'), strip.indexOf('التطبيق والنشاط'))
+  const people = strip.slice(strip.indexOf("at('الاستخدام')"), strip.indexOf("at('التطبيق')"))
   // 464 of the 520 opens carry no account at all, so the heading says opens, not accounts.
   // Rewritten when the live panel showed 583 = 5 Google + 527 anonymous + 0 password + 51 unmarked: the tile is a
   // count of account records, and naming it app opens made it disagree with the «أول فتح» cell below.
   assert.ok(people.includes('سجلات الحساب'), 'the total is named for what it counts')
   assert.ok(!people.includes('فتحات التطبيق'), 'app opens is not what this number counts')
   assert.ok(!strip.includes('الناس'), 'the section header no longer calls app opens people')
-  assert.ok(!strip.includes("'سجلات الحساب'"), 'the heading no longer claims a category the number does not hold')
+  assert.ok(!strip.includes("label='سجلات الحساب'") && !strip.includes("label={at('سجلات الحساب')}"), 'the heading no longer claims a category the number does not hold')
   assert.ok(!strip.includes('accountSplit'), 'the line that repeated 464 under the total is gone')
   for (const key of ['usersTotal', 'usersGoogle', 'usersAnonymous', 'usersPassword', 'usersUnsplit'])
     assert.ok(people.includes(`s.${key}`), `${key} belongs in the people half`)
@@ -44,7 +44,7 @@ test('every number appears once, and the heading names what the big number actua
 test('the app section states first-open, and stops counting download clicks as app activity', () => {
   // The old cell was labelled الأحداث and counted the whole events collection, which is one first-open row per browser
   // plus one row per click on the site's download link. A click is a website fact, not activity inside the app.
-  const app = strip.slice(strip.indexOf('>التطبيق'))
+  const app = strip.slice(strip.indexOf("at('التطبيق')"))
   // Rewritten when the first-open cell began preferring the production-only count: the number is still first-open and
   // still comes from installs, now through installsProd when the server can count it.
   assert.ok(strip.includes('s.installsProd') && strip.includes('s.installs'), 'first-open is built from installs, preferring the production count')
@@ -57,7 +57,7 @@ test('the app section states first-open, and stops counting download clicks as a
 
 test('a key the server could not count still says why, instead of leaving a dash to interpret', () => {
   // One line per cell: the state is the cell's line, and the cause travels as its tooltip.
-  assert.ok(strip.includes('nullState(value, why)'))
+  assert.ok(strip.includes('nullState(value, why, lang)'))
   assert.ok(strip.includes('title={st.detail || undefined}'), 'the cause is still there, on hover')
   assert.ok(!strip.includes('.line}'), 'no second line repeats the state')
   // The wording moved into summaryModel so one reason reads the same on every screen.

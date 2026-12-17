@@ -37,7 +37,7 @@ export function addDays(dateKey, count) {
 // cannot compute the method. A time the sun never reaches (a polar summer) is null, not a guess: the
 // high-latitude rule fills it, and a day the rule cannot fill carries a warning instead of a clock
 // (utils/highLatitude.js).
-export function localTimings({ dateKey, latitude, longitude, timezone, method }) {
+export function localTimings({ dateKey, latitude, longitude, timezone, method, asrFactor = 1 }) {
   const params = prayerMethodParams(method)
   if (!params) return null
   const sun = solarDay({ dateKey, latitude, longitude, timezone })
@@ -56,7 +56,7 @@ export function localTimings({ dateKey, latitude, longitude, timezone, method })
     Fajr: clock(shift(at(params.fajrAngle, false), offset.Fajr)),
     Sunrise: clock(shift(sun.sunrise, offset.Sunrise)),
     Dhuhr: clock(shift(sun.transit, offset.Dhuhr)),
-    Asr: clock(shift(sun.timeAtAsr(1), offset.Asr)),
+    Asr: clock(shift(sun.timeAtAsr(asrFactor === 2 ? 2 : 1), offset.Asr)),
     Maghrib: clock(maghrib),
     Isha: clock(isha),
   }
@@ -66,14 +66,14 @@ export function localTimings({ dateKey, latitude, longitude, timezone, method })
 // provider calendar: dateKey, timezone, timings, method. The Hijri date is left empty on purpose —
 // Egypt's day comes from Dar al-Ifta's announcement (utils/hijriEgypt.js), and for anywhere else a
 // calculated Hijri date would be this app asserting a month start nobody announced.
-export function localPrayerDays({ startDateKey, latitude, longitude, timezone, method, days = LOCAL_HORIZON_DAYS }) {
+export function localPrayerDays({ startDateKey, latitude, longitude, timezone, method, days = LOCAL_HORIZON_DAYS, asrFactor = 1 }) {
   const params = prayerMethodParams(method)
   if (!params || !timezone) return null
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null
   const calendar = []
   for (let index = 0; index < days; index++) {
     const dateKey = addDays(startDateKey, index)
-    const timings = localTimings({ dateKey, latitude, longitude, timezone, method })
+    const timings = localTimings({ dateKey, latitude, longitude, timezone, method, asrFactor })
     if (!timings) continue
     calendar.push({
       dateKey, timezone, timings, hijri: '', date: dateKey,
@@ -120,10 +120,14 @@ export function localTimeZone(location, cachedZone = '', now = new Date()) {
 // worldwide default this app already prints for a country with no published body. A method this app
 // cannot compute comes back as is and the caller falls back to the provider.
 export function localMethodId(location, timezone = '') {
-  const picked = Number(location?.method)
-  if (Number.isFinite(picked) && picked > 0) return picked
+  // Method 0 (Jafari) is a real method id, not "nothing picked": a > 0 test silently
+  // recomputed a picked Jafari day with the country's method instead. An absent pick
+  // (null/undefined/'') is what means nothing was picked.
+  const raw = location?.method
+  const picked = raw === null || raw === undefined || raw === '' ? NaN : Number(raw)
+  if (Number.isFinite(picked) && picked >= 0) return picked
   const code = String(location?.countryCode || countryForTimeZone(timezone) || '').toUpperCase()
   const method = Number(code ? prayerCountry(code)?.method : NaN)
-  if (Number.isFinite(method) && method > 0) return method
+  if (Number.isFinite(method) && method >= 0) return method
   return timezone === 'Africa/Cairo' ? 5 : 3
 }

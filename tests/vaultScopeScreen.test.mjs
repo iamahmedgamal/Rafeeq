@@ -100,6 +100,27 @@ const seedVault = (store, scope) => {
   store.setItem(`rfq_vault_active::${scope}`, JSON.stringify(['doc-1']))
 }
 
+// The screen settles when its text stops changing: a fixed sleep is a race on a loaded machine, where the
+// esbuild bundle and the storage read take longer than any number picked in advance. Poll for a still
+// screen, with a hard ceiling so a real hang fails loudly with what the screen actually said.
+const SETTLE_QUIET_MS = 300
+const SETTLE_CEILING_MS = 5000
+async function settled(w, label) {
+  const text = () => w.document.body.textContent.replace(/\s+/g, ' ')
+  const started = Date.now()
+  let last = text()
+  let quietSince = Date.now()
+  for (;;) {
+    await new Promise(resolve => setTimeout(resolve, 25))
+    const now = text()
+    if (now !== last) { last = now; quietSince = Date.now(); continue }
+    if (now.trim() !== '' && Date.now() - quietSince >= SETTLE_QUIET_MS) return w
+    if (Date.now() - started >= SETTLE_CEILING_MS) {
+      throw new Error(`the screen never settled while waiting for ${label} (${SETTLE_CEILING_MS}ms ceiling); screen said: ${now.slice(0, 500)}`)
+    }
+  }
+}
+
 // Mount the screen with nobody signed in yet, then settle the session on `user` and let the screen react.
 async function mountAndSettle(dom, user) {
   const w = dom.window
@@ -108,13 +129,13 @@ async function mountAndSettle(dom, user) {
   w.Storage.prototype.getItem = function (key) { reads.push(String(key)); return original.call(this, key) }
 
   createRoot(w.document.getElementById('root')).render(React.createElement(Vault))
-  await new Promise(resolve => setTimeout(resolve, 80))
+  await settled(w, 'the vault screen to render')
 
   reads.length = 0
   const auth = globalThis.__AUTH__
   auth.currentUser = user
   if (auth._ready) auth._ready()
-  await new Promise(resolve => setTimeout(resolve, 500))
+  await settled(w, 'the vault screen to read the session')
 
   return { reads, text: w.document.body.textContent.replace(/\s+/g, ' ') }
 }

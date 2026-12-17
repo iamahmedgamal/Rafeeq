@@ -37,12 +37,12 @@ test('the warning says what the switch now does, and that the page itself stays 
   assert.match(admin, /landingPricingState==='ok'&&landingPricing&&landingPricing\.instapayEnabled===false&&landingPricing\.paypalEnabled===false&&/, 'only when the read landed and both methods are off')
   assert.match(admin, /المفتاح ده بيخص لينك «ادعمنا» في تذييل الموقع\. اللينك مش بيظهر دلوقتي لأن إنستاباي وباي بال مقفولين في «الاشتراكات والمدفوعات»\. افتح طريقة دفع واحدة على الأقل، واللينك هيظهر في التذييل حسب المفتاح\./, 'the sentence names the link, the reason and the fix')
   assert.equal(/بلوك الدعم مش بيظهر على الموقع/.test(admin), false, 'the old block wording is gone')
-  assert.match(admin, /صفحة الدعم نفسها بتفضل شغالة على <bdi dir="ltr">\/support\/<\/bdi>/, 'the page staying up is said out loud')
-  assert.match(admin, /onClick=\{\(\)=>go\('promos'\)\}>افتح الاشتراكات والمدفوعات</, 'it points at the pricing screen')
+  assert.match(admin, /صفحة الدعم نفسها بتفضل شغالة على'\)\} <bdi dir="ltr">\/support\/<\/bdi>/, 'the page staying up is said out loud')
+  assert.match(admin, /onClick=\{\(\)=>go\('promos'\)\}>\{at\(at\('افتح الاشتراكات والمدفوعات'\)\)\}<\/Button>/, 'it points at the pricing screen')
 })
 
 test('a failed read says it could not confirm instead of leaving the row looking enabled', () => {
   assert.match(admin, /landingPricingState==='error'&&/, 'the third state has its own branch')
   assert.match(admin, /مش قادرين نتأكد إن طريقة دفع مفتوحة، فمش بنقدر نقول إن لينك الدعم بيظهر ولا لأ\./, 'it says it could not confirm')
-  assert.match(admin, /onClick=\{\(\)=>setLandingPricingTry\(n=>n\+1\)\}>اقرأ الاشتراكات تاني</, 'and offers the read again')
+  assert.match(admin, /onClick=\{\(\)=>setLandingPricingTry\(n=>n\+1\)\}>\{at\(at\('اقرأ الاشتراكات تاني'\)\)\}<\/Button>/, 'and offers the read again')
 })

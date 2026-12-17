@@ -60,7 +60,7 @@ test('the home card is the first row the panel would draw, never a ghost', () =>
 
 test('App.jsx counts, draws and previews from the one list', () => {
   assert.ok(app.includes('const liveTrips=tripsWithService(trips,byId)'), 'one list for the basket')
-  assert.ok(app.includes('{liveTrips.length?`مشاويري (${liveTrips.length})`'), 'the button counts that list')
+  assert.ok(app.includes("{liveTrips.length?ts('مشاويري ({count})', {count: liveTrips.length})"), 'the button counts that list')
   assert.equal(app.includes('{trips.length?`مشاويري (${trips.length})`'), false, 'and no longer the raw array length')
   assert.ok(app.includes('tripRows(liveTrips,'), 'the panel draws that list')
   assert.equal(app.includes('nextTripRow'), false, 'the card is picked in HomeHub from the same helper, not here')

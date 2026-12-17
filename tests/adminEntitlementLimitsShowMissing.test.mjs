@@ -15,13 +15,13 @@ test('one formatter decides that a missing limit is not text and not a zero',()=
 })
 
 test('the preview drops the row for a missing limit instead of leaving the separator bare',()=>{
-  assert.match(source,/Object\.keys\(fields\)\.filter\(key=>shownLimit\(draft\[key\]\)!==null\)\.map\(key=><li key=\{key\}>\{fields\[key\]\} · \{shownLimit\(draft\[key\]\)\}<\/li>\)/,'a missing limit renders no row')
-  assert.ok(!source.includes('{fields[key]} · {draft[key]}'),'the bare value is gone from the preview')
+  assert.match(source,/Object\.keys\(fields\)\.filter\(key=>shownLimit\(draft\[key\]\)!==null\)\.map\(key=><li key=\{key\}>\{at\(fields\[key\]\)\} · \{shownLimit\(draft\[key\]\)\}<\/li>\)/,'a missing limit renders no row')
+  assert.ok(!source.includes('{at(fields[key])} · {draft[key]}'),'the bare value is gone from the preview')
 })
 
 test('the publish confirmation drops the row for a missing limit too',()=>{
-  assert.match(source,/Object\.entries\(fields\)\.filter\(\(\[key\]\)=>shownLimit\(review\?\.value\?\.\[key\]\)!==null\)\.map\(\(\[key,label\]\)=><span className="block" key=\{key\}>\{label\}: \{shownLimit\(review\?\.value\?\.\[key\]\)\}<\/span>\)/,'a missing limit renders no row in the confirmation')
-  assert.ok(!source.includes('{label}: {review?.value?.[key]}'),'the bare value is gone from the confirmation')
+  assert.match(source,/Object\.entries\(fields\)\.filter\(\(\[key\]\)=>shownLimit\(review\?\.value\?\.\[key\]\)!==null\)\.map\(\(\[key,label\]\)=><span className="block" key=\{key\}>\{at\(label\)\}: \{shownLimit\(review\?\.value\?\.\[key\]\)\}<\/span>\)/,'a missing limit renders no row in the confirmation')
+  assert.ok(!source.includes('{at(label)}: {review?.value?.[key]}'),'the bare value is gone from the confirmation')
 })
 
 test('a zero is still shown as zero, and a missing value is never read as one',()=>{
@@ -37,9 +37,9 @@ test('a zero is still shown as zero, and a missing value is never read as one',(
 
 test('the versions count line reads as a sentence',()=>{
   // The line a person reads is the count and nothing else; the batch size and the ordering ride on its tooltip.
-  assert.match(source,/title="15 في الدفعة[^"]*">محمّل \{history\.length\} إصدار\./)
+  assert.match(source,/title=\{at\('15 في الدفعة[^']*'\)\}>\{at\('محمّل \{count\} إصدار\.',\{count:history\.length\}\)\}/)
   assert.ok(!source.includes('إصدار،15في الدفعة'),'the run-together batch size is gone')
-  assert.ok(!/محمّل \{history\.length\} إصدار، 15 في الدفعة/.test(source),'the batch size no longer sits in the visible sentence')
+  assert.ok(!/محمّل \{count\} إصدار، 15 في الدفعة/.test(source),'the batch size no longer sits in the visible sentence')
 })
 test('a limit the server would clamp away is reported before publishing',()=>{
   assert.equal(entitlementIssues({}).length,14,'every missing limit is reported, never assumed')
@@ -53,8 +53,8 @@ test('a limit the server would clamp away is reported before publishing',()=>{
 test('the screen blocks publishing while a limit is out of range, and names it',()=>{
   assert.match(source,/const limitIssues=kind==='entitlements'\?entitlementIssues\(draft\):\[\]/)
   assert.match(source,/حد خارج المسموح/,'the line says how many limits are wrong')
-  assert.match(source,/والمسموح من \$\{min\} إلى \$\{max\}/,'the allowed range is written in words, so an RTL paragraph cannot flip 1 to 3 into 3 to 1')
-  assert.ok(!/والمسموح \$\{min\}–\$\{max\}/.test(source),'no dash between the two numbers')
+  assert.match(source,/والمسموح من \{min\} إلى \{max\}'/,'the allowed range is written in words, so an RTL paragraph cannot flip 1 to 3 into 3 to 1')
+  assert.ok(!/والمسموح \{min\}–\{max\}/.test(source),'no dash between the two numbers')
   assert.ok(!/[0-9\u0660-\u0669]\s*[–—-]\s*[0-9\u0660-\u0669]/.test(source),'and no number-dash-number range anywhere in the file')
   assert.match(source,/disabled=\{busy\|\|version===null\|\|!previewCurrent\|\|limitIssues\.length>0\}/,'publish is disabled, not merely warned about')
 })

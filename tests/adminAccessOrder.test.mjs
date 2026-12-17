@@ -12,12 +12,12 @@ const users = readFileSync(new URL('../src/admin/AdminUsers.jsx', import.meta.ur
 // the queue card's permission gate and tickets shortcut, the once-per-session load and the user labels.
 
 test('the sidebar search is a form: Enter opens the single match, and a clear button empties it', () => {
-  assert.match(nav, /<form role="search" aria-label="بحث في أقسام لوحة التحكم"[^>]*onSubmit=\{event\s*=>\s*\{\s*event\.preventDefault\(\);\s*if\s*\(needle\s*&&\s*matches\.length\s*===\s*1\)\s*go\(matches\[0\]\[0\]\)\s*\}\}/, 'Enter opens a single result and never a guess')
+  assert.match(nav, /<form role="search" aria-label=\{at\('بحث في أقسام لوحة التحكم'\)\}[^>]*onSubmit=\{event\s*=>\s*\{\s*event\.preventDefault\(\);\s*if\s*\(needle\s*&&\s*matches\.length\s*===\s*1\)\s*go\(matches\[0\]\[0\]\)\s*\}\}/, 'Enter opens a single result and never a guess')
   assert.match(nav, /enterKeyHint="go"/, 'the phone keyboard offers Go')
-  assert.match(nav, /aria-label="امسح البحث"/, 'the clear button is named')
+  assert.match(nav, /aria-label=\{at\('امسح البحث'\)\}/, 'the clear button is named')
   assert.match(nav, /event\.currentTarget\.form\?\.querySelector\('input'\)\?\.focus\(\);\s*setSearch\(''\)/, 'clearing returns focus to the field')
   assert.match(nav, /نتيجة واحدة · Enter للفتح/, 'one result says Enter opens it')
-  assert.match(nav, /\$\{matches\.length\} نتائج/, 'more than one result shows the count')
+  assert.match(nav, /at\('\{count\} نتائج', \{ count: matches\.length \}\)/, 'more than one result shows the count')
 })
 
 test('the sidebar list scrolls itself, and its sections are separated', () => {
@@ -53,8 +53,9 @@ test('the queue figure counts sections and says so', () => {
   // 2026-12-09: the value and the line under it moved into queueCardState() so that a render test can check what
   // a person actually sees (tests/overviewQueueCardRenders.test.mjs). This guard names the same two things at the
   // card's call site instead of matching the expression that used to be inline.
-  assert.match(overview, /<Stat label="أقسام فيها شغل مستني" value=\{typeof queueCard\.value==='number'\?fmtNum\(queueCard\.value\):queueCard\.value\}/, 'the label matches the number, and an unknown count is a named state')
-  assert.match(overview, /foot=\{queueCard\.foot\|\|undefined\}/, 'the foot comes from the same decision as the value')
+  assert.match(overview, /<Stat lang=\{lang\} label=\{at\('أقسام فيها شغل مستني'\)\} value=\{typeof queueCard\.value==='number'\?fmtNum\(queueCard\.value\):at\(queueCard\.value\)\}/, 'the label matches the number, and an unknown count is a named state')
+  assert.match(overview, /foot=\{queueFoot\|\|undefined\}/, 'the foot comes from the same decision as the value')
+  assert.match(overview, /const queueFoot = !queue\.length \|\| !measuredQueues\.length[\s\S]*?at\('اتراجع \{read\} من \{total\} أقسام', \{ read: measuredQueues\.length, total: queue\.length \}\)/, 'the foot is the same read/total wording, through at()')
   assert.match(overview, /const queueCard = queueCardState\(\{ queueTotal: queue\.length, measured: measuredQueues\.length, needs: measuredQueues\.filter\(value => value > 0\)\.length \}\)/, 'the card reads its state from queueCardState')
 })
 
@@ -65,8 +66,8 @@ test('the overview still reads once per session, and adds no read', () => {
 
 test('a user address is readable in full in the card, and the labels are still ours', () => {
   assert.match(users, /import \{ accountLabel, shownOr \} from '\.\/userRowLabel'/, 'the row labels stay')
-  assert.match(users, /className="block max-w-full break-all text-sm text-slate-500 dark:text-slate-400" dir=\{\/@\/\.test\(accountLabel\(r\)\.sub\) \? 'ltr' : 'auto'\}/, 'the address wraps instead of truncating, and only an address is forced LTR')
-  assert.match(users, /<p className="truncate font-semibold text-brand dark:text-mint">\{accountLabel\(r\)\.name\}<\/p>/, 'the name line is unchanged')
+  assert.match(users, /className="block max-w-full break-all text-sm text-slate-500 dark:text-slate-400" dir=\{\/@\/\.test\(accountLabel\(r,lang\)\.sub\) \? 'ltr' : 'auto'\}/, 'the address wraps instead of truncating, and only an address is forced LTR')
+  assert.match(users, /<p className="truncate font-semibold text-brand dark:text-mint">\{accountLabel\(r,lang\)\.name\}<\/p>/, 'the name line is unchanged')
 })
 
 // 2026-12-14: the dedupe is gone from the merged tree - a section whose label equals its only screen's label now

@@ -11,7 +11,7 @@ const source = fs.readFileSync(new URL('../src/admin/AdminBrandReference.jsx', i
 // card face for a ruled row and the internal «مش عارف» for a row nobody ruled on.
 test('admin review list takes the verdict word from the app card face, not from the tier kind', () => {
   assert.match(source, /import \{ brandAdminVerdictWord \} from '\.\.\/utils\/brandPresentation'/)
-  assert.match(source, /const verdictWord = row => brandAdminVerdictWord\(row \|\| null\)/)
+  assert.match(source, /const verdictWord = \(row, lang='ar'\) => brandAdminVerdictWord\(row \|\| null, lang\)/)
   assert.doesNotMatch(source, /tierWord/)
   assert.doesNotMatch(source, /kind === 'boycott'/)
 })

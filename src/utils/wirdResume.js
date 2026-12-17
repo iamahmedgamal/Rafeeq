@@ -1,3 +1,4 @@
+import { wt } from './worshipI18n.js'
 // «كمّل وردك» — resume the Quran reading or the last listened ayah.
 //
 // Everything here lives on the device only (localStorage); nothing is sent
@@ -150,7 +151,7 @@ function stripSurahPrefix(name) {
   const text = String(name || '').trim()
   if (!text) return ''
   const [first, ...rest] = text.split(/\s+/)
-  if (first.replace(AR_MARKS, '') === 'سورة' && rest.length) return rest.join(' ')
+  if (first.replace(AR_MARKS, '') === wt("سورة") && rest.length) return rest.join(' ')
   return text
 }
 
@@ -158,7 +159,7 @@ function stripSurahPrefix(name) {
 export function wirdResumeLabel(resume) {
   if (!resume?.page) return ''
   const surah = stripSurahPrefix(cleanText(resume.surahName, 40))
-  return surah ? `صفحة ${resume.page} · سورة ${surah}` : `صفحة ${resume.page}`
+  return surah ? wt("صفحة {page} · سورة {surah}", {page: (resume.page), surah: (surah)}) : wt("صفحة {n}", {n: (resume.page)})
 }
 // The home shortcut prints the page in its own badge, so the line under the title carries the surah alone: one
 // number, once. Ahmed, 8 Dec: the card showed 294 as a badge and «صفحة 294» under it. With no surah name the line
@@ -166,5 +167,5 @@ export function wirdResumeLabel(resume) {
 export function wirdSurahLabel(resume) {
   if (!resume?.page) return ''
   const surah = stripSurahPrefix(cleanText(resume.surahName, 40))
-  return surah ? `سورة ${surah}` : 'تابع من حيث وقفت'
+  return surah ? wt("سورة {name}", {name: (surah)}) : wt("تابع من حيث وقفت")
 }

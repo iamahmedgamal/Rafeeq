@@ -206,7 +206,7 @@ export const DEFAULT_SMART_TEMPLATES=[
   // category the notice never names (it opened «الاستخارة وأدعية الحاجة والفرج» while the words say
   // salawat and du'a). With no intent the press opens the worship section itself. The wording is Muse's final
   // text of 16 Dec, which supersedes the earlier chat wording.
-  {id:'friday_salawat',cat:'smartGeneral',enabled:true,hour:15,minute:30,weekday:6,title:'✨ ساعة استجابة',body:'أكثروا من الصلاة على النبي ﷺ والدعاء.',targetTab:'worship'},
+  {id:'friday_salawat',cat:'smartGeneral',enabled:true,hour:15,minute:30,weekday:6,title:'ساعة استجابة يوم الجمعة',body:'أكثروا من الصلاة على النبي ﷺ والدعاء.',targetTab:'worship'},
   {id:'services_tip',cat:'smartServices',enabled:false,hour:18,minute:0,weekday:0,title:'📋 خدماتك وفواتيرك بدون طوابير',body:'راجع خطوات وأوراق المصالح الحكومية أو احسب فاتورة الكهرباء والمياه من رفيق.',targetTab:'services'}
 ]
 

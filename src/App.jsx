@@ -19,6 +19,7 @@ import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
 import OfficesDirectoryAll from './components/OfficesDirectoryAll'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
+import {latinDigitsDeep} from './utils/digits.js'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import {submissionChannel,serviceChannel,UNSETTLED_LINE,feeCaveat,feeAskLine,papersFootnote} from './utils/submissionChannel'
@@ -128,7 +129,7 @@ import ConfirmModal from './components/ui/ConfirmModal'
 import FirstRunPermissions from './components/FirstRunPermissions'
 import GoogleSignInButton from './components/GoogleSignInButton'
 import { announceNotificationPermission, onNotificationPermission, readNotificationPermission, shouldAskForNotifications } from './utils/permissionTruth'
-import {useAppLang} from './utils/i18n'
+import {useAppLang,getSavedLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import AdhanPicker from './components/AdhanPicker'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
@@ -142,6 +143,9 @@ import {pushRecentSection} from './utils/recentSections'
 import { normalizePlace, haversineKm } from './utils/placesSchema'
 import { fillInviteCode } from './utils/inviteMessage'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
+import {homeProfileText} from './utils/homeProfileI18n'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 const Vault=lazy(()=>import('./components/Vault'))
 const RewardsCenter=lazy(()=>import('./components/RewardsCenter'))
 const Community=lazy(()=>import('./components/Community'))
@@ -172,10 +176,10 @@ const SVC_CATS={
   'أحوال مدنية':['id-card','birth-cert','family-record','marriage-doc','death-cert','id-lost','address-change','criminal-record','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','cairo-giza-civil-malls'],
   'مرور ومركبات':['driving','driving-renew','lost-driving-license','car-license-renewal','vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-data-certificate','vehicle-ownership-transfer','traffic-fines','cairo-giza-traffic-units'],
   'جوازات وتجنيد':['passport','passport-renew','military-cert','travel-permit','travel-movements-cert','travel-declaration-family','cairo-giza-passport-offices'],
-  'تأمينات وتموين':['insurance','work-stub','ration-card','integrated-card','post-services','poison-centers','ration-card-service','social-insurance-print','work-stub-profession-change','work-stub-verify','takaful'],
+  'تأمينات وتموين':['insurance','work-stub','ration-card','integrated-card','post-services','ration-card-service','social-insurance-limits','social-insurance-print','work-stub-profession-change','work-stub-verify','takaful'],
   'توثيق وتوكيلات':['notary','legal-aid-notary','car-poa','marital-affairs-poa','notary-appointment-booking','property-dispositions-cert','mfa-attestation','civil-case-filing-lawyer','case-inquiries-lawyer','case-data-inquiry'],
-  'ضرائب وأعمال':['tax-card','tax-card-extract','commercial-reg','gafi-company','e-invoice-receipt','work-permit','practice-license','skill-measure-cert','real-estate-tax'],
-  'عدادات وفواتير':['smart-electricity-meter','power-bill-installment','water-meter-install']
+  'ضرائب وأعمال':['tax-card','tax-card-extract','commercial-reg','gafi-company','e-invoice-receipt','work-permit','practice-license','skill-measure-cert','real-estate-tax','income-tax','iscore-bounced-cheques','iscore-credit-report','gafi-dsid3','gafi-dsid6'],
+  'عدادات وفواتير':['smart-electricity-meter','power-bill-installment','water-meter-install','electricity-tariff','water-tariff','fuel-prices']
 }
 const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد عائلي','family-record'],['زواج','marriage-doc'],['وفاة','death-cert'],['فيش','criminal-record'],['تجنيد','military-cert'],['جيش','military-cert'],['تأمين','insurance'],['جواز','passport'],['رخصة','driving'],['تموين','ration-card'],['إقامة','address-change']]
 
@@ -196,9 +200,9 @@ function ClampText({text,limit=220}){
   return <>{open?full:full.slice(0,limit).trimEnd()+'… '}<button type="button" onClick={()=>setOpen(v=>!v)} className="font-bold text-brand dark:text-mint">{open?'اقفل':'اقرا الباقي'}</button></>
 }
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
-  const [itemsBase,setItems]=useState(BUILTIN),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list'),[placesAsk,setPlacesAsk]=useState(0)
+  const [itemsBase,setItems]=useState(()=>BUILTIN.map(row=>latinDigitsDeep(row))),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list'),[placesAsk,setPlacesAsk]=useState(0)
   const [cloudFields,setCloudFields]=useState({})
-  const [q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[catOpen,setCatOpen]=useState(false)
+  const [q,setQ]=useState(''),[cat,setCat]=useState(ts('الكل')),[catOpen,setCatOpen]=useState(false)
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
   const [feePick,setFeePick]=useState({})
   // Adding to مشاويري used to show nothing but the button label flipping. The toast says it once and fades.
@@ -211,7 +215,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
   const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>{const v=lsJ('rfq_trips',[]);return Array.isArray(v)?v:[]})
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
-  useEffect(()=>{loadRefCollection('services').then(fs=>{const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}).catch(()=>{})},[])
+  useEffect(()=>{loadRefCollection('services').then(fs=>{const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged.map(row=>latinDigitsDeep(row)));setCloudFields(remoteServiceFields(fs))}}).catch(()=>{})},[])
   // Storing a basket that has rows in it is what makes this device one that has held a basket, and that
   // is the only evidence the one-time cleanup accepts before it deletes anything on the account.
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>{lsS('rfq_trips',trips);if(trips.length)markBasketHeld(localStorage)},[trips])
@@ -259,7 +263,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(docText(t),s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
-      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}
+      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('إزاي أطلعها؟')}</button>}
     </div>}
 
   if(view==='trips'){
@@ -271,31 +275,31 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const {missing}=missingTripDocs(tripRows(liveTrips,byId,varsOf),docHave)
     const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
     return <div className="space-y-3">
-      <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2>{!!rows.length&&<button type="button" data-testid="basket-clear" onClick={()=>{haptic(8);setClearAsk(true)}} className="text-xs font-bold text-slate-500 underline dark:text-slate-400">امسح سلة الحساب</button>}</div>
-      <ConfirmModal open={clearAsk} danger title="امسح سلة الحساب" message="هيتشال كل اللي في السلة على حسابك، ومش هيرجع." confirmText="امسح" cancelText="إلغاء" onConfirm={async()=>{setClearAsk(false);const r=await clearBasketNow();if(r?.ok){setTrips([]);flashTrip('اتفضّت المشاويري')}else flashTrip(r?.reason==='not-signed-in'||r?.reason==='no-client'?'محتاج تسجل دخول عشان تمسح من الحساب':'مقدرناش نمسح سلة الحساب، جرّب تاني')}} onCancel={()=>setClearAsk(false)}/>
+      <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">{ts('رجوع')}</button><h2 className="flex-1 text-sm font-bold">{ts('مشاويري')}</h2>{!!rows.length&&<button type="button" data-testid="basket-clear" onClick={()=>{haptic(8);setClearAsk(true)}} className="text-xs font-bold text-slate-500 underline dark:text-slate-400">{ts('امسح سلة الحساب')}</button>}</div>
+      <ConfirmModal open={clearAsk} danger title={ts("امسح سلة الحساب")} message={ts("هيتشال كل اللي في السلة على حسابك، ومش هيرجع.")} confirmText={ts("امسح")} cancelText={ts("إلغاء")} onConfirm={async()=>{setClearAsk(false);const r=await clearBasketNow();if(r?.ok){setTrips([]);flashTrip(ts('اتفضّت المشاويري'))}else flashTrip(r?.reason==='not-signed-in'||r?.reason==='no-client'?ts('محتاج تسجل دخول عشان تمسح من الحساب'):ts('مقدرناش نمسح سلة الحساب، جرّب تاني'))}} onCancel={()=>setClearAsk(false)}/>
       {!!rows.length&&(()=>{const gone=rows.some(r=>r.v?.removedVariant),n=Object.keys(missing).length,ready=!gone&&n===0
-        return <section aria-label="قبل ما تنزل" className={cardCls+' space-y-1 text-sm'}>
-          <p className="font-bold">قبل ما تنزل</p>
-          <p className={ready?'text-emerald':'text-slate-600 dark:text-slate-300'}>{gone?'فيه حالة اتحذفت من الخدمة. افتحها وراجع الأوراق الأول.':ready?'أوراقك كلها متعلّم عليها. راجع الرسوم قبل الدفع، لأنها بتتغير.':`لسه ناقصك ${n} ${n>10?'ورقة':'ورق'} من الأوراق المطلوبة. التفاصيل تحت.`}</p>
+        return <section aria-label={ts("قبل ما تنزل")} className={cardCls+' space-y-1 text-sm'}>
+          <p className="font-bold">{ts('قبل ما تنزل')}</p>
+          <p className={ready?'text-emerald':'text-slate-600 dark:text-slate-300'}>{gone?ts('فيه حالة اتحذفت من الخدمة. افتحها وراجع الأوراق الأول.'):ready?ts('أوراقك كلها متعلّم عليها. راجع الرسوم قبل الدفع، لأنها بتتغير.'):ts('لسه ناقصك {count} {documents} من الأوراق المطلوبة. التفاصيل تحت.', {count: n, documents: n>10?ts('ورقة'):ts('ورق')})}</p>
         </section>})()}
-      {!rows.length&&<EmptyState title="مفيش مشاوير لسه." description="افتح أي مصلحة، اختار اللي عايز تعمله، واضغط «ضيف لمشاويري»." action={<button type="button" onClick={()=>setView('list')} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">افتح المصالح</button>}/>}
+      {!rows.length&&<EmptyState title={ts("مفيش مشاوير لسه.")} description={ts("افتح أي مصلحة، اختار اللي عايز تعمله، واضغط «ضيف لمشاويري».")} action={<button type="button" onClick={()=>setView('list')} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">{ts('افتح المصالح')}</button>}/>}
       {rows.map(({t,s,v})=>{const ds=docsOf(s,v),done=ds.filter((_,i)=>docHave[dk(s,v,i)]).length,f=feesOf(s,v)[t.fee]||feesOf(s,v)[0]
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
           <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
           {(()=>{const fr=tripFeeRows(f,t.feePicked===false&&feesOf(s,v).length>1);return <>
-            <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?'مش محسوبة للحالة المحذوفة':`${done} من ${ds.length}`}</p>
-            <p data-testid="trip-fee-amount" className="text-xs text-slate-500">الرسوم: {fr&&fr.amount?fr.amount:'غير معلنة'}{fr&&fr.tag?` · ${fr.tag}`:''}</p>
-            {fr&&fr.variant&&<p data-testid="trip-fee-category" className="text-xs text-slate-500">الفئة: {fr.variant}{fr.defaultVariant?' (الافتراضية)':''}</p>}
+            <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?ts('مش محسوبة للحالة المحذوفة'):ts('{done} من {total}', {done: done, total: ds.length})}</p>
+            <p data-testid="trip-fee-amount" className="text-xs text-slate-500">الرسوم: {fr&&fr.amount?fr.amount:ts('غير معلنة')}{fr&&fr.tag?` · ${fr.tag}`:''}</p>
+            {fr&&fr.variant&&<p data-testid="trip-fee-category" className="text-xs text-slate-500">الفئة: {fr.variant}{fr.defaultVariant?ts(' (الافتراضية)'):''}</p>}
           </>})()}
-          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand-ink dark:text-mint">افتح</button><button onClick={()=>{setTrips(x=>x.filter(y=>y.k!==t.k));import('./utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[t],'rfq_trips')).catch(()=>{})}} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
+          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand-ink dark:text-mint">{ts('افتح')}</button><button onClick={()=>{setTrips(x=>x.filter(y=>y.k!==t.k));import('./utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[t],'rfq_trips')).catch(()=>{})}} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{ts('شيل')}</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
-        <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة':<>إجمالي الرسوم المتوقعة: {total} ج.م{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIP_COUNT)}`:''}</>}</p>
-        <p className="text-slate-500">{rows.some(r=>r.feePicked)?'الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.':'الرقم تقديري على الفئة الافتراضية، والأسعار بتتغير فراجعها قبل الدفع.'}</p>
-        <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?'مش محسوب للحالة المحذوفة':total+' ج.م')+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?'غير متاحة للحالة المحذوفة':Object.keys(missing).length?Object.keys(missing).join('، '):'كل الأوراق جاهزة')+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:'مشاويري من رفيق',text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>مشاركة مشواري واتساب</button>
-        <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'الأوراق الناقصة: غير متاحة للحالة المحذوفة':`الأوراق الناقصة (${Object.keys(missing).length})`}</p>
+        <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?ts('إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة'):<>إجمالي الرسوم المتوقعة: {total} ج.م{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIP_COUNT)}`:''}</>}</p>
+        <p className="text-slate-500">{rows.some(r=>r.feePicked)?ts('الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.'):ts('الرقم تقديري على الفئة الافتراضية، والأسعار بتتغير فراجعها قبل الدفع.')}</p>
+        <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?ts('مش محسوب للحالة المحذوفة'):total+ts(' ج.م'))+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?ts('غير متاحة للحالة المحذوفة'):Object.keys(missing).length?Object.keys(missing).join(ts('، ')):ts('كل الأوراق جاهزة'))+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:ts('مشاويري من رفيق'),text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>{ts('مشاركة مشواري واتساب')}</button>
+        <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?ts('الأوراق الناقصة: غير متاحة للحالة المحذوفة'):ts('الأوراق الناقصة ({count})', {count: Object.keys(missing).length})}</p>
           {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
-            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{` (مطلوبة في ${arCount(ss.length,REQUIRED_TRIP_COUNT)})`}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
+            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ts(' (مطلوبة في {count})', {count: arCount(ss.length,REQUIRED_TRIP_COUNT)})}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('إزاي أطلعها؟')}</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?ts('قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.'):ts('كل الأوراق جاهزة معاك.')}</p>}
         </div></div>}
     </div>}
 
@@ -317,31 +321,31 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const chAll=serviceChannel(cur,v,vs)
     const doneDocs=ds.filter((d,i)=>!docIf(d)&&docHave[dk(cur,v,i)]).length
     const durChecked=!cur.checkedAt||(cur.checkedFields||[]).some(f=>/delivery-time|duration/.test(f))
-    const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'مش متحققة':null)||'اسأل المكتب'
-    const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
+    const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?ts('مش متحققة'):null)||ts('اسأل المكتب')
+    const office=(v&&v.office)||cur.office||(cur.checkedAt?ts('راجع أقرب مكتب في الدليل'):cur.source)||ts('راجع أقرب مكتب في الدليل')
     // Every citation the papers carry lives in the one «المصادر» fold, so no paper row shows a source of its own.
-    const tripBtn=<button type="button" onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
+    const tripBtn=<button type="button" onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?ts('شيل من مشاويري ✓'):ts('ضيف لمشاويري')}</button>
     return <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div className="w-full text-center">
-          <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</p>
+          <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Prepare your papers':ts('جهّز ورقك')}</p>
           <h2 className="text-lg font-extrabold leading-7 text-nile dark:text-white">{lang==='en'?pickLang(cur,'name',lang):cur.name}</h2>
           {(()=>{const ch=chAll;if(!ch.online&&!ch.office&&!ds.length&&!st.length)return null;const href=(v&&v.link)||cur.link||'';return <div data-testid="service-channel" className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
-            <span data-testid="service-channel-badge" className={'rounded-full px-2 py-0.5 text-xs font-bold '+(ch.online?'bg-emerald/15 text-brand-ink dark:text-mint':'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white')}>{ch.online?'أونلاين':'حضوري'}</span>
+            <span data-testid="service-channel-badge" className={'rounded-full px-2 py-0.5 text-xs font-bold '+(ch.online?'bg-emerald/15 text-brand-ink dark:text-mint':'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white')}>{ch.online?ts('أونلاين'):ts('حضوري')}</span>
             {ch.online&&/^https:\/\//.test(href)&&<a data-testid="service-channel-link" href={href} target="_blank" rel="noreferrer" className="rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white">{lang==='en'?'Open the service page':channelLinkLabel(href)}</a>}
           </div>})()}
         </div>
       </div>
 
       {/* Cost, time and where to go: first thing under the stepper */}
-      {!!vs.length&&<section aria-label="نوع الحالة" className="space-y-1.5">
-        <p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Your case':'1. اختار حالتك'}</p>
+      {!!vs.length&&<section aria-label={ts("نوع الحالة")} className="space-y-1.5">
+        <p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Your case':ts('1. اختار حالتك')}</p>
         <div className="flex flex-wrap gap-1.5 px-1 pb-0.5">
-          {!BUILTIN_VARIANTS[cur.id]?.length&&<button type="button" aria-pressed={!v} onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(v?'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300':'border-brand bg-brand/10 text-brand dark:text-mint')}>الدليل الأساسي للخدمة</button>}
-          {vs.map(x=>{const isAct=!!(v&&v.id===x.id);return <button key={x.id} type="button" aria-pressed={isAct} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(isAct?'border-brand bg-brand/10 text-brand dark:text-mint':'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{x.name}{submissionChannel(cur,x).online&&<span className="ms-1 text-[12px] font-normal opacity-80">· بتتعمل أونلاين</span>}</button>})}
+          {!BUILTIN_VARIANTS[cur.id]?.length&&<button type="button" aria-pressed={!v} onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(v?'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300':'border-brand bg-brand/10 text-brand dark:text-mint')}>{ts('الدليل الأساسي للخدمة')}</button>}
+          {vs.map(x=>{const isAct=!!(v&&v.id===x.id);return <button key={x.id} type="button" aria-pressed={isAct} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(isAct?'border-brand bg-brand/10 text-brand dark:text-mint':'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{x.name}{submissionChannel(cur,x).online&&<span className="ms-1 text-[12px] font-normal opacity-80">{ts('· بتتعمل أونلاين')}</span>}</button>})}
         </div>
       </section>}
-      {needCase&&<p data-testid="service-pick-case" data-age-split={ageSplitCase?'':'no'} className="rounded-2xl bg-paper px-3 py-2.5 text-xs font-bold leading-6 text-nile dark:bg-night dark:text-slate-200">{ageSplitCase?(lang==='en'?'Pick your age first, above: under 15, or 15 and over. The papers and the fee follow from it.':'اختار سنك فوق الأول: أقل من 15 سنة، أو 15 سنة وأكتر. الأوراق والرسوم بتتغير على حسب السن.'):(lang==='en'?'Pick your case above first, then the fee and the papers that belong to it.':'اختار حالتك فوق الأول، وبعدها تشوف الرسوم والأوراق اللي تخصها.')}</p>}
+      {needCase&&<p data-testid="service-pick-case" data-age-split={ageSplitCase?'':'no'} className="rounded-2xl bg-paper px-3 py-2.5 text-xs font-bold leading-6 text-nile dark:bg-night dark:text-slate-200">{ageSplitCase?(lang==='en'?'Pick your age first, above: under 15, or 15 and over. The papers and the fee follow from it.':ts('اختار سنك فوق الأول: أقل من 15 سنة، أو 15 سنة وأكتر. الأوراق والرسوم بتتغير على حسب السن.')):(lang==='en'?'Pick your case above first, then the fee and the papers that belong to it.':ts('اختار حالتك فوق الأول، وبعدها تشوف الرسوم والأوراق اللي تخصها.'))}</p>}
       {!needCase&&<>
           {(()=>{
             const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(docText(d),cur.id)?.fees?.[0]).filter(Boolean)
@@ -351,7 +355,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             const feeTagNow=feeTag(pf),showTotal=!!totalRange&&ds.length>0&&(extraDocsFee>0||!!feeTagNow)
             const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
             return <>
-              <section aria-label="نوع الطلب والسعر" className="space-y-1.5"><p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Type and price':'2. النوع والسعر'}</p>{(()=>{
+              <section aria-label={ts("نوع الطلب والسعر")} className="space-y-1.5"><p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Type and price':ts('2. النوع والسعر')}</p>{(()=>{
                 // The estimate was computed here and never shown: dynamicDuration's result went into dynDur and
                 // nothing rendered it, so the screen sold the price and kept the wait to itself. The line appears
                 // whenever the data has a duration, marked as an estimate with the page it came from, and it stays
@@ -361,13 +365,13 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 const selDur=(()=>{const opts=normalizeOptions(cur,v,fs).filter(o=>o.fee||o.duration);const sel=opts.find(o=>o.idx===(feePick[cur.id]||0))||opts[0];return String(sel?.duration||'')})()
                 if(selDur&&selDur===String(dynDur))return null
                 const fromVariant=!!(v&&v.duration)
-                return <p data-testid="service-duration" className="px-1 text-xs leading-5 text-slate-600 dark:text-slate-300">{lang==='en'?'Estimated time: ':'المدة التقديرية: '}<b>{dynDur}</b>{fromVariant?(lang==='en'?' — from this route':' — من مسار الطلب'):(lang==='en'?' — from the service page':' — من صفحة الخدمة')}{cur.duration&&!durChecked?(lang==='en'?' (the page is not verified)':' (الصفحة مش متحققة)'):''}</p>
+                return <p data-testid="service-duration" className="px-1 text-xs leading-5 text-slate-600 dark:text-slate-300">{lang==='en'?'Estimated time: ':ts('المدة التقديرية: ')}<b>{dynDur}</b>{fromVariant?(lang==='en'?' — from this route':ts(' — من مسار الطلب')):(lang==='en'?' — from the service page':ts(' — من صفحة الخدمة'))}{cur.duration&&!durChecked?(lang==='en'?' (the page is not verified)':ts(' (الصفحة مش متحققة)')):''}</p>
               })()}{(()=>{// Item 19 (main, 10 Dec): a case whose own fee is not published must not inherit the service tariff.
               // The passport's under-15 case has no fee row of its own, so the priced options above it (the adult
               // 705) were printed as if they were the child's. The case says who sets the fee, before any number.
-              if(v?.feeUnpublished)return <section aria-label="الرسم" className="space-y-1.5">
-                <p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'The fee':'الرسم'}</p>
-                <p data-testid="service-fee-unpublished" className="rounded-xl bg-paper px-3 py-2 text-xs leading-6 text-nile dark:bg-night dark:text-slate-200">{lang==='en'?'The fee is set by the Passports Department.':(v.feeNote||'الرسم بيتحدد من مصلحة الجوازات')}</p>
+              if(v?.feeUnpublished)return <section aria-label={ts("الرسم")} className="space-y-1.5">
+                <p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'The fee':ts('الرسم')}</p>
+                <p data-testid="service-fee-unpublished" className="rounded-xl bg-paper px-3 py-2 text-xs leading-6 text-nile dark:bg-night dark:text-slate-200">{lang==='en'?'The fee is set by the Passports Department.':(v.feeNote||ts('الرسم بيتحدد من مصلحة الجوازات'))}</p>
               </section>
               const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
                 // A chip says what the money buys, not only what the form is called. The sector page sells
@@ -394,20 +398,20 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                 const rawFees=feesOf(cur,null)
                 const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,source:raw.source,sourceUrl:raw.sourceUrl,sourceDate:raw.sourceDate,sourceDateKind:raw.sourceDateKind,sourceReachable:raw.sourceReachable}}).filter(o=>priceOf(o)||(o.state&&!o.fee))
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
-                  <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
+                  <p className="text-xs font-bold text-nile dark:text-white">{ts('التعريفة الرسمية للخدمة')}</p>
                   {(()=>{
-                    return <div data-testid="service-tariff-chips" className="flex flex-wrap gap-1.5">{tariff.map(o=>{const on=(feePick[cur.id]||0)===o.idx;const two=String(o.label||'').trim();return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-2xl border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="min-w-0 break-words font-extrabold">{two}</span>{o.fee&&<span className="min-w-0 break-words font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}{!o.fee&&<span data-testid="service-tariff-state" className="shrink-0 rounded-md bg-gold/20 px-1 text-xs font-bold text-amber-700 dark:text-gold">{((feeStateOf(o)||{}).badge)||'غير مؤكد'}</span>}</button>})}</div>
+                    return <div data-testid="service-tariff-chips" className="flex flex-wrap gap-1.5">{tariff.map(o=>{const on=(feePick[cur.id]||0)===o.idx;const two=String(o.label||'').trim();return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-2xl border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="min-w-0 break-words font-extrabold">{two}</span>{o.fee&&<span className="min-w-0 break-words font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}{!o.fee&&<span data-testid="service-tariff-state" className="shrink-0 rounded-md bg-gold/20 px-1 text-xs font-bold text-amber-700 dark:text-gold">{((feeStateOf(o)||{}).badge)||ts('غير مؤكد')}</span>}</button>})}</div>
                   })()}
 
 
 
-                  <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{feeCaveat(chAll.online)}{where&&(' · المكان: '+where)}</p>
+                  <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{feeCaveat(chAll.online)}{where&&(ts(' · المكان: ')+where)}</p>
                 </div>
                 // A request type a service publishes without a price is still a real choice: id-card's عادي، مستعجل،
                 // خاصة (24 ساعة)، VIP، فوري are exactly what a person is choosing between, and «اسأل المكتب» alone
                 // says none of it. A label that is itself a fee statement (رسم البطاقة، الرسوم مش منشورة…) adds nothing
                 // to the caveat and stays out, so those cases keep today's line.
-                const askLine=[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),feeAskLine(chAll.online),where&&('المكان: '+where)].filter(Boolean).join(' · ')
+                const askLine=[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),feeAskLine(chAll.online),where&&(ts('المكان: ')+where)].filter(Boolean).join(' · ')
                 const labels=opts.filter(o=>o.label)
                 if(labels.length>1)return <div data-testid="service-options-labels" className="flex flex-wrap gap-1.5">{labels.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-2xl border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="min-w-0 break-words font-extrabold">{o.label}</span>{o.fee&&<span className="min-w-0 break-words font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}</button>})}</div>
 
@@ -417,7 +421,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                 const typeName=labels.length===1&&labels[0].label.length<=40&&!/(رسم|رسوم|تعريفة|غير مؤكد|منشور|لم نثبت)/.test(labels[0].label)?labels[0].label:''
                 return <p data-testid="service-options-unknown" className="text-xs leading-6 text-slate-500 dark:text-slate-400">{[typeName,askLine].filter(Boolean).join(' · ')}</p>})()}</section>
               {showTotal&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold text-nile dark:text-mint">{extraDocsFee>0?'إجمالي تقديري (الإجراء + أوراق ناقصة):':'إجمالي تقديري:'}</span>
+                <span className="font-bold text-nile dark:text-mint">{extraDocsFee>0?ts('إجمالي تقديري (الإجراء + أوراق ناقصة):'):ts('إجمالي تقديري:')}</span>
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}{extraDocsFee===0&&feeTagNow&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{feeTagNow}</span>}</span>
                 {extraDocsFee>0&&<p data-testid="service-total-breakdown" className="basis-full text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">الرسم {formatFeeRange(est.base)} + أوراق ناقصة {formatFeeRange(est.extra)}</p>}
               </div>}
@@ -430,9 +434,9 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             const main=rows.filter(r=>!r.iff),extra=rows.filter(r=>r.iff)
             // One line per linked service instead of a button on every paper that needs it.
             const depRows=[...new Map(main.filter(r=>r.dep&&!r.checked).map(r=>[r.dep.id,r.dep])).values()]
-            return <section data-testid="service-docs" aria-label="الورق المطلوب" className="space-y-2">
+            return <section data-testid="service-docs" aria-label={ts("الورق المطلوب")} className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-extrabold text-nile dark:text-white">الورق المطلوب</h3>
+                <h3 className="text-sm font-extrabold text-nile dark:text-white">{ts('الورق المطلوب')}</h3>
                 <span className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {main.length}</span>
               </div>
               <ul className="divide-y divide-slate-100 dark:divide-night-line">
@@ -449,7 +453,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   </button>
                 </li>)}
               </ul>
-              {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':'المصدر: ')}{n.title}{lang==='en'?' on ':' · آخر مراجعة '}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
+              {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':ts('المصدر: '))}{n.title}{lang==='en'?' on ':ts(' · آخر مراجعة ')}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
               {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">أوراق زيادة لحالتك ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
                   <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
                     {r.checked
@@ -461,18 +465,18 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                     </span>
                   </button>
                 </li>)}</ul></details>}
-              {depRows.length>0&&<details data-testid="service-docs-deps" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">محتاج ورق تاني الأول؟ ({depRows.length})</summary><div className="mt-2 space-y-1">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">افتحها</button></div>)}</div></details>}
+              {depRows.length>0&&<details data-testid="service-docs-deps" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">محتاج ورق تاني الأول؟ ({depRows.length})</summary><div className="mt-2 space-y-1">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('افتحها')}</button></div>)}</div></details>}
             </section>})()}
 
           {!ds.length&&<p data-testid="docs-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{docsNotice(cur,v)}</p>}
-          {cur.calcNote&&<section data-testid="service-calc-note" aria-label="إزاي بتتحسب" className="space-y-1.5"><h3 className="text-[13px] font-extrabold text-nile dark:text-white">إزاي بتتحسب</h3><ul className="space-y-1">{String(cur.calcNote).split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=><li key={i} className="text-xs leading-5 text-slate-600 dark:text-slate-300">{l}</li>)}</ul></section>}
-          {<section aria-label="الخطوات" className="space-y-1.5"><h3 className="text-[13px] font-extrabold text-nile dark:text-white">الخطوات</h3>{st.length?<ol className="space-y-1">{stepsFor(cur,v).map((d,i)=><li key={i} className="flex items-start gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-xs font-extrabold text-brand rf-num dark:bg-night dark:text-mint">{i+1}</span><span className="min-w-0">{d}</span></li>)}</ol>:<p data-testid="steps-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsNotice(cur,v)}</p>}</section>}
-         {visibleNote(cur)&&<details data-testid="service-conditions" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">الشروط والتفاصيل من الجهة</summary><p className="mt-2 rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></details>}
+          {cur.calcNote&&<section data-testid="service-calc-note" aria-label={ts("إزاي بتتحسب")} className="space-y-1.5"><h3 className="text-[13px] font-extrabold text-nile dark:text-white">{ts('إزاي بتتحسب')}</h3><ul className="space-y-1">{String(cur.calcNote).split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=><li key={i} className="text-xs leading-5 text-slate-600 dark:text-slate-300">{l}</li>)}</ul></section>}
+          {<section aria-label={ts("الخطوات")} className="space-y-1.5"><h3 className="text-[13px] font-extrabold text-nile dark:text-white">{ts('الخطوات')}</h3>{st.length?<ol className="space-y-1">{stepsFor(cur,v).map((d,i)=><li key={i} className="flex items-start gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-xs font-extrabold text-brand rf-num dark:bg-night dark:text-mint">{i+1}</span><span className="min-w-0">{d}</span></li>)}</ol>:<p data-testid="steps-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsNotice(cur,v)}</p>}</section>}
+         {visibleNote(cur)&&<details data-testid="service-conditions" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">{ts('الشروط والتفاصيل من الجهة')}</summary><p className="mt-2 rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></details>}
 
 
-          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{haptic(6);setNearAsk(k=>k+1)}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">أقرب مكتب ليا</button>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{haptic(6);setNearAsk(k=>k+1)}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{ts('أقرب مكتب ليا')}</button>}
           {hasNearbyBlock(cur.id,appContent.items)&&<NearestOffice lang={lang} single hideButton ask={nearAsk}/>}
-          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang} autoLocate={placesAsk}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">{ts('المكاتب والخدمات القريبة')}</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang} autoLocate={placesAsk}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
           {!hasNearbyBlock(cur.id,appContent.items)&&tripBtn}
           {tripToastEl}
           {(()=>{
@@ -483,30 +487,30 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             const sn=[...lines.filter(isSn),...(onl&&!tplHas&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(docText(d)))],keep=lines.filter(l=>!isSn(l))
             const vname=String(v?.name||'')
             const passportFee=cur.id==='passport'||cur.id==='passport-renew'
-            const passportSummary=passportFee?feesOf(cur,v).filter(f=>f?.label&&f?.price).map(f=>`${f.label}: ${f.price}`).join('، '):''
-            const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':passportFee?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':`الرسوم المنشورة: ${passportSummary}. راجع الجوازات قبل الدفع.`):''
+            const passportSummary=passportFee?feesOf(cur,v).filter(f=>f?.label&&f?.price).map(f=>`${f.label}: ${f.price}`).join(ts('، ')):''
+            const short=(cur.id==='driving'||cur.id==='driving-renew')?ts('الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.'):passportFee?(/فاقد|ضائع|تالف|مسروق/.test(vname)?ts('ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.'):ts('الرسوم المنشورة: {summary}. راجع الجوازات قبل الدفع.', {summary: passportSummary})):''
             const g=getServiceGovernance(cur.id)
             return <>
               <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-nile dark:bg-night dark:text-slate-200">{String((v&&v.warning)||cur.warning||'').slice(0,80)||papersFootnote(chAll.online)}</p>
-              <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">تفاصيل وملاحظات</summary>
+              <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">{ts('تفاصيل وملاحظات')}</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
                   {(()=>{const ch=chAll;return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
                   {short&&<p>{short}</p>}
                   {keep.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p>{t}</p>:null})()}
                   {((v&&v.sourceNote)||cur.sourceNote)&&<p>{(v&&v.sourceNote)||cur.sourceNote}</p>}
-                  {(()=>{const st=catalogEvidence(cur).state;return st==='stale'?<p data-testid="service-source-stale">المراجعة قديمة · محتاجة تحديث</p>:null})()}
-                  {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">التعديل اليدوي مسجّل بتاريخ <bdi dir="auto">{arDate(String(cur.contentEdit.recordedAt||'').slice(0,10))}</bdi>، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
+                  {(()=>{const st=catalogEvidence(cur).state;return st==='stale'?<p data-testid="service-source-stale">{ts('المراجعة قديمة · محتاجة تحديث')}</p>:null})()}
+                  {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">{ts('التعديل اليدوي مسجّل بتاريخ')} <bdi dir="auto">{arDate(String(cur.contentEdit.recordedAt||'').slice(0,10))}</bdi>{ts('، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.')}</p>}
                   {sn.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
             {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}
-            {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة لسه ما اتأكدتش من مصدر رسمي: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الملاحظة</a>. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.</p>}
-            {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:'اسم الخدمة',online:'طريقة التقديم',docs:'الأوراق',steps:'الخطوات',fees:'الرسوم',link:'الرابط',note:'الملاحظة',source:'المصدر'}[k]||k)).join('، ')}.</p>}
-            {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
+            {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة لسه ما اتأكدتش من مصدر رسمي: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{ts('مصدر الملاحظة')}</a>{ts('. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.')}</p>}
+            {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:ts('اسم الخدمة'),online:ts('طريقة التقديم'),docs:ts('الأوراق'),steps:ts('الخطوات'),fees:ts('الرسوم'),link:ts('الرابط'),note:ts('الملاحظة'),source:ts('المصدر')}[k]||k)).join(ts('، '))}.</p>}
+            {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر:')} <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
             {/* 10 Dec, Ahmed (item 13): no row carries the word «المصدر» beside it any more. The disclosure that the content
     was edited stays; where it came from lives on the sources page. */}
-                  {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق.</p>}
-                  <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
+                  {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('محتوى معدّل من فريق رفيق.')}</p>}
+                  <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':ts('رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.')}</p>
                 </div>
               </details>
             </>
@@ -514,9 +518,9 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       </div>
       </>}
       {(()=>{const ol=serviceOfficialLinks(cur),en=lang==='en',cls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-brand underline dark:text-mint',mutedCls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-slate-500 dark:text-slate-400';return <div data-testid="service-official-links" className="mt-4 space-y-2">
-        {!ol.authority&&!ol.portal&&<p className="text-xs leading-6 text-amber-800 dark:text-amber-200">المصدر الحكومي المباشر غير متاح أو غير مصنف. راجع الجهة المختصة قبل الاعتماد على البيانات.</p>}
+        {!ol.authority&&!ol.portal&&<p className="text-xs leading-6 text-amber-800 dark:text-amber-200">{ts('المصدر الحكومي المباشر غير متاح أو غير مصنف. راجع الجهة المختصة قبل الاعتماد على البيانات.')}</p>}
         {(ol.authority||ol.portal||ol.other||ol.directory)&&<div className="flex flex-wrap gap-2">
-          {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{ol.authority.official===false?<>{ol.authority.label} · <bdi dir="ltr" className="shrink-0 whitespace-nowrap">{ol.authority.host}</bdi></>:<>{en?'Official site: ':'الموقع الرسمي: '}{ol.authority.label}</>}<ExternalLink size={14}/></a>}
+          {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{ol.authority.official===false?<>{ol.authority.label} · <bdi dir="ltr" className="shrink-0 whitespace-nowrap">{ol.authority.host}</bdi></>:<>{en?'Official site: ':ts('الموقع الرسمي: ')}{ol.authority.label}</>}<ExternalLink size={14}/></a>}
           {ol.directory&&<a data-testid="service-directory-link" className={mutedCls} href={ol.directory.url} target="_blank" rel="noreferrer">{ol.directory.label}<ExternalLink size={14}/></a>}
           {ol.portal&&<a data-testid="service-portal-link" className={cls} href={ol.portal.url} target="_blank" rel="noreferrer">{ol.portal.label}<ExternalLink size={14}/></a>}
         </div>}
@@ -525,8 +529,8 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             <Report s={cur}/>
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink">شارك المصلحة على واتساب</button>
-            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur,v);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
+            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),ts('خلاصة ')+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink">{ts('شارك المصلحة على واتساب')}</button>
+            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur,v);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,ts('خلاصة {name} — رفيق', {name: cur.name}))}} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Camera size={14} aria-hidden="true"/>{ts('بطاقة المصلحة')}</button>
           </div>
     </div>}
 
@@ -536,20 +540,20 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         {/* Ahmed, 9 Dec, item 18: the field had no icon, so nothing said it was a search box. */}
         <div className="relative">
           <Search size={16} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-slate-400"/>
-          <input aria-label="ابحث عن خدمة أو ورقة" className="w-full rounded-2xl border border-slate-200 bg-paper py-2.5 pe-3.5 ps-10 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
+          <input aria-label={ts("ابحث عن خدمة أو ورقة")} className="w-full rounded-2xl border border-slate-200 bg-paper py-2.5 pe-3.5 ps-10 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder={ts("ابحث عن خدمة أو ورقة")} value={q} onChange={e=>setQ(e.target.value)}/>
         </div>
         {/* The row used to carry three different jobs at once: your saved trips, the community feed, and the nearest
             office. The two that act on this screen's papers stay together; the community link gets its own row so it
             reads as a way out of the screen, not a third tool. */}
         <div className="flex flex-col gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{liveTrips.length?`مشاويري (${liveTrips.length})`:'مشاويري'}</button>
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{liveTrips.length?ts('مشاويري ({count})', {count: liveTrips.length}):ts('مشاويري')}</button>
           <NearestOffice lang={lang} inline single/>
         </div>
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':ts('اسأل مجرب')}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':ts('تجارب الناس في نفس الورق')}</span></button>}
       </div>
       <OfficesDirectoryAll lang={lang}/>
       {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>true)]
-        return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
+        return <div role="group" aria-label={ts("تصنيف الخدمات")} className="space-y-1.5">
           {/* The current category and the toggle sat bunched at the start of a full-width strip, leaving 115px of empty
               dark band on a 360 screen, so the row read as a broken control. They now share the row like a two-up switch. */}
           <div className="sticky top-0 z-10 flex items-center gap-1.5 bg-paper/95 px-1 py-1 backdrop-blur dark:bg-night/95">
@@ -566,26 +570,26 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       // sits in the card's end corner, still a 44px target, so the name gets the full card width and never truncates.
       const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} className={'relative flex w-full items-center rounded-3xl bg-white p-1.5 text-right font-bold shadow-sm dark:bg-night-2'}>
       <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 w-full items-center rounded-2xl ps-1 pe-12 py-1 text-start text-[13.5px] font-bold leading-5 text-nile dark:text-white">{s.name}</button>
-      <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'absolute end-0.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-400 dark:text-slate-500')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
+      <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?ts('شيل {name} من المفضلة', {name: s.name}):ts('ثبّت {name} في المفضلة', {name: s.name})} aria-pressed={isFav} className={'absolute end-0.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-400 dark:text-slate-500')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
     </div>}
       // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
       // says so and offers the closest rows to the query instead of a blank page.
       if(!filtered.length){
         const near=[...sorted].filter(s=>qWords.some(w=>rowSearchWords(s).some(x=>x.includes(w)))).slice(0,4)
         return <div data-testid="services-no-results" className={cardCls+' space-y-2'}>
-          <p className="text-sm font-bold text-nile dark:text-white">{nq?`مفيش نتائج لـ«${q.trim()}»`:'مفيش خدمات في القسم ده'}</p>
-          <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{nq?'جرّب كلمة واحدة زي «جواز» أو «بطاقة»، أو اختار قسم من فوق.':'اختار قسم تاني من فوق.'}</p>
-          {near.length>0&&<><p className="pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">أقرب خدمات:</p><div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{near.map(renderRow)}</div></>}
+          <p className="text-sm font-bold text-nile dark:text-white">{nq?ts('مفيش نتائج لـ«{query}»', {query: q.trim()}):ts('مفيش خدمات في القسم ده')}</p>
+          <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{nq?ts('جرّب كلمة واحدة زي «جواز» أو «بطاقة»، أو اختار قسم من فوق.'):ts('اختار قسم تاني من فوق.')}</p>
+          {near.length>0&&<><p className="pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{ts('أقرب خدمات:')}</p><div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{near.map(renderRow)}</div></>}
         </div>
       }
       const favFirst=a=>(favs.includes(a.id)?0:1)
       if(nq||cat!=='الكل')return <div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{[...filtered].sort((a,b)=>favFirst(a)-favFirst(b)).map(renderRow)}</div>
-      const favRows=filtered.filter(x=>favs.includes(x.id)),seen=new Set(favRows.map(x=>x.id)),secs=[...(favRows.length?[{name:'المفضلة',rows:favRows}]:[]),...Object.keys(SVC_CATS).map(name=>{const ids=SVC_CATS[name];const rows=ids.map(id=>filtered.find(x=>x.id===id)).filter(x=>x&&!seen.has(x.id));rows.forEach(x=>seen.add(x.id));return {name,rows}})]
+      const favRows=filtered.filter(x=>favs.includes(x.id)),seen=new Set(favRows.map(x=>x.id)),secs=[...(favRows.length?[{name:ts('المفضلة'),rows:favRows}]:[]),...Object.keys(SVC_CATS).map(name=>{const ids=SVC_CATS[name];const rows=ids.map(id=>filtered.find(x=>x.id===id)).filter(x=>x&&!seen.has(x.id));rows.forEach(x=>seen.add(x.id));return {name,rows}})]
       const other=filtered.filter(x=>!seen.has(x.id))
-      if(other.length)secs.push({name:'أخرى',rows:other})
+      if(other.length)secs.push({name:ts('أخرى'),rows:other})
       return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-600 dark:text-slate-400">{g.name}</h2><div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{g.rows.map(renderRow)}</div></section>)
     })()}
-    <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}}/></div>
+    <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged.map(row=>latinDigitsDeep(row)));setCloudFields(remoteServiceFields(fs))}}}/></div>
     <div data-testid="services-holidays-block" className="mt-2 border-t border-line pt-3 dark:border-night-line"><HolidaysCard lang={lang}/></div>
   </div>
 }
@@ -675,7 +679,7 @@ async function claimReferralCode(code, token) {
   } catch { return false }
 }
 
-function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],openSourcesReq=0,accountTools,onOpenPermissions=()=>{}}){
+function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",setLang=()=>{},rewardGrants=[],studioAssets=[],openSourcesReq=0,accountTools,onOpenPermissions=()=>{}}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
@@ -782,7 +786,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
     if (!token) return
     const outcome = await claimPendingReferral({ storage: globalThis.localStorage, claim: code => claimReferralCode(code, token) })
     setPendingRef(outcome.state === 'failed' ? outcome.code : '')
-    if (outcome.state === 'claimed') setCMsg('كود الدعوة اتسجل ✓')
+    if (outcome.state === 'claimed') setCMsg(homeProfileText(lang, "كود الدعوة اتسجل ✓"))
   }
   // First chance after signing in, and again whenever the connection comes back.
   useEffect(() => {
@@ -805,7 +809,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
       const tok=await au.getIdToken()
       const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,backgroundId,gender:cGen,nameColor:cColor})})
       const j=await r.json().catch(()=>({}))
-      if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
+      if(r.ok&&j.ok){setCMsg(homeProfileText(lang, "تم حفظ ملفك وتحديث منشوراتك بنجاح."));window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||homeProfileText(lang, "تعذر الحفظ"))
     }catch(err){setCMsg(failureText(err, 'ar'))}finally{setCBusy(false)}
   }
   const accountDeletionApi=async(action,extra={})=>{
@@ -826,51 +830,51 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
   },[au?.uid,au?.email])
   const deleteAccount=async()=>{
     if(delBusy)return
-    setDelBusy(true);setDelOpen(false);setCMsg(en?'Registering your deletion request…':'جاري تسجيل طلب حذف الحساب…')
+    setDelBusy(true);setDelOpen(false);setCMsg(en?'Registering your deletion request…':homeProfileText(lang, "جاري تسجيل طلب حذف الحساب…"))
     try{
       const result=await accountDeletionApi('request_deletion',{confirm:true,source:'app',vaultDecision:'keep'})
       setDelReq(result.request||null)
       const when=deletionDate(result.request?.scheduledFor)
-      setCMsg(en?`Deletion request registered. Your account will be deleted automatically on ${when}. You can cancel before then.`:`اتسجل طلب الحذف. حسابك هيتحذف أوتوماتيك يوم ${when}، وتقدر تلغي الطلب قبل المعاد ده.`)
-    }catch{setCMsg(en?'We could not register the deletion request. Try again or use the account-deletion page.':'تعذر تسجيل طلب الحذف. حاول تاني أو استخدم صفحة حذف الحساب.')}
+      setCMsg(en?`Deletion request registered. Your account will be deleted automatically on ${when}. You can cancel before then.`:homeProfileText(lang, "اتسجل طلب الحذف. حسابك هيتحذف أوتوماتيك يوم {when}، وتقدر تلغي الطلب قبل المعاد ده.", {when}))
+    }catch{setCMsg(en?'We could not register the deletion request. Try again or use the account-deletion page.':homeProfileText(lang, "تعذر تسجيل طلب الحذف. حاول تاني أو استخدم صفحة حذف الحساب."))}
     finally{setDelBusy(false)}
   }
   const cancelDeletion=async()=>{
     if(delBusy)return
-    setDelBusy(true);setDelCancelOpen(false);setCMsg(en?'Cancelling your deletion request…':'جاري إلغاء طلب حذف الحساب…')
+    setDelBusy(true);setDelCancelOpen(false);setCMsg(en?'Cancelling your deletion request…':homeProfileText(lang, "جاري إلغاء طلب حذف الحساب…"))
     try{
       await accountDeletionApi('cancel_deletion')
-      setDelReq(null);setCMsg(en?'Deletion request cancelled. Your account stays as it is.':'اتلغى طلب الحذف. حسابك هيفضل زي ما هو.')
-    }catch{setCMsg(en?'We could not cancel the deletion request. It may already be due or being processed.':'تعذر إلغاء طلب الحذف. ممكن يكون معاده جه أو بدأ تنفيذه.')}
+      setDelReq(null);setCMsg(en?'Deletion request cancelled. Your account stays as it is.':homeProfileText(lang, "اتلغى طلب الحذف. حسابك هيفضل زي ما هو."))
+    }catch{setCMsg(en?'We could not cancel the deletion request. It may already be due or being processed.':homeProfileText(lang, "تعذر إلغاء طلب الحذف. ممكن يكون معاده جه أو بدأ تنفيذه."))}
     finally{setDelBusy(false)}
   }
   const checkUpdates=async()=>{
     if(checkingUpdateRef.current)return
     checkingUpdateRef.current=true
-    setUpdMsg('جاري الفحص...')
+    setUpdMsg(homeProfileText(lang, "جاري الفحص..."))
     try{
       const info=await checkForAppUpdate()
       setInstalled(await installedAppVersion())
-      if(!info){setUpdMsg('لا يوجد تحديث أحدث متاح حالياً.');return}
-      setUpdMsg('المتاح: v'+info.version+' (Build '+info.build+')')
-      const result=await downloadAndInstallApk(info,p=>setUpdMsg('جاري تحميل التحديث '+p+'%...'))
-      if(result==='needs_permission'){setUpdMsg('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط مرة أخرى.');return}
-      if(typeof result==='string'&&result.startsWith('error:')){setUpdMsg('تعذر التحميل داخل التطبيق: '+result.slice(6));return}
-      if(result){setUpdMsg('تم التحميل. أكمل التثبيت من نافذة أندرويد.');return}
+      if(!info){setUpdMsg(homeProfileText(lang, "لا يوجد تحديث أحدث متاح حالياً."));return}
+      setUpdMsg(homeProfileText(lang, "المتاح: v")+info.version+' (Build '+info.build+')')
+      const result=await downloadAndInstallApk(info,p=>setUpdMsg(homeProfileText(lang, "جاري تحميل التحديث ")+p+'%...'))
+      if(result==='needs_permission'){setUpdMsg(homeProfileText(lang, "اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط مرة أخرى."));return}
+      if(typeof result==='string'&&result.startsWith('error:')){setUpdMsg(homeProfileText(lang, "تعذر التحميل داخل التطبيق: ")+result.slice(6));return}
+      if(result){setUpdMsg(homeProfileText(lang, "تم التحميل. أكمل التثبيت من نافذة أندرويد."));return}
       await applyOtaOrStoreUpdate(info)
     }catch(error){
-      if(error?.code==='invalid_update_manifest')setUpdMsg('بيانات التحديث المنشور مش متطابقة، ما بدأش التنزيل. جرّب لاحقاً أو تواصل مع الدعم.')
-      else setUpdMsg('تعذر فحص التحديث. تأكد من الاتصال وحاول مرة أخرى.')
+      if(error?.code==='invalid_update_manifest')setUpdMsg(homeProfileText(lang, "بيانات التحديث المنشور مش متطابقة، ما بدأش التنزيل. جرّب لاحقاً أو تواصل مع الدعم."))
+      else setUpdMsg(homeProfileText(lang, "تعذر فحص التحديث. تأكد من الاتصال وحاول مرة أخرى."))
     }
     finally{checkingUpdateRef.current=false}
   }
 
   const tier=getTierForPoints(cStats.points||0)
   const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
-  const shareBase=fillInviteCode(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف بيحمّل الصفحات وقت القراءة، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقاط هدية فوراً:')
+  const shareBase=fillInviteCode(remoteCfg?.shareMessage||homeProfileText(lang, "أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف بيحمّل الصفحات وقت القراءة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقاط هدية فوراً:"))
   useEffect(()=>{rememberOwnReferral(myRefCode)},[myRefCode])
   const shareLink=withReferral(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||SHARE_SITE,myRefCode)
-  const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:shareBase,url:shareLink,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')}
+  const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:homeProfileText(lang,'تطبيق رفيق'),text:shareBase,url:shareLink,dialogTitle:homeProfileText(lang,'مشاركة تطبيق رفيق')});return}}catch{}try{if(navigator.share){await navigator.share({title:homeProfileText(lang,'تطبيق رفيق'),text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg(homeProfileText(lang,'تم نسخ رسالة المشاركة والرابط ✓'))}
   const prayersOn=Object.values(nprefs.prayers||{}).filter(v=>v!=='off').length
   const frameOwned=frame=>rewardGrants.some(item=>item.kind==='frame'&&item.target===frame)
   const avatarOwned=avatar=>rewardGrants.some(item=>item.kind==='avatar'&&item.target===avatar)
@@ -884,10 +888,10 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
   const profileStickers=cosmeticTargets('emote').filter(sticker=>sticker.icon&&rewardGrants.some(item=>item.kind==='emote'&&item.target===sticker.id))
 
   const themeName=(APP_THEMES.find(t=>t.id===appTheme)||{}).label||''
-  const socials=[['فيسبوك',remoteCfg.fbUrl],['إنستجرام',remoteCfg.igUrl],['تيك توك',remoteCfg.ttUrl],['يوتيوب',remoteCfg.ytUrl]].filter(([,u])=>u)
+  const socials=[[homeProfileText(lang, "فيسبوك"),remoteCfg.fbUrl],[homeProfileText(lang, "إنستجرام"),remoteCfg.igUrl],[homeProfileText(lang, "تيك توك"),remoteCfg.ttUrl],[homeProfileText(lang, "يوتيوب"),remoteCfg.ytUrl]].filter(([,u])=>u)
 
   return <div className="rf-profile mx-auto max-w-2xl">
-    {showPush&&<section id="pf-account" aria-label="حسابك وبروفايلك" className="mb-5 scroll-mt-20">
+    {showPush&&<section id="pf-account" aria-label={homeProfileText(lang, "حسابك وبروفايلك")} className="mb-5 scroll-mt-20">
       {au?.email?<div className="overflow-hidden rounded-[24px] border border-line bg-white dark:border-night-line dark:bg-night-2">
         {/* With no background of their own this card was one flat green rectangle, which is what read as «كارت
             فاضي» beside the home card (Ahmed, 8 Dec, 19:22). The app's own gradient fills it instead, and a
@@ -903,20 +907,20 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
               {/* رفيق Pro is the first thing the header says: a member reads their plan above their own name,
                   and a free member reads the way in from the same place instead of hunting for a card below. */}
               <div className="mb-1 flex">{profIsPro
-                ? <span data-pro-badge="pro" className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-extrabold text-white"><Crown size={11} aria-hidden="true"/>رفيق Pro</span>
-                : (PRO_UPSELL_ENABLED && <button type="button" data-pro-badge="free" onClick={()=>requestOpenSubscription()} className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-xs font-extrabold text-brass ring-1 ring-brass/40"><Crown size={11} aria-hidden="true"/>اشترك في رفيق Pro · شوف المزايا</button>)}</div>
-              <p className={'break-words text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||liftForDark(cColor,nileHex())):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+                ? <span data-pro-badge="pro" className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-extrabold text-white"><Crown size={11} aria-hidden="true"/>{homeProfileText(lang, "رفيق Pro")}</span>
+                : (PRO_UPSELL_ENABLED && <button type="button" data-pro-badge="free" onClick={()=>requestOpenSubscription()} className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-xs font-extrabold text-brass ring-1 ring-brass/40"><Crown size={11} aria-hidden="true"/>{homeProfileText(lang, "اشترك في رفيق Pro · شوف المزايا")}</button>)}</div>
+              <p className={'break-words text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||liftForDark(cColor,nileHex())):'#fff'}}>{cName||au.displayName||homeProfileText(lang, "ملفك الشخصي")}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" title={'@'+cUsername} style={{textAlign:'start'}}>@{cUsername}</p>}
               <p className="break-all text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
             </div>
-            <button type="button" onClick={()=>setSheet('edit')} className="shrink-0 rounded-xl bg-white/12 px-3 py-2 text-[12px] font-bold text-white ring-1 ring-white/20 hover:bg-white/20">{en?'Edit':'تعديل'}</button>
+            <button type="button" onClick={()=>setSheet('edit')} className="shrink-0 rounded-xl bg-white/12 px-3 py-2 text-[12px] font-bold text-white ring-1 ring-white/20 hover:bg-white/20">{en?'Edit':homeProfileText(lang, "تعديل")}</button>
           </div>
         </div>
         {!!(seasonalBadges.length+profileStickers.length)&&<div className="flex flex-wrap gap-2 px-4 py-2">{seasonalBadges.map(badge=><span key={badge.id} className="rounded-full bg-mint-wash px-2 py-1 text-xs font-bold text-nile">{badge.symbol} {badge.label}</span>)}{profileStickers.map(sticker=><span key={sticker.id} title={sticker.label} className="rounded-full bg-paper px-2 py-1 text-xs font-bold text-nile">{sticker.icon} {sticker.label}</span>)}</div>}
         <div className="grid grid-cols-3 divide-x divide-line border-b border-line text-center rtl:divide-x-reverse dark:divide-night-line dark:border-night-line">
-          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.points||0}</p><p className="text-xs text-slate-500">{en?'Points':'نقطة'}</p></div>
-          <div className="px-2 py-3"><p className="truncate text-xs font-extrabold text-nile dark:text-white">{en?(tier.en||tier.label):tier.label}</p><span className="mx-auto mt-0.5 flex items-center justify-center"><RankInsignia rankId={tier.id} size={18}/></span><p className="mt-0.5 text-xs text-slate-500">{en?'Level':'المستوى'}</p></div>
-          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-xs text-slate-500">{en?'Invites':'دعوة'}</p></div>
+          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.points||0}</p><p className="text-xs text-slate-500">{en?'Points':homeProfileText(lang, "نقطة")}</p></div>
+          <div className="px-2 py-3"><p className="truncate text-xs font-extrabold text-nile dark:text-white">{en?(tier.en||tier.label):tier.label}</p><span className="mx-auto mt-0.5 flex items-center justify-center"><RankInsignia rankId={tier.id} size={18}/></span><p className="mt-0.5 text-xs text-slate-500">{en?'Level':homeProfileText(lang, "المستوى")}</p></div>
+          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-xs text-slate-500">{en?'Invites':homeProfileText(lang, "دعوة")}</p></div>
         </div>
         {(()=>{
           // Two different things used to share this row: awards a person earned, and «رفيق Pro», which is a
@@ -937,84 +941,86 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
           const proUntil=profIsPro&&profProUntil?dmyOf(Date.parse(profProUntil)):''
           // The plan and its date are named once, in the subscription card. This chip only says what that card
           // cannot: the plan is still a trial. (Ahmed, 8 Dec: one «رفيق Pro · حتى …» on the screen.)
-          const proLabel=/تجريب|trial/i.test(String(profPackage||''))&&proUntil?`تجربة حتى ${proUntil}`:''
+          const proLabel=/تجريب|trial/i.test(String(profPackage||''))&&proUntil?homeProfileText(lang, "تجربة حتى {proUntil}", {proUntil: (proUntil)}):''
           return <div className="border-b border-line px-4 py-3 dark:border-night-line">
-            <p className="mb-1.5 text-[12px] font-bold text-slate-500 dark:text-slate-400">{en?'Badges':'الشارات'}</p>
+            <p className="mb-1.5 text-[12px] font-bold text-slate-500 dark:text-slate-400">{en?'Badges':homeProfileText(lang, "الشارات")}</p>
             {!earned.length&&<p className="mb-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">الشارة الجاية: {BADGE_DEFS[nextUp].label} · <span dir="ltr">{progressOf(nextUp)}</span></p>}
-            <div className="flex flex-wrap gap-1.5">{earned.map(b=><span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}{!!earned.length&&locked.map(b=><span key={b} title={BADGE_DEFS[b].label+' — لسه'} className="rounded-full border border-dashed border-line px-2 py-0.5 text-xs font-bold text-slate-500 dark:border-night-line dark:text-slate-400">{BADGE_DEFS[b].label} · <span dir="ltr">{progressOf(b)}</span></span>)}{proLabel&&<span className="rounded-full bg-nile px-2 py-0.5 text-xs font-bold text-brass dark:bg-brass dark:text-nile">{proLabel}</span>}</div>
+            <div className="flex flex-wrap gap-1.5">{earned.map(b=><span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}{!!earned.length&&locked.map(b=><span key={b} title={BADGE_DEFS[b].label+homeProfileText(lang, " — لسه")} className="rounded-full border border-dashed border-line px-2 py-0.5 text-xs font-bold text-slate-500 dark:border-night-line dark:text-slate-400">{BADGE_DEFS[b].label} · <span dir="ltr">{progressOf(b)}</span></span>)}{proLabel&&<span className="rounded-full bg-nile px-2 py-0.5 text-xs font-bold text-brass dark:bg-brass dark:text-nile">{proLabel}</span>}</div>
           </div>
         })()}
         {myRefCode&&<div className="p-4">
           <div className="flex items-center gap-3 rounded-2xl border border-dashed border-brand/40 bg-mint-wash/50 p-3 dark:bg-brand/10">
             <Gift size={20} className="shrink-0 text-brand"/>
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] font-bold text-nile dark:text-white">{en?'Your invite code':'كود الدعوة بتاعك'}</p>
-              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:`صاحبك ياخد ${remoteCfg?.communityPointsRules?.referralInvitee??5} نقاط وإنت تاخد ${remoteCfg?.communityPointsRules?.referralInviter??15}`}</p>
+              <p className="text-[12px] font-bold text-nile dark:text-white">{en?'Your invite code':homeProfileText(lang, "كود الدعوة بتاعك")}</p>
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:homeProfileText(lang, "صاحبك ياخد {remoteCfg__communityPointsRules__referralInvitee__5} نقاط وإنت تاخد {remoteCfg__communityPointsRules__referralInviter__15}", {remoteCfg__communityPointsRules__referralInvitee__5: (remoteCfg?.communityPointsRules?.referralInvitee??5), remoteCfg__communityPointsRules__referralInviter__15: (remoteCfg?.communityPointsRules?.referralInviter??15)})}</p>
             </div>
-            <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);haptic(8);setCMsg('تم نسخ كود الدعوة ✓')}} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 font-mono text-[13px] font-extrabold tracking-wider text-brand shadow-sm dark:bg-night-2" dir="ltr" aria-label="نسخ كود الدعوة">{myRefCode}<Copy size={13}/></button>
+            <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);haptic(8);setCMsg(homeProfileText(lang, "تم نسخ كود الدعوة ✓"))}} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 font-mono text-[13px] font-extrabold tracking-wider text-brand shadow-sm dark:bg-night-2" dir="ltr" aria-label={homeProfileText(lang, "نسخ كود الدعوة")}>{myRefCode}<Copy size={13}/></button>
           </div>
-          <button type="button" onClick={shareApp} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-[13px] font-bold text-white"><Share2 size={15}/>{en?'Share Rafeeq with friends':'شارك رفيق مع صحابك'}</button>
+          <button type="button" onClick={shareApp} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-[13px] font-bold text-white"><Share2 size={15}/>{en?'Share Rafeeq with friends':homeProfileText(lang, "شارك رفيق مع صحابك")}</button>
         </div>}
         {pendingRef&&<div className="px-4 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-900/40 dark:bg-amber-950/30">
-            <p className="text-[12px] font-bold text-amber-900 dark:text-amber-200">{en?'That invite code was not registered — try again':'كود الدعوة ما اتسجلش — جرّب تاني'}</p>
-            <button type="button" disabled={refBusy} onClick={retryReferral} className="rounded-xl bg-white px-2.5 py-1 text-xs font-bold text-amber-900 shadow-sm disabled:opacity-60 dark:bg-night-2 dark:text-amber-200">{en?'Retry':'جرّب تاني'}</button>
+            <p className="text-[12px] font-bold text-amber-900 dark:text-amber-200">{en?'That invite code was not registered — try again':homeProfileText(lang, "كود الدعوة ما اتسجلش — جرّب تاني")}</p>
+            <button type="button" disabled={refBusy} onClick={retryReferral} className="rounded-xl bg-white px-2.5 py-1 text-xs font-bold text-amber-900 shadow-sm disabled:opacity-60 dark:bg-night-2 dark:text-amber-200">{en?'Retry':homeProfileText(lang, "جرّب تاني")}</button>
           </div>
         </div>}
         {cMsg&&<p role="status" className="border-t border-line px-4 py-2.5 text-[12px] font-bold text-brand dark:border-night-line dark:text-mint">{cMsg}</p>}
       </div>
       :<div className="rounded-[24px] border border-line bg-white p-5 text-center dark:border-night-line dark:bg-night-2">
         <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15"><User size={26}/></span>
-        <h2 className="text-base font-bold text-nile dark:text-white">{en?'Sign in to Rafeeq':'سجّل دخولك'}</h2>
-        <p className="mx-auto mb-4 mt-1 max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.</p>
-        <GoogleSignInButton busy={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e));logGoogleSignInFailure(e)}finally{setGBusy(false)}}} label={gBusy?'جاري الدخول...':'المتابعة بجوجل'} className="py-3.5 text-base font-extrabold"/>
+        <h2 className="text-base font-bold text-nile dark:text-white">{en?'Sign in to Rafeeq':homeProfileText(lang, "سجّل دخولك")}</h2>
+        <p className="mx-auto mb-4 mt-1 max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{homeProfileText(lang, "التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.")}</p>
+        <GoogleSignInButton busy={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e));logGoogleSignInFailure(e)}finally{setGBusy(false)}}} label={gBusy?homeProfileText(lang, "جاري الدخول..."):homeProfileText(lang, "المتابعة بجوجل")} className="py-3.5 text-base font-extrabold"/>
         {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
         {cMsg&&<p className="mt-2 text-xs font-bold text-brand">{cMsg}</p>}
       </div>}
     </section>}
 
     <section id="pf-notif" className="mb-5 scroll-mt-20">
-      <h2 className="sr-only">{en?'Notifications':'الإشعارات'}</h2>
+      <h2 className="sr-only">{en?'Notifications':homeProfileText(lang, "الإشعارات")}</h2>
       <NotificationHealth/>
       <div className="mt-2.5 overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">
-        <PfRow icon={Bell} label={en?'Prayer alerts & sounds':'تنبيهات الصلاة والنغمات'} hint={`${prayersOn} من 5 صلوات · ${nprefs.adhanStyle==='silent'?'صامت':'صوتي'}`} onClick={()=>setSheet('notif')}/>
-        <PfRow icon={ShieldCheck} label={en?'App permissions':'أذونات التطبيق'} hint={en?'Location, notifications and battery':'الموقع والإشعارات والبطارية'} onClick={onOpenPermissions}/>
+        <PfRow icon={Bell} label={en?'Prayer alerts & sounds':homeProfileText(lang, "تنبيهات الصلاة والنغمات")} hint={homeProfileText(lang, "{prayersOn} من 5 صلوات · {nprefs_adhanStyle____silent}", {prayersOn: (prayersOn), nprefs_adhanStyle____silent: (nprefs.adhanStyle==='silent'?homeProfileText(lang, "صامت"):homeProfileText(lang, "صوتي"))})} onClick={()=>setSheet('notif')}/>
+        <PfRow icon={ShieldCheck} label={en?'App permissions':homeProfileText(lang, "أذونات التطبيق")} hint={en?'Location, notifications and battery':homeProfileText(lang, "الموقع والإشعارات والبطارية")} onClick={onOpenPermissions}/>
       </div>
     </section>
 
-    <PfGroup id="pf-look" title={en?'Appearance and haptics':'المظهر والاهتزاز'}>
+    <PfGroup id="pf-look" title={en?'Appearance and haptics':homeProfileText(lang, "المظهر والاهتزاز")}>
       <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
         {/* 16 Dec: the mode picker is back. The 10 Dec note said a choice that leads to an unfinished theme is worse
             than no choice; the owner has since said the opposite out loud (7-8 Dec: themes on every screen, 30 Nov:
             auto by default), so the choice returns and a stored value is respected. */}
-        <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
-        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled','AMOLED',Moon],['system',en?'Auto':'تلقائي',SunMoon]]}/>
+        <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':homeProfileText(lang, "الوضع")}</p>
+        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':homeProfileText(lang, "فاتح"),Sun],['dark',en?'Dark':homeProfileText(lang, "غامق"),Moon],['amoled','AMOLED',Moon],['system',en?'Auto':homeProfileText(lang, "تلقائي"),SunMoon]]}/>
 
 
-        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Vibration strength':'قوة الاهتزاز'}</p>
+        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Language':homeProfileText(lang, "اللغة / Language")}</p>
+        <PfSegment value={lang} onChange={setLang} options={[['ar',homeProfileText(lang, "العربية")],['en','English']]}/>
+        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Vibration strength':homeProfileText(lang, "قوة الاهتزاز")}</p>
         <PfSegment value={hapticLvl} onChange={v=>{const next=setHapticLevel(v,true);setHapticLvl(next)}} options={HAPTIC_LEVELS.map(h=>[h.id,h.label])}/>
       </div>
-      <PfRow icon={Palette} label={en?'Color themes':'ثيمات الألوان'} hint={themeName} onClick={()=>setSheet('themes')}/>
+      <PfRow icon={Palette} label={en?'Color themes':homeProfileText(lang, "ثيمات الألوان")} hint={themeName} onClick={()=>setSheet('themes')}/>
     </PfGroup>
 
-    <PfGroup id="pf-app" title={en?'Help':'المساعدة'}>
-      {onOpenSupport&&<PfRow icon={MessageSquare} label="تواصل معانا والرسائل" hint={en?'Questions, problems, suggestions':'سؤال، مشكلة، أو اقتراح'} badge={unreadSupport} onClick={onOpenSupport}/>}
-      {!STORE_BUILD&&<PfRow icon={RefreshCw} label={en?'Check for updates':'التحقق من التحديثات'} hint={updMsg||`v${installed.version} (Build ${installed.build})`} onClick={checkUpdates}/>}
-      <PfRow icon={BookOpen} label={en?'Information sources':'مصادر المعلومات'} hint={en?'Prices and how to verify them':'مصادر الأسعار وطريقة التحقق'} onClick={()=>setSheet('sources')}/>
-      <PfRow icon={Landmark} label={en?'All sources':'كل المصادر'} hint={en?'Every line, the page that says it, and the date it was read':'كل سطر والصفحة اللي بتقوله وتاريخ قراءتها'} onClick={()=>setPage('sources')}/>
-      <PfRow icon={ShieldCheck} label={en?'Privacy policy':'سياسة الخصوصية'} hint={en?'Local encryption & data rights':'خصوصية بياناتك وحذف الحساب'} onClick={()=>setSheet('privacy')}/>
-      <PfRow icon={FileText} label={en?'Terms of use':'شروط الاستخدام'} hint={en?'The rules for using Rafeeq':'قواعد استخدام رفيق وحقوقك'} href="/terms.html"/>
+    <PfGroup id="pf-app" title={en?'Help':homeProfileText(lang, "المساعدة")}>
+      {onOpenSupport&&<PfRow icon={MessageSquare} label={homeProfileText(lang, "تواصل معانا والرسائل")} hint={en?'Questions, problems, suggestions':homeProfileText(lang, "سؤال، مشكلة، أو اقتراح")} badge={unreadSupport} onClick={onOpenSupport}/>}
+      {!STORE_BUILD&&<PfRow icon={RefreshCw} label={en?'Check for updates':homeProfileText(lang, "التحقق من التحديثات")} hint={updMsg||`v${installed.version} (Build ${installed.build})`} onClick={checkUpdates}/>}
+      <PfRow icon={BookOpen} label={en?'Information sources':homeProfileText(lang, "مصادر المعلومات")} hint={en?'Prices and how to verify them':homeProfileText(lang, "مصادر الأسعار وطريقة التحقق")} onClick={()=>setSheet('sources')}/>
+      <PfRow icon={Landmark} label={en?'All sources':homeProfileText(lang, "كل المصادر")} hint={en?'Every line, the page that says it, and the date it was read':homeProfileText(lang, "كل سطر والصفحة اللي بتقوله وتاريخ قراءتها")} onClick={()=>setPage('sources')}/>
+      <PfRow icon={ShieldCheck} label={en?'Privacy policy':homeProfileText(lang, "سياسة الخصوصية")} hint={en?'Local encryption & data rights':homeProfileText(lang, "خصوصية بياناتك وحذف الحساب")} onClick={()=>setSheet('privacy')}/>
+      <PfRow icon={FileText} label={en?'Terms of use':homeProfileText(lang, "شروط الاستخدام")} hint={en?'The rules for using Rafeeq':homeProfileText(lang, "قواعد استخدام رفيق وحقوقك")} href="/terms.html"/>
     </PfGroup>
 
     <div className="mb-5 rounded-2xl bg-paper p-3 dark:bg-night-2"><SocialLinks lang={lang}/></div>
     {accountTools&&<div className="mb-5 space-y-3" id="pf-plan">{accountTools}</div>}
     {(!IS_PLAY_BUILD||!!socials.length)&&<section id="pf-support" className="mb-5 scroll-mt-20">
-      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-600 dark:text-slate-400">{IS_PLAY_BUILD?(en?'Follow Rafeeq':'تابع رفيق'):(en?'Support Rafeeq':'ادعم رفيق')}</h2>
+      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-600 dark:text-slate-400">{IS_PLAY_BUILD?(en?'Follow Rafeeq':homeProfileText(lang, "تابع رفيق")):(en?'Support Rafeeq':homeProfileText(lang, "ادعم رفيق"))}</h2>
       <div className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
         {!IS_PLAY_BUILD&&<>
-        <p className="mb-3 flex items-start gap-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300"><Heart size={16} className="mt-1 shrink-0 text-rose-500"/>رفيق مجاني ومن غير إعلانات مزعجة. لو فادك، أي دعم بسيط بيفرق، ولو مش قادر فمشاركته مع صحابك كفاية. الدعم هنا تبرع اختياري تمامًا ومبيديش أي مزايا أو شارات أو اشتراك Pro.</p>
+        <p className="mb-3 flex items-start gap-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300"><Heart size={16} className="mt-1 shrink-0 text-rose-500"/>{homeProfileText(lang, "رفيق مجاني ومن غير إعلانات مزعجة. لو فادك، أي دعم بسيط بيفرق، ولو مش قادر فمشاركته مع صحابك كفاية. الدعم هنا تبرع اختياري تمامًا ومبيديش أي مزايا أو شارات أو اشتراك Pro.")}</p>
         <div className="flex gap-2">
-          <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>إنستا باي</a>
+          <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{homeProfileText(lang, "إنستا باي")}</a>
           <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-paper py-2.5 text-xs font-bold text-nile dark:bg-night dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
         </div>
         </>}
@@ -1022,26 +1028,26 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
       </div>
     </section>}
 
-    {showPush&&au?.email&&<PfGroup title={en?'Account':'الحساب'}>
-      <PfRow icon={LogOut} label={en?'Sign out':'تسجيل خروج'} onClick={()=>signOutEverywhere()} end={null}/>
+    {showPush&&au?.email&&<PfGroup title={en?'Account':homeProfileText(lang, "الحساب")}>
+      <PfRow icon={LogOut} label={en?'Sign out':homeProfileText(lang, "تسجيل خروج")} onClick={()=>signOutEverywhere()} end={null}/>
       {delReq?.state==='requested'
-        ? <PfRow icon={Trash2} danger label={en?'Account deletion scheduled':'حذف الحساب مجدول'} hint={en?`Automatic on ${deletionDate(delReq.scheduledFor)} · tap to cancel`:`هيتنفذ أوتوماتيك يوم ${deletionDate(delReq.scheduledFor)} · دوس للإلغاء`} onClick={()=>setDelCancelOpen(true)} end={null}/>
+        ? <PfRow icon={Trash2} danger label={en?'Account deletion scheduled':homeProfileText(lang, "حذف الحساب مجدول")} hint={en?`Automatic on ${deletionDate(delReq.scheduledFor)} · tap to cancel`:homeProfileText(lang, "هيتنفذ أوتوماتيك يوم {deletionDate_delReq_scheduledFor} · دوس للإلغاء", {deletionDate_delReq_scheduledFor: (deletionDate(delReq.scheduledFor))})} onClick={()=>setDelCancelOpen(true)} end={null}/>
         : delReq?.state==='executing'||delReq?.state==='failed'
-          ? <PfRow icon={Trash2} danger label={en?'Account deletion in progress':'حذف الحساب بيتنفذ'} hint={en?'The request can no longer be cancelled':'الطلب ما بقاش قابل للإلغاء'} end={null}/>
-          : <PfRow icon={Trash2} danger label={en?'Delete my account & data':'حذف حسابي وبياناتي'} hint={en?'Runs after 7 days · you can cancel':'بيتنفذ بعد 7 أيام وتقدر تلغي'} onClick={()=>setDelOpen(true)} end={null}/>}
+          ? <PfRow icon={Trash2} danger label={en?'Account deletion in progress':homeProfileText(lang, "حذف الحساب بيتنفذ")} hint={en?'The request can no longer be cancelled':homeProfileText(lang, "الطلب ما بقاش قابل للإلغاء")} end={null}/>
+          : <PfRow icon={Trash2} danger label={en?'Delete my account & data':homeProfileText(lang, "حذف حسابي وبياناتي")} hint={en?'Runs after 7 days · you can cancel':homeProfileText(lang, "بيتنفذ بعد 7 أيام وتقدر تلغي")} onClick={()=>setDelOpen(true)} end={null}/>}
     </PfGroup>}
-    <ConfirmModal open={delOpen} danger title={en?'Delete account and data':'حذف الحساب والبيانات'} message={en?'Are you sure? The request will be registered now and your account and linked data will be deleted automatically after 7 days. You can cancel any time before the deletion date.':'متأكد؟ الطلب هيتسجل دلوقتي، وحسابك والبيانات المرتبطة بيه هيتحذفوا أوتوماتيك بعد 7 أيام. تقدر تلغي الطلب في أي وقت قبل يوم التنفيذ.'} confirmText={en?'Yes, register deletion':'أيوه، سجّل طلب الحذف'} onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
-    <ConfirmModal open={delCancelOpen} title={en?'Cancel deletion request':'إلغاء طلب حذف الحساب'} message={en?'Cancel the scheduled deletion? Your account and data will stay as they are.':'تلغي طلب الحذف المجدول؟ حسابك وبياناتك هيفضلوا زي ما هما.'} confirmText={en?'Yes, cancel deletion':'أيوه، إلغاء الحذف'} onCancel={()=>setDelCancelOpen(false)} onConfirm={cancelDeletion}/>
+    <ConfirmModal open={delOpen} danger title={en?'Delete account and data':homeProfileText(lang, "حذف الحساب والبيانات")} message={en?'Are you sure? The request will be registered now and your account and linked data will be deleted automatically after 7 days. You can cancel any time before the deletion date.':homeProfileText(lang, "متأكد؟ الطلب هيتسجل دلوقتي، وحسابك والبيانات المرتبطة بيه هيتحذفوا أوتوماتيك بعد 7 أيام. تقدر تلغي الطلب في أي وقت قبل يوم التنفيذ.")} confirmText={en?'Yes, register deletion':homeProfileText(lang, "أيوه، سجّل طلب الحذف")} onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
+    <ConfirmModal open={delCancelOpen} title={en?'Cancel deletion request':homeProfileText(lang, "إلغاء طلب حذف الحساب")} message={en?'Cancel the scheduled deletion? Your account and data will stay as they are.':homeProfileText(lang, "تلغي طلب الحذف المجدول؟ حسابك وبياناتك هيفضلوا زي ما هما.")} confirmText={en?'Yes, cancel deletion':homeProfileText(lang, "أيوه، إلغاء الحذف")} onCancel={()=>setDelCancelOpen(false)} onConfirm={cancelDeletion}/>
     {/* Item 56 (video): the account menu never said what this app is and is not. The sentence already exists -
         it is the one every public-service screen ends with, and it is editable from the dashboard - so the account
         menu shows that one rather than a second wording that could drift from it. */}
     <div className="mb-3 px-1"><IndependenceBanner lang={lang} /></div>
     <p className="pb-2 text-center text-xs text-slate-600 dark:text-slate-400" dir="ltr">Rafeeq v{installed.version} · build {installed.build}</p>
 
-        <PfSheet open={sheet==='widgets'} onClose={closeSheet} title={en?'Home screen widgets':'ويدجت الشاشة الرئيسية'}>
+        <PfSheet open={sheet==='widgets'} onClose={closeSheet} title={en?'Home screen widgets':homeProfileText(lang, "ويدجت الشاشة الرئيسية")}>
       <div className="space-y-3 text-xs">
         <p className="rounded-2xl bg-paper px-3 py-2.5 leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
-          {en?`Long-press your Android home screen → Widgets → Rafeeq to add any of these ${WIDGET_DEFS.length} widgets:`:`اضغط مطولاً على شاشة الموبايل الرئيسية ← الويدجت (Widgets) ← رفيق لإضافة أي من الـ ${WIDGET_DEFS.length} ويدجت:`}
+          {en?`Long-press your Android home screen → Widgets → Rafeeq to add any of these ${WIDGET_DEFS.length} widgets:`:homeProfileText(lang, "اضغط مطولاً على شاشة الموبايل الرئيسية ← الويدجت (Widgets) ← رفيق لإضافة أي من الـ {WIDGET_DEFS_length} ويدجت:", {WIDGET_DEFS_length: (WIDGET_DEFS.length)})}
         </p>
         <div className="space-y-2">
           {WIDGET_DEFS.map(w=><div key={w.id} className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night">
@@ -1049,21 +1055,21 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
             <p className="text-sm font-bold">{w.desc}</p>
           </div>)}
         </div>
-        <button type="button" onClick={async()=>{const r=await syncAllWidgets();setCMsg(r.ok?'تمت مزامنة بيانات الويدجت بنجاح':'تعذرت المزامنة');closeSheet()}} className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">تحديث ومزامنة بيانات الويدجت الآن</button>
+        <button type="button" onClick={async()=>{const r=await syncAllWidgets();setCMsg(r.ok?homeProfileText(lang, "تمت مزامنة بيانات الويدجت بنجاح"):homeProfileText(lang, "تعذرت المزامنة"));closeSheet()}} className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{homeProfileText(lang, "تحديث ومزامنة بيانات الويدجت الآن")}</button>
       </div>
     </PfSheet>
-    <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
+    <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':homeProfileText(lang, "تعديل البروفايل")}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
-        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-xs font-bold text-gold">{IS_PLAY_BUILD?'معاينة بس. متاحة للمشتركين.':'معاينة بس. محتاج رفيق Pro عشان تستخدمه.'} <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">إلغاء المعاينة</button>{!IS_PLAY_BUILD&&<> <button type="button" onClick={openProUpsell} className="underline">اشترك في Pro</button></>}</p>}</div>
-        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
-        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
-        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
-        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
+        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-xs font-bold text-gold">{IS_PLAY_BUILD?homeProfileText(lang, "معاينة بس. متاحة للمشتركين."):homeProfileText(lang, "معاينة بس. محتاج رفيق Pro عشان تستخدمه.")} <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">{homeProfileText(lang, "إلغاء المعاينة")}</button>{!IS_PLAY_BUILD&&<> <button type="button" onClick={openProUpsell} className="underline">{homeProfileText(lang, "اشترك في Pro")}</button></>}</p>}</div>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "الاسم الظاهر للناس")}</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "اسم المستخدم")}</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">{homeProfileText(lang, "الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.")}</span></label>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "النوع")}</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "الصورة الرمزية")}</p>
           <div ref={gridRef} className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} data-avatar-card={a.id} data-avatar-anim={a.proOnly&&!a.vipOnly?'1':'0'} className={'relative flex flex-col items-center rounded-xl p-1 '+(lk?' opacity-40':'')}><span className="relative inline-flex"><AvatarSvg still={!liveIds.includes(a.id)} entrance avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{cAv===a.id&&<span data-avatar-selected="1" className="absolute -start-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-brand text-white shadow ring-2 ring-white dark:ring-night-2"><svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden="true"><path d="M2.5 6.4l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}</span>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 whitespace-nowrap rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
-        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "الإطار")}</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">
-          {Object.entries({avatar:lang==='en'?'Studio avatars':'صور الاستوديو',frame:lang==='en'?'Studio frames':'إطارات الاستوديو',background:lang==='en'?'Backgrounds':'الخلفيات'}).map(([kind,label])=>{
+          {Object.entries({avatar:lang==='en'?'Studio avatars':homeProfileText(lang, "صور الاستوديو"),frame:lang==='en'?'Studio frames':homeProfileText(lang, "إطارات الاستوديو"),background:lang==='en'?'Backgrounds':homeProfileText(lang, "الخلفيات")}).map(([kind,label])=>{
             const rows=studioAssets.filter(asset=>asset.kind===kind)
             if(!rows.length)return null
             const selected={avatar:cAv,frame:cFrame,background:backgroundId}[kind]
@@ -1071,30 +1077,30 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
             return <fieldset key={kind}>
               <legend className="mb-1 text-xs font-bold">{label}</legend>
               <div className="flex flex-wrap gap-2">
-                {kind==='background'&&<button type="button" className="rounded-lg border border-line px-2 text-xs" onClick={()=>setBackgroundId('')}>{lang==='en'?'Default':'الافتراضية'}</button>}
+                {kind==='background'&&<button type="button" className="rounded-lg border border-line px-2 text-xs" onClick={()=>setBackgroundId('')}>{lang==='en'?'Default':homeProfileText(lang, "الافتراضية")}</button>}
                 {rows.map(asset=><button type="button" key={asset.id} aria-pressed={selected===asset.id} aria-disabled={asset.access==='pro'&&!profIsPro} onClick={()=>{if(asset.access==='pro'&&!profIsPro){openProUpsell();return}choose(asset.id)}} className="flex max-w-32 flex-col items-center gap-1 rounded-lg border border-line p-1 text-xs disabled:opacity-50">
-                  <img src={asset.image} alt="" className={'h-10 object-cover rounded '+(kind==='background'?'w-24':'w-10')}/><span className="break-words">{asset.name}{asset.access==='pro'?(IS_PLAY_BUILD?' · للمشتركين':' · رفيق Pro'):''}</span>
+                  <img src={asset.image} alt="" className={'h-10 object-cover rounded '+(kind==='background'?'w-24':'w-10')}/><span className="break-words">{asset.name}{asset.access==='pro'?(IS_PLAY_BUILD?homeProfileText(lang, " · للمشتركين"):homeProfileText(lang, " · رفيق Pro")):''}</span>
                 </button>)}
               </div>
             </fieldset>
           })}
         </div>}
-        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{'لون الاسم المتوهج'+(IS_PLAY_BUILD?'':' (رفيق Pro)')}</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
+        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "لون الاسم المتوهج")+(IS_PLAY_BUILD?'':homeProfileText(lang, " (رفيق Pro)"))}</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
         {cMsg&&<p className="text-[12px] font-bold text-brand">{cMsg}</p>}
-        <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{cBusy?'جاري الحفظ...':'حفظ'}</button>
+        <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{cBusy?homeProfileText(lang, "جاري الحفظ..."):homeProfileText(lang, "حفظ")}</button>
       </form>
     </PfSheet>
 
-    <PfSheet open={sheet==='notif'} onClose={closeSheet} title="تنبيهات الصلاة والنغمات">
+    <PfSheet open={sheet==='notif'} onClose={closeSheet} title={homeProfileText(lang, "تنبيهات الصلاة والنغمات")}>
       <div className="space-y-4 text-xs">
         <div>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">كل صلاة</p><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="shrink-0 whitespace-nowrap rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "كل صلاة")}</p><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="shrink-0 whitespace-nowrap rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">{homeProfileText(lang, "كتم الكل")}</button></div>
           <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
-            {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
+            {[['Fajr',homeProfileText(lang, "الفجر")],['Dhuhr',homeProfileText(lang, "الظهر")],['Asr',homeProfileText(lang, "العصر")],['Maghrib',homeProfileText(lang, "المغرب")],['Isha',homeProfileText(lang, "العشاء")]].map(([k,lbl])=>(
               <div key={k} className="flex items-center justify-between gap-2 border-b border-line px-3 py-2 last:border-0 dark:border-night-line">
                 <span className="text-[13px] font-bold">{lbl}</span>
                 <div className="flex gap-1 rounded-xl bg-paper p-0.5 dark:bg-night">
-                  {[['adhan','صوت'],['silent','صامت'],['off','إيقاف']].map(([m,ml])=>(
+                  {[['adhan',homeProfileText(lang, "صوت")],['silent',homeProfileText(lang, "صامت")],['off',homeProfileText(lang, "إيقاف")]].map(([m,ml])=>(
                     <button key={m} type="button" onClick={()=>updPref({...nprefs,prayers:{...nprefs.prayers,[k]:m}})} className={'rounded-lg px-2.5 py-1 font-bold transition-colors '+((nprefs.prayers?.[k]||'adhan')===m?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}>{ml}</button>
                   ))}
                 </div>
@@ -1103,8 +1109,8 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
           </div>
         </div>
         <div>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نمط التنبيه</p>
-            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "نمط التنبيه")}</p>
+            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?homeProfileText(lang, "الوضع صامت حالياً."):homeProfileText(lang, "تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز."))}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?homeProfileText(lang, "إيقاف"):homeProfileText(lang, "اسمع")}</button>
           </div>
           <PfSegment value={nprefs.adhanStyle} onChange={v=>updPref({...nprefs,adhanStyle:v})} options={ADHAN_STYLES.map(s=>[s.id,s.label])}/>
           {/* The adhan itself: one recording for every prayer or one per prayer, previewed and stopped in place. */}
@@ -1114,12 +1120,12 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
           {testMsg&&<p role="status" aria-live="polite" className="mt-2 rounded-lg bg-paper px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:bg-night dark:text-slate-300">{testMsg}</p>}
         </div>
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">هزاز الإشعارات</p>
-          <PfSegment value={nprefs.vibration!==false?'on':'off'} onChange={v=>updPref({...nprefs,vibration:v==='on'})} options={[['on','مفعّل'],['off','بدون هزاز']]}/>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "هزاز الإشعارات")}</p>
+          <PfSegment value={nprefs.vibration!==false?'on':'off'} onChange={v=>updPref({...nprefs,vibration:v==='on'})} options={[['on',homeProfileText(lang, "مفعّل")],['off',homeProfileText(lang, "بدون هزاز")]]}/>
         </div>
         <div className={APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').length>1?'':'hidden'}>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{'نغمة التذكيرات والرسائل'}</p>
-            {(nprefs.appTone||'default')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'default');setTestMsg(ok?'تم تشغيل نغمة الإشعار':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "نغمة التذكيرات والرسائل")}</p>
+            {(nprefs.appTone||'default')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'default');setTestMsg(ok?homeProfileText(lang, "تم تشغيل نغمة الإشعار"):homeProfileText(lang, "تأكد من رفع صوت الموبايل."))}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{homeProfileText(lang, "اسمع")}</button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(
@@ -1128,7 +1134,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
           </div>
         </div>
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">النصائح والتذكيرات الاختيارية (بصوت / صامت / إيقاف)</p>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "النصائح والتذكيرات الاختيارية (بصوت / صامت / إيقاف)")}</p>
           <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
             {SMART_NOTIF_CATEGORIES.map(cat=>{
               const cur=nprefs[cat.key]||DEFAULT_NOTIF_PREFS[cat.key]||'off'
@@ -1139,7 +1145,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
                     {cat.sub&&<span className="block text-xs text-slate-500 dark:text-slate-400">{cat.sub}</span>}
                   </div>
                   <div className="flex shrink-0 gap-1 rounded-xl bg-paper p-0.5 dark:bg-night">
-                    {[['sound','بصوت',Volume2],['silent','صامت',BellOff],['off','إيقاف',Ban]].map(([m,ml,Ic])=>(
+                    {[['sound',homeProfileText(lang, "بصوت"),Volume2],['silent',homeProfileText(lang, "صامت"),BellOff],['off',homeProfileText(lang, "إيقاف"),Ban]].map(([m,ml,Ic])=>(
                       <button key={m} type="button" onClick={()=>{
                         const patch={[cat.key]:m}
                         if(cat.key==='smartFasting')patch.fasting=(m!=='off')
@@ -1152,34 +1158,34 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
             })}
           </div>
         </div>
-        <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400">مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً. {advicePolicy.enabled?`النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى ${advicePolicy.maxPerDay} في اليوم.`:'النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.'}</p>
+        <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400">مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً. {advicePolicy.enabled?homeProfileText(lang, "النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى {advicePolicy_maxPerDay} في اليوم.", {advicePolicy_maxPerDay: (advicePolicy.maxPerDay)}):homeProfileText(lang, "النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.")}</p>
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">ساعات الهدوء للنصائح</p>
-          <PfSegment value={nprefs.quietHours?.enabled===false?'off':'on'} onChange={v=>updPref({...nprefs,quietHours:{...(nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours),enabled:v==='on'}})} options={[['on','مفعّلة'],['off','مقفولة']]}/>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "ساعات الهدوء للنصائح")}</p>
+          <PfSegment value={nprefs.quietHours?.enabled===false?'off':'on'} onChange={v=>updPref({...nprefs,quietHours:{...(nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours),enabled:v==='on'}})} options={[['on',homeProfileText(lang, "مفعّلة")],['off',homeProfileText(lang, "مقفولة")]]}/>
           {nprefs.quietHours?.enabled!==false&&(()=>{const qh=nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours;return <div className="mt-2 flex flex-wrap items-center gap-3 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
-            <label className="flex items-center gap-1.5">من <input dir="ltr" type="time" value={qh.from||'23:00'} onChange={e=>{if(e.target.value)updPref({...nprefs,quietHours:{...qh,enabled:true,from:e.target.value}})}} className="rounded-lg border border-line bg-white px-2 py-1 dark:border-night-line dark:bg-night"/></label>
-            <label className="flex items-center gap-1.5">لحد <input dir="ltr" type="time" value={qh.to||'06:30'} onChange={e=>{if(e.target.value)updPref({...nprefs,quietHours:{...qh,enabled:true,to:e.target.value}})}} className="rounded-lg border border-line bg-white px-2 py-1 dark:border-night-line dark:bg-night"/></label>
+            <label className="flex items-center gap-1.5">{homeProfileText(lang, "من")} <input dir="ltr" type="time" value={qh.from||'23:00'} onChange={e=>{if(e.target.value)updPref({...nprefs,quietHours:{...qh,enabled:true,from:e.target.value}})}} className="rounded-lg border border-line bg-white px-2 py-1 dark:border-night-line dark:bg-night"/></label>
+            <label className="flex items-center gap-1.5">{homeProfileText(lang, "لحد")} <input dir="ltr" type="time" value={qh.to||'06:30'} onChange={e=>{if(e.target.value)updPref({...nprefs,quietHours:{...qh,enabled:true,to:e.target.value}})}} className="rounded-lg border border-line bg-white px-2 py-1 dark:border-night-line dark:bg-night"/></label>
           </div>})()}
         </div>
         {isNative()&&<div className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400">
-          <p>لو موبايلك على «عدم الإزعاج»، أندرويد بيكتم أذان رفيق زي أي إشعار. افتح إعدادات الإشعارات واختار قناة الصلاة وفعّل «تجاوز عدم الإزعاج» (الاسم بيختلف حسب الموبايل).</p>
-          <button type="button" onClick={()=>openNotificationSettings()} className="rf-press mt-2 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">افتح إعدادات الإشعارات</button>
+          <p>{homeProfileText(lang, "لو موبايلك على «عدم الإزعاج»، أندرويد بيكتم أذان رفيق زي أي إشعار. افتح إعدادات الإشعارات واختار قناة الصلاة وفعّل «تجاوز عدم الإزعاج» (الاسم بيختلف حسب الموبايل).")}</p>
+          <button type="button" onClick={()=>openNotificationSettings()} className="rf-press mt-2 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">{homeProfileText(lang, "افتح إعدادات الإشعارات")}</button>
         </div>}
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">{'تذكيرات الوثائق والخدمات اللي ضبطتها'}</p>
-          <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on','شغّالة'],['off','متوقفة']]}/>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "تذكيرات الوثائق والخدمات اللي ضبطتها")}</p>
+          <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on',homeProfileText(lang, "شغّالة")],['off',homeProfileText(lang, "متوقفة")]]}/>
         </div>
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">تنبيه قبل انتهاء الاشتراك (اختياري)</p>
-          <PfSegment value={nprefs.renewalReminders===true?'on':'off'} onChange={v=>updPref({...nprefs,renewalReminders:v==='on'})} options={[['on','شغّال'],['off','متوقف']]}/>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "تنبيه قبل انتهاء الاشتراك (اختياري)")}</p>
+          <PfSegment value={nprefs.renewalReminders===true?'on':'off'} onChange={v=>updPref({...nprefs,renewalReminders:v==='on'})} options={[['on',homeProfileText(lang, "شغّال")],['off',homeProfileText(lang, "متوقف")]]}/>
         </div>
       </div>
     </PfSheet>
 
-    <PfSheet open={sheet==='themes'} onClose={closeSheet} title={en?'Color themes':'ثيمات الألوان'}>
-      <p className="mb-3 text-[12px] text-slate-500">{profIsPro?'كل الثيمات مفتوحة لك.':(IS_PLAY_BUILD?'بعض الثيمات حصرية للمشتركين.':'بعض الثيمات حصرية لمشتركي رفيق Pro.')}</p>
+    <PfSheet open={sheet==='themes'} onClose={closeSheet} title={en?'Color themes':homeProfileText(lang, "ثيمات الألوان")}>
+      <p className="mb-3 text-[12px] text-slate-500">{profIsPro?homeProfileText(lang, "كل الثيمات مفتوحة لك."):(IS_PLAY_BUILD?homeProfileText(lang, "بعض الثيمات حصرية للمشتركين."):homeProfileText(lang, "بعض الثيمات حصرية لمشتركي رفيق Pro."))}</p>
       <div className="grid grid-cols-2 gap-2">
-        {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg(IS_PLAY_BUILD?'هذه السمة متاحة للمشتركين فقط.':'هذه السمة متاحة لمشتركي رفيق Pro فقط.');openProUpsell();return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
+        {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg(IS_PLAY_BUILD?homeProfileText(lang, "هذه السمة متاحة للمشتركين فقط."):homeProfileText(lang, "هذه السمة متاحة لمشتركي رفيق Pro فقط."));openProUpsell();return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
           <span className="h-7 w-7 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5"><span className="max-w-full leading-5">{th.label}</span>
           {lk&&!IS_PLAY_BUILD&&<span className="inline-flex items-center gap-0.5 rounded bg-nile px-1.5 text-xs text-brass"><ProLockIcon size={10}/>PRO</span>}</span>
@@ -1189,24 +1195,24 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
       {themeMsg&&<p className="mt-3 text-xs font-semibold text-brass-deep dark:text-brass">{themeMsg}</p>}
     </PfSheet>
 
-    <PfSheet open={sheet==='sources'} onClose={closeSheet} title={en?'Information sources':'مصادر المعلومات'}>
+    <PfSheet open={sheet==='sources'} onClose={closeSheet} title={en?'Information sources':homeProfileText(lang, "مصادر المعلومات")}>
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
-        <p>رفيق تطبيق مصري مستقل، لا يمثل جهة حكومية أو بنكًا. دي مصادر قسم الأسعار، وباقي الأقسام تعرض المراجع الخاصة بها عند الحاجة.</p>
-        <div><h3 className="font-bold">أسعار العملات</h3><p>جنيه: أسعار البنك المركزي وأسعار البنوك المعروضة. المصدر ووقت التحديث يظهران بجوار البيانات، والأسعار استرشادية.</p><a className="underline text-brand" href="https://geneh.app/en/rates" target="_blank" rel="noreferrer">جنيه، أسعار العملات · <bdi dir="ltr">{siteLabel('https://geneh.app/en/rates')}</bdi></a></div>
-        <div><h3 className="font-bold">أسعار الدهب المحلي</h3><p>دليلك، بنقل سعر بيع آي صاغة للمشتري لعيارات18 و21 و24 والجنيه الدهب. ليس متوسط السوق ولا أفضل سعر مضمون. السعر لا يشمل المصنعية والدمغة، وقد يختلف عند التاجر. لا نستبدله بسعر عالمي محوّل.</p><a className="underline text-brand" href="https://getdaleelak.com/ar/api" target="_blank" rel="noreferrer">دليلك، بيانات الأسعار · <bdi dir="ltr">{siteLabel('https://getdaleelak.com/ar/api')}</bdi></a></div>
-        <p>وقت التحديث هو وقت بيانات المصدر، مش وقت فتحك للتطبيق. السعر للمعلومة فقط، وليس توصية بالشراء أو البيع. اتأكد من البنك أو التاجر قبل أي معاملة.</p>
-        <button type="button" className="w-full rounded-xl bg-brand py-2 text-white" onClick={closeSheet}>رجوع لحسابي</button>
+        <p>{homeProfileText(lang, "رفيق تطبيق مصري مستقل، لا يمثل جهة حكومية أو بنكًا. دي مصادر قسم الأسعار، وباقي الأقسام تعرض المراجع الخاصة بها عند الحاجة.")}</p>
+        <div><h3 className="font-bold">{homeProfileText(lang, "أسعار العملات")}</h3><p>{homeProfileText(lang, "جنيه: أسعار البنك المركزي وأسعار البنوك المعروضة. المصدر ووقت التحديث يظهران بجوار البيانات، والأسعار استرشادية.")}</p><a className="underline text-brand" href="https://geneh.app/en/rates" target="_blank" rel="noreferrer">{homeProfileText(lang, "جنيه، أسعار العملات ·")} <bdi dir="ltr">{siteLabel('https://geneh.app/en/rates')}</bdi></a></div>
+        <div><h3 className="font-bold">{homeProfileText(lang, "أسعار الدهب المحلي")}</h3><p>{homeProfileText(lang, "دليلك، بنقل سعر بيع آي صاغة للمشتري لعيارات18 و21 و24 والجنيه الدهب. ليس متوسط السوق ولا أفضل سعر مضمون. السعر لا يشمل المصنعية والدمغة، وقد يختلف عند التاجر. لا نستبدله بسعر عالمي محوّل.")}</p><a className="underline text-brand" href="https://getdaleelak.com/ar/api" target="_blank" rel="noreferrer">{homeProfileText(lang, "دليلك، بيانات الأسعار ·")} <bdi dir="ltr">{siteLabel('https://getdaleelak.com/ar/api')}</bdi></a></div>
+        <p>{homeProfileText(lang, "وقت التحديث هو وقت بيانات المصدر، مش وقت فتحك للتطبيق. السعر للمعلومة فقط، وليس توصية بالشراء أو البيع. اتأكد من البنك أو التاجر قبل أي معاملة.")}</p>
+        <button type="button" className="w-full rounded-xl bg-brand py-2 text-white" onClick={closeSheet}>{homeProfileText(lang, "رجوع لحسابي")}</button>
       </div>
     </PfSheet>
-    <PfPage open={page==='sources'} onClose={()=>setPage(null)} title={en?'All sources':'كل المصادر'} lang={lang}>
+    <PfPage open={page==='sources'} onClose={()=>setPage(null)} title={en?'All sources':homeProfileText(lang, "كل المصادر")} lang={lang}>
       <SourcesPage lang={lang}/>
     </PfPage>
-    <PfSheet open={sheet==='privacy'} onClose={closeSheet} title={en?'Privacy Policy & Data Rights':'سياسة الخصوصية وحذف البيانات'}>
+    <PfSheet open={sheet==='privacy'} onClose={closeSheet} title={en?'Privacy Policy & Data Rights':homeProfileText(lang, "سياسة الخصوصية وحذف البيانات")}>
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
         <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">{privacyIdentity}</p>
         {privacySections.map(section=><section key={section.title} className="space-y-2"><h3 className="text-sm font-extrabold text-nile dark:text-white">{section.title}</h3>{section.paragraphs.map(text=><p key={text}>{text}</p>)}</section>)}
-        <a href="/privacy.html" target="_blank" rel="noreferrer" className="block break-words font-bold text-brand underline">سياسة الخصوصية في المتصفح</a>
-        <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">رجوع لحسابي</button>
+        <a href="/privacy.html" target="_blank" rel="noreferrer" className="block break-words font-bold text-brand underline">{homeProfileText(lang, "سياسة الخصوصية في المتصفح")}</a>
+        <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">{homeProfileText(lang, "رجوع لحسابي")}</button>
       </div>
     </PfSheet>
   </div>
@@ -1531,7 +1537,7 @@ function Inbox({msgs,onOpenMsg,onLoadOlder,hasOlder}){
 }
 
 const TOUR_STEPS=[
-  {t:'خلص ورقك ومشاويرك',d:'أوراق أكتر من 60 خدمة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
+  {t:'خلّص ورقك',d:'أوراق أكتر من 60 خدمة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
   {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
   {t:'اسأل مجرب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
   {t:'حساباتك ومستنداتك',d:'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.'},
@@ -1565,7 +1571,7 @@ const HOME_CARDS=[
   {id:'community',t:'اسأل مجرب',d:'غرف نقاش ونقاط وبادجات',I:IcAsk,core:false},
   {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:IcWallet,core:false},
   {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:IcCard,core:false},
-  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:IcBag,core:false},
+  {id:'products',t:'دليل المنتجات',d:'ابحث بالاسم أو الباركود',I:IcBag,core:false},
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:IcPapers,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:IcTransit,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف بيحمّل الصفحات وقت القراءة، مواقيت، وأذكار',I:IcWorship,core:true},
@@ -1604,7 +1610,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
   const preferredThemeIsPaid=preferredTheme?.proOnly||remoteCfg.proThemes?.includes?.(appTheme)
   const effectiveTheme=preferredTheme&&(!preferredThemeIsPaid||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
   useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
-  const {lang,t}=useAppLang()
+  const {lang,setLang,t}=useAppLang()
   const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
@@ -2091,7 +2097,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
 
   if(!ok){
     const slides=[
-      {t:'خلص ورقك ومشاويرك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
+      {t:'خلّص ورقك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
       {t:'مستنداتك بأمان',d:'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.'},
       {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة والأذان، وإذاعة القرآن.'}
     ]
@@ -2177,7 +2183,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
           <button type="button" onClick={goHome} aria-label={t('backHome')} data-testid="home-logo-home" className="rf-press shrink-0 rounded-[28%]"><Logo s={34}/></button>
           <div className="min-w-0 leading-tight">
             <p className="text-base font-bold text-nile dark:text-white">{t('appName')}</p>
-            {appIsPro&&<p data-pro-badge="appbar" className="text-xs font-semibold text-mint">{t('proBadge')}</p>}
+            {appIsPro&&<p data-pro-badge="appbar" className="text-xs font-semibold text-mint">Pro</p>}
           </div>
         </div>
         :<div className="flex min-w-0 flex-1 items-center gap-1">
@@ -2338,11 +2344,11 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
         <button type="button" className="rounded-xl bg-brand px-4 py-2 font-bold text-white" onClick={()=>openPortal('home')}>{t('home')}</button>
       </section>}
       {activePane&&<>
-      {tab==='home'&&<HomeHub dayCard={dayCard} live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>openPortal('services',{service:id})} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {tab==='home'&&<HomeHub dayCard={dayCard} live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>openPortal('services',{service:id})} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!['home','profile','emergency','services','worship'].includes(id)&&!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} onOpenSources={openSources} remoteCfg={remoteCfg} lang={lang} focus={transitFocus} onConsumeFocus={()=>setTransitFocus(null)}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
-      {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
+      {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang} setLang={setLang}/>}
       {tab==='expenses'&&<Expenses focusAdd={expenseAdd} lang={lang}/>}
       {tab==='community'&&<Community studioAssets={studio?.assets} initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
@@ -2359,7 +2365,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
           sheet for no reason; openPortal('ask') already opens the sheet through autoOpen, and the sheet covers the
           screen, so nothing is drawn behind it. Closing the sheet on this tab returns to the home screen instead of
           leaving a blank page under it (onClosed on the assistant host above). */}
-      <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile theme={theme} setTheme={setTheme} openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
+      <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile theme={theme} setTheme={setTheme} openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang} surface="profile"/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>{setTab('home');ls.set('rfq_last_tab','home');setPermsIntro(true)}} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </LazySection></div></ErrorBoundary>
     </main>
@@ -2369,7 +2375,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
     <ConfirmHost/>
     {/* The mark's shelf: an opaque strip the scroller ends above, so the mark has a place of its own instead of
         sitting on top of a card. Drawn only when the mark is, and it leaves with the mark while a keyboard is up. */}
-    {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid="ask-shelf" aria-hidden={markHidden||undefined} className={"pointer-events-none absolute bottom-[93px] right-4 z-40 transition-opacity duration-200 "+(markHidden?'opacity-0':'opacity-100')}><div className={markHidden?'pointer-events-none':'pointer-events-auto'}><AskEntry inline onOpen={()=>openPortal('ask')}/></div></div>}
+    {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid="ask-shelf" aria-hidden={markHidden||undefined} className={"pointer-events-none absolute bottom-[93px] right-4 z-40 transition-[opacity,visibility] duration-200 "+(markHidden?'invisible opacity-0':'visible opacity-100')}><div className={markHidden?'pointer-events-none':'pointer-events-auto'}><AskEntry onOpen={()=>openPortal('ask')}/></div></div>}
     <nav className={'rf-tabbar relative z-30 shrink-0 transition-transform duration-200 border-t border-line bg-white pb-[max(env(safe-area-inset-bottom,0px),24px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')+(permsIntro&&ok&&!themeIntro?' invisible pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={(keyboardOpen||(permsIntro&&ok&&!themeIntro))||undefined}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{

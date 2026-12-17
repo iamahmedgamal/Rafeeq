@@ -18,8 +18,8 @@ test('staging reports what it found, what it added and what it left out', () => 
 })
 
 test('a scan that found results names the source count and the ones left out', () => {
-  assert.ok(panel.includes('الفحص رجّع ${items.length} نتيجة'), 'the source count has to be on the line')
-  assert.ok(panel.includes('مش مدخلين: الدفعة بتاخد ${staged.cap} نتيجة كحد أقصى'), 'the cap has to be said, not implied')
+  assert.ok(panel.includes("at('الفحص رجّع {found} نتيجة") && panel.includes('{found:items.length,added:staged.added'), 'the source count has to be on the line')
+  assert.ok(panel.includes("at(' {count} مش مدخلين: الدفعة بتاخد {cap} نتيجة كحد أقصى") && panel.includes('cap:staged.cap'), 'the cap has to be said, not implied')
   assert.ok(panel.includes('كانوا موجودين قبل كده'), 'a duplicate is named as a duplicate')
 })
 

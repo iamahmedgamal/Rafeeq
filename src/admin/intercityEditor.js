@@ -34,23 +34,23 @@ function fareProblem(text,company,sourceUrl){
 // answered for the old pair, and the record keeps the pair the fare was read for.
 const fareHasNumber=row=>/\d/.test(String(row?.fare??'').trim())
 const hasTimetable=row=>Boolean(String(row?.schedule??'').trim()||String(row?.duration??'').trim())
-export function intercityFarePairNotice(form,before){
+export function intercityFarePairNotice(form,before,lang='ar'){
  const fare=String(form?.fare??'').trim()
  if(!fareHasNumber(before)||fare!==String(before?.fare??'').trim())return ''
  const moved=[String(form?.from??'').trim()!==String(before?.from??''),String(form?.to??'').trim()!==String(before?.to??'')]
  if(!moved.includes(true))return ''
- return `الأجرة دي اتقريت لخط ${before.from} ← ${before.to}. لو المسار اتغيّر، مش موثقة للخط الجديد: اقرأها من صفحة الخط الجديد واكتب مصدرها وتاريخها، أو سيبها زي ما هي وهتتحفظ غير موثقة.`
+ return lang==='en'?`This fare was read for the ${before.from} ← ${before.to} line. If the route changed, it is not documented for the new line: read it from the new line page and write its source and date, or leave it as it is and it will be saved undocumented.`:`الأجرة دي اتقريت لخط ${before.from} ← ${before.to}. لو المسار اتغيّر، مش موثقة للخط الجديد: اقرأها من صفحة الخط الجديد واكتب مصدرها وتاريخها، أو سيبها زي ما هي وهتتحفظ غير موثقة.`
 }
 // The timetable is read for one line the same way the fare is, and a company moves its times more often than its
 // prices, so the same rule holds: the text stays as the person left it, the stamp that answered for the old pair goes,
 // and the record keeps the pair it was read for.
-export function intercitySchedulePairNotice(form,before){
+export function intercitySchedulePairNotice(form,before,lang='ar'){
  const text=String(form?.schedule??'').trim(),duration=String(form?.duration??'').trim()
  if(!hasTimetable(before))return ''
  if(text!==String(before?.schedule??'').trim()||duration!==String(before?.duration??'').trim())return ''
  const moved=[String(form?.from??'').trim()!==String(before?.from??''),String(form?.to??'').trim()!==String(before?.to??'')]
  if(!moved.includes(true))return ''
- return `المواعيد دي اتقريت لخط ${before.from} ← ${before.to}. لو المسار اتغيّر، مش موثقة للخط الجديد: اقرأها من صفحة الخط الجديد واكتب مصدرها وتاريخها، أو سيبها زي ما هي وهتتحفظ غير موثقة.`
+ return lang==='en'?`These times were read for the ${before.from} ← ${before.to} line. If the route changed, they are not documented for the new line: read them from the new line page and write their source and date, or leave them as they are and they will be saved undocumented.`:`المواعيد دي اتقريت لخط ${before.from} ← ${before.to}. لو المسار اتغيّر، مش موثقة للخط الجديد: اقرأها من صفحة الخط الجديد واكتب مصدرها وتاريخها، أو سيبها زي ما هي وهتتحفظ غير موثقة.`
 }
 export function intercityDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
  if(before&&Object.keys(INTERCITY_EDIT_FIELDS).some(k=>before[k]!=null&&typeof before[k]!=='string'))throw Error('السجل فيه بيانات غير مدعومة للتحرير النصي. مفيش حاجة اتغيّرت.')

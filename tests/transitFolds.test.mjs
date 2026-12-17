@@ -13,7 +13,7 @@ test('the nearest list leads with one row and counts the rest',()=>{
   const s=transit()
   assert.match(s,/const \[nearAllMore,setNearAllMore\]=useState\(false\)/,'the list starts folded')
   assert.ok(s.includes('(nearAllMore?nearAll.hits:nearAll.hits.slice(0,1)).map('),'closed shows the first row only, open shows every row')
-  assert.ok(s.includes("'باقي الأقرب ('+(nearAll.hits.length-1)+')'"),'the row under it says how many are left')
+  assert.ok(s.includes("ts('باقي الأقرب (')+(nearAll.hits.length-1)+')'"),'the row under it says how many are left')
 })
 
 test('the first row keeps the marker the screen already relied on',()=>{

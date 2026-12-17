@@ -16,7 +16,7 @@ test('the hijri tab is in the nav, in the settings group, behind settings permis
 })
 
 test('the hijri tab renders the screen, not an empty panel', () => {
-  assert.match(admin, /\{tab==='hijri'&&can\(s,'settings'\)&&<AdminHijri\/>\}/)
+  assert.match(admin, /\{tab==='hijri'&&can\(s,'settings'\)&&<AdminHijri lang=\{lang\}\/>\}/)
 })
 
 test('the tab has an icon', () => {

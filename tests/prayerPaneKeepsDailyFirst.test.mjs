@@ -17,7 +17,7 @@ test('the khatma planner is folded, not deleted',()=>{
 })
 
 test('the row names what is inside it',()=>{
-  assert.match(pane,/منظم ختمة القرآن<\/span>/)
+  assert.match(pane,/\{wt\("منظم ختمة القرآن"\)\}<\/span>/)
   assert.match(pane,/min-h-11/,'the row is a 44px target')
 })
 

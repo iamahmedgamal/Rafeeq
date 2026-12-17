@@ -18,12 +18,12 @@ test('entering the mushaf section opens the reader on the page it should open on
 
 test('the download is not the entrance any more', () => {
   assert.ok(!/mushafPrimaryLabel = [^\n]*'حمّل وافتح'/.test(worship), 'the primary control no longer offers a download')
-  assert.match(worship, /const mushafPrimaryLabel = readResume \? 'كمّل من هنا' : 'افتح المصحف'/)
+  assert.match(worship, /const mushafPrimaryLabel = readResume \? wt\("كمّل من هنا"\) : wt\("افتح المصحف"\)/)
   // and it is offered inside the reader, with its progress and the same resumable full run
   assert.match(worship, /data-testid="mushaf-download-in-reader"/)
   assert.match(worship, /onClick=\{\(\) => startDownload\(1, 604\)\}/, 'the reader starts the same full run, which resumes where it stopped')
   assert.match(worship, /تحميل للاستخدام بدون نت/, 'named for what it is for')
-  assert.match(worship, /بيتحمّل \$\{cachedCount\} \/ 604/, 'progress is shown while it runs')
+  assert.match(worship, /wt\("بيتحمّل \{n\} \/ 604", \{n: \(cachedCount\)\}\)/, 'progress is shown while it runs')
 })
 
 test('the offline prompt only appears offline, with pages missing', () => {

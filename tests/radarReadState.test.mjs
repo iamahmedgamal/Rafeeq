@@ -31,8 +31,8 @@ test('the funnel is whole only when both of its lists were read', () => {
 
 test('the per-list count says جاري or لسه ما اتقراش instead of zero', () => {
   assert.ok(!source.includes("{pageState[name]?.count||0}</bdi> سجل:"), 'no zero for a list nobody fetched')
-  assert.match(source, /st==='counted'\?<>محمّل <bdi className="rf-num">\{pageState\[name\]\.count\|\|0\}<\/bdi> سجل:/, 'a read list prints its count')
-  assert.match(source, /'لسه ما اتقراش'\}: \{RADAR_LISTS\[name\]\.label\}، فمفيش عدد محمّل/, 'an unread list says so in the same sentence')
+  assert.match(source, /st==='counted'\?<>\{at\('محمّل'\)\} <bdi className="rf-num">\{pageState\[name\]\.count\|\|0\}<\/bdi> \{at\('سجل: \{label\}\.',\{label:at\(RADAR_LISTS\[name\]\.label\)\}\)\}/, 'a read list prints its count')
+  assert.match(source, /at\('لسه ما اتقراش'\)\}: \{at\('\{label\}، فمفيش عدد محمّل\.',\{label:at\(RADAR_LISTS\[name\]\.label\)\}\)\}/, 'an unread list says so in the same sentence')
 })
 
 test('the queue heading and its empty state separate empty from unread', () => {
@@ -43,14 +43,14 @@ test('the queue heading and its empty state separate empty from unread', () => {
 
 test('every heading that carried a count from a list says when that list was not read', () => {
   assert.ok(!source.includes('قائمة التغييرات المسجلة ومقارنة قبل/بعد ({staged.length})'), 'no zero count on the changes heading')
-  assert.match(source, /قائمة التغييرات المسجلة ومقارنة قبل\/بعد \{\(\(\)=>\{const st=pageReadState\(pageState\.radarChanges\)/, 'the changes heading asks for its read state')
+  assert.match(source, /\{at\('قائمة التغييرات المسجلة ومقارنة قبل\/بعد'\)\} \{\(\(\)=>\{const st=pageReadState\(pageState\.radarChanges\)/, 'the changes heading asks for its read state')
 })
 
 test('the funnel prints its state, and a missing list makes it partial', () => {
   assert.match(source, /funnel=funnelReadState\(\{readState,readErrors,listCount:Object\.keys\(RADAR_LISTS\)\.length\}\)/, 'the funnel reads the states of every list it counts')
-  assert.match(source, /funnel==='ready'\?<bdi className="rf-num">\{n\}<\/bdi>:<span className="font-normal">\{funnel==='loading'\?'جاري':funnel==='unread'\?'مش مقروء':'ناقص'\}/, 'a number only when the lists were read, and «مش مقروء» when none was')
+  assert.match(source, /funnel==='ready'\?<bdi className="rf-num">\{n\}<\/bdi>:<span className="font-normal">\{funnel==='loading'\?at\('جاري'\):funnel==='unread'\?at\('مش مقروء'\):at\('ناقص'\)\}/, 'a number only when the lists were read, and «مش مقروء» when none was')
   assert.match(source, /الأعداد لسه ما اتقريتش، مش أصفار/, 'before the read the line says the numbers are not counted yet')
-  assert.match(source, /'مش محسوب: '\+readErrors\.join\('، '\)/, 'and names which list is missing')
+  assert.match(source, /at\('مش محسوب: \{labels\}',\{labels:readErrors\.map\(label=>at\(label\)\)\.join\(at\('، '\)\)\}\)/, 'and names which list is missing')
   assert.match(source, /السجلات ما اتقرتش، فالأعداد دي مش أصفار/, 'a funnel with nothing read says so')
 })
 
@@ -64,9 +64,9 @@ test('no workflow id or English phrase is left in the copy a person reads', () =
 
 test('an unknown stage is shown as a value, and the mode badge uses the section name', () => {
   assert.match(source, /\|\|<bdi dir="ltr" className="font-mono">\{item\.workflowStage\}<\/bdi>/, 'a stage nobody can translate stays raw, in mono')
-  assert.match(source, /\{item\.description \|\| SECTION_LABELS\[item\.mode\] \|\| item\.mode\}/, 'the badge says the section, not the id')
-  assert.match(source, /\{item\.previousInfo \|\| 'مفيش معلومات سابقة مسجلة'\}/, 'a missing before-value says it is missing instead of a dash')
+  assert.match(source, /\{item\.description \|\| SECTION_LABELS\[item\.mode\] \|\| <bdi dir="ltr" className="font-mono">\{item\.mode\|\|at\('غير مصنّف'\)\}<\/bdi>\}/, 'the badge says the section, not the id')
+  assert.match(source, /\{item\.previousInfo \|\| at\('مفيش معلومات سابقة مسجلة'\)\}/, 'a missing before-value says it is missing instead of a dash')
   assert.ok(!source.includes('لا توجد نسخ مؤرشفة بعد —'), 'the snapshot empty state has no dash')
-  assert.match(source, /pageReadState\(pageState\.serviceVersions\)==='counted' && <p[^>]*>لا توجد نسخ مؤرشفة بعد/, 'and it only claims there are none when the list was read')
-  assert.match(source, /\{s\.by \|\| 'مش مسجل'\}/, 'a snapshot with no author says so in Arabic')
+  assert.match(source, /pageReadState\(pageState\.serviceVersions\)==='counted' && <p[^>]*>\{at\('لا توجد نسخ مؤرشفة بعد/, 'and it only claims there are none when the list was read')
+  assert.match(source, /\{by:s\.by\|\|at\('مش مسجل'\)/, 'a snapshot with no author says so in Arabic')
 })

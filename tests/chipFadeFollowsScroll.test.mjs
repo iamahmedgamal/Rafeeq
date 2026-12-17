@@ -26,5 +26,5 @@ test('the side with nothing left stops fading', () => {
 test('the country search box and its empty state are gone', () => {
   assert.ok(!worship.includes('مفيش دولة بالاسم ده'))
   assert.ok(!worship.includes('countryQ'))
-  assert.match(worship, /<option value="">حسب موقعي<\/option>/)
+  assert.match(worship, /<option value="">\{wt\("حسب موقعي"\)\}<\/option>/)
 })

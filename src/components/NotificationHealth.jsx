@@ -114,10 +114,10 @@ export default function NotificationHealth() {
       </div>
 
       {v?.status === 'ask' && (
-        <button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="mt-2 inline-flex min-h-9 items-center rounded-xl border border-line bg-transparent px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button>
+        <button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-line bg-transparent px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button>
       )}
       {denied && (
-        <button type="button" onClick={allow} disabled={!!busy} className="mt-2 inline-flex min-h-9 items-center rounded-xl border border-line bg-transparent px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'افتح الإعدادات'}</button>
+        <button type="button" onClick={allow} disabled={!!busy} className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-line bg-transparent px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'افتح الإعدادات'}</button>
       )}
 
       {v?.status !== 'unsupported' && native && v?.hasDeviceInfo && (v.blockedChannels > 0 || !exactOk || !batteryOk || v.aggressiveOem) && (
