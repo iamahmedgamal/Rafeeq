@@ -43,7 +43,14 @@ function kotlinStrings(src) {
     let buf = '', depth = 0
     while (i < src.length) {
       const ch = src[i]
-      if (ch === '\\' && i + 1 < src.length) { buf += src.slice(i, i + 2); i += 2; continue }
+      if (ch === '\\' && i + 1 < src.length) {
+        // \uXXXX is a Kotlin unicode escape: the string the app builds carries the character, not the escape. Reading
+        // it raw made «تليفون: \u2066$phone\u2069» a different string from the dictionary key that holds the real
+        // bidi marks, so a translated label was counted as untranslated.
+        const hex = /^\\u([0-9a-fA-F]{4})/.exec(src.slice(i, i + 6))
+        if (hex) { buf += String.fromCharCode(parseInt(hex[1], 16)); i += 6; continue }
+        buf += src.slice(i, i + 2); i += 2; continue
+      }
       if (ch === '$' && src[i + 1] === '{') { depth += 1; buf += '${'; i += 2; continue }
       if (ch === '}' && depth > 0) { depth -= 1; buf += '}'; i += 1; continue }
       if (ch === '"' && depth === 0) { i += 1; break }
