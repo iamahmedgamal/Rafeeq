@@ -15,8 +15,6 @@ import { toLatinDigits } from '../src/utils/fees.js'
 
 // Canonical origin for every generated page, the sitemap and robots.txt.
 const ORIGIN = SITE_ORIGIN
-// Stable link to the newest release APK (GitHub redirects to the latest tag).
-const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
 // One numeral system per page: the fee rows are written in Latin digits, so a note or an address that
 // arrives in Arabic-Indic digits (٦٨, ٧٥ شارع) is converted at render. App data is untouched.
 const esc = s => toLatinDigits(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -32,6 +30,7 @@ h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3e
 .card{background:#fff;border:1px solid #B9CCC6;border-radius:18px;padding:16px;margin:12px 0}
 .cta{display:inline-block;background:#0F766E;color:#fff;border-radius:14px;padding:10px 22px;text-decoration:none}
 .note{font-size:12px;color:#5b6b6e}.fees li{margin:.45em 0}.fee-state{margin:.15em 0 0;font-size:12px;line-height:1.7;color:#5b6b6e}.fee-badge{display:inline-block;background:#eef2f1;border:1px solid #d7e2df;border-radius:6px;padding:0 .35em;font-weight:700;color:#33544f}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+nav{align-items:center;gap:4px 14px;font-size:15px;margin:0 0 18px}nav a{min-height:44px;display:inline-flex;align-items:center;padding:6px 2px}.brand{gap:9px;font-size:19px;font-weight:800;color:#123F46;text-decoration:none;margin-inline-end:6px}.brand img{width:38px;height:38px;border-radius:10px}.nav-cta{background:#0F766E;color:#fff!important;border-radius:999px;padding:8px 18px!important;text-decoration:none;margin-inline-start:auto}.hero{background:#123F46;color:#EEF6F3;border-radius:22px;padding:28px 24px;margin:6px 0 20px}.hero h1{color:#fff;font-size:32px;line-height:1.25;margin:.1em 0 .35em}.hero p{color:#BDE5D9;margin:.4em 0 1em;max-width:34em}.hero .cta{background:#F4B942;color:#123F46;font-weight:800;min-height:48px;display:inline-flex;align-items:center}.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}.pay-card{background:#fff;border:1px solid #B9CCC6;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}.pay-card .pay-logo{height:40px;display:flex;align-items:center}.pay-card .pay-logo img{height:40px;width:auto;object-fit:contain}.pay-card .pay-logo svg{height:36px;width:36px}.pay-card strong{font-size:18px}.pay-card p{margin:0;color:#33544f}.pay-card .cta{margin-top:auto;text-align:center;min-height:48px;display:inline-flex;align-items:center;justify-content:center}@media (max-width:640px){main{padding:16px 14px}nav{gap:2px 12px}.nav-cta{margin-inline-start:0}.hero{padding:22px 18px}.hero h1{font-size:27px}.hero .cta{width:100%;justify-content:center;box-sizing:border-box}}
 .svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #7C8F8C;border-radius:12px;font:inherit;background:Canvas;color:CanvasText;margin:0 0 12px}`
 // A 19px link in a 30px row is not a tap target. On a phone every service row is 44px tall.
 const TAP_CSS=`@media (max-width:640px){li>a{display:inline-block;min-height:44px;padding:.55rem 0;box-sizing:border-box}}`
@@ -47,43 +46,39 @@ const TAP_CSS=`@media (max-width:640px){li>a{display:inline-block;min-height:44p
 // steps" out of it is fixed in 2.10.56 (the list now renders whole), but the offices directory is
 // still partial - 19 service ids (8 civil, 8 traffic, 3 tax; courts excluded), no phone numbers at
 // all for passport or traffic offices - so the line keeps to what every service page can promise.
-const PUSH_DIRECTORY = 'الدليل هنا بيوصلك للخدمة. التطبيق فيه نفس الخدمات، وبيشتغل من غير إنترنت.'
-const PUSH_SERVICE = 'في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت.'
-// Muse 17 Dec: no page links the APK file directly; the card sends the reader to the install page.
-const installPushEn = `<div class="card"><strong>Download Rafeeq for free</strong><p>The rest of the services are in the app, and it works without internet.</p><a class="cta" href="/en/install.html">Download the app</a></div>`
-const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${line}</p><a class="cta" href="/install">حمّل التطبيق</a></div>`
+const PUSH_DIRECTORY = 'الدليل هنا بيوصلك للخدمة. التطبيق فيه نفس الخدمات، وأجزاء أساسية منه بتشتغل من غير إنترنت.'
+const PUSH_SERVICE = 'في التطبيق باقي الخدمات، وأجزاء أساسية منه بتشتغل من غير إنترنت.'
+// Download cards go through the install pages, never straight to the APK
+// file: /install (and /en/install) is where version.json's apkUrl and the
+// install steps live, so a direct release link bypasses both.
+const installPushEn = `<div class="card"><strong>Download Rafeeq</strong><p>The rest of the services are in the app, and core parts of it work without internet.</p><a class="cta" href="/en/install">Download the app</a></div>`
+const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق</strong><p>${line}</p><a class="cta" href="/install">حمّل التطبيق</a></div>`
 
-// The five pages that exist in both languages. Muse 17 Dec: the language switch sent an English reader to the
-// Arabic home and an Arabic reader to the English help page, so it now points at the counterpart of the page the
-// reader is on, and the two pages declare each other as hreflang alternates so a search engine pairs them.
-// Muse 17 Dec: only about, help and support are published in English. The schools and transit guides are not —
-// /en/schools and /en/transit redirect to the download page, so they are not paired here and no hreflang points
-// at a redirect. The Arabic /schools and /transit redirect too, which is why they never carried an alternate.
-const LANG_PAIRS = Object.freeze({
-  '/about/': '/en/about/', '/help/': '/en/help/', '/support/': '/en/support/'
-})
-const counterpartOf = (path, en) => {
-  if (en) { const ar = Object.entries(LANG_PAIRS).find(([, e]) => e === path); return ar ? ar[0] : '/' }
-  return LANG_PAIRS[path] || '/en/'
-}
-const langAlternates = (path, en) => {
-  const paired = en ? Object.values(LANG_PAIRS).includes(path) : Object.hasOwn(LANG_PAIRS, path)
-  if (!paired) return ''
-  const ar = en ? counterpartOf(path, true) : path, enPath = en ? path : counterpartOf(path, false)
-  return `<link rel="alternate" hreflang="ar" href="${ORIGIN}${ar}"><link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${ar}">`
-}
+// Pages that exist in both languages at served addresses. The language
+// switcher goes to the twin of the page being read, never to the other
+// language's home, and the pair declares each other with hreflang. Guide
+// pages (services/schools/transit rows) have no served English twin — the
+// middleware sends those paths to the install page — so they get neither.
+const TWINS = { '/help/': '/en/help/', '/about/': '/en/about/', '/support/': '/en/support/' }
+const twinOf = path => TWINS[path] || Object.keys(TWINS).find(ar => TWINS[ar] === path) || ''
 
 function page({ path, title, desc, body, push, lang = 'ar' }) {
   const en = lang === 'en'
   const url = `${ORIGIN}${path}`
+  const twin = twinOf(path)
+  const arPath = en ? twin : path, enPath = en ? path : twin
+  const hreflang = twin
+    ? `<link rel="alternate" hreflang="ar" href="${ORIGIN}${arPath}"><link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${arPath}">`
+    : ''
+  const switchHref = twin || (en ? '/' : '/en')
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: toLatinDigits(title), description: toLatinDigits(desc), url, inLanguage: lang, isPartOf: { '@type': 'WebSite', name: en ? 'Rafeeq' : 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
   return `<!doctype html><html lang="${lang}" dir="${en ? 'ltr' : 'rtl'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | ${en ? 'Rafeeq' : 'رفيق'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${langAlternates(path, en)}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="${en ? 'en_US' : 'ar_EG'}"><meta property="og:image" content="${ORIGIN}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og.jpg">
+<title>${esc(title)} | ${en ? 'Rafeeq' : 'رفيق'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${hreflang}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="${en ? 'en_US' : 'ar_EG'}"><meta property="og:image" content="${ORIGIN}/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/icon-512.png">
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site-motion.css"><style>${css}${TAP_CSS}</style><script type="application/ld+json">${ld}</script></head><body><main>
 ${en
-    ? `<nav><a href="/">Rafeeq</a><a href="/en/install.html">Download the app</a><a href="/en/support/">Support</a><a href="/en/help/">Help</a><a href="/en/about/">About Rafeeq</a><a href="${counterpartOf(path, true)}" lang="ar" onclick="try{localStorage.setItem(\'rfq_lang\',\'ar\')}catch(e){}">العربية</a></nav>`
-    : `<nav><a href="/">رفيق</a><a href="/install">حمّل التطبيق</a><a href="/support/">الدعم</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a><a href="${counterpartOf(path, false)}" lang="en" onclick="try{localStorage.setItem(\'rfq_lang\',\'en\')}catch(e){}">English</a></nav>`}
+    ? `<nav><a class="brand" href="/en"><img src="/icon.svg" alt="">Rafeeq</a><a href="/en/support/">Support</a><a href="/en/help/">Help</a><a href="/en/about/">About</a><a class="nav-cta" href="/en/install">Download</a><a href="${switchHref}" lang="ar" onclick="try{localStorage.setItem('rfq_lang','ar')}catch(e){}">العربية</a></nav>`
+    : `<nav><a class="brand" href="/"><img src="/icon.svg" alt="">رفيق</a><a href="/support/">الدعم</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a><a class="nav-cta" href="/install">حمّل التطبيق</a><a href="${switchHref}" lang="en" onclick="try{localStorage.setItem('rfq_lang','en')}catch(e){}">English</a></nav>`}
 ${body}
 <p class="note">${en ? 'Rafeeq is an independent, unofficial Egyptian app and does not represent any government body. Always check the official source before acting.' : 'رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.'}</p>
 ${push === null ? '' : (push || (en ? installPushEn : installPush(PUSH_SERVICE)))}
@@ -379,15 +374,15 @@ const simple = [
     + '<h2>حدود البيانات</h2><p>الدليل مش سجل رسمي شامل، ومش كل مدرسة لها هاتف أو موقع متحقق، وبعض الشروط بتتغير كل سنة. اتأكد من المدرسة أو من البوابة الرسمية قبل التقديم، والمصادر وتواريخ المراجعة في <a href="/official-sources">صفحة المصادر</a>.</p>'
     + '<p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'
     + schoolsIndexSection()],
-  ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن تطبيق رفيق: التثبيت والتحديث، الخدمات والرسوم، المواصلات والمدارس، والخصوصية وحذف الحساب.', '<h1>مساعدة</h1><h2>هل التطبيق مجاني؟</h2><p>نعم، رفيق مجاني وبيشتغل من غير حساب.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>صور المستندات تبقى على جهازك، ومش بتترفع على خوادمنا إلا لو فعّلت النسخة السحابية المشفّرة بنفسك. التشفير مرتبط بتفعيل قفل الخزنة برقم سري؛ بعض الملفات القديمة غير المقفلة قد تكون محفوظة من غير تشفير.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p>'
+  ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن تطبيق رفيق: التثبيت والتحديث، الخدمات والرسوم، المواصلات والمدارس، والخصوصية وحذف الحساب.', '<h1>مساعدة</h1><h2>لازم أعمل حساب؟</h2><p>لأ، رفيق بيشتغل من غير حساب، والحساب اختياري.</p><h2>فيه نسخة آيفون؟</h2><p>لسه لأ. رفيق لأندرويد 7 أو أحدث.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>صور المستندات تبقى على جهازك، ومش بتترفع على خوادمنا إلا لو فعّلت النسخة السحابية المشفّرة بنفسك؛ النسخة دي اختيارية ومقفولة افتراضيًا. التشفير مرتبط بتفعيل قفل الخزنة برقم سري؛ بعض الملفات القديمة غير المقفلة قد تكون محفوظة من غير تشفير.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p>'
     + '<h2>هل رفيق تطبيق حكومي؟</h2><p>لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق، فاتأكد من المصدر الرسمي قبل أي إجراء.</p>'
     + '<h2>أنزّله إزاي على أندرويد؟</h2><p>اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق، والخطوات بالتفصيل في <a href="/install">صفحة التثبيت</a>.</p>'
     + '<h2>بيشتغل من غير نت؟</h2><p>صفحات المصحف المحفوظة والخزنة متاحين من غير نت. المساعد الذكي وتحديث الأسعار محتاجين نت.</p>'
     + '<h2>بياناتي في أمان؟</h2><p>صور الخزنة بتتحفظ على جهازك، ومش بتترفع على خوادمنا إلا لو فعّلت النسخة السحابية المشفّرة بنفسك. محادثات المساعد بتتحفظ، فمتكتبش فيها بيانات حساسة. تقدر تحذف حسابك من التطبيق، وسجلات المعاملات والتدقيق ليها استثناءات موضحة في <a href="/privacy">سياسة الخصوصية</a>.</p>'
     + '<p><a href="/privacy">الخصوصية</a> · <a href="/delete-account">حذف الحساب وحدوده</a> · <a href="/install">خطوات التثبيت</a></p>'],
-  ['/about/', 'عن رفيق', 'رفيق تطبيق مصري مستقل يجمع الخدمات الحكومية والمواصلات والعبادات في مكان واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق مجاني يساعدك في الخدمات الحكومية والمواصلات والمصحف. معاك في كل خطوة.</p>'
-    + '<h2>رفيق فيه إيه</h2><ul><li>الخدمات الحكومية: ورق المصالح وخطواتها ورسومها، ولكل خدمة صفحة بمصادرها جوه التطبيق.</li><li>المواصلات: المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات.</li><li>المدارس: دليل المدارس وشروط التقديم والتحويل.</li></ul><p>وفي التطبيق كمان المصحف أوفلاين ومواقيت الصلاة والخزنة المحلية.</p>'
-    + '<h2>مين بيقف وراه</h2><p>رفيق تطبيق مصري مستقل، مش تابع لأي جهة حكومية ومش بيمثلها. رفيق مجاني.</p>'
+  ['/about/', 'عن رفيق', 'رفيق تطبيق مصري مستقل يجمع الخدمات الحكومية والمواصلات والعبادات في مكان واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق يساعدك في الخدمات الحكومية والمواصلات والمصحف. معاك في كل خطوة.</p>'
+    + '<h2>رفيق فيه إيه</h2><ul><li>الخدمات الحكومية: ورق المصالح وخطواتها ورسومها، ولكل خدمة صفحة بمصادرها جوه التطبيق.</li><li>المواصلات: المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات.</li><li>المدارس: دليل المدارس وشروط التقديم والتحويل.</li></ul><p>وفي التطبيق كمان المصحف المتاح من غير نت بعد أول تحميل، ومواقيت الصلاة، والخزنة المحلية.</p>'
+    + '<h2>مين بيقف وراه</h2><p>رفيق تطبيق مصري مستقل، مش تابع لأي جهة حكومية ومش بيمثلها.</p>'
     + '<h2>البيانات منين</h2><p>كل حقل له مصدر وتاريخ مراجعة حيث تتوفر الأدلة، واللي لسه محتاج تأكيد مكتوب إنه كده. المصادر كلها في <a href="/official-sources">صفحة المصادر</a>، والتراخيص والنسب في <a href="' + licencesAbout.page + '/">صفحة التراخيص</a>. بيانات المنتجات من <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> — ODbL.</p>'
     + '<h2>لو لقيت حاجة غلط</h2><p>من داخل التطبيق عبر «تواصل معنا»، أو من <a href="/help/">صفحة المساعدة</a>.</p>']
 ]
@@ -399,7 +394,7 @@ write('/support/', page({
   title: 'ادعم رفيق',
   desc: 'دعم رفيق اختياري: طرق الدعم المتاحة عبر إنستاباي وباي بال، وإنفاقك مش شرط لاستخدام التطبيق ولا بيفتح ميزات.',
   body: '<h1>ادعم رفيق</h1>'
-    + '<p>رفيق مجاني وبيفضل مجاني للكل. لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر. الدعم اختياري تمامًا، والتطبيق شغال بالكامل من غيره.</p>'
+    + '<p>رفيق متاح للتحميل مجاناً. لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر. الدعم اختياري تمامًا، والدعم مش بيفتح ميزات.</p>'
     + `<p style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0"><a class="cta" href="${esc(INSTAPAY)}" rel="noopener">إنستاباي</a><a class="cta" href="${esc(PAYPAL)}" rel="noopener">باي بال</a></p>`
     + '<p class="note">اللينكات بتفتح بره الموقع في تطبيق الدفع بتاعك. رفيق مش بياخد بيانات دفع ومش بيحتفظ بحاجة عن التحويل.</p>'
     + '<p><a href="/">الصفحة الرئيسية</a> · <a href="/help/">المساعدة</a> · <a href="/about/">عن رفيق</a></p>',
@@ -409,29 +404,26 @@ urls.push('/support/')
 // English site (Ahmed 2026-12-17): the same introduction pages in English, LTR, no prices and no paid tier
 // anywhere. Guide data pages (services/schools rows) stay Arabic proper names; these are the site pages.
 const simpleEn = [
-  // Ahmed 17 Dec (Muse's call): /en is a small English home, not a redirect. It was answering the Arabic 404 page, so
-  // a crawler or a shared link saw Arabic on the English address. One line about Rafeeq and the three doors that exist.
-  ['/en/', 'Rafeeq - with you at every step', 'Rafeeq is an independent Egyptian app for government services, transit and worship. Free on Android, and what you save works offline.', '<h1>Rafeeq</h1><p>One app for government papers, transit and worship in Egypt. It is free, and what you save stays readable offline.</p><p><a class="cta" href="/en/install/">Download the app</a></p><h2>Where to go next</h2><ul><li><a href="/en/about/">About Rafeeq</a></li><li><a href="/en/install/">Install on Android</a></li><li><a href="/en/schools/">Schools guide</a></li></ul>'],
   ['/en/transit/', 'Transit guide inside Rafeeq', 'Cairo Metro, the electric train, the monorail, BRT, trains and SuperJet.', '<h1>Transit guide inside Rafeeq</h1><p>Browse the metro, electric train, monorail and BRT guides, and dated train readings, inside Rafeeq. Coverage, times and fares are not all verified or live; check the operator before travelling.</p>'
     + '<h2>What it covers</h2><ul><li>Cairo Metro: the lines, each line\'s route and stations.</li><li>The light rail transit (LRT) and the monorail.</li><li>BRT, trains and SuperJet.</li></ul>'
     + '<h2>What you can do</h2><p>Open the line you ride and see its route and stations in order, read dated train readings, and find the official operator link in place where a line has one.</p>'
-    + '<h2>Data limits</h2><p>Times and fares change, and coverage is not complete: some lines and stations have verified sources and others still need confirmation, and that is written in place. Check the operator before travelling; sources and review dates are on the <a href="/official-sources">sources page</a>.</p>'
+    + '<h2>Data limits</h2><p>Times and fares change, and coverage is not complete: some lines and stations have verified sources and others still need confirmation, and that is written in place. Check the operator before travelling; sources and review dates are shown in place in the app.</p>'
     + '<p class="note">Sources, review links and verification limits are in the related screens inside the app.</p>'],
   ['/en/schools/', 'Schools guide inside Rafeeq', 'The schools guide inside Rafeeq: school types and stages, admission and transfer conditions, the official admission portal, and the source and review date of each field. Check with the school before applying.', '<h1>Schools guide</h1><p>Browse the schools guide and admission portals inside Rafeeq. Some fields have an independent source and others still need confirmation, and not every school has a verified phone or exact location.</p>'
     + '<h2>What it covers</h2><ul><li>A schools directory by type and stage.</li><li>Admission and transfer conditions.</li><li>The official admission portal to open, where available.</li></ul>'
     + '<h2>What you can do</h2><p>Search for a school, see its written admission and transfer conditions, open the admission portal if there is one, and read the source and review date of each field before relying on it.</p>'
-    + '<h2>Data limits</h2><p>The directory is not a complete official register, not every school has a verified phone or location, and some conditions change every year. Check with the school or the official portal before applying; sources and review dates are on the <a href="/official-sources">sources page</a>.</p>'
+    + '<h2>Data limits</h2><p>The directory is not a complete official register, not every school has a verified phone or location, and some conditions change every year. Check with the school or the official portal before applying; sources and review dates are shown in place in the app.</p>'
     + '<p class="note">Sources include official pages and reference directories. The source, date and limits of each field are shown where evidence is available.</p>'],
-  ['/en/help/', 'Rafeeq help', 'Questions and answers about Rafeeq: installing and updating, services and fees, transit and schools, privacy and deleting your account.', '<h1>Help</h1><h2>Is the app free?</h2><p>Yes, Rafeeq is free and works without an account.</p><h2>Are vault documents uploaded to the internet?</h2><p>Document photos stay on your device and are not uploaded to our servers unless you turn on the encrypted cloud copy yourself. Encryption is tied to locking the vault with a PIN; some older unlocked files may be stored unencrypted.</p><h2>How do I report wrong information?</h2><p>From inside the app, through Contact us.</p>'
+  ['/en/help/', 'Rafeeq help', 'Questions and answers about Rafeeq: installing and updating, services and fees, transit and schools, privacy and deleting your account.', '<h1>Help</h1><h2>Do I need an account?</h2><p>No, Rafeeq works without an account; signing in is optional.</p><h2>Is there an iPhone version?</h2><p>Not yet. Rafeeq is for Android 7 or newer.</p><h2>Are vault documents uploaded to the internet?</h2><p>Document photos stay on your device and are not uploaded to our servers unless you turn on the encrypted cloud copy yourself; that copy is optional and off by default. Encryption is tied to locking the vault with a PIN; some older unlocked files may be stored unencrypted.</p><h2>How do I report wrong information?</h2><p>From inside the app, through Contact us.</p>'
     + '<h2>Is Rafeeq a government app?</h2><p>No. Rafeeq is an independent Egyptian app and is not part of any government body. Sources and review dates appear where available, and some data still needs verification, so check the official source before acting.</p>'
-    + '<h2>How do I install it on Android?</h2><p>Tap Download the app, open the file when it finishes, allow installs from your browser if your phone asks, then Install. Future updates arrive inside the app; the full steps are on the <a href="/en/install.html">install page</a>.</p>'
+    + '<h2>How do I install it on Android?</h2><p>Tap Download the app, open the file when it finishes, allow installs from your browser if your phone asks, then Install. Future updates arrive inside the app; the full steps are on the <a href="/en/install">install page</a>.</p>'
     + '<h2>Does it work offline?</h2><p>Saved Mushaf pages and the vault are available offline. The smart assistant and price updates need a connection.</p>'
-    + '<h2>Is my data safe?</h2><p>Vault photos are stored on your device and are not uploaded to our servers unless you turn on the encrypted cloud copy yourself. Assistant conversations are saved, so do not write sensitive data in them. You can delete your account from the app, and transaction and audit records have exceptions explained in the <a href="/en/privacy.html">privacy policy</a>.</p>'
-    + '<p><a href="/en/privacy.html">Privacy</a> · <a href="/delete-account">Delete account and its limits</a> · <a href="/en/install.html">Install steps</a></p>'],
-  ['/en/about/', 'About Rafeeq', 'Rafeeq is an independent Egyptian app that brings government services, transit and worship together in one place.', '<h1>About Rafeeq</h1><p>Rafeeq is a free app that helps with government services, transit and the Mushaf. With you at every step.</p>'
-    + '<h2>What is in Rafeeq</h2><ul><li>Government services: the papers, steps and fees, with a sourced page for each service inside the app.</li><li>Transit: the metro, the electric train, the monorail, BRT and trains.</li><li>Schools: the schools directory and admission and transfer conditions.</li></ul><p>The app also has the offline Mushaf, prayer times and the local vault.</p>'
-    + '<h2>Who is behind it</h2><p>Rafeeq is an independent Egyptian app, not part of any government body and not representing one. Rafeeq is free.</p>'
-    + '<h2>Where the data comes from</h2><p>Every field has a source and a review date where evidence is available, and anything still needing confirmation says so. All sources are on the <a href="/official-sources">sources page</a>, and licences and attribution on the <a href="' + licencesAbout.page + '/">licences page</a>. Product data comes from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> — ODbL.</p>'
+    + '<h2>Is my data safe?</h2><p>Vault photos are stored on your device and are not uploaded to our servers unless you turn on the encrypted cloud copy yourself. Assistant conversations are saved, so do not write sensitive data in them. You can delete your account from the app, and transaction and audit records have exceptions explained in the <a href="/en/privacy">privacy policy</a>.</p>'
+    + '<p><a href="/en/privacy">Privacy</a> · <a href="/en/delete-account">Delete account and its limits</a> · <a href="/en/install">Install steps</a></p>'],
+  ['/en/about/', 'About Rafeeq', 'Rafeeq is an independent Egyptian app that brings government services, transit and worship together in one place.', '<div class="hero"><h1>About Rafeeq</h1><p>Rafeeq is an app that helps with government services, transit and the Mushaf. With you at every step.</p><a class="cta" href="/en/install">Download Rafeeq</a></div>'
+    + '<h2>What is in Rafeeq</h2><ul><li>Government services: the papers, steps and fees, with a sourced page for each service inside the app.</li><li>Transit: the metro, the electric train, the monorail, BRT and trains.</li><li>Schools: the schools directory and admission and transfer conditions.</li></ul><p>The app also has the Mushaf, available offline after the first download, prayer times and the local vault.</p>'
+    + '<h2>Who is behind it</h2><p>Rafeeq is an independent Egyptian app, not part of any government body and not representing one.</p>'
+    + '<h2>Where the data comes from</h2><p>Every field has a source and a review date where evidence is available, and anything still needing confirmation says so. Sources and review dates are shown in place in the app, and licences and attribution are on the <a href="' + licencesAbout.page + '/" lang="ar">licences page (in Arabic)</a>. Product data comes from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> — ODbL.</p>'
     + '<h2>If you find something wrong</h2><p>From inside the app through Contact us, or from the <a href="/en/help/">help page</a>.</p>']
 ]
 for (const [path, title, desc, body] of simpleEn) { write(path, page({ path, title, desc, body, lang: 'en' })); urls.push(path) }
@@ -439,14 +431,10 @@ write('/en/support/', page({
   path: '/en/support/', lang: 'en',
   title: 'Support Rafeeq',
   desc: 'Supporting Rafeeq is optional: ways to support through InstaPay and PayPal. Paying is never a condition for using the app and unlocks nothing.',
-  body: '<h1>Support Rafeeq</h1>'
-    + '<p>Rafeeq is free and stays free for everyone. If it helped you, your support lets us keep going and add more. Support is entirely optional, and the app works in full without it.</p>'
-    + `<p style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0"><a class="cta" href="${esc(INSTAPAY)}" rel="noopener">InstaPay</a><a class="cta" href="${esc(PAYPAL)}" rel="noopener">PayPal</a></p>`
-    + '<p class="note">The links open outside the site, in your payment app. Rafeeq takes no payment details and keeps nothing about the transfer.</p>'
-    + '<p><a href="/">Home</a> · <a href="/en/help/">Help</a> · <a href="/en/about/">About Rafeeq</a></p>',
+  body: `<div class="hero"><h1>Support Rafeeq</h1><p>Rafeeq is available to download. If it helped you, your support helps keep it going and growing. Support is entirely optional and unlocks nothing.</p></div><div class="pay-grid"><div class="pay-card"><span class="pay-logo"><img src="/instapay-logo.png" alt="InstaPay"></span><strong>Support with InstaPay</strong><p>From inside Egypt, through your bank or wallet app.</p><a class="cta" href="${esc(INSTAPAY)}" rel="noopener">Open InstaPay</a></div><div class="pay-card"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.5 20H4.3a.6.6 0 0 1-.6-.7L6.2 4.6a.9.9 0 0 1 .9-.7h5.7c2.6 0 4.2 1.2 3.8 3.6-.5 3-2.5 4.4-5.4 4.4H9.4l-1 6.2a.9.9 0 0 1-.9.9z"/><path fill="#0079C1" d="M10.4 20H7.8l1-6.1h1.7c2.4 0 4.2-1 4.7-3.6.7.5 1.1 1.4.9 2.6-.5 2.9-2.5 4.3-5.2 4.3H9.8l-.4 2.8z"/></svg></span><strong>Support with PayPal</strong><p>From anywhere in the world.</p><a class="cta" href="${esc(PAYPAL)}" rel="noopener">Open PayPal</a></div></div><div class="card"><strong>What your support does</strong><ul><li>Helps keep Rafeeq available to everyone, with no account needed.</li><li>Helps add and verify more services, transit data and features.</li><li>Never unlocks anything: every user gets the same app, supporter or not.</li></ul></div><p class="note">The links open outside the site, in your payment app. Rafeeq takes no payment details and keeps nothing about the transfer.</p>`,
   push: null
 }))
-urls.push('/en/support/', '/en/privacy', '/en/install', '/en/terms')
+urls.push('/en', '/en/support/', '/en/privacy', '/en/install', '/en/terms')
 // One page per governorate, each row carrying its own source and its own review date.
 for (const [gov, rows] of govGroups) {
   const path = `/schools/${slugOf(gov)}/`
@@ -476,10 +464,10 @@ for (const [gov, rows] of govGroups) {
 // Pages Play Console and users link to; they are static HTML in public/.
 // Pages serves the extensionless path with 200 and 308s the .html form, so the sitemap
 // must list the URL that answers 200.
-urls.push('/privacy', '/delete-account')
+urls.push('/privacy', '/terms', '/install', '/delete-account', '/en/delete-account')
 
 // No <lastmod>: every page is regenerated on each build, so a lastmod that always says
 // "today" is an unreliable signal and Google may ignore it.
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.filter(u => !/^\/(en\/)?(services|schools|transit)\//.test(u)).map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
-writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /services/\nDisallow: /schools/\nDisallow: /transit/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /services/\nDisallow: /schools/\nDisallow: /transit/\nDisallow: /en/services/\nDisallow: /en/schools/\nDisallow: /en/transit/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 console.log('pages:', urls.length)

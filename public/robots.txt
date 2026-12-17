@@ -3,5 +3,8 @@ Allow: /
 Disallow: /services/
 Disallow: /schools/
 Disallow: /transit/
+Disallow: /en/services/
+Disallow: /en/schools/
+Disallow: /en/transit/
 
 Sitemap: https://rafeeq-eg.pages.dev/sitemap.xml
