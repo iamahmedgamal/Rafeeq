@@ -94,20 +94,37 @@ test('browsable pages redirect permanently to the download page (Ahmed 2026-12-1
   assert.match(src, /new URL\('\/install', url\)/)
 })
 
-// The English pages are generated into public/en and deliberately kept out of PAGE_ROUTES: the middleware turns away
-// any page that is not listed, and Muse has not signed the English site off yet (17 Dec 2026), so a 404 is the
-// intended state — a half-translated page tells a visitor the app is neglected, which is worse than no page.
-// This test is written for the day the gate opens: it walks public/en in both directions, so a page that is
-// generated but unroutable and a route with no page behind it both fail here instead of in production.
-const EN_GATED = !src.includes('"/en/')
-test('every generated English page is routable once the English gate opens', (t) => {
-  if (EN_GATED) return t.skip('EN routes intentionally gated until English is signed off')
+// Muse 17 Dec: three English pages are published (about, help, support); the schools and transit guides are not —
+// they redirect to the download page, the same decision the Arabic /schools and /transit already follow. This test
+// pins that split in both directions: the three must be routable, the two must redirect, and any other English path
+// must stay refused. A route that slips back in, or a redirect that quietly disappears, turns it red.
+const EN_PUBLISHED = ['/en/about', '/en/help', '/en/support']
+const EN_REDIRECTED = ['/en/schools', '/en/transit']
+test('the English site publishes exactly three pages and redirects the two guides', () => {
   const listed = new Set([...src.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
-  const enPages = fs.readdirSync('public/en', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(`public/en/${d.name}/index.html`)).map(d => d.name)
-  assert.ok(enPages.length > 0, 'no English pages were generated')
-  for (const name of enPages) assert.ok(listed.has('/en/' + name), 'missing English page in middleware: /en/' + name)
-  for (const route of listed) {
-    if (!route.startsWith('/en/')) continue
-    assert.ok(fs.existsSync(`public${route}/index.html`), 'middleware serves an English route with no page: ' + route)
+  for (const route of EN_PUBLISHED) {
+    assert.ok(listed.has(route), 'published English page missing from the middleware: ' + route)
+    assert.ok(fs.existsSync(`public${route}/index.html`), 'route with no page behind it: ' + route)
+  }
+  assert.ok(src.includes('/^\\/en\\/(schools|transit)(\\/|$)/'), 'the middleware has no English redirect rule')
+  for (const route of EN_REDIRECTED) assert.ok(!listed.has(route), 'a redirected English guide must not be a page: ' + route)
+  const englishRoutes = [...listed].filter(route => route.startsWith('/en/'))
+  assert.deepEqual(englishRoutes.sort(), [...EN_PUBLISHED].sort(), 'the middleware lists an English path nobody approved')
+})
+
+test('every published English page pairs with its Arabic page in both directions', () => {
+  for (const route of EN_PUBLISHED) {
+    const en = fs.readFileSync(`public${route}/index.html`, 'utf8')
+    const arPath = route.slice('/en'.length)
+    const ar = fs.readFileSync(`public${arPath}/index.html`, 'utf8')
+    for (const [page, self] of [[en, route], [ar, arPath]]) {
+      assert.ok(page.includes(`hreflang="en" href="https://rafeeq-eg.pages.dev${route}/"`), 'en alternate missing on ' + self)
+      assert.ok(page.includes(`hreflang="ar" href="https://rafeeq-eg.pages.dev${arPath}/"`), 'ar alternate missing on ' + self)
+      assert.ok(page.includes('hreflang="x-default"'), 'x-default missing on ' + self)
+    }
+  }
+  // The two redirected guides are not paired: an alternate pointing at a 301 is a broken link.
+  for (const page of ['public/en/schools/index.html', 'public/en/transit/index.html', 'public/schools/index.html']) {
+    assert.equal(fs.readFileSync(page, 'utf8').includes('rel="alternate"'), false, 'a redirecting page carries an alternate: ' + page)
   }
 })

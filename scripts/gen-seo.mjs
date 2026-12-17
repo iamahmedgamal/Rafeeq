@@ -56,9 +56,11 @@ const installPush = line => `<div class="card"><strong>حمّل تطبيق رف�
 // The five pages that exist in both languages. Muse 17 Dec: the language switch sent an English reader to the
 // Arabic home and an Arabic reader to the English help page, so it now points at the counterpart of the page the
 // reader is on, and the two pages declare each other as hreflang alternates so a search engine pairs them.
+// Muse 17 Dec: only about, help and support are published in English. The schools and transit guides are not —
+// /en/schools and /en/transit redirect to the download page, so they are not paired here and no hreflang points
+// at a redirect. The Arabic /schools and /transit redirect too, which is why they never carried an alternate.
 const LANG_PAIRS = Object.freeze({
-  '/about/': '/en/about/', '/help/': '/en/help/', '/schools/': '/en/schools/',
-  '/transit/': '/en/transit/', '/support/': '/en/support/'
+  '/about/': '/en/about/', '/help/': '/en/help/', '/support/': '/en/support/'
 })
 const counterpartOf = (path, en) => {
   if (en) { const ar = Object.entries(LANG_PAIRS).find(([, e]) => e === path); return ar ? ar[0] : '/' }
