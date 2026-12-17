@@ -6,6 +6,7 @@ import IndependenceBanner from './IndependenceBanner'
 import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportPriceDates'
 import {arDate} from '../utils/dateFormat.js'
 import busOperators from '../data/transportOperators.json'
+import { refreshPriceIndex } from '../utils/transportPriceIndex.js'
 import {latinDigitsDeep} from '../utils/digits.js'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
@@ -51,7 +52,7 @@ const loadChunk=(ver,mode,file)=>{
 export default function TransportPrices({kind}){
   const mode=kind==='train'?'train':'bus'
   const [index,setIndex]=useState(null)
-  const [err,setErr]=useState(false)
+  const [stale,setStale]=useState('')
   const [day,setDay]=useState('')
   const [from,setFrom]=useState('')
   const [to,setTo]=useState('')
@@ -60,7 +61,17 @@ export default function TransportPrices({kind}){
   const [limit,setLimit]=useState(PAGE)
   // 'time' is the order the list always had; the two price orders are what item 46 asked for.
   const [order,setOrder]=useState('time')
-  const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
+  const load=e=>{
+    if(!e.target.open||index)return
+    // The index stays a lazy chunk, never a static import (tests/transportPricesAsset.test.mjs holds that), so
+    // the bundled copy lands on the same tap and the network refresh can only replace it. A refresh that fails
+    // or hangs leaves the bundled prices on screen and sets the line below, so nobody reads them as today's.
+    import('../data/transportPrices.index.json').then(m=>{
+      const bundled=m.default||m
+      setIndex(bundled)
+      return refreshPriceIndex({bundled})
+    }).then(r=>{if(r&&r.data)setIndex(r.data);if(r&&r.failed)setStale(r.failed)}).catch(()=>setStale('import'))
+  }
   // Each kind is dated by its own set. The scalar date pair in the index is the bus values only
   // and must never be used for trains; priceDatesFor is the only place that decides.
   const dates=useMemo(()=>index?priceDatesFor(index,mode,day):null,[index,mode,day])
@@ -111,8 +122,8 @@ export default function TransportPrices({kind}){
   const sel='min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-night-line dark:bg-night'
   return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
     <summary className="flex min-h-11 cursor-pointer items-center font-extrabold text-nile dark:text-white">{kind==='train'?ts('أسعار قطارات'):ts('أسعار أتوبيسات جو باص وسوبر جيت')}{dates&&dates.travelDate?ts(' ليوم {date} (عينة)', {date: arDate(dates.travelDate)}):ts(' (عينة)')}</summary>
-    {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">{ts('القائمة ما اتحمّلتش. جرّب تاني.')}</p>}
-    {!index&&!err&&<p role="status" className="mt-2 text-slate-500">{ts('جاري التحميل…')}</p>}
+    {stale&&<p role="status" data-testid="transport-price-stale" className="mt-2 rounded-xl bg-amber-50 p-2 leading-6 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{ts('الأسعار دي محزّمة مع النسخة، ومحاولة تحديثها من الشبكة فشلت — يعني ممكن تكون أقدم من النهاردة.')}</p>}
+    {!index&&<p role="status" className="mt-2 text-slate-500">{ts('جاري التحميل…')}</p>}
     {index&&<div className="mt-2 space-y-2">
       <p data-testid="transport-price-sources" className="flex flex-wrap items-center gap-x-3 gap-y-1 leading-6 text-slate-600 dark:text-slate-300">المصدر:{kind==='train'
         ?<><a href="https://obs.enr.gov.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('حجز تذاكر السكة الحديد (ENR)')}</a><span data-testid="primum-class-source">{ts('فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19')}</span></>

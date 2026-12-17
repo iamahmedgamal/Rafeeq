@@ -5,7 +5,8 @@ import MAP from '../data/serviceSourceMap.js'
 import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
-import PRICES from '../data/transportPrices.index.json'
+import BUNDLED_PRICE_INDEX from '../data/transportPrices.index.json'
+import { refreshPriceIndex } from '../utils/transportPriceIndex.js'
 import TRIP_PRICES from '../data/intercityTripPrices.json'
 import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
@@ -191,7 +192,15 @@ export default function SourcesPage({ lang = 'ar' }) {
   const ctaShown = term ? cta.lines.filter(l => [l.no, l.from, l.to].join(' ').toLowerCase().includes(term)) : cta.lines
   const abroadRows = useMemo(() => abroadSourceRows(), [])
   const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
-  const transitRows = useMemo(() => transitSourceRows(PRICES, TRIP_PRICES), [])
+  // The bundled index fills this page at once; a background refresh replaces it when the network has a newer
+  // copy, so a price that changed today shows here without a new build and the page never waits on a request.
+  const [prices, setPrices] = useState(BUNDLED_PRICE_INDEX)
+  useEffect(() => {
+    let alive = true
+    refreshPriceIndex({ bundled: BUNDLED_PRICE_INDEX }).then(r => { if (alive && r.data) setPrices(r.data) }).catch(() => {})
+    return () => { alive = false }
+  }, [])
+  const transitRows = useMemo(() => transitSourceRows(prices, TRIP_PRICES), [prices])
   const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
   // 14 Dec 2026: the page every governorate tariff record was read from. A governorate card prints no source line and
   // no link (tests/noInlineSourceLines holds that), so the document itself lives here, one row per governorate.

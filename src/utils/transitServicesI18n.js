@@ -4,7 +4,7 @@
 // never station/office/city proper names from data, which stay Arabic beside the English chrome.
 // Keyed by the Arabic source string; an untranslated string stays visibly Arabic and fails the
 // coverage test. Templates use {name} placeholders filled after lookup.
-// Entries: 1046 (generated from one source for both surfaces).
+// Entries: 1047 (generated from one source for both surfaces).
 // Native mirror: i18n/TransitServicesChrome.kt.
 export const EN_TRANSIT_SERVICES_CHROME = {
   " — {pastDayNote}": " — {pastDayNote}",
@@ -264,6 +264,7 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "الأرقام في جدول المحافظة الرسمي نفسه (مستند مصوّر) — مش منقولة في التطبيق. اللينك في «المصادر».": "The numbers are in the official governorate table itself (a scanned document) — not transcribed in the app. The link is in Sources.",
   "الاستاد / التجمع": "Stadium / El Tagamoa",
   "الأسعار والمواعيد قد تتغير — اتأكد قبل السفر.": "Prices and times may change — check before travelling.",
+  "الأسعار دي محزّمة مع النسخة، ومحاولة تحديثها من الشبكة فشلت — يعني ممكن تكون أقدم من النهاردة.": "These prices ship with the app, and the refresh from the network failed — so they may be older than today.",
   "الإسكندرية": "Alexandria",
   "الإسكندرية الزراعي / الخصوص": "Alexandria Agricultural Road / El Khosous",
   "الاسكندريه": "Alexandria",
