@@ -4503,6 +4503,7 @@
   }
  ],
  "notes_for_the_next_agent": [
+  "Before running the list-absence pass over the next chunk, hold back any token whose product is a listed foreign brand, even when the token name looks local: Seven-Up (PepsiCo), Volvic (Danone), Streets and كنور/Knorr (Unilever) sit in the next 100 and take the brand's verdict, not «no». Check the sample product, not just the token.",
   "BX727 answered the two Starbucks-branded wafer tokens YES on the printed brand (main ruling 17 Dec 2026): a pack that prints a listed foreign brand takes that brand, and the Egyptian factory is a note, not the verdict.",
   "BX726 held four tokens back from the list-absence pass because the sample product carries a big foreign brand: Phillip Morr (Merit cigarettes), Seapoint farms, Utah Truffles. A pack that prints a listed foreign brand takes the brand's verdict, not the local maker's, and needs its own row.",
   "BX726 ran main's list-absence method: a brand whose pack carries a GS1 Egypt barcode, that appears on neither albadeel.org nor the BDS lists (checked 17 December 2026) and with no boycotted parent found, takes «no» with those two lists as its sources and the date in the basis. Two tokens were held back from that pass because their sample products are Starbucks wafers (Coffee Craze, Coffee Graze): a licensed foreign brand is not the same question as an unknown local one.",
