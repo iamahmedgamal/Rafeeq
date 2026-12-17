@@ -34,10 +34,13 @@ test('Support tickets capture appType, appVersion, deviceModel, countryName, cit
   assert.ok(desk.includes('cur.appType') && desk.includes('cur.deviceModel') && desk.includes('cur.countryName'))
 })
 
-test('SubscriptionCard email fallback never leaves payerAccount blank and includes plan amount & user email', () => {
+test('SubscriptionCard offers no email fallback for a payment proof any more', () => {
+  // Ahmed, 17 December 2026: the «فتح الإيميل» / «نسخ الإيميل» buttons, openEmailFallback and the paymentEmails list
+  // are gone — the receipt is uploaded in the app and retried there. This test used to pin the mail body the fallback
+  // built; it now pins the removal, so a stray mailto or a returning openEmailFallback turns it red.
   const sub = read('src/components/SubscriptionCard.jsx')
-  assert.ok(sub.includes('الحساب المحول منه (${methodLabel}): ${accountLine}'))
-  assert.ok(sub.includes('الباقة المطلوبة: ${planDetails.label} (${amountVal})'))
+  assert.equal(sub.includes('mailto:'), false)
+  assert.equal(sub.includes('openEmailFallback'), false)
 })
 
 test('AdminReferrals includes searchable per-user referral codes table and AdminOverview separates Google accounts, guests, active, and APK downloads', () => {
