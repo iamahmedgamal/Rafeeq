@@ -1,0 +1,4546 @@
+{
+ "file": "boycott-queue-state.json",
+ "generated": "2026-12-17",
+ "project": "Rafeeq brand verdict corpus — the 544-brand gap",
+ "repo": {
+  "path": "/tmp/main-check",
+  "remote": "https://github.com/iamahmedgamal/Rafeeq.git",
+  "branch": "data/boycott-bx702",
+  "base": "4e8f5b4",
+  "pushed": false,
+  "note": "The branch is local only and has never been pushed. Everything is in the bundle sent with this file. main at the time of writing is 4e8f5b4; the branch is that plus every commit listed below."
+ },
+ "numbers": {
+  "live_rows": 2038,
+  "verdicts": {
+   "no": 1092,
+   "yes": 945,
+   "not_ruled": 1
+  },
+  "pending_brands": 544,
+  "pending_records": 566,
+  "single_record_brands": 533,
+  "non_brand_tokens": 36,
+  "non_brand_records": 43,
+  "fragment_tokens": 7
+ },
+ "pinned_tests": {
+  "tests/sourcesPageProducts.test.mjs": {
+   "field": "data.brands.length and the .read count",
+   "current": 2039
+  },
+  "tests/dataDaysInWords.test.mjs": {
+   "field": "register entry for src/data/boycottBrandReference.js",
+   "current": 2057
+  },
+  "note": "Both move whenever a row is added. Update them in the same commit as the data, not after. The values here are the ones the branch passes with today."
+ },
+ "how_to_apply_a_batch": [
+  "Write docs/data/boycott-patch-<BATCH>.json with rows: {id,name,display,aliases,bo,owner,action:\"add\",sources[],price_source:null,tier,tier_basis,checkedAt,note,tierSource,sourceGrade,sourceGradeBasis}",
+  "Write docs/data/boycott-aliases-<BATCH>.json: {date,batch,note,aliases:[]} — empty is fine",
+  "Copy scripts/apply-brand-patch-bx720.mjs to scripts/apply-brand-patch-<BATCH>.mjs and change the three BX720/BX713 literals at the top",
+  "node scripts/apply-brand-patch-<BATCH>.mjs",
+  "npm run brand:generate   (rebuilds src/data/boycottBrandReference.js and src/data/brandAliases.js from the corpus — never edit those by hand)",
+  "Update the two pinned counts above, then: node scripts/brand-suite.mjs  (must print 104 pass · 0 fail), npm run brand:check, npm run brand:agreement, npm run check:generated",
+  "node scripts/brand-gap.mjs  (prints the new pending count)"
+ ],
+ "rules_that_decide_a_row": {
+  "R-02": "a boycotted parent makes the brand boycotted (Nestle, Unilever, Mondelez, PepsiCo, Coca-Cola, Danone, Ferrero, Kellanova, Americana)",
+  "R-03": "any ownership share held by a boycotted company counts, controlling or not",
+  "R-05": "owner proof is the owner's own brand list, a filing, or reporting on an ownership transaction. A retailer page, directory, Wikipedia or LinkedIn is context only",
+  "R-13": "American or Israeli company = boycotted; these are sufficient reasons, not competing tests",
+  "R-17": "nationality is origin and operations, not the country of registration",
+  "R-18": "an Emirati company is boycotted like an American or Israeli one",
+  "R-19": "any Emirati share counts, controlling or not",
+  "R-20": "the Emirati share counts directly or indirectly. Dina Farms (BX285-004) is a named exception by Ahmed's ruling; a new case of the same shape goes to him before it is flipped",
+  "verdict_shape": "yes or no only, never unconfirmed. No working source = not_ruled with a written reason, never a guess"
+ },
+ "done": [
+  {
+   "id": "BX713-001",
+   "name": "Chocapic (Nestlé breakfast cereal)",
+   "verdict": "yes",
+   "tier": "owner-ruling",
+   "owner": "Société des Produits Nestlé S.A. (Switzerland) — Chocapic is carried on Nestlé's own cereals site",
+   "source": "https://www.nestle-cereals.com/global/cereals/chocapic"
+  },
+  {
+   "id": "BX713-002",
+   "name": "Côte d'Or (Belgian chocolate)",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Mondelez International (US) — Côte d'Or sits on Mondelez's own brand list",
+   "source": "https://www.mondelezinternational.com/our-brands/cote-d-or/"
+  },
+  {
+   "id": "BX713-004",
+   "name": "Kirkland Signature (Costco own brand)",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Costco Wholesale Corporation (US) — Kirkland Signature is Costco's own brand",
+   "source": "https://www.costco.com/f/-/about-kirkland-signature"
+  },
+  {
+   "id": "BX713-006",
+   "name": "Hacendado (Mercadona own brand)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Mercadona S.A. (Spain) — Hacendado is Mercadona's own brand",
+   "source": "https://info.mercadona.es/es/actualidad/mas-de-15-anos-con-hacendado-deliplus-bosque-verde-y-compy/news"
+  },
+  {
+   "id": "BX713-007",
+   "name": "Kikkoman (soy sauce, Japan)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Kikkoman Corporation (Japan, Noda, Chiba)",
+   "source": "https://www.kikkoman.com/en/corporate/about/profile/"
+  },
+  {
+   "id": "BX713-008",
+   "name": "Lee Kum Kee (oyster and soy sauces)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Lee Kum Kee (China/Hong Kong) — founded 1888 in Nanshui, Zhuhai, Guangdong",
+   "source": "https://corporate.lkk.com/en/about-lkk/overview"
+  },
+  {
+   "id": "MIG462-046",
+   "name": "Kroger",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "The Kroger Co. (US, Cincinnati, Ohio) — Kroger is the store's own brand",
+   "source": "https://www.kroger.com/p/kroger-original-nice-n-cheesy-pasteurized-prepared-cheese-product/0001111001731"
+  },
+  {
+   "id": "MIG462-060",
+   "name": "Morrisons",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Wm Morrison Supermarkets Limited (UK, Bradford), owned by Clayton, Dubilier & Rice (US) since 27 October 2021",
+   "source": "https://assets.publishing.service.gov.uk/media/62e15d018fa8f50335b35d6f/Full_text_decision.pdf"
+  },
+  {
+   "id": "BX102-002",
+   "name": "Cetaphil / سيتافيل (skincare, Egypt)",
+   "verdict": "yes",
+   "tier": "parent-company-rule",
+   "owner": "Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma's own site",
+   "source": "https://www.amazon.eg/-/en/Beauty-Cetaphil/s?rh=n%3A18017988031%2Cp_4%3ACetaphil"
+  },
+  {
+   "id": "BX285-004",
+   "name": "Dina Farms / دينا فارمز (dairy, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Dina Farms (Egypt), a Qalaa Holdings company",
+   "source": "https://www.dinafarms.com/about"
+  },
+  {
+   "id": "BX720-001",
+   "name": "Casino (French store brand)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Plesio Group (France, formerly Groupe Casino) — Casino is one of its store brands",
+   "source": "https://www.plesio.fr/en/group/presentation/"
+  },
+  {
+   "id": "BX720-002",
+   "name": "Jardin BiO étic (organic food, France)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Léa Nature (France) — Jardin BiO étic is one of its brands",
+   "source": "https://www.leanature.com/fr_fr/nos-marques/jardin-bio-etic/a-propos/la-marque.html"
+  },
+  {
+   "id": "BX720-003",
+   "name": "Charles & Alice (compotes, France)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Charles & Alice (France); Crédit Mutuel Equity led the 2021 capital restructuring, with management holding 50%",
+   "source": "https://www.creditmutuel-equity.eu/fr/actualites/communiques-de-presse/charles-et-alice-continue-dinvestir-pour-le-futur-et-la-transition-ecologique.html"
+  },
+  {
+   "id": "BX720-004",
+   "name": "Mont Blanc (desserts, France)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Bel Group (France) — acquired Mont Blanc Materne from LBO France in 2016",
+   "source": "https://www.unquote.com/france/official-record/3001654/bel-acquires-mont-blanc-materne-from-lbo-france"
+  }
+ ],
+ "remaining": [
+  {
+   "brand": "Fit",
+   "records": 5,
+   "samples": [
+    "Fit Bar",
+    "Fit Bar coffee"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "TVN",
+   "records": 5,
+   "samples": [
+    "Isolate Barre proteinée",
+    "TVN Whey Isolate Protein Bar Chocolate"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "GRO",
+   "records": 4,
+   "samples": [
+    "Almond Milk (Unsweetened)",
+    "Barista Coconut Milk"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "Naturesta",
+   "records": 4,
+   "samples": [
+    "Tomato Paste Low Calories",
+    "Sweet Chili Lime Sauce"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "Alda",
+   "records": 2,
+   "samples": [
+    "Pasta",
+    "Spaghetti"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "Blox",
+   "records": 2,
+   "samples": [
+    "Tea Biscuits",
+    "wafer blox"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "free",
+   "records": 2,
+   "samples": [
+    "free gluten",
+    "Stevia Dark Chocolate"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "Madina",
+   "records": 2,
+   "samples": [
+    "Madina Ajwa Dates Jumbo Gift Box 300g",
+    "Agwa Dates"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "Nordic",
+   "records": 2,
+   "samples": [
+    "Fillet Salmon",
+    "Peeled Shrimps Large"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "PANAMA",
+   "records": 2,
+   "samples": [
+    "Jus de mangue",
+    "Panama goyave"
+   ],
+   "priorityScore": 15
+  },
+  {
+   "brand": "Bio skincare",
+   "records": 1,
+   "samples": [
+    "Olive face & body scrub"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "CLEO FOODS",
+   "records": 1,
+   "samples": [
+    "Rice Cake Minis Cheese"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "DR. FOODS",
+   "records": 1,
+   "samples": [
+    "Dr. Foods Natural Arabic Gum Powder – 75g"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "Enany Company",
+   "records": 1,
+   "samples": [
+    "Rose Tea"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "Farm Foods",
+   "records": 1,
+   "samples": [
+    "Frozen Strawberries"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "MBH Company",
+   "records": 1,
+   "samples": [
+    "Mango Drink"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "Organic company",
+   "records": 1,
+   "samples": [
+    "Baladi eggs"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "Shana Apiaries group",
+   "records": 1,
+   "samples": [
+    "Mix Flowers & Nowara clover"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "Shanda for foodstuffs",
+   "records": 1,
+   "samples": [
+    "Oat Choco"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "Sure Good Foods",
+   "records": 1,
+   "samples": [
+    "Mixed Vegetables"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "Uni Smart Group",
+   "records": 1,
+   "samples": [
+    "Mo Uni – VIP"
+   ],
+   "priorityScore": 12
+  },
+  {
+   "brand": "inci",
+   "records": 1,
+   "samples": [
+    "Whole Green Olives"
+   ],
+   "priorityScore": 10
+  },
+  {
+   "brand": "Adams Gardem",
+   "records": 1,
+   "samples": [
+    "Peanut Butter (Crunchy)"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Advanced Nutrition",
+   "records": 1,
+   "samples": [
+    "Peanut Butter Power Bar"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Agro Foody",
+   "records": 1,
+   "samples": [
+    "Low Sodium Black Beans"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Ahl Al Khair",
+   "records": 1,
+   "samples": [
+    "Aged Rumi Cheese"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Al Arafa",
+   "records": 1,
+   "samples": [
+    "Maamoul Dates"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Al Mahaseel",
+   "records": 1,
+   "samples": [
+    "Mix Pickled"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Al Yassin",
+   "records": 1,
+   "samples": [
+    "تشکر سکری"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Alsham Nebras",
+   "records": 1,
+   "samples": [
+    "Pizza Sauce"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Arabic Something",
+   "records": 1,
+   "samples": [
+    "Okra"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Aria Cheese",
+   "records": 1,
+   "samples": [
+    "Feta Cheese"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "B white",
+   "records": 1,
+   "samples": [
+    "B white"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Besty Food",
+   "records": 1,
+   "samples": [
+    "Halva"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Bisk Light",
+   "records": 1,
+   "samples": [
+    "Sugar Free Wheat and Oat Biscuits"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Bon Dushi",
+   "records": 1,
+   "samples": [
+    "ELBOW/MACARONI/CODITOS"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Breakfast Coffee",
+   "records": 1,
+   "samples": [
+    "TURKEY & CHEESE"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Broukli congle",
+   "records": 1,
+   "samples": [
+    "Montana"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "By Luck",
+   "records": 1,
+   "samples": [
+    "By Luck Date Bar"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "ca va",
+   "records": 1,
+   "samples": [
+    "spaghetti"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Canadian Beef",
+   "records": 1,
+   "samples": [
+    "Medium Ground Beef"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Carb Add",
+   "records": 1,
+   "samples": [
+    "Carb Powder"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Cargo Brown",
+   "records": 1,
+   "samples": [
+    "Brown Rice"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Castello Di Battipaglia",
+   "records": 1,
+   "samples": [
+    "Peeled Tomatoes"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Chef's Dirty",
+   "records": 1,
+   "samples": [
+    "Veggie Chips"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Chew Chee",
+   "records": 1,
+   "samples": [
+    "Peach Sour Candy"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Chew Chew",
+   "records": 1,
+   "samples": [
+    "Worms"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Choco cake",
+   "records": 1,
+   "samples": [
+    "Twinkies"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "City One",
+   "records": 1,
+   "samples": [
+    "Cappuccino - hazelnut flavor"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "cleo's dates",
+   "records": 1,
+   "samples": [
+    "Medjool Dadels"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Coffee Craze",
+   "records": 1,
+   "samples": [
+    "Starbucks Coffee Mocha Wafers"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Coffee Graze",
+   "records": 1,
+   "samples": [
+    "Starbucks Spanish Latte Wafers"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Corona Egypt",
+   "records": 1,
+   "samples": [
+    "Bimbo"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "CRE ADD",
+   "records": 1,
+   "samples": [
+    "Creatine Monohydrate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Daily J",
+   "records": 1,
+   "samples": [
+    "Fresh Orange Juice"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Daily sensitivity protection+ strong teeth & healthy gums",
+   "records": 1,
+   "samples": [
+    "Sensodyne"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Dairy plus",
+   "records": 1,
+   "samples": [
+    "Feta"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Dan GoPro Hipro",
+   "records": 1,
+   "samples": [
+    "Hipro cookies& cream"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Delicia Masreya",
+   "records": 1,
+   "samples": [
+    "Spaghetti"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Derby original",
+   "records": 1,
+   "samples": [
+    "Derby"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Diet Food",
+   "records": 1,
+   "samples": [
+    "Peach Jam Zero Added Sugar"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Dolcito Gelateria",
+   "records": 1,
+   "samples": [
+    "Dolcito Gelateria Lite"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Dr Salt",
+   "records": 1,
+   "samples": [
+    "Salt"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "dr. vitamin",
+   "records": 1,
+   "samples": [
+    "ALOE VERA"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "DWARF SKIPJACK",
+   "records": 1,
+   "samples": [
+    "Light Meat Tuna"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "E.IPICO MED SRL",
+   "records": 1,
+   "samples": [
+    "hidrocortizon"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Egypt Trade",
+   "records": 1,
+   "samples": [
+    "March"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "El Dinamo",
+   "records": 1,
+   "samples": [
+    "Energy Drink"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "El Doha Selections",
+   "records": 1,
+   "samples": [
+    "Oat Flakes"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "El Gassar",
+   "records": 1,
+   "samples": [
+    "Sugar Can Molasses"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "El Sabah",
+   "records": 1,
+   "samples": [
+    "Banana Nectar"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "El tor",
+   "records": 1,
+   "samples": [
+    "Chicken shawarma frozen"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "El-Sherouk Dates",
+   "records": 1,
+   "samples": [
+    "Milk Chocolate Oreo covered Dates stuffed with Cocoa Biscuits"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Eljoker dessert",
+   "records": 1,
+   "samples": [
+    "Jola"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "En Life",
+   "records": 1,
+   "samples": [
+    "Bar Whey Apple Cider Protein Bar"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Farmhouse Biscuits",
+   "records": 1,
+   "samples": [
+    "Caramel Fudge Biscuits"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Fikra cheese",
+   "records": 1,
+   "samples": [
+    "Fikra cheese"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Flor de Mayo",
+   "records": 1,
+   "samples": [
+    "Mini eau de parfum mujer Ms Mistery"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Food Club",
+   "records": 1,
+   "samples": [
+    "Golden Sweet Whole Kernel Corn"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Fresh Freeze",
+   "records": 1,
+   "samples": [
+    "Frozen Minced Garlic"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Fresh J",
+   "records": 1,
+   "samples": [
+    "Mango Juice"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Frozy Pina Colada",
+   "records": 1,
+   "samples": [
+    "Healthy Egyptian Pouch"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Fruits Rouges & Co.",
+   "records": 1,
+   "samples": [
+    "Fraises"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "GB Farms",
+   "records": 1,
+   "samples": [
+    "Seedless Grapes"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Gelato Factory",
+   "records": 1,
+   "samples": [
+    "Chocolate Ice cream"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "GLS Pharmaceuticals",
+   "records": 1,
+   "samples": [
+    "Multi Vitamins"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Go Fresh",
+   "records": 1,
+   "samples": [
+    "Chocolate Coated Waver"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Go On",
+   "records": 1,
+   "samples": [
+    "Protein Crisps Coconut & Cookies"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Go On Nutrition",
+   "records": 1,
+   "samples": [
+    "GoOn vitamin l-carnitine magnesium 7 vitamins"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Golden Mills",
+   "records": 1,
+   "samples": [
+    "Rigatoni Classic"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Good Seoul",
+   "records": 1,
+   "samples": [
+    "Tobokki"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Gourmet kitchen",
+   "records": 1,
+   "samples": [
+    "Strawberry Extra Jam"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Granville St",
+   "records": 1,
+   "samples": [
+    "Double Chocolate Rice Crispy Square"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Granville ST Egypt",
+   "records": 1,
+   "samples": [
+    "Matcha Rose Rice Crispy Square"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Green Farm",
+   "records": 1,
+   "samples": [
+    "Frozen Mixed Vegetables"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Green Valley",
+   "records": 1,
+   "samples": [
+    "Krinko Pops Popcorn"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Guilt Free",
+   "records": 1,
+   "samples": [
+    "Hot Barbecue"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Happy Sweet",
+   "records": 1,
+   "samples": [
+    "Kamara tornado"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Harvest food",
+   "records": 1,
+   "samples": [
+    "El bawadi"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Harvestina King",
+   "records": 1,
+   "samples": [
+    "Bajela"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "he shun yuan",
+   "records": 1,
+   "samples": [
+    "hoisin sauce"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Healthy choice",
+   "records": 1,
+   "samples": [
+    "Power bowl roasted red pepper & egg white shakshuka"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Healthy Zero",
+   "records": 1,
+   "samples": [
+    "Texas Sauce"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Heaven Gardens",
+   "records": 1,
+   "samples": [
+    "Rice Flour"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Henri Willig",
+   "records": 1,
+   "samples": [
+    "henri willig"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Herbal Tea",
+   "records": 1,
+   "samples": [
+    "Anise Tee"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Hydro Add",
+   "records": 1,
+   "samples": [
+    "Chocolate Ice Cream Protein Powder"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "it‘s a boom",
+   "records": 1,
+   "samples": [
+    "caramelized biscuits peanut butter"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "K Eats",
+   "records": 1,
+   "samples": [
+    "Sumac Chicken Salad"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Kemet Eats",
+   "records": 1,
+   "samples": [
+    "Harissa Ta'ameya"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Kevin Levrone",
+   "records": 1,
+   "samples": [
+    "Whey Protein"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "King of Egg",
+   "records": 1,
+   "samples": [
+    "HERBS RICE CAKES"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Kippis Kettle Cooked Chips",
+   "records": 1,
+   "samples": [
+    "Red Rush"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Les Secrets",
+   "records": 1,
+   "samples": [
+    "Italian Seasoning"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Les vergers Boiron",
+   "records": 1,
+   "samples": [
+    "Lime puree"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Limes Gardens",
+   "records": 1,
+   "samples": [
+    "Sun Dried Tomatoes In Olive Oil And Herbs"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Lino Cereal",
+   "records": 1,
+   "samples": [
+    "Cereal"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Lino Rolled Oats",
+   "records": 1,
+   "samples": [
+    "Lino oats and s'mores"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Look Me",
+   "records": 1,
+   "samples": [
+    "Choco Croissant"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Magic Chef",
+   "records": 1,
+   "samples": [
+    "Blue Cheese Dressing"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Magical Marchzone",
+   "records": 1,
+   "samples": [
+    "Mini Marshmallows"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mahmoud Elfar",
+   "records": 1,
+   "samples": [
+    "Frozen Strawberries"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mamma’s Choice",
+   "records": 1,
+   "samples": [
+    "Allunettes"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Max Iso Meal",
+   "records": 1,
+   "samples": [
+    "Max protein meal"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mayoka Juice",
+   "records": 1,
+   "samples": [
+    "Mayoka"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mega Chips",
+   "records": 1,
+   "samples": [
+    "Mega chips hot"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "MEISTER BEER",
+   "records": 1,
+   "samples": [
+    "BEER"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mima Gardens",
+   "records": 1,
+   "samples": [
+    "Natural Roomi Cheese"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mont Asie",
+   "records": 1,
+   "samples": [
+    "Sauce d\\'huîtres"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Morning Fresh",
+   "records": 1,
+   "samples": [
+    "Cussons Morning Fresh Original Fresh Dishwashing Liquid 450ml"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mr. Bakery",
+   "records": 1,
+   "samples": [
+    "Instant dry yeast"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mr. Brownie",
+   "records": 1,
+   "samples": [
+    "Cookies"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Mr. Food",
+   "records": 1,
+   "samples": [
+    "Canned Sweet Corn"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "MULTI Care",
+   "records": 1,
+   "samples": [
+    "Cal-Preg"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Munch A Bunch",
+   "records": 1,
+   "samples": [
+    "Coffee Bisuits"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Nadoo fruit drink",
+   "records": 1,
+   "samples": [
+    "Mango juice 🧃🧃🧃"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Naturelle Food",
+   "records": 1,
+   "samples": [
+    "Creste Di Gallo Pasta"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "New Time Brunch",
+   "records": 1,
+   "samples": [
+    "Plain Toast Bread"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Niveau Farms",
+   "records": 1,
+   "samples": [
+    "Bobby Bohnen, Ägypten"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Nougat Delights",
+   "records": 1,
+   "samples": [
+    "Abu Auf"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Od gourmet",
+   "records": 1,
+   "samples": [
+    "Ice coffe"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "OG Original Grandma’s",
+   "records": 1,
+   "samples": [
+    "OG Tarte Chocolate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Omara Land",
+   "records": 1,
+   "samples": [
+    "Processed Cheese With Cheddar Flavor"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "organic smile",
+   "records": 1,
+   "samples": [
+    "بودر بنجر مجفف"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Own Snacks",
+   "records": 1,
+   "samples": [
+    "Almond Granola"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Palestine Drink",
+   "records": 1,
+   "samples": [
+    "Lemon Soft Drink"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Paradise Fun",
+   "records": 1,
+   "samples": [
+    "Mango Juice"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Paradox Chocolate",
+   "records": 1,
+   "samples": [
+    "Chocolate bonbons &quot;Paradox Chocolate&quot;"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Peter Larsen Kaffe",
+   "records": 1,
+   "samples": [
+    "Iskaffe Caffe Latte"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Phillip Morr",
+   "records": 1,
+   "samples": [
+    "Merit"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "PONTE VECCHIO",
+   "records": 1,
+   "samples": [
+    "ショートパスタシェル"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Poppin Hearts",
+   "records": 1,
+   "samples": [
+    "Smoochy Popcorn"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Premium quality",
+   "records": 1,
+   "samples": [
+    "رقائق شوفان"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Pro Protein",
+   "records": 1,
+   "samples": [
+    "Lotus High Protein Bar"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Real Nutrition",
+   "records": 1,
+   "samples": [
+    "Real Rice Cake - Milk Chocolate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "redcorn 1",
+   "records": 1,
+   "samples": [
+    "preworkou"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Rich Cut",
+   "records": 1,
+   "samples": [
+    "Lamb T Bone Loin Steak"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Richie way",
+   "records": 1,
+   "samples": [
+    "Pistachio chocolate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "riffle chips",
+   "records": 1,
+   "samples": [
+    "تايجر كتشب طماطم🍅"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "RIO PROFESSIONAL",
+   "records": 1,
+   "samples": [
+    "protien"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "RIVA Pharma",
+   "records": 1,
+   "samples": [
+    "Rivaclav"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Riyadh Chocolate",
+   "records": 1,
+   "samples": [
+    "Riyadh Chocolate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Rizi World",
+   "records": 1,
+   "samples": [
+    "Coconut Milk"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Roarz Jaguar",
+   "records": 1,
+   "samples": [
+    "Baked Pretzels Chocolate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Salaam Cola",
+   "records": 1,
+   "samples": [
+    "Salaam Cola"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Sama Cream",
+   "records": 1,
+   "samples": [
+    "White Chocolate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "sauce'n saucer",
+   "records": 1,
+   "samples": [
+    "sauce'n saucer mayonnaise"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Schokolade Am Stiel",
+   "records": 1,
+   "samples": [
+    "Vollmilch"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Seafood NOUR",
+   "records": 1,
+   "samples": [
+    "Norwegian Smoked Salmon"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Seapoint farms",
+   "records": 1,
+   "samples": [
+    "Seaweed crisps pumpkin sesame"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Selah Eltelmeez",
+   "records": 1,
+   "samples": [
+    "selah altelmeez Math grade 6"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Seniora Plus",
+   "records": 1,
+   "samples": [
+    "Suksukaniya"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Shamadan red",
+   "records": 1,
+   "samples": [
+    "El Shamadan"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Shirakiku Brand",
+   "records": 1,
+   "samples": [
+    "Dry Wakame"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Siford products",
+   "records": 1,
+   "samples": [
+    "Ranja 🐟 smocked"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Silo food",
+   "records": 1,
+   "samples": [
+    "Wafer"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك",
+   "records": 1,
+   "samples": [
+    "مسحوق سيسان 2كيلو عادي وفوق اوتوماتك"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Smoke House",
+   "records": 1,
+   "samples": [
+    "Fully Cooked Chicken Breasts"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "So Much",
+   "records": 1,
+   "samples": [
+    "Chili Flavor"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Sour Pink",
+   "records": 1,
+   "samples": [
+    "ساور بانك كولا"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Spready To Go",
+   "records": 1,
+   "samples": [
+    "Peanut Butter Powder"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Start BROOK",
+   "records": 1,
+   "samples": [
+    "منتج غير مسمّى"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Sun cone",
+   "records": 1,
+   "samples": [
+    "Cheesy discs"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Superior 14",
+   "records": 1,
+   "samples": [
+    "100% Hydro Whey Protein"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Sweet & Slim",
+   "records": 1,
+   "samples": [
+    "hot chocolate"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Sweet Lemon",
+   "records": 1,
+   "samples": [
+    "Big Chips"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "T'chew crew",
+   "records": 1,
+   "samples": [
+    "Maamoul"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Taj El Tomoor",
+   "records": 1,
+   "samples": [
+    "Arabian Golden Date"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "tanour elsham",
+   "records": 1,
+   "samples": [
+    "Hummus bread"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Tasty Bites",
+   "records": 1,
+   "samples": [
+    "Mixed Vegetables"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Tayba Gourmet",
+   "records": 1,
+   "samples": [
+    "Cottage Cheese With Black Seeds"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Teyab Shana",
+   "records": 1,
+   "samples": [
+    "Karak Tea"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "The hub",
+   "records": 1,
+   "samples": [
+    "Orange"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Three Chefs",
+   "records": 1,
+   "samples": [
+    "Chicken Pane"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Times garden",
+   "records": 1,
+   "samples": [
+    "Baked beans"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Tom (The Other Milk)",
+   "records": 1,
+   "samples": [
+    "Almond Milk (Unsweetened)"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "top chef",
+   "records": 1,
+   "samples": [
+    "ocra zero"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "top jelly",
+   "records": 1,
+   "samples": [
+    "منتج غير مسمّى"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Top Value",
+   "records": 1,
+   "samples": [
+    "Peanut Butter"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Utah Truffles",
+   "records": 1,
+   "samples": [
+    "Dark Chocolate Truffles"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Vanilla Flavor Wafer",
+   "records": 1,
+   "samples": [
+    "Original Grandmas"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Veggie Chips",
+   "records": 1,
+   "samples": [
+    "Sour Cream & Onion Chips"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Vida Celeiro",
+   "records": 1,
+   "samples": [
+    "Mistura para Brownie e Muffins"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Wadowice Skawina",
+   "records": 1,
+   "samples": [
+    "Korsarz"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "West End Cuisine",
+   "records": 1,
+   "samples": [
+    "West End Cuisine Chicken Skewers"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Westland Kaasexport B.V.",
+   "records": 1,
+   "samples": [
+    "Gouda Old Amsterdam - Mild"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Whey Core By Superior 14",
+   "records": 1,
+   "samples": [
+    "Whey Protein"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "White seeds",
+   "records": 1,
+   "samples": [
+    "Protein bar"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Wonder I’ll",
+   "records": 1,
+   "samples": [
+    "Caramelised biscuits ice cream"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Yalla Koffi",
+   "records": 1,
+   "samples": [
+    "Mocha Latte"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Yopo Flip",
+   "records": 1,
+   "samples": [
+    "Greek Yoghurt Granola with Nuts"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Zaina Farms",
+   "records": 1,
+   "samples": [
+    "Frozen Minced Spinach"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Zero Popped Protein",
+   "records": 1,
+   "samples": [
+    "Rice cakes"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Zero Treat",
+   "records": 1,
+   "samples": [
+    "Healthy Ranch Sauce"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Zooty Pop",
+   "records": 1,
+   "samples": [
+    "ORANGE FLAVOURED ICE"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Zuleika silk",
+   "records": 1,
+   "samples": [
+    "ZULEIKA SILK Intimate Deodorant Spray Alcohol-Free & Fragrance-Free, For External Use Only 150 Milli"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "النيل الابيض white nile",
+   "records": 1,
+   "samples": [
+    "خبز دقيق كامل بالردة"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Aerahova",
+   "records": 1,
+   "samples": [
+    "Hummus bio"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ägypthen",
+   "records": 1,
+   "samples": [
+    "Chilli"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ahmed",
+   "records": 1,
+   "samples": [
+    "Guava"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ajoilo",
+   "records": 1,
+   "samples": [
+    "Flamingo Seasoned Cheese Puffs"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Al-Riff",
+   "records": 1,
+   "samples": [
+    "Artischocken"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Amara",
+   "records": 1,
+   "samples": [
+    "Guava nectar"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Aoyasuiye",
+   "records": 1,
+   "samples": [
+    "Aoyasuiye cuticle nipper"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Athena",
+   "records": 1,
+   "samples": [
+    "Халапеньо Jalapeno"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Atona",
+   "records": 1,
+   "samples": [
+    "this way chocolate drink"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Baladi",
+   "records": 1,
+   "samples": [
+    "Egyptians Sourdough Bread"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Balckhawk",
+   "records": 1,
+   "samples": [
+    "Lean Protein Bar"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "bf4thbcb",
+   "records": 1,
+   "samples": [
+    "bxTV"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "bin",
+   "records": 1,
+   "samples": [
+    "Dried Apricots"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Blackhawk",
+   "records": 1,
+   "samples": [
+    "Cashew Protein Bar"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Boom",
+   "records": 1,
+   "samples": [
+    "Boom Biscuits - Vanilla"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Breakfast",
+   "records": 1,
+   "samples": [
+    "Tortilla"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "byluk",
+   "records": 1,
+   "samples": [
+    "byluck"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "canarya",
+   "records": 1,
+   "samples": [
+    "lim"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Carfor",
+   "records": 1,
+   "samples": [
+    "OREO"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Checkers",
+   "records": 1,
+   "samples": [
+    "Hazelnut Chocolate"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Chicketita",
+   "records": 1,
+   "samples": [
+    "Chicken Strips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Chipsee",
+   "records": 1,
+   "samples": [
+    "Salt Chips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Chocoloco",
+   "records": 1,
+   "samples": [
+    "Pineapple Coconut Milk"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Cler",
+   "records": 1,
+   "samples": [
+    "منتج غير مسمّى"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Club",
+   "records": 1,
+   "samples": [
+    "Orange With Real Bits 1.75l"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "cocktail",
+   "records": 1,
+   "samples": [
+    "diamond"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Cocoloco",
+   "records": 1,
+   "samples": [
+    "Coconut Milk Drink"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "com@",
+   "records": 1,
+   "samples": [
+    "فازلين"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Cranky",
+   "records": 1,
+   "samples": [
+    "Protein Puffs - Nacho Cheese"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "CUEL",
+   "records": 1,
+   "samples": [
+    "Protein Crisp Bar, Salted Caramel"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "D'amore",
+   "records": 1,
+   "samples": [
+    "White Chocolate Cappuccino"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Daboo",
+   "records": 1,
+   "samples": [
+    "White Chocolate Hazelnut Biscuit"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Dados",
+   "records": 1,
+   "samples": [
+    "Korean Coleology powder drink mix - strawberry"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Dairymaid",
+   "records": 1,
+   "samples": [
+    "Berry Medley Fruit Ice"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Daniz",
+   "records": 1,
+   "samples": [
+    "No Sugar Higher Protein Ice cream"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Danypain",
+   "records": 1,
+   "samples": [
+    "Strawberry Yogurt"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Dara",
+   "records": 1,
+   "samples": [
+    "Red Kidney Beans"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Delicious",
+   "records": 1,
+   "samples": [
+    "Premium Japanese Whole Wheat"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Delta",
+   "records": 1,
+   "samples": [
+    "Peas"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "dermolab",
+   "records": 1,
+   "samples": [
+    "maschera peel off"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Dido's",
+   "records": 1,
+   "samples": [
+    "Chocolate Fruit Cookie"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Digs",
+   "records": 1,
+   "samples": [
+    "Double fudge brownie"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Distingo",
+   "records": 1,
+   "samples": [
+    "Angel Hair Pistachio"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Dooda",
+   "records": 1,
+   "samples": [
+    "Gummys"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Dose",
+   "records": 1,
+   "samples": [
+    "Hydration Wild Berries"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "EARPHONES",
+   "records": 1,
+   "samples": [
+    "سماعه"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Eipico",
+   "records": 1,
+   "samples": [
+    "Lactulose"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Eishna",
+   "records": 1,
+   "samples": [
+    "Baladi Bread Made From Date Seed Flour"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "El-king",
+   "records": 1,
+   "samples": [
+    "Tea Plain"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "elanco",
+   "records": 1,
+   "samples": [
+    "Small Cat"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Elephant",
+   "records": 1,
+   "samples": [
+    "Chicken Prawn Dumpling"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Elmtnkh",
+   "records": 1,
+   "samples": [
+    "Penne Pasta"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Elzohour",
+   "records": 1,
+   "samples": [
+    "Peanut candy"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Emilco",
+   "records": 1,
+   "samples": [
+    "فيرى"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Emmentaler",
+   "records": 1,
+   "samples": [
+    "Emmental Cheese NZ"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Epec",
+   "records": 1,
+   "samples": [
+    "Pasteurized Egg White"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Episab",
+   "records": 1,
+   "samples": [
+    "Piments jalapeno"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Everbuild",
+   "records": 1,
+   "samples": [
+    "Iso Bulid Whey Chocolate Hazelnut"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Everest",
+   "records": 1,
+   "samples": [
+    "Everest Frozen Mango"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Excellence",
+   "records": 1,
+   "samples": [
+    "Potato Chips with Truffle and Honey Flavor"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Fabri",
+   "records": 1,
+   "samples": [
+    "Rollana Chocolate"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Faith",
+   "records": 1,
+   "samples": [
+    "Faith Gold"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Falcon",
+   "records": 1,
+   "samples": [
+    "Max protein meal dark chocolate cinnamon"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Farha",
+   "records": 1,
+   "samples": [
+    "زيت خليط 900ملي فرحه"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Fettarm",
+   "records": 1,
+   "samples": [
+    "Dhbukk"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "figs",
+   "records": 1,
+   "samples": [
+    "Dried Figs"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Findus",
+   "records": 1,
+   "samples": [
+    "Croustibat"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Flona",
+   "records": 1,
+   "samples": [
+    "Spread cheese"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Foodigo",
+   "records": 1,
+   "samples": [
+    "MOLOKHIA"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Foodprint",
+   "records": 1,
+   "samples": [
+    "Nino oats"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "foodway",
+   "records": 1,
+   "samples": [
+    "Foodway Okra Zero"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Foody",
+   "records": 1,
+   "samples": [
+    "Fava Beans"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "FORK",
+   "records": 1,
+   "samples": [
+    "Beef Kofta"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "forno",
+   "records": 1,
+   "samples": [
+    "MEDITERRANEAN GREEK MIX"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Fransoma",
+   "records": 1,
+   "samples": [
+    "Guava drink"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "freee",
+   "records": 1,
+   "samples": [
+    "Spinach Creste Di Gallo Pasta"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Freeway",
+   "records": 1,
+   "samples": [
+    "Tropical Crush"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Freyma's",
+   "records": 1,
+   "samples": [
+    "Snack Cheese & Onion"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Fromarsac",
+   "records": 1,
+   "samples": [
+    "St morêt leger"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Frutties",
+   "records": 1,
+   "samples": [
+    "Tamarind Juice"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "FUEL",
+   "records": 1,
+   "samples": [
+    "Creatine Bar with Whey Protein Isolate, French Vanilla"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Gastromer",
+   "records": 1,
+   "samples": [
+    "Rillettes saumon ciboulette"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Gebnalco",
+   "records": 1,
+   "samples": [
+    "Gebnalco"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Gersey",
+   "records": 1,
+   "samples": [
+    "Ice Cream Biscoti"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ghaleb",
+   "records": 1,
+   "samples": [
+    "Half-Fried Falafel"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Giant",
+   "records": 1,
+   "samples": [
+    "Everything Bagel Cashews"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ginni's",
+   "records": 1,
+   "samples": [
+    "Honey Roasted Peanuts"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "gipoy",
+   "records": 1,
+   "samples": [
+    "sanita"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "GL20",
+   "records": 1,
+   "samples": [
+    "Corn Cakes Cheese & Herbs"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Goodprotein",
+   "records": 1,
+   "samples": [
+    "Collagen Booster"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Grand",
+   "records": 1,
+   "samples": [
+    "Grand"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Halawani",
+   "records": 1,
+   "samples": [
+    "Crunch Spicy Strips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Harison",
+   "records": 1,
+   "samples": [
+    "Italian Premium Chocolate Truffles"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Harva",
+   "records": 1,
+   "samples": [
+    "Harva German capsules natural Weight Loss support 400 ml 30 Capsule"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Hayah",
+   "records": 1,
+   "samples": [
+    "Starline"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "hfub",
+   "records": 1,
+   "samples": [
+    "Adel"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Hia",
+   "records": 1,
+   "samples": [
+    "Sunflower Oil"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Higher",
+   "records": 1,
+   "samples": [
+    "Tub"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Hinto",
+   "records": 1,
+   "samples": [
+    "Butter bites"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Hipta",
+   "records": 1,
+   "samples": [
+    "طماطم جافة"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Hormuz",
+   "records": 1,
+   "samples": [
+    "Fresh Fillet Fish"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Hunni",
+   "records": 1,
+   "samples": [
+    "Honey"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Icon",
+   "records": 1,
+   "samples": [
+    "Cheddar Cheese Puffs"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ishin",
+   "records": 1,
+   "samples": [
+    "Rice Stick 5 mm"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "jnggmmbb",
+   "records": 1,
+   "samples": [
+    "nmnni"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Jump",
+   "records": 1,
+   "samples": [
+    "Bis kamara"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Kabaely",
+   "records": 1,
+   "samples": [
+    "Chocolate Wafer"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Kaldini",
+   "records": 1,
+   "samples": [
+    "Queso Untable Triangular"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "karim",
+   "records": 1,
+   "samples": [
+    "Smoked salmon"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Karin",
+   "records": 1,
+   "samples": [
+    "Crazy Colors أزرق"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "kebs",
+   "records": 1,
+   "samples": [
+    "Delicia pasta"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "KEEJO",
+   "records": 1,
+   "samples": [
+    "Maple syrup 100% pure"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "kelly",
+   "records": 1,
+   "samples": [
+    "oat flakes"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ketonista",
+   "records": 1,
+   "samples": [
+    "Zero Sugar Ice Cream Choco Chips Peanut Butter"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "KHagag",
+   "records": 1,
+   "samples": [
+    "FoX فوكس"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "KIK",
+   "records": 1,
+   "samples": [
+    "Lemon Popsicle"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Kings",
+   "records": 1,
+   "samples": [
+    "Ana Syllinum"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Kinza",
+   "records": 1,
+   "samples": [
+    "Pomegranate Soda"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "korees",
+   "records": 1,
+   "samples": [
+    "koores"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Kreija",
+   "records": 1,
+   "samples": [
+    "Kreija Biscuits"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "L.M",
+   "records": 1,
+   "samples": [
+    "Lm red. 41"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Lactima",
+   "records": 1,
+   "samples": [
+    "Cheddar Slices"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Lamsa",
+   "records": 1,
+   "samples": [
+    "Penne Pasta"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Landgarten",
+   "records": 1,
+   "samples": [
+    "Bio Mandeln Tomate - Kräuter"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Lilia",
+   "records": 1,
+   "samples": [
+    "Potato Chips Ketchup"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Liliom",
+   "records": 1,
+   "samples": [
+    "Pistachio Chocolate"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "locão",
+   "records": 1,
+   "samples": [
+    "pure urea"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Lopez",
+   "records": 1,
+   "samples": [
+    "Guava Nectar"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Luxor",
+   "records": 1,
+   "samples": [
+    "Chopped spinach"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Machine",
+   "records": 1,
+   "samples": [
+    "ناتشيتو صلصه مكسيكي"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "macro",
+   "records": 1,
+   "samples": [
+    "lit up cleanser"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Magical",
+   "records": 1,
+   "samples": [
+    "Gummy butterflies"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "mahmoud",
+   "records": 1,
+   "samples": [
+    "moahe"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Mama’schoice",
+   "records": 1,
+   "samples": [
+    "Fried calamari"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Mansour",
+   "records": 1,
+   "samples": [
+    "Labanita"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Manutti",
+   "records": 1,
+   "samples": [
+    "Cherry Syrup"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Marsa",
+   "records": 1,
+   "samples": [
+    "Morceaux De Maquereaux À La Sauce Tomate"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Marvelous",
+   "records": 1,
+   "samples": [
+    "Hydro Protein"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "matera",
+   "records": 1,
+   "samples": [
+    "tektak"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "medi-peel",
+   "records": 1,
+   "samples": [
+    "luxury"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "MEGAW",
+   "records": 1,
+   "samples": [
+    "Whey Protein Isolate 90%"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Meloky",
+   "records": 1,
+   "samples": [
+    "Chicken Strips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Melts",
+   "records": 1,
+   "samples": [
+    "Greek Yoghurt Mango"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Meri",
+   "records": 1,
+   "samples": [
+    "Honey"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Milano",
+   "records": 1,
+   "samples": [
+    "Macaroni"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Milkyfood",
+   "records": 1,
+   "samples": [
+    "منتج غير مسمّى"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Miller's",
+   "records": 1,
+   "samples": [
+    "Mac & Cheese Powder"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "MIMA",
+   "records": 1,
+   "samples": [
+    "MIMA GARDENS FETA WHT CHEESE"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "miro",
+   "records": 1,
+   "samples": [
+    "miro"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Mitco",
+   "records": 1,
+   "samples": [
+    "Jumbo Burger"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Mixy",
+   "records": 1,
+   "samples": [
+    "Mixy Cilli & Lemon 185gm"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Mozn",
+   "records": 1,
+   "samples": [
+    "Pistachio cream"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Nabtah",
+   "records": 1,
+   "samples": [
+    "Buckwheat Pasta"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Nadoo",
+   "records": 1,
+   "samples": [
+    "Cocktail jus drink"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Nawras",
+   "records": 1,
+   "samples": [
+    "Drueblader/Grape Leaves"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "nistli",
+   "records": 1,
+   "samples": [
+    "halib"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Nutzzi",
+   "records": 1,
+   "samples": [
+    "Cashews"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Oatexi",
+   "records": 1,
+   "samples": [
+    "Oat Rings Harissa & Lemon"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Odess",
+   "records": 1,
+   "samples": [
+    "White Cheese"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Optima",
+   "records": 1,
+   "samples": [
+    "moinoxidil"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "oronge",
+   "records": 1,
+   "samples": [
+    "Marcho"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "OSO",
+   "records": 1,
+   "samples": [
+    "Oso Blanco Malt Drink Apple"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "OVO",
+   "records": 1,
+   "samples": [
+    "Egg Whites"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ovsanie",
+   "records": 1,
+   "samples": [
+    "Vkusnashka"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "OYO",
+   "records": 1,
+   "samples": [
+    "Cheese Popcorn"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "packt",
+   "records": 1,
+   "samples": [
+    "Selenium testing tools"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "PeriPella",
+   "records": 1,
+   "samples": [
+    "Peanut butter"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Pido",
+   "records": 1,
+   "samples": [
+    "Biscuits With Cocoa"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Plyms",
+   "records": 1,
+   "samples": [
+    "Light Meat Tuna"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Pokito",
+   "records": 1,
+   "samples": [
+    "Pokito"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Poplay",
+   "records": 1,
+   "samples": [
+    "Caramel and Pistachio Popcorn"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Poppin",
+   "records": 1,
+   "samples": [
+    "Microwave popcorn raw"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Promis",
+   "records": 1,
+   "samples": [
+    "Substitue de repas"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Puffster",
+   "records": 1,
+   "samples": [
+    "Puffster"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Puidor",
+   "records": 1,
+   "samples": [
+    "Ranch Dressing"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Punky",
+   "records": 1,
+   "samples": [
+    "Fingers Onion Cream Snacks"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ranim",
+   "records": 1,
+   "samples": [
+    "Chips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ray",
+   "records": 1,
+   "samples": [
+    "Kettle Cooked Potatoes Sea Salt Flavored Chips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "REQAF",
+   "records": 1,
+   "samples": [
+    "Coffee"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Ricarica",
+   "records": 1,
+   "samples": [
+    "Box ricarica sapone mani Argan, 900 ml"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Rigamonti",
+   "records": 1,
+   "samples": [
+    "tr"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Romano",
+   "records": 1,
+   "samples": [
+    "Tuna"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Rotus",
+   "records": 1,
+   "samples": [
+    "Loutas Spride"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Safawi",
+   "records": 1,
+   "samples": [
+    "Premium Dates"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "SALMA",
+   "records": 1,
+   "samples": [
+    "Green Beans"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Sama",
+   "records": 1,
+   "samples": [
+    "Chocolate Sama Cream"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "samehmadig",
+   "records": 1,
+   "samples": [
+    "samehmadig"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Sedjet",
+   "records": 1,
+   "samples": [
+    "Honey Mustard"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Seropipe",
+   "records": 1,
+   "samples": [
+    "Hair conditioner"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Seven-Up",
+   "records": 1,
+   "samples": [
+    "Seven-Up(carbonated drink)-made in Egypt"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Shahed",
+   "records": 1,
+   "samples": [
+    "شهد ستريبس الدجاج الحار 750 جرام"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Shahia",
+   "records": 1,
+   "samples": [
+    "Syltede drueblad"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "shahya",
+   "records": 1,
+   "samples": [
+    "mixed pickles"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Shipsey",
+   "records": 1,
+   "samples": [
+    "Salt shipsey"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "show",
+   "records": 1,
+   "samples": [
+    "show bear"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Siafa",
+   "records": 1,
+   "samples": [
+    "Sukkary Dates"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Silva",
+   "records": 1,
+   "samples": [
+    "Frozen Fava Beans"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "SMAX",
+   "records": 1,
+   "samples": [
+    "الصاروخ"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Snackit",
+   "records": 1,
+   "samples": [
+    "Apple Cinnamon"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Snakdip",
+   "records": 1,
+   "samples": [
+    "Nacho Chips (sweet Chili Dip)"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Sofianopoulo",
+   "records": 1,
+   "samples": [
+    "Sofianopoulo Coffee ساده وسط"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "SojaSun",
+   "records": 1,
+   "samples": [
+    "SojaSun Abricot Goyave"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Solymar",
+   "records": 1,
+   "samples": [
+    "Natural Orange Juice"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Sommer",
+   "records": 1,
+   "samples": [
+    "Juhayna light yogurt"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "sparkle",
+   "records": 1,
+   "samples": [
+    "Shampoo Sparkle"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Spring",
+   "records": 1,
+   "samples": [
+    "مياه فوارة بنكهة الأناناس"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "squares",
+   "records": 1,
+   "samples": [
+    "Green Land"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Squizz",
+   "records": 1,
+   "samples": [
+    "Twist Orange Pineapple Strawberry"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "ss2322440@gmail.com",
+   "records": 1,
+   "samples": [
+    "ss2322440@gmail.com"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Stockmeyer",
+   "records": 1,
+   "samples": [
+    "Cervelatwurst"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Strawberry",
+   "records": 1,
+   "samples": [
+    "Marshzone"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Streets",
+   "records": 1,
+   "samples": [
+    "Matzah"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "SUISSE",
+   "records": 1,
+   "samples": [
+    "Chocolate Quente"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Taanayel",
+   "records": 1,
+   "samples": [
+    "ca"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tabuny",
+   "records": 1,
+   "samples": [
+    "Ägyptisches Baladi-Brot"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tassimo",
+   "records": 1,
+   "samples": [
+    "café au lait"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tazij",
+   "records": 1,
+   "samples": [
+    "Beef Burger"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "TBS",
+   "records": 1,
+   "samples": [
+    "TBS salty chips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tempura",
+   "records": 1,
+   "samples": [
+    "Marinated Chicken"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "ten",
+   "records": 1,
+   "samples": [
+    "Vanilla Cherry Cola"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "This",
+   "records": 1,
+   "samples": [
+    "Soy Sauce"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tido",
+   "records": 1,
+   "samples": [
+    "Todo"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tobias",
+   "records": 1,
+   "samples": [
+    "Penne Pasta"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Totchy",
+   "records": 1,
+   "samples": [
+    "Roasted Pepper"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "TOTO",
+   "records": 1,
+   "samples": [
+    "TOTO Biscuits"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Triple-B",
+   "records": 1,
+   "samples": [
+    "Cookie Dough Protein Bar"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tristevia",
+   "records": 1,
+   "samples": [
+    "Tristevia"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Tunayo",
+   "records": 1,
+   "samples": [
+    "Light Meat Tuna In Brine"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "turbo",
+   "records": 1,
+   "samples": [
+    "dry yeast"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "türkische",
+   "records": 1,
+   "samples": [
+    "Tee"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "UPI",
+   "records": 1,
+   "samples": [
+    "UPI Mass Gainer"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Valerno",
+   "records": 1,
+   "samples": [
+    "Butter Beans - Fagioli Cannellini"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "VAND",
+   "records": 1,
+   "samples": [
+    "VAND Salling | 0,5 l | 4,40/L."
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "vegietut",
+   "records": 1,
+   "samples": [
+    "frozen mixed vegitables"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Verona",
+   "records": 1,
+   "samples": [
+    "Pad PU transparent"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Vie",
+   "records": 1,
+   "samples": [
+    "Peanut Caramel With Almond Butter"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Virtac",
+   "records": 1,
+   "samples": [
+    "Guava Nectar"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Viva",
+   "records": 1,
+   "samples": [
+    "Viva Apple Juice"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Vive",
+   "records": 1,
+   "samples": [
+    "Vive Lemon 2l"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Vixis",
+   "records": 1,
+   "samples": [
+    "Cocktail"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "vodo",
+   "records": 1,
+   "samples": [
+    "vodo rice cake"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Volvic",
+   "records": 1,
+   "samples": [
+    "Zest - saveur agrumes"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Wafee",
+   "records": 1,
+   "samples": [
+    "Mandolin"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "WAITROSE",
+   "records": 1,
+   "samples": [
+    "Chipotle Salsa"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "wanxing",
+   "records": 1,
+   "samples": [
+    "Knoblauch"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "WatchMe",
+   "records": 1,
+   "samples": [
+    "Creatine Micronized"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "weal's",
+   "records": 1,
+   "samples": [
+    "زعتر محوج ويلز 10جم"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Welatain",
+   "records": 1,
+   "samples": [
+    "Spicy chicken strips"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Wimzy",
+   "records": 1,
+   "samples": [
+    "Wimzy"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Yalla",
+   "records": 1,
+   "samples": [
+    "Coffee"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Yasmeen",
+   "records": 1,
+   "samples": [
+    "Peanuts With Cranberry Sweet Bar"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Yeeda",
+   "records": 1,
+   "samples": [
+    "Ice Jelly Tea Tropical Flavor's"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Yollo’s",
+   "records": 1,
+   "samples": [
+    "Corn Flakes"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Yumminess",
+   "records": 1,
+   "samples": [
+    "Red Beans"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Zaghloul",
+   "records": 1,
+   "samples": [
+    "Dried prunes"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "Zazio",
+   "records": 1,
+   "samples": [
+    "Zazio"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "أبو عمر",
+   "records": 1,
+   "samples": [
+    "سودانية"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "ابن الاصول",
+   "records": 1,
+   "samples": [
+    "ارز ابيض رتبة ثانية"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "البيت الشامي",
+   "records": 1,
+   "samples": [
+    "مخلل مشكل"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "الريف المصري",
+   "records": 1,
+   "samples": [
+    "بيض"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "الصقر للصناعات الغذائيو",
+   "records": 1,
+   "samples": [
+    "بشاير"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "العراب بيور",
+   "records": 1,
+   "samples": [
+    "rose water"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "الله اعلم",
+   "records": 1,
+   "samples": [
+    "الله اعلم peanut butter"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "المطبخ المصري",
+   "records": 1,
+   "samples": [
+    "Vermicelli"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "اوليفار شانه",
+   "records": 1,
+   "samples": [
+    "زيت الزيتون البكر اكسترا اول"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "بيت جدي",
+   "records": 1,
+   "samples": [
+    "Barley Bread خبز الشعير"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "دواجن الوفاء",
+   "records": 1,
+   "samples": [
+    "Chicken Breasts"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "ست البيت",
+   "records": 1,
+   "samples": [
+    "زيت ست البيت"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "سلاح التلميذ",
+   "records": 1,
+   "samples": [
+    "سلاح التلميذ"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "سي خالد",
+   "records": 1,
+   "samples": [
+    "بطارخ رنجه"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "شركة ‏ارض ‏الواحة",
+   "records": 1,
+   "samples": [
+    "LA Vista sauce"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "صافولا مصر الادبية السويس",
+   "records": 1,
+   "samples": [
+    "حلوة للقلى والطبخ"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "غسول للفم",
+   "records": 1,
+   "samples": [
+    "AGRAD-o"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "قروسه 9",
+   "records": 1,
+   "samples": [
+    "كبريت 1ج"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "كامل اسواق",
+   "records": 1,
+   "samples": [
+    "مطهر"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "كنور نارميتل",
+   "records": 1,
+   "samples": [
+    "مرقه دجاج كنور"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "ماركة مسجلة",
+   "records": 1,
+   "samples": [
+    "مولتو"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "مايت سينما",
+   "records": 1,
+   "samples": [
+    "كريم تفتيح"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "محمد جمعه",
+   "records": 1,
+   "samples": [
+    "محمد جمعه"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "مربى التين",
+   "records": 1,
+   "samples": [
+    "مربى التين"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "مسسة العساف",
+   "records": 1,
+   "samples": [
+    "معسل"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "من تركيا",
+   "records": 1,
+   "samples": [
+    "تركيا"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "هارفست فوودز (ش.م.م)",
+   "records": 1,
+   "samples": [
+    "البوادي"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "أحمر",
+   "records": 1,
+   "samples": [
+    "شاي"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "أقرفس",
+   "records": 1,
+   "samples": [
+    "تونيك"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "افندي",
+   "records": 1,
+   "samples": [
+    "ذرة فشار افندي"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "الأصدقاء",
+   "records": 1,
+   "samples": [
+    "Cottage Cheese with Chili"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "الصقر",
+   "records": 1,
+   "samples": [
+    "ارز بسمتي هندي من"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "العين",
+   "records": 1,
+   "samples": [
+    "صلصه طماطم"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "الكبوس",
+   "records": 1,
+   "samples": [
+    "شهاب الكبوس"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "المتحدة",
+   "records": 1,
+   "samples": [
+    "Rice Cake"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "الو",
+   "records": 1,
+   "samples": [
+    "ألو"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "بطاطا",
+   "records": 1,
+   "samples": [
+    "حداق الامرات"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "بونو",
+   "records": 1,
+   "samples": [
+    "ملح بونو"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "تتبتبن",
+   "records": 1,
+   "samples": [
+    "ممبم"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "تلةنم",
+   "records": 1,
+   "samples": [
+    "ماء"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "جلانس",
+   "records": 1,
+   "samples": [
+    "Match"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "جنيه",
+   "records": 1,
+   "samples": [
+    "تونه"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "رنا",
+   "records": 1,
+   "samples": [
+    "تمريكو"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "رويال",
+   "records": 1,
+   "samples": [
+    "شاي كركديه"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "زبادى",
+   "records": 1,
+   "samples": [
+    "كولا"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "سجائر",
+   "records": 1,
+   "samples": [
+    "سيجارة كيلوباترا"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "شبيب",
+   "records": 1,
+   "samples": [
+    "شيبسي جبنة متبلة"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "صابعين",
+   "records": 1,
+   "samples": [
+    "Twix choco hazelnut 20 days"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "صغير",
+   "records": 1,
+   "samples": [
+    "twix choco huz"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "عادي",
+   "records": 1,
+   "samples": [
+    "عادي"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "فرست",
+   "records": 1,
+   "samples": [
+    "عسل كلوكوز"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "فريدا",
+   "records": 1,
+   "samples": [
+    "معطر فريدا"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "فودي",
+   "records": 1,
+   "samples": [
+    "ذرة حلو"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "كابتن",
+   "records": 1,
+   "samples": [
+    "زيت كابتن ( اكليل)"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "كاتشب",
+   "records": 1,
+   "samples": [
+    "شيف سيكرت كاتشب"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "كنزي",
+   "records": 1,
+   "samples": [
+    "طماطم صلصه"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "كيتكو",
+   "records": 1,
+   "samples": [
+    "كيتكو ستيكس بطاطس بابريكا"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "لبن",
+   "records": 1,
+   "samples": [
+    "نايس ميلك حليب"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "مارينا",
+   "records": 1,
+   "samples": [
+    "ذرة حلوه"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "مصريه",
+   "records": 1,
+   "samples": [
+    "Premium French Fries"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "مكڤتيز",
+   "records": 1,
+   "samples": [
+    "منتج غير مسمّى"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "منضفات",
+   "records": 1,
+   "samples": [
+    "كيك"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "ميرسين",
+   "records": 1,
+   "samples": [
+    "فاصوليا خضراء"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "نعناع",
+   "records": 1,
+   "samples": [
+    "سكوتش"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "نور",
+   "records": 1,
+   "samples": [
+    "ملح"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "هيلثي",
+   "records": 1,
+   "samples": [
+    "لبن رايب بالفراولة"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "ويوء",
+   "records": 1,
+   "samples": [
+    "تؤو"
+   ],
+   "priorityScore": 0
+  },
+  {
+   "brand": "1",
+   "records": 3,
+   "samples": [
+    "فاين",
+    "اسبانجاه"
+   ],
+   "priorityScore": -10
+  },
+  {
+   "brand": "（株）エスエルジャパン",
+   "records": 1,
+   "samples": [
+    "ショートパスタ ペンネ"
+   ],
+   "priorityScore": -20
+  },
+  {
+   "brand": "24",
+   "records": 1,
+   "samples": [
+    "TeeMo"
+   ],
+   "priorityScore": -20
+  },
+  {
+   "brand": "エスエルジャパン",
+   "records": 1,
+   "samples": [
+    "ショートパスタ ロティーニ"
+   ],
+   "priorityScore": -20
+  }
+ ],
+ "notes_for_the_next_agent": [
+  "The catalogue token decides which product row you are answering: a name that matches is not enough (weal's zaatar vs Wall's ice cream, forno herbs vs Chipsy Forno, matera tektak vs Materna, Excellence chips vs L'Oreal).",
+  "Run node scripts/brand-dup-check.mjs before adding any row: the duplicate guard folds names only, so «Dacco bello»/«Daco Bello» and Arabic spelling variants slip past it.",
+  "src/data/brandNonTokens.js holds the 36 tokens that are not brands and the 7 fragments; they are counted apart and need no verdict.",
+  "A withdrawn row that the catalogue still carries gets a verdict, not silence (BX714: Kroger, Morrisons). A withdrawn row whose token belongs to another live row is retired into that row (BX713: Froneri into BX601-066).",
+  "Ahmed's rule: nothing is removed from the app. A wrong withdrawal gets corrected with a verdict.",
+  "Already tried and left without a verdict: Fit (5 records), TVN (5), GRO (4), Naturesta (4), Alda (2), Blox (2), Madina (2), Nordic (2), PANAMA (2). Each was read from three or four angles and no ownership source turned up. Do not spend the first pass on them; start below that line and come back only with a new angle."
+ ],
+ "priority_note": "remaining is sorted by priorityScore: multi-record brands, Latin-script names, names carrying a company word, and names with more than one word come first; numeric junk and single fragments come last. It is a reading order, not a verdict order."
+}
