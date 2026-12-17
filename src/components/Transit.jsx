@@ -798,6 +798,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
         filterCount={(trainFilters.period!=='all'?1:0)+(trainFilters.klass!=='all'?1:0)+(trainFilters.sort!=='time'?1:0)+(trainFilters.boardKlass?1:0)+(trainFilters.availableOnly?1:0)}/>
       <EnrDayBoard lang={lang} fromName={trainRoute.from} toName={trainRoute.to} date={trainRoute.date}
         klass={trainFilters.boardKlass} availableOnly={trainFilters.availableOnly} searchTick={trainSearchTick}
+        trainNotes={siteContent?.trainNotes}
         onClasses={setBoardClasses}
         onKlass={name=>setTrainFilters(cur=>({...cur,boardKlass:name}))}
         onClearFilters={()=>setTrainFilters(cur=>({...cur,boardKlass:'',availableOnly:false}))}
