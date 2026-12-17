@@ -55917,7 +55917,8 @@
    "name": "Al Tahhan",
    "display": "Al Tahhan",
    "aliases": [
-    "Al Tahhan Golden Dates"
+    "Al Tahhan Golden Dates",
+    "Golden Dates"
    ],
    "bo": "no",
    "owner": "El Tahan Golden Dates (New Valley, Egypt)",
@@ -55929,7 +55930,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. nationality: Egyptian date packer",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX708): the catalogue carries the brand as «Golden Dates»; the company trades as Al Tahhan Golden Dates (LinkedIn), so the short form is an alias here. Verdict and sources unchanged.",
    "tierSource": "transcript",
    "sourceGrade": "government platform (Made in Egypt)",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -60432,6 +60433,64 @@
    "name": "Foodigo",
    "reason": "Close to «Foodico» but not the same name. Held until a pack names the producer.",
    "kind": "verdict-gap"
+  },
+  {
+   "name": "K Eats (salad)",
+   "reason": "The product is a restaurant-style chicken salad and the only page found is an Egyptian restaurant that sells one; no packaged brand or producer is named. Held until a pack or a company record names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Od gourmet (iced coffee)",
+   "reason": "The product is sold by Gourmet Egypt, which may be the seller rather than the maker, and no record names the producer of O.D.Gourmet. Held until a pack names it.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://gourmetegypt.com/o-d-gourmet-original-ice-coffee"
+   ]
+  },
+  {
+   "name": "Flona (spread cheese)",
+   "reason": "Egyptian barcode 6223005051615 and a product record, but no company page, registry entry or press names the producer. Held until one does.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://food.gudq.com/p/6223005051615.html"
+   ]
+  },
+  {
+   "name": "Baladi (baladi bread)",
+   "reason": "The pages found sell Egyptian baladi bread abroad (Bakely), and no record ties the catalogue token to a named producer. Held until a pack names one.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://www.bakely.eu/"
+   ]
+  },
+  {
+   "name": "Fresh Freeze (frozen garlic)",
+   "reason": "The brand site sells the frozen minced garlic in the catalogue but names no country or legal company on the page read. Held until a company record names the owner.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://www.freshfreeze.co/products/frozenmincedgarlic"
+   ]
+  },
+  {
+   "name": "Marsa (mackerel)",
+   "reason": "Only a product-database record with a non-Egyptian barcode; no producer named. Held until a pack names one.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://myproduct.guru/p/0769503575353"
+   ]
+  },
+  {
+   "name": "Wafee (kitchenware)",
+   "reason": "A LinkedIn company page and a product record, no country, no legal name, and the product is a mandolin rather than a food. Held until a company record names the owner.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Harvestina King (bajela)",
+   "reason": "The listings found sell Harvestina bajela in Australia with a shop name as the brand field; no producer named. Held until a pack names one.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://alldayshopping.com.au/products/harvestina-bajela-380g"
+   ]
   }
  ],
  "flags": [

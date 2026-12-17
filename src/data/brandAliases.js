@@ -1407,7 +1407,7 @@ export const BRAND_ALIASES = {
   'wunder': ['Wunder Chocolate'],
   'darasicecream': ['Dara\'s'],
   'تمورالطحان': ['تمور الطحان'],
-  'altahhan': ['Al Tahhan Golden Dates'],
+  'altahhan': ['Al Tahhan Golden Dates', 'Golden Dates'],
   'مكرونهالمصريين': ['مكرونة المصريين'],
   'حلوالشام': ['حلو الشام'],
   'لمباد': ['لمباد'],

@@ -16504,7 +16504,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://madeinegyptgate.com/factories/el-tahan-golden-dates/',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 17 December 2026 (BX708): the catalogue carries the brand as «Golden Dates»; the company trades as Al Tahhan Golden Dates (LinkedIn), so the short form is an alias here. Verdict and sources unchanged.',
     tierSource: 'transcript'
   },
   {
