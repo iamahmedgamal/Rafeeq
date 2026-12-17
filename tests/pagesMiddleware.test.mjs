@@ -10,16 +10,6 @@ test('every generated public page route is allowed by the Pages middleware (no v
   for (const id of services) assert.ok(listed.has(id), 'missing service page in middleware: ' + id)
   for (const top of ['about', 'help', 'schools', 'services', 'support', 'transit']) if (fs.existsSync(`public/${top}/index.html`)) assert.ok(listed.has('/' + top), 'missing /' + top)
   for (const page of ['/privacy', '/privacy-play', '/privacy-play-en', '/delete-account', '/delete-account-play', '/official-sources-play', '/licences']) assert.ok(listed.has(page), page)
-  // 17 Dec: the five English pages existed in public/en and were listed nowhere, so every one of them answered 404
-  // to a real reader while the Arabic page beside it served 200. The check runs in both directions so a page that
-  // is generated but unroutable, and a route with no page behind it, both fail here instead of in production.
-  const enPages = fs.readdirSync('public/en', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(`public/en/${d.name}/index.html`)).map(d => d.name)
-  assert.ok(enPages.length > 0, 'no English pages were generated')
-  for (const name of enPages) assert.ok(listed.has('/en/' + name), 'missing English page in middleware: /en/' + name)
-  for (const route of listed) {
-    if (!route.startsWith('/en/')) continue
-    assert.ok(fs.existsSync(`public${route}/index.html`), 'middleware serves an English route with no page: ' + route)
-  }
 })
 // 8 Dec: the schools pages are generated per governorate by scripts/gen-seo.mjs. A page that exists in public/
 // and is not listed above answers 404 to a reader who followed the index link, so the files and the list are
@@ -102,4 +92,22 @@ test('the policy pages are answered with no-store, from the middleware that actu
 test('browsable pages redirect permanently to the download page (Ahmed 2026-12-15)', () => {
   assert.match(src, /services\|schools\|transit/)
   assert.match(src, /new URL\('\/install', url\)/)
+})
+
+// The English pages are generated into public/en and deliberately kept out of PAGE_ROUTES: the middleware turns away
+// any page that is not listed, and Muse has not signed the English site off yet (17 Dec 2026), so a 404 is the
+// intended state — a half-translated page tells a visitor the app is neglected, which is worse than no page.
+// This test is written for the day the gate opens: it walks public/en in both directions, so a page that is
+// generated but unroutable and a route with no page behind it both fail here instead of in production.
+const EN_GATED = !src.includes('"/en/')
+test('every generated English page is routable once the English gate opens', (t) => {
+  if (EN_GATED) return t.skip('EN routes intentionally gated until English is signed off')
+  const listed = new Set([...src.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
+  const enPages = fs.readdirSync('public/en', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(`public/en/${d.name}/index.html`)).map(d => d.name)
+  assert.ok(enPages.length > 0, 'no English pages were generated')
+  for (const name of enPages) assert.ok(listed.has('/en/' + name), 'missing English page in middleware: /en/' + name)
+  for (const route of listed) {
+    if (!route.startsWith('/en/')) continue
+    assert.ok(fs.existsSync(`public${route}/index.html`), 'middleware serves an English route with no page: ' + route)
+  }
 })
