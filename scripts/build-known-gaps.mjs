@@ -19,7 +19,9 @@ const hasCat=s=>{const t=base(s).split(' ');return t.some(x=>['سجل','مدني
 const esc=s=>String(s||'').replace(/\|/g,'\\|').replace(/\n/g,' ').trim()
 
 const rows=[]
-for(const s of SCHOOLS){ if(s.lat&&s.lng) continue
+// المدرسة بتاخد نقطتها إما من صفها أو من نقطة منشورة في PUBLISHED_POINTS — الاتنين لازم يتشالوا من القايمة،
+// وإلا الملف يفضل يقول إنها ناقصة والتطبيق بيرسم لها دبوس.
+for(const s of SCHOOLS){ if((s.lat&&s.lng)||PUBLISHED_POINTS[s.id]||OFFICIAL_POINTS[s.id]) continue
   rows.push({kind:'مدرسة',name:s.name,area:s.area||s.address||'',reason:'مفيش مصدر منشور بنقطة للمدرسة، والاسم مش موجود في ملف الإحداثيات المتحقق'})}
 for(const o of OFFICES_DIRECTORY){ if((o.lat&&o.lng)||PUBLISHED_POINTS[o.id]||OFFICIAL_POINTS[o.id]) continue
   const pub=PUBLISHED_ADDRESSES[o.id]
