@@ -129,10 +129,14 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
     <Panel embedded={embedded} title={at('مسودة على الجهاز')}>
       {kind==='entitlements'?<div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{at('مسودة')}</span><p className="text-xs text-slate-500 dark:text-slate-400">{at('التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.')}</p></div>
-        <table className="w-full text-sm">
+        {/* Measured 2026-12-17 at 390px: this table laid the screen out 605px wide, so half of it sat off-screen.
+            The rows scroll inside their own box now, the way DataTable already does it. */}
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[420px] text-sm">
           <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">{at('الحد')}</th><th className="p-1 text-start">{at('الحيّ (شغال للمستخدمين)')}</th><th className="p-1 text-start">{at('المسودة')}</th></tr></thead>
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
+        </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">{at('آخر نشر: {date}',{date:history[0]?at(versionPublishedAt(history[0].publishedAt)):at('مفيش نسخة منشورة مقروءة لسه')})}</p>
       </div>:<div className="space-y-3">
         {readState!=='ready'&&<p role="status" className="rounded-xl bg-paper p-3 text-sm font-bold dark:bg-night">{at('{state}: البنر والأقسام مش معروضة، لأن الإعدادات المنشورة لسه ما اتقرأتش. مفيش قيمة بتتعرض على إنها الحالية.',{state:at(liveReadText(readState))})}</p>}
