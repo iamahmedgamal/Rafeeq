@@ -48,37 +48,43 @@ const TAP_CSS=`@media (max-width:640px){li>a{display:inline-block;min-height:44p
 // all for passport or traffic offices - so the line keeps to what every service page can promise.
 const PUSH_DIRECTORY = 'الدليل هنا بيوصلك للخدمة. التطبيق فيه نفس الخدمات، وأجزاء أساسية منه بتشتغل من غير إنترنت.'
 const PUSH_SERVICE = 'في التطبيق باقي الخدمات، وأجزاء أساسية منه بتشتغل من غير إنترنت.'
-// Download cards go through the install pages, never straight to the APK
+// Muse 17 Dec: no page links the APK file directly. Download cards go through the install pages, never straight to the APK
 // file: /install (and /en/install) is where version.json's apkUrl and the
 // install steps live, so a direct release link bypasses both.
 const installPushEn = `<div class="card"><strong>Download Rafeeq</strong><p>The rest of the services are in the app, and core parts of it work without internet.</p><a class="cta" href="/en/install">Download the app</a></div>`
 const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق</strong><p>${line}</p><a class="cta" href="/install">حمّل التطبيق</a></div>`
 
-// Pages that exist in both languages at served addresses. The language
-// switcher goes to the twin of the page being read, never to the other
-// language's home, and the pair declares each other with hreflang. Guide
-// pages (services/schools/transit rows) have no served English twin — the
-// middleware sends those paths to the install page — so they get neither.
-const TWINS = { '/help/': '/en/help/', '/about/': '/en/about/', '/support/': '/en/support/' }
-const twinOf = path => TWINS[path] || Object.keys(TWINS).find(ar => TWINS[ar] === path) || ''
+// The five pages that exist in both languages. Muse 17 Dec: the language switch sent an English reader to the
+// Arabic home and an Arabic reader to the English help page, so it now points at the counterpart of the page the
+// reader is on, and the two pages declare each other as hreflang alternates so a search engine pairs them.
+// Muse 17 Dec: only about, help and support are published in English. The schools and transit guides are not —
+// /en/schools and /en/transit redirect to the download page, so they are not paired here and no hreflang points
+// at a redirect. The Arabic /schools and /transit redirect too, which is why they never carried an alternate.
+const LANG_PAIRS = Object.freeze({
+  '/about/': '/en/about/', '/help/': '/en/help/', '/support/': '/en/support/'
+})
+const counterpartOf = (path, en) => {
+  if (en) { const ar = Object.entries(LANG_PAIRS).find(([, e]) => e === path); return ar ? ar[0] : '/' }
+  return LANG_PAIRS[path] || '/en/'
+}
+const langAlternates = (path, en) => {
+  const paired = en ? Object.values(LANG_PAIRS).includes(path) : Object.hasOwn(LANG_PAIRS, path)
+  if (!paired) return ''
+  const ar = en ? counterpartOf(path, true) : path, enPath = en ? path : counterpartOf(path, false)
+  return `<link rel="alternate" hreflang="ar" href="${ORIGIN}${ar}"><link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${ar}">`
+}
 
 function page({ path, title, desc, body, push, lang = 'ar' }) {
   const en = lang === 'en'
   const url = `${ORIGIN}${path}`
-  const twin = twinOf(path)
-  const arPath = en ? twin : path, enPath = en ? path : twin
-  const hreflang = twin
-    ? `<link rel="alternate" hreflang="ar" href="${ORIGIN}${arPath}"><link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${arPath}">`
-    : ''
-  const switchHref = twin || (en ? '/' : '/en')
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: toLatinDigits(title), description: toLatinDigits(desc), url, inLanguage: lang, isPartOf: { '@type': 'WebSite', name: en ? 'Rafeeq' : 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
   return `<!doctype html><html lang="${lang}" dir="${en ? 'ltr' : 'rtl'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | ${en ? 'Rafeeq' : 'رفيق'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${hreflang}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="${en ? 'en_US' : 'ar_EG'}"><meta property="og:image" content="${ORIGIN}/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/icon-512.png">
+<title>${esc(title)} | ${en ? 'Rafeeq' : 'رفيق'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${langAlternates(path, en)}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="${en ? 'en_US' : 'ar_EG'}"><meta property="og:image" content="${ORIGIN}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og.jpg">
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site-motion.css"><style>${css}${TAP_CSS}</style><script type="application/ld+json">${ld}</script></head><body><main>
 ${en
-    ? `<nav><a class="brand" href="/en"><img src="/icon.svg" alt="">Rafeeq</a><a href="/en/support/">Support</a><a href="/en/help/">Help</a><a href="/en/about/">About</a><a class="nav-cta" href="/en/install">Download</a><a href="${switchHref}" lang="ar" onclick="try{localStorage.setItem('rfq_lang','ar')}catch(e){}">العربية</a></nav>`
-    : `<nav><a class="brand" href="/"><img src="/icon.svg" alt="">رفيق</a><a href="/support/">الدعم</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a><a class="nav-cta" href="/install">حمّل التطبيق</a><a href="${switchHref}" lang="en" onclick="try{localStorage.setItem('rfq_lang','en')}catch(e){}">English</a></nav>`}
+    ? `<nav><a class="brand" href="/en"><img src="/icon.svg" alt="">Rafeeq</a><a href="/en/support/">Support</a><a href="/en/help/">Help</a><a href="/en/about/">About</a><a class="nav-cta" href="/en/install">Download</a><a href="${counterpartOf(path, true)}" lang="ar" onclick="try{localStorage.setItem('rfq_lang','ar')}catch(e){}">العربية</a></nav>`
+    : `<nav><a class="brand" href="/"><img src="/icon.svg" alt="">رفيق</a><a href="/support/">الدعم</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a><a class="nav-cta" href="/install">حمّل التطبيق</a><a href="${counterpartOf(path, false)}" lang="en" onclick="try{localStorage.setItem('rfq_lang','en')}catch(e){}">English</a></nav>`}
 ${body}
 <p class="note">${en ? 'Rafeeq is an independent, unofficial Egyptian app and does not represent any government body. Always check the official source before acting.' : 'رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.'}</p>
 ${push === null ? '' : (push || (en ? installPushEn : installPush(PUSH_SERVICE)))}
@@ -404,6 +410,9 @@ urls.push('/support/')
 // English site (Ahmed 2026-12-17): the same introduction pages in English, LTR, no prices and no paid tier
 // anywhere. Guide data pages (services/schools rows) stay Arabic proper names; these are the site pages.
 const simpleEn = [
+  // Ahmed 17 Dec (Muse's call): /en is a small English home, not a redirect. It was answering the Arabic 404 page, so
+  // a crawler or a shared link saw Arabic on the English address. One line about Rafeeq and the doors that exist.
+  ['/en/', 'Rafeeq - with you at every step', 'Rafeeq is an independent Egyptian app for government services, transit and worship. Core parts of it work without internet after download.', '<h1>Rafeeq</h1><p>One app for government papers, transit and worship in Egypt. Core parts of it work without internet after download.</p><p><a class="cta" href="/en/install">Download the app</a></p><h2>Where to go next</h2><ul><li><a href="/en/about/">About Rafeeq</a></li><li><a href="/en/install">Install on Android</a></li></ul>'],
   ['/en/transit/', 'Transit guide inside Rafeeq', 'Cairo Metro, the electric train, the monorail, BRT, trains and SuperJet.', '<h1>Transit guide inside Rafeeq</h1><p>Browse the metro, electric train, monorail and BRT guides, and dated train readings, inside Rafeeq. Coverage, times and fares are not all verified or live; check the operator before travelling.</p>'
     + '<h2>What it covers</h2><ul><li>Cairo Metro: the lines, each line\'s route and stations.</li><li>The light rail transit (LRT) and the monorail.</li><li>BRT, trains and SuperJet.</li></ul>'
     + '<h2>What you can do</h2><p>Open the line you ride and see its route and stations in order, read dated train readings, and find the official operator link in place where a line has one.</p>'
@@ -434,7 +443,7 @@ write('/en/support/', page({
   body: `<div class="hero"><h1>Support Rafeeq</h1><p>Rafeeq is available to download. If it helped you, your support helps keep it going and growing. Support is entirely optional and unlocks nothing.</p></div><div class="pay-grid"><div class="pay-card"><span class="pay-logo"><img src="/instapay-logo.png" alt="InstaPay"></span><strong>Support with InstaPay</strong><p>From inside Egypt, through your bank or wallet app.</p><a class="cta" href="${esc(INSTAPAY)}" rel="noopener">Open InstaPay</a></div><div class="pay-card"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.5 20H4.3a.6.6 0 0 1-.6-.7L6.2 4.6a.9.9 0 0 1 .9-.7h5.7c2.6 0 4.2 1.2 3.8 3.6-.5 3-2.5 4.4-5.4 4.4H9.4l-1 6.2a.9.9 0 0 1-.9.9z"/><path fill="#0079C1" d="M10.4 20H7.8l1-6.1h1.7c2.4 0 4.2-1 4.7-3.6.7.5 1.1 1.4.9 2.6-.5 2.9-2.5 4.3-5.2 4.3H9.8l-.4 2.8z"/></svg></span><strong>Support with PayPal</strong><p>From anywhere in the world.</p><a class="cta" href="${esc(PAYPAL)}" rel="noopener">Open PayPal</a></div></div><div class="card"><strong>What your support does</strong><ul><li>Helps keep Rafeeq available to everyone, with no account needed.</li><li>Helps add and verify more services, transit data and features.</li><li>Never unlocks anything: every user gets the same app, supporter or not.</li></ul></div><p class="note">The links open outside the site, in your payment app. Rafeeq takes no payment details and keeps nothing about the transfer.</p>`,
   push: null
 }))
-urls.push('/en', '/en/support/', '/en/privacy', '/en/install', '/en/terms')
+urls.push('/en/support/', '/en/privacy', '/en/install', '/en/terms')
 // One page per governorate, each row carrying its own source and its own review date.
 for (const [gov, rows] of govGroups) {
   const path = `/schools/${slugOf(gov)}/`

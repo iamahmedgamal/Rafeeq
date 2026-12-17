@@ -82,7 +82,7 @@ export default function AdminBrandReference({lang='ar'}={}) {
               <Field label={at('الشركة')}><input className={inputCls} value={row.company} onChange={e => set('company', e.target.value)} /></Field>
               <Field label={at('الحكم')} hint={row.tier && !isPrimaryTier(row.tier) ? at('مختار من الأحكام الأوسع: {label}',{label:at(tierLabel(row.tier))}) : undefined}>
                 <select className={inputCls} value={isPrimaryTier(row.tier) ? row.tier : ''} onChange={e => set('tier', e.target.value)}><option value="">{at('اختر الحكم')}</option>{PRIMARY_VERDICTS.map(([tier, label]) => <option key={tier} value={tier}>{at(label)}</option>)}</select>
-                <details className="mt-2"><summary className="cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300">{at('أحكام أوسع ({n})',{n:WIDER_VERDICTS.length})}</summary>
+                <details className="mt-2"><summary className="flex min-h-11 cursor-pointer items-center text-xs font-semibold text-slate-600 dark:text-slate-300">{at('أحكام أوسع ({n})',{n:WIDER_VERDICTS.length})}</summary>
                   <select className={inputCls + ' mt-1.5'} value={!isPrimaryTier(row.tier) ? row.tier : ''} onChange={e => set('tier', e.target.value)}><option value="">{at('مفيش')}</option>{WIDER_VERDICTS.map(([tier, label]) => <option key={tier} value={tier}>{at(label)}</option>)}</select>
                 </details>
               </Field>
@@ -90,7 +90,7 @@ export default function AdminBrandReference({lang='ar'}={}) {
               <Field label={at('تاريخ المراجعة')} hint={at('يوم/شهر/سنة، ومش في المستقبل')}><input className={inputCls} dir="ltr" inputMode="numeric" placeholder="dd/mm/yyyy" value={row.checkedAt} onChange={e => set('checkedAt', e.target.value)} /></Field>
               <Field label={at('ملاحظة')} hint={at('الحكم الأخضر محتاج ملاحظة 30 حرف على الأقل توضح أساسه')}><input className={inputCls} value={row.note} onChange={e => set('note', e.target.value)} /></Field>
             </div>
-            {mine.length > 0 && <ul role="alert" className="mt-2 list-disc space-y-1 pr-5 text-xs text-rose-800 dark:text-rose-300">{mine.map(e => { const rest=e.slice(`الصف ${n} · `.length), i=rest.indexOf(': '); return <li key={e}>{i>0?at('{field}: {message}',{field:at(rest.slice(0,i)),message:(()=>{const d=/^مكررة، نفس العلامة في الصف (\d+)$/.exec(rest.slice(i+2));return d?at('مكررة، نفس العلامة في الصف {n}',{n:d[1]}):at(rest.slice(i+2))})()}):at(rest)}</li> })}</ul>}
+            {mine.length > 0 && <ul role="alert" className="mt-2 list-disc space-y-1 ps-5 text-xs text-rose-800 dark:text-rose-300">{mine.map(e => { const rest=e.slice(`الصف ${n} · `.length), i=rest.indexOf(': '); return <li key={e}>{i>0?at('{field}: {message}',{field:at(rest.slice(0,i)),message:(()=>{const d=/^مكررة، نفس العلامة في الصف (\d+)$/.exec(rest.slice(i+2));return d?at('مكررة، نفس العلامة في الصف {n}',{n:d[1]}):at(rest.slice(i+2))})()}):at(rest)}</li> })}</ul>}
           </div>
         })}
       </div>
@@ -100,7 +100,7 @@ export default function AdminBrandReference({lang='ar'}={}) {
         <Button variant="primary" disabled={!canPropose} onClick={propose}>{at('مراجعة ونشر')}</Button>
       </div>
       {missing.length > 0 && <p className="mt-2 text-sm text-rose-800 dark:text-rose-300">{at('ناقص:')} {missing.map(m=>at(m)).join(lang==='en'?', ':'، ')}</p>}
-      {parsed?.errors.length > 0 && <ul role="alert" className="mt-3 list-disc space-y-1 pr-5 text-sm text-rose-800">{parsed.errors.map(error => { const m=/^الصف (\d+) · ([^:]+): (.*)$/.exec(error); return <li key={error}>{m?at('الصف {n} · {field}: {message}',{n:m[1],field:at(m[2]),message:(()=>{const d=/^مكررة، نفس العلامة في الصف (\d+)$/.exec(m[3]);return d?at('مكررة، نفس العلامة في الصف {n}',{n:d[1]}):at(m[3])})()}):at(error)}</li> })}</ul>}
+      {parsed?.errors.length > 0 && <ul role="alert" className="mt-3 list-disc space-y-1 ps-5 text-sm text-rose-800">{parsed.errors.map(error => { const m=/^الصف (\d+) · ([^:]+): (.*)$/.exec(error); return <li key={error}>{m?at('الصف {n} · {field}: {message}',{n:m[1],field:at(m[2]),message:(()=>{const d=/^مكررة، نفس العلامة في الصف (\d+)$/.exec(m[3]);return d?at('مكررة، نفس العلامة في الصف {n}',{n:d[1]}):at(m[3])})()}):at(error)}</li> })}</ul>}
       {diff.length > 0 && <div className="mt-3 overflow-x-auto"><table className="w-full text-start text-xs" aria-label={at('معاينة')}><thead><tr><th>{at('العلامة')}</th><th>{at('الشركة')}</th><th>{at('الحكم')}</th><th>{at('الحالة')}</th></tr></thead><tbody>{diff.map(({ row, before, status }) => <tr key={row.brand}><td>{row.brand}</td><td>{row.company}</td><td>{verdictWord(row,lang)}{before && before.tier !== row.tier ? at(' (كان: {word})',{word:verdictWord(before,lang)}) : ''}</td><td>{at(statusLabel[status])}</td></tr>)}</tbody></table></div>}
       {message && <p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>

@@ -36,6 +36,6 @@ document.addEventListener('click', event => {
   const button = event.target.closest && event.target.closest('[data-copy]')
   if (!button) return
   const was = button.textContent
-  const done = () => { button.textContent = 'اتنسخ'; setTimeout(() => { button.textContent = was }, 1600) }
+  const done = () => { button.textContent = document.documentElement.lang === 'en' ? 'Copied' : 'اتنسخ'; button.setAttribute('aria-live','polite'); setTimeout(() => { button.textContent = was }, 1600) }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(button.dataset.copy).then(done).catch(() => {})
 })

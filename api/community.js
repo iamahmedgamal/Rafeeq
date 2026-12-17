@@ -176,7 +176,11 @@ async function isStaffOrOwner(base, fsHeaders, user) {
   if (!email) return false
   if (await isOwnerEmail(email, e => readOwnerGrant(e, { base, headers: fsHeaders }))) return true
   const r = await fetch(`${base}/admins/${encodeURIComponent(email.toLowerCase())}`, { headers: fsHeaders })
-  return r.ok
+  if (!r.ok) return false
+  const doc = fromFsDoc(await r.json().catch(() => null)) || {}
+  if (doc.role === 'superadmin' || doc.role === 'moderator') return true
+  const perms = doc.perms && typeof doc.perms === 'object' ? doc.perms : {}
+  return Object.values(perms).some(Boolean)
 }
 
 async function readUserSubscription(base, fsHeaders, uid, nowMs = Date.now()) {

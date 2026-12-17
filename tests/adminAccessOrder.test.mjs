@@ -22,7 +22,9 @@ test('the sidebar search is a form: Enter opens the single match, and a clear bu
 
 test('the sidebar list scrolls itself, and its sections are separated', () => {
   assert.match(nav, /className="min-h-0 flex-1 space-y-\d+ overflow-y-auto overscroll-contain/, 'the list can shrink, so it scrolls instead of pushing the layout')
-  assert.match(nav, /rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 px-2\.5/, 'each section heading is a control that reads above its rows')
+  // 18 Dec: Muse's audit gave the heading a 44px touch target (min-h-11), so the literal grew a class.
+  // The guarantee is the same: the heading is a control that reads above its rows.
+  assert.match(nav, /rf-nav-group-head mb-1 flex (?:min-h-11 )?w-full items-center justify-between gap-2 px-2\.5/, 'each section heading is a control that reads above its rows')
 })
 
 test('the handoff and the heading dedupe are still ours', () => {

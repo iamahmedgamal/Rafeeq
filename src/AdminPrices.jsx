@@ -1,5 +1,5 @@
 import { afterRefChange } from './admin/packAutoPublish'
-import { errorText } from '../admin/serverErrorText'
+import { errorText } from './admin/serverErrorText'
 import { Button, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
 import {collection,doc,documentId,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'

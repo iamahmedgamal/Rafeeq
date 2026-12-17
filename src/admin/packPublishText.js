@@ -12,15 +12,24 @@ export const PACK_LABELS = Object.freeze({
   appContent: 'محتوى التطبيق',
   brandReference: 'مرجع الهوية والألوان',
   cairoBusTariff: 'أسعار أتوبيس النقل العام',
-  // 17 Dec 2026: the daily cards the studio publishes are a pack class now, so the console has to name them.
-  cardTemplates: 'البطاقات اليومية',
   prayerCard: 'خلفية كارت الصلاة',
   services: 'الخدمات الحكومية',
   transitData: 'بيانات المواصلات',
-  intercityData: 'بيانات السفر بين المحافظات'
+  intercityData: 'بيانات السفر بين المحافظات',
+  cardTemplates: 'البطاقات اليومية',
 })
 
-export const packLabel = name => PACK_LABELS[name] || name
+const PACK_LABELS_EN = Object.freeze({
+  appContent: 'App content',
+  brandReference: 'Identity and colours reference',
+  cairoBusTariff: 'Public bus fares',
+  prayerCard: 'Prayer card background',
+  services: 'Government services',
+  transitData: 'Transport data',
+  intercityData: 'Intercity travel data',
+  cardTemplates: 'Daily cards'
+})
+export const packLabel = (name, lang = 'ar') => (lang === 'en' ? PACK_LABELS_EN[name] : PACK_LABELS[name]) || name
 
 // A version is the hash of the pack's own content, so an unchanged class keeps its version and no device re-downloads.
 export const packVersionText = (version, lang = 'ar') =>
@@ -70,8 +79,8 @@ export const PACK_ROW_CAP = 600
 // Says which class is over, with its exact number, and what unblocks it. Empty string when the publish is open.
 export function sizeBlockText(gate, cap = PACK_ROW_CAP, lang = 'ar') {
   if (!gate || gate.ok) return ''
-  const over = (Array.isArray(gate.over) ? gate.over : []).filter(item => !isHiddenPack(item?.name)).map(item => lang === 'en' ? `${packLabel(item.name)} has ${item.rows} records` : `${packLabel(item.name)} فيها ${item.rows} سجل`)
-  const unread = (Array.isArray(gate.unread) ? gate.unread : []).filter(name => !isHiddenPack(name)).map(name => lang === 'en' ? `${packLabel(name)} record count not read` : `عدد سجلات ${packLabel(name)} مش مقروء`)
+  const over = (Array.isArray(gate.over) ? gate.over : []).filter(item => !isHiddenPack(item?.name)).map(item => lang === 'en' ? `${packLabel(item.name, lang)} has ${item.rows} records` : `${packLabel(item.name)} فيها ${item.rows} سجل`)
+  const unread = (Array.isArray(gate.unread) ? gate.unread : []).filter(name => !isHiddenPack(name)).map(name => lang === 'en' ? `${packLabel(name, lang)} record count not read` : `عدد سجلات ${packLabel(name)} مش مقروء`)
   const parts = [...over, ...unread]
   if (!parts.length) return ''
   return lang === 'en' ? `Publishing is locked: ${parts.join(', and ')}. The limit is ${cap} records per section, and an incomplete pack does not publish. The section must go below the limit first.` : `النشر مقفول: ${parts.join('، و')}. الحد ${cap} سجل للقسم، والباكدج الناقصة مش بتتنشر. لازم القسم ينزل تحت الحد الأول.`
@@ -107,7 +116,7 @@ export function packReaderLine({ releaseState = 'error', releaseBuild = 0, store
 export function droppedText(dropped, lang = 'ar') {
   const list = Array.isArray(dropped) ? dropped.filter(row => row && typeof row === 'object' && !isHiddenPack(row.class)) : []
   if (!list.length) return ''
-  const named = list.slice(0, 6).map(row => `${packLabel(row.class)} · ${row.id || row.name || (lang === 'en' ? 'no ID' : 'بدون هوية')}`)
+  const named = list.slice(0, 6).map(row => `${packLabel(row.class, lang)} · ${row.id || row.name || (lang === 'en' ? 'no ID' : 'بدون هوية')}`)
   const rest = list.length > named.length ? lang === 'en' ? ` and ${list.length - named.length} others` : ` وغيرهم ${list.length - named.length}` : ''
   return lang === 'en' ? `${list.length} rows will not publish because the app will refuse them: ${named.join(', ')}${rest}. These rows will not enter the pack, and the app will use its bundled copy of them.` : `${list.length} صف مش هيتنشر لأن التطبيق هيرفضه: ${named.join('، ')}${rest}. الصفوف دي مش هتدخل الباكدج، والتطبيق هيستخدم نسخته المدمجة منها.`
 }
