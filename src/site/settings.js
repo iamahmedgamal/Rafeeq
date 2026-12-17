@@ -27,7 +27,7 @@ export function isRafeeqPlayLink(value) {
 export const SITE_SETTING_FIELDS = Object.freeze([
   'apkUrl', 'playStoreUrl', 'playStoreEnabled',
   'fbUrl', 'igUrl', 'ttUrl', 'ytUrl', 'threadsUrl', 'xUrl',
-  'landingShowFaq', 'landingShowSupport', 'customFaqs',
+  'landingShowFaq', 'landingShowSupport', 'customFaqs', 'supportInstapayUrl', 'supportPaypalUrl',
   ...LANDING_COPY_KEYS, ...LANDING_COPY_KEYS.map(key => key + 'En')
 ])
 

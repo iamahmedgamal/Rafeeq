@@ -46,5 +46,8 @@ test('help and about say free with no Pro, in the pages and their generator', ()
 test('support stays: the two donation buttons are not prices', () => {
   const landing = read('src/site/SiteLanding.jsx')
   assert.ok(landing.includes('id="support"'))
-  assert.ok(landing.includes('instapayUrlFor(pricing)') && landing.includes('paypalUrlFor(pricing)'))
+  // Muse 17 Dec: the section stays, but its destinations come from the site's own fields now, not from the
+  // dashboard's price document — that document is no longer read by the public page at all.
+  assert.ok(landing.includes('supportInstapayUrl') && landing.includes('supportPaypalUrl'))
+  assert.equal(landing.includes('pricing'), false)
 })
