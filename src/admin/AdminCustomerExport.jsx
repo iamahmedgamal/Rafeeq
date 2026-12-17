@@ -203,8 +203,8 @@ export default function AdminCustomerExport({lang='ar'}={}) {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="grid gap-1 text-sm font-bold">{at('القسم')}<select className={inputCls} disabled={busy} value={scope.section} onChange={e=>setScope(s=>({...s,section:e.target.value}))}>{SECTIONS.map(([value,label])=><option key={value} value={value}>{at(label)}</option>)}</select></label>
           <label className="grid gap-1 text-sm font-bold">{at('معرّف مستخدم محدد')}<input className={inputCls} dir="ltr" maxLength={128} pattern="[A-Za-z0-9_\-]{1,128}" disabled={busy} placeholder="UID" value={scope.uid} onChange={e=>setScope(s=>({...s,uid:e.target.value}))}/></label>
-          <label className="grid gap-1 text-sm font-bold">{at('من تاريخ')}<DateInput className={inputCls}  disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
-          <label className="grid gap-1 text-sm font-bold">{at('لحد تاريخ')}<DateInput className={inputCls}  disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">{at('من تاريخ')}<DateInput lang={lang} className={inputCls}  disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">{at('لحد تاريخ')}<DateInput lang={lang} className={inputCls}  disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
           <label className="grid gap-1 text-sm font-bold">{at('صيغة الملف')}<select className={inputCls} disabled={busy} value={format} onChange={e=>setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV</option></select></label>
         </div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at('سيب معرّف المستخدم فاضي لتصدير كل الحسابات في القسم المختار. الفترة بتتحسب بتوقيت UTC. احفظ الملف في مكان خاص.')}</p>

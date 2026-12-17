@@ -36,7 +36,7 @@ export default function VisaProcedureEditor({ items, ready, busy, propose, setMe
       <Field label={at('خطوات التأشيرة (سطر لكل خطوة)')}><textarea className={textareaCls} rows={4} value={form.steps} onChange={event => set('steps', event.target.value)}/></Field>
       <Field label={at('جهة تقديم التأشيرة (سطر لكل جهة)')}><textarea className={textareaCls} rows={4} value={form.where} onChange={event => set('where', event.target.value)}/></Field>
       <Field label={at('مصدر إجراء التأشيرة (HTTPS)')}><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field>
-      <Field label={at('تاريخ قراءة إجراء التأشيرة')}><DateInput  className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
+      <Field label={at('تاريخ قراءة إجراء التأشيرة')}><DateInput lang={lang}  className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
       <Button variant="primary" disabled={busy || !ready} onClick={review}>{at('مراجعة إجراء التأشيرة قبل النشر')}</Button>
     </div>}
   </Card>

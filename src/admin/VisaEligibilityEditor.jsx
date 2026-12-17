@@ -34,7 +34,7 @@ export default function VisaEligibilityEditor({ items, ready, busy, propose, set
       <Field label={at('مين يقدر يقدّم؟')}><textarea className={textareaCls} rows={4} maxLength={600} disabled={busy} value={form.eligibility} onChange={event => set('eligibility', event.target.value)}/></Field>
       <Field label={at('تنبيهات التأشيرة (سطر لكل تنبيه)')}><textarea className={textareaCls} rows={4} disabled={busy} value={form.caveats} onChange={event => set('caveats', event.target.value)}/></Field>
       <Field label={at('مصدر أهلية التأشيرة (HTTPS)')}><input dir="ltr" className={inputCls} disabled={busy} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field>
-      <Field label={at('تاريخ قراءة أهلية التأشيرة')}><DateInput  className={inputCls} disabled={busy} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
+      <Field label={at('تاريخ قراءة أهلية التأشيرة')}><DateInput lang={lang}  className={inputCls} disabled={busy} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field>
       <Button variant="primary" disabled={busy || !ready} onClick={review}>{at('مراجعة أهلية التأشيرة قبل النشر')}</Button>
     </div>}
   </Card>

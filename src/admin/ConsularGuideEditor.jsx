@@ -31,7 +31,7 @@ export default function ConsularGuideEditor({ items, ready, busy, propose, setMe
     {target && <div className="mt-3 grid gap-3"><p data-testid="consular-guide-identity" className="rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{target.title}</p>
       {[['docs','أوراق الخدمة القنصلية'],['steps','خطوات الخدمة القنصلية (سطر لكل خطوة)'],['note','ملاحظة الخدمة القنصلية']].map(([key,label])=><Field key={key} label={at(label)}><textarea className={textareaCls} rows={4} disabled={busy} maxLength={key==='steps'?undefined:600} value={form[key]} onChange={event=>set(key,event.target.value)}/></Field>)}
       <Field label={at('مصدر الخدمة القنصلية (HTTPS)')}><input dir="ltr" className={inputCls} disabled={busy} value={form.sourceUrl} onChange={event=>set('sourceUrl',event.target.value)}/></Field>
-      <Field label={at('تاريخ قراءة الخدمة القنصلية')}><DateInput  className={inputCls} disabled={busy} value={form.sourceDate} onChange={event=>set('sourceDate',event.target.value)}/></Field>
+      <Field label={at('تاريخ قراءة الخدمة القنصلية')}><DateInput lang={lang}  className={inputCls} disabled={busy} value={form.sourceDate} onChange={event=>set('sourceDate',event.target.value)}/></Field>
       <Button variant="primary" disabled={busy||!ready} onClick={review}>{at('مراجعة الخدمة القنصلية قبل النشر')}</Button>
     </div>}
   </Card>

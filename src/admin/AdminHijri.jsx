@@ -182,7 +182,7 @@ export default function AdminHijri({lang='ar'}={}) {
             </select>
           </label>
           <label className="text-sm">{at('السنة الهجرية')}<input className={inputCls} inputMode="numeric" placeholder="1448" value={form.hy} onChange={event => setForm({ ...form, hy: event.target.value.replace(/[^0-9]/g, '').slice(0, 4) })} /></label>
-          <label className="text-sm">{at('أول يوم')}<DateInput className={inputCls} aria-label={at('أول يوم في الشهر')} value={dmyToIso(form.start)} onChange={event => setForm({ ...form, start: isoToDmy(event.target.value) })} /></label>
+          <label className="text-sm">{at('أول يوم')}<DateInput lang={lang} className={inputCls} aria-label={at('أول يوم في الشهر')} value={dmyToIso(form.start)} onChange={event => setForm({ ...form, start: isoToDmy(event.target.value) })} /></label>
           <label className="text-sm sm:col-span-2">{at('لينك البيان')}<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">

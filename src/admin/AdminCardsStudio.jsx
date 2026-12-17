@@ -127,8 +127,8 @@ export default function AdminCardsStudio({lang='ar'}){
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="text-sm">{at('بطاقة مثبّتة')}<select className={inputCls} value={daily.pin} onChange={event=>setDaily(old=>({...old,pin:event.target.value}))}><option value="">{at('دَوّر بين البطاقات المنشورة')}</option>{templates.filter(row=>row.published).map(row=><option key={row.id} value={row.id}>{row.title}</option>)}</select></label>
         <label className="text-sm">{at('الساعة بتوقيت القاهرة')}<input type="number" min="7" max="21" className={inputCls} value={daily.hour} onChange={event=>setDaily(old=>({...old,hour:Number(event.target.value)}))}/></label>
-        {daily.pin&&<><label className="text-sm">{at('من')}<DateInput  className={inputCls} value={daily.from} onChange={event=>setDaily(old=>({...old,from:event.target.value}))}/></label>
-        <label className="text-sm">{at('لحد')}<DateInput  className={inputCls} value={daily.through} onChange={event=>setDaily(old=>({...old,through:event.target.value}))}/></label></>}
+        {daily.pin&&<><label className="text-sm">{at('من')}<DateInput lang={lang}  className={inputCls} value={daily.from} onChange={event=>setDaily(old=>({...old,from:event.target.value}))}/></label>
+        <label className="text-sm">{at('لحد')}<DateInput lang={lang}  className={inputCls} value={daily.through} onChange={event=>setDaily(old=>({...old,through:event.target.value}))}/></label></>}
         <label className="text-sm">{at('تكرار التذكير')}<select className={inputCls} value={daily.interval} onChange={event=>setDaily(old=>({...old,interval:Number(event.target.value)}))}>{[1,2,3,7].map(day=><option value={day} key={day}>{at('كل {day} يوم',{day})}</option>)}</select></label>
         <label className="flex items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={daily.notices} onChange={event=>setDaily(old=>({...old,notices:event.target.checked}))}/> {at('السماح بالتذكير الاختياري على Android')}</label>
       </div>

@@ -55,7 +55,7 @@ export default function OrphanContentEditor({items,ready,busy,propose,setMessage
           : <Field key={key} label={at(label)}><input dir={key==='url'?'ltr':undefined} className={inputCls} maxLength={600} value={form[key]??''} disabled={busy} onChange={event=>set(key,event.target.value)}/></Field>)}
       {section.sourced&&<>
         <Field label={at('رابط المصدر (HTTPS)')}><input dir="ltr" className={inputCls} value={form.sourceUrl??''} disabled={busy} onChange={event=>set('sourceUrl',event.target.value)}/></Field>
-        <Field label={at('تاريخ قراءة المصدر')}><DateInput className={inputCls} value={form.sourceDate??''} onChange={event=>set('sourceDate',event.target.value)}/></Field>
+        <Field label={at('تاريخ قراءة المصدر')}><DateInput lang={lang} className={inputCls} value={form.sourceDate??''} onChange={event=>set('sourceDate',event.target.value)}/></Field>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at(ORPHAN_SOURCE_HINTS[section.kind]||'')}</p>
       </>}
     </div>
