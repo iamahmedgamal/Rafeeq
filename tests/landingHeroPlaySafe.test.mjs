@@ -17,8 +17,10 @@ test('the hero phones use the current build screens only',()=>{
   const back=landing.split('\n').find(l=>l.includes('rs-phone-back'))
   assert.ok(back,'hero back phone present')
   assert.ok(!/SHOTS\.(family|cards|ai|services)\b/.test(landing),'no old capture is referenced anywhere on the site')
-  assert.ok(/SHOTS\.worship\b/.test(back),'the back phone uses the current worship screen')
-  assert.ok(/home: '\/landing\/screens\/home\.(svg|webp)'/.test(landing),'the front phone uses the current home screen')
+  // Muse 17 Dec: the captures were stale and came off the site, so the hero phones render nothing until fresh ones
+  // exist. What this test still guards is that no old or drawn capture is referenced anywhere.
+  assert.ok(/SHOTS = \{\}/.test(landing),'the mockup map is empty')
+  assert.ok(!/landing\/screens\/(home|transit|worship)\./.test(landing),'no capture is referenced')
 })
 test('the page head carries no family wording for any build to strip',()=>{
   const head=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')

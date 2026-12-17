@@ -43,11 +43,10 @@ function writeCachedSiteDoc(key, value) { try { localStorage.setItem(key, JSON.s
 // Only real screenshots from the current build. Drawn SVG screens (waraq/expenses/qibla/listen/account)
 // were removed from the page: presenting drawings as «the app as it is» misleads visitors. Add a screen
 // back only when a real screenshot file exists for it.
-const SHOTS = {
-  home: '/landing/screens/home.webp',
-  transit: '/landing/screens/transit.webp',
-  worship: '/landing/screens/worship.webp'
-}
+// Muse 17 Dec: the phone mockups come off the site until fresh screenshots exist. The old images were from an
+// earlier build and showing them says the app looks like that today; an empty map switches every mockup off, and
+// <Phone> already renders nothing when its src is missing.
+const SHOTS = {}
 
 function Phone({ src, alt, className = '', eager = false }) {
   // If a screenshot is missing or fails to load, the frame collapses instead of holding an empty box.
@@ -225,7 +224,9 @@ export default function SiteLanding() {
     return () => { io.disconnect(); stopCounters() }
   })
 
-  const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, lang, APK_URL)
+  const { copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, lang, APK_URL)
+  // The mockups follow the map: an empty SHOTS means the site shows none, and the hero centres itself instead.
+  const showMockups = Object.keys(SHOTS).length > 0
   // The release fetch can fail on the landing build; the download link still points at the published file.
   // The download is the published release (or the configured fallback), never a settings/app value:
   // a stale dashboard field must not send visitors to an old or wrong file.

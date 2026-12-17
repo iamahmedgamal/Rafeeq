@@ -17,7 +17,10 @@ test('V12.4 updates Tour steps and Landing copy to reflect current features accu
   assert.ok(app.includes('المترو والترددي والقطارات'))
   assert.ok(app.includes('أكتر من 60 خدمة حكومية'))
   const site = readFileSync('src/site/SiteLanding.jsx', 'utf8')
-  assert.ok(site.includes('/landing/screens/home.webp') && site.includes('/landing/screens/worship.webp'), 'the website shows real app screens')
+  // Muse 17 Dec: the screenshots were stale, so the site shows none until fresh captures exist. What still holds is
+  // that the page never invents a screen it does not have.
+  assert.ok(site.includes('const SHOTS = {}'), 'no stale app screenshot is shown')
+  assert.ok(site.includes('showMockups') && site.includes('Object.keys(SHOTS).length'), 'the mockups follow the map')
 })
 
 test('V12.4 bumps version to 12.4.0 (build 124) and sw.js cache to rafeeq-v1_01-app', () => {

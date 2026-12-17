@@ -77,10 +77,13 @@ test('website: real screenshots, no invented reviews, share card and structured 
   const site = read('src/site/SiteLanding.jsx')
   // Only real screenshots of the current build are shown. Drawn screens (waraq/expenses/qibla/
   // listen/account) were removed rather than presented as real ones; they return only as real captures.
+  // Muse 17 Dec: the three real captures were stale, so they came off the site and off disk. The rule this test
+  // exists for still stands — only a real capture of the current build may ever be shown, never a drawn screen.
   for (const n of ['home', 'transit', 'worship']) {
-    assert.ok(site.includes(`/landing/screens/${n}.webp`), n)
-    assert.ok(fs.existsSync(`public/landing/screens/${n}.webp`), n + ' file')
+    assert.equal(site.includes(`/landing/screens/${n}.webp`), false, n + ' must not be referenced')
+    assert.equal(fs.existsSync(`public/landing/screens/${n}.webp`), false, n + ' file must be gone')
   }
+  assert.ok(site.includes('const SHOTS = {}'), 'the mockup map is empty until fresh captures exist')
   for (const n of ['waraq', 'expenses', 'qibla', 'listen', 'account']) {
     assert.ok(!site.includes(`/landing/screens/${n}.`), n + ' drawn screen must not be shown as a real screenshot')
   }

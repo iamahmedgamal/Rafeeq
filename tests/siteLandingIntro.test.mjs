@@ -22,13 +22,16 @@ test('the hero names the app and its promise, with a clear download', () => {
   assert.ok(landing.includes('<DownloadLink {...download} big />'))
 })
 
-test('the five sections are introduced, with the current screenshots on disk', () => {
+test('the five sections are introduced, and no stale screenshot is shown', () => {
   for (const title of ['صلاتك ومصحفك', 'خلّص ورقك', 'مواصلاتك', 'اسأل مجرب', 'مصروفاتك'])
     assert.ok(landing.includes(title), title)
+  // Muse 17 Dec: the mockups came off the site until fresh captures exist — the old images were from an earlier
+  // build and showing them says the app looks like that today. An empty map switches every mockup off, and no
+  // screenshot path may survive in the page or on disk.
+  assert.ok(landing.includes('const SHOTS = {}'), 'the mockup map is empty')
   for (const shot of ['home', 'transit', 'worship']) {
-    const ext = ['webp'].find(e => landing.includes(`/landing/screens/${shot}.${e}`))
-    assert.ok(ext, shot)
-    assert.ok(existsSync(new URL(`../public/landing/screens/${shot}.${ext}`, import.meta.url)), `${shot} file`)
+    assert.equal(landing.includes(`/landing/screens/${shot}.`), false, shot + ' must not be referenced')
+    assert.equal(existsSync(new URL(`../public/landing/screens/${shot}.webp`, import.meta.url)), false, shot + ' file must be gone')
   }
 })
 
