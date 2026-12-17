@@ -13,11 +13,15 @@ test('the product and brand counts are pinned to the data', () => {
   assert.equal(data.products.length, 375)
   assert.equal(data.products.filter(r => r.url).length, 375)
   assert.equal(data.products.filter(r => r.read).length, 375)
-  // 1,790 brand rows from the corpus plus the one Open Food Facts summary row. The BX601 verdict batch
-  // (17 December 2026) added 124 rows to the corpus, so both numbers below moved by 124 with it.
-  assert.equal(data.brands.length, 1791)
-  assert.equal(data.brands.filter(r => r.read).length, 1791)
-  assert.equal(data.brands.filter(r => !r.url).length, 5, 'five brands have no page and say so')
+  // 1,997 brand rows from the corpus plus the one Open Food Facts summary row. The BX601 verdict batch
+  // (17 December 2026) added 124 rows and the BX541 batch added 207, so the numbers below moved with them.
+  assert.equal(data.brands.length, 1998)
+  assert.equal(data.brands.filter(r => r.read).length, 1998)
+  // Seven brands have no page and say so: the five that lost a wrong citation on 6 December 2026, plus
+  // «السركه» and «صنع في مصر» from the BX541 batch, whose first source is a plain-http page on a host that
+  // serves no TLS (badawygroup.net, expoegypt.gov.eg — both already in the brand-reference allowlist), so
+  // the sources page prints no link for them even though the row cites a page.
+  assert.equal(data.brands.filter(r => !r.url).length, 7, 'seven brands have no page and say so')
   assert.equal(data.offSummary.count, 2562)
   assert.equal(data.offSummary.read, '2026-12-01')
   assert.deepEqual(data.offSummary.earlier, ['2026-11-21', '2026-11-22', '2026-11-26'])

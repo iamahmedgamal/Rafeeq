@@ -1,6 +1,7 @@
 {
  "date": "2026-12-17",
  "batch": "BX601-aliases",
+ "note": "Alias keys are guaranteed distinct from every row name in boycott-patch-BX601.json; a token that also has its own row is covered by that row and is not repeated here.",
  "aliases": [
   {
    "token": "Corona",
@@ -307,14 +308,6 @@
    "note": "Alias to existing row BX260-004 (Twix); no new research, verdict carried from that row."
   },
   {
-   "token": "Baked by Breadfast",
-   "target_row": "BX127-006",
-   "verdict": "no",
-   "tier": "egypt-local-verified",
-   "source": "https://www.breadfast.com/",
-   "note": "Alias to existing row BX127-006 (Breadfast); no new research, verdict carried from that row."
-  },
-  {
    "token": "Really Good by Breadfast",
    "target_row": "BX127-006",
    "verdict": "no",
@@ -465,6 +458,22 @@
    "tier": "egypt-local-verified",
    "source": "https://alasdekaaeg.net/",
    "note": "Alias to the Al-Asdeqaa row delivered in verdicts-batch1.csv."
+  },
+  {
+   "token": "Chepsy",
+   "target_row": "BX143-001",
+   "verdict": "yes",
+   "tier": "rafeeq-verified-family-policy",
+   "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm ; https://chipsydor.com/en/products/chipsy/chipsy-kabab",
+   "note": "The catalogue product is Chipsy D'OR Kabab and the barcode prefix matches Chipsy's Egyptian line; the token «Chepsy» is a misspelling of Chipsy, which the reference already rules boycotted under PepsiCo (BX143-001)."
+  },
+  {
+   "token": "Chipsee",
+   "target_row": "BX143-001",
+   "verdict": "yes",
+   "tier": "rafeeq-verified-family-policy",
+   "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm ; https://myproduct.guru/p/6221031490118",
+   "note": "Same barcode prefix family as Chipsy's Egyptian products; the token «Chipsee» is a misspelling, so it aliases the Chipsy row (BX143-001)."
   }
  ]
 }
