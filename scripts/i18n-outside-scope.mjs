@@ -61,7 +61,7 @@ for (const file of walk(ROOT)) {
   // Arabic. This report has to apply it too, or it counts strings the gate already treats as done and the two numbers
   // stop describing the same thing (Ahmed, 17 Dec 2026: both mechanisms count).
   const inline = new Set()
-  for (const m of src.matchAll(/if\s*\(\s*(?:english|en|isEn|lang\s*==\s*"en")\s*\)\s*\{?\s*"((?:[^"\\]|\\.)*)"[\s\S]{0,600}?else\s*\{?\s*"((?:[^"\\]|\\.)*)"/g)) {
+  for (const m of src.matchAll(/if\s*\(\s*(?:[\w.]*\.)?(?:english|en|isEn|lang\s*==\s*"en")\s*\)\s*\{?\s*"((?:[^"\\]|\\.)*)"[\s\S]{0,600}?else\s*\{?\s*"((?:[^"\\]|\\.)*)"/g)) {
     if (!arabic.test(m[1]) && arabic.test(m[2])) inline.add(m[2])
   }
   const seen = new Set()

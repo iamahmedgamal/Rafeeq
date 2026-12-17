@@ -94,7 +94,7 @@ function nativeUiStrings() {
     // Arabic. The link is between the string and its own branch, never between the string and the file, so an
     // Arabic string in the same file that has no English branch still counts as untranslated (Ahmed, 17 Dec 2026).
     const inline = new Set()
-    for (const m of src.matchAll(/if\s*\(\s*(?:english|en|isEn|lang\s*==\s*"en")\s*\)\s*\{?\s*"((?:[^"\\]|\\.)*)"[\s\S]{0,600}?else\s*\{?\s*"((?:[^"\\]|\\.)*)"/g)) {
+    for (const m of src.matchAll(/if\s*\(\s*(?:[\w.]*\.)?(?:english|en|isEn|lang\s*==\s*"en")\s*\)\s*\{?\s*"((?:[^"\\]|\\.)*)"[\s\S]{0,600}?else\s*\{?\s*"((?:[^"\\]|\\.)*)"/g)) {
       if (!arabic.test(m[1]) && arabic.test(m[2])) { inline.add(m[2]); inlineSeen.add(m[2]) }
     }
     for (const text of kotlinStrings(src)) {
