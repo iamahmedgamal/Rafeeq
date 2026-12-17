@@ -113,6 +113,7 @@ export const ADMIN_EN_BRAND_BARCODE_DIR = {
   'بيانات الخادم غير مدعومة. الحفظ مقفول بدل فقدها.': 'Server data unsupported. Saving locked instead of losing it.',
   'تأكيد حفظ الأيام': 'Confirm saving days',
   'تعذر الحفظ. المسودة موجودة.': 'Could not save. The draft is kept.',
+  'تعذر تجهيز المراجعة.': 'Could not prepare the review.',
   'تعذر قراءة إعدادات الخزنة.': 'Could not read vault settings.',
   'جاري قراءة الأيام من الخادم…': 'Reading days from server…',
   'غير محدد أو فارغ، التطبيق يستخدم الافتراضي': 'Unspecified or empty, app uses default',
