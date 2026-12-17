@@ -1,3 +1,4 @@
+import { wt } from './worshipI18n.js'
 // Egyptian date order everywhere: day / month / year, whatever the phone language is.
 const ISO_DATE = /(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\dT])/g
 
@@ -41,9 +42,9 @@ export function dateFieldError(text, { min, max } = {}) {
   const typed = String(text || '')
   if (typed.length < 10) return ''
   const iso = dmyToIso(typed)
-  if (!iso) return 'تاريخ غير صحيح — اكتب يوم/شهر/سنة'
-  if (min && iso < min) return `التاريخ لازم يكون من ${isoToDmy(min)} أو بعده`
-  if (max && iso > max) return `التاريخ لازم يكون حتى ${isoToDmy(max)}`
+  if (!iso) return wt("تاريخ غير صحيح — اكتب يوم/شهر/سنة")
+  if (min && iso < min) return wt("التاريخ لازم يكون من {date} أو بعده", {date: (isoToDmy(min))})
+  if (max && iso > max) return wt("التاريخ لازم يكون حتى {date}", {date: (isoToDmy(max))})
   return ''
 }
 
@@ -78,7 +79,7 @@ export function hijriApiToWords(str = '') {
   const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(str || '').trim())
   if (!m) return String(str || '')
   const name = HIJRI_MONTHS_AR[Number(m[2]) - 1]
-  return name ? `${Number(m[1])} ${name} ${m[3]}` : String(str || '')
+  return name ? `${Number(m[1])} ${wt(name)} ${m[3]}` : String(str || '')
 }
 
 // Hijri date in words with Latin digits, no era suffix, in the caller's zone (the phone's zone unless passed; the
@@ -103,8 +104,8 @@ export function remainingClock(ms){
 export function remainingAr(totalMinutes){
   const t=Math.max(0,Math.floor(Number(totalMinutes)||0))
   const h=Math.floor(t/60),m=t%60
-  if(!h)return `متبقي ${m} د`
-  return m?`متبقي ${h} س و ${m} د`:`متبقي ${h} س`
+  if(!h)return wt("متبقي {m} د", {m: (m)})
+  return m?wt("متبقي {h} س و {m} د", {h: (h), m: (m)}):wt("متبقي {h} س", {h: (h)})
 }
 
 function isoParts(value) {
@@ -121,30 +122,32 @@ function isoParts(value) {
 
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
-export function arDate(value) {
+export function arDate(value, lang = 'ar') {
   // A day may arrive as yyyy-mm-dd from the data, or already as dd/mm/yyyy from a field someone typed. Both are
   // the same day and the reader sees the same words; only the shape of the input differs.
   const typed = typeof value === 'string' && value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
   const p = isoParts(value) || (typed ? [+typed[3], +typed[2], +typed[1]] : null)
   if (!p) return value
   const [y, mo, d] = p
-  return `${d} ${AR_MONTHS[mo - 1]} ${y}`
+  return `${d} ${(lang === 'en' ? EN_MONTHS : AR_MONTHS)[mo - 1]} ${y}`
 }
 
 // «9 ديسمبر 2026، 8:02 ص» — the same moment dmyTime printed as 09/12/2026 8:02 ص, in words, in the caller's zone.
 // A numeric 09/12/2026 is read as September by half the people who see it, and the panel is Arabic.
-export function arDateTime(value, { time = true, year = true, timeZone = defaultZone() } = {}) {
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+export function arDateTime(value, { time = true, year = true, timeZone = defaultZone(), lang = 'ar' } = {}) {
   if (value === null || value === undefined || value === '') return ''
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
   const zone = displayZone(timeZone)
   const stamp = zone ? { timeZone: zone } : {}
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { ...stamp, day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d).map(part => [part.type, part.value]))
-  const day = Number(parts.day), month = AR_MONTHS[Number(parts.month) - 1]
+  const day = Number(parts.day), month = (lang === 'en' ? EN_MONTHS : AR_MONTHS)[Number(parts.month) - 1]
   if (!day || !month) return ''
   const date = `${day} ${month}${year ? ' ' + parts.year : ''}`
   if (!time) return date
-  return `${date}، ${d.toLocaleTimeString('ar-EG-u-nu-latn', { ...stamp, hour: 'numeric', minute: '2-digit' })}`
+  return lang === 'en' ? `${date}, ${d.toLocaleTimeString('en-US', { ...stamp, hour: 'numeric', minute: '2-digit' })}` : `${date}، ${d.toLocaleTimeString('ar-EG-u-nu-latn', { ...stamp, hour: 'numeric', minute: '2-digit' })}`
 }
 
 export function arTime(value) {
@@ -158,7 +161,7 @@ export function arTime(value) {
     h = +m[1]; mi = +m[2]
   }
   if (h > 23 || mi > 59) return value
-  const suffix = h < 12 ? 'ص' : 'م'
+  const suffix = h < 12 ? wt("ص") : wt("م")
   const hour12 = h % 12 === 0 ? 12 : h % 12
   return `${hour12}:${String(mi).padStart(2, '0')} ${suffix}`
 }

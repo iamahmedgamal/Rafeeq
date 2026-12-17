@@ -3,7 +3,7 @@ export const DICT={
     appName:'رفيق',
     tagline:'معاك في كل خطوة',
     home:'الرئيسية',
-    services:'ورقك',
+    services:'خلّص ورقك',
     transit:'مواصلات',
     worship:'صلاتك',
     profile:'حسابي',
@@ -56,7 +56,7 @@ export const DICT={
     card_worship_d:'مصحف أوفلاين، مواقيت، وأذكار',
     card_community_t:'اسأل مجرب',
     card_community_d:'تجارب الناس ونصائح حقيقية',
-    card_products_t:'بدّل منتجك',
+    card_products_t:'دليل المنتجات',
     card_products_d:'ابحث بالاسم أو الباركود وراجع المصادر المتاحة',
     card_cards_t:'بطاقة اليوم',
     card_cards_d:'بطاقة جديدة كل يوم، احفظها وابعتها',
@@ -139,7 +139,7 @@ export const DICT={
     card_worship_d:'Offline Mushaf, prayer times & Adhkar',
     card_community_t:'Community',
     card_community_d:'Real experiences & helpful tips',
-    card_products_t:'Products & alternatives',
+    card_products_t:'Products directory',
     card_products_d:'Search by name or barcode and check the available sources',
     card_cards_t:'Rafeeq cards',
     card_cards_d:'Shareable cards for supplications and helpful information',
@@ -167,11 +167,12 @@ export const DICT={
   }
 }
 
-export function getSavedLang(){return 'ar'}
+export function getSavedLang(){try{return localStorage.getItem('rfq_lang')==='en'?'en':'ar'}catch{return 'ar'}}
+export function setSavedLang(lang){const v=lang==='en'?'en':'ar';try{localStorage.setItem('rfq_lang',v)}catch{} applyLangDoc(v);return v}
 
-export function applyLangDoc(){
+export function applyLangDoc(lang=getSavedLang()){
   if(typeof document!=='undefined'){
-    document.documentElement.lang='ar'
-    document.documentElement.dir='rtl'
+    document.documentElement.lang=lang==='en'?'en':'ar'
+    document.documentElement.dir=lang==='en'?'ltr':'rtl'
   }
 }

@@ -146,7 +146,7 @@ export function drawBrandedFooter(ctx, w, h, note = 'رفيق — معاك في 
   ctx.fillText(SITE_HOST, w - 96, y + 58, w - 132)
 }
 
-function openPngPreviewOverlay(dataUrl, blob, filename, title) {
+function openPngPreviewOverlay(dataUrl, blob, filename, title, shareText = '') {
   if (typeof document === 'undefined') return
   closePngPreview?.()
   const wrap = document.createElement('div')
@@ -159,14 +159,14 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
   wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(11,37,41,0.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;'
   wrap.innerHTML = `
     <div style="background:#fff;border-radius:24px;max-width:640px;width:100%;max-height:min(90vh, 90dvh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.35);">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #dfe9e6;font-family:Alexandria,sans-serif;">
         <strong style="min-width:0;overflow-wrap:anywhere;font-size:13px;color:#0B2529;">${String(title || 'بطاقة رفيق').replace(/</g, '&lt;')}</strong>
-        <button id="rfq-png-close" style="flex:none;white-space:nowrap;min-height:40px;background:#f1f5f9;border:none;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;color:#0B2529;cursor:pointer;">إغلاق</button>
+        <button id="rfq-png-close" style="flex:none;white-space:nowrap;min-height:40px;background:#eff4f2;border:none;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;color:#0B2529;cursor:pointer;">إغلاق</button>
       </div>
       <div style="padding:12px;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#F7F8F4;">
         <img src="${dataUrl}" alt="Rafeeq Card" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
       </div>
-      <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
+      <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #dfe9e6;font-family:Alexandria,sans-serif;">
         <a id="rfq-png-dl" href="${dataUrl}" download="${String(filename || 'rafeeq-card.png').replace(/"/g, '')}" style="flex:1;text-align:center;background:#168B78;color:#fff;text-decoration:none;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;">حفظ الصورة</a>
         <button id="rfq-png-share" style="flex:1;background:#0B2529;color:#F4B942;border:none;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;">مشاركة</button>
       </div>
@@ -208,17 +208,17 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
       }
       const file = new File([blob], filename, { type: 'image/png' })
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title, text: `${title} — ${RAFEEQ_OFFICIAL_URL}` })
+        await navigator.share({ files: [file], title, text: shareText || `${title} — ${RAFEEQ_OFFICIAL_URL}` })
         return
       }
       if (navigator.share) {
-        await navigator.share({ title, text: `${title} — ${RAFEEQ_OFFICIAL_URL}`, url: RAFEEQ_OFFICIAL_URL })
+        await navigator.share({ title, text: shareText || `${title} — ${RAFEEQ_OFFICIAL_URL}`, url: RAFEEQ_OFFICIAL_URL })
       }
     } catch {}
   }
 }
 
-export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق', {preview=false}={}) {
+export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق', {preview=false, text=''}={}) {
   if (!blob) return false
   try {
     const file = new File([blob], filename, { type: 'image/png' })
@@ -226,7 +226,7 @@ export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png',
       await navigator.share({
         files: [file],
         title,
-        text: `${title} — تطبيق رفيق: ${RAFEEQ_OFFICIAL_URL}`
+        text: text || `${title} — تطبيق رفيق: ${RAFEEQ_OFFICIAL_URL}`
       })
       return true
     }
@@ -238,7 +238,7 @@ export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png',
       r.onerror = rej
       r.readAsDataURL(blob)
     })
-    openPngPreviewOverlay(dataUrl, blob, filename, title)
+    openPngPreviewOverlay(dataUrl, blob, filename, title, text)
   } catch {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -290,7 +290,7 @@ export async function generateServiceSummaryCardPng(service = {}, variant = null
     ctx.fillStyle = '#123F46'
     ctx.font = `800 24px ${RAFEEQ_FONT_FAMILY}`
     ctx.fillText(title, w - 62, y + 42, w - 124)
-    ctx.fillStyle = '#334155'
+    ctx.fillStyle = '#2E4449'
     ctx.font = rowFont
     let rowY = y + 78
     rows.forEach(lines => {
@@ -342,7 +342,7 @@ export async function generateTransitRouteCardPng({
     ctx.direction = 'rtl'
     ctx.textAlign = compact ? 'center' : 'right'
     const textX = compact ? x+boxW/2 : x+boxW-24
-    ctx.fillStyle = '#475569'
+    ctx.fillStyle = '#40565B'
     ctx.font = `700 18px ${RAFEEQ_FONT_FAMILY}`
     ctx.fillText(label,textX,top+30,boxW-42)
     ctx.fillStyle = '#123F46'
@@ -358,7 +358,7 @@ export async function generateTransitRouteCardPng({
   ctx.direction = 'rtl'
   ctx.fillStyle = '#123F46'
   ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillStyle = '#334155'
+  ctx.fillStyle = '#2E4449'
   ctx.font = `600 19px ${RAFEEQ_FONT_FAMILY}`
   const lines = wrapRtlLines(ctx,note || 'راجع المشغّل قبل السفر.',888)
   const maxLines = Math.floor((footerStart-top-28)/28)
@@ -371,7 +371,7 @@ export async function generateTransitRouteCardPng({
   ctx.fillStyle = '#123F46'
   ctx.font = `800 20px ${RAFEEQ_FONT_FAMILY}`
   ctx.fillText('تفاصيل الرحلة',w-36,top+shift,888)
-  ctx.fillStyle = '#334155'
+  ctx.fillStyle = '#2E4449'
   ctx.font = `600 19px ${RAFEEQ_FONT_FAMILY}`
   visible.forEach((line,i)=>ctx.fillText(line,w-36,top+shift+32+i*28,888))
   drawBrandedFooter(ctx,w,h,'رفيق | Rafeeq')
@@ -443,7 +443,7 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   ctx.fillStyle = '#0B2529'
   ctx.font = `800 44px ${RAFEEQ_FONT_FAMILY}`
   const titleLines = wrapRtlLines(ctx, title || 'تحديث جديد في تطبيق رفيق', w - 240).slice(0, 2)
-  ctx.fillStyle = '#334155'
+  ctx.fillStyle = '#2E4449'
   ctx.font = `600 30px ${RAFEEQ_FONT_FAMILY}`
   const bodyLines = wrapRtlLines(ctx, body || '', w - 240).slice(0, 6)
   const blockHeight = (titleLines.length - 1) * TITLE_STEP + DIVIDER_GAP + Math.max(0, bodyLines.length - 1) * BODY_STEP
@@ -462,7 +462,7 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   ty += DIVIDER_GAP
 
   // Body lines inside card
-  ctx.fillStyle = '#334155'
+  ctx.fillStyle = '#2E4449'
   ctx.font = `600 30px ${RAFEEQ_FONT_FAMILY}`
   bodyLines.forEach(ln => {
     ctx.fillText(ln, w - 120, ty)

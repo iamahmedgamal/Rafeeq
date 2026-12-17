@@ -40,3 +40,20 @@ test('invalid settings never overwrite good rows', async () => {
   await assert.rejects(restoreDataBackup(file,'secret1',target),/bad_file/)
   assert.deepEqual(target.d,{})
 })
+
+test('an old backup without tombstones does not resurrect-strip its own rows', async () => {
+  const [rows, , deleted] = BACKUP_KEYS
+  // File made before tombstones travelled: rows only.
+  const file = await createDataBackup('secret1', mem({[rows]:'[{"id":"e1"}]'}))
+  const target = mem({[rows]:'[]', [deleted]:'[{"id":"e1","deletedAt":1}]'})
+  target.removeItem = k => { delete target.d[k] }
+  await restoreDataBackup(file, 'secret1', target)
+  assert.equal(target.d[rows], '[{"id":"e1"}]')
+  assert.equal(target.d[deleted], '[]', 'stale tombstone cleared with the restore')
+  // And a current backup carries its tombstones through.
+  const file2 = await createDataBackup('secret1', mem({[rows]:'[]', [deleted]:'[{"id":"e9","deletedAt":2}]'}))
+  const target2 = mem()
+  target2.removeItem = k => { delete target2.d[k] }
+  await restoreDataBackup(file2, 'secret1', target2)
+  assert.equal(target2.d[deleted], '[{"id":"e9","deletedAt":2}]')
+})

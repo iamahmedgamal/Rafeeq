@@ -12,6 +12,8 @@ import { cloudLockState } from '../src/utils/vaultCloud.js'
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const screen = read('../src/components/Vault.jsx')
 const cloud = read('../src/utils/vaultCloud.js')
+// English vault copy lives in the dictionary since 17 Dec 2026 (vaultI18n.js).
+const dict = read('../src/utils/vaultI18n.js')
 const setup = screen.split('const saveNewPinBody=')[1].split('const startOverAnyway=')[0]
 
 const lockData = { salt: 'AAAAAAAAAAAAAAAAAAAAAA==', iterations: 310000, verifier: { iv: 'aXY=', ct: 'Y3Q=' } }
@@ -58,7 +60,7 @@ test('starting over anyway says, in words, that the old documents stay locked fo
   assert.ok(startOver.includes('askConfirm('), 'it is a confirmation, not a tap')
   assert.ok(startOver.includes('danger:true'), 'and it is marked as the destructive choice')
   assert.ok(startOver.includes('مفيش رقم سري هيفتحها تاني'), 'the Arabic wording says no PIN will open them again')
-  assert.ok(startOver.includes('No PIN will open them again'), 'and so does the English')
+  assert.ok(dict.includes('No PIN will open them again'), 'and so does the English')
   assert.ok(startOver.includes('startOver.current=true'), 'only then does the setup path skip the check')
   assert.ok(screen.includes('ابدأ قفل جديد رغم كده'), 'the button is on the screen with the consequence in its label')
 })
@@ -75,9 +77,9 @@ test('every cloud call resolves a database, because the screen never passes one'
 
 test('the screen no longer tells people their documents are never uploaded or unrecoverable', () => {
   assert.equal(screen.includes('مش بتترفع على أي سيرفر'), false, 'the intro must not deny the cloud copy that exists')
-  assert.equal(screen.includes('Never uploaded'), false)
+  assert.equal((screen + dict).includes('Never uploaded'), false)
   assert.equal(screen.includes('ومحدش يقدر يسترجعها'), false, 'the locked screen must not deny the restore button under it')
-  assert.equal(screen.includes('nobody can recover them'), false)
+  assert.equal((screen + dict).includes('nobody can recover them'), false)
   assert.ok(screen.includes('لو فعّلت النسخة السحابية'), 'it says what the cloud copy does instead')
-  assert.ok(screen.includes('With the cloud copy on'), 'in both languages')
+  assert.ok(dict.includes('With the cloud copy on'), 'in both languages')
 })

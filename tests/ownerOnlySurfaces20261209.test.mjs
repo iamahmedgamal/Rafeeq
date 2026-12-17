@@ -14,7 +14,7 @@ const staff = fs.readFileSync('src/admin/AdminStaff.jsx', 'utf8')
 test('the staff tab and screen are shown to the owner and the superadmin, the pair the rules let read the list', () => {
   assert.ok(admin.includes("const top=role==='owner'||role==='superadmin'"), 'top is the owner and the superadmin')
   assert.match(admin, /\['staff','المشرفون والصلاحيات','(?:people|users)',top\]/, 'staff tab follows that pair')
-  assert.ok(admin.includes("{tab==='staff'&&top&&<AdminStaff actorRole={role}/>}"), 'staff screen follows that pair')
+  assert.ok(admin.includes("{tab==='staff'&&top&&<AdminStaff actorRole={role} lang={lang}/>}"), 'staff screen follows that pair')
 })
 
 test('the staff screen never loads the list for anyone else, so it cannot show an empty list as fact', () => {
@@ -25,7 +25,7 @@ test('the staff screen never loads the list for anyone else, so it cannot show a
 
 test('the Pro grant button is only on screen for the owner', () => {
   assert.ok(admin.includes("canGrantPro={role==='owner'}"), 'the owner flag reaches the community tab')
-  assert.ok(community.includes('export default function AdminCommunity({ onInspectUser, canGrantPro = false })'), 'and defaults to no')
+  assert.ok(community.includes('export default function AdminCommunity({ onInspectUser, canGrantPro = false, lang = \'ar\' })'), 'and defaults to no')
   const calls = community.split('onClick={() => planGrant(uid)}').length - 1
   assert.equal(calls, 1, 'there is exactly one grant button')
   assert.ok(community.includes('{canGrantPro && <button disabled={grantSaving} onClick={() => planGrant(uid)}'), 'and it sits behind the owner flag')

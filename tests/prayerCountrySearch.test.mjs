@@ -10,17 +10,17 @@ import { readFileSync } from 'node:fs'
 const src = readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
 
 test('Egypt stays the first real choice', () => {
-  assert.match(src, /<option value="EG">مصر \(محافظات ومدن\)<\/option>/)
+  assert.match(src, /<option value="EG">\{wt\("مصر \(محافظات ومدن\)"\)\}<\/option>/)
 })
 
 test('the rest of the world is one named group, unfiltered', () => {
-  assert.match(src, /<optgroup label="دول أخرى">/)
+  assert.match(src, /<optgroup label=\{wt\("دول أخرى"\)\}>/)
   assert.match(src, /PRAYER_COUNTRIES\.filter\(c => c\.code !== 'EG' \|\| c\.code === shownCountry\)\.map/)
 })
 
 test('the country search box is gone', () => {
-  assert.ok(!src.includes('placeholder="دوّر على الدولة"'), 'the country search input is still in the prayer card')
-  assert.ok(!src.includes('aria-label="بحث في الدول"'), 'the country search input is still in the prayer card')
+  assert.ok(!src.includes('دوّر على الدولة'), 'the country search input is still in the prayer card')
+  assert.ok(!src.includes('بحث في الدول'), 'the country search input is still in the prayer card')
   assert.ok(!src.includes('countryQ'), 'country search state survived the removal')
-  assert.match(src, /<option value="">حسب موقعي<\/option>/, 'the picker still starts on the device location')
+  assert.match(src, /<option value="">\{wt\("حسب موقعي"\)\}<\/option>/, 'the picker still starts on the device location')
 })

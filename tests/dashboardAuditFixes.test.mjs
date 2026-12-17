@@ -58,7 +58,7 @@ test('the chart names the window of its all-environment figure and adds the whol
   // The all-environment figure is since launch, and the sentence says so and names the whole collection next to it.
   assert.ok(src.includes('حدث مسجّل من كل البيئات — الرقم ده مش نضيف وفيه المتصفح والتجارب، وبيتعدّ من الإطلاق (2 ديسمبر)'))
   assert.ok(src.includes('كل الأحداث في القاعدة من أول يوم'))
-  assert.ok(src.includes('fmtNum(d.st?.eventsAll ?? null)'))
+  assert.ok(src.includes('fmtNum(d.st?.eventsAll ?? null, lang)'))
   // The count itself is a plain aggregation over the collection, next to the since-launch one.
   assert.ok(admin().includes("eventsAll:()=>cnt(query(col('events')))"))
   assert.ok(admin().includes('eventsAll:eventsAll.value'))
@@ -75,8 +75,8 @@ test('the OTA fallback build warns when it is behind the published one, and the 
 })
 
 test('the users search says it searches what is loaded', () => {
-  assert.ok(users().includes('placeholder="بحث في المحمّل: بالاسم أو البريد أو المعرّف"'))
-  assert.ok(users().includes('aria-label="بحث في السجلات المحمّلة"'))
+  assert.ok(users().includes("placeholder={at('بحث في المحمّل: بالاسم أو البريد أو المعرّف')}"))
+  assert.ok(users().includes("aria-label={at('بحث في السجلات المحمّلة')}"))
 })
 
 test('the provider filter shows the slice, the server total, and a way back to everything', () => {
@@ -84,11 +84,11 @@ test('the provider filter shows the slice, the server total, and a way back to e
   assert.ok(src.includes('const providerServerCount = prov === \'google.com\''))
   // The count line keeps the states the old one had (an unread total says so, an unfinished load is named) and adds the
   // server's own count for this provider, so «8 من 1,238» is on the screen without changing the default view.
-  assert.ok(src.includes('${fmtNum(provRows)} من ${fmtNum(rows.length)} محمّل'))
+  assert.ok(src.includes("{rows} من {loaded} محمّل") && src.includes('rows:fmtNum(provRows),loaded:fmtNum(rows.length)'))
   assert.ok(src.includes("'الإجمالي مش متاح دلوقتي'"))
   assert.ok(src.includes("' · لسه فيه صفحات مش محمّلة'"))
-  assert.ok(src.includes('على الخادم ${fmtNum(providerServerCount)}'))
-  assert.ok(src.includes("onClick={() => setProv('all')}>شوف الكل</Button>"))
+  assert.ok(src.includes("at(' · على الخادم {n}',{n:fmtNum(providerServerCount)})"))
+  assert.ok(src.includes("onClick={() => setProv('all')}>{at(at('شوف الكل'))}</Button>"))
 })
 
 test('the nightly-check card says one thing about a check that never ran', () => {
@@ -105,5 +105,5 @@ test('an unlabelled audit action answers with its own id', () => {
 
 test('the device card says its shares are a sample, inside the card', () => {
   const src = overview()
-  assert.ok(src.includes('النسب على عينة {fmtNum(users.length)} سجل محمّل من {fmtNum(d.st?.usersTotal ?? null)} — مش على كل السجلات.'))
+  assert.ok(src.includes("at('النسب على عينة {loaded} سجل محمّل من {total} — مش على كل السجلات.', { loaded: fmtNum(users.length), total: fmtNum(d.st?.usersTotal ?? null, lang) })"))
 })

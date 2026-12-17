@@ -8,16 +8,16 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 test('the radar publish names the missing permission instead of leaving a dead button', () => {
   const radar = read('src/AdminRadar.jsx')
   assert.ok(!radar.includes('canPublishFamily'), 'family radar removed with Baytak')
-  assert.match(radar, /item\.mode==='tips'&&!canPublishTips&&<p[^>]*>النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات»\./)
+  assert.match(radar, /item\.mode==='tips'&&!canPublishTips&&<p[^>]*>\{at\('النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات»\.'\)\}/)
 })
 
 test('the barcode watcher clear is hidden without the permission the rule wants, and says so', () => {
   const panel = read('src/admin/BarcodeMissesPanel.jsx')
   assert.match(panel, /canClearWatchers = false/)
   assert.match(panel, /watchers\[row\.gtin\] \|\| \[\]\)\.length && canClearWatchers &&/, 'the clear flow is behind the flag')
-  assert.match(panel, /!canClearWatchers && <p[^>]*>إرسال الشكر وشطب المنتظرين محتاج صلاحية/, 'and the screen explains the gap')
+  assert.match(panel, /!canClearWatchers && <p[^>]*>\{at\('إرسال الشكر وشطب المنتظرين محتاج صلاحية/, 'and the screen explains the gap')
   const products = read('src/admin/AdminProducts.jsx')
-  assert.match(products, /<BarcodeMissesPanel canClearWatchers=\{canClearWatchers\}\/>/)
+  assert.match(products, /<BarcodeMissesPanel canClearWatchers=\{canClearWatchers\} lang=\{lang\}\/>/)
   const admin = read('src/Admin.jsx')
-  assert.match(admin, /<AdminProducts canSetCriteria=\{can\(s,'settings'\)\} canClearWatchers=\{can\(s,'outbound'\)\|\|can\(s,'catalog'\)\}\/>/)
+  assert.match(admin, /<AdminProducts lang=\{lang\} canSetCriteria=\{can\(s,'settings'\)\} canClearWatchers=\{can\(s,'outbound'\)\|\|can\(s,'catalog'\)\}\/>/)
 })

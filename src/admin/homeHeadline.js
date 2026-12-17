@@ -5,9 +5,10 @@
 // Nothing here invents a number. A count that was not read is null, and the tile that renders it says so instead of
 // printing a zero.
 
+import { adminText } from './adminI18n.js'
 const nf = new Intl.NumberFormat('en-US')
 const num = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null)
-export const fmtHeadline = v => (v == null ? '—' : nf.format(Math.round(v)))
+export const fmtHeadline = v => (v == null ? 'لسه' : nf.format(Math.round(v)))
 
 // Downloads are GitHub's own counter on the published APK file, counted from the launch-night build onward. GitHub
 // keeps one counter per release file and cannot split it by date, so the foot states the window it really covers.
@@ -17,7 +18,8 @@ export const DOWNLOADS_FOOT = 'إصدارات GitHub المنشورة بعد ا�
 // headline and the card are two readings of one field set and cannot disagree. `published` is the newest release that
 // is not a draft and not a pre-release, read from GitHub; `newestBuild` is the newest build of any kind, so a test
 // build is never read as the published one.
-export function headlineNumbers({ downloads, versionCompare, published, newestBuild } = {}) {
+export function headlineNumbers({ downloads, versionCompare, published, newestBuild } = {}, lang = 'ar') {
+  const at = (ar, vars) => adminText(lang, ar, vars)
   const downloaded = num(downloads?.value)
   const installs = num(versionCompare?.installs)
   const counted = num(versionCompare?.latestCount)
@@ -30,28 +32,30 @@ export function headlineNumbers({ downloads, versionCompare, published, newestBu
   // denominator is a number nobody measured, and a share of a zero is not a reading either.
   const share = counted != null && installs ? Math.round((counted / installs) * 100) : null
   const publishedName = published?.version ? ` (v${published.version})` : ''
-  const newestLine = newestBuild?.tag ? ` · أحدث بناء على GitHub ${newestBuild.tag}${newestBuild.prerelease ? ' (تجريبي)' : ''}` : ''
+  const newestLine = newestBuild?.tag ? at(' · أحدث بناء على GitHub {tag}', { tag: newestBuild.tag }) + (newestBuild.prerelease ? at(' (تجريبي)') : '') : ''
   return {
     downloads: downloaded,
-    downloadsFoot: DOWNLOADS_FOOT,
+    downloadsFoot: at(DOWNLOADS_FOOT),
     latest,
     // «لسه» means the read has not landed. A published build that came back with no records is a different fact, and
     // the tile says zero while this line names the version, the installs the count covers, and the newest build.
     latestFoot: counted != null
-      ? `من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${share == null ? '' : ` · ${share}%`}`
+      ? installs == null
+        ? at('عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا')
+        : at('من {installs} سجل مثبّت عليه التطبيق', { installs: fmtHeadline(installs) }) + (share == null ? '' : ` · ${share}%`)
       : installs == null
-        ? 'عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا'
+        ? at('عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
         : !(published?.version || versionCompare?.latestV)
-          ? 'آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه'
-          : `مفيش سجل مثبّت على آخر إصدار منشور${publishedName} — من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${newestLine}`,
+          ? at('آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه')
+          : at('مفيش سجل مثبّت على آخر إصدار منشور{name} — من {installs} سجل مثبّت عليه التطبيق{newest}', { name: publishedName, installs: fmtHeadline(installs), newest: newestLine }),
     previous: previous ? previous.n : null,
     // «مفيش إصدار أقدم مسجل» is a claim about the world, and it is only true when the count landed and listed no
     // older build. Said over a read that never happened, it told the reader there is no older release when nobody
     // had looked - the same mistake as printing a zero for an unread count.
     previousFoot: previous
-      ? (previous.v ? `v${previous.v}` : 'إصدار أقدم من غير رقم مسجل')
+      ? (previous.v ? `v${previous.v}` : at('إصدار أقدم من غير رقم مسجل'))
       : installs == null
-        ? 'العدّ لسه ما اتقراش'
-        : 'مفيش إصدار أقدم مسجل'
+        ? at('العدّ لسه ما اتقراش')
+        : at('مفيش إصدار أقدم مسجل')
   }
 }

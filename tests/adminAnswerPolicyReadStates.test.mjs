@@ -8,11 +8,11 @@ import {readFileSync} from 'node:fs'
 const source = readFileSync(new URL('../src/admin/BestAnswerPolicySettings.jsx', import.meta.url), 'utf8')
 
 test('a read in flight says the fields are locked and why', () => {
-  assert.match(source, /readState==='reading'&&<p role="status"[^>]*>جاري تحميل السياسة من الخادم… الحقول مقفولة/)
+  assert.match(source, /readState==='reading'&&<p role="status"[^>]*>\{at\('جاري تحميل السياسة من الخادم… الحقول مقفولة/)
 })
 
 test('a failed read says the policy was not read, not that it is off', () => {
-  assert.match(source, /readState==='error'&&<p role="status"[^>]*>السياسة مش مقروءة من الخادم/)
+  assert.match(source, /readState==='error'&&<p role="status"[^>]*>\{at\('السياسة مش مقروءة من الخادم/)
   assert.match(source, /setReadState\('error'\)/)
 })
 

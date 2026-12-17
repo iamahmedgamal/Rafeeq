@@ -1,3 +1,5 @@
+import { proTravelText } from './proTravelI18n.js'
+
 // What the member is told when the receipt they just uploaded is one the server already has.
 //
 // "Already on file, follow its status" is true for a request that is still waiting. It is not the whole
@@ -23,6 +25,8 @@ const SETTLED = {
   refunded: PROOF_ALREADY_REFUNDED
 }
 
-export function duplicateProofText({ requestId = '', previousStatus = '' } = {}) {
-  return SETTLED[previousStatus] || PROOF_ALREADY_ON_FILE(requestId)
+export function duplicateProofText({ requestId = '', previousStatus = '', lang = 'ar' } = {}) {
+  const ar = SETTLED[previousStatus] || PROOF_ALREADY_ON_FILE(requestId)
+  if (lang !== 'en') return ar
+  return SETTLED[previousStatus] ? proTravelText(lang, ar) : proTravelText(lang, 'الطلب ({requestId}) متسجل بالفعل. تابع حالته من طلباتي.', { requestId })
 }

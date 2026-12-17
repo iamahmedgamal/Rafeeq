@@ -25,7 +25,7 @@ test('«كمّل وردك» prints its number once: the badge, not the line unde
   }
 })
 
-test('«بدّل منتجك» carries an icon like the cards around it', () => {
+test('«دليل المنتجات» carries an icon like the cards around it', () => {
   assert.ok(hub.includes('const ProdIcon=prod&&prod.I'), 'the card gets the icon the card table already gives it')
   const card = hub.slice(hub.indexOf('data-testid="home-products-card"'), hub.indexOf('data-testid="home-small-tiles"'))
   assert.ok(card.includes('<ProdIcon size={17}/>'), 'and draws it')

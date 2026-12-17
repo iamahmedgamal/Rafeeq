@@ -10,14 +10,14 @@ const source = readFileSync(new URL('../src/admin/AdminRewards.jsx', import.meta
 test('the locked forms say why they are locked, at the top', () => {
   // Changed on purpose: the line used to narrate the load («جاري تحميل المكافآت من الخادم…»). It now names the
   // state in the house wording and still says why the forms are closed.
-  assert.match(source, /source==='loading'&&<p role="status"[^>]*>لسه ما اتقرأش: مكافآت المتجر\. الفورمين مقفولين/)
-  assert.match(source, /source==='error'&&<p role="status"[^>]*>المكافآت مش مقروءة من الخادم، فالفورمين مقفولين/)
+  assert.match(source, /source==='loading'&&<p role="status"[^>]*>\{at\('لسه ما اتقرأش: مكافآت المتجر\. الفورمين مقفولين/)
+  assert.match(source, /source==='error'&&<p role="status"[^>]*>\{at\('المكافآت مش مقروءة من الخادم، فالفورمين مقفولين/)
 })
 
 test('an empty rewards list says it is empty only after a read', () => {
-  assert.match(source, /source==='ready'&&!rows\.length&&<p[^>]*>مفيش مكافآت متسجلة لحد الآن\./)
+  assert.match(source, /source==='ready'&&!rows\.length&&<p[^>]*>\{at\('مفيش مكافآت متسجلة لحد الآن\.'\)\}/)
 })
 
 test('an empty redemptions card says it is empty only after a read', () => {
-  assert.match(source, /source==='ready'&&!redemptions\.length&&<p[^>]*>مفيش عمليات استبدال مسجلة لحد الآن\./)
+  assert.match(source, /source==='ready'&&!redemptions\.length&&<p[^>]*>\{at\('مفيش عمليات استبدال مسجلة لحد الآن\.'\)\}/)
 })

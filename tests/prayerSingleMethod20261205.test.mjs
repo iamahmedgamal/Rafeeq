@@ -28,11 +28,11 @@ test('no prayer request carries a school: Asr uses the same method as the other 
   assert.ok(seen.some(url => !/[?&]method=/.test(url)), 'GPS mode lets the country decide')
 })
 
-test('the app has no school setting left to turn on', () => {
+test('school is explicit opt-in only, default carries no school parameter', () => {
   const source = readFileSync(new URL('../src/utils/prayerSchedule.js', import.meta.url), 'utf8')
     + readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
     + readFileSync(new URL('../src/utils/widgets.js', import.meta.url), 'utf8')
-  assert.ok(!/AsrSchool|asrSchool/.test(source), 'no school state or setter')
+  assert.ok(/asrSchool/.test(source), 'explicit Asr school pick exists (17 Dec decision)')
   assert.ok(!/prayerSchool/.test(source), 'no school in the widget snapshot')
-  assert.ok(!/الحنفي|الجمهور/.test(source), 'no school wording in the prayer UI')
+  assert.ok(/الحنفي/.test(source), 'Hanafi option labelled in prayer UI')
 })

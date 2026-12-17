@@ -7,8 +7,8 @@ const src = readFileSync(new URL('../src/admin/AdminProducts.jsx', import.meta.u
 test('loaded counts print only when their read landed', () => {
   assert.ok(!src.includes('محمّل {suggestions.length} اقتراح'))
   assert.ok(!src.includes('محمّل فيها {products.length} سجل'))
-  assert.match(src, /readLanded\(result\.pending\?\.state\)\?`محمّل \$\{suggestions\.length\} اقتراح\.`/)
-  assert.match(src, /readLanded\(result\.products\?\.state\)\?`محمّل فيها \$\{products\.length\} سجل فقط\.`/)
+  assert.match(src, /readLanded\(result\.pending\?\.state\)\?at\('محمّل \{count\} اقتراح\.',\{count:suggestions\.length\}\)/)
+  assert.match(src, /readLanded\(result\.products\?\.state\)\?at\('محمّل فيها \{count\} سجل فقط\.',\{count:products\.length\}\)/)
   assert.match(src, /مش معروف لأن القراءة ما اكتملتش/)
 })
 test('the unpublish confirmation names the classification in words', () => {

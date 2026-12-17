@@ -22,8 +22,8 @@ export function useDailyCardNotifications(config,available) {
           ? dailyCardReminders(config,Date.now(),date=>isWithinQuietHours(date.getHours(),date.getMinutes(),prefs.quietHours))
           : []
         if(!items.length){
-          const previous=JSON.parse(localStorage.getItem('rfq_rem_ids')||'{}')
-          if(!previous['daily-card']?.length)return
+          let previous={};try{const v=JSON.parse(localStorage.getItem('rfq_rem_ids')||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))previous=v}catch{}
+          if(!Array.isArray(previous['daily-card'])||!previous['daily-card'].length)return
         }
         return syncGroup('daily-card',items)
       })

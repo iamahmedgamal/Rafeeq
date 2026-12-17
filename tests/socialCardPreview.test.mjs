@@ -16,11 +16,11 @@ test('the social tab shows a preview image built by the same generator as the do
 test('the preview is released, and it appears before the download button', () => {
   assert.ok(panel.includes('URL.revokeObjectURL(prev.url)'), 'an old preview url must be released')
   const img = panel.indexOf('data-testid="social-card-preview"')
-  const button = panel.indexOf('>تحميل بطاقة البوست</button>')
+  const button = panel.indexOf(">{at(at('تحميل بطاقة البوست'))}</button>")
   assert.ok(img > 0 && button > img, 'the preview must come before the download button')
 })
 
 test('a failed preview says so and does not block the download', () => {
   assert.ok(panel.includes('تعذر رسم المعاينة. زرار التحميل لسه بيولّد البطاقة.'))
-  assert.ok(panel.includes('>تحميل بطاقة البوست</button>'), 'the download button stays')
+  assert.ok(panel.includes(">{at(at('تحميل بطاقة البوست'))}</button>"), 'the download button stays')
 })

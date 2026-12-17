@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { getSavedLang } from '../utils/i18nData'
 import { createPortal } from 'react-dom'
 import { ArrowLeftRight, Search, SlidersHorizontal } from 'lucide-react'
 import DatePicker from './ui/DatePicker'
@@ -6,6 +7,8 @@ import { ENR_STATIONS, allEnrStations } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
 import { enrPlaceAr, loadEnrStationNames } from '../utils/enrDay.js'
 import { todayIso } from '../utils/dateFormat.js'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 // One route and one day for the whole trains tab. Before this, the day board and the catalogue search each had
 // their own from/to pickers and their own day field, so two answers on the same screen could be about two
@@ -61,7 +64,7 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
   )
   return <section data-testid="trains-search" aria-label={trEn('دور على قطار بين محطتين', lang)} className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
     <h3 className="flex items-center gap-1 text-base font-extrabold text-nile dark:text-white"><Search size={16} aria-hidden="true"/> {trEn('دور على قطار', lang)}</h3>
-    <div className="grid grid-cols-2 gap-2">
+    <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
       {station('from', from, trEn('محطة القيام', lang))}
       {station('to', to, trEn('محطة النزول', lang))}
     </div>
@@ -73,7 +76,7 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
       {date === todayIso() && <span data-testid="trains-date-today" className="rounded-full bg-mint-wash px-2 py-0.5 text-xs font-bold text-brand-ink dark:bg-brand/15 dark:text-mint">{trEn('النهارده', lang)}</span>}
     </div>
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={() => onSearch?.()} disabled={!from || !to || from === to || !date} data-testid="trains-search-go" className="min-h-11 rounded-xl bg-nile px-4 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:bg-brand">{trEn('ابحث', lang)}</button>
+      <button type="button" onClick={() => onSearch?.()} disabled={!from || !to || from === to || !date} data-testid="trains-search-go" className="min-h-11 flex-1 rounded-xl bg-nile px-4 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:bg-brand">{trEn('ابحث', lang)}</button>
       <button type="button" onClick={() => onOpenFilters?.()} data-testid="trains-filters-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><SlidersHorizontal size={14} aria-hidden="true"/> {trEn('فلاتر', lang)}{filterCount > 0 ? ` (${filterCount})` : ''}</button>
     </div>
     {/* Portaled to the body, like the metro sheet and the date sheet: a position:fixed box inside the tab's
@@ -81,7 +84,7 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
         so the sheet's bottom landed 14px below the screen at 390x844 and 26px above it at 320x640. */}
     {picker && createPortal(<div onClick={() => setPicker('')} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div role="dialog" aria-modal="true" aria-label={picker === 'from' ? trEn('محطة القيام', lang) : trEn('محطة النزول', lang)} onClick={event => event.stopPropagation()} style={sheetStyle} className="rf-sheet-panel flex w-full max-w-md flex-col gap-2 rounded-t-3xl bg-white p-4 dark:bg-night-2 sm:rounded-3xl">
-        <div role="button" tabIndex={0} aria-label="اسحب القائمة لتكبيرها أو تصغيرها"
+        <div role="button" tabIndex={0} aria-label={ts("اسحب القائمة لتكبيرها أو تصغيرها")}
           onPointerDown={e=>{sheetDrag.current={y:e.clientY}}}
           onPointerMove={e=>{if(!sheetDrag.current)return;const dy=e.clientY-sheetDrag.current.y;if(dy<-40){setSheetTall(true);sheetDrag.current=null}else if(dy>40){setSheetTall(false);sheetDrag.current=null}}}
           onPointerUp={()=>{sheetDrag.current=null}}
@@ -92,7 +95,7 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
         </div>
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-extrabold text-nile dark:text-white">{picker === 'from' ? trEn('اختار محطة القيام', lang) : trEn('اختار محطة النزول', lang)}</h4>
-          <button type="button" onClick={() => setPicker('')} aria-label={trEn('إغلاق', lang)} className="min-h-11 rounded-xl bg-slate-100 px-2 py-1 dark:bg-night">×</button>
+          <button type="button" onClick={() => setPicker('')} aria-label={trEn('إغلاق', lang)} className="grid min-h-11 min-w-11 place-items-center rounded-xl bg-slate-100 px-2 py-1 dark:bg-night">×</button>
         </div>
         <input autoFocus type="search" aria-label={trEn('اكتب اسم المحطة', lang)} value={query} onChange={event => setQuery(event.target.value)} placeholder={trEn('اكتب اسم المحطة', lang)} className="min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"/>
         <div className="min-h-0 flex-1 space-y-1 overflow-y-auto">

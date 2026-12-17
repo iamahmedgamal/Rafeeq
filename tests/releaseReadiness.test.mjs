@@ -66,12 +66,12 @@ test('the screen keeps no sentence of its own and shows the refusal with the act
 
 test('no count is printed for the build sample before the sample was read', () => {
   // the sample card is one line now, and the count only appears on the branch where the sample was read
-  assert.match(screen, /sample\.state !== 'ready'\) sentence = `مش مقروءة \(\$\{sourceMessage\(sample\.state\)\}\)، فمفيش عدد\.`/, 'an unread sample says so and why, with no count')
+  assert.match(screen, /sample\.state !== 'ready'\) sentence = at\('مش مقروءة \(\{msg\}\)، فمفيش عدد\.',\{msg:at\(sourceMessage\(sample\.state\)\)\}\)/, 'an unread sample says so and why, with no count')
   assert.ok(!/sample\.state !== 'ready' \? fmtNum/.test(screen), 'and it never counts from a list nobody fetched')
 })
 
 test('the published-release tile names its source once, in the line under it', () => {
-  assert.match(screen, /label="آخر إصدار منشور"/, 'the label is Arabic with no parenthetical')
+  assert.match(screen, /label=\{at\('آخر إصدار منشور'\)\}/, 'the label is Arabic with no parenthetical')
   assert.ok(!screen.includes('آخر إصدار منشور (GitHub)'), 'no Latin inside the label')
   assert.match(screen, /من إصدار GitHub الحالي/, 'the line under it still says where the release comes from')
 })
@@ -79,9 +79,9 @@ test('the published-release tile names its source once, in the line under it', (
 test('the review dialog reads in Arabic: no raw mode id, no Latin build or hash label', () => {
   const dialog = screen.split('\n').find(row => row.includes('مراجعة إعدادات الإصدار'))
   assert.ok(dialog, 'the review dialog is on the screen')
-  assert.match(dialog, /بناء \{releaseReview\?\.after\.latestBuild\}/, 'the build is named in Arabic')
+  assert.match(dialog, /\{at\('بناء'\)\} \{releaseReview\?\.after\.latestBuild\}/, 'the build is named in Arabic')
   assert.doesNotMatch(dialog, /Build /, 'no Latin word for the build number')
-  assert.match(dialog, /بصمة الملف: /, 'the fingerprint is named for what it is')
+  assert.match(dialog, /at\('بصمة الملف: \{sha\}'/, 'the fingerprint is named for what it is')
   assert.doesNotMatch(dialog, /SHA256/, 'no raw field name in the sentence')
   assert.match(dialog, /RELEASE_MODE_LABELS\[releaseReview\?\.after\.updateMode\]/, 'the update mode is the same word the form uses')
   assert.equal(RELEASE_MODE_LABELS.optional, 'اختياري')

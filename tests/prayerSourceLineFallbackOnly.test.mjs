@@ -14,6 +14,6 @@ test('the travel note names the place only when the times are a fallback',()=>{
 })
 
 test('the zone and the warning are untouched',()=>{
-  assert.ok(src.includes("prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)'"),'the zone is still named')
+  assert.ok(src.includes('prayers.timezone===\'Africa/Cairo\'?wt("توقيت مصر (Africa/Cairo)")'),'the zone is still named')
   assert.ok(src.includes('المدينة دي جاية من توقيت الموبايل مش من موقعك'),'the warning survives')
 })

@@ -1,5 +1,9 @@
 import { arDate } from '../utils/dateFormat.js'
+import { getSavedLang } from '../utils/i18nData'
+import { trEn } from '../utils/i18nContent'
 import {usePublishedNileBus} from '../utils/publishedAreas'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 // A route can publish a class and a price and still carry no departure time or no duration: the operator's own
 // card may not print one. The line then says where to look, in the same words the intercity bus row uses, so the
@@ -27,7 +31,7 @@ export default function NileBusCard() {
       </div>
       <p className="text-xs leading-5 text-amber-800 dark:text-amber-200">{n.caveats}</p>
       {n.contentSource?<p className="text-xs text-slate-500"><bdi>{arDate(n.contentSource.date)}</bdi></p>:null}
-      <p className="text-xs text-slate-500">مراجعة البيانات الأصلية <bdi>{arDate(n.verifiedAt)}</bdi></p>
+      <p className="text-xs text-slate-500">{ts('مراجعة البيانات الأصلية')} <bdi>{arDate(n.verifiedAt)}</bdi></p>
     </div>
   )
 }

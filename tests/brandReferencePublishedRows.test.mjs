@@ -7,13 +7,13 @@ const src = readFileSync(new URL('../src/admin/AdminBrandReference.jsx', import.
 // 273 published rows sat in one wall of checkboxes, and each row's own company, source link and note never reached the
 // screen: an admin had to remove a row without seeing the evidence behind it.
 test('the published list can be searched by brand or company', () => {
-  assert.match(src, /aria-label="بحث في الصفوف المنشورة"/, 'the list has a search field')
+  assert.match(src, /aria-label=\{at\('بحث في الصفوف المنشورة'\)\}/, 'the list has a search field')
   assert.match(src, /published\.filter\(row => `\$\{row\.brand\} \$\{row\.company \|\| ''\}`/, 'the search reads brand and company')
   assert.match(src, /\{shown\.map\(row =>/, 'the list renders the filtered rows')
 })
 
 test('a search says how many rows it shows, and says so only when a term is typed', () => {
-  assert.match(src, /term && <p role="status" className="text-xs">\{shown\.length \? `بيظهر \$\{shown\.length\} من \$\{published\.length\} صف\.`/, 'the count rides on the typed term')
+  assert.match(src, /term && <p role="status" className="text-xs">\{shown\.length \? at\('بيظهر \{n\} من \{total\} صف\.',\{n:shown\.length,total:published\.length\}\)/, 'the count rides on the typed term')
   assert.match(src, /مفيش صف مطابق/, 'an unmatched search says so instead of an empty screen')
 })
 

@@ -21,5 +21,5 @@ test('a grid cell keeps the 44px tap target and its own favourite label', () => 
   // 9 Dec: same change as serviceRowTouch — the cell's name is a filled button carrying the press answer,
   // and it still has to reach the 44px minimum.
   assert.match(app, /className="rf-tap flex min-h-11[^"]*">\{s\.name\}/)
-  assert.match(app, /aria-label=\{isFav\?`شيل \$\{s\.name\} من المفضلة`:`ثبّت \$\{s\.name\} في المفضلة`\}/)
+  assert.match(app, /aria-label=\{isFav\?ts\('شيل \{name\} من المفضلة', \{name: s\.name\}\):ts\('ثبّت \{name\} في المفضلة', \{name: s\.name\}\)\}/)
 })

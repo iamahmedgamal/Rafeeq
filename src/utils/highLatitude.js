@@ -11,6 +11,7 @@
 // sunrise, sunrise before Dhuhr, Maghrib before Isha. When the chosen rule cannot produce that, the
 // day carries a warning and no time is claimed for it.
 import { solarDay, clockMinutes } from './prayerSolar.js'
+import { wt } from './worshipI18n.js'
 
 export const HIGH_LATITUDE_KEY = 'rafeeq_high_latitude_rule'
 
@@ -20,38 +21,38 @@ export const HIGH_LATITUDE_KEY = 'rafeeq_high_latitude_rule'
 export const HIGH_LATITUDE_RULES = [
   {
     id: 'seventh',
-    label: 'الأُسبع',
+    label: wt("الأُسبع"),
     labelEn: 'One seventh',
-    note: 'الليل يتقسم سبع أجزاء: الفجر قبل الشروق بجزء، والعشاء بعد المغرب بجزء.',
+    note: wt("الليل يتقسم سبع أجزاء: الفجر قبل الشروق بجزء، والعشاء بعد المغرب بجزء."),
     noteEn: 'The night is split into seven: Fajr a seventh before sunrise, Isha a seventh after Maghrib.',
-    source: 'رابطة العالم الإسلامي (طريقة MWL)',
+    source: wt("رابطة العالم الإسلامي (طريقة MWL)"),
     sourceEn: 'Muslim World League',
   },
   {
     id: 'middle',
-    label: 'منتصف الليل',
+    label: wt("منتصف الليل"),
     labelEn: 'Middle of the night',
-    note: 'الفجر والعشاء عند منتصف الليل بين المغرب والشروق. لما الليل قصير جدًا بيرجعوا نفس اللحظة، وساعتها التطبيق بينبّه بدل ما يطبع وقت.',
+    note: wt("الفجر والعشاء عند منتصف الليل بين المغرب والشروق. لما الليل قصير جدًا بيرجعوا نفس اللحظة، وساعتها التطبيق بينبّه بدل ما يطبع وقت."),
     noteEn: 'Fajr and Isha both fall at the middle of the night. On the shortest nights they collapse onto one instant, and the app says so instead of printing a time.',
-    source: 'الجمعية الإسلامية لأمريكا الشمالية (ISNA)',
+    source: wt("الجمعية الإسلامية لأمريكا الشمالية (ISNA)"),
     sourceEn: 'ISNA',
   },
   {
     id: 'angle',
-    label: 'زاوية مخفَّضة',
+    label: wt("زاوية مخفَّضة"),
     labelEn: 'Reduced angle',
-    note: 'نفس زاوية الفجر والعشاء لكن بتتخفّض درجة درجة لحد ما الشمس توصلها فعلًا في اليوم ده.',
+    note: wt("نفس زاوية الفجر والعشاء لكن بتتخفّض درجة درجة لحد ما الشمس توصلها فعلًا في اليوم ده."),
     noteEn: 'The same Fajr and Isha angle, lowered a degree at a time until the sun actually reaches it that day.',
-    source: 'ممارسة شائعة في الحساب الفلكي',
+    source: wt("ممارسة شائعة في الحساب الفلكي"),
     sourceEn: 'Common solar practice',
   },
   {
     id: 'nearest',
-    label: 'أقرب خط عرض',
+    label: wt("أقرب خط عرض"),
     labelEn: 'Nearest latitude',
-    note: 'لو الشمس مش بتغيب خالص، اليوم كله بيتحسب على أقرب خط عرض بتغيب فيه الشمس في نفس اليوم وبنفس خط الطول، والليل بيتقسم سبع أجزاء.',
+    note: wt("لو الشمس مش بتغيب خالص، اليوم كله بيتحسب على أقرب خط عرض بتغيب فيه الشمس في نفس اليوم وبنفس خط الطول، والليل بيتقسم سبع أجزاء."),
     noteEn: 'When the sun never sets, the whole day is computed at the nearest latitude where it does set, on the same longitude, and the night is split into seven.',
-    source: 'طريقة أقرب خط عرض في الحساب الفلكي',
+    source: wt("طريقة أقرب خط عرض في الحساب الفلكي"),
     sourceEn: 'The nearest-latitude method',
   },
 ]
@@ -159,7 +160,7 @@ function nearestLatitudeSun({ dateKey, latitude, longitude, timezone }) {
 // The nearest-latitude day: every solar event of that day recomputed at the latitude where the sun does set,
 // on the same longitude and clock. The night there is divided one seventh at both ends. Dhuhr is left alone
 // because solar noon depends on longitude, not latitude.
-function nearestTimes({ dateKey, latitude, longitude, timezone }) {
+function nearestTimes({ dateKey, latitude, longitude, timezone, asrFactor = 1 }) {
   const found = nearestLatitudeSun({ dateKey, latitude, longitude, timezone })
   if (!found) return null
   const { sun } = found
@@ -168,7 +169,7 @@ function nearestTimes({ dateKey, latitude, longitude, timezone }) {
   const night = 1440 - sun.sunset + next.sunrise
   if (!(night > 0 && night < 1440)) return null
   const share = night / 7
-  const asr = sun.timeAtAsr(1)
+  const asr = sun.timeAtAsr(asrFactor === 2 ? 2 : 1)
   return {
     fajr: next.sunrise - share,
     sunrise: sun.sunrise,
@@ -206,7 +207,7 @@ export function normalizeDayTimes(timings) {
 
 // The day with its Fajr and Isha replaced by the chosen rule, or with a warning when the rule cannot
 // produce a sequence this app is willing to print.
-export function applyHighLatitude({ timings, dateKey, latitude, longitude, timezone, rule = 'seventh' }) {
+export function applyHighLatitude({ timings, dateKey, latitude, longitude, timezone, rule = 'seventh', asrFactor = 1 }) {
   const chosen = highLatitudeRuleById(rule).id
   if (!timings || typeof timings !== 'object') return { timings, applied: '', warning: '' }
   const normalized = normalizeDayTimes(timings)
@@ -230,8 +231,8 @@ export function applyHighLatitude({ timings, dateKey, latitude, longitude, timez
         timings: next,
         applied,
         warning: applied === 'middle'
-          ? 'في اليوم ده الفجر والعشاء بيقعوا في نفس اللحظة بقاعدة منتصف الليل، فمفيش وقت مؤكد يتعرض أو يتنبّه عليه.'
-          : 'قاعدة خطوط العرض العالية ما وصلتش لترتيب صحيح للصلوات في اليوم ده، فالمواقيت مش مؤكدة.',
+          ? wt("في اليوم ده الفجر والعشاء بيقعوا في نفس اللحظة بقاعدة منتصف الليل، فمفيش وقت مؤكد يتعرض أو يتنبّه عليه.")
+          : wt("قاعدة خطوط العرض العالية ما وصلتش لترتيب صحيح للصلوات في اليوم ده، فالمواقيت مش مؤكدة."),
         problems: after,
       }
     }
@@ -240,9 +241,9 @@ export function applyHighLatitude({ timings, dateKey, latitude, longitude, timez
   // Nearest latitude: the whole day is recomputed at the latitude where the sun does set. Sunrise and Maghrib
   // are replaced with it too, because the provider's sunrise and sunset on a day with no sunset are not times.
   if (chosen === 'nearest') {
-    const full = nearestTimes({ dateKey, latitude, longitude, timezone })
+    const full = nearestTimes({ dateKey, latitude, longitude, timezone, asrFactor })
     if (!full) {
-      return { timings: normalized, applied: '', warning: 'قاعدة «أقرب خط عرض» ما لقتش خط عرض بتغيب فيه الشمس في اليوم ده، فالمواقيت مش مؤكدة.' }
+      return { timings: normalized, applied: '', warning: wt("قاعدة «أقرب خط عرض» ما لقتش خط عرض بتغيب فيه الشمس في اليوم ده، فالمواقيت مش مؤكدة.") }
     }
     const next = {
       ...normalized,
@@ -257,11 +258,11 @@ export function applyHighLatitude({ timings, dateKey, latitude, longitude, timez
   const span = nightSpan({ dateKey, latitude, longitude, timezone })
   const sun = solarDay({ dateKey, latitude, longitude, timezone })
   if (!span || !sun) {
-    return { timings: normalized, applied: '', warning: 'تعذّر حساب قاعدة خطوط العرض العالية لهذا اليوم، فالمواقيت المعروضة مش مؤكدة.' }
+    return { timings: normalized, applied: '', warning: wt("تعذّر حساب قاعدة خطوط العرض العالية لهذا اليوم، فالمواقيت المعروضة مش مؤكدة.") }
   }
   const produced = ruleTimes({ rule: chosen, span: { ...span, sun }, latitude })
   if (!produced || !Number.isFinite(produced.fajr) || !Number.isFinite(produced.isha)) {
-    return { timings: normalized, applied: '', warning: 'قاعدة خطوط العرض العالية المختارة مش قادرة تحدد الفجر والعشاء في اليوم ده.' }
+    return { timings: normalized, applied: '', warning: wt("قاعدة خطوط العرض العالية المختارة مش قادرة تحدد الفجر والعشاء في اليوم ده.") }
   }
   const next = {
     ...normalized,
@@ -273,7 +274,7 @@ export function applyHighLatitude({ timings, dateKey, latitude, longitude, timez
 
 // Every day of a calendar, in one pass. A day keeps what it was given plus `highLatitude` when a rule
 // wrote its Fajr or Isha, and `timeWarning` when the times cannot be stood behind.
-export function applyHighLatitudeToDays(days, { latitude, longitude, rule } = {}) {
+export function applyHighLatitudeToDays(days, { latitude, longitude, rule, asrFactor = 1 } = {}) {
   // Without a place there is no night to divide: the city path in Egypt has no need for any of this, and a
   // warning on every day would be noise about a problem that does not exist there.
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return Array.isArray(days) ? days : []
@@ -282,7 +283,7 @@ export function applyHighLatitudeToDays(days, { latitude, longitude, rule } = {}
     const result = applyHighLatitude({
       timings: day.timings, dateKey: day.dateKey,
       latitude, longitude,
-      timezone: day.timezone, rule,
+      timezone: day.timezone, rule, asrFactor,
     })
     if (!result.applied && !result.warning) {
       return result.timings === day.timings ? day : { ...day, timings: result.timings }

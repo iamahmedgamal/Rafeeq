@@ -73,15 +73,15 @@ test('assistant is a visible named floating button with a real tap target and co
   // still a real tap target: 52dp of button, drawn in the stylesheet, with no negative margin anywhere.
   // 10 Dec (shell): the mark also renders inline inside its shelf, so the signature carries that flag. It is still
   // the assistant's own mark, still a real tap target.
-  assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 30, inline = false \}\)/)
+  assert.match(fab, /export function AskEntry\(\{ onOpen \}\)/)
   assert.match(fab, /className="rf-ask-entry-btn rf-tap"/)
   const sheetCss = read('src/index.css')
-  assert.match(sheetCss, /\.rf-ask-entry-btn \{[^}]*width: 52px; height: 52px/, 'the entry is 52dp, over the 44dp minimum')
+  assert.match(sheetCss, /\.rf-ask-entry-btn \{[^}]*min-height: 48px/, 'the labelled pill is 48px tall, over the 44dp minimum')
   assert.doesNotMatch(fab, /-mx-[0-9]/)
   assert.match(read('src/App.jsx'), /flex min-w-0 flex-1 items-center gap-1"/)
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
   const rooms = read('src/utils/communityProfile.js')
-  for (const label of ['ورقك ومصالحك', 'مواصلاتك']) assert.ok(rooms.includes(label), label)
+  for (const label of ['خلّص ورقك', 'مواصلاتك']) assert.ok(rooms.includes(label), label)
   for (const id of ["'services'", "'transit'"]) assert.ok(rooms.includes('id: ' + id), id)
 })
 

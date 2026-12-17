@@ -1,14 +1,17 @@
 import { useId } from 'react'
 import { createPortal } from 'react-dom'
 import { useModal } from '../../utils/useModal'
+import { adminText, adminDir } from '../../admin/adminI18n.js'
 
-export default function ConfirmModal({ open, title = 'تأكيد الإجراء', message, confirmText = 'تأكيد', cancelText = 'إلغاء', danger = false, confirmDisabled = false, cancelDisabled = false, error = '', onConfirm, onCancel }) {
+export default function ConfirmModal({ open, title, message, confirmText, cancelText, danger = false, confirmDisabled = false, cancelDisabled = false, error = '', onConfirm, onCancel, dir, lang = 'ar' }) {
+  const at = ar => adminText(lang, ar)
+  title = title ?? at('تأكيد الإجراء'); confirmText = confirmText ?? at('تأكيد'); cancelText = cancelText ?? at('إلغاء'); dir = dir ?? adminDir(lang)
   const titleId = useId()
   const panelRef = useModal(open, onCancel)
   if (!open) return null
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm" dir="rtl" onClick={onCancel}>
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="rf-dialog-panel w-full max-w-sm space-y-4 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-night-2" onClick={e => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm" dir={dir} onClick={onCancel}>
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="rf-dialog-panel w-full max-w-sm space-y-4 rounded-3xl bg-white p-5 text-start shadow-2xl dark:bg-night-2" onClick={e => e.stopPropagation()}>
         <h3 id={titleId} className="text-base font-extrabold text-nile dark:text-white">{title}</h3>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{message}</p>
         {error && <p role="alert" className="rounded-xl bg-rose-50 p-2 text-xs leading-6 text-rose-900 dark:bg-rose-950/40 dark:text-rose-100">{error}</p>}

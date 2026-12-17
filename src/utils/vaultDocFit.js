@@ -4,6 +4,7 @@
 // page or a field to make the numbers work, and the raw size limit is not raised: 700 KB of ciphertext is
 // already 933 KB in base64, and the document ceiling is 1 MiB.
 import { MAX_CLOUD_DOC_BYTES, planCloudDoc } from './vaultCloud.js'
+import { vt } from './vaultI18n.js'
 
 // The first step is what the scanner already produced; the rest are the retries, biggest first. The last
 // step is as small as a page can go and still be read as a lab report.
@@ -14,6 +15,8 @@ export const FIT_STEPS = Object.freeze([
   { scale: 0.6, quality: 0.5 },
 ])
 
+// The three notices are Arabic source keys: Vault.jsx translates them at render with vt(),
+// so a language switch is never frozen into an import-time constant.
 export const FIT_NOTICE = 'اتضغطت شوية عشان تتحفظ على حسابك'
 export const TOO_LARGE_NOTICE = 'المستند أكبر من النسخة السحابية — محفوظ على التليفون بس'
 // The upload queue is retried on its own, so a queue that keeps failing looks exactly like a queue that
@@ -24,16 +27,16 @@ export const FLUSH_DENIED_NOTICE = 'السيرفر رفض رفع المستند�
 // Every reason a document or the lock can be refused for, in words the person holding the phone can act
 // on. An empty line means there is nothing to say: the copy is off because they turned it off.
 export function cloudRefusalNotice(reason) {
-  if (reason === 'too-large') return TOO_LARGE_NOTICE
-  if (reason === 'conflict') return 'فيه نسخة أحدث على حسابك — المستند ده محفوظ على التليفون'
-  if (reason === 'unreachable') return 'مش قادرين نوصل لحسابك دلوقتي — المستند محفوظ على التليفون وهيترفع لما النت يرجع'
-  if (reason === 'queued') return 'المستند محفوظ على التليفون وفي طابور الرفع، هيت رفع لما النت يرجع'
-  if (reason === 'not-signed-in') return 'المستند محفوظ على التليفون بس — سجّل دخول عشان يترفع على حسابك'
-  if (reason === 'denied') return 'السيرفر رفض النسخة السحابية للحساب ده — المستند محفوظ على التليفون'
+  if (reason === 'too-large') return vt(TOO_LARGE_NOTICE)
+  if (reason === 'conflict') return vt('فيه نسخة أحدث على حسابك — المستند ده محفوظ على التليفون')
+  if (reason === 'unreachable') return vt('مش قادرين نوصل لحسابك دلوقتي — المستند محفوظ على التليفون وهيترفع لما النت يرجع')
+  if (reason === 'queued') return vt('المستند محفوظ على التليفون وفي طابور الرفع، هيت رفع لما النت يرجع')
+  if (reason === 'not-signed-in') return vt('المستند محفوظ على التليفون بس — سجّل دخول عشان يترفع على حسابك')
+  if (reason === 'denied') return vt('السيرفر رفض النسخة السحابية للحساب ده — المستند محفوظ على التليفون')
   if (reason === 'off') return ''
-  if (reason === 'bad-lock') return 'قفل الخزنة على حسابك مش صالح — المستند محفوظ على التليفون بس'
-  if (reason === 'no-created-at' || reason === 'not-sealed' || reason === 'no-id') return 'المستند ده مش جاهز للرفع — محفوظ على التليفون بس'
-  return 'المستند اتحفظ على التليفون بس، ومش على حسابك'
+  if (reason === 'bad-lock') return vt('قفل الخزنة على حسابك مش صالح — المستند محفوظ على التليفون بس')
+  if (reason === 'no-created-at' || reason === 'not-sealed' || reason === 'no-id') return vt('المستند ده مش جاهز للرفع — محفوظ على التليفون بس')
+  return vt('المستند اتحفظ على التليفون بس، ومش على حسابك')
 }
 
 // Seal the document, and if the sealed copy is over the limit, re-encode its pages smaller and seal again

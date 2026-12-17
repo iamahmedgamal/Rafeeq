@@ -26,7 +26,7 @@ test('every citation is on the sources page, and none is on the paper rows', () 
 })
 
 test('the steps read as numbered rows, not a paragraph list', () => {
-  const steps = app.slice(app.indexOf('aria-label="الخطوات"'))
+  const steps = app.slice(app.indexOf('aria-label={ts("الخطوات")}'))
   assert.ok(steps.includes('{i+1}'), 'each step carries its number')
   assert.ok(steps.includes('list-none') || steps.includes('space-y-1.5'), 'the steps are compact rows')
 })

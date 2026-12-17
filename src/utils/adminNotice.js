@@ -13,11 +13,14 @@ const ARABIC = /[\u0600-\u06FF]/
 
 export const FAMILY_SYNC_FAILED = 'الطلب اتحفظ، لكن مزامنة أفراد الأسرة ما كملتش — افتح ملف المستخدم وراجع أفراد أسرته ومدّهم بالمدة الصح.'
 
-export function familySyncNotice(familySynced) {
-  return familySynced === false ? ' ' + FAMILY_SYNC_FAILED : ''
+export const FAMILY_SYNC_FAILED_EN = 'The request was saved, but family member sync did not complete — open the user profile, review their family members and extend them by the correct duration.'
+
+export function familySyncNotice(familySynced, lang = 'ar') {
+  return familySynced === false ? ' ' + (lang === 'en' ? FAMILY_SYNC_FAILED_EN : FAMILY_SYNC_FAILED) : ''
 }
 
-export function serverFailureLine(error, fallback) {
+export function serverFailureLine(error, fallback, lang = 'ar') {
   const text = typeof error?.message === 'string' ? error.message.trim() : ''
-  return text && ARABIC.test(text) ? text : fallback
+  // In English the server's Arabic sentence is not shown; the translated fallback carries the meaning.
+  return text && ARABIC.test(text) && lang !== 'en' ? text : fallback
 }

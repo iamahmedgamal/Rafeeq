@@ -48,9 +48,9 @@ test('the official-account checkboxes are 44px rows', () => {
 })
 
 test('the two sort options are one control of the same shape', () => {
-  assert.match(src, /role="group" aria-label=\{en \? 'Sort posts' : 'ترتيب المشاركات'\} className="inline-flex items-center gap-1 rounded-xl border border-softgray bg-white p-0\.5/)
+  assert.match(src, /role="group" aria-label=\{communityText\(lang,'ترتيب المشاركات'\)\} className="inline-flex items-center gap-1 rounded-xl border border-softgray bg-white p-0\.5/)
   assert.equal(count(/inline-flex min-h-11 items-center rounded-lg px-2\.5 font-bold /g), 2, 'latest and most helpful')
-  assert.ok(!src.includes("bg-white dark:bg-night-2')}>الأكثر فائدة"), 'one sort option is a bare white pill again')
+  assert.ok(!src.includes("bg-white dark:bg-night-2')}>{communityText(lang,'الأكثر فائدة')}"), 'one sort option is a bare white pill again')
 })
 
 test('the filters are one row of three segments, not rows of chips', () => {
@@ -77,7 +77,7 @@ test('the rank medal is a picture, not a tap target', () => {
 })
 
 test('the comment hint fits the field', () => {
-  assert.match(src, /placeholder="اكتب تعليقك\.\.\."/)
+  assert.match(src, /placeholder=\{communityText\(lang,'اكتب تعليقك\.\.\.'\)\}/)
   assert.ok(!src.includes('منشن @username'), 'the long mention hint is back')
 })
 
