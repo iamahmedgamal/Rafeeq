@@ -3,7 +3,6 @@ import { useId, useState } from 'react'
 import { ChevronDown, LayoutDashboard, LogOut, Search, X } from 'lucide-react'
 import { readAdminApp } from './adminApps'
 import { adminText } from './adminI18n'
-import { cx } from './ui'
 import { setPendingContentSearch } from './contentSearchHandoff'
 
 // Sidebar: four groups in work order (today's queues, users, content, controls). The first two
@@ -35,7 +34,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
     const on = tab === k
     return (
       <li key={k}>
-        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? String(badge) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} className={cx('min-h-11 min-w-11 sm:min-h-9 sm:min-w-9', sidebarCollapsed ? 'justify-center' : '')}>
+        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? String(badge) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
           <Icon size={16} aria-hidden="true" className={'shrink-0 ' + (on ? 'text-brand-light' : 'text-white/50')} />
           {!sidebarCollapsed && <span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}
           {!sidebarCollapsed && badge > 0 && <span className="rounded bg-brass px-1.5 py-0.5 text-xs font-bold text-nile rf-num">{badge}</span>}
@@ -108,7 +107,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
           return (
             <div key={gl}>
               {!sidebarCollapsed && !selfNamed && (
-                <button type="button" aria-expanded={expanded} onClick={() => setToggledGroups(o => ({ ...o, [gl]: !expanded }))} className="rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 px-2.5 pt-1 text-start text-[12px] font-bold text-white/55 min-h-11 sm:min-h-0">
+                <button type="button" aria-expanded={expanded} onClick={() => setToggledGroups(o => ({ ...o, [gl]: !expanded }))} className="rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 px-2.5 pt-1 text-start text-[12px] font-bold text-white/55">
                   {gl}
                   <ChevronDown size={14} aria-hidden="true" className={'shrink-0 transition-transform ' + (expanded ? '' : '-rotate-90 rtl:rotate-90')} />
                 </button>
