@@ -23,6 +23,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      # Ten tests read the widget source: they resolve ../../native-widgets from tests/, a sibling of this repo.
+      # Locally that directory exists because Rafeeq-native is checked out beside Rafeeq; on the runner it did not,
+      # so they failed with ENOENT and the widget half of the app went unmeasured. Cloned at the repo's parent, at
+      # main (a fixed ref, not a moving working branch), read-only: the tests only read files.
+      - name: Check out the native repo beside this one
+        run: git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
       - uses: actions/setup-node@v5
         with:
           node-version: 22
