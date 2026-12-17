@@ -13,13 +13,13 @@
  "numbers": {
   "live_rows": 2038,
   "verdicts": {
-   "no": 1124,
+   "no": 1130,
    "yes": 947,
    "not_ruled": 1
   },
-  "pending_brands": 509,
-  "pending_records": 531,
-  "single_record_brands": 498,
+  "pending_brands": 503,
+  "pending_records": 525,
+  "single_record_brands": 492,
   "non_brand_tokens": 36,
   "non_brand_records": 43,
   "fragment_tokens": 7
@@ -439,6 +439,54 @@
    "tier": "egypt-local-verified",
    "owner": "Heaven's Innovative Food Industries S.A.E. (Egypt) — gluten-free flours and baking mixes",
    "source": "https://globy.com/b2bmarket/company/heavens-innovative-food-industries-sae-207f58"
+  },
+  {
+   "id": "BX723-001",
+   "name": "Al Arafa (Haj Arafa dates, Al Arafa El Attar Group)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Al Arafa El Attar Group (Egypt) — food and cosmetics, trading since 1968, Haj Arafa is its food brand",
+   "source": "https://hajarafa.com/en/pages/about-us"
+  },
+  {
+   "id": "BX723-002",
+   "name": "Canadian Beef (Canada Beef)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Canada Beef — the Canadian beef marketing organisation (Canadian Beef Cattle Research, Market Development and Promotion Agency)",
+   "source": "https://canadabeef.ca/corporate/"
+  },
+  {
+   "id": "BX723-003",
+   "name": "Go On (Sante protein crisp, Poland)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Sante (Poland) — a family food company since 1992; GO ON Protein Crisp is its bar line",
+   "source": "https://sante.pl/o-firmie/"
+  },
+  {
+   "id": "BX723-004",
+   "name": "FRUITS ROUGES & Co. (French fruit)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "FRUITS ROUGES & Co. (France) — fresh, frozen fruit, purées and coulis since 1990",
+   "source": "https://fruitsrougesandco.com/a-propos/"
+  },
+  {
+   "id": "BX723-005",
+   "name": "Lino Cereal (4A Nutrition oats, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "4A Nutrition (Egypt) — Lino Oats is its oat brand",
+   "source": "https://linooats.com/business/"
+  },
+  {
+   "id": "BX723-006",
+   "name": "Lino Rolled Oats (4A Nutrition oats, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "4A Nutrition (Egypt) — Lino Oats is its oat brand",
+   "source": "https://linooats.com/"
   }
  ],
  "remaining": [
@@ -597,14 +645,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "Al Arafa",
-   "records": 1,
-   "samples": [
-    "Maamoul Dates"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Al Mahaseel",
    "records": 1,
    "samples": [
@@ -697,14 +737,6 @@
    "records": 1,
    "samples": [
     "spaghetti"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Canadian Beef",
-   "records": 1,
-   "samples": [
-    "Medium Ground Beef"
    ],
    "priorityScore": 7
   },
@@ -957,14 +989,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "Fruits Rouges & Co.",
-   "records": 1,
-   "samples": [
-    "Fraises"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "GB Farms",
    "records": 1,
    "samples": [
@@ -993,14 +1017,6 @@
    "records": 1,
    "samples": [
     "Chocolate Coated Waver"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Go On",
-   "records": 1,
-   "samples": [
-    "Protein Crisps Coconut & Cookies"
    ],
    "priorityScore": 7
   },
@@ -1169,22 +1185,6 @@
    "records": 1,
    "samples": [
     "Sun Dried Tomatoes In Olive Oil And Herbs"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Lino Cereal",
-   "records": 1,
-   "samples": [
-    "Cereal"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Lino Rolled Oats",
-   "records": 1,
-   "samples": [
-    "Lino oats and s'mores"
    ],
    "priorityScore": 7
   },
@@ -4527,6 +4527,8 @@
   }
  ],
  "notes_for_the_next_agent": [
+  "BX723 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
   "BX722 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
   "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
   "BX721 resolved a company-named token through an alias, not a new row: «Enany Company», «Shana Apiaries group» and «Uni Smart Group» each ride on the row whose display carries the brand a shopper sees. Do the same whenever the token is the maker, not the pack.",

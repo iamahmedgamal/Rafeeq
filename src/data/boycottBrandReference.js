@@ -19753,6 +19753,66 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX722)'
   },
   {
+    id: 'BX723-001',
+    brand: 'Al Arafa',
+    company: 'Al Arafa El Attar Group (Egypt) — food and cosmetics, trading since 1968, Haj Arafa is its food brand',
+    tier: 'egypt-local-verified',
+    source: 'https://hajarafa.com/en/pages/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Al Arafa» is Haj Arafa\'s maamoul dates. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX723)'
+  },
+  {
+    id: 'BX723-002',
+    brand: 'Canadian Beef',
+    company: 'Canada Beef — the Canadian beef marketing organisation (Canadian Beef Cattle Research, Market Development and Promotion Agency)',
+    tier: 'not-boycotted-verified',
+    source: 'https://canadabeef.ca/corporate/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Canadian Beef» is the Canadian beef brand on ground beef packs. Canadian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX723)'
+  },
+  {
+    id: 'BX723-003',
+    brand: 'Go On',
+    company: 'Sante (Poland) — a family food company since 1992; GO ON Protein Crisp is its bar line',
+    tier: 'not-boycotted-verified',
+    source: 'https://sante.pl/o-firmie/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Go On» is Sante\'s GO ON Protein Crisp. Polish, so not boycotted. Not «Go On Nutrition», a separate catalogue token.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX723)'
+  },
+  {
+    id: 'BX723-004',
+    brand: 'FRUITS ROUGES & Co.',
+    company: 'FRUITS ROUGES & Co. (France) — fresh, frozen fruit, purées and coulis since 1990',
+    tier: 'not-boycotted-verified',
+    source: 'https://fruitsrougesandco.com/a-propos/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fruits Rouges & Co.» is its frozen strawberries. French, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX723)'
+  },
+  {
+    id: 'BX723-005',
+    brand: 'Lino Cereal',
+    company: '4A Nutrition (Egypt) — Lino Oats is its oat brand',
+    tier: 'egypt-local-verified',
+    source: 'https://linooats.com/business/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lino Cereal» is Lino\'s cereal. Egyptian, so not boycotted. A separate token from «Lino Rolled Oats», answered by its own row, same owner and the same verdict.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX723)'
+  },
+  {
+    id: 'BX723-006',
+    brand: 'Lino Rolled Oats',
+    company: '4A Nutrition (Egypt) — Lino Oats is its oat brand',
+    tier: 'egypt-local-verified',
+    source: 'https://linooats.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lino Rolled Oats» is Lino\'s rolled oats. Egyptian, so not boycotted. A separate token from «Lino Cereal», same owner and the same verdict.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX723)'
+  },
+  {
     id: 'BX73-001',
     brand: 'Sanex',
     company: 'Colgate-Palmolive Company (US)',

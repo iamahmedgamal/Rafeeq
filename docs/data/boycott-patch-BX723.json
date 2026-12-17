@@ -1,0 +1,132 @@
+{
+ "batch": "BX723",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX723-001",
+   "name": "Al Arafa (Haj Arafa dates, Al Arafa El Attar Group)",
+   "display": "Al Arafa",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Al Arafa El Attar Group (Egypt) — food and cosmetics, trading since 1968, Haj Arafa is its food brand",
+   "sources": [
+    "https://hajarafa.com/en/pages/about-us",
+    "https://hajarafa.com/en/collections"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Haj Arafa's own about page introduces Al Arafa El Attar Group in food and cosmetics, with the story beginning in 1968, and the same store lists its dates and maamoul collections (hajarafa.com/en/pages/about-us, /en/collections). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Al Arafa» is Haj Arafa's maamoul dates. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX723)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The group's own about and collections pages, dated to 1968; confidence high"
+  },
+  {
+   "id": "BX723-002",
+   "name": "Canadian Beef (Canada Beef)",
+   "display": "Canadian Beef",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Canada Beef — the Canadian beef marketing organisation (Canadian Beef Cattle Research, Market Development and Promotion Agency)",
+   "sources": [
+    "https://canadabeef.ca/corporate/",
+    "https://canadabeef.ca/our-history/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Canada Beef's own corporate and history pages describe the Canadian organisation responsible for marketing Canadian beef (canadabeef.ca/corporate, /our-history). Canadian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Canadian Beef» is the Canadian beef brand on ground beef packs. Canadian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX723)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The organisation's own corporate pages naming Canada Beef's Canadian mandate; confidence high"
+  },
+  {
+   "id": "BX723-003",
+   "name": "Go On (Sante protein crisp, Poland)",
+   "display": "Go On",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Sante (Poland) — a family food company since 1992; GO ON Protein Crisp is its bar line",
+   "sources": [
+    "https://sante.pl/o-firmie/",
+    "https://www.sante.com.pl/products/go-on-protein-crisp-bar-cookie-caramel-50g/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Sante's own site describes a Polish family company founded in 1992 (sante.pl/o-firmie), and its export catalogue carries the GO ON Protein Crisp bar (sante.com.pl). Polish; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Go On» is Sante's GO ON Protein Crisp. Polish, so not boycotted. Not «Go On Nutrition», a separate catalogue token.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX723)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The maker's own company and product pages with its Polish origin since 1992; confidence high"
+  },
+  {
+   "id": "BX723-004",
+   "name": "FRUITS ROUGES & Co. (French fruit)",
+   "display": "FRUITS ROUGES & Co.",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "FRUITS ROUGES & Co. (France) — fresh, frozen fruit, purées and coulis since 1990",
+   "sources": [
+    "https://fruitsrougesandco.com/a-propos/",
+    "https://fruitsrougesandco.com/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The company's own site and its about page place FRUITS ROUGES & Co. in France, writing its fruit story since 1990 (fruitsrougesandco.com/a-propos). French; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Fruits Rouges & Co.» is its frozen strawberries. French, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX723)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about page with its French origin since 1990; confidence high"
+  },
+  {
+   "id": "BX723-005",
+   "name": "Lino Cereal (4A Nutrition oats, Egypt)",
+   "display": "Lino Cereal",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "4A Nutrition (Egypt) — Lino Oats is its oat brand",
+   "sources": [
+    "https://linooats.com/business/",
+    "https://linooats.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Lino Oats is a brand under 4A Nutrition, whose own site describes starting with oats because the grain was underrepresented in the Egyptian market (linooats.com/business). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Lino Cereal» is Lino's cereal. Egyptian, so not boycotted. A separate token from «Lino Rolled Oats», answered by its own row, same owner and the same verdict.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX723)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own business page placing 4A Nutrition in the Egyptian oats market; confidence high"
+  },
+  {
+   "id": "BX723-006",
+   "name": "Lino Rolled Oats (4A Nutrition oats, Egypt)",
+   "display": "Lino Rolled Oats",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "4A Nutrition (Egypt) — Lino Oats is its oat brand",
+   "sources": [
+    "https://linooats.com/",
+    "https://linooats.com/business/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Lino Oats belongs to 4A Nutrition, whose own site describes building the oat line for the Egyptian market (linooats.com/business). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Lino Rolled Oats» is Lino's rolled oats. Egyptian, so not boycotted. A separate token from «Lino Cereal», same owner and the same verdict.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX723)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own site and business page placing 4A Nutrition in the Egyptian oats market; confidence high"
+  }
+ ]
+}
