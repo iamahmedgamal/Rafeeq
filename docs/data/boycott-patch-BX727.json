@@ -1,0 +1,48 @@
+{
+ "batch": "BX727",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "price_source": null,
+   "sources": [
+    "https://bdsmovement.net/",
+    "https://albadeel.org/"
+   ],
+   "tier": "bds-priority",
+   "checkedAt": "2026-12-17",
+   "tierSource": "verdict pass 17 Dec 2026 (BX727)",
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "Two published boycott lists carry Starbucks and the pack prints the same brand; confidence high",
+   "id": "BX727-001",
+   "name": "Coffee Craze (Starbucks-branded wafers)",
+   "display": "Coffee Craze",
+   "owner": "Starbucks Corporation (US) — the pack carries Starbucks branding; the wafers are made locally in Egypt under that brand",
+   "tier_basis": "YES. The pack the catalogue token points at is a Starbucks-branded wafer (Starbucks Coffee Mocha Wafers), and Starbucks sits on the published boycott lists (BDS and albadeel, checked 17 December 2026). The verdict follows the brand printed on the pack, not the local manufacturer; the Egyptian factory is context only.",
+   "note": "Catalogue token «Coffee Craze» is a Starbucks-branded mocha wafer, locally made in Egypt. The printed brand is boycotted, so the row is YES and the local maker does not change it."
+  },
+  {
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "price_source": null,
+   "sources": [
+    "https://bdsmovement.net/",
+    "https://albadeel.org/"
+   ],
+   "tier": "bds-priority",
+   "checkedAt": "2026-12-17",
+   "tierSource": "verdict pass 17 Dec 2026 (BX727)",
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "Two published boycott lists carry Starbucks and the pack prints the same brand; confidence high",
+   "id": "BX727-002",
+   "name": "Coffee Graze (Starbucks-branded wafers)",
+   "display": "Coffee Graze",
+   "owner": "Starbucks Corporation (US) — the pack carries Starbucks branding; the wafers are made locally in Egypt under that brand",
+   "tier_basis": "YES. The pack is a Starbucks-branded wafer (Starbucks Spanish Latte Wafers), and Starbucks sits on the published boycott lists (BDS and albadeel, checked 17 December 2026). The printed brand decides, not the local manufacturer.",
+   "note": "Catalogue token «Coffee Graze» is a Starbucks-branded Spanish-latte wafer, locally made in Egypt. The printed brand is boycotted, so the row is YES."
+  }
+ ]
+}

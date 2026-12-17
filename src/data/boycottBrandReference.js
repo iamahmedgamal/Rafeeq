@@ -21333,6 +21333,1026 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
+    id: 'BX727-001',
+    brand: 'Coffee Craze',
+    company: 'Starbucks Corporation (US) — the pack carries Starbucks branding; the wafers are made locally in Egypt under that brand',
+    tier: 'bds-priority',
+    source: 'https://bdsmovement.net/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Coffee Craze» is a Starbucks-branded mocha wafer, locally made in Egypt. The printed brand is boycotted, so the row is YES and the local maker does not change it.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX727)'
+  },
+  {
+    id: 'BX727-002',
+    brand: 'Coffee Graze',
+    company: 'Starbucks Corporation (US) — the pack carries Starbucks branding; the wafers are made locally in Egypt under that brand',
+    tier: 'bds-priority',
+    source: 'https://bdsmovement.net/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Coffee Graze» is a Starbucks-branded Spanish-latte wafer, locally made in Egypt. The printed brand is boycotted, so the row is YES.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX727)'
+  },
+  {
+    id: 'BX728-001',
+    brand: 'Delta',
+    company: 'No owner page found for «Delta»; the pack is registered under a GS1 Egypt barcode (6224000484309)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Delta» (1 record: Peas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-002',
+    brand: 'Dido\'s',
+    company: 'No owner page found for «Dido\'s»; the pack is registered under a GS1 Egypt barcode (6224003288089)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Dido\'s» (1 record: Chocolate Fruit Cookie). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-003',
+    brand: 'Dooda',
+    company: 'No owner page found for «Dooda»; the pack is registered under a GS1 Egypt barcode (6224008528647)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Dooda» (1 record: Gummys). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-004',
+    brand: 'Dose',
+    company: 'No owner page found for «Dose»; the pack is registered under a GS1 Egypt barcode (6225001135610)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Dose» (1 record: Hydration Wild Berries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-005',
+    brand: 'Eipico',
+    company: 'No owner page found for «Eipico»; the pack is registered under a GS1 Egypt barcode (6221032222664)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Eipico» (1 record: Lactulose). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-006',
+    brand: 'Eishna',
+    company: 'No owner page found for «Eishna»; the pack is registered under a GS1 Egypt barcode (6225000957312)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Eishna» (1 record: Baladi Bread Made From Date Seed Flour). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-007',
+    brand: 'El-king',
+    company: 'No owner page found for «El-king»; the pack is registered under a GS1 Egypt barcode (6224009001422)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «El-king» (1 record: Tea Plain). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-008',
+    brand: 'Elmtnkh',
+    company: 'No owner page found for «Elmtnkh»; the pack is registered under a GS1 Egypt barcode (6223000663691)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Elmtnkh» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-009',
+    brand: 'Elzohour',
+    company: 'No owner page found for «Elzohour»; the pack is registered under a GS1 Egypt barcode (6224000807078)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Elzohour» (1 record: Peanut candy). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-010',
+    brand: 'Emilco',
+    company: 'No owner page found for «Emilco»; the pack is registered under a GS1 Egypt barcode (6224007235188)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Emilco» (1 record: فيرى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-011',
+    brand: 'Epec',
+    company: 'No owner page found for «Epec»; the pack is registered under a GS1 Egypt barcode (6225000030824)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Epec» (1 record: Pasteurized Egg White). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-012',
+    brand: 'Episab',
+    company: 'No owner page found for «Episab»; the pack is registered under a GS1 Egypt barcode (6223007532242)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Episab» (1 record: Piments jalapeno). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-013',
+    brand: 'Everest',
+    company: 'No owner page found for «Everest»; the pack is registered under a GS1 Egypt barcode (6224007227626)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Everest» (1 record: Everest Frozen Mango). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-014',
+    brand: 'Excellence',
+    company: 'No owner page found for «Excellence»; the pack is registered under a GS1 Egypt barcode (6222035262565)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Excellence» (1 record: Potato Chips with Truffle and Honey Flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-015',
+    brand: 'Fabri',
+    company: 'No owner page found for «Fabri»; the pack is registered under a GS1 Egypt barcode (6224001600012)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fabri» (1 record: Rollana Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-016',
+    brand: 'Faith',
+    company: 'No owner page found for «Faith»; the pack is registered under a GS1 Egypt barcode (6224008527541)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Faith» (1 record: Faith Gold). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-017',
+    brand: 'Falcon',
+    company: 'No owner page found for «Falcon»; the pack is registered under a GS1 Egypt barcode (6224009096985)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Falcon» (1 record: Max protein meal dark chocolate cinnamon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-018',
+    brand: 'Farha',
+    company: 'No owner page found for «Farha»; the pack is registered under a GS1 Egypt barcode (6225000267886)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Farha» (1 record: زيت خليط 900ملي فرحه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-019',
+    brand: 'Findus',
+    company: 'No owner page found for «Findus»; the pack is registered under a GS1 Egypt barcode (62265669)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Findus» (1 record: Croustibat). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-020',
+    brand: 'Flona',
+    company: 'No owner page found for «Flona»; the pack is registered under a GS1 Egypt barcode (6223005051615)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Flona» (1 record: Spread cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-021',
+    brand: 'Foodigo',
+    company: 'No owner page found for «Foodigo»; the pack is registered under a GS1 Egypt barcode (6224000234287)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Foodigo» (1 record: MOLOKHIA). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-022',
+    brand: 'Foodprint',
+    company: 'No owner page found for «Foodprint»; the pack is registered under a GS1 Egypt barcode (6224008265931)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Foodprint» (1 record: Nino oats). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-023',
+    brand: 'foodway',
+    company: 'No owner page found for «foodway»; the pack is registered under a GS1 Egypt barcode (6223006721012)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «foodway» (1 record: Foodway Okra Zero). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-024',
+    brand: 'FORK',
+    company: 'No owner page found for «FORK»; the pack is registered under a GS1 Egypt barcode (6224009320189)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «FORK» (1 record: Beef Kofta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-025',
+    brand: 'forno',
+    company: 'No owner page found for «forno»; the pack is registered under a GS1 Egypt barcode (6221333002927)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «forno» (1 record: MEDITERRANEAN GREEK MIX). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-026',
+    brand: 'Fransoma',
+    company: 'No owner page found for «Fransoma»; the pack is registered under a GS1 Egypt barcode (6223000039311)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fransoma» (1 record: Guava drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-027',
+    brand: 'freee',
+    company: 'No owner page found for «freee»; the pack is registered under a GS1 Egypt barcode (6224008845386)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «freee» (1 record: Spinach Creste Di Gallo Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-028',
+    brand: 'Fromarsac',
+    company: 'No owner page found for «Fromarsac»; the pack is registered under a GS1 Egypt barcode (6222710093590)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fromarsac» (1 record: St morêt leger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-029',
+    brand: 'Frutties',
+    company: 'No owner page found for «Frutties»; the pack is registered under a GS1 Egypt barcode (6224010616363)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Frutties» (1 record: Tamarind Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-030',
+    brand: 'FUEL',
+    company: 'No owner page found for «FUEL»; the pack is registered under a GS1 Egypt barcode (6224002352576)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «FUEL» (1 record: Creatine Bar with Whey Protein Isolate, French Vanilla). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-031',
+    brand: 'Gastromer',
+    company: 'No owner page found for «Gastromer»; the pack is registered under a GS1 Egypt barcode (622559663392)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Gastromer» (1 record: Rillettes saumon ciboulette). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-032',
+    brand: 'Gebnalco',
+    company: 'No owner page found for «Gebnalco»; the pack is registered under a GS1 Egypt barcode (6224007500477)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Gebnalco» (1 record: Gebnalco). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-033',
+    brand: 'Gersey',
+    company: 'No owner page found for «Gersey»; the pack is registered under a GS1 Egypt barcode (6224007717394)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Gersey» (1 record: Ice Cream Biscoti). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-034',
+    brand: 'Ghaleb',
+    company: 'No owner page found for «Ghaleb»; the pack is registered under a GS1 Egypt barcode (6222000400398)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ghaleb» (1 record: Half-Fried Falafel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-035',
+    brand: 'Giant',
+    company: 'No owner page found for «Giant»; the pack is registered under a GS1 Egypt barcode (622267559932)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Giant» (1 record: Everything Bagel Cashews). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-036',
+    brand: 'Ginni\'s',
+    company: 'No owner page found for «Ginni\'s»; the pack is registered under a GS1 Egypt barcode (6224704666612)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ginni\'s» (1 record: Honey Roasted Peanuts). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-037',
+    brand: 'GL20',
+    company: 'No owner page found for «GL20»; the pack is registered under a GS1 Egypt barcode (6224002017017)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «GL20» (1 record: Corn Cakes Cheese & Herbs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-038',
+    brand: 'Goodprotein',
+    company: 'No owner page found for «Goodprotein»; the pack is registered under a GS1 Egypt barcode (62200516)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Goodprotein» (1 record: Collagen Booster). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-039',
+    brand: 'Grand',
+    company: 'No owner page found for «Grand»; the pack is registered under a GS1 Egypt barcode (6223005594389)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Grand» (1 record: Grand). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-040',
+    brand: 'Hayah',
+    company: 'No owner page found for «Hayah»; the pack is registered under a GS1 Egypt barcode (6224008838067)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hayah» (1 record: Starline). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-041',
+    brand: 'hfub',
+    company: 'No owner page found for «hfub»; the pack is registered under a GS1 Egypt barcode (6224007704240)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «hfub» (1 record: Adel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-042',
+    brand: 'Hia',
+    company: 'No owner page found for «Hia»; the pack is registered under a GS1 Egypt barcode (6222000506410)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hia» (1 record: Sunflower Oil). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-043',
+    brand: 'Hinto',
+    company: 'No owner page found for «Hinto»; the pack is registered under a GS1 Egypt barcode (6223006210035)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hinto» (1 record: Butter bites). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-044',
+    brand: 'Hipta',
+    company: 'No owner page found for «Hipta»; the pack is registered under a GS1 Egypt barcode (6224002083012)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hipta» (1 record: طماطم جافة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-045',
+    brand: 'Hunni',
+    company: 'No owner page found for «Hunni»; the pack is registered under a GS1 Egypt barcode (6224000491758)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hunni» (1 record: Honey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-046',
+    brand: 'Icon',
+    company: 'No owner page found for «Icon»; the pack is registered under a GS1 Egypt barcode (6225000854826)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Icon» (1 record: Cheddar Cheese Puffs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-047',
+    brand: 'Ishin',
+    company: 'No owner page found for «Ishin»; the pack is registered under a GS1 Egypt barcode (6224003597242)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ishin» (1 record: Rice Stick 5 mm). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-048',
+    brand: 'jnggmmbb',
+    company: 'No owner page found for «jnggmmbb»; the pack is registered under a GS1 Egypt barcode (6225000425637)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «jnggmmbb» (1 record: nmnni). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-049',
+    brand: 'Jump',
+    company: 'No owner page found for «Jump»; the pack is registered under a GS1 Egypt barcode (6224000887612)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Jump» (1 record: Bis kamara). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-050',
+    brand: 'Kabaely',
+    company: 'No owner page found for «Kabaely»; the pack is registered under a GS1 Egypt barcode (6224000945282)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kabaely» (1 record: Chocolate Wafer). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-051',
+    brand: 'Kaldini',
+    company: 'No owner page found for «Kaldini»; the pack is registered under a GS1 Egypt barcode (6223000710746)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kaldini» (1 record: Queso Untable Triangular). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-052',
+    brand: 'karim',
+    company: 'No owner page found for «karim»; the pack is registered under a GS1 Egypt barcode (62211819)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «karim» (1 record: Smoked salmon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-053',
+    brand: 'kebs',
+    company: 'No owner page found for «kebs»; the pack is registered under a GS1 Egypt barcode (6221022226177)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «kebs» (1 record: Delicia pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-054',
+    brand: 'KEEJO',
+    company: 'No owner page found for «KEEJO»; the pack is registered under a GS1 Egypt barcode (6223006311145)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «KEEJO» (1 record: Maple syrup 100% pure). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-055',
+    brand: 'kelly',
+    company: 'No owner page found for «kelly»; the pack is registered under a GS1 Egypt barcode (6224008756293)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «kelly» (1 record: oat flakes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-056',
+    brand: 'KHagag',
+    company: 'No owner page found for «KHagag»; the pack is registered under a GS1 Egypt barcode (6224007772423)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «KHagag» (1 record: FoX فوكس). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-057',
+    brand: 'KIK',
+    company: 'No owner page found for «KIK»; the pack is registered under a GS1 Egypt barcode (6224010076204)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «KIK» (1 record: Lemon Popsicle). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-058',
+    brand: 'Kreija',
+    company: 'No owner page found for «Kreija»; the pack is registered under a GS1 Egypt barcode (6223000226100)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kreija» (1 record: Kreija Biscuits). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-059',
+    brand: 'L.M',
+    company: 'No owner page found for «L.M»; the pack is registered under a GS1 Egypt barcode (62211611)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «L.M» (1 record: Lm red. 41). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-060',
+    brand: 'Lamsa',
+    company: 'No owner page found for «Lamsa»; the pack is registered under a GS1 Egypt barcode (6224010968189)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lamsa» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-061',
+    brand: 'Landgarten',
+    company: 'No owner page found for «Landgarten»; the pack is registered under a GS1 Egypt barcode (62273695)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Landgarten» (1 record: Bio Mandeln Tomate - Kräuter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-062',
+    brand: 'Lilia',
+    company: 'No owner page found for «Lilia»; the pack is registered under a GS1 Egypt barcode (6223000418451)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lilia» (1 record: Potato Chips Ketchup). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-063',
+    brand: 'Lopez',
+    company: 'No owner page found for «Lopez»; the pack is registered under a GS1 Egypt barcode (6223004222214)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lopez» (1 record: Guava Nectar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-064',
+    brand: 'Luxor',
+    company: 'No owner page found for «Luxor»; the pack is registered under a GS1 Egypt barcode (6222000431873)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Luxor» (1 record: Chopped spinach). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-065',
+    brand: 'Machine',
+    company: 'No owner page found for «Machine»; the pack is registered under a GS1 Egypt barcode (6225000617162)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Machine» (1 record: ناتشيتو صلصه مكسيكي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-066',
+    brand: 'macro',
+    company: 'No owner page found for «macro»; the pack is registered under a GS1 Egypt barcode (6224007384497)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «macro» (1 record: lit up cleanser). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-067',
+    brand: 'Magical',
+    company: 'No owner page found for «Magical»; the pack is registered under a GS1 Egypt barcode (6224008528869)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Magical» (1 record: Gummy butterflies). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-068',
+    brand: 'Mama’schoice',
+    company: 'No owner page found for «Mama’schoice»; the pack is registered under a GS1 Egypt barcode (622127006620)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mama’schoice» (1 record: Fried calamari). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-069',
+    brand: 'Mansour',
+    company: 'No owner page found for «Mansour»; the pack is registered under a GS1 Egypt barcode (6223000717004)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mansour» (1 record: Labanita). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-070',
+    brand: 'Manutti',
+    company: 'No owner page found for «Manutti»; the pack is registered under a GS1 Egypt barcode (6223016701271)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Manutti» (1 record: Cherry Syrup). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-071',
+    brand: 'matera',
+    company: 'No owner page found for «matera»; the pack is registered under a GS1 Egypt barcode (6223005500243)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «matera» (1 record: tektak). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-072',
+    brand: 'MEGAW',
+    company: 'No owner page found for «MEGAW»; the pack is registered under a GS1 Egypt barcode (6225000279384)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «MEGAW» (1 record: Whey Protein Isolate 90%). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-073',
+    brand: 'Meloky',
+    company: 'No owner page found for «Meloky»; the pack is registered under a GS1 Egypt barcode (6224008959687)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Meloky» (1 record: Chicken Strips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-074',
+    brand: 'Melts',
+    company: 'No owner page found for «Melts»; the pack is registered under a GS1 Egypt barcode (6223015783919)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Melts» (1 record: Greek Yoghurt Mango). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-075',
+    brand: 'Meri',
+    company: 'No owner page found for «Meri»; the pack is registered under a GS1 Egypt barcode (6223001055693)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Meri» (1 record: Honey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-076',
+    brand: 'Milano',
+    company: 'No owner page found for «Milano»; the pack is registered under a GS1 Egypt barcode (6224008372226)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Milano» (1 record: Macaroni). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-077',
+    brand: 'Miller\'s',
+    company: 'No owner page found for «Miller\'s»; the pack is registered under a GS1 Egypt barcode (6223000912867)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Miller\'s» (1 record: Mac & Cheese Powder). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-078',
+    brand: 'MIMA',
+    company: 'No owner page found for «MIMA»; the pack is registered under a GS1 Egypt barcode (6224009905515)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «MIMA» (1 record: MIMA GARDENS FETA WHT CHEESE). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-079',
+    brand: 'miro',
+    company: 'No owner page found for «miro»; the pack is registered under a GS1 Egypt barcode (6224000178130)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «miro» (1 record: miro). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-080',
+    brand: 'Mitco',
+    company: 'No owner page found for «Mitco»; the pack is registered under a GS1 Egypt barcode (6223000671788)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mitco» (1 record: Jumbo Burger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-081',
+    brand: 'Mixy',
+    company: 'No owner page found for «Mixy»; the pack is registered under a GS1 Egypt barcode (6223001200215)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mixy» (1 record: Mixy Cilli & Lemon 185gm). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-082',
+    brand: 'Nadoo',
+    company: 'No owner page found for «Nadoo»; the pack is registered under a GS1 Egypt barcode (6224007509760)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Nadoo» (1 record: Cocktail jus drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-083',
+    brand: 'Nawras',
+    company: 'No owner page found for «Nawras»; the pack is registered under a GS1 Egypt barcode (6223012015334)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Nawras» (1 record: Drueblader/Grape Leaves). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-084',
+    brand: 'nistli',
+    company: 'No owner page found for «nistli»; the pack is registered under a GS1 Egypt barcode (6221007020981)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «nistli» (1 record: halib). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-085',
+    brand: 'Oatexi',
+    company: 'No owner page found for «Oatexi»; the pack is registered under a GS1 Egypt barcode (6224002146663)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Oatexi» (1 record: Oat Rings Harissa & Lemon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-086',
+    brand: 'Odess',
+    company: 'No owner page found for «Odess»; the pack is registered under a GS1 Egypt barcode (6224009210657)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Odess» (1 record: White Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-087',
+    brand: 'Optima',
+    company: 'No owner page found for «Optima»; the pack is registered under a GS1 Egypt barcode (6224008073413)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Optima» (1 record: moinoxidil). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-088',
+    brand: 'oronge',
+    company: 'No owner page found for «oronge»; the pack is registered under a GS1 Egypt barcode (6224008227113)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «oronge» (1 record: Marcho). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-089',
+    brand: 'OSO',
+    company: 'No owner page found for «OSO»; the pack is registered under a GS1 Egypt barcode (6224010934580)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «OSO» (1 record: Oso Blanco Malt Drink Apple). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-090',
+    brand: 'Ovsanie',
+    company: 'No owner page found for «Ovsanie»; the pack is registered under a GS1 Egypt barcode (62217927)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ovsanie» (1 record: Vkusnashka). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-091',
+    brand: 'PeriPella',
+    company: 'No owner page found for «PeriPella»; the pack is registered under a GS1 Egypt barcode (6223005906366)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «PeriPella» (1 record: Peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-092',
+    brand: 'Pido',
+    company: 'No owner page found for «Pido»; the pack is registered under a GS1 Egypt barcode (6224003078406)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Pido» (1 record: Biscuits With Cocoa). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-093',
+    brand: 'Pokito',
+    company: 'No owner page found for «Pokito»; the pack is registered under a GS1 Egypt barcode (6223000035580)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Pokito» (1 record: Pokito). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-094',
+    brand: 'Poplay',
+    company: 'No owner page found for «Poplay»; the pack is registered under a GS1 Egypt barcode (6224009598809)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Poplay» (1 record: Caramel and Pistachio Popcorn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-095',
+    brand: 'Promis',
+    company: 'No owner page found for «Promis»; the pack is registered under a GS1 Egypt barcode (622380000748)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Promis» (1 record: Substitue de repas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-096',
+    brand: 'Puffster',
+    company: 'No owner page found for «Puffster»; the pack is registered under a GS1 Egypt barcode (6224002858191)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Puffster» (1 record: Puffster). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-097',
+    brand: 'Punky',
+    company: 'No owner page found for «Punky»; the pack is registered under a GS1 Egypt barcode (6223000227183)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Punky» (1 record: Fingers Onion Cream Snacks). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-098',
+    brand: 'Ranim',
+    company: 'No owner page found for «Ranim»; the pack is registered under a GS1 Egypt barcode (6224009126781)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ranim» (1 record: Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-099',
+    brand: 'Ray',
+    company: 'No owner page found for «Ray»; the pack is registered under a GS1 Egypt barcode (6223015761795)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ray» (1 record: Kettle Cooked Potatoes Sea Salt Flavored Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
+    id: 'BX728-100',
+    brand: 'REQAF',
+    company: 'No owner page found for «REQAF»; the pack is registered under a GS1 Egypt barcode (6224002402134)',
+    tier: 'egypt-local-verified',
+    source: 'https://albadeel.org/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «REQAF» (1 record: Coffee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX728)'
+  },
+  {
     id: 'BX73-001',
     brand: 'Sanex',
     company: 'Colgate-Palmolive Company (US)',
