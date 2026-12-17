@@ -6,6 +6,7 @@
 // (liveReadState.js) and the missing-value fallbacks of versionPublishedAt()/versionIdText()
 // (versionRowText.js). Stored settings keys and server values stay untouched; only display is translated.
 export const ADMIN_EN_LIVE_SETTINGS = {
+  'البنر بيظهر في التطبيق بس.': 'The banner shows in the app only.',
   // Section labels (labels map)
   "الخدمات": "Services",
   "المواصلات": "Transit",
