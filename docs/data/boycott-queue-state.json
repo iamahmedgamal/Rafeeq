@@ -13,13 +13,13 @@
  "numbers": {
   "live_rows": 2038,
   "verdicts": {
-   "no": 1130,
+   "no": 1134,
    "yes": 947,
    "not_ruled": 1
   },
-  "pending_brands": 503,
-  "pending_records": 525,
-  "single_record_brands": 492,
+  "pending_brands": 497,
+  "pending_records": 519,
+  "single_record_brands": 486,
   "non_brand_tokens": 36,
   "non_brand_records": 43,
   "fragment_tokens": 7
@@ -487,6 +487,38 @@
    "tier": "egypt-local-verified",
    "owner": "4A Nutrition (Egypt) — Lino Oats is its oat brand",
    "source": "https://linooats.com/"
+  },
+  {
+   "id": "BX724-001",
+   "name": "Al Mahaseel (Mahaseel Masr, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Mahaseel Masr (Egypt) — agricultural trading platform and supplier, Giza",
+   "source": "https://www.mahaseel.net/ar-EG"
+  },
+  {
+   "id": "BX724-002",
+   "name": "En Life (Enlife Healthcare, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Enlife Healthcare (Cairo, Egypt) — supplements and health foods, maker of BarWhey",
+   "source": "https://www.enlifehealthcare.com/"
+  },
+  {
+   "id": "BX724-003",
+   "name": "Mr. Bakery (Lesaffre Egypt yeast)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Lesaffre Egypt — Mr. Bakery is its instant dry yeast brand; Lesaffre is a French yeast company",
+   "source": "https://lesaffre.eg/produit/mr-bakery/"
+  },
+  {
+   "id": "BX724-004",
+   "name": "Seafood NOUR (SOBH, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "SOBH For Food Industries and Cold Stores (6th of October City, Egypt) — smoked and salted seafood since 1972",
+   "source": "https://www.nour-foods.com/about"
   }
  ],
  "remaining": [
@@ -641,14 +673,6 @@
    "records": 1,
    "samples": [
     "Aged Rumi Cheese"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Al Mahaseel",
-   "records": 1,
-   "samples": [
-    "Mix Pickled"
    ],
    "priorityScore": 7
   },
@@ -937,14 +961,6 @@
    "records": 1,
    "samples": [
     "Jola"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "En Life",
-   "records": 1,
-   "samples": [
-    "Bar Whey Apple Cider Protein Bar"
    ],
    "priorityScore": 7
   },
@@ -1261,14 +1277,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "Mr. Bakery",
-   "records": 1,
-   "samples": [
-    "Instant dry yeast"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Mr. Brownie",
    "records": 1,
    "samples": [
@@ -1529,14 +1537,6 @@
    "records": 1,
    "samples": [
     "Vollmilch"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Seafood NOUR",
-   "records": 1,
-   "samples": [
-    "Norwegian Smoked Salmon"
    ],
    "priorityScore": 7
   },
@@ -2477,14 +2477,6 @@
    "priorityScore": 5
   },
   {
-   "brand": "Foody",
-   "records": 1,
-   "samples": [
-    "Fava Beans"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "FORK",
    "records": 1,
    "samples": [
@@ -2633,14 +2625,6 @@
    "records": 1,
    "samples": [
     "Grand"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Halawani",
-   "records": 1,
-   "samples": [
-    "Crunch Spicy Strips"
    ],
    "priorityScore": 5
   },
@@ -4527,6 +4511,8 @@
   }
  ],
  "notes_for_the_next_agent": [
+  "BX724 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
   "BX723 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
   "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
   "BX722 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",

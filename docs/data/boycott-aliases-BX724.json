@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX724-aliases",
+ "note": "Two tokens that name the same companies the corpus already answers, so they ride on those rows instead of adding a second row.",
+ "aliases": [
+  {
+   "token": "Foody",
+   "target_row": "BX721-008"
+  },
+  {
+   "token": "Halawani",
+   "target_row": "BX52-004"
+  }
+ ]
+}

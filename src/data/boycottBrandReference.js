@@ -19813,6 +19813,46 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX723)'
   },
   {
+    id: 'BX724-001',
+    brand: 'Al Mahaseel',
+    company: 'Mahaseel Masr (Egypt) — agricultural trading platform and supplier, Giza',
+    tier: 'egypt-local-verified',
+    source: 'https://www.mahaseel.net/ar-EG',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Al Mahaseel» is Mahaseel Masr\'s product. Egyptian, so not boycotted. The Emirati link on record is medium-term financing, not a share; if a share ever appears this row is a Dina Farms-shaped case and goes to Ahmed before it is flipped.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX724)'
+  },
+  {
+    id: 'BX724-002',
+    brand: 'En Life',
+    company: 'Enlife Healthcare (Cairo, Egypt) — supplements and health foods, maker of BarWhey',
+    tier: 'egypt-local-verified',
+    source: 'https://www.enlifehealthcare.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «En Life» is Enlife Healthcare\'s BarWhey apple-cider protein bar. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX724)'
+  },
+  {
+    id: 'BX724-003',
+    brand: 'Mr. Bakery',
+    company: 'Lesaffre Egypt — Mr. Bakery is its instant dry yeast brand; Lesaffre is a French yeast company',
+    tier: 'not-boycotted-verified',
+    source: 'https://lesaffre.eg/produit/mr-bakery/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mr. Bakery» is Lesaffre Egypt\'s instant dry yeast. French owner, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX724)'
+  },
+  {
+    id: 'BX724-004',
+    brand: 'Seafood NOUR',
+    company: 'SOBH For Food Industries and Cold Stores (6th of October City, Egypt) — smoked and salted seafood since 1972',
+    tier: 'egypt-local-verified',
+    source: 'https://www.nour-foods.com/about',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Seafood NOUR» is SOBH\'s smoked salmon. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX724)'
+  },
+  {
     id: 'BX73-001',
     brand: 'Sanex',
     company: 'Colgate-Palmolive Company (US)',
