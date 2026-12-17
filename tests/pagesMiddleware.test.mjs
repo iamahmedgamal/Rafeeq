@@ -108,8 +108,17 @@ test('the English site publishes exactly three pages and redirects the two guide
     assert.ok(file, 'route with no page behind it: ' + route)
   }
   assert.ok(src.includes('/^\\/en\\/(schools|transit)(\\/|$)/'), 'the middleware has no English redirect rule')
-  // Muse 17 Dec: the two guides land on the English download page, not the Arabic one.
-  assert.ok(src.includes("new URL('/en/install', url)"), 'the English guides must redirect to the English download page')
+  // Muse 17 Dec: the English guides land on the English download page, and the Arabic guides keep the Arabic one.
+  // Each block is read on its own: a swap of the two targets once passed because the test only asked whether the
+  // string existed somewhere in the file.
+  const blockTarget = marker => {
+    const at = src.indexOf(marker)
+    if (at < 0) return ''
+    const match = /new URL\('([^']+)'/.exec(src.slice(at, at + 260))
+    return match ? match[1] : ''
+  }
+  assert.equal(blockTarget('/^\\/(services|schools|transit)(\\/|$)/'), '/install', 'the Arabic guides must keep the Arabic download page')
+  assert.equal(blockTarget('/^\\/en\\/(schools|transit)(\\/|$)/'), '/en/install', 'the English guides must redirect to the English download page')
   for (const route of EN_REDIRECTED) assert.ok(!listed.has(route), 'a redirected English guide must not be a page: ' + route)
   const englishRoutes = [...listed].filter(route => route.startsWith('/en/'))
   assert.deepEqual(englishRoutes.sort(), [...EN_PUBLISHED].sort(), 'the middleware lists an English path nobody approved')
