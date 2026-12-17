@@ -15,6 +15,12 @@ export const BOYCOTT_TIERS = {
     "kind": "boycott",
     "tone": "boycott"
   },
+  "parent-company-rule": {
+    "ar": "مقاطعة وفق قاعدة الشركة الأم: العلامة تابعة لشركة أم مقاطعة",
+    "en": "Boycotted under the parent-company rule: the brand belongs to a boycotted parent",
+    "kind": "boycott",
+    "tone": "boycott"
+  },
   "us-parent-rule": {
     "ar": "شركة أمريكية أو مملوكة لشركة أمريكية ، مقاطعة وفق قاعدة التصنيف المعتمدة (الأمريكي أو الإسرائيلي = مقاطعة)",
     "en": "American company or owned by an American parent, boycotted under the adopted classification rule",
@@ -2234,7 +2240,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7_(%D8%B4%D8%B1%D9%83%D8%A9)',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 5 December 2026): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 5 December 2026: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 6 December 2026 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 6 December 2026 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app\'s own brand string, Corona (chocolate), on 6 December 2026 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.) Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the brand domain does not resolve, and Egypt\'s commercial registry has no free public search. Verdict unchanged; listed for a data decision.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 5 December 2026): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 5 December 2026: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 6 December 2026 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 6 December 2026 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app\'s own brand string, Corona (chocolate), on 6 December 2026 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.) Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the brand domain does not resolve, and Egypt\'s commercial registry has no free public search. Verdict unchanged; listed for a data decision. 17 December 2026 (BX703): the bare token «Corona» stays unanswered; the two catalogue rows that carried it were narrowed to «Corona Chocolate», which reaches this row through its display name.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12380,7 +12386,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.agrovim.gr/iliada-olive-oil/',
     checkedAt: '2026-12-05',
-    note: 'New brand from the Carrefour Egypt olive-oil shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.',
+    note: 'New brand from the Carrefour Egypt olive-oil shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded. 17 December 2026 (BX702): the catalogue spelling «Iliaa» resolves here; no verdict or source change.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -14274,7 +14280,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://yemensnackfood.com/',
     checkedAt: '2026-12-07',
-    note: 'Ruled from the company\'s own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company\'s own name; the products it carries are بطاطس نعمان, which this site shows as its own.',
+    note: 'Ruled from the company\'s own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company\'s own name; the products it carries are بطاطس نعمان, which this site shows as its own. 17 December 2026 (BX705): the catalogue carries the company name in a second spelling; it was added as an alias, and the company\'s own site as a second source. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15218,7 +15224,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.ui-investissement.com/investissement/daco-bello/',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 17 December 2026 (BX702): the catalogue spelling «Dacco bello» resolves to this row; the company\'s own site was added as a second source (it states the 1974 French dried-fruit house and the French almond chain). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15436,9 +15442,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'صنع في مصر',
     company: 'Qaha for Preserved Foods, subsidiary of the Holding Company for Food Industries (Egyptian state)',
     tier: 'egypt-local-verified',
-    source: 'http://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9',
+    source: 'https://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 17 December 2026 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.',
     tierSource: 'transcript'
   },
   {
@@ -16856,9 +16862,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'السركه',
     company: 'Badawy Group for Food Industries (Egypt) - El Arosa tea',
     tier: 'egypt-local-verified',
-    source: 'http://www.badawygroup.net/',
+    source: 'https://www.badawygroup.net/',
     checkedAt: '2026-12-16',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 17 December 2026 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.',
     tierSource: 'transcript'
   },
   {
@@ -19020,6 +19026,176 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX701)'
   },
   {
+    id: 'BX702-001',
+    brand: 'Lacura',
+    company: 'ALDI Nord (Germany) — Lacura is its own cosmetics brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.aldi-nord.de/sortiment/aldi-eigenmarken/lacura.html',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lacura» is ALDI\'s own cosmetics brand. German, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-002',
+    brand: 'Damla',
+    company: 'Tayaş Gıda (Turkey) — Damla is its soft-candy brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.tayas.com.tr/urunler/kategori/sekerler/yumusak-sekerler/damla/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Damla» is Tayaş\'s sour-belt candy. Turkish, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-005',
+    brand: 'Donath',
+    company: 'Donath-Mühle, Bad Wörishofen (Germany)',
+    tier: 'not-boycotted-verified',
+    source: 'https://donath-muehle.de/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Donath» is Donath-Mühle\'s oats. German, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-006',
+    brand: 'danisa',
+    company: 'Mayora Group (Indonesia) — Danisa is its butter-cookie brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.mayora.com/en/our-brands/biscuit/danisa',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «danisa» is Mayora\'s Danisa butter cookies (a Danish recipe made by the Indonesian group, not a Danish company). Indonesian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-007',
+    brand: 'Empower',
+    company: 'Empower (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://empower.eg/pages/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Empower» is the Egyptian electrolyte drink. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-008',
+    brand: 'Golden Nuts',
+    company: 'Golden Nuts for Agricultural Development (Abu Hammad, Sharqia, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://goldenuts-egy.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Golden Nuts» is the Egyptian nut company. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-009',
+    brand: 'Good Inside',
+    company: 'Good Inside (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.goodinside.life/ar/pages/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Good Inside» is the Egyptian prebiotic water. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-010',
+    brand: 'Hot & Crispy',
+    company: 'IFCG (Egypt) — Hot & Crispy is its potato-wedge line',
+    tier: 'egypt-local-verified',
+    source: 'https://ifcgegypt.com/product/hot-crispy-wedges/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hot & Crispy» is IFCG\'s frozen potato-wedge line. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-011',
+    brand: 'Las Vegan',
+    company: 'Las Vegan (Egypt, founded 2021)',
+    tier: 'egypt-local-verified',
+    source: 'https://lasvegan.io/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Las Vegan» is the Egyptian plant-based meat brand. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX704-001',
+    brand: 'nile',
+    company: 'Nile Egyptian for Frozen Vegetables (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://nileegyptian1.com/ar/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «nile» is Nile Egyptian\'s frozen vegetables (bamiya, minced molokhia). Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX704)'
+  },
+  {
+    id: 'BX704-002',
+    brand: 'Tea Break',
+    company: 'Marassi Group (Turkey) — Tea Break is its karak and masala chai line',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.marassigroup.com/en/products/tea-break-karak-masala-chai',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Tea Break» is Marassi Group\'s chai line. Turkish, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX704)'
+  },
+  {
+    id: 'BX705-001',
+    brand: 'Mitra',
+    company: 'Mitra for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.mitraegypt.com/ar/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mitra» is Mitra\'s FreeGo drink. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX705)'
+  },
+  {
+    id: 'BX705-003',
+    brand: 'Ajwan',
+    company: 'Ajwan Dates (Saudi Arabia)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.ajwandates.com/index.php/product/ajwan-dates-900g-saudi-rotab-sokary-dates',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Ajwan» is Ajwan Dates\' date packs. Saudi, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX705)'
+  },
+  {
+    id: 'BX706-001',
+    brand: 'Victoria',
+    company: 'Pasta Regina (Cairo, Egypt) — Victoria is its pasta brand',
+    tier: 'egypt-local-verified',
+    source: 'https://pastaregina.com/corporate/our-brands/victoria/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Victoria» is Victoria pasta. Egyptian, so not boycotted. Not Victoria\'s Secret, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
+    id: 'BX706-002',
+    brand: 'Greeny',
+    company: 'Greeny Holding — Greeny for Manufacturing (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://greenyholding.com/greeny-for-manufacturing',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Greeny» is Greeny\'s frozen strawberries. Egyptian, so not boycotted. Not Green\'s, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
+    id: 'BX706-003',
+    brand: 'Emirates Gardens',
+    company: 'Emirates Gardens Agricultural Sole Proprietorship L.L.C. (Abu Dhabi, UAE)',
+    tier: 'not-boycotted-verified',
+    source: 'https://emirates-gardens.com/en/contact.php',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Emirates Gardens» is the Abu Dhabi dairy company\'s cheese. Emirati, so not boycotted. Not the «Emirates» row, which is a different company.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
+    id: 'BX706-004',
+    brand: 'Hana',
+    company: 'Gold Foods Egypt — Hana is its frozen molokhia brand',
+    tier: 'egypt-local-verified',
+    source: 'https://www.gf-egypt.com/products/frozen-molokhia',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hana» is Gold Foods Egypt\'s molokhia. Egyptian, so not boycotted. Not Hania, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
     id: 'BX71-001',
     brand: 'Pampers',
     company: 'Procter & Gamble Co. (US)',
@@ -19942,9 +20118,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Flake',
     company: 'Cadbury / Mondelez International (US)',
     tier: 'us-parent-rule',
-    source: '',
+    source: 'https://www.cadbury.co.uk/products/brands/flake/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): the Cadbury Flake product page names the product, and Mondelez International\'s own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01.',
     tierSource: 'transcript'
   },
   {
@@ -20145,9 +20321,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Milky Way',
     company: 'Mars, Incorporated (US)',
     tier: 'us-parent-rule',
-    source: '',
+    source: 'https://www.mars.com/our-brands',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): Mars Incorporated\'s own brand index lists Milky Way, the same page the corpus already relies on for M&M\'s (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product\'s page and is not reused.',
     tierSource: 'transcript'
   },
   {
@@ -20302,10 +20478,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'MIG462-077',
     brand: 'Puritan\'s Pride',
     company: 'Puritan\'s Pride (Holbrook NY; listed under Nestlé Health Science) (US)',
-    tier: 'us-parent-rule',
-    source: '',
+    tier: 'parent-company-rule',
+    source: 'https://www.nestlehealthscience.com/brands/puritans-pride',
     checkedAt: '2026-12-10',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan\'s Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
+    note: 'Factor that decided it: the parent, Nestlé Health Science (Nestlé), which Ahmed ruled boycotted. Source restored 17 December 2026 (BX702): Nestlé Health Science\'s own brand page lists Puritan\'s Pride, so the page proves the ownership the rule turns on. The row was on us-parent-rule, which was the wrong basis — the parent is Swiss, not American; the verdict does not change, only the factor recorded for it. The page removed in BX-CITE-01 was a Nestlé water page for a different product and is not reused.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -20425,16 +20601,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-093',
-    brand: 'Veet Pure',
-    company: 'Reckitt (UK/NL) (UK)',
-    tier: 'albadeel-boycott-list',
-    source: '',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-094',
     brand: 'Venus Gillette',
     company: 'Procter & Gamble (US)',
@@ -20462,16 +20628,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.whitecastle.com/about-us/our-history',
     checkedAt: '2026-12-10',
     note: 'Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article, which is not an official source. Replaced with the company own history page at https://www.whitecastle.com/about-us/our-history, read live, which states that in 1921 Billy Ingram launched a family-owned business selling five-cent square hamburgers. Ownership and state, read the same day from the Delaware Division of Corporations name search: WHITE CASTLE SYSTEM, INC., file number 336316, formed 1 October 1934, Corporation, registered agent Computershare Entity Solutions (Delaware) Ltd, and the record carries OHIO as its state. Stated limit: Delaware publishes no stable per-entity URL, so that record is cited by file number here rather than by link, and the row source is the company own page.',
-    tierSource: 'transcript'
-  },
-  {
-    id: 'MIG462-099',
-    brand: 'Wilkinson',
-    company: 'Edgewell Personal Care (US)',
-    tier: 'us-parent-rule',
-    source: '',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'transcript'
   },
   {

@@ -1,0 +1,86 @@
+{
+ "batch": "BX706",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX706-001",
+   "name": "Victoria (Victoria pasta, Pasta Regina, Egypt)",
+   "display": "Victoria",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Pasta Regina (Cairo, Egypt) — Victoria is its pasta brand",
+   "action": "add",
+   "sources": [
+    "https://pastaregina.com/corporate/our-brands/victoria/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Pasta Regina's own site calls Victoria one of its pasta brands, says it is the only semolina milling producer in Egypt, and gives a Cairo address (Sheraton Heliopolis).",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Victoria» is Victoria pasta. Egyptian, so not boycotted. Not Victoria's Secret, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Pasta Regina's own brand page with the Cairo address; confidence high"
+  },
+  {
+   "id": "BX706-002",
+   "name": "Greeny (frozen fruit and vegetables, Egypt)",
+   "display": "Greeny",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Greeny Holding — Greeny for Manufacturing (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://greenyholding.com/greeny-for-manufacturing"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the company's own manufacturing page sells frozen fruit and vegetables as «Greeny Egypt».",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Greeny» is Greeny's frozen strawberries. Egyptian, so not boycotted. Not Green's, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Greeny's own manufacturing page naming Greeny Egypt; confidence medium-high"
+  },
+  {
+   "id": "BX706-003",
+   "name": "Emirates Gardens (cheese, Abu Dhabi)",
+   "display": "Emirates Gardens",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Emirates Gardens Agricultural Sole Proprietorship L.L.C. (Abu Dhabi, UAE)",
+   "action": "add",
+   "sources": [
+    "https://emirates-gardens.com/en/contact.php"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Emirati — the company's own contact page gives an Abu Dhabi address, a UAE phone and a UAE PO box.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Emirates Gardens» is the Abu Dhabi dairy company's cheese. Emirati, so not boycotted. Not the «Emirates» row, which is a different company.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own contact page with the Abu Dhabi address; confidence high"
+  },
+  {
+   "id": "BX706-004",
+   "name": "Hana (Hana molokhia, Gold Foods Egypt)",
+   "display": "Hana",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Gold Foods Egypt — Hana is its frozen molokhia brand",
+   "action": "add",
+   "sources": [
+    "https://www.gf-egypt.com/products/frozen-molokhia"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Gold Foods Egypt's own product page carries the Hana frozen molokhia the catalogue lists.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Hana» is Gold Foods Egypt's molokhia. Egyptian, so not boycotted. Not Hania, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Gold Foods Egypt's own product page; confidence medium-high"
+  }
+ ]
+}

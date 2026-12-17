@@ -4697,7 +4697,8 @@
    "aliases": [
     "شيبسي",
     "Chipsy شيبسي",
-    "Forno Chipsy"
+    "Forno Chipsy",
+    "Chepsy"
    ],
    "bo": "yes",
    "owner": "PepsiCo (US - Chipsy is PepsiCo Egypt's chips brand; basis: PepsiCo's own 10-K, BX89)",
@@ -7140,7 +7141,8 @@
     "كورونا للشوكولاتة",
     "Corona Chocolate & Biscuits",
     "Corona Dark Chocolate",
-    "كورونا شوكولاتة"
+    "كورونا شوكولاتة",
+    "Corona Milk chocolate"
    ],
    "bo": "no",
    "owner": "Sami Saad / Sonid Group (Egypt)",
@@ -7156,7 +7158,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Corona (founded 1919, Alexandria) is owned by Sami Saad's Sonid Group, Egyptian (ar.wikipedia + company LinkedIn). Egyptian-owned = NO. Retails on amazon.eg. Ownership documented by the Egyptian Businessmen’s Association company record (eba.org.eg, comp_id 344), which names Sonid, Saad and Corona together, and by two press accounts of Corona’s revival (Ahram Online and Business Forward, each naming Corona with Saad) - both read live 5 December 2026 (BX393-CORONA). The brand has no corporate site naming its owner: corona.eg is the product site and does not mention Sonid. The basis therefore rests on the association record and the press, not on a company page. The bundled identity row for this brand named the company as \"Alexandria Confectionery & Chocolate (Soneed Group)\": the same company under two spellings of Sonid, which the company history (privatised 2000, bought by Sonid Group / Eng. Sami Saad) records, so this row replaces it rather than sitting beside it.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 2026-12-05): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 2026-12-05: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 2026-12-06 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app's own brand string, Corona (chocolate), on 2026-12-06 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.) Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the brand domain does not resolve, and Egypt's commercial registry has no free public search. Verdict unchanged; listed for a data decision.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 2026-12-05): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 2026-12-05: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 2026-12-06 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app's own brand string, Corona (chocolate), on 2026-12-06 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.) Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the brand domain does not resolve, and Egypt's commercial registry has no free public search. Verdict unchanged; listed for a data decision. 2026-12-17 (BX703): the bare token «Corona» stays unanswered; the two catalogue rows that carried it were narrowed to «Corona Chocolate», which reaches this row through its display name.",
    "app_brand": "Corona (chocolate)",
    "tierSource": "inferred-from-note",
    "display": "Corona (chocolate)"
@@ -7640,7 +7642,9 @@
    "aliases": [
     "فرج الله",
     "فرجالو",
-    "faragello"
+    "faragello",
+    "Fargello",
+    "Fragello"
    ],
    "bo": "no",
    "owner": "Faragalla Group (Egypt)",
@@ -7730,7 +7734,8 @@
    "id": "BX161-004",
    "name": "Novartis / نوفارتيس (parent)",
    "aliases": [
-    "نوفارتيس"
+    "نوفارتيس",
+    "نوفارتس"
    ],
    "bo": "yes",
    "owner": "Novartis (Switzerland)",
@@ -28134,7 +28139,8 @@
     "Galaxy chocolate",
     "جالاكسي",
     "شوكولاتة جالاكسي",
-    "Galaxy"
+    "Galaxy",
+    "Galaxy Fusions"
    ],
    "bo": "yes",
    "owner": "Mars, Incorporated (US) - Mars Wrigley Israel Ltd, reg. 512478041 (read live today)",
@@ -30062,7 +30068,8 @@
     "هارفيست",
     "هارفست",
     "Harvest",
-    "Harvest Foods"
+    "Harvest Foods",
+    "هارفست فوودز"
    ],
    "bo": "no",
    "owner": "Harvest Foods (Egypt, private shareholding company founded 1998)",
@@ -30136,7 +30143,8 @@
    "aliases": [
     "إيطاليانو",
     "ايطاليانو",
-    "Italiano"
+    "Italiano",
+    "Italiano Plus"
    ],
    "bo": "no",
    "owner": "Savola Group (Saudi Arabia)",
@@ -30210,7 +30218,8 @@
     "Dina Farms",
     "Dina Farm",
     "Dina farms juic3",
-    "مزارع دينا"
+    "مزارع دينا",
+    "DINA'S FARM"
    ],
    "bo": "no",
    "owner": "Dina Farms (Egypt), a Qalaa Holdings company",
@@ -30505,7 +30514,8 @@
    "aliases": [
     "جهينة",
     "Juhayna",
-    "Juhayna Pure"
+    "Juhayna Pure",
+    "Juhaina"
    ],
    "bo": "no",
    "owner": "Juhayna Food Industries (Egypt, listed on the Egyptian exchange as JUFO)",
@@ -31150,7 +31160,8 @@
     "كاليفورنيا جاردن",
     "حدائق كاليفورنيا",
     "California Garden",
-    "California Gardens"
+    "California Gardens",
+    "حداءق كاليفورنيا"
    ],
    "bo": "yes",
    "owner": "Americana Foods / Americana Solutions (Americana Group), acquired 2024",
@@ -31925,7 +31936,8 @@
    "aliases": [
     "دولفين",
     "دولفين تونة",
-    "Dolphin"
+    "Dolphin",
+    "Dolohin"
    ],
    "bo": "no",
    "owner": "AM Group Misr (Egyptian trading and food company, Cairo, established 1995)",
@@ -34906,7 +34918,9 @@
     "Good France by Ilou",
     "Ilou",
     "Good France",
-    "جود فرانس"
+    "جود فرانس",
+    "Good Francs",
+    "Good Franco"
    ],
    "bo": "no",
    "owner": "Soreal (France), through Soreal ME&NA, its Egyptian factory",
@@ -38087,7 +38101,8 @@
    "id": "BX52-002",
    "name": "Jaguar / جاجوار (snacks, Egypt)",
    "aliases": [
-    "جاجوار"
+    "جاجوار",
+    "Jaguar Prime"
    ],
    "bo": "no",
    "owner": "Egypt Foods Group",
@@ -38758,7 +38773,8 @@
    "checkedAt": "2026-12-05",
    "aliases": [
     "Himalaya",
-    "هيمالايا"
+    "هيمالايا",
+    "HlmalaYa"
    ],
    "tierSource": "transcript",
    "display": "Himalaya"
@@ -41243,7 +41259,8 @@
     "Cadbury Dairy Milk",
     "كادبوري",
     "كادبوري ديري ميلك",
-    "Cadbury"
+    "Cadbury",
+    "كادبري"
    ],
    "bo": "yes",
    "owner": "Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)",
@@ -41839,7 +41856,8 @@
    "aliases": [
     "McVitie's",
     "ماكفيتيز",
-    "بسكويت ماكفيتيز"
+    "بسكويت ماكفيتيز",
+    "Mcvitirs"
    ],
    "bo": "no",
    "owner": "pladis (Yildiz Holding, Turkey) - per pladis' own about page",
@@ -41967,7 +41985,8 @@
    "name": "Indomie / اندومي (instant noodles, Egypt)",
    "aliases": [
     "اندومي",
-    "إندومي"
+    "إندومي",
+    "Indome"
    ],
    "bo": "no",
    "owner": "Indofood Sukses Makmur (Indonesia); Egyptian market served by licensed local manufacture (Salem Wazran Abu Atta) per the brand's own Egyp...",
@@ -43300,7 +43319,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Iliada is an Agrovim olive-oil brand: Agrovim's own site carries ILIADA as its Kalamata PDO and Greek extra virgin olive oil brand, and the brand's own site describes Greek olive oil, olives and dried figs sold since 1964. Agrovim S.A. is a Greek company, Greek ownership is not a boycott condition, and no Israeli owner, plant or stake was found. Carrefour Egypt lists Iliada extra virgin and organic olive oil.",
    "checkedAt": "2026-12-05",
-   "note": "New brand from the Carrefour Egypt olive-oil shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.",
+   "note": "New brand from the Carrefour Egypt olive-oil shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded. 2026-12-17 (BX702): the catalogue spelling «Iliaa» resolves here; no verdict or source change.",
    "type": "brand",
    "tierSource": "inferred-from-note",
    "display": "Iliada"
@@ -46685,8 +46704,11 @@
    "bo": "yes",
    "owner": "Cadbury / Mondelez International (US)",
    "action": "add",
-   "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "sources": [
+    "https://www.cadbury.co.uk/products/brands/flake/",
+    "https://www.mondelezinternational.com/our-brands/cadbury/"
+   ],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): the Cadbury Flake product page names the product, and Mondelez International's own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47498,8 +47520,10 @@
    "bo": "yes",
    "owner": "Mars, Incorporated (US)",
    "action": "add",
-   "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "sources": [
+    "https://www.mars.com/our-brands"
+   ],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): Mars Incorporated's own brand index lists Milky Way, the same page the corpus already relies on for M&M's (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product's page and is not reused.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47746,7 +47770,8 @@
     "نستله",
     "نسلة",
     "nestlé",
-    "Nestle nutrition"
+    "Nestle nutrition",
+    "Nesle"
    ],
    "tierSource": "transcript",
    "display": "Nestlé",
@@ -48120,10 +48145,12 @@
    "bo": "yes",
    "owner": "Puritan's Pride (Holbrook NY; listed under Nestlé Health Science) (US)",
    "action": "add",
-   "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan's Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
-   "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
+   "sources": [
+    "https://www.nestlehealthscience.com/brands/puritans-pride"
+   ],
+   "note": "Factor that decided it: the parent, Nestlé Health Science (Nestlé), which Ahmed ruled boycotted. Source restored 2026-12-17 (BX702): Nestlé Health Science's own brand page lists Puritan's Pride, so the page proves the ownership the rule turns on. The row was on us-parent-rule, which was the wrong basis — the parent is Swiss, not American; the verdict does not change, only the factor recorded for it. The page removed in BX-CITE-01 was a Nestlé water page for a different product and is not reused.",
+   "tier": "parent-company-rule",
+   "tier_basis": "YES under the parent-company rule Ahmed stated on 29 November 2026 («اي حاجة الشركة الام مقاطعة ف اللي تحتها مقاطعة»), applied through the parent he named himself as boycotted: Nestlé (Nescafé under Nestlé, 29 November). Puritan's Pride is listed as a brand of Nestlé Health Science, so the brand is boycotted with its parent, whatever the brand's own country of origin.",
    "checkedAt": "2026-12-10",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -48597,9 +48624,9 @@
    "name": "Veet Pure",
    "bo": "yes",
    "owner": "Reckitt (UK/NL) (UK)",
-   "action": "add",
+   "action": "retire",
    "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "note": "RETIRED, duplicate: BX74-001 answers Veet with a source (Reckitt Benckiser (Near East) Ltd, Israeli subsidiary, plus the brand's own product pages), and BX258-009/BX258-010 carry the product lines. Both rows say yes. Two rows for one brand make the answer depend on load order. Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48616,7 +48643,9 @@
    "sources_before": [
     "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/"
    ],
-   "sources_after": []
+   "sources_after": [],
+   "superseded_by": "BX74-001",
+   "retired_into": "BX74-001"
   },
   {
    "id": "MIG462-094",
@@ -48772,9 +48801,9 @@
    "name": "Wilkinson",
    "bo": "yes",
    "owner": "Edgewell Personal Care (US)",
-   "action": "add",
+   "action": "retire",
    "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "note": "RETIRED, duplicate: BX79-002 answers Wilkinson Sword with Edgewell Personal Care's own SEC 10-K, and Edgewell's brand page lists Wilkinson Sword. Both rows say yes. Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48793,7 +48822,9 @@
    "sources_before": [
     "https://albadeel.org/carefree-%d9%83%d9%8a%d8%b1%d9%81%d8%b1%d9%8a/"
    ],
-   "sources_after": []
+   "sources_after": [],
+   "superseded_by": "BX79-002",
+   "retired_into": "BX79-002"
   },
   {
    "id": "MIG462-100",
@@ -50240,7 +50271,8 @@
    "aliases": [
     "Flaminco Snacks",
     "Krispers by Flaminco",
-    "Flamineo"
+    "Flamineo",
+    "Krispers by Flamingo"
    ],
    "bo": "no",
    "owner": "Flaminco Snack Manufacturing Co. (Egypt)",
@@ -50919,9 +50951,10 @@
     "نعمان",
     "بطاطس نعمان",
     "الشركة اليمنية لصناعة الأغذية الخفيفة",
-    "الشركة اليمنية لصناعة المواد الغذائية"
+    "الشركة اليمنية لصناعة المواد الغذائية",
+    "Yemeni Company for Snack Food Industries"
    ],
-   "note": "Ruled from the company's own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company's own name; the products it carries are بطاطس نعمان, which this site shows as its own.",
+   "note": "Ruled from the company's own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company's own name; the products it carries are بطاطس نعمان, which this site shows as its own. 2026-12-17 (BX705): the catalogue carries the company name in a second spelling; it was added as an alias, and the company's own site as a second source. Verdict unchanged.",
    "tier_basis": "No leg of Ahmed's criteria is met: the owner named here is not Israeli and no Israeli parent, stake or registered entity is claimed on the row.",
    "ruling_quote": "«شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة» — the making of children's snacks drew the attention of the Al Aqel trading group, and for that purpose the Yemeni Company for Light Food Industries was established.",
    "ruling_source_page": "Yemeni Company for Light Food Industries, عن الشركة (About the company), read live"
@@ -51138,7 +51171,8 @@
    "display": "Kettle Cooked Potatoes Jalapeno",
    "note": "Barcode 6223015761825 passes the EAN check digit. Open Food Facts records it under the brand string \"Raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category.",
    "aliases": [
-    "kettle cooked potatoes"
+    "kettle cooked potatoes",
+    "Raw Kettle Cooked potatoes"
    ]
   },
   {
@@ -53426,7 +53460,9 @@
    "id": "BX601-054",
    "name": "El Shanawany",
    "display": "El Shanawany",
-   "aliases": [],
+   "aliases": [
+    "Shanawany"
+   ],
    "bo": "no",
    "owner": "Shanawany Group (Egypt)",
    "action": "add",
@@ -54028,7 +54064,9 @@
    "id": "BX601-083",
    "name": "الحارة",
    "display": "الحارة",
-   "aliases": [],
+   "aliases": [
+    "اليحارة"
+   ],
    "bo": "no",
    "owner": "Al Hara (Egypt)",
    "action": "add",
@@ -54833,7 +54871,9 @@
    "id": "BX601-122",
    "name": "Challenger Nutrition",
    "display": "Challenger Nutrition",
-   "aliases": [],
+   "aliases": [
+    "Challenger"
+   ],
    "bo": "yes",
    "owner": "Challenger Nutrition LLC (Wilmington, Delaware, US)",
    "action": "add",
@@ -55876,7 +55916,9 @@
    "id": "BX541-179",
    "name": "Al Tahhan",
    "display": "Al Tahhan",
-   "aliases": [],
+   "aliases": [
+    "Al Tahhan Golden Dates"
+   ],
    "bo": "no",
    "owner": "El Tahan Golden Dates (New Valley, Egypt)",
    "action": "add",
@@ -56146,7 +56188,9 @@
    "id": "BX541-028",
    "name": "The Good Habits",
    "display": "The Good Habits",
-   "aliases": [],
+   "aliases": [
+    "The Good Habits BOOST"
+   ],
    "bo": "no",
    "owner": "Capi Foods International (headquartered in the UK; Egypt headquarters and production facility)",
    "action": "add",
@@ -56237,13 +56281,15 @@
    "action": "add",
    "sources": [
     "https://www.ui-investissement.com/investissement/daco-bello/",
-    "https://dacobello.com/en/pages/notre-histoire"
+    "https://dacobello.com/en/pages/notre-histoire",
+    "https://dacobello.com/pages/amandes-de-france",
+    "https://dacobello.com/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. nationality: French family company; independent source: investor press release naming the French company and its founding family",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX702): the catalogue spelling «Dacco bello» resolves to this row; the company's own site was added as a second source (it states the 1974 French dried-fruit house and the French almond chain). Verdict unchanged.",
    "tierSource": "transcript",
    "sourceGrade": "press",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -56691,7 +56737,9 @@
    "id": "BX541-207",
    "name": "Novogen",
    "display": "Novogen",
-   "aliases": [],
+   "aliases": [
+    "Novogen Pharma"
+   ],
    "bo": "no",
    "owner": "Novogen Pharma (Egypt)",
    "action": "add",
@@ -56885,14 +56933,14 @@
    "owner": "Badawy Group for Food Industries (Egypt) - El Arosa tea",
    "action": "add",
    "sources": [
-    "http://www.badawygroup.net/",
+    "https://www.badawygroup.net/",
     "https://foodsfromegypt.org/exhibitors/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. nationality: Egyptian company",
    "checkedAt": "2026-12-16",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 2026-12-17 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.",
    "tierSource": "transcript",
    "sourceGrade": "owner site + Egyptian export council exhibitor list",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -57447,7 +57495,10 @@
    "id": "BX541-047",
    "name": "Delimore",
    "display": "Delimore",
-   "aliases": [],
+   "aliases": [
+    "Delomore",
+    "Delimere"
+   ],
    "bo": "no",
    "owner": "Forresters Ltd, Warrington, United Kingdom",
    "action": "add",
@@ -57509,7 +57560,9 @@
    "id": "BX541-053",
    "name": "Elmtbkh Elmasry",
    "display": "Elmtbkh Elmasry",
-   "aliases": [],
+   "aliases": [
+    "Elmtbkh"
+   ],
    "bo": "no",
    "owner": "Al Doha Co. for Food Stuff, 10th of Ramadan, Sharqia, Egypt",
    "action": "add",
@@ -57824,14 +57877,14 @@
    "owner": "Qaha for Preserved Foods, subsidiary of the Holding Company for Food Industries (Egyptian state)",
    "action": "add",
    "sources": [
-    "http://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9",
+    "https://expoegypt.gov.eg/co/%D9%82%D9%87%D8%A7-%D9%84%D9%84%D8%A7%D8%BA%D8%B0%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%81%D9%88%D8%B8%D8%A9",
     "https://kahafoods.com/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. nationality: Egyptian state-owned food company",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Source scheme fixed 2026-12-17 (BX703): the page answers over https (read live), so the sources page prints the link instead of saying the host serves no TLS.",
    "tierSource": "transcript",
    "sourceGrade": "registry-or-filing",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -58500,7 +58553,9 @@
    "id": "BX541-104",
    "name": "Wunder",
    "display": "Wunder",
-   "aliases": [],
+   "aliases": [
+    "Wunder Chocolate"
+   ],
    "bo": "no",
    "owner": "LifeSnacks (Egypt) - Wunder and Scrunch brands",
    "action": "add",
@@ -58541,7 +58596,9 @@
    "id": "BX541-106",
    "name": "Dara’s Ice Cream",
    "display": "Dara’s Ice Cream",
-   "aliases": [],
+   "aliases": [
+    "Dara's"
+   ],
    "bo": "no",
    "owner": "Dara's Ice Cream, Egypt (since 2018)",
    "action": "add",
@@ -59363,7 +59420,9 @@
    "id": "BX701-010",
    "name": "Healthy Spread (Egypt)",
    "display": "Healthy Spread",
-   "aliases": [],
+   "aliases": [
+    "Healthy Spread Kids"
+   ],
    "bo": "no",
    "owner": "Healthy Spread (Egypt)",
    "action": "add",
@@ -59432,7 +59491,9 @@
    "id": "BX701-013",
    "name": "Skin Clinic (Eva Cosmetics, Egypt)",
    "display": "Skin Clinic",
-   "aliases": [],
+   "aliases": [
+    "Eva skin Clinic"
+   ],
    "bo": "no",
    "owner": "Eva Cosmetics / EVA Group (Cairo, Egypt)",
    "action": "add",
@@ -59471,6 +59532,427 @@
    "tierSource": "verdict pass 17 Dec 2026 (BX701)",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Florentine's own store page for the exact product; confidence medium"
+  },
+  {
+   "id": "BX702-001",
+   "name": "Lacura (ALDI own brand, Germany)",
+   "display": "Lacura",
+   "aliases": [],
+   "bo": "no",
+   "owner": "ALDI Nord (Germany) — Lacura is its own cosmetics brand",
+   "action": "add",
+   "sources": [
+    "https://www.aldi-nord.de/sortiment/aldi-eigenmarken/lacura.html"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: German — ALDI Nord's own site lists Lacura as its cosmetics own-brand («Die Kosmetik-Eigenmarke bei ALDI Nord»). German retailer, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Lacura» is ALDI's own cosmetics brand. German, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "ALDI Nord's own brand page names Lacura as its own brand; confidence high"
+  },
+  {
+   "id": "BX702-002",
+   "name": "Damla (Tayaş Gıda, Turkey)",
+   "display": "Damla",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Tayaş Gıda (Turkey) — Damla is its soft-candy brand",
+   "action": "add",
+   "sources": [
+    "https://www.tayas.com.tr/urunler/kategori/sekerler/yumusak-sekerler/damla/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Turkish — Tayaş Gıda's own product page carries Damla under its soft-candy range. Turkish company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Damla» is Tayaş's sour-belt candy. Turkish, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Tayaş Gıda's own product page for Damla; confidence high"
+  },
+  {
+   "id": "BX702-003",
+   "name": "Dacco bello (Daco Bello, France)",
+   "display": "Dacco bello",
+   "aliases": [
+    "Daco Bello"
+   ],
+   "bo": "no",
+   "owner": "Daco Bello (France) — dried fruit and nuts, since 1974",
+   "action": "retire",
+   "sources": [
+    "https://dacobello.com/pages/amandes-de-france",
+    "https://dacobello.com/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: French — the company's own site presents Daco Bello as a French dried-fruit house since 1974, built on a French almond supply chain («Amandes de France»). French company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "RETIRED, duplicate: BX541-035 already answers Daco Bello with the same verdict (no) and a French business-directory source, and this pass added the company's own site to it. The catalogue token is spelled «Dacco bello»; the retirement moves that spelling onto BX541-035 so the token resolves there.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Daco Bello's own site states the 1974 French company and the French almond chain; confidence high",
+   "retired_into": "BX541-035"
+  },
+  {
+   "id": "BX702-004",
+   "name": "Iliaa (ILIADA, Agrovim, Greece)",
+   "display": "Iliaa",
+   "aliases": [
+    "ILIADA",
+    "Iliada"
+   ],
+   "bo": "no",
+   "owner": "Agrovim S.A. (Greece) — ILIADA is its olive-oil brand",
+   "action": "retire",
+   "sources": [
+    "https://www.agrovim.gr/iliada-olive-oil/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Greek — Agrovim's own site carries ILIADA olive oils and olives. Greek company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "RETIRED, duplicate: BX424-004 answers Iliada (olive oil, Greece) with the same verdict (no) and the same source, Agrovim's own ILIADA page. The catalogue token is spelled «Iliaa»; the retirement moves that spelling onto BX424-004 so the token resolves there.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Agrovim's own ILIADA page; confidence high",
+   "retired_into": "BX424-004"
+  },
+  {
+   "id": "BX702-005",
+   "name": "Donath (Donath-Mühle, Germany)",
+   "display": "Donath",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Donath-Mühle, Bad Wörishofen (Germany)",
+   "action": "add",
+   "sources": [
+    "https://donath-muehle.de/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: German — Donath-Mühle's own site is the Bad Wörishofen mill, organic and biodynamic for over 70 years. German company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Donath» is Donath-Mühle's oats. German, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The mill's own site names Bad Wörishofen and the 70-year organic mill; confidence high"
+  },
+  {
+   "id": "BX702-006",
+   "name": "danisa (Danisa butter cookies, Mayora, Indonesia)",
+   "display": "danisa",
+   "aliases": [
+    "Danisa"
+   ],
+   "bo": "no",
+   "owner": "Mayora Group (Indonesia) — Danisa is its butter-cookie brand",
+   "action": "add",
+   "sources": [
+    "https://www.mayora.com/en/our-brands/biscuit/danisa"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Indonesian — Mayora's own brand page carries Danisa butter cookies. Indonesian company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «danisa» is Mayora's Danisa butter cookies (a Danish recipe made by the Indonesian group, not a Danish company). Indonesian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Mayora's own brand page; confidence high"
+  },
+  {
+   "id": "BX702-007",
+   "name": "Empower (electrolyte drinks, Egypt)",
+   "display": "Empower",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Empower (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://empower.eg/pages/about-us"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the brand's own about page describes Egyptian-made hydration drinks and Egyptian craftsmanship.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Empower» is the Egyptian electrolyte drink. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own about page; confidence high"
+  },
+  {
+   "id": "BX702-008",
+   "name": "Golden Nuts (Egypt)",
+   "display": "Golden Nuts",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Golden Nuts for Agricultural Development (Abu Hammad, Sharqia, Egypt)",
+   "action": "add",
+   "sources": [
+    "https://goldenuts-egy.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the company's own site gives an Egyptian address and phone (Abu Hammad, Sharqia) and sells peanuts and nuts from Egyptian agriculture.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Golden Nuts» is the Egyptian nut company. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own site with its Sharqia address; confidence high"
+  },
+  {
+   "id": "BX702-009",
+   "name": "Good Inside (prebiotic water, Egypt)",
+   "display": "Good Inside",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Good Inside (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://www.goodinside.life/ar/pages/about-us"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the brand's own about page calls it Egypt's first prebiotic-fibre water and marks it «صنع في مصر».",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Good Inside» is the Egyptian prebiotic water. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own about page with the made-in-Egypt line; confidence high"
+  },
+  {
+   "id": "BX702-010",
+   "name": "Hot & Crispy (IFCG, Egypt)",
+   "display": "Hot & Crispy",
+   "aliases": [],
+   "bo": "no",
+   "owner": "IFCG (Egypt) — Hot & Crispy is its potato-wedge line",
+   "action": "add",
+   "sources": [
+    "https://ifcgegypt.com/product/hot-crispy-wedges/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — IFCG's own site carries the Hot & Crispy wedges as one of its products, from an Egyptian food company.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Hot & Crispy» is IFCG's frozen potato-wedge line. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "IFCG's own product page; confidence medium-high"
+  },
+  {
+   "id": "BX702-011",
+   "name": "Las Vegan (Egypt)",
+   "display": "Las Vegan",
+   "aliases": [
+    "LAS VEGAB"
+   ],
+   "bo": "no",
+   "owner": "Las Vegan (Egypt, founded 2021)",
+   "action": "add",
+   "sources": [
+    "https://lasvegan.io/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the brand's own site describes a plant-based food business starting its work in Egypt.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Las Vegan» is the Egyptian plant-based meat brand. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own site; confidence medium-high"
+  },
+  {
+   "id": "BX704-001",
+   "name": "nile (Nile Egyptian, frozen vegetables)",
+   "display": "nile",
+   "aliases": [
+    "Nile Egyptian",
+    "نيل المصرية"
+   ],
+   "bo": "no",
+   "owner": "Nile Egyptian for Frozen Vegetables (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://nileegyptian1.com/ar/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the company's own site sells frozen okra, molokhia and strawberries as an Egyptian frozen-vegetables producer.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «nile» is Nile Egyptian's frozen vegetables (bamiya, minced molokhia). Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX704)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own Arabic site; confidence medium-high"
+  },
+  {
+   "id": "BX704-002",
+   "name": "Tea Break (karak and masala chai, Marassi Group)",
+   "display": "Tea Break",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Marassi Group (Turkey) — Tea Break is its karak and masala chai line",
+   "action": "add",
+   "sources": [
+    "https://www.marassigroup.com/en/products/tea-break-karak-masala-chai"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Turkish — Marassi Group's own product page carries Tea Break karak and masala chai, and the group's contact line is Turkish (+90). Turkish company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Tea Break» is Marassi Group's chai line. Turkish, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX704)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Marassi Group's own product page and Turkish contact line; confidence medium"
+  },
+  {
+   "id": "BX705-001",
+   "name": "Mitra (Mitra for Food Industries, Egypt)",
+   "display": "Mitra",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Mitra for Food Industries (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://www.mitraegypt.com/ar/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Mitra for Food Industries' own site carries the FreeGo drinks the catalogue lists, as an Egyptian food manufacturer.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Mitra» is Mitra's FreeGo drink. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX705)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own Arabic site; confidence medium-high"
+  },
+  {
+   "id": "BX705-002",
+   "name": "الشركة اليمنية لصناعة المواد الغذائية الخفيفة (Yemeni snack food)",
+   "display": "الشركة اليمنية لصناعة المواد الغذائية الخفيفة",
+   "aliases": [
+    "الشركة اليمنية لصناعة الأغذية الخفيفة",
+    "Yemeni Company for Snack Food Industries"
+   ],
+   "bo": "no",
+   "owner": "الشركة اليمنية لصناعة الأغذية الخفيفة — a Al-Aqel trading group company (Yemen)",
+   "action": "retire",
+   "sources": [
+    "https://yemensnackfood.com/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Yemeni — the company's own site says it was set up by the Al-Aqel trading group to make children's snack foods in Yemen, and carries the Naaman chips the catalogue lists.",
+   "checkedAt": "2026-12-17",
+   "note": "RETIRED, duplicate: BX511-016 already answers this company (the Yemeni Company for Light Food Industries, Al-Aqel group) with the same verdict and a source. The retirement moves the catalogue spelling onto that row.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX705)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own Arabic site naming the Al-Aqel group; confidence medium-high",
+   "retired_into": "BX511-016"
+  },
+  {
+   "id": "BX705-003",
+   "name": "Ajwan (Saudi dates)",
+   "display": "Ajwan",
+   "aliases": [
+    "Ajwan Dates"
+   ],
+   "bo": "no",
+   "owner": "Ajwan Dates (Saudi Arabia)",
+   "action": "add",
+   "sources": [
+    "https://www.ajwandates.com/index.php/product/ajwan-dates-900g-saudi-rotab-sokary-dates"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Saudi — Ajwan Dates' own store sells Saudi Rotab Sokary dates under the Ajwan name. Saudi company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Ajwan» is Ajwan Dates' date packs. Saudi, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX705)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own store page naming the Saudi dates; confidence medium"
+  },
+  {
+   "id": "BX706-001",
+   "name": "Victoria (Victoria pasta, Pasta Regina, Egypt)",
+   "display": "Victoria",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Pasta Regina (Cairo, Egypt) — Victoria is its pasta brand",
+   "action": "add",
+   "sources": [
+    "https://pastaregina.com/corporate/our-brands/victoria/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Pasta Regina's own site calls Victoria one of its pasta brands, says it is the only semolina milling producer in Egypt, and gives a Cairo address (Sheraton Heliopolis).",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Victoria» is Victoria pasta. Egyptian, so not boycotted. Not Victoria's Secret, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Pasta Regina's own brand page with the Cairo address; confidence high"
+  },
+  {
+   "id": "BX706-002",
+   "name": "Greeny (frozen fruit and vegetables, Egypt)",
+   "display": "Greeny",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Greeny Holding — Greeny for Manufacturing (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://greenyholding.com/greeny-for-manufacturing"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the company's own manufacturing page sells frozen fruit and vegetables as «Greeny Egypt».",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Greeny» is Greeny's frozen strawberries. Egyptian, so not boycotted. Not Green's, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Greeny's own manufacturing page naming Greeny Egypt; confidence medium-high"
+  },
+  {
+   "id": "BX706-003",
+   "name": "Emirates Gardens (cheese, Abu Dhabi)",
+   "display": "Emirates Gardens",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Emirates Gardens Agricultural Sole Proprietorship L.L.C. (Abu Dhabi, UAE)",
+   "action": "add",
+   "sources": [
+    "https://emirates-gardens.com/en/contact.php"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Emirati — the company's own contact page gives an Abu Dhabi address, a UAE phone and a UAE PO box.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Emirates Gardens» is the Abu Dhabi dairy company's cheese. Emirati, so not boycotted. Not the «Emirates» row, which is a different company.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own contact page with the Abu Dhabi address; confidence high"
+  },
+  {
+   "id": "BX706-004",
+   "name": "Hana (Hana molokhia, Gold Foods Egypt)",
+   "display": "Hana",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Gold Foods Egypt — Hana is its frozen molokhia brand",
+   "action": "add",
+   "sources": [
+    "https://www.gf-egypt.com/products/frozen-molokhia"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Gold Foods Egypt's own product page carries the Hana frozen molokhia the catalogue lists.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Hana» is Gold Foods Egypt's molokhia. Egyptian, so not boycotted. Not Hania, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Gold Foods Egypt's own product page; confidence medium-high"
   }
  ],
  "batch": "BX522",
@@ -59820,6 +60302,116 @@
     "https://www.flourmasters.com/our-brands"
    ],
    "kind": "decision"
+  },
+  {
+   "name": "Taanayel (dairy)",
+   "reason": "The token is the Lebanese Taanayel Les Fermes name, but the only product under it carries no readable name («ca»), so nothing shows the pack is theirs. Held until a pack is read.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "matera (snack)",
+   "reason": "The name is one letter from the Israeli Materna baby formula, but the product under the token is «tektak», which is not formula. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "weal's (zaatar)",
+   "reason": "The spelling is close to Wall's ice cream, but the product is a zaatar pack — a different maker entirely. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "افندي (popcorn)",
+   "reason": "The spelling matches the Fendi fashion house, but the product is popcorn. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "El Doha Selections",
+   "reason": "The name suggests Al Doha's selection line, but the only product under the token is oat flakes, which Al Doha (rice, pasta, pulses) does not clearly make. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Halawani (snacks)",
+   "reason": "The product is a crunchy spicy strip, and Halwani Bros (halawa, tahini, jam) does not clearly make it. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "هارفست فوودز (ش.م.م)",
+   "reason": "The token folds to Harvest Foods, but its only product is «البوادي», another brand. Held until a pack settles which company made it.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Tasty Bites (mixed vegetables)",
+   "reason": "Frozen mixed vegetables under a name close to the corpus row «Tasty», whose owner imports a different product range. Held until the pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Chipsee (salt chips)",
+   "reason": "A chips brand whose name is close to Chipseco but no record ties the two. Held until the pack or a company record names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Vita Celeiro",
+   "reason": "A Portuguese-sounding name close to Celeiro; no record ties the token to that company. Held until the pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Madina (dates)",
+   "reason": "The token carries Ajwa date packs and the date trade is full of shops selling under the city name; the closest corpus row is ELMADINA, a different company. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Milano (biscuits)",
+   "reason": "The closest row is Deborah Milano, a cosmetics company, which cannot be the maker of a biscuit. Held until the pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Delicia Masreya",
+   "reason": "Close to the corpus row «Masreya» but not the same name, and the product does not settle it. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "New Time Brunch",
+   "reason": "Close to the corpus row «Brunch» but the name carries a second word that may be a different company. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Roarz Jaguar",
+   "reason": "Carries «Jaguar», which the corpus answers as Egypt Foods Group snacks, but the leading word may name another company. Held until a pack settles it.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Yumminess",
+   "reason": "Close to «Yummies» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Cler",
+   "reason": "Close to «Clear» but two letters short and the product does not settle it. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "هيلثي",
+   "reason": "The word means «healthy» and sits next to a corpus row for «هيلتي», a different brand. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "كيتكو",
+   "reason": "Close to «كيكو» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "مارينا",
+   "reason": "Close to «ميرينا» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "الصقر للصناعات الغذائيو",
+   "reason": "The leading word (falcon) differs from the corpus row «الضحى للصناعات الغذائية» (duha); the rest of the name is the generic «for food industries». Held until a pack names the company.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Foodigo",
+   "reason": "Close to «Foodico» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
   }
  ],
  "flags": [
