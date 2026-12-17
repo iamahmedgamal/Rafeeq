@@ -90,8 +90,12 @@ test('the policy pages are answered with no-store, from the middleware that actu
 })
 
 test('browsable pages redirect permanently to the download page (Ahmed 2026-12-15)', () => {
-  assert.match(src, /services\|schools\|transit/)
-  assert.match(src, /new URL\('\/install', url\)/)
+  // 18 Dec: Muse's audit merged the two guide rules into one regex with a language ternary,
+  // so the literal "new URL('/install', url)" is gone while both targets remain. Read the block.
+  const browseAt = src.indexOf('const browsable =')
+  const browseBlock = src.slice(browseAt, browseAt + 320)
+  assert.match(browseBlock, /services\|schools\|transit/)
+  assert.match(browseBlock, /browsable\[1\] \? '\/en\/install' : '\/install'/, 'each language must reach its own download page')
 })
 
 // Ahmed 17 Dec: the panel is a route inside the app (#admin), so a hand-typed /admin lands there instead of the
@@ -113,30 +117,46 @@ test('a hand-typed /admin lands on the in-app panel route', async () => {
 // they redirect to the download page, the same decision the Arabic /schools and /transit already follow. This test
 // pins that split in both directions: the three must be routable, the two must redirect, and any other English path
 // must stay refused. A route that slips back in, or a redirect that quietly disappears, turns it red.
-const EN_PUBLISHED = ['/en/about', '/en/help', '/en/support', '/en/install']
+// 18 Dec: the English privacy and terms pages are published and routable too, so the list is the
+// real set of English pages with a file behind them, not the three the site started with. The
+// install aliases (/en/apk, /en/download…) are redirects and are checked by the alias test.
+const EN_PUBLISHED = ['/en/about', '/en/help', '/en/support', '/en/install', '/en/privacy', '/en/terms']
 const EN_REDIRECTED = ['/en/schools', '/en/transit']
 test('the English site publishes exactly three pages and redirects the two guides', () => {
-  const listed = new Set([...src.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
+  // 18 Dec: read the route gate's own block. Scanning the whole file also picked up the install
+  // aliases (/en/apk, /en/download…) and the no-store list, which are not published pages.
+  const gateStart = src.indexOf('const PAGE_ROUTES = new Set([')
+  const gateBlock = src.slice(gateStart, src.indexOf(']);', gateStart))
+  const listed = new Set([...gateBlock.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
   for (const route of EN_PUBLISHED) {
     assert.ok(listed.has(route), 'published English page missing from the middleware: ' + route)
     const file = fs.existsSync(`public${route}/index.html`) || fs.existsSync(`public${route}.html`)
     assert.ok(file, 'route with no page behind it: ' + route)
   }
-  assert.ok(src.includes('/^\\/en\\/(schools|transit)(\\/|$)/'), 'the middleware has no English redirect rule')
-  // Muse 17 Dec: the English guides land on the English download page, and the Arabic guides keep the Arabic one.
-  // Each block is read on its own: a swap of the two targets once passed because the test only asked whether the
-  // string existed somewhere in the file.
-  const blockTarget = marker => {
-    const at = src.indexOf(marker)
-    if (at < 0) return ''
-    const match = /new URL\('([^']+)'/.exec(src.slice(at, at + 260))
-    return match ? match[1] : ''
-  }
-  assert.equal(blockTarget('/^\\/(services|schools|transit)(\\/|$)/'), '/install', 'the Arabic guides must keep the Arabic download page')
-  assert.equal(blockTarget('/^\\/en\\/(schools|transit)(\\/|$)/'), '/en/install', 'the English guides must redirect to the English download page')
+  // 18 Dec: the two guide rules are one regex with a language ternary now. The guarantee the test
+  // owns is unchanged and still checked: each language lands on its own download page, and a swap
+  // of the two targets would still fail because both are read from the same block.
+  const guideAt = src.indexOf('const browsable =')
+  assert.ok(guideAt >= 0, 'the middleware has no guide redirect rule')
+  const guideBlock = src.slice(guideAt, guideAt + 320)
+  assert.ok(guideBlock.includes('(en\\/)?(services|schools|transit)'), 'the rule must cover both languages')
+  assert.match(guideBlock, /browsable\[1\] \? '\/en\/install' : '\/install'/, 'the English guides must redirect to the English download page, the Arabic ones to /install')
   for (const route of EN_REDIRECTED) assert.ok(!listed.has(route), 'a redirected English guide must not be a page: ' + route)
   const englishRoutes = [...listed].filter(route => route.startsWith('/en/'))
   assert.deepEqual(englishRoutes.sort(), [...EN_PUBLISHED].sort(), 'the middleware lists an English path nobody approved')
+})
+
+// 18 Dec: /en used to be rewritten to the Arabic root because the middleware believed SiteLanding read
+// the path. It reads localStorage only, so a first-time visitor at /en got the Arabic page and the
+// generated English landing was never served. The English landing is now served as written.
+test('/en serves the English landing instead of being rewritten to the Arabic root', () => {
+  const handleAt = src.indexOf('async function handle(context)')
+  const handleBlock = src.slice(handleAt)
+  assert.ok(!/path === "\/en"/.test(handleBlock), '/en is still rewritten to the Arabic root inside handle()')
+  const html = fs.readFileSync('public/en/index.html', 'utf8')
+  assert.match(html, /<html lang="en" dir="ltr">/, 'the English landing must declare English')
+  assert.match(html, /<h1>Rafeeq<\/h1>/, 'the English landing must carry its own heading')
+  assert.match(html, /href="\/en\/install"/, 'the English landing must offer the install page')
 })
 
 test('every published English page pairs with its Arabic page in both directions', () => {

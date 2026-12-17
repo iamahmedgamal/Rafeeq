@@ -27,7 +27,10 @@ test('/en is a real English page with an English head', () => {
 
 test('/en offers the three doors that exist in English', () => {
   const body = html.slice(html.indexOf('<body'))
-  for (const href of ['/en/about/', '/en/install/', '/en/schools/']) {
+  // 18 Dec: the English home's doors are the pages that exist in English. /en/schools is a
+  // redirect to the install page (Muse's decision), so linking it would offer a door that
+  // bounces the reader, and the install link is written without the trailing slash.
+  for (const href of ['/en/about/', '/en/help/', '/en/support/', '/en/install']) {
     assert.ok(body.includes('href="' + href + '"'), 'no link to ' + href + ' on /en')
   }
   assert.match(body, /<h1>Rafeeq<\/h1>/)
