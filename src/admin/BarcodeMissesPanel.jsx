@@ -57,7 +57,8 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
   // A discarded row is kept: it leaves the queue with who dropped it and why, instead of disappearing.
   const discardRow = async () => {
     if (busy) return
-    const reason = window.prompt(at('سبب الشطب (اختياري)')) || ''
+    const reason = window.prompt(at('سبب الشطب (اختياري)'))
+    if (reason === null) return // cancelling the prompt cancels the discard, it does not confirm it
     setBusy(row.gtin); setMsg('')
     try {
       const result = await adminApi('/api/suggestions', { action: 'discard', collection: 'barcodeMisses', id: row.id, reason })
@@ -69,6 +70,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
   }
   const done = async () => {
     if (busy || (watchers[row.gtin] || []).length) return
+    if (!window.confirm(at('حذف بلاغ الباركود {gtin} نهائي؟ الصف هيتشال من السجل ومفيش تراجع. لو عايز تحتفظ بيه، استخدم «شطبه».',{gtin:row.gtin}))) return
     setBusy(row.gtin)
     try {
       const ref = doc(db, 'barcodeMisses', row.id)
