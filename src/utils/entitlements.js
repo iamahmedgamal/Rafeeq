@@ -21,9 +21,9 @@ export const ENTITLEMENT_BOUNDS = Object.freeze({
 //                                 wrong, and reminderEntitlements below is where it is read: selectionWithinLimit picks
 //                                 which children's medication reminders a Free account keeps, so the number does cap
 //                                 those reminders. It is not applied when a child is added — api/family.js checks
-//                                 proMembers alone for that. The key stays on this list because the dashboard still
-//                                 does not show it, which is a screen decision Muse has not answered yet, not a claim
-//                                 that the number is dead.
+//                                 proMembers alone for that. The key stays on this list because Muse ruled on 17 December
+//                                 2026 that it stays hidden — family and medication scope, and the limits screen is
+//                                 not the place to bring it back — not because the number is dead.
 export const UNWIRED_ENTITLEMENT_KEYS = Object.freeze(['freeChildren', 'freeReminders', 'proReminders', 'proNoticeLeadDays', 'proNoticeAtExpiry', 'proNoticeFollowUpDays'])
 
 // What the limits screen must not publish: a value that is not a number, or one outside the bounds the field itself
