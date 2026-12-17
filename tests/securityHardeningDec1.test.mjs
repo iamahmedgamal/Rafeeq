@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {isAllowedOrigin} from '../server/_cors.js'
-test('landing security headers ship only with the landing build',()=>{
+test('landing security headers ship only with the landing build',(t)=>{
  const v=fs.readFileSync('vite.config.js','utf8')
  assert.ok(v.includes("writeFileSync(join(out,'_headers')"))
  assert.ok(v.includes("apply:(_,env)=>landingOnly&&env.command==='build'"))
@@ -12,11 +12,11 @@ test('landing security headers ship only with the landing build',()=>{
  const fresh = (built, source) => fs.existsSync(built) && fs.statSync(built).mtimeMs >= fs.statSync(source).mtimeMs
  if(fs.existsSync('dist-site/_headers')){
    if(fresh('dist-site/_headers','config/landing.headers'))assert.equal(fs.readFileSync('dist-site/_headers','utf8'),fs.readFileSync('config/landing.headers','utf8'))
-   else console.log('skipped: dist-site/_headers predates config/landing.headers - run npm run build:site to compare it')
+   else t.diagnostic('skipped: dist-site/_headers predates config/landing.headers - run npm run build:site to compare it')
  }
  if(fs.existsSync('dist-dashboard/_headers')){
    if(fresh('dist-dashboard/_headers','public/_headers'))assert.equal(fs.readFileSync('dist-dashboard/_headers','utf8'),fs.readFileSync('public/_headers','utf8'))
-   else console.log('skipped: dist-dashboard/_headers predates public/_headers - run npm run build:dashboard to compare it')
+   else t.diagnostic('skipped: dist-dashboard/_headers predates public/_headers - run npm run build:dashboard to compare it')
  }
  // public/_headers now exists, but only to keep the two build manifests out of the edge cache. The landing
  // security headers still come from config/landing.headers and are still written for the landing build alone.
