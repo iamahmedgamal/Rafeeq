@@ -36,9 +36,9 @@ Eleven rows, nine registers, not yet read:
 | BX541-217 كليوبترا | Eastern Company S.A.E. (EGX: EAST) | annual report shareholder structure |
 | BX62-004 Watania Poultry | Watania Poultry (EGX) | disclosure |
 | BX75-007 Domty | Arabian Food Industries (EGX: DOMT) | disclosure |
-| BX541-101 Foodico | Ismailia National Food Industries (EGX: INFI) | EGX disclosure of 12 Jan 2025 read: holders above 5% at 34.72%, 33.26%, 13.70% and 13.29%; the holder names did not come out of the PDF text and need the page rendered |
+| BX541-101 Foodico | Ismailia National Food Industries (EGX: INFI) | **done** — Faisal Islamic Bank of Egypt 34.72%, Faisal Financial Investments 33.26%, Beit Al-Khibra Holding (Kamar) 13.70%. All Egyptian. | no | no | EGX disclosure filed 12 Jan 2025 for the period ending 31/12/2024 |
 | BX438-002 Elsewedy Lamps | Elsewedy Industries (Egypt) | corporate governance report FY2025 |
-| BX541-057 Sütaş | Sütaş Süt Ürünleri (Borsa Istanbul: SUTM) | annual report |
+| BX541-057 Sütaş | Sütaş Süt Ürünleri (Borsa Istanbul: SUTM) | **done** — Yılmaz Holding 50.07%, Muharrem Yılmaz 49.53%, other 0.40%; Yılmaz Holding is itself 100% Yılmaz family. No Emirati or Gulf holder. | no | no | sutas.com/shareholder-structure, read 17 Dec 2026 |
 | BX541-135 Rhodes | RFG Foods (JSE) | annual report |
 | BX182-011 Sixt | Sixt SE (Germany) | annual report |
 | BX327-002 Bahlsen | Bahlsen GmbH & Co. KG (Germany, family-owned) | no public register expected |
