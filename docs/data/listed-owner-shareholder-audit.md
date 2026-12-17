@@ -29,7 +29,7 @@ holder that is not Emirati: Juhayna, through Baladna of Qatar, which is not a bo
 
 ## What is left
 
-Four rows have no public register to read, because the owner is a private company or a family holding:
+Five rows have no public register to read, because the owner is a private company or a family holding:
 
 | row | owner | why there is no register |
 |---|---|---|
@@ -37,13 +37,14 @@ Four rows have no public register to read, because the owner is a private compan
 | BX102-004 Avene | Pierre Fabre (France) | owned by a private foundation and the Fabre family; no public register |
 | BX601-004 Abo El Seed | Abo Elseed / Port Said Star (Egypt) | private Egyptian company |
 | BX438-002 Elsewedy Lamps | Elsewedy Industries (Egypt) | the listed entity is Elsewedy Electric (SWDY), a different company; Elsewedy Industries has no public register |
+| BX62-004 Watania Poultry | Watania Poultry (Egypt) | private; the NATP ticker belongs to National Poultry of Jordan, a name collision |
 
 Three rows still need one more pass:
 
 | row | owner | the document to read |
 |---|---|---|
 | BX75-007 Domty | Arabian Food Industries (EGX: DOMT) | the EGX disclosure form for the board and shareholder structure; the corpus already records the El-Damaty family as the owner |
-| BX62-004 Watania Poultry | Watania Poultry (Egypt) | the company's own disclosure; the corpus marks it «EGX-tracked», not listed, so the register may not exist publicly |
+| BX62-004 Watania Poultry | Watania Poultry (Egypt) | no public register found. The ticker NATP is National Poultry on the Amman exchange, a Jordanian company with the same name — a collision, not this owner. Watania Poultry Egypt is private. |
 | BX541-135 Rhodes | RFG Foods (JSE: RFG) | the integrated annual report |
 
 Two YES rows in the same set need nothing: BX80-001 Duracell (Berkshire Hathaway) and MIG462-077 Puritan's
