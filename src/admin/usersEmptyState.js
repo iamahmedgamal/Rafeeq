@@ -10,7 +10,6 @@ export function usersEmptyCopy({ prov = 'all', seg = 'all', search = '', loaded 
   const loadedText = count(loaded)
   const totalText = Number.isFinite(total) ? (lang==='en'?` of ${count(total)}`:` من ${count(total)}`) : ''
   if (lang==='en') return { title:'No matching row in loaded', body:`Filter runs on ${loadedText} loaded rows${totalText}. Try Load 50 more or change the filter.` }
-  if (lang==='en') return { title:'No matching row in loaded', body:`Filter runs on ${loadedText} loaded rows${totalText}. Try Load 50 more or change the filter.` }
   return {
     title: 'مفيش صف مطابق في المحمّل',
     body: `الفلتر شغال على ${loadedText} صف محمّل${totalText}. جرّب «حمّل 50 كمان» أو غيّر الفلتر.`

@@ -118,6 +118,7 @@ export const ADMIN_EN = {
   'انتقل إلى المحتوى': 'Skip to content', 'أقسام لوحة التحكم': 'Dashboard sections', 'إغلاق القائمة': 'Close menu',
   'القائمة': 'Menu', 'توسيع القائمة': 'Expand sidebar', 'طي القائمة': 'Collapse sidebar',
   'بحث وأوامر': 'Search & commands', 'بحث': 'Search', 'معاينة التطبيق': 'App preview', 'الوضع الليلي': 'Dark mode',
+  'مثال: ahmed_gamal': 'e.g. ahmed_gamal',
   'نسخة معاينة — القراءة فقط، مفيش حفظ.': 'Preview build — read only, nothing is saved.',
   'كل الأزرار زي العادي، وأي تأكيد مش بيكتب على البيانات الحقيقية.': 'Every button works as usual; confirmations do not write to real data.',
   'التذاكر': 'Tickets', 'الدفع': 'Payments', 'إغلاق': 'Close',
