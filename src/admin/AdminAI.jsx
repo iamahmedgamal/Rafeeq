@@ -227,7 +227,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat lang={lang} label={at('محادثات باحتياطي مسجّل')} value={convCount('fallbackConversations')} tone="warn" foot={convCountFoot('fallbackConversations', conversationCounts?.unknownFallbacks ? at('{n} محادثة من غير عدّاد مؤكد', { n: conversationCounts.unknownFallbacks }) : at('السبب مش مؤكد من العدّاد وحده'))} />
         </div>
         <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status" title={at('{scope} كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها.', { scope: convScope === 'all' ? at('نطاق كل السجلات بالهوية، يشمل اللي بدون تاريخ تحديث. 20 في الدفعة. البحث في المحمّل فقط لما الخادم مش متاح. تصفية المعرّف ليها دفعات مستقلة.') : at('القائمة بترجع 20 محادثة في الصفحة. البحث الشامل على الخادم؛ في القراءة المباشرة بيفحص 20 محادثة كل دفعة.') })}>{convs === null ? at('المصدر غير مؤكد؛ الأرقام مش صفر.') : convScope === 'all' ? at('المصدر: قراءة مؤكدة مباشرة من قاعدة البيانات.') : direct ? at('المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.') : at('المصدر: استجابة الخادم.')} {conversationCounts?.unknownIdentity > 0 ? at('{n} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.', { n: conversationCounts.unknownIdentity }) : ''}</p>
-        {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">{at('تعذر تأكيد آخر قراءة: {err}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.', { err: convErr })}<button type="button" disabled={busy} onClick={()=>convRetry.current&&loadConvs(convRetry.current)} className="ms-2 underline">{at('إعادة محاولة المحادثات')}</button></p>}
+        {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">{at('تعذر تأكيد آخر قراءة: {err}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.', { err: convErr })}<button type="button" disabled={busy} onClick={()=>convRetry.current&&loadConvs(convRetry.current)} className="ms-2 underline min-h-11 sm:min-h-0">{at('إعادة محاولة المحادثات')}</button></p>}
         <Card className="mt-4 overflow-hidden" pad={false}>
           <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
             <label className="w-full text-xs font-bold">{at('نطاق سجل المحادثات')}<select aria-label={at('نطاق سجل المحادثات')} disabled={busy} value={convScope} onChange={e=>loadConvs({scope:e.target.value})} className={inputCls}><option value="recent">{at('الأحدث بالتاريخ')}</option><option value="all">{at('كل السجلات بالهوية')}</option></select></label>
@@ -240,8 +240,8 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
             <Button onClick={exportList} disabled={!shown.length}><Download size={14} />{`CSV${shown.length ? ` (${fmtNum(shown.length, lang)})` : ''}`}</Button>
           </div>
           {(forUid || activeQ) && <div className="flex flex-wrap items-center gap-2 border-b border-line bg-mint-wash/40 px-3 py-2 text-xs dark:border-night-line dark:bg-brand/10">
-            {forUid && <Badge tone="brand">{at('مستخدم: {name}', { name: whoOf({ uid: forUid }).name })}<button onClick={() => filterUser('')} aria-label={at('إزالة')} className="ms-1"><X size={11} /></button></Badge>}
-            {activeQ && <Badge tone="brand">{at('بحث: {q}', { q: activeQ })}<button onClick={() => { setQ(''); setActiveQ(''); loadConvs({ search: '' }) }} aria-label={at('إزالة')} className="ms-1"><X size={11} /></button></Badge>}
+            {forUid && <Badge tone="brand">{at('مستخدم: {name}', { name: whoOf({ uid: forUid }).name })}<button onClick={() => filterUser('')} aria-label={at('إزالة')} className="ms-1 min-h-11 sm:min-h-0 min-w-11 sm:min-w-0"><X size={11} /></button></Badge>}
+            {activeQ && <Badge tone="brand">{at('بحث: {q}', { q: activeQ })}<button onClick={() => { setQ(''); setActiveQ(''); loadConvs({ search: '' }) }} aria-label={at('إزالة')} className="ms-1 min-h-11 sm:min-h-0 min-w-11 sm:min-w-0"><X size={11} /></button></Badge>}
           </div>}
           <div className="grid h-[68vh] min-h-[480px] grid-cols-1 lg:grid-cols-[minmax(300px,380px)_1fr]">
             <div className={cx('min-h-0 overflow-y-auto border-line dark:border-night-line lg:border-e', opened && 'hidden lg:block')}>
@@ -251,7 +251,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                 : <ul>
                   {shown.map(c => { const w = whoOf(c); const on = opened?.docId === c.docId; return (
                     <li key={c.docId}>
-                      <button onClick={() => open(c)} className={cx('flex w-full items-start gap-3 border-b border-line px-3.5 py-3 text-start transition-colors dark:border-night-line', on ? 'bg-mint-wash/60 dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
+                      <button onClick={() => open(c)} className={cx('flex w-full items-start gap-3 border-b border-line px-3.5 py-3 text-start transition-colors min-h-11 sm:min-h-0 dark:border-night-line', on ? 'bg-mint-wash/60 dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
                         <span className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold', c.anonymous ? 'bg-slate-100 text-slate-500 dark:bg-night dark:text-slate-400' : 'bg-mint-wash text-brand dark:bg-brand/15')}>{w.initial}</span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-xs text-slate-600">{openingId === c.docId ? '…' : ago(c.updatedAt, lang)}</span></span>

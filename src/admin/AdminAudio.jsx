@@ -44,14 +44,14 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   {APP_TONES.filter(t=>t.id!=='default').map(t=>{
                     const off=disabledTones.includes(t.id)
                     return <div key={t.id} className="flex items-center gap-1 rounded-xl border border-softgray bg-white px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night-2">
-                      <button type="button" onClick={()=>previewRafeeqChime(t.id)} className="font-bold text-nile dark:text-mint">{at(t.label)} 🔊</button>
+                      <button type="button" onClick={()=>previewRafeeqChime(t.id)} className="font-bold text-nile dark:text-mint min-h-11 sm:min-h-0">{at(t.label)} 🔊</button>
                       <button type="button" onClick={()=>setDisabledTones(p=>off?p.filter(x=>x!==t.id):[...p,t.id])} className={'min-h-11 sm:min-h-9 rounded-lg px-2 py-0.5 text-xs font-bold '+(off?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700')}>{at(off?'معطل':'مفعل')}</button>
                     </div>
                   })}
                 </div>
               </div>
               <div><label className="mb-1 block text-xs font-bold">{at('رابط إذاعة القرآن البديل (اختياري):')}</label><input aria-label={at('رابط إذاعة القرآن البديل (اختياري):')} className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
-              <button className={btn+' bg-brand text-white'} disabled={!known} onClick={()=>saveAllSettings(at('إعدادات الأصوات والإشعارات'))}>{at('حفظ إعدادات الأصوات والإشعارات')}</button>
+              <button className={btn+' bg-brand text-white min-h-11 sm:min-h-0'} disabled={!known} onClick={()=>saveAllSettings(at('إعدادات الأصوات والإشعارات'))}>{at('حفظ إعدادات الأصوات والإشعارات')}</button>
             </div>
 
             <div className={card+' space-y-3'}>
@@ -60,7 +60,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   <h2 className="font-bold text-sm">{at('إدارة قوالب ومواعيد الإشعارات الذكية التلقائية (Smart Notifications Studio)')}</h2>
                   <p className="text-xs text-slate-500">{at('تعمل تلقائياً على موبايلات المستخدمين حسب المواعيد المحددة، ويمكن لكل مستخدم ضبط كل فئة (بصوت / صامت / إيقاف).')}</p>
                 </div>
-                <button type="button" onClick={()=>{if(window.confirm(at('استعادة القوالب الافتراضية؟ القوالب الحالية في المسودة هتتستبدل كلها، ومفيش تراجع. الحفظ لسه محتاج تأكيدك بعدها.')))setSmartTemplates(DEFAULT_SMART_TEMPLATES)}} className="text-xs font-bold text-rose-600 underline">{at('استعادة القوالب الافتراضية')}</button>
+                <button type="button" onClick={()=>{if(window.confirm(at('استعادة القوالب الافتراضية؟ القوالب الحالية في المسودة هتتستبدل كلها، ومفيش تراجع. الحفظ لسه محتاج تأكيدك بعدها.')))setSmartTemplates(DEFAULT_SMART_TEMPLATES)}} className="text-xs font-bold text-rose-600 underline min-h-11 sm:min-h-0">{at('استعادة القوالب الافتراضية')}</button>
               </div>
               <div className="grid gap-2 rounded-2xl border border-softgray bg-paper p-3 text-xs dark:border-night-line dark:bg-night sm:grid-cols-3">
                 <label className="flex items-center gap-2 font-bold accent-brand"><input type="checkbox" checked={advEnabled} onChange={e=>setAdvEnabled(e.target.checked)}/>{at('تفعيل النصائح والتنبيهات الذكية')}</label>
@@ -141,9 +141,9 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   if(!newTplTitle.trim()||!newTplBody.trim())return
                   setSmartTemplates(p=>[...p,{id:'tpl_'+Date.now(),cat:newTplCat,enabled:true,hour:newTplHour===''?8:Math.min(23,Math.max(0,Number(newTplHour)||0)),minute:Math.min(59,Math.max(0,Number(newTplMin)||0)),weekday:Number(newTplWeekday)||0,title:newTplTitle.trim(),body:newTplBody.trim(),targetTab:newTplTab}])
                   setNewTplTitle('');setNewTplBody('')
-                }} disabled={!newTplTitle.trim()||!newTplBody.trim()} className={btn+' bg-nile text-white text-xs disabled:opacity-50'}>{at('+ إضافة للقوالب الذكية')}</button>{(!newTplTitle.trim()||!newTplBody.trim())&&<span className="ms-2 text-xs text-slate-500">{at('اكتب العنوان والنص الأول.')}</span>}
+                }} disabled={!newTplTitle.trim()||!newTplBody.trim()} className={btn+' bg-nile text-white text-xs disabled:opacity-50 min-h-11 sm:min-h-0'}>{at('+ إضافة للقوالب الذكية')}</button>{(!newTplTitle.trim()||!newTplBody.trim())&&<span className="ms-2 text-xs text-slate-500">{at('اكتب العنوان والنص الأول.')}</span>}
               </div>
-              <button className={btn+' bg-brand text-white'} disabled={!known} onClick={()=>saveAllSettings(at('قوالب الإشعارات الذكية'))}>{at('حفظ ومزامنة قوالب الإشعارات الذكية')}</button>
+              <button className={btn+' bg-brand text-white min-h-11 sm:min-h-0'} disabled={!known} onClick={()=>saveAllSettings(at('قوالب الإشعارات الذكية'))}>{at('حفظ ومزامنة قوالب الإشعارات الذكية')}</button>
             </div>
 
             <div className={card+' space-y-3'}>
@@ -162,8 +162,8 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   if(!newDhikrText.trim())return
                   setCustomAdhkar(p=>[...p,{id:'dhk_'+Date.now(),cat:newDhikrCat,text:newDhikrText.trim(),count:Math.max(1,Number(newDhikrCount)||1),ref:newDhikrRef.trim()||'أذكار رفيق'}])
                   setNewDhikrText('');setNewDhikrRef('');setNewDhikrCount('1')
-                }} disabled={!newDhikrText.trim()} className={btn+' bg-nile text-white text-xs disabled:opacity-50'}>{at('+ إضافة الذكر للقائمة')}</button>{!newDhikrText.trim()&&<span className="text-xs text-slate-500">{at('اكتب نص الذكر الأول.')}</span>}
-                <button type="button" disabled={!known} onClick={()=>saveAllSettings(at('الأذكار السحابية'))} className={btn+' bg-brand text-white text-xs'}>{at('حفظ ونشر الأذكار السحابية ({n})',{n:customAdhkar.length})}</button>
+                }} disabled={!newDhikrText.trim()} className={btn+' bg-nile text-white text-xs disabled:opacity-50 min-h-11 sm:min-h-0'}>{at('+ إضافة الذكر للقائمة')}</button>{!newDhikrText.trim()&&<span className="text-xs text-slate-500">{at('اكتب نص الذكر الأول.')}</span>}
+                <button type="button" disabled={!known} onClick={()=>saveAllSettings(at('الأذكار السحابية'))} className={btn+' bg-brand text-white text-xs min-h-11 sm:min-h-0'}>{at('حفظ ونشر الأذكار السحابية ({n})',{n:customAdhkar.length})}</button>
               </div>
               {!customAdhkar.length&&<p className="text-xs text-slate-500">{at('مفيش أذكار سحابية مضافة. اللي في التطبيق هو المدمج بس.')}</p>}
               {customAdhkar.length>0&&<div className="max-h-48 space-y-1.5 overflow-y-auto pt-1">

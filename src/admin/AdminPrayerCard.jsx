@@ -209,18 +209,18 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
     <fieldset disabled={busy || loading || !!review} className="min-w-0 space-y-4">
       <Card title={at('الخلفية الأساسية')} subtitle={at('اللي بتظهر طول السنة. اختار «بدون» لو عايز الكارت فاضي زي ما هو.')}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          <button type="button" onClick={() => setDefault(null)} className={'rounded-xl border p-2 text-start ' + (chosenDefault === '' ? 'border-brand ring-2 ring-brand/30' : 'border-line dark:border-night-line')}>
+          <button type="button" onClick={() => setDefault(null)} className={'rounded-xl border p-2 text-start min-h-11 sm:min-h-0 ' + (chosenDefault === '' ? 'border-brand ring-2 ring-brand/30' : 'border-line dark:border-night-line')}>
             <span className="block h-16 w-full rounded-lg border border-line bg-nile dark:border-night-line" aria-hidden="true" />
             <span className="mt-1.5 block text-xs font-bold">{at('بدون (زي ما هو)')}</span>
           </button>
-          {PRAYER_CARD_PRESETS.map(preset => <button key={preset.id} type="button" disabled={!preset.ready} onClick={() => setDefault({ preset: preset.id })} className={'rounded-xl border p-2 text-start disabled:opacity-60 ' + (chosenDefault === preset.id ? 'border-brand ring-2 ring-brand/30' : 'border-line dark:border-night-line')}>
+          {PRAYER_CARD_PRESETS.map(preset => <button key={preset.id} type="button" disabled={!preset.ready} onClick={() => setDefault({ preset: preset.id })} className={'rounded-xl border p-2 text-start disabled:opacity-60 min-h-11 sm:min-h-0 ' + (chosenDefault === preset.id ? 'border-brand ring-2 ring-brand/30' : 'border-line dark:border-night-line')}>
             {preset.ready
               ? <img src={preset.src} alt="" className="aspect-[1200/498] w-full rounded-lg object-cover" />
               : <span className="grid h-16 w-full place-items-center rounded-lg border border-dashed border-line px-1 text-center text-[12px] font-bold dark:border-night-line">{at('الصورة في الطريق')}</span>}
             <span className="mt-1.5 block text-xs font-bold">{at(preset.name)}</span>
             {!preset.ready && <span className="block text-[12px] text-slate-500 dark:text-slate-400">{at('مستنية الصورة المرخّصة')}</span>}
           </button>)}
-          <button type="button" onClick={() => pickImage('default')} className={'rounded-xl border p-2 text-start ' + (chosenDefault === 'upload' ? 'border-brand ring-2 ring-brand/30' : 'border-line dark:border-night-line')}>
+          <button type="button" onClick={() => pickImage('default')} className={'rounded-xl border p-2 text-start min-h-11 sm:min-h-0 ' + (chosenDefault === 'upload' ? 'border-brand ring-2 ring-brand/30' : 'border-line dark:border-night-line')}>
             {value.default?.image ? <img src={value.default.image} alt="" className="aspect-[1200/498] w-full rounded-lg object-cover" /> : <span aria-hidden="true" className="grid h-16 w-full place-items-center rounded-lg border border-dashed border-line text-lg font-bold dark:border-night-line">+</span>}
             <span className="mt-1.5 block text-xs font-bold">{at('ارفع صورة من جهازك')}</span>
           </button>

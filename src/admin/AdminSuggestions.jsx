@@ -150,10 +150,10 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     {msg && <p role="status" className="mb-3 text-sm">{msg}</p>}
     {rows && <>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
-        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-white dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({rows.filter(item => item.status === key).length})</button>)}
+        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-white dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({rows.filter(item => item.status === key).length})</button>)}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
-        {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? at('كل الأنواع') : at(KIND_LABELS[key])}</button>)}
+        {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? at('كل الأنواع') : at(KIND_LABELS[key])}</button>)}
       </div>
     </>}
     {rows && !shown.length && <Empty title={at(kind !== 'all' ? 'مفيش صفوف بالنوع والحالة دول في المحمّل' : status === 'pending' ? 'مفيش حاجة مستنية في المحمّل' : 'مفيش صفوف بالحالة دي في المحمّل')} body={kind !== 'all' ? at('جرّب «كل الأنواع» أو حدّث الطابور؛ المحمّل أحدث 50 من كل مصدر بس.') : status === 'pending' ? at('اللي في المحمّل اتراجع. المحمّل أحدث 50 من كل مصدر بس.') : ''} />}

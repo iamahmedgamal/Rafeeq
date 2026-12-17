@@ -177,7 +177,7 @@ export default function AdminDesk({onOpenUser,lang='ar'}){
       {orderedList.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{orderLine({ page: listPage, count: orderedList.length, more: pageMore, lang })}</p>}
       {pageMore&&<Button disabled={busy||pageBusy} onClick={older}>{at(scope==='all'?'تحميل 100 تذكرة بالهوية':'تحميل 100 تذكرة أقدم')}</Button>}
       <div className="max-h-[70vh] space-y-1.5 overflow-y-auto">
-        {orderedList.map(x=>{const st=ST[x.status||'open'];return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-start shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
+        {orderedList.map(x=>{const st=ST[x.status||'open'];return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-start shadow-sm min-h-11 sm:min-h-0 '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
           <div className="flex items-center justify-between gap-2"><span dir="auto" className="truncate text-sm font-bold">{x.name||x.email||at('زائر')}</span><span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{when(x.updatedAt||x.ts,lang)}</span></div>
           <p dir="auto" className="truncate text-xs text-slate-500 dark:text-slate-400">{subj(x,lang)}</p>
           <p dir="auto" className="truncate text-xs">{x.lastBy==='staff'?at('أنت: '):''}{x.lastReply&&x.lastBy==='staff'?x.lastReply:x.text}</p>
