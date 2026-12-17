@@ -55,9 +55,17 @@ for (const file of walk(ROOT)) {
   // A file in scope is the gate's business, and a file SKIP excludes is a dictionary, a normaliser or a data table:
   // neither is a leak. What is left is a file nobody measures.
   if (isUi(file) || SKIP.test(file)) continue
+  const src = fs.readFileSync(file, 'utf8')
+  // The gate's second mechanism: if (english) "EN" else "AR" counts as translated when the English branch carries no
+  // Arabic. This report has to apply it too, or it counts strings the gate already treats as done and the two numbers
+  // stop describing the same thing (Ahmed, 17 Dec 2026: both mechanisms count).
+  const inline = new Set()
+  for (const m of src.matchAll(/if\s*\(\s*(?:english|en|isEn|lang\s*==\s*"en")\s*\)\s*\{?\s*"((?:[^"\\]|\\.)*)"[\s\S]{0,600}?else\s*\{?\s*"((?:[^"\\]|\\.)*)"/g)) {
+    if (!arabic.test(m[1]) && arabic.test(m[2])) inline.add(m[2])
+  }
   const seen = new Set()
-  for (const text of kotlinStrings(fs.readFileSync(file, 'utf8'))) {
-    if (arabic.test(text) && text.trim().length > 1 && !dict.has(text)) seen.add(text)
+  for (const text of kotlinStrings(src)) {
+    if (arabic.test(text) && text.trim().length > 1 && !dict.has(text) && !inline.has(text)) seen.add(text)
   }
   if (seen.size) perFile.set(path.relative(NATIVE, file), seen.size)
 }
