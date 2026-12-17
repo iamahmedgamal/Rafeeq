@@ -19288,6 +19288,66 @@ export const BOYCOTT_BRAND_REFERENCE = [
     cardLineAr: 'لها فرع مسجل في إسرائيل'
   },
   {
+    id: 'BX713-001',
+    brand: 'Chocapic',
+    company: 'Société des Produits Nestlé S.A. (Switzerland) — Chocapic is carried on Nestlé\'s own cereals site',
+    tier: 'owner-ruling',
+    source: 'https://www.nestle-cereals.com/global/cereals/chocapic',
+    checkedAt: '2026-12-17',
+    note: 'Owner ruling 17 December 2026: Catalogue token «Chocapic» on a cereal listing. Nestlé, so the verdict is YES.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX713-002',
+    brand: 'Côte d\'Or',
+    company: 'Mondelez International (US) — Côte d\'Or sits on Mondelez\'s own brand list',
+    tier: 'us-parent-rule',
+    source: 'https://www.mondelezinternational.com/our-brands/cote-d-or/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Côte d\'Or» on a chocolate listing. Mondelez, so YES.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-004',
+    brand: 'Kirkland Signature',
+    company: 'Costco Wholesale Corporation (US) — Kirkland Signature is Costco\'s own brand',
+    tier: 'us-parent-rule',
+    source: 'https://www.costco.com/f/-/about-kirkland-signature',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kirkland Signature» on a honey listing. American retailer own brand, so YES.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-006',
+    brand: 'Hacendado',
+    company: 'Mercadona S.A. (Spain) — Hacendado is Mercadona\'s own brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://info.mercadona.es/es/actualidad/mas-de-15-anos-con-hacendado-deliplus-bosque-verde-y-compy/news',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hacendado» on a corn flakes listing. Spanish own brand, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-007',
+    brand: 'Kikkoman',
+    company: 'Kikkoman Corporation (Japan, Noda, Chiba)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.kikkoman.com/en/corporate/about/profile/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kikkoman» on a teriyaki sauce. Japanese, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-008',
+    brand: 'Lee Kum Kee',
+    company: 'Lee Kum Kee (China/Hong Kong) — founded 1888 in Nanshui, Zhuhai, Guangdong',
+    tier: 'not-boycotted-verified',
+    source: 'https://corporate.lkk.com/en/about-lkk/overview',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lee Kum Kee» on a sesame oil blend. Chinese/Hong Kong, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
     id: 'BX72-001',
     brand: 'Scotch tape',
     company: '3M Company (US)',
