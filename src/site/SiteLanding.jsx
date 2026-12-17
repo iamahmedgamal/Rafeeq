@@ -13,7 +13,7 @@ import { APK_URL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
-import { resolveLandingSettings } from './settings'
+import { resolveLandingSettings, siteSettingsFrom } from './settings'
 import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
@@ -24,7 +24,6 @@ import { getSavedLang, setSavedLang } from '../utils/i18nData.js'
 // One hour of landing settings on the device: the two documents behind the download card and the support
 // buttons change by hand, rarely, and a visitor does not need them to the second.
 const SITE_DOC_TTL_MS = 3600e3
-const SITE_PRICING_KEY = 'rfq_site_pricing_v1'
 const SITE_CFG_KEY = 'rfq_site_app_v1'
 function readCachedSiteDoc(key, now = Date.now()) {
   try {
@@ -145,7 +144,13 @@ export default function SiteLanding() {
   const live=usePublishedConfig('liveControl',liveConfiguration)
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowFaq: true, landingShowSupport: true })
-  const [pricing, setPricing] = useState(null)
+  // TODO(decision): the «ادعم رفيق» section below still renders its two payment buttons. Their destinations
+  // used to come from the dashboard's settings/pricing document, and this page no longer reads that document
+  // at all — a pricing document must not be downloaded to a visitor's browser (Ahmed 2026-12-17: no prices
+  // and no paid tier on the public site). Both links now resolve from the built-in official destinations,
+  // exactly as they do when the dashboard never configured them. Whether the section stays on the public
+  // site is Muse's decision and is not settled here.
+  const pricing = null
   const [androidRelease,setAndroidRelease]=useState(null)
   const [faq, setFaq] = useState(0)
   const [menu, setMenu] = useState(false)
@@ -187,12 +192,9 @@ export default function SiteLanding() {
     }).catch(()=>{})
     // The landing page is the public front door and it is opened far more often than these two settings change,
     // so a visitor within the hour is answered from the device copy instead of two reads from the free tier.
-    const cachedPricing = readCachedSiteDoc(SITE_PRICING_KEY)
-    if (cachedPricing) setPricing(cachedPricing)
     const cachedCfg = readCachedSiteDoc(SITE_CFG_KEY)
-    if (cachedCfg) setCfg(c => ({ ...c, ...cachedCfg, apkUrl: isValidHttpsUrl(cachedCfg.apkUrl) ? cachedCfg.apkUrl : APK_URL }))
-    if (!cachedPricing) getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) { setPricing(snapshot.data()); writeCachedSiteDoc(SITE_PRICING_KEY, snapshot.data()) } }).catch(() => {})
-    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
+    if (cachedCfg) { const x = siteSettingsFrom(cachedCfg); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })) }
+    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = siteSettingsFrom(d.data()); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
     return()=>controller.abort()
   }, [])
   useEffect(() => {
