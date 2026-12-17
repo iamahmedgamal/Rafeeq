@@ -84,7 +84,10 @@ const MACHINE = new Map([
   ['src/data/superjetSample.js', 1],
   ['src/data/superjetSample24.js', 2],
   ['src/data/transferTips.js', 36],
-  ['src/data/transit.js', 2767],
+  // 17 Dec 2026: the night bundle's refreshed train timetable adds 18 reads stamped 2026-12-17 and
+  // 3 sample days on 2026-12-20, and drops a few November reads (11-26 483->480, 11-27 263->257,
+  // 12-09 51->50): 2767 -> 2778. The count follows the data, not the other way round.
+  ['src/data/transit.js', 2778],
   ['src/data/utilityRates.js', 7],
   ['src/data/vaccineEvidence.js', 1],
   ['src/data/variants.js', 38],

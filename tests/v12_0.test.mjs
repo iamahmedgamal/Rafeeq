@@ -22,6 +22,6 @@ test('Vault uses native BiometricAuth and Transit includes 30-station BRT',()=>{
 
 test('BRT station labels keep interchange hints separate from the station name', () => {
   assert.ok(BRT_ROUTE.stations.includes('عدلي منصور'))
-  assert.equal(BRT_ROUTE.stationHints['عدلي منصور'], 'تبادلية مترو 3')
+  assert.equal(BRT_ROUTE.stationHints['عدلي منصور'], 'تبادلية مترو 3 وLRT')
   assert.ok(!BRT_ROUTE.stations.some(name => /LRT|تبادلية|مونوريل|مترو \d/.test(name)))
 })
