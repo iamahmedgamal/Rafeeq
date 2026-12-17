@@ -2,6 +2,7 @@ import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships.js'
 import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandReference.js'
 import { mergeBrandReference } from './brandOverlay.js'
 import { brandAliasesFor, canonicalBrandKey, normalizeBrandAlias } from '../data/brandAliases.js'
+import { BRAND_NON_TOKENS } from '../data/brandNonTokens.js'
 
 export const NOT_RULED_LABEL_AR = 'مش عارف'
 export const NOT_RULED_LABEL_EN = 'Not ruled'
@@ -69,6 +70,17 @@ export function findBrandReference(name) {
   const target = relation && campaignByBrand.get(canonicalBrandKey(relation.target))
   if (target) return {brand:relation.brand,company:relation.parent,tier:'rafeeq-verified-family-policy',source:target.source,checkedAt:relation.checkedAt,relationship:relation,campaignTarget:target.brand}
   return direct
+}
+// A token the catalogue carries in the brand field that is not a brand: a number, a letter, a plain
+// word, or the front of a name. It answers no verdict and is not a brand waiting for one. Matching is
+// untouched — a fragment that a real row answers still resolves through findBrandReference.
+const nonTokenByKey = new Map(BRAND_NON_TOKENS.map((entry) => [canonicalBrandKey(entry.token), entry]))
+export function nonBrandToken(name) {
+  const key = canonicalBrandKey(name)
+  return (key && nonTokenByKey.get(key)) || null
+}
+export function isNonBrandToken(name) {
+  return nonBrandToken(name) !== null
 }
 export function brandReferenceMatches(row, term) {
   const query = canonicalBrandKey(term), rawQuery = normalizeBrandAlias(term)

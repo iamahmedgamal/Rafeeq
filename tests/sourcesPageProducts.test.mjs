@@ -14,9 +14,9 @@ test('the product and brand counts are pinned to the data', () => {
   assert.equal(data.products.filter(r => r.url).length, 375)
   assert.equal(data.products.filter(r => r.read).length, 375)
   // 1,997 brand rows from the corpus plus the one Open Food Facts summary row. The BX601 verdict batch
-  // (17 December 2026) added 124 rows and the BX541 batch added 207, so the numbers below moved with them.
-  assert.equal(data.brands.length, 1998)
-  assert.equal(data.brands.filter(r => r.read).length, 1998)
+  // (17 December 2026) added 124 rows, the BX541 batch added 207 and the BX701 pass added 12, so the numbers below moved with them.
+  assert.equal(data.brands.length, 2010)
+  assert.equal(data.brands.filter(r => r.read).length, 2010)
   // Seven brands have no page and say so: the five that lost a wrong citation on 6 December 2026, plus
   // «السركه» and «صنع في مصر» from the BX541 batch, whose first source is a plain-http page on a host that
   // serves no TLS (badawygroup.net, expoegypt.gov.eg — both already in the brand-reference allowlist), so

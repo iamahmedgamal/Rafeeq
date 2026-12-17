@@ -2848,7 +2848,8 @@
    "aliases": [
     "بريدفاست",
     "Really Good by Breadfast",
-    "Essentials by Breadfast"
+    "Essentials by Breadfast",
+    "ReallyGood"
    ],
    "bo": "no",
    "owner": "Breadfast (Egyptian company, Cairo - own site)",
@@ -29949,7 +29950,8 @@
    "aliases": [
     "أبو عوف",
     "ابو عوف",
-    "Abu Auf"
+    "Abu Auf",
+    "Abo auf"
    ],
    "bo": "no",
    "owner": "Abu Auf (Egypt), part of Agthia Group PJSC (Abu Dhabi, UAE) since 2022",
@@ -30207,7 +30209,8 @@
     "دينا فرم",
     "Dina Farms",
     "Dina Farm",
-    "Dina farms juic3"
+    "Dina farms juic3",
+    "مزارع دينا"
    ],
    "bo": "no",
    "owner": "Dina Farms (Egypt), a Qalaa Holdings company",
@@ -32324,7 +32327,8 @@
    "name": "Reefy / ريفي (milk, cream, yoghurt, Egypt)",
    "aliases": [
     "ريفي",
-    "Reefy"
+    "Reefy",
+    "Reedy"
    ],
    "bo": "no",
    "owner": "Milky's (Egyptian family dairy farm, Giza, Sheikh Zayed)",
@@ -51235,7 +51239,10 @@
    "checkedAt": "2026-12-06",
    "action": "add",
    "display": "هاي بروتين شوكولاته",
-   "note": "Barcode 0044000394004 passes the EAN check digit. Open Food Facts records it under the brand string \"ehrmann\" and the country Egypt. Verdict, owner and tier are brand row BX511-034's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+   "note": "Barcode 0044000394004 passes the EAN check digit. Open Food Facts records it under the brand string \"ehrmann\" and the country Egypt. Verdict, owner and tier are brand row BX511-034's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category.",
+   "aliases": [
+    "Ehrmann"
+   ]
   },
   {
    "id": "BX540-1477",
@@ -59208,6 +59215,262 @@
    "tierSource": "transcript",
    "sourceGrade": "trade press",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
+  },
+  {
+   "id": "BX701-001",
+   "name": "Gusto (corn puffs, Romania)",
+   "display": "Gusto",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Phoenixy S.R.L., Baicoi, Romania — Gusto is its corn-puff brand",
+   "action": "add",
+   "sources": [
+    "https://www.pufuletigusto.com/our-company/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Romanian — the brand's own company page says the company started in 1992 in Baicoi, Romania, and calls itself the largest corn-puffs producer in Romania. No US or Israeli owner appears in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Gusto» is the Romanian pufuleti brand (product «Gusto - Pufuleti cu Cascaval», plus its protein rings). Romanian company, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Phoenixy's own company page names Baicoi, Romania and the 1992 founding; confidence high"
+  },
+  {
+   "id": "BX701-002",
+   "name": "KICK. (KICK Nutrition, Egypt)",
+   "display": "KICK.",
+   "aliases": [],
+   "bo": "no",
+   "owner": "KICK Nutrition (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://www.kicknutritionegypt.com/",
+    "https://www.stack3d.com/2026/10/kick-protein-brownies/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — KICK Nutrition launched in Egypt in January 2024; its own store prices in EGP and lists Egyptian retail (Talabat, Royal House, Oscar), and Stack3d reports it as «Egypt's KICK».",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «KICK.» is KICK Nutrition's chocolate and brownie protein line. Egyptian brand, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "owner site + trade press",
+   "sourceGradeBasis": "KICK's own Egyptian store plus Stack3d's October 2026 piece on the relaunch; confidence high"
+  },
+  {
+   "id": "BX701-003",
+   "name": "Mero (Mero Egypt, Al Wefak Al Saudi)",
+   "display": "Mero",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Al Wefak Al Saudi for Food Industries (Saudi Arabia) — Mero is its Egyptian-market brand",
+   "action": "add",
+   "sources": [
+    "https://www.masralyoum.net/9518327",
+    "https://www.alwefakalsaudi.com/index.php/fr/product/49"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Saudi — Masrawy/Al-Youm (9 Dec 2026) describes Mero Egypt as «العلامة المصرية المنبثقة من رحم مجموعة الوفاق السعودية», and Al Wefak Al Saudi's own catalogue lists Mero confiture. Saudi ownership, no US or Israeli link in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Mero» is Mero Egypt (ketchup, fig jam). Owner is the Saudi Al Wefak group, so not boycotted under the recorded criteria.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "press + owner catalogue",
+   "sourceGradeBasis": "Egyptian press naming the Saudi parent plus the parent's own product page; confidence high"
+  },
+  {
+   "id": "BX701-004",
+   "name": "The Egyptian Food Company (Faragalla Group, frozen vegetables)",
+   "display": "The Egyptian Food Company",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Faragalla Group (Egypt) — The Egyptian Food Company is its frozen-vegetables factory",
+   "action": "add",
+   "sources": [
+    "https://faragalla.com/companies/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Faragalla Group's own companies page lists «The Egyptian Food Company» as its frozen-vegetables factory.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «The Egyptian Food Company» (frozen okra, artichoke) is Faragalla's frozen-vegetables company. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Faragalla Group's own companies page names the company; confidence high"
+  },
+  {
+   "id": "BX701-005",
+   "name": "Naso Healthy (Egypt)",
+   "display": "Naso Healthy",
+   "aliases": [],
+   "bo": "no",
+   "owner": "NASO HEALTHY (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://commoditymarkts.com/%d8%b4%d8%b1%d9%83%d8%a9-naso-healthy-%d8%aa%d9%8c%d8%b5%d8%af%d8%b1-25-%d9%85%d9%86-%d8%a5%d8%ac%d9%85%d8%a7%d9%84%d9%8a-%d8%a5%d9%86%d8%aa%d8%a7%d8%ac%d9%87%d8%a7/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Commodity Market's March 2025 interview with NASO HEALTHY's export general manager calls the company one of Egypt's leading producers of food supplements.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Naso Healthy» is the Egyptian rice-cake brand. Egyptian company, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "trade press (interview)",
+   "sourceGradeBasis": "Trade-press interview naming the company and its Egyptian base; confidence medium-high"
+  },
+  {
+   "id": "BX701-006",
+   "name": "Emma (preserves, El Rashidi El Mizan, Egypt)",
+   "display": "Emma",
+   "aliases": [],
+   "bo": "no",
+   "owner": "El Rashidi El Mizan Confectionery S.A.E. (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://world.openfoodfacts.org/product/0851260006017/emma-preserves-raspberry-el-rashidi-el-mizan-confectionery-s-a-e"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the Emma preserve record names El Rashidi El Mizan Confectionery S.A.E. as the company, and the corpus already answers El Rashidi El Mizan NO (BX322-003), which Ahmed ruled not boycotted on 2 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Emma» is the Emma jam line (Confiture de fraise, Egyptian barcode 6223000056639). Owner taken from the product record; the parent company's own verdict is already in the corpus.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "food product database",
+   "sourceGradeBasis": "Product record names the manufacturer; the manufacturer's own verdict is already sourced in BX322-003. Confidence medium"
+  },
+  {
+   "id": "BX701-009",
+   "name": "Eve's (dressings, Add-Me, Egypt)",
+   "display": "Eve's",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Add-Me (Egypt) — EVE's is its dressing and vinegar line",
+   "action": "add",
+   "sources": [
+    "https://www.add-me-eg.com/catalogue/",
+    "https://www.add-me-eg.com/product/eves-caesar-dressing/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Add-Me's own catalogue carries Eve's Balsamic Vinegar and Eve's Caesar Dressing among its products, and its contact page gives an Egyptian address at 6th of October City, Giza.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Eves» is Eve's Caesar Dressing, an Add-Me line. Egyptian manufacturer, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Add-Me's own catalogue and product page, plus its Egyptian contact address; confidence medium-high"
+  },
+  {
+   "id": "BX701-010",
+   "name": "Healthy Spread (Egypt)",
+   "display": "Healthy Spread",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Healthy Spread (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://healthyspread.com/about-us/",
+    "https://www.gomhuriaonline.com/1317446"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the brand's own about page gives an address at 69 Mohamed Farid Axis, Fifth Settlement, New Cairo, and its store prices every product in EGP; Gomhuria Online covers «هيلثي سبريدت» chocolate as an Egyptian product.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Healthy Spread» is the Egyptian chocolate-spread brand. Egyptian company, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "owner site + consumer press",
+   "sourceGradeBasis": "Owner's own about page with a New Cairo address plus Egyptian consumer press; confidence medium-high"
+  },
+  {
+   "id": "BX701-011",
+   "name": "Not Fried (Not Fried Foods, Egypt)",
+   "display": "Not Fried",
+   "aliases": [
+    "Not Fried Foods"
+   ],
+   "bo": "no",
+   "owner": "Not Fried Foods (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://notfriedfoods.com/",
+    "https://itinnovates.com/portfolio/not-fried-foods/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Not Fried Foods sells in EGP from its own store with Egyptian falafel and suhoor products and Egyptian GS1 barcodes (6224011782…), and its agency portfolio calls it a locally born brand.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Not Fried» is Not Fried Foods (chicken tenders, nuggets, falafel). Egyptian brand, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "owner site + agency portfolio",
+   "sourceGradeBasis": "Own Egyptian store plus the agency page calling it a locally born brand; confidence medium"
+  },
+  {
+   "id": "BX701-012",
+   "name": "هنترز (Hunter's Gourmet, UAE)",
+   "display": "هنترز",
+   "aliases": [
+    "Hunters",
+    "Hunter's Gourmet",
+    "هنترز جورميه"
+   ],
+   "bo": "no",
+   "owner": "Hunter Foods LLC (Dubai, UAE) — Hunter's Gourmet",
+   "action": "add",
+   "sources": [
+    "https://www.hunterfoods.com/overview/",
+    "https://www.amazon.eg/-/en/Hunters-Gourmet-Cooked-Potato-Chips/dp/B07PJ7RB5K"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Emirati — Hunter Foods' own profile says it is based in Dubai, U.A.E., since 1985; Hunter's Gourmet hand-cooked chips are sold in Egypt through Amazon.eg.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «هنترز» is Hunter's Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "company-own-page + retail listing",
+   "sourceGradeBasis": "Hunter Foods' own overview page plus the Egyptian retail listing; confidence high"
+  },
+  {
+   "id": "BX701-013",
+   "name": "Skin Clinic (Eva Cosmetics, Egypt)",
+   "display": "Skin Clinic",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Eva Cosmetics / EVA Group (Cairo, Egypt)",
+   "action": "add",
+   "sources": [
+    "https://eva-cosmetics.com/",
+    "https://www.shop.eva-cosmetics.com/products/eva-skin-clinic-anti-ageing-collagen-ampoules-10-ampoules-2-ml"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Eva Cosmetics' own site says Dr Mounir Armanious founded it in 1972 as an Egyptian company, with EVA Group Tower in Abdeen, Cairo; «Eva Skin Clinic» is its collagen line.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Skin Clinic» is Eva Skin Clinic collagen (the product record also names Eva). Egyptian company, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Eva's own site states the 1972 Egyptian founding and the Cairo address; confidence high"
+  },
+  {
+   "id": "BX701-015",
+   "name": "Florentine (Florentine Foods, Egypt)",
+   "display": "Florentine",
+   "aliases": [
+    "Florentine Foods"
+   ],
+   "bo": "no",
+   "owner": "Florentine Foods (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://florentinefoods.com/products/%D8%AD%D9%84%D8%A7%D9%88%D8%A9-%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9-%D9%81%D9%84%D9%88%D8%B1%D9%86%D8%AA%D9%8A%D9%86-400-%D8%AC%D8%B1%D8%A7%D9%85-%D8%B2%D9%8A%D8%B1%D9%88-%D8%B3%D9%83%D8%B1-1",
+    "https://florentinefoods.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — Florentine Foods' own store sells the sugar-free halva in the catalogue (حلاوة طحينية زيرو سكر من فلورنتين) and prices its range in EGP inside Egypt.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Florentine» is Florentine Foods' sugar-free halva. Egyptian brand, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Florentine's own store page for the exact product; confidence medium"
   }
  ],
  "batch": "BX522",
@@ -59424,6 +59687,139 @@
    "evidence": [
     "https://www.rbi.com/brands"
    ]
+  },
+  {
+   "name": "Fit (Fit Bar protein bar)",
+   "reason": "The catalogue token «Fit» is a whey protein bar sold on Amazon.eg, and nothing else names the company behind it: no brand site, no Egyptian registry record and no press. Held until a pack read or a company record names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "TVN (تي ڤي إن)",
+   "reason": "Egyptian sports-supplement brand: its barcode prefix 6224011 is Egyptian, Egyptian stores sell it and an Egyptian press piece covers a TVN event, but no company page, registry record or filing names the owner. Held until the owner is named.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://beseha.com/ar/product/%d8%aa%d9%8a-%d9%81%d9%8a-%d8%a7%d9%86-%d8%a8%d8%b1%d9%88%d8%aa%d9%8a%d9%86-%d8%a8%d8%a7%d8%b1"
+   ]
+  },
+  {
+   "name": "Naturesta (sauces)",
+   "reason": "Brand site and LinkedIn page describe seed-to-bottle sauces but name no country, no legal company and no owner. Held until a company record names one.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://naturesta.com/"
+   ]
+  },
+  {
+   "name": "GRO (plant milk)",
+   "reason": "Retail listings say GRO almond and oat milk is produced in Egypt, but neither the brand nor a producer is named anywhere in the record. Held until the producer is named.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://minutes.noon.com/egypt-en/now-product/ZB502DB503D51258A7E63Z-1"
+   ]
+  },
+  {
+   "name": "Madina (Ajwa dates)",
+   "reason": "The token carries Ajwa date packs; the date trade is full of shops selling under the city name, and no producer or owner is named in the record. Held until a pack or a company record names one.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Blox (biscuits, Egypt)",
+   "reason": "Blox tea biscuits and wafers are sold in Egypt, but no manufacturer record was found: the Egyptian biscuit makers checked do not name the brand. Held until a pack read or a manufacturer record names it.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://fattuta.com/eg/brand/blox"
+   ]
+  },
+  {
+   "name": "Alda (pasta)",
+   "reason": "The closest match found is Al Doha (aldohagroup.com), a different spelling, and no record ties «Alda» pasta to that company or to any other. Held until a pack or a company record names the producer.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://aldohagroup.com/ar"
+   ]
+  },
+  {
+   "name": "PANAMA (juices)",
+   "reason": "Chipma Food (Panama) sells a mango nectar and lists a Panama brand portfolio, but no record ties the Egyptian catalogue token «PANAMA» to that company. Held until the pack names the producer.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://chipmafood.com/portfolio/nectar-de-mango/"
+   ]
+  },
+  {
+   "name": "Nordic (frozen seafood)",
+   "reason": "Frozen salmon and shrimp sold in Egypt under «نورديك»; a Nordic Fish Trading L.L.C exists in Dubai but no record ties it to these packs. Held until the importer or producer is named.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Gourmet kitchen (jam)",
+   "reason": "Gourmet Egypt is a Cairo food business, but no record shows an own-label jam under «Gourmet kitchen». Held until a pack or the retailer names the producer.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://gourmetegypt.com/company-overview"
+   ]
+  },
+  {
+   "name": "Ahl Al Khair (Rumi cheese)",
+   "reason": "Egyptian barcode 6225000661226 and an Open Food Facts record naming the brand, but no company, registry or press record names the producer. Held until one does.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://world.openfoodfacts.org/product/6225000661226/aged-rumi-cheese-ahl-al-khair"
+   ]
+  },
+  {
+   "name": "Adams Garden (peanut butter)",
+   "reason": "A US Adams peanut butter exists, but no record ties this pack to J.M. Smucker or to any other owner, and the brand spelling differs. Held until the pack names the producer.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "http://amart.com.eg/adams-peanut-butter-creamy-510-gm"
+   ]
+  },
+  {
+   "name": "Advanced Nutrition (protein bar)",
+   "reason": "Sold by an Egyptian supplement retailer, but the brand names no company and no record names one. Held until the producer is named.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://www.asnegypt.com/product/advanced-protein-bar-peanut-butter-12-bars"
+   ]
+  },
+  {
+   "name": "Besty Food (halva)",
+   "reason": "A trade listing attributes the halawa to El Nems Food Stuff Co., which is not confirmed by any second record and names no country. Held until a company record confirms it.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://www.tradekey.com/product-free/Plain-Halawa-658018.html"
+   ]
+  },
+  {
+   "name": "Agro Foody (black beans)",
+   "reason": "The only page found is an Egyptian shop whose name does not match the token, and no producer is named. Held until a pack or a company record names one.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Al Tahhan (dates)",
+   "reason": "The brand site sells dates but names no company country or registration, and no second record names the owner. Held until a company record names one.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://altahhandates.com/"
+   ]
+  },
+  {
+   "name": "Al Arafa (maamoul dates)",
+   "reason": "A row for Haj Arafa (BX319-001) exists and sells the same product, but nothing ties the catalogue token «Al Arafa» to that company rather than to another Arafa business. Held until a pack read settles which one it is.",
+   "kind": "verdict-gap",
+   "evidence": [
+    "https://hajarafa.com/en/products/maamoul-dates-%D9%85%D8%B9%D9%85%D9%88%D9%84-%D8%AA%D9%85%D8%B1"
+   ]
+  },
+  {
+   "name": "Wrap & Roll (tortillas)",
+   "reason": "The brand belongs to Flour Masters, part of HMH Holding, whose own about page says the group keeps a corporate office in Delaware with subsidiaries in Mexico, the United Kingdom and the United Arab Emirates and factories in the UAE. Whether a Delaware corporate office makes the brand an American company under Ahmed's rule, or the UAE manufacturing decides it, is a question about the rule itself. Held for his answer, not guessed.",
+   "evidence": [
+    "https://hmhholding.com/about/",
+    "https://www.flourmasters.com/our-brands"
+   ],
+   "kind": "decision"
   }
  ],
  "flags": [
