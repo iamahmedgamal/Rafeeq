@@ -1,3 +1,12 @@
+# The app shell is the file that names every hashed asset, so a stored copy keeps pointing a phone at the previous
+# build's chunks — the deploy lands, build-info answers with the new commit, and the panel still renders the old one.
+# Measured 2026-12-17: a fresh deploy was invisible until the URL was cache-busted by hand.
+/
+  Cache-Control: no-store, max-age=0
+
+/index.html
+  Cache-Control: no-store, max-age=0
+
 # The app reads these two files to decide whether a new build exists. A stale edge copy hides a release, so they are
 # never stored: a phone that asks twice in a row must get the same answer the origin has now.
 /version.json

@@ -99,7 +99,15 @@ export default defineConfig({
     }
   },{
     name:'rafeeq-build-info',
-    generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(webBuild)})}
+    // Ahmed 17 Dec: the commit is not enough to answer "what is running here". A browser can hold an older shell that
+    // names older chunks, so build-info also names the asset files this build emitted — the answer a person can check
+    // against the script tags the page actually loaded.
+    generateBundle(_options,bundle){
+      const names=Object.keys(bundle)
+      const pick=re=>names.filter(name=>re.test(name)).sort().join(',')
+      const assetsHash={main:pick(/^assets\/index-[\w-]+\.js$/),admin:pick(/^assets\/Admin-[\w-]+\.js$/)}
+      this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify({...webBuild,assetsHash})})
+    }
   },
   // Read-only preview: every `firebase/firestore` import is answered by the wrapper, except the wrapper's own import
   // of the real SDK (otherwise it would re-export itself). It lives inside the plugin list on purpose: spreading a
