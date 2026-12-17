@@ -204,7 +204,7 @@ export const BRAND_ALIASES = {
   'enfamil': ['إنفاميل'],
   'canadadry': ['كندا دراي'],
   'moro': ['مورو'],
-  'coronachocolate': ['كورونا للشوكولاتة', 'Corona Chocolate & Biscuits', 'Corona Dark Chocolate', 'كورونا شوكولاتة', 'Corona'],
+  'coronachocolate': ['كورونا للشوكولاتة', 'Corona Chocolate & Biscuits', 'Corona Dark Chocolate', 'كورونا شوكولاتة'],
   'queenpasta': ['مكرونة كوين'],
   'eti': ['إيتي'],
   'solen': ['شولن'],

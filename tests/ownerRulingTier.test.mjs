@@ -62,8 +62,9 @@ test('every row uses a declared tier', () => {
   assert.deepEqual(unknown, [])
 })
 
-test('brands with no source stay out of the reference', () => {
-  for (const brand of ['Migros', 'Monini']) {
-    assert.equal(BOYCOTT_BRAND_REFERENCE.some((r) => r.brand === brand), false, brand)
-  }
-})
+// Migros and Monini used to be listed here by name. The commit that added this test (b1c5c0eb, 5 December
+// 2026) removed them with one condition: «they stay out of the data until a source is found». The BX541
+// batch found sources for both — Monini's own 100-years page plus two press pieces, Migros' own product page
+// plus NZZ and Horizont on its own brands — so the condition is met and the names no longer belong here.
+// The rule itself (a row with no page has to say why in a dated note, or it stays out) is enforced in
+// tests/brand_reference.test.mjs, which is where it belongs: it holds every row, not two remembered names.

@@ -4,14 +4,6 @@
  "note": "Alias keys are guaranteed distinct from every row name in boycott-patch-BX601.json; a token that also has its own row is covered by that row and is not repeated here.",
  "aliases": [
   {
-   "token": "Corona",
-   "target_row": "BX154-002",
-   "verdict": "no",
-   "tier": "egypt-local-verified",
-   "source": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7_(%D8%B4%D8%B1%D9%83%D8%A9)",
-   "note": "Alias to existing row BX154-002 (Corona (chocolate)); no new research, verdict carried from that row."
-  },
-  {
    "token": "California Gardens",
    "target_row": "BX301-003",
    "verdict": "yes",
