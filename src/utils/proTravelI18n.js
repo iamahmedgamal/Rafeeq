@@ -273,7 +273,6 @@ export const EN_PRO_TRAVEL_CHROME = {
   "المجاني": "Free",
   "الاشتراك مش متاح دلوقتي. جرّب تاني بعدين.": "Subscriptions are not available right now. Try again later.",
   "مش قادرين نوصل لجوجل بلاي دلوقتي": "We can't reach Google Play right now",
-  "الاشتراك في النسخة دي بيتم من جوجل بلاي. اتأكد إن النت شغال وإن حساب جوجل مسجل على الجهاز، وبعدين جرّب تاني. لو اشتركت قبل كده، استرجع مشترياتك من الزرار اللي تحت.": "Subscriptions in this version go through Google Play. Make sure you're online and signed in to your Google account on this device, then try again. If you subscribed before, restore your purchases with the button below.",
   "الاشتراك في النسخة دي بيتم من جوجل بلاي. اتأكد إن النت شغال وإن حساب جوجل ": "Subscriptions in this version go through Google Play. Make sure you're online and signed in to your Google account ",
   "مسجل على الجهاز، وبعدين جرّب تاني. لو اشتركت قبل كده، استرجع مشترياتك ": "on this device, then try again. If you subscribed before, restore your purchases ",
   "من الزرار اللي تحت.": "with the button below.",
