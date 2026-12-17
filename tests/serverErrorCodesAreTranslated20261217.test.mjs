@@ -1,0 +1,38 @@
+// The Account deletion screen printed the server's Arabic refusal inside an English interface. The server now sends a
+// code beside the text, and the client translates the code; the server's words are only for the Arabic interface.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { serverErrorText, SERVER_ERROR_CODES } from '../src/admin/serverErrorText.js'
+
+const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8')
+const ARABIC = /[\u0600-\u06FF]/
+
+test('every code an English screen can show is free of Arabic', () => {
+  for (const code of SERVER_ERROR_CODES) {
+    const en = serverErrorText('en', code)
+    assert.ok(en && !ARABIC.test(en), `the English text for ${code} carries Arabic: ${en}`)
+  }
+  // An unknown code is a normal case: an older client meets a newer server. It still must not print Arabic in English.
+  assert.ok(!ARABIC.test(serverErrorText('en', 'a_code_that_does_not_exist')))
+})
+
+test('the server text is still shown to an Arabic screen', () => {
+  assert.ok(ARABIC.test(serverErrorText('ar', 'service_unavailable')))
+  // An older server sends no code at all; the Arabic interface keeps its words, the English one does not.
+  assert.equal(serverErrorText('ar', undefined, 'نص قديم'), 'نص قديم')
+  assert.ok(!ARABIC.test(serverErrorText('en', undefined, 'نص قديم')))
+})
+
+test('every code api/account.js sends has a translation', () => {
+  const src = read('api/account.js')
+  const sent = new Set([...src.matchAll(/code: '([a-z0-9_]+)'/g)].map(m => m[1]))
+  const missing = [...sent].filter(c => !SERVER_ERROR_CODES.includes(c))
+  assert.deepEqual(missing, [], 'codes sent with no translation: ' + missing.join(', '))
+})
+
+test('the deletion queue reads the code, not the server words', () => {
+  const src = read('src/admin/AdminDeletionQueue.jsx')
+  assert.match(src, /serverErrorText\(lang, r\.code, r\.error\)/, 'the queue must translate the code')
+  assert.ok(!/setError\(r\.error \|\|/.test(src), 'the queue must not print the server text directly')
+})

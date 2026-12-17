@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { collection, documentId, getDocs, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
+import { serverErrorText } from './serverErrorText'
 import { adminApi } from './api'
 import { BarList, Button, Card, Empty, PageHeader, Skeleton } from './ui'
 import { adminDir, adminText } from './adminI18n.js'
@@ -55,7 +56,7 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
     try {
       const r = await adminApi('/api/account', { action: 'admin_list_deletions' })
       if (r.ok) { setRows(Array.isArray(r.requests) ? r.requests : []); setError('') }
-      else { setError(r.error || at('تعذر تحميل طابور الحذف')) }
+      else { setError(r.code ? serverErrorText(lang, r.code, r.error) : at('تعذر تحميل طابور الحذف')) }
     } catch { setError(at('تعذر تحميل طابور الحذف')) }
     finally { setLoading(false) }
   }
@@ -93,7 +94,7 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
     setBusy(row.uid + action)
     try {
       const r = await adminApi('/api/account', { action, uid: row.uid })
-      setMsg?.(r.ok ? label : (r.error || at('الطلب ما اتنفذش')))
+      setMsg?.(r.ok ? label : (r.code ? serverErrorText(lang, r.code, r.error) : at('الطلب ما اتنفذش')))
     } catch { setMsg?.(at('الطلب ما اتنفذش')) }
     finally { setBusy('') }
     load()

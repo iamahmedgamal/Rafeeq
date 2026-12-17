@@ -306,16 +306,16 @@ return async function handler(req, res) {
   if (['review', 'discard', 'barcode_miss'].includes(req.body?.action)) return handleSuggestions(req, res)
   const action = (req.body || {}).action
   const QUEUE_ACTIONS = ['request_deletion', 'delete_account', 'deletion_status', 'cancel_deletion', 'admin_list_deletions', 'admin_execute_deletion', 'admin_cancel_deletion', 'run_deletions']
-  if (!QUEUE_ACTIONS.includes(action)) return res.status(400).json({ error: 'Unknown action' })
-  if (['request_deletion', 'delete_account'].includes(action) && req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action' })
+  if (!QUEUE_ACTIONS.includes(action)) return res.status(400).json({ error: 'Unknown action', code: 'unknown_action' })
+  if (['request_deletion', 'delete_account'].includes(action) && req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action', code: 'confirmation_required' })
   const sa = serviceAccount()
-  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured', code: 'service_unavailable' })
   let user = null
   if (['request_deletion', 'delete_account', 'deletion_status', 'cancel_deletion'].includes(action)) {
     user = await verifyToken(req)
     // An anonymous session has no account to delete: the queue is for a signed-in
     // email account only, same gate both clients apply before they call.
-    if (!user || !isSafeId(user.uid) || user.isAnonymous || !user.email) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+    if (!user || !isSafeId(user.uid) || user.isAnonymous || !user.email) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً', code: 'sign_in_required' })
   }
   try {
     const { root, base, headers } = await fsContext(sa, accessToken)
@@ -436,17 +436,17 @@ return async function handler(req, res) {
       if (!staff.ok) return res.status(staff.status || 403).json({ error: staff.error || 'Forbidden' })
       if (action === 'admin_list_deletions') return res.status(200).json({ ok: true, requests: await listRequests() })
       const uid = req.body?.uid
-      if (!isSafeId(uid)) return res.status(400).json({ error: 'بيانات غير صالحة' })
+      if (!isSafeId(uid)) return res.status(400).json({ error: 'بيانات غير صالحة', code: 'invalid_uid' })
       if (action === 'admin_execute_deletion') {
         const c = await claim(uid, staff.email)
-        if (c.error) return res.status(c.error).json({ error: c.error === 404 ? 'الطلب مش موجود' : 'الطلب مش قابل للتنفيذ دلوقتي', state: c.state })
+        if (c.error) return res.status(c.error).json({ error: c.error === 404 ? 'الطلب مش موجود' : 'الطلب مش قابل للتنفيذ دلوقتي', code: c.error === 404 ? 'request_not_found' : 'request_not_executable', state: c.state })
         const r = await executeClaimed(uid, c.data, staff.email)
         return res.status(r.ok ? 200 : 500).json(r)
       }
       // admin_cancel_deletion
       const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher)
-      if (!cur) return res.status(404).json({ error: 'الطلب مش موجود' })
-      if (!['requested', 'failed'].includes(cur.data.state) || !cur.updateTime) return res.status(409).json({ error: 'الطلب مش قابل للإلغاء دلوقتي', state: cur.data.state })
+      if (!cur) return res.status(404).json({ error: 'الطلب مش موجود', code: 'request_not_found' })
+      if (!['requested', 'failed'].includes(cur.data.state) || !cur.updateTime) return res.status(409).json({ error: 'الطلب مش قابل للإلغاء دلوقتي', code: 'request_not_cancellable', state: cur.data.state })
       await commitAll(base, headers, [
         partialUpdateWrite(reqName(uid), { state: 'cancelled', cancelledAt: nowIso, email: '' }, { updateTime: cur.updateTime }),
         auditWrite(root, { by: staff.email, action: 'deletion_cancelled', uid }, nowIso)
