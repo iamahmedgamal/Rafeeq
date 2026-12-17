@@ -98,15 +98,18 @@ test('browsable pages redirect permanently to the download page (Ahmed 2026-12-1
 // they redirect to the download page, the same decision the Arabic /schools and /transit already follow. This test
 // pins that split in both directions: the three must be routable, the two must redirect, and any other English path
 // must stay refused. A route that slips back in, or a redirect that quietly disappears, turns it red.
-const EN_PUBLISHED = ['/en/about', '/en/help', '/en/support']
+const EN_PUBLISHED = ['/en/about', '/en/help', '/en/support', '/en/install']
 const EN_REDIRECTED = ['/en/schools', '/en/transit']
 test('the English site publishes exactly three pages and redirects the two guides', () => {
   const listed = new Set([...src.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
   for (const route of EN_PUBLISHED) {
     assert.ok(listed.has(route), 'published English page missing from the middleware: ' + route)
-    assert.ok(fs.existsSync(`public${route}/index.html`), 'route with no page behind it: ' + route)
+    const file = fs.existsSync(`public${route}/index.html`) || fs.existsSync(`public${route}.html`)
+    assert.ok(file, 'route with no page behind it: ' + route)
   }
   assert.ok(src.includes('/^\\/en\\/(schools|transit)(\\/|$)/'), 'the middleware has no English redirect rule')
+  // Muse 17 Dec: the two guides land on the English download page, not the Arabic one.
+  assert.ok(src.includes("new URL('/en/install', url)"), 'the English guides must redirect to the English download page')
   for (const route of EN_REDIRECTED) assert.ok(!listed.has(route), 'a redirected English guide must not be a page: ' + route)
   const englishRoutes = [...listed].filter(route => route.startsWith('/en/'))
   assert.deepEqual(englishRoutes.sort(), [...EN_PUBLISHED].sort(), 'the middleware lists an English path nobody approved')
@@ -114,14 +117,27 @@ test('the English site publishes exactly three pages and redirects the two guide
 
 test('every published English page pairs with its Arabic page in both directions', () => {
   for (const route of EN_PUBLISHED) {
-    const en = fs.readFileSync(`public${route}/index.html`, 'utf8')
+    const readPage = path => fs.existsSync(`public${path}/index.html`) ? fs.readFileSync(`public${path}/index.html`, 'utf8') : fs.readFileSync(`public${path}.html`, 'utf8')
+    const en = readPage(route)
     const arPath = route.slice('/en'.length)
-    const ar = fs.readFileSync(`public${arPath}/index.html`, 'utf8')
+    const ar = readPage(arPath)
     for (const [page, self] of [[en, route], [ar, arPath]]) {
-      assert.ok(page.includes(`hreflang="en" href="https://rafeeq-eg.pages.dev${route}/"`), 'en alternate missing on ' + self)
-      assert.ok(page.includes(`hreflang="ar" href="https://rafeeq-eg.pages.dev${arPath}/"`), 'ar alternate missing on ' + self)
+      const alt = (hreflang, path) => new RegExp(`hreflang="${hreflang}" href="https://rafeeq-eg\\.pages\\.dev${path}/?"`).test(page)
+      assert.ok(alt('en', route), 'en alternate missing on ' + self)
+      assert.ok(alt('ar', arPath), 'ar alternate missing on ' + self)
       assert.ok(page.includes('hreflang="x-default"'), 'x-default missing on ' + self)
     }
+  }
+  // The install pages are hand-written static files, not generated, so their pair is checked directly.
+  for (const page of ['public/install.html', 'public/en/install.html']) {
+    const html = fs.readFileSync(page, 'utf8')
+    for (const href of ['https://rafeeq-eg.pages.dev/install', 'https://rafeeq-eg.pages.dev/en/install']) {
+      assert.ok(html.includes(`hreflang="ar" href="${href}"`) || html.includes(`hreflang="en" href="${href}"`), 'install pair alternate missing on ' + page)
+    }
+    assert.ok(html.includes('hreflang="x-default" href="https://rafeeq-eg.pages.dev/install"'), 'x-default missing on ' + page)
+    const alternates = [...html.matchAll(/<link rel="alternate"[^>]*>/g)].map(m => m[0])
+    assert.ok(alternates.length === 3, 'expected ar, en and x-default on ' + page)
+    for (const tag of alternates) assert.equal(tag.includes('.html"'), false, 'an alternate points at a URL that redirects: ' + tag)
   }
   // The two redirected guides are not paired: an alternate pointing at a 301 is a broken link.
   for (const page of ['public/en/schools/index.html', 'public/en/transit/index.html', 'public/schools/index.html']) {

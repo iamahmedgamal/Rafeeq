@@ -8,6 +8,7 @@ const PAGE_ROUTES = new Set([
   "/",
   "/about",
   "/en/about",
+  "/en/install",
   "/en/help",
   "/en/support",
   "/help",
@@ -404,12 +405,12 @@ async function handle(context) {
   // Ahmed 2026-12-15: the site is a download-focused introduction, not a browsable copy of the app.
   // Old browsable pages redirect permanently to the download page instead of 404ing published links.
   if (/^\/(services|schools|transit)(\/|$)/.test(path)) {
-    const target = new URL('/install', url);
+    const target = new URL('/en/install', url);
     return Response.redirect(target.toString(), 301);
   }
 
-  // Muse 17 Dec: the English schools and transit guides are not published — they redirect to the download page,
-  // the same decision the Arabic /schools and /transit already follow. _redirects cannot do this: it never runs
+  // Muse 17 Dec: the English schools and transit guides are not published — they redirect to the English download
+  // page, the same decision the Arabic /schools and /transit already follow. _redirects cannot do this: it never runs
   // for a request a Pages Function serves (see public/_redirects), so the rule lives here.
   if (/^\/en\/(schools|transit)(\/|$)/.test(path)) {
     const target = new URL('/install', url);
