@@ -10,5 +10,5 @@ test('administrative audit history has bounded deterministic continuation with r
  assert.ok(source.includes("finally{logLock.current=false}"))
  assert.ok(source.includes('النتائج السابقة والمؤشر محفوظين'))
  assert.ok(source.includes("(logState==='ready'||log.length>0)"))
- assert.ok(source.includes('title={`50 في الدفعة.'), 'the paging detail survives as the count line tooltip')
+ assert.ok(source.includes("title={at('50 في الدفعة. {order} الدفعات مش لقطة ثابتة.'"), 'the paging detail survives as the count line tooltip')
 })

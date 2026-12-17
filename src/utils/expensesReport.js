@@ -1,5 +1,7 @@
 import { escapeHtml } from './vaultCrypto.js'
 import { catOf, inPeriod } from './expensesStore.js'
+import { et } from './expensesI18n.js'
+import { getSavedLang } from './i18nData.js'
 
 // Printable (save as PDF) monthly expenses report, Pro. Built on the device from the user's own rows; every value is escaped
 // and numbers use Latin digits. `period` is {start,end} (end exclusive) as periodFor() returns, `previous` is the period before it.
@@ -25,14 +27,18 @@ export function expensesReportData(rows, period) {
 }
 export function expensesReportHtml(rows, period) {
   const d = expensesReportData(rows, period)
+  const en = getSavedLang() === 'en'
   const th = (a, b) => `<tr><td>${escapeHtml(a)}</td><td>${escapeHtml(b)}</td></tr>`
-  const diff = d.previousCount ? `${d.total >= d.previousTotal ? 'أعلى' : 'أقل'} من الفترة السابقة بـ ${money(Math.abs(d.total - d.previousTotal))} جنيه (السابقة: ${money(d.previousTotal)})` : 'مفيش مصروفات مسجلة في الفترة السابقة للمقارنة'
-  return `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/><title>تقرير مصروفات رفيق</title>
-<style>body{font-family:Arial,sans-serif;padding:24px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #cbd5e1;padding:6px 8px;text-align:right}th{background:#f1f5f9}</style></head>
-<body><h2>تقرير مصروفاتي</h2><p>الفترة: ${escapeHtml(period?.start || '')} إلى ${escapeHtml(period?.end || '')} (النهاية غير شاملة)</p>
-<p>عدد المصروفات: ${d.count} · الإجمالي: ${money(d.total)} جنيه</p><p>${escapeHtml(diff)}</p>
-<h3>حسب الفئة</h3><table><tr><th>الفئة</th><th>الإجمالي (جنيه)</th></tr>${d.cats.map(c => th(c.label, money(c.total))).join('')}</table>
-<h3>أكبر المصروفات</h3><table><tr><th>التاريخ والفئة</th><th>المبلغ (جنيه)</th></tr>${d.top.map(r => th(`${r.date} · ${catOf(r.category).label}${r.note ? ' · ' + r.note : ''}`, money(r.amount))).join('')}</table>
-<p style="color:#64748b;font-size:12px">البيانات من موبايلك بس. التقرير اتجهز على جهازك ومفيش حاجة اترفعت.</p>
-<button onclick="window.print()" style="padding:10px 24px;font-size:16px">طباعة / حفظ كـ PDF</button></body></html>`
+  const diff = d.previousCount
+    ? et(d.total >= d.previousTotal ? 'أعلى من الفترة السابقة بـ {diff} جنيه (السابقة: {prev})' : 'أقل من الفترة السابقة بـ {diff} جنيه (السابقة: {prev})',
+        { diff: money(Math.abs(d.total - d.previousTotal)), prev: money(d.previousTotal) })
+    : et('مفيش مصروفات مسجلة في الفترة السابقة للمقارنة')
+  return `<!doctype html><html dir="${en ? 'ltr' : 'rtl'}" lang="${en ? 'en' : 'ar'}"><head><meta charset="utf-8"/><title>${escapeHtml(et('تقرير مصروفات رفيق'))}</title>
+<style>body{font-family:Arial,sans-serif;padding:24px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #c4d6d2;padding:6px 8px;text-align:start}th{background:#eff4f2}</style></head>
+<body><h2>${escapeHtml(et('تقرير مصروفاتي'))}</h2><p>${escapeHtml(et('الفترة: {start} إلى {end} (النهاية غير شاملة)', { start: period?.start || '', end: period?.end || '' }))}</p>
+<p>${escapeHtml(et('عدد المصروفات: {count} · الإجمالي: {total} جنيه', { count: d.count, total: money(d.total) }))}</p><p>${escapeHtml(diff)}</p>
+<h3>${escapeHtml(et('حسب الفئة'))}</h3><table><tr><th>${escapeHtml(et('الفئة'))}</th><th>${escapeHtml(et('الإجمالي (جنيه)'))}</th></tr>${d.cats.map(c => th(et(c.label), money(c.total))).join('')}</table>
+<h3>${escapeHtml(et('أكبر المصروفات'))}</h3><table><tr><th>${escapeHtml(et('التاريخ والفئة'))}</th><th>${escapeHtml(et('المبلغ (جنيه)'))}</th></tr>${d.top.map(r => th(`${r.date} · ${et(catOf(r.category).label)}${r.note ? ' · ' + r.note : ''}`, money(r.amount))).join('')}</table>
+<p style="color:#5e787d;font-size:12px">${escapeHtml(et('البيانات من موبايلك بس. التقرير اتجهز على جهازك ومفيش حاجة اترفعت.'))}</p>
+<button onclick="window.print()" style="padding:10px 24px;font-size:16px">${escapeHtml(et('طباعة / حفظ كـ PDF'))}</button></body></html>`
 }

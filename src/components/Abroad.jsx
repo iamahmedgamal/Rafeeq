@@ -1,3 +1,4 @@
+import { pt } from '../utils/proTravelI18n.js'
 import LocalGold from './LocalGold'
 import ShareCardButton from './ShareCardButton'
 import { appPricesCardSpec } from '../utils/shareCardSpecs'
@@ -127,7 +128,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           <details className="text-xs text-slate-600 dark:text-slate-300">
             <summary className="cursor-pointer">{trEn('مقارنة أسعار البنوك', lang)} · {trEn(CURRENCY_NAMES_AR[convCur] || convCur, lang)}</summary>
             <p className="py-1">{trEn('شراء: البنك يشتري منك. بيع: تشتري من البنك. اتأكد منه قبل الصرف.', lang)}</p>
-            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:trEn('بنك مصر', lang),nbe:trEn('البنك الأهلي المصري', lang),cib:'CIB'}[bank.bank] || bank.bank} · شراء {exchangeRateLabel(bank.buy)} · بيع {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
+            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:trEn('بنك مصر', lang),nbe:trEn('البنك الأهلي المصري', lang),cib:'CIB'}[bank.bank] || bank.bank} · {pt('شراء')} {exchangeRateLabel(bank.buy)} · {pt('بيع')} {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
             {!(rates.bankRates?.[convCur] || []).length && <p className="py-1">{trEn('مفيش أسعار بنوك للعملة دي عندنا.', lang)}</p>}
             <a href="https://geneh.app/en/rates" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{trEn('كل البنوك على جنيه', lang)} · <bdi dir="ltr">geneh.app</bdi></a>
           </details>

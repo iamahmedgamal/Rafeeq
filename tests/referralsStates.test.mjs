@@ -11,22 +11,22 @@ const referrals = source.slice(source.indexOf('export function AdminReferrals'),
 
 test('the referrals stats name their state instead of printing a dash', () => {
   for (const label of ['دعوات ناجحة في السجل المحمّل', 'داعين في السجل المحمّل', 'نقاط دعوات مثبتة بالسجل']) {
-    const tile = referrals.split('\n').find(row => row.includes(`label="${label}"`))
+    const tile = referrals.split('\n').find(row => row.includes(`label={at('${label}')}`))
     assert.ok(tile, `${label} is on the screen`)
-    assert.match(tile, /ledger===null\?\(ledgerState==='loading'\?'جاري':'مش متاح'\)/, `${label} says جاري or مش متاح before the ledger is read`)
+    assert.match(tile, /ledger===null\?\(ledgerState==='loading'\?at\('جاري'\):at\('مش متاح'\)\)/, `${label} says جاري or مش متاح before the ledger is read`)
     assert.doesNotMatch(tile, /value=\{fmtNum\((total|metrics\.points)\)\}/, `${label} does not print a count from a list nobody fetched`)
     assert.doesNotMatch(tile, /\?\s*null\s*:/, `${label} does not fall back to a null that renders as a dash`)
   }
   const codes = referrals.split('\n').find(row => row.includes('أعضاء ليهم كود في عينة الملفات'))
-  assert.match(codes, /d\.profilesLoaded\?fmtNum\(withCode\)/, 'the codes tile counts only a loaded sample')
+  assert.match(codes, /d\.profilesLoaded\?fmtNum\(withCode,lang\)/, 'the codes tile counts only a loaded sample')
   assert.match(codes, /عينة ملفات المجتمع ما اتقرتش، فمفيش عدد/, 'and says why when it has no count')
 })
 
 test('a partially known points total says it is partial, not a dash above the explanation', () => {
-  const tile = referrals.split('\n').find(row => row.includes('label="نقاط دعوات مثبتة بالسجل"'))
-  assert.match(tile, /metrics\.missingBonuses\?'مثبت جزئيًا'/, 'the value is the state')
+  const tile = referrals.split('\n').find(row => row.includes("label={at('نقاط دعوات مثبتة بالسجل')}"))
+  assert.match(tile, /metrics\.missingBonuses\?at\('مثبت جزئيًا'\)/, 'the value is the state')
   const cell = referrals.split('\n').find(row => row.includes("key: 'referralPoints'"))
-  assert.match(cell, /r\.referralPoints === null \? \(r\.missingBonuses \? 'مثبت جزئيًا' : 'مش متاح'\)/, 'the table cell names the same two states')
+  assert.match(cell, /r\.referralPoints === null \? \(r\.missingBonuses \? at\('مثبت جزئيًا'\) : at\('مش متاح'\)\)/, 'the table cell names the same two states')
 })
 
 test('the loaded count waits for the read instead of claiming zero', () => {
@@ -35,7 +35,7 @@ test('the loaded count waits for the read instead of claiming zero', () => {
   // explaining paging. The count appears only after the read has landed.
   assert.match(referrals, /ledger === null && <p role=\{ledgerState==='loading'\?'status':'alert'\}/, 'an unread ledger still names its state')
   assert.match(referrals, /\(ledger!==null\|\|ledgerMore\)&&<div/, 'the log line renders only when there is a log to speak about')
-  assert.match(referrals, /سجل الدعوات المحمّل: \{ledger===null\?'—':`\$\{fmtNum\(ledger\.length\)\} سجل`\}/, 'a read ledger counts what it holds, and an unread one shows a dash')
+  assert.match(referrals, /at\('سجل الدعوات المحمّل:'\)\} \{ledger===null\?at\('لسه'\):at\('\{n\} سجل',\{n:fmtNum\(ledger\.length,lang\)\}\)\}/, 'a read ledger counts what it holds, and an unread one shows a dash')
   assert.ok(!/محمّل \{fmtNum\(ledger\.length\)\} سجل دعوة/.test(referrals), 'the unlabelled page-level count is gone')
   assert.ok(!/في الدفعة\. `\}>محمّل/.test(referrals), 'the paging sentence moved out of the visible line')
 })
@@ -43,10 +43,10 @@ test('the loaded count waits for the read instead of claiming zero', () => {
 test('no cell in the referral tables renders a bare dash', () => {
   const table = referrals.slice(referrals.indexOf('جدول أكواد الدعوة'), referrals.indexOf('سجل الدعوات التفصيلي'))
   assert.ok(!table.includes("|| '—'"), 'the code cell does not fall back to a dash')
-  assert.match(table, /r\.code === '—' \? <span className="text-xs text-slate-500">مفيش كود<\/span>/, 'a member with no code says so')
-  assert.match(table, /r\.count === null \? <span className="text-xs text-slate-500">مش متاح<\/span>/, 'an unread count says it is unavailable')
-  assert.match(table, /d\.profilesLoaded \? 'مفيش عداد مسجل' : 'مش متاح'/, 'the profile counter separates absent from unread')
-  assert.match(referrals, /arDateTime\(toDate\(r\.ts\),\{time:false\}\) \|\| 'مفيش تاريخ مسجل'/, 'an undated referral says it has no date')
+  assert.match(table, /r\.code === '—' \? <span className="text-xs text-slate-500">{at\('مفيش كود'\)}<\/span>/, 'a member with no code says so')
+  assert.match(table, /r\.count === null \? <span className="text-xs text-slate-500">{at\('مش متاح'\)}<\/span>/, 'an unread count says it is unavailable')
+  assert.match(table, /d\.profilesLoaded \? at\('مفيش عداد مسجل'\) : at\('مش متاح'\)/, 'the profile counter separates absent from unread')
+  assert.match(referrals, /arDateTime\(toDate\(r\.ts\),\{time:false,lang\}\) \|\| at\('مفيش تاريخ مسجل'\)/, 'an undated referral says it has no date')
 })
 
 test('no raw field identifier or handle syntax is left in the copy', () => {

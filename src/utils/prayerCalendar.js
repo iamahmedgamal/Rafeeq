@@ -1,5 +1,6 @@
 import { PRAYER_CITY_COORDS } from './prayerCities.js'
 import { applyCountryOverride, countryOverride } from './prayerCountryOverride.js'
+import { wt } from './worshipI18n.js'
 export const PRAYER_KEYS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
 
 export function localDateKey(now = new Date(), timezone) {
@@ -48,7 +49,7 @@ export function upcomingPrayerDays(days, now = new Date(), limit = 7) {
   }).sort((a,b)=>a.dateKey.localeCompare(b.dateKey)).slice(0,keep)
 }
 
-export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo', method = null, countryCode = '' }, now = new Date(), signal) {
+export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo', method = null, countryCode = '', asrSchool = '' }, now = new Date(), signal) {
   // A country with its own published table sets the times, not the provider's computation: the
   // person follows the adhan of their own country (data/prayerCountryOverrides.js).
   const override = countryOverride(countryCode)
@@ -69,6 +70,9 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo',
     const chosenMethod = method === null || method === undefined || method === '' ? null : Number(method)
     if (Number.isFinite(chosenMethod)) query.set('method', String(chosenMethod))
     else if (!byGps) query.set('method','5')
+    // Asr school is the person's explicit pick (utils/asrSchool.js). Shafi'i is the provider's own
+    // default, so only Hanafi is sent and the default request stays exactly what it was.
+    if (asrSchool === 'hanafi') query.set('school', '1')
     if (hasCoords) { query.set('latitude', String(latitude)); query.set('longitude', String(longitude)) }
     else { query.set('city',city); query.set('country','Egypt') }
     const response = await fetch(`https://api.aladhan.com/v1/${hasCoords?'calendar':'calendarByCity'}?${query}`, { signal })
@@ -110,16 +114,16 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo',
 // Arabic labels for AlAdhan calculation methods, shown in the method line of the prayers screen.
 // Method ids and names checked against api.aladhan.com/v1/methods on 05/12/2026: 0-5, 7-23 (no 6), plus 99 custom.
 export const PRAYER_METHODS_AR = {
-  0:'الشيعة الإثنا عشرية', 1:'جامعة كراتشي', 2:'الجمعية الإسلامية لأمريكا الشمالية (ISNA)',
-  3:'رابطة العالم الإسلامي', 4:'أم القرى بمكة المكرمة', 5:'الهيئة المصرية العامة للمساحة',
-  7:'جامعة طهران', 8:'منطقة الخليج', 9:'الكويت', 10:'قطر', 11:'سنغافورة', 12:'فرنسا',
-  13:'تركيا', 14:'روسيا', 15:'لجنة الرؤية الشرعية', 16:'دبي', 17:'ماليزيا', 18:'تونس',
-  19:'الجزائر', 20:'إندونيسيا', 21:'المغرب', 22:'البرتغال (لشبونة)', 23:'الأردن (وزارة الأوقاف)'
+  0:"الشيعة الإثنا عشرية", 1:"جامعة كراتشي", 2:"الجمعية الإسلامية لأمريكا الشمالية (ISNA)",
+  3:"رابطة العالم الإسلامي", 4:"أم القرى بمكة المكرمة", 5:"الهيئة المصرية العامة للمساحة",
+  7:"جامعة طهران", 8:"منطقة الخليج", 9:"الكويت", 10:"قطر", 11:"سنغافورة", 12:"فرنسا",
+  13:"تركيا", 14:"روسيا", 15:"لجنة الرؤية الشرعية", 16:"دبي", 17:"ماليزيا", 18:"تونس",
+  19:"الجزائر", 20:"إندونيسيا", 21:"المغرب", 22:"البرتغال (لشبونة)", 23:"الأردن (وزارة الأوقاف)"
 }
 
 export function prayerMethodLabel(method) {
   const id = Number(method?.id)
-  return Number.isFinite(id) && PRAYER_METHODS_AR[id] ? PRAYER_METHODS_AR[id] : ''
+  return Number.isFinite(id) && PRAYER_METHODS_AR[id] ? wt(PRAYER_METHODS_AR[id]) : ''
 }
 
 export function formatPrayerTime(value, lang = 'ar') {
@@ -128,5 +132,5 @@ export function formatPrayerTime(value, lang = 'ar') {
   const hour = Number(match[1]) % 24
   const clock = `${hour % 12 || 12}:${match[2]}`
   if (lang === 'en') return `${clock} ${hour < 12 ? 'AM' : 'PM'}`
-  return `${clock} ${hour < 12 ? 'ص' : 'م'}`
+  return wt("{clock} {ampm}", {clock: (clock), ampm: (hour < 12 ? wt("ص") : wt("م"))})
 }

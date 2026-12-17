@@ -18,13 +18,13 @@ test('goals and the community empty state do not repeat the form button', () => 
 test('the plan and its date are named once, and a trial still says so', () => {
   const app = read('src/App.jsx')
   assert.ok(!app.includes('`رفيق برو · حتى ${proUntil}`'), 'the account screen still repeats the subscription card line')
-  assert.match(app, /تجربة حتى \$\{proUntil\}/)
+  assert.match(app, /homeProfileText\(lang, "تجربة حتى \{proUntil\}", \{proUntil: \(proUntil\)\}\)/)
 })
 
 test('every source link carries its domain', () => {
   const app = read('src/App.jsx')
-  assert.match(app, /جنيه، أسعار العملات · <bdi dir="ltr">\{siteLabel\('https:\/\/geneh\.app\/en\/rates'\)\}/)
-  assert.match(app, /دليلك، بيانات الأسعار · <bdi dir="ltr">\{siteLabel\('https:\/\/getdaleelak\.com\/ar\/api'\)\}/)
+  assert.match(app, /\{homeProfileText\(lang, "جنيه، أسعار العملات ·"\)\} <bdi dir="ltr">\{siteLabel\('https:\/\/geneh\.app\/en\/rates'\)\}/)
+  assert.match(app, /\{homeProfileText\(lang, "دليلك، بيانات الأسعار ·"\)\} <bdi dir="ltr">\{siteLabel\('https:\/\/getdaleelak\.com\/ar\/api'\)\}/)
   const abroad = read('src/components/Abroad.jsx')
   assert.match(abroad, /sourceHost\(rates\.sourceUrl\)/)
 })

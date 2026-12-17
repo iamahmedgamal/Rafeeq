@@ -12,7 +12,7 @@ test('the confirmation names the channel, not only the stored kind', () => {
 })
 
 test('a push send says how many notification records it can reach', () => {
-  assert.ok(/سجلات إشعارات مربوطة: \$\{confirmation\.pushCount\|\|0\}/.test(confirmBlock))
+  assert.ok(/سجلات إشعارات مربوطة: \{count\}',\{count:confirmation\.pushCount\|\|0\}/.test(confirmBlock))
 })
 
 test('a plan that reaches nobody never opens the dialog', () => {

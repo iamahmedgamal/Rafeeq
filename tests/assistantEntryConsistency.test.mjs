@@ -18,7 +18,7 @@ test('the bottom entry is only withheld on the assistant screen and over a keybo
   // inline variant. The gating is unchanged: drawn only when the assistant is active, not on its own screen, and not
   // over a keyboard.
   assert.ok(app.includes("{askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid=\"ask-shelf\""), 'the entry is drawn in its shelf, with the same gates')
-  assert.match(app, /<AskEntry inline onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/, 'and it is the inline mark, laid out rather than floating')
+  assert.match(app, /<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/, 'and it is the inline mark, laid out rather than floating')
 })
 
 test('the assistant does not hide itself by tab any more', () => {
@@ -66,23 +66,17 @@ test('the white ask page under the sheet is gone, and closing the sheet returns 
   assert.match(ai, /if \(wasOpen\.current\) \{ wasOpen\.current = false; onClosed\?\.\(\) \}/, 'a sheet that never opened can still pull the person off their screen')
 })
 
-// Ahmed, 9 Dec: «تلميح مرة واحدة في أول تشغيل يشاور على الـR… يختفي أول ما يدوس أو أول ما يقفل الشاشة - مش بانر
-// دايم ومش مودال بيوقف الشغل. وميظهرش لمستخدم عنده جلسة قديمة.» النص «اسألني من هنا».
-test('the hint points at the bottom entry once, never blocks a tap, and skips an existing session', () => {
-  assert.match(ai, /const ASK_HINT_KEY = 'rfq_ask_hint_done'/)
-  assert.match(ai, /const HAD_SESSION = \(\(\) => \{ try \{ return !!localStorage\.getItem\('rfq_perms_done'\) \}/)
-  assert.match(ai, /if \(HAD_SESSION\) return/, 'an existing session must never see the hint')
-  assert.match(ai, /if \(ready\(\)\) \{ setHint\(true\); return \}/, 'the hint must wait for onboarding to finish')
-  assert.match(ai, /addEventListener\('pointerdown', clear, \{ once: true \}\)/)
-  assert.match(ai, /addEventListener\('keydown', clear, \{ once: true \}\)/)
-  assert.match(ai, /setTimeout\(clear, 9000\)/)
-  assert.match(ai, /data-testid="assistant-entry-hint"/)
-  // 9 Dec (17:11 video): the entry is fixed at the bottom of the screen, so the hint is anchored to the entry it
-  // points at - above it, inside its own box - instead of to a header row that no longer holds the button.
-  assert.match(ai, /\{hint&&<span role="status" data-testid="assistant-entry-hint" className="rf-ask-entry-hint">/)
-  assert.match(css, /\.rf-ask-entry-hint \{[^}]*pointer-events: none/, 'the hint must not take a tap')
-  assert.match(css, /\.rf-ask-entry-hint \{[^}]*bottom: calc\(100% \+ 8px\)/, 'the hint sits above the entry it points at')
-  // 10 Dec: the owner decided the hint names the assistant, not the gesture («اسأل رفيق», not «اسألني من هنا»).
-  assert.ok(ai.includes('اسأل رفيق'), 'the hint copy changed without a decision')
-  assert.match(ai, /localStorage\.setItem\(ASK_HINT_KEY, '1'\)/, 'the hint is never marked as shown')
+// Ahmed (recorded 7 Dec, confirmed 13 Dec): circular R logo, no text
+// pill; the one-time hint stays retired — no hint element, state,
+// polling, or storage key left behind.
+test('the one-time hint is retired; the circular mark carries its name', () => {
+  assert.ok(!ai.includes('assistant-entry-hint'), 'the duplicate hint is back')
+  assert.ok(!ai.includes('ASK_HINT_KEY') && !ai.includes('setHint'), 'dead hint machinery is back')
+  assert.ok(!css.includes('rf-ask-entry-hint'), 'dead hint styles are back')
+  assert.match(ai, /rf-ask-entry-disc/, 'the entry is not the circular disc')
+  assert.ok(!ai.includes('rf-ask-entry-label'), 'the label pill is back')
+  assert.match(ai, /aria-label=\{label\}/, 'the accessible name is missing')
+  assert.ok(ai.includes('اسأل رفيق'), 'the label copy changed without a decision')
+  // Hidden while scrolling means unfocusable too, not an invisible tab stop.
+  assert.match(app, /markHidden\?'invisible opacity-0':'visible opacity-100'/, 'the hidden circle stays in the tab order')
 })

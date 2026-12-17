@@ -146,7 +146,7 @@ test('v1.4.5: nested replyToUsername badge, remote transitData/extraEmergency JS
   const rules = read('firestore.rules');
   const svc = read('src/data/services.js');
   const trd = read('src/data/transit.js');
-  assert.match(comm, /↩ رداً على @\{rc\.replyToUsername\}/);
+  assert.match(comm, /communityText\(lang,'↩ رداً على @\{username\}',\{username:rc\.replyToUsername\}\)/);
   assert.match(comm, /replyTarget\?\.username/);
   assert.match(tr, /transitData/);
   assert.match(rules, /match \/transitData\//);

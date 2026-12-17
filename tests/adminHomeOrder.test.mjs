@@ -23,7 +23,7 @@ test('what is waiting still leads visually, and the numbers row still follows it
   const grid = at('className="order-2 grid grid-cols-1 gap-3')
   const queue = at('{queueShown&&<div className="order-1 min-w-0">')
   assert.ok(flex < grid && flex < queue)
-  assert.ok(at('<Card title="محتاج انتباهك"', queue) > queue)
+  assert.ok(at("<Card title={at('محتاج انتباهك')}", queue) > queue)
 })
 
 test('the lead row holds exactly the three numbers the owner asked for, in his order', () => {
@@ -31,12 +31,12 @@ test('the lead row holds exactly the three numbers the owner asked for, in his o
   const gridEnd = src.indexOf('      </div>\n', gridStart)
   const row = src.slice(gridStart, gridEnd)
   assert.equal((row.match(/<Stat /g) || []).length, 3, 'three tiles, not eight: a phone reached the trend after eight cards')
-  assert.ok(row.indexOf('label={`تنزيلات APK ${LAUNCH_LABEL}`}') < row.indexOf('label="التطبيق على آخر إصدار منشور"'))
-  assert.ok(row.indexOf('label="التطبيق على آخر إصدار منشور"') < row.indexOf('label="التطبيق على الإصدار اللي قبله"'))
+  assert.ok(row.indexOf("label={at('تنزيلات APK {launch}'") < row.indexOf("label={at('التطبيق على آخر إصدار منشور')}"))
+  assert.ok(row.indexOf("label={at('التطبيق على آخر إصدار منشور')}") < row.indexOf("label={at('التطبيق على الإصدار اللي قبله')}"))
 })
 
 test('the context counters moved into «مؤشرات تانية» instead of off the screen', () => {
-  const details = src.slice(at('>مؤشرات تانية</summary>'))
+  const details = src.slice(at("{at('مؤشرات تانية')}</summary>"))
   const labels = [
     'اشتراكات Pro فعّالة',
     'كل سجلات المستخدمين',
@@ -54,7 +54,7 @@ test('the usage strip is gone from the home tab, and the three numbers only it c
   // 2026-12-11: the strip's numbers moved on again by the owner's call. First opens is still a tile; the unsplit
   // accounts are a row in the «الناس» card («غير ذلك», with its share); the password count is no longer drawn - it is
   // zero on the server summary and the owner asked for the three ways of signing up (Google, guest, unsplit).
-  assert.ok(src.includes('label="أول فتح للتطبيق"'))
+  assert.ok(src.includes("label={at('أول فتح للتطبيق')}"))
   assert.ok(src.includes("{ label: 'طريقة دخول مش مسجّلة', value: summary.usersUnsplit }"))
   assert.equal(src.includes('بريد وكلمة سر'), false, 'the password row is not drawn')
   // The numbers come from the same server summary the strip read, so nothing was re-counted and nothing invented.
@@ -62,30 +62,30 @@ test('the usage strip is gone from the home tab, and the three numbers only it c
 })
 
 test('each number is printed once: the downloads tile left the collapsed block it used to hide in', () => {
-  assert.equal(count('تنزيلات APK ${LAUNCH_LABEL}'), 1)
-  assert.equal(count('title="إصدارات التطبيق المستخدمة"'), 1)
+  assert.equal(count('تنزيلات APK {launch}'), 1)
+  assert.equal(count("title={at('إصدارات التطبيق المستخدمة')}"), 1)
 })
 
 test('the trend is one continuous line, and it sits above the page detail rather than under it', () => {
   assert.ok(src.includes('<LineChart data={serverFirst}'), 'the daily series is drawn as a line')
   assert.ok(!src.includes('ColumnChart'), 'no bar-per-day chart on this screen')
-  const chart = at("title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً'")
+  const chart = at("title={chartView === 'first' ? (serverFirst ? at('أول فتح للتطبيق يومياً')")
   assert.ok(chart < at("GovernmentQuality lang={lang}"), 'the chart comes before the government-data card')
-  assert.ok(chart < at('>مؤشرات تانية</summary>'), 'the chart comes before the collapsed extra metrics')
-  assert.ok(chart < at('<ManualPresence />'), 'the chart comes before the presence card')
+  assert.ok(chart < at("{at('مؤشرات تانية')}</summary>"), 'the chart comes before the collapsed extra metrics')
+  assert.ok(chart < at('<ManualPresence lang={lang} />'), 'the chart comes before the presence card')
 })
 
 test('the version split sits beside the chart instead of in the bottom row of cards', () => {
-  const chart = at("title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً'")
-  const versions = at('title="إصدارات التطبيق المستخدمة"')
-  const deviceCard = at('title="نظام جهاز آخر دخول"')
+  const chart = at("title={chartView === 'first' ? (serverFirst ? at('أول فتح للتطبيق يومياً')")
+  const versions = at("title={at('إصدارات التطبيق المستخدمة')}")
+  const deviceCard = at("title={at('نظام جهاز آخر دخول')}")
   assert.ok(chart < versions, 'the version split follows the chart')
   assert.ok(versions < deviceCard, 'and it is no longer in the bottom row of cards')
 })
 
 test('the refresh control is above the blocks it refreshes', () => {
-  assert.ok(at('onClick={runAutoLoad}') < at("title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً'"))
-  assert.ok(at('onClick={runAutoLoad}') < at('>مؤشرات تانية</summary>'))
+  assert.ok(at('onClick={runAutoLoad}') < at("title={chartView === 'first' ? (serverFirst ? at('أول فتح للتطبيق يومياً')"))
+  assert.ok(at('onClick={runAutoLoad}') < at("{at('مؤشرات تانية')}</summary>"))
 })
 
 test('the headline numbers come from one shared mapping, not from arithmetic written in the markup', () => {
@@ -95,6 +95,6 @@ test('the headline numbers come from one shared mapping, not from arithmetic wri
   assert.match(src, /const headline = headlineNumbers\(\{ downloads, versionCompare/)
   // A tile that could print a dash instead of a state would be the defect this screen keeps being fixed for.
   for (const tile of ['headline.downloads', 'headline.latest', 'headline.previous']) {
-    assert.ok(src.includes(`value={${tile} == null ? 'لسه' : fmtNum(${tile})}`), tile + ' names an unread count')
+    assert.ok(src.includes(`value={${tile} == null ? at('لسه') : fmtNum(${tile})}`), tile + ' names an unread count')
   }
 })

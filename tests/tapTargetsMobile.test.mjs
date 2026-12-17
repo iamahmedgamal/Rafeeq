@@ -22,7 +22,7 @@ test('the users disclosures and links get a phone target', () => {
   assert.equal((users.match(/<summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">/g) || []).length, 3)
   // 2026-12-09: «المزيد» was demoted from a bordered button to a quiet text link by decision; the phone target it
   // must keep is the 44px one, and the desktop size stays as it was.
-  assert.match(users, /<summary className="inline-flex min-h-11 cursor-pointer select-none items-center px-1 text-xs font-bold text-brand[^"]*sm:min-h-0">المزيد/)
+  assert.match(users, /<summary className="inline-flex min-h-11 cursor-pointer select-none items-center px-1 text-xs font-bold text-brand[^"]*sm:min-h-0">\{at\(at\('المزيد'\)\)\}/)
 })
 
 test('the invitations text buttons get a phone target', () => {

@@ -7,6 +7,7 @@ import { prayerCountryCities } from '../data/prayerCountryCities.js'
 import { countryForTimeZone } from '../data/timeZoneCountries.js'
 import { applyHighLatitudeToDays, readHighLatitudeRule } from './highLatitude.js'
 import { localMethodId, localPrayerDays, localTimeZone } from './prayerLocal.js'
+import { asrShadowFactor, readAsrSchool } from './asrSchool.js'
 import { localeRegion, resolvePrayerCountry } from './deviceCountry.js'
 
 const snapshotKey = 'rafeeq_prayer_times'
@@ -47,23 +48,27 @@ export function inferredPlace(zone = deviceTimeZone()) {
   return { code, city: match ? match.ar : '' }
 }
 
-export function prayerLocation(city, pos, country = '', countryCity = '', methodOverride = '') {
+export function prayerLocation(city, pos, country = '', countryCity = '', methodOverride = '', asrSchool = readAsrSchool()) {
   // A country chosen from the picker wins over both: it brings its own coordinates and the method
   // the provider applies there, so the screen shows the method actually used and the user can change it.
   const row = country ? prayerCountry(country) : null
   // A method the user picked on the screen wins over the country's default. It is part of the cache
   // key (the city tag) so a cached snapshot from another method is never shown for this one.
   const picked = Number(methodOverride) || null
+  // The Asr school rides on the location and into the snapshot, so a cached Shafi'i day is
+  // never shown to a person who picked Hanafi, or the other way round. The city itself stays
+  // the plain city: coordinates and labels are looked up by it.
+  const school = asrSchool === 'hanafi' ? 'hanafi' : ''
   if (row) {
     // A city picked under that country keeps the country's method and only moves the coordinates,
     // so a user in Riyadh or Makkah is not limited to the row's own city.
     const pick = countryCity ? prayerCountryCities(row.code).find(entry => entry.ar === countryCity) : null
     if (pick) {
-      return { latitude: pick.lat, longitude: pick.lng, method: picked || row.method, countryCode: row.code, city: `country:${row.code}:${pick.ar}${picked ? `#m${picked}` : ''}`,
+      return { latitude: pick.lat, longitude: pick.lng, method: picked || row.method, countryCode: row.code, city: `country:${row.code}:${pick.ar}${picked ? `#m${picked}` : ''}`, asrSchool: school,
         countryName: row.name, cityName: pick.ar, coordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}`,
         qiblaCoordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}` }
     }
-    return { latitude: row.lat, longitude: row.lng, method: picked || row.method, countryCode: row.code, city: `country:${row.code}${picked ? `#m${picked}` : ''}`,
+    return { latitude: row.lat, longitude: row.lng, method: picked || row.method, countryCode: row.code, city: `country:${row.code}${picked ? `#m${picked}` : ''}`, asrSchool: school,
       countryName: row.name, cityName: row.city || '',
       coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}`,
       qiblaCoordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }
@@ -76,7 +81,7 @@ export function prayerLocation(city, pos, country = '', countryCity = '', method
   // fix, and it decides the calculation method, the timezone check, the device label and the reverse geocode.
   const cityCoords = PRAYER_CITY_COORDS[city || 'Cairo']
   const qiblaCoordTag = coordTag || (cityCoords ? `${cityCoords[0].toFixed(2)},${cityCoords[1].toFixed(2)}` : '')
-  return { ...coords, ...(picked ? { method: picked } : {}), city: city || 'Cairo', coordTag, qiblaCoordTag }
+  return { ...coords, ...(picked ? { method: picked } : {}), city: city || 'Cairo', asrSchool: school, coordTag, qiblaCoordTag }
 }
 
 // The fields a prayer snapshot carries about where it was computed. One place, so the two snapshot paths cannot
@@ -84,6 +89,10 @@ export function prayerLocation(city, pos, country = '', countryCity = '', method
 export function prayerSnapshotFields(location, gov) {
   return {
     city: location.city,
+    asrSchool: location.asrSchool || '',
+    // The high-latitude rule that divided these days' nights, stamped like the Asr school:
+    // a cached day divided by one rule is never shown after the person picks another.
+    highLatitudeRule: readHighLatitudeRule(),
     coordTag: location.coordTag,
     qiblaCoordTag: location.qiblaCoordTag || '',
     locationIsGps: Boolean(location.coordTag),
@@ -126,7 +135,7 @@ function deviceSchedule(location, now = new Date(), cachedZone = '') {
   if (!coords) return null
   const method = localMethodId(location, timezone)
   const today = localDateKey(now, timezone)
-  let calendar = localPrayerDays({ startDateKey: today, latitude: coords[0], longitude: coords[1], timezone, method })
+  let calendar = localPrayerDays({ startDateKey: today, latitude: coords[0], longitude: coords[1], timezone, method, asrFactor: asrShadowFactor(location.asrSchool) })
   if (!calendar) return null
   const code = String(location.countryCode || countryForTimeZone(timezone) || '').toUpperCase()
   const override = countryOverride(code)
@@ -136,7 +145,7 @@ function deviceSchedule(location, now = new Date(), cachedZone = '') {
       return timings === day.timings ? day : { ...day, countryTable: code, timings }
     })
   }
-  calendar = applyHighLatitudeToDays(calendar, { latitude: coords[0], longitude: coords[1], rule: readHighLatitudeRule() })
+  calendar = applyHighLatitudeToDays(calendar, { latitude: coords[0], longitude: coords[1], rule: readHighLatitudeRule(), asrFactor: asrShadowFactor(location.asrSchool) })
   const current = calendar.find(day => day.dateKey === today)
   if (!current) return null
   const snapshot = { ...current, timezoneVersion: 2, source: 'device',
@@ -147,6 +156,8 @@ function deviceSchedule(location, now = new Date(), cachedZone = '') {
 export function readPrayerSchedule(location, now = new Date()) {
   const cached=readCachedPrayerSchedule(),{snapshot}=cached
   if (snapshot?.city === location.city && (snapshot.coordTag || '') === location.coordTag
+    && (snapshot.asrSchool || '') === (location.asrSchool || '')
+    && (snapshot.highLatitudeRule || 'seventh') === readHighLatitudeRule()
     && Boolean(snapshot.locationIsGps) === Boolean(location.coordTag)) return cached
   // Nothing saved for this place: the device's own computation is the first paint, so the card has
   // today's times before any network call finishes. A rejected legacy GPS snapshot is not a place to
@@ -171,7 +182,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
   // The cached month already carries today's row: a new day with no network must not leave the
   // screen empty while the times sit in localStorage.
   const cachedDay = cached.calendar?.find(day => day.dateKey === today)
-  const key = JSON.stringify([location.city, location.coordTag, today])
+  const key = JSON.stringify([location.city, location.coordTag, today, location.asrSchool || '', readHighLatitudeRule()])
   if (requests.has(key)) return requests.get(key)
   const promise = (async () => {
     const device = deviceSchedule(location, now, cached.snapshot?.timezone || '')
@@ -237,7 +248,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
     // Above the polar circle the provider's Fajr and Isha can be missing, or land on the same minute as
     // another prayer. The rule the person chose fills them in; a day it cannot fill carries a warning
     // instead of a time, and the screen and the scheduler both refuse to use it.
-    days = applyHighLatitudeToDays(days, { latitude: location.latitude, longitude: location.longitude, rule: readHighLatitudeRule() })
+    days = applyHighLatitudeToDays(days, { latitude: location.latitude, longitude: location.longitude, rule: readHighLatitudeRule(), asrFactor: asrShadowFactor(location.asrSchool) })
     const current = days.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
     const snapshot = { ...current, timezoneVersion: 2, ...(countryAmbiguous ? { countryAmbiguous: true } : {}),

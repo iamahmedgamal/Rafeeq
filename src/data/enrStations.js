@@ -124,11 +124,25 @@ export function rememberOfficialStations(names) {
   return added
 }
 
-// Every station the app can resolve right now, one row per id: the 39 it ships with first, then whatever the official
-// list added. The picker searches this; it never renders all of it.
+// The official list is a service-point list, not a station list: of its 4,058 named entries, 456 are
+// ticket offices, subscription offices and collecting offices (verified against the live feed and three
+// days of trips, 16 Dec 2026 — none of the 456 ever appears as a trip stop). A rider searching «شبرا»
+// wants a train, not an office, so the picker never offers them. They stay in BY_KEY: a name the
+// timetable prints must still resolve, and the data is official — it is classified, not deleted.
+// «صرف» alone is not a marker (it can be part of a place name); «مكتب صرف» is caught by «مكتب».
+const SERVICE_POINT_AR = /مكتب|مكاتب|اشتراكات|متحصلات|تذاكر/
+const SERVICE_POINT_EN = /\b(offices?\d*|subscription|TOM)\b/i
+export function isEnrServicePoint(station) {
+  return SERVICE_POINT_AR.test(String(station?.ar || '')) || SERVICE_POINT_EN.test(String(station?.en || ''))
+}
+
+// Every station the picker may offer right now, one row per id: the 39 it ships with first, then whatever
+// the official list added, minus its service points. The picker searches this; it never renders all of it.
 export function allEnrStations() {
   const byId = new Map()
-  for (const station of BY_KEY.values()) if (!byId.has(station.id)) byId.set(station.id, station)
+  for (const station of BY_KEY.values()) {
+    if (!byId.has(station.id) && !isEnrServicePoint(station)) byId.set(station.id, station)
+  }
   return [...byId.values()]
 }
 

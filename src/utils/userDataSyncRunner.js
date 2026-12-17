@@ -178,8 +178,6 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
 // of this list is that each name is a real screen's refresh hook.
 export const RESTORED_EVENTS = Object.freeze({
   expenses: 'rfq-expenses-changed',
-  family: 'rfq_family_changed',
-  meds: 'rfq_family_changed',
 })
 
 export const RESTORED_EVENT = 'rfq-local-data-restored'

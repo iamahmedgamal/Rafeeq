@@ -12,6 +12,6 @@ test('the sign-in card does not repeat the button in the line under it', () => {
 })
 
 test('the dashboard names itself in the browser tab and puts the old title back', () => {
-  assert.ok(admin.includes("document.title='لوحة رفيق — الإدارة'"), 'the dashboard does not set its own tab title')
+  assert.ok(admin.includes("document.title=at('لوحة رفيق — الإدارة')"), 'the dashboard does not set its own tab title')
   assert.ok(admin.includes('return()=>{document.title=before}'), 'the old title is not restored on the way out')
 })

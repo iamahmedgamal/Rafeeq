@@ -1,11 +1,12 @@
 import PublicProductHistory from './PublicProductHistory'
+import { productsSearchAssistantText as psa } from '../utils/productsSearchAssistantI18n'
 import { arCount, PRODUCT_RECORD_FORMS } from '../utils/arPlural'
 import ProductSheet from './ProductSheet'
 import { prepareProductImage } from '../utils/productImageUpload'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { askConfirm } from '../utils/askConfirm'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
-import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
+import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Heart, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { alternativesFor, codeFromScan, currentProductClassification, displayBarcode, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
@@ -118,7 +119,7 @@ function mergeWithSeed(remoteRows, term, browseKey, exact) {
   const seen = new Set(remoteRows.flatMap(r => [r.id, r.gtin].filter(Boolean)))
   return [...remoteRows, ...seed.filter(r => !seen.has(r.id) && !(r.gtin && seen.has(r.gtin))).slice(0, 25)]
 }
-const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Sparkles, cleaning: SprayCan, home: Package, other: Package }
+const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Heart, cleaning: SprayCan, home: Package, other: Package }
 
 export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '', onConsumeInitialQuery }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
@@ -378,7 +379,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       if(cap?.isNativePlatform?.()&&cap?.Plugins?.RafeeqSystem?.ensureCameraPermission){
         const perm=await cap.Plugins.RafeeqSystem.ensureCameraPermission().catch(()=>({granted:false}))
         if(!active)return
-        if(!perm?.granted){finish('اسمح بإذن الكاميرا من إعدادات التطبيق أو اختار صورة باركود.');return}
+        if(!perm?.granted){finish(psa(lang,'اسمح بإذن الكاميرا من إعدادات التطبيق أو اختار صورة باركود.'));return}
       }
       const {scanProductVideo}=await import('../utils/productScanner')
       if(!active)return
@@ -529,7 +530,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     </div>}
     {camera&&<div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
       <div className="relative h-36 w-full overflow-hidden rounded-xl bg-night sm:h-44"><video ref={video} muted playsInline className="h-full w-full object-cover"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 bg-rose-500/80"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-4 inset-y-5 rounded-lg border-2 border-white/70"/></div>
-      <p className="text-sm">وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.</p>
+      <p className="text-sm">{psa(lang,'وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.')}</p>
     </div>}
     {scanMessage&&<p role="status" className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-100"><Info className="mt-0.5 shrink-0" size={16} aria-hidden="true"/><span className="min-w-0">{scanMessage}</span></p>}
     {scanMessage&&!camera&&!scanHold&&<div className="grid grid-cols-2 gap-2">
@@ -537,7 +538,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       <button type="button" className={btnSoft} onClick={()=>{setScanMessage('');file.current?.click()}}>{tr(tx('products-scan-from-image'),'Try a photo')}</button>
     </div>}
     {!exact&&<header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
-      <h1 className="sr-only">{title || tr(tx('products-switch-product'), 'Products & alternatives')}</h1>
+      <h1 className="sr-only">{title || tr(tx('products-switch-product'), 'Products directory')}</h1>
       <details className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{tr('عن البيانات والمصادر والرخصة','About the data, sources and licence')}</summary><p className="mt-1">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ','Browse sourced products, review dates and documented alternatives. Not being listed as boycotted does not mean a product is not boycotted. ')}{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr(' (ومعاه مشروعيه الشقيقين: ',' (and its sister projects: ')}<bdi className="whitespace-nowrap">Open Beauty Facts</bdi>{tr(' و ',' and ')}<bdi className="whitespace-nowrap">Open Products Facts</bdi>{tr(')',')')}{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('.','.')}</p><p className="mt-2">{tr('الإضافات اختيرت عبر مرشح مصر في المصدر، ومش تحقق مستقل من بلد التصنيع أو توافر المنتج حاليًا. التغطية جزئية، والتصنيف غير المؤكد مش حكم بالمقاطعة أو عدمها.', 'Additions were selected with the source Egypt filter, not independent verification of manufacturing origin or current availability. Coverage is partial; unknown status is not a boycott or no-boycott verdict.')}</p></details>
     </header>}
     {pending&&<p className="text-sm" role="status">{tr(tx('products-loading-records'), 'Loading listings…')}</p>}

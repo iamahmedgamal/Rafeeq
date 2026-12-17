@@ -30,3 +30,21 @@ test('the full list keeps the shipped stations and adds the official ones once e
   assert.ok(ids.includes('606535383991189565'))
   assert.ok(ids.includes('606535388084830304'))
 })
+
+// Muse, 16 Dec 2026: the official list carries 450 service points (ticket/subscription/collecting
+// offices) among its 4,058 named entries, none of them a trip stop on three checked days. The picker
+// must not offer them as stations; the resolver still knows their names.
+test('service points are kept out of the picker list but still resolve by name', () => {
+  rememberOfficialStations(new Map([
+    ['9001', { ar: 'مكتب شبرا', en: 'Shoubra Office', code: '' }],
+    ['9002', { ar: 'اشتراكات شبرا', en: 'Shubra Subscription office', code: '' }],
+    ['9003', { ar: 'حجز الاجانب بالجيزه', en: 'Foreign Giza Office', code: '' }],
+    ['9004', { ar: 'مكاتب المدينة القاهرة', en: 'CAIRO CITY OFFICES', code: '1000' }],
+    ['9005', { ar: 'متحصلات الإسماعيلية', en: 'Ismailia collecting', code: '' }],
+    ['9006', { ar: 'شبرا قباله', en: 'SHOBRA QEBALA', code: '1001' }],
+  ]))
+  const ids = allEnrStations().map(station => station.id)
+  for (const office of ['9001', '9002', '9003', '9004', '9005']) assert.ok(!ids.includes(office), office)
+  assert.ok(ids.includes('9006'))
+  assert.equal(enrStationId('مكتب شبرا')?.id, '9001')
+})

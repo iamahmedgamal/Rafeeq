@@ -1,3 +1,4 @@
+import { homeProfileText } from '../utils/homeProfileI18n'
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
 import { hijriHomeLabel } from '../utils/hijriEgypt'
@@ -8,7 +9,7 @@ import { activePrayerCardBackground, prayerCardBackgrounds } from '../utils/pray
 import { usePublishedConfig } from '../utils/publishedConfig'
 import PrayerCardFace from './PrayerCardFace'
 import { arDateTime, hijriWords, weekdayAr, remainingAr, remainingClock, arDate, todayIso } from '../utils/dateFormat'
-import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
+import { applyLiveCards, isBannedLabel, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, Plus, ChevronLeft, ChevronRight, FileText, HelpCircle, MapPin, RotateCcw } from 'lucide-react'
@@ -100,7 +101,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       // nor a chosen governorate, so the line showed no temperature at all.
       const fallbackCity=savedCity||HOME_FALLBACK_CITY
       const fallbackCoords=savedCoords||PRAYER_CITY_COORDS[fallbackCity]
-      const coords=pos?.ok&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lng)?{lat:pos.lat,lng:pos.lng}
+      // Weather follows the prayer place, never GPS over a chosen governorate/country:
+      // a picked place wins, GPS only fills the no-pick case, Cairo is the last fallback.
+      const prefCountryW=prayerCountryPreference()
+      const prayerLoc=prayerLocation(savedCity,pos,prefCountryW==='EG'?'':prefCountryW,prefCountryW==='EG'?'':prayerCountryCityPreference())
+      const coords=Number.isFinite(prayerLoc.latitude)&&Number.isFinite(prayerLoc.longitude)
+        ?{lat:prayerLoc.latitude,lng:prayerLoc.longitude,...(prayerLoc.cityName?{city:prayerLoc.cityName}:{})}
         :fallbackCoords?{lat:fallbackCoords[0],lng:fallbackCoords[1],city:prayerCityLabel(fallbackCity)}:null
       fetchLocalWeather(coords).then(w=>{if(live)setWeather(w||null)}).catch(()=>{})
       if(!worshipActive||!live)return
@@ -137,7 +143,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     return()=>{live=false}
   },[todayKey,worshipActive,abroadActive,resume])
 
-  const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
+  const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products directory':c.t):(lang==='ar'&&!isBannedLabel(remoteCfg?.labels?.[c.id])&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
   const cardDesc=c=>c.id==='cards'?(lang==='en'?'Preview and share public cards':c.d):c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
   const orderedCards=cards
   // The order lives in localStorage under 'rfq_home_order' and nowhere else. It does not survive a
@@ -242,7 +248,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   useEffect(()=>{if(!docVisible)return;setClockMs(Date.now());const id=setInterval(()=>setClockMs(Date.now()),1000);return ()=>clearInterval(id)},[docVisible])
   const prayerPlace=pt?.locationIsGps
     ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
-        pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
+        pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:homeProfileText(lang, "حسب موقع الجهاز"))
     : prayerCityLabel(pt?.city||pt?.gov)
 
   // The fasting line reads the same resolved day as the date above it, and an unsettled day is passed as
@@ -263,7 +269,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
   const remainingText=remainingAr((hrs||0)*60+mins)
-  const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
+  const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':homeProfileText(lang, "إيه اللي محتاج تخلصه النهارده؟"))
   // The tour card is for someone who has not taken the tour. App marks tour_done when it closes, whether the
   // person finished it or skipped it, so the card does not come back to a person who has already been through it.
   const tourPending=(()=>{try{return localStorage.getItem('tour_done')!=='1'}catch{return true}})()
@@ -286,6 +292,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // The thin line's two ends, and whether there is a line at all: with neither value nothing is drawn under
   // the card rather than an empty row.
   const stripPlace=worshipActive?prayerPlace:''
+  // The temperature belongs to the place it was fetched for: GPS weather beside a picked
+  // governorate's name (or a stale schedule's city) would print one place's reading under
+  // another's name, so it shows only when the two places are the same one.
+  const stripTemp=weather?.temp!=null&&Number.isFinite(Number(weather.temp))&&(pt?.locationIsGps?weather.coordTag===pt.coordTag:weather.city===stripPlace)?weather:null
   const homeRate=abroadActive&&fx?.rates?.USD?exchangeRateLabel(fx.rates.USD):''
   const align=lang==='en'?'text-left':'text-right'
   // Every control on this screen answers a press with the same named answer: 120ms on
@@ -298,8 +308,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   const [prayerClock,prayerPeriod]=np?formatPrayerTime(np.time,lang).split(' '):['','']
   return <div className="rf-home space-y-4">
-    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
-    <section className="rf-home-intro space-y-3">
+    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">{homeProfileText(lang, "تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.")}</p>}
+    <section className="rf-home-intro space-y-2.5">
       <div className="px-0.5">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>
@@ -312,7 +322,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           </div>
         </div>
         <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
-        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
+        <p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':homeProfileText(lang, "ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.")}</p>
       </div>
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
@@ -330,19 +340,19 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         {stripPlace&&<button type="button" data-testid="home-place-line" onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-thin-line-end rf-tap '+TAP}>
           <MapPin size={12} className="shrink-0" aria-hidden="true"/>
           <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">{stripPlace}</span>
-          {weather?.temp!=null&&<span className="rf-num shrink-0 text-[12.5px] font-normal leading-4" style={{color:'rgb(var(--c-brand-ink))'}}>{LRI}{weather.temp}°{PDI}</span>}
+          {stripTemp&&<span className="rf-num shrink-0 text-[12.5px] font-normal leading-4" style={{color:'rgb(var(--c-brand-ink))'}}>{LRI}{stripTemp.temp}°{PDI}{stripTemp.stale?homeProfileText(lang, " · آخر قراءة"):''}</span>}
         </button>}
         {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-thin-line-end rf-thin-line-rate rf-tap '+TAP}>
           {/* The row read «دولار = 54.09 ج.م» with nothing saying what the number was. The label names it, and it is
               «الدولار النهارده» rather than «سعر الدولار النهارده» because this end now shares the line with the
               place: at 320 the longer label left the two ends 2dp of air between them. */}
-          <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">الدولار النهارده</span>
+          <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">{homeProfileText(lang, "الدولار النهارده")}</span>
           <span className="shrink-0 text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>
         </button>}
       </div>}
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>nextTrip.svc?openService(nextTrip.svc):openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
         <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
-        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>
+        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>{homeProfileText(lang, "مشوار قادم")}</span>
         {nextTrip.name&&<FitWords text={'· '+nextTrip.name} className="min-w-0 flex-1 overflow-hidden whitespace-nowrap text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}/>}
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
       </button>}
@@ -353,8 +363,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     </div>}
 
     <section className="space-y-2.5">
-      <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)} onEnter={()=>{haptic(8);setEditOrder(true)}}/>
-      {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
+      {(userOrder?[{title:lang==='en'?'My order':homeProfileText(lang, "ترتيبي"),ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':homeProfileText(lang, "أقسام رفيق"),ids:LIVE_CARD_IDS}]:[
         { title: '', ids: ['expenses','products','community','bills','cards','services','transit','worship','vault','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
         const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
@@ -362,18 +371,23 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           {grp.title&&<p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
           {!editOrder?(
-          (()=>{const rest=items.slice(5)
-            const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
-            const spent=String(e.expMain||'').trim()
+          (()=>{const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
+            const spent=String(e.expToday||'').replace(/^النهارده\s*/,'').trim()
             const noSpend=!spent||/^0([.,]0+)?\s*(ج\.م)?$/.test(spent)
             const bill=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'null');if(!v)return null;const t=(Number(v.elec)||0)+(Number(v.water)||0)+(Number(v.gas)||0);return t>0?t:null}catch{return null}})()
             const byId=id=>items.find(c=>c.id===id)
             const card=(id)=>byId(id)
-            const ex=card('expenses'),day=card('cards'),prod=card('products'),ask=card('community'),billCard=card('bills')
+            const ex=card('expenses'),day=card('cards'),prod=card('products'),ask=card('community'),billCard=card('bills'),vault=card('vault')
+            // Pinned cards leave the tiles only while their pinned surface actually renders:
+            // with no saved bill calculation the bills line is absent, so bills keeps its tile
+            // entry instead of losing its only way in.
+            const pinned=new Set(['community','vault',...(ex?['expenses']:[]),...(prod?['products']:[]),...(billCard&&bill?['bills']:[])])
+            const rest=items.filter(c=>!pinned.has(c.id))
+            const VaultIcon=vault&&vault.I
             const ProdIcon=prod&&prod.I,AskIcon=ask&&ask.I
             const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
             return <>
-              {/* 8 Dec: «مصروفاتك», «بدّل منتجك» and «فواتيرك بكام؟» were three surfaces stacked in the same
+              {/* 8 Dec: «مصروفاتك», «دليل المنتجات» and «فواتيرك بكام؟» were three surfaces stacked in the same
                   column. They are one card now: the spend keeps its number and its filled button, and the other
                   two are compact rows inside the same card, each with its own tap. */}
               {/* 9 Dec: the card carried min-h-[104px] with one child, so justify-between dumped the whole
@@ -382,11 +396,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   nothing inside it changed. */}
               {ask&&<div data-testid="home-ask-card" className={'flex flex-col bg-white dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
+                    <span className="flex items-center gap-2"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><AskIcon size={20}/></span><span className="block min-w-0 text-[15px] font-extrabold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
                     <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
                   </button>
                 </div>}
-              <div data-testid="home-lead-cards" className="space-y-1.5 rounded-[18px] border border-line bg-white p-2.5 text-start dark:border-night-line dark:bg-night-2">
+              {(ex||prod||(billCard&&bill))&&<div data-testid="home-lead-cards" className="space-y-1.5 rounded-[18px] border border-line bg-white p-2.5 text-start dark:border-night-line dark:bg-night-2">
+              <div data-testid="home-expenses-card">
                 {ex&&<div data-testid="home-expenses-row" className="rounded-xl bg-paper p-2.5 dark:bg-brand/15">
                   {/* 9 Dec, measured at 320: «مصروف الدورة من 1 ديسمبر · لسه مفيش مصروفات» was 369dp of text
                       in a 133dp box beside «سجّل مصروف», so it broke into three short ragged lines. The summary
@@ -403,40 +418,48 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                           <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
                           <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
                         </button>
-                        <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
+                        <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white" aria-label={homeProfileText(lang, "سجّل مصروف")}>+</button>
                       </div>
                     : <div className="flex flex-col gap-2">
                         <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block min-w-0 text-start'}>
                           <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
-                          <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
+                          <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||homeProfileText(lang, "0.00 ج.م")}</span>
                           <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
                         </button>
-                        <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
+                        <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white" aria-label={homeProfileText(lang, "سجّل مصروف")}>+</button>
                       </div>}
                 </div>}
-                {prod&&<button type="button" data-testid="home-products-card" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><ProdIcon size={17}/></span>
-                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span><span className="mt-0.5 block truncate text-[12px] leading-4 text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span></span>
-                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
-                </button>}
-                {/* 9 Dec, at 360 and 320: the bills line was 297dp of text in a 274dp box at 360 and 234dp at 320, so it
-                  ended in an ellipsis - and the number is what the card exists to show. It is clamped at two lines
-                  instead: the number stays, the card grows 17dp, and the clamp stops the row growing past two lines. */}
-              {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
-                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 line-clamp-2 text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
-                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
-                </button>}
               </div>
-              {ask&&<div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
+                {prod&&<button type="button" data-testid="home-products-card" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' flex min-h-11 w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><ProdIcon size={17}/></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span><span className="mt-0.5 block truncate text-[12px] leading-4 text-slate-500 dark:text-slate-400">{prod.liveDescription||cardDesc(prod)}</span></span>
+                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+                </button>}
+                {/* 9 Dec, at 360 and 320: the bills line ended in an ellipsis and the number is what the
+                  line exists to show, so it clamps at two lines instead of truncating. */}
+                {billCard&&bill&&<button type="button" data-testid="home-bills-line" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex min-h-11 w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
+                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 line-clamp-2 text-[12px] text-slate-600 dark:text-slate-300">{lang==='en'?<>Electricity, water &amp; gas bills · your calculator estimate: {LRI}{bill}{PDI} EGP</>:<>فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {LRI}{bill}{PDI} ج.م</>}</span></span>
+                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+                </button>}
+              </div>}
+              {vault&&<button type="button" data-testid="home-vault-card" onClick={()=>openPortal('vault')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-[18px] border border-line bg-white p-3 text-start dark:border-night-line dark:bg-night-2'}>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><VaultIcon size={20}/></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[15px] font-extrabold text-nile dark:text-white">{vault.liveTitle||cardTitle(vault)}</span><span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{vault.liveDescription||cardDesc(vault)}</span></span>
+                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+                </button>}
+              <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)} onEnter={()=>{haptic(8);setEditOrder(true)}}/>
+              <div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
 
               {(()=>{const tiles=homeTilesWithDayCard(rest,day);return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">{tiles.map((c,i)=>{const Icon=c.I,isDay=c.id==='cards';return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} style={{animationDelay:`${i*20}ms`}} className={'rf-service-card rf-tile-in rf-tap flex min-h-[76px] flex-col items-center justify-center rounded-[18px] border border-line bg-white px-1.5 text-center dark:border-night-line dark:bg-night-2 '+(isDay?'gap-1 py-1.5':'gap-1.5 py-2.5')}>
                 <span className={'grid place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint '+(isDay?'h-8 w-8':'h-9 w-9')}><Icon size={20}/></span>
                 {/* مربّع بطاقة اليوم بيقول عنوان بطاقة النهارده (العنوان القصير)، عشان ما يتقصّرش بنقط */}
                 <span className={'text-nile dark:text-white '+(isDay?'line-clamp-2 text-[12px] font-bold leading-[15px]':'text-[12px] font-bold leading-tight')}>{isDay?dayCardTileTitle(dayCard,c.liveTitle||cardTitle(c)):(c.liveTitle||cardTitle(c))}</span>
               </button>})}</div>})()}
-              </div>}
+              </div>
             </>})()
           ):(
+          <>
+          <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)} onEnter={()=>{haptic(8);setEditOrder(true)}}/>
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map((c,cardIdx)=>{
               const Icon=c.I,big=cardIdx<5
@@ -455,6 +478,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               </button>
             })}
           </div>
+          </>
           )}
         </div>
       })}

@@ -60,7 +60,7 @@ test('switching clears the manual pick before asking for the permission', () => 
 })
 
 test('a hard denial routes the offer to app settings, and the button says so', () => {
-  assert.ok(worship.includes("isNativeApp()&&locPerm==='denied'?'افتح الإعدادات وفعّل الموقع':'حسب موقعي'"))
+  assert.ok(worship.includes('isNativeApp()&&locPerm===\'denied\'?wt("افتح الإعدادات وفعّل الموقع"):wt("حسب موقعي")'))
 })
 
 test('dismissing the offer hides the card only — the option in the select stays', () => {

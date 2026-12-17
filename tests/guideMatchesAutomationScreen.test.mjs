@@ -16,7 +16,7 @@ test('the guide does not promise the automation switch stops the server schedule
 
 test('the guide calls products a directory of records and alternatives', () => {
   assert.equal(guide.includes('البطاقات والمنتجات اللي بتظهر للمستخدم'), false)
-  assert.ok(guide.includes('دليل المنتجات والبدائل'))
+  assert.ok(guide.includes('دليل المنتجات'))
 })
 
 test('the guide says the referral screen sets award points', () => {

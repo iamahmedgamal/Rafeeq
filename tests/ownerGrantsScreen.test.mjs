@@ -41,5 +41,5 @@ test('the audit trail is read from its own collection, newest first and bounded'
 test('the staff screen renders the grant screen', () => {
   const src = read('src/admin/AdminStaff.jsx')
   assert.ok(src.includes("import AdminOwnerGrants from './AdminOwnerGrants'"))
-  assert.ok(src.includes('<AdminOwnerGrants/>'))
+  assert.ok(src.includes('<AdminOwnerGrants lang={lang}/>'))
 })

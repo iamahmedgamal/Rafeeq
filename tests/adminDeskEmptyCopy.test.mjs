@@ -9,8 +9,8 @@ const desk = fs.readFileSync(new URL('../src/AdminDesk.jsx', import.meta.url), '
 // produced the zero was never named.
 test('the empty ticket list names the filter that produced it', () => {
   assert.ok(!desk.includes('جرّب فلتر تاني أو امسح كلمة البحث'), 'the sentence that blames an empty search box is gone')
-  assert.ok(desk.includes('مفيش تذاكر ${ticketFilterLabel(f)} في المحمّل'), 'the title names the active filter')
-  assert.ok(desk.includes('الفلتر الحالي «${ticketFilterLabel(f)}»'), 'the body names the active filter again')
+  assert.ok(desk.includes("adminText(lang,'مفيش تذاكر {filter} في المحمّل',{filter:adminText(lang,ticketFilterLabel(f))})"), 'the title names the active filter')
+  assert.ok(desk.includes("adminText(lang,'الفلتر الحالي «{filter}».") && desk.includes('const filter=adminText(lang,ticketFilterLabel(f))'), 'the body names the active filter again')
   assert.ok(desk.includes('غيّر الفلتر تشوفها'), 'and says what changes it')
 })
 

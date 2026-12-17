@@ -5,7 +5,7 @@ import { UI_TEXT } from '../src/utils/uiText.js'
 const read=p=>fs.readFileSync(new URL('../src/'+p,import.meta.url),'utf8')
 // Ahmed, 9 Dec (17:11 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد» - and the logo at the top goes home. The
 // entry that had borrowed the app bar's logo slot is at the bottom of the screen now, on its own mark.
-test('assistant entry is its own pulsing mark at the bottom, and the app bar carries the logo again',()=>{
+test('assistant entry is the circular R logo at the bottom, and the app bar carries the logo again',()=>{
  const ai=read('components/AiAssistant.jsx')
  const css=fs.readFileSync(new URL('../src/index.css',import.meta.url),'utf8')
  assert.ok(!ai.includes('assistant-floating-entry'), 'the floating balloon is still in the assistant')
@@ -13,17 +13,19 @@ test('assistant entry is its own pulsing mark at the bottom, and the app bar car
  const at=ai.indexOf('data-testid="assistant-bottom-entry"')
  assert.ok(at>0, 'the bottom entry is not rendered by the assistant')
  const entry=ai.slice(Math.max(0,at-320), at+300)
- assert.match(entry,/aria-label=\{tx\('ai-ask'\)\}/)
+ assert.match(entry,/aria-label=\{label\}/)
  assert.match(entry,/rf-ask-entry-btn/)
- assert.match(entry,/rf-ask-entry-pulse/, 'the entry does not pulse')
- // The pulse is a ring leaving the mark, and it is removed outright for a person who asked the system for less
- // motion - the entry stays, only the movement goes.
- assert.match(css,/\.rf-ask-entry-btn\s*\{[^}]*width:\s*52px/, 'the entry is a 52dp round mark')
- assert.match(css,/\.rf-ask-entry-btn\s*\{[^}]*border-radius:\s*50%/)
- assert.match(css,/@media \(prefers-reduced-motion: reduce\) \{ \.rf-ask-entry-pulse \{ animation: none/, 'the pulse has no reduced-motion rule')
+ // Ahmed (recorded 7 Dec, confirmed 13 Dec): circular R logo, 44px visual
+ // in a 48px touch target, no text pill.
+ assert.match(entry,/rf-ask-entry-disc/, 'the entry is not the circular disc')
+ assert.ok(!entry.includes('rf-ask-entry-label'), 'the label pill is back')
+ assert.ok(!ai.includes('rf-ask-entry-pulse'), 'the permanent pulse is back')
+ assert.ok(!css.includes('rf-ask-pulse') && !css.includes('rf-ask-fab {'), 'pulse keyframes are back')
+ assert.match(css,/\.rf-ask-entry-btn\s*\{[^}]*min-height:\s*48px/, 'the touch target is not 48px')
+ assert.match(css,/\.rf-ask-entry-disc\s*\{[^}]*width:\s*44px[^}]*border-radius:\s*50%/, 'the visual circle is not 44px round')
  // 10 Dec (shell): the mark is drawn inside its own shelf now, so it renders inline. Same assertion: the app draws
  // it, with the same handler.
- assert.match(read('App.jsx'),/<AskEntry inline onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/)
+ assert.match(read('App.jsx'),/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/)
  assert.match(read('App.jsx'),/data-testid="home-logo-home"/, 'the app bar no longer carries the logo home')
  assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق')
 })

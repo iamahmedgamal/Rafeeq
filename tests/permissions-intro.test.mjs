@@ -65,7 +65,7 @@ test('every exit passes its own reason', () => {
   assert.ok(backLine, 'the Android back handler no longer closes the permissions sheet')
   assert.ok(backLine.includes("closePermsIntro('back')"), `the Android back handler must close the sheet as back, got: ${backLine.trim()}`)
   const lines = read('src/components/FirstRunPermissions.jsx').split('\n')
-  const skip = lines.find(l => l.includes("'Skip' : 'تخطي'"))
+  const skip = lines.find(l => l.includes("'Skip for now' : 'تخطى دلوقتي'"))
   const start = lines.find(l => l.includes('يلا نبدأ'))
   assert.ok(skip && skip.includes("onClose('skip')"), 'the skip button must close as skip')
   assert.ok(start && start.includes("onClose('start')"), '«يلا نبدأ» must close as start')

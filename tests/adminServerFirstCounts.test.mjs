@@ -23,7 +23,7 @@ test('the people card reads Auth, then the server summary, then the loaded page'
 test('the card names the source it used, and the sample foot stays for the fallback', () => {
   const src = overview()
   assert.ok(src.includes('من ملخص السيرفر: الطريقة المحفوظة في كل سجل، مش عينة السجلات المحمّلة'))
-  assert.ok(src.includes("scopeFoot(userScope, 'الطريقة المحفوظة في كل سجل مسجل من الإطلاق', 'مش كل الحسابات')"))
+  assert.ok(src.includes("userScope.complete ? at('الطريقة المحفوظة في كل سجل مسجل من الإطلاق') : at('على {scope} بس · مش كل الحسابات', { scope: scopeLabel })"))
   assert.ok(src.includes('من نظام الدخول'))
 })
 
@@ -32,8 +32,8 @@ test('the card names the source it used, and the sample foot stays for the fallb
 test('there is one people card, and no second card repeating its numbers', () => {
   const src = overview()
   assert.equal(src.includes('طرق الدخول المسجلة'), false)
-  assert.equal(src.includes('title="الناس"'), true)
-  assert.equal((src.match(/<Card title="الناس"/g) || []).length, 1)
+  assert.equal(src.includes("title={at('الناس')}"), true)
+  assert.equal((src.match(/<Card title=\{at\('الناس'\)\}/g) || []).length, 1)
 })
 
 // The activity number came back with a window shorter than the app has existed. lastSeen is written by syncUser() on
@@ -46,7 +46,7 @@ test('the seven-day activity count is a server count and says what it measures',
   assert.equal(a.includes('since30'), false, 'the 30-day cutoff is gone')
   assert.equal(users().includes('active30'), false)
   const src = overview()
-  assert.ok(src.includes('label="نشطين آخر 7 أيام"'))
-  assert.ok(src.includes("Number.isFinite(uc?.active7)?fmtNum(uc.active7):'لسه'"))
+  assert.ok(src.includes("label={at('نشطين آخر 7 أيام')}"))
+  assert.ok(src.includes("Number.isFinite(uc?.active7)?fmtNum(uc.active7):at('لسه')"))
   assert.ok(src.includes('lastSeen بيتكتب مع كل فتح أو دخول'))
 })

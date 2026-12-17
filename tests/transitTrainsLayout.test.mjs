@@ -31,5 +31,5 @@ test('the saved-reads label always names its days', () => {
   assert.equal(enrSampleDays({ '2026-12-28': 1, '2027-12-03': 1 }), '28 ديسمبر 2026 – 3 ديسمبر 2027')
   assert.equal(enrSampleDays({}), '')
   // The summary never falls back to a label with no date at all.
-  assert.match(src, /enrSampleDays\(\)\?` \(\$\{enrSampleDays\(\)\}\)`:' \(أيام سابقة\)'/)
+  assert.match(src, /enrSampleDays\(\)\?` \(\$\{enrSampleDays\(\)\}\)`:ts\(' \(أيام سابقة\)'\)/)
 })

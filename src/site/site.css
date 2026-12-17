@@ -490,3 +490,6 @@
   }
   .rs-reveal { opacity: 1; transform: none; }
 }
+
+.rs-lang-btn { min-height: 44px; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--rs-line); background: transparent; color: inherit; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+[dir="ltr"] .rs-support-arrow { transform: scaleX(-1); }

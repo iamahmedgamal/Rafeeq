@@ -35,6 +35,13 @@ function offenders() {
         const text = match.replace(/^>\s*|\s*<$/g, '').trim()
         if (text) found.add(file + '|' + text.slice(0, 34))
       }
+      // A sentence wrapped in ts()/wt() is still the screen printing its own empty state, so the
+      // wrapped whole text node counts exactly like the bare one it replaced.
+      for (const match of line.matchAll(/>\s*\{\s*(?:ts|wt)\(\s*(['"])([^'"]{6,90})\1\s*(?:,|\))/g)) {
+        if (!PHRASES.test(match[2])) continue
+        const text = match[2].trim()
+        if (text) found.add(file + '|' + text.slice(0, 34))
+      }
     }
   }
   return found

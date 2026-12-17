@@ -13,6 +13,7 @@ import {
   GUEST_MIGRATE_JOURNAL, GUEST_SCOPE, LEGACY_DB_NAME, MIGRATE_JOURNAL, MIGRATE_MARKER,
   VAULT_KEY_NAMES, getVaultScope, vaultDbName, vaultKey,
 } from './vaultScope.js'
+import { vt } from './vaultI18n.js'
 
 // The older vault is never deleted on the first open. It is kept, under the account's own name, until
 // the copy has proven itself: seven days have passed AND the user has opened three documents from the
@@ -59,7 +60,7 @@ function readAll(db, storeName) {
     const transaction = db.transaction(storeName, 'readonly')
     const request = transaction.objectStore(storeName).getAll()
     transaction.oncomplete = () => resolve(request.result || [])
-    transaction.onabort = () => reject(transaction.error || new Error('تعذر قراءة الخزنة القديمة.'))
+    transaction.onabort = () => reject(transaction.error || new Error(vt('تعذر قراءة الخزنة القديمة.')))
     transaction.onerror = () => reject(transaction.error)
   })
 }
@@ -82,7 +83,7 @@ function writeAll(db, docs, keys) {
     for (const row of docs) docStore.put(row)
     for (const row of keys) keyStore.put(row)
     transaction.oncomplete = () => resolve()
-    transaction.onabort = () => reject(transaction.error || new Error('تعذر ترحيل الخزنة.'))
+    transaction.onabort = () => reject(transaction.error || new Error(vt('تعذر ترحيل الخزنة.')))
     transaction.onerror = () => reject(transaction.error)
   })
 }
@@ -117,7 +118,7 @@ async function copyDatabase(fromName, scope) {
   try {
     await writeAll(target, docs, keys)
     const written = await countOf(target, VAULT_DOCUMENTS)
-    if (written < docs.length) throw new Error('تعذر ترحيل الخزنة كاملة. لم يتم حذف أي مستند.')
+    if (written < docs.length) throw new Error(vt('تعذر ترحيل الخزنة كاملة. لم يتم حذف أي مستند.'))
   } finally { target.close() }
   return { docs: docs.length, keys: keys.length }
 }
@@ -138,7 +139,7 @@ async function retainCopy(fromName, storage, scope) {
   try {
     await writeAll(target, docs, keys)
     const written = await countOf(target, VAULT_DOCUMENTS)
-    if (written < docs.length) throw new Error('تعذر الاحتفاظ بنسخة من الخزنة القديمة. لم يتم حذف أي مستند.')
+    if (written < docs.length) throw new Error(vt('تعذر الاحتفاظ بنسخة من الخزنة القديمة. لم يتم حذف أي مستند.'))
   } finally { target.close() }
   storage.setItem(keepKey(scope), JSON.stringify({ v: 1, db: legacyCopyName(scope), at: Date.now(), opened: [] }))
   return true

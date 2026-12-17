@@ -5,9 +5,9 @@ export function bundledProductFor(gtin, seed = []) {
   if (!key) return null
   return (Array.isArray(seed) ? seed : []).find(row => strip(row?.gtin) === key) || null
 }
-export function missLabel(gtin, seed) {
+export function missLabel(gtin, seed, lang='ar') {
   const hit = bundledProductFor(gtin, seed)
-  if (!hit) return { inBundle: false, text: 'مش في الحزمة: منتج جديد' }
+  if (!hit) return { inBundle: false, text: lang==='en'?'Not in bundle: new product':'مش في الحزمة: منتج جديد' }
   const name = String(hit.name || hit.nameEn || '').trim().slice(0, 80)
-  return { inBundle: true, text: 'في الحزمة (بلاغ تغيير): ' + (name || hit.brand || '') }
+  return { inBundle: true, text: (lang==='en'?'In bundle (change report): ':'في الحزمة (بلاغ تغيير): ') + (name || hit.brand || '') }
 }

@@ -14,7 +14,7 @@ const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
 const SENTENCE = 'سجّلها بمصدرها عادي، وهتظهر للمستخدم مع أول إصدار بيعرض الأجرة.'
 
 test('the fare fields say what to do and when the fare reaches the app', () => {
-  assert.equal(src.includes('data-testid="intercity-fare-arrival-note">' + SENTENCE + '<'), true, 'the sentence is on the row')
+  assert.equal(src.includes('data-testid="intercity-fare-arrival-note">{at(\'' + SENTENCE + '\')}</'), true, 'the sentence is on the row')
   assert.equal(/بتتحفظ دلوقتي/.test(src), false, 'it does not claim a save that has not happened')
   assert.equal((src.match(/data-testid="intercity-fare-arrival-note"/g) || []).length, 1, 'one note, not one per field')
 })
@@ -22,10 +22,10 @@ test('the fare fields say what to do and when the fare reaches the app', () => {
 test('the note is below the source link and the read date, not pinned to the currency', () => {
   const at = s => src.indexOf(s)
   const currency = at('currency:e.target.value')
-  const source = at('aria-label="مصدر التعديل HTTPS"')
-  const readDate = at('aria-label="تاريخ قراءة المصدر"')
+  const source = at("aria-label={at('مصدر التعديل HTTPS')}")
+  const readDate = at("aria-label={at('تاريخ قراءة المصدر')}")
   const note = at('data-testid="intercity-fare-arrival-note"')
-  const review = at('>مراجعة تعديل السجل<')
+  const review = at(">{at('مراجعة تعديل السجل')}<")
   for (const [name, value] of Object.entries({ currency, source, readDate, note, review })) assert.ok(value > -1, name + ' is on the form')
   assert.ok(currency < source && source < readDate, 'the fare block runs currency, source, read date')
   assert.ok(readDate < note, 'the condition comes before the note')
@@ -34,7 +34,7 @@ test('the note is below the source link and the read date, not pinned to the cur
 })
 
 test('the note is inside the fare guard, so a hub row does not claim a fare it cannot hold', () => {
-  assert.equal(src.includes('<=FARE_IN_APP_AFTER_BUILD&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300" data-testid="intercity-fare-arrival-note">' + SENTENCE), true, 'the note renders only for an intercity row')
+  assert.equal(src.includes('<=FARE_IN_APP_AFTER_BUILD&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300" data-testid="intercity-fare-arrival-note">{at(\'' + SENTENCE + '\')}'), true, 'the note renders only for an intercity row')
 })
 
 test('it stops once a published build carries the fare', () => {
@@ -43,7 +43,7 @@ test('it stops once a published build carries the fare', () => {
 })
 
 test('the published build reaches the editor from the settings the dashboard already read', () => {
-  assert.match(admin, /<AdminTransit go=\{go\} publishedBuild=\{latestBuild\}\/>/, 'the dashboard hands over the published build')
-  assert.match(transit, /export default function AdminTransit\(\{go,publishedBuild\}\)/, 'the transit screen takes it')
-  assert.match(transit, /collectionName="intercityData" label="سجلات السفر وسوبر جيت" publishedBuild=\{publishedBuild\}/, 'and passes it to the intercity editor')
+  assert.match(admin, /<AdminTransit go=\{go\} publishedBuild=\{latestBuild\} lang=\{lang\}\/>/, 'the dashboard hands over the published build')
+  assert.match(transit, /export default function AdminTransit\(\{go,publishedBuild,lang='ar'\}\)/, 'the transit screen takes it')
+  assert.match(transit, /collectionName="intercityData" label=\{at\('سجلات السفر وسوبر جيت'\)\} publishedBuild=\{publishedBuild\}/, 'and passes it to the intercity editor')
 })

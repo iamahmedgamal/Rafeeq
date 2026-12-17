@@ -14,7 +14,7 @@ test('مواصلات explains a missing location instead of showing an empty pla
 })
 
 test('the nearest pill does not look selected when there is nothing nearest yet', () => {
-  const pill = src.slice(src.indexOf('aria-label="الأقرب ليا من كل المواصلات"'))
+  const pill = src.slice(src.indexOf('aria-label={ts("الأقرب ليا من كل المواصلات")}'))
   assert.ok(pill.slice(0, 700).includes('nearAll?.hits?"bg-brand text-white":"border border-line bg-transparent'))
   assert.ok(!pill.slice(0, 200).includes('rounded-full bg-brand px-2'))
 })

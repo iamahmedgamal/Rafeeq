@@ -28,7 +28,7 @@ test('the sources page is its own screen, not a sheet', () => {
   assert.ok(!app.includes("sheet==='official'"), 'and no longer a sheet')
   assert.match(app, /<PfPage open=\{page==='sources'\}[\s\S]{0,200}<SourcesPage lang=\{lang\}\/>/, 'with the page inside it')
   assert.ok(app.includes("onClick={()=>setPage('sources')}"), 'reached from a row in حسابي')
-  assert.ok(app.includes("en?'All sources':'كل المصادر'"), 'under a name that says it holds every source')
+  assert.ok(app.includes('en?\'All sources\':homeProfileText(lang, "كل المصادر")'), 'under a name that says it holds every source')
   assert.ok(shell.includes('role="dialog"') && shell.includes("lang === 'en' ? 'Back' : 'رجوع'"), 'the screen has a labelled way back')
   assert.ok(shell.includes('<h1'), 'and a header')
 })

@@ -6,17 +6,17 @@ const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')
 
 test('a payment row says when the proof came in and which account decided', () => {
   const src = read('src/AdminPromos.jsx')
-  assert.match(src, /تاريخ إرسال الإثبات: <bdi>\{paymentDay\(rq\.createdAt\) \|\| 'مش مسجّل'\}<\/bdi>/)
-  assert.match(src, /آخر قرار من: <bdi dir="ltr">\{rq\.handledBy \|\| rq\.reviewedBy\}<\/bdi>/)
+  assert.match(src, /\{at\('تاريخ إرسال الإثبات:'\)\}<bdi>\{paymentDay\(rq\.createdAt, lang\) \|\| at\('مش مسجّل'\)\}<\/bdi>/)
+  assert.match(src, /\{at\(\'آخر قرار من:\'\)\}<bdi dir="ltr">\{rq\.handledBy \|\| rq\.reviewedBy\}<\/bdi>/)
   // the day is the Cairo day in Egyptian order, not a UTC slice
-  assert.match(src, /arDateTime\(date, \{ time: false, timeZone: 'Africa\/Cairo' \}\)/)
-  assert.match(src, /تاريخ الطلب: <bdi>\{paymentDay\(decision\?\.item\?\.createdAt\)/)
+  assert.match(src, /arDateTime\(date, \{ time: false, timeZone: 'Africa\/Cairo', lang \}\)/)
+  assert.match(src, /\{at\('تاريخ الطلب:'\)\}<bdi>\{paymentDay\(decision\?\.item\?\.createdAt, lang\)/)
 })
 
 test('the approval screen shows the destination from the dashboard settings', () => {
   const src = read('src/AdminPromos.jsx')
-  assert.match(src, /الوجهة اللي المستخدم اتبعتلها: <bdi dir="ltr">\{paymentDestination\(decision\?\.item\?\.method, pricing\)\}<\/bdi>/)
-  assert.match(src, /الوجهة الفعلية للمستخدم: <bdi dir="ltr">\{paymentDestination\('InstaPay', pricing\)\}<\/bdi>/)
+  assert.match(src, /\{at\(\'الوجهة اللي المستخدم اتبعتلها:\'\)\}<bdi dir="ltr">\{paymentDestination\(decision\?\.item\?\.method, pricing\)\}<\/bdi>/)
+  assert.match(src, /\{at\('الوجهة الفعلية للمستخدم:'\)\}<bdi dir="ltr">\{paymentDestination\('InstaPay', pricing\)\}<\/bdi>/)
   assert.match(src, /paymentDestination\('PayPal', pricing\)/)
 })
 

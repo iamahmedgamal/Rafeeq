@@ -4,6 +4,9 @@ export function isReceiptImage(value) {
 }
 
 export const MAX_RECEIPT_PDF_BYTES = 1000000
+// Phone photos are 2-4 MB; anything far beyond that is refused before it is read into memory and decoded,
+// so a huge or decompression-bomb image cannot take the tab down before the shrink step ever runs.
+export const MAX_RECEIPT_IMAGE_BYTES = 12 * 1024 * 1024
 
 export function isReceiptPdf(value) {
   if (typeof value !== 'string' || value.length > 1400000 ||

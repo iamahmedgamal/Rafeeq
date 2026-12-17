@@ -6,7 +6,7 @@ const overview = readFileSync(new URL('../src/admin/AdminOverview.jsx', import.m
 const strip = readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
 test('a stat whose value was never read renders a dashed placeholder, not a bare dash', () => {
   assert.match(ui, /const unread = value === '\\u2014'/)
-  assert.match(ui, /border-dashed[^"]*">لسه ما اتحمّلش<\/p>/)
+  assert.match(ui, /border-dashed[^"]*">\{adminText\(lang, 'لسه ما اتحمّلش'\)\}<\/p>/)
 })
 test('unread queue rows are dashed pills that cannot be mistaken for a count', () => {
   assert.match(overview, /border-dashed[^']*'[^?]*\? \(queueAllPending \? 'لسه ما اتقرأش'|لسه ما اتقرأش/)

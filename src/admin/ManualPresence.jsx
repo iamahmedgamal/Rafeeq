@@ -6,8 +6,10 @@ import {PRESENCE_LIMIT,PRESENCE_WINDOW_MS,presenceSample,currentPresenceCount} f
 import {useMetricClock} from './useMetricClock'
 import {Button,fmtNum} from './ui'
 import {arDateTime} from '../utils/dateFormat.js'
+import {adminText} from './adminI18n.js'
 
-export default function ManualPresence(){
+export default function ManualPresence({lang='ar'}={}){
+ const at=(ar,vars)=>adminText(lang,ar,vars)
  const now=useMetricClock(),[result,setResult]=useState({state:'not_requested',value:null}),lock=useRef(false),mounted=useRef(true)
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
  const autoStarted=useRef(false)
@@ -28,11 +30,11 @@ export default function ManualPresence(){
  // read still happens once per open (it is the cheap one this card was built for), and the card appears the moment
  // somebody is actually present. A failed or partial read keeps the card, because then the zero is not a fact.
  if(result.state==='ready'&&sample&&!sample.partial&&count===0)return null
- return <section className="mt-3 rounded-xl border border-line p-3 text-sm" aria-label="آخر ظهور مسجّل للحسابات">
-  <div className="flex flex-wrap items-center justify-between gap-2"><b>آخر ظهور مسجّل خلال آخر 3 دقايق</b><Button onClick={load} disabled={result.state==='loading'}>إعادة قراءة الظهور</Button></div>
-  <p role="status" className="mt-2">{sample?<><strong>{sample.partial?'على الأقل ':''}{fmtNum(count)}</strong> هوية حساب في اللقطة المحمّلة. لقطة: <time dateTime={new Date(sample.asOf).toISOString()}>{arDateTime(new Date(sample.asOf))}</time> بتوقيت القاهرة.</>:sourceMessage(result.state)}</p>
-  <p className="mt-1 text-xs leading-6">مصدر Firestore presence، سجل لكل معرّف حساب، مش عدد أشخاص ولا ضمان اتصال حي. قراءة تلقائية مرة واحدة عند فتح الصفحة بحد 200 سجل ومعاينة سجل إضافي لاكتشاف النقص، ومفيش مستمع خلفية. الأرقام بتقل محلياً مع انتهاء 3 دقايق؛ الظهور الجديد مش هيتضاف غير بقراءة جديدة.</p>
-  {sample?.partial&&<p className="mt-1 text-xs">الحد اتملأ؛ الرقم حد أدنى من أحدث السجلات، مش إجمالي مؤكد.</p>}
-  {sample?.excluded>0&&<p className="mt-1 text-xs">مستبعد من اللقطة: {fmtNum(sample.excluded)} سجل بتوقيت أو هوية غير صالحين.</p>}
+ return <section className="mt-3 rounded-xl border border-line p-3 text-sm" aria-label={at('آخر ظهور مسجّل للحسابات')}>
+  <div className="flex flex-wrap items-center justify-between gap-2"><b>{at('آخر ظهور مسجّل خلال آخر 3 دقايق')}</b><Button onClick={load} disabled={result.state==='loading'}>{at('إعادة قراءة الظهور')}</Button></div>
+  <p role="status" className="mt-2">{sample?<><strong>{sample.partial?at('على الأقل '):''}{fmtNum(count,lang)}</strong> {at('هوية حساب في اللقطة المحمّلة. لقطة:')} <time dateTime={new Date(sample.asOf).toISOString()}>{arDateTime(new Date(sample.asOf),{lang})}</time> {at('بتوقيت القاهرة')}.</>:at(sourceMessage(result.state))}</p>
+  <p className="mt-1 text-xs leading-6">{at('مصدر Firestore presence، سجل لكل معرّف حساب، مش عدد أشخاص ولا ضمان اتصال حي. قراءة تلقائية مرة واحدة عند فتح الصفحة بحد 200 سجل ومعاينة سجل إضافي لاكتشاف النقص، ومفيش مستمع خلفية. الأرقام بتقل محلياً مع انتهاء 3 دقايق؛ الظهور الجديد مش هيتضاف غير بقراءة جديدة.')}</p>
+  {sample?.partial&&<p className="mt-1 text-xs">{at('الحد اتملأ؛ الرقم حد أدنى من أحدث السجلات، مش إجمالي مؤكد.')}</p>}
+  {sample?.excluded>0&&<p className="mt-1 text-xs">{at('مستبعد من اللقطة: {n} سجل بتوقيت أو هوية غير صالحين.',{n:fmtNum(sample.excluded,lang)})}</p>}
  </section>
 }

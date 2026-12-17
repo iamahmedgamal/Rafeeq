@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 test('the favourite button names the service it belongs to', () => {
   const src = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   assert.ok(!src.includes('aria-label="تثبيت في المفضلة"'), 'all favourite buttons still share one label')
-  assert.match(src, /aria-label=\{isFav\?`شيل \$\{s\.name\} من المفضلة`:`ثبّت \$\{s\.name\} في المفضلة`\}/)
+  assert.match(src, /aria-label=\{isFav\?ts\('شيل \{name\} من المفضلة', \{name: s\.name\}\):ts\('ثبّت \{name\} في المفضلة', \{name: s\.name\}\)\}/)
   assert.match(src, /aria-pressed=\{isFav\}/)
 })
 

@@ -28,7 +28,7 @@ test('the audit log read gives up instead of loading forever', () => {
   assert.match(src, /if\(snap\?\.timedOut\)throw new Error\('timeout'\)/,
     'a timed-out audit log read is not turned into a failure')
   // And the failure has to land on the card's error state, with the retry sentence the reader needs.
-  assert.match(src, /catch\{if\(revision!==logRevision\.current\)return;setLogError\([^)]*\);setLogState\('error'\)\}/,
+  assert.match(src, /catch\{if\(revision!==logRevision\.current\)return;setLogError\(at\('[^']*'\)\);setLogState\('error'\)\}/,
     'a failed audit log read does not reach the error state')
 })
 

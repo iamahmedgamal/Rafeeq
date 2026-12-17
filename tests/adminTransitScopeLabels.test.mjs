@@ -10,12 +10,12 @@ const lookup = fs.readFileSync(new URL('../src/admin/CatalogExactLookup.jsx', im
 // «تاريخ سجل واستعادة نسخة» and «فتح سجل سحابي بهويته» headings, so a restore could not be told from
 // the other collection's restore.
 test('each transit history block names the collection it restores', () => {
-  assert.ok(records.includes("scopeLabel={label.replace(/^سجلات\\s+/,'')}"), 'the editor passes its collection label down')
-  assert.ok(history.includes('تاريخ سجل ${scopeLabel} واستعادة نسخة'), 'the history card titles itself with the scope')
-  assert.ok(history.includes(":'تاريخ سجل واستعادة نسخة'"), 'and keeps the old title where no scope is passed')
+  assert.ok(records.includes("scopeLabel={label.replace(/^سجلات\\s+/,'').replace(/ records$/,'')}"), 'the editor passes its collection label down')
+  assert.ok(history.includes("at('تاريخ سجل {scope} واستعادة نسخة',{scope:scopeLabel})"), 'the history card titles itself with the scope')
+  assert.ok(history.includes(":at('تاريخ سجل واستعادة نسخة')"), 'and keeps the old title where no scope is passed')
 })
 
 test('each exact-id lookup names the collection it reads', () => {
-  assert.ok(lookup.includes('فتح سجل سحابي بهويته من «${scopeLabel}»'), 'the lookup labels itself with the scope')
-  assert.ok(lookup.includes(":'فتح سجل سحابي بهويته'"), 'and keeps the old label where no scope is passed')
+  assert.ok(lookup.includes("at('فتح سجل سحابي بهويته من «{scope}»',{scope:scopeLabel})"), 'the lookup labels itself with the scope')
+  assert.ok(lookup.includes(":at('فتح سجل سحابي بهويته')"), 'and keeps the old label where no scope is passed')
 })

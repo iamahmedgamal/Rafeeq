@@ -28,9 +28,9 @@ test('the redemption time is formatted for Cairo, and a missing time says so', (
 
 test('the screen uses those three helpers and prints no raw id or timestamp', () => {
   const src = readFileSync(new URL('../src/admin/AdminRewards.jsx', import.meta.url), 'utf8')
-  assert.match(src, /rewardTitleFor\(row\.rewardId,rows\)/)
-  assert.match(src, /redemptionCost\(row\.cost\)/)
-  assert.match(src, /redemptionAt\(row\.at\)/)
+  assert.match(src, /rewardTitleFor\(row\.rewardId,rows,lang\)/)
+  assert.match(src, /redemptionCost\(row\.cost,lang\)/)
+  assert.match(src, /redemptionAt\(row\.at,lang\)/)
   assert.ok(!/\{row\.rewardId\}/.test(src))
   assert.ok(!/\{row\.at\}/.test(src))
   assert.ok(!/\{row\.cost\} نقطة/.test(src))

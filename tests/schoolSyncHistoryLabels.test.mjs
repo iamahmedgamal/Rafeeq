@@ -12,13 +12,13 @@ test('no count is printed as a dash', () => {
 })
 
 test('the sync summary names a count the record does not carry', () => {
-  assert.ok(screen.includes("const countLabel=(label,value)=>`${label}: ${Number.isFinite(value)?value:'مش مسجّل'}`"))
+  assert.ok(screen.includes("const countLabel=(label,value)=>at('{label}: {value}',{label:at(label),value:Number.isFinite(value)?value:at('مش مسجّل')})"))
   assert.ok(screen.includes("countLabel('قبل',entry.beforeCount)"))
   assert.ok(screen.includes("countLabel('بعد',entry.afterCount)"))
 })
 
 test('a missing sync moment is named instead of printed as an id or left blank', () => {
-  assert.ok(screen.includes("const syncAt=entry=>(entry.at&&arDateTime(new Date(entry.at)))||'وقت المزامنة مش مسجّل'"))
+  assert.ok(screen.includes("const syncAt=entry=>(entry.at&&arDateTime(new Date(entry.at),{lang}))||at('وقت المزامنة مش مسجّل')"))
   assert.ok(!screen.includes('{entry.at?arDateTime(new Date(entry.at)):entry.id}'))
 })
 
@@ -26,6 +26,6 @@ test('the restore confirmation states both counts before the admin confirms', ()
   // 2026-12-09 text correction: the restore now writes one document per school and never deletes, so the
   // confirmation says "في اللقطة" for the snapshot count instead of calling it the whole list. The intent of the
   // guard is unchanged: both numbers are stated before the admin confirms.
-  assert.ok(screen.includes("Number.isFinite(restoreReview.entry.beforeCount)?`${restoreReview.entry.beforeCount} مدرسة في اللقطة`:'عددها مش مسجّل'"))
-  assert.ok(screen.includes("Number.isFinite(restoreReview.currentCount)?`${restoreReview.currentCount} مدرسة`:'عدده مش مسجّل'"))
+  assert.ok(screen.includes("Number.isFinite(restoreReview.entry.beforeCount)?at('{n} مدرسة في اللقطة',{n:restoreReview.entry.beforeCount}):at('عددها مش مسجّل')"))
+  assert.ok(screen.includes("Number.isFinite(restoreReview.currentCount)?at('{n} مدرسة',{n:restoreReview.currentCount}):at('عدده مش مسجّل')"))
 })

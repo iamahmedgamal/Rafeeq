@@ -8,7 +8,7 @@ const src = readFileSync(new URL('../src/AdminHealth.jsx', import.meta.url), 'ut
 test('the log count waits for the read and its sentence is whole', () => {
   assert.ok(!src.includes('محمّل {log.length} عملية،50'))
   assert.match(src, /\{\(logState==='ready'\|\|log\.length>0\)&&<p className="text-xs" title=/)
-  assert.match(src, /محمّل \{log\.length\} عملية/)
+  assert.match(src, /at\('محمّل \{n\} عملية',\{n:log\.length\}\)/)
 })
 test('probe labels and failures carry no endpoint paths, variable names or Latin status words', () => {
   assert.doesNotMatch(src, /probe\('[^']*[A-Za-z/][^']*'/)

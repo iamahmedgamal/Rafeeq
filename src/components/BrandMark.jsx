@@ -9,8 +9,8 @@ export default function BrandMark({ brand, size = 'h-16 w-28' }) {
   // be dark and a dark mark on a dark card would vanish.
   const paired = Boolean(logo?.srcLight && logo?.srcDark)
   const plate = paired ? '' : 'rf-logo-plate'
-  return <span style={!paired && logo?.background ? { backgroundColor: logo.background } : undefined} className={`${plate} flex ${size} max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ${paired ? '' : 'border border-line dark:border-night-line'}`} aria-label={logo?.src ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
-    {logo?.src
+  return <span style={!paired && logo?.background ? { backgroundColor: logo.background } : undefined} className={`${plate} flex ${size} max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ${paired ? '' : 'border border-line dark:border-night-line'}`} aria-label={(logo?.src || paired) ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
+    {(logo?.src || paired)
       ? paired
         ? <><img src={logo.srcLight} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain dark:hidden" loading="lazy" decoding="async"/><img src={logo.srcDark} alt={`شعار ${brand}`} className="hidden max-h-full max-w-full object-contain dark:block" loading="lazy" decoding="async"/></>
         : <img src={logo.src} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async"/>

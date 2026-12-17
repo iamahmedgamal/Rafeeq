@@ -1,4 +1,3 @@
-import { getProPlans } from '../utils/planPricing.js'
 import { isValidHttpsUrl, isValidIsoDate } from '../utils/dataValidation.js'
 
 export function verifiedGuideFees(service) {
@@ -19,16 +18,17 @@ export function isRafeeqPlayLink(value) {
     url.searchParams.getAll('id').length === 1 && url.searchParams.get('id') === 'eg.rafeeq.app'
 }
 
-export function resolveLandingSettings(config, pricing, lang, fallbackApk) {
-  const english = false // Ahmed 2026-12-15: Arabic only; stored English copy is ignored
+// Ahmed 2026-12-17: no prices and no paid tier on the public site; the visitor
+// discovers it inside the app. Nothing here resolves plan prices any more.
+export function resolveLandingSettings(config, lang, fallbackApk) {
+  const english = lang === 'en' // Ahmed 2026-12-17: full English site; stored English copy wins, Arabic copy never leaks into it
   const copy = Object.fromEntries(LANDING_COPY_KEYS
     .map(key => [key, clean(config[english ? key + 'En' : key])]))
   const customFaqs = Array.isArray(config.customFaqs) ? config.customFaqs
     .map(faq => [clean(faq?.[english ? 'qEn' : 'q']), clean(faq?.[english ? 'aEn' : 'a'])])
     .filter(([question, answer]) => question && answer) : []
-  const [monthly, , yearly] = getProPlans(pricing || { monthlyEgp: config.proPriceMonthly, quarterlyEgp: config.proPriceQuarterly, yearlyEgp: config.proPriceYearly })
   return {
-    copy, customFaqs, monthly, yearly,
+    copy, customFaqs,
     showMockups: true,
     playStoreUrl: config.playStoreEnabled !== false && isRafeeqPlayLink(config.playStoreUrl) ? config.playStoreUrl : '',
     apkUrl: [config.apkUrl, fallbackApk].find(isValidHttpsUrl)

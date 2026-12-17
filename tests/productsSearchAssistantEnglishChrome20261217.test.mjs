@@ -1,0 +1,183 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { EN_PRODUCTS_SEARCH_ASSISTANT_CHROME, productsSearchAssistantText } from '../src/utils/productsSearchAssistantI18n.js'
+
+// Products, search & assistant chrome coverage (Ahmed, 17 Dec 2026): every Arabic UI string on
+// the products/boycott screens, global search, and Ask Rafeeq — web and native — must have an
+// English entry. Product/brand/station proper names come from data and stay Arabic beside the
+// English chrome. Search keywords, stopwords, matching regexes and Arabic normalization tables
+// are allowlisted explicitly below: they are matching machinery, never displayed, and translating
+// them would break Arabic search and assistant intent matching.
+const ARABIC = /[\u0600-\u06FF]/
+const WEB_FILES = [
+  'src/components/ProductsDirectory.jsx', 'src/components/ProductSheet.jsx',
+  'src/components/GlobalSearch.jsx', 'src/components/AiAssistant.jsx',
+  'src/components/PublicProductHistory.jsx', 'src/utils/assistantText.js',
+  'src/utils/assistantGuidance.js', 'src/utils/globalSearch.js', 'src/utils/barcodeMiss.js',
+]
+const NATIVE_ROOT = '../../native-widgets/app/src/main/java/eg/rafeeq/app'
+const NATIVE_FILES = [
+  'products/ui/ProductsScreen.kt', 'products/ui/ProductSheet.kt', 'products/ui/BarcodeScan.kt',
+  'products/ui/ProductImage.kt', 'products/ui/BundledMarks.kt', 'search/ui/SearchSheet.kt',
+  'assistant/ui/AskRafeeqSheet.kt', 'assistant/AssistantGuidance.kt', 'assistant/AssistantChat.kt',
+  'products/ProductReport.kt', 'products/ProductSuggest.kt', 'search/SearchItems.kt',
+]
+// Matching machinery only: keywords, stopwords, regexes, normalization, one nested-template fragment.
+const ALLOW = new Set([
+  ' و ', '،\u00A0', 'ا', 'ه', 'ي', 'و', '، ', 'من', '؟',
+  "انت ",
+  "مقاطعة مقاطعه منتجات",
+  "اذكار أذكار حصن المسلم",
+  "قران تلاوة استماع",
+  "الفجر والظهر والعصر والمغرب والعشاء",
+  "مواقيت الصلاة وقت الاذان اذان الفجر الظهر العصر المغرب العشاء صلاة اليوم",
+  "راديو القرآن",
+  "استماع وتلاوة",
+  "راديو اذاعة استماع تلاوة قران مشايخ بث",
+  "بوصلة القبلة والكعبة",
+  "قبلة القبلة اتجاه القبلة بوصلة الكعبة مكة اتجاه الصلاة سمت القبلة",
+  "محطة مترو",
+  "محطة قطار سكة حديد",
+  "قطار ${x.no} · ${x.line}",
+  "BRT · محطة ",
+  "محطة ترددي بي ار تي brt",
+  "اتوبيس أتوبيس نقل عام",
+  "اوتوبيس أوتوبيس سفر",
+  "موقف ميكروباص",
+  "تأشيرة ",
+  "تأشيرة فيزا visa",
+  "اسأل رفيق مساعد ذكاء اصطناعي ask ai",
+  "ضاعت",
+  "ضايع",
+  "ضايعة",
+  "فين",
+  "فينه",
+  "ازاي",
+  "إزاي",
+  "عايز",
+  "عاوز",
+  "عايزة",
+  "محتاج",
+  "محتاجة",
+  "على",
+  "في",
+  "عن",
+  "هو",
+  "هي",
+  "ايه",
+  "إيه",
+  "ليه",
+  "امتى",
+  "بتاع",
+  "بتاعة",
+  "يا",
+  "مكاتب",
+  "فرع",
+  "فروع",
+  "مجمع",
+  "منطقة",
+  "حي",
+  "شارع",
+  "قريب",
+  "اقرب",
+  "أقرب",
+  "ال",
+  "${countResults(results, lang)}${lang === 'en' ? ' in ' : ' في '}${countGroups(groups, lang)}",
+  "[أإآ]",
+  "ة",
+  "ى",
+  "[رقم محجوب]",
+  "[بريد محجوب]",
+  "طوارئ|اسعاف|نجده|مطافي|حريق|emergency|ambulance",
+  "تموين|ration",
+  "ضريب|tax card",
+  "فاقد|تالف|ضاعت|ضاع|فقدت|مفقود|اتسرق|مسروق|lost|damaged",
+  "بطاقتي|بطاقه|رقم قومي|سجل مدني|national id",
+  "باسبور|جواز سفر|جوازات|passport",
+  "فيش|صحيفه الحاله|تشبيه|criminal record",
+  "توكيل|شهر عقاري|notary",
+  "رمسيس|محطه مصر|الشهداء|ramses",
+  "سوبر جيت|جو باص|بلو باص|سفر|train|bus|metro|transit|مواصلات|قطار|مترو",
+  "مدرسه|مدارس|مصروفات|school",
+  "وقت الاذان اذان صلاة اليوم",
+  "قبلة بوصلة الكعبة مكة",
+  "اذكار أذكار الصباح المساء",
+  "راديو اذاعة استماع تلاوة قران",
+  "طوارئ نجدة اسعاف مطافي حريق شرطة",
+  "اتوبيس نقل عام خطوط",
+  "ميكروباص موقف مواقف",
+  "قطار العاصمة lrt كهربائي خفيف",
+  "ترددي brt دائري",
+  "ميكروباص موقف ",
+  "ترددي brt $name محطة",
+  "مقاطعة منتجات",
+  "${prefix} (${count}${en?(count===1?' product':' products'):(count>=3&&count<=10?' منتجات':' منتج')})"
+])
+
+function literals(text) {
+  const clean = text.split('\n').filter(l => !l.trimStart().startsWith('//')).join('\n')
+  const out = []
+  for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+    const s = m[1] ?? m[2] ?? m[3]
+    if (ARABIC.test(s)) out.push(s)
+  }
+  for (const line of clean.split('\n')) for (const m of line.matchAll(/>([^<>{}]+)</g)) {
+    const s = m[1].trim()
+    if (ARABIC.test(s) && s.length > 1) out.push(s)
+  }
+  return out
+}
+const isFragment = s =>
+  s.startsWith(')}') || s.startsWith('])') || s.startsWith('}') || s.startsWith('"') || s.trimStart().startsWith(':') || s.includes('\\n') ||
+  s.includes('\n') || /(?:^|\s)(?:const|let|return|function)\s/.test(s) || s.includes('.includes(') ||
+  (s.includes('${') && (s.split('${').length !== s.split('}').length))
+const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
+  .replace(/\{[^}]+\}/g, '{}').trim()
+
+test('every products/search/assistant chrome string in web + native has an English entry', () => {
+  const dictNorm = new Set(Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).map(norm))
+  const missing = []
+  let checked = 0
+  const scan = (label, text) => {
+    for (const s of new Set(literals(text))) {
+      if (isFragment(s) || ALLOW.has(s)) continue
+      checked += 1
+      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
+    }
+  }
+  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
+  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
+  assert.ok(checked >= 280, `only ${checked} chrome strings scanned — extractor broke`)
+  assert.deepEqual(missing, [])
+})
+
+test('dictionary is complete, clean English, placeholders preserved', () => {
+  const entries = Object.entries(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME)
+  assert.ok(entries.length >= 289, `entries ${entries.length}`)
+  for (const [ar, en] of entries) {
+    assert.ok(!ARABIC.test(en), `Arabic leaked into English value for: ${ar}`)
+    const arPh = new Set([...ar.matchAll(/\{(\w+)\}/g)].map(m => m[1]))
+    for (const m of en.matchAll(/\{(\w+)\}/g))
+      assert.ok(arPh.has(m[1]), `invented placeholder ${m[1]}: ${ar}`)
+  }
+  assert.equal(productsSearchAssistantText('en', 'مقاطعة'), 'Boycott')
+  assert.equal(productsSearchAssistantText('ar', 'مقاطعة'), 'مقاطعة')
+  assert.equal(productsSearchAssistantText('en', 'باركود: {code}', { code: '6223' }), 'Barcode: 6223')
+})
+
+test('native mirror carries the same entries as the web dictionary', () => {
+  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProductsSearchAssistantChrome.kt`, import.meta.url), 'utf8')
+  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
+    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
+  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).length)
+  for (const [ar, en] of pairs) assert.equal(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME[ar], en, `native/web drift: ${ar}`)
+})
+
+test('wiring is in place and search chips keep Arabic queries', () => {
+  const nat = NATIVE_FILES.map(f => fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8')).join('\n')
+  assert.ok((nat.match(/ProductsSearchAssistantChrome\.tr\(/g) || []).length >= 90, 'native wiring missing')
+  assert.ok(nat.includes('listOf("بطاقة", "ميكروباص", "طوارئ", "سورة الكهف")'), 'search chip queries must stay Arabic')
+  const web = WEB_FILES.map(f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).join('\n')
+  assert.ok((web.match(/psa\(lang,/g) || []).length >= 4, 'web wiring missing')
+})

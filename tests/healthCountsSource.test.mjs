@@ -8,13 +8,13 @@ import { readFileSync } from 'node:fs'
 const source = readFileSync(new URL('../src/AdminHealth.jsx', import.meta.url), 'utf8')
 
 test('each bundled count names its module in Arabic and keeps the path in the title', () => {
-  const lines = source.match(/من ملف (الأماكن|المدارس|الخدمات) المدمج · بيانات التطبيق، مش قراءة من السيرفر/g) || []
+  const lines = source.match(/من ملف (الأماكن|المدارس|الخدمات|المواصلات) المدمج · بيانات التطبيق، مش قراءة من السيرفر/g) || []
   assert.equal(lines.length, 5, 'a count still prints a number with no source line')
-  assert.ok(!/من src\/data/.test(source.replace(/title="[^"]*"/g, '')), 'a code path is still read aloud inside an Arabic sentence')
-  for (const path of ['src/data/places.js', 'src/data/schools.js', 'src/data/services.js']) {
-    assert.ok(source.includes(`title="من ${path}.`), `${path} is not carried in a title`)
+  assert.ok(!/من src\/data/.test(source.replace(/title=\{at\('[^']*'\)\}/g, '')), 'a code path is still read aloud inside an Arabic sentence')
+  for (const path of ['src/data/places.js', 'src/data/schools.js', 'src/data/services.js', 'src/data/transit.js']) {
+    assert.ok(source.includes(`title={at('من ${path}.`), `${path} is not carried in a title`)
   }
-  assert.equal((source.match(/title="من src\/data\/places\.js\./g) || []).length, 3, 'places feeds three of the counts')
+  assert.equal((source.match(/title=\{at\('من src\/data\/places\.js\./g) || []).length, 2, 'places feeds two of the counts; transit stations come from transit.js')
   assert.match(source, /مفيش قراءة من السيرفر ومفيش تاريخ قراءة/)
 })
 
@@ -34,5 +34,5 @@ test('the recorded-absence count carries the same source line', () => {
   const line = source.split('\n').find(l => l.includes('recorded-absences')) || ''
   assert.match(line, /مكان مواعيده مش منشورة رسميًا/, 'the count and its sentence are still there')
   assert.match(line, /من ملف الأماكن المدمج · بيانات التطبيق، مش قراءة من السيرفر/)
-  assert.match(line, /title="من src\/data\/places\.js\./)
+  assert.match(line, /title=\{at\('من src\/data\/places\.js\./)
 })

@@ -7,7 +7,7 @@ const src = readFileSync(new URL('../src/AdminAudience.jsx', import.meta.url), '
 // The one button that reaches every installed app was unlocked by a single click after a review.
 test('sending to everyone needs the count typed, not a second click', () => {
   assert.match(src, /typedCount\.trim\(\)!==String\(confirmation\?\.loaded\|\|0\)/, 'confirm stays locked until the count is typed')
-  assert.match(src, /aria-label="اكتب عدد سجلات الجمهور للتأكيد"/, 'the review carries the field')
+  assert.match(src, /aria-label=\{at\('اكتب عدد سجلات الجمهور للتأكيد'\)\}/, 'the review carries the field')
   assert.match(src, /الإرسال لكل المستخدمين محتاج تأكيد مكتوب/, 'and says why')
 })
 
@@ -22,5 +22,5 @@ test('the audience line stops claiming a total it does not have', () => {
 test('a truncated audience says how many were left out, before the review', () => {
   assert.match(src, /matches\.length>targets\.length/, 'the composer compares the match to the cap')
   assert.match(src, /مش هيوصلهم حاجة/, 'and says how many get nothing')
-  assert.match(src, /confirmation\.leftOut>0&&<span className="block">المجموعة اتقصت عند الحد/, 'the review repeats it next to the count')
+  assert.match(src, /confirmation\.leftOut>0&&<span className="block">\{at\('المجموعة اتقصت عند الحد: \{matched\} مطابق، و\{leftOut\} مش هيوصلهم حاجة[^']*',\{matched:confirmation\.matched,leftOut:confirmation\.leftOut\}\)\}/, 'the review repeats it next to the count')
 })

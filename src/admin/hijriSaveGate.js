@@ -5,7 +5,7 @@ export const REVISION_UNREAD = 'رقم نسخة الشهور مش مقروء م�
 export const START_INVALID = 'أول يوم لازم يكون تاريخ صحيح بصيغة يوم/شهر/سنة.'
 // The year used to be guessed from the last saved row, so a month typed for the wrong year saved silently under
 // 1448. The form now asks for it, and this refuses anything that is not four digits.
-export const YEAR_INVALID = 'السنة الهجرية لازم تكون ٤ أرقام، زي 1448.'
+export const YEAR_INVALID = 'السنة الهجرية لازم تكون 4 أرقام، زي 1448.'
 
 // 2026-12-10: a store nobody has written yet answers revision=null, and the server accepts that first write (it
 // sends the «document must not exist» precondition). Treating that null as «unread» locked the first month out of

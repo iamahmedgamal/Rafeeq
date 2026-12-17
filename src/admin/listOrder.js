@@ -23,5 +23,7 @@ export const orderByPriority = (rows, { statusOf = row => row && row.status, ran
 
 // Every number here has a source: the page number is the one the screen is on, the row count is how many rows this
 // page actually holds, and «فيه المزيد» is the server cursor saying there is another page.
-export const orderLine = ({ label = PRIORITY_ORDER, page, count, more }) =>
-  `${label} · صفحة ${page} · ${count} صف · ${more ? 'فيه المزيد' : 'آخر صفحة'}`
+export const orderLine = ({ label = PRIORITY_ORDER, page, count, more, lang = 'ar' }) =>
+  lang === 'en'
+    ? `${label === ATTENTION_ORDER ? 'Order: needs attention first' : 'Order: waiting first'} · Page ${page} · ${count} rows · ${more ? 'more available' : 'last page'}`
+    : `${label} · صفحة ${page} · ${count} صف · ${more ? 'فيه المزيد' : 'آخر صفحة'}`

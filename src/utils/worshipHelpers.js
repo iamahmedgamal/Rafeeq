@@ -1,5 +1,6 @@
 import { deviceTimeZone, localDateKey, prayerInstant } from './prayerCalendar.js'
 import { isUnsettledBoundary } from './hijriEgypt.js'
+import { wt } from './worshipI18n.js'
 
 const KAABA={lat:21.4225,lng:39.8262}
 
@@ -11,7 +12,7 @@ export function calcQiblaAngle(lat,lng){
   const y=Math.sin(dLng)*Math.cos(phi2)
   const x=Math.cos(phi1)*Math.sin(phi2)-Math.sin(phi1)*Math.cos(phi2)*Math.cos(dLng)
   const brng=Math.round((deg(Math.atan2(y,x))+360)%360)
-  const dirs=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب']
+  const dirs=[wt("شمال"),wt("شمال شرق"),wt("شرق"),wt("جنوب شرق"),wt("جنوب"),wt("جنوب غرب"),wt("غرب"),wt("شمال غرب")]
   const dirLabel=dirs[Math.round(brng/45)%8]
   return{degrees:brng,dirLabel}
 }
@@ -31,20 +32,20 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
   // Unresolved days that matter are the ones near a month edge: the last day or two, the first two, and
   // the Ramadan and Dhul-Hijjah windows. A day in the middle of an unannounced month says nothing special.
   if(unresolved&&(isUnsettledBoundary(hijriDateStr)||hDay<=2||hDay>=28))
-    return{title:HIJRI_EDGE_LINE,detail:'',kind:'boundary'}
-  if(hMonth===9)return{title:'شهر رمضان المبارك',detail:'نسأل الله أن يتقبل صيامكم وقيامكم.',kind:'ramadan'}
+    return{title:wt(HIJRI_EDGE_LINE),detail:'',kind:'boundary'}
+  if(hMonth===9)return{title:wt("شهر رمضان المبارك"),detail:wt("نسأل الله أن يتقبل صيامكم وقيامكم."),kind:'ramadan'}
   // Arafah only on a day Egypt's own announcement resolves: a fast on the wrong day is harmless, a fast on
   // Eid is a sin, and an unresolved Dhul-Hijjah day could be either.
-  if(hMonth===12&&hDay===9&&!unresolved)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
+  if(hMonth===12&&hDay===9&&!unresolved)return{title:wt("صيام يوم عرفة"),detail:wt("يكفّر السنة الماضية والباقية بإذن الله."),kind:'arafah'}
   // Eid days never carry a fasting suggestion: the first two of Shawwal (three while unresolved, since two
   // days of disagreement would otherwise leave a could-be-Eid day uncovered), and 10-13 of Dhul-Hijjah.
   if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay>=1&&(hDay<=2||(unresolved&&hDay<=3))))return null
-  if(hMonth===1&&hDay===10)return{title:'صيام يوم عاشوراء',detail:'يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه.',kind:'ashura'}
-  if(hMonth===1&&hDay===9)return{title:'تاسوعاء (وغداً عاشوراء)',detail:'فرصة لصيام يومي تاسوعاء وعاشوراء.',kind:'ashura'}
-  if([13,14,15].includes(hDay))return{title:`الأيام البيض (${hDay} هجرياً)`,detail:'من صيام ثلاثة أيام من كل شهر، كصيام الدهر.',kind:'white'}
-  if(hDay===12)return{title:'غداً بداية الأيام البيض (13 هجرياً)',detail:'ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري.',kind:'white'}
-  if(wd===1||wd===4)return{title:wd===1?'صيام الاثنين':'صيام الخميس',detail:'تُعرض الأعمال يومي الاثنين والخميس.',kind:'sunnah'}
-  if(wd===0||wd===3)return{title:wd===0?'صيام غدًا الاثنين':'صيام غدًا الخميس',detail:'سُنة مستحبة. انوِ الصيام قبل الفجر.',kind:'sunnah',tomorrow:true}
+  if(hMonth===1&&hDay===10)return{title:wt("صيام يوم عاشوراء"),detail:wt("يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه."),kind:'ashura'}
+  if(hMonth===1&&hDay===9)return{title:wt("تاسوعاء (وغداً عاشوراء)"),detail:wt("فرصة لصيام يومي تاسوعاء وعاشوراء."),kind:'ashura'}
+  if([13,14,15].includes(hDay))return{title:wt("الأيام البيض ({day} هجرياً)", {day: (hDay)}),detail:wt("من صيام ثلاثة أيام من كل شهر، كصيام الدهر."),kind:'white'}
+  if(hDay===12)return{title:wt("غداً بداية الأيام البيض (13 هجرياً)"),detail:wt("ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري."),kind:'white'}
+  if(wd===1||wd===4)return{title:wd===1?wt("صيام الاثنين"):wt("صيام الخميس"),detail:wt("تُعرض الأعمال يومي الاثنين والخميس."),kind:'sunnah'}
+  if(wd===0||wd===3)return{title:wd===0?wt("صيام غدًا الاثنين"):wt("صيام غدًا الخميس"),detail:wt("سُنة مستحبة. انوِ الصيام قبل الفجر."),kind:'sunnah',tomorrow:true}
   return null
 }
 
@@ -68,10 +69,10 @@ export function getNextPrayer(timings,now=new Date(),tomorrowTimings=timings){
   const cur=now.getHours()*60+now.getMinutes()
   for(const [k,label] of PRAYER_LIST){
     const pm=parseMins(timings[k])
-    if(pm!==null&&pm>cur)return{key:k,label,time:timings[k],minsLeft:pm-cur}
+    if(pm!==null&&pm>cur)return{key:k,label:wt(label),time:timings[k],minsLeft:pm-cur}
   }
   const fajr=parseMins(tomorrowTimings?.Fajr)
-  if(fajr!==null)return{key:'Fajr',label:'الفجر',time:tomorrowTimings.Fajr,minsLeft:(24*60-cur)+fajr}
+  if(fajr!==null)return{key:'Fajr',label:wt("الفجر"),time:tomorrowTimings.Fajr,minsLeft:(24*60-cur)+fajr}
   return null
 }
 
@@ -104,7 +105,7 @@ export function getPrayerIntervalProgress(timings, now = new Date(), tomorrowTim
     prev = mins[mins.length - 1]
     const fajr = parseMins(tomorrowTimings?.Fajr)
     if (fajr === null) return null
-    next = { k: 'Fajr', label: 'الفجر', m: fajr }
+    next = { k: 'Fajr', label: wt("الفجر"), m: fajr }
     elapsed = cur - prev.m
     total = (1440 - prev.m) + next.m
   } else if (nextIdx === 0) {
@@ -163,7 +164,7 @@ export function prayerDayLabel(dateKey, todayKey, lang = 'ar') {
   const now = new Date(todayKey + 'T00:00:00Z')
   if (Number.isNaN(day.getTime()) || Number.isNaN(now.getTime())) return ''
   const diff = Math.round((day - now) / 86400000)
-  if (diff === 1) return lang === 'en' ? 'tomorrow' : 'غداً'
+  if (diff === 1) return lang === 'en' ? 'tomorrow' : wt("غداً")
   const names = lang === 'en' ? EN_WEEKDAYS : AR_WEEKDAYS
   return names[day.getUTCDay()] || ''
 }
