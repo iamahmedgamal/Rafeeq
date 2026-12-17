@@ -35,10 +35,24 @@ test('every train row carries either a real price or the word, never nothing', (
   assert.equal(unread.length + priced.length, TRAINS.length)
 })
 
-test('the two sides are what today\'s data says: 801 rows, 557 word, 244 priced', () => {
-  assert.equal(TRAINS.length, 801)
-  assert.equal(unread.length, 557)
-  assert.equal(priced.length, 244)
+// The snapshot below is pinned on purpose. If a data update moves rows between the two price classes,
+// this test has to stop the update and make someone say whether the move was intended. The message is
+// written for that person: they do not have to read this file or ask anyone what failed.
+const SNAPSHOT = { rows: 801, word: 557, priced: 244 }
+const PINNED_ON = '17 Dec 2026'
+
+test('the two price classes are still the ones the data had when this test was written', () => {
+  const now = { rows: TRAINS.length, word: unread.length, priced: priced.length }
+  assert.deepEqual(
+    now,
+    SNAPSHOT,
+    `src/data/transit.js now holds different price classes than it did on ${PINNED_ON}.\n` +
+      `Measured now: ${now.rows} train rows · ${now.word} with the words «غير مؤكد» · ${now.priced} with a real price.\n` +
+      `Pinned on ${PINNED_ON}: ${SNAPSHOT.rows} train rows · ${SNAPSHOT.word} with the words «غير مؤكد» · ${SNAPSHOT.priced} with a real price.\n` +
+      `So at least one row changed class (a price was read, or a price became unread, or a row was added or removed).\n` +
+      `If that change to the data was intended, update SNAPSHOT in tests/trainPriceUnconfirmedOnce.test.mjs to the numbers measured now.\n` +
+      `If it was not intended, restore the rows in src/data/transit.js instead of changing the numbers.`,
+  )
 })
 
 test('a word price always means the row is flagged unconfirmed, and a real price never is', () => {
