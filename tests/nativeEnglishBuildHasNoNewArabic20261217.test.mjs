@@ -40,7 +40,7 @@ function nativeUiStrings() {
     if (!isUi(file)) continue
     scanned += 1
     const src = fs.readFileSync(file, 'utf8')
-    for (const m of src.matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
+    for (const m of src.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)) {
       const text = m[1]
       if (!arabic.test(text) || dict.has(text)) continue
       if (!untranslated.has(text)) untranslated.set(text, path.relative(NATIVE, file))
@@ -50,18 +50,13 @@ function nativeUiStrings() {
   return untranslated
 }
 
-test('no Arabic UI string enters the English widget build that was not already counted', () => {
+test('the English widget build carries no Arabic UI string', () => {
+  // Muse's target is zero. The baseline file records the debt as it stands, with the file each string lives in,
+  // so the number is countable and nothing can be added quietly — but the test itself fails on every one of them.
   const baseline = JSON.parse(fs.readFileSync('docs/data/native-arabic-ui-baseline.json', 'utf8'))
-  const known = new Set(Object.keys(baseline.strings))
   const now = nativeUiStrings()
-  const added = [...now.entries()].filter(([text]) => !known.has(text))
-  const gone = [...known].filter(text => !now.has(text))
-  const detail = added.slice(0, 12).map(([text, file]) => `${file}: ${text.slice(0, 60)}`).join('\n')
-  assert.deepEqual(added, [], `Arabic UI strings with no English entry, added since ${baseline._measured}:\n${detail}`)
-  // Progress is reported, never failed: a shorter list means someone translated something.
-  assert.ok(now.size <= baseline._count, 'the count grew without a new string, which cannot happen')
-  if (gone.length) console.log(`translated since ${baseline._measured}: ${gone.length} (remaining ${now.size})`)
-  if (process.env.NATIVE_I18N_STRICT === '1') {
-    assert.equal(now.size, 0, `strict mode: ${now.size} Arabic UI strings still have no English entry`)
-  }
+  const detail = [...now.entries()].slice(0, 10).map(([text, file]) => `  ${file}: ${text.slice(0, 60)}`).join('\n')
+  assert.equal(now.size, 0,
+    `${now.size} Arabic UI strings have no English entry (recorded ${baseline._count} on ${baseline._measured}). ` +
+    `First ten:\n${detail}`)
 })
