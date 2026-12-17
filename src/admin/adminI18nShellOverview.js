@@ -502,7 +502,7 @@ export const ADMIN_EN_SHELL = {
   'الإعدادات': 'Settings',
   'القسم مش بيتقرأ غير لما تفتحه، عشان كل قراءة بتاخد من حصة Firestore المجانية اليومية. الفتحة دي مرة واحدة في الجلسة.': 'The section is only read when you open it, because every read takes from the daily free Firestore quota. This opening is once per session.',
   'قراءة بيانات القسم': 'Read section data',
-  'على {scope} بس · مش كل الحسابات': 'Over {scope} only · not all accounts',
+  'على {scope} بس · مش كل الحسابات': 'On {scope} only · not all accounts',
   'من {installs} سجل مثبّت عليه التطبيق{share}': 'Of {installs} records with the app installed{share}',
   'مفيش سجل مثبّت على آخر إصدار منشور{published} — من {installs} سجل مثبّت عليه التطبيق{newest}': 'No record has the latest published release installed{published} — of {installs} records with the app installed{newest}',
   ' · أحدث بناء على GitHub {tag}{pre}': ' · latest build on GitHub {tag}{pre}',

@@ -167,7 +167,7 @@ export const ADMIN_EN_APP_CONTENT = {
   "العنوان": "Address",
   "الهاتف": "Phone",
   "المواعيد": "Hours",
-  "الموقع": "website",
+  "الموقع": "the website",
   "خط العرض التقريبي": "Approximate latitude",
   "خط الطول التقريبي": "Approximate longitude",
 }

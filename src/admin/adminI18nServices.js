@@ -131,7 +131,7 @@ export const ADMIN_EN_SERVICES = {
   "لا يوجد سجل سحابي": "No cloud record",
   "تفاصيل النسخة المحفوظة": "Saved version details",
   "مراجعة استعادة ما قبل هذا التعديل": "Review restoring the state before this change",
-  "إزالة": "Removal",
+  "إزالة": "Remove",
   "استعادة": "Restore",
   // Delete / seed confirmation
   "إضافة السجلات الأساسية الناقصة": "Add the missing built-in records",

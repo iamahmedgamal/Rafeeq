@@ -19,5 +19,5 @@ export const ADMIN_EN_SUMMARY = {
   'الرقم ده مش محدّث: بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.': 'This number is not updated: includes records from test versions. Correct count is calculated from first new version.',
   'آخر تحديث {age}': 'Last updated {age}',
   'أرقام محفوظة من قراءة سابقة، آخر تحديث {age}': 'Saved numbers from previous reading, last updated {age}',
-  'قديم': 'Old',
+  'قديم': 'Stale',
 }

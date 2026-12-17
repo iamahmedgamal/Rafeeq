@@ -28,7 +28,7 @@ export const ADMIN_EN_PRODUCT_REVIEW = {
   'البدائل المرشحة ({n})': 'Candidate alternatives ({n})',
   'مفيش بدائل مسجلة.': 'No recorded alternatives.',
   'مصدر البديل': 'Alternative source',
-  'سبب الترشيح': 'Nomination reason',
+  'سبب الترشيح': 'Reason for suggesting it',
   'أدلة معايير المراجعة': 'Review criteria evidence',
   'مفيش أدلة إضافية مسجلة.': 'No additional recorded evidence.',
   'نتيجة المراجعة وسببها': 'Review result and reason',

@@ -228,5 +228,5 @@ export const ADMIN_EN_INTERNAL = {
   'عنابي فاخر': 'Luxury burgundy',
   'بنفسجي ملكي': 'Royal violet',
   'الإعدادات العامة': 'General settings',
-  'الموقع': 'website',
+  'الموقع': 'the website',
 }

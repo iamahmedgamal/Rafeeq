@@ -40,7 +40,7 @@ export const ADMIN_EN_AUTOMATION = {
   'بلاغ عضو': 'Member report',
   'بلاغ عضو: إساءة أو بيانات شخصية': 'Member report: abuse or personal data',
   'تاريخ نسخة المصدر المسجل:': 'Recorded source version date:',
-  'تحديث السجل': 'Refresh history',
+  'تحديث السجل': 'Refresh log',
   'تحذير': 'Warning',
   'تحميل 25 تشغيل أقدم': 'Load 25 older runs',
   'تحويل لموقع مختلف، يحتاج مراجعة': 'Redirect to a different site; needs review',

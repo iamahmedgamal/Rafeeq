@@ -23,7 +23,7 @@ export const ADMIN_EN_OVERVIEW = {
   "{source} · طرق مرتبطة، مش تاريخ التسجيل": "{source} · linked methods, not sign-up date",
   "من ملخص السيرفر: الطريقة المحفوظة في كل سجل، مش عينة السجلات المحمّلة": "From the server summary: the method stored on every record, not a sample of loaded records",
   "الطريقة المحفوظة في كل سجل مسجل من الإطلاق": "The method stored on every record registered since launch",
-  "على {scope} بس · مش كل الحسابات": "Over {scope} only · not all accounts",
+  "على {scope} بس · مش كل الحسابات": "On {scope} only · not all accounts",
   "عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا": "The total install count has not been read yet, so there is no share here",
   "من {installs} سجل مثبّت عليه التطبيق{share}": "Of {installs} records with the app installed{share}",
   "عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا": "The install count was not read from the server, so there is no number here",

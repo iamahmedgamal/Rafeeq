@@ -17,7 +17,7 @@ export const ADMIN_EN_DELETION_AUTH_CASES = {
   'الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.': 'Request executes automatically 7 days after recording. You can cancel before, no early execution or approval step because request itself is confirmation.',
   'الطلب ما اتنفذش': 'Request was not executed',
   'الطلبات حسب الحالة': 'Requests by state',
-  'الموقع': 'website',
+  'الموقع': 'the website',
   'امسح المجلد': 'delete folder',
   'باقي {d} يوم و{h} ساعة': '{d} days and {h} hours left',
   'باقي {h} ساعة': '{h} hours left',

@@ -44,7 +44,7 @@ export const ADMIN_EN_PRAYER_CARD = {
   'بدون، الكارت زي ما هو': 'none, the card as it is',
   'تأكيد النشر': 'Confirm publishing',
   'تحديث': 'Refresh',
-  'تحديث السجل': 'Refresh history',
+  'تحديث السجل': 'Refresh log',
   'تحميل إصدارات إضافية': 'Load more versions',
   'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.': 'Could not save. Cancel the review and refresh the source before trying.',
   'تم الحفظ{version}. {detail}': 'Saved{version}. {detail}',

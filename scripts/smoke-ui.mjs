@@ -46,15 +46,24 @@ try {
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await pause(100)}throw new Error('Timed out: '+expression+' | '+JSON.stringify(await evaluate('({text:document.body.innerText.slice(0,900),platform:window.Capacitor?.getPlatform?.()})'))+' | '+exceptions.join('\n'))}
   const screenshot=async name=>{const result=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(out,name+'.png'),Buffer.from(result.data,'base64'))}
   const click=async text=>{const clicked=await evaluate(`(()=>{const button=[...document.querySelectorAll('button')].find(el=>el.textContent.includes(${JSON.stringify(text)}));if(!button)return false;button.click();return true})()`);assert.ok(clicked,'Button: '+text)}
+  // 17 Dec, third time this class of bug: scrollWidth compared against innerWidth cannot fail, because both
+  // move together when the content is wide. innerWidth also reported a value the device never had. Measure the
+  // box the page is actually laid out in (clientWidth) and compare it to the width we asked for, so a wrong
+  // emulation shows up as a failed measurement instead of a green test.
+  const assertFitsWidth=async expected=>{
+    const box=await evaluate(`({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth})`)
+    assert.equal(box.client,expected,'emulated width is not the width under test: clientWidth='+box.client)
+    assert.ok(box.scroll<=expected,'page is wider than '+expected+'px: scrollWidth='+box.scroll)
+  }
   await send('Page.navigate',{url:origin})
   await wait("!!document.querySelector('.rf-home')")
   await evaluate('document.fonts.ready')
-  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth+1'),true)
+  await assertFitsWidth(390)
   await screenshot('home-light-390')
   await evaluate("document.documentElement.classList.add('dark')")
   await screenshot('home-dark-390')
   await send('Emulation.setDeviceMetricsOverride',{width:320,height:740,deviceScaleFactor:1,mobile:true})
-  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth+1'),true)
+  await assertFitsWidth(320)
   await screenshot('home-dark-320')
   await click('الخزنة')
   await wait("document.body.textContent.includes('الخزنة')")

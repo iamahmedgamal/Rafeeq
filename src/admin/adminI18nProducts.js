@@ -83,7 +83,7 @@ export const ADMIN_EN_PRODUCTS = {
   "غير مدرج ضمن الحملات المراجعة": "Not listed in reviewed campaigns",
   "مدرج ضمن حملة موثقة": "Listed in a documented campaign",
   "اسم البديل": "Alternative name",
-  "سبب الترشيح": "Nomination reason",
+  "سبب الترشيح": "Reason for suggesting it",
   "مصدر البديل": "Alternative source",
   "حذف البديل": "Delete alternative",
   "أضف بديل": "Add alternative",
