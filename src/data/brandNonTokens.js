@@ -48,4 +48,14 @@ export const BRAND_NON_TOKENS = [
   { token: 'Jo', kind: 'fragment', why: 'two letters; may be a truncated brand' },
   { token: 'SH', kind: 'fragment', why: 'two letters; the same product set carries كمارا' },
   { token: 'TM', kind: 'fragment', why: 'two letters; the product under it is named Tamara' },
+  // Added 17 December 2026 (BX703) from the near-match pass: product types and descriptors that sat in
+  // the brand field and looked like brands only because a row's name shared a word with them.
+  { token: 'Cookies', kind: 'not-a-brand', why: 'product type' },
+  { token: 'Cheddar', kind: 'not-a-brand', why: 'product type' },
+  { token: 'Pure Butter', kind: 'not-a-brand', why: 'product description' },
+  { token: 'Mixed Vegetables', kind: 'not-a-brand', why: 'product type' },
+  { token: 'Gummies', kind: 'not-a-brand', why: 'product type' },
+  { token: 'Vitamin Sparkling Drink', kind: 'not-a-brand', why: 'product type' },
+  { token: 'Healthy snack', kind: 'not-a-brand', why: 'product description' },
+  { token: 'American quality', kind: 'not-a-brand', why: 'marketing description, not a brand' },
 ]

@@ -1478,6 +1478,7 @@ export const BRAND_ALIASES = {
   'florentine': ['Florentine Foods'],
   'danisa': ['Danisa'],
   'lasvegan': ['LAS VEGAB'],
+  'nile': ['Nile Egyptian', 'نيل المصرية'],
   'pampers': ['بامبرز', 'Pampers'],
   'olay': ['أولاي', 'Olay'],
   'lenor': ['لينور', 'Lenor'],

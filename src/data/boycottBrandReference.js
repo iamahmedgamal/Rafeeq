@@ -19116,6 +19116,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX702)'
   },
   {
+    id: 'BX704-001',
+    brand: 'nile',
+    company: 'Nile Egyptian for Frozen Vegetables (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://nileegyptian1.com/ar/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «nile» is Nile Egyptian\'s frozen vegetables (bamiya, minced molokhia). Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX704)'
+  },
+  {
+    id: 'BX704-002',
+    brand: 'Tea Break',
+    company: 'Marassi Group (Turkey) — Tea Break is its karak and masala chai line',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.marassigroup.com/en/products/tea-break-karak-masala-chai',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Tea Break» is Marassi Group\'s chai line. Turkish, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX704)'
+  },
+  {
     id: 'BX71-001',
     brand: 'Pampers',
     company: 'Procter & Gamble Co. (US)',

@@ -27,7 +27,7 @@ const MACHINE = new Map([
   ['src/data/officialOfficePlaces.js', 970],
   ['src/data/abroad.js', 11],
   ['src/data/assistantInfo.js', 2],
-  ['src/data/boycottBrandReference.js', 2035],
+  ['src/data/boycottBrandReference.js', 2037],
   ['src/data/brandLogosMuse.js', 1],
   ['src/data/brandPolicyRelationships.js', 15],
   ['src/data/busFareCoverage.js', 3],
