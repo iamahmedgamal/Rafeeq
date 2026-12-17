@@ -1,6 +1,6 @@
 {
   "file": "rafeeq_corpus_rules",
-  "version": "1.9",
+  "version": "2.0",
   "dated": "2026-12-17",
   "project": "Rafeeq brand verdict corpus",
   "rules": [
@@ -131,6 +131,15 @@
       "text": "An Emirati company is boycotted, on the same footing as an American or Israeli one. Where the company that owns the brand is Emirati, the brand is YES. This is a rule about nationality, so it is read with R-17: R-17 decides which nationality a company actually has (origin and operations, not the country of registration), and R-18 decides what an Emirati nationality means for the verdict.",
       "evidence": "Ahmed, 17 December 2026: «الإمارات مش داعمة لفلسطين، فهي أنا بحسبها تبع المقاطعة. لما الشركة بتكون إماراتية فهي تبقى مقاطعة. فامشي على النهج ده.» First applied to Wrap & Roll (BX709-001), which moved NO -> YES the same day.",
       "decided_by": "Ahmed, 2026-12-17"
+    },
+    {
+      "id": "R-19",
+      "name": "any-stake-applies-to-the-uae",
+      "text": "The any-stake rule (R-03) applies to the UAE exactly as it already applies to the United States and Israel: any Emirati ownership share in a brand's owner makes the brand boycotted, controlling or not. Control, a majority and being the largest holder are not tests. Where the stake sits decides the row, and a small Emirati share counts exactly like a large one.",
+      "basis": "Ahmed's own any-stake rule of 2 December 2026, written as R-03: a share held by a boycotted company makes the product boycotted, controlling or not. R-18 made Emirati nationality a boycott reason on 17 December 2026; R-19 says the same any-stake reading reaches an Emirati holder, so a brand stays boycotted even when the Emirati is not the controller.",
+      "evidence": "Muse (via main), 17 December 2026, on the open question about Noon: «قاعدة أحمد تتطبق على الإمارات كمان: أي نسبة تبقى مقاطعة، ونون مقاطعة. قيسوا العدد وابعتوه قبل أي قلب.» Ahmed's original rule: any share held by a boycotted company counts, controlling or not (2 December 2026).",
+      "decided_by": "Muse (via main), 2026-12-17",
+      "first_applied": "BX156-001 Noon: Saudi PIF is the larger holder and Mohamed Alabbar's Emirati stake alone decides the row under this rule."
     }
   ],
   "open_questions": [
@@ -195,6 +204,11 @@
       "version": "1.9",
       "date": "2026-12-17",
       "change": "R-18 added: Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Measured before applying: 51 corpus rows are bo=no with an Emirati owner and become YES; 3 rows mention the UAE only as a market and do not move; 25 rows already YES mention the UAE. The 51 wait for Ahmed to see the size of the change before they are flipped."
+    },
+    {
+      "version": "2.0",
+      "date": "2026-12-17",
+      "change": "R-19 added: the any-stake rule reaches an Emirati holder, so any Emirati share in a brand's owner is a boycott reason, controlling or not (Muse, 17 December 2026, on Ahmed's 2 December any-stake rule). Measured before applying: of 1,087 NO rows, 21 mention a UAE entity anywhere and only 1 — Noon — records an Emirati share that is not a controlling owner; the other 20 are a market, an HQ, a franchise, a free-zone registration or a name collision. Shareholder-level data exists on 9 of the 1,087 NO rows (3 of them with more than one holder), so the rule moves Noon and nothing else today."
     }
   ]
 }

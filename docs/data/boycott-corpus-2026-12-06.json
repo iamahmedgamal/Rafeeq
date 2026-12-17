@@ -7316,17 +7316,17 @@
    "aliases": [
     "نون"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Noon AD Holdings - Saudi PIF + Mohamed Alabbar (UAE/Saudi)",
    "action": "correct",
    "sources": [
     "https://www.pif.gov.sa/en/our-investments/our-portfolio/noon-investment/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Noon is backed by Saudi Arabia's Public Investment Fund, whose own portfolio page lists the Noon investment, and by Mohamed Alabbar of the UAE. The Israeli register was searched for Noon and every candidate read live is a name collision (Noon Aesthetics 514720192, Mem.Shin.Noon 5154195 and similar), so no Noon entity exists there. Saudi and UAE ownership is not boycotted under the criteria.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: an Emirati ownership stake — any Emirati share in the brand's owner is a boycott reason whether or not it controls (R-19), the same any-stake reading the American and Israeli rule has used since 2 December 2026 (R-03). Noon AD Holdings is held by Saudi Arabia's Public Investment Fund, whose own portfolio page lists the Noon investment, and by Mohamed Alabbar of the UAE. The Saudi fund is the larger holder; under R-19 that is not a test, and the Emirati stake alone decides the row. The Israeli register was searched for Noon and every candidate read live is a name collision (Noon Aesthetics 514720192, Mem.Shin.Noon 5154195 and similar), so no Noon entity exists there.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Noon AD Holdings is held by Saudi PIF and the Emirati founder Mohamed Alabbar. Mixed Saudi and Emirati ownership: the largest holder is Saudi, so the Emirati leg alone does not decide it. The verdict stays NO.",
+   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. 2026-12-17 (BX712): verdict moved NO -> YES on R-19 — any Emirati ownership share is a boycott reason, controlling or not (Muse, 17 December 2026, on Ahmed's own any-stake rule of 2 December 2026). Owner and sources unchanged; the earlier note read the mixed Saudi and Emirati ownership as \"the Emirati leg alone does not decide it\", which was waiting on a rule that is now settled.",
    "tierSource": "transcript",
    "display": "Noon",
    "sourceGrade": "registry-or-filing",
@@ -32604,7 +32604,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. The brand's own about page (read live 6 Dec 2026) names the company as Al Arafa El Attar Group, food and cosmetics industry, founded in 1968 in Al Azhar, Cairo, and lists its Haj Arafa stores across Cairo, Alexandria and other governorates. Egyptian ownership is not a boycott condition, and no Israeli owner, plant or stake was found.",
    "checkedAt": "2026-12-06",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). Source repaired 2026-12-06 (BX465-SOURCE-RETRIES): the site did not return usable text on the earlier pass and now loads at the /en about page, which is cited first. The group took an investment from East Lane Partners, a buyout firm whose own company page gives Cairo as its headquarters with a presence in the UAE, announced 2026-08-10 (linkedin.com/company/east-lane-partners); that is Egyptian and Emirati capital, so it does not change the verdict. The verdict is unchanged.",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). Source repaired 2026-12-06 (BX465-SOURCE-RETRIES): the site did not return usable text on the earlier pass and now loads at the /en about page, which is cited first. The group took an investment from East Lane Partners, a buyout firm whose own company page gives Cairo as its headquarters with a presence in the UAE, announced 2026-08-10 (linkedin.com/company/east-lane-partners); that is Egyptian and Emirati capital, so it did not change the verdict at the time. 2026-12-17 (BX712): that sentence is stale — Emirati ownership is a boycott reason since R-18 and any Emirati share counts since R-19. Re-read under R-19: East Lane Partners is Cairo-headquartered, so on R-17 it is Egyptian, and the Emirati element is capital in the fund rather than an Emirati holder of Arafa El Attar Group. The only source for the investment is the fund's own LinkedIn page, which R-05 does not accept as owner proof. The verdict stays NO on the direct reading; the transitive reading is with Ahmed.",
    "tierSource": "transcript",
    "display": "Haj Arafa"
   },
@@ -45867,7 +45867,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Rave is El Shamadan's own wafer brand: Carrefour Egypt's El Shamadan brand listing carries Rave wafers next to Kata Kito, Nawaem and El Shamadan HD. El Shamadan Co. for Food Industries S.A.E. was founded in Alexandria in 1978 by the Al Kowery family and is described in Egyptian trade press in 2023 as a family shareholding company (شركة مساهمة عائلية) with four factories; Taher El Kowery, its chairman, was still named as the company's owner when he died on 17 January 2026. Egyptian family ownership, no Israeli, US or boycotted shareholder found - NO.",
    "checkedAt": "2026-12-05",
-   "note": "Added because the corpus had no confectionery Rave at all: the only row containing the string was Ravensburger, so a shopper typing Rave got a German puzzle maker. Pack barcode 6221030011734 carries the Egyptian GS1 prefix and Open Food Facts records the brand as Rave, sold in Egypt. Price read live: Spinneys Egypt lists the sugar-free cocoa-hazelnut wafer 8-piece at EGP 17.00; Carrefour lists the hazelnut-cream sugar-free single at EGP 16.99 and the chocolate-coated hazelnut wafer at EGP 27.99. Ownership note for the record: in April 2015 Dubai's Abraaj Group signed due diligence to buy a controlling stake, and Egyptian trade press in 2023 still describes the company as family-owned with the family in control, so the stake did not move the company out of Al Kowery hands; UAE ownership would not change the verdict in any case. The name collision is handled by the matcher fixture, not by renaming: the string 'rave' sits inside both CeraVe (YES) and Ravensburger (NO).",
+   "note": "Added because the corpus had no confectionery Rave at all: the only row containing the string was Ravensburger, so a shopper typing Rave got a German puzzle maker. Pack barcode 6221030011734 carries the Egyptian GS1 prefix and Open Food Facts records the brand as Rave, sold in Egypt. Price read live: Spinneys Egypt lists the sugar-free cocoa-hazelnut wafer 8-piece at EGP 17.00; Carrefour lists the hazelnut-cream sugar-free single at EGP 16.99 and the chocolate-coated hazelnut wafer at EGP 27.99. Ownership note for the record: in April 2015 Dubai's Abraaj Group signed due diligence to buy a controlling stake, and Egyptian trade press in 2023 still describes the company as family-owned with the family in control, so the stake did not move the company out of Al Kowery hands; 2026-12-17 (BX712): that last sentence is stale — Emirati ownership is a boycott reason since R-18 and any Emirati share counts since R-19. The row stays NO because no stake was ever completed (R-04), not because Emirati ownership would not matter. The name collision is handled by the matcher fixture, not by renaming: the string 'rave' sits inside both CeraVe (YES) and Ravensburger (NO).",
    "tierSource": "inferred-from-note",
    "display": "Rave"
   },
