@@ -31,45 +31,45 @@ export const TAFSIR_EDITIONS = [
 // by matching strings: a fuzzy match put المنشاوي on عبد الباسط's folder, which is why this table is written out.
 // `folder` is the per-ayah set, `gapless` the surah set, and a reciter may have one without the other.
 export const RECITERS = [
-  { id: 'ar.husary', name: 'محمود خليل الحصري', folder: 'Husary_128kbps', gapless: 'mahmood_khaleel_al-husaree' },
-  { id: 'ar.shaatree', name: 'أبو بكر الشاطري', folder: 'Abu_Bakr_Ash-Shaatree_128kbps', gapless: 'abu_bakr_ash-shaatree' },
-  { id: 'ar.ahmed-ibn-ali-al-ajamy-128kbps-ketaballah-net', name: 'أحمد بن علي العجمي', folder: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', gapless: 'ahmed_ibn_3ali_al-3ajamy' },
-  { id: 'ar.ayman-sowaid-64kbps', name: 'أيمن سويد', folder: 'Ayman_Sowaid_64kbps' },
-  { id: 'ar.khaalid-abdullaah-al-qahtaanee-192kbps', name: 'خالد القحطاني', folder: 'Khaalid_Abdullaah_al-Qahtaanee_192kbps', gapless: 'khaalid_al-qahtaanee' },
-  { id: 'ar.khalefa-al-tunaiji-64kbps', name: 'خليفة الطنيجي', folder: 'khalefa_al_tunaiji_64kbps' },
-  { id: 'ar.ghamadi-40kbps', name: 'سعد الغامدي', folder: 'Ghamadi_40kbps', gapless: 'sa3d_al-ghaamidi/complete' },
-  { id: 'ar.shuraym', name: 'سعود الشريم', folder: 'Saood_ash-Shuraym_128kbps', gapless: 'sa3ood_al-shuraym' },
-  { id: 'ar.sahl-yassin-128kbps', name: 'سهل ياسين', folder: 'Sahl_Yassin_128kbps', gapless: 'sahl_yaaseen' },
-  { id: 'ar.parhizgar-48kbps', name: 'شهريار پرهيزكار', folder: 'Parhizgar_48kbps' },
-  { id: 'ar.salah-al-budair-128kbps', name: 'صلاح البدير', folder: 'Salah_Al_Budair_128kbps', gapless: 'salahbudair' },
-  { id: 'ar.salaah-abdulrahman-bukhatir-128kbps', name: 'صلاح بوخاطر', folder: 'Salaah_AbdulRahman_Bukhatir_128kbps', gapless: 'salaah_bukhaatir' },
-  { id: 'ar.abdul-basit-mujawwad-128kbps', name: 'عبد الباسط عبد الصمد - مجود', folder: 'Abdul_Basit_Mujawwad_128kbps', gapless: 'abdulbaset_mujawwad' },
-  { id: 'ar.abdulbasit', name: 'عبد الباسط عبد الصمد - مرتل', folder: 'Abdul_Basit_Murattal_192kbps', gapless: 'abdul_basit_murattal' },
-  { id: 'ar.muhsin-al-qasim-192kbps', name: 'عبد المحسن القاسم', folder: 'Muhsin_Al_Qasim_192kbps', gapless: 'abdul_muhsin_alqasim' },
-  { id: 'ar.sudais', name: 'عبدالرحمن السديس', folder: 'Abdurrahmaan_As-Sudais_192kbps', gapless: 'abdurrahmaan_as-sudays' },
-  { id: 'ar.abdullah-basfar-192kbps', name: 'عبدالله بصفر', folder: 'Abdullah_Basfar_192kbps', gapless: 'abdullaah_basfar' },
-  { id: 'ar.ali-jaber-64kbps', name: 'عبدالله علي جابر - ستديو', folder: 'Ali_Jaber_64kbps', gapless: 'abdullaah_alee_jaabir_studio' },
-  { id: 'ar.abdullaah-3awwaad-al-juhaynee-128kbps', name: 'عبدالله عواد الجهني', folder: 'Abdullaah_3awwaad_Al-Juhaynee_128kbps', gapless: 'abdullaah_3awwaad_al-juhaynee' },
-  { id: 'ar.aziz-alili-128kbps', name: 'عزيز عليلي', folder: 'aziz_alili_128kbps', gapless: 'aziz_alili' },
-  { id: 'ar.hudhaify-128kbps', name: 'علي عبدالرحمن الحذيفي', folder: 'Hudhaify_128kbps', gapless: 'huthayfi' },
-  { id: 'ar.fares-abbad-64kbps', name: 'فارس عباد', folder: 'Fares_Abbad_64kbps', gapless: 'fares' },
-  { id: 'ar.karim-mansoori-40kbps', name: 'كريم منصوري', folder: 'Karim_Mansoori_40kbps' },
   { id: 'ar.muaiqly', name: 'ماهر المعيقلي', folder: 'MaherAlMuaiqly128kbps', gapless: 'maher_256' },
+  { id: 'ar.sudais', name: 'عبدالرحمن السديس', folder: 'Abdurrahmaan_As-Sudais_192kbps', gapless: 'abdurrahmaan_as-sudays' },
+  { id: 'ar.dussary', name: 'ياسر الدوسري', folder: 'Yasser_Ad-Dussary_128kbps', gapless: 'yasser_ad-dussary' },
+  { id: 'ar.alafasy', name: 'مشاري راشد العفاسي', folder: 'Alafasy_128kbps', gapless: 'mishaari_raashid_al_3afaasee' },
+  { id: 'ar.shaatree', name: 'أبو بكر الشاطري', folder: 'Abu_Bakr_Ash-Shaatree_128kbps', gapless: 'abu_bakr_ash-shaatree' },
+  { id: 'ar.ghamadi-40kbps', name: 'سعد الغامدي', folder: 'Ghamadi_40kbps', gapless: 'sa3d_al-ghaamidi/complete' },
+  { id: 'ar.ahmed-ibn-ali-al-ajamy-128kbps-ketaballah-net', name: 'أحمد بن علي العجمي', folder: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', gapless: 'ahmed_ibn_3ali_al-3ajamy' },
+  { id: 'ar.abdullaah-3awwaad-al-juhaynee-128kbps', name: 'عبدالله عواد الجهني', folder: 'Abdullaah_3awwaad_Al-Juhaynee_128kbps', gapless: 'abdullaah_3awwaad_al-juhaynee' },
+  { id: 'ar.khaalid-abdullaah-al-qahtaanee-192kbps', name: 'خالد القحطاني', folder: 'Khaalid_Abdullaah_al-Qahtaanee_192kbps', gapless: 'khaalid_al-qahtaanee' },
+  { id: 'ar.salah-al-budair-128kbps', name: 'صلاح البدير', folder: 'Salah_Al_Budair_128kbps', gapless: 'salahbudair' },
+  { id: 'ar.shuraym', name: 'سعود الشريم', folder: 'Saood_ash-Shuraym_128kbps', gapless: 'sa3ood_al-shuraym' },
+  { id: 'ar.fares-abbad-64kbps', name: 'فارس عباد', folder: 'Fares_Abbad_64kbps', gapless: 'fares' },
+  { id: 'ar.hani-rifai-192kbps', name: 'هاني الرفاعي', folder: 'Hani_Rifai_192kbps', gapless: 'rifai' },
+  { id: 'ar.abdullah-basfar-192kbps', name: 'عبدالله بصفر', folder: 'Abdullah_Basfar_192kbps', gapless: 'abdullaah_basfar' },
+  { id: 'ar.hudhaify-128kbps', name: 'علي عبدالرحمن الحذيفي', folder: 'Hudhaify_128kbps', gapless: 'huthayfi' },
+  { id: 'ar.muhsin-al-qasim-192kbps', name: 'عبد المحسن القاسم', folder: 'Muhsin_Al_Qasim_192kbps', gapless: 'abdul_muhsin_alqasim' },
+  { id: 'ar.sahl-yassin-128kbps', name: 'سهل ياسين', folder: 'Sahl_Yassin_128kbps', gapless: 'sahl_yaaseen' },
+  { id: 'ar.salaah-abdulrahman-bukhatir-128kbps', name: 'صلاح بوخاطر', folder: 'Salaah_AbdulRahman_Bukhatir_128kbps', gapless: 'salaah_bukhaatir' },
+  { id: 'ar.ali-jaber-64kbps', name: 'عبدالله علي جابر - ستديو', folder: 'Ali_Jaber_64kbps', gapless: 'abdullaah_alee_jaabir_studio' },
   { id: 'ar.muhammad-ayyoub-128kbps', name: 'محمد أيوب', folder: 'Muhammad_Ayyoub_128kbps', gapless: 'muhammad_ayyoob' },
-  { id: 'ar.mohammad-al-tablaway-128kbps', name: 'محمد الطبلاوي', folder: 'Mohammad_al_Tablaway_128kbps', gapless: 'mohammad_altablawi' },
   { id: 'ar.muhammad-jibreel-128kbps', name: 'محمد جبريل', folder: 'Muhammad_Jibreel_128kbps', gapless: 'muhammad_jibreel/complete' },
-  { id: 'ar.minshawi', name: 'محمد صديق المنشاوي', folder: 'Minshawy_Murattal_128kbps', gapless: 'muhammad_siddeeq_al-minshaawee' },
-  { id: 'ar.minshawy-teacher-128kbps', name: 'محمد صديق المنشاوي (معلم)', folder: 'Minshawy_Teacher_128kbps' },
-  { id: 'ar.minshawy-mujawwad-192kbps', name: 'محمد صديق المنشاوي - مجود', folder: 'Minshawy_Mujawwad_192kbps', gapless: 'minshawi_mujawwad' },
+  { id: 'ar.mohammad-al-tablaway-128kbps', name: 'محمد الطبلاوي', folder: 'Mohammad_al_Tablaway_128kbps', gapless: 'mohammad_altablawi' },
   { id: 'ar.muhammad-abdulkareem-128kbps', name: 'محمد عبدالكريم', folder: 'Muhammad_AbdulKareem_128kbps', gapless: 'muhammad_abdulkareem' },
+  { id: 'ar.aziz-alili-128kbps', name: 'عزيز عليلي', folder: 'aziz_alili_128kbps', gapless: 'aziz_alili' },
+  { id: 'ar.khalefa-al-tunaiji-64kbps', name: 'خليفة الطنيجي', folder: 'khalefa_al_tunaiji_64kbps' },
+  { id: 'ar.ayman-sowaid-64kbps', name: 'أيمن سويد', folder: 'Ayman_Sowaid_64kbps' },
+  { id: 'ar.yaser-salamah-128kbps', name: 'ياسر سلامة', folder: 'Yaser_Salamah_128kbps' },
+  { id: 'ar.nabil-rifa3i-48kbps', name: 'نبيل الرفاعي', folder: 'Nabil_Rifa3i_48kbps', gapless: 'nabil_rifa3i' },
+  { id: 'ar.husary', name: 'محمود خليل الحصري', folder: 'Husary_128kbps', gapless: 'mahmood_khaleel_al-husaree' },
   { id: 'ar.husary-128kbps-mujawwad', name: 'محمود خليل الحصري (مجوّد)', folder: 'Husary_128kbps_Mujawwad' },
   { id: 'ar.husary-muallim-128kbps', name: 'محمود خليل الحصري (معلم)', folder: 'Husary_Muallim_128kbps', gapless: 'husary_muallim' },
-  { id: 'ar.alafasy', name: 'مشاري راشد العفاسي', folder: 'Alafasy_128kbps', gapless: 'mishaari_raashid_al_3afaasee' },
+  { id: 'ar.minshawi', name: 'محمد صديق المنشاوي', folder: 'Minshawy_Murattal_128kbps', gapless: 'muhammad_siddeeq_al-minshaawee' },
+  { id: 'ar.minshawy-mujawwad-192kbps', name: 'محمد صديق المنشاوي - مجود', folder: 'Minshawy_Mujawwad_192kbps', gapless: 'minshawi_mujawwad' },
+  { id: 'ar.minshawy-teacher-128kbps', name: 'محمد صديق المنشاوي (معلم)', folder: 'Minshawy_Teacher_128kbps' },
+  { id: 'ar.abdulbasit', name: 'عبد الباسط عبد الصمد - مرتل', folder: 'Abdul_Basit_Murattal_192kbps', gapless: 'abdul_basit_murattal' },
+  { id: 'ar.abdul-basit-mujawwad-128kbps', name: 'عبد الباسط عبد الصمد - مجود', folder: 'Abdul_Basit_Mujawwad_128kbps', gapless: 'abdulbaset_mujawwad' },
   { id: 'ar.mustafa-ismail-48kbps', name: 'مصطفى إسماعيل', folder: 'Mustafa_Ismail_48kbps', gapless: 'mostafa_ismaeel' },
-  { id: 'ar.nabil-rifa3i-48kbps', name: 'نبيل الرفاعي', folder: 'Nabil_Rifa3i_48kbps', gapless: 'nabil_rifa3i' },
-  { id: 'ar.hani-rifai-192kbps', name: 'هاني الرفاعي', folder: 'Hani_Rifai_192kbps', gapless: 'rifai' },
-  { id: 'ar.dussary', name: 'ياسر الدوسري', folder: 'Yasser_Ad-Dussary_128kbps', gapless: 'yasser_ad-dussary' },
-  { id: 'ar.yaser-salamah-128kbps', name: 'ياسر سلامة', folder: 'Yaser_Salamah_128kbps' },
+  { id: 'ar.parhizgar-48kbps', name: 'شهريار پرهيزكار', folder: 'Parhizgar_48kbps' },
+  { id: 'ar.karim-mansoori-40kbps', name: 'كريم منصوري', folder: 'Karim_Mansoori_40kbps' },
 ]
 
 export const RECITER_BY_ID = Object.fromEntries(RECITERS.map(r => [r.id, r]))
@@ -98,7 +98,9 @@ export function surahAudioUrls(reciterId, surahNum) {
   const base = RECITER_URLS[reciterId]
   if (!base) return []
   const mirror = RECITER_MIRRORS[reciterId]
-  return [`${base}/${n}.mp3`, ...(mirror ? [`${mirror}/${n}.mp3`] : [])]
+  // mp3quran first: the native app plays this same pair in this order (Ahmed, 14 Dec), so the same voice and
+  // the same host reach a listener on either surface. quranicaudio stays as the fallback.
+  return [...(mirror ? [`${mirror}/${n}.mp3`] : []), `${base}/${n}.mp3`]
 }
 
 export const EVERYAYAH_FOLDERS = Object.fromEntries(RECITERS.filter(r => r.folder).map(r => [r.id, r.folder]))
