@@ -22,7 +22,7 @@ test('the form takes the month by name, the year out loud, and the first day fro
   assert.match(screen, /HIJRI_MONTHS_AR\.map\(\(name, index\) => <option key=\{name\} value=\{String\(index \+ 1\)\}>\{at\(name\)\}<\/option>\)/, 'the month is picked by its Arabic name')
   assert.doesNotMatch(screen, /الشهر \(1 لـ 12\)/, 'the bare number field is gone')
   assert.match(screen, /\{at\('السنة الهجرية'\)\}<input className=\{inputCls\} inputMode="numeric" placeholder="1448"/, 'the year is a field of its own, not guessed')
-  assert.match(screen, /\{at\('أول يوم'\)\}<DateInput className=\{inputCls\} aria-label=\{at\('أول يوم في الشهر'\)\} value=\{dmyToIso\(form\.start\)\}/, 'the first day is the app date picker, not the browser field')
+  assert.match(screen, /\{at\('أول يوم'\)\}<DateInput lang=\{lang\} className=\{inputCls\} aria-label=\{at\('أول يوم في الشهر'\)\} value=\{dmyToIso\(form\.start\)\}/, 'the first day is the app date picker, not the browser field')
   assert.doesNotMatch(screen, /type="date"/, 'the browser date field is banned in this app')
   assert.match(screen, /saveBlockedReason\(revision, startIso, firstWrite, form\.hy\)/, 'the gate is told the year')
 })
