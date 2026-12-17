@@ -668,9 +668,9 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
           <div ref={editUserRef} role="dialog" aria-modal="true" aria-label={at('تعديل عضو المجتمع')} className="rf-dialog-panel w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
             <h3 className="text-sm font-bold">{at('تحكم كامل في العضو ({name})',{name:editUser.displayName || editUser.uid})}</h3><button disabled={profileSaving} onClick={()=>setDiscardAsk({kind:'memberReload',run:()=>openMemberEditor(editUser.uid)})} className="min-h-11 sm:min-h-9 rounded-xl border p-2">{at('إعادة قراءة ملف العضو')}</button>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="mb-1 block font-bold">{at('الاسم الظاهر')}</label><input className={inp} value={editUser.displayName} onChange={e => setEditUser(x => ({ ...x, displayName: e.target.value }))} /></div>
-              <div><label className="mb-1 block font-bold">{at('اليوزرنيم (@username)')}</label><input className={inp} dir="ltr" value={editUser.username} onChange={e => setEditUser(x => ({ ...x, username: e.target.value }))} /></div>
-              <div><label className="mb-1 block font-bold">{at('النقاط')}</label><input type="number" className={inp} value={editUser.points} onChange={e => setEditUser(x => ({ ...x, points: e.target.value }))} /></div>
+              <div><label className="mb-1 block font-bold">{at('الاسم الظاهر')}</label><input aria-label={at('الاسم الظاهر')} className={inp} value={editUser.displayName} onChange={e => setEditUser(x => ({ ...x, displayName: e.target.value }))} /></div>
+              <div><label className="mb-1 block font-bold">{at('اليوزرنيم (@username)')}</label><input aria-label={at('اليوزرنيم (@username)')} className={inp} dir="ltr" value={editUser.username} onChange={e => setEditUser(x => ({ ...x, username: e.target.value }))} /></div>
+              <div><label className="mb-1 block font-bold">{at('النقاط')}</label><input aria-label={at('النقاط')} type="number" className={inp} value={editUser.points} onChange={e => setEditUser(x => ({ ...x, points: e.target.value }))} /></div>
               <div>
                 <label className="mb-1 block font-bold">{at('لون الاسم المتوهج')}</label>
                 <select className={inp} value={editUser.nameColor} onChange={e => setEditUser(x => ({ ...x, nameColor: e.target.value }))}>

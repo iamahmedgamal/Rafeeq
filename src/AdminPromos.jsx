@@ -501,11 +501,11 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           </ul>
         })()}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <div><label className={lbl}>{at('رابط / حساب InstaPay')}</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('InstaPay', pricing)}>{at('الوجهة الفعلية للمستخدم:')}<bdi dir="ltr">{paymentDestination('InstaPay', pricing)}</bdi></p></div>
-          <div><label className={lbl}>{at('رابط PayPal للدفع بالدولار')}</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('PayPal', pricing)}>{at('الوجهة الفعلية للمستخدم:')}<bdi dir="ltr">{paymentDestination('PayPal', pricing)}</bdi></p></div>
+          <div><label className={lbl}>{at('رابط / حساب InstaPay')}</label><input aria-label={at('رابط / حساب InstaPay')} className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('InstaPay', pricing)}>{at('الوجهة الفعلية للمستخدم:')}<bdi dir="ltr">{paymentDestination('InstaPay', pricing)}</bdi></p></div>
+          <div><label className={lbl}>{at('رابط PayPal للدفع بالدولار')}</label><input aria-label={at('رابط PayPal للدفع بالدولار')} className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('PayPal', pricing)}>{at('الوجهة الفعلية للمستخدم:')}<bdi dir="ltr">{paymentDestination('PayPal', pricing)}</bdi></p></div>
         </div>
-        <div><label className={lbl}>{at('تعليمات الدفع للمستخدم')}</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
-        <div><label className={lbl}>{at('سبب التغيير (بيتسجل في سجل التدقيق)')}</label><input className={inp} value={pricingReason} maxLength={300} onChange={e=>setPricingReason(e.target.value)} placeholder={at('مثال: تصحيح قص — المخزّن 89، المعتمد 89.99')} /></div>
+        <div><label className={lbl}>{at('تعليمات الدفع للمستخدم')}</label><input aria-label={at('تعليمات الدفع للمستخدم')} className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
+        <div><label className={lbl}>{at('سبب التغيير (بيتسجل في سجل التدقيق)')}</label><input aria-label={at('سبب التغيير (بيتسجل في سجل التدقيق)')} className={inp} value={pricingReason} maxLength={300} onChange={e=>setPricingReason(e.target.value)} placeholder={at('مثال: تصحيح قص — المخزّن 89، المعتمد 89.99')} /></div>
         <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?at('جاري الحفظ…'):at('مراجعة إعدادات الأسعار')}</Button>
         {pricingLoad==='loading'&&<p role="status" className="text-sm">{at('جاري تحميل إعدادات الأسعار…')}</p>}
         {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{at('إعدادات الأسعار ما اتحمّلتش.')}<Button size="sm" onClick={reloadPricing}>{at('حاول تاني')}</Button></p>}
@@ -518,13 +518,13 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       <form onSubmit={generate} className={card + ' space-y-3'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-3">
         <h2 className="font-bold">{at('توليد أكواد البرومو والاشتراكات')}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div><label className={lbl}>{at('اسم الباقة')}</label><input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" /></div>
-          <div><label className={lbl}>{at('مدة الاشتراك (أيام)')}</label><input className={inp} type="number" min="1" value={days} onChange={e => setDays(e.target.value)} /></div>
-          <div><label className={lbl}>{at('أقصى عدد استخدامات')}</label><input className={inp} type="number" min="1" value={maxUses} onChange={e => setMaxUses(e.target.value)} /></div>
-          <div><label className={lbl}>{at('عدد الأكواد (1-50)')}</label><input className={inp} type="number" min="1" max="50" value={count} onChange={e => setCount(Number(e.target.value))} /></div>
+          <div><label className={lbl}>{at('اسم الباقة')}</label><input aria-label={at('اسم الباقة')} className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" /></div>
+          <div><label className={lbl}>{at('مدة الاشتراك (أيام)')}</label><input aria-label={at('مدة الاشتراك (أيام)')} className={inp} type="number" min="1" value={days} onChange={e => setDays(e.target.value)} /></div>
+          <div><label className={lbl}>{at('أقصى عدد استخدامات')}</label><input aria-label={at('أقصى عدد استخدامات')} className={inp} type="number" min="1" value={maxUses} onChange={e => setMaxUses(e.target.value)} /></div>
+          <div><label className={lbl}>{at('عدد الأكواد (1-50)')}</label><input aria-label={at('عدد الأكواد (1-50)')} className={inp} type="number" min="1" max="50" value={count} onChange={e => setCount(Number(e.target.value))} /></div>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {count === 1 && <div><label className={lbl}>{at('كود مخصص (اختياري — مثل WELCOME7)')}</label><input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder={at('اتركه فارغاً للتوليد التلقائي')} /></div>}
+          {count === 1 && <div><label className={lbl}>{at('كود مخصص (اختياري — مثل WELCOME7)')}</label><input aria-label={at('كود مخصص (اختياري — مثل WELCOME7)')} className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder={at('اتركه فارغاً للتوليد التلقائي')} /></div>}
           <div><label className={lbl}>{at('تاريخ انتهاء صلاحية الكود (اختياري)')}</label><DateInput ariaLabel={at('التاريخ')} className={inp}  value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
         </div>
         <button type="submit" className="min-h-11 rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white sm:min-h-9">{at('مراجعة إنشاء الأكواد')}</button>
@@ -533,8 +533,8 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       <form onSubmit={extendSub} className={card + ' space-y-2'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-2">
         <h3 className="text-sm font-bold">{at('تفعيل / تمديد اشتراك مستخدم')}</h3>
         <div className="flex flex-wrap items-end gap-2">
-          <div className="flex-1 min-w-[200px]"><label className={lbl}>{at('معرّف المستخدم')}</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder={at('معرّف المستخدم من شاشة المستخدمين')} /></div>
-          <div className="w-28"><label className={lbl}>{at('أيام إضافية')}</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
+          <div className="flex-1 min-w-[200px]"><label className={lbl}>{at('معرّف المستخدم')}</label><input aria-label={at('معرّف المستخدم')} className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder={at('معرّف المستخدم من شاشة المستخدمين')} /></div>
+          <div className="w-28"><label className={lbl}>{at('أيام إضافية')}</label><input aria-label={at('أيام إضافية')} className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
           <button type="submit" className="min-h-11 rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white sm:min-h-9 dark:bg-brand">{at('مراجعة التمديد')}</button>
         </div>
       </fieldset></form>

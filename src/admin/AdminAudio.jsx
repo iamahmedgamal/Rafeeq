@@ -50,7 +50,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   })}
                 </div>
               </div>
-              <div><label className="mb-1 block text-xs font-bold">{at('رابط إذاعة القرآن البديل (اختياري):')}</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
+              <div><label className="mb-1 block text-xs font-bold">{at('رابط إذاعة القرآن البديل (اختياري):')}</label><input aria-label={at('رابط إذاعة القرآن البديل (اختياري):')} className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
               <button className={btn+' bg-brand text-white'} disabled={!known} onClick={()=>saveAllSettings(at('إعدادات الأصوات والإشعارات'))}>{at('حفظ إعدادات الأصوات والإشعارات')}</button>
             </div>
 
