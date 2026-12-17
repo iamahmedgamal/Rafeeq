@@ -22,7 +22,7 @@ test('the note about what stopping the grants does not stop is open, not collaps
 test('the screen says whether what it shows is what the server has, and when that last changed', () => {
   assert.match(policy, /data-testid="answer-policy-state"/, 'there is a state line')
   assert.match(policy, /at\('منشور على الخادم: \{state\} · \{bonus\} نقطة',\{state:at\(source\.policy\.enabled\?'منح مفعل':'منح موقوف'\),bonus:source\.policy\.bonus\}\)/, 'it names the live value')
-  assert.match(policy, /\{at\('· آخر تحديث'\)\} <bdi>\{versionPublishedAt\(source\.revision\)\}<\/bdi>/, 'it dates the live value through the shared formatter')
+  assert.match(policy, /\{at\('· آخر تحديث'\)\} <bdi>\{versionPublishedAt\(source\.revision, lang\)\}<\/bdi>/, 'it dates the live value through the shared formatter')
   assert.match(policy, /مسودة على الجهاز، لسه مش منشورة\./, 'a changed draft is named as a draft')
   assert.match(policy, /مفيش سياسة مكافآت محفوظة على الخادم، والمسار القديم شغال زي ما هو\./, 'an unconfigured server is named too')
 })

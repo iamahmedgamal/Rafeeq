@@ -129,7 +129,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
     <Panel embedded={embedded} title={at('مسودة على الجهاز')}>
       {kind==='entitlements'?<div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{at('مسودة')}</span><p className="text-xs text-slate-500 dark:text-slate-400">{at('التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.')}</p></div>
-        {/* Measured 2026-12-17 at 390px: this table laid the screen out 605px wide, so half of it sat off-screen.
+        {/* Measured on 17 Dec 2026 at 390px: this table laid the screen out 605px wide, so half of it sat off-screen.
             The rows scroll inside their own box now, the way DataTable already does it. */}
         <div className="overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">

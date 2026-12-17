@@ -18,7 +18,7 @@ test('the version id is labelled, never printed bare', () => {
 
 test('the versions list uses both helpers and prints neither raw value', () => {
   const src = readFileSync(new URL('../src/admin/AdminLiveSettings.jsx', import.meta.url), 'utf8')
-  assert.match(src, /versionPublishedAt\(row\.publishedAt\)/)
+  assert.match(src, /versionPublishedAt\(row\.publishedAt, lang\)/)
   assert.match(src, /versionIdText\(row\.id\)/)
   assert.ok(!/\{row\.publishedAt\}/.test(src))
   assert.ok(!/<bdi className="block break-all text-xs">\{row\.id\}/.test(src))

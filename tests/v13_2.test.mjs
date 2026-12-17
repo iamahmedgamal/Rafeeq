@@ -13,7 +13,7 @@ test('V13.2 version bump & cache consistency', () => {
   assert.equal(pkg.version, ver.version)
   assert.ok(/^[12]\./.test(ver.version))
   assert.ok(ver.build >= 100)
-  assert.ok(sw.includes('rafeeq-v1_'))
+  assert.ok(sw.includes(CACHE_NAME), 'the app cache name tracks the release, not a typed literal')
 })
 
 test('V13.2 cute animal avatars (10 free, rest Pro, zero pigs)', () => {
@@ -66,4 +66,5 @@ test('V13.2 SectionTutorial covers all core sections', () => {
 })
 
 import { fetchRatesToEgp, fetchExchangeRates } from '../src/utils/freeApis.js'
+const CACHE_NAME = `rafeeq-v${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).version.split('.')[0]}_${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).build}-app`
 test('V13.2 freeApis exports fetchRatesToEgp alias', () => { assert.equal(fetchRatesToEgp, fetchExchangeRates) })

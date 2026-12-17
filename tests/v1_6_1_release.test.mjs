@@ -5,6 +5,7 @@ import {tagOf} from './helpers/jsxTag.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+const CACHE_NAME = `rafeeq-v${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).version.split('.')[0]}_${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).build}-app`
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = p => fs.readFileSync(path.join(root, p), 'utf8')
@@ -57,7 +58,7 @@ test('Mushaf cache and Adhan scheduling/audio configuration remain present and u
   const mushaf = read('src/utils/mushafCache.js')
   const prefs = read('src/utils/notificationPrefs.js')
   assert.match(sw, /rafeeq-mushaf-v12_1/)
-  assert.match(sw, /rafeeq-v1_680-app/)
+  assert.ok(sw.includes(CACHE_NAME), 'the app cache name tracks the release')
   assert.match(mushaf, /MUSHAF_CACHE_NAME/)
   assert.match(prefs, /export async function scheduleWorshipNotifications/)
   assert.match(prefs, /adhanChannelFor/)

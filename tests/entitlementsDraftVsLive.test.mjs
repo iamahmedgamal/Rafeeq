@@ -25,5 +25,5 @@ test('the draft is labelled as a draft that has not reached users', () => {
 test('a changed row shows the before and after, and the card shows the last publish', () => {
   assert.ok(/changed && <bdi[^>]*>\{`\$\{shownLive\} → \$\{shownDraft\}`\}/.test(row), 'each changed row carries its own diff')
   assert.ok(block.includes('آخر نشر: '), 'the last publish time sits with the publish controls')
-  assert.ok(block.includes('versionPublishedAt(history[0].publishedAt)'))
+  assert.ok(block.includes('versionPublishedAt(history[0].publishedAt, lang)'))
 })

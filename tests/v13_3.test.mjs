@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import { APP_THEMES, AVATARS, normalizeUsername, PRO_NAME_COLORS, STAFF_TAG_SUGGESTIONS } from '../src/utils/communityProfile.js'
 import { BUILTIN } from '../src/data/services.js'
 import { ADHAN_STYLES, APP_TONES, PRAYER_VOICES, previewAdhanSound, scheduleTestNotification } from '../src/utils/notificationPrefs.js'
+const CACHE_NAME = `rafeeq-v${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).version.split('.')[0]}_${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).build}-app`
 
 test('V13.3 version bump & cache consistency', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
@@ -15,7 +16,7 @@ test('V13.3 version bump & cache consistency', () => {
   assert.equal(pkg.version, REL.version)
   assert.equal(ver.version, REL.version)
   assert.equal(ver.build, REL.build)
-  assert.ok(sw.includes('rafeeq-v1_680-app'))
+  assert.ok(sw.includes(CACHE_NAME), 'the app cache name tracks the release')
 })
 
 test('V13.3 6 gradient themes, 26 avatars (12 free + 8 Pro + 6 hidden VIP), glowing colors & username normalizer', () => {
@@ -190,7 +191,7 @@ test('V1.1.0 Visual Identity 2.0, ConfirmModal, SWR sw.js, PNG og:image, Family 
   const cp = fs.readFileSync('src/utils/communityProfile.js', 'utf8')
   const ac = fs.readFileSync('src/AdminCommunity.jsx', 'utf8')
   const ca = fs.readFileSync('api/community.js', 'utf8')
-  assert.ok(sw.includes('/assets/') && sw.includes('rafeeq-v1_680-app'))
+  assert.ok(sw.includes('/assets/') && sw.includes(CACHE_NAME), 'the app cache name tracks the release')
   assert.ok(ih.includes('icon-512.png') && ih.includes('apple-touch-icon'))
   assert.ok(css.includes('--c-brand: 15 118 110') && css.includes('12px'))
   assert.ok(cm.includes('ConfirmModal'))

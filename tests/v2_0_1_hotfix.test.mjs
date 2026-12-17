@@ -2,8 +2,10 @@ import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
+const CACHE_NAME = `rafeeq-v${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).version.split('.')[0]}_${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).build}-app`
 
 test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
   const r = spawnSync(process.execPath, [fileURLToPath(new URL('./bin/eslint.js', import.meta.resolve('eslint/package.json'))), 'src/**/*.{js,jsx}', 'api/**/*.js', 'server/**/*.js'], { encoding: 'utf8' })
@@ -13,7 +15,7 @@ test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
 test('service worker cache is bumped for V2 and purges 1.7 cache', () => {
   const sw = readFileSync('public/sw.js', 'utf8')
   assert.ok(sw.includes(`APP_CACHE = '${SW_CACHE}'`))
-  assert.ok(sw.includes("'rafeeq-v1_700-app'"))
+  assert.ok(sw.includes(CACHE_NAME), 'the app cache name tracks the release')
 })
 
 test('automation never reports success for unimplemented jobs', () => {

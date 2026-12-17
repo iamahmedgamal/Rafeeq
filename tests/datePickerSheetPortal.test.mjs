@@ -27,7 +27,7 @@ test('every day in the grid is a 44px target', () => {
 // sat on the left of its own words. An Arabic reader takes the first number from the right, so the label follows
 // the page direction instead of forcing ltr.
 test('the day label runs in the reading direction, so the day comes first', () => {
-  const label = src.match(/<bdi[^>]*>\{value \? arDate\(value\)/)
+  const label = src.match(/<bdi[^>]*>\{value \? arDate\(value, lang\)/)
   assert.ok(label, 'the date label is in DatePicker')
   assert.match(label[0], /dir="auto"/, 'the label follows the page direction')
   assert.doesNotMatch(label[0], /dir="ltr"/, 'the label no longer forces ltr')

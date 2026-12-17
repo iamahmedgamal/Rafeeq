@@ -19,5 +19,5 @@ for (const name of screens) {
 
 test('the shared label names a missing stamp instead of printing nothing', () => {
   const src = read('versionRowText.js')
-  assert.match(src, /versionPublishedAt = value => versionStamp\(value, 'تاريخ النشر مش مسجّل'\)/)
+  assert.match(src, /versionPublishedAt = \(value, lang = 'ar'\) => versionStamp\(value, 'تاريخ النشر مش مسجّل', lang\)/)
 })
