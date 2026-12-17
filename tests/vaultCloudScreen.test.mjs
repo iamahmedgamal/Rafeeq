@@ -125,18 +125,40 @@ async function openWindow() {
 }
 
 
+// The screen settles when its text stops changing. A fixed sleep is a race on a loaded machine: the
+// esbuild bundle and the IndexedDB read take longer than any number picked in advance, so the test read
+// half-painted text and failed at random. Poll for a still screen instead, with a hard ceiling so a real
+// hang fails loudly with what the screen actually said.
+const SETTLE_QUIET_MS = 300
+const SETTLE_CEILING_MS = 5000
+async function settled(w, label) {
+  const text = () => w.document.body.textContent.replace(/\s+/g, ' ')
+  const started = Date.now()
+  let last = text()
+  let quietSince = Date.now()
+  for (;;) {
+    await new Promise(resolve => setTimeout(resolve, 25))
+    const now = text()
+    if (now !== last) { last = now; quietSince = Date.now(); continue }
+    if (now.trim() !== '' && Date.now() - quietSince >= SETTLE_QUIET_MS) return w
+    if (Date.now() - started >= SETTLE_CEILING_MS) {
+      throw new Error(`the screen never settled while waiting for ${label} (${SETTLE_CEILING_MS}ms ceiling); screen said: ${now.slice(0, 500)}`)
+    }
+  }
+}
+
 // A phone with nothing on it: the account is signed in, nothing is stored, and the cloud copy is the
 // only thing that can bring the vault back.
 async function mountAndSettle(dom, user) {
   const w = dom.window
   w.confirm = () => true
   createRoot(w.document.getElementById('root')).render(React.createElement(Vault))
-  await new Promise(resolve => setTimeout(resolve, 80))
+  await settled(w, 'the vault screen to render')
 
   const auth = globalThis.__AUTH__
   auth.currentUser = user
   if (auth._ready) auth._ready()
-  await new Promise(resolve => setTimeout(resolve, 500))
+  await settled(w, 'the vault screen to read the session')
 
   return w
 }
@@ -147,7 +169,7 @@ async function click(w, pattern) {
   const button = findButton(w, pattern)
   assert.ok(button, `no button matching ${pattern}; screen said: ${screenText(w).slice(0, 400)}`)
   button.click()
-  await new Promise(resolve => setTimeout(resolve, 300))
+  await settled(w, `the screen after clicking ${pattern}`)
 }
 
 const GOOD_META = { salt: 'c2FsdA==', iterations: 1000, verifier: { iv: 'aXY=', ct: 'Y3Q=' } }
