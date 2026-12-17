@@ -21,15 +21,39 @@ const arabic = /[\u0600-\u06FF]/
 const SKIP = /HamzaFix|Tables|DictData|\/data\/|Data\.kt$|Repository|Room|Dao|Model|Entity|Parser|Normalizer/
 const isUi = f => (/\/ui\//.test(f) || /(Screen|Block|Sheet|Card|Dialog)\.kt$/.test(f)) && !SKIP.test(f)
 
+// A Kotlin string literal can contain "${...}" interpolation, and a quote inside that expression is not the end of
+// the string. A plain regex read those as separate strings (three of the first 236 were exactly that) and also
+// missed dictionary entries, so this walks the source instead: comments skipped, interpolation tracked by depth.
+function kotlinStrings(src) {
+  const out = []
+  let i = 0
+  while (i < src.length) {
+    if (src.startsWith('//', i)) { const j = src.indexOf('\n', i); i = j < 0 ? src.length : j + 1; continue }
+    if (src.startsWith('/*', i)) { const j = src.indexOf('*/', i); i = j < 0 ? src.length : j + 2; continue }
+    if (src[i] !== '"') { i += 1; continue }
+    i += 1
+    let buf = '', depth = 0
+    while (i < src.length) {
+      const ch = src[i]
+      if (ch === '\\' && i + 1 < src.length) { buf += src.slice(i, i + 2); i += 2; continue }
+      if (ch === '$' && src[i + 1] === '{') { depth += 1; buf += '${'; i += 2; continue }
+      if (ch === '}' && depth > 0) { depth -= 1; buf += '}'; i += 1; continue }
+      if (ch === '"' && depth === 0) { i += 1; break }
+      buf += ch; i += 1
+    }
+    out.push(buf)
+  }
+  return out
+}
+
 function nativeUiStrings() {
   assert.ok(fs.existsSync(ROOT), 'the widget source is not beside this repo; the English build cannot be measured')
   const dict = new Set()
   const i18n = path.join(ROOT, 'i18n')
   for (const name of fs.readdirSync(i18n).filter(n => n.endsWith('.kt'))) {
-    const src = fs.readFileSync(path.join(i18n, name), 'utf8')
-    for (const m of src.matchAll(/"((?:[^"\\]|\\.)*)"\s+to\s+"/g)) dict.add(m[1])
+    for (const text of kotlinStrings(fs.readFileSync(path.join(i18n, name), 'utf8'))) dict.add(text)
   }
-  assert.ok(dict.size > 1000, 'the English dictionary did not parse: ' + dict.size + ' keys')
+  assert.ok(dict.size > 3000, 'the English dictionary did not parse: ' + dict.size + ' keys')
   const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
     const full = path.join(dir, e.name)
     return e.isDirectory() ? walk(full) : (e.name.endsWith('.kt') ? [full] : [])
@@ -39,9 +63,7 @@ function nativeUiStrings() {
   for (const file of walk(ROOT)) {
     if (!isUi(file)) continue
     scanned += 1
-    const src = fs.readFileSync(file, 'utf8')
-    for (const m of src.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)) {
-      const text = m[1]
+    for (const text of kotlinStrings(fs.readFileSync(file, 'utf8'))) {
       if (!arabic.test(text) || dict.has(text)) continue
       if (!untranslated.has(text)) untranslated.set(text, path.relative(NATIVE, file))
     }
