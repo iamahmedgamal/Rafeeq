@@ -357,6 +357,15 @@ function AdminSession({s}){
   // no longer records one; the reset below only clears what older versions wrote.
   const [lang,setLangState]=useState(getAdminLang)
   const setLang=v=>{setLangState(v);saveAdminLang(v)}
+  // Ahmed 17 Dec: switching the panel to English changed the words but left <html lang="ar" dir="rtl">, so a screen
+  // reader read English with an Arabic voice and the page stayed right-to-left. The document follows the panel, and
+  // leaving the panel puts back what the app itself had.
+  useEffect(()=>{
+    const wasLang=document.documentElement.lang, wasDir=document.documentElement.dir
+    document.documentElement.lang=lang==='en'?'en':'ar'
+    document.documentElement.dir=lang==='en'?'ltr':'rtl'
+    return()=>{document.documentElement.lang=wasLang;document.documentElement.dir=wasDir}
+  },[lang])
   const at=(ar,vars)=>adminText(lang,ar,vars)
   const [radioOverride,setRadioOverride]=useState('')
   const [landingEnglish,setLandingEnglish]=useState({})
