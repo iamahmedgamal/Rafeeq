@@ -15,15 +15,15 @@ test('the product and brand counts are pinned to the data', () => {
   assert.equal(data.products.filter(r => r.read).length, 375)
   // 1,997 brand rows from the corpus plus the one Open Food Facts summary row. The BX601 verdict batch
   // (17 December 2026) added 124 rows, the BX541 batch added 207 the BX701 pass added 12 and BX702 retired two duplicate rows (Veet Pure, Wilkinson), so the numbers below moved with them. BX713 added 6 more (Chocapic, Cote d'Or, Kirkland Signature, Hacendado, Kikkoman, Lee Kum Kee), BX714 reinstated Kroger and Morrisons, and BX720 added four French store and dessert brands, so the numbers below moved with them.
-  assert.equal(data.brands.length, 2575)
-  assert.equal(data.brands.filter(r => r.read).length, 2575)
+  assert.equal(data.brands.length, 2576)
+  assert.equal(data.brands.filter(r => r.read).length, 2576)
   // No brand is left without a page: «صنع في مصر» and «السركه» used to print none because their first
   // source was a plain-http page on a host that also answers over https (badawygroup.net,
   // expoegypt.gov.eg). Both were switched to https on 17 December 2026 and read live, so the sources
   // page prints a link for every brand row it lists. The assertion stays so a future row that loses its
   // page has to say so here rather than quietly shipping a verdict with no link.
   assert.equal(data.brands.filter(r => !r.url).length, 0, 'every brand row prints a page')
-  assert.equal(data.offSummary.count, 2562)
+  assert.equal(data.offSummary.count, 2561)
   assert.equal(data.offSummary.read, '2026-12-01')
   assert.deepEqual(data.offSummary.earlier, ['2026-11-21', '2026-11-22', '2026-11-26'])
 })

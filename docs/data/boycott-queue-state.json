@@ -13,25 +13,25 @@
  "numbers": {
   "live_rows": 2038,
   "verdicts": {
-   "no": 1490,
+   "no": 1491,
    "yes": 952,
    "not_ruled": 1
   },
-  "pending_brands": 4,
-  "pending_records": 6,
-  "single_record_brands": 3,
-  "non_brand_tokens": 36,
-  "non_brand_records": 43,
+  "pending_brands": 1,
+  "pending_records": 1,
+  "single_record_brands": 1,
+  "non_brand_tokens": 37,
+  "non_brand_records": 46,
   "fragment_tokens": 7
  },
  "pinned_tests": {
   "tests/sourcesPageProducts.test.mjs": {
    "field": "data.brands.length and the .read count",
-   "current": 2575
+   "current": 2576
   },
   "tests/dataDaysInWords.test.mjs": {
    "field": "register entry for src/data/boycottBrandReference.js",
-   "current": 2351
+   "current": 2594
   },
   "note": "Both move whenever a row is added. Update them in the same commit as the data, not after. The values here are the ones the branch passes with today."
  },
@@ -3453,6 +3453,8 @@
   }
  ],
  "notes_for_the_next_agent": [
+  "The token «1» (product «فاين / اسبانجاه») is now in src/data/brandNonTokens.js as not-a-brand, so the gap count no longer treats it as a brand: 36 → 37 tokens, 43 → 46 records.",
+  "17 December 2026, main ruling applied: a retired row is reinstated only with a dated source that the brand is on the Egyptian shelf. Westland Kaasexport came back (Gourmet Egypt and Carrefour Egypt list Old Amsterdam in EGP) and is now «no». Waitrose did not: Spinneys Egypt carries no Waitrose and no Egyptian listing was found, so its Chipotle Salsa row left the two product files and the row stays retired. The product pins moved with it (6888 → 6887; productsOpenFoodFacts 2562 → 2561; the 347 → 346 additions).",
   "WAITROSE and Westland Kaasexport B.V. are retired rows (action retire, withdrawn true) that the catalogue still carries. Flipping their verdict by hand fails the retirement guard («retirements that name no live target and are not marked withdrawn»), so reinstating them needs the guard's own path, not a bo edit. 17 December 2026.",
   "Arabic legal-form parentheses were a matching hole, now closed: the alias fold keeps parentheses while the patch writer's fold strips them, so «هارفست فوودز (ش.م.م)» never reached BX284-003. The token is an explicit alias on that row and tests/brandAliasSpelling.test.mjs pins it. Check any Arabic company token with a legal form the same way.",
   "Streets (sample «Matzah») is a data case, not a verdict: the only Streets brand with a page is Unilever's ice cream, which does not match a matzah pack, so the token and the product disagree. Leave it pending until someone can read the actual pack. 17 December 2026.",

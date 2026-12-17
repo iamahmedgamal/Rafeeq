@@ -50223,33 +50223,6 @@
     "listed": false
   },
   {
-    "name": "Chipotle Salsa",
-    "nameEn": "Chipotle Salsa",
-    "source": "https://world.openfoodfacts.org/product/29597338",
-    "verifiedAt": "2026-11-22",
-    "gtin": "00000029597338",
-    "classification": "unknown",
-    "brand": "WAITROSE",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "evidence": {
-      "egyptSelectionTag": "en:egypt",
-      "countriesTags": [
-        "en:egypt"
-      ],
-      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
-      "lastModifiedT": 1713349096
-    },
-    "id": "00000029597338",
-    "listed": false
-  },
-  {
     "name": "Chupa Chups - Sparkling Strawberry & Cream Soda - 24x 345ml",
     "nameEn": "Chupa Chups - Sparkling Strawberry & Cream Soda - 24x 345ml",
     "source": "https://world.openfoodfacts.org/product/8712857981075",

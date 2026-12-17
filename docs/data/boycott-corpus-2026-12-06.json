@@ -48750,21 +48750,22 @@
    "tierSource": "transcript",
    "display": "WAITROSE",
    "withdrawn": true,
-   "withdrawal_reason": "Waitrose is a United Kingdom grocery chain with no Egyptian store; the cited page is its own online shop."
+   "withdrawal_reason": "Waitrose is a UK grocery chain and no Egyptian retailer lists its products: Spinneys Egypt's own brand list does not carry it and a search on 17 December 2026 found no Egyptian listing. The catalogue row for its Chipotle Salsa was removed the same day, and the row stays retired."
   },
   {
    "id": "MIG462-097",
    "name": "Westland Kaasexport B.V.",
-   "bo": "withdrawn",
+   "bo": "no",
    "owner": "Westland Holding BV (100% family-owned) (NL)",
-   "action": "retire",
+   "action": "add",
    "sources": [
-    "https://westlandkaas.nl/en/about-us/"
+    "https://gourmetegypt.com/westland-old-amsterdam-cheese",
+    "https://www.carrefouregypt.com/mafegy/en/holland-cheese/old-amsterdam/p/202852"
    ],
-   "note": "Westland Kaasexport B.V. is a Dutch exporter company; the name is a company with a legal suffix, not a brand printed on an Egyptian pack. (BX523-A)",
+   "note": "Catalogue token «Westland Kaasexport B.V.» is the Old Amsterdam Gouda sold in Egypt. Reinstated 17 December 2026 with the Egyptian retail listings as the source; Dutch, so not boycotted.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "NO. Westland Old Amsterdam cheese is on the Egyptian shelf today — Gourmet Egypt lists the Westland Old Amsterdam cheese and block in EGP, and Carrefour Egypt lists Old Amsterdam (both read 17 December 2026) — so the December retirement that treated this token as a company name with no Egyptian pack is reversed. The owner is Westland Kaas B.V. of Huizen, the Netherlands (westlandkaas.nl); Dutch ownership is not one of the sufficient reasons, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -48775,10 +48776,12 @@
    "aliases": [
     "Westland Kaasexport B.V."
    ],
-   "tierSource": "inferred-from-note",
+   "tierSource": "verdict pass 17 Dec 2026 (BX735)",
    "display": "Westland Kaasexport B.V.",
-   "withdrawn": true,
-   "withdrawal_reason": "Westland Kaasexport B.V. is a Dutch exporter company; the name is a company with a legal suffix, not a brand printed on an Egyptian pack."
+   "withdrawn": false,
+   "withdrawal_reason": "Westland Kaasexport B.V. is a Dutch exporter company; the name is a company with a legal suffix, not a brand printed on an Egyptian pack.",
+   "sourceGrade": "retailer-listing",
+   "sourceGradeBasis": "Two Egyptian retailers list the product in EGP; confidence high"
   },
   {
    "id": "MIG462-098",
