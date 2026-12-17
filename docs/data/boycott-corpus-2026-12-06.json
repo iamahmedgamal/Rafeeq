@@ -46685,8 +46685,11 @@
    "bo": "yes",
    "owner": "Cadbury / Mondelez International (US)",
    "action": "add",
-   "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "sources": [
+    "https://www.cadbury.co.uk/products/brands/flake/",
+    "https://www.mondelezinternational.com/our-brands/cadbury/"
+   ],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): the Cadbury Flake product page names the product, and Mondelez International's own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47498,8 +47501,10 @@
    "bo": "yes",
    "owner": "Mars, Incorporated (US)",
    "action": "add",
-   "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "sources": [
+    "https://www.mars.com/our-brands"
+   ],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): Mars Incorporated's own brand index lists Milky Way, the same page the corpus already relies on for M&M's (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product's page and is not reused.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48597,9 +48602,9 @@
    "name": "Veet Pure",
    "bo": "yes",
    "owner": "Reckitt (UK/NL) (UK)",
-   "action": "add",
+   "action": "retire",
    "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "note": "RETIRED, duplicate: BX74-001 answers Veet with a source (Reckitt Benckiser (Near East) Ltd, Israeli subsidiary, plus the brand's own product pages), and BX258-009/BX258-010 carry the product lines. Both rows say yes. Two rows for one brand make the answer depend on load order. Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48616,7 +48621,9 @@
    "sources_before": [
     "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/"
    ],
-   "sources_after": []
+   "sources_after": [],
+   "superseded_by": "BX74-001",
+   "retired_into": "BX74-001"
   },
   {
    "id": "MIG462-094",
@@ -48772,9 +48779,9 @@
    "name": "Wilkinson",
    "bo": "yes",
    "owner": "Edgewell Personal Care (US)",
-   "action": "add",
+   "action": "retire",
    "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
+   "note": "RETIRED, duplicate: BX79-002 answers Wilkinson Sword with Edgewell Personal Care's own SEC 10-K, and Edgewell's brand page lists Wilkinson Sword. Both rows say yes. Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48793,7 +48800,9 @@
    "sources_before": [
     "https://albadeel.org/carefree-%d9%83%d9%8a%d8%b1%d9%81%d8%b1%d9%8a/"
    ],
-   "sources_after": []
+   "sources_after": [],
+   "superseded_by": "BX79-002",
+   "retired_into": "BX79-002"
   },
   {
    "id": "MIG462-100",

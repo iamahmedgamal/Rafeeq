@@ -19942,9 +19942,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Flake',
     company: 'Cadbury / Mondelez International (US)',
     tier: 'us-parent-rule',
-    source: '',
+    source: 'https://www.cadbury.co.uk/products/brands/flake/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): the Cadbury Flake product page names the product, and Mondelez International\'s own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01.',
     tierSource: 'transcript'
   },
   {
@@ -20145,9 +20145,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Milky Way',
     company: 'Mars, Incorporated (US)',
     tier: 'us-parent-rule',
-    source: '',
+    source: 'https://www.mars.com/our-brands',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): Mars Incorporated\'s own brand index lists Milky Way, the same page the corpus already relies on for M&M\'s (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product\'s page and is not reused.',
     tierSource: 'transcript'
   },
   {
@@ -20425,16 +20425,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-093',
-    brand: 'Veet Pure',
-    company: 'Reckitt (UK/NL) (UK)',
-    tier: 'albadeel-boycott-list',
-    source: '',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-094',
     brand: 'Venus Gillette',
     company: 'Procter & Gamble (US)',
@@ -20462,16 +20452,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.whitecastle.com/about-us/our-history',
     checkedAt: '2026-12-10',
     note: 'Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article, which is not an official source. Replaced with the company own history page at https://www.whitecastle.com/about-us/our-history, read live, which states that in 1921 Billy Ingram launched a family-owned business selling five-cent square hamburgers. Ownership and state, read the same day from the Delaware Division of Corporations name search: WHITE CASTLE SYSTEM, INC., file number 336316, formed 1 October 1934, Corporation, registered agent Computershare Entity Solutions (Delaware) Ltd, and the record carries OHIO as its state. Stated limit: Delaware publishes no stable per-entity URL, so that record is cited by file number here rather than by link, and the row source is the company own page.',
-    tierSource: 'transcript'
-  },
-  {
-    id: 'MIG462-099',
-    brand: 'Wilkinson',
-    company: 'Edgewell Personal Care (US)',
-    tier: 'us-parent-rule',
-    source: '',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'transcript'
   },
   {
