@@ -1,4 +1,5 @@
 import { hasArabicIndicDigits, isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
+import { siteTextForLang, isSiteMarketingSafe } from './siteMarketingGuard.js'
 
 // Public, content-only overrides for the website feature cards and short notes on train cards.
 // Anything missing or invalid falls back to the built-in text. Validation here runs in the browser,
@@ -84,7 +85,9 @@ export function featureCopy(content, id, lang, base) {
   const row = content?.features?.[id]
   if (!row) return base
   const en = lang === 'en'
-  return { title: (en ? row.titleEn : row.title) || base.title, body: (en ? row.bodyEn : row.body) || base.body }
+  // Muse 17 Dec: dashboard copy reaches the public site, so it passes the marketing guard on the way out — a plan
+  // price or a Pro pitch stored in a feature card would otherwise print on a page that must carry neither.
+  return { title: siteTextForLang(en ? row.titleEn : row.title, lang) || base.title, body: siteTextForLang(en ? row.bodyEn : row.body, lang) || base.body }
 }
 
 // Draft-only issues that must not be silently discarded by object-key normalization.
@@ -118,6 +121,7 @@ export function validateSiteContentPublication(input, legacy = false) {
     if (!SITE_FEATURE_IDS.includes(id) || !plain(row) || Object.keys(row).some(key => !allowedFeatureKeys.includes(key))) return null
     if (Object.keys(row).some(key => Object.hasOwn(limits, key) && !validText(row[key], limits[key]))) return null
     if (arabicInEnglishField(row)) return null
+    if (Object.keys(limits).some(key => !isSiteMarketingSafe(row[key]))) return null
     // Provenance is required on every new publication. Legacy reads keep working, which is why this sits in the !legacy branch.
     if (!legacy) {
       if (!isDate(row.reviewedAt) || row.reviewedAt > today()) return null

@@ -17,6 +17,7 @@ import { resolveLandingSettings, siteSettingsFrom } from './settings'
 import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
+import { siteTextForLang } from '../utils/siteMarketingGuard'
 import './site.css'
 import { apiUrl } from '../utils/apiBase.js'
 import { getSavedLang, setSavedLang } from '../utils/i18nData.js'
@@ -248,7 +249,7 @@ export default function SiteLanding() {
   ].map(row => {
     const section=liveSection(live,row.liveId,lang)
     const own=featureCopy(siteContent,row.id,lang,{title:row.title,body:row.body})
-    return { ...row, title:section.title||own.title, body:own.body, state:section.state, maintenance:section.message }
+    return { ...row, title:siteTextForLang(section.title, lang)||own.title, body:own.body, state:section.state, maintenance:siteTextForLang(section.message, lang) }
   }).filter(row=>row.state!=='hidden')
 
   const SCREENS = [

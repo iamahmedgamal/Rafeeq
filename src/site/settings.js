@@ -1,4 +1,5 @@
 import { isValidHttpsUrl, isValidIsoDate } from '../utils/dataValidation.js'
+import { siteTextForLang } from '../utils/siteMarketingGuard.js'
 
 export function verifiedGuideFees(service) {
   return (Array.isArray(service?.fees) ? service.fees : []).filter(fee =>
@@ -39,9 +40,9 @@ export function siteSettingsFrom(document) {
 export function resolveLandingSettings(config, lang, fallbackApk) {
   const english = lang === 'en' // Ahmed 2026-12-17: full English site; stored English copy wins, Arabic copy never leaks into it
   const copy = Object.fromEntries(LANDING_COPY_KEYS
-    .map(key => [key, clean(config[english ? key + 'En' : key])]))
+    .map(key => [key, siteTextForLang(clean(config[english ? key + 'En' : key]), lang)]))
   const customFaqs = Array.isArray(config.customFaqs) ? config.customFaqs
-    .map(faq => [clean(faq?.[english ? 'qEn' : 'q']), clean(faq?.[english ? 'aEn' : 'a'])])
+    .map(faq => [siteTextForLang(clean(faq?.[english ? 'qEn' : 'q']), lang), siteTextForLang(clean(faq?.[english ? 'aEn' : 'a']), lang)])
     .filter(([question, answer]) => question && answer) : []
   return {
     copy, customFaqs,
