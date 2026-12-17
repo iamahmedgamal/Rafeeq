@@ -103,9 +103,10 @@ export default defineConfig({
     // names older chunks, so build-info also names the asset files this build emitted — the answer a person can check
     // against the script tags the page actually loaded.
     generateBundle(_options,bundle){
-      const names=Object.keys(bundle)
-      const pick=re=>names.filter(name=>re.test(name)).sort().join(',')
-      const assetsHash={main:pick(/^assets\/index-[\w-]+\.js$/),admin:pick(/^assets\/Admin-[\w-]+\.js$/)}
+      const chunks=Object.values(bundle).filter(file=>file.type==='chunk')
+      const entry=chunks.find(chunk=>chunk.isEntry&&chunk.name==='index')||chunks.find(chunk=>chunk.isEntry)
+      const admin=chunks.find(chunk=>chunk.name==='Admin')
+      const assetsHash={main:entry?entry.fileName:'',admin:admin?admin.fileName:''}
       this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify({...webBuild,assetsHash})})
     }
   },

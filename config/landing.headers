@@ -5,5 +5,19 @@
   Permissions-Policy: geolocation=(), camera=(), microphone=()
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
+# Measured 2026-12-17 on rafeeq-eg: the shell came back `public, max-age=0, must-revalidate`, so a browser could keep
+# an older index.html that names the previous build's chunks. The shell and build-info are never stored.
+/
+  Cache-Control: no-store, max-age=0
+
+/index.html
+  Cache-Control: no-store, max-age=0
+
+/build-info.json
+  Cache-Control: no-store, max-age=0
+
+/version.json
+  Cache-Control: no-store, max-age=0
+
 /sw.js
   Cache-Control: no-cache
