@@ -272,7 +272,7 @@
     }
   },
   "content": {
-    "count": 129,
+    "count": 145,
     "strings": {
       "تليفون: \\u2066$phone\\u2069": "entity-name",
       "(?<![\\\\u0621-\\\\u064A])برو(?![\\\\u0621-\\\\u064A])": "matcher: regex or character table, never displayed",
@@ -402,7 +402,23 @@
       "اللَّهُ أَكْبَرُ": "religious-content",
       "لَا إِلَهَ إِلَّا اللَّهُ": "religious-content",
       "أَسْتَغْفِرُ اللَّهَ": "religious-content",
-      "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ": "religious-content"
+      "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ": "religious-content",
+      "القاهرة · التجمع الخامس": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "القاهرة · التجمع التالت": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "القاهرة · التجمع الأول": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "القاهرة · المعادي": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "القاهرة · زهراء المعادي": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "الجيزة · المريوطية": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "القاهرة · القاهرة الجديدة": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "القاهرة · وسط البلد": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "الجيزة · 6 أكتوبر": "matching key compared against records: AREA_ALIAS value, only producer areaOptions() has no caller",
+      "(أكتوبر|زايد|الشيخ زايد|الجيزة|الدقي|العجوزة|فيصل|الهرم|بولاق الدكرور|حدائق الأهرام|العمرانية|البكاري|داندي|مول العرب|مول مصر|دولفين)": "matcher: regular expression matched against a school area, never displayed",
+      "(الإسكندرية|المنتزه|محرم بك|سموحة|تيفولي|برج العرب|جرين بلازا|حي غرب)": "matcher: regular expression matched against a school area, never displayed",
+      "(المنصورة|الدقهلية|طنطا|الغربية|الزقازيق|الشرقية|بنها|القليوبية|شبين الكوم|المنوفية|دمنهور|البحيرة|كفر الشيخ|الإسماعيلية|بورسعيد|السويس|دمياط)": "matcher: regular expression matched against a school area, never displayed",
+      "(أسيوط|سوهاج|المنيا|أسوان|قنا|بني سويف|الفيوم|الأقصر)": "matcher: regular expression matched against a school area, never displayed",
+      "(سيناء|العريش|شرم الشيخ|طور سيناء|دهب|البحر الأحمر|الغردقة|سفاجا)": "matcher: regular expression matched against a school area, never displayed",
+      "(مطروح|العلمين|الضبعة|سيوة|الوادي الجديد|الخارجة|الداخلة)": "matcher: regular expression matched against a school area, never displayed",
+      "(القاهرة|التحرير|العباسية|مدينة نصر|المعادي|التجمع|حلوان|شبرا|الساحل|النزهة|رمسيس|مصر الجديدة|السيدة زينب|المقطم|العبور|الفجالة|عين شمس|قصر العيني|سيتي ستارز|كايرو فيستيفال)": "matcher: regular expression matched against a school area, never displayed"
     },
     "note": "Every entry is Arabic that stays Arabic, with its reason. A string here is excluded from the ui count; a string that is neither here, nor in the dictionary, nor the Arabic branch of an if (english) pair, fails the gate."
   }
