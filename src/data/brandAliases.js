@@ -884,7 +884,7 @@ export const BRAND_ALIASES = {
   'kinderbueno': ['كيندر بوينو', 'Kinder Bueno'],
   'bounty': ['Bounty', 'باونتي'],
   'twix': ['Twix', 'توايكس', 'تويكس', 'Twix choco hazelnut', 'Twix minis'],
-  'galaxychocolate': ['Galaxy chocolate', 'جالاكسي', 'شوكولاتة جالاكسي', 'Galaxy'],
+  'galaxychocolate': ['Galaxy chocolate', 'جالاكسي', 'شوكولاتة جالاكسي', 'Galaxy', 'Galaxy Fusions'],
   'marscelebrations': ['Mars Celebrations', 'مارس سليبريشنز'],
   'diva': ['ديفا'],
   'lusine': ['لوزين'],

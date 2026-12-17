@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX706-aliases",
+ "note": "One alias: Galaxy Fusions is a Galaxy product line; the corpus already answers Galaxy as Mars chocolate.",
+ "aliases": [
+  {
+   "token": "Galaxy Fusions",
+   "target_row": "BX260-005",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "source": "https://www.galaxychocolate.com/mena/en/products/galaxy-fusion-dark-chocolate-bar-70-cocoa-35g-galaxy-fusion",
+   "note": "Galaxy Fusion is a product line on Galaxy chocolate, which BX260-005 answers as Mars (US) under the American-parent rule. The catalogue product is a Galaxy Fusion milk chocolate bar, so the line and the brand agree. Verdict, owner and sources on the row are untouched."
+  }
+ ]
+}

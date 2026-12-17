@@ -19156,6 +19156,46 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX705)'
   },
   {
+    id: 'BX706-001',
+    brand: 'Victoria',
+    company: 'Pasta Regina (Cairo, Egypt) — Victoria is its pasta brand',
+    tier: 'egypt-local-verified',
+    source: 'https://pastaregina.com/corporate/our-brands/victoria/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Victoria» is Victoria pasta. Egyptian, so not boycotted. Not Victoria\'s Secret, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
+    id: 'BX706-002',
+    brand: 'Greeny',
+    company: 'Greeny Holding — Greeny for Manufacturing (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://greenyholding.com/greeny-for-manufacturing',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Greeny» is Greeny\'s frozen strawberries. Egyptian, so not boycotted. Not Green\'s, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
+    id: 'BX706-003',
+    brand: 'Emirates Gardens',
+    company: 'Emirates Gardens Agricultural Sole Proprietorship L.L.C. (Abu Dhabi, UAE)',
+    tier: 'not-boycotted-verified',
+    source: 'https://emirates-gardens.com/en/contact.php',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Emirates Gardens» is the Abu Dhabi dairy company\'s cheese. Emirati, so not boycotted. Not the «Emirates» row, which is a different company.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
+    id: 'BX706-004',
+    brand: 'Hana',
+    company: 'Gold Foods Egypt — Hana is its frozen molokhia brand',
+    tier: 'egypt-local-verified',
+    source: 'https://www.gf-egypt.com/products/frozen-molokhia',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hana» is Gold Foods Egypt\'s molokhia. Egyptian, so not boycotted. Not Hania, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX706)'
+  },
+  {
     id: 'BX71-001',
     brand: 'Pampers',
     company: 'Procter & Gamble Co. (US)',
