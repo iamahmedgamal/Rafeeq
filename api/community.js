@@ -433,7 +433,7 @@ export default async function handler(req, res) {
 
     if (action === 'update_profile') {
       const displayName = displayNameValue(req.body?.displayName)
-      if (!profRes.ok && profRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد البروفايل الحالي. مفيش تغيير اتحفظ.' })
+      if (!profRes.ok && profRes.status !== 404) return res.status(503).json({ code: 'profile_unconfirmed', error: 'تعذر تأكيد البروفايل الحالي. مفيش تغيير اتحفظ.' })
       let minLen = 5
       try {
         const cfgR = await fetch(`${base}/settings/app`, { headers: fsHeaders })
@@ -444,7 +444,7 @@ export default async function handler(req, res) {
       } catch {}
       const usernameChoice = profileUsername(req.body?.username, curProf.username, minLen)
       const rawUsername = usernameChoice.username
-      if (!usernameChoice.ok) return res.status(400).json({ error: `الاسم الجديد لازم يكون من ${minLen} إلى20 حرف أو رقم. الاسم الحالي المخصص من الإدارة ممكن يفضل زي ما هو.` })
+      if (!usernameChoice.ok) return res.status(400).json({ code: 'username_length', minUsernameLen: minLen, error: `الاسم الجديد لازم يكون من ${minLen} إلى20 حرف أو رقم. الاسم الحالي المخصص من الإدارة ممكن يفضل زي ما هو.` })
       const avatarId = String(req.body?.avatarId || curProf.avatarId || 'av_1').trim()
       const frameId = String(req.body?.frameId || curProf.frameId || 'default').trim()
       const emoteId = String(req.body?.emoteId || curProf.emoteId || 'none').trim()
@@ -452,18 +452,18 @@ export default async function handler(req, res) {
       const reqColor = String(req.body?.nameColor || '').trim().slice(0, 20)
       const nameColor = req.body?.nameColor === undefined ? (curProf.nameColor || '') : (isPro && /^#[0-9a-fA-F]{6}$/.test(reqColor)) ? reqColor : (reqColor === '' ? '' : curProf.nameColor || '')
 
-      if (!displayName) return res.status(400).json({ error: 'اكتب اسم عرض من1إلى40حرف. اسم واحد يكفي، ومش لازم الاسم الرسمي.' })
+      if (!displayName) return res.status(400).json({ code: 'display_name_length', error: 'اكتب اسم عرض من1إلى40حرف. اسم واحد يكفي، ومش لازم الاسم الرسمي.' })
       const requestedAvatar=AVATARS.find(item=>item.id===avatarId)
       const requestedFrame=AVATAR_FRAMES.find(item=>item.id===frameId)
       const backgroundId=typeof req.body?.backgroundId==='string'?req.body.backgroundId:(curProf.backgroundId||'')
       const selections=[['avatar',avatarId,curProf.avatarId],['frame',frameId,curProf.frameId],['background',backgroundId,curProf.backgroundId||'']]
       const studioChanges=selections.filter(([,id,previous])=>isStudioAssetId(id)&&id!==previous)
-      if(backgroundId&&!isStudioAssetId(backgroundId))return res.status(400).json({error:'الخلفية غير صالحة.'})
+      if(backgroundId&&!isStudioAssetId(backgroundId))return res.status(400).json({code:'background_invalid',error:'الخلفية غير صالحة.'})
       if(studioChanges.length){
         const response=await fetch(`${base}/settings/profileAssets`,{headers:fsHeaders})
         const assets=response.ok?profileAssets(fromFsDoc(await response.json()))?.assets:[]
         if(studioChanges.some(([kind,id])=>!visibleProfileAsset(assets,id,kind,isPro))){
-          return res.status(403).json({error:'الأصل مش منشور أو محتاج اشتراك ساري.'})
+          return res.status(403).json({code:'asset_unpublished_or_pro',error:'الأصل مش منشور أو محتاج اشتراك ساري.'})
         }
       }
       // null means the grant list could not be read, which is not the same as "no reward": a payer told their reward
@@ -471,27 +471,27 @@ export default async function handler(req, res) {
       const rewardUntil=async(kind,target)=>{try{return await rewardTargetExpiry(base,fsHeaders,user.uid,kind,target,now)}catch{return null}}
       const avatarRewardUntil=requestedAvatar?.proOnly?await rewardUntil('avatar',avatarId):''
       const frameRewardUntil=requestedFrame?.proOnly?await rewardUntil('frame',frameId):''
-      if(avatarRewardUntil===null||frameRewardUntil===null)return res.status(503).json({error:'مقدرناش نتأكد إن مكافأة الأصل ده سارية. مفيش تغيير اتحفظ، جرّب تاني.'})
+      if(avatarRewardUntil===null||frameRewardUntil===null)return res.status(503).json({code:'asset_reward_unconfirmed',error:'مقدرناش نتأكد إن مكافأة الأصل ده سارية. مفيش تغيير اتحفظ، جرّب تاني.'})
       if(avatarId!==curProf.avatarId&&!isStudioAssetId(avatarId)){
         if(!requestedAvatar){
           const config=validAvatarImage(avatarId)?await fetch(`${base}/settings/app`,{headers:fsHeaders}):null
           const approved=config?.ok&&fromFsDoc(await config.json()).customAvatars?.some?.(item=>item.public===true&&item.url===avatarId)
-          if(!approved)return res.status(400).json({error:'الصورة الرمزية مش منشورة.'})
+          if(!approved)return res.status(400).json({code:'avatar_unpublished',error:'الصورة الرمزية مش منشورة.'})
         }else if((requestedAvatar.vipOnly||requestedAvatar.proOnly&&!isPro)&&!avatarRewardUntil){
-          return res.status(403).json({error:'الصورة الرمزية محتاجة صلاحية أو مكافأة سارية.'})
+          return res.status(403).json({code:'avatar_not_allowed',error:'الصورة الرمزية محتاجة صلاحية أو مكافأة سارية.'})
         }
       }
       if(frameId!==curProf.frameId&&!isStudioAssetId(frameId)&&(!requestedFrame||((requestedFrame.vipOnly||requestedFrame.proOnly&&!isPro)&&!frameRewardUntil))){
-        return res.status(403).json({error:'الإطار محتاج صلاحية أو مكافأة سارية.'})
+        return res.status(403).json({code:'frame_not_allowed',error:'الإطار محتاج صلاحية أو مكافأة سارية.'})
       }
 
       const modCfg = await getModerationConfig(base, fsHeaders)
       const nameCheck = checkProfanity(`${displayName} ${usernameChoice.retained ? '' : rawUsername}`, modCfg)
-      if (!nameCheck.ok) return res.status(400).json({ error: 'الاسم أو اليوزرنيم يحتوي على كلمات غير مسموحة' })
+      if (!nameCheck.ok) return res.status(400).json({ code: 'name_not_allowed', error: 'الاسم أو اليوزرنيم يحتوي على كلمات غير مسموحة' })
 
-      if (rawUsername !== curProf.username && isReservedUsername(rawUsername, modCfg.reservedUsernames)) return res.status(403).json({ error: 'اسم المستخدم محجوز للإدارة أو من الأسماء المميزة المحمية.' })
+      if (rawUsername !== curProf.username && isReservedUsername(rawUsername, modCfg.reservedUsernames)) return res.status(403).json({ code: 'username_reserved', error: 'اسم المستخدم محجوز للإدارة أو من الأسماء المميزة المحمية.' })
       const claim = await usernameClaimWrites({ base, headers: fsHeaders, projectId: sa.project_id, uid: user.uid, previous: curProf.username, next: rawUsername, nowIso })
-      if (!claim.ok) return res.status(claim.status).json({ error: claim.error })
+      if (!claim.ok) return res.status(claim.status).json({ code: claim.code, error: claim.error })
       const writes = claim.writes
 
       const badges = computeEarnedBadges({ ...curProf, isPro })
@@ -505,7 +505,7 @@ export default async function handler(req, res) {
       writes.push(profWrite)
       writes.push({ update: { name: `projects/${sa.project_id}/databases/(default)/documents/referralCodes/${myRefCode}`, fields: toFsDoc({ uid: user.uid, code: myRefCode, createdAt: curProf.createdAt || nowIso }) } })
       const wr = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
-      if (!wr.ok) return res.status(409).json({ error: 'الاسم أو بيانات الحساب اتغيرت أثناء الحفظ. مفيش تغيير جزئي اتحفظ، حاول تاني.' })
+      if (!wr.ok) return res.status(409).json({ code: 'profile_changed', error: 'الاسم أو بيانات الحساب اتغيرت أثناء الحفظ. مفيش تغيير جزئي اتحفظ، حاول تاني.' })
 
       await cascadeAuthorUpdates(base, sa, fsHeaders, user.uid, {
         authorName: displayName,
