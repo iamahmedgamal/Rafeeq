@@ -17,14 +17,14 @@ const shell = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf
 const copy = fs.readFileSync(new URL('../src/admin/packPublishText.js', import.meta.url), 'utf8')
 
 test('the screen reads the published build instead of assuming it', () => {
-  assert.match(panel, /export default function AdminPacks\(\{ publishedBuild = null \}\)/)
-  assert.match(shell, /<AdminPacks publishedBuild=\{latestBuild\}\/>/)
+  assert.match(panel, /export default function AdminPacks\(\{ publishedBuild = null, lang = 'ar' \}\)/)
+  assert.match(shell, /<AdminPacks publishedBuild=\{latestBuild\} lang=\{lang\}\/>/)
   assert.ok(panel.includes('readPublishedRelease'), 'the release route is the source of the published build')
 })
 
 test('the line states the mechanism and hands the number to packReaderLine', () => {
   assert.ok(copy.includes('اللي بيستقبلها هو الجهاز اللي عليه بناء فيه قارئ الباكدجات'))
-  assert.match(panel, /packReaderLine\(\{ releaseState, releaseBuild: release\?\.build \|\| 0, storedBuild: storedBuildNumber \}\)/)
+  assert.match(panel, /packReaderLine\(\{ releaseState, releaseBuild: release\?\.build \|\| 0, storedBuild: storedBuildNumber, lang \}\)/)
   assert.ok(!panel.includes('مفيهوش قارئ الباكدجات'), 'no claim about which build carries the reader')
   assert.ok(!panel.includes('PACK_CLIENT_AFTER_BUILD'), 'no threshold that would go stale')
 })

@@ -18,22 +18,14 @@ const LEGACY_AR_ONLY = [
   'AvatarSvg.jsx',
   'BrandMark.jsx',
   'BrandReference.jsx',
-  'BusRowParts.jsx',
   'EnrDatedSamples.jsx',
-  'MetroRouteSummary.jsx',
-  'NileBusCard.jsx',
   'NotificationHealth.jsx',
   'ProGate.jsx',
   'RankInsignia.jsx',
   'RouteAnswerCard.jsx',
   'ShareCardButton.jsx',
   'TariffRow.jsx',
-  'TransferTips.jsx',
-  'TransitMap.jsx',
-  'TransportPrices.jsx',
-  'ui/ConfirmModal.jsx',
     'ui/DateTimeInput.jsx',
-  'ui/RoleSourceError.jsx',
 ]
 
 const walk = dir => readdirSync(dir).flatMap(name => {

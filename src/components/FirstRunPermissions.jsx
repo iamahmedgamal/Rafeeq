@@ -53,7 +53,11 @@ export default function FirstRunPermissions({ onClose, lang = 'ar', initialStep 
   // Two steps, because the sheet must not scroll: Ahmed, 9 Dec 00:55 on this screen - «لا سكرول ولا تقصير — لو المحتوى
   // مش داخل، قسّمه صفحات بدل ما تقص النص أو تخليه يسكرول». Step one is what makes the app work; step two is the
   // account and the battery pointer.
-  const [step, setStep] = useState(initialStep === 2 ? 2 : 1)
+  // Welcome before permissions, first run only: reopening from «حسابي» (flag already
+  // set) goes straight to the rows. Whoever skips meets each permission again only
+  // where it is actually needed (qibla/offices/camera/notifications ask in context).
+  const firstRun = (() => { try { return localStorage.getItem('rfq_perms_done') !== '1' } catch { return false } })()
+  const [step, setStep] = useState(initialStep === 2 ? 2 : firstRun ? 0 : 1)
   // 'guest' | 'signed' — an anonymous session is a guest, not an account: it syncs nothing.
   // Seeded from the session that already exists so the row is never buttonless while auth settles.
   const [acct, setAcct] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? 'signed' : 'guest')
@@ -184,17 +188,23 @@ export default function FirstRunPermissions({ onClose, lang = 'ar', initialStep 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#04121A]/95 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
       <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex w-full max-w-sm flex-col rounded-3xl border border-white/10 bg-[#091D20] text-start text-white shadow-xl">
-        <div className="flex items-center justify-between px-6 pt-4">
-          <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-xs font-semibold text-slate-300">{en ? 'Skip' : 'تخطي'}</button>
+        {step > 0 && <div className="flex items-center justify-between px-6 pt-4">
+          {step > 0 && <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-xs font-semibold text-slate-300">{en ? 'Skip for now' : 'تخطى دلوقتي'}</button>}
           {/* Flex row in RTL, not a bidi run: the order of the three parts is fixed by the box, so «1 من 2» always reads with
               the step on the right. Muse caught the reversed counter in the screenshot. */}
-          {en
+          {step > 0 && (en
             ? <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>of</span><bdi>2</bdi></span>
-            : <span dir="rtl" className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>من</span><bdi>2</bdi></span>}
-        </div>
+            : <span dir="rtl" className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>من</span><bdi>2</bdi></span>)}
+        </div>}
         <div className="px-6 pb-2 pt-2">
+        {step === 0 ? <>
+        <h3 className="text-xl font-bold text-white">{en ? 'Welcome to Rafeeq' : 'أهلًا بيك في رفيق'}</h3>
+        <p className="mt-2 text-[15px] font-semibold leading-6 text-white">{en ? 'Your prayers, services and transport in one place.' : 'صلاتك وخدماتك ومواصلاتك في مكان واحد.'}</p>
+        <p className="mb-2 mt-2 text-xs leading-5 text-slate-300">{en ? 'Two quick setup steps so prayer times and alerts work properly. If you skip now, each permission is asked again only when you actually need it.' : 'خطوتين ظبط سريع عشان المواقيت والتنبيهات تشتغل صح. ولو تخطيت دلوقتي، هنطلب كل إذن تاني بس لما تحتاجه فعلًا.'}</p>
+        </> : <>
         <h3 className="text-lg font-bold text-white">{step === 1 ? (en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك') : (en ? 'Your account and battery' : 'حسابك والبطارية')}</h3>
         <p className="mb-2 mt-1 text-xs leading-5 text-slate-300">{step === 1 ? (en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».') : (en ? 'Optional, and changeable later from «Account».' : 'اختياري، وتقدر تغيّره في أي وقت من «حسابي».')}</p>
+        </>}
         <ul className="divide-y divide-white/10">
           {step === 1 && <>
           <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} hint={native && loc === 'denied' ? refusedBefore : ''} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} error={locErr} />
@@ -223,8 +233,11 @@ export default function FirstRunPermissions({ onClose, lang = 'ar', initialStep 
           </p>
         )}
         </div>
-        <div className="flex items-center justify-end gap-2 border-t border-white/10 px-6 py-3">
-          {step === 1
+        <div className={'flex items-center gap-2 border-t border-white/10 px-6 py-3 ' + (step === 0 ? 'justify-between' : 'justify-end')}>
+          {step === 0
+            ? <><button type="button" onClick={() => onClose('skip')} className="min-h-11 rounded-xl border border-white/25 px-5 py-2.5 text-xs font-bold text-white">{en ? 'Skip for now' : 'تخطى دلوقتي'}</button>
+              <button type="button" onClick={() => setStep(1)} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? 'Set up permissions' : 'ظبط الأذونات'}</button></>
+            : step === 1
             ? <button type="button" onClick={() => setStep(2)} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? 'Next' : 'التالي'}</button>
             : <button type="button" onClick={() => onClose('start')} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? "Let's start" : 'يلا نبدأ'}</button>}
         </div>

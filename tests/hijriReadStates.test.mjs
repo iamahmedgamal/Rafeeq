@@ -11,7 +11,7 @@ test('a failed revision read no longer claims the months were not read', () => {
   assert.ok(listTry > 0 && revisionTry > listTry)
   assert.match(src, /setRows\(loaded\)\s*\n\s*setLoadState\('ready'\)/)
   // the failure text for the list is inside the list's own catch, before the revision call
-  const listCatch = src.indexOf("setError('تعذر قراءة الشهور من الخادم. حدّث الصفحة.')")
+  const listCatch = src.indexOf("setError(at('تعذر قراءة الشهور من الخادم. حدّث الصفحة.'))")
   assert.ok(listCatch > 0 && listCatch < revisionTry)
   // and nothing sets the list to error after the revision read starts
   assert.equal(src.slice(revisionTry).includes("setLoadState('error')"), false)
@@ -20,8 +20,8 @@ test('a failed revision read no longer claims the months were not read', () => {
 test('the failed-read line announces itself, and the last column says whose name it is', () => {
   // the failed-read sentence is passed on the error branch, and CardState draws a failed read as role="alert"
   // (tests/adminCardState.test.mjs holds that mapping)
-  assert.match(src, /loadState === 'error' \? 'الشهور مش مقروءة من الخادم/)
+  assert.match(src, /loadState === 'error' \? at\('الشهور مش مقروءة من الخادم/)
   assert.match(readFileSync(new URL('../src/admin/CardState.jsx', import.meta.url), 'utf8'), /line\.role === 'alert' \? ALARM : MUTED/)
-  assert.match(src, /بواسطة <bdi>\{row\.confirmedBy \|\| 'مش مسجّل'\}<\/bdi>/)
+  assert.match(src, /\{at\('بواسطة'\)\} <bdi>\{row\.confirmedBy \|\| at\('مش مسجّل'\)\}<\/bdi>/)
   assert.ok(!/<span className="text-slate-400">\{row\.confirmedBy\}<\/span>/.test(src))
 })

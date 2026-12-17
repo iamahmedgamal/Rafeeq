@@ -4,7 +4,7 @@ import fs from 'node:fs'
 
 const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
 // The account header is the card that carries the name; the plan belongs at its top, before the name is read.
-const header = app.slice(app.indexOf('aria-label="حسابك وبروفايلك"'), app.indexOf('rf-num text-lg font-extrabold'))
+const header = app.slice(app.indexOf('aria-label={homeProfileText(lang, "حسابك وبروفايلك")}'), app.indexOf('rf-num text-lg font-extrabold'))
 
 test('the profile header carries the plan above the name', () => {
   const badge = header.indexOf('data-pro-badge=')

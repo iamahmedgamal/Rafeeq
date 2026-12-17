@@ -9,7 +9,7 @@ test('no dashboard screen decides Pro from the stored profile flag', () => {
   const users = read('src/admin/AdminUsers.jsx')
   const overview = read('src/admin/AdminOverview.jsx')
   // the user panel's badge is derived from the subscription record, the way the app decides it
-  assert.match(admin, /const user360Pro=user360\?proStatusOf\(user360\.sub\):null/)
+  assert.match(admin, /const user360Pro=user360\?proStatusOf\(user360\.sub,lang\):null/)
   assert.match(admin, /const status=computeSubscriptionStatus\(sub\)/)
   assert.ok(!admin.includes("user360.cp.isPro?'PRO':'مجاني'"))
   // a stored flag that disagrees with the record is reported, not silently trusted
@@ -61,8 +61,8 @@ test('the users tab reads the records of the people on the page, by id', () => {
   // three states, not two: unread, read and empty, read and present
   assert.match(users, /\{r\.recordsRead \? \(r\.sub \?/)
   assert.match(users, /'مفيش سجل اشتراك'/)
-  assert.match(users, />لسه ما اتقراش<\/span>/)
-  assert.match(users, /title="سجل الاشتراك لسه ما اتقراش"/, 'the unread cell says what is unread on hover')
+  assert.match(users, />\{at\('لسه ما اتقراش'\)\}<\/span>/)
+  assert.match(users, /title=\{at\('سجل الاشتراك لسه ما اتقراش'\)\}/, 'the unread cell says what is unread on hover')
   assert.ok(!/مش مقروء/.test(users), 'unread-as-a-message wording is gone from this cell')
   // a failed lookup says so instead of passing for empty
   assert.match(users, /\{d\.recordsError&&<p role="alert"/)

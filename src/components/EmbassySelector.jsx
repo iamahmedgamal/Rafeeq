@@ -1,3 +1,4 @@
+import { pt } from '../utils/proTravelI18n.js'
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Search } from 'lucide-react'
 import { trEn } from '../utils/i18nContent'
@@ -27,7 +28,7 @@ export default function EmbassySelector({ embassies, selected, onSelect, lang = 
       <div id="embassy-options" role="listbox" aria-label={trEn('السفارات والقنصليات', lang)} className="max-h-60 overflow-y-auto overscroll-contain p-2 pt-0">
         {filtered.map(({ row, index }, position) => <button ref={node => { options.current[position] = node }} key={row.cityEn} id={`embassy-option-${index}`} type="button" role="option" aria-selected={selected === index} onFocus={() => setActive(position)} onClick={() => choose(index)} className={'flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-start '+(position===active?'border-brand/40 ':'border-transparent ')+(selected===index?'bg-brand/10 text-brand dark:text-mint':'text-nile dark:text-slate-200')}><span className="min-w-0"><span className="block text-xs font-extrabold">{row.country}</span></span>{selected===index&&<Check size={15} className="shrink-0"/>}</button>)}
       </div>
-      <p role="status" className="px-3 pb-3 text-xs text-slate-500">{filtered.length?`${arabicCount(filtered.length, MISSION_COUNT, { dropDigitForOneTwo: true })}. اختار من القائمة.`:trEn('مفيش نتيجة. جرّب الدولة أو المدينة، والاختيار الحالي لسه محفوظ.', lang)}</p>
+      <p role="status" className="px-3 pb-3 text-xs text-slate-500">{filtered.length?`${arabicCount(filtered.length, MISSION_COUNT, { dropDigitForOneTwo: true })}. ${pt('اختار من القائمة.')}`:trEn('مفيش نتيجة. جرّب الدولة أو المدينة، والاختيار الحالي لسه محفوظ.', lang)}</p>
     </div>}
   </div>
 }

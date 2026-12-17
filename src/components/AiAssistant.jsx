@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom'
 import { arDate, arDateTime } from '../utils/dateFormat'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
-import { BookOpen, Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
+import { BookOpen, Check, Copy, History, Plus, RotateCw, Send, Trash2, X } from 'lucide-react'
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { localSmartAnswer, maskPrivateQuestion } from '../utils/assistantGuidance'
@@ -11,6 +11,8 @@ import { tidyAnswer } from '../utils/assistantText'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
+import { homeProfileText } from '../utils/homeProfileI18n'
+import { getSavedLang } from '../utils/i18nData.js'
 
 const WELCOME_EN = "Hi, I'm Rafeeq. Ask me about government services, metro and transit routes."
 export const CLIENT_TIMEOUT_MS = 25000
@@ -77,48 +79,20 @@ function ServiceAnswer({ data, isEn, onOpen }) {
   )
 }
 
-// Ahmed, 9 Dec (16:47 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد». The assistant's way in is its own mark at
-// the bottom of the screen now, not the R that had borrowed the app bar's logo slot; the app bar carries the logo
-// again and the logo goes home. The entry lives with the assistant, so its label comes from the same editable key
-// the assistant already reads.
-export const ASK_HINT_KEY = 'rfq_ask_hint_done'
-// Read once, at module load, before onboarding can write it: a device that was already onboarded is an existing
-// user and never sees the hint, however long the app has been open.
-const HAD_SESSION = (() => { try { return !!localStorage.getItem('rfq_perms_done') } catch { return true } })()
-export function AskEntry({ onOpen, mark = 30, inline = false }) {
+// Ahmed, 17 Dec: the entry is a permanently labelled pill «اسأل رفيق» with
+// the R mark — it must read as tappable and say what it is, with no
+// permanent pulse and no one-time hint duplicating its own label. The
+// entry lives with the assistant, so its label comes from the same
+// editable key the assistant already reads, translated for English; the
+// accessible name is that same visible label, never the Arabic key alone.
+export function AskEntry({ onOpen }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
-  // Ahmed, 9 Dec: a new user has to find this button, once. The hint never blocks a tap and leaves on the first
-  // tap anywhere, on a screen change, or after nine seconds - whichever comes first. It waits for onboarding to
-  // finish, because a hint drawn under the intro is a hint nobody reads.
-  const [hint, setHint] = useState(false)
-  const clear = () => { setHint(false); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
-  useEffect(() => {
-    if (HAD_SESSION) return
-    const ready = () => { try { return !!localStorage.getItem('rfq_perms_done') && !localStorage.getItem(ASK_HINT_KEY) } catch { return false } }
-    if (ready()) { setHint(true); return }
-    const id = setInterval(() => { if (ready()) { setHint(true); clearInterval(id) } }, 1000)
-    const stop = setTimeout(() => clearInterval(id), 120000)
-    return () => { clearInterval(id); clearTimeout(stop) }
-  }, [])
-  useEffect(() => {
-    if (!hint) return
-    const t = setTimeout(clear, 9000)
-    addEventListener('pointerdown', clear, { once: true })
-    addEventListener('keydown', clear, { once: true })
-    return () => { clearTimeout(t); removeEventListener('pointerdown', clear); removeEventListener('keydown', clear); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
-  }, [hint])
-  // The hint is drawn above this button and anchored to it, not to a header row: the entry is fixed at the bottom
-  // of the screen now, and the only free space it owns is the space above itself. It is still one line of text in
-  // a pointer-events-none pill, so it can never take the tap it is pointing at.
-  // Two places, one button (10 Dec): fixed above the tab bar on screens that have no shelf, and inline inside the
-  // shelf where the layout reserves its space. The hint is a pill above it when it floats, and sits beside it when
-  // the shelf holds it, because above it there is only the card the shelf exists to keep clear.
-  return <span className={'rf-ask-entry'+(inline?' rf-ask-entry-inline':' rf-ask-fab')} data-testid={inline?undefined:'assistant-fab'}>
-    <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-bottom-entry" className="rf-ask-entry-btn rf-tap">
-      <span aria-hidden="true" className="rf-ask-entry-pulse"/>
-      <img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/>
+  const label = homeProfileText(getSavedLang(), tx('ai-ask'))
+  return <span className="rf-ask-entry-inline">
+    <button type="button" onClick={onOpen} aria-label={label} data-testid="assistant-bottom-entry" className="rf-ask-entry-btn rf-tap">
+      <img src="/icon.svg" alt="" width={30} height={30} className="rounded-full"/>
+      <span className="rf-ask-entry-label">{label}</span>
     </button>
-    {hint&&<span role="status" data-testid="assistant-entry-hint" className="rf-ask-entry-hint">{'اسأل رفيق'}</span>}
   </span>
 }
 
@@ -244,7 +218,9 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     setNotice('')
     try {
       const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
-      if (!tok) throw new Error('no-auth')
+      // A guest's chats live only on this device, so deleting them needs no server round-trip:
+      // requiring a token here left a signed-out user unable to delete their own history at all.
+      if (!tok) { saveChats([]); setChats([]); startNew(); setNotice(isEn ? 'Saved conversations deleted.' : 'اتمسحت المحادثات المحفوظة.'); return }
       const response = await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
       if (!response.ok) throw new Error('server')
       const data=await response.json().catch(()=>null)
@@ -319,7 +295,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                         {m.error ? <button onClick={() => ask(m.retryText, { retry: true })} className="inline-flex items-center gap-1 font-semibold text-brand"><RotateCw size={12} />{isEn ? 'Try again' : tx('ai-retry')}</button>
                           : <button onClick={() => copy(m.service ? `${m.service.name}\n${m.text}` : m.text, idx)} className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white">{copied === idx ? <Check size={12} /> : <Copy size={12} />}{copied === idx ? (isEn ? 'Copied' : tx('ai-copied')) : (isEn ? 'Copy' : tx('ai-copy'))}</button>}
                         {m.mode === 'data' && <span className="inline-flex items-center gap-1"><BookOpen size={11} />{isEn ? 'From Rafeeq’s data' : 'من بيانات رفيق'}</span>}
-                        {m.mode === 'ai' && <span className="inline-flex items-center gap-1"><Sparkles size={11} />{isEn ? 'Smart answer' : tx('ai-smart-answer')}</span>}
+                        {m.mode === 'ai' && <span className="inline-flex items-center gap-1"><img src="/icon.svg" alt="" width={11} height={11} className="rounded-full" />{isEn ? 'Smart answer' : tx('ai-smart-answer')}</span>}
                         {m.mode === 'ai' && (reported[idx] === 'sent'
                           ? <span className="inline-flex items-center gap-1 text-brand"><Check size={12} />{isEn ? 'Reported, thank you' : tx('ai-reported')}</span>
                           : reportIdx === idx

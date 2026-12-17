@@ -205,7 +205,7 @@ test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab
   assert.match(worshipData, /export function surahAudioUrls\(reciterId, surahNum\)[\s\S]{0,400}RECITER_URLS\[reciterId\]/, 'surahAudioUrls still reads the reciter URL map')
   // The Quran page fills the screen width now instead of being letterboxed inside a card, so the fit-screen guard
   // follows the shipped shape: a full-width page whose height follows its own column.
-  assert.ok(w.includes('createPortal') && w.includes('h-auto w-full') && /\['tasbih',\s*'المسبحة'\]/.test(w) && fs.readFileSync('src/utils/prayerCities.js', 'utf8').includes('South Sinai'))
+  assert.ok(w.includes('createPortal') && w.includes('h-auto w-full') && /\['tasbih',\s*wt\("المسبحة"\)\]/.test(w) && fs.readFileSync('src/utils/prayerCities.js', 'utf8').includes('South Sinai'))
   const st = fs.readFileSync('src/components/SectionTutorial.jsx', 'utf8')
   assert.equal(st.includes('بوصلة القبلة'), false)
   const cm = fs.readFileSync('src/components/Community.jsx', 'utf8')

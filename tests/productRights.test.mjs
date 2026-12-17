@@ -22,7 +22,7 @@ test('product sheet keeps the scan screen to name, state and source; trips summa
   assert.doesNotMatch(sheet, /consumer-rights/)
   assert.match(sheet, /product-sheet-title/)
   const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
-  assert.match(app, /aria-label="قبل ما تنزل"/)
+  assert.match(app, /aria-label=\{ts\("قبل ما تنزل"\)\}/)
 })
 test('change reports are capped per device per day', () => {
   const mem = {}; const st = { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v } }

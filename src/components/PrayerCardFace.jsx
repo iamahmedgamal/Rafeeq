@@ -1,4 +1,5 @@
 import { LOCATION_DENIED_HINT } from '../utils/location'
+import { wt } from '../utils/worshipI18n.js'
 
 // The prayer card's face: one definition, used by the home screen and by the dashboard's preview.
 //
@@ -17,13 +18,13 @@ export default function PrayerCardFace({ lang = 'ar', photo = '', np, npDay = ''
   // The card is Arabic on the home today, but it is a shared surface: the two labels it writes itself follow the
   // language it is given, so an English shell does not get an Arabic aria-label read out to it.
   const ar = lang !== 'en'
-  return <section aria-label={ar ? 'النهارده' : 'Today'} className="rf-prayer-card">
+  return <section aria-label={ar ? wt("النهارده") : 'Today'} className="rf-prayer-card">
     <button onClick={onOpen} className={'rf-prayer-body rf-tap ' + tap + ' ' + align + (photo ? ' rf-has-photo' : '')} style={photo ? { '--rf-card-photo': `url("${photo}")` } : undefined}>
       {np
         ? <div className="flex min-h-[52px] items-center justify-between gap-2">
           {/* Reading order: prayer name, then its clock, then the time left. One row, as in Ahmed's frame. */}
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="whitespace-nowrap text-[28px] font-bold">{np.label}{npDay ? <span className="ms-1 text-[12px] font-normal" style={{ color: 'var(--rf-card-2nd-ink)' }}>{npDay}</span> : null}</span>
+          <div className="flex min-w-0 items-baseline gap-2">
+            <span className="whitespace-nowrap text-[28px] font-bold">{np.label}{npDay ? <span className="ms-2 align-baseline text-[12px] font-normal" style={{ color: 'var(--rf-card-2nd-ink)' }}>{npDay}</span> : null}</span>
             {/* Muse, 13 Dec: a 32dp capsule with 15sp inside it. */}
             <span data-testid="home-prayer-clock-capsule" className="rf-prayer-clock-capsule rf-num inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-[16px] border-0 bg-[#F4B942] px-3 text-[15px] font-bold leading-none">{prayerClock}{prayerPeriod ? <span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span> : null}</span>
           </div>
@@ -34,8 +35,8 @@ export default function PrayerCardFace({ lang = 'ar', photo = '', np, npDay = ''
           </span>}
         </div>
         : <><p className="mt-2 text-[18px] font-bold leading-[22px]">{emptyText}</p>{locDenied && <p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{ color: 'var(--rf-card-2nd-ink)' }}>{deniedHint}</p>}</>}
-      {np && prayerProgress && <div role="progressbar" aria-label={ar ? `الوقت الباقي حتى صلاة ${np.label}` : `Time left until ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100 - prayerProgress.pct} className="mt-[14px] h-[4px] w-full shrink-0 overflow-hidden rounded-full" style={{ background: 'var(--rf-card-amber-track)' }}>
-        <div className="rf-prayer-fill h-full rounded-full" style={{ width: `${100 - prayerProgress.pct}%`, background: 'var(--rf-card-amber)' }} />
+      {np && prayerProgress && <div role="progressbar" aria-label={ar ? wt("الوقت اللي عدى من الصلاة اللي فاتت لصلاة {label}", {label: (np.label)}) : `Time elapsed toward ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct} className="mt-[14px] h-[4px] w-full shrink-0 overflow-hidden rounded-full" style={{ background: 'var(--rf-card-amber-track)' }}>
+        <div className="rf-prayer-fill h-full rounded-full" style={{ width: `${prayerProgress.pct}%`, background: 'var(--rf-card-amber)' }} />
       </div>}
       {liveLine && <p data-testid="home-live-line" className="rf-prayer-live mt-3"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span>{liveLine.detail ? <><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</> : null}</p>}
     </button>

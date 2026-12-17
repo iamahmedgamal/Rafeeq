@@ -20,9 +20,9 @@ test('the strip says how many of its numbers it actually read', () => {
 test('the strip renders the state instead of a dash and carries the count of read numbers', () => {
   const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
   assert.ok(!strip.includes("'—'"), 'no bare dash is left standing for an unread number')
-  assert.ok(strip.includes('nullState(value, why)'), 'the cell renders the state through the one helper')
-  assert.ok(strip.includes('{readLine(counts)}'))
-  assert.ok(strip.includes('readCount(COUNTED'), 'the read count covers every number the strip states')
+  assert.ok(strip.includes('nullState(value, why, lang)'), 'the cell renders the state through the one helper')
+  assert.ok(strip.includes('{readLine(counts, lang)}'))
+  assert.ok(strip.includes('readCount([...COUNTED.map(key => s[key]), shownOpens])'), 'the read count covers every number the strip states, counting the opens figure actually shown')
 })
 
 test('a key waiting on other keys reads as blocked, not as a failure', () => {
@@ -56,14 +56,14 @@ test('a cell says its state once, and an incomplete strip does not claim every n
   const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
   assert.ok(!strip.includes('state.line'), 'a failed cell no longer prints a second line repeating its state')
   assert.ok(!strip.includes('{counts.complete && <span>{live ?'), 'the age line is not gated on a complete read')
-  assert.ok(strip.includes("{live ? 'آخر تحديث ' + ageLabel(summary)"), 'the age renders in both states, which is when it matters')
+  assert.ok(strip.includes("{live ? at('آخر تحديث {age}',{age:ageLabel(summary, Date.now(), lang)})"), 'the age renders in both states, which is when it matters')
   assert.ok(strip.includes('{!counts.complete && <p className="mt-1 text-xs'), 'the read line is its own block, not a span in the age row')
-  const readAt = strip.indexOf('{readLine(counts)}')
+  const readAt = strip.indexOf('{readLine(counts, lang)}')
   assert.ok(readAt > 0, 'the read line is gone')
   const holder = tagAround(strip, readAt)
   assert.equal(holder.name, 'p', 'the read line sits in its own paragraph, not inside the age row')
   assert.ok(strip.slice(Math.max(0, holder.open - 40), holder.open).includes('!counts.complete'), 'and it is drawn only when the read is partial')
-  assert.ok(strip.includes('{readLine(counts)}'), 'when the read is partial the foot says how many came back')
+  assert.ok(strip.includes('{readLine(counts, lang)}'), 'when the read is partial the foot says how many came back')
   assert.ok(strip.includes('onRetry') && strip.includes('حاول تاني'), 'a partial read offers a retry instead of leaving the reader stuck')
 })
 
@@ -78,6 +78,6 @@ test('the strip names the two windows once, instead of disclaiming them in every
 test('the footer says when the numbers were read, and never that they were read just now and are old', () => {
   const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
   assert.ok(!strip.includes('محسوبة دلوقتي'), 'a sentence cannot say it was counted now and name an age in the same breath')
-  assert.ok(strip.includes("'آخر تحديث ' + ageLabel(summary)"), 'it says when it was read')
-  assert.ok(strip.includes('windowLine(s)'), 'the two windows are named once, under the numbers')
+  assert.ok(strip.includes("at('آخر تحديث {age}',{age:ageLabel(summary, Date.now(), lang)})"), 'it says when it was read')
+  assert.ok(strip.includes('windowLine(s, undefined, lang)'), 'the two windows are named once, under the numbers')
 })

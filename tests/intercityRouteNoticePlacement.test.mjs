@@ -12,13 +12,13 @@ test('each route-move notice sits on the intercity fieldset, once, before the re
   for(const id of ['intercity-fare-pair-notice','intercity-schedule-pair-notice']){
     assert.equal((src.match(new RegExp(`data-testid="${id}"`,'g'))||[]).length,1,`${id} appears once`)
     assert.ok(at(`data-testid="${id}"`)>-1,`${id} is on the form`)
-    assert.ok(at(`data-testid="${id}"`)<at('>مراجعة تعديل السجل<'),`${id} comes before the review button`)
+    assert.ok(at(`data-testid="${id}"`)<at(">{at('مراجعة تعديل السجل')}<"),`${id} comes before the review button`)
   }
 })
 
 test('each notice renders only for an intercity row, from its own computed line',()=>{
-  assert.equal(src.includes("const farePairNotice=!isHub&&editing?.data&&form?intercityFarePairNotice(form,editing.data):''"),true,'a hub row gets no intercity fare notice')
-  assert.equal(src.includes("const schedulePairNotice=!isHub&&editing?.data&&form?intercitySchedulePairNotice(form,editing.data):''"),true,'a hub row gets no intercity timetable notice')
+  assert.equal(src.includes("const farePairNotice=!isHub&&editing?.data&&form?intercityFarePairNotice(form,editing.data,lang):''"),true,'a hub row gets no intercity fare notice')
+  assert.equal(src.includes("const schedulePairNotice=!isHub&&editing?.data&&form?intercitySchedulePairNotice(form,editing.data,lang):''"),true,'a hub row gets no intercity timetable notice')
   assert.ok(at('{farePairNotice&&')<at('data-testid="intercity-fare-pair-notice"'),'the fare notice is rendered from its computed line')
   assert.ok(at('{schedulePairNotice&&')<at('data-testid="intercity-schedule-pair-notice"'),'the timetable notice is rendered from its computed line')
 })

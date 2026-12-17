@@ -10,8 +10,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
 const src = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
-const methodLine = (src.match(/data-testid="prayer-method-line"[\s\S]{0,600}?<\/p>/) || [''])[0]
-const sourceBlock = (src.match(/مصدر المواقيت<\/summary>[\s\S]{0,900}?<\/details>/) || [''])[0]
+const methodLine = (src.match(/data-testid="prayer-method-line"[\s\S]{0,1400}?<\/p>/) || [''])[0]
+const sourceBlock = (src.match(/مصدر المواقيت"\)\}<\/summary>[\s\S]{0,2600}?<\/details>/) || [''])[0]
 
 test('the visible method line names the calculator, not only the method', () => {
   assert.ok(methodLine, 'the prayer method line must exist')

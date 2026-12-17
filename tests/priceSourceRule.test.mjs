@@ -20,10 +20,10 @@ test('a price change needs a link anyone can open', () => {
 })
 
 test('the screen refuses the bare name before it opens the review, and says why', () => {
-  assert.match(source, /const sourceError=priceSourceError\(src\)\n    if\(sourceError\)\{say\(sourceError\);return\}/, 'the price screen asks the rule before it stages a review')
+  assert.match(source, /const sourceError=priceSourceError\(src\)\n    if\(sourceError\)\{say\(at\(sourceError\)\);return\}/, 'the price screen asks the rule before it stages a review')
   assert.match(source, /role=\{st\.tone==='error'\?'alert':'status'\}/, 'and the refusal is announced as a refusal, not as a saved change')
   assert.ok(!source.includes("if(!src.trim()||changed.some(entry=>!entry.price))"), 'a non-empty name no longer passes')
-  assert.match(source, /placeholder="رابط HTTPS للمصدر \(https:\/\/…\)"/, 'the field asks for a link')
+  assert.match(source, /placeholder=\{at\('رابط HTTPS للمصدر \(https:\/\/…\)'\)\}/, 'the field asks for a link')
   assert.match(source, /المصدر لازم رابط HTTPS يفتح، مش اسم جهة/, 'and the line under it says why a name is not enough')
 })
 
@@ -32,15 +32,15 @@ test('the log count waits for the read and its sentence is whole', () => {
   assert.match(source, /\{historyState==='ready'&&<p className="text-xs" title=/, 'a read log counts what it holds')
   // Changed 2026-12-09: the sentence carried a fixed «تغيير» for every count, so two changes read «محمّل 2 تغيير».
   // It now counts the word too. The guard keeps its meaning: the count waits for the read and is the whole visible line.
-  assert.match(source, /محمّل \{changeWord\(log\.length\)\}/, 'and the count is the whole visible line')
+  assert.match(source, /\{at\('محمّل \{word\}',\{word:changeWord\(log\.length,lang\)\}\)\}/, 'and the count is the whole visible line')
 })
 
 test('a list cut to six rows says it is cut', () => {
-  assert.match(source, /!onlyUnconfirmed&&reviewList\.length>6&&<p[^>]*>بيظهر أول 6 خدمات من \{reviewList\.length\} هنا/, 'the review grid discloses the cut')
+  assert.match(source, /loadState==='ready'&&!onlyUnconfirmed&&reviewList\.length>6&&<p[^>]*>\{at\('بيظهر أول 6 خدمات من \{total\} هنا\.[^']*',\{total:reviewList\.length\}\)\}/, 'the review grid discloses the cut')
 })
 
 test('a failed services read does not present built-in prices as the stored ones', () => {
-  assert.match(source, /loadState!=='ready'\?`\$\{x\.name\} · الرسوم مش مقروءة`/, 'the select says the prices were not read')
+  assert.match(source, /loadState!=='ready'\?at\('\{name\} · الرسوم مش مقروءة',\{name:x\.name\}\)/, 'the select says the prices were not read')
   assert.match(source, /\{loadState==='ready'&&fees\.map\(/, 'the fee rows only render from a read')
   assert.match(source, /الرسوم المخزّنة مش مقروءة، فمفيش أرقام معروضة هنا تتعدّل/, 'and the card says why it has no numbers')
   assert.match(source, /حالة مراجعة الرسوم مش مقروءة، فمفيش خدمات معروضة هنا/, 'the review grid does not show built-in dates as a read review state')

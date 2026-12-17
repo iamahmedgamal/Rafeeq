@@ -133,7 +133,7 @@ test('a receipt that is still waiting comes back as waiting', async () => {
 
 test('the app and the API carry the status through', () => {
   const card = readFileSync(new URL('../src/components/SubscriptionCard.jsx', import.meta.url), 'utf8')
-  assert.match(card, /duplicateProofText\(\{ requestId: j\.requestId, previousStatus: j\.previousStatus \}\)/)
+  assert.match(card, /duplicateProofText\(\{ requestId: j\.requestId, previousStatus: j\.previousStatus, lang \}\)/)
   assert.doesNotMatch(card, /j\.duplicate \? `الطلب \(\$\{j\.requestId\}\) متسجل بالفعل/)
   const api = readFileSync(new URL('../api/promo.js', import.meta.url), 'utf8')
   assert.match(api, /previousStatus: result\.previousStatus \|\| ''/)

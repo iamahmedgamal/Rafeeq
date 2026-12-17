@@ -80,7 +80,7 @@ test('a test purchase is kept out of the money rows and stays visible', () => {
   assert.equal(isTestPlayPurchase({ playTest: 'true' }), false, 'only a real true counts as a test purchase')
   assert.equal(splitPlayPurchases(null).all.length, 0)
   const screen = read('src/AdminPromos.jsx')
-  assert.match(screen, /<PlayPurchasesSection \/>/)
+  assert.match(screen, /<PlayPurchasesSection lang=\{lang\} \/>/)
   assert.match(read('src/admin/PlayPurchasesSection.jsx'), /إخفاء مشتريات الاختبار/)
 })
 

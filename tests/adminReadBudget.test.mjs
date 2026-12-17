@@ -32,6 +32,6 @@ test('readBudget carries no decorative limit and the overview label prints the r
  const admin=await import('node:fs').then(fs=>fs.readFileSync('src/Admin.jsx','utf8'))
  assert.ok(!/export const SOURCE_LIMITS/.test(rb),'the unenforced limit table is gone')
  assert.ok(!/SOURCE_LIMITS/.test(admin),'and nothing imports it')
- assert.ok(admin.includes('${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب'),'the pending-payment label names the page it counted')
+ assert.ok(admin.includes("at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE})"),'the pending-payment label names the page it counted')
  assert.ok(admin.includes("subsCount:()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active')))"),'the Pro number is one server count')
 })

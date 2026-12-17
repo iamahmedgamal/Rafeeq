@@ -58,8 +58,8 @@ test('the overview counts the page through the scope helper and keeps no 1,000-r
 test('user 360 names unknown facts instead of inventing them', () => {
   const admin = read('src/Admin.jsx')
   // No profile: the invite source, the platform and the points were reported as «مباشر», «web» and 0.
-  assert.match(admin, /مدعو من: \{user360\.cp\?\(user360\.cp\.referredBy\|\|'مباشر'\):'مش معروف'\}/)
-  assert.match(admin, /\{user360\.u\.platform\|\|'نظام مش مسجّل'\} · IP/)
+  assert.match(admin, /at\('مدعو من: \{by\}',\{by:user360\.cp\?\(user360\.cp\.referredBy\|\|at\('مباشر'\)\):at\('مش معروف'\)\}\)/)
+  assert.match(admin, /\{user360\.u\.platform\|\|at\('نظام مش مسجّل'\)\} · IP/)
   assert.match(admin, /value=\{user360\.cp\?\(u360Edit\.points\?\?0\):''\}/)
   assert.ok(!/user360\.cp\?\.displayName\|\|user360\.u\.name\|\|'زائر'/.test(admin), 'a missing name is not a guest')
   // An empty sample and a failed sample are different news, and each section says which one it is.
@@ -69,7 +69,7 @@ test('user 360 names unknown facts instead of inventing them', () => {
   assert.match(admin, /const \[u360Notice,setU360Notice\]=useState\(''\)/)
   assert.match(admin, /const \[u360Busy,setU360Busy\]=useState\(false\)/)
   assert.match(admin, /role="alert" className="fixed inset-x-3 top-3 z-\[60\]/)
-  assert.match(admin, /setU360Notice\('الحساب مش موجود في القراءة الحالية/)
+  assert.match(admin, /setU360Notice\(at\('الحساب مش موجود في القراءة الحالية/)
   assert.ok(!/setMsg\('الحساب مش موجود في القراءة الحالية/.test(admin), 'the open failure must not land in the page banner')
 })
 

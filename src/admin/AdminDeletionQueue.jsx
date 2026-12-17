@@ -3,6 +3,7 @@ import { collection, documentId, getDocs, query, where } from 'firebase/firestor
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { BarList, Button, Card, Empty, PageHeader, Skeleton } from './ui'
+import { adminDir, adminText } from './adminI18n.js'
 
 // A name is a read, and the queue can hold hundreds of rows, so names are resolved here rather than on the server:
 // only for rows drawn on screen, once per account, and remembered for the session. Firestore bills per document, so
@@ -22,30 +23,38 @@ if (typeof window !== 'undefined') window.__rfqDeletionReads = () => reads
 
 const STATE_AR = { requested: 'مستني التنفيذ', executing: 'بيتنفذ دلوقتي', executed: 'اتنفذ', cancelled: 'اتلغى', failed: 'فشل — محتاج تدخل' }
 // One date shape for the whole queue, and western digits: a raw ISO string reads as machine output and its
-// day/month order is ambiguous. A missing date prints a dash, never today.
-const dayAr = value => {
+// day/month order is ambiguous. A missing date is named as missing, never today and never a dash.
+const dayAr = (value, lang='ar') => {
   const ms = Date.parse(value)
-  if (!Number.isFinite(ms)) return '—'
-  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(ms)
+  if (!Number.isFinite(ms)) return adminText(lang,'تاريخ مش مسجل')
+  return new Intl.DateTimeFormat(lang==='en'?'en-GB':'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(ms)
 }
 // A request is a person, not an identifier. The name (or the email when that is all there is) is the heading; the
 // uid stays available for diagnosis, folded away, because it is the only thing that identifies an account with no
 // email and no name yet.
-const personLine = (row, names) => row.name || names?.get(row.uid) || (row.email ? row.email.split('@')[0] : 'بدون اسم')
+const personLine = (row, names, lang='ar') => row.name || names?.get(row.uid) || (row.email ? row.email.split('@')[0] : adminText(lang,'بدون اسم'))
 
 // Account-deletion queue: requests land here from the app/website, execute automatically after
 // 7 days, and staff may only cancel sooner (a failed execution may be retried). There is no approval step — the request is
 // the confirmation. Failed rows stay visible until a person resolves them.
-export default function AdminDeletionQueue({ setMsg }) {
+export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
+  const at=(ar,vars)=>adminText(lang,ar,vars)
   const [rows, setRows] = useState(null)
+  const [loading, setLoading] = useState(false)
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
   const [names, setNames] = useState(() => new Map(nameCache))
   const [namesPending, setNamesPending] = useState(0)
+  const [namesFailed, setNamesFailed] = useState(false)
   const load = async () => {
-    const r = await adminApi('/api/account', { action: 'admin_list_deletions' })
-    if (r.ok) { setRows(r.requests || []); setError('') }
-    else { setRows(null); setError(r.error || 'تعذر تحميل طابور الحذف') }
+    if (loading) return
+    setLoading(true)
+    try {
+      const r = await adminApi('/api/account', { action: 'admin_list_deletions' })
+      if (r.ok) { setRows(Array.isArray(r.requests) ? r.requests : []); setError('') }
+      else { setError(r.error || at('تعذر تحميل طابور الحذف')) }
+    } catch { setError(at('تعذر تحميل طابور الحذف')) }
+    finally { setLoading(false) }
   }
   useEffect(() => { load() }, [])
   // Resolve the names of the rows on screen that have no name yet and are not already remembered. One read per
@@ -72,53 +81,58 @@ export default function AdminDeletionQueue({ setMsg }) {
   useEffect(() => {
     if (!wanted.length) return
     setNamesPending(wanted.length)
-    resolveNames().finally(() => setNamesPending(0))
+    resolveNames().then(() => setNamesFailed(false)).catch(() => setNamesFailed(true)).finally(() => setNamesPending(0))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wanted.length])
-  const act = async (action, uid, label) => {
-    if (!window.confirm(action === 'admin_execute_deletion' ? 'تنفيذ حذف الحساب دلوقتي؟ الخطوة دي مش بتتراجع.' : 'إلغاء طلب الحذف؟ الحساب هيفضل زي ما هو.')) return
-    setBusy(uid + action)
-    const r = await adminApi('/api/account', { action, uid })
-    setBusy('')
-    setMsg?.(r.ok ? label : (r.error || 'الطلب ما اتنفذش'))
+  const act = async (action, row, label) => {
+    const who = personLine(row, names, lang) + (row.email ? ' · ' + row.email : ' · ' + row.uid)
+    if (!window.confirm((action === 'admin_execute_deletion' ? at('تنفيذ حذف الحساب دلوقتي؟ الخطوة دي مش بتتراجع.') : at('إلغاء طلب الحذف؟ الحساب هيفضل زي ما هو.')) + '\n' + who)) return
+    setBusy(row.uid + action)
+    try {
+      const r = await adminApi('/api/account', { action, uid: row.uid })
+      setMsg?.(r.ok ? label : (r.error || at('الطلب ما اتنفذش')))
+    } catch { setMsg?.(at('الطلب ما اتنفذش')) }
+    finally { setBusy('') }
     load()
   }
   const remaining = iso => {
     const ms = Date.parse(iso) - Date.now()
     if (!Number.isFinite(ms)) return ''
-    if (ms <= 0) return 'معاده جه'
+    if (ms <= 0) return at('معاده جه')
     const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000)
-    return d > 0 ? `باقي ${d} يوم و${h} ساعة` : `باقي ${h} ساعة`
+    return d > 0 ? at('باقي {d} يوم و{h} ساعة',{d,h}) : h > 0 ? at('باقي {h} ساعة',{h}) : at('بعد {m} دقيقة',{m:Math.max(1,Math.ceil(ms/60000))})
   }
   return (
-    <div className="space-y-4">
-      <PageHeader title="طلبات حذف الحساب" subtitle="الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد." actions={<Button onClick={load}>تحديث من السيرفر</Button>} />
-      {error && <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">طابور الحذف ما اتقراش: {error} <Button size="sm" onClick={load}>حاول تاني</Button></div>}
+    <div className="space-y-4" dir={adminDir(lang)}>
+      <PageHeader title={at('طلبات حذف الحساب')} subtitle={at('الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.')} actions={<Button onClick={load} disabled={loading||!!busy}>{at(loading?'بيتحمّل…':'تحديث من السيرفر')}</Button>} />
+      {error && <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">{at('طابور الحذف ما اتقراش:')} {error} <Button size="sm" onClick={load} disabled={loading}>{at(loading?'بيتحمّل…':'حاول تاني')}</Button></div>}
       {rows === null && !error && <Skeleton className="h-32 w-full" />}
-      {rows?.length > 0 && <Card title="الطلبات حسب الحالة" subtitle="من قراءة السيرفر الحالية"><BarList items={Object.entries(STATE_AR).map(([state, label]) => ({ label, value: rows.filter(r => r.state === state).length })).filter(r => r.value > 0)} total={rows.length} scaleToTotal /></Card>}
-      {rows?.length === 0 && <Empty title="مفيش طلبات حذف مسجلة" />}
+      {rows?.length > 0 && <Card title={at('الطلبات حسب الحالة')} subtitle={at('من قراءة السيرفر الحالية')}><BarList items={[...Object.entries(STATE_AR).map(([state, label]) => ({ label: at(label), value: rows.filter(r => r.state === state).length })), { label: at('حالة غير معروفة'), value: rows.filter(r => !STATE_AR[r.state]).length }].filter(r => r.value > 0)} total={rows.length} scaleToTotal /></Card>}
+      {rows?.length === 0 && <Empty title={at('مفيش طلبات حذف مسجلة')} body={at('الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.')} />}
+      {namesPending > 0 && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{at('بيتقرأ اسم صاحب الطلب…')}</p>}
+      {namesFailed && <p role="alert" className="text-xs font-bold text-amber-800 dark:text-amber-200">{at('أسماء أصحاب الطلبات ما اتقرأتش، فاللي ظاهر «بدون اسم» مش معناه إن الحساب مالوش اسم. حدّث القائمة.')}</p>}
       {rows?.map(r => (
         <div key={r.uid} className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="break-words text-sm font-extrabold text-nile dark:text-mint">{personLine(r, names)}</p>
+              <p className="break-words text-sm font-extrabold text-nile dark:text-mint">{personLine(r, names, lang)}</p>
               {r.email && <p className="break-all text-xs text-slate-500 dark:text-slate-400" dir="ltr">{r.email}</p>}
             </div>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.state === 'failed' ? 'bg-rose-100 text-rose-700' : 'bg-brand/10 text-brand'}`}>{STATE_AR[r.state] || r.state}</span>
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.state === 'failed' ? 'bg-rose-100 text-rose-700' : 'bg-brand/10 text-brand'}`}>{STATE_AR[r.state] ? at(STATE_AR[r.state]) : at('حالة غير معروفة')}</span>
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            اتطلب <bdi>{dayAr(r.requestedAt)}</bdi> من {r.source === 'website' ? 'الموقع' : 'التطبيق'} · التنفيذ <bdi>{dayAr(r.scheduledFor)}</bdi> ({remaining(r.scheduledFor)}) · الخزنة على درايف: {r.vaultDecision === 'delete' ? 'امسح المجلد' : 'سيبه'}
-            {r.attempts > 0 && ` · محاولات: ${r.attempts}`}
-            {r.state === 'failed' && r.lastError && ` · آخر خطأ: ${r.lastError}`}
+            {at('اتطلب')} <bdi>{dayAr(r.requestedAt,lang)}</bdi> {at('من')} {r.source === 'website' ? at('الموقع') : r.source === 'app' ? at('التطبيق') : at('مش معروف')} · {at('التنفيذ')} <bdi>{dayAr(r.scheduledFor,lang)}</bdi>{remaining(r.scheduledFor) ? ` (${remaining(r.scheduledFor)})` : ''} · {at('الخزنة على درايف:')} {r.vaultDecision === 'delete' ? at('امسح المجلد') : r.vaultDecision === 'keep' ? at('سيبه') : at('مش معروف')}
+            {r.attempts > 0 && at(' · محاولات: {n}',{n:r.attempts})}
+            {r.state === 'failed' && r.lastError && at(' · آخر خطأ: {error}',{error:r.lastError})}
           </p>
           <details className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-            <summary className="cursor-pointer select-none font-bold">معرّف الحساب (UID) للتشخيص</summary>
+            <summary className="flex min-h-11 cursor-pointer select-none items-center font-bold sm:min-h-9">{at('معرّف الحساب (UID) للتشخيص')}</summary>
             <bdi className="mt-1 block break-all" dir="ltr">{r.uid}</bdi>
           </details>
           {['requested', 'failed'].includes(r.state) && (
             <div className="mt-3 flex gap-2">
-              {r.state === 'failed' && <Button disabled={!!busy} onClick={() => act('admin_execute_deletion', r.uid, 'اتنفذ حذف الحساب')}>إعادة تنفيذ الحذف</Button>}
-              <Button disabled={!!busy} onClick={() => act('admin_cancel_deletion', r.uid, 'اتلغى طلب الحذف')}>إلغاء الطلب</Button>
+              {r.state === 'failed' && <Button disabled={!!busy} title={busy&&busy!==r.uid+'admin_execute_deletion'?at('جاري التنفيذ...'):undefined} onClick={() => act('admin_execute_deletion', r, at('اتنفذ حذف الحساب'))}>{at(busy===r.uid+'admin_execute_deletion'?'جاري التنفيذ...':'إعادة تنفيذ الحذف')}</Button>}
+              <Button disabled={!!busy} title={busy&&busy!==r.uid+'admin_cancel_deletion'?at('جاري التنفيذ...'):undefined} onClick={() => act('admin_cancel_deletion', r, at('اتلغى طلب الحذف'))}>{at(busy===r.uid+'admin_cancel_deletion'?'جاري التنفيذ...':'إلغاء الطلب')}</Button>
             </div>
           )}
         </div>

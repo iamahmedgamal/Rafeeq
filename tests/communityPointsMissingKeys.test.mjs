@@ -28,5 +28,5 @@ test('the save writes only the keys that were read, as numbers', () => {
 })
 
 test('an unreadable value stops the save instead of being coerced to zero', () => {
-  assert.ok(src.includes("if(after.communityPointsRules&&Object.values(after.communityPointsRules).some(value=>!Number.isInteger(value)||value<0))throw Error('قواعد النقط محتاجة عدد صحيح غير سالب لكل قيمة مقروءة.')"))
+  assert.ok(src.includes("if(after.communityPointsRules&&Object.values(after.communityPointsRules).some(value=>!Number.isInteger(value)||value<0))throw Error(at('قواعد النقط محتاجة عدد صحيح غير سالب لكل قيمة مقروءة.'))"))
 })

@@ -27,8 +27,10 @@ function wmoToArabic(code) {
   if (code <= 3) return 'غائم جزئياً'
   if (code <= 48) return 'شبورة / ضباب'
   if (code <= 67) return 'أمطار خفيفة'
-  if (code <= 77) return 'أمطار متوسطة'
+  if (code <= 77) return 'ثلج'
   if (code <= 82) return 'زخات مطر'
+  if (code <= 86) return 'زخات ثلج'
+  if (code >= 95) return 'عواصف رعدية'
   return 'تقلبات جوية'
 }
 
@@ -78,8 +80,10 @@ export async function fetchLocalWeather(coords = null) {
   const lat = Number(coords.lat)
   const lng = Number(coords.lng)
   const coordTag = `${lat.toFixed(2)},${lng.toFixed(2)}`
-  const cached = readCache(WEATHER_KEY, WEATHER_TTL)
-  if (cached?.fresh && cached.coordTag === coordTag && Boolean(cached.isGps) === Boolean(hasCoords)) {
+  const rawCached = readCache(WEATHER_KEY, WEATHER_TTL)
+  const cached = rawCached && Number.isFinite(Number(rawCached.temp)) && typeof rawCached.label === 'string' && rawCached.label.trim() && typeof rawCached.city === 'string' && rawCached.city.trim() ? rawCached : null
+  const age = cached ? Date.now() - cached.ts : -1
+  if (cached && age >= 0 && age < WEATHER_TTL && cached.coordTag === coordTag && Boolean(cached.isGps) === Boolean(hasCoords)) {
     return { ...cached, fromCache: true }
   }
   const ctrl = new AbortController()
@@ -92,8 +96,13 @@ export async function fetchLocalWeather(coords = null) {
     clearTimeout(timer)
     if (!res.ok) throw new Error('weather_http')
     const json = await res.json()
-    const temp = Math.round(json?.current?.temperature_2m ?? 0)
-    const code = Number(json?.current?.weather_code ?? 0)
+    // Missing readings are missing, never 0 / clear sky (native parity):
+    // fail into the stale same-place cache below, or null so the strip hides.
+    const tempRaw = json?.current?.temperature_2m
+    const codeRaw = json?.current?.weather_code
+    if (tempRaw == null || codeRaw == null || !Number.isFinite(Number(tempRaw)) || !Number.isFinite(Number(codeRaw))) throw new Error('weather_no_reading')
+    const temp = Math.round(Number(tempRaw))
+    const code = Number(codeRaw)
     let city = coords.city || (cached?.coordTag === coordTag ? cached?.city : '')
     if (!city) city = await resolveDeviceCity(lat, lng)
     if (!city) city = 'موقعك الحالي'

@@ -1,0 +1,23 @@
+// English for summary strip.
+export const ADMIN_EN_SUMMARY = {
+  'جاري تحميل الملخص…': 'Loading summary…',
+  'الملخص لسه مش متاح. الأرقام هتظهر مع أول قراءة ناجحة.': 'Summary not available yet. Numbers will show with first successful reading.',
+  'بيتحمّل…': 'Loading…',
+  'الاستخدام': 'Usage',
+  'سجلات الحساب': 'Account records',
+  'كل سجل حساب في قاعدة البيانات، مسجّل أو بدون تسجيل. مش فتحات تطبيق ومش أشخاص فريدين.': 'Every account record in database, registered or not. Not app opens and not unique people.',
+  'حساب Google': 'Google account',
+  'زوار بدون حساب': 'Visitors without account',
+  'بريد وكلمة سر': 'Email and password',
+  'مش محدد': 'Unspecified',
+  'منها': 'Including',
+  'سجلات قديمة قبل ما يتسجل نوع الحساب': 'Old records before account type was recorded',
+  'التطبيق': 'The app',
+  'أول فتح': 'First open',
+  'أول مرة يفتح فيها المتصفح التطبيق. مش تثبيت من المتجر، ومش عدّاد نشاط.': 'First time browser opens app. Not store install, and not activity counter.',
+  'العدّ من أول نسخة بتسجّل بيئتها (2.10.55، 06/12/2026)، وبيئة الإنتاج بس. اللي اتسجّل قبلها مش داخل.': 'Counting from first version recording its environment (2.10.55, 06/12/2026), production environment only. Earlier records not included.',
+  'الرقم ده مش محدّث: بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.': 'This number is not updated: includes records from test versions. Correct count is calculated from first new version.',
+  'آخر تحديث {age}': 'Last updated {age}',
+  'أرقام محفوظة من قراءة سابقة، آخر تحديث {age}': 'Saved numbers from previous reading, last updated {age}',
+  'قديم': 'Old',
+}

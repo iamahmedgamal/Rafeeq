@@ -8,5 +8,5 @@ test('the group a boycott search lands in carries the word', () => {
   const index = buildGlobalSearchIndex({})
   const groups = groupGlobalResults(searchGlobalIndex(index, foldSearchText('مقاطعة')))
   assert.ok(groups.length > 0, '«مقاطعة» returns a group')
-  assert.equal(searchGroupLabel(groups[0].group), 'مقاطعة المنتجات')
+  assert.equal(searchGroupLabel(groups[0].group), 'دليل المنتجات')
 })

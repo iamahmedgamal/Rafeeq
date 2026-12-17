@@ -16,10 +16,10 @@ import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import { resolveLandingSettings } from './settings'
 import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
-import { PLAN_PRICES } from '../utils/planPricing.js'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import './site.css'
 import { apiUrl } from '../utils/apiBase.js'
+import { getSavedLang, setSavedLang } from '../utils/i18nData.js'
 
 // One hour of landing settings on the device: the two documents behind the download card and the support
 // buttons change by hand, rarely, and a visitor does not need them to the second.
@@ -138,13 +138,14 @@ export function logDownloadClick(version) {
 }
 
 export default function SiteLanding() {
-  const lang='ar'
+  const [lang, setLang] = useState(getSavedLang)
+  const switchLang = () => setLang(setSavedLang(lang === 'en' ? 'ar' : 'en'))
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const liveNotice=live?.banner?.showOnSite&&(en?live.banner.textEn:live.banner.text)
-  const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: PLAN_PRICES.monthlyEgp, proPriceYearly: PLAN_PRICES.yearlyEgp })
+  const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowFaq: true, landingShowSupport: true })
   const [pricing, setPricing] = useState(null)
   const [androidRelease,setAndroidRelease]=useState(null)
   const [faq, setFaq] = useState(0)
@@ -201,6 +202,9 @@ export default function SiteLanding() {
     root.lang = lang
     root.dir = en ? 'ltr' : 'rtl'
     document.title = en ? 'Rafeeq — with you at every step' : 'رفيق — معاك في كل خطوة'
+    document.querySelector('meta[name="description"]')?.setAttribute('content', en
+      ? 'Rafeeq — with you at every step. An Egyptian app for your prayer and Mushaf, your papers, your transit, your spending, and asking someone who tried. Free, no account, unofficial.'
+      : 'رفيق — معاك في كل خطوة. تطبيق مصري لصلاتك ومصحفك، خلّص ورقك، مواصلاتك، مصروفاتك، واسأل مجرب. مجاني، من غير حساب، وغير رسمي.')
     return () => { root.lang = previousLang; root.dir = previousDir }
   }, [lang, en])
 
@@ -220,7 +224,7 @@ export default function SiteLanding() {
     return () => { io.disconnect(); stopCounters() }
   })
 
-  const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
+  const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, lang, APK_URL)
   // The release fetch can fail on the landing build; the download link still points at the published file.
   // The download is the published release (or the configured fallback), never a settings/app value:
   // a stale dashboard field must not send visitors to an old or wrong file.
@@ -237,7 +241,7 @@ export default function SiteLanding() {
   // still wins where it exists, and a section the dashboard hid or put under maintenance stays that way.
   const FEATURES = [
     { id: 'worship', liveId: 'worship', icon: BookOpen, shot: SHOTS.worship, shotAlt: tx('شاشة العبادات في رفيق: مواقيت الصلاة', 'The worship screen in Rafeeq: prayer times'), title: tx('صلاتك ومصحفك', 'Prayer & Mushaf'), body: tx('مواقيت الصلاة لمكانك، والمصحف كامل، والأذكار والمسبحة واتجاه القبلة والاستماع للقرآن.', 'Prayer times for where you are, the full Mushaf, adhkar, tasbih, qibla and listening.'), points: [tx('تنبيه لكل صلاة تختار صوته', 'An alert for each prayer, in a sound you choose'), tx('المصحف أوفلاين بعد أول تحميل', 'The Mushaf offline after the first download'), tx('اتجاه القبلة واستماع للقرآن', 'Qibla direction and Quran listening')] },
-    { id: 'services', liveId: 'services', icon: Landmark, title: tx('خلّص ورقك', 'Get your papers done'), body: tx('قبل ما تنزل من البيت: الورق المطلوب والخطوات والرسوم، وأقرب مكتب ليك.', 'Before you leave home: the papers needed, the steps, the fees, and the nearest office.'), points: [tx('قائمة بالمطلوب لكل خدمة', 'A checklist for each service'), tx('أقرب مكتب على الخريطة', 'The nearest office on the map'), tx('مصادر وتواريخ مراجعة حيث تتوفر', 'Sources and review dates where available')] },
+    { id: 'services', liveId: 'services', icon: Landmark, title: tx('خلّص ورقك', 'Get your paperwork done'), body: tx('قبل ما تنزل من البيت: الورق المطلوب والخطوات والرسوم، وأقرب مكتب ليك.', 'Before you leave home: the papers needed, the steps, the fees, and the nearest office.'), points: [tx('قائمة بالمطلوب لكل خدمة', 'A checklist for each service'), tx('أقرب مكتب على الخريطة', 'The nearest office on the map'), tx('مصادر وتواريخ مراجعة حيث تتوفر', 'Sources and review dates where available')] },
     { id: 'transit', liveId: 'transit', icon: Train, shot: SHOTS.transit, shotAlt: tx('شاشة المواصلات في رفيق', 'The transit screen in Rafeeq'), title: tx('مواصلاتك', 'Getting around'), body: tx('المترو والقطارات وسوبر جيت والنقل العام والمواقف، من مكان واحد.', 'Metro, trains, SuperJet, public transport and stands, from one place.'), points: [tx('رحلتك بالمترو: المحطات والتحويلات والتذكرة', 'Your metro trip: stations, transfers and the fare'), tx('قطارات وسوبر جيت بمواعيدها', 'Trains and SuperJet with their times'), tx('أقرب محطة أو موقف ليك', 'The nearest station or stand to you')] },
     { id: 'ask', liveId: 'ask', icon: Users, shot: SHOTS.home, shotAlt: tx('الصفحة الرئيسية في رفيق وفيها اسأل مجرب', 'The Rafeeq home screen with Ask Someone Who Tried'), title: tx('اسأل مجرب', 'Ask someone who tried'), body: tx('سؤالك غالبًا حد جرّبه قبلك. اسأل ناس راحت وخلّصت، وشارك تجربتك لما تخلّص.', 'Someone has usually tried it before you. Ask people who went and got it done, and share yours after.'), points: [tx('تجارب حقيقية من مستخدمين', 'Real experiences from users'), tx('اسأل قبل ما تتحرك', 'Ask before you set out')] },
     { id: 'expenses', liveId: 'expenses', icon: Wallet, title: tx('مصروفاتك', 'Your spending'), body: tx('سجّل مصروفك في ثواني، وشوف صرفت كام النهاردة وكام طول الشهر.', 'Log an expense in seconds, and see what today and the month cost you.'), points: [tx('مصروفات النهاردة على الرئيسية', "Today's spending on the home screen"), tx('ميزانية وتصنيفات على مزاجك', 'A budget and categories your way')] }
@@ -253,16 +257,18 @@ export default function SiteLanding() {
     [SHOTS.transit, tx('المواصلات', 'Transit')]
   ]
 
+  // Nav links only to sections that actually render: #screens exists only with mockups,
+  // #support only when support is on — a nav link to a missing section is a dead tap.
   const links = [
     ['#features', tx('المزايا', 'Features')],
-    ['#screens', tx('شوف التطبيق', 'See the app')],
+    showMockups && ['#screens', tx('شوف التطبيق', 'See the app')],
     ['#how', tx('إزاي تبدأ', 'Get started')],
     cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')],
-    ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
+    cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
   ].filter(Boolean)
 
   const FAQ = [...customFaqs,
-    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، الأقسام الأساسية مجانية وبتشتغل من غير حساب.', 'Yes. The core sections are free and work without an account.')],
+    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، رفيق مجاني وبيشتغل من غير حساب.', 'Yes. Rafeeq is free and works without an account.')],
     [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من المصدر الرسمي قبل أي إجراء.', 'No. Rafeeq is independent and not part of any government body. Check the official source before acting.')],
     [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت».', 'Tap Download, open the file, allow installs from your browser if asked, then Install.')],
     [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('المصحف بعد أول تحميل وبيانات التطبيق الأساسية شغالين من غير نت. تحديث الأسعار والمواعيد محتاج نت.', 'The Mushaf after its first download and the core app data work offline. Price and timetable updates need a connection.')],
@@ -295,6 +301,7 @@ export default function SiteLanding() {
             {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="rs-nav-side">
+            <button type="button" onClick={switchLang} className="rs-lang-btn" lang={en ? 'ar' : 'en'} aria-label={tx('Switch to English', 'التبديل للعربية')}>{en ? 'العربية' : 'English'}</button>
             <span className="rs-nav-download">
               <DownloadLink {...download} />
             </span>
@@ -321,9 +328,9 @@ export default function SiteLanding() {
             <div className="rs-cta-row">
               <DownloadLink {...download} big />
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
-              <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>
+              {showMockups && <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>}
             </div>
-            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث.','Requires Android 7 or newer.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('لأندرويد 7 أو أحدث، ولسه مفيش نسخة آيفون.','For Android 7 or newer; there is no iPhone version yet.')} <a className="rs-inline-link" href={en ? '/en/install.html' : '/install.html'}>{tx('خطوات التثبيت','Install steps')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')], [Lock, tx('بياناتك على موبايلك', 'Your data stays on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
@@ -431,7 +438,7 @@ export default function SiteLanding() {
         <div className="rs-wrap rs-final-inner">
           <img src="/brand/rafeeq-icon-light.svg" width="72" height="72" alt="" />
           <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل خطوة', 'Take Rafeeq with you at every step')}</h2>
-          <p className="rs-lead">{tx('مجاني، خفيف، وبيشتغل من غير حساب.', 'Free, light, and works without an account.')}</p>
+          <p className="rs-lead">{tx('مجاني وبيشتغل من غير حساب.', 'Free, and works without an account.')}</p>
           <div className="rs-cta-row rs-cta-center">
             <DownloadLink {...download} big />
             <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
@@ -481,16 +488,16 @@ export default function SiteLanding() {
             {!!socials.length && <div className="rs-socials">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a}>{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
           </div>
           <nav className="rs-footer-links" aria-label={tx('روابط رفيق', 'Rafeeq links')}>
-            <a href="/privacy.html">{tx('سياسة الخصوصية', 'Privacy policy')}</a>
+            <a href={en ? '/en/privacy.html' : '/privacy.html'}>{tx('سياسة الخصوصية', 'Privacy policy')}</a>
             <a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a>
-            <a href="/terms.html">{tx('شروط الاستخدام', 'Terms of use')}</a>
-            <a href="/install.html">{tx('خطوات التثبيت', 'Install steps')}</a>
-            <a href="/help/">{tx('المساعدة','Help')}</a>
-            <a href="/about/">{tx('عن رفيق','About Rafeeq')}</a>
+            <a href={en ? '/en/terms.html' : '/terms.html'}>{tx('شروط الاستخدام', 'Terms of use')}</a>
+            <a href={en ? '/en/install.html' : '/install.html'}>{tx('خطوات التثبيت', 'Install steps')}</a>
+            <a href={en ? '/en/help/' : '/help/'}>{tx('المساعدة','Help')}</a>
+            <a href={en ? '/en/about/' : '/about/'}>{tx('عن رفيق','About Rafeeq')}</a>
             <a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a>
           </nav>
         </div>
-        <p className="rs-copy">© {new Date().getFullYear()} رفيق — معاك في كل خطوة</p>
+        <p className="rs-copy">© {new Date().getFullYear()} {tx('رفيق — معاك في كل خطوة', 'Rafeeq — with you at every step')}</p>
       </footer>
 
       {installHelp && <div className="rs-install" role="dialog" aria-modal="true" onClick={event => { if (event.target === event.currentTarget) closeInstallHelp() }} aria-labelledby="install-help-title">

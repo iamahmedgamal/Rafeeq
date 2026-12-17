@@ -73,10 +73,10 @@ function LoadingScreen({ admin = false, inline = false }) {
   const dark = savedTheme === 'dark' || savedTheme === 'amoled' ? true : savedTheme === 'system' ? !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches : false
   // Inline: a chunk loading inside a screen that already painted gets one line and a small mark,
   // never the viewport, so opening a lazy screen does not look like the app restarting.
-  if (inline) return <div role="status" dir="rtl" className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" style={{ color: dark ? '#94a3b8' : '#64748b' }}>
+  if (inline) return <div role="status" dir="rtl" className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" style={{ color: dark ? '#8fa8ac' : '#5e787d' }}>
     <img src="/icon.svg" alt="" width="24" height="24" className="h-6 w-6"/>
     <p className="text-sm">{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
-    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#64748b' : '#94a3b8' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
+    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#5e787d' : '#8fa8ac' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
   </div>
   return <div role="status" dir="rtl" className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: dark ? '#091D20' : '#F4F7F5' }}>
     <style>{'@keyframes rf-open-sweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}'}</style>
@@ -84,8 +84,8 @@ function LoadingScreen({ admin = false, inline = false }) {
     <span aria-hidden="true" className="block h-[3px] w-24 overflow-hidden rounded-full" style={{ background: dark ? 'rgba(255,255,255,0.15)' : 'rgba(18,63,70,0.15)' }}>
       <span className="block h-full w-1/2 rounded-full" style={{ background: dark ? '#BDE5D9' : '#123F46', animation: 'rf-open-sweep 1.4s ease-in-out infinite' }} />
     </span>
-    <p className="text-sm" style={{ color: dark ? '#94a3b8' : '#64748b' }}>{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
-    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#64748b' : '#94a3b8' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
+    <p className="text-sm" style={{ color: dark ? '#8fa8ac' : '#5e787d' }}>{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
+    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#5e787d' : '#8fa8ac' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
   </div>
 }
 

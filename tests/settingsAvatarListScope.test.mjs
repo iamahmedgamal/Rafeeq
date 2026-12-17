@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 const src = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
 
 test('the avatar count says it counts this session, not the published list', () => {
-  assert.match(src, /أفاتارات مخصصة من الداشبورد \(\{customAvatars\.length\} في الجلسة دي\)/)
+  assert.match(src, /at\('أفاتارات مخصصة من الداشبورد \(\{n\} في الجلسة دي\)',\{n:customAvatars\.length\}\)/)
 })
 
 test('an empty avatar list says the published list was not read here', () => {

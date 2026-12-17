@@ -14,7 +14,7 @@ test('the ticket pane does not call the filter empty before the list read lands'
 
 test('the list still wins when it has rows, whatever the read state says', () => {
   const src = read('src/AdminDesk.jsx')
-  assert.match(src, /\{list\.length\?'اختار محادثة من القائمة\.':listState===/)
+  assert.match(src, /\{at\(list\.length\?'اختار محادثة من القائمة\.':listState===/)
 })
 
 test('a saved staff change says the list it cleared was cleared', () => {

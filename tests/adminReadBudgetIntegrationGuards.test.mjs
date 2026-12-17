@@ -13,7 +13,7 @@ test('queued navigation retains cache semantics; explicit refresh is the only fo
 })
 test('only settings reads consult the live draft guard and manual reload is explicit',()=>{
  assert.ok(admin.includes("requested.has('settings')&&(settingsLoadGuard.current.review||settingsLoadGuard.current.dirty"))
- assert.ok(admin.includes("onClick={()=>loadStatic(false,['settings'])}>إعادة قراءة الإعدادات"))
+ assert.ok(admin.includes("onClick={()=>loadStatic(false,['settings'])}>{at(at('إعادة قراءة الإعدادات من الخادم'))}"))
 })
 test('hidden parent and ticket views unsubscribe, cleanup invalidates callbacks',()=>{
  assert.ok(admin.includes('if(!role||!pageVisible)return'))

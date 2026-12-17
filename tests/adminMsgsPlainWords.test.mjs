@@ -18,14 +18,14 @@ test('no raw field names in the Arabic explanation', () => {
 test('an unread count names its state instead of a dash', () => {
   // changed on purpose: «مش متاح» covered a read that failed and a read that had not run with the
   // same words. The screen now names each state, so the assertion checks that both counts stay gated.
-  assert.match(audience, /sources\.tokens==='ready'\?pushCount:\(sources\.tokens==='error'\?'القراءة فشلت':'لسه ما اتقرأتش'\)/, 'the push count names its state')
-  assert.match(audience, /sources\.users==='ready'\?users\.length:\(sources\.users==='error'\?'القراءة فشلت':'لسه ما اتقرأتش'\)/, 'so does the loaded-users count')
+  assert.match(audience, /sources\.tokens==='ready'\?pushCount:\(sources\.tokens==='error'\?at\('القراءة فشلت'\):at\('لسه ما اتقرأتش'\)\)/, 'the push count names its state')
+  assert.match(audience, /sources\.users==='ready'\?users\.length:\(sources\.users==='error'\?at\('القراءة فشلت'\):at\('لسه ما اتقرأتش'\)\)/, 'so does the loaded-users count')
   assert.ok(!audience.includes("'—'"), 'and no bare dash stands in for a value anywhere on the screen')
 })
 
 test('the health badge says what it counts', () => {
-  assert.match(health, /مفيش أخطاء · \$\{dataWarningSummary\.distinct\} قيمة مش منشورة رسميًا/, 'warnings are named with their number')
-  assert.match(health, /\$\{dataIssues\.length\} خطأ/, 'errors are named with their number')
+  assert.match(health, /at\('مفيش أخطاء · \{n\} قيمة مش منشورة رسميًا',\{n:dataWarningSummary\.distinct\}\)/, 'warnings are named with their number')
+  assert.match(health, /at\('\{n\} خطأ\{detail\}',\{n:dataIssues\.length/, 'errors are named with their number')
   assert.match(health, /مفيش أخطاء ولا تحذيرات/, 'and a clean screen says so plainly')
   assert.ok(!health.includes("'الفحوص الهيكلية ناجحة'"), 'no green success badge that ignores the warnings')
 })

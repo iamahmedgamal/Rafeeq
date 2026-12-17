@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { getSavedLang } from '../utils/i18nData'
 import SourcesLink from './SourcesLink'
 import { Bus, ChevronDown } from 'lucide-react'
 import { GOVERNORATE_TARIFFS, governorateTariff } from '../data/governorateTariffs'
 import { arDate } from '../utils/dateFormat.js'
 import { trEn } from '../utils/i18nContent.js'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 const GOVS = GOVERNORATE_TARIFFS.map(t => t.gov)
 const STORE_KEY = 'rfq_gov_tariff'
@@ -13,8 +16,8 @@ export default function GovTariffCard({ lang = 'ar' }) {
   const [gov, setGov] = useState(() => {
     try {
       const saved = localStorage.getItem(STORE_KEY)
-      return saved && GOVS.includes(saved) ? saved : 'القاهرة'
-    } catch { return 'القاهرة' }
+      return saved && GOVS.includes(saved) ? saved : ts('القاهرة')
+    } catch { return ts('القاهرة') }
   })
   const rec = governorateTariff(gov)
   const pick = g => { setGov(g); try { localStorage.setItem(STORE_KEY, g) } catch {} }

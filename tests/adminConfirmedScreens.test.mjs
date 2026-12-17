@@ -40,7 +40,7 @@ test('a thank-you is only said for the sends the service accepted', () => {
   assert.ok(checkAt > 0, 'the screen reads the answer it got')
   assert.ok(checkAt < saidAt, 'and only then says the thank-you was sent')
   assert.equal(screen.includes('${uids.length} مستخدم.`'), false, 'the count is not the number of people it tried to reach')
-  assert.ok(screen.includes('${outcome.sent} طلب إرسال'), 'it says what the service accepted, not what was asked')
+  assert.ok(screen.includes('{sent} طلب إرسال') && screen.includes('sent:outcome.sent'), 'it says what the service accepted, not what was asked')
 })
 
 test('a cleared barcode miss leaves the list only once the server no longer has it', () => {

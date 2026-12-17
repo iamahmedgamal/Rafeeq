@@ -1,7 +1,10 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
+import { getSavedLang } from '../utils/i18nData'
 import {trEn} from '../utils/i18nContent'
 import { arDate } from '../utils/dateFormat'
 import {railKey, searchRailJourneys} from '../utils/railJourneySearch'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 // Finds a recorded train by station pair or by number in the saved catalogue and books nothing: the button goes
 // to the official ENR portal. It prints no fare. The one price on this tab comes from the dated read below, so a
@@ -119,7 +122,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     {search && <>
       {search.date && <div className="rounded-xl border border-line bg-paper p-3 text-sm dark:border-night-line dark:bg-night">
         <p className="font-bold">{trEn('اتأكد من المقاعد ليوم', lang)} <bdi>{search.date}</bdi></p>
-        {(search.from || search.to || search.number) && <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{[search.from && `${trEn('من', lang)} ${search.from}`, search.to && `${trEn('إلى', lang)} ${search.to}`, search.number && `${trEn('قطار', lang)} ${search.number}`].filter(Boolean).join(' · ')}</p>}
+        {(search.from || search.to || search.number) && <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{[search.from && ts('{clock} {ampm}', {clock: trEn('من', lang), ampm: search.from}), search.to && ts('{clock} {ampm}', {clock: trEn('إلى', lang), ampm: search.to}), search.number && ts('{clock} {ampm}', {clock: trEn('قطار', lang), ampm: search.number})].filter(Boolean).join(' · ')}</p>}
         <p className="my-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('استخدم نفس الاختيارات على بوابة السكة الحديد.', lang)}</p>
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">{trEn('شوف المقاعد في الحجز الرسمي', lang)}</a>
       </div>}
@@ -135,7 +138,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
           run. The line sits under the filters and on top of the results it describes, never above the form, so
           nobody reads it as a note about results that have not appeared yet. */}
       <p data-testid="rail-catalogue-note" className="text-xs font-bold leading-6 text-slate-600 dark:text-slate-300">{trEn('دي نتايج من الدليل المحفوظ في التطبيق، مش جدول النهارده: فيه قطارات هنا مش في جدول اليوم اللي فوق، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
-      {results.length > 0 && <p data-testid="rail-result-count" className="text-xs font-bold text-slate-600 dark:text-slate-300"><bdi>{results.length}</bdi> {lang === 'en' ? 'journeys' : 'رحلة'}</p>}
+      {results.length > 0 && <p data-testid="rail-result-count" className="text-xs font-bold text-slate-600 dark:text-slate-300"><bdi>{results.length}</bdi> {lang === 'en' ? 'journeys' : ts('رحلة')}</p>}
       {results.map(journey => {
         const stops = journey.stopsAr?.length > 1 ? journey.stopsAr : [journey.originAr || journey.origin, journey.destinationAr || journey.destination]
         return <article key={journey.key} className="space-y-2 border-t border-line pt-3 text-sm dark:border-night-line">
@@ -143,7 +146,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
           <p>{journey.originAr || journey.origin} ← {journey.destinationAr || journey.destination}</p>
           {journey.segmentOnly && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('القطار بيعدّي على المحطتين في المسار المسجّل. اتأكد من الميعاد والسعر في الحجز الرسمي.', lang)}</p>}
           {/* The times were read for the catalogue's own day, not for the day typed in the field. */}
-          {journey.priceTravelDate && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('المواعيد من قراءة يوم', lang)} <bdi>{arDate(journey.priceTravelDate)}</bdi>{journey.priceTravelDate < today ? ` — ${trEn('اليوم ده عدّى، فدي مواعيد مسجلة مش مواعيد النهارده', lang)}` : ''}</p>}
+          {journey.priceTravelDate && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('المواعيد من قراءة يوم', lang)} <bdi>{arDate(journey.priceTravelDate)}</bdi>{journey.priceTravelDate < today ? ts(' — {pastDayNote}', {pastDayNote: trEn('اليوم ده عدّى، فدي مواعيد مسجلة مش مواعيد النهارده', lang)}) : ''}</p>}
           {journey.departAr && journey.arriveAr && <p>{trEn('قيام', lang)} <bdi>{journey.departAr}</bdi> · {trEn('وصول', lang)} <bdi>{journey.arriveAr}</bdi></p>}
           <details open={numberOnly || undefined} className="rounded-xl border border-line px-3 py-2 dark:border-night-line">
             <summary className="cursor-pointer font-bold">{trEn('محطات المسار المسجّل', lang)} ({stops.length})</summary>

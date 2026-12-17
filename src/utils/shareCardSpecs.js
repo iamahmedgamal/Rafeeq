@@ -1,6 +1,7 @@
 // Pure builders for shareable info cards. No DOM, no personal data: only public values passed in.
 // A spec is { tag, title, subtitle, rows:[{label,value,hint?}], footnote }.
 import { rateSourceNote } from './rateSourceNote.js'
+import { SITE_ORIGIN } from '../site/siteOrigin.js'
 
 export const MAX_ROWS = 9
 const clean = v => String(v ?? '').replace(/\s+/g, ' ').trim()
@@ -49,6 +50,47 @@ export function stepsCardSpec({ title = '', steps = [], source = '' } = {}) {
     rows: steps.map(clean).filter(Boolean).map((s, i) => ({ label: s, value: String(i + 1), numbered: true })),
     footnote: 'راجع الجهة الرسمية قبل ما تروح، الإجراءات بتتغير.',
   }
+}
+
+// One train result: number, route, day, departure/arrival/duration, then the class fares
+// exactly as the booking answer printed them. Seats are not put on the card: they change
+// by the minute and a shared screenshot would state them as fact long after.
+export function trainCardSpec({ no = '', from = '', to = '', dateLabel = '', depart = '', arrive = '', duration = '', classes = [] } = {}) {
+  const rows = []
+  if (clean(depart)) rows.push({ label: 'قيام', value: clean(depart) })
+  if (clean(arrive)) rows.push({ label: 'وصول', value: clean(arrive) })
+  if (clean(duration)) rows.push({ label: 'المدة', value: clean(duration) })
+  for (const row of Array.isArray(classes) ? classes : []) {
+    const label = clean(row?.label || row?.name)
+    const value = clean(row?.value || row?.fare)
+    if (label && value) rows.push({ label, value })
+  }
+  const route = [clean(from), clean(to)].filter(Boolean).join(' ← ')
+  return {
+    tag: 'قطار',
+    title: [clean(no) && `قطار ${clean(no)}`, route].filter(Boolean).join(' · '),
+    subtitle: clean(dateLabel),
+    rows,
+    footnote: 'المقاعد والأسعار ممكن تتغير، اتأكد وقت الحجز من موقع سكك حديد مصر.',
+  }
+}
+
+// The text that travels with the image: the result in words, then the generic
+// download link. Public data only — the spec itself holds nothing personal.
+export function specShareText(spec) {
+  const v = validateSpec(spec)
+  if (!v.ok) return ''
+  const s = v.spec
+  const lines = [`*${clean(s.title)}* — رفيق`]
+  if (clean(s.subtitle)) lines.push(clean(s.subtitle))
+  for (const row of s.rows) {
+    if (row.numbered) lines.push(`${clean(row.value)}. ${clean(row.label)}`)
+    else if (clean(row.value)) lines.push(`${clean(row.label)}: ${clean(row.value)}`)
+    else lines.push(clean(row.label))
+  }
+  if (s.truncated) lines.push('والباقي جوه التطبيق')
+  lines.push(`حمّل رفيق مجانًا: ${SITE_ORIGIN}/`)
+  return lines.join('\n')
 }
 
 // Returns {ok, spec, reason}. A card with no rows or no title is never rendered.

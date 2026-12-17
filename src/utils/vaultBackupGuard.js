@@ -4,6 +4,7 @@
 //
 // Nothing here touches the vault or the screen. It takes a count and a timestamp and answers, so it
 // can be tested in node and called from the delete flow and from the vault screen.
+import { vt } from './vaultI18n.js'
 
 // When the user last exported a vault backup. Absent means never, which is the case that matters.
 export const VAULT_BACKUP_MARK_KEY = 'rfq_vault_backup_at'
@@ -39,22 +40,22 @@ export function shouldWarnBeforeWipe({ documents = 0, lastBackupAt = 0, now = Da
 // Egyptian colloquial, and the count reads the way a person says it: واحد, مستندين, ٣-١٠ مستندات,
 // eleven and up takes the singular again. Western digits throughout.
 const documentsPhrase = (count) => {
-  if (count === 1) return 'مستند واحد'
-  if (count === 2) return 'مستندين'
-  if (count >= 3 && count <= 10) return `${count} مستندات`
-  return `${count} مستند`
+  if (count === 1) return vt('مستند واحد')
+  if (count === 2) return vt('مستندين')
+  if (count >= 3 && count <= 10) return vt('{count} مستندات', { count })
+  return vt('{count} مستند', { count })
 }
 
 // The one line to show before the vault is erased, or nothing when there is nothing to warn about.
 export function wipeWarningLine(documents = 0) {
   const count = Number(documents) || 0
   if (count <= 0) return null
-  return `عندك ${documentsPhrase(count)} في الخزنة، والنسخة الوحيدة على التليفون. نزّل نسخة احتياطية الأول؟`
+  return vt('عندك {documents} في الخزنة، والنسخة الوحيدة على التليفون. نزّل نسخة احتياطية الأول؟', { documents: documentsPhrase(count) })
 }
 
 // The quieter line for the vault screen, for a user who has documents and has not exported in a while.
 export function staleBackupLine({ documents = 0, lastBackupAt = 0, now = Date.now(), staleDays = BACKUP_STALE_DAYS } = {}) {
   if (!shouldWarnBeforeWipe({ documents, lastBackupAt, now, staleDays })) return null
-  return 'آخر نسخة احتياطية من الخزنة قديمة. نزّل نسخة جديدة تحسباً لأي حاجة.'
+  return vt('آخر نسخة احتياطية من الخزنة قديمة. نزّل نسخة جديدة تحسباً لأي حاجة.')
 }
 

@@ -37,8 +37,8 @@ test('an empty or missing message falls back too', () => {
 
 test('the dashboard uses these lines on the payment paths', () => {
   const source = readFileSync(new URL('../src/AdminPromos.jsx', import.meta.url), 'utf8')
-  assert.match(source, /familySyncNotice\(data\.familySynced\)/, 'the approval answer is read')
-  assert.match(source, /familySyncNotice\(j\.familySynced\)/, 'the status update answer is read')
+  assert.match(source, /familySyncNotice\(data\.familySynced, lang\)/, 'the approval answer is read')
+  assert.match(source, /familySyncNotice\(j\.familySynced, lang\)/, 'the status update answer is read')
   assert.doesNotMatch(source, /'خطأ: ' \+ e\.message/, 'the raw browser message is gone')
-  assert.match(source, /serverFailureLine\(e, 'تحديث حالة الطلب ما تمش\. جرّب تاني\.'\)/)
+  assert.match(source, /serverFailureLine\(e, at\('تحديث حالة الطلب ما تمش\. جرّب تاني\.'\), lang\)/)
 })

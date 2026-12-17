@@ -19,17 +19,17 @@ test('a year that is not four digits blocks the save', () => {
 
 test('the form takes the month by name, the year out loud, and the first day from a date picker', () => {
   const screen = readFileSync(new URL('../src/admin/AdminHijri.jsx', import.meta.url), 'utf8')
-  assert.match(screen, /HIJRI_MONTHS_AR\.map\(\(name, index\) => <option key=\{name\} value=\{String\(index \+ 1\)\}>\{name\}<\/option>\)/, 'the month is picked by its Arabic name')
+  assert.match(screen, /HIJRI_MONTHS_AR\.map\(\(name, index\) => <option key=\{name\} value=\{String\(index \+ 1\)\}>\{at\(name\)\}<\/option>\)/, 'the month is picked by its Arabic name')
   assert.doesNotMatch(screen, /الشهر \(1 لـ 12\)/, 'the bare number field is gone')
-  assert.match(screen, /السنة الهجرية<input className=\{inputCls\} inputMode="numeric" placeholder="1448"/, 'the year is a field of its own, not guessed')
-  assert.match(screen, /أول يوم<DateInput className=\{inputCls\} aria-label="أول يوم في الشهر" value=\{dmyToIso\(form\.start\)\}/, 'the first day is the app date picker, not the browser field')
+  assert.match(screen, /\{at\('السنة الهجرية'\)\}<input className=\{inputCls\} inputMode="numeric" placeholder="1448"/, 'the year is a field of its own, not guessed')
+  assert.match(screen, /\{at\('أول يوم'\)\}<DateInput className=\{inputCls\} aria-label=\{at\('أول يوم في الشهر'\)\} value=\{dmyToIso\(form\.start\)\}/, 'the first day is the app date picker, not the browser field')
   assert.doesNotMatch(screen, /type="date"/, 'the browser date field is banned in this app')
   assert.match(screen, /saveBlockedReason\(revision, startIso, firstWrite, form\.hy\)/, 'the gate is told the year')
 })
 
 test('the form says the whole sentence before the click', () => {
   const screen = readFileSync(new URL('../src/admin/AdminHijri.jsx', import.meta.url), 'utf8')
-  assert.match(screen, /هتحفظ \$\{formMonthName\} \$\{form\.hy\}، أول يومه \$\{arDate\(startIso\)\}\./, 'month, year and first day in words')
+  assert.match(screen, /at\('هتحفظ \{month\} \{year\}، أول يومه \{date\}\.',\{month:at\(formMonthName\),year:form\.hy,date:arDate\(startIso,lang\)\}\)/, 'month, year and first day in words')
   assert.match(screen, /<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">\{preview\}<\/p>/, 'the sentence is what the form shows')
   assert.equal(arDate(dmyToIso(isoToDmy('2027-02-08'))), '8 فبراير 2027', 'the words are the day the picker holds')
 })

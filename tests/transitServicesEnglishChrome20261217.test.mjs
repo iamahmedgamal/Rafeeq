@@ -1,0 +1,117 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { EN_TRANSIT_SERVICES_CHROME, transitServicesText } from '../src/utils/transitServicesI18n.js'
+
+// Transit & government-services chrome coverage (Ahmed, 17 Dec 2026): every Arabic UI
+// string on the transit screens and the government-services screens — web and native —
+// must have an English entry. Station/office/city proper names come from data, not from
+// these literals, and stay Arabic beside the English chrome by decision.
+const ARABIC = /[\u0600-\u06FF]/
+const WEB_FILES = [
+  'src/components/Transit.jsx', 'src/components/TrainsSearch.jsx',
+  'src/components/TrainsFilters.jsx', 'src/components/MetroRouteSummary.jsx',
+  'src/components/MicrobusLines.jsx', 'src/components/BusLiveTrips.jsx',
+  'src/components/BusRowParts.jsx', 'src/components/CommunityTransit.jsx',
+  'src/components/NileBusCard.jsx', 'src/components/TransportPrices.jsx',
+  'src/components/GovTariffCard.jsx', 'src/components/NearestOffice.jsx',
+  'src/components/RailJourneyFinder.jsx', 'src/components/EnrDayBoard.jsx',
+  'src/components/EnrSeatCheck.jsx', 'src/components/TransitMap.jsx',
+  'src/components/TransferTips.jsx',
+]
+const NATIVE_ROOT = '../../native-widgets/app/src/main/java/eg/rafeeq/app'
+const NATIVE_FILES = [
+  ...fs.readdirSync(new URL(`${NATIVE_ROOT}/transit/ui/`, import.meta.url))
+    .filter(f => f.endsWith('.kt')).map(f => `transit/ui/${f}`),
+  'services/ui/ServicesScreen.kt',
+]
+
+function literals(text) {
+  const clean = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+  const out = []
+  for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+    const s = m[1] ?? m[2] ?? m[3]
+    if (ARABIC.test(s)) out.push(s)
+  }
+  for (const m of clean.matchAll(/>([^<>{}]+)</g)) {
+    const s = m[1].trim()
+    if (ARABIC.test(s) && s.length > 1) out.push(s)
+  }
+  return out
+}
+// A fragment of a nested template is not a string the user ever sees alone; its full
+// sentence is in the dictionary as a {placeholder} template.
+// Also excluded: extractor captures that span code between two quotes (they contain
+// real newlines and JS keywords); the Arabic literals inside them are scanned separately.
+const isFragment = s =>
+  s.length === 1 || // single-letter search-normalization mappings (إ→ا), never display text
+  s.startsWith(')}') || s.startsWith('])') || s.startsWith('}') || s.startsWith('"') || s.trimStart().startsWith(':') || s.includes('\\n') ||
+  s.includes('\n') || /(?:^|\s)(?:const|let|return|function)\s/.test(s) || s.includes('.includes(') || s.includes(')?ts(') ||
+  (s.includes('${') && (s.split('${').length !== s.split('}').length))
+const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
+  .replace(/\{[^}]+\}/g, '{}').trim()
+
+test('every transit/services chrome string in web + native has an English entry', () => {
+  const dictNorm = new Set(Object.keys(EN_TRANSIT_SERVICES_CHROME).map(norm))
+  const missing = []
+  let checked = 0
+  const scan = (label, text) => {
+    for (const s of new Set(literals(text))) {
+      if (isFragment(s)) continue
+      checked += 1
+      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
+    }
+  }
+  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
+  // The web government-services screen is the Services() component inside App.jsx.
+  const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
+  const start = app.indexOf('function Services(')
+  const end = app.indexOf('\nfunction Emergency(', start)
+  assert.ok(start >= 0 && end > start, 'Services() component not found in App.jsx')
+  scan('App.jsx Services()', app.slice(start, end))
+  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
+  assert.ok(checked >= 900, `only ${checked} chrome strings scanned — extractor broke`)
+  assert.deepEqual(missing, [])
+})
+
+test('dictionary is complete, clean English, placeholders preserved', () => {
+  const entries = Object.entries(EN_TRANSIT_SERVICES_CHROME)
+  assert.ok(entries.length >= 1037, `entries ${entries.length}`)
+  for (const [ar, en] of entries) {
+    assert.ok(!ARABIC.test(en), `Arabic leaked into English value for: ${ar}`)
+    const arPh = new Set([...ar.matchAll(/\{(\w+)\}/g)].map(m => m[1]))
+    for (const m of en.matchAll(/\{(\w+)\}/g))
+      assert.ok(arPh.has(m[1]), `invented placeholder {${m[1]}}: ${ar}`)
+  }
+  assert.equal(transitServicesText('en', 'المترو'), 'Metro')
+  assert.equal(transitServicesText('ar', 'المترو'), 'المترو')
+  assert.equal(transitServicesText('en', 'غير رسمي'), 'Unofficial')
+})
+
+test('native mirror carries the same entries as the web dictionary', () => {
+  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/TransitServicesChrome.kt`, import.meta.url), 'utf8')
+  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
+    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
+  assert.equal(pairs.length, Object.keys(EN_TRANSIT_SERVICES_CHROME).length)
+  for (const [ar, en] of pairs) assert.equal(EN_TRANSIT_SERVICES_CHROME[ar], en, `native/web drift: ${ar}`)
+})
+
+test('screens are wired to the dictionary, not just covered by it', () => {
+  let webWired = 0
+  for (const f of WEB_FILES) {
+    const text = fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
+    webWired += (text.match(/\bts\(/g) || []).length + (text.match(/\btrEn\(/g) || []).length
+  }
+  const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
+  const seg = app.slice(app.indexOf('function Services('), app.indexOf('\nfunction Emergency('))
+  webWired += (seg.match(/\bts\(/g) || []).length
+  assert.ok(webWired >= 600, `web wired call sites ${webWired}`)
+  let nativeWired = 0
+  for (const f of NATIVE_FILES)
+    nativeWired += (fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8')
+      .match(/TransitServicesChrome\.tr\(/g) || []).length
+  assert.ok(nativeWired >= 300, `native wired call sites ${nativeWired}`)
+  // trEn itself consults the transit/services dictionary, so pre-existing
+  // trEn() call sites on these screens translate too.
+  assert.equal(transitServicesText('ar', 'المترو'), 'المترو')
+})

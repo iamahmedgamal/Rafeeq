@@ -104,7 +104,7 @@ test('every paged foot names the list it counts', () => {
   const screens = ['src/admin/AdminUsers.jsx', 'src/admin/AdminAI.jsx', 'src/admin/AdminGrowth.jsx']
   for (const f of screens) {
     const src = read(f)
-    assert.match(src, /<FootLine at=\{[a-zA-Z]+Page\.at\} label="/, `${f}: the foot says which list the count belongs to`)
+        assert.match(src, /<FootLine at=\{[a-zA-Z]+Page\.at\}( lang=\{lang\})? label=(?:"|\{at\(')/, `${f}: the foot says which list the count belongs to`)
     assert.match(src, /import FootLine from '\.\/FootLine'/, `${f}: imports the shared foot line`)
   }
 })

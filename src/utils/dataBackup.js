@@ -1,10 +1,12 @@
 import { randomSaltB64, deriveVaultKey, encryptJSON, decryptJSON } from './vaultCrypto.js'
-import { EXPENSES_KEY, EXPENSES_SETTINGS_KEY } from './expensesStore.js'
+import { EXPENSES_KEY, EXPENSES_SETTINGS_KEY, EXPENSES_DELETED_KEY } from './expensesStore.js'
 
 // Encrypted on-device backup of Expenses data, so people can move to a new phone.
 // Nothing is uploaded. The vault has its own backup and is not included here.
+// The deletion tombstones travel with the rows they delete, or a restored
+// backup would resurrect every expense deleted before it was made.
 export const BACKUP_KEYS = Object.freeze([
-  EXPENSES_KEY, EXPENSES_SETTINGS_KEY
+  EXPENSES_KEY, EXPENSES_SETTINGS_KEY, EXPENSES_DELETED_KEY
 ])
 const FORMAT = 'rafeeq-data-backup'
 const ITER = 310000
@@ -35,8 +37,17 @@ export async function restoreDataBackup(text, password, storage = globalThis.loc
     let parsed
     try { parsed = JSON.parse(raw) } catch { throw new Error('bad_file') }
     if (typeof raw !== 'string' || !parsed || typeof parsed !== 'object' ||
-        Array.isArray(parsed) !== (key === EXPENSES_KEY)) throw new Error('bad_file')
+        Array.isArray(parsed) !== (key === EXPENSES_KEY || key === EXPENSES_DELETED_KEY)) throw new Error('bad_file')
     pending.push({key, raw, previous: storage.getItem(key)})
+  }
+  // A backup made before tombstones travelled has no deleted key. Restoring
+  // its rows over this device's tombstones would strip the very rows being
+  // restored, so the snapshot is authoritative: no tombstones in the file
+  // means none after the restore, removed in the same all-or-nothing write.
+  if (Object.prototype.hasOwnProperty.call(data, EXPENSES_KEY) &&
+      !Object.prototype.hasOwnProperty.call(data, EXPENSES_DELETED_KEY) &&
+      storage.getItem(EXPENSES_DELETED_KEY) != null) {
+    pending.push({key: EXPENSES_DELETED_KEY, raw: '[]', previous: storage.getItem(EXPENSES_DELETED_KEY)})
   }
   // Validate every section first. localStorage has no transactions.
   const written = []

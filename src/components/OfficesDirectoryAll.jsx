@@ -3,8 +3,9 @@ import {OFFICE_COUNTS,OFFICE_TOTAL} from '../data/officesIndex'
 import {publishedPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import PlaceLocationQuality from './PlaceLocationQuality'
-import {trEn} from '../utils/i18nContent'
+import {trEn, officeDisplayName} from '../utils/i18nContent'
 import SourcesLink from './SourcesLink'
+import {latinDigitsDeep} from '../utils/digits.js'
 
 // ترتيب الأقسام زي ما اتحدد. العدد جاي من ملف الأعداد، مش من تحميل الصفوف.
 const ORDER=[
@@ -13,14 +14,14 @@ const ORDER=[
   {cat:'notary',label:'الشهر العقاري'},
   {cat:'health',label:'الصحة'},
   {cat:'electricity',label:'الكهرباء'},
-  {cat:'rta',label:'المرور'},
+  {cat:'traffic',label:'المرور'},
   {cat:'water',label:'المياه'},
   {cat:'directorate',label:'المديريات'},
   {cat:'gas',label:'الغاز'},
   {cat:'civil',label:'الأحوال المدنية'},
   {cat:'tax',label:'الضرائب'}
 ]
-const EXTRA_LABEL={health_teaching:'مستشفيات تعليمية',labour_training:'تدريب العمالة',moss:'القوى العاملة',police:'الشرطة',school:'مدارس (دليل المكاتب)',passport:'الجوازات',government:'جهات حكومية',ambulance:'الإسعاف',post:'البريد',labour_abroad:'العمل بالخارج',courts:'المحاكم',traffic:'المرور (مكاتب)',other:'أقسام تانية'}
+const EXTRA_LABEL={health_teaching:'مستشفيات تعليمية',labour_training:'تدريب العمالة',moss:'التضامن الاجتماعي',rta:'الضرائب العقارية',police:'الشرطة',school:'مدارس (دليل المكاتب)',passport:'الجوازات',government:'جهات حكومية',ambulance:'الإسعاف',post:'البريد',labour_abroad:'العمل بالخارج',courts:'المحاكم',other:'أقسام تانية'}
 const PAGE=40
 
 // الصفوف بتتحمّل عند فتح القسم بس، ملف لوحده لكل قسم.
@@ -39,17 +40,22 @@ const LOADERS={
 }
 
 function Row({r,lang}){
+  const [warn,setWarn]=useState(false)
   const point=publishedPoint(r.id)
   const pub=PUBLISHED_ADDRESSES[r.id]
   const address=r.address||pub?.address||''
   return <li data-testid="office-all-row" className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
-    <b className="block break-words text-[13px]">{r.name}</b>
+    <b className="block break-words text-[13px]">{officeDisplayName(r,lang)}</b>
     {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
     {address&&<p className="mt-1 break-words">{address}</p>}
     {pub&&!r.address&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{trEn('العنوان من:',lang)} <a href={pub.src} target="_blank" rel="noopener noreferrer" className="underline">{trEn('كتيب وزارة العدل',lang)}</a> <bdi className="rf-num">· {trEn('ص',lang)} {pub.page}</bdi></p>}
     {point&&<div className="mt-1 space-y-1">
       <PlaceLocationQuality place={{...r,lat:point.lat,lng:point.lng,coord_quality:point.q,category:point.c}} lang={lang} showHint={false} testId="office-all-quality"/>
-      <a data-testid="office-all-map" href={`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold underline">{trEn('افتح الخريطة',lang)}</a>
+      {point.c==='community'&&!warn
+        ?<button type="button" data-testid="office-all-route-unofficial" onClick={()=>setWarn(true)} className="text-xs font-bold underline">{trEn('ابدأ المسار',lang)}</button>
+        :point.c==='community'
+        ?<span data-testid="office-all-route-warning" role="alert" className="block rounded-xl border border-amber-300 bg-amber-50 p-2 leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">{trEn('النقطة دي غير رسمية، من بيانات المستخدمين. راجع العنوان قبل ما تتحرك.',lang)} <a data-testid="office-all-map" href={`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`} target="_blank" rel="noopener noreferrer" className="font-bold underline">{trEn('فهمت، افتح الاتجاهات',lang)}</a> <button type="button" onClick={()=>setWarn(false)} className="font-bold underline">{trEn('إلغاء',lang)}</button></span>
+        :<a data-testid="office-all-map" href={`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold underline">{trEn('ابدأ المسار',lang)}</a>}
     </div>}
   </li>
 }
@@ -67,7 +73,7 @@ export default function OfficesDirectoryAll({lang='ar'}){
   const [shown,setShown]=useState({})
   const load=cat=>{
     if(rows[cat]||!LOADERS[cat])return
-    LOADERS[cat]().then(m=>setRows(v=>({...v,[cat]:m.ROWS}))).catch(()=>setRows(v=>({...v,[cat]:[]})))
+    LOADERS[cat]().then(m=>setRows(v=>({...v,[cat]:m.ROWS.map(row=>latinDigitsDeep(row))}))).catch(()=>setRows(v=>({...v,[cat]:[]})))
   }
   const toggle=(cat,isOpen)=>{if(isOpen){setOpen(cat);setShown(v=>v[cat]?v:{...v,[cat]:PAGE});load(cat)}else if(open===cat)setOpen('')}
   return <details data-testid="offices-all" className="rounded-2xl border border-line bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2">

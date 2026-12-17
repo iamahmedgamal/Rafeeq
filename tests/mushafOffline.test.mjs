@@ -286,13 +286,13 @@ test('the download card renders that sentence and it is silent when the type is 
   assert.ok(note.includes('if (!show) return null'), 'renders nothing unless it is shown')
   // The warning must name the card's one primary control, whatever it is called in that state, so it
   // cannot point at the weaker button underneath it.
-  assert.ok(note.includes('${label}'), 'names the primary control by the label it is given')
+  assert.ok(note.includes('«{label}»') && note.includes('{label: (label)}'), 'names the primary control by the label it is given')
   assert.ok(w.includes('label={mushafPrimaryLabel}'), 'and the card passes that label in')
   assert.ok(!note.includes('تحميل المصحف كاملاً'), 'never points at the secondary download button')
   assert.ok(note.includes('هتقرأ بعدها من غير نت'), 'says what happens after the download')
   assert.ok(!note.includes('السبب'), 'no separate reason line under it')
-  assert.ok(w.includes(": 'هتبدأ من الفاتحة'"), 'with no bookmark the card says where reading starts')
-  assert.ok(w.includes('كمّل من ${wirdResumeLabel(readResume)}'), 'with a bookmark it says to carry on from that page')
+  assert.ok(w.includes('wt("هتبدأ من الفاتحة")'), 'with no bookmark the card says where reading starts')
+  assert.ok(w.includes('wt("كمّل من {label}", {label: (wirdResumeLabel(readResume))})'), 'with a bookmark it says to carry on from that page')
   for (const word of ['connection.type', 'navigator', 'WebView', 'Wi-Fi API']) {
     assert.ok(!note.includes(word), `the sentence stays free of ${word}`)
   }

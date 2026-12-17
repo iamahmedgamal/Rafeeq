@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { lastReadLabel, nextReadSnapshot } from './lastRead'
+import { adminText } from './adminI18n.js'
 
 // The read state a screen already keeps, with the time of its last finished read beside it. A screen that holds its
 // state with useState('idle') swaps that call for this one and keeps writing setState('ready') exactly as before;
@@ -12,14 +13,14 @@ export function useReadState(initial = 'idle') {
 
 // «آخر قراءة: 23:18». After a failed read the same time is shown, but it says ناجحة, because the failed attempt is
 // the card's own state line and this line must not contradict it.
-export default function LastRead({ at, state = 'ready', className = '' }) {
+export default function LastRead({ at, state = 'ready', className = '', lang = 'ar' }) {
   const label = lastReadLabel(at)
   if (!label) return null
   return (
     <p className={'text-xs leading-6 text-slate-500 dark:text-slate-400 ' + className}>
-      {state === 'error' ? 'آخر قراءة ناجحة: ' : 'آخر قراءة: '}
+      {adminText(lang, state === 'error' ? 'آخر قراءة ناجحة: ' : 'آخر قراءة: ')}
       {/* The time is isolated and left-to-right: in an RTL line «20:19» reads as 2019, and the clock is Cairo's. */}
-      <bdi dir="ltr">{label}</bdi> بتوقيت القاهرة
+      <bdi dir="ltr">{label}</bdi> {adminText(lang, 'بتوقيت القاهرة')}
     </p>
   )
 }

@@ -1,7 +1,8 @@
 // Rafeeq admin design system — shared building blocks for every dashboard page.
 // One card style, one table style, one stat style, one chart style, so pages look like one product.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownUp, Inbox } from 'lucide-react'
+import { adminText } from './adminI18n'
 
 export const cx = (...a) => a.filter(Boolean).join(' ')
 
@@ -15,9 +16,9 @@ export function PageHeader({ title, subtitle, actions, equalActions = false }) {
   )
 }
 
-export function Card({ title, subtitle, actions, children, className = '', pad = true }) {
+export function Card({ title, subtitle, actions, children, className = '', pad = true, dir }) {
   return (
-    <section className={cx('rf-a-card rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-2', className)}>
+    <section dir={dir} className={cx('rf-a-card rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-2', className)}>
       {(title || actions) && (
         <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3 dark:border-night-line">
           <div className="min-w-0">
@@ -57,10 +58,11 @@ export function Badge({ tone = 'neutral', children, className = '' }) {
 }
 
 const nf = new Intl.NumberFormat('en-US')
-export const fmtNum = n => (n === null || n === undefined || Number.isNaN(n) ? '—' : nf.format(Math.round(n)))
+// An unread number says «لسه», never a dash: a dash reads as zero or as nothing-to-see (dashboard rule, 16 Dec).
+export const fmtNum = (n, lang = 'ar') => (n === null || n === undefined || Number.isNaN(n) ? adminText(lang, 'لسه') : nf.format(Math.round(n)))
 
 // A KPI tile: label, big number, optional delta vs previous period and a footnote.
-export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon, tone = 'brand', onClick }) {
+export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon, tone = 'brand', onClick, lang = 'ar' }) {
   const up = typeof delta === 'number' && delta > 0
   const down = typeof delta === 'number' && delta < 0
   const Tag = onClick ? 'button' : 'div'
@@ -68,7 +70,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
   const unread = value === '\u2014'
   const numeric = /^[\d.,%+\-\u2014\s]+$/.test(String(value ?? ''))
   return (
-    <Tag onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-between gap-3 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
+    <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-between gap-3 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
       <div className="flex items-center gap-1.5">
         {Icon && <Icon size={14} aria-hidden="true" className="shrink-0 text-slate-600 dark:text-slate-500" />}
         <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
@@ -78,9 +80,9 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
           216px card with 142px of content look empty. */}
       <div className="my-auto min-w-0">
         {unread
-          ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">لسه ما اتحمّلش</p>
-          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')} dir="ltr" style={{ textAlign: 'right' }}>{value}</p>}
-        {sample && <p className="rf-a-stat-sample mt-1 text-[13px] font-medium leading-tight text-slate-500 dark:text-slate-400">عينة من {sample}</p>}
+          ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">{adminText(lang, 'لسه ما اتحمّلش')}</p>
+          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')} dir="ltr" style={{ textAlign: 'end' }}>{value}</p>}
+        {sample && <p className="rf-a-stat-sample mt-1 text-[13px] font-medium leading-tight text-slate-500 dark:text-slate-400">{adminText(lang, 'عينة من {sample}', { sample })}</p>}
         {(delta !== undefined || foot) && (
           <p className="rf-a-stat-foot mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
             {typeof delta === 'number' && <span className={cx('font-semibold rf-num', up && 'text-emerald-700 dark:text-mint', down && 'text-rose-700 dark:text-rose-300')} dir="ltr">{up ? '▲' : down ? '▼' : '•'} {Math.abs(delta)}{deltaLabel || ''}</span>}
@@ -108,7 +110,7 @@ export function Skeleton({ className = '' }) {
 }
 
 // Sortable, searchable table. columns: [{key, label, render?, sort?, align?, width?}]
-export function DataTable({ label = 'جدول البيانات', columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false, cardRender, loading = false }) {
+export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false, cardRender, loading = false }) {
   const [sort, setSort] = useState(initialSort || null)
   const [page, setPage] = useState(0)
   const sorted = useMemo(() => {
@@ -117,13 +119,21 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
     const val = col?.sort || (r => r[sort.key])
     return [...rows].sort((a, b) => {
       const x = val(a), y = val(b)
-      const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), 'ar')
+      const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), lang === 'en' ? 'en' : 'ar')
       return sort.dir === 'asc' ? c : -c
     })
   }, [rows, sort, columns])
   const pages = Math.max(1, Math.ceil(sorted.length / pageSize))
   const currentPage = Math.min(page, pages - 1)
   useEffect(() => setPage(previous => Math.min(previous, pages - 1)), [pages])
+  // A new row set (a filter or search changed) starts at page one: staying on page three of a
+  // different list hides its first rows. The signature is the row keys, so a re-render carrying
+  // the same rows - the common inline-array case - never resets the page under the reader.
+  const rowSignature = useMemo(() => { try { return rows.map(r => String(rowKey(r))).join('\u0001') } catch { return '' } }, [rows, rowKey])
+  const lastSignature = useRef(rowSignature)
+  useEffect(() => {
+    if (lastSignature.current !== rowSignature) { lastSignature.current = rowSignature; setPage(0) }
+  }, [rowSignature])
   const view = sorted.slice(currentPage * pageSize, (currentPage + 1) * pageSize)
   // A first load is not an empty table. Until rows arrive the table draws its own shape as skeleton rows, so the
   // page never flashes «no data» and the layout does not jump when the rows land (same rule the rest of the admin
@@ -147,17 +157,17 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
             </tbody>
           </table>
         </div>
-        <p className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400">بيتحمّل…</p>
+        <p className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400">{adminText(lang,'بيتحمّل…')}</p>
       </div>
     )
-    return empty || <Empty title="لا توجد بيانات بعد" />
+    return empty || <Empty title={adminText(lang,'لا توجد بيانات بعد')} />
   }
   return (
     <div>
-      {cardRender&&<ul className="divide-y divide-line/70 md:hidden dark:divide-night-line/70" aria-label={label} data-testid="data-cards">
+      {cardRender&&<ul className="divide-y divide-line/70 md:hidden dark:divide-night-line/70" aria-label={label || adminText(lang,'جدول البيانات')} data-testid="data-cards">
         {view.map(r=><li key={rowKey(r)}><div role={onRowClick?'button':undefined} tabIndex={onRowClick?0:undefined} onClick={onRowClick?()=>onRowClick(r):undefined} onKeyDown={onRowClick?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onRowClick(r)}}:undefined} className={cx('px-4 py-3',onRowClick&&'cursor-pointer active:bg-paper dark:active:bg-night')}>{cardRender(r)}</div></li>)}
       </ul>}
-      <div role="region" aria-label={label} tabIndex={0} className={cx(cardRender&&'hidden md:block','max-w-full overflow-x-auto focus-visible:outline-offset-[-2px]')}>
+      <div role="region" aria-label={label || adminText(lang,'جدول البيانات')} tabIndex={0} className={cx(cardRender&&'hidden md:block','max-w-full overflow-x-auto focus-visible:outline-offset-[-2px]')}>
         <table className="w-full min-w-[640px] border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-xs text-slate-500 dark:border-night-line dark:text-slate-400">
@@ -175,7 +185,7 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
           <tbody>
             {view.map(r => (
               <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cx('border-b border-line/70 last:border-0 dark:border-night-line/70', onRowClick && 'rf-press-row cursor-pointer hover:bg-paper dark:hover:bg-night')}>
-                {columns.map(c => <td key={c.key} className={cx('px-4 text-nile dark:text-slate-200', dense ? 'py-2' : 'py-3', c.align === 'end' && 'text-end')}>{c.render ? c.render(r) : (r[c.key] ?? '—')}</td>)}
+                {columns.map(c => <td key={c.key} className={cx('px-4 text-nile dark:text-slate-200', dense ? 'py-2' : 'py-3', c.align === 'end' && 'text-end')}>{c.render ? c.render(r) : (r[c.key] === null || r[c.key] === undefined || r[c.key] === '' ? adminText(lang, 'لسه') : r[c.key])}</td>)}
               </tr>
             ))}
           </tbody>
@@ -183,10 +193,10 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
       </div>
       {pages > 1 && (
         <div className="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-slate-500 dark:border-night-line">
-          <span role="status" className="rf-num">{fmtNum(currentPage * pageSize + 1)}–{fmtNum(Math.min(sorted.length, (currentPage + 1) * pageSize))} من {fmtNum(sorted.length)}</span>
+          <span role="status" className="rf-num">{fmtNum(currentPage * pageSize + 1)}–{fmtNum(Math.min(sorted.length, (currentPage + 1) * pageSize))} {lang==='en'?'of':'من'} {fmtNum(sorted.length)}</span>
           <div className="flex gap-1">
-            <Button size="sm" onClick={() => setPage(currentPage - 1)} disabled={currentPage === 0}>السابق</Button>
-            <Button size="sm" onClick={() => setPage(currentPage + 1)} disabled={currentPage >= pages - 1}>التالي</Button>
+            <Button size="sm" onClick={() => setPage(currentPage - 1)} disabled={currentPage === 0}>{adminText(lang,'السابق')}</Button>
+            <Button size="sm" onClick={() => setPage(currentPage + 1)} disabled={currentPage >= pages - 1}>{adminText(lang,'التالي')}</Button>
           </div>
         </div>
       )}
@@ -197,9 +207,9 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
 // ----- charts (single series: one hue, the brand color; values on hover) -----
 
 // Daily column chart. data: [{x:'2026-11-01', y:3}]
-export function ColumnChart({ data, height = 168, label = '', valueLabel = '', emptyText = 'لا توجد بيانات في الفترة دي' }) {
+export function ColumnChart({ lang = 'ar', data, height = 168, label = '', valueLabel = '', emptyText }) {
   const [hover, setHover] = useState(null)
-  if (!data.length || data.every(d => !d.y)) return <Empty title={emptyText} />
+  if (!data.length) return <Empty title={emptyText || adminText(lang,'لا توجد بيانات في الفترة دي')} />
   const max = Math.max(1, ...data.map(d => d.y))
   const W = 640, H = height, padB = 22, padT = 10, padX = 4, padL = 30
   const bw = (W - padL - padX) / data.length
@@ -235,9 +245,10 @@ export function ColumnChart({ data, height = 168, label = '', valueLabel = '', e
 }
 
 // Sorted horizontal bars for a breakdown. items: [{label, value, hint?}]
-export function BarList({ items, total, emptyText = 'لا توجد بيانات', format = fmtNum, sort = true, scaleToTotal = false }) {
-  const rows = sort ? items.filter(i => i.value > 0).sort((a, b) => b.value - a.value) : items.filter(i => i.value >= 0)
-  if (!rows.length || rows.every(r => !r.value)) return <Empty title={emptyText} />
+export function BarList({ lang = 'ar', items, total, emptyText, format = fmtNum, sort = true, scaleToTotal = false }) {
+  const positive = items.filter(i => i.value > 0)
+  const rows = sort ? (positive.length ? positive.sort((a, b) => b.value - a.value) : items.filter(i => i.value >= 0)) : items.filter(i => i.value >= 0)
+  if (!rows.length) return <Empty title={emptyText || adminText(lang,'لا توجد بيانات')} />
   const sum = total ?? rows.reduce((s, r) => s + r.value, 0)
   const max = Math.max(1, ...rows.map(r => r.value))
   return (
@@ -248,7 +259,7 @@ export function BarList({ items, total, emptyText = 'لا توجد بيانات'
             <span className="truncate font-medium text-nile dark:text-slate-200">{r.label}{r.hint && <span className="ms-1.5 text-xs font-normal text-slate-600">{r.hint}</span>}</span>
             <span className="shrink-0 text-slate-500 rf-num dark:text-slate-400" dir="ltr"><b className="font-semibold text-nile dark:text-white">{format(r.value)}</b> · {sum ? Math.round((r.value / sum) * 100) : 0}%</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full rounded-full bg-brand dark:bg-brand-light" style={{ width: `${scaleToTotal ? Math.min(100, Math.max(0, sum ? (r.value / sum) * 100 : 0)) : Math.max(2, (r.value / max) * 100)}%` }} /></div>
+          <div className="h-2 overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full rounded-full bg-brand dark:bg-brand-light" style={{ width: `${scaleToTotal ? Math.min(100, Math.max(0, sum ? (r.value / sum) * 100 : 0)) : r.value ? Math.max(2, (r.value / max) * 100) : 0}%` }} /></div>
         </li>
       ))}
     </ul>

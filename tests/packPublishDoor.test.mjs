@@ -140,8 +140,8 @@ test('the screen never shows a publish state before the read that produces it', 
   const screen = readFileSync(new URL('../src/admin/AdminPacks.jsx', import.meta.url), 'utf8')
   // the count and the table only exist inside the ready branch
   const ready = screen.slice(screen.indexOf("indexState === 'ready'"))
-  assert.match(ready, /منشور \{publishedCount\} من \{rows\.length\}/)
-  assert.ok(screen.indexOf('منشور {publishedCount}') > screen.indexOf("indexState === 'ready'"))
+  assert.match(ready, /at\('منشور \{n\} من \{total\} باكدج\.', \{ n: publishedCount, total: rows\.length \}\)/)
+  assert.ok(screen.indexOf("at('منشور {n} من {total} باكدج.'") > screen.indexOf("indexState === 'ready'"))
   // publishing is closed until the index and the sizes have been read, and closed while any class is over the cap
   assert.match(screen, /disabled=\{busy \|\| indexState !== 'ready' \|\| blocked\}/)
   const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
