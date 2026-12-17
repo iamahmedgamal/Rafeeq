@@ -24,6 +24,7 @@ const check = process.argv.includes('--check')
 // The install push closes the page, after the last attribution: same card, same sentence and the
 // same button as the generated service pages (scripts/gen-seo.mjs), so the one page a reader reaches
 // from a credit link still offers the app without interrupting the list of credits.
+// Muse 17 Dec: no page links the APK file directly; the install page offers the download.
 const APK_URL = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
 const PUSH_LINE = 'في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت.'
 
@@ -154,7 +155,7 @@ ${files}
 <p class="credit">${esc(s.text.ar)}<span class="en">${esc(s.text.en)}</span></p>
 </div>`)
   }
-  p.push(`<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${PUSH_LINE}</p><a class="cta" href="${APK_URL}" rel="noopener">حمّل التطبيق</a></div>`)
+  p.push(`<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${PUSH_LINE}</p><a class="cta" href="/install">حمّل التطبيق</a></div>`)
   // No stored date in this line: it would be true on the day it was written and quietly false after,
   // and a wall-clock date here would turn `--check` red every day after generation. The version and
   // build above are the ones this page was actually generated against.

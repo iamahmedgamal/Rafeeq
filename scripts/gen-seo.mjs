@@ -49,20 +49,39 @@ const TAP_CSS=`@media (max-width:640px){li>a{display:inline-block;min-height:44p
 // all for passport or traffic offices - so the line keeps to what every service page can promise.
 const PUSH_DIRECTORY = 'الدليل هنا بيوصلك للخدمة. التطبيق فيه نفس الخدمات، وبيشتغل من غير إنترنت.'
 const PUSH_SERVICE = 'في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت.'
-const installPushEn = `<div class="card"><strong>Download Rafeeq for free</strong><p>The rest of the services are in the app, and it works without internet.</p><a class="cta" href="${APK_DOWNLOAD}" rel="noopener">Download the app</a></div>`
-const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${line}</p><a class="cta" href="${APK_DOWNLOAD}" rel="noopener">حمّل التطبيق</a></div>`
+// Muse 17 Dec: no page links the APK file directly; the card sends the reader to the install page.
+const installPushEn = `<div class="card"><strong>Download Rafeeq for free</strong><p>The rest of the services are in the app, and it works without internet.</p><a class="cta" href="/en/install.html">Download the app</a></div>`
+const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${line}</p><a class="cta" href="/install">حمّل التطبيق</a></div>`
+
+// The five pages that exist in both languages. Muse 17 Dec: the language switch sent an English reader to the
+// Arabic home and an Arabic reader to the English help page, so it now points at the counterpart of the page the
+// reader is on, and the two pages declare each other as hreflang alternates so a search engine pairs them.
+const LANG_PAIRS = Object.freeze({
+  '/about/': '/en/about/', '/help/': '/en/help/', '/schools/': '/en/schools/',
+  '/transit/': '/en/transit/', '/support/': '/en/support/'
+})
+const counterpartOf = (path, en) => {
+  if (en) { const ar = Object.entries(LANG_PAIRS).find(([, e]) => e === path); return ar ? ar[0] : '/' }
+  return LANG_PAIRS[path] || '/en/'
+}
+const langAlternates = (path, en) => {
+  const paired = en ? Object.values(LANG_PAIRS).includes(path) : Object.hasOwn(LANG_PAIRS, path)
+  if (!paired) return ''
+  const ar = en ? counterpartOf(path, true) : path, enPath = en ? path : counterpartOf(path, false)
+  return `<link rel="alternate" hreflang="ar" href="${ORIGIN}${ar}"><link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${ar}">`
+}
 
 function page({ path, title, desc, body, push, lang = 'ar' }) {
   const en = lang === 'en'
   const url = `${ORIGIN}${path}`
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: toLatinDigits(title), description: toLatinDigits(desc), url, inLanguage: lang, isPartOf: { '@type': 'WebSite', name: en ? 'Rafeeq' : 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
   return `<!doctype html><html lang="${lang}" dir="${en ? 'ltr' : 'rtl'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | ${en ? 'Rafeeq' : 'رفيق'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
+<title>${esc(title)} | ${en ? 'Rafeeq' : 'رفيق'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${langAlternates(path, en)}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="${en ? 'en_US' : 'ar_EG'}"><meta property="og:image" content="${ORIGIN}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og.jpg">
 <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site-motion.css"><style>${css}${TAP_CSS}</style><script type="application/ld+json">${ld}</script></head><body><main>
 ${en
-    ? '<nav><a href="/">Rafeeq</a><a href="/en/install.html">Download the app</a><a href="/en/support/">Support</a><a href="/en/help/">Help</a><a href="/en/about/">About Rafeeq</a><a href="/" lang="ar" onclick="try{localStorage.setItem(\'rfq_lang\',\'ar\')}catch(e){}">العربية</a></nav>'
-    : '<nav><a href="/">رفيق</a><a href="/install">حمّل التطبيق</a><a href="/support/">الدعم</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a><a href="/en/help/" lang="en" onclick="try{localStorage.setItem(\'rfq_lang\',\'en\')}catch(e){}">English</a></nav>'}
+    ? `<nav><a href="/">Rafeeq</a><a href="/en/install.html">Download the app</a><a href="/en/support/">Support</a><a href="/en/help/">Help</a><a href="/en/about/">About Rafeeq</a><a href="${counterpartOf(path, true)}" lang="ar" onclick="try{localStorage.setItem(\'rfq_lang\',\'ar\')}catch(e){}">العربية</a></nav>`
+    : `<nav><a href="/">رفيق</a><a href="/install">حمّل التطبيق</a><a href="/support/">الدعم</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a><a href="${counterpartOf(path, false)}" lang="en" onclick="try{localStorage.setItem(\'rfq_lang\',\'en\')}catch(e){}">English</a></nav>`}
 ${body}
 <p class="note">${en ? 'Rafeeq is an independent, unofficial Egyptian app and does not represent any government body. Always check the official source before acting.' : 'رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.'}</p>
 ${push === null ? '' : (push || (en ? installPushEn : installPush(PUSH_SERVICE)))}

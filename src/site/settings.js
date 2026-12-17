@@ -20,6 +20,22 @@ export function isRafeeqPlayLink(value) {
 
 // Ahmed 2026-12-17: no prices and no paid tier on the public site; the visitor
 // discovers it inside the app. Nothing here resolves plan prices any more.
+// The public site reads one document, settings/app, and that document also carries app-side settings a visitor has
+// no business receiving. This is the whole list the landing page may use: the copy it prints, the links it offers,
+// and the two switches that decide which sections exist. Anything the dashboard adds later is not forwarded by
+// default — a new field reaches the site only by being named here.
+export const SITE_SETTING_FIELDS = Object.freeze([
+  'apkUrl', 'playStoreUrl', 'playStoreEnabled',
+  'fbUrl', 'igUrl', 'ttUrl', 'ytUrl', 'threadsUrl', 'xUrl',
+  'landingShowFaq', 'landingShowSupport', 'customFaqs', 'supportInstapayUrl', 'supportPaypalUrl',
+  ...LANDING_COPY_KEYS, ...LANDING_COPY_KEYS.map(key => key + 'En')
+])
+
+export function siteSettingsFrom(document) {
+  const source = document && typeof document === 'object' ? document : {}
+  return Object.fromEntries(SITE_SETTING_FIELDS.filter(key => Object.hasOwn(source, key)).map(key => [key, source[key]]))
+}
+
 export function resolveLandingSettings(config, lang, fallbackApk) {
   const english = lang === 'en' // Ahmed 2026-12-17: full English site; stored English copy wins, Arabic copy never leaks into it
   const copy = Object.fromEntries(LANDING_COPY_KEYS

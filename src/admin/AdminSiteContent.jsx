@@ -1,7 +1,7 @@
 import { useAdminDraftProtection } from './useAdminDraftProtection'
 import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
-import { SITE_FEATURE_IDS, SITE_LIMITS, siteTrainDraftIssues, stampSiteReview, validateSiteContentPublication } from '../utils/siteContent'
+import { SITE_FEATURE_IDS, SITE_LIMITS, arabicInEnglishField, siteTrainDraftIssues, stampSiteReview, validateSiteContentPublication } from '../utils/siteContent'
 import { auth } from '../firebase'
 import { useModal } from '../utils/useModal'
 import { siteContentApi } from './siteContentApi'
@@ -80,6 +80,13 @@ export default function AdminSiteContent({lang='ar'}={}) {
   const setField = (id, key, value) => { setDirty(true); setFeatures(old => ({ ...old, [id]: { ...emptyFeature, ...old[id], [key]: value } })) }
   const setNote = (index, patch) => { setDirty(true); setNotes(old => old.map((row, i) => i === index ? { ...row, ...patch } : row)) }
   const propose = (value, label, restoreVersion = '') => {
+    // A refusal the operator can act on, not a silent drop: an English box holding Arabic is named field by field
+    // before the validator runs, because the validator's message is general and would leave them guessing.
+    const badEnglish = Object.entries(value?.features || {}).flatMap(([id, row]) => {
+      const field = arabicInEnglishField(row)
+      return field ? [at(LABELS[id] || id) + ' · ' + at(COPY_FIELDS[field])] : []
+    })
+    if (badEnglish.length) { setMessage(at('الحقول الإنجليزية لازم تكون بالإنجليزي. شيل العربي من: {list}', { list: badEnglish.join(' · ') })); return }
     const valid = validateSiteContentPublication(value)
     if (!valid) { setMessage(at('راجع النصوص وأرقام القطارات والتواريخ ومصدر HTTPS صالح. أي صف غير صالح بيوقف الحفظ بدل ما يتحذف.')); return }
     setMessage(''); setProposal({ value: valid, label, restoreVersion })

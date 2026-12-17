@@ -13,7 +13,7 @@ import { APK_URL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
-import { resolveLandingSettings } from './settings'
+import { resolveLandingSettings, siteSettingsFrom } from './settings'
 import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
@@ -24,7 +24,6 @@ import { getSavedLang, setSavedLang } from '../utils/i18nData.js'
 // One hour of landing settings on the device: the two documents behind the download card and the support
 // buttons change by hand, rarely, and a visitor does not need them to the second.
 const SITE_DOC_TTL_MS = 3600e3
-const SITE_PRICING_KEY = 'rfq_site_pricing_v1'
 const SITE_CFG_KEY = 'rfq_site_app_v1'
 function readCachedSiteDoc(key, now = Date.now()) {
   try {
@@ -145,7 +144,12 @@ export default function SiteLanding() {
   const live=usePublishedConfig('liveControl',liveConfiguration)
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowFaq: true, landingShowSupport: true })
-  const [pricing, setPricing] = useState(null)
+  // Muse 17 Dec: «ادعم رفيق» stays on the public site. It is switched by landingShowSupport alone, and its two
+  // destinations are site fields (supportInstapayUrl / supportPaypalUrl). The dashboard's price document is never
+  // read here and never stored on a visitor's device (Ahmed 2026-12-17: no prices and no paid tier on the public
+  // site). A missing or invalid site field falls back to the built-in official link, so no button is ever dead.
+  const supportInstapayUrl = isValidHttpsUrl(cfg.supportInstapayUrl) ? cfg.supportInstapayUrl : instapayUrlFor(null)
+  const supportPaypalUrl = isValidHttpsUrl(cfg.supportPaypalUrl) ? cfg.supportPaypalUrl : paypalUrlFor(null)
   const [androidRelease,setAndroidRelease]=useState(null)
   const [faq, setFaq] = useState(0)
   const [menu, setMenu] = useState(false)
@@ -187,12 +191,9 @@ export default function SiteLanding() {
     }).catch(()=>{})
     // The landing page is the public front door and it is opened far more often than these two settings change,
     // so a visitor within the hour is answered from the device copy instead of two reads from the free tier.
-    const cachedPricing = readCachedSiteDoc(SITE_PRICING_KEY)
-    if (cachedPricing) setPricing(cachedPricing)
     const cachedCfg = readCachedSiteDoc(SITE_CFG_KEY)
-    if (cachedCfg) setCfg(c => ({ ...c, ...cachedCfg, apkUrl: isValidHttpsUrl(cachedCfg.apkUrl) ? cachedCfg.apkUrl : APK_URL }))
-    if (!cachedPricing) getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) { setPricing(snapshot.data()); writeCachedSiteDoc(SITE_PRICING_KEY, snapshot.data()) } }).catch(() => {})
-    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
+    if (cachedCfg) { const x = siteSettingsFrom(cachedCfg); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })) }
+    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = siteSettingsFrom(d.data()); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
     return()=>controller.abort()
   }, [])
   useEffect(() => {
@@ -263,7 +264,7 @@ export default function SiteLanding() {
     showMockups && ['#screens', tx('شوف التطبيق', 'See the app')],
     ['#how', tx('إزاي تبدأ', 'Get started')],
     cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')],
-    cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
+    cfg.landingShowSupport !== false && ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
   ].filter(Boolean)
 
   const FAQ = [...customFaqs,
@@ -280,9 +281,8 @@ export default function SiteLanding() {
   const playHref = playStoreUrl
   const playSoonTop = playStoreUrl ? playTop : tx('قريبًا على', 'SOON ON')
 
-  // Support goes straight to the payment services: the same links the app resolves, from settings/pricing
-  // with the config fallback, and each method the dashboard switched off stays off here too.
-  const showSupport = cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false)
+  // Support goes straight to the payment services through the site's own two fields (Muse 17 Dec).
+  const showSupport = cfg.landingShowSupport !== false
 
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
@@ -453,8 +453,8 @@ export default function SiteLanding() {
             <p>{tx('رفيق مجاني وبيتطوّر باستمرار. لو حابب تدعم المطوّر، اختار وسيلة والدفع هيفتح عندها على طول. الدعم اختياري ومن غير مقابل.', 'Rafeeq is free and keeps improving. If you would like to support the developer, pick a method and payment opens there directly. Support is optional, with nothing in return.')}</p>
           </header>
           <div className="rs-support-grid">
-            {pricing?.instapayEnabled !== false && (
-              <a className="rs-support-btn rs-reveal" href={instapayUrlFor(pricing)} target="_blank" rel="noreferrer">
+            {supportInstapayUrl && (
+              <a className="rs-support-btn rs-reveal" href={supportInstapayUrl} target="_blank" rel="noreferrer">
                 <span className="rs-support-logo"><InstaPayLogo className="rs-instapay-logo" /></span>
                 <span className="rs-support-text">
                   <strong>{tx('ادعم بـ InstaPay', 'Support with InstaPay')}</strong>
@@ -463,8 +463,8 @@ export default function SiteLanding() {
                 <ArrowUpLeft size={22} aria-hidden="true" className="rs-support-arrow" />
               </a>
             )}
-            {pricing?.paypalEnabled !== false && (
-              <a className="rs-support-btn rs-reveal" href={paypalUrlFor(pricing)} target="_blank" rel="noreferrer">
+            {supportPaypalUrl && (
+              <a className="rs-support-btn rs-reveal" href={supportPaypalUrl} target="_blank" rel="noreferrer">
                 <span className="rs-support-logo"><PayPalLogo className="rs-paypal-logo" /></span>
                 <span className="rs-support-text">
                   <strong>{tx('ادعم بـ PayPal', 'Support with PayPal')}</strong>

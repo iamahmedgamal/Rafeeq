@@ -10,13 +10,29 @@ const landing = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.
 // both methods are off, or the pricing read failed and the row cannot say which it is.
 // A failed read must never look like «enabled».
 
-test('the support section is what the toggle controls, and pricing can still hide each button', () => {
+test('the support section is what the toggle controls, and the price document has nothing to do with it', () => {
   assert.ok(!landing.includes('href="/support/"'), 'no support page stands between the visitor and the buttons')
-  assert.match(landing, /const showSupport = cfg\.landingShowSupport !== false && \(pricing\?\.instapayEnabled !== false \|\| pricing\?\.paypalEnabled !== false\)/, 'the section needs the toggle and a payment method')
-  assert.match(landing, /href=\{instapayUrlFor\(pricing\)\}/, 'the InstaPay button resolves its link from pricing, with the config fallback')
-  assert.match(landing, /href=\{paypalUrlFor\(pricing\)\}/, 'the PayPal button resolves its link from pricing, with the config fallback')
-  assert.match(landing, /pricing\?\.instapayEnabled !== false && \(/, 'a switched-off InstaPay hides its button')
-  assert.match(landing, /pricing\?\.paypalEnabled !== false && \(/, 'a switched-off PayPal hides its button')
+  // Muse 17 Dec: the section is switched by landingShowSupport alone. It used to need a payment method from the
+  // dashboard's price document, and the public page no longer reads or stores that document at all (Ahmed
+  // 2026-12-17: no prices and no paid tier on the public site). These assertions ask the new question: the toggle
+  // is the only switch, and any surviving reference to the price document turns the test red.
+  assert.match(landing, /const showSupport = cfg\.landingShowSupport !== false\n/, 'the toggle alone decides whether the section exists')
+  assert.equal(landing.includes('pricing'), false, 'no reference to the price document survives on the public page')
+  assert.equal(/\*UrlFor\(pricing\)/.test(landing), false, 'no payment destination is resolved from the price document')
+  assert.match(landing, /const supportInstapayUrl = isValidHttpsUrl\(cfg\.supportInstapayUrl\)/, 'the InstaPay destination is a site field')
+  assert.match(landing, /const supportPaypalUrl = isValidHttpsUrl\(cfg\.supportPaypalUrl\)/, 'the PayPal destination is a site field')
+  assert.match(landing, /href=\{supportInstapayUrl\}/)
+  assert.match(landing, /href=\{supportPaypalUrl\}/)
+})
+
+test('the public page never reads the price document and never caches it on the device', () => {
+  // The guard that stops the leak coming back: the page asked for settings/pricing as a whole document, kept it in
+  // localStorage under rfq_site_pricing_v1, and handed a copy to every visitor (found 17 Dec 2026).
+  assert.equal(landing.includes("doc(db, 'settings', 'pricing')"), false, 'no read of the price document')
+  assert.equal(landing.includes('rfq_site_pricing'), false, 'no price cache key')
+  const settings = readFileSync(new URL('../src/site/settings.js', import.meta.url), 'utf8')
+  assert.ok(settings.includes('SITE_SETTING_FIELDS'), 'settings/app is read through the allow-list')
+  assert.equal(settings.includes("'pricing'"), false, 'the allow-list never forwards a price document')
 })
 
 test('the label names the footer link, not a set of buttons', () => {

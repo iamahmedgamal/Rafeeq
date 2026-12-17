@@ -36,8 +36,11 @@ test('support is two big buttons at the foot of the page, with the real logos an
   assert.ok(landing.includes('id="support"'))
   assert.ok(landing.includes('<InstaPayLogo'))
   assert.ok(landing.includes('<PayPalLogo'))
-  assert.ok(landing.includes('href={instapayUrlFor(pricing)}'))
-  assert.ok(landing.includes('href={paypalUrlFor(pricing)}'))
+  // Muse 17 Dec: the buttons keep their real logos, and their destinations now come from the site's own two fields
+  // (supportInstapayUrl / supportPaypalUrl). The page stopped resolving a destination from the dashboard's price
+  // document, so the old *UrlFor(pricing) call is what must not come back.
+  assert.ok(landing.includes('href={supportInstapayUrl}'))
+  assert.ok(landing.includes('href={supportPaypalUrl}'))
   assert.ok(landing.indexOf('id="support"') > landing.indexOf('id="faq"'), 'support sits at the foot of the page')
   assert.ok(landing.indexOf('id="support"') < landing.indexOf('rs-footer'), 'support sits above the footer')
 })

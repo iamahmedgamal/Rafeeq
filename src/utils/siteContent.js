@@ -16,6 +16,14 @@ const isDate = isValidIsoDate
 // Our own copy needs no authority, but a sentence that could be wrong about the world does: a figure, a date,
 // a price, or a claim about a government body. The test is the question a reviewer can answer in one second.
 const FACTUAL = /\d|حكوم|وزار|جهة رسمية|قانون|رسمي|بموجب|يجب|ممنوع|مسموح|جنيه|%/
+// An English field that holds Arabic is not a translation, it is the Arabic copy pasted into the wrong box, and the
+// public page prints it to an English reader as if it were English (found 17 Dec 2026). The same rule already runs on
+// the live-settings screen (AdminLiveSettings rejects Arabic in banner/card En fields); this is the site-content
+// equivalent, kept here so every writer passes through it, not only the screen.
+const ARABIC_LETTERS = /[\u0600-\u06FF]/
+export const siteEnglishFields = ['titleEn', 'bodyEn']
+export const arabicInEnglishField = (row, fields = siteEnglishFields) => fields.find(key => ARABIC_LETTERS.test(String(row?.[key] ?? ''))) || ''
+
 export const featureNeedsSource = row => [row?.title, row?.body, row?.titleEn, row?.bodyEn].some(value => typeof value === 'string' && FACTUAL.test(value))
 const STAFF_EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
@@ -38,6 +46,9 @@ export function normalizeSiteContent(raw) {
       title: text(row.title, SITE_LIMITS.title), body: text(row.body, SITE_LIMITS.body),
       titleEn: text(row.titleEn, SITE_LIMITS.title), bodyEn: text(row.bodyEn, SITE_LIMITS.body)
     }
+    // Arabic in an English field is dropped rather than stored: the page would print it to an English reader as
+    // English. The screen refuses the save outright; this is the second line of defence for any other writer.
+    for (const key of siteEnglishFields) if (arabicInEnglishField(copy, [key])) copy[key] = ''
     // An empty feature is dropped, as before. Provenance rides along only with real copy.
     if (!Object.values(copy).some(Boolean)) continue
     out.features[id] = {
@@ -106,6 +117,7 @@ export function validateSiteContentPublication(input, legacy = false) {
   for (const [id, row] of Object.entries(features)) {
     if (!SITE_FEATURE_IDS.includes(id) || !plain(row) || Object.keys(row).some(key => !allowedFeatureKeys.includes(key))) return null
     if (Object.keys(row).some(key => Object.hasOwn(limits, key) && !validText(row[key], limits[key]))) return null
+    if (arabicInEnglishField(row)) return null
     // Provenance is required on every new publication. Legacy reads keep working, which is why this sits in the !legacy branch.
     if (!legacy) {
       if (!isDate(row.reviewedAt) || row.reviewedAt > today()) return null

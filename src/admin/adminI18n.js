@@ -49,6 +49,7 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+  'الحقول الإنجليزية لازم تكون بالإنجليزي. شيل العربي من: {list}': 'English fields must be in English. Remove the Arabic from: {list}',
   // App content screen (AdminAppContent.jsx) and Community screen (AdminCommunity.jsx)
   ...ADMIN_EN_APP_CONTENT,
   ...ADMIN_EN_COMMUNITY,
