@@ -50,6 +50,12 @@ export function saveAdminLang(lang) {
 }
 export const ADMIN_EN = {
   'الحقول الإنجليزية لازم تكون بالإنجليزي. شيل العربي من: {list}': 'English fields must be in English. Remove the Arabic from: {list}',
+  // Strings added 2026-12-17 with the 44px/name sweep and the barcode delete confirmation.
+  'حدد عدد الأيام': 'Set the number of days',
+  'الساعة': 'Hour',
+  'الدقيقة': 'Minute',
+  'رابط صوت {voice}': 'Voice link for {voice}',
+  'حذف بلاغ الباركود {gtin} نهائي؟ الصف هيتشال من السجل ومفيش تراجع. لو عايز تحتفظ بيه، استخدم «شطبه».': 'Delete the barcode report {gtin} for good? The row leaves the log and nothing brings it back. To keep it, use Discard.',
   // App content screen (AdminAppContent.jsx) and Community screen (AdminCommunity.jsx)
   ...ADMIN_EN_APP_CONTENT,
   ...ADMIN_EN_COMMUNITY,
