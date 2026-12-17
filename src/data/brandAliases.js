@@ -1610,6 +1610,7 @@ export const BRAND_ALIASES = {
   'كريمنيفياniveacream': ['Nivea cream', 'كريم نيفيا Nivea cream'],
   'كيندرkinderchocolate': ['كيندر Kinder Chocolate'],
   'ليجوريliguori': ['Liguori', 'ليجوري Liguori'],
+  'kimocono': ['Froneri'],
   'dacobello': ['Daco Bello', 'Dacco bello'],
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')

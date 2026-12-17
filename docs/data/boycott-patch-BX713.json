@@ -1,0 +1,127 @@
+{
+ "batch": "BX713",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX713-001",
+   "name": "Chocapic (Nestlé breakfast cereal)",
+   "display": "Chocapic",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Société des Produits Nestlé S.A. (Switzerland) — Chocapic is carried on Nestlé's own cereals site",
+   "sources": [
+    "https://www.nestle-cereals.com/global/cereals/chocapic"
+   ],
+   "price_source": null,
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: parent — Chocapic is a Nestlé cereal, listed on Nestlé's own cereals site (nestle-cereals.com/global/cereals/chocapic, read live 17 December 2026). Nestlé is a boycotted parent (R-02).",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Chocapic» on a cereal listing. Nestlé, so the verdict is YES.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Nestlé's own brand page for the cereal; confidence high"
+  },
+  {
+   "id": "BX713-002",
+   "name": "Côte d'Or (Belgian chocolate)",
+   "display": "Côte d'Or",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Mondelez International (US) — Côte d'Or sits on Mondelez's own brand list",
+   "sources": [
+    "https://www.mondelezinternational.com/our-brands/cote-d-or/"
+   ],
+   "price_source": null,
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. factor that decided it: parent — Côte d'Or has its own page on Mondelez International's brand list (mondelezinternational.com/our-brands/cote-d-or/, read live 17 December 2026). Mondelez is a boycotted parent (R-02), read as American under the same tier the corpus already uses for Moro, Tang and Chiclets.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Côte d'Or» on a chocolate listing. Mondelez, so YES.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Mondelez's own brand page; confidence high"
+  },
+  {
+   "id": "BX713-004",
+   "name": "Kirkland Signature (Costco own brand)",
+   "display": "Kirkland Signature",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Costco Wholesale Corporation (US) — Kirkland Signature is Costco's own brand",
+   "sources": [
+    "https://www.costco.com/f/-/about-kirkland-signature"
+   ],
+   "price_source": null,
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. factor that decided it: nationality — Kirkland Signature is Costco's own brand, carried on Costco's own site as «A Costco Exclusive» (costco.com/f/-/about-kirkland-signature, read live 17 December 2026). Costco is an American company, so the brand is boycotted (R-13).",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Kirkland Signature» on a honey listing. American retailer own brand, so YES.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Costco's own brand page; confidence high"
+  },
+  {
+   "id": "BX713-006",
+   "name": "Hacendado (Mercadona own brand)",
+   "display": "Hacendado",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Mercadona S.A. (Spain) — Hacendado is Mercadona's own brand",
+   "sources": [
+    "https://info.mercadona.es/es/actualidad/mas-de-15-anos-con-hacendado-deliplus-bosque-verde-y-compy/news"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Mercadona's own page says the company began developing its own brands in 1996 «con el nacimiento de Hacendado, Bosque Verde, Deliplus y Compy» (info.mercadona.es, read live 17 December 2026). A Spanish retailer's own label: Spanish ownership is not a boycott condition, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Hacendado» on a corn flakes listing. Spanish own brand, so NO.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Mercadona's own corporate site; confidence high"
+  },
+  {
+   "id": "BX713-007",
+   "name": "Kikkoman (soy sauce, Japan)",
+   "display": "Kikkoman",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Kikkoman Corporation (Japan, Noda, Chiba)",
+   "sources": [
+    "https://www.kikkoman.com/en/corporate/about/profile/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Kikkoman's own corporate profile gives its head office as 250 Noda, Noda-shi, Chiba, Japan, and dates the company to 1917 (kikkoman.com/en/corporate/about/profile/, read live 17 December 2026). Japanese ownership is not a boycott condition, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Kikkoman» on a teriyaki sauce. Japanese, so NO.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own corporate profile; confidence high"
+  },
+  {
+   "id": "BX713-008",
+   "name": "Lee Kum Kee (oyster and soy sauces)",
+   "display": "Lee Kum Kee",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Lee Kum Kee (China/Hong Kong) — founded 1888 in Nanshui, Zhuhai, Guangdong",
+   "sources": [
+    "https://corporate.lkk.com/en/about-lkk/overview"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Lee Kum Kee's own corporate overview says the company was established by Lee Kum Sheung in Nanshui, Zhuhai, Guangdong Province of China in 1888 and shows its Hong Kong headquarters (corporate.lkk.com/en/about-lkk/overview, read live 17 December 2026). Chinese ownership is not a boycott condition, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Lee Kum Kee» on a sesame oil blend. Chinese/Hong Kong, so NO.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own corporate overview; confidence high"
+  }
+ ],
+ "note": "Six verdicts from the 557-brand gap list, each from the owner's own page. Three tokens that also sit on the gap list are not here because the corpus already withdrew their rows in BX523-A (Froneri, Kroger, Morrisons); Froneri is handled as an alias to the Kimo Cono row instead."
+}

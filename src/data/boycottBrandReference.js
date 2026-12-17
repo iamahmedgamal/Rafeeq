@@ -153,10 +153,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX102-002',
     brand: 'Cetaphil',
     company: 'Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma\'s own site',
-    tier: 'not-boycotted-verified',
+    tier: 'parent-company-rule',
     source: 'https://www.galderma.com/cetaphil',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 17 December 2026 (BX716): verdict moved NO -> YES on R-19 and R-20. The owner Galderma has an Emirati shareholder one level up: a wholly owned ADIA subsidiary co-led the consortium that bought Galderma from Nestle in October 2019, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). Ownership through ADIA is confirmed; the current percentage is not published, and that is written here rather than assumed. No row Ahmed ruled on himself was moved: this row had no earlier ruling of his.',
     tierSource: 'transcript'
   },
   {
@@ -10007,7 +10007,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.dinafarms.com/about',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Dina Farm, which folded to a key no row carried.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Dina Farm, which folded to a key no row carried. 17 December 2026 (BX717): settled by Ahmed. He ruled that Dina Farms stays not boycotted even though Dubai Holding holds 3.8% of Qalaa Holdings, which owns it, and the brief he was given carried ten sources, none of which counts the company as boycotted. The verdict is NO, the ruling is his, and the row is recorded as a named exception to R-20 rather than as a reading of it. A new case of the same shape goes to him before it is flipped.',
     tierSource: 'transcript'
   },
   {
@@ -19288,6 +19288,66 @@ export const BOYCOTT_BRAND_REFERENCE = [
     cardLineAr: 'لها فرع مسجل في إسرائيل'
   },
   {
+    id: 'BX713-001',
+    brand: 'Chocapic',
+    company: 'Société des Produits Nestlé S.A. (Switzerland) — Chocapic is carried on Nestlé\'s own cereals site',
+    tier: 'owner-ruling',
+    source: 'https://www.nestle-cereals.com/global/cereals/chocapic',
+    checkedAt: '2026-12-17',
+    note: 'Owner ruling 17 December 2026: Catalogue token «Chocapic» on a cereal listing. Nestlé, so the verdict is YES.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX713-002',
+    brand: 'Côte d\'Or',
+    company: 'Mondelez International (US) — Côte d\'Or sits on Mondelez\'s own brand list',
+    tier: 'us-parent-rule',
+    source: 'https://www.mondelezinternational.com/our-brands/cote-d-or/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Côte d\'Or» on a chocolate listing. Mondelez, so YES.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-004',
+    brand: 'Kirkland Signature',
+    company: 'Costco Wholesale Corporation (US) — Kirkland Signature is Costco\'s own brand',
+    tier: 'us-parent-rule',
+    source: 'https://www.costco.com/f/-/about-kirkland-signature',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kirkland Signature» on a honey listing. American retailer own brand, so YES.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-006',
+    brand: 'Hacendado',
+    company: 'Mercadona S.A. (Spain) — Hacendado is Mercadona\'s own brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://info.mercadona.es/es/actualidad/mas-de-15-anos-con-hacendado-deliplus-bosque-verde-y-compy/news',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hacendado» on a corn flakes listing. Spanish own brand, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-007',
+    brand: 'Kikkoman',
+    company: 'Kikkoman Corporation (Japan, Noda, Chiba)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.kikkoman.com/en/corporate/about/profile/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Kikkoman» on a teriyaki sauce. Japanese, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
+    id: 'BX713-008',
+    brand: 'Lee Kum Kee',
+    company: 'Lee Kum Kee (China/Hong Kong) — founded 1888 in Nanshui, Zhuhai, Guangdong',
+    tier: 'not-boycotted-verified',
+    source: 'https://corporate.lkk.com/en/about-lkk/overview',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lee Kum Kee» on a sesame oil blend. Chinese/Hong Kong, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX713)'
+  },
+  {
     id: 'BX72-001',
     brand: 'Scotch tape',
     company: '3M Company (US)',
@@ -20264,6 +20324,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
+    id: 'MIG462-046',
+    brand: 'Kroger',
+    company: 'The Kroger Co. (US, Cincinnati, Ohio) — Kroger is the store\'s own brand',
+    tier: 'us-parent-rule',
+    source: 'https://www.kroger.com/p/kroger-original-nice-n-cheesy-pasteurized-prepared-cheese-product/0001111001731',
+    checkedAt: '2026-12-17',
+    note: 'Withdrawn in BX523-A on the ground that Kroger is an American chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed\'s rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. 17 December 2026 (BX714).',
+    tierSource: 'verdict pass 17 Dec 2026 (BX714)'
+  },
+  {
     id: 'MIG462-047',
     brand: 'LOL Surprise',
     company: 'MGA Entertainment (United States)',
@@ -20357,6 +20427,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-01',
     note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.',
     tierSource: 'transcript'
+  },
+  {
+    id: 'MIG462-060',
+    brand: 'Morrisons',
+    company: 'Wm Morrison Supermarkets Limited (UK, Bradford), owned by Clayton, Dubilier & Rice (US) since 27 October 2021',
+    tier: 'us-parent-rule',
+    source: 'https://assets.publishing.service.gov.uk/media/62e15d018fa8f50335b35d6f/Full_text_decision.pdf',
+    checkedAt: '2026-12-17',
+    note: 'Withdrawn in BX523-A on the ground that Morrisons is a UK chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed\'s rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. The earlier row already recorded CD&R as the owner but carried it as a note, not as the deciding factor. 17 December 2026 (BX714).',
+    tierSource: 'verdict pass 17 Dec 2026 (BX714)'
   },
   {
     id: 'MIG462-061',

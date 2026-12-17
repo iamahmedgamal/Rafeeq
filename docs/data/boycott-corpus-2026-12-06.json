@@ -137,7 +137,7 @@
    "aliases": [
     "سيتافيل"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma's own site",
    "action": "correct",
    "sources": [
@@ -145,10 +145,10 @@
     "https://www.galderma.com/cetaphil"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Cetaphil is Galderma's brand (galderma.com), and Galderma is Swiss: its own contact page gives its headquarters as Zug, Switzerland, and the company has been independent since 2019. Swiss ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "tier": "parent-company-rule",
+   "tier_basis": "YES. factor that decided it: an Emirati shareholder of the brand's owner — Galderma is held by a consortium that a wholly owned subsidiary of ADIA (Abu Dhabi Investment Authority) co-led with EQT Partners when it bought Galderma from Nestle in October 2019 for CHF 10.2 billion, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). The ownership through ADIA is confirmed; the size of its current stake is not published, and the row says so rather than implying a figure. Under R-19 and R-20 an Emirati share counts controlling or not, direct or indirect, so the brand is boycotted.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
+   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 2026-12-17 (BX716): verdict moved NO -> YES on R-19 and R-20. The owner Galderma has an Emirati shareholder one level up: a wholly owned ADIA subsidiary co-led the consortium that bought Galderma from Nestle in October 2019, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). Ownership through ADIA is confirmed; the current percentage is not published, and that is written here rather than assumed. No row Ahmed ruled on himself was moved: this row had no earlier ruling of his.",
    "tierSource": "transcript",
    "display": "Cetaphil"
   },
@@ -30233,7 +30233,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Egyptian. Dina Farms' own site calls it one of Egypt's largest integrated private dairy farms, and Qalaa Holdings, an Egyptian company, lists it as a subsidiary. Egyptian ownership is not a boycott condition under the criteria. Carrefour Egypt carries the cheddar spread.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Dina Farm, which folded to a key no row carried.",
+   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Dina Farm, which folded to a key no row carried. 2026-12-17 (BX717): settled by Ahmed. He ruled that Dina Farms stays not boycotted even though Dubai Holding holds 3.8% of Qalaa Holdings, which owns it, and the brief he was given carried ten sources, none of which counts the company as boycotted. The verdict is NO, the ruling is his, and the row is recorded as a named exception to R-20 rather than as a reading of it. A new case of the same shape goes to him before it is flipped.",
    "tierSource": "transcript",
    "display": "Dina Farms"
   },
@@ -46766,7 +46766,7 @@
    "sources": [
     "https://albadeel.org/آيس-كريم-outshine-ice-cream/"
    ],
-   "note": "Froneri is the ice-cream joint venture, not a brand; its Egyptian products carry the Nestle and Cadbury brand names, which have their own rows. (BX523-A)",
+   "note": "Froneri is the ice-cream joint venture, not a brand; its Egyptian products carry the Nestle and Cadbury brand names, which have their own rows. (BX523-A) 2026-12-17 (BX713): the withdrawal is turned into a retirement that names a live row, because the catalogue carries «Froneri» as the brand on a «Kimo Cono Max Chocolate» pack. Froneri is still the joint venture and not a brand, so the token now resolves to BX601-066 Kimo Cono, which already answers YES on the Froneri owner, instead of resolving to nothing. No verdict changed.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -46780,8 +46780,9 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Froneri",
-   "withdrawn": true,
-   "withdrawal_reason": "Froneri is the ice-cream joint venture, not a brand; its Egyptian products carry the Nestle and Cadbury brand names, which have their own rows."
+   "withdrawal_reason": "Froneri is the ice-cream joint venture, not a brand; its Egyptian products carry the Nestle and Cadbury brand names, which have their own rows.",
+   "retired_into": "BX601-066",
+   "needs_review": false
   },
   {
    "id": "MIG462-031",
@@ -47212,16 +47213,17 @@
   {
    "id": "MIG462-046",
    "name": "Kroger",
-   "bo": "withdrawn",
-   "owner": "The Kroger Co. (United States)",
-   "action": "retire",
+   "bo": "yes",
+   "owner": "The Kroger Co. (US, Cincinnati, Ohio) — Kroger is the store's own brand",
+   "action": "correct",
    "sources": [
-    "https://www.thekrogerco.com/about/our-business/"
+    "https://www.kroger.com/p/kroger-original-nice-n-cheesy-pasteurized-prepared-cheese-product/0001111001731",
+    "https://www.thekrogerco.com/about/"
    ],
-   "note": "Kroger is a United States grocery chain with no Egyptian store and no pack on an Egyptian shelf. The name is the shop, not the brand. (BX523-A)",
+   "note": "Withdrawn in BX523-A on the ground that Kroger is an American chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed's rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. 2026-12-17 (BX714).",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. factor that decided it: nationality — the catalogue product under this token, «Nice 'n Cheesy Original», is Kroger's own brand: Kroger's own product page lists it as «Kroger® Original Nice'N Cheesy® Pasteurized Prepared Cheese Product» with Brand: Kroger (read live 17 December 2026), and Open Food Facts records the same barcode (0011110017314) as sold in Egypt. The Kroger Co.'s own site gives its address as 1014 Vine Street, Cincinnati, Ohio, so the brand is American and boycotted (R-13).",
+   "checkedAt": "2026-12-17",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47230,10 +47232,10 @@
     "old_source": "https://www.thekrogerco.com/about/our-business/"
    },
    "aliases": [],
-   "tierSource": "transcript",
+   "tierSource": "verdict pass 17 Dec 2026 (BX714)",
    "display": "Kroger",
-   "withdrawn": true,
-   "withdrawal_reason": "Kroger is a United States grocery chain with no Egyptian store and no pack on an Egyptian shelf. The name is the shop, not the brand."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Kroger's own product page and the company's own about page; the Egypt shelf comes from Open Food Facts on the same barcode"
   },
   {
    "id": "MIG462-047",
@@ -47611,16 +47613,17 @@
   {
    "id": "MIG462-060",
    "name": "Morrisons",
-   "bo": "withdrawn",
-   "owner": "Clayton, Dubilier & Rice (CD&R) (US (owner) / UK)",
-   "action": "retire",
+   "bo": "yes",
+   "owner": "Wm Morrison Supermarkets Limited (UK, Bradford), owned by Clayton, Dubilier & Rice (US) since 27 October 2021",
+   "action": "correct",
    "sources": [
-    "https://en.wikipedia.org/wiki/Morrisons"
+    "https://assets.publishing.service.gov.uk/media/62e15d018fa8f50335b35d6f/Full_text_decision.pdf",
+    "https://www.cdr.com/contact"
    ],
-   "note": "Morrisons is a United Kingdom grocery chain with no Egyptian store and no pack on an Egyptian shelf. (BX523-A)",
+   "note": "Withdrawn in BX523-A on the ground that Morrisons is a UK chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed's rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. The earlier row already recorded CD&R as the owner but carried it as a note, not as the deciding factor. 2026-12-17 (BX714).",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. factor that decided it: an American fund owns the brand's owner — the Competition and Markets Authority's decision records that «On 27 October 2021, Clayton, Dubilier & Rice Holdings, LLC (CD&R) acquired Wm Morrison Supermarkets Limited (Morrisons)» (CMA ME/6966/21, read live 17 December 2026), and CD&R's own contact page gives its head office as 550 Madison Avenue, New York, NY 10022 (read live the same day). A fund holding the brand's owner flips the brand, controlling or not (R-03), and the catalogue product «2 chocolate cupcakes» is recorded as sold in Egypt on Open Food Facts.",
+   "checkedAt": "2026-12-17",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47629,10 +47632,10 @@
     "old_source": "https://en.wikipedia.org/wiki/Morrisons"
    },
    "aliases": [],
-   "tierSource": "transcript",
+   "tierSource": "verdict pass 17 Dec 2026 (BX714)",
    "display": "Morrisons",
-   "withdrawn": true,
-   "withdrawal_reason": "Morrisons is a United Kingdom grocery chain with no Egyptian store and no pack on an Egyptian shelf."
+   "sourceGrade": "filing",
+   "sourceGradeBasis": "The CMA's own decision on the completed acquisition, plus CD&R's own contact page for its New York head office"
   },
   {
    "id": "MIG462-061",
@@ -59997,6 +60000,126 @@
    "tierSource": "transcript",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Flour Masters' own brands page and HMH Holding's own vertical page; confidence medium-high"
+  },
+  {
+   "id": "BX713-001",
+   "name": "Chocapic (Nestlé breakfast cereal)",
+   "display": "Chocapic",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Société des Produits Nestlé S.A. (Switzerland) — Chocapic is carried on Nestlé's own cereals site",
+   "sources": [
+    "https://www.nestle-cereals.com/global/cereals/chocapic"
+   ],
+   "price_source": null,
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: parent — Chocapic is a Nestlé cereal, listed on Nestlé's own cereals site (nestle-cereals.com/global/cereals/chocapic, read live 17 December 2026). Nestlé is a boycotted parent (R-02).",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Chocapic» on a cereal listing. Nestlé, so the verdict is YES.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Nestlé's own brand page for the cereal; confidence high"
+  },
+  {
+   "id": "BX713-002",
+   "name": "Côte d'Or (Belgian chocolate)",
+   "display": "Côte d'Or",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Mondelez International (US) — Côte d'Or sits on Mondelez's own brand list",
+   "sources": [
+    "https://www.mondelezinternational.com/our-brands/cote-d-or/"
+   ],
+   "price_source": null,
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. factor that decided it: parent — Côte d'Or has its own page on Mondelez International's brand list (mondelezinternational.com/our-brands/cote-d-or/, read live 17 December 2026). Mondelez is a boycotted parent (R-02), read as American under the same tier the corpus already uses for Moro, Tang and Chiclets.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Côte d'Or» on a chocolate listing. Mondelez, so YES.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Mondelez's own brand page; confidence high"
+  },
+  {
+   "id": "BX713-004",
+   "name": "Kirkland Signature (Costco own brand)",
+   "display": "Kirkland Signature",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Costco Wholesale Corporation (US) — Kirkland Signature is Costco's own brand",
+   "sources": [
+    "https://www.costco.com/f/-/about-kirkland-signature"
+   ],
+   "price_source": null,
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. factor that decided it: nationality — Kirkland Signature is Costco's own brand, carried on Costco's own site as «A Costco Exclusive» (costco.com/f/-/about-kirkland-signature, read live 17 December 2026). Costco is an American company, so the brand is boycotted (R-13).",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Kirkland Signature» on a honey listing. American retailer own brand, so YES.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Costco's own brand page; confidence high"
+  },
+  {
+   "id": "BX713-006",
+   "name": "Hacendado (Mercadona own brand)",
+   "display": "Hacendado",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Mercadona S.A. (Spain) — Hacendado is Mercadona's own brand",
+   "sources": [
+    "https://info.mercadona.es/es/actualidad/mas-de-15-anos-con-hacendado-deliplus-bosque-verde-y-compy/news"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Mercadona's own page says the company began developing its own brands in 1996 «con el nacimiento de Hacendado, Bosque Verde, Deliplus y Compy» (info.mercadona.es, read live 17 December 2026). A Spanish retailer's own label: Spanish ownership is not a boycott condition, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Hacendado» on a corn flakes listing. Spanish own brand, so NO.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Mercadona's own corporate site; confidence high"
+  },
+  {
+   "id": "BX713-007",
+   "name": "Kikkoman (soy sauce, Japan)",
+   "display": "Kikkoman",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Kikkoman Corporation (Japan, Noda, Chiba)",
+   "sources": [
+    "https://www.kikkoman.com/en/corporate/about/profile/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Kikkoman's own corporate profile gives its head office as 250 Noda, Noda-shi, Chiba, Japan, and dates the company to 1917 (kikkoman.com/en/corporate/about/profile/, read live 17 December 2026). Japanese ownership is not a boycott condition, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Kikkoman» on a teriyaki sauce. Japanese, so NO.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own corporate profile; confidence high"
+  },
+  {
+   "id": "BX713-008",
+   "name": "Lee Kum Kee (oyster and soy sauces)",
+   "display": "Lee Kum Kee",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Lee Kum Kee (China/Hong Kong) — founded 1888 in Nanshui, Zhuhai, Guangdong",
+   "sources": [
+    "https://corporate.lkk.com/en/about-lkk/overview"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Lee Kum Kee's own corporate overview says the company was established by Lee Kum Sheung in Nanshui, Zhuhai, Guangdong Province of China in 1888 and shows its Hong Kong headquarters (corporate.lkk.com/en/about-lkk/overview, read live 17 December 2026). Chinese ownership is not a boycott condition, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Lee Kum Kee» on a sesame oil blend. Chinese/Hong Kong, so NO.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX713)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own corporate overview; confidence high"
   }
  ],
  "batch": "BX522",
