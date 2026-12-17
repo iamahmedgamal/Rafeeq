@@ -186,14 +186,14 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
           </p>}
           {isPending && <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <div className="space-y-1">
-              <input className={inputCls} placeholder={at('مصدر القبول (رابط أو وثيقة)')} value={draft.source || ''} onChange={e => setDraft(row.id, { source: e.target.value })} />
+              <input aria-label={at('مصدر القبول (رابط أو وثيقة)')} className={inputCls} placeholder={at('مصدر القبول (رابط أو وثيقة)')} value={draft.source || ''} onChange={e => setDraft(row.id, { source: e.target.value })} />
               <Button size="sm" variant="primary" onClick={() => decide(item, 'accepted')} disabled={!!busy}>{busy === row.id ? at('بيتحفظ…') : at('قبول{award}',{award:award!==null?` (+${award})`:''})}</Button>
             </div>
             <div className="space-y-1">
               <select className={inputCls} value={draft.reason || 'no_source'} onChange={e => setDraft(row.id, { reason: e.target.value })}>
                 {Object.entries(REJECT_REASONS).map(([key, label]) => <option key={key} value={key}>{at(label)}</option>)}
               </select>
-              <input className={inputCls} placeholder={at('ملاحظة (اختياري)')} value={draft.note || ''} onChange={e => setDraft(row.id, { note: e.target.value })} />
+              <input aria-label={at('ملاحظة (اختياري)')} className={inputCls} placeholder={at('ملاحظة (اختياري)')} value={draft.note || ''} onChange={e => setDraft(row.id, { note: e.target.value })} />
               <Button size="sm" onClick={() => decide(item, 'rejected')} disabled={!!busy}>{at('رفض')}</Button>
               <Button size="sm" variant="ghost" onClick={() => discard(item, 'suggestions')} disabled={!!busy}>{at('شطبه')}</Button>
             </div>

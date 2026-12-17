@@ -92,7 +92,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     <span className="text-xs text-slate-500">{row.ts?.toDate ? arDate(row.ts.toDate(),{lang}) : ''}</span>
     <Button size="sm" onClick={loadWatchers} disabled={!!busy}>{at('المنتظرين')}{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
     {!!(watchers[row.gtin] || []).length && canClearWatchers && <>
-      <input className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder={at('اسم المنتج للإشعار (اختياري)')} maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
+      <input aria-label={at('اسم المنتج للإشعار (اختياري)')} className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder={at('اسم المنتج للإشعار (اختياري)')} maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
       <Button size="sm" variant="primary" onClick={thank} disabled={!!busy}>{at('ابعت شكر')}</Button>
     </>}
     {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}

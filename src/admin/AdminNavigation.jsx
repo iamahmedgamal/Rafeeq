@@ -61,7 +61,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
           <label className="sr-only" htmlFor={searchId}>{at('بحث في الأقسام')}</label>
           <div className="flex min-h-11 items-center gap-2 rounded-md border border-white/20 bg-white/[.06] px-2.5 focus-within:border-brand-light">
             <Search size={16} aria-hidden="true" className="shrink-0 text-white/70" />
-            <input onKeyDown={event => {
+            <input aria-label={at('ابحث عن قسم…')} onKeyDown={event => {
           if (event.key === 'Escape' && search) {
             event.preventDefault()
             event.stopPropagation()

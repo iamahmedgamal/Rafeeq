@@ -1170,7 +1170,7 @@ function AdminSession({s}){
             <label className="block text-xs font-bold text-slate-500">{at('إرسال رسالة / إشعار مباشر لهذا المستخدم:')}</label>
             <input aria-label={at('عنوان الرسالة')} className={inp} value={u360MsgTitle} onChange={e=>setU360MsgTitle(e.target.value)} placeholder={at('عنوان الرسالة (مثال: تفعيل حسابك)')}/>
             <div className="flex flex-col gap-1.5 sm:flex-row">
-              <input className={inp} value={u360MsgBody} onChange={e=>setU360MsgBody(e.target.value)} placeholder={at('نص الرسالة...')}/>
+              <input aria-label={at('نص الرسالة...')} className={inp} value={u360MsgBody} onChange={e=>setU360MsgBody(e.target.value)} placeholder={at('نص الرسالة...')}/>
               <Button className="shrink-0 whitespace-nowrap" variant="primary" disabled={saving||!u360MsgBody.trim()} onClick={()=>run(async()=>{
                 const message=captureDirectMessage({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',title:u360MsgTitle,body:u360MsgBody,lang})
                 if(!window.confirm(directMessageReview(message,lang)))return at('اتلغى إرسال الرسالة، المسودة لسه موجودة.')
@@ -1360,8 +1360,8 @@ function AdminSession({s}){
               <h3 className="font-bold text-sm">{at(at('مولّد بطاقات السوشيال ميديا'))}</h3>
               <p className="text-xs text-slate-500">{at(at('صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.'))}</p>
               <div className="grid gap-2 sm:grid-cols-2">
-                <input className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder={at('عنوان البوست الرئيسي')}/>
-                <input className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder={at('الشارة العلوية')}/>
+                <input aria-label={at('عنوان البوست الرئيسي')} className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder={at('عنوان البوست الرئيسي')}/>
+                <input aria-label={at('الشارة العلوية')} className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder={at('الشارة العلوية')}/>
                 <textarea rows={2} className={inp+' sm:col-span-2'} value={socialPostBody} onChange={e=>setSocialPostBody(e.target.value)} placeholder={at('نص البوست التفصيلي...')}/>
               </div>
               {socialPreview.url&&<img data-testid="social-card-preview" src={socialPreview.url} alt={at('معاينة بطاقة البوست قبل التحميل')} className="mx-auto block w-full max-w-[240px] rounded-xl border border-line dark:border-night-line"/>}
@@ -1471,13 +1471,13 @@ function AdminSession({s}){
                 <div className="space-y-1.5">
                   {communityTags.map((tg,idx)=>(
                     <div key={tg.id+idx} className="flex items-center gap-2">
-                      <input className={inp} value={tg.label} onChange={e=>setCommunityTags(prev=>prev.map((x,i)=>i===idx?{...x,label:e.target.value}:x))} placeholder={at('اسم الهاشتاج')}/>
+                      <input aria-label={at('اسم الهاشتاج')} className={inp} value={tg.label} onChange={e=>setCommunityTags(prev=>prev.map((x,i)=>i===idx?{...x,label:e.target.value}:x))} placeholder={at('اسم الهاشتاج')}/>
                       <button type="button" onClick={()=>setConfirmDlg({title:at('حذف الهاشتاج من المسودة؟'),message:at('«{label}» هيتشال من قائمة الهاشتاجات في المسودة دي. مفيش حاجة اتحفظت على الخادم لحد ما تدوس حفظ الإعدادات.',{label:tg.label||at('من غير اسم')}),onConfirm:()=>setCommunityTags(prev=>prev.filter((_,i)=>i!==idx))})} className="shrink-0 rounded-xl bg-rose-100 px-2.5 py-2 text-xs font-bold text-rose-700 min-h-11 sm:min-h-0">{at(at('حذف'))}</button>
                     </div>
                   ))}
                 </div>
                 <div className="flex items-center gap-2 pt-1">
-                  <input className={inp} value={newTagLabel} onChange={e=>setNewTagLabel(e.target.value)} placeholder={at('هاشتاج جديد (مثال: نصيحة، تجربة، استفسار...)')}/>
+                  <input aria-label={at('هاشتاج جديد (مثال: نصيحة، تجربة، استفسار...)')} className={inp} value={newTagLabel} onChange={e=>setNewTagLabel(e.target.value)} placeholder={at('هاشتاج جديد (مثال: نصيحة، تجربة، استفسار...)')}/>
                   <button type="button" onClick={()=>{const lbl=newTagLabel.trim();if(!lbl){setMsg(at('اكتب اسم الهاشتاج الأول، مفيش هاشتاج اتضاف.'));return}const id='tag_'+Date.now().toString(36);setCommunityTags(prev=>[...prev,{id,label:lbl,color:'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'}]);setNewTagLabel('')}} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white min-h-11 sm:min-h-0">{at(at('+ إضافة'))}</button>
                 </div>
               </div>
@@ -1512,7 +1512,7 @@ function AdminSession({s}){
 
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2.5">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">{at(at('نصوص الترحيب وإخفاء/إظهار الأقسام'))}</p>
-                <input className={inp} value={welcomeTitle} onChange={e=>setWelcomeTitle(e.target.value)} placeholder={at('سؤال الترحيب في الرئيسية (افتراضي: إيه اللي محتاج تخلصه النهارده؟)')}/>
+                <input aria-label={at('سؤال الترحيب في الرئيسية (افتراضي: إيه اللي محتاج تخلصه النهارده؟)')} className={inp} value={welcomeTitle} onChange={e=>setWelcomeTitle(e.target.value)} placeholder={at('سؤال الترحيب في الرئيسية (افتراضي: إيه اللي محتاج تخلصه النهارده؟)')}/>
                 <div className="flex flex-wrap gap-1.5">
                   {[['services','المصالح'],['transit','المواصلات'],['worship','صلاتك'],['bills','الفواتير'],['vault','الخزنة'],['schools','المدارس'],['abroad','السفر'],['community','المجتمع'],['goals','الأهداف'],['emergency','الطوارئ']].map(([tid,tlbl])=>{
                     const hidden=disabledTabs.includes(tid)

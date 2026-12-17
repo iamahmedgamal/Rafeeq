@@ -688,7 +688,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
                 <button type="button" onClick={() => setEditUser(x => ({ ...x, customTag: { label: '', bg: '#123F46', text: '#F4B942' } }))} className="min-h-11 sm:min-h-9 rounded-full bg-slate-200 px-2 py-0.5 text-xs font-bold dark:bg-slate-700">{at('مسح التاج')}</button>
               </div>
               <div className="grid grid-cols-3 gap-2">
-                <input className={inp} placeholder={at('نص التاج (مثلاً: فريق رفيق)')} value={editUser.customTag?.label || ''} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), label: e.target.value } }))} />
+                <input aria-label={at('نص التاج (مثلاً: فريق رفيق)')} className={inp} placeholder={at('نص التاج (مثلاً: فريق رفيق)')} value={editUser.customTag?.label || ''} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), label: e.target.value } }))} />
                 <input type="color" className="h-11 w-full rounded-xl sm:h-9" value={editUser.customTag?.bg || '#123F46'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), bg: e.target.value } }))} title={at('لون الخلفية')} />
                 <input type="color" className="h-11 w-full rounded-xl sm:h-9" value={editUser.customTag?.text || '#F4B942'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), text: e.target.value } }))} title={at('لون الخط')} />
               </div>

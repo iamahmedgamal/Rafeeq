@@ -100,7 +100,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                       </div>
                     </div>
                     <div className="grid gap-2 sm:grid-cols-4">
-                      <input className={inp+' sm:col-span-2'} value={tpl.title||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,title:e.target.value}:x))} placeholder={at('عنوان الإشعار')}/>
+                      <input aria-label={at('عنوان الإشعار')} className={inp+' sm:col-span-2'} value={tpl.title||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,title:e.target.value}:x))} placeholder={at('عنوان الإشعار')}/>
                       <div className="flex items-center gap-1">
                         <span className="text-xs font-bold">{at('الساعة:')}</span>
                         <input type="number" min="0" max="23" className={inp} dir="ltr" value={tpl.hour??8} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,hour:Number(e.target.value)||0}:x))}/>
@@ -111,7 +111,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                         {[['worship','يفتح: صلاتك والأذكار'],['services','يفتح: خلّص ورقك'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات'],['community','يفتح: المجتمع']].map(([k,l])=><option key={k} value={k}>{at(l)}</option>)}
                       </select>
                     </div>
-                    <input className={inp} value={tpl.body||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,body:e.target.value}:x))} placeholder={at('نص الإشعار')}/>
+                    <input aria-label={at('نص الإشعار')} className={inp} value={tpl.body||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,body:e.target.value}:x))} placeholder={at('نص الإشعار')}/>
                   </div>
                 ))}
               </div>
@@ -125,18 +125,18 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                     {[['0','يومياً'],['1','كل أحد (تذكير صيام الاثنين)'],['4','كل أربعاء (تذكير صيام الخميس)'],['6','كل جمعة (الكهف والصلاة على النبي)']].map(([k,l])=><option key={k} value={k}>{at(l)}</option>)}
                   </select>
                   <div className="flex items-center gap-1">
-                    <input type="number" min="0" max="23" className={inp} dir="ltr" value={newTplHour} onChange={e=>setNewTplHour(e.target.value)} placeholder={at('ساعة (0-23)')}/>
+                    <input aria-label={at('ساعة (0-23)')} type="number" min="0" max="23" className={inp} dir="ltr" value={newTplHour} onChange={e=>setNewTplHour(e.target.value)} placeholder={at('ساعة (0-23)')}/>
                     <span>:</span>
-                    <input type="number" min="0" max="59" className={inp} dir="ltr" value={newTplMin} onChange={e=>setNewTplMin(e.target.value)} placeholder={at('دقيقة')}/>
+                    <input aria-label={at('دقيقة')} type="number" min="0" max="59" className={inp} dir="ltr" value={newTplMin} onChange={e=>setNewTplMin(e.target.value)} placeholder={at('دقيقة')}/>
                   </div>
                 </div>
                 <div className="grid gap-2 sm:grid-cols-3">
-                  <input className={inp+' sm:col-span-2'} value={newTplTitle} onChange={e=>setNewTplTitle(e.target.value)} placeholder={at('عنوان الإشعار الذكي')}/>
+                  <input aria-label={at('عنوان الإشعار الذكي')} className={inp+' sm:col-span-2'} value={newTplTitle} onChange={e=>setNewTplTitle(e.target.value)} placeholder={at('عنوان الإشعار الذكي')}/>
                   <select className={inp} value={newTplTab} onChange={e=>setNewTplTab(e.target.value)}>
                     {[['worship','يفتح: صلاتك والأذكار'],['services','يفتح: خلّص ورقك'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات']].map(([k,l])=><option key={k} value={k}>{at(l)}</option>)}
                   </select>
                 </div>
-                <input className={inp} value={newTplBody} onChange={e=>setNewTplBody(e.target.value)} placeholder={at('نص الإشعار الذكي...')}/>
+                <input aria-label={at('نص الإشعار الذكي...')} className={inp} value={newTplBody} onChange={e=>setNewTplBody(e.target.value)} placeholder={at('نص الإشعار الذكي...')}/>
                 <button type="button" onClick={()=>{
                   if(!newTplTitle.trim()||!newTplBody.trim())return
                   setSmartTemplates(p=>[...p,{id:'tpl_'+Date.now(),cat:newTplCat,enabled:true,hour:newTplHour===''?8:Math.min(23,Math.max(0,Number(newTplHour)||0)),minute:Math.min(59,Math.max(0,Number(newTplMin)||0)),weekday:Number(newTplWeekday)||0,title:newTplTitle.trim(),body:newTplBody.trim(),targetTab:newTplTab}])
@@ -153,8 +153,8 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 <select className={inp} value={newDhikrCat} onChange={e=>setNewDhikrCat(e.target.value)}>
                   {ADHKAR_CATS.map(c=><option key={c} value={c}>{at(c)}</option>)}
                 </select>
-                <input type="number" min="1" max="100" className={inp} value={newDhikrCount} onChange={e=>setNewDhikrCount(e.target.value)} placeholder={at('عدد التكرار (مثلاً 1 أو 3)')}/>
-                <input className={inp} value={newDhikrRef} onChange={e=>setNewDhikrRef(e.target.value)} placeholder={at('المصدر / الفضل (مثلاً: صحيح مسلم)')}/>
+                <input aria-label={at('عدد التكرار (مثلاً 1 أو 3)')} type="number" min="1" max="100" className={inp} value={newDhikrCount} onChange={e=>setNewDhikrCount(e.target.value)} placeholder={at('عدد التكرار (مثلاً 1 أو 3)')}/>
+                <input aria-label={at('المصدر / الفضل (مثلاً: صحيح مسلم)')} className={inp} value={newDhikrRef} onChange={e=>setNewDhikrRef(e.target.value)} placeholder={at('المصدر / الفضل (مثلاً: صحيح مسلم)')}/>
               </div>
               <textarea rows={2} className={inp} value={newDhikrText} onChange={e=>setNewDhikrText(e.target.value)} placeholder={at('نص الذكر أو الدعاء بالتشكيل...')}/>
               <div className="flex flex-wrap gap-2">
