@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import RoleSourceError from './components/ui/RoleSourceError'
 import { useAuthRole } from './adminAuth'
+import { getSavedLang } from './utils/i18nData.js'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { liveConfiguration, liveSection } from './utils/liveControl'
@@ -60,6 +61,11 @@ function readTheme() {
 
 function LoadingScreen({ admin = false, inline = false }) {
   const [slow, setSlow] = useState(false)
+  // Muse 17 Dec: the loader and the admin gate printed Arabic in English mode. The saved language is read
+  // here the same way the theme is — before the first paint, because there is no provider above this screen.
+  const en = getSavedLang() === 'en'
+  const openLine = admin ? (en ? 'Loading the dashboard…' : 'جاري تحميل لوحة الإدارة…') : (en ? 'Opening Rafeeq…' : 'جاري فتح رفيق…')
+  const slowLine = en ? 'Still opening Rafeeq… the network may be slow.' : 'لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.'
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 8000)
     return () => clearTimeout(timer)
@@ -73,19 +79,19 @@ function LoadingScreen({ admin = false, inline = false }) {
   const dark = savedTheme === 'dark' || savedTheme === 'amoled' ? true : savedTheme === 'system' ? !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches : false
   // Inline: a chunk loading inside a screen that already painted gets one line and a small mark,
   // never the viewport, so opening a lazy screen does not look like the app restarting.
-  if (inline) return <div role="status" dir="rtl" className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" style={{ color: dark ? '#8fa8ac' : '#5e787d' }}>
+  if (inline) return <div role="status" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'} className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" style={{ color: dark ? '#8fa8ac' : '#5e787d' }}>
     <img src="/icon.svg" alt="" width="24" height="24" className="h-6 w-6"/>
-    <p className="text-sm">{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
-    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#5e787d' : '#8fa8ac' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
+    <p className="text-sm">{openLine}</p>
+    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#5e787d' : '#8fa8ac' }}>{slowLine}</p>}
   </div>
-  return <div role="status" dir="rtl" className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: dark ? '#091D20' : '#F4F7F5' }}>
+  return <div role="status" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'} className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: dark ? '#091D20' : '#F4F7F5' }}>
     <style>{'@keyframes rf-open-sweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}'}</style>
     <img src="/icon.svg" alt="" width="64" height="64" className="h-16 w-16"/>
     <span aria-hidden="true" className="block h-[3px] w-24 overflow-hidden rounded-full" style={{ background: dark ? 'rgba(255,255,255,0.15)' : 'rgba(18,63,70,0.15)' }}>
       <span className="block h-full w-1/2 rounded-full" style={{ background: dark ? '#BDE5D9' : '#123F46', animation: 'rf-open-sweep 1.4s ease-in-out infinite' }} />
     </span>
-    <p className="text-sm" style={{ color: dark ? '#8fa8ac' : '#5e787d' }}>{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
-    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#5e787d' : '#8fa8ac' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
+    <p className="text-sm" style={{ color: dark ? '#8fa8ac' : '#5e787d' }}>{openLine}</p>
+    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#5e787d' : '#8fa8ac' }}>{slowLine}</p>}
   </div>
 }
 
@@ -98,7 +104,8 @@ function AppPreview({ theme, setTheme }) {
   if (loading) return <LoadingScreen/>
   if (error) return <RoleSourceError retry={retry}/>
   if (role) return <AndroidApp theme={theme} setTheme={setTheme}/>
-  return <main dir="rtl" lang="ar" className="p-8 text-center text-sm"><p className="font-bold">معاينة التطبيق للمشرفين فقط.</p><p className="mt-2">سجّل الدخول إلى لوحة الإدارة أولاً ثم افتح المعاينة من داخلها.</p><a className="mt-4 inline-block font-bold underline" href="/">لوحة الإدارة</a></main>
+  const en = getSavedLang() === 'en'
+  return <main dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'} className="p-8 text-center text-sm"><p className="font-bold">{en ? 'The app preview is for administrators only.' : 'معاينة التطبيق للمشرفين فقط.'}</p><p className="mt-2">{en ? 'Sign in to the dashboard first, then open the preview from there.' : 'سجّل الدخول إلى لوحة الإدارة أولاً ثم افتح المعاينة من داخلها.'}</p><a className="mt-4 inline-block font-bold underline" href="/">{en ? 'Dashboard' : 'لوحة الإدارة'}</a></main>
 }
 
 function PublicDirectoryPage({kind, initialId = ''}) {
