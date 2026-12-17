@@ -41,9 +41,15 @@ jobs:
       - name: Arabic strings outside the gate's scope (report only)
         run: node scripts/i18n-outside-scope.mjs
 
+  # 18 December 2026: blocking on main, report-only everywhere else (Ahmed). Branches get pushed every ten minutes to
+  # build and shoot screenshots; a gate that stops a branch push stops the night's work over one string. The door that
+  # closes a release is main, so main is where the guard stands. The count is zero as this becomes blocking.
+  #
+  # The written exit: a commit whose message contains `i18n-gate: allow` passes the job, and the run prints a notice
+  # with that message's first line, so the log says who opened it and when. A silent bypass is not one.
   i18n-gate:
     runs-on: ubuntu-latest
-    continue-on-error: true
+    continue-on-error: ${{ github.ref_name != 'main' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -53,7 +59,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Arabic UI strings in the English widget build (report-only, prints the count)
+      - name: Does this commit ask to pass the gate?
+        id: allow
+        run: |
+          if git log -1 --pretty=%B | grep -q 'i18n-gate: allow'; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::i18n-gate passed by decision: $(git log -1 --pretty=%s)"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Arabic UI strings in the English widget build
+        if: steps.allow.outputs.allowed != 'true'
         run: node --test tests/report-only/nativeEnglishBuildHasNoNewArabic20261217.test.mjs
   check:
     runs-on: ubuntu-latest

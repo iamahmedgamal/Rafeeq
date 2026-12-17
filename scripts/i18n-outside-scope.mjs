@@ -51,6 +51,7 @@ for (const name of fs.readdirSync(path.join(ROOT, 'i18n')).filter(n => n.endsWit
 }
 
 const perFile = new Map()
+const seenByFile = new Map()
 for (const file of walk(ROOT)) {
   // A file in scope is the gate's business, and a file SKIP excludes is a dictionary, a normaliser or a data table:
   // neither is a leak. What is left is a file nobody measures.
@@ -67,8 +68,9 @@ for (const file of walk(ROOT)) {
   for (const text of kotlinStrings(src)) {
     if (arabic.test(text) && text.trim().length > 1 && !dict.has(text) && !inline.has(text)) seen.add(text)
   }
-  if (seen.size) perFile.set(path.relative(NATIVE, file), seen.size)
+  if (seen.size) { perFile.set(path.relative(NATIVE, file), seen.size); seenByFile.set(path.relative(NATIVE, file), seen) }
 }
 const total = [...perFile.values()].reduce((a, b) => a + b, 0)
+if (process.env.JSONOUT) { console.log(JSON.stringify([...perFile.entries()].map(([f,n])=>[f,n,[...seenByFile.get(f)]]))); process.exit(0) }
 console.log(`Arabic strings in files outside the gate's scope: ${total} in ${perFile.size} files`)
 for (const [f, n] of [...perFile.entries()].sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(4)} ${f}`)
