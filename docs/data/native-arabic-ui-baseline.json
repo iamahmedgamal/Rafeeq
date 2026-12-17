@@ -272,7 +272,7 @@
     }
   },
   "content": {
-    "count": 145,
+    "count": 146,
     "strings": {
       "تليفون: \\u2066$phone\\u2069": "entity-name",
       "(?<![\\\\u0621-\\\\u064A])برو(?![\\\\u0621-\\\\u064A])": "matcher: regex or character table, never displayed",
@@ -418,7 +418,8 @@
       "(أسيوط|سوهاج|المنيا|أسوان|قنا|بني سويف|الفيوم|الأقصر)": "matcher: regular expression matched against a school area, never displayed",
       "(سيناء|العريش|شرم الشيخ|طور سيناء|دهب|البحر الأحمر|الغردقة|سفاجا)": "matcher: regular expression matched against a school area, never displayed",
       "(مطروح|العلمين|الضبعة|سيوة|الوادي الجديد|الخارجة|الداخلة)": "matcher: regular expression matched against a school area, never displayed",
-      "(القاهرة|التحرير|العباسية|مدينة نصر|المعادي|التجمع|حلوان|شبرا|الساحل|النزهة|رمسيس|مصر الجديدة|السيدة زينب|المقطم|العبور|الفجالة|عين شمس|قصر العيني|سيتي ستارز|كايرو فيستيفال)": "matcher: regular expression matched against a school area, never displayed"
+      "(القاهرة|التحرير|العباسية|مدينة نصر|المعادي|التجمع|حلوان|شبرا|الساحل|النزهة|رمسيس|مصر الجديدة|السيدة زينب|المقطم|العبور|الفجالة|عين شمس|قصر العيني|سيتي ستارز|كايرو فيستيفال)": "matcher: regular expression matched against a school area, never displayed",
+      "غير مؤكد|غير معلن|غير متاح|حسب التعريفة": "matcher: NOT_AN_AMOUNT regular expression in FareDisplayLogic.kt, matched against a fare cell"
     },
     "note": "Every entry is Arabic that stays Arabic, with its reason. A string here is excluded from the ui count; a string that is neither here, nor in the dictionary, nor the Arabic branch of an if (english) pair, fails the gate."
   }
