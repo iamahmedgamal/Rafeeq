@@ -1,0 +1,470 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX601-aliases",
+ "aliases": [
+  {
+   "token": "Corona",
+   "target_row": "BX154-002",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7_(%D8%B4%D8%B1%D9%83%D8%A9)",
+   "note": "Alias to existing row BX154-002 (Corona (chocolate)); no new research, verdict carried from that row."
+  },
+  {
+   "token": "California Gardens",
+   "target_row": "BX301-003",
+   "verdict": "yes",
+   "tier": "egypt-boycott-americana",
+   "source": "https://solutions.americanafoods.com/company-history/2024/",
+   "note": "Alias to existing row BX301-003 (California Garden); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Chipsy شيبسي",
+   "target_row": "BX143-001",
+   "verdict": "yes",
+   "tier": "rafeeq-verified-family-policy",
+   "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+   "note": "Alias to existing row BX143-001 (Chipsy); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Imtenan Health Shop",
+   "target_row": "BX281-002",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://imtenan.com/pages/about-us",
+   "note": "Alias to existing row BX281-002 (Imtenan); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Lina",
+   "target_row": "BX444-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://linahfarms.com/pages/about-us",
+   "note": "Alias to existing row BX444-001 (Linah); no new research, verdict carried from that row."
+  },
+  {
+   "token": "LYCHEE Real",
+   "target_row": "BX504-003",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.lycheeegypt.com/about/",
+   "note": "Alias to existing row BX504-003 (Lychee); no new research, verdict carried from that row."
+  },
+  {
+   "token": "TIGER Excellence",
+   "target_row": "BX52-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/about-us/",
+   "note": "Alias to existing row BX52-001 (Tiger); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Tiger Excellance",
+   "target_row": "BX52-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/about-us/",
+   "note": "Alias to existing row BX52-001 (Tiger); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Tiger Excellence Lime and Coriander",
+   "target_row": "BX52-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/about-us/",
+   "note": "Alias to existing row BX52-001 (Tiger); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Tiger Excellent",
+   "target_row": "BX52-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/about-us/",
+   "note": "Alias to existing row BX52-001 (Tiger); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Tiger By Egypt Foods Group",
+   "target_row": "BX52-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/about-us/",
+   "note": "Alias to existing row BX52-001 (Tiger); no new research, verdict carried from that row."
+  },
+  {
+   "token": "ADD-ME FOOD",
+   "target_row": "BX506-002",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.add-me-eg.com/about-us/",
+   "note": "Alias to existing row BX506-002 (Add-Me); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Bonjorno Cafe",
+   "target_row": "BX84-001",
+   "verdict": "yes",
+   "tier": "owner-ruling",
+   "source": "https://www.nestle.com/media/news/nestle-signs-agreement-egyptian-instant-coffee-company-caravan",
+   "note": "Alias to existing row BX84-001 (Bonjorno); no new research, verdict carried from that row."
+  },
+  {
+   "token": "www.bonjornocafe.com",
+   "target_row": "BX84-001",
+   "verdict": "yes",
+   "tier": "owner-ruling",
+   "source": "https://www.nestle.com/media/news/nestle-signs-agreement-egyptian-instant-coffee-company-caravan",
+   "note": "Alias to existing row BX84-001 (Bonjorno); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Breadway Damfi",
+   "target_row": "BX506-004",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.damfi-eg.com/products/",
+   "note": "Alias to existing row BX506-004 (Breadway); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Damfi Breadway Selections",
+   "target_row": "BX506-004",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.damfi-eg.com/products/",
+   "note": "Alias to existing row BX506-004 (Breadway); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Danone Activia",
+   "target_row": "BX174-001",
+   "verdict": "yes",
+   "tier": "owner-ruling",
+   "source": "https://www.danone.com/",
+   "note": "Alias to existing row BX174-001 (Danone); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Dina farms juic3",
+   "target_row": "BX285-004",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.dinafarms.com/about",
+   "note": "Alias to existing row BX285-004 (Dina Farms); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Dobella Flour",
+   "target_row": "BX507-002",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000365648",
+   "note": "Alias to existing row BX507-002 (Dobella); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Dolce Sauce",
+   "target_row": "BX480-003",
+   "verdict": "yes",
+   "tier": "owner-ruling",
+   "source": "https://www.froneri.eg/brand/?brand_id=3",
+   "note": "Alias to existing row BX480-003 (Dolce); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Egypt Foods Group",
+   "target_row": "BX504-002",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/about-us/",
+   "note": "Alias to existing row BX504-002 (Egypt Foods); no new research, verdict carried from that row."
+  },
+  {
+   "token": "El Rashidi El Mizan Confectionery (S.A.E)",
+   "target_row": "BX322-003",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/",
+   "note": "Alias to existing row BX322-003 (El Rashidi El Mizan); no new research, verdict carried from that row."
+  },
+  {
+   "token": "El Rashid El Mizan",
+   "target_row": "BX322-003",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/",
+   "note": "Alias to existing row BX322-003 (El Rashidi El Mizan); no new research, verdict carried from that row."
+  },
+  {
+   "token": "El'Abd PATISSERIE",
+   "target_row": "BX96-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://elabdfoods.com/about-us",
+   "note": "Alias to existing row BX96-001 (El Abd); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Fitness Oat Business",
+   "target_row": "BX165-001",
+   "verdict": "yes",
+   "tier": "owner-ruling",
+   "source": "https://www.nestle.com/brands/allbrands/fitness",
+   "note": "Alias to existing row BX165-001 (Fitness); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Juhayna Pure",
+   "target_row": "BX289-002",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/",
+   "note": "Alias to existing row BX289-002 (Juhayna); no new research, verdict carried from that row."
+  },
+  {
+   "token": "kettle cooked potatoes",
+   "target_row": "BX540-1471",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://world.openfoodfacts.org/product/6223015761825",
+   "note": "Alias to existing row BX540-1471 (Kettle Cooked Potatoes Jalapeno); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Knor",
+   "target_row": "BX119-007",
+   "verdict": "yes",
+   "tier": "israeli-registered-subsidiary",
+   "source": "https://www.unilever.com/brands/",
+   "note": "Alias to existing row BX119-007 (Knorr); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Lychee greek yogurt",
+   "target_row": "BX504-003",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.lycheeegypt.com/about/",
+   "note": "Alias to existing row BX504-003 (Lychee); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Maybelline New York",
+   "target_row": "BX171-004",
+   "verdict": "yes",
+   "tier": "israeli-registered-subsidiary",
+   "source": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "note": "Alias to existing row BX171-004 (Maybelline); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Nestle nutrition",
+   "target_row": "MIG462-065",
+   "verdict": "yes",
+   "tier": "albadeel-boycott-list",
+   "source": "https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/",
+   "note": "Alias to existing row MIG462-065 (Nestlé); no new research, verdict carried from that row."
+  },
+  {
+   "token": "novy Torta",
+   "target_row": "BX510-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/",
+   "note": "Alias to existing row BX510-001 (Novy); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Segafredo Zanetti",
+   "target_row": "BX204-002",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.segafredo.it/en/",
+   "note": "Alias to existing row BX204-002 (Segafredo); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Siwa",
+   "target_row": "BX159-002",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.madeinegyptgate.com/factories/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%8A%D9%88%D8%A9-%D9%84%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9/",
+   "note": "Alias to existing row BX159-002 (Siwa water); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Swiss Fru Milk Almond And Cranberry",
+   "target_row": "BX511-004",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=Swiss%20Fru",
+   "note": "Alias to existing row BX511-004 (Swiss Fru); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Swiss Fru Premium Chocolate",
+   "target_row": "BX511-004",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=Swiss%20Fru",
+   "note": "Alias to existing row BX511-004 (Swiss Fru); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Twix choco hazelnut",
+   "target_row": "BX260-004",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "source": "https://www.mars.com/our-brands",
+   "note": "Alias to existing row BX260-004 (Twix); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Twix minis",
+   "target_row": "BX260-004",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "source": "https://www.mars.com/our-brands",
+   "note": "Alias to existing row BX260-004 (Twix); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Baked by Breadfast",
+   "target_row": "BX127-006",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.breadfast.com/",
+   "note": "Alias to existing row BX127-006 (Breadfast); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Really Good by Breadfast",
+   "target_row": "BX127-006",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.breadfast.com/",
+   "note": "Alias to existing row BX127-006 (Breadfast); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Essentials by Breadfast",
+   "target_row": "BX127-006",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.breadfast.com/",
+   "note": "Alias to existing row BX127-006 (Breadfast); no new research, verdict carried from that row."
+  },
+  {
+   "token": "AxMuscle",
+   "target_row": "BX511-002",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://maxmuscleelite.com/pages/about-us",
+   "note": "Alias to existing row BX511-002 (Max Muscle); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Forno Chipsy",
+   "target_row": "BX143-001",
+   "verdict": "yes",
+   "tier": "rafeeq-verified-family-policy",
+   "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+   "note": "Alias to existing row BX143-001 (Chipsy); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Krispers by Flaminco",
+   "target_row": "BX506-005",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.flamincosnacks.com/",
+   "note": "Alias to existing row BX506-005 (Flaminco); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Flamineo",
+   "target_row": "BX506-005",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.flamincosnacks.com/",
+   "note": "Alias to existing row BX506-005 (Flaminco); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Mars Wrigley",
+   "target_row": "MIG462-101",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "source": "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/",
+   "note": "Alias to existing row MIG462-101 (Wrigley); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Original Grandma's - Americana",
+   "target_row": "BX312-004",
+   "verdict": "yes",
+   "tier": "egypt-boycott-americana",
+   "source": "https://www.americanafoods.com/our-history/",
+   "note": "Alias to existing row BX312-004 (Americana); no new research, verdict carried from that row."
+  },
+  {
+   "token": "La Vach Qui Rit",
+   "target_row": "BX292-001",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.belfoodservice.com/about-us/bel-at-glance/",
+   "note": "Alias to existing row BX292-001 (La Vache Qui Rit); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Spiro Spatis",
+   "target_row": "BX56-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://www.spirospathis.com/about-spiro-spathis/",
+   "note": "Alias to existing row BX56-001 (Spiro Spathis); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Halwani Broa",
+   "target_row": "BX52-004",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.halwani.com/halwani-egypt/",
+   "note": "Alias to existing row BX52-004 (Halwani Bros); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Yonderville",
+   "target_row": "BX508-005",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://squadra-eg.com/wonderville/",
+   "note": "Alias to existing row BX508-005 (Wonderville); no new research, verdict carried from that row."
+  },
+  {
+   "token": "beig chips",
+   "target_row": "BX269-004",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptfoodsgroup.com/our-brands/",
+   "note": "Alias to existing row BX269-004 (Big Chips); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Ritch Bake",
+   "target_row": "BX97-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://richbake.com/about-us/",
+   "note": "Alias to existing row BX97-001 (Rich Bake); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Rick Bake",
+   "target_row": "BX97-001",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://richbake.com/about-us/",
+   "note": "Alias to existing row BX97-001 (Rich Bake); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Kellog’s",
+   "target_row": "BX52-006",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "source": "https://www.prnewswire.com/news-releases/kellogg-company-completes-acquisition-of-majority-stake-in-bisco-misr-300021126.html",
+   "note": "Alias to existing row BX52-006 (Kellogg's); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Almaleka",
+   "target_row": "BX42-001",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.savola.com/en/investments/food-investments/savola-foods/el-maleka",
+   "note": "Alias to existing row BX42-001 (El Maleka); no new research, verdict carried from that row."
+  },
+  {
+   "token": "Al Hatab Bakery",
+   "target_row": "NEW:Al Hatab",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "source": "https://alhatab.com.sa/en/about-us/",
+   "note": "Alias to the Al Hatab row delivered in verdicts-batch1.csv."
+  },
+  {
+   "token": "Asdekaa",
+   "target_row": "NEW:Al-Asdeqaa",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "source": "https://alasdekaaeg.net/",
+   "note": "Alias to the Al-Asdeqaa row delivered in verdicts-batch1.csv."
+  }
+ ]
+}

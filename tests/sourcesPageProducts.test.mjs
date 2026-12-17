@@ -13,8 +13,10 @@ test('the product and brand counts are pinned to the data', () => {
   assert.equal(data.products.length, 375)
   assert.equal(data.products.filter(r => r.url).length, 375)
   assert.equal(data.products.filter(r => r.read).length, 375)
-  assert.equal(data.brands.length, 1667)
-  assert.equal(data.brands.filter(r => r.read).length, 1667)
+  // 1,790 brand rows from the corpus plus the one Open Food Facts summary row. The BX601 verdict batch
+  // (17 December 2026) added 124 rows to the corpus, so both numbers below moved by 124 with it.
+  assert.equal(data.brands.length, 1791)
+  assert.equal(data.brands.filter(r => r.read).length, 1791)
   assert.equal(data.brands.filter(r => !r.url).length, 5, 'five brands have no page and say so')
   assert.equal(data.offSummary.count, 2562)
   assert.equal(data.offSummary.read, '2026-12-01')

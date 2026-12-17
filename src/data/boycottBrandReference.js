@@ -15234,6 +15234,1246 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
+    id: 'BX601-001',
+    brand: 'Real',
+    company: 'Real Nutrition (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.foodtodayeg.com/Section-163/صناعات-غذائية/من-مصادر-طبيعية-real-nutrition-تحقق-المعادلة-الصعبة-وتنتج-سناكس-صحية-عالية-البروتين-وخالية-من-الدهون',
+    checkedAt: '2026-12-17',
+    note: 'Corrected 17 Dec: at the current data snapshot the «Real» token is Real Nutrition\'s snack line (hummus chips, chocopops, protein cookies, barcodes 6224011749xxx), not Lychee\'s Real juice. Egyptian press lists Real Nutrition among Egyptian healthy-snack companies. Lychee\'s juice is a separate token «LYCHEE Real».',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-002',
+    brand: 'Lamar Pure',
+    company: 'Lamar Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://www.lamaregypt.com/en/about',
+    checkedAt: '2026-12-17',
+    note: 'Lamar\'s own timeline page: founded in the 1980s, LAMAR factory, juice and milk ranges.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-003',
+    brand: 'Abo 3oof',
+    company: 'Abu Auf (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.abuauf.com/about',
+    checkedAt: '2026-12-17',
+    note: 'The catalogue token «Abo 3oof» is Abu Auf (أبو عوف).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-004',
+    brand: 'Abo El Seed',
+    company: 'Abo Elseed / Port Said Star (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://aboelseed.com/en/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Own story page: rooted in Port Said, established 2009.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-005',
+    brand: 'ADVANCED',
+    company: 'Advanced Sports Nutrition Co. (ASN Egypt, Heliopolis, Cairo)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.asnegypt.com/about',
+    checkedAt: '2026-12-17',
+    note: 'Same company as the «ASN» token; one row covers both.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-006',
+    brand: 'Al Abd',
+    company: 'El Abd Patisserie / El Abd Foods (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://elabdfoods.com/en/about-us',
+    checkedAt: '2026-12-17',
+    note: 'About page: first branch 1974, Talaat Harb St., downtown Cairo.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-007',
+    brand: 'Al Hatab',
+    company: 'Al Hatab Foods (Saudi Arabia)',
+    tier: 'not-boycotted-verified',
+    source: 'https://alhatab.com.sa/en/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Own about page calls it a Saudi gourmet chain and manufacturer; barcode prefix 628 is Saudi.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-008',
+    brand: 'Al Naeem',
+    company: 'Ismailia Frozen Foods (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://ismailiafoods.com/alnaeem/',
+    checkedAt: '2026-12-17',
+    note: 'Brand page on the producer\'s site: launched 2022 by Ismailia Foods.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-009',
+    brand: 'Al Sakr for Food Peoducts',
+    company: 'Sakr Group / Al Sakr for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://sakrgroup.net/ar/عن-الشركة/',
+    checkedAt: '2026-12-17',
+    note: 'Group site: Egyptian food and beverage manufacturer since 1985; «تويست» is its juice brand.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-010',
+    brand: 'Al than',
+    company: 'Al-Tahhan Dates Company (Giza, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://altahhandates.com/en/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue product is «Chocolate date almond» with a 622 (Egypt) barcode; token is a truncation of Al Tahhan. Alias it to the Al Tahhan row.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-011',
+    brand: 'Al-Asdeqaa',
+    company: 'El Asdeqaa Dairy (Alexandria, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://alasdekaaeg.net/',
+    checkedAt: '2026-12-17',
+    note: 'Own site (since 1987) plus a business directory entry giving the Smouha, Alexandria address.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-012',
+    brand: 'Alameed Coffee Roasters & Mills',
+    company: 'Al Ameed Coffee Roasters & Mills Co. (Kuwait)',
+    tier: 'not-boycotted-verified',
+    source: 'https://alameed.com/',
+    checkedAt: '2026-12-17',
+    note: 'Own site: established 1973 in Kuwait; Egypt distribution is through an authorised distributor.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-013',
+    brand: 'Omnia',
+    company: 'Omnia (Tunisia)',
+    tier: 'not-boycotted-verified',
+    source: 'https://barka.tn/produit/OMNIA/Confiture%20fraise/10010583',
+    checkedAt: '2026-12-17',
+    note: 'Tunisian retail and product records place Omnia in Tunisia; the catalogue jars carry a 622 (Egypt) barcode, so the pack sold here is Egyptian-filled. No US or Israeli ownership found.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-014',
+    brand: 'Muscle Add',
+    company: 'Muscle Add LLC (Rehoboth Beach, Delaware, US)',
+    tier: 'us-parent-rule',
+    source: 'https://www.trademarkia.com/muscleadd-88851693',
+    checkedAt: '2026-12-17',
+    note: 'CORRECTION of an earlier verdict: the previous batch ruled Muscle Add «not boycotted / Egyptian owner» from a press profile and the brand site. The USPTO record (registration 6174353) names Muscle Add LLC, a Delaware entity, and the brand\'s own contact page gives a Delaware address and a +1 US phone and says the product is made in the USA. Under Ahmed\'s American-company rule this is a YES. The Egyptian barcode and EGP pricing are the local market, not the owner.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-015',
+    brand: 'amastel malt',
+    company: 'Heineken N.V. (Netherlands) via Al Ahram Beverages Company (Egypt)',
+    tier: 'owner-ruling',
+    source: 'https://alahrambeverages.com/media/1370/factsheet-2019.pdf',
+    checkedAt: '2026-12-17',
+    note: 'Owner ruling 17 December 2026: Ahmed\'s alcohol-parent rule (6 Dec): any brand whose parent produces alcohol is boycotted. ABC\'s own factsheet says it is part of the international Heineken Group, and Amstel is a Heineken brand.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-016',
+    brand: 'Baked by Breadfast',
+    company: 'Breadfast (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://techcrunch.com/2021/11/03/egypts-breadfast-wants-to-build-gopuff-for-africa-and-middle-east/',
+    checkedAt: '2026-12-17',
+    note: 'TechCrunch profile names the Egyptian founders and market; the brand row BX127-006 already carries Breadfast.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-017',
+    brand: 'Baky\'s',
+    company: 'AFI (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://afi-eg.com/product/plain-tea-biscuit/',
+    checkedAt: '2026-12-17',
+    note: 'AFI\'s own site lists Baky\'s plain and tea biscuits and describes its Egyptian factory.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-018',
+    brand: 'Bavaria Smalt',
+    company: 'Bavaria / Royal Swinkels Family Brewers (Lieshout, Netherlands)',
+    tier: 'owner-ruling',
+    source: 'https://en.wikipedia.org/wiki/Royal_Swinkels',
+    checkedAt: '2026-12-17',
+    note: 'Owner ruling 17 December 2026: Ahmed\'s alcohol-parent rule (6 Dec). The malt sold in Egypt is non-alcoholic, but the parent is a brewer — same basis as Fayrouz and Birell.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-019',
+    brand: 'Beef Stroganoff Mom',
+    company: 'Mom\'s Food (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://moms-food.com/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Own about page: Egyptian food processing company, ownership changed in 2015.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-020',
+    brand: 'Beutna',
+    company: 'Beutna (Sweden)',
+    tier: 'not-boycotted-verified',
+    source: 'https://beutna.se/pages/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Own about page: wholesale company based in Sweden.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-021',
+    brand: 'Best',
+    company: 'Best Egypt (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://best-egypt.com/tomato-paste-jars.html',
+    checkedAt: '2026-12-17',
+    note: 'The catalogue row is «Tomato Paste 320», which matches Best Egypt\'s own tomato-paste jar page. The token «Best» is a common word, so the verdict is tied to that product line only.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-022',
+    brand: 'BG SAS',
+    company: 'BG SAS (France)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.ladivinefromagerie.com/mentions-legales',
+    checkedAt: '2026-12-17',
+    note: 'French legal notice names the publisher as BG SAS with its French company details; the catalogue product is a French fromage.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-023',
+    brand: 'Big Ramy Labs',
+    company: 'Big Ramy Labs (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://eg.bigramylabs.com/en',
+    checkedAt: '2026-12-17',
+    note: 'Same owner as «Big Ramy».',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-024',
+    brand: 'Big Whey',
+    company: 'Big Ramy Labs (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://eg.bigramylabs.com/en/products/red-rex-big-whey',
+    checkedAt: '2026-12-17',
+    note: 'RED REX Big Whey is a Big Ramy Labs product on the Egyptian storefront.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-025',
+    brand: 'Bredawy',
+    company: 'DAMFI (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.damfi-eg.com/ar/Products/Index/breadway/34',
+    checkedAt: '2026-12-17',
+    note: 'DAMFI\'s own product page describes بريدواي as its sourdough bread brand.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-026',
+    brand: 'Brunch',
+    company: 'Al-Faisal for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://pillars-eg.com/wp-content/uploads/2020/05/Bakery-Industrial.pdf',
+    checkedAt: '2026-12-17',
+    note: 'Industry bakery report names Al-Faisal for Food Industries as the Brunch owner in the Egyptian market; SIAL Paris lists Brunch as the brand of Modern Bakeries.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-027',
+    brand: 'Brunch Toast',
+    company: 'Al-Faisal for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://pillars-eg.com/wp-content/uploads/2020/05/Bakery-Industrial.pdf',
+    checkedAt: '2026-12-17',
+    note: 'Same producer as Brunch; the toast line is a Brunch SKU.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-028',
+    brand: 'BYLD',
+    company: 'Breadfast (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.linkedin.com/posts/breadfast_breadfast-nourelsherbini-oppo',
+    checkedAt: '2026-12-17',
+    note: 'Breadfast\'s own post calls BYLD its private-label protein bars; Egyptian company (see the Breadfast row).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-029',
+    brand: 'cad',
+    company: 'Mondelez International, Inc. (US) — Cadbury brand',
+    tier: 'us-parent-rule',
+    source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
+    checkedAt: '2026-12-17',
+    note: 'Token «cad» is the Cadbury Dairy Milk bubbly bar in the catalogue. Mondelez\'s own 10-K is the parent evidence the app already uses for Cadbury Dairy Milk (BX77-002).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-030',
+    brand: 'Captain black',
+    company: 'Scandinavian Tobacco Group (Denmark)',
+    tier: 'not-boycotted-verified',
+    source: 'https://captainblackcigarettes.com/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'The brand\'s own page states the trademark is owned by Scandinavian Tobacco Group; STG\'s brand page lists the pipe tobacco range.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-031',
+    brand: 'Carnivalita Twist',
+    company: 'Dolce (Nestlé Egypt / Froneri)',
+    tier: 'owner-ruling',
+    source: 'https://dielnahar.com/كرنفاليتا-وسكويز-آب-زيادة-حتى-10-جنيهات-ف/',
+    checkedAt: '2026-12-17',
+    note: 'Owner ruling 17 December 2026: Egyptian press prices كرنفاليتا under Dolce ice cream; the app\'s Dolce row (BX480-003) is owner-ruling under Nestlé/Froneri.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-032',
+    brand: 'Coffee Barista',
+    company: 'Coffee Barista (Orpington, UK)',
+    tier: 'not-boycotted-verified',
+    source: 'https://linkedin.com/company/coffee-barista',
+    checkedAt: '2026-12-17',
+    note: 'LinkedIn company page gives a UK headquarters with staff in Egypt; not a company statement of ownership, so medium confidence.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-033',
+    brand: 'ATHR',
+    company: 'Athr (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://aathreg.com/about',
+    checkedAt: '2026-12-17',
+    note: 'Own about page: «a fashion brand born in Egypt».',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-034',
+    brand: 'Alsaadah',
+    company: 'Al Saadah Food (Damascus origin; Egypt management in 10th of Ramadan)',
+    tier: 'not-boycotted-verified',
+    source: 'https://alsaadahfood.com/en/',
+    checkedAt: '2026-12-17',
+    note: 'Own site states the Damascus founding and the Cairo expansion; neither Syria nor Egypt is a boycotted nationality.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-035',
+    brand: 'Arabia',
+    company: 'Arabia (Morocco)',
+    tier: 'not-boycotted-verified',
+    source: 'https://goh.ma/produit/arabia-confiture-dabricot',
+    checkedAt: '2026-12-17',
+    note: 'Two Moroccan retailers list Arabia apricot jam; no US or Israeli owner found.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-036',
+    brand: 'B.Laban',
+    company: 'B.Laban (Alexandria, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://blaban.net/about',
+    checkedAt: '2026-12-17',
+    note: 'Own about page: established 2021 in Alexandria as an Egyptian dairy factory.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-037',
+    brand: 'Bellz',
+    company: 'Gulf Canning Company S.A.E (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://gulfcanningeg.com/beans-vegtables/',
+    checkedAt: '2026-12-17',
+    note: 'The producer\'s own site carries the beans range and export list; the company form S.A.E is Egyptian.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-038',
+    brand: 'Bruz',
+    company: 'ProGoodness Foods (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://getbruzed.com/',
+    checkedAt: '2026-12-17',
+    note: 'Own shop, EGP pricing and an @progoodnessfoods.com address.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-039',
+    brand: 'Clover Valley',
+    company: 'Dollar General Corporation (US)',
+    tier: 'us-parent-rule',
+    source: 'https://investor.dollargeneral.com/news-detail/dollar-general-puts-food-first-through-investment-in-private-brands',
+    checkedAt: '2026-12-17',
+    note: 'Dollar General\'s investor release names Clover Valley as its private brand; Dollar General is a US retailer (NYSE: DG).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-040',
+    brand: 'Cold Alex',
+    company: 'Cold Alex (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://coldalexegypt.com/',
+    checkedAt: '2026-12-17',
+    note: 'Own site: since 1962, Egyptian IQF frozen producer.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-041',
+    brand: 'Delancey',
+    company: 'Delancey (Sharjah Media City, UAE)',
+    tier: 'not-boycotted-verified',
+    source: 'https://tijarahub.com/food-and-beverage/food-items/breakfast-foods/cocoa-flakes-250-gm',
+    checkedAt: '2026-12-17',
+    note: 'Wholesale listing gives a UAE head office and a +971 number; not a company statement, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-042',
+    brand: 'Doha',
+    company: 'Al Doha Group (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://aldohagroup.com/products/easy-rice',
+    checkedAt: '2026-12-17',
+    note: 'The catalogue product «Easy Cook Rice with Vermicelli» is Al Doha\'s; the company is Egyptian. An earlier note flagged a name collision on a register record, so this rests on the brand\'s own product page.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-043',
+    brand: 'Evolve Pharma',
+    company: 'Evolve Nutrition (Evolve Pharma), Badr City, Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://evolvenutrition-eg.com/',
+    checkedAt: '2026-12-17',
+    note: 'Own shop in EGP and an Egyptian LinkedIn company page.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-044',
+    brand: 'Fit Oat',
+    company: 'Fit Oat (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://zerak.io/work/fit-oat',
+    checkedAt: '2026-12-17',
+    note: 'An agency case study describes Fit Oat as an Egyptian snack brand selling through Instagram; the founder\'s post confirms it.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-045',
+    brand: 'insta chef',
+    company: 'InstaChef (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.instachef.me/',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian frozen-meal service; Egyptian Streets lists it among local frozen-food brands.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-046',
+    brand: 'Jons',
+    company: 'Jöns (Saudi Arabia)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.jons.com.sa/',
+    checkedAt: '2026-12-17',
+    note: 'Own .com.sa site and Saudi retail listings.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-047',
+    brand: 'LAKANTO',
+    company: 'Lakanto (USA)',
+    tier: 'us-parent-rule',
+    source: 'https://www.lakanto.com/blogs/food-nutrition/made-in-the-usa-how-lakanto-brings-you-better-sweetener',
+    checkedAt: '2026-12-17',
+    note: 'The brand\'s own post describes US manufacturing and the US company; Crunchbase lists it as a US company. Two sources, neither a registry — medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-048',
+    brand: 'Lambada',
+    company: 'Ocean Foods for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://buymassry.com/lambada-chocolate-wafer-by-ocean-foods-en/',
+    checkedAt: '2026-12-17',
+    note: 'A made-in-Egypt B2B listing names Ocean Foods as the maker; LinkedIn describes it as an Egyptian manufacturer.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-049',
+    brand: 'Naso',
+    company: 'NASO Healthy (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://commoditymarkts.com/شركة-naso-healthy-تصدر-25-من-إجمالي-إنتاجها/',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian trade press interviews NASO\'s manager and reports the launch by Healthy Spread.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-050',
+    brand: 'Sara\'s Jar',
+    company: 'Sara\'s Jar (Giza, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://wuzzuf.net/jobs/careers/saras-jar-egypt-144720',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian jobs platform lists the company in Giza; noon Egypt sells the labneh.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-051',
+    brand: 'Tots',
+    company: 'GoBites Food Industries (Cairo, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.exporthub.com/gobites-10695626/',
+    checkedAt: '2026-12-17',
+    note: 'Exporter profile places GoBites in Cairo; the catalogue\'s Tots popcorn is its brand.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-052',
+    brand: 'Twispy',
+    company: 'DAMFI (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.linkedin.com/posts/samehelsadat_twispy-healthy-snacking-ne',
+    checkedAt: '2026-12-17',
+    note: 'Launch post names Twispy as DAMFI\'s new line; DAMFI is the Egyptian bakery.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-053',
+    brand: 'El Saidy',
+    company: 'Sana Foods (Egypt) — founded by Haj Mostafa El Saidy in 1925',
+    tier: 'egypt-local-verified',
+    source: 'https://sanafoods.com.eg/history/',
+    checkedAt: '2026-12-17',
+    note: 'Own history page traces the family company from 1925 in Egypt; a UK grocer sells the bars as Egyptian sesame brittle.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-054',
+    brand: 'El Shanawany',
+    company: 'Shanawany Group (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://shanawanygroup.com/shanawanygroup/index.html',
+    checkedAt: '2026-12-17',
+    note: 'Own group site: producers in Egypt with more than sixty sweet types.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-055',
+    brand: 'Fit Crumble',
+    company: 'Fit Crumble (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://shark-tank-egypt.directory/en/fit-crumble/',
+    checkedAt: '2026-12-17',
+    note: 'Shark Tank Egypt directory entry and the founder\'s profile place the brand in Egypt.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-056',
+    brand: 'Florentine Foods',
+    company: 'Florentine Foods (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://florentinefoods.com/pages/من-نحن',
+    checkedAt: '2026-12-17',
+    note: 'Own about page: founded in Egypt in 2020.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-057',
+    brand: 'GoBites',
+    company: 'GoBites Food Industries (Cairo, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.exporthub.com/gobites-10695626/',
+    checkedAt: '2026-12-17',
+    note: 'Same company as the Tots row.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-058',
+    brand: 'Golden Fish',
+    company: 'Golden Fish (Obour City, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://goldenfish.com.eg/about-us-3/',
+    checkedAt: '2026-12-17',
+    note: 'Own about page: leading seafood processor in the Egyptian market since 1999, Obour industrial zone.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-059',
+    brand: 'Green Heaven',
+    company: 'Green Heaven (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://greenheaveneg.com/',
+    checkedAt: '2026-12-17',
+    note: 'Own site sells «Frozen Egyptian Okra» for B2B export.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-060',
+    brand: 'Holw El Sham',
+    company: 'Holw El Sham for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.holwelsham.com/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Own about page calls it one of the leading FMCG companies in Egypt.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-061',
+    brand: 'Hub',
+    company: 'The Hub (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://thehub-eg.org/',
+    checkedAt: '2026-12-17',
+    note: 'Own site lists frozen vegetables and nectars; a made-in-Egypt B2B listing names El Misria as the maker.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-062',
+    brand: 'Just Frozen',
+    company: 'Just Frozen (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.justfrozen.net/',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian ready-meal brand; the site sells kofta and tarb with Hati flavour.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-063',
+    brand: 'Kandi',
+    company: 'Kandi (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://eg.headtopics.com/news/15881585160315761096-90639631',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian press reports Kandi investing EGP 400-500m to expand jelly production and exports.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-064',
+    brand: 'Katy',
+    company: 'KAYY Food Industries SAE (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://linkedin.com/company/kayy-foods',
+    checkedAt: '2026-12-17',
+    note: 'The catalogue token «Katy» carries Kayy high-protein oats; the company is an Egyptian SAE. Token spelling differs, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-065',
+    brand: 'KEMET',
+    company: 'Kemet for Natural Food S.A.E (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://ezdehar.com/ezdehar-management-acquires-majority-stake-in-kemet-for-natural-food',
+    checkedAt: '2026-12-17',
+    note: 'Ezdehar\'s announcement of its majority stake in the Egyptian SAE names the company and country.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-066',
+    brand: 'Kimo Cono',
+    company: 'Froneri (Nestlé / R&R joint venture) — Kimo Cono is its Egyptian brand',
+    tier: 'owner-ruling',
+    source: 'https://www.linkedin.com/posts/fronerii_the-new-kimo-cono-ad-from',
+    checkedAt: '2026-12-17',
+    note: 'Owner ruling 17 December 2026: Froneri\'s own post names Kimo Cono as its Egyptian brand; Nestlé holds a stake in Froneri, so Ahmed\'s any-stake rule applies (same basis as the Mega ice-cream row).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-067',
+    brand: 'Larch',
+    company: 'Larch (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.marassigroup.com/en/brands/larch',
+    checkedAt: '2026-12-17',
+    note: 'Marassi Group\'s brand page lists Larch with Origin: Egypt.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-068',
+    brand: 'Magic Moments',
+    company: 'Class A (Class A Trading / Class A Food Industries), Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://classafoods.com/brands/4',
+    checkedAt: '2026-12-17',
+    note: 'Class A\'s brand page carries Magic Moments sauces; Class A is the Egyptian company already ruled in the reference.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-069',
+    brand: 'Milbona',
+    company: 'Lidl (Schwarz Group, Germany)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.lidl.de/c/milbona/a10025862',
+    checkedAt: '2026-12-17',
+    note: 'Lidl\'s own catalogue page calls Milbona its private dairy brand; Lidl is German.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-070',
+    brand: 'Moussy',
+    company: 'Ayman Shahin Group (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://linkedin.com/company/ayman-shahin-for-export-asg',
+    checkedAt: '2026-12-17',
+    note: 'Ayman Shahin Group is an Egyptian exporter; the catalogue\'s Moussy malt drink is its brand. No direct product page found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-071',
+    brand: 'MR99',
+    company: 'MR99 / Orca (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.linkedin.com/posts/digimesh-agency_digimesh-mr99-acti',
+    checkedAt: '2026-12-17',
+    note: 'Agency launch post says MR99 launched into the Egyptian market; Jumia Egypt sells it. No owner page found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-072',
+    brand: 'Muscle Development',
+    company: 'Muscle Development & Nutrition Hub (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.linkedin.com/in/dr-ahmed-tamer-certified-personal-trainer',
+    checkedAt: '2026-12-17',
+    note: 'The CEO\'s profile and an Egyptian supplement retailer place the brand in Egypt; no company page found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-073',
+    brand: 'galcxy',
+    company: 'Mars, Incorporated (US) — Galaxy brand',
+    tier: 'us-parent-rule',
+    source: 'https://www.mars.com/our-brands',
+    checkedAt: '2026-12-17',
+    note: 'Mars lists Galaxy among its brands; Egyptian press discussed Galaxy being excluded from buy-Egyptian campaigns because it is not an Egyptian product.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-074',
+    brand: 'LOS PINOS',
+    company: 'Venus Group Food Stuff Trading (UAE)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.carrefouruae.com/mafuae/en/infusions-herbal/vn-hibiscus',
+    checkedAt: '2026-12-17',
+    note: 'UAE retail and the trading company\'s own post; no owner statement, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-075',
+    brand: 'libano foods',
+    company: 'Libanofoods SL (Spain)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.trademarkelite.com/europe/trademark/trademark-detail/',
+    checkedAt: '2026-12-17',
+    note: 'An EU trademark record names Libanofoods SL; the Spanish company form SL indicates Spain. The trademark URL found is the search listing rather than the detail page, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-076',
+    brand: 'Najwan',
+    company: 'El Sabah For Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.elsabah.net/post-series/najwan/',
+    checkedAt: '2026-12-17',
+    note: 'The producer\'s own site carries the Najwan brand and the mango nectar the catalogue lists.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-077',
+    brand: 'Primo\'s',
+    company: 'Primo\'s (UAE head office; Cairo branch)',
+    tier: 'not-boycotted-verified',
+    source: 'https://tijarahub.com/primos/',
+    checkedAt: '2026-12-17',
+    note: 'Wholesale profile gives a UAE head office and an Egypt branch in Maadi; no owner statement, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-078',
+    brand: 'ROYAL PACK',
+    company: 'Royal Pack for Food Products Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://royalpack1912.com/ar',
+    checkedAt: '2026-12-17',
+    note: 'Own site and LinkedIn describe an Egyptian food manufacturer.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-079',
+    brand: 'Sweetana',
+    company: 'Sweetana (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://sweetanaeg.com/about/',
+    checkedAt: '2026-12-17',
+    note: 'Own about page: «Sweetana is Egypt\'s emerging chocolate house» since 2021.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-080',
+    brand: 'Tabali',
+    company: 'Tabali (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://linkedin.com/company/oriental-cookery-tabali',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian LinkedIn company page and an Egyptian food publication cover the bakery; no company site found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-081',
+    brand: 'wadi al nahil',
+    company: 'Wadi Al Nahl (Nasr City, Cairo)',
+    tier: 'egypt-local-verified',
+    source: 'https://dalilimex.com/company/وادى-النحل-مدينة-نصر-القاهرة/',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian business directory gives a Cairo address for the food brand; no owner statement, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-082',
+    brand: 'Yoplait',
+    company: 'Sodiaal (France) — Yoplait brand owner outside the US',
+    tier: 'not-boycotted-verified',
+    source: 'https://en.wikipedia.org/wiki/Yoplait',
+    checkedAt: '2026-12-17',
+    note: 'General Mills\' release on selling the European Yoplait operations back to Sodiaal, and the brand-ownership summary: Sodiaal worldwide outside the US.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-083',
+    brand: 'الحارة',
+    company: 'Al Hara (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://elmahalawystores.com/product/الحارة-دقيق-جميع-الاغراض-1كجم/',
+    checkedAt: '2026-12-17',
+    note: 'Two Egyptian grocery chains sell it; no producer page found, so the verdict rests on the Egyptian market only — medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-084',
+    brand: 'Àawi Basma',
+    company: 'Ajwa Group for Food Industries (Egypt) — Basma brand',
+    tier: 'egypt-local-verified',
+    source: 'https://ajwa.com/products-and-services/frozen-fruit-and-vegetable',
+    checkedAt: '2026-12-17',
+    note: 'Both producer sites carry Basma frozen artichoke bottoms, the exact catalogue product.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-085',
+    brand: 'afursan',
+    company: 'Al Fursan International (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://alfursaneg.com/strawberry-puree-manufacturer-in-egypt/',
+    checkedAt: '2026-12-17',
+    note: 'Own site: strawberry puree manufacturer in Egypt; the catalogue row is a strawberry product.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-086',
+    brand: '4x4',
+    company: 'Vidal Golosinas (Murcia, Spain)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.vidalcandies.com/marca/belts/',
+    checkedAt: '2026-12-17',
+    note: 'Vidal\'s own brand page and a trade magazine both name Vidal Golosinas for the 4x4 sour belts the catalogue lists.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-087',
+    brand: 'Ahlawy',
+    company: 'Americana Foods / Senyorita Group (Egypt) — Ahlawy is their biscuit brand',
+    tier: 'egypt-boycott-americana',
+    source: 'https://www.americanafoods.com/product-category/snacks/biscuits/',
+    checkedAt: '2026-12-17',
+    note: 'Americana\'s own portfolio page lists Ahlawy under biscuits; PotatoPro describes Ahlawy as an Egyptian biscuit and wafer brand in the Senyorita group. Americana is boycotted by Ahmed\'s ruling (26 Nov).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-088',
+    brand: 'Al agha',
+    company: 'Al Agha (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.alaghaegypt.co/en',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian brand site with branches; the molokhia pack carries a 622 Egyptian barcode. No ownership statement, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-089',
+    brand: 'Al Ekhwa',
+    company: 'Al Ekhwa (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://barcode.report/company/al-ekhwa-egypte/manufacturer',
+    checkedAt: '2026-12-17',
+    note: 'A barcode record lists Al Ekhwa as an Egyptian manufacturer for the sunflower oil in the catalogue; directory-grade, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-090',
+    brand: 'Al Haloub Cow',
+    company: 'Al Haloub / Newzelanda Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://alhaloub.com/',
+    checkedAt: '2026-12-17',
+    note: 'Own ghee site plus the Egyptian company page; no explicit country sentence, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-091',
+    brand: 'Al Rawan',
+    company: 'Al Rawan Dates (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.emis.com/php/company-profile/EG/Al_Rawan_Dates__',
+    checkedAt: '2026-12-17',
+    note: 'EMIS company profile registers Al Rawan Dates under Egypt, dried-fruit manufacturing.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-092',
+    brand: 'AlBarKaA',
+    company: 'El Baraka (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://bazaar.express/product/walnut-oil',
+    checkedAt: '2026-12-17',
+    note: 'Two Egyptian shops sell El Baraka walnut oil; no producer page found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-093',
+    brand: 'Alexa',
+    company: 'Alexa (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://boom-plus.com/product/shortcut-pasta-400-gm-alexa-br',
+    checkedAt: '2026-12-17',
+    note: 'An export/wholesale listing describes Alexa pasta as Egyptian semolina; no company page, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-094',
+    brand: 'Amica Chips',
+    company: 'Amica Chips S.p.A. (Italy)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.sinfo-one.com/pressreview/amica-chips-starting-f',
+    checkedAt: '2026-12-17',
+    note: 'Italian trade press covers Amica Chips as an Italian crisp maker; no registry record, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-095',
+    brand: 'Aqua Premium',
+    company: 'Aqua Premium Foods (UAE, with Egypt operations)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.aquapremiumfoods.com/',
+    checkedAt: '2026-12-17',
+    note: 'Own site covers UAE and Egypt; a UAE wholesaler also lists the brand. UAE is not a boycotted nationality.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-096',
+    brand: 'ARKAN',
+    company: 'Arkan Food Industries (6th of October, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://arkanfoods.co/ar/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Own about page states the 2014 founding in Egypt and the 6th of October address; the tahini the catalogue lists is on its site.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-097',
+    brand: 'Artisan Republic Eatery',
+    company: 'Artisan Republic Eatery (Cairo, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://sceneeats.com/Fresh/R-publique-Artisan-Bakery-Brings',
+    checkedAt: '2026-12-17',
+    note: 'An Egyptian food publication covers the Cairo bakery supplying supermarkets; medium because the token and the bakery name differ slightly.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-098',
+    brand: 'Aseer',
+    company: 'Aseer Mill Company W.L.L (Al Wakrah, Qatar)',
+    tier: 'not-boycotted-verified',
+    source: 'https://factorya.net/aseer_mill_company?lang=en',
+    checkedAt: '2026-12-17',
+    note: 'Two Qatar business directories place Aseer Mill in Al Wakrah.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-099',
+    brand: 'BOO',
+    company: 'Afras (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.faroujalafras.com/brands/boo',
+    checkedAt: '2026-12-17',
+    note: 'Afras\'s own brand page carries Boo! wafers.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-100',
+    brand: 'Bad Ass',
+    company: 'Bad Ass Nutrition (Europe)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.badassnutrition.eu/en/1_bad-ass',
+    checkedAt: '2026-12-17',
+    note: 'European storefront with EUR pricing and an EU domain; no registry record, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-101',
+    brand: 'Bake',
+    company: 'Edita Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://edita.com.eg/our-brands/bake-rolz/',
+    checkedAt: '2026-12-17',
+    note: 'Edita\'s own brand page carries Bake Rolz, the toasted snack the catalogue lists.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-102',
+    brand: 'bakeland egypt',
+    company: 'Raw Material Co. for Edible Industries S.A.E — Bakeland Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://www.bakelandegypt.com/site-assets/BakeLand_ProductsL',
+    checkedAt: '2026-12-17',
+    note: 'Own product list names the Egyptian joint-stock company; an Egyptian retailer sells the Red Velvet mix.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-103',
+    brand: 'Bap Bites',
+    company: 'Orouba Foods (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://oroubafoods.com/en/brands/bap-bites',
+    checkedAt: '2026-12-17',
+    note: 'The producer\'s own brand page carries the spicy chickpea falafel bites in the catalogue.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-104',
+    brand: 'Bawadi',
+    company: 'Harvest Foods Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://linkedin.com/company/harvest-foods-egypt',
+    checkedAt: '2026-12-17',
+    note: 'Harvest Foods Egypt describes itself as an Egyptian food producer and the Bawadi brand sits with it; medium because no company site page states it.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-105',
+    brand: 'Beit Jedi',
+    company: 'Beit Gedy (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://healthyside.store/en/products/khbz-asmr-byt-gd',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian healthy-food retailer sells Beit Gedy whole wheat bread; spelling varies across the catalogue (Jedi/Jedy), so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-106',
+    brand: 'Beit Jedy',
+    company: 'Beit Gedy (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://healthyside.store/en/products/khbz-asmr-byt-gd',
+    checkedAt: '2026-12-17',
+    note: 'Same brand as «Beit Jedi», different token.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-107',
+    brand: 'Belgian Chocolate',
+    company: 'LifeSnacks (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.arabianaisles.com/p/lifesnacks-scrunch-wunder-eg',
+    checkedAt: '2026-12-17',
+    note: 'A trade profile follows LifeSnacks taking Scrunch from Egypt to the UAE; the catalogue product «Scrunch dark chocolate» is theirs.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-108',
+    brand: 'Belino',
+    company: 'ELKA (Albania) — Belino brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://belino.al/',
+    checkedAt: '2026-12-17',
+    note: 'Belino\'s own site is Albanian and the catalogue barcode prefix 530 is Albania.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-109',
+    brand: 'Bennu',
+    company: 'Bennu Dates (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://bennudates.com/pages/about',
+    checkedAt: '2026-12-17',
+    note: 'Own about page builds the brand on Ancient Egypt\'s date palm; the catalogue product is Medjool dates.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-110',
+    brand: 'BEST SHERRATON BRAND',
+    company: 'Best Sherraton (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.metro-markets.com/product/Best-Sherraton-Pure-Bu',
+    checkedAt: '2026-12-17',
+    note: 'Two Egyptian retailers sell the ghee; no producer page found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-111',
+    brand: 'Bisco Luxe',
+    company: 'Bisco Misr (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://myproduct.guru/p/6222001130133',
+    checkedAt: '2026-12-17',
+    note: 'The Egyptian retailer links the Bisco Luxe Marie to Bisco Misr\'s product line; the 622 barcode agrees. Medium because the retailer URL is the only naming source.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-112',
+    brand: 'Blue Band',
+    company: 'Upfield / Flora Food Group (Netherlands)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.florafoodgroup.com/our-brands/blue-band',
+    checkedAt: '2026-12-17',
+    note: 'The owner\'s brand page carries Blue Band; a press report names Upfield as the brand owner. Dutch company, not US or Israeli.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-113',
+    brand: 'boboo',
+    company: 'Ayman Shahin Group (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.linkedin.com/feed/update/urn:li:activity:7383194',
+    checkedAt: '2026-12-17',
+    note: 'Ayman Shahin\'s own launch post announces BOBOO spread; the group is Egyptian (see the Moussy row).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-114',
+    brand: 'Botanic Ridge',
+    company: 'Botanic Ridge (Australia)',
+    tier: 'not-boycotted-verified',
+    source: 'https://ubpw.com.au/product/botanic-ridge-strawberry-jam',
+    checkedAt: '2026-12-17',
+    note: 'An Australian retailer lists the jam; no owner page found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-115',
+    brand: 'Bravo',
+    company: 'Right Foods Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://rightfoodsegypt.com/bravo-potato-chips/',
+    checkedAt: '2026-12-17',
+    note: 'Right Foods\' own site carries Bravo chips and describes 45 years of Egyptian snack making.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-116',
+    brand: 'Brisket',
+    company: 'Brisket Burger (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.talabat.com/egypt/brisket-burger',
+    checkedAt: '2026-12-17',
+    note: 'Egyptian delivery platform lists the brand; no company page, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-117',
+    brand: 'Buskers',
+    company: 'Ülker Bisküvi (Turkey) — Biskrem',
+    tier: 'not-boycotted-verified',
+    source: 'https://brandtree.org/brand/biskrem',
+    checkedAt: '2026-12-17',
+    note: 'The catalogue token «Buskers» carries a Biskrem biscuit, which is Ülker\'s Turkish brand; the token itself looks like a data artefact, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-118',
+    brand: 'Al Ahram',
+    company: 'Al Ahram Company for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.infotech-global.co.uk/directory/eg/al-ahram-comp',
+    checkedAt: '2026-12-17',
+    note: 'Business directory entry for the Egyptian food company plus an Egyptian retailer selling its frozen vegetables; no company site found, so medium.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-119',
+    brand: 'Arshia Singh',
+    company: 'DouArt Bakery Products Manufacturing L.L.C (UAE)',
+    tier: 'not-boycotted-verified',
+    source: 'https://linkedin.com/in/arshia-singh-a2ba57189',
+    checkedAt: '2026-12-17',
+    note: 'The person named on the brand is the owner of a UAE bakery manufacturer; the product record shows it sold in Egypt. Medium because LinkedIn is the only ownership source.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-120',
+    brand: 'Baird\'s',
+    company: 'Walter Black Foods Ltd (UK)',
+    tier: 'not-boycotted-verified',
+    source: 'https://walterblack.co.uk/brand/bairds/',
+    checkedAt: '2026-12-17',
+    note: 'Walter Black Foods\' own brand page carries Baird\'s vinegars, including the artificial vinegar in the catalogue.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-121',
+    brand: 'Caviale',
+    company: 'Maxim Food (Maxim Seafood), Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://www.linkedin.com/posts/maximfoodco_brand-food-maximf',
+    checkedAt: '2026-12-17',
+    note: 'Maxim Food\'s own post announces Caviale as its second brand for the Egyptian market; its about page places the company in Egypt since 2013.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-122',
+    brand: 'Challenger Nutrition',
+    company: 'Challenger Nutrition LLC (Wilmington, Delaware, US)',
+    tier: 'us-parent-rule',
+    source: 'https://uspto.report/TM/90401076',
+    checkedAt: '2026-12-17',
+    note: 'USPTO record names Challenger Nutrition LLC as the trademark owner; the company\'s contact page gives 1201 N Market Street, Wilmington, Delaware.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-123',
+    brand: 'OG',
+    company: 'Americana Foods (Americana Group) — OG biscuit brand',
+    tier: 'egypt-boycott-americana',
+    source: 'https://careers.americanafoods.com/product-category/snacks/biscuits/',
+    checkedAt: '2026-12-17',
+    note: 'Americana Foods\' own biscuits portfolio lists OG; Americana is boycotted by Ahmed\'s ruling (26 Nov).',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX601-124',
+    brand: 'Snaps',
+    company: 'MixTender Beverages (Cairo, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.mt-bev.com/',
+    checkedAt: '2026-12-17',
+    note: 'MixTender\'s own site says it produces beverages in Cairo, Egypt; SNAPS is its malt-drink brand.',
+    tierSource: 'transcript'
+  },
+  {
     id: 'BX61-002',
     brand: 'Isis Organic',
     company: 'Isis Company, SEKEM Group (Egyptian)',
