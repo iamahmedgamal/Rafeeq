@@ -32,7 +32,10 @@ const dayAr = (value, lang='ar') => {
 // A request is a person, not an identifier. The name (or the email when that is all there is) is the heading; the
 // uid stays available for diagnosis, folded away, because it is the only thing that identifies an account with no
 // email and no name yet.
-const personLine = (row, names, lang='ar') => row.name || names?.get(row.uid) || (row.email ? row.email.split('@')[0] : adminText(lang,'بدون اسم'))
+// Four fallbacks, narrowest to broadest: the name, a name read for this account, the email's local part, then the
+// first eight characters of the uid. «بدون اسم» on an admin card tells the person handling a deletion nothing, so it
+// is the last resort rather than the second one (Ahmed, 17 Dec 2026).
+const personLine = (row, names, lang='ar') => row.name || names?.get(row.uid) || (row.email ? row.email.split('@')[0] : (row.uid ? String(row.uid).slice(0, 8) : adminText(lang,'بدون اسم')))
 
 // Account-deletion queue: requests land here from the app/website, execute automatically after
 // 7 days, and staff may only cancel sooner (a failed execution may be retried). There is no approval step — the request is
