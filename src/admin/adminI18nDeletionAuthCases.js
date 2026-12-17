@@ -1,7 +1,7 @@
 // English for deletion queue, auth directory, service request cases.
 export const ADMIN_EN_DELETION_AUTH_CASES = {
-  ' · آخر خطأ: {error}': ' · last error: {error}',
-  ' · محاولات: {n}': ' · attempts: {n}',
+  ' · آخر خطأ: {error}': ' · Last error: {error}',
+  ' · محاولات: {n}': ' · Attempts: {n}',
   'أسماء أصحاب الطلبات ما اتقرأتش، فاللي ظاهر «بدون اسم» مش معناه إن الحساب مالوش اسم. حدّث القائمة.': 'Requester names were not read, so shown No name does not mean account has no name. Refresh list.',
   'إعادة تنفيذ الحذف': 'Re-execute deletion',
   'إلغاء الطلب': 'Cancel request',
@@ -11,7 +11,7 @@ export const ADMIN_EN_DELETION_AUTH_CASES = {
   'اتلغى طلب الحذف': 'Deletion request cancelled',
   'اتنفذ': 'Executed',
   'اتنفذ حذف الحساب': 'Account deletion executed',
-  'التطبيق': 'app',
+  'التطبيق': 'The app',
   'التنفيذ': 'execution',
   'الخزنة على درايف:': 'Vault on Drive:',
   'الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.': 'Request executes automatically 7 days after recording. You can cancel before, no early execution or approval step because request itself is confirmation.',

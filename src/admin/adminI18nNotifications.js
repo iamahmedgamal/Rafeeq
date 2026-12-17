@@ -9,7 +9,7 @@ export const ADMIN_EN_NOTIFICATIONS = {
   'رجّع نص الكود': 'Restore code text',
   'مثال': 'Example',
   'القيم اللي جوه الأقواس مثال للتوضيح، مش بيانات مستخدم حقيقي.': 'Values in brackets are illustrative example, not real user data.',
-  'العنوان': 'Title',
+  'العنوان': 'Address',
   'النص': 'Text',
   'مش هينفع يتحفظ كده: {reason}': 'Cannot save like this: {reason}',
   'اللي بيتبعت دلوقتي هو النص المحفوظ قبل كده.': 'What sends now is previously saved text.',

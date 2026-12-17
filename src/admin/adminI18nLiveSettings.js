@@ -19,7 +19,7 @@ export const ADMIN_EN_LIVE_SETTINGS = {
   "السفر": "Travel",
   "الطوارئ": "Emergency",
   "الأهداف": "Goals",
-  "دليل المنتجات": "Product directory",
+  "دليل المنتجات": "Products directory",
   "بطاقات رفيق": "Rafeeq cards",
   "الإشعارات": "Notifications",
   "الحساب": "Account",
@@ -52,7 +52,7 @@ export const ADMIN_EN_LIVE_SETTINGS = {
   "، ": ", ",
   "تم نشر نسخة جديدة. معرّف النسخة: {version}.": "A new version was published. Version ID: {version}.",
   "تم نشر نسخة جديدة.": "A new version was published.",
-  "تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.": "Could not save. Cancel the review and refresh the source before trying again.",
+  "تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.": "Could not save. Cancel the review and refresh the source before trying.",
   // Publish-state line (branches of livePublishStateText, worded through at())
   "حدود Free و Pro": "Free and Pro limits",
   "التحكم المباشر": "Live control",

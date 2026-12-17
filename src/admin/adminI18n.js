@@ -52,6 +52,8 @@ export const ADMIN_EN = {
   'الحقول الإنجليزية لازم تكون بالإنجليزي. شيل العربي من: {list}': 'English fields must be in English. Remove the Arabic from: {list}',
   // Strings added 2026-12-17 with the 44px/name sweep and the barcode delete confirmation.
   'حدد عدد الأيام': 'Set the number of days',
+  'جاري الفحص…': 'Checking…',
+  'إخفاء المنتج مع الاحتفاظ بتاريخه؟\n الاسم: {name}\n الهوية: {id}\n التصنيف المسجل: {classification}\n إلغاء بدون أي تغيير.': 'Hide product keeping its history?\n Name: {name}\n Identity: {id}\n Recorded classification: {classification}\n Cancel with no change.',
   'الساعة': 'Hour',
   'الدقيقة': 'Minute',
   'رابط صوت {voice}': 'Voice link for {voice}',

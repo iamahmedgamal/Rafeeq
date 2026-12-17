@@ -54,7 +54,7 @@ export const ADMIN_EN_TRANSIT = {
   "تأكيدات: {n} · إبلاغات: {m}": "Confirmations: {n} · Reports: {m}",
   "توثيق المسار": "Verify route",
   "مؤكد مجتمعياً": "Community confirmed",
-  "قديم": "Stale",
+  "قديم": "Old",
   "رفض": "Reject",
   "نشر في البيانات المعروضة": "Publish to displayed data",
   "النشر متاح بعد التوثيق فقط. الحالة الحالية: {status}": "Publishing is available only after verification. Current status: {status}",

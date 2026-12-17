@@ -35,7 +35,7 @@ export const ADMIN_EN_SERVICES = {
   "التعديل إدخال غير مؤكد، مش اعتماد رسمي. الحقول غير المعروضة بتفضل موجودة. إزالة السجل السحابي لخدمة أساسية بترجع بيانات الدليل المدمج، ومش بتخفي الخدمة من التطبيق.": "An edit is an unconfirmed entry, not official approval. Fields that are not shown stay in place. Removing the cloud record of a built-in service brings back the built-in directory data and does not hide the service from the app.",
   // Review status shown per row (serviceReviewStatus)
   "مراجعة حقول قديمة": "Stale field review",
-  "فحص حقول يشمل الرسوم، مش ضمان سعر حالي": "Field check includes fees, not a guarantee of the current price",
+  "فحص حقول يشمل الرسوم، مش ضمان سعر حالي": "Field check includes fees, not a current price guarantee",
   "مراجعة حقول محددة، مش تحقق كامل": "Specific fields reviewed, not a full verification",
   "تحتاج تحقق من المصدر": "Needs source verification",
   "تاريخ فحص الحقول": "Field check date",
@@ -71,7 +71,7 @@ export const ADMIN_EN_SERVICES = {
   "اسم الخدمة": "Service name",
   "الاسم بالإنجليزي": "Name in English",
   "هل تتم أونلاين؟": "Can it be done online?",
-  "طريقة التقديم": "How to apply",
+  "طريقة التقديم": "Submission method",
   "ملاحظة على طريقة التقديم": "Note on how to apply",
   "المكان": "Place",
   "الجهة أو المكتب": "Authority or office",
@@ -131,7 +131,7 @@ export const ADMIN_EN_SERVICES = {
   "لا يوجد سجل سحابي": "No cloud record",
   "تفاصيل النسخة المحفوظة": "Saved version details",
   "مراجعة استعادة ما قبل هذا التعديل": "Review restoring the state before this change",
-  "إزالة": "Remove",
+  "إزالة": "Removal",
   "استعادة": "Restore",
   // Delete / seed confirmation
   "إضافة السجلات الأساسية الناقصة": "Add the missing built-in records",

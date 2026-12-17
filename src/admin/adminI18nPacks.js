@@ -52,7 +52,7 @@ export const ADMIN_EN_PACKS = {
   // Pack labels (packPublishText.js)
   'محتوى التطبيق': 'App content',
   'مرجع الهوية والألوان': 'Identity and colours reference',
-  'أسعار أتوبيس النقل العام': 'Public bus prices',
+  'أسعار أتوبيس النقل العام': 'Public bus fares',
   'خلفية كارت الصلاة': 'Prayer card background',
   'الخدمات الحكومية': 'Government services',
   'بيانات المواصلات': 'Transport data',

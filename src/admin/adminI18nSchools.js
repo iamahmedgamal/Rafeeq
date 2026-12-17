@@ -1,7 +1,7 @@
 // English for the schools screen and its shared children (history, editor form, exact lookup, loaded search).
 export const ADMIN_EN_SCHOOLS = {
   ' (أول 8، زوّد حروف البحث لو مش موجود)': ' (first 8; add more search letters if it is not there)',
-  ' · النسخة دي ملخص بس، مش قابلة للاستعادة': ' · This version is a summary only and cannot be restored',
+  ' · النسخة دي ملخص بس، مش قابلة للاستعادة': ' · This version is summary only, not restorable',
   '{before} · {after} · جديد {added} · اتحدّث {changed} · من غير تغيير {unchanged} · في السحابة ومش في المصدر {stale}': '{before} · {after} · New {added} · Updated {changed} · Unchanged {unchanged} · In the cloud but not in the source {stale}',
   '{label}: {value}': '{label}: {value}',
   '{n} مدرسة': '{n} schools',
@@ -78,7 +78,7 @@ export const ADMIN_EN_SCHOOLS = {
   'مدرسة من الدليل الأساسي': 'School from the base directory',
   'مزامنة الآن': 'Sync now',
   'مزامنة دليل المدارس': 'Sync the schools directory',
-  'مش مسجّل': 'not recorded',
+  'مش مسجّل': 'Not recorded',
   'مطابق {n} من الدليل المدمج{detail}. اختار المدرسة تفتح سجلها.': '{n} matches from the bundled directory{detail}. Choose a school to open its record.',
   'مفيش حذف: أي مدرسة اتضافت بعد المزامنة دي هتفضل موجودة وهتتعدّ في نتيجة الاستعادة.': 'No deletion: any school added after this sync will remain and will be counted in the restore result.',
   'مفيش حذف: أي مدرسة في السحابة ومش في المصدر هتفضل موجودة.': 'No deletion: any school in the cloud but not in the source will remain.',
@@ -102,7 +102,7 @@ export const ADMIN_EN_SCHOOLS = {
   'الحالي: {name}': 'Current: {name}',
   'النسخ الفردية الجديدة تشمل الحفظ والإزالة والاستعادة. اكتب الهوية لفتح مدرسة محذوفة كمان. التاريخ القديم قبل دعم النسخ مش بيتكون بأثر رجعي. الاستعادة ترجع الحالة كاملة، بما فيها الحقول الإضافية، ومش اعتماد جديد للمعلومة.': 'New individual versions include saving, removal and restore. Enter the ID to open a deleted school too. Old history from before version support is not created retroactively. Restore returns the full state, including extra fields, and is not a new approval of the information.',
   'تأكيد استعادة المدرسة': 'Confirm school restore',
-  'تاريخ غير متاح': 'Date not available',
+  'تاريخ غير متاح': 'Date unavailable',
   'تاريخ مدرسة واستعادة نسخة': 'School history and version restore',
   'تحميل 50 نسخة أخرى': 'Load 50 more versions',
   'تحميل تاريخ المدرسة': 'Load school history',
@@ -146,7 +146,7 @@ export const ADMIN_EN_SCHOOLS = {
   // CatalogExactLookup
   'اتحمّل سجل واحد من الخادم، منفصل عن دفعات القائمة. مفيش تعديل اتنشر.': 'One record loaded from the server, separate from list batches. No edit was published.',
   'تحميل السجل بالهوية': 'Load record by ID',
-  'جاري قراءة السجل…': 'Reading record…',
+  'جاري قراءة السجل…': 'Reading history…',
   'فتح سجل سحابي بهويته': 'Open a cloud record by its ID',
   'فتح سجل سحابي بهويته من «{scope}»': 'Open a cloud record by its ID from “{scope}”',
   'قراءة السجل فشلت. مش معناها إنه مش موجود. جرّب تاني.': 'Reading the record failed. That does not mean it does not exist. Try again.',

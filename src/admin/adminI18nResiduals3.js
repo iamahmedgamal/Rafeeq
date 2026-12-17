@@ -13,7 +13,7 @@ export const ADMIN_EN_RESIDUALS3 = {
   '· شالها {by}': '· Removed by {by}',
   'على الأقل ': 'At least ',
   ' · الـack معلّق': ' · ack pending',
-  ' · محتاج مراجعتك': ' · Needs your review',
+  ' · محتاج مراجعتك': ' · needs your review',
   '{field}: {message}': '{field}: {message}',
   'الصف {n} · {field}: {message}': 'Row {n} · {field}: {message}',
   'العلامة': 'Brand',
