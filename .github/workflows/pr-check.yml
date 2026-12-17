@@ -17,6 +17,25 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  # 17 December 2026: report-only until the Arabic count in the English widget build reaches zero. Ahmed ruled that
+  # a permanently red main teaches people to ignore red, and a guard nobody runs is worse than no guard, so this job
+  # runs the gate in a separate, non-blocking job that still prints its count on every run. The gate becomes
+  # blocking in the same commit that brings the count to zero. It lives in tests/report-only/ so that
+  # `npm test` (tests/*.test.mjs) does not count it as a failure of the suite.
+  i18n-gate:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check out the native repo beside this one
+        run: git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Arabic UI strings in the English widget build (report-only, prints the count)
+        run: node --test tests/report-only/nativeEnglishBuildHasNoNewArabic20261217.test.mjs
   check:
     runs-on: ubuntu-latest
     steps:
