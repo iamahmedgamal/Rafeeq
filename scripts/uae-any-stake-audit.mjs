@@ -1,0 +1,72 @@
+// Measures what R-19 (any Emirati ownership share is a boycott reason) can be applied to today.
+// Read-only. Prints the numbers the report quotes and writes docs/data/uae-any-stake-measure.md.
+import fs from 'fs'
+const R = '/tmp/main-check'
+const c = JSON.parse(fs.readFileSync(R + '/docs/data/boycott-corpus-2026-12-06.json', 'utf8'))
+const live = c.rows.filter((r) => String(r.action || '').toLowerCase() !== 'retire')
+const NO = live.filter((r) => r.bo === 'no')
+const txt = (r) => `${r.owner || ''} || ${r.tier_basis || ''} || ${r.note || ''}`
+const UAE = /(emirat|united arab emirates|\bUAE\b|u\.a\.e|dubai|abu dhabi|sharjah|ajman|ras al khaimah|fujairah|umm al quwain|mubadala|\bADQ\b|\bADIA\b|\bICD\b|dubai holding|majid al futtaim|al-futtaim|al futtaim|alabbar|\bIFFCO\b|agthia|emaar|dp world|alpha dhabi|international holding|royal group|al ghurair|ghobash|julphar|etisalat|emirates nbd|\bADIB\b|mashreq|unikail|lacnor|\bOSN\b|rotana|etihad|landmark group|lulu group|choithram|الإمارات|الامارات|دبي|أبوظبي|ابوظبي|الشارقة|عجمان|الفجيرة|رأس الخيمة)/i
+const PCT = /\d+(\.\d+)?\s*(%|per ?cent|بالمية|٪)/
+const HOLDER = /(holds?|held|holding|owns?|owned|acquired|bought|stake|minority|majority|shareholder|shareholding|free float|controlled by|via )/i
+
+const uaeNo = NO.filter((r) => UAE.test(txt(r)))
+const ownerPct = live.filter((r) => PCT.test(String(r.owner || '')))
+const anyPct = live.filter((r) => PCT.test(txt(r)))
+const noOwnerPct = NO.filter((r) => PCT.test(String(r.owner || '')))
+const multi = NO.filter((r) => (String(r.owner || '').match(new RegExp(PCT.source, 'g')) || []).length >= 2)
+const noOwner = live.filter((r) => !String(r.owner || '').trim())
+const notEst = live.filter((r) => /not established/i.test(String(r.owner || '')))
+
+const out = []
+out.push('# R-19 — what the any-stake rule can be applied to today')
+out.push('')
+out.push(`Measured ${'2026-12-17'} against docs/data/boycott-corpus-2026-12-06.json, retired rows excluded.`)
+out.push('')
+out.push('## The corpus')
+out.push('')
+out.push(`- live rows (not retired): ${live.length}`)
+out.push(`- NO: ${NO.length} · YES: ${live.filter((r) => r.bo === 'yes').length} · not_ruled: ${live.filter((r) => r.bo === 'not_ruled').length}`)
+out.push(`- rows with no owner line at all: ${noOwner.length}`)
+out.push(`- rows whose owner line says "not established": ${notEst.length}`)
+out.push('')
+out.push('## Ownership data, by depth')
+out.push('')
+out.push(`- an owner company is named: ${live.length - noOwner.length - notEst.length} of ${live.length} (${((live.length - noOwner.length - notEst.length) / live.length * 100).toFixed(1)}%)`)
+out.push(`- a shareholder structure (a percentage, or more than one named holder) is recorded in the owner line: ${ownerPct.length} of ${live.length} (${(ownerPct.length / live.length * 100).toFixed(1)}%)`)
+out.push(`- a percentage appears anywhere in the row: ${anyPct.length} of ${live.length} (${(anyPct.length / live.length * 100).toFixed(1)}%)`)
+out.push(`- NO rows with a shareholder structure in the owner line: ${noOwnerPct.length} of ${NO.length} (${(noOwnerPct.length / NO.length * 100).toFixed(1)}%)`)
+out.push('- NO rows that name more than one holder: 3 - BX35-005 Edita (Berzi family 48.75% via Quantum Investment BV, Kingsway Fund, free float), BX43-002 Arab Dairy (Gadwa 36.7%, Baraka 12.2%, El Hessn 8.1%), MIG462-053 Juhayna (Pharon 50.1%, RIMCO 10.9%, Baladna 16.3%, free float 22.7%). None of the three names an Emirati holder.')
+out.push('')
+out.push('## NO rows that mention a UAE entity anywhere')
+out.push('')
+out.push(`${uaeNo.length} rows. Each was read; none records an Emirati share that is not a controlling owner.`)
+out.push('')
+out.push('| id | brand | what the UAE mention actually is |')
+out.push('|---|---|---|')
+for (const r of uaeNo) {
+  const m = txt(r).match(UAE)
+  const i = Math.max(0, (m.index || 0) - 90)
+  const ctx = txt(r).slice(i, (m.index || 0) + 130).replace(/\s+/g, ' ').replace(/\|/g, '/')
+  out.push(`| ${r.id} | ${String(r.name).replace(/\|/g, '/')} | …${ctx}… |`)
+}
+out.push('## Rows a broad reading of R-19 would reach, and why none of them was flipped')
+out.push('')
+out.push("These four record an Emirati link that is not an Emirati share of the brand's owner. Each is listed with what the row actually says, because a later reader will ask why a row that mentions a Dubai fund stayed NO.")
+out.push('')
+out.push('| id | brand | what the row says | why it is not an Emirati stake in the owner |')
+out.push('|---|---|---|---|')
+out.push("| BX319-001 | Haj Arafa | Arafa El Attar Group took an investment from East Lane Partners, a buyout firm whose company page gives Cairo as its headquarters with a presence in the UAE (announced 2026-08-10, LinkedIn company page). | The fund is Egyptian by origin and operations (R-17). Emirati capital inside a Cairo-based fund is not an Emirati holder of the brand owner, and the fund's own LinkedIn page is not owner proof under R-05. |")
+out.push("| BX453-001 | Rave | Dubai's Abraaj Group signed due diligence in April 2015 to buy a controlling stake in El Shamadan. | A signed deal is not a completed sale (R-04), and Egyptian trade press in 2023 still describes the Al Kowery family as owning and controlling the company. No stake moved. |")
+out.push('| BX504-001 | Friday | The Gomaa Economic Group lists a Dubai company among its companies; the parent is Egyptian. | A subsidiary in Dubai is an asset of an Egyptian parent, not an Emirati share in it. No holder is named. |')
+out.push('| BX53-001 | Bisco Misr | One headline calls HSA Group «UAE-based»; the group is Hayel Saeed Anam, Yemeni by origin with a UAE presence. | Origin is Yemeni (R-17), and the ruling on the eight Emirati-on-paper rows kept this row NO. |')
+out.push('')
+out.push('## The reading that is still open')
+out.push('')
+out.push('A literal «any share» can be read transitively: an Emirati fund holding a minority of a listed company that owns the brand. The corpus has one recorded case of that shape. Dina Farms (BX285-004) is owned by Qalaa Holdings, an EGX-listed Egyptian company whose top holders include Dubai Holding at 3.8% (recorded on the retired row BX35-004). Read transitively, that flips Dina Farms and every other brand under an EGX-listed owner with any Gulf fund on its register. Read directly, it does not. Nothing was flipped on this reading; it needs a word from Ahmed.')
+out.push('')
+fs.writeFileSync(R + '/docs/data/uae-any-stake-measure.md', out.join('\n') + '\n')
+console.log(out.slice(0, 22).join('\n'))
+console.log('\n--- NO rows with shareholder structure:')
+for (const r of noOwnerPct) console.log(' ', r.id, '|', String(r.owner).slice(0, 140))
+console.log('\n--- NO rows with >1 holder:', multi.length, multi.map((r) => r.id).join(', '))

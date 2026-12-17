@@ -1,0 +1,26 @@
+{
+ "batch": "BX707",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX707-001",
+   "name": "Nutrifits (healthy food factory, Egypt)",
+   "display": "Nutrifits",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Nutrifits (New Cairo, Egypt) — its own factory in the 3rd Settlement industrial zone",
+   "action": "add",
+   "sources": [
+    "https://www.nutrifits.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the company's own site calls itself the only healthy and functional food specialised factory in Egypt and gives a New Cairo factory address.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Nutrifits» is Nutrifits' protein water. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX707)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own site with its New Cairo factory address; confidence high"
+  }
+ ]
+}
