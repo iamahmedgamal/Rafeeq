@@ -30,7 +30,7 @@ export default function UiTextEditor({items,ready,busy,propose,setMessage,abando
  return <Card dir={adminDir(lang)} title={at('نصوص الشاشات')} subtitle={at('النص اللي بيظهر في التطبيق. لو التعديل فاضي، النص الأصلي هو اللي بيظهر. أقصى طول للنص هو طول النص الأصلي، عشان الشكل ما يتكسرش.')}>
  <select aria-label={at('النص المستهدف')} className={inputCls} value={pick} disabled={busy} onChange={e=>{if(abandon()){setMessage('');setPick(e.target.value)}}}>{uiTextKeys.map(key=><option key={key} value={key}>{UI_TEXT[key]}</option>)}</select>
  <div className="mt-3 space-y-3">
-  <p className="break-words text-xs"><b>{pick}</b> · <bdi>{stored?'تعديل منشور':'النص الأصلي'}</bdi></p>
+  <p className="break-words text-xs"><b>{pick}</b> · <bdi>{at(stored?'تعديل منشور':'النص الأصلي')}</bdi></p>
   <Field label={at('النص المعروض')}><textarea aria-label={at('النص المعروض')} rows={3} maxLength={cap} className={inputCls} value={text} onChange={e=>set(e.target.value)}/></Field>
   <p className="text-xs" dir="ltr">{text.length}/{cap}</p>
   <div className="flex flex-wrap gap-2"><Button variant="primary" disabled={busy||!ready} onClick={review}>{at('مراجعة النص قبل النشر')}</Button><Button disabled={busy||!ready||!stored} onClick={clear}>{at('مسح التعديل')}</Button></div>
