@@ -19633,6 +19633,126 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX721)'
   },
   {
+    id: 'BX722-001',
+    brand: 'Selah Eltelmeez',
+    company: 'Modern Arab Company / Egypt Education Platform (Cairo, Egypt) — Selah El Telmeez has published school content since 1960',
+    tier: 'egypt-local-verified',
+    source: 'https://www.modernarabcompany.com/HISTORY',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Selah Eltelmeez» is the grade-6 maths book. Egyptian publisher, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-002',
+    brand: 'El Sabah',
+    company: 'EL-Sabah Food Industries Company S.A.E. (Egypt) — juices and nectars, established 2010',
+    tier: 'egypt-local-verified',
+    source: 'https://www.elsabah.net/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «El Sabah» is El Sabah\'s banana nectar. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-003',
+    brand: 'El Shamadan',
+    company: 'Shamadan for Food Industries S.A.E. (Dekheila, Alexandria, Egypt) — biscuits, wafers and crackers',
+    tier: 'egypt-local-verified',
+    source: 'https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Shamadan red» is El Shamadan\'s red biscuit pack. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-004',
+    brand: 'Bisk Light',
+    company: 'Shamadan for Food Industries S.A.E. (Alexandria, Egypt) — Light Bisk is its sugar-free oat biscuit line',
+    tier: 'egypt-local-verified',
+    source: 'https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Bisk Light» is ElShamedan\'s Light Bisk oat biscuit. Egyptian, so not boycotted. A separate token from «Shamadan red», same Alexandria factory, and the two rows agree.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-005',
+    brand: 'Mahmoud Elfar',
+    company: 'Mahmoud Elfar Markets (Egypt) — grocery chain selling its own frozen fruit and vegetables',
+    tier: 'egypt-local-verified',
+    source: 'https://mahmoudelfar.com/products/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%A7%D9%84%D9%81%D8%A7%D8%B1-%D9%81%D8%B1%D8%A7%D9%88%D9%84%D9%87-%D9%85%D8%AC%D9%85%D8%AF%D9%87-1-%D9%83%D9%8A%D9%84%D9%88-6222004197225',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mahmoud Elfar» is the chain\'s own frozen strawberry pack. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-006',
+    brand: 'Fresh Freeze',
+    company: 'Fresh Freeze (Egypt) — frozen garlic, herb and seasoning cubes',
+    tier: 'egypt-local-verified',
+    source: 'https://www.freshfreeze.co/about-1',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fresh Freeze» is its frozen minced garlic. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-007',
+    brand: 'Green Valley',
+    company: 'GreenValley (Al-Salihiya, Sharqia, Egypt) — snacks, including the Krinko Pops popcorn line',
+    tier: 'egypt-local-verified',
+    source: 'https://greenvalley-eg.com/en/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Green Valley» is its Krinko Pops popcorn. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-008',
+    brand: 'El Doha Selections',
+    company: 'Al Doha for Food Industries (Egypt) — oats, flakes and dry goods',
+    tier: 'egypt-local-verified',
+    source: 'https://www.aldohagroup.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «El Doha Selections» is Al Doha\'s oat flakes. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-009',
+    brand: 'Riyadh Chocolate',
+    company: 'Riyadh Chocolate (Saudi Arabia) — date-filled chocolate',
+    tier: 'not-boycotted-verified',
+    source: 'https://riyadhchocolate.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Riyadh Chocolate» is its own chocolate. Saudi, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-010',
+    brand: 'Palestine Drink',
+    company: 'Safad Food AB (Malmö, Sweden, org. no 5593437741) — the company behind the Palestine drinks',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.palestinedrinks.com/en',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Palestine Drink» is the Palestine lemon soft drink. The maker is a Swedish company, so not boycotted on the ownership criterion; the name alone is not a verdict.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-011',
+    brand: 'Mima Gardens',
+    company: 'Mima Foods (Egypt) — Mima Gardens is its sub-brand across dairy, frozen fruit, vegetables and seafood',
+    tier: 'egypt-local-verified',
+    source: 'https://mimagardens.net/our-products/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mima Gardens» is its natural Roomi cheese. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
+    id: 'BX722-012',
+    brand: 'Heaven Gardens',
+    company: 'Heaven\'s Innovative Food Industries S.A.E. (Egypt) — gluten-free flours and baking mixes',
+    tier: 'egypt-local-verified',
+    source: 'https://globy.com/b2bmarket/company/heavens-innovative-food-industries-sae-207f58',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Heaven Gardens» is its rice flour. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
+  },
+  {
     id: 'BX73-001',
     brand: 'Sanex',
     company: 'Colgate-Palmolive Company (US)',

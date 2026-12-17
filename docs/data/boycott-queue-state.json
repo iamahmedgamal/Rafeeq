@@ -13,13 +13,13 @@
  "numbers": {
   "live_rows": 2038,
   "verdicts": {
-   "no": 1112,
+   "no": 1124,
    "yes": 947,
    "not_ruled": 1
   },
-  "pending_brands": 521,
-  "pending_records": 543,
-  "single_record_brands": 510,
+  "pending_brands": 509,
+  "pending_records": 531,
+  "single_record_brands": 498,
   "non_brand_tokens": 36,
   "non_brand_records": 43,
   "fragment_tokens": 7
@@ -27,11 +27,11 @@
  "pinned_tests": {
   "tests/sourcesPageProducts.test.mjs": {
    "field": "data.brands.length and the .read count",
-   "current": 2061
+   "current": 2073
   },
   "tests/dataDaysInWords.test.mjs": {
    "field": "register entry for src/data/boycottBrandReference.js",
-   "current": 2079
+   "current": 2091
   },
   "note": "Both move whenever a row is added. Update them in the same commit as the data, not after. The values here are the ones the branch passes with today."
  },
@@ -343,6 +343,102 @@
    "tier": "not-boycotted-verified",
    "owner": "Les Vergers Boiron (France, Ardèche) — fruit purées since 1942",
    "source": "https://les-vergers-boiron.com/en/more-than-80-years-of-history/"
+  },
+  {
+   "id": "BX722-001",
+   "name": "Selah Eltelmeez (school books, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Modern Arab Company / Egypt Education Platform (Cairo, Egypt) — Selah El Telmeez has published school content since 1960",
+   "source": "https://www.modernarabcompany.com/HISTORY"
+  },
+  {
+   "id": "BX722-002",
+   "name": "El Sabah (juices and nectars, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "EL-Sabah Food Industries Company S.A.E. (Egypt) — juices and nectars, established 2010",
+   "source": "https://www.elsabah.net/about-us/"
+  },
+  {
+   "id": "BX722-003",
+   "name": "Shamadan red (El Shamadan biscuits, Alexandria)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Shamadan for Food Industries S.A.E. (Dekheila, Alexandria, Egypt) — biscuits, wafers and crackers",
+   "source": "https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae"
+  },
+  {
+   "id": "BX722-004",
+   "name": "Bisk Light (Elshamedan oat biscuits, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Shamadan for Food Industries S.A.E. (Alexandria, Egypt) — Light Bisk is its sugar-free oat biscuit line",
+   "source": "https://www.amazon.eg/%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D8%A8%D8%AF%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B4%D9%88%D9%81%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D9%85%D8%B9%D8%AF%D8%A7%D9%86%D8%8C/dp/B0F79V3WQS"
+  },
+  {
+   "id": "BX722-005",
+   "name": "Mahmoud Elfar (own-brand frozen produce, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Mahmoud Elfar Markets (Egypt) — grocery chain selling its own frozen fruit and vegetables",
+   "source": "https://mahmoudelfar.com/products/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%A7%D9%84%D9%81%D8%A7%D8%B1-%D9%81%D8%B1%D8%A7%D9%88%D9%84%D9%87-%D9%85%D8%AC%D9%85%D8%AF%D9%87-1-%D9%83%D9%8A%D9%84%D9%88-6222004197225"
+  },
+  {
+   "id": "BX722-006",
+   "name": "Fresh Freeze (frozen seasoning cubes, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Fresh Freeze (Egypt) — frozen garlic, herb and seasoning cubes",
+   "source": "https://www.freshfreeze.co/about-1"
+  },
+  {
+   "id": "BX722-007",
+   "name": "Green Valley (Krinko popcorn, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "GreenValley (Al-Salihiya, Sharqia, Egypt) — snacks, including the Krinko Pops popcorn line",
+   "source": "https://greenvalley-eg.com/en/about-us/"
+  },
+  {
+   "id": "BX722-008",
+   "name": "El Doha Selections (oat flakes, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Al Doha for Food Industries (Egypt) — oats, flakes and dry goods",
+   "source": "https://www.aldohagroup.com/"
+  },
+  {
+   "id": "BX722-009",
+   "name": "Riyadh Chocolate (Saudi dates and chocolate)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Riyadh Chocolate (Saudi Arabia) — date-filled chocolate",
+   "source": "https://riyadhchocolate.com/"
+  },
+  {
+   "id": "BX722-010",
+   "name": "Palestine Drink (Safad Food, Sweden)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Safad Food AB (Malmö, Sweden, org. no 5593437741) — the company behind the Palestine drinks",
+   "source": "https://www.palestinedrinks.com/en"
+  },
+  {
+   "id": "BX722-011",
+   "name": "Mima Gardens (dairy and frozen, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Mima Foods (Egypt) — Mima Gardens is its sub-brand across dairy, frozen fruit, vegetables and seafood",
+   "source": "https://mimagardens.net/our-products/"
+  },
+  {
+   "id": "BX722-012",
+   "name": "Heaven Gardens (rice flour, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Heaven's Innovative Food Industries S.A.E. (Egypt) — gluten-free flours and baking mixes",
+   "source": "https://globy.com/b2bmarket/company/heavens-innovative-food-industries-sae-207f58"
   }
  ],
  "remaining": [
@@ -561,14 +657,6 @@
    "records": 1,
    "samples": [
     "Halva"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Bisk Light",
-   "records": 1,
-   "samples": [
-    "Sugar Free Wheat and Oat Biscuits"
    ],
    "priorityScore": 7
   },
@@ -797,26 +885,10 @@
    "priorityScore": 7
   },
   {
-   "brand": "El Doha Selections",
-   "records": 1,
-   "samples": [
-    "Oat Flakes"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "El Gassar",
    "records": 1,
    "samples": [
     "Sugar Can Molasses"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "El Sabah",
-   "records": 1,
-   "samples": [
-    "Banana Nectar"
    ],
    "priorityScore": 7
   },
@@ -873,14 +945,6 @@
    "records": 1,
    "samples": [
     "Golden Sweet Whole Kernel Corn"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Fresh Freeze",
-   "records": 1,
-   "samples": [
-    "Frozen Minced Garlic"
    ],
    "priorityScore": 7
   },
@@ -981,14 +1045,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "Green Valley",
-   "records": 1,
-   "samples": [
-    "Krinko Pops Popcorn"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Guilt Free",
    "records": 1,
    "samples": [
@@ -1033,14 +1089,6 @@
    "records": 1,
    "samples": [
     "Texas Sauce"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Heaven Gardens",
-   "records": 1,
-   "samples": [
-    "Rice Flour"
    ],
    "priorityScore": 7
   },
@@ -1165,14 +1213,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "Mahmoud Elfar",
-   "records": 1,
-   "samples": [
-    "Frozen Strawberries"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Mamma’s Choice",
    "records": 1,
    "samples": [
@@ -1209,14 +1249,6 @@
    "records": 1,
    "samples": [
     "BEER"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Mima Gardens",
-   "records": 1,
-   "samples": [
-    "Natural Roomi Cheese"
    ],
    "priorityScore": 7
   },
@@ -1341,14 +1373,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "Palestine Drink",
-   "records": 1,
-   "samples": [
-    "Lemon Soft Drink"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Paradise Fun",
    "records": 1,
    "samples": [
@@ -1461,14 +1485,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "Riyadh Chocolate",
-   "records": 1,
-   "samples": [
-    "Riyadh Chocolate"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Rizi World",
    "records": 1,
    "samples": [
@@ -1533,26 +1549,10 @@
    "priorityScore": 7
   },
   {
-   "brand": "Selah Eltelmeez",
-   "records": 1,
-   "samples": [
-    "selah altelmeez Math grade 6"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Seniora Plus",
    "records": 1,
    "samples": [
     "Suksukaniya"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Shamadan red",
-   "records": 1,
-   "samples": [
-    "El Shamadan"
    ],
    "priorityScore": 7
   },
@@ -4527,6 +4527,8 @@
   }
  ],
  "notes_for_the_next_agent": [
+  "BX722 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
   "BX721 resolved a company-named token through an alias, not a new row: «Enany Company», «Shana Apiaries group» and «Uni Smart Group» each ride on the row whose display carries the brand a shopper sees. Do the same whenever the token is the maker, not the pack.",
   "«Corona Egypt» folds to the chocolate company already at BX154-002, so it is an alias there. A row displayed as «Corona» breaks the identity test that keeps bare «Corona» unassigned: always check tests/companyIdentityReference.test.mjs before naming a display.",
   "Left without a verdict after a first pass in BX721 (do not spend the next pass on them without a new angle): Bio skincare, Organic company, MBH Company, Shanda for foodstuffs, Sure Good Foods, inci, Adams Gardem, Ahl Al Khair, Dr Salt, Dairy plus, El Doha Selections, Alsham Nebras, By Luck, Bisk Light, Bon Dushi, Aria Cheese, Besty Food, ca va, City One, Dolcito Gelateria, El Dinamo, Taj El Tomoor, Heaven Gardens, Guilt Free, Go Fresh, Derby original, El Gassar, Seapoint Farms, Shirakiku, Good Seoul.",

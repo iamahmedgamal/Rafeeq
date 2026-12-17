@@ -1492,6 +1492,7 @@ export const BRAND_ALIASES = {
   'rosetea': ['Enany Company'],
   'shana': ['Shana Apiaries group'],
   'unismart': ['Uni Smart Group'],
+  'elshamadan': ['Shamadan red'],
   'sanex': ['سانيكس', 'Sanex'],
   'speedstick': ['سبيد ستيك', 'Speed Stick'],
   'canesten': ['Canesten', 'كانستين'],
