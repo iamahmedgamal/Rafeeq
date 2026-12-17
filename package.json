@@ -11,6 +11,7 @@
     "build:apk": "npm run build && npm run build:check",
     "preview": "vite preview",
     "cap:sync": "npm run build && node scripts/check-apk-assets.mjs dist && npx cap sync android",
+    "pretest": "node scripts/clean-stale-dist.mjs",
     "test": "node --test tests/*.test.mjs",
     "lint": "eslint \"src/**/*.{js,jsx}\" \"api/**/*.js\" \"server/**/*.js\"",
     "test:rules": "firebase emulators:exec --only firestore --project rafeeq-rules-test \"node --test tests/emulator/*.test.mjs\"",

@@ -6,8 +6,18 @@ test('landing security headers ship only with the landing build',()=>{
  const v=fs.readFileSync('vite.config.js','utf8')
  assert.ok(v.includes("writeFileSync(join(out,'_headers')"))
  assert.ok(v.includes("apply:(_,env)=>landingOnly&&env.command==='build'"))
- if(fs.existsSync('dist-site/_headers'))assert.equal(fs.readFileSync('dist-site/_headers','utf8'),fs.readFileSync('config/landing.headers','utf8'))
- if(fs.existsSync('dist-dashboard/_headers'))assert.equal(fs.readFileSync('dist-dashboard/_headers','utf8'),fs.readFileSync('public/_headers','utf8'))
+ // A dist/ directory left over from an older build is not evidence of what the build does now: it went red twice on
+ // 2026-12-17 because a gitignored dist-site/ predated the edit and was compared to it. Compare only when the copy
+ // is newer than the source it came from, and say out loud when it was skipped.
+ const fresh = (built, source) => fs.existsSync(built) && fs.statSync(built).mtimeMs >= fs.statSync(source).mtimeMs
+ if(fs.existsSync('dist-site/_headers')){
+   if(fresh('dist-site/_headers','config/landing.headers'))assert.equal(fs.readFileSync('dist-site/_headers','utf8'),fs.readFileSync('config/landing.headers','utf8'))
+   else console.log('skipped: dist-site/_headers predates config/landing.headers - run npm run build:site to compare it')
+ }
+ if(fs.existsSync('dist-dashboard/_headers')){
+   if(fresh('dist-dashboard/_headers','public/_headers'))assert.equal(fs.readFileSync('dist-dashboard/_headers','utf8'),fs.readFileSync('public/_headers','utf8'))
+   else console.log('skipped: dist-dashboard/_headers predates public/_headers - run npm run build:dashboard to compare it')
+ }
  // public/_headers now exists, but only to keep the two build manifests out of the edge cache. The landing
  // security headers still come from config/landing.headers and are still written for the landing build alone.
  const pub=fs.existsSync('public/_headers')?fs.readFileSync('public/_headers','utf8'):''
