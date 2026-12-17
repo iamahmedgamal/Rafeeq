@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { serverErrorText, SERVER_ERROR_CODES } from '../src/admin/serverErrorText.js'
+import { serverErrorText, SERVER_ERROR_CODES, errorText, userFacing } from '../src/admin/serverErrorText.js'
 
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 const ARABIC = /[\u0600-\u06FF]/
@@ -35,4 +35,18 @@ test('the deletion queue reads the code, not the server words', () => {
   const src = read('src/admin/AdminDeletionQueue.jsx')
   assert.match(src, /serverErrorText\(lang, r\.code, r\.error\)/, 'the queue must translate the code')
   assert.ok(!/setError\(r\.error \|\|/.test(src), 'the queue must not print the server text directly')
+})
+
+test('a client exception never prints its own words in an English screen', () => {
+  const firebaseLike = new Error('Missing or insufficient permissions.')
+  const ar = errorText('ar', firebaseLike, 'تعذر الحفظ.')
+  const en = errorText('en', firebaseLike, 'تعذر الحفظ.')
+  assert.equal(ar, 'تعذر الحفظ.')
+  assert.ok(!ARABIC.test(en), 'the English screen printed Arabic: ' + en)
+  assert.notEqual(en, 'Missing or insufficient permissions.')
+})
+
+test('text this app wrote for a person is kept', () => {
+  const ours = userFacing('التشغيل والأجرة لازم يتطابقوا')
+  assert.equal(errorText('en', ours, 'تعذر الحفظ.'), 'التشغيل والأجرة لازم يتطابقوا')
 })

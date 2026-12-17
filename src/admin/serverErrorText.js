@@ -25,3 +25,18 @@ export function serverErrorText(lang, code, fallbackText = '') {
 }
 
 export const SERVER_ERROR_CODES = Object.keys(TEXTS)
+
+// Not every refusal is a server response: most admin screens write straight to Firestore, so a caught error is a
+// client exception. Text this app wrote for a person is marked and kept; anything else (a Firebase error, a TypeError)
+// is logged and replaced with a localized line, because its words are in no one's language and can be Arabic inside an
+// English screen.
+export class UserFacingError extends Error {
+  constructor(message) { super(message); this.userFacing = true; this.name = 'UserFacingError' }
+}
+export function userFacing(message) { return new UserFacingError(message) }
+
+export function errorText(lang, error, fallbackAr) {
+  if (error && error.userFacing && error.message) return error.message
+  if (error) console.error(error)
+  return serverErrorText(lang, error && error.code, fallbackAr)
+}

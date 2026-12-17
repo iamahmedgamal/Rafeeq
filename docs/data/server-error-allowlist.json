@@ -267,7 +267,6 @@
     "src/admin/AdminProducts.jsx": 1,
     "src/admin/AdminServices.jsx": 4,
     "src/admin/AdminStaff.jsx": 2,
-    "src/admin/AdminTransitRecords.jsx": 3,
     "src/admin/CatalogExactLookup.jsx": 1,
     "src/admin/SchoolDirectoryForm.jsx": 1,
     "src/admin/SchoolHistory.jsx": 2,
@@ -276,5 +275,7 @@
     "src/admin/VaultAlertSettings.jsx": 3,
     "src/components/Community.jsx": 3,
     "src/components/DataBackupCard.jsx": 1
-  }
+  },
+  "_covered_client_sites": 3,
+  "_client_sites_total": 29
 }
