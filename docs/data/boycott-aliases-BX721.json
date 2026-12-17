@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX721-aliases",
+ "note": "Three catalogue tokens that name a company rather than the brand on the card, so each rides on the row that already answers its products. The fourth token, «Corona Egypt», folds to the same chocolate company as the live row BX154-002 and rides there, which keeps bare «Corona» unassigned.",
+ "aliases": [
+  {
+   "token": "Enany Company",
+   "target_row": "NEW:Enany Company"
+  },
+  {
+   "token": "Shana Apiaries group",
+   "target_row": "NEW:Shana Apiaries group"
+  },
+  {
+   "token": "Uni Smart Group",
+   "target_row": "NEW:Uni Smart Group"
+  },
+  {
+   "token": "Corona Egypt",
+   "target_row": "BX154-002"
+  }
+ ]
+}

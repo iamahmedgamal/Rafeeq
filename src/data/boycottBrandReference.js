@@ -19413,6 +19413,226 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX720)'
   },
   {
+    id: 'BX721-001',
+    brand: 'Cleo Foods',
+    company: 'Cleo Foods (Egypt) — rice-cake snack maker founded by Ahmed Ismail, presented on Shark Tank Egypt season 3',
+    tier: 'egypt-local-verified',
+    source: 'https://cleo-foods.com/en',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «CLEO FOODS» is Cleo\'s Rice Cake Minis cheese. Egyptian, so not boycotted. Not Cleo\'s Dates, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-002',
+    brand: 'Dr. Foods',
+    company: 'Dr. Foods (Cairo, Egypt) — office in Nasr City, factory in the Cairo industrial zone',
+    tier: 'egypt-local-verified',
+    source: 'https://drfoodsglobal.com/ar/about/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «DR. FOODS» is Dr. Foods\' Natural Arabic Gum powder. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-003',
+    brand: 'Rose Tea',
+    company: 'Al Enany Co. for commodities food (Rose Tea), Egypt — the Enany family\'s tea company, trading since 1955, packing tea since 1979',
+    tier: 'egypt-local-verified',
+    source: 'https://elwardatea.com/en/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Enany Company» is Rose Tea. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-004',
+    brand: 'Farm Foods',
+    company: 'Farm Foods (Alexandria, Egypt) — frozen fruit and vegetable exporter, 6 Talaat Harb St, El Raml',
+    tier: 'egypt-local-verified',
+    source: 'https://farmfoodsegypt.com/en',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Farm Foods» is Farm Foods\' frozen strawberries. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-005',
+    brand: 'Shana',
+    company: 'Shana (Egypt) — honey and natural products company with its own travelling apiaries',
+    tier: 'egypt-local-verified',
+    source: 'https://www.shanahoney.net/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Shana Apiaries group» is Shana\'s mixed-flower and clover honey. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-006',
+    brand: 'Uni Smart',
+    company: 'Uni Smart Group (Cairo, Egypt) — registered with GAFI in April 2012',
+    tier: 'egypt-local-verified',
+    source: 'https://unismartgroup.com/about-us/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Uni Smart Group» is the Mo Uni – VIP supplement. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-007',
+    brand: 'Advanced Nutrition',
+    company: 'Advanced Sports Nutrition (ASN), Egypt — sports-nutrition maker since 1993',
+    tier: 'egypt-local-verified',
+    source: 'https://www.asnegypt.com/about',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Advanced Nutrition» is ASN\'s Peanut Butter Power Bar. Egyptian, so not boycotted. Not the «ADVANCED» row, which is a different company.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-008',
+    brand: 'Agro Foody',
+    company: 'Foody / AgroCorp (Maadi, Cairo, Egypt) — canned and frozen vegetables',
+    tier: 'egypt-local-verified',
+    source: 'https://foodyegypt.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Agro Foody» is Agro Foody\'s black beans. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-009',
+    brand: 'Delicia Masreya',
+    company: 'Pasta Regina (Cairo, Egypt) — Delicia Masreya is one of its pasta brands',
+    tier: 'egypt-local-verified',
+    source: 'https://pastaregina.com/corporate/our-brands/delicia-masreya/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Delicia Masreya» is its spaghetti. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-010',
+    brand: 'Golden Mills',
+    company: 'Pasta Regina (Cairo, Egypt) — Golden Mills is one of its pasta brands',
+    tier: 'egypt-local-verified',
+    source: 'https://pastaregina.com/corporate/our-brands/golden-mills/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Golden Mills» is its rigatoni. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-011',
+    brand: 'Daily J',
+    company: 'Daily Needs (Ismailia, Egypt) — fresh drinks and salads factory',
+    tier: 'egypt-local-verified',
+    source: 'https://dailyneedsgroups.com/product/daily-j/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Daily J» is Daily Needs\' fresh orange juice. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-012',
+    brand: 'Fresh J',
+    company: 'Daily Needs (Ismailia, Egypt) — fresh drinks and salads factory',
+    tier: 'egypt-local-verified',
+    source: 'https://dailyneedsgroups.com/product/fresh-j/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Fresh J» is Daily Needs\' mango juice. Egyptian, so not boycotted. A separate catalogue token from «Daily J», answered by its own row.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-013',
+    brand: 'Elsherouk Dates',
+    company: 'Elsherouk Dates (Giza, Egypt) — date packing, chocolate dates and maamoul',
+    tier: 'egypt-local-verified',
+    source: 'https://elsherouk-dates.com/en',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «El-Sherouk Dates» is its chocolate-covered Oreo-stuffed dates. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-014',
+    brand: 'Green Farm',
+    company: 'Green Farm EG (Al-Salheya Al-Gedida, Zagazig, Egypt) — frozen vegetables and french fries',
+    tier: 'egypt-local-verified',
+    source: 'https://greenfarmegypt.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Green Farm» is Green Farm\'s frozen mixed vegetables. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-015',
+    brand: 'Happy Sweet',
+    company: 'Happy Sweet (Egypt) — sweets and biscuits maker, Kamara brand',
+    tier: 'egypt-local-verified',
+    source: 'https://happysweet.co/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Happy Sweet» is its Kamara tornado sweets. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-016',
+    brand: 'Castello di Battipaglia',
+    company: 'Castello di Battipaglia (Italy) — tomato preserves, founded by two Italian entrepreneurs',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.castellodibattipaglia.ch/azienda/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Castello Di Battipaglia» is its peeled tomatoes. Italian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-017',
+    brand: 'Henri Willig',
+    company: 'Henri Willig (Netherlands) — Gouda cheese maker since 1974',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.henriwillig.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Henri Willig» is its cheese. Dutch, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-018',
+    brand: 'Peter Larsen Kaffe',
+    company: 'Peter Larsen Kaffe (Denmark) — coffee roaster since 1902',
+    tier: 'not-boycotted-verified',
+    source: 'https://peterlarsenkaffe.dk/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Peter Larsen Kaffe» is its iced coffee latte. Danish, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-019',
+    brand: 'Cleo\'s Dates',
+    company: 'Ancient Grove, Inc. (US) — Cleo\'s Dates is its trademark for fresh palm dates',
+    tier: 'us-parent-rule',
+    source: 'https://cleosdates.com/pages/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «cleo\'s dates» is its Medjool dates. American owner, so boycotted. Not Cleo Foods, which the corpus answers separately.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-020',
+    brand: 'Naturelle Food',
+    company: 'Naturelle Food — an American company producing gluten-free and low-protein pasta, with its plant in the 6 October City industrial zone in Egypt',
+    tier: 'us-parent-rule',
+    source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%AA%D8%B7%D8%B1%D8%AD-%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%B5%D8%AD%D9%8A%D8%A9-%D9%84%D9%85%D8%B1%D8%B6%D9%89-%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D8%AF-%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D8%A5%D9%8A%D9%87-%D8%A7%D9%84%D9%82%D8%B5%D8%A9-6290',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Naturelle Food» is its Creste Di Gallo pasta. American company, so boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-021',
+    brand: 'Mont Asie',
+    company: 'T&T Foods (France) — Mont Asie is its Asian-sauce brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.ttfoods.fr/marques-produits-copy/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mont Asie» is its oyster sauce. French brand, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
+    id: 'BX721-022',
+    brand: 'Les Vergers Boiron',
+    company: 'Les Vergers Boiron (France, Ardèche) — fruit purées since 1942',
+    tier: 'not-boycotted-verified',
+    source: 'https://les-vergers-boiron.com/en/more-than-80-years-of-history/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Les vergers Boiron» is its lime purée. French, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX721)'
+  },
+  {
     id: 'BX73-001',
     brand: 'Sanex',
     company: 'Colgate-Palmolive Company (US)',
