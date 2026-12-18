@@ -38,6 +38,7 @@ import { ADMIN_EN_EDITORS2 } from './adminI18nEditors2.js'
 import { ADMIN_EN_PRODUCT_REVIEW } from './adminI18nProductReview.js'
 import { ADMIN_EN_FARES_SUGGESTIONS } from './adminI18nFaresSuggestions.js'
 import { ADMIN_EN_SUMMARY } from './adminI18nSummary.js'
+import { ADMIN_EN_CARD_STATE } from './adminI18nCardState.js'
 import { ADMIN_EN_RESIDUALS1 } from './adminI18nResiduals1.js'
 import { ADMIN_EN_RESIDUALS2 } from './adminI18nResiduals2.js'
 import { ADMIN_EN_RESIDUALS3 } from './adminI18nResiduals3.js'
@@ -89,6 +90,7 @@ export const ADMIN_EN = {
   ...ADMIN_EN_REWARDS,
   ...ADMIN_EN_PRAYER_CARD,
   ...ADMIN_EN_EXPORT,
+  ...ADMIN_EN_CARD_STATE,
   ...ADMIN_EN_TRANSIT_RECORDS,
   ...ADMIN_EN_STAFF_PRICES,
   ...ADMIN_EN_PACKS,

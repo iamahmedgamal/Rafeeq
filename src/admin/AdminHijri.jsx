@@ -155,7 +155,7 @@ export default function AdminHijri({lang='ar'}={}) {
             empty={rows.length === 0}
             text={loadState === 'loading' ? at('جاري تحميل الشهور من الخادم…') : loadState === 'error' ? at('الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.') : at('مفيش شهور محفوظة لحد الآن.')}
             next={loadState === 'error' ? at('حدّث الصفحة وجرّب تاني.') : at('أول شهر بتحفظه من الفورم اللي تحت هيظهر هنا.')}
-          />
+        lang={lang}/>
           {rows.map(row => {
             // The owner reads a month by its name, not by «7/1448». The name comes from the same table the app uses,
             // and a stored name from the statement still wins over it.

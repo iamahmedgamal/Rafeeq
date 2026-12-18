@@ -12,7 +12,7 @@
 export const CARD_STATES = ['idle', 'loading', 'error', 'ready']
 
 
-const DEFAULTS = {
+export const CARD_STATE_DEFAULTS = {
   idle: 'لسه ما اتحمّلش.',
   loading: 'جاري التحميل…',
   error: 'القراءة من الخادم فشلت.',
@@ -25,13 +25,17 @@ export function cardStateLine({ state = 'ready', empty = false, next = '', text 
   const known = CARD_STATES.includes(state)
   const kind = known ? state : 'error'
   const step = String(next || '').trim()
-  const body = String(text || '').trim() || DEFAULTS[kind]
+  const body = String(text || '').trim() || CARD_STATE_DEFAULTS[kind]
   // A read in flight already has its control pressed; pointing at it again is noise.
   const suffix = step && kind !== 'loading' ? ` ${step}` : ''
   return {
     kind,
     role: kind === 'loading' || kind === 'idle' || kind === 'ready' ? 'status' : 'alert',
     sentence: `${body}${suffix}`,
+    // body and suffix are returned apart so a renderer can translate the default sentence without
+    // translating the caller's already-translated next step (English default + English step stays English).
+    body,
+    suffix,
     missingNext: kind !== 'loading' && !step
   }
 }

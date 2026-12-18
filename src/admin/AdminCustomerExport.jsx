@@ -226,8 +226,8 @@ export default function AdminCustomerExport({lang='ar'}={}) {
         empty={!audit.length}
         text={at(auditState==='error'?'دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.':auditState==='ready'?'مفيش عمليات تصدير مسجلة.':'')}
         next={at(auditState==='ready'?'أول تصدير هيتسجل هنا بعد ما تدوس «ابدأ التصدير» فوق.':auditState==='error'?'دوس «إعادة محاولة السجل» وجرّب تاني.':'دوس «تحديث سجل التصدير».')}
-        action={auditState==='error'?<Button onClick={()=>loadAudit(false)}>{at('إعادة محاولة السجل')}</Button>:null}
-      />
+        lang={lang}
+        action={auditState==='error'?<Button onClick={()=>loadAudit(false)}>{at('إعادة محاولة السجل')}</Button>:null}/>
       {!!audit.length&&<><p className="text-xs">{at('محمّل {n} عملية. 20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.',{n:audit.length})}</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
           <bdi>{exportAuditDate(row.ts)}</bdi><span>{at('معرّف العملية')} <bdi className="break-all">{auditField(row.id,at('مش مسجّل'))}</bdi></span><span>{at('بواسطة')} <bdi>{auditField(row.by,at('مش مسجّل'))}</bdi></span><bdi>{at(sectionText(row.section,Object.fromEntries(SECTIONS)))}</bdi><span>{at('المجموعة')} <bdi>{auditField(row.collection,at('مش مسجّلة'))}</bdi></span>

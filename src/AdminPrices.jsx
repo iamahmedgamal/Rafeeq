@@ -138,6 +138,6 @@ export default function AdminPrices({lang='ar'}={}){
       text={historyState==='error'?at('سجل الأسعار ما اتحمّلش. النتائج السابقة والمؤشر محفوظين.'):historyState==='ready'?at('لسه مفيش تغييرات متسجلة.')+(historyScope==='dated'?' '+at('ترتيب حقل التاريخ ثم الهوية، والسجلات بدون تاريخ مش ضمن القراءة.'):''):''}
       next={at(historyState==='ready'?'عدّل سعر من فوق واحفظه، والتغيير هيظهر هنا باسم اللي عمله.':historyState==='error'?'دوس «إعادة محاولة سجل الأسعار» وجرّب تاني.':'دوس «تحديث سجل الأسعار».')}
       action={historyState==='error'?<button type="button" onClick={()=>loadHistory(historyRetry.current.append,historyRetry.current.scope)} className="inline-flex min-h-11 items-center px-2 underline">{at('إعادة محاولة سجل الأسعار')}</button>:null}
-    />
+        lang={lang}/>
   </div>
 }

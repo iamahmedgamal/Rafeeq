@@ -307,7 +307,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
             text={historyState==='error'?at('تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ، مش إثبات لحالة الخادم دلوقتي.'):historyState==='ready'?(historyScope==='all'?at('مفيش مهام مسجلة لحد دلوقتي.'):at('المؤرخ بالأحدث')+' — '+at('كل التشغيلات بالهوية، يشمل بدون تاريخ')):''}
             next={at(historyState==='ready'?'أول تشغيل لمهمة من فوق هيظهر هنا بنتيجته.':historyState==='error'?'دوس «إعادة محاولة سجل التشغيل» وجرّب تاني.':'دوس «تحديث السجل».')}
             action={historyState==='error'?<button type="button" className="inline-flex min-h-11 items-center px-2 underline sm:min-h-9" onClick={()=>loadRuns(historyRetry.current.append,historyRetry.current.scope)}>{at('إعادة محاولة سجل التشغيل')}</button>:null}
-          />
+        lang={lang}/>
         </div>
         {historyMore&&<Button disabled={historyState==='loading'||!!busyJob} onClick={()=>loadRuns(true)}>{at('تحميل 25 تشغيل أقدم')}</Button>}
       </div>
