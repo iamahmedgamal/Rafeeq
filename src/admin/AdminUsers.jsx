@@ -7,7 +7,7 @@ import UserDirectory from './UserDirectory.jsx'
 import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useEffect, useRef, useState } from 'react'
-import { Download, Search } from 'lucide-react'
+import { ChevronDown, Download, Search } from 'lucide-react'
 import { Badge, Button, Card, DataTable, Empty, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
 import { useMetricClock } from './useMetricClock'
 import { useAdminSummary } from './useAdminSummary.js'
@@ -16,7 +16,6 @@ import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, user
 import { accountLabel, shownOr } from './userRowLabel'
 import { PAGE_SIZE, countContradiction } from './pagedSources'
 import { usersEmptyCopy } from './usersEmptyState.js'
-import FootLine from './FootLine'
 import { adminDir, adminText } from './adminI18n.js'
 
 const rel = (v, lang='ar') => {
@@ -136,7 +135,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   return (
     <div dir={adminDir(lang)}>
       <PageHeader title={at(at('المستخدمون'))} subtitle={at('كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه.')}
-        actions={<><Button onClick={reload} disabled={loading}>{at(at('تحديث البيانات'))}</Button><details className="relative"><summary className="inline-flex min-h-11 cursor-pointer select-none items-center px-1 text-xs font-bold text-brand underline-offset-4 hover:underline dark:text-mint sm:min-h-0">{at(at('المزيد'))}</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable || !filtered.length} title={proFilterUnavailable?at('ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.'):!filtered.length?at('بحث في المحمّل: بالاسم أو البريد أو المعرّف'):undefined} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS.map(h=>at(h)), filtered.map(publicUserRow))}><Download size={14} />{at('تصدير المعروض في المحمّل ({n} سجل، CSV)',{n:fmtNum(filtered.length)})}</Button></div></details></>} />
+        actions={<><Button onClick={reload} disabled={loading}>{at(at('تحديث البيانات'))}</Button><details className="relative"><summary className="inline-flex min-h-11 cursor-pointer list-none select-none items-center gap-1 rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-nile shadow-sm transition-colors hover:bg-paper dark:border-night-line dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night sm:min-h-9 [&::-webkit-details-marker]:hidden">{at(at('المزيد'))}<ChevronDown size={14} aria-hidden="true" /></summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable || !filtered.length} title={proFilterUnavailable?at('ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.'):!filtered.length?at('بحث في المحمّل: بالاسم أو البريد أو المعرّف'):undefined} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS.map(h=>at(h)), filtered.map(publicUserRow))}><Download size={14} />{at('تصدير المعروض في المحمّل ({n} سجل، CSV)',{n:fmtNum(filtered.length)})}</Button></div></details></>} />
       {/* Only the two numbers counted on the whole set get a card. Google and 30-day activity are read off the loaded
           page, so they sit together on one sample line that says so, instead of wearing a card that reads as a total. */}
       <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
@@ -150,9 +149,6 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           {!summary.live && <Button variant="ghost" onClick={reloadSummary} disabled={summaryState === 'loading'}>{summaryState === 'loading' ? at('بيتحمّل…') : at('حدّث الملخص')}</Button>}
         </p>}
         {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">{at(at('حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.'))}</p>}
-        <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
-          <FootLine at={usersPage.at} label={at('المستخدمون')} lang={lang} foot={{ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }} />
-        </p>
         <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 [inset-inline-start:12px]" />
@@ -162,7 +158,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
             <option value="all">{at(at('كل طرق التسجيل'))}</option><option value="google.com">{at(at('حسابات Google بس'))}</option>
             {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'google.com').map(([k, l]) => <option key={k} value={k}>{at(l)}</option>)}
           </select>
-          <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:overflow-visible sm:px-0"><Segmented value={seg} onChange={setSeg} options={[['all', at('الكل')], ['active', at('نشط')], ['dormant', at('خامل')], ['pro', 'Pro']]} /></div>
+          <div className="-mx-1 flex max-w-full items-center gap-2 overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:overflow-visible sm:px-0"><span className="shrink-0 text-xs font-bold text-slate-500 dark:text-slate-400">{at('الحالة')}</span><Segmented value={seg} onChange={setSeg} options={[['all', at('الكل')], ['active', at('نشط')], ['dormant', at('خامل')], ['pro', 'Pro']]} /></div>
         </div>
 {prov !== 'all' && <p data-testid="users-count-line" className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300"><span>{at('{provider}: {rows} من {loaded} محمّل{share}{server} · {total}{more}',{provider:at(PROVIDER_LABELS[prov]||prov),rows:fmtNum(provRows),loaded:fmtNum(rows.length),share:rows.length?` · ${fmtNum(Math.round((provRows/rows.length)*100))}%`:'',server:providerServerCount!=null?at(' · على الخادم {n}',{n:fmtNum(providerServerCount)}):'',total:Number.isFinite(d.st?.usersTotal)?at('من {n} إجمالي',{n:fmtNum(d.st.usersTotal)}):at('الإجمالي مش متاح دلوقتي'),more:usersPage.done?'':at(' · لسه فيه صفحات مش محمّلة')})}</span><Button variant="ghost" onClick={() => setProv('all')}>{at(at('شوف الكل'))}</Button></p>}
         {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{at(sourceMessage(d.recordsError))}</p>}

@@ -200,12 +200,12 @@ export default function AdminCustomerExport({lang='ar'}={}) {
     <LastRead at={lastRead} state={auditState} lang={lang} />
     <Card title={at('نطاق التصدير')}>
       <form className="space-y-4" onSubmit={event=>{event.preventDefault();exportData()}}>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid items-end gap-3 sm:grid-cols-2">
           <label className="grid gap-1 text-sm font-bold">{at('القسم')}<select className={inputCls} disabled={busy} value={scope.section} onChange={e=>setScope(s=>({...s,section:e.target.value}))}>{SECTIONS.map(([value,label])=><option key={value} value={value}>{at(label)}</option>)}</select></label>
           <label className="grid gap-1 text-sm font-bold">{at('معرّف مستخدم محدد')}<input className={inputCls} dir="ltr" maxLength={128} pattern="[A-Za-z0-9_\-]{1,128}" disabled={busy} placeholder="UID" value={scope.uid} onChange={e=>setScope(s=>({...s,uid:e.target.value}))}/></label>
-          <label className="grid gap-1 text-sm font-bold">{at('من تاريخ')}<DateInput lang={lang} className={inputCls}  disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
-          <label className="grid gap-1 text-sm font-bold">{at('لحد تاريخ')}<DateInput lang={lang} className={inputCls}  disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
-          <label className="grid gap-1 text-sm font-bold">{at('صيغة الملف')}<select className={inputCls} disabled={busy} value={format} onChange={e=>setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV</option></select></label>
+          <label className="grid gap-1 text-sm font-bold">{at('من تاريخ')}<DateInput lang={lang} className={inputCls+' text-start'} disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">{at('لحد تاريخ')}<DateInput lang={lang} className={inputCls+' text-start'} disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold sm:col-span-2">{at('صيغة الملف')}<select className={inputCls+' w-full'} disabled={busy} value={format} onChange={e=>setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV</option></select></label>
         </div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at('معرّف فاضي = كل الحسابات في القسم. الفترة بـUTC. احفظ الملف في مكان خاص.')}</p>
         <div className="flex flex-wrap gap-2">

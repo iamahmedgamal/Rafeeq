@@ -442,3 +442,78 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 .dark .rf-admin-shell .rf-admin-main .text-slate-500, .rf-admin-shell.dark .rf-admin-main .text-slate-500 { color: rgb(203 225 219 / .82) !important; }
 .rf-admin-shell header.sticky h1, .rf-admin-shell header.sticky h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 420px) { .rf-admin-shell header.sticky a[href*="preview"] { display: none; } }
+
+/* ---------- v3 fixes 2026-12-18 ----------
+   One title banner on every screen, an unmistakable active sidebar row
+   (control screens included), and date fields aligned with the fields
+   beside them instead of centred bold text. */
+
+/* Title banner: same box, bar, type and rhythm whether the screen passes
+   a subtitle/actions or only a title. */
+.rf-admin-shell.rf-admin-shell .rf-admin-page-header {
+  min-height: 76px;
+  align-content: center;
+  margin-bottom: 16px;
+  padding: 16px 20px !important;
+  border-radius: 14px !important;
+}
+.rf-admin-shell.rf-admin-shell .rf-admin-page-header h1 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.rf-admin-shell.rf-admin-shell .rf-admin-page-header p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+@media (max-width: 640px) {
+  .rf-admin-shell.rf-admin-shell .rf-admin-page-header { min-height: 64px; padding: 14px 16px !important; }
+}
+
+/* Active sidebar row: the Sun bar needs a positioned button (it anchored to
+   the fixed aside before), and the fill/ring must read at a glance in both
+   themes — the dark white/5.5% fill from index.css was nearly invisible. */
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button { position: relative; }
+.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"],
+.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] {
+  background: linear-gradient(90deg, rgb(15 118 110 / .88), rgb(15 118 110 / .52)) !important;
+  color: #fff !important;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px rgb(189 229 217 / .5), 0 8px 18px -12px rgb(0 0 0 / .65) !important;
+}
+.rf-admin-shell.rf-admin-shell.dark .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"],
+.rf-admin-shell.rf-admin-shell.dark .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"],
+.dark .rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"],
+.dark .rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] {
+  background: linear-gradient(90deg, rgb(15 118 110 / .92), rgb(15 118 110 / .58)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgb(189 229 217 / .55), 0 8px 18px -12px rgb(0 0 0 / .8) !important;
+}
+.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"]::before,
+.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"]::before {
+  width: 4px;
+  top: 6px;
+  bottom: 6px;
+  background: #F4B942;
+}
+.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"] svg,
+.rf-admin-shell.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] svg { color: #F4B942; }
+/* Control screens («التحكم»): same active row, Sun ring so it cannot be missed. */
+.rf-admin-shell.rf-admin-shell[data-admin-group="control"] .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"],
+.rf-admin-shell.rf-admin-shell[data-admin-group="control"] .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] {
+  box-shadow: inset 0 0 0 1.5px rgb(244 185 66 / .75), 0 8px 18px -12px rgb(0 0 0 / .65) !important;
+}
+
+/* Date fields: start-aligned like every other input/select in the form.
+   The picker button centred an extrabold value, so «من تاريخ»/«لحد تاريخ»
+   sat on a different axis from «القسم» and «معرّف مستخدم محدد». */
+.rf-admin-shell .rf-admin-main button[data-testid="date-picker-open"] {
+  justify-content: flex-start;
+  text-align: start;
+}
+.rf-admin-shell .rf-admin-main button[data-testid="date-picker-open"] bdi {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

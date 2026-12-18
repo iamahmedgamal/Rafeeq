@@ -1,5 +1,5 @@
 import { normalizeSectionSearch, sectionMatches } from './sectionSearch.js'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { ChevronDown, LayoutDashboard, LogOut, Search, X } from 'lucide-react'
 import { readAdminApp } from './adminApps'
 import { adminText } from './adminI18n'
@@ -18,6 +18,12 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
   const activeGroup = (NAV.find(([key]) => key === tab) || [])[2]
   const sections = SECTIONS || NAV_GROUPS.map(([g, gl]) => [gl, [g]])
   const activeSection = (sections.find(([, ids]) => ids.includes(activeGroup)) || [])[0]
+  // A screen reached by search, a link or the command palette must show its own sidebar row:
+  // «التحكم» starts closed, so without this the active item was hidden on control screens.
+  useEffect(() => {
+    if (!activeSection) return
+    setToggledGroups(o => (o[activeSection] === false ? { ...o, [activeSection]: true } : o))
+  }, [tab, activeSection])
   const app = readAdminApp()
   const searchId = useId()
   const needle = normalizeSectionSearch(search)
@@ -34,7 +40,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
     const on = tab === k
     return (
       <li key={k}>
-        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? at('العدد: {n}', { n: badge }) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
+        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? at('العدد: {n}', { n: badge }) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} data-active={on ? 'true' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
           <Icon size={16} aria-hidden="true" className={'shrink-0 ' + (on ? 'text-brand-light' : 'text-white/50')} />
           {!sidebarCollapsed && <span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}
           {!sidebarCollapsed && badge > 0 && <span className="rounded bg-brass px-1.5 py-0.5 text-xs font-bold text-nile rf-num">{badge}</span>}
