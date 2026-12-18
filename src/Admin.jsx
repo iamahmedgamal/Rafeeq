@@ -1130,7 +1130,7 @@ function AdminSession({s}){
               <div className="col-span-full flex flex-wrap items-center gap-2 pb-1">
                 <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-brand/15 px-2.5 py-1 text-xs font-bold text-brand hover:bg-brand/25">{at('رفع صورة أفاتار مخصصة')}<input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={addCustomAvatar}/>
                 </label>
-                {customAvatars.map(ca=><button type="button" key={ca.id} onClick={()=>setU360Edit({...u360Edit,avatarId:ca.url})} className={'rounded-full p-0.5 min-h-11 min-w-11 '+(u360Edit.avatarId===ca.url?'ring-2 ring-brand':'')}><AvatarSvg avatarId={ca.url} size="sm"/></button>)}
+                {customAvatars.map(ca=><button type="button" key={ca.id} title={at('صورة أفاتار مخصصة')} aria-label={at('صورة أفاتار مخصصة')} onClick={()=>setU360Edit({...u360Edit,avatarId:ca.url})} className={'rounded-full p-0.5 min-h-11 min-w-11 '+(u360Edit.avatarId===ca.url?'ring-2 ring-brand':'')}><AvatarSvg avatarId={ca.url} size="sm"/></button>)}
               </div>
               {AVATARS.map(av=><button type="button" key={av.id} title={at(av.label)} onClick={()=>setU360Edit({...u360Edit,avatarId:av.id})} className={'min-h-11 min-w-11 sm:min-h-9 sm:min-w-9 flex flex-col items-center rounded-xl p-1 transition '+(u360Edit.avatarId===av.id?'ring-2 ring-brand bg-white dark:bg-night-2':'opacity-80 hover:opacity-100')}>
                 <AvatarSvg still avatarId={av.id} frameId={u360Edit.frameId||'default'} isPro={av.proOnly} size="sm"/>
