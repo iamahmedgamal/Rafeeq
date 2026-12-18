@@ -11,7 +11,7 @@ export function PageHeader({ title, subtitle, actions, equalActions = false }) {
     <div className="rf-admin-page-header mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <h1 className="min-w-0 text-[20px] font-semibold leading-tight text-nile dark:text-white">{title}</h1>
       {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
-      {subtitle && <p className="order-last w-full max-w-2xl text-xs leading-5 text-slate-500 dark:text-slate-400">{subtitle}</p>}
+      {subtitle && <p className="order-last w-full max-w-3xl text-[13px] leading-6 text-slate-600 dark:text-slate-300">{subtitle}</p>}
     </div>
   )
 }
@@ -72,7 +72,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
   return (
     <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-between gap-3 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
       <div className="flex items-center gap-1.5">
-        {Icon && <Icon size={14} aria-hidden="true" className="shrink-0 text-slate-600 dark:text-slate-500" />}
+        {Icon && <Icon size={22} aria-hidden="true" className="shrink-0 rounded-lg bg-mint-wash p-1 text-brand dark:bg-brand/20 dark:text-brand-light" />}
         <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
       </div>
       {/* Equal heights are kept on purpose: a row of cards that ends ragged reads as broken. The free space is
@@ -97,7 +97,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
 export function Empty({ title, body, action }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
-      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-slate-600 dark:bg-night"><Inbox size={20} /></span>
+      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light"><Inbox size={20} /></span>
       <p className="text-sm font-semibold text-nile dark:text-white">{title}</p>
       {body && <p className="max-w-sm text-xs leading-6 text-slate-500 dark:text-slate-400">{body}</p>}
       {action}
@@ -294,7 +294,7 @@ export function Toggle({ checked, onChange, label, hint }) {
 
 export function Segmented({ value, onChange, options }) {
   return (
-    <div className="inline-flex rounded-lg border border-line bg-paper p-0.5 dark:border-night-line dark:bg-night" role="group">
+    <div className="inline-flex rounded-xl border border-line bg-paper p-1 dark:border-night-line dark:bg-night" role="group">
       {options.map(([k, l]) => (
         <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)} className={cx('min-h-11 rounded-md px-3 py-1.5 text-xs font-semibold transition sm:min-h-9', value === k ? 'bg-white text-nile shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
       ))}
