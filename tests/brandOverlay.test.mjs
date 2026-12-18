@@ -75,7 +75,10 @@ test('server publication path knows the kind, and rules keep it staff-write-only
   const src = fs.readFileSync(new URL('../server/_publishedSettings.js', import.meta.url), 'utf8')
   assert.match(src, /'profileAssets','brandReference'\]\.includes\(kind\)/)
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
-  assert.match(rules, /allow read: if can\('settings'\) \|\| \(id in \[[^\]]*'brandReference'/)
+  // 18 Dec 2026: the settings read rule gained a pricing clause before the public id list
+  // (`|| (id == 'pricing' && signedIn()) ||`), so the old adjacency regex stopped matching while the
+  // thing it asks about is still true. The question is unchanged: a public visitor may read brandReference.
+  assert.match(rules, /allow read: if can\('settings'\).*\(id in \[[^\]]*'brandReference'/)
   assert.match(rules, /allow write: if !\(id in \[[^\]]*'brandReference'[^\]]*\]\) && can\('settings'\)/)
   assert.match(rules, /settings\/\{id\}\/versions\/\{version\} \{ allow read: if id in \[[^\]]*'brandReference'/)
 })
