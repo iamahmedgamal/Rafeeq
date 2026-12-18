@@ -32,3 +32,33 @@ jobs:
         with:
           name: full-dist
           path: dist
+  tests:
+    # 18 Dec 2026 (Ahmed): the build jobs above never ran the suite, so a green run only ever
+    # proved the bundle compiled. This job runs the unit tests and prints the count, and it also
+    # checks out the native repo where the tests expect it, so the cross-repo mirror tests compare
+    # against something instead of skipping.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check out the native repo beside this one
+        run: git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Build (the suite reads the built output)
+        env:
+          CF_PAGES: '1'
+          CF_PAGES_URL: 'https://rafeeq-eg.pages.dev'
+        run: npm run build
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee /tmp/tests.log
+      - name: Print the test count
+        if: always()
+        run: |
+          pass=$(grep -E '^# pass ' /tmp/tests.log | tail -1 | awk '{print $3}')
+          fail=$(grep -E '^# fail ' /tmp/tests.log | tail -1 | awk '{print $3}')
+          echo "tests passed: ${pass:-unknown} · tests failed: ${fail:-unknown}"
+          echo "### Tests: ${pass:-unknown} passed, ${fail:-unknown} failed" >> "$GITHUB_STEP_SUMMARY"
