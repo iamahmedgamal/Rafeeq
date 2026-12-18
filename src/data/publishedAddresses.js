@@ -22,8 +22,6 @@ export const PUBLISHED_ADDRESSES = {
   "office-3187": {address:"قرية الدير - مركز إسنا", src:"http://www.giza.gov.eg/Documents/%D9%83%D8%AA%D9%8A%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A.pdf", page:74, kind:'notary-booklet'},
   "office-3188": {address:"قرية الضبعية - مركز الأقصر", src:"http://www.giza.gov.eg/Documents/%D9%83%D8%AA%D9%8A%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A.pdf", page:74, kind:'notary-booklet'},
 
-  "office-3501": {address:"شارع الخليج، متفرع من شارع التليفزيون، الأقصر", src:"https://www.gomhuriaonline.com/1712830", page:null, kind:'published-address'},
-  "office-2982": {address:"شارع البحر بجوار شركة المياه والصرف الصحي، نبروه", src:"https://www.aldawlanews.com/1192284", page:null, kind:'published-address'},
   "office-5381": {address:"96 شارع جسر السويس", src:"https://www.manpower.gov.eg/Employment_Offices/Office_Cairo.htm", kind:'labour-directory'},
   "office-5382": {address:"شارع 6 أكتوبر - عين شمس", src:"https://www.manpower.gov.eg/Employment_Offices/Office_Cairo.htm", kind:'labour-directory'},
   "office-5385": {address:"مساكن اطلس بلوك 24", src:"https://www.manpower.gov.eg/Employment_Offices/Office_Cairo.htm", kind:'labour-directory'},
@@ -184,5 +182,12 @@ export const PUBLISHED_ADDRESSES = {
   "office-2745": {address:"الخلوتي", src:"http://www.giza.gov.eg/Documents/%D9%83%D8%AA%D9%8A%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A.pdf", page:32, kind:'notary-booklet'},
   "office-6134": {address:"الفلل - خلف ديوان عام المحافظة - بنها", src:"http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=8", kind:'directorate-site'},
 
+  "office-4248": {address:"مساكن الصعيد بجوار مدرسة bbc", src:"https://ncedc.gov.eg/Home/contact_us", kind:'electricity-directory'},
+  "office-4253": {address:"1 ميدان الظاهر امام مسجد الظاهر بيبرس", src:"https://ncedc.gov.eg/Home/contact_us", kind:'electricity-directory'},
+  "office-6196": {address:"مساكن الصعيد بجوار مدرسة bbc", src:"https://ncedc.gov.eg/Home/contact_us", kind:'electricity-directory'},
+  "office-6206": {address:"امام مستشفى جراحات اليوم الواحد بالمرج", src:"https://ncedc.gov.eg/Home/contact_us", kind:'electricity-directory'},
+  "office-6212": {address:"1 ميدان الظاهر امام مسجد الظاهر بيبرس", src:"https://ncedc.gov.eg/Home/contact_us", kind:'electricity-directory'},
+  "office-6217": {address:"88 ش عبد القادر طه الساحل كورنيش النيل اسفل كوبرى الساحل", src:"https://ncedc.gov.eg/Home/contact_us", kind:'electricity-directory'},
+  "office-6218": {address:"2 طريق النصر بجوار قسم أول مدينة نصر", src:"https://ncedc.gov.eg/Home/contact_us", kind:'electricity-directory'},
 }
 export const PUBLISHED_ADDRESSES_META = {source:'وزارة العدل — كتيب الشهر العقاري والتوثيق', rows:49, readAt:'2026-12-15'}
