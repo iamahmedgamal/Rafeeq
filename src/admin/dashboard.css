@@ -11,7 +11,12 @@
   background:
     radial-gradient(1100px 420px at 85% -120px, rgb(189 229 217 / .38), transparent 62%),
     rgb(var(--c-paper));
-  color: rgb(var(--c-ink));
+  /* The shell's text colour comes from the ink token, not a fixed light value.
+     As rgb(var(--c-ink)) this rule outranked the shell's own dark:text-slate-100
+     (0,3,0 vs 0,2,0), so every text node that only inherits its colour stayed
+     #172A2E on the night surface: 200 nodes across 7 screens measured 1.13-1.20:1.
+     --rf-ink is rgb(var(--c-ink)) in light (unchanged) and #E8F1EF in dark. */
+  color: var(--rf-ink);
   font-family: Alexandria, system-ui, sans-serif;
 }
 /* !important is load-bearing in dark: index.css paints the dark shell
