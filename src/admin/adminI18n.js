@@ -445,6 +445,7 @@ export const ADMIN_EN = {
   "الصورة اللي بتتحط ورا محتوى كارت الصلاة في الرئيسية.": "The image placed behind the prayer card content on Home.",
   "تختار صورة جاهزة أو ترفع صورتك (بتتحول لوحدها لـWebP بمقاس 1200×498 وتحت 50 كيلوبايت)، وتضيف خلفية بموعد من تاريخ لتاريخ عشان رمضان مثلًا يشتغل لوحده ويرجع بعد العيد. «بدون» بيرجّع الكارت زي ما هو. التغيير بيوصل في دقايق من غير تحديث للتطبيق.": "Choose a ready image or upload your own (it converts automatically to WebP at 1200×498 and under 50 KB), and add a dated background from one date to another so Ramadan, for example, switches on its own and returns after Eid. \"None\" restores the card as it was. The change arrives within minutes without an app update.",
   "الصور والأفاتار المتاحة للمستخدمين.": "Images and avatars available to users.",
+  "صورة أفاتار مخصصة": "Custom avatar image",
   "تضيف أو تشيل أصول.": "Add or remove assets.",
   "مولّد بوستات السوشيال ميديا.": "The social media post generator.",
   "تكتب العنوان والنص وتحمّل صورة جاهزة للنشر.": "Write the title and text and download a ready-to-post image.",
