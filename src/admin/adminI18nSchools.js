@@ -1,5 +1,11 @@
 // English for the schools screen and its shared children (history, editor form, exact lookup, loaded search).
 export const ADMIN_EN_SCHOOLS = {
+  // 18 Dec: the two disabled buttons on this screen now say why they are locked, and the reason is
+  // tied to the button with aria-describedby so a screen reader reads it with the control.
+  'الزر مقفول: اختار مدرسة من القائمة الأول.': 'Button locked: pick a school from the list first.',
+  'الزر مقفول: فيه عملية شغالة أو مراجعة مفتوحة. خلّصها الأول.': 'Button locked: an operation or a review is open. Finish that first.',
+  'الزر مقفول: اكتب هوية السجل الأول.': 'Button locked: type the record ID first.',
+  'الزر مقفول: بنقرأ سجل دلوقتي.': 'Button locked: a record is being read right now.',
   ' (أول 8، زوّد حروف البحث لو مش موجود)': ' (first 8; add more search letters if it is not there)',
   ' · النسخة دي ملخص بس، مش قابلة للاستعادة': ' · This version is summary only, not restorable',
   '{before} · {after} · جديد {added} · اتحدّث {changed} · من غير تغيير {unchanged} · في السحابة ومش في المصدر {stale}': '{before} · {after} · New {added} · Updated {changed} · Unchanged {unchanged} · In the cloud but not in the source {stale}',
