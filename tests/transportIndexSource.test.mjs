@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { loadTransportIndex, parseTransportIndex, TRANSPORT_INDEX_CACHE } from '../src/utils/transportIndexSource.js'
+
+// 18 Dec 2026: the index used to be imported from the build, so the seats and prices a person saw were the ones
+// frozen on build day. It now comes from the network with the bundled copy as the offline answer. These are the
+// three cases that matter: network answers, network fails, no network at all.
+const good = { meta: {}, buses: { dates: ['2026-12-19'], sets: { '2026-12-19': { travelDate: '2026-12-19' } } }, trains: { origins: [] } }
+const older = { meta: {}, buses: { dates: ['2026-12-17'], sets: { '2026-12-17': { travelDate: '2026-12-17' } } }, trains: { origins: [] } }
+const memStorage = () => {
+  const map = new Map()
+  return { getItem: k => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: k => map.delete(k), _map: map }
+}
+const respond = (text, ok = true) => async () => ({ ok, text: async () => text })
+
+test('network answers: the fresh index is used and cached on the device', async () => {
+  const storage = memStorage()
+  const out = await loadTransportIndex({ fetchImpl: respond(JSON.stringify(good)), storage, bundled: older })
+  assert.equal(out.source, 'network')
+  assert.equal(out.index.buses.dates[0], '2026-12-19')
+  assert.ok(storage.getItem(TRANSPORT_INDEX_CACHE), 'the fresh index is kept for the next open')
+})
+
+test('network fails: the last good copy on the device is used, not the bundled one', async () => {
+  const storage = memStorage()
+  storage.setItem(TRANSPORT_INDEX_CACHE, JSON.stringify(good))
+  const out = await loadTransportIndex({ fetchImpl: respond('', false), storage, bundled: older })
+  assert.equal(out.source, 'cache')
+  assert.equal(out.index.buses.dates[0], '2026-12-19')
+})
+
+test('no network and no cache: the bundled index is used and the screen still has data', async () => {
+  const storage = memStorage()
+  const out = await loadTransportIndex({ fetchImpl: async () => { throw new Error('offline') }, storage, bundled: older })
+  assert.equal(out.source, 'bundled')
+  assert.equal(out.index.buses.dates[0], '2026-12-17')
+})
+
+test('an HTML error page or a half-written document never becomes the index', async () => {
+  const storage = memStorage()
+  const out = await loadTransportIndex({ fetchImpl: respond('<html>502</html>'), storage, bundled: older })
+  assert.equal(out.source, 'bundled')
+  assert.equal(parseTransportIndex('{"buses":{}}'), null)
+  assert.equal(parseTransportIndex('not json'), null)
+})
+
+// The screen side of the same decision: the prices section reads the index through the loader above, and the
+// coverage line in the live-bus screen only appears when its build-time numbers describe the set actually read.
+import { readFileSync } from 'node:fs'
+const prices = readFileSync(new URL('../src/components/TransportPrices.jsx', import.meta.url), 'utf8')
+const live = readFileSync(new URL('../src/components/BusLiveTrips.jsx', import.meta.url), 'utf8')
+
+test('the prices section loads the index from the loader, keeping the bundled copy as the last answer', () => {
+  assert.match(prices, /loadTransportIndex\(\{/)
+  assert.match(prices, /bundled:\(\)=>import\('\.\.\/data\/transportPrices\.index\.json'\)/, 'the bundled index is still the fallback')
+  assert.match(prices, /indexSource!=='network'/, 'the screen says when it is showing a saved copy')
+})
+
+test('the coverage line is hidden unless its numbers describe the set that was read', () => {
+  assert.match(live, /coverageIsCurrent && <p data-testid="bus-fare-coverage"/, 'the paragraph is gated')
+  assert.match(live, /newest === BUS_FARE_COVERAGE\.travelDate/, 'the gate compares the newest bus set to the coverage set')
+})

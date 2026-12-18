@@ -4,6 +4,7 @@ import { trEn } from '../utils/i18nContent'
 import {orderPriceRows, routePriceLabel} from '../utils/routePrice'
 import IndependenceBanner from './IndependenceBanner'
 import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportPriceDates'
+import {loadTransportIndex} from '../utils/transportIndexSource'
 import {arDate} from '../utils/dateFormat.js'
 import busOperators from '../data/transportOperators.json'
 import {latinDigitsDeep} from '../utils/digits.js'
@@ -51,6 +52,7 @@ const loadChunk=(ver,mode,file)=>{
 export default function TransportPrices({kind}){
   const mode=kind==='train'?'train':'bus'
   const [index,setIndex]=useState(null)
+  const [indexSource,setIndexSource]=useState('')
   const [err,setErr]=useState(false)
   const [day,setDay]=useState('')
   const [from,setFrom]=useState('')
@@ -60,7 +62,13 @@ export default function TransportPrices({kind}){
   const [limit,setLimit]=useState(PAGE)
   // 'time' is the order the list always had; the two price orders are what item 46 asked for.
   const [order,setOrder]=useState('time')
-  const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
+  // 18 Dec 2026: the index comes from the network first (the site publishes it), the device cache second, and
+  // the copy inside the build last, so a person offline still sees prices with the date they were read.
+  const load=async e=>{if(!e.target.open||index||err)return
+    const storage=(()=>{try{return window.localStorage}catch{return null}})()
+    const out=await loadTransportIndex({fetchImpl:typeof fetch==='function'?fetch:null,storage,
+      bundled:()=>import('../data/transportPrices.index.json').then(m=>m.default||m)})
+    if(out.index){setIndex(out.index);setIndexSource(out.source)}else setErr(true)}
   // Each kind is dated by its own set. The scalar date pair in the index is the bus values only
   // and must never be used for trains; priceDatesFor is the only place that decides.
   const dates=useMemo(()=>index?priceDatesFor(index,mode,day):null,[index,mode,day])
@@ -121,6 +129,7 @@ export default function TransportPrices({kind}){
       <p className="leading-6 text-amber-800 dark:text-amber-200">{ts('أقل سعر ظاهر لرحلات يوم')} <bdi>{arDate(dates.travelDate)}</bdi> فقط، {read.single?<>{ts('اتقرا يوم')} <bdi>{arDate(read.from)}</bdi></>:<>{ts('اتقرا من')} <bdi>{arDate(read.from)}</bdi> {ts('إلى')} <bdi>{arDate(read.to)}</bdi></>}. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?ts('التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.'):<>التغطية عينة: {sample.names.length===1?ts('مشغل واحد'):sample.names.length===2?'مشغلين':sample.names.length+ts(' مشغلين')} ({sample.names.join(ts('، '))}) على {sample.days===2?ts('يومين'):sample.days+' أيام'} سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية زي ما كل مشغل بينشرها في مصدره.</>}{dates&&dates.disagree?<> {ts('القسمين مش على نفس اليوم: الأتوبيسات يوم')} <bdi>{arDate(dates.buses.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.buses.fetchedAt)}</bdi>{ts(')، والقطارات يوم')} <bdi>{arDate(dates.trains.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
       {mode==='bus'&&busDates.length>1&&<label className="flex items-center gap-2">
         <span className="font-bold text-nile dark:text-white">{ts('يوم السفر')}</span>
+      {index&&indexSource&&indexSource!=='network'&&<p data-testid="transport-index-source" className="mt-1 text-slate-500 dark:text-slate-400">{ts('الأسعار دي من نسخة محفوظة على الجهاز، مش قراءة جديدة — تاريخ القراءة فوق.')}</p>}
         <select aria-label={ts("يوم السفر")} value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{busDates.map(d=><option key={d.date} value={d.date}>{arDate(d.date)}</option>)}</select>
       </label>}
       <div className="grid grid-cols-2 gap-2">

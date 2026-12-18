@@ -5,6 +5,7 @@ import { Clock, Coins, ExternalLink, Search } from 'lucide-react'
 import DateInput from './ui/DateInput'
 import { trEn } from '../utils/i18nContent'
 import { BUS_FARE_COVERAGE } from '../data/busFareCoverage'
+import { loadTransportIndex } from '../utils/transportIndexSource'
 import CairoTerminalsCard from './CairoTerminalsCard'
 import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
 import { fixHamza } from '../utils/arabicHamza'
@@ -86,6 +87,22 @@ function PlacePicker({ label, value, places, onPick, placeholder, testId }) {
 // and every state that has no count says «التوافر مش متأكد» instead of borrowing one.
 export default function BusLiveTrips({ lang = 'ar' }) {
   const [operator, setOperator] = useState('gobus')
+  // The bus set the app is actually showing, so the coverage line can tell whether its numbers still describe it.
+  const [coverageIsCurrent, setCoverageIsCurrent] = useState(false)
+  useEffect(() => {
+    let alive = true
+    const storage = (() => { try { return window.localStorage } catch { return null } })()
+    loadTransportIndex({ fetchImpl: typeof fetch === 'function' ? fetch : null, storage,
+      bundled: () => import('../data/transportPrices.index.json').then(m => m.default || m) })
+      .then(out => {
+        if (!alive) return
+        const dates = out.index?.buses?.dates || []
+        const newest = dates.length ? dates[dates.length - 1] : ''
+        setCoverageIsCurrent(!!newest && newest === BUS_FARE_COVERAGE.travelDate)
+      })
+      .catch(() => { if (alive) setCoverageIsCurrent(false) })
+    return () => { alive = false }
+  }, [])
   const [network, setNetwork] = useState(null)
   const [networkFailed, setNetworkFailed] = useState(false)
   const [from, setFrom] = useState('')
@@ -255,9 +272,13 @@ export default function BusLiveTrips({ lang = 'ar' }) {
         </div>
       )}
 
-      <p data-testid="bus-fare-coverage" className="rounded-3xl bg-white p-3 text-xs leading-6 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">
+      {/* 18 Dec 2026 (Ahmed): the coverage numbers are counted at build time from the set that was bundled then.
+          Once the index can arrive from the network, printing them beside a newer set would put a stale number on
+          the screen — so the line only appears when the set the numbers describe is the set that was read. */}
+      {coverageIsCurrent && <p data-testid="bus-fare-coverage" className="rounded-3xl bg-white p-3 text-xs leading-6 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">
         أسعار {BUS_FARE_COVERAGE.operatorAr} المتوثقة عندنا بتغطي {BUS_FARE_COVERAGE.pairsCovered} خط من {BUS_FARE_COVERAGE.pairsPossible} خط ممكن على شبكتهم ({BUS_FARE_COVERAGE.stationsSellable} محطة بتتبيع أونلاين من {BUS_FARE_COVERAGE.stationsListed}، قايمة المشغل المقروءة يوم {arDate(BUS_FARE_COVERAGE.stationsListedReadAt)})، اتقرت من موقعهم يوم {arDate(BUS_FARE_COVERAGE.readAt)} لرحلات {arDate(BUS_FARE_COVERAGE.travelDate)}، وهو يوم السفر الوحيد اللي جوباص ظاهر فيه عندنا. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.
-      </p>
+      </p>}
+
       <div data-testid="bus-handoffs" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <h4 className="text-xs font-extrabold text-nile dark:text-mint">{ts('شركات مفيش قراءة مباشرة لمصدرها')}</h4>
         {BUS_HANDOFFS.map(item => (
