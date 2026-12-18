@@ -69,3 +69,27 @@ test('rows for a set that came from the network are fetched, not taken from the 
   assert.match(prices, /loadChunk\(snapshotKey\(index,mode,dates\.travelDate\),mode,entry\.file,indexSource==='network'\)/)
   assert.match(prices, /if\(!Array\.isArray\(rows\)\)throw new Error\('chunk is not a row list'\)/, 'a non-list answer is refused')
 })
+
+test('a slow answer times out and falls back instead of leaving the screen waiting', async () => {
+  // A phone on a slow network must not sit on an empty screen: ten seconds is the ceiling, then the copy on the
+  // device and then the bundled index answer. The fake below never answers on its own — only the abort ends it.
+  const storage = memStorage()
+  const hang = (url, opts = {}) => new Promise((_, reject) => {
+    opts.signal?.addEventListener('abort', () => reject(new Error('aborted')))
+  })
+  const started = Date.now()
+  const out = await loadTransportIndex({ fetchImpl: hang, storage, bundled: older, timeoutMs: 60 })
+  assert.equal(out.source, 'bundled')
+  assert.equal(out.index.buses.dates[0], '2026-12-17')
+  assert.ok(Date.now() - started < 2000, 'the loader returned on the timeout, not on the network')
+})
+
+test('an answer larger than the ceiling is refused, not parsed', async () => {
+  // A valid index padded past the ceiling: without the cap this would parse and be used, so the test has teeth.
+  const storage = memStorage()
+  const padded = JSON.stringify(good) + ' '.repeat(5000)
+  const out = await loadTransportIndex({ fetchImpl: respond(padded), storage, bundled: older, maxBytes: 1000 })
+  assert.equal(out.source, 'bundled', 'the oversized answer must not be used')
+  const fine = await loadTransportIndex({ fetchImpl: respond(JSON.stringify(good)), storage: memStorage(), bundled: older, maxBytes: 1000 })
+  assert.equal(fine.source, 'network', 'the same answer under the ceiling is used')
+})

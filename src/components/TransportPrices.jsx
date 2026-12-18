@@ -4,7 +4,7 @@ import { trEn } from '../utils/i18nContent'
 import {orderPriceRows, routePriceLabel} from '../utils/routePrice'
 import IndependenceBanner from './IndependenceBanner'
 import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportPriceDates'
-import {loadTransportIndex} from '../utils/transportIndexSource'
+import {loadTransportIndex,TRANSPORT_FETCH_TIMEOUT_MS,TRANSPORT_MAX_BYTES} from '../utils/transportIndexSource'
 import {arDate} from '../utils/dateFormat.js'
 import busOperators from '../data/transportOperators.json'
 import {latinDigitsDeep} from '../utils/digits.js'
@@ -37,11 +37,19 @@ const lsSet=(ver,mode,file,rows)=>{
 const chunkUrl=(mode,file)=>`/data/transportPrices/${encodeURIComponent(mode)}/${encodeURIComponent(file)}`
 const fetchChunk=async(mode,file)=>{
   if(typeof fetch!=='function')throw new Error('no fetch')
-  const response=await fetch(chunkUrl(mode,file),{cache:'no-store'})
-  if(!response||!response.ok)throw new Error('chunk '+response?.status)
-  const rows=await response.json()
-  if(!Array.isArray(rows))throw new Error('chunk is not a row list')
-  return rows
+  // Same two limits as the index: ten seconds and five megabytes, then the bundled rows answer instead of a
+  // screen that waits for a slow network or swallows a wrong file.
+  const controller=typeof AbortController==='function'?new AbortController():null
+  const timer=controller?setTimeout(()=>controller.abort(),TRANSPORT_FETCH_TIMEOUT_MS):null
+  try{
+    const response=await fetch(chunkUrl(mode,file),{cache:'no-store',signal:controller?controller.signal:undefined})
+    if(!response||!response.ok)throw new Error('chunk '+response?.status)
+    const text=await response.text()
+    if(typeof text!=='string'||text.length>TRANSPORT_MAX_BYTES)throw new Error('chunk too large')
+    const rows=JSON.parse(text)
+    if(!Array.isArray(rows))throw new Error('chunk is not a row list')
+    return rows
+  }finally{if(timer)clearTimeout(timer)}
 }
 const loadChunk=(ver,mode,file,preferNetwork)=>{
   const key=ver+'/'+mode+'/'+file
