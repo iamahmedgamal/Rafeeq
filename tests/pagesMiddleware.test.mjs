@@ -120,7 +120,7 @@ test('a hand-typed /admin lands on the in-app panel route', async () => {
 // 18 Dec: the English privacy and terms pages are published and routable too, so the list is the
 // real set of English pages with a file behind them, not the three the site started with. The
 // install aliases (/en/apk, /en/download…) are redirects and are checked by the alias test.
-const EN_PUBLISHED = ['/en/about', '/en/help', '/en/support', '/en/install', '/en/privacy', '/en/terms']
+const EN_PUBLISHED = ['/en/about', '/en/help', '/en/support', '/en/install', '/en/privacy', '/en/terms', '/en/delete-account']
 const EN_REDIRECTED = ['/en/schools', '/en/transit']
 test('the English site publishes exactly three pages and redirects the two guides', () => {
   // 18 Dec: read the route gate's own block. Scanning the whole file also picked up the install

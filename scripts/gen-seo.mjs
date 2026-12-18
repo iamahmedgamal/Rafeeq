@@ -428,7 +428,7 @@ const simpleEn = [
     + '<h2>How do I install it on Android?</h2><p>Tap Download the app, open the file when it finishes, allow installs from your browser if your phone asks, then Install. Future updates arrive inside the app; the full steps are on the <a href="/en/install">install page</a>.</p>'
     + '<h2>Does it work offline?</h2><p>Saved Mushaf pages and the vault are available offline. The smart assistant and price updates need a connection.</p>'
     + '<h2>Is my data safe?</h2><p>Vault photos are stored on your device and are not uploaded to our servers unless you turn on the encrypted cloud copy yourself. Assistant conversations are saved, so do not write sensitive data in them. You can delete your account from the app, and transaction and audit records have exceptions explained in the <a href="/en/privacy">privacy policy</a>.</p>'
-    + '<p><a href="/en/privacy">Privacy</a> · <a href="/en/install">Install steps</a></p>'],
+    + '<p><a href="/en/privacy">Privacy</a> · <a href="/en/delete-account">Delete account and its limits</a> · <a href="/en/install">Install steps</a></p>'],
   ['/en/about/', 'About Rafeeq', 'Rafeeq is an independent Egyptian app that brings government services, transit and worship together in one place.', '<div class="hero"><h1>About Rafeeq</h1><p>Rafeeq is an app that helps with government services, transit and the Mushaf. With you at every step.</p><a class="cta" href="/en/install">Download Rafeeq</a></div>'
     + '<h2>What is in Rafeeq</h2><ul><li>Government services: the papers, steps and fees, with a sourced page for each service inside the app.</li><li>Transit: the metro, the electric train, the monorail, BRT and trains.</li><li>Schools: the schools directory and admission and transfer conditions.</li></ul><p>The app also has the Mushaf, available offline after the first download, prayer times and the local vault.</p>'
     + '<h2>Who is behind it</h2><p>Rafeeq is an independent Egyptian app, not part of any government body and not representing one.</p>'
@@ -473,7 +473,7 @@ for (const [gov, rows] of govGroups) {
 // Pages Play Console and users link to; they are static HTML in public/.
 // Pages serves the extensionless path with 200 and 308s the .html form, so the sitemap
 // must list the URL that answers 200.
-urls.push('/privacy', '/terms', '/install', '/delete-account')
+urls.push('/privacy', '/terms', '/install', '/delete-account', '/en/delete-account')
 
 // No <lastmod>: every page is regenerated on each build, so a lastmod that always says
 // "today" is an unreliable signal and Google may ignore it.
