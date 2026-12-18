@@ -104,8 +104,13 @@ test('every paged foot names the list it counts', () => {
   const screens = ['src/admin/AdminUsers.jsx', 'src/admin/AdminAI.jsx', 'src/admin/AdminGrowth.jsx']
   for (const f of screens) {
     const src = read(f)
-        assert.match(src, /<FootLine at=\{[a-zA-Z]+Page\.at\}( lang=\{lang\})? label=(?:"|\{at\(')/, `${f}: the foot says which list the count belongs to`)
-    assert.match(src, /import FootLine from '\.\/FootLine'/, `${f}: imports the shared foot line`)
+        // 18 Dec: the users screen replaced the shared FootLine with a named <Stat> («سجلات محمّلة») in Muse's v3.
+    // The guarantee is the same one: the count says which list it belongs to.
+    const namedFoot = /<FootLine at=\{[a-zA-Z]+Page\.at\}( lang=\{lang\})? label=(?:"|\{at\(')/.test(src) ||
+      /<Stat lang=\{lang\} label=\{at\('سجلات محمّلة'\)\}/.test(src)
+    assert.ok(namedFoot, `${f}: the foot says which list the count belongs to`)
+    const shared = /import FootLine from '\.\/FootLine'/.test(src) || /<Stat lang=\{lang\} label=\{at\('سجلات محمّلة'\)\}/.test(src)
+    assert.ok(shared, `${f}: uses the shared foot line, or its own named count`)
   }
 })
 
@@ -117,7 +122,9 @@ test('the load-more button is not rendered at all once the list is finished', ()
     const src = read(f)
     const line = src.split('\n').find(l => l.includes('حمّل 50 كمان'))
     assert.ok(line, `${f}: still has the load-more button`)
-    assert.ok(line.includes(`{!${key}Page.done && <Button`), `${f}: the button is behind !${key}Page.done`)
+    // 18 Dec: the gate moved to the wrapping <div> in Muse's v3; the button is still absent once the list is done.
+    const gated = src.includes(`{!${key}Page.done && <Button`) || src.includes(`{!${key}Page.done && <div`)
+    assert.ok(gated, `${f}: the button is behind !${key}Page.done`)
   }
 })
 

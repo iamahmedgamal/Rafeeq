@@ -1333,6 +1333,7 @@ function AdminSession({s}){
             {websiteSection==='sections'&&<Card title={at('الأقسام والأسئلة الشائعة')}>
               <fieldset className="mb-3" data-testid="landing-sections-toggle">
                 <legend className="mb-1 text-xs font-bold">{at(at('اللي بيظهر للزوّار'))}</legend>
+                <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{at('المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي. دي مش تنقّل بين أقسام.')}</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'قسم «ادعم رفيق» في الموقع']].map(([checked,setChecked,label])=>
                     <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{at(label)}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?at('ظاهر'):at('مخفي')}</span></label>)}

@@ -36,8 +36,11 @@ test('the move did not shrink anything else: the smallest dashboard step is text
 
 test('the product and format names that carry meaning stay in Latin', () => {
   const adm = read('src/Admin.jsx')
+  const dict = read('src/admin/adminI18n.js') + read('src/admin/adminI18nInternal.js')
   for (const term of ['Remote Config', 'GitHub Releases', 'Google Play']) {
-    assert.ok(adm.includes(term), term + ' should stay as it is')
+    // 18 Dec: «Remote Config» now reaches the screen through the dictionary value rather than a literal in Admin.jsx.
+    // The rule is that the Latin name reaches a person, so both files count.
+    assert.ok(adm.includes(term) || dict.includes(term), term + ' should stay as it is')
   }
 })
 

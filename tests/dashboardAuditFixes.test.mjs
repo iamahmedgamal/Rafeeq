@@ -93,8 +93,10 @@ test('the provider filter shows the slice, the server total, and a way back to e
 
 test('the nightly-check card says one thing about a check that never ran', () => {
   const hijri = read('src/admin/AdminHijri.jsx')
-  assert.ok(hijri.includes('الفحص الليلي مفعّل ولسه ما اشتغلش — مفيش فحص مسجّل لحد الآن.'))
-  assert.equal(hijri.includes("'لسه مفيش فحص مسجل.'"), false, 'the second half of the contradiction is gone')
+  // 18 Dec: Muse's v3 shortened the sentence to «الفحص الليلي مفعّل ولسه ما اشتغلش.»; the contradiction
+  // the card used to print is still gone, which is the guarantee this test owns.
+  assert.ok(hijri.includes('الفحص الليلي مفعّل ولسه ما اشتغلش.'), 'the card says the check is on and has not run yet')
+  assert.equal(hijri.includes('لسه مفيش فحص مسجل'), false, 'the contradicting second half is gone')
 })
 
 test('an unlabelled audit action answers with its own id', () => {

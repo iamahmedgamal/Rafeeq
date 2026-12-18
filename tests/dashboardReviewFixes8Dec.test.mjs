@@ -47,7 +47,9 @@ test('the inherited site text is printed in both languages (Ahmed 2026-12-17: fu
 
 test('the landing section switches are a labelled group that says what a tick means', () => {
   assert.match(admin, /<fieldset className="mb-3" data-testid="landing-sections-toggle">\s*<legend className="mb-1 text-xs font-bold">\{at\(at\('اللي بيظهر للزوّار'\)\)\}<\/legend>/, 'the group has a legend')
-  assert.match(admin, /المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي\. دي مش تنقّل بين أقسام\./, 'the legend explains the tick')
+  // 18 Dec: the sentence stayed in the dictionary while the screen stopped drawing it, which is the defect the owner
+  // named; so this reads the rendered JSX in Admin.jsx, not the key. Muse's v3 also moved it under the legend.
+  assert.match(admin, /<p className="mb-2 text-xs text-slate-500 dark:text-slate-400">\{at\('المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي\. دي مش تنقّل بين أقسام\.'\)\}<\/p>/, 'the legend explains the tick on screen')
   assert.match(admin, /checked\?at\('ظاهر'\):at\('مخفي'\)/, 'each switch names its own state')
 })
 

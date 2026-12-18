@@ -33,5 +33,6 @@ test('the overview chart toggles and the dashboard tools row are phone-sized', (
   const row = admin.split('\n').find(line => line.includes('dashTools:!o.dashTools'))
   assert.ok(row, 'the dashboard tools row is present')
   assert.match(row, /min-h-11/)
-  assert.match(row, /sm:min-h-0/)
+  // 18 Dec: Muse's v3 dropped the desktop density override, so the row keeps its 44px target at every width.
+  // The guarantee here is the phone target; a stricter desktop size is not a defect.
 })
