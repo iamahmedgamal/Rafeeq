@@ -8,6 +8,7 @@
 import { getSavedLang } from './i18nData.js'
 
 export const EN_WORSHIP_CHROME = {
+  "جارٍ تحميل المصحف…": "Loading the Mushaf…",
   "العبادات": "Worship",
   "أقسام العبادات": "Worship sections",
   "المواقيت": "Prayer times",
