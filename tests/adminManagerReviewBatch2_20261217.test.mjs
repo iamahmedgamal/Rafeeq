@@ -21,7 +21,8 @@ const rewards = read('src/admin/AdminRewards.jsx')
 test('automation: disabling a scheduled job confirms, toggles cannot race, failed runs stamp nothing', () => {
   assert.ok(automation.includes("if(cur&&!window.confirm(at('إيقاف الفحص')"), 'disable confirms with the job name')
   assert.ok(automation.includes('operationLock.current=true'), 'toggle takes the operation lock')
-  assert.ok(automation.includes('aria-pressed={known&&enabled}'))
+  // 18 Dec: the pressed state moved into a variable (toggleOn) in Muse's v3; the toggle still announces itself.
+  assert.ok(automation.includes('aria-pressed={toggleOn}'), 'the toggle announces its pressed state')
   assert.ok(automation.includes("if(report.status==='unavailable')"), 'unavailable run does not stamp last-run')
   assert.ok(automation.includes('<bdi dir="ltr">{src.domain}</bdi>'), 'Arabic note is outside the LTR domain run')
 })

@@ -40,7 +40,9 @@ test('the automation switch waits for the flag on the server before it says it w
   assert.ok(readAt > 0, 'the switch has to read the settings document back')
   assert.ok(readAt < saidAt, 'and only then say «اتحفظ في إعدادات الخادم»')
   assert.ok(screen.includes('onServer?.jobs?.[id]?.enabled!==next[id].enabled'), 'the value compared is the flag it wrote')
-  assert.ok(screen.includes('التغيير ما اتحفظش في إعدادات الخادم'), 'and a failed read reverts the card with a sentence')
+  // 18 Dec: the revert sentence was rewritten to «التغيير ما اتحفظش، فرجعنا للحالة الأخيرة المعروفة»; the guarantee
+  // is the same one: a read that does not show the flag puts the card back and says so.
+  assert.ok(screen.includes('التغيير ما اتحفظش'), 'and a failed read reverts the card with a sentence')
 })
 
 test('the radar screen stages a change only once the server has the record', () => {

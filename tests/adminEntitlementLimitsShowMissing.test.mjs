@@ -15,12 +15,12 @@ test('one formatter decides that a missing limit is not text and not a zero',()=
 })
 
 test('the preview drops the row for a missing limit instead of leaving the separator bare',()=>{
-  assert.match(source,/Object\.keys\(fields\)\.filter\(key=>shownLimit\(draft\[key\]\)!==null\)\.map\(key=><li key=\{key\}>\{at\(fields\[key\]\)\} · \{shownLimit\(draft\[key\]\)\}<\/li>\)/,'a missing limit renders no row')
+  assert.match(source,/Object\.keys\(fields\)\.filter\(key=>!HIDDEN_LIMIT_KEYS\.includes\(key\)&&shownLimit\(draft\[key\]\)!==null\)\.map\(key=><li key=\{key\}>\{at\(fields\[key\]\)\} · \{shownLimit\(draft\[key\]\)\}<\/li>\)/,'a missing limit renders no row')
   assert.ok(!source.includes('{at(fields[key])} · {draft[key]}'),'the bare value is gone from the preview')
 })
 
 test('the publish confirmation drops the row for a missing limit too',()=>{
-  assert.match(source,/Object\.entries\(fields\)\.filter\(\(\[key\]\)=>shownLimit\(review\?\.value\?\.\[key\]\)!==null\)\.map\(\(\[key,label\]\)=><span className="block" key=\{key\}>\{at\(label\)\}: \{shownLimit\(review\?\.value\?\.\[key\]\)\}<\/span>\)/,'a missing limit renders no row in the confirmation')
+  assert.match(source,/Object\.entries\(fields\)\.filter\(\(\[key\]\)=>!HIDDEN_LIMIT_KEYS\.includes\(key\)&&shownLimit\(review\?\.value\?\.\[key\]\)!==null\)\.map\(\(\[key,label\]\)=><span className="block" key=\{key\}>\{at\(label\)\}: \{shownLimit\(review\?\.value\?\.\[key\]\)\}<\/span>\)/,'a missing limit renders no row in the confirmation')
   assert.ok(!source.includes('{at(label)}: {review?.value?.[key]}'),'the bare value is gone from the confirmation')
 })
 

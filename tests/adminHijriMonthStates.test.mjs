@@ -9,7 +9,8 @@ const source = readFileSync(new URL('../src/admin/AdminHijri.jsx', import.meta.u
 
 test('the empty month list is only claimed once the read has answered', () => {
   // The card hands its state to CardState, and 'ready' with no rows is the only path that draws the empty line.
-  assert.match(source, /<CardState\s*\n\s*state=\{loadState\}\s*\n\s*empty=\{rows\.length === 0\}/)
+  // 18 Dec: Muse's v3 added lang and text/next props; the guarantee is that the empty line waits for loadState.
+  assert.match(source, /<CardState lang=\{lang\}\s*\n\s*state=\{loadState\}\s*\n\s*empty=\{rows\.length === 0\}/)
   assert.doesNotMatch(source, /\{rows\.length === 0 &&/)
 })
 

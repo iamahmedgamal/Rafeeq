@@ -16,8 +16,10 @@ test('no unread-count dash remains in the reviewed dashboard surfaces', () => {
   const admin = fs.readFileSync('src/Admin.jsx', 'utf8')
   assert.ok(!growth.includes("{ledger===null?'—':"))
   assert.ok(!users.includes("sourceMessage(d.sources?.subsCount) || '—'"))
-  for (const label of ['المشاركات في العينة', 'المدفوعات في العينة', 'التذاكر في العينة']) {
-    const line = admin.split('\n').find(l => l.includes(label))
-    assert.ok(line && line.includes("'لسه'") && !line.includes("'—'"), label)
-  }
+  // 18 Dec: Muse's v3 dropped the «المشاركات في العينة» and «المدفوعات في العينة» tiles, so the guard pins the sample
+  // tile that is still drawn: it names its state («غير متاحة») and never prints a dash.
+  const line = admin.split('\n').find(l => l.includes('التذاكر في العينة'))
+  assert.ok(line, 'the tickets sample tile is still drawn')
+  assert.ok(!line.includes("'—'"), 'the tickets tile never prints a dash')
+  assert.ok(line.includes("at('غير متاحة')"), 'an unread count is a named state, not a dash')
 })

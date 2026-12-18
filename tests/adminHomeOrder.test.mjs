@@ -20,14 +20,17 @@ test('what is waiting still leads visually, and the numbers row still follows it
   // The order is carried by the flex order classes, not by source order: order-1 is the waiting card, order-2 the
   // row of numbers, and both live inside the same flex column so nothing can slip between them.
   const flex = at('<div className="mb-4 flex flex-col gap-4">')
-  const grid = at('className="order-2 grid grid-cols-1 gap-3')
-  const queue = at('{queueShown&&<div className="order-1 min-w-0">')
+  // 18 Dec: Muse's dashboard v3 removed the order-1/order-2 wrappers; source order inside the same flex column now
+  // carries the same guarantee (the waiting card first, the numbers row after it).
+  const grid = at('className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3"')
+  const queue = at('{queueShown&&<div className="min-w-0">')
   assert.ok(flex < grid && flex < queue)
-  assert.ok(at("<Card title={at('محتاج انتباهك')}", queue) > queue)
+  // 18 Dec: the card's title gained a live count badge inside a span in Muse's v3; it is still the same card.
+  assert.ok(at("<Card title={<span className=\"inline-flex items-center gap-2\">{at('محتاج انتباهك')}", queue) > queue)
 })
 
 test('the lead row holds exactly the three numbers the owner asked for, in his order', () => {
-  const gridStart = at('className="order-2 grid grid-cols-1 gap-3')
+  const gridStart = at('className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3"')
   const gridEnd = src.indexOf('      </div>\n', gridStart)
   const row = src.slice(gridStart, gridEnd)
   assert.equal((row.match(/<Stat /g) || []).length, 3, 'three tiles, not eight: a phone reached the trend after eight cards')
@@ -67,7 +70,8 @@ test('each number is printed once: the downloads tile left the collapsed block i
 })
 
 test('the trend is one continuous line, and it sits above the page detail rather than under it', () => {
-  assert.ok(src.includes('<LineChart data={serverFirst}'), 'the daily series is drawn as a line')
+  // 18 Dec: the chart gained a lang prop ahead of data in Muse's v3; it is still the same LineChart call.
+  assert.ok(src.includes('<LineChart lang={lang} data={serverFirst}'), 'the daily series is drawn as a line')
   assert.ok(!src.includes('ColumnChart'), 'no bar-per-day chart on this screen')
   const chart = at("title={chartView === 'first' ? (serverFirst ? at('أول فتح للتطبيق يومياً')")
   assert.ok(chart < at("GovernmentQuality lang={lang}"), 'the chart comes before the government-data card')

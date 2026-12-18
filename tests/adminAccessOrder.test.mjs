@@ -36,16 +36,20 @@ test('the handoff and the heading dedupe are still ours', () => {
 // The guarantee this test still owns: the waiting card is the first block in the flow, and the numbers are two per
 // row on a phone instead of one.
 test('the waiting card comes before the numbers, and the numbers are two per row on a phone', () => {
-  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0">/, 'the waiting card is first in the flow at every width')
-  // 2026-12-11: the row holds the three numbers the owner asked for, so four columns from xl left an empty cell and
-  // three squeezed tiles. The guarantee is unchanged: the numbers follow the card, two per row from 420px.
-  assert.match(overview, /<div className="order-2 grid grid-cols-1 gap-3 min-\[420px\]:grid-cols-2 xl:grid-cols-3">/, 'the numbers follow it, two per row from 420px and three from xl')
+  // 18 Dec: Muse's dashboard v3 dropped the flex order-1/order-2 wrappers, so the order is carried by source order
+  // inside the same flex column instead of by the order classes. The guarantee is unchanged: the card comes first.
+  const queueAt = overview.indexOf('{queueShown&&<div className="min-w-0">')
+  const gridAt = overview.indexOf('<div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">')
+  assert.ok(queueAt > 0, 'the waiting card is in the flow')
+  assert.ok(gridAt > 0, 'the numbers row is in the flow')
+  assert.ok(queueAt < gridAt, 'the waiting card comes before the numbers at every width')
   assert.equal(/grid-cols-1 gap-3 sm:grid-cols-2/.test(overview), false, 'the numbers are not one per row on a phone')
 })
 
 test('the queue card keeps its permission gate and its tickets shortcut', () => {
   assert.match(overview, /const queueShown = visibleQueue\.length > 0 \|\| canReadTickets/, 'a role without tickets and with nothing waiting sees no card')
-  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0">/, 'the card renders only behind that gate')
+  // 18 Dec: same wrapper change as above; the gate is still the only thing that renders the card.
+  assert.match(overview, /\{queueShown&&<div className="min-w-0">/, 'the card renders only behind that gate')
   assert.match(overview, /افتح قائمة المراجعة/, 'the quiet state still opens the review list')
 })
 
@@ -58,7 +62,7 @@ test('the queue figure counts sections and says so', () => {
   assert.match(overview, /<Stat lang=\{lang\} label=\{at\('أقسام فيها شغل مستني'\)\} value=\{typeof queueCard\.value==='number'\?fmtNum\(queueCard\.value\):at\(queueCard\.value\)\}/, 'the label matches the number, and an unknown count is a named state')
   assert.match(overview, /foot=\{queueFoot\|\|undefined\}/, 'the foot comes from the same decision as the value')
   assert.match(overview, /const queueFoot = !queue\.length \|\| !measuredQueues\.length[\s\S]*?at\('اتراجع \{read\} من \{total\} أقسام', \{ read: measuredQueues\.length, total: queue\.length \}\)/, 'the foot is the same read/total wording, through at()')
-  assert.match(overview, /const queueCard = queueCardState\(\{ queueTotal: queue\.length, measured: measuredQueues\.length, needs: measuredQueues\.filter\(value => value > 0\)\.length \}\)/, 'the card reads its state from queueCardState')
+  assert.match(overview, /const queueCard = queueCardState\(\{ queueTotal: queue\.length, measured: measuredQueues\.length, needs: measuredQueues\.filter\(value => value > 0\)\.length \}, lang\)/, 'the card reads its state from queueCardState')
 })
 
 test('the overview still reads once per session, and adds no read', () => {
