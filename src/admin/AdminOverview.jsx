@@ -345,10 +345,16 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const headlineInstalls = numOrNull(versionCompare?.installs)
   const headlineCounted = numOrNull(versionCompare?.latestCount)
   const headlineShare = headlineCounted != null && headlineInstalls ? Math.round((headlineCounted / headlineInstalls) * 100) : null
+  // 18 Dec 2026: the tile next to this one names its version («v2.10.55») and this one did not, so the
+  // count of installs on the published build could not be read against a build. Same source as the
+  // branches below: publishedRelease.version, falling back to versionCompare.latestV.
+  const latestVersion = publishedRelease?.version || versionCompare?.latestV
   const latestFoot = headlineCounted != null
     ? headlineInstalls == null
       ? at('عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا')
-      : at('من {installs} سجل مثبّت عليه التطبيق{share}', { installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}%', { share: headlineShare }) })
+      : latestVersion
+        ? at('v{version} · من {installs} سجل مثبّت عليه التطبيق{share}', { version: latestVersion, installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}%', { share: headlineShare }) })
+        : at('من {installs} سجل مثبّت عليه التطبيق{share}', { installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}%', { share: headlineShare }) })
     : headlineInstalls == null
       ? at('عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
       : !(publishedRelease?.version || versionCompare?.latestV)
