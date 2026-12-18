@@ -347,7 +347,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const headlineShare = headlineCounted != null && headlineInstalls ? Math.round((headlineCounted / headlineInstalls) * 100) : null
   // 18 Dec 2026: the tile next to this one names its version («v2.10.55») and this one did not, so the
   // count of installs on the published build could not be read against a build. Same source as the
-  // branches below: publishedRelease.version, falling back to versionCompare.latestV.
+  // branches below: publishedRelease.version, falling back to the latest version the compare read reports.
   const latestVersion = publishedRelease?.version || versionCompare?.latestV
   const latestFoot = headlineCounted != null
     ? headlineInstalls == null
