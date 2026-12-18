@@ -16,6 +16,13 @@ const CURRENCY_AMOUNT = /(?:\d[\d.,]*|[٠-٩][٠-٩.,]*)\s*(?:جنيه|ج\.?\s?�
 const SUBSCRIPTION_PRICE = /(?:اشتراك|subscription)[^.!؟\n]{0,60}(?:\d|[٠-٩])|(?:\d|[٠-٩])[^.!؟\n]{0,60}(?:اشتراك|subscription)/i
 const RECURRING_PRICE = /(?:\d[\d.,]*|[٠-٩][٠-٩.,]*)\s*(?:في\s+الشهر|في\s+السنة|شهريًا|شهريا|سنويًا|سنويا|per\s+month|per\s+year|\/\s*(?:month|year|mo|yr)\b)/i
 
+// Ahmed 2026-12-18: the free claim is precise only — downloading and basic use are free,
+// never an absolute «رفيق مجاني» / "Rafeeq is free". Dashboard copy carrying the absolute
+// claim is refused here, so it cannot return to the site without a build either. A fee
+// sentence about a government service («الخدمة مجانية») and the precise wording itself
+// («تحميل رفيق واستخدامه الأساسي مجانًا» / "basic features are free") stay allowed.
+const ABSOLUTE_FREE = /(?:رفيق|التطبيق)\s+(?:مجاني|مجانية)(?![\u0600-\u06FF])|(?:بيفضل|يفضل|هيبقى|يبقى)\s+مجاني|(?:^|[.!؟\n،,]\s*)مجاني(?:\s|,|،|\.|$)|\b(?:rafeeq|the app|this app)\s+is\s+(?:completely\s+|totally\s+|fully\s+)?free\b|\bfree\s+app\b|(?:^|[.!?\n]\s*)free\s*(?:,|\.|and\b)/i
+
 const FEE_CONTEXT = /(رسوم|رسم|تكلفة|تكاليف|مصاريف|غرامة|fees?\b|cost|charge)/i
 const GOV_FEE = text => FEE_CONTEXT.test(text) && !PLAN_PITCH.test(text) && !PAID_TIER.test(text)
 
@@ -23,7 +30,7 @@ export function isSiteMarketingSafe(value) {
   if (typeof value !== 'string') return true
   // Muse 17 Dec: a government or service fee is information, not marketing, so it passes. The paid tier and a plan
   // pitch are refused before the fee test runs, and the exception needs a fee word in the same sentence.
-  if (PAID_TIER.test(value) || PLAN_PITCH.test(value)) return false
+  if (PAID_TIER.test(value) || PLAN_PITCH.test(value) || ABSOLUTE_FREE.test(value)) return false
   if (GOV_FEE(value)) return true
   return !(CURRENCY_AMOUNT.test(value) || SUBSCRIPTION_PRICE.test(value) || RECURRING_PRICE.test(value))
 }
