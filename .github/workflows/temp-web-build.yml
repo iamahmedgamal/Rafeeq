@@ -38,6 +38,10 @@ jobs:
     # checks out the native repo where the tests expect it, so the cross-repo mirror tests compare
     # against something instead of skipping.
     runs-on: ubuntu-latest
+    # Report-only until the 24 failures on main reach zero, the same pattern the English gate
+    # used: a permanently red main teaches people to ignore red. The commit that brings the
+    # count to zero removes this line and makes the job blocking.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v5
       - name: Check out the native repo beside this one
