@@ -29,6 +29,11 @@ const PRESS_HOSTS = new Set([
   'www.aldawlanews.com', 'aldawlanews.com',
   'doctornewsweb.com', 'www.doctornewsweb.com',
   'tourismdailynews.com', 'www.tourismdailynews.com',
+  // Added 18 Dec 2026 by the owner's decision: news platforms that published the authority's own news,
+  // with the row marked unofficial like the rest.
+  'www.almasryalyoum.com', 'almasryalyoum.com',
+  'www.cairo24.com', 'cairo24.com',
+  'www.arabkhabar.com', 'arabkhabar.com',
 ])
 // A blog or a scraper directory is not a repeated trustworthy source, so it is refused even when marked.
 const NOT_TRUSTWORTHY_HOST = /(blogspot|wordpress|medium\.com|kenanaonline|tqrir\.net|govserv|egyls)/i
