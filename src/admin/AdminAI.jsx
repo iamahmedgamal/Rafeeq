@@ -240,8 +240,8 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
             <Button onClick={exportList} disabled={!shown.length}><Download size={14} />{`CSV${shown.length ? ` (${fmtNum(shown.length, lang)})` : ''}`}</Button>
           </div>
           {(forUid || activeQ) && <div className="flex flex-wrap items-center gap-2 border-b border-line bg-mint-wash/40 px-3 py-2 text-xs dark:border-night-line dark:bg-brand/10">
-            {forUid && <Badge tone="brand">{at('مستخدم: {name}', { name: whoOf({ uid: forUid }).name })}<button type="button" onClick={() => filterUser('')} aria-label={at('إزالة فلتر المستخدم')} className="ms-1 -my-3 inline-grid min-h-11 min-w-11 place-items-center"><X size={11} /></button></Badge>}
-            {activeQ && <Badge tone="brand">{at('بحث: {q}', { q: activeQ })}<button type="button" onClick={() => { setQ(''); setActiveQ(''); loadConvs({ search: '' }) }} aria-label={at('إزالة فلتر البحث')} className="ms-1 -my-3 inline-grid min-h-11 min-w-11 place-items-center"><X size={11} /></button></Badge>}
+            {forUid && <Badge tone="brand">{at('مستخدم: {name}', { name: whoOf({ uid: forUid }).name })}<button type="button" onClick={() => filterUser('')} aria-label={at('إزالة فلتر المستخدم')} className="ms-1 inline-grid min-h-11 min-w-11 place-items-center"><X size={11} /></button></Badge>}
+            {activeQ && <Badge tone="brand">{at('بحث: {q}', { q: activeQ })}<button type="button" onClick={() => { setQ(''); setActiveQ(''); loadConvs({ search: '' }) }} aria-label={at('إزالة فلتر البحث')} className="ms-1 inline-grid min-h-11 min-w-11 place-items-center"><X size={11} /></button></Badge>}
           </div>}
           <div className="grid h-[68vh] min-h-[480px] grid-cols-1 lg:grid-cols-[minmax(300px,380px)_1fr]">
             <div className={cx('min-h-0 overflow-y-auto border-line dark:border-night-line lg:border-e', opened && 'hidden lg:block')}>
