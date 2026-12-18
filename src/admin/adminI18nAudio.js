@@ -36,7 +36,7 @@ export const ADMIN_EN_AUDIO = {
   "الحد الأقصى في اليوم": "Daily maximum",
   "إشعار هادي عند صدور تحديث": "Quiet notice when an update is released",
   "ساعات هدوء افتراضية للنصائح": "Default quiet hours for tips",
-  "من": "From",
+  "من": "from",
   "إلى": "To",
   "دي القيم الافتراضية لمن لم يضبط ساعاته بنفسه. اختيار المستخدم المحفوظ على جهازه بيغلبها. الصلاة وتذكيراته بره الموضوع.": "These are the defaults for anyone who has not set their own hours. The user's saved choice on their device overrides them. Prayer and its reminders are outside this.",
   "الأذكار": "Adhkar",
