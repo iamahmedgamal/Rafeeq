@@ -45,7 +45,7 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
   if([13,14,15].includes(hDay))return{title:wt("الأيام البيض ({day} هجرياً)", {day: (hDay)}),detail:wt("من صيام ثلاثة أيام من كل شهر، كصيام الدهر."),kind:'white'}
   if(hDay===12)return{title:wt("غدًا بداية الأيام البيض (13 هجرياً)"),detail:wt("ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري."),kind:'white'}
   if(wd===1||wd===4)return{title:wd===1?wt("صيام الاثنين"):wt("صيام الخميس"),detail:wt("تُعرض الأعمال يومي الاثنين والخميس."),kind:'sunnah'}
-  if(wd===0||wd===3)return{title:wd===0?wt("صيام غدًا الاثنين"):wt("صيام غدًا الخميس"),detail:wt("سُنة مستحبة. انوِ الصيام قبل الفجر."),kind:'sunnah',tomorrow:true}
+  if(wd===0||wd===3)return{title:wd===0?wt("صيام غدًا الاثنين"):wt("صيام غدًا الخميس"),detail:wt("سُنة مستحبة — انوِ الصيام قبل الفجر."),kind:'sunnah',tomorrow:true}
   return null
 }
 
