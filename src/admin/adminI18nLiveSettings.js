@@ -73,6 +73,7 @@ export const ADMIN_EN_LIVE_SETTINGS = {
   "التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.": "Changes here do not reach users until published. The “Live” column is what is running now, and it is read-only.",
   "الحد": "Limit",
   "الحيّ (شغال للمستخدمين)": "Live (running for users)",
+  "الحيّ": "Live",
   "المسودة": "Draft",
   "آخر نشر: {date}": "Last published: {date}",
   "مفيش نسخة منشورة مقروءة لسه": "No published version read yet",

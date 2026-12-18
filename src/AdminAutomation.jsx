@@ -227,7 +227,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                     disabled={!!busyJob||jobsSave==='saving'||denied||!known||!implemented}
                     onClick={() => toggleJob(job.id)}
                     className={`min-h-11 sm:min-h-9 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-60 ${
-                      toggleOn ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
+                      toggleOn ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-100'
                     }`}
                   >
                     {toggleOn ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
@@ -251,7 +251,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                   type="button"
                   disabled={!known || !enabled || !!busyJob||denied||!implemented}
                   onClick={() => executeJobNow(job)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed sm:min-h-9 ${implemented?'bg-brand text-white disabled:opacity-50':'bg-slate-200 text-slate-500 opacity-70 dark:bg-night dark:text-slate-400'}`}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed sm:min-h-9 ${implemented?'bg-brand text-white disabled:opacity-50':'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-100'}`}
                 >
                   <Play size={12} />
                   <span>{at(denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !implemented?(manualOnly?'يدوي فقط — الطابور بيتغذّى من الرادار':'غير منفّذ'):!known?'الحالة غير معروفة':!enabled?'الزر متوقف':busyJob?'جاري التنفيذ...':'تشغيل يدوي الآن')}</span>
