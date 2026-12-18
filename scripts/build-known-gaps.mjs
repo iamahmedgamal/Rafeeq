@@ -25,7 +25,7 @@ for(const s of SCHOOLS){ if((s.lat&&s.lng)||PUBLISHED_POINTS[s.id]||OFFICIAL_POI
   rows.push({kind:'مدرسة',name:s.name,area:s.area||s.address||'',reason:'مفيش مصدر منشور بنقطة للمدرسة، والاسم مش موجود في ملف الإحداثيات المتحقق'})}
 for(const o of OFFICES_DIRECTORY){ if((o.lat&&o.lng)||PUBLISHED_POINTS[o.id]||OFFICIAL_POINTS[o.id]) continue
   const pub=PUBLISHED_ADDRESSES[o.id]
-  const reason=pub?'عندها عنوان منشور من الجهة (كتيب وزارة العدل)، لكن مفيش إحداثي منشور'
+  const reason=pub?'عندها عنوان منشور من الجهة (كتيب وزارة العدل أو دليل مكاتب العمل)، لكن مفيش إحداثي منشور'
     :(hasCat(o.name)?'مفيش مصدر منشور بنقطة للمكتب، والجهة مش ناشرة إحداثيات فرعها':'الاسم اسم منطقة/مدينة بس، فمستحيل يحدد فرع المكتب؛ محتاج عنوان منشور من الجهة')
   rows.push({kind:CAT_AR[o.cat]||o.cat||'مكتب',name:o.name,area:o.group||'',reason})}
 const byKind={},byReason={}
