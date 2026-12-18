@@ -150,7 +150,7 @@ export default function AdminHijri({lang='ar'}={}) {
       {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:arDate(missed.night,lang)})}</div>}
       <Card title={at('الشهور المحفوظة')}>
         <div className="divide-y">
-          <CardState
+          <CardState lang={lang}
             state={loadState}
             empty={rows.length === 0}
             text={loadState === 'loading' ? at('جاري تحميل الشهور من الخادم…') : loadState === 'error' ? at('الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.') : at('مفيش شهور محفوظة لحد الآن.')}

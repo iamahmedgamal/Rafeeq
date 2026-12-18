@@ -18,14 +18,23 @@ const DEFAULTS = {
   error: 'القراءة من الخادم فشلت.',
   ready: 'مفيش حاجة هنا لسه.'
 }
+// The defaults are drawn when a caller passes no text of its own (the idle and loading states
+// usually pass ''), so they follow the dashboard language too: an English panel must not fall
+// back to Arabic here. Wording matches the dictionary's own «Not loaded yet» / «Loading».
+const DEFAULTS_EN = {
+  idle: 'Not loaded yet.',
+  loading: 'Loading…',
+  error: 'Reading from the server failed.',
+  ready: 'Nothing here yet.'
+}
 
 // The sentence a card draws for a state, or null when the card has data and draws its own content.
-export function cardStateLine({ state = 'ready', empty = false, next = '', text = '' } = {}) {
+export function cardStateLine({ state = 'ready', empty = false, next = '', text = '', lang = 'ar' } = {}) {
   if (state === 'ready' && !empty) return null
   const known = CARD_STATES.includes(state)
   const kind = known ? state : 'error'
   const step = String(next || '').trim()
-  const body = String(text || '').trim() || DEFAULTS[kind]
+  const body = String(text || '').trim() || (lang === 'en' ? DEFAULTS_EN : DEFAULTS)[kind]
   // A read in flight already has its control pressed; pointing at it again is noise.
   const suffix = step && kind !== 'loading' ? ` ${step}` : ''
   return {

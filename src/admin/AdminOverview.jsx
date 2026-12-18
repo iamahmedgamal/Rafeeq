@@ -312,7 +312,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // The card counts sections with work waiting, not the items inside them: a sum printed under a label about queues
   // read as a queue count. Only rows that were actually read are measured, and the foot says how many were.
   const measuredQueues = queue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value).filter(Number.isFinite)
-  const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length })
+  const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length }, lang)
   const queueNeeds = measuredQueues.filter(value => value > 0).length
   const queueShown = visibleQueue.length > 0 || canReadTickets
   // (declared at the top of the component: `status()` reads it before this point in the body)
@@ -532,7 +532,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{at(label)}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{at(definition)}</dd></div>)}
         </dl>
       </details>
-      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-600"><Bell size={12} />{at('سجلات التطبيق المحمّلة: {loaded} · الإجمالي المحفوظ: {total}.', { loaded: d.usersLoaded ? fmtNum(users.length) : at('لسه ما اتقرأتش'), total: total == null ? at('لسه ما اتقراش') : fmtNum(total) })}</p>
+      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300"><Bell size={12} />{at('سجلات التطبيق المحمّلة: {loaded} · الإجمالي المحفوظ: {total}.', { loaded: d.usersLoaded ? fmtNum(users.length) : at('لسه ما اتقرأتش'), total: total == null ? at('لسه ما اتقراش') : fmtNum(total) })}</p>
       </details>
     </div>
   )

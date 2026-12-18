@@ -45,12 +45,12 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
 
   return (
     <nav className="flex h-full flex-col" aria-label={at('أقسام لوحة التحكم')}>
-      <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
+      <div className={'flex items-center gap-2.5 px-4 pb-3 pt-4 '+(sidebarCollapsed?'':'pe-14 lg:pe-4')}>
         <img src={app.icon} alt="" className="h-8 w-8 rounded-lg" />
         {!sidebarCollapsed && (
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="text-[14px] font-semibold text-white">{at(app.name)}</p>
-            <p className="text-xs text-white/50">{at(app.subtitle)}</p>
+            <p className="truncate text-[14px] font-semibold text-white">{at(app.name)}</p>
+            <p className="truncate text-xs text-white/50">{at(app.subtitle)}</p>
           </div>
         )}
       </div>

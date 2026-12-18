@@ -106,4 +106,9 @@ test('dashboard polish survives index.css cascade', () => {
   assert.ok(!css.includes('outline: 3px solid rgb(15 118 110 / .65)'), 'translucent focus outline gone')
   assert.match(css, /:focus-visible \{\s*outline: 3px solid #0F766E/, 'solid teal focus outline 5.47:1')
   assert.match(css, /\.rf-admin-shell\.dark :focus-visible \{ outline-color: #BDE5D9/, 'dark focus outline is Mint')
+  // The gate is always dark, so its focus outline is Mint in both preferences
+  // (solid teal measured 2.79:1 on the gate card with a light preference).
+  assert.match(css, /\.rf-admin-gate :focus-visible \{ outline-color: #BDE5D9/, 'gate focus outline is Mint')
+  // Coarse pointers get the 44px floor in width too, not only height.
+  assert.match(css, /@media \(pointer: coarse\)[\s\S]*?min-width: 44px/, 'coarse width floor')
 })

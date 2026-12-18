@@ -239,7 +239,7 @@ export function ColumnChart({ lang = 'ar', data, height = 168, label = '', value
           <p className="text-slate-500 dark:text-slate-400"><span className="font-bold text-nile dark:text-white rf-num">{fmtNum(data[hover].y)}</span> {valueLabel}</p>
         </div>
       )}
-      <figcaption className="sr-only">{label}: {fmtNum(total)}</figcaption>
+      <figcaption className="sr-only">{label}: {fmtNum(total)}{data.map(d => ` · ${d.x}: ${fmtNum(d.y)}`).join('')}</figcaption>
     </figure>
   )
 }
@@ -256,7 +256,7 @@ export function BarList({ lang = 'ar', items, total, emptyText, format = fmtNum,
       {rows.map((r, i) => (
         <li key={`${r.label}-${i}`} title={`${r.label}: ${format(r.value)}`}>
           <div className="mb-1 flex items-baseline justify-between gap-2 text-[13px]">
-            <span className="truncate font-medium text-nile dark:text-slate-200">{r.label}{r.hint && <span className="ms-1.5 text-xs font-normal text-slate-600">{r.hint}</span>}</span>
+            <span className="truncate font-medium text-nile dark:text-slate-200">{r.label}{r.hint && <span className="ms-1.5 text-xs font-normal text-slate-600 dark:text-slate-400">{r.hint}</span>}</span>
             <span className="shrink-0 text-slate-500 rf-num dark:text-slate-400" dir="ltr"><b className="font-semibold text-nile dark:text-white">{format(r.value)}</b> · {sum ? Math.round((r.value / sum) * 100) : 0}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full rounded-full bg-brand dark:bg-brand-light" style={{ width: `${scaleToTotal ? Math.min(100, Math.max(0, sum ? (r.value / sum) * 100 : 0)) : r.value ? Math.max(2, (r.value / max) * 100) : 0}%` }} /></div>
@@ -281,11 +281,11 @@ export const textareaCls = 'w-full rounded-xl border border-line bg-white px-3 p
 
 export function Toggle({ checked, onChange, label, hint }) {
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-4 py-1">
+    <label className="flex min-h-11 cursor-pointer items-start justify-between gap-4 py-1">
       <span><span className="block text-[13px] font-semibold text-nile dark:text-slate-100">{label}</span>{hint && <span className="mt-0.5 block text-xs leading-5 text-slate-500 dark:text-slate-400">{hint}</span>}</span>
       <span className="relative mt-0.5 inline-flex shrink-0">
         <input type="checkbox" className="peer sr-only" checked={!!checked} onChange={e => onChange(e.target.checked)} />
-        <span className="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40 dark:bg-white/20" />
+        <span className="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand dark:bg-white/20" />
         <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all [inset-inline-start:2px] peer-checked:[inset-inline-start:22px]" />
       </span>
     </label>

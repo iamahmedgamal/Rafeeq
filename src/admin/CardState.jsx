@@ -5,8 +5,8 @@ const ALARM = 'py-2 text-sm font-bold leading-6 text-amber-800 dark:text-amber-2
 
 // `action` is the control itself, when the card owns it: the retry button a failed read needs, drawn beside the
 // sentence instead of somewhere else on the screen.
-export default function CardState({ state = 'ready', empty = false, next = '', text = '', action = null, className = '', children }) {
-  const line = cardStateLine({ state, empty, next, text })
+export default function CardState({ state = 'ready', empty = false, next = '', text = '', action = null, className = '', lang = 'ar', children }) {
+  const line = cardStateLine({ state, empty, next, text, lang })
   if (!line) return children
   if (line.missingNext) console.error(`CardState: the ${line.kind} state has no next step. Name the control that moves it forward.`)
   return <p role={line.role} className={className || (line.role === 'alert' ? ALARM : MUTED)}>{line.sentence}{action && <span className="ms-2 inline-block">{action}</span>}</p>

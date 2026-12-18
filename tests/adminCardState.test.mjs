@@ -76,6 +76,16 @@ test('a state with no data and no next step is flagged rather than drawn as a de
   assert.equal(cardStateLine({ state: 'ready', empty: true }).missingNext, true)
 })
 
+// Callers pass text='' for idle/loading, so the defaults are what an English panel
+// actually draws there: they must follow the language, never fall back to Arabic.
+test('the default sentences follow the dashboard language', () => {
+  assert.equal(cardStateLine({ state: 'idle', next: 'Press refresh.', lang: 'en' }).sentence, 'Not loaded yet. Press refresh.')
+  assert.equal(cardStateLine({ state: 'loading', lang: 'en' }).sentence, 'Loading…')
+  assert.equal(cardStateLine({ state: 'error', next: 'Press retry.', lang: 'en' }).sentence, 'Reading from the server failed. Press retry.')
+  assert.equal(cardStateLine({ state: 'ready', empty: true, next: 'Start above.', lang: 'en' }).sentence, 'Nothing here yet. Start above.')
+  assert.doesNotMatch(cardStateLine({ state: 'idle', next: 'Press refresh.', lang: 'en' }).sentence, /[\u0600-\u06FF]/)
+})
+
 test('the component draws the line for a state with no data and the rows for a card with data', async () => {
   const [idle, error, ready, withRows] = await render([
     { state: 'idle', next: 'دوس «تحديث السجل».' },

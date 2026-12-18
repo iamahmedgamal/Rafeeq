@@ -1055,9 +1055,9 @@ function AdminSession({s}){
     setTab(k)
     setMobileNavOpen(false)
   }
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} lang={lang} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
+  const sidebar=<AdminNavigation sidebarCollapsed={desktopNavigation&&sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} lang={lang} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={adminDir(lang)}>
-    <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">{at('انتقل إلى المحتوى')}</a>
+    <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:font-bold focus:text-nile dark:focus:bg-night-2 dark:focus:text-white">{at('انتقل إلى المحتوى')}</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
     {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label={at('أقسام لوحة التحكم')}><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="rf-admin-sidebar absolute inset-y-0 w-[min(320px,88vw)] bg-nile shadow-2xl" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white min-h-11 min-w-11" aria-label={at('إغلاق القائمة')}><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
@@ -1078,10 +1078,10 @@ function AdminSession({s}){
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
         <ConnectionNotice lang={lang}/>
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
-          <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?at('{n} تذكرة مفتوحة',{n:openCount}):''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE}):''}</span>
+          <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400" />{openCount>0?at('{n} تذكرة مفتوحة',{n:openCount}):''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE}):''}</span>
           <div className="flex shrink-0 gap-1.5">
-            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">{at('التذاكر')}</button>}
-            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">{at('الدفع')}</button>}
+            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand hover:bg-mint-wash dark:text-brand-light dark:hover:bg-white/5">{at('التذاكر')}</button>}
+            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand hover:bg-mint-wash dark:text-brand-light dark:hover:bg-white/5">{at('الدفع')}</button>}
           </div>
         </div>}
         {u360Notice&&<div role="alert" className="fixed inset-x-3 top-3 z-[60] flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] font-medium text-rose-800 shadow-lg dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200"><span>{u360Notice}</span><button type="button" onClick={()=>setU360Notice('')} className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-xs font-bold">{at('إغلاق')}</button></div>}

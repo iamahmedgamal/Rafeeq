@@ -45,6 +45,9 @@ html .rf-admin-shell.rf-admin-gate.rf-admin-gate {
    white cards) landed on the dark gate at 2.73:1. The gate keeps the
    dark-theme grey in both preferences: #8FA8AC is 6.08:1 on night-2. */
 .rf-admin-shell.rf-admin-gate .text-slate-400 { color: #8FA8AC; }
+/* Same always-dark reason for keyboard focus: solid teal is 2.79:1 on the gate card,
+   under the 3:1 floor, whenever the saved preference is light. Mint is 14.03:1. */
+.rf-admin-shell.rf-admin-gate :focus-visible { outline-color: #BDE5D9; }
 /* tracking-tight disconnects Arabic letters in the gate title. */
 .rf-admin-shell.rf-admin-gate h1 { letter-spacing: 0; }
 
@@ -378,6 +381,10 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   .rf-admin-shell button,
   .rf-admin-shell [role="button"],
   .rf-admin-shell select { min-height: 44px; }
+  /* Width too: icon buttons that shrink to 36px from sm: up (sidebar sign-out)
+     stayed 36 wide on a coarse-pointer tablet even with the height floor. */
+  .rf-admin-shell button,
+  .rf-admin-shell [role="button"] { min-width: 44px; }
   .rf-admin-shell .rf-admin-main thead th button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {

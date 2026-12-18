@@ -301,7 +301,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
               <span className="text-xs text-slate-400"><bdi>{formatRunDate(r.executedAt,lang)}</bdi></span>
             </div>
           ))}
-          <CardState
+          <CardState lang={lang}
             state={historyState}
             empty={!runs.length}
             text={historyState==='error'?at('تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ، مش إثبات لحالة الخادم دلوقتي.'):historyState==='ready'?(historyScope==='all'?at('مفيش مهام مسجلة لحد دلوقتي.'):at('المؤرخ بالأحدث')+' — '+at('كل التشغيلات بالهوية، يشمل بدون تاريخ')):''}

@@ -140,8 +140,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
       {/* Only the two numbers counted on the whole set get a card. Google and 30-day activity are read off the loaded
           page, so they sit together on one sample line that says so, instead of wearing a card that reads as a total. */}
       <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-        <Stat label={at('سجلات محمّلة')} value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum, lang)} />
-        <Stat label={at('اشتراكات Pro فعّالة')} value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? at('عدّاد الخادم: pro + active') : at(sourceMessage(d.sources?.subsCount)) || at('لسه')} />
+        <Stat lang={lang} label={at('سجلات محمّلة')} value={fmtNum(rows.length, lang)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum, lang)} />
+        <Stat lang={lang} label={at('اشتراكات Pro فعّالة')} value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null, lang)} foot={Number.isFinite(d.st?.subsCount) ? at('عدّاد الخادم: pro + active') : at(sourceMessage(d.sources?.subsCount)) || at('لسه')} />
       </div>
       <p className="mt-3 rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs leading-6 text-slate-600 dark:border-slate-600 dark:text-slate-300" role="status">{at('المحمّل ({n}): Google {google} ({share}) · نشطين النهاردة {dau}',{n:fmtNum(rows.length),google:fmtNum(google),share:loadedShareFoot(rows.length,google,fmtNum,lang),dau:fmtNum(act.dau)})}</p>
       <Card className="mt-4" pad={false}>
@@ -156,7 +156,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         </p>
         <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
-            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-600 [inset-inline-start:12px]" />
+            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 [inset-inline-start:12px]" />
             <input type="search" dir="auto" aria-label={at('بحث في السجلات المحمّلة')} value={q} onChange={e => setQ(e.target.value)} placeholder={at('بحث في المحمّل: بالاسم أو البريد أو المعرّف')} className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-full sm:w-auto sm:min-w-[170px]')} aria-label={at('طريقة التسجيل')}>

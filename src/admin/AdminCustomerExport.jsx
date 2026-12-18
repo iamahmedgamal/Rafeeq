@@ -221,7 +221,7 @@ export default function AdminCustomerExport({lang='ar'}={}) {
       </form>
     </Card>
     <Card title={at('سجل التصدير')} actions={<Button disabled={auditState==='loading'} onClick={()=>loadAudit(false)}>{at('تحديث سجل التصدير')}</Button>}>
-      <CardState
+      <CardState lang={lang}
         state={auditState}
         empty={!audit.length}
         text={at(auditState==='error'?'دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.':auditState==='ready'?'مفيش عمليات تصدير مسجلة.':'')}
