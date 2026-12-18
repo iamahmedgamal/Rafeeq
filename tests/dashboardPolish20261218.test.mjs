@@ -79,3 +79,31 @@ test('dashboard polish seven fixes hold', () => {
   // 7. Table sort buttons are 44px targets at every pointer type.
   assert.match(css, /thead th button \{[^}]*min-height: 44px/, 'sort target 44')
 })
+
+// Review over 460112a2: several polish rules were dead against !important
+// rules in index.css (dark shell/sidebar/active, page-header banner, gate
+// gradient), the focus outline composited under 3:1, and the sidebar role
+// line kept index.css letter-spacing. Each fix is pinned at the specificity
+// that actually wins the cascade.
+test('dashboard polish survives index.css cascade', () => {
+  const css = read('src/admin/dashboard.css')
+  // Dark shell radial beats html.dark #070B14 !important.
+  assert.match(css, /rgb\(var\(--c-night\)\) !important/, 'dark shell background is !important')
+  // Gate gradient restated above the dark-shell !important, both themes.
+  assert.match(css, /html \.rf-admin-shell\.rf-admin-gate\.rf-admin-gate \{[^}]*!important/, 'gate gradient wins in dark too')
+  assert.match(css, /\.rf-admin-gate \.text-slate-400 \{ color: #8FA8AC/, 'gate grey readable with light preference')
+  assert.match(css, /\.rf-admin-gate h1 \{ letter-spacing: 0/, 'gate title letters connected')
+  // Dark sidebar gradient and active fill beat the flat v2 !important rules.
+  assert.match(css, /\.rf-admin-shell\.dark\.rf-admin-shell \.rf-admin-sidebar \{[^}]*#164A53[^}]*!important/, 'dark sidebar keeps Nile gradient')
+  assert.match(css, /\.rf-admin-shell\.dark \.rf-admin-sidebar ul\.rf-nav-list > li > button\[aria-current="page"\]/, 'dark active fill restored')
+  // Role line: Arabic letters stay connected against index.css tracking.
+  assert.match(css, /text-white\/45"\] \{[^}]*letter-spacing: 0 !important/, 'role line letter-spacing 0')
+  // Page-header banner renders instead of only its ::before bar over text.
+  assert.match(css, /\.rf-admin-page-header \{[^}]*padding: 22px 24px !important/, 'banner padding survives v2 strip')
+  assert.match(css, /\.rf-admin-page-header \{[^}]*background: linear-gradient\(120deg[^}]*!important/, 'banner background survives v2 strip')
+  assert.match(css, /html\.dark \.rf-admin-shell\.rf-admin-shell \.rf-admin-page-header/, 'dark banner beats index.css specificity')
+  // Focus outline is solid: .65 alpha composited to 2.80:1 on white.
+  assert.ok(!css.includes('outline: 3px solid rgb(15 118 110 / .65)'), 'translucent focus outline gone')
+  assert.match(css, /:focus-visible \{\s*outline: 3px solid #0F766E/, 'solid teal focus outline 5.47:1')
+  assert.match(css, /\.rf-admin-shell\.dark :focus-visible \{ outline-color: #BDE5D9/, 'dark focus outline is Mint')
+})

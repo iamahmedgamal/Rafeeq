@@ -14,11 +14,14 @@
   color: rgb(var(--c-ink));
   font-family: Alexandria, system-ui, sans-serif;
 }
+/* !important is load-bearing in dark: index.css paints the dark shell
+   #070B14 !important (html.dark .rf-admin-shell.rf-admin-shell), which
+   silently killed this radial. (0,4,0) beats its (0,3,1). */
 .dark .rf-admin-shell.rf-admin-shell:not(.rf-admin-gate),
 .rf-admin-shell.dark.rf-admin-shell:not(.rf-admin-gate) {
   background:
     radial-gradient(1100px 420px at 85% -120px, rgb(15 118 110 / .22), transparent 62%),
-    rgb(var(--c-night));
+    rgb(var(--c-night)) !important;
 }
 .rf-admin-shell .rf-admin-main {
   max-width: 1360px;
@@ -27,11 +30,35 @@
 }
 .rf-admin-shell ::selection { background: #BDE5D9; color: #123F46; }
 
+/* ---------- sign-in gate: always dark, whatever the saved theme ---------- */
+/* The gate gradient lives in index.css (.rf-admin-gate), but the dark-shell
+   rule above it in that file is !important and flattened the gate to
+   #070B14 whenever the saved preference was dark (the default). Restate
+   the same gradient here at (0,3,1) !important so it wins in both themes. */
+html .rf-admin-shell.rf-admin-gate.rf-admin-gate {
+  background:
+    radial-gradient(760px 500px at 88% -12%, rgb(var(--c-brand) / .30), transparent 62%),
+    radial-gradient(620px 440px at 6% 110%, rgb(var(--c-brass) / .10), transparent 55%),
+    linear-gradient(163deg, rgb(var(--c-night-2)) 0%, rgb(var(--c-night)) 58%) !important;
+}
+/* With a light preference the shell's slate-400 floor (#546C70, meant for
+   white cards) landed on the dark gate at 2.73:1. The gate keeps the
+   dark-theme grey in both preferences: #8FA8AC is 6.08:1 on night-2. */
+.rf-admin-shell.rf-admin-gate .text-slate-400 { color: #8FA8AC; }
+/* tracking-tight disconnects Arabic letters in the gate title. */
+.rf-admin-shell.rf-admin-gate h1 { letter-spacing: 0; }
+
 /* ---------- sidebar (desktop rail + mobile drawer share this) ---------- */
 .rf-admin-shell .rf-admin-sidebar {
   background: linear-gradient(180deg, #164A53 0%, #123F46 34%, #0C2E34 100%) !important;
   border-inline-end: 1px solid rgb(189 229 217 / .16);
   color: #fff;
+}
+/* Dark: index.css repaints the sidebar flat #0D1116 !important at (0,3,0)
+   (.rf-admin-shell.dark .rf-admin-sidebar), so the Nile gradient above was
+   dead in the default theme. Same gradient, one class heavier. */
+.rf-admin-shell.dark.rf-admin-shell .rf-admin-sidebar {
+  background: linear-gradient(180deg, #164A53 0%, #123F46 34%, #0C2E34 100%) !important;
 }
 .rf-admin-shell .rf-admin-sidebar nav > div:first-child img {
   box-shadow: 0 0 0 1px rgb(189 229 217 / .35), 0 8px 20px -10px rgb(0 0 0 / .55);
@@ -83,6 +110,15 @@
   font-weight: 700;
   box-shadow: inset 0 0 0 1px rgb(189 229 217 / .22) !important;
 }
+/* Dark active was dead too: index.css sets a white/5.5% fill !important at
+   (0,4,1) (.rf-admin-shell.dark .rf-admin-sidebar button[aria-current]),
+   beating the (0,3,3) teal above, Sun icon included. (0,5,3) restores it. */
+.rf-admin-shell.dark .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"],
+.rf-admin-shell.dark .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] {
+  background: linear-gradient(90deg, rgb(15 118 110 / .62), rgb(15 118 110 / .34)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgb(189 229 217 / .22) !important;
+}
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"] svg,
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] svg { color: #F4B942; }
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"]::before,
@@ -104,8 +140,10 @@
   padding: 1px 7px;
   font-variant-numeric: tabular-nums;
 }
-/* Footer identity: the role line was white/45 — under contrast on Nile. */
-.rf-admin-shell .rf-admin-sidebar [class*="text-white/45"] { color: rgb(255 255 255 / .68) !important; }
+/* Footer identity: the role line was white/45 — under contrast on Nile.
+   index.css also tracks it .07em (.04em in dark), disconnecting the Arabic
+   role word; letter-spacing stays 0 in both themes. */
+.rf-admin-shell .rf-admin-sidebar [class*="text-white/45"] { color: rgb(255 255 255 / .68) !important; letter-spacing: 0 !important; }
 .rf-admin-shell .rf-admin-sidebar [class*="text-white/50"] { color: rgb(255 255 255 / .72) !important; }
 .rf-admin-shell .rf-admin-sidebar .rf-admin-scroll { scrollbar-color: rgb(189 229 217 / .35) transparent; }
 .rf-admin-shell .rf-admin-sidebar .rf-admin-scroll::-webkit-scrollbar-thumb { background: rgb(189 229 217 / .32); }
@@ -117,8 +155,11 @@
   border-bottom: 1px solid rgb(var(--c-line));
   box-shadow: 0 14px 34px -28px rgb(18 63 70 / .45);
 }
+/* html.dark variant included: index.css paints the dark bar navy
+   rgb(10 16 30 / .78) !important at (0,3,2), beating the (0,3,1) form. */
 .dark .rf-admin-shell header.sticky,
-.rf-admin-shell.dark header.sticky {
+.rf-admin-shell.dark header.sticky,
+html.dark .rf-admin-shell.rf-admin-shell header.sticky {
   background: rgb(var(--c-night) / .97) !important;
   border-bottom-color: rgb(var(--c-night-line));
   box-shadow: 0 14px 34px -28px rgb(0 0 0 / .8);
@@ -133,13 +174,17 @@
 .rf-admin-shell.dark header.sticky button:hover { background: rgb(255 255 255 / .08); color: #fff; }
 
 /* ---------- page header ---------- */
+/* !important throughout: the v2 block in index.css strips this banner
+   (padding/background/border/radius all !important), which left only the
+   ::before bar painting over the title text. The banner is the design;
+   make it actually render. */
 .rf-admin-shell .rf-admin-page-header {
   position: relative;
   overflow: hidden;
-  padding: 22px 24px;
-  border-radius: 18px;
-  border: 1px solid rgb(var(--c-line));
-  background: linear-gradient(120deg, rgb(189 229 217 / .55), #fff 64%);
+  padding: 22px 24px !important;
+  border-radius: 18px !important;
+  border: 1px solid rgb(var(--c-line)) !important;
+  background: linear-gradient(120deg, rgb(189 229 217 / .55), #fff 64%) !important;
   box-shadow: 0 16px 36px -30px rgb(18 63 70 / .5);
 }
 .rf-admin-shell .rf-admin-page-header::before {
@@ -163,9 +208,10 @@
   color: #42565B;
   max-width: 76ch;
 }
-.dark .rf-admin-shell .rf-admin-page-header,
-.rf-admin-shell.dark .rf-admin-page-header,
-html.dark .rf-admin-shell .rf-admin-page-header {
+/* (0,4,0)/(0,4,1): index.css dark banner rules are !important at (0,3,1). */
+.dark .rf-admin-shell.rf-admin-shell .rf-admin-page-header,
+.rf-admin-shell.dark.rf-admin-shell .rf-admin-page-header,
+html.dark .rf-admin-shell.rf-admin-shell .rf-admin-page-header {
   background: linear-gradient(120deg, rgb(15 118 110 / .28), rgb(var(--c-night-2)) 68%) !important;
   border: 1px solid rgb(var(--c-night-line)) !important;
 }
@@ -281,12 +327,21 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   border-color: #0F766E;
   box-shadow: 0 0 0 3px rgb(15 118 110 / .18);
 }
+/* Solid outline: teal at .65 alpha composites to 2.80:1 on white and
+   2.16:1 on night — under the 3:1 non-text floor. Solid teal is 5.47:1
+   on white; dark takes Mint (14.03:1 on night). */
 .rf-admin-shell input:focus-visible,
 .rf-admin-shell select:focus-visible,
 .rf-admin-shell textarea:focus-visible {
-  outline: 3px solid rgb(15 118 110 / .65);
+  outline: 3px solid #0F766E;
   outline-offset: 1px;
 }
+.dark .rf-admin-shell input:focus-visible,
+.dark .rf-admin-shell select:focus-visible,
+.dark .rf-admin-shell textarea:focus-visible,
+.rf-admin-shell.dark input:focus-visible,
+.rf-admin-shell.dark select:focus-visible,
+.rf-admin-shell.dark textarea:focus-visible { outline-color: #BDE5D9; }
 .rf-admin-shell input[type="checkbox"],
 .rf-admin-shell input[type="radio"] { accent-color: #0F766E; width: 18px; height: 18px; }
 .rf-admin-shell ::placeholder { color: #4E666A; opacity: 1; }
@@ -313,9 +368,11 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 
 /* ---------- focus, touch, motion ---------- */
 .rf-admin-shell :focus-visible {
-  outline: 3px solid rgb(15 118 110 / .65);
+  outline: 3px solid #0F766E;
   outline-offset: 2px;
 }
+.dark .rf-admin-shell :focus-visible,
+.rf-admin-shell.dark :focus-visible { outline-color: #BDE5D9; }
 .rf-admin-shell .rf-admin-sidebar :focus-visible { outline-color: #F4B942; }
 @media (pointer: coarse) {
   .rf-admin-shell button,
@@ -335,7 +392,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 /* ---------- small screens ---------- */
 @media (max-width: 640px) {
   .rf-admin-shell .rf-admin-main { padding-top: 16px; padding-inline: 14px; }
-  .rf-admin-shell .rf-admin-page-header { padding: 16px 18px; border-radius: 14px; }
+  .rf-admin-shell .rf-admin-page-header { padding: 16px 18px !important; border-radius: 14px !important; }
   .rf-admin-shell .rf-admin-page-header h1 { font-size: 20px; }
   .rf-admin-shell .rf-a-card > header { padding: 12px 14px !important; }
   .rf-admin-shell .rf-admin-main th,
