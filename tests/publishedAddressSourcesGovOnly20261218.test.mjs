@@ -11,37 +11,60 @@ import fs from 'node:fs'
 // slip back in under a gov-looking subdomain.
 const ALLOWED_HOSTS = new Set([
   'www.manpower.gov.eg',   // Ministry of Labour office table
-  'www.giza.gov.eg',       // Giza governorate directorates
+  'www.giza.gov.eg',       // Giza governorate directorates (and the justice booklet PDF it hosts)
   'www.qaliobia.gov.eg',   // Qaliobia governorate directorates
   'ncedc.gov.eg',          // electricity distribution companies
 ])
 const GOV_HOST = /(^|\.)gov\.eg$/
-const PRESS_HOST = /(watan|gomhuria|aldawlan|youm7|masrawy|akhbar|blogspot|wordpress|medium\.com|facebook|twitter|x\.com|shorouk|dostor|elwatan)/i
-// مدونة أو دليل تجاري: مش مصدر موثوق متكرر، فمش بيتقبل حتى بوسم «غير رسمي»
-const NOT_TRUSTWORTHY_HOST = /(blogspot|wordpress|medium\.com|kenanaonline|tqrir\.net|govserv|egyls|alnasrforging|aleqaria)/i
+// The news sources Ahmed named on 18 Dec 2026. A press row is allowed only from one of these, and only
+// when the row itself says official:false — the screen shows «غير رسمي» beside it.
+const PRESS_HOSTS = new Set([
+  'www.youm7.com', 'youm7.com',
+  'www.masrawy.com', 'masrawy.com',
+  'www.ahram.org.eg', 'ahram.org.eg',
+  'gate.ahram.org.eg',
+  'www.gomhuriaonline.com', 'gomhuriaonline.com',
+  'www.elwatannews.com', 'elwatannews.com',
+  'www.shorouknews.com', 'shorouknews.com',
+  'www.aldawlanews.com', 'aldawlanews.com',
+  'doctornewsweb.com', 'www.doctornewsweb.com',
+  'tourismdailynews.com', 'www.tourismdailynews.com',
+])
+// A blog or a scraper directory is not a repeated trustworthy source, so it is refused even when marked.
+const NOT_TRUSTWORTHY_HOST = /(blogspot|wordpress|medium\.com|kenanaonline|tqrir\.net|govserv|egyls)/i
 
 const source = fs.readFileSync(new URL('../src/data/publishedAddresses.js', import.meta.url), 'utf8')
 const entries = [...source.matchAll(/"([^"]+)":\s*\{([^}]*)\}/g)]
-  .map(m => ({ id: m[1], body: m[2], address: (m[2].match(/address:"((?:[^"\\]|\\.)*)"/) || [])[1] || '', src: (m[2].match(/src:"([^"]*)"/) || [])[1] || '', unofficial: /official:false/.test(m[2]) }))
+  .map(m => ({
+    id: m[1],
+    address: (m[2].match(/address:"((?:[^"\\]|\\.)*)"/) || [])[1] || '',
+    src: (m[2].match(/src:"([^"]*)"/) || [])[1] || '',
+    unofficial: /official:false/.test(m[2]),
+  }))
 
 test('the file is read, so a broken pattern cannot pass silently', () => {
   assert.ok(entries.length > 100, `expected the address entries, found ${entries.length}`)
 })
 
-// 18 Dec 2026 (later the same day): the owner's rule is official first, then a repeated trustworthy
-// source kept and marked «غير رسمي». So a press host is allowed only when the entry says so on its face,
-// and a blog or a scraper directory is never allowed: those are not a repeated trustworthy source.
-test('an address is official, or a press source that says it is unofficial', () => {
+// Ahmed's rule (7 Dec 2026, restated 18 Dec): the official source is written as it is, and a row whose
+// source is not official carries «غير رسمي» and stays. So the guard has exactly two doors and one lock:
+// an official host may not be marked unofficial, a non-official host must be marked unofficial AND be one
+// of the named news sources, and a blog or a scraper directory never passes.
+test('an address is official, or a named news source that says it is unofficial', () => {
   const offenders = []
   for (const e of entries) {
     let host
     try { host = new URL(e.src).hostname } catch { offenders.push(`${e.id}: unusable source ${e.src || '(empty)'}`); continue }
     const official = GOV_HOST.test(host) || ALLOWED_HOSTS.has(host)
-    if (official) { if (e.unofficial) offenders.push(`${e.id}: official host ${host} marked unofficial`); continue }
+    if (official) {
+      if (e.unofficial) offenders.push(`${e.id}: official host ${host} marked unofficial`)
+      continue
+    }
+    if (NOT_TRUSTWORTHY_HOST.test(host)) { offenders.push(`${e.id}: ${host} is a blog or a scraper directory`); continue }
     if (!e.unofficial) { offenders.push(`${e.id}: ${host} is not official and is not marked unofficial`); continue }
-    if (NOT_TRUSTWORTHY_HOST.test(host)) offenders.push(`${e.id}: ${host} is a blog or a scraper directory, not a news source`)
+    if (!PRESS_HOSTS.has(host)) offenders.push(`${e.id}: ${host} is not one of the named news sources`)
   }
-  assert.deepEqual(offenders, [], 'an address is sourced from something that is neither official nor a marked news source')
+  assert.deepEqual(offenders, [], 'an address is sourced from something that is neither official nor a named news source')
 })
 
 test('every entry carries an address and a source link', () => {
