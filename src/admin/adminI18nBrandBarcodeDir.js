@@ -1,5 +1,8 @@
 // English for brand reference, barcode misses, vault alerts, directory search.
 export const ADMIN_EN_BRAND_BARCODE_DIR = {
+  // The wider-verdicts dropdown and the tier hint draw these through at(variable), so the coverage tests that
+  // read at('...') literals cannot see them; tests/adminBrandVerdictLabelsEnglish.test.mjs holds them instead.
+  'قاعدة الشركة الأم المقاطعة': 'Boycotted parent company rule',
   ' (كان: {word})': ' (was: {word})',
   'أحكام أوسع ({n})': 'Wider verdicts ({n})',
   'إضافة أو تصحيح علامات': 'Add or correct brands',
