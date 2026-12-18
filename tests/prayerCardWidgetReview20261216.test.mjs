@@ -1,7 +1,7 @@
 // Ahmed, 16 Dec: Muse reviews and implements herself; Instinct builds and photographs only.
 // The prayer card's agreed 1200x498 crop was being re-cropped by `background-size: cover`
 // (minaret top cut), the gold bar drew the remaining share while the spec is elapsed, and the
-// dashboard preview omitted «غداً» and the live line the home card shows.
+// dashboard preview omitted «غدًا» and the live line the home card shows.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'

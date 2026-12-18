@@ -45,7 +45,7 @@ function CardLook({ src, label, heading, countdownLabel }) {
   const next = dated.next
   const [prayerClock, prayerPeriod] = next ? formatPrayerTime(next.time, 'ar').split(' ') : ['', '']
   const msLeft = next ? Math.max(0, next.at - now.getTime()) : null
-  // The preview carries every element the home card carries — the day label («غداً») and the live
+  // The preview carries every element the home card carries — the day label («غدًا») and the live
   // line included — derived through the same resolvers HomeHub uses, so «اللي هيظهر» is not a
   // card with pieces missing.
   const todayKey = dated.todayKey

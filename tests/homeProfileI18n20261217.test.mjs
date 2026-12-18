@@ -6,7 +6,7 @@ import { EN_HOME_PROFILE, homeProfileText } from '../src/utils/homeProfileI18n.j
 const ARABIC = /[\u0600-\u06FF]/
 
 test('home+profile dictionary complete and clean', () => {
-  assert.equal(Object.keys(EN_HOME_PROFILE).length, 574)
+  assert.equal(Object.keys(EN_HOME_PROFILE).length, 701)
   for (const [ar, en] of Object.entries(EN_HOME_PROFILE)) {
     assert.ok(!ARABIC.test(en), `Arabic leaked into English value for: ${ar}`)
     assert.ok(en.trim(), `empty English for: ${ar}`)

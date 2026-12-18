@@ -33,7 +33,7 @@ export function weekdayOfKey(dateKey) {
   return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay()
 }
 
-// A reminder written for the prayer screen can be too long for the card's box: «غداً بداية الأيام البيض (13 هجرياً)»
+// A reminder written for the prayer screen can be too long for the card's box: «غدًا بداية الأيام البيض (13 هجرياً)»
 // is 35 characters, and the box holds about 32 before it clips (measured on the 390dp frame). Its own parenthetical
 // is the natural second clause, so the card takes the words before the bracket as the occasion and the bracket as
 // the clause, and the sentence on the prayer screen is untouched.
