@@ -1092,12 +1092,7 @@ function AdminSession({s}){
       <div ref={userPanelRef} role="dialog" aria-modal="true" aria-label={at('ملف المستخدم')} className="w-full max-w-4xl max-h-[92vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-3 sm:p-5 text-start shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 border-b border-softgray pb-2 dark:border-night-line">
           <div className="min-w-0"><h3 className="font-extrabold text-base">{at('ملف المستخدم: {name}',{name:user360.cp?.displayName||user360.u.name||at('بدون اسم')})}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||at('مفيش إيميل')} · @{user360.cp?.username||at('بدون يوزرنيم')} · {at('كود الدعوة: {code}',{code:at(inviteCodeText(user360.cp))})} · {at('مدعو من: {by}',{by:user360.cp?(user360.cp.referredBy||at('مباشر')):at('مش معروف')})} · {at('دعوات مطابقة في العينة: {n}',{n:at(matchedInvitesText(d.profilesLoaded,(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length))})}</p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-bold">
-            <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">{at('النقاط: {n}',{n:user360.cp?.points??at('مش معروفة')})}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">{at('المشاركات في العينة: {n}',{n:postsStatus==='ready'?u360Posts.length:at('لسه')})}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">{at('المدفوعات في العينة: {n}',{n:d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:at('لسه')})}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">{at('التذاكر في العينة: {n}',{n:d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:at('لسه')})}</span>
-          </div></div>
+          </div>
           <button onClick={closeUserPanel} className="min-h-11 shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold sm:min-h-9 dark:bg-night">{at('إغلاق')}</button>
         </div>
         <div className="rounded-2xl border border-brand/25 bg-brand/5 p-3 text-xs leading-6" data-testid="user360-source-status"><p>{at('هوية الحساب:')} <bdi className="break-all" dir="ltr">{user360.u.uid}</bdi></p><p>{at('قراءة الملف من الخادم:')} <bdi dir="ltr" className="inline-block">{arDateTime(new Date(user360.readAt),{lang})} {at('القاهرة')}</bdi>{at('. الأرقام المرتبطة أدناه من العينات الموضحة، مش إجماليات الحساب.')}</p>{!user360.cp&&<p className="text-amber-800 dark:text-amber-200">{at('مفيش ملف مجتمع في القراءة دي. الباقة والنقاط والتوثيق غير معروفين، مش صفر أو مجاني مؤكد.')}</p>}</div>
@@ -1120,7 +1115,6 @@ function AdminSession({s}){
           u360FormBaseline.current={displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagPatch(customTagText(cp.customTag),cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,manualBadges:cp.manualBadges||[]};setU360SaveStatus(at('اتقرت بيانات الملف من الخادم، وبدأت مسودة جديدة.'));return at('اتحدث ملف المستخدم من الخادم.')
         })}>{at('إعادة قراءة ملف المستخدم')}</Button>
         {u360SaveStatus&&<p role="status" className="rounded-xl border border-brand/30 p-3 text-xs leading-6">{u360SaveStatus}</p>}
-        <p className="text-xs text-slate-500">{at('الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. المنشورات 20 في الدفعة مع تحميل التالي بترتيب الهوية، مش ترتيب زمني.')}</p>
         {u360Edit&&<div data-user-section="profile" className="scroll-mt-36 space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">{at('تخصيص الحساب (اختيار مرئي مباشر)')}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -1250,7 +1244,6 @@ function AdminSession({s}){
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 dark:border-night-line">
             <div>
               <h3 className="text-sm font-extrabold text-nile dark:text-white">{at('📱 معاينة التطبيق الحقيقي (المنشور حالياً)')}</h3>
-              <p className="text-xs text-slate-500">{at('هذا هو التطبيق نفسه كما يراه المستخدمون الآن. بعد أي حفظ اضغط «تحديث».')}</p>
             </div>
             <div className="flex gap-2"><a href={previewApp.previewUrl} target="_blank" rel="noopener" className="rounded-xl bg-brand px-3 py-1 text-xs font-bold text-white">{at('فتح في صفحة كاملة')}</a><button type="button" onClick={()=>setLivePreviewOpen(false)} className="min-h-11 sm:min-h-9 rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">{at('إغلاق المعاينة')}</button></div>
           </div>
@@ -1304,7 +1297,7 @@ function AdminSession({s}){
           {tab==='staff'&&top&&<AdminStaff actorRole={role} lang={lang}/>}
 
           {tab==='schools'&&<div className="space-y-4">
-            <PageHeader title={at('دليل المدارس')} subtitle={at('راجع المدارس أو حدّث الدليل.')}
+            <PageHeader title={at('دليل المدارس')}
               actions={<>{can(s,'services')&&<Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
                 const result=await adminApi('/api/sync-schools',{},60000)
                 if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||at('فشلت مزامنة دليل المدارس.'))
@@ -1314,7 +1307,7 @@ function AdminSession({s}){
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')} lang={lang}/>
           </div>}
           {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
-            <PageHeader title={at('إعدادات الموقع')} subtitle={at('عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار.')}
+            <PageHeader title={at('إعدادات الموقع')}
               actions={<><Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'],true)}>{staticLoading?at('جاري القراءة…'):at('تحديث من السيرفر')}</Button><Button variant="primary" onClick={saveWebsiteSettings} disabled={saving||staticLoading||!settingsReady}>{saving?at('جاري الحفظ…'):at('حفظ إعدادات الموقع')}</Button></>}/>
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{at('إعدادات الموقع ما اتحمّلتش.')} <Button size="sm" onClick={loadStatic}>{at(at('حاول تاني'))}</Button></p>}
             {settingsReady&&![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())&&<p role="status" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{at(at('القراءة نجحت، بس مفيش نصوص للموقع متخزّنة. الموقع بيعرض نصه الافتراضي دلوقتي. تقدر تحفظ التوجلات والروابط عادي، والنصوص اختيارية.'))}</p>}
@@ -1340,7 +1333,6 @@ function AdminSession({s}){
             {websiteSection==='sections'&&<Card title={at('الأقسام والأسئلة الشائعة')}>
               <fieldset className="mb-3" data-testid="landing-sections-toggle">
                 <legend className="mb-1 text-xs font-bold">{at(at('اللي بيظهر للزوّار'))}</legend>
-                <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{at(at('المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي. دي مش تنقّل بين أقسام.'))}</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'قسم «ادعم رفيق» في الموقع']].map(([checked,setChecked,label])=>
                     <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{at(label)}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?at('ظاهر'):at('مخفي')}</span></label>)}
@@ -1367,8 +1359,6 @@ function AdminSession({s}){
           {tab==='social'&&can(s,'settings')&&<div className="space-y-4">
             <PageHeader title={at('بطاقات السوشيال ميديا')} subtitle={at('مولّد بوست جاهز للنشر بهوية رفيق: بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع.')} />
             <div className={card+' space-y-3'}>
-              <h3 className="font-bold text-sm">{at(at('مولّد بطاقات السوشيال ميديا'))}</h3>
-              <p className="text-xs text-slate-500">{at(at('صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.'))}</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <input aria-label={at('عنوان البوست الرئيسي')} className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder={at('عنوان البوست الرئيسي')}/>
                 <input aria-label={at('الشارة العلوية')} className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder={at('الشارة العلوية')}/>
@@ -1376,7 +1366,6 @@ function AdminSession({s}){
               </div>
               {socialPreview.url&&<img data-testid="social-card-preview" src={socialPreview.url} alt={at('معاينة بطاقة البوست قبل التحميل')} className="mx-auto block w-full max-w-[240px] rounded-xl border border-line dark:border-night-line"/>}
               {socialPreview.error&&<p role="alert" className="text-xs text-rose-600">{socialPreview.error}</p>}
-              <p className="text-xs text-slate-500">{at(at('المعاينة دي هي نفس البطاقة اللي الزرار بينزّلها.'))}</p>
               <button type="button" onClick={async()=>{
                 if(!socialPostTitle.trim()&&!socialPostBody.trim()){setMsg(at('اكتب عنوان أو نص للبوست الأول. البطاقة الفاضية مش هتتولّد.'));return}
                 try{
@@ -1396,7 +1385,6 @@ function AdminSession({s}){
 
           {tab==='family'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold text-sm">{at(at('تنبيهات الخزنة'))}</h2>
               {can(s,'settings')&&<VaultAlertSettings lang={lang}/>}
               
             </div>
@@ -1421,8 +1409,7 @@ function AdminSession({s}){
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
+                <div className="flex flex-wrap items-center justify-end gap-2">
                   <button type="button" onClick={()=>setTab('guide')} className="min-h-11 sm:min-h-9 shrink-0 rounded-xl border border-line px-3 py-1.5 text-xs font-bold text-brand dark:border-night-line dark:text-mint">{at(at('دليل الاستخدام'))}</button>
                 </div>
                 <div className="rf-admin-subtabs flex flex-wrap gap-1.5">
@@ -1537,7 +1524,6 @@ function AdminSession({s}){
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="text-xs font-extrabold text-nile dark:text-mint">{at(at('المساعد الذكي (Gemini Free Tier + أوفلاين)'))}</p>
-                      <p className="text-xs text-slate-500">{at(at('يعمل بحد يومي لكل مستخدم لحماية الباقة المجانية، ومعه بديل محلي أوفلاين.'))}</p>
                     </div>
                     <button type="button" onClick={()=>setAiOn(v=>!v)} className={'min-h-11 sm:min-h-9 shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-extrabold '+(aiOn?'bg-emerald-600 text-white':'bg-slate-200 text-slate-700 dark:bg-night-2 dark:text-slate-300')}>{aiOn?at('مفعل ✓'):at('معطل')}</button>
                   </div>

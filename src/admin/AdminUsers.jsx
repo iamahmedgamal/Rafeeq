@@ -14,7 +14,7 @@ import { useAdminSummary } from './useAdminSummary.js'
 import { isStale } from './summaryModel.js'
 import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
 import { accountLabel, shownOr } from './userRowLabel'
-import { PAGE_SEARCH_NOTE, PAGE_SIZE, countContradiction, pageFootText } from './pagedSources'
+import { PAGE_SIZE, countContradiction } from './pagedSources'
 import { usersEmptyCopy } from './usersEmptyState.js'
 import FootLine from './FootLine'
 import { adminDir, adminText } from './adminI18n.js'
@@ -152,7 +152,6 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">{at(at('حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.'))}</p>}
         <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
           <FootLine at={usersPage.at} label={at('المستخدمون')} lang={lang} foot={{ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }} />
-          <Button variant="ghost" onClick={reload} disabled={loading}>{loading ? at('بيتحمّل…') : at('تحديث')}</Button>
         </p>
         <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
@@ -179,10 +178,9 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
               {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} pageSize={PAGE_SIZE} />}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3 text-xs dark:border-night-line">
-          <span role="status">{pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }, lang)}</span>
-          {!usersPage.done && <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || !usersPage.cursor} title={!onLoadMore||!usersPage.cursor?at('لسه ما اتقراش'):paging&&paging!=='users'?at('بيتحمّل…'):undefined}>{paging === 'users' ? at('بيتحمّل…') : at('حمّل 50 كمان')}</Button>}
-        </div>
+        {!usersPage.done && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line p-3 text-xs dark:border-night-line">
+          <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || !usersPage.cursor} title={!onLoadMore||!usersPage.cursor?at('لسه ما اتقراش'):paging&&paging!=='users'?at('بيتحمّل…'):undefined}>{paging === 'users' ? at('بيتحمّل…') : at('حمّل 50 كمان')}</Button>
+        </div>}
         {countContradiction({ loaded: loadedUsers, total: d.st?.usersTotal }) && <p role="alert" className="border-t border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{at('العدّاد رجع {total} والصفوف المحمّلة {loaded}: العدّاد أقل من المحمّل، وده تناقض مش رقم بيتعرض كأنه صح.',{total:fmtNum(d.st?.usersTotal),loaded:fmtNum(loadedUsers)})}</p>}
       </Card>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at(at('عن الأرقام وحدودها'))}</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{at(at('بيتحمّل 50 سجل في المرة على كل الكولكشن بترتيب معرّف السجل، و«حمّل 50 كمان» بيكمّل من نفس المكان لحد آخر سجل — فمفيش سجل مستثنى، لا قديم ولا من غير تاريخ أول ظهور. الترتيب على الشاشة بالأحدث نشاطًا (آخر ظهور)، واللي من غير تاريخ ظهور بييجي في الآخر. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.'))}</p></details>

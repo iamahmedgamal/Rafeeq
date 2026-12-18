@@ -137,10 +137,10 @@ export default function AdminHijri({lang='ar'}={}) {
             {!watch ? at('حالة الفحص مش مقروءة من الخادم. حدّث الصفحة.') : (
               <>
                 {watch.enabled === false
-                  ? at('الفحص الليلي متوقف من هنا، فمفيش بيان بيتقرا.')
+                  ? at('الفحص الليلي متوقف — مفيش بيان بيتقرا.')
                   : watch.lastRunAt
-                    ? at('الفحص الليلي شغال كل عشرين دقيقة في نافذة الليل. آخر فحص: {when}.',{when:arDateTime(new Date(watch.lastRunAt),{lang})})
-                    : at('الفحص الليلي مفعّل ولسه ما اشتغلش — مفيش فحص مسجّل لحد الآن.')}
+                    ? at('الفحص الليلي شغال كل 20 دقيقة في نافذة الليل. آخر فحص: {when}.',{when:arDateTime(new Date(watch.lastRunAt),{lang})})
+                    : at('الفحص الليلي مفعّل ولسه ما اشتغلش.')}
               </>
             )}
           </p>
@@ -153,7 +153,7 @@ export default function AdminHijri({lang='ar'}={}) {
           <CardState lang={lang}
             state={loadState}
             empty={rows.length === 0}
-            text={loadState === 'loading' ? at('جاري تحميل الشهور من الخادم…') : loadState === 'error' ? at('الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.') : at('مفيش شهور محفوظة لحد الآن.')}
+            text={loadState === 'loading' ? at('جاري تحميل الشهور من الخادم…') : loadState === 'error' ? at('الشهور مش مقروءة من الخادم — القراءة فشلت.') : at('مفيش شهور محفوظة لحد الآن.')}
             next={loadState === 'error' ? at('حدّث الصفحة وجرّب تاني.') : at('أول شهر بتحفظه من الفورم اللي تحت هيظهر هنا.')}
           />
           {rows.map(row => {
@@ -173,7 +173,7 @@ export default function AdminHijri({lang='ar'}={}) {
           })}
         </div>
       </Card>
-      <Card title={at('الشهر')}>
+      <Card title={at('تحديد شهر يدويًا')}>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-sm">{at('الشهر')}
             <select className={inputCls} value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })}>
@@ -186,7 +186,7 @@ export default function AdminHijri({lang='ar'}={}) {
           <label className="text-sm sm:col-span-2">{at('لينك البيان')}<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Button onClick={save} disabled={busy || !!gate}>{at('احفظ الشهر')}</Button>
+          <Button variant="primary" onClick={save} disabled={busy || !!gate}>{at('احفظ الشهر')}</Button>
           {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>{at('رجّع لبيان دار الإفتاء')}</Button>}
         </div>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{preview}</p>
