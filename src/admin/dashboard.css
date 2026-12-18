@@ -413,3 +413,32 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   .rf-admin-shell header.sticky { display: none !important; }
   .rf-admin-shell .rf-admin-main { max-width: none; padding: 0; }
 }
+
+/* ---------- reorganize 2026-12-18: no filler, one rhythm ----------
+   Ahmed: dashboard must have no useless data/filler, symmetric, buttons
+   and order correct. One spacing scale (8/12/16/20), one radius set,
+   every control 44px, primary action first in reading order via flex. */
+.rf-admin-shell .rf-admin-main { padding-inline: 20px; }
+.rf-admin-shell .rf-admin-page-header { padding: 16px 20px !important; border-radius: 14px !important; box-shadow: none; }
+.rf-admin-shell .rf-admin-page-header p { line-height: 1.6; max-width: 68ch; }
+.rf-admin-shell .rf-a-card, .rf-admin-shell .rf-admin-card { border-radius: 14px !important; box-shadow: none !important; }
+.rf-admin-shell .rf-a-card > header { padding: 12px 16px !important; }
+.rf-admin-shell .rf-a-stat { min-height: 96px; padding: 14px 16px; border-radius: 14px; }
+.rf-admin-shell .rf-admin-main button { min-height: 44px; border-radius: 10px; }
+.rf-admin-shell .rf-admin-main th, .rf-admin-shell .rf-admin-main td { padding: 10px 14px !important; vertical-align: middle; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list { gap: 2px; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button { padding: 8px 12px; }
+@media (max-width: 640px) {
+  .rf-admin-shell .rf-admin-main { padding-inline: 12px; }
+  .rf-admin-shell .rf-a-stat { min-height: 88px; padding: 12px 14px; }
+  .rf-admin-shell .rf-admin-page-header { padding: 14px 16px !important; }
+}
+.rf-admin-shell .rf-admin-main :focus-visible { scroll-margin-top: 76px; }
+@media (pointer: coarse) {
+  .rf-admin-shell .rf-admin-main a, .rf-admin-shell .rf-admin-main label { min-height: 44px; }
+  .rf-admin-shell .rf-admin-main a { display: inline-flex; align-items: center; }
+}
+.rf-admin-shell .rf-admin-main .text-slate-500 { color: #4E666A !important; }
+.dark .rf-admin-shell .rf-admin-main .text-slate-500, .rf-admin-shell.dark .rf-admin-main .text-slate-500 { color: rgb(203 225 219 / .82) !important; }
+.rf-admin-shell header.sticky h1, .rf-admin-shell header.sticky h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) { .rf-admin-shell header.sticky a[href*="preview"] { display: none; } }
