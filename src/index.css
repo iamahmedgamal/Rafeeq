@@ -73,6 +73,19 @@ html.dark { --c-brand-ink: var(--c-brand-light); }
 /* slate-600 had no dark tone of its own, so it kept #40565B on the night surface: 50 text nodes on
    the overview measured 2.3:1. #A8BFC2 is the tone Muse set for slate-600 in dark (18 Dec 17:15). */
 .dark .text-slate-600:not([class*="dark:text-"]) { color: #A8BFC2; }
+/* Semantic text that only had a light tone. Muse set the dark values (18 Dec 17:27):
+   amber-700 #B45309 measured 3.61:1 and emerald-700 #047857 3.31:1 on the night card. */
+.dark .text-amber-700:not([class*="dark:text-"]) { color: #FBBF24; }
+.dark .text-emerald-700:not([class*="dark:text-"]) { color: #34D399; }
+/* Touch targets: links inside the dashboard's tables and outbound links measured 15-36px tall
+   (22 "Statement" links at 72x19, 15 "Open source" at 111x36, 2 attribution links at 15px).
+   Muse's call (18 Dec 17:27): 44px height. inline-flex keeps the text on its baseline. */
+.rf-admin-shell .rf-admin-main a[target="_blank"],
+.rf-admin-shell .rf-admin-main table a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .dark { --rf-brand-text: var(--c-brand-light); }
 /* Muted body text sat at 4.41:1 on white, just under AA; one step darker keeps the hierarchy and clears it */
 .text-slate-500 { color: #4E666A; } /* was #5B6B7D: 4.31–4.34:1 on the 12 Pro papers, which are darker than classic */
