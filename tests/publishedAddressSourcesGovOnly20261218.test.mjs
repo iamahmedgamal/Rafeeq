@@ -17,24 +17,31 @@ const ALLOWED_HOSTS = new Set([
 ])
 const GOV_HOST = /(^|\.)gov\.eg$/
 const PRESS_HOST = /(watan|gomhuria|aldawlan|youm7|masrawy|akhbar|blogspot|wordpress|medium\.com|facebook|twitter|x\.com|shorouk|dostor|elwatan)/i
+// مدونة أو دليل تجاري: مش مصدر موثوق متكرر، فمش بيتقبل حتى بوسم «غير رسمي»
+const NOT_TRUSTWORTHY_HOST = /(blogspot|wordpress|medium\.com|kenanaonline|tqrir\.net|govserv|egyls|alnasrforging|aleqaria)/i
 
 const source = fs.readFileSync(new URL('../src/data/publishedAddresses.js', import.meta.url), 'utf8')
-const entries = [...source.matchAll(/"([^"]+)":\s*\{address:"((?:[^"\\]|\\.)*)",\s*src:"([^"]*)"/g)]
-  .map(m => ({ id: m[1], address: m[2], src: m[3] }))
+const entries = [...source.matchAll(/"([^"]+)":\s*\{([^}]*)\}/g)]
+  .map(m => ({ id: m[1], body: m[2], address: (m[2].match(/address:"((?:[^"\\]|\\.)*)"/) || [])[1] || '', src: (m[2].match(/src:"([^"]*)"/) || [])[1] || '', unofficial: /official:false/.test(m[2]) }))
 
 test('the file is read, so a broken pattern cannot pass silently', () => {
   assert.ok(entries.length > 100, `expected the address entries, found ${entries.length}`)
 })
 
-test('every address comes from an official source', () => {
+// 18 Dec 2026 (later the same day): the owner's rule is official first, then a repeated trustworthy
+// source kept and marked «غير رسمي». So a press host is allowed only when the entry says so on its face,
+// and a blog or a scraper directory is never allowed: those are not a repeated trustworthy source.
+test('an address is official, or a press source that says it is unofficial', () => {
   const offenders = []
   for (const e of entries) {
     let host
     try { host = new URL(e.src).hostname } catch { offenders.push(`${e.id}: unusable source ${e.src || '(empty)'}`); continue }
-    if (PRESS_HOST.test(host)) { offenders.push(`${e.id}: press source ${host}`); continue }
-    if (!GOV_HOST.test(host) && !ALLOWED_HOSTS.has(host)) offenders.push(`${e.id}: ${host} is not on the allowlist`)
+    const official = GOV_HOST.test(host) || ALLOWED_HOSTS.has(host)
+    if (official) { if (e.unofficial) offenders.push(`${e.id}: official host ${host} marked unofficial`); continue }
+    if (!e.unofficial) { offenders.push(`${e.id}: ${host} is not official and is not marked unofficial`); continue }
+    if (NOT_TRUSTWORTHY_HOST.test(host)) offenders.push(`${e.id}: ${host} is a blog or a scraper directory, not a news source`)
   }
-  assert.deepEqual(offenders, [], 'an address is sourced from something that is not official')
+  assert.deepEqual(offenders, [], 'an address is sourced from something that is neither official nor a marked news source')
 })
 
 test('every entry carries an address and a source link', () => {
