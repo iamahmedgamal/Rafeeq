@@ -90,6 +90,9 @@ def build_rows(doc, travel_date, read_date, stations, classes, divisor):
             "serviceClassAr": classes.get(trip["class"], trip.get("classAr")),
             "durationMinutes": trip.get("duration"),
             "startFrom": trip["fareRaw"] // divisor if divisor != 1 else trip["fareRaw"],
+            # Seats exactly as the operator published them for this departure. A trip
+            # that came without the field is null, never 0 - 0 means sold out.
+            "seatsAvailable": trip.get("seatsAvailable"),
             "priceTravelDate": travel_date,
             "priceFetchedAt": read_date,
             "sourceUrl": doc.get("source") and (
@@ -214,6 +217,9 @@ def main():
         unit_report["classMedians"] = moved
 
     print(json.dumps({"travelDate": args.travel_date, "rows": len(rows), "origins": len(origins),
+                      "seats": {"positive": sum(1 for r in rows if (r["seatsAvailable"] or 0) > 0),
+                                "zero": sum(1 for r in rows if r["seatsAvailable"] == 0),
+                                "null": sum(1 for r in rows if r["seatsAvailable"] is None)},
                       "rowsWithoutName": missing, "previousRows": len(prev_rows),
                       "fareDivisor": args.fare_divisor, "unitReport": unit_report, "guard": "pass" if not problems else "STOP",
                       "problems": problems}, ensure_ascii=False))

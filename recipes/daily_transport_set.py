@@ -82,6 +82,17 @@ def hhmm(value):
     return "%s:%s" % (m.group(1), m.group(2)) if m else None
 
 
+def earliest_seats(slot):
+    """Seats of the departure this row displays (the earliest one), or None."""
+    if not slot["departs"]:
+        return None
+    first = min(slot["departs"])
+    for depart, seats in slot["seats"]:
+        if depart == first:
+            return seats
+    return None
+
+
 def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
     agg = {}
     missing_en = 0
@@ -89,18 +100,22 @@ def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
         if not trip.get("serviceName") or trip.get("price") is None:
             continue
         key = (GB, trip["origin"], trip["dest"], trip["serviceName"])
-        slot = agg.setdefault(key, {"prices": [], "departs": [], "ar": (trip.get("originAr"), trip.get("destAr"))})
+        slot = agg.setdefault(key, {"prices": [], "departs": [], "seats": [], "ar": (trip.get("originAr"), trip.get("destAr"))})
         slot["prices"].append(trip["price"])
         d = hhmm(trip.get("depart"))
+        if trip.get("seatsLeft") is not None:
+            slot["seats"].append((d, trip["seatsLeft"]))
         if d:
             slot["departs"].append(d)
     for trip in sj_doc.get("trips", []):
         if not trip.get("degree") or trip.get("price") is None:
             continue
         key = (SJ, trip["from"], trip["to"], SJ_CLASS.get(trip["degree"], trip["degree"]))
-        slot = agg.setdefault(key, {"prices": [], "departs": [], "ar": (trip.get("fromStation"), trip.get("toStation"))})
+        slot = agg.setdefault(key, {"prices": [], "departs": [], "seats": [], "ar": (trip.get("fromStation"), trip.get("toStation"))})
         slot["prices"].append(trip["price"])
         d = hhmm(trip.get("depart"))
+        if trip.get("seats") is not None:
+            slot["seats"].append((d, trip["seats"]))
         if d:
             slot["departs"].append(d)
 
@@ -137,6 +152,13 @@ def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
             "sourceUrl": source,
             "startFrom": min(slot["prices"]),
             "departureCount": len(slot["prices"]),
+            # Seats for THE DEPARTURE THIS ROW SHOWS. A bus row aggregates several
+            # departures of one line+class but displays earliestDeparture, so the seat
+            # number must describe that departure, not the day: a sum would read
+            # "90 seats" beside a 07:00 trip that has 30, and would look generous
+            # exactly when the first trip is full. Null when that departure came
+            # without the field - never 0, because 0 means sold out.
+            "seatsAvailable": earliest_seats(slot),
         })
     rows.sort(key=lambda r: (r["originAr"] or "", r["destinationAr"] or "", r["serviceClass"] or ""))
     return rows, missing_en
@@ -293,6 +315,9 @@ def main():
         "gobusRows": sum(1 for r in rows if r["operator"] == GB),
         "superjetRows": sum(1 for r in rows if r["operator"] == SJ),
         "rowsWithoutEnglishName": missing_en,
+        "seats": {"positive": sum(1 for r in rows if (r["seatsAvailable"] or 0) > 0),
+                  "zero": sum(1 for r in rows if r["seatsAvailable"] == 0),
+                  "null": sum(1 for r in rows if r["seatsAvailable"] is None)},
         "previousSet": {"travelDate": prev_date, "rows": len(prev_rows)},
         "gobusRead": {"pairs": gb_doc.get("pairsRequested"), "failed": gb_doc.get("pairsFailed"),
                       "empty": gb_doc.get("pairsEmpty")},
