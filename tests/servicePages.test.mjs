@@ -15,6 +15,11 @@ const repo = path.dirname(path.dirname(nativeFilePath(new URL(import.meta.url)))
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rafeeq-seo-'))
 execFileSync(process.execPath, [path.join(repo, 'scripts/gen-seo.mjs')], { cwd: out, encoding: 'utf8' })
 const page = id => fs.readFileSync(path.join(out, 'public/services', id, 'index.html'), 'utf8')
+// 18 Dec 2026 (Muse, 3a08fa51): the card's title lost «مجاناً» and the free claim moved into the
+// paragraph, worded precisely: download and basic use are free, not everything. These two tests locate
+// the card by its title, so they follow the title and check the new sentence where it now lives.
+const PUSH = 'حمّل تطبيق رفيق'
+const FREE = 'تحميل رفيق واستخدامه الأساسي مجانًا'
 const simple = id => fs.readFileSync(path.join(out, 'public', id, 'index.html'), 'utf8')
 const ids = fs.readdirSync(path.join(out, 'public/services'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
 // Two ways a fees slot can carry no figure, and they are not the same page: one says a press report has figures
@@ -110,9 +115,10 @@ test('the footer names the source and says the read date is not the date of the 
 test('the install push closes the page, below the source line and the disclaimer, and says what the app adds', () => {
   for (const s of services) {
     const html = page(slug(s))
-    const card = html.indexOf('حمّل تطبيق رفيق مجاناً')
+    const card = html.indexOf(PUSH)
     assert.ok(card > 0, s.id + ': no install push')
-    assert.match(html, /في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت/, s.id + ': the push does not say what the app adds')
+    assert.match(html, /في التطبيق باقي الخدمات، وأجزاء أساسية منه بتشتغل من غير إنترنت/, s.id + ': the push does not say what the app adds')
+    assert.ok(html.includes(FREE), s.id + ': the push does not say the download and basic use are free')
     // Both of these were on the old card and neither is a promise the app keeps across every service:
     // the offices directory exists for 19 service ids with no phone numbers on passport or traffic
     // offices, and the steps half only became true in 2.10.56. The approved line stays as it is, so
@@ -131,14 +137,14 @@ test('the install push closes the page, below the source line and the disclaimer
 test('the directory keeps its filter and shows the push above the list', () => {
   const html = simple('services')
   assert.match(html, /<input class="svc-filter"/, 'the directory filter is gone')
-  const card = html.indexOf('حمّل تطبيق رفيق مجاناً')
+  const card = html.indexOf(PUSH)
   const firstItem = html.indexOf('<li>')
   assert.ok(card > 0 && card < firstItem, 'the install push is not above the service list')
   assert.match(html, /الدليل هنا بيوصلك للخدمة\. التطبيق فيه نفس الخدمات/, 'the directory push does not say what the app adds beyond the list')
   assert.doesNotMatch(html, /الخطوات كاملة|مكاتب الخدمة وأرقامها/, 'the directory push promises what the app does not deliver')
   // One card per page: the directory already carries its own above the list, so the page footer must not
   // add the service card as well.
-  assert.equal(html.split('حمّل تطبيق رفيق مجاناً').length - 1, 1, 'the directory carries the push twice')
+  assert.equal(html.split(PUSH).length - 1, 1, 'the directory carries the push twice')
 })
 
 test('the directory carries a filter field and keeps every service link', () => {
