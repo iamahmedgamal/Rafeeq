@@ -178,7 +178,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
 
   return (
     <div className="space-y-4" dir={adminDir(lang)}>
-      <PageHeader title={at('الأتمتة')} subtitle={at('نتائج الفحوص للمراجعة فقط — مفيش نشر تلقائي. مفاتيح التشغيل من إعدادات الخادم وبتظهر بنفس الحالة على كل الأجهزة.')}
+      <PageHeader title={at('المهام المجدولة')} subtitle={at('نتائج الفحوص للمراجعة فقط — مفيش نشر تلقائي. مفاتيح التشغيل من إعدادات الخادم وبتظهر بنفس الحالة على كل الأجهزة.')}
         actions={<Button onClick={() => executeJobNow(AUTOMATION_JOBS[0])} disabled={!!busyJob || !jobsKnown(jobsSource) || jobsState.data_watchdog?.enabled===false}>{at(busyJob?'جاري التنفيذ...':!jobsKnown(jobsSource)?'الحالة غير معروفة':jobsState.data_watchdog?.enabled===false?'الزر متوقف':'تشغيل فحص جودة البيانات')}</Button>} />
       <OsmSourceReview lang={lang}/>
       {lastReport && <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-live="polite">
@@ -186,8 +186,8 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
         <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
           {at(lastReport.status==='local_fallback'?'فحص محلي لبيانات التطبيق':lastReport.status==='success'?'اكتمل الفحص':lastReport.status==='warning'?'نتائج تحتاج مراجعة':'راجع حالة التنفيذ في السجل')}
           {Number.isFinite(lastReport.processedCount)&&at(' · {count} سجل',{count:lastReport.processedCount})}
-          {lastReport.summary?.note&&<span className="block">{at(lastReport.summary.note)}</span>}
-          {lastReport.summary?.statusLabel&&<span className="block">{at(lastReport.summary.statusLabel)}</span>}
+          {lastReport.summary?.note&&<bdi dir="auto" className="block text-start [unicode-bidi:plaintext]">{at(lastReport.summary.note)}</bdi>}
+          {lastReport.summary?.statusLabel&&<bdi dir="auto" className="block text-start [unicode-bidi:plaintext]">{at(lastReport.summary.statusLabel)}</bdi>}
         </p>
         {lastReport.jobId==='source_health'&&Array.isArray(lastReport.results)&&<div className="mt-3 space-y-2 text-xs">{lastReport.results.map(row=><div key={row.id} className="rounded-lg border p-3"><a href={row.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline" >{at(row.label)}</a><p>{at(({reachable:'صفحة عامة قابلة للوصول، لم نتحقق من بياناتها',challenge:'صفحة منع أو تحدي، المحتوى غير متحقق',redirect_review:'تحويل لموقع مختلف، يحتاج مراجعة',unverified_content:'استجابة قصيرة، المحتوى غير متحقق',unavailable:'القراءة غير متاحة، مش دليل أن الموقع متعطل'})[row.status]||'غير متحقق')}</p><bdi className="block break-all">{dmy(row.checkedAt)}</bdi></div>)}</div>}
         {Array.isArray(lastReport.candidates)&&lastReport.jobId==='community_moderation'&&<div className="mt-3 space-y-2 text-xs"><p>{at('للمراجعة فقط — افحص الهوية والمحتوى في قسم المجتمع قبل أي قرار. السجلات بدون تاريخ مش ضمن العينة.')}</p>{lastReport.candidates.map(row=><div key={row.postId} className="rounded-lg border border-line p-2 dark:border-night-line"><bdi className="block break-all">{row.postId}</bdi><p>{row.reasons.map(reason=>at({duplicate_text_sample:'نص متكرر داخل العينة',member_safety_report:'بلاغ عضو: إساءة أو بيانات شخصية',member_report:'بلاغ عضو'}[reason]||reason)).join(' · ')}</p><p>{at('{n} بلاغ ضمن العينة',{n:row.reportIds.length})}</p></div>)}</div>}
@@ -209,6 +209,11 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
           const enabled = st.enabled !== false
           const isRunning = busyJob === job.id
           const denied=job.id==='community_moderation'&&!canReviewCommunity||job.id==='school_sync'&&!canReviewSchools
+          const implemented=IMPLEMENTED_AUTOMATION_JOBS.has(job.id)
+          const manualOnly=MANUAL_ONLY_AUTOMATION_JOBS.has(job.id)
+          // A manual-only job has no switch and no run: its controls must read disabled, never as an enabled
+          // toggle or a primary action, whatever the stored flag says.
+          const toggleOn=implemented&&known&&enabled
           // The day a run happened, not just the clock time: a run from three days ago must not read as this evening's.
           const lastRun=formatRunDate(st.lastRunAt,lang)
           return (
@@ -218,18 +223,20 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                   <h3 className="text-sm font-extrabold text-nile dark:text-white">{at(job.name)}</h3>
                   <button
                     type="button"
-                    aria-pressed={known&&enabled}
-                    disabled={!!busyJob||jobsSave==='saving'||denied||!known||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
+                    aria-pressed={toggleOn}
+                    disabled={!!busyJob||jobsSave==='saving'||denied||!known||!implemented}
                     onClick={() => toggleJob(job.id)}
-                    className={`min-h-11 sm:min-h-9 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                      known && enabled ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
+                    className={`min-h-11 sm:min-h-9 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-60 ${
+                      toggleOn ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
                     }`}
                   >
-                    {known && enabled ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
-                    <span>{at(!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?(MANUAL_ONLY_AUTOMATION_JOBS.has(job.id)?'يدوي فقط':'غير منفّذ'):denied?'يحتاج صلاحية القسم':!known?'الحالة غير معروفة':enabled ? 'شغالة' : 'متوقف')}</span>
+                    {toggleOn ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
+                    <span>{at(!implemented?(manualOnly?'يدوي فقط':'غير منفّذ'):denied?'يحتاج صلاحية القسم':!known?'الحالة غير معروفة':enabled ? 'شغالة' : 'متوقف')}</span>
                   </button>
                 </div>
-                <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{at(job.description)}</p>
+                {/* dir=auto + plaintext bidi: the «(Detected → Needs Verification)» tail inside the Arabic
+                    sentence kept its parentheses and arrow in the wrong order without isolation. */}
+                <p dir="auto" className="text-start text-xs leading-5 text-slate-600 [unicode-bidi:plaintext] dark:text-slate-300">{at(job.description)}</p>
                 {lastRun && (
                   <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
                     <span className="rounded-lg bg-mint-wash/60 px-2 py-0.5 font-bold text-brand dark:bg-brand/15 dark:text-mint">
@@ -242,12 +249,12 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
               <div className="flex flex-wrap items-center justify-end gap-3 border-t border-line pt-2.5 dark:border-night-line">
                 <button
                   type="button"
-                  disabled={!known || !enabled || !!busyJob||denied||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
+                  disabled={!known || !enabled || !!busyJob||denied||!implemented}
                   onClick={() => executeJobNow(job)}
-                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 sm:min-h-9"
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed sm:min-h-9 ${implemented?'bg-brand text-white disabled:opacity-50':'bg-slate-200 text-slate-500 opacity-70 dark:bg-night dark:text-slate-400'}`}
                 >
                   <Play size={12} />
-                  <span>{at(denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?(MANUAL_ONLY_AUTOMATION_JOBS.has(job.id)?'يدوي فقط — الطابور بيتغذّى من الرادار':'غير منفّذ'):!known?'الحالة غير معروفة':!enabled?'الزر متوقف':busyJob?'جاري التنفيذ...':'تشغيل يدوي الآن')}</span>
+                  <span>{at(denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !implemented?(manualOnly?'يدوي فقط — الطابور بيتغذّى من الرادار':'غير منفّذ'):!known?'الحالة غير معروفة':!enabled?'الزر متوقف':busyJob?'جاري التنفيذ...':'تشغيل يدوي الآن')}</span>
                 </button>
               </div>
             </div>
