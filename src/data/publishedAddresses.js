@@ -35,7 +35,6 @@ export const PUBLISHED_ADDRESSES = {
   "office-3495": {address:"شارع السماد، أسوان", src:"https://www.govserv.org/EG/Aswan/109509061323609/%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D8%A6%D9%88%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D8%A8%D8%A3%D8%B3%D9%88%D8%A7%D9%86", page:null, kind:'published-address'},
   "office-3498": {address:"شارع المستشفى، وسط البلد، الغردقة، بجوار مستشفى الغردقة العام", src:"https://doctornewsweb.com/%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%A3%D8%B1%D9%82%D8%A7%D9%85-%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9/", page:null, kind:'published-address'},
   "office-3501": {address:"شارع الخليج، متفرع من شارع التليفزيون، الأقصر", src:"https://www.gomhuriaonline.com/1712830", page:null, kind:'published-address'},
-  "office-5393": {address:"183 عمارة ستراند، شارع التحرير، باب اللوق، عابدين، القاهرة", src:"https://www.elwatannews.com/news/details/7346395", page:null, kind:'published-address'},
   "office-5933": {address:"شارع شبين الكوم، حي ثالث، الإسماعيلية، خلف الاستاد الرياضي", src:"https://www.cairo24.com/1862005", page:null, kind:'published-address'},
   "office-2784": {address:"شارع آثار سقارة، البدرشين", src:"https://www.almasryalyoum.com/news/details/2692503", page:null, kind:'published-address'},
   "office-2830": {address:"مبنى مركز الخدمات الحكومية بالعلمين", src:"https://www.arabkhabar.com/tag/مقرات-الشهر", page:null, kind:'published-address'},
