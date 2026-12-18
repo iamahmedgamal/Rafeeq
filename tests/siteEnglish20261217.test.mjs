@@ -77,3 +77,28 @@ test('Arabic static pages link to their English twin', () => {
     assert.ok(read(f).includes(`href="${href}"`), f)
   }
 })
+
+test('English static pages link within the English site and declare canonical alternates', () => {
+  for (const f of ['public/en/install.html', 'public/en/privacy.html', 'public/en/terms.html']) {
+    const html = read(f)
+    assert.ok(!html.includes('href="/"'), `${f}: home links stay in English`)
+    assert.ok(!html.includes('href="/delete-account'), `${f}: deletion links stay in English`)
+    assert.ok(!html.includes('href="/en/privacy.html"'), `${f}: clean privacy URL`)
+    assert.ok(!html.includes('href="/en/terms.html"'), `${f}: clean terms URL`)
+    assert.ok(html.includes('href="/en/delete-account"'), `${f}: English deletion page`)
+    assert.ok(html.includes('lang="ar"'), `${f}: Arabic switcher kept`)
+  }
+  for (const [f, slug] of [['public/en/privacy.html', 'privacy'], ['public/en/terms.html', 'terms']]) {
+    const html = read(f)
+    assert.ok(html.includes(`<link rel="canonical" href="https://rafeeq-eg.pages.dev/en/${slug}">`), `${f}: canonical`)
+    assert.ok(html.includes(`hreflang="en" href="https://rafeeq-eg.pages.dev/en/${slug}"`), `${f}: English alternate`)
+    assert.ok(html.includes(`hreflang="x-default" href="https://rafeeq-eg.pages.dev/${slug}"`), `${f}: x-default alternate`)
+  }
+  const enHome = read('public/en/index.html')
+  assert.ok(enHome.includes('hreflang="ar" href="https://rafeeq-eg.pages.dev/"'), 'en home: Arabic alternate')
+  assert.ok(enHome.includes('hreflang="en" href="https://rafeeq-eg.pages.dev/en/"'), 'en home: English alternate')
+  assert.ok(enHome.includes('hreflang="x-default" href="https://rafeeq-eg.pages.dev/"'), 'en home: x-default alternate')
+  assert.ok(read('public/privacy-style.css').includes(
+    '.site-footer nav a{display:inline-flex;align-items:center;min-height:44px}'),
+    'footer links keep a 44px touch target')
+})

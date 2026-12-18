@@ -8,6 +8,6 @@ test('feedback timing keeps3day default and follows explicit interval without pe
  const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');assert.doesNotMatch(app,/rfq_fb_never/);assert.match(app,/setRateOpen\(false\);setSupportChoiceOpen\(true\)/)
 })
 test('support choices retain exact existing destinations and no reward or payment-success claim',()=>{
- const source=readFileSync(new URL('../src/components/SupportChoiceDialog.jsx',import.meta.url),'utf8');// the destinations now come from settings/pricing through the shared resolver, not from a copy of the constants
- assert.match(source,/href=\{instapayUrlFor\(pricing\)\}/);assert.match(source,/href=\{paypalUrlFor\(pricing\)\}/);assert.match(source,/useModal\(open&&!externalModalRef,onClose\)/);assert.match(source,/فتح الرابط مش معناه إن الدفع تم/);assert.match(source,/من غير اشتراك رفيق Pro أو نقاط أو شارة أو مزايا/)
+ const source=readFileSync(new URL('../src/components/SupportChoiceDialog.jsx',import.meta.url),'utf8');// destinations come from the two-link settings/supportLinks projection through the shared resolver
+ assert.match(source,/settings','supportLinks/);assert.doesNotMatch(source,/settings','pricing/);assert.match(source,/href=\{instapayUrlFor\(links\)\}/);assert.match(source,/href=\{paypalUrlFor\(links\)\}/);assert.match(source,/useModal\(open&&!externalModalRef,onClose\)/);assert.match(source,/فتح الرابط مش معناه إن الدفع تم/);assert.match(source,/من غير اشتراك رفيق Pro أو نقاط أو شارة أو مزايا/)
 })

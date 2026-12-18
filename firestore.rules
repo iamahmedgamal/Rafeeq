@@ -123,13 +123,18 @@ service cloud.firestore {
     match /serviceVersions/{id} { allow read: if can('services'); allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} {
-      allow read: if can('settings') || (id in ['app','pricing','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard'] && (id != 'cardTemplates' || sectionActive('cards')));
+      // pricing is the full price-of-record document: only a real (non-anonymous) sign-in or settings staff may
+      // read it, so it never reaches a public visitor's browser. Support buttons read settings/supportLinks,
+      // the two-link public projection the pricing API writes in the same commit. Publish these rules only
+      // after that projection exists (one owner pricing save backfills it) and updated clients are deployed;
+      // older support dialogs then fall back to the configured links instead of reading prices.
+      allow read: if can('settings') || (id == 'pricing' && signedIn()) || (id in ['app','supportLinks','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard'] && (id != 'cardTemplates' || sectionActive('cards')));
       // The hijri documents are written by the API only: it checks the revision and validates the row, and a direct
       // write here would skip both, which is how a wrong month becomes the watcher's baseline.
       // pricing is written by the API only too, and only for the owner (/api/promo admin_update_pricing): it is the
       // number a receipt is checked against, and a document a staff member can rewrite from the browser cannot
       // decide a payment.
-      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard','hijriMonths','hijriWatch','pricing']) && can('settings');
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard','hijriMonths','hijriWatch','pricing','supportLinks']) && can('settings');
     }
 
     match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference','prayerCard'] && can('settings'); allow write: if false; }

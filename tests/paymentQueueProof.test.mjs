@@ -34,9 +34,10 @@ test('the payment card and the support dialog read the destination from the serv
   const dialog = read('src/components/SupportChoiceDialog.jsx')
   assert.match(card, /getDocFromServer\(doc\(db, 'settings', 'pricing'\)\)/)
   assert.ok(!/getDoc\(doc\(db, 'settings', 'pricing'\)\)/.test(card))
-  assert.match(dialog, /href=\{instapayUrlFor\(pricing\)\}/)
-  assert.match(dialog, /href=\{paypalUrlFor\(pricing\)\}/)
-  assert.match(dialog, /getDocFromServer\(doc\(db,'settings','pricing'\)\)/)
+  assert.match(dialog, /href=\{instapayUrlFor\(links\)\}/)
+  assert.match(dialog, /href=\{paypalUrlFor\(links\)\}/)
+  assert.match(dialog, /getDocFromServer\(doc\(db,'settings','supportLinks'\)\)/)
+  assert.doesNotMatch(dialog, /doc\(db,'settings','pricing'\)/, 'support dialog never receives the full pricing document')
 })
 
 test('no screen ships the stale InstaPay handle as a default', () => {
