@@ -21,7 +21,7 @@ const RECURRING_PRICE = /(?:\d[\d.,]*|[٠-٩][٠-٩.,]*)\s*(?:في\s+الشهر|
 // claim is refused here, so it cannot return to the site without a build either. A fee
 // sentence about a government service («الخدمة مجانية») and the precise wording itself
 // («تحميل رفيق واستخدامه الأساسي مجانًا» / "basic features are free") stay allowed.
-const ABSOLUTE_FREE = /(?:رفيق|التطبيق)\s+(?:مجاني|مجانية)(?![\u0600-\u06FF])|(?:بيفضل|يفضل|هيبقى|يبقى)\s+مجاني|(?:^|[.!؟\n،,]\s*)مجاني(?:\s|,|،|\.|$)|\b(?:rafeeq|the app|this app)\s+is\s+(?:completely\s+|totally\s+|fully\s+)?free\b|\bfree\s+app\b|(?:^|[.!?\n]\s*)free\s*(?:,|\.|and\b)/i
+const ABSOLUTE_FREE = /(?:رفيق|التطبيق|تطبيق)(?:\s+\S+){0,2}?\s+(?:مجاني|مجانية)(?![\u0621-\u064A\u066E-\u06D3])|(?:بيفضل|يفضل|هيبقى|يبقى)\s+مجاني|(?:^|[.!؟\n،,]\s*)مجاني(?:\s|,|،|\.|$)|\b(?:rafeeq|the app|this app)\s+is\s+(?:a\s+|an\s+)?(?:completely\s+|totally\s+|fully\s+|\w+\s+)?free\b|\bfree\s+(?:\w+\s+)?app\b|(?:^|[.!?\n]\s*)free\s*(?:,|\.|and\b)/i
 
 const FEE_CONTEXT = /(رسوم|رسم|تكلفة|تكاليف|مصاريف|غرامة|fees?\b|cost|charge)/i
 const GOV_FEE = text => FEE_CONTEXT.test(text) && !PLAN_PITCH.test(text) && !PAID_TIER.test(text)

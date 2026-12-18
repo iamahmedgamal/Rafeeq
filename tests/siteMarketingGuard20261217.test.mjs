@@ -23,3 +23,12 @@ test('the English field never carries Arabic, and a blocked string reaches the s
   assert.equal(siteTextForLang('خطة شهرية 39 جنيه', 'ar'), '')
   assert.equal(siteTextForLang('مواعيد القطارات محدثة', 'ar'), 'مواعيد القطارات محدثة')
 })
+
+test('the absolute free claim is refused in the wordings the site itself removed, the precise one passes', () => {
+  for (const text of ['رفيق مجاني', 'رفيق تطبيق مجاني', 'رفيق تطبيق مصري مجاني، من غير حساب', 'تطبيق مجاني',
+    'Rafeeq is free', 'Rafeeq is a free app', 'a free Egyptian app', 'Free, and works without an account'])
+    assert.equal(isSiteMarketingSafe(text), false, text)
+  for (const text of ['تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب', 'الخدمة مجانية',
+    'Downloading Rafeeq and using its basic features are free, with no account needed', 'Free download'])
+    assert.equal(isSiteMarketingSafe(text), true, text)
+})
