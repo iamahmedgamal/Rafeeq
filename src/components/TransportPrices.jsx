@@ -31,16 +31,29 @@ const lsSet=(ver,mode,file,rows)=>{
     if(extra.length>=LS_MAX)for(const k of extra.slice(0,extra.length-(LS_MAX-1)))localStorage.removeItem(k)
   }catch{/* quota or private mode: memory cache still covers this session */}
 }
-const loadChunk=(ver,mode,file)=>{
+// A set that arrived from the network names files the build never saw, and the same file name can hold the
+// build-day rows under a new date. So when the index came from the network the rows come from the network first,
+// and the bundled copy is the fallback — never the other way round.
+const chunkUrl=(mode,file)=>`/data/transportPrices/${encodeURIComponent(mode)}/${encodeURIComponent(file)}`
+const fetchChunk=async(mode,file)=>{
+  if(typeof fetch!=='function')throw new Error('no fetch')
+  const response=await fetch(chunkUrl(mode,file),{cache:'no-store'})
+  if(!response||!response.ok)throw new Error('chunk '+response?.status)
+  const rows=await response.json()
+  if(!Array.isArray(rows))throw new Error('chunk is not a row list')
+  return rows
+}
+const loadChunk=(ver,mode,file,preferNetwork)=>{
   const key=ver+'/'+mode+'/'+file
   if(chunkCache.has(key))return chunkCache.get(key)
   const p=(async()=>{
     const cached=lsGet(ver,mode,file)
     if(cached)return latinDigitsDeep(cached)
     const loader=chunkLoaders[`../data/transportPrices/${mode}/${file}`]
-    if(!loader)throw new Error('missing chunk '+key)
-    const mod=await loader()
-    const rows=mod.default||mod
+    const fromBundle=async()=>{if(!loader)throw new Error('missing chunk '+key);const mod=await loader();return mod.default||mod}
+    const rows=preferNetwork
+      ? await fetchChunk(mode,file).catch(fromBundle)
+      : await fromBundle()
     lsSet(ver,mode,file,rows)
     return latinDigitsDeep(rows)
   })()
@@ -104,9 +117,9 @@ export default function TransportPrices({kind}){
     if(!entry){setRows(null);return}
     let alive=true
     setRowsErr(false);setRows(null)
-    loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+    loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file,indexSource==='network').then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
     return()=>{alive=false}
-  },[mode,entry,dates])
+  },[mode,entry,dates,indexSource])
   // The list's own order first - departure for trains, cheapest for buses - and the price orders on top of it.
   // A price order never drops a row: one without a readable price goes last, because a missing price is not a
   // cheap one, and hiding it would be the app deciding for the person.

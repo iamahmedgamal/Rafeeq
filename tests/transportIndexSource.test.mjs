@@ -60,3 +60,12 @@ test('the coverage line is hidden unless its numbers describe the set that was r
   assert.match(live, /coverageIsCurrent && <p data-testid="bus-fare-coverage"/, 'the paragraph is gated')
   assert.match(live, /newest === BUS_FARE_COVERAGE\.travelDate/, 'the gate compares the newest bus set to the coverage set')
 })
+
+test('rows for a set that came from the network are fetched, not taken from the build', () => {
+  // The same file name can hold the build-day rows under a new date, so the bundle is only the fallback when the
+  // index arrived from the network.
+  assert.match(prices, /const chunkUrl=\(mode,file\)=>`\/data\/transportPrices\/\$\{encodeURIComponent\(mode\)\}\/\$\{encodeURIComponent\(file\)\}`/)
+  assert.match(prices, /const rows=preferNetwork\s*\?\s*await fetchChunk\(mode,file\)\.catch\(fromBundle\)\s*:\s*await fromBundle\(\)/)
+  assert.match(prices, /loadChunk\(snapshotKey\(index,mode,dates\.travelDate\),mode,entry\.file,indexSource==='network'\)/)
+  assert.match(prices, /if\(!Array\.isArray\(rows\)\)throw new Error\('chunk is not a row list'\)/, 'a non-list answer is refused')
+})
