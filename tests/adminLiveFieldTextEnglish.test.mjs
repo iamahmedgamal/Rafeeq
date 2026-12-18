@@ -10,8 +10,8 @@ import { adminText } from '../src/admin/adminI18n.js'
 test('an English live field never shows an Arabic state word', () => {
   assert.equal(liveFieldText({ readState: 'loading', value: null, lang: 'en' }), 'Not read yet')
   assert.equal(liveFieldText({ readState: 'failed', value: null, lang: 'en' }), 'Reading failed')
-  assert.equal(liveFieldText({ readState: 'ready', value: null, lang: 'en' }), 'Actually empty')
-  assert.equal(liveFieldText({ readState: 'ready', value: '', lang: 'en' }), 'Actually empty')
+  assert.equal(liveFieldText({ readState: 'ready', value: null, lang: 'en' }), adminText('en', LIVE_EMPTY_TEXT))
+  assert.equal(liveFieldText({ readState: 'ready', value: '', lang: 'en' }), adminText('en', LIVE_EMPTY_TEXT))
   assert.equal(liveReadText('loading', 'en'), 'Not read yet')
   assert.equal(liveReadText('failed', 'en'), 'Reading failed')
 })
