@@ -98,7 +98,7 @@ export const ADMIN_EN_AUTOMATION = {
   'A. مراقب جودة وحداثة البيانات (Data Watchdog)': 'A. Data quality and freshness watchdog (Data Watchdog)',
   'يفحص السجلات القديمة، يتحقق من صحة الإحداثيات الجغرافية، ويكتشف التكرارات في الأماكن والخدمات.': 'Checks old records, verifies geographic coordinates, and detects duplicates in places and services.',
   'B. رادار المصالح والرسوم الحكومية (Government Radar)': 'B. Government services and fees radar (Government Radar)',
-  'يفحص المصادر الحكومية المعتمدة ويضع التغييرات المكتشفة في طابور المراجعة (Detected → Needs Verification).': 'Checks approved government sources and puts detected changes in the review queue (Detected → Needs Verification).',
+  'يفحص المصادر الحكومية المعتمدة ويضع التغييرات المكتشفة في طابور المراجعة (اتكشف ← محتاج تحقق).': 'Checks approved government sources and puts detected changes in the review queue (Detected → Needs Verification).',
   'C. مزامنة وتدقيق الأماكن الجغرافية (Places Sync)': 'C. Geographic places sync and audit (Places Sync)',
   'يدقق مكاتب السجل المدني والجوازات والشهر العقاري والمرور ولا يستبدل أي سجل موثق بدون مراجعة.': 'Audits civil registry, passport, notarisation and traffic offices and replaces no documented record without review.',
   'D. مزامنة ومراجعة دليل المدارس (School Sync)': 'D. Schools directory sync and review (School Sync)',
