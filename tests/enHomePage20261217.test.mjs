@@ -42,3 +42,15 @@ test('/en and /en/ both pass the Pages gate instead of falling to the 404 page',
   // /en/ only works because the handler strips the trailing slash before the gate; if that line goes, /en/ 404s.
   assert.match(mw, /p\.endsWith\("\/"\)\s*\?\s*p\.slice\(0, -1\)\s*:\s*p/)
 })
+
+// 18 Dec: the English landing carried ar/en/x-default alternates only because Muse wrote them in by
+// hand, and every `npm run seo` wiped them — check:generated then failed on CI with "stale en/index.html".
+// The pair belongs in the generator. This test holds both halves: the file carries them, and the
+// generator still declares the pair, so a regeneration cannot silently drop them again.
+test('/en and the Arabic home declare each other as alternates, from the generator', () => {
+  assert.match(html, /hreflang="ar" href="https:\/\/rafeeq-eg\.pages\.dev\/"/, 'the Arabic home alternate is missing on /en')
+  assert.match(html, /hreflang="en" href="https:\/\/rafeeq-eg\.pages\.dev\/en\/"/, 'the English alternate is missing on /en')
+  assert.match(html, /hreflang="x-default" href="https:\/\/rafeeq-eg\.pages\.dev\/"/, 'x-default is missing on /en')
+  const gen = fs.readFileSync('scripts/gen-seo.mjs', 'utf8')
+  assert.match(gen, /'\/': '\/en\/'/, 'the home pair is not declared in LANG_PAIRS, so regeneration wipes the alternates')
+})

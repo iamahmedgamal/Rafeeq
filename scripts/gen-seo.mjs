@@ -60,8 +60,12 @@ const installPush = line => `<div class="card"><strong>حمّل تطبيق رف�
 // Muse 17 Dec: only about, help and support are published in English. The schools and transit guides are not —
 // /en/schools and /en/transit redirect to the download page, so they are not paired here and no hreflang points
 // at a redirect. The Arabic /schools and /transit redirect too, which is why they never carried an alternate.
+// 18 Dec: the two home pages are a pair too. / is the Arabic shell, /en/ is the generated
+// English landing, and an English reader who lands on /en/ has to be able to reach the
+// Arabic home and the other way round. Muse wrote these alternates into public/en/index.html
+// by hand and every regeneration wiped them; the pair belongs here instead.
 const LANG_PAIRS = Object.freeze({
-  '/about/': '/en/about/', '/help/': '/en/help/', '/support/': '/en/support/'
+  '/': '/en/', '/about/': '/en/about/', '/help/': '/en/help/', '/support/': '/en/support/'
 })
 const counterpartOf = (path, en) => {
   if (en) { const ar = Object.entries(LANG_PAIRS).find(([, e]) => e === path); return ar ? ar[0] : '/' }
