@@ -1,0 +1,86 @@
+{
+ "week": "2026-W51",
+ "lane": "Rafeeq transport freshness",
+ "note": "One file per ISO week. Each read names the day it was taken, the travel day it covers, what it returned, and the sha256_32 of the file so a later audit can diff like-for-like without the sandbox copy. Read from this file, never from /downloads.",
+ "reads": [
+  {
+   "kind": "gobus",
+   "readDate": "2026-12-18",
+   "travelDate": "2026-12-19",
+   "source": "https://go-bus.com/api/getTrips",
+   "file": "gobus_2026-12-19.json",
+   "fileSha256": "882efc260139b7d50eb3e4b720a2f092c52673e940e901ef5ce6658cd36a0f6e",
+   "sha256_32": "882efc260139b7d50eb3e4b720a2f092",
+   "pairs": 480,
+   "pairsEmpty": 0,
+   "pairsFailed": 0,
+   "rows": 2590
+  },
+  {
+   "kind": "superjet",
+   "readDate": "2026-12-18",
+   "travelDate": "2026-12-19",
+   "source": "https://superjet-eg.com/api/booking/search-trips",
+   "file": "superjet_2026-12-19.json",
+   "fileSha256": "937bb9a01094d7ae1eb093ef6e8e1fdecef649da12ce19c17616af1f26c479d1",
+   "sha256_32": "937bb9a01094d7ae1eb093ef6e8e1fde",
+   "pairs": 322,
+   "pairsEmpty": 0,
+   "pairsFailed": 0,
+   "rows": 1462
+  },
+  {
+   "kind": "enr-booking",
+   "readDate": "2026-12-18",
+   "travelDate": "2026-12-19",
+   "source": "https://obs.enr.gov.eg/api/v1/tickets/search",
+   "file": "enr_2026-12-19.json",
+   "fileSha256": "a177740e5f148d499c88eb4f6388981bea821a0f16c9b3a4773dc62bded56c27",
+   "sha256_32": "a177740e5f148d499c88eb4f6388981b",
+   "pairs": 1243,
+   "pairsEmpty": 0,
+   "pairsFailed": 0,
+   "rows": 19876,
+   "scope": "full pair set"
+  },
+  {
+   "kind": "enr-timetable",
+   "readDate": "2026-12-18",
+   "travelDate": "2026-12-19",
+   "source": "https://obs.enr.gov.eg/api/v1/trainWorkOrders/timeTable",
+   "file": "wo19.json",
+   "fileSha256": "1d7672380e7e3f68406ce79a2a087653b9e54a09148cad206ae0628c47e7a034",
+   "sha256_32": "1d7672380e7e3f68406ce79a2a087653",
+   "trains": 797,
+   "note": "operating timetable; no fares published"
+  },
+  {
+   "kind": "gobus",
+   "readDate": "2026-12-18",
+   "travelDate": "2026-12-18",
+   "source": "https://go-bus.com/api/getTrips",
+   "file": "gobus_2026-12-18.json",
+   "fileSha256": "e533c30ea7bc7b5d7d3550e938102738bf8e2b62173838d66976011ef7d6889a",
+   "sha256_32": "e533c30ea7bc7b5d7d3550e938102738",
+   "pairs": 480,
+   "pairsEmpty": 41,
+   "pairsFailed": 0,
+   "rows": 1415,
+   "note": "same-day read, discarded: 41 pairs already empty"
+  },
+  {
+   "kind": "superjet",
+   "readDate": "2026-12-18",
+   "travelDate": "2026-12-18",
+   "source": "https://superjet-eg.com/api/booking/search-trips",
+   "file": "superjet_2026-12-18.json",
+   "fileSha256": "99b36e0053f52cfcc685c64370a72c06e4bdf20ab8410ec725e7c7f9c10c5536",
+   "sha256_32": "99b36e0053f52cfcc685c64370a72c06",
+   "pairs": 322,
+   "pairsEmpty": 84,
+   "pairsFailed": 0,
+   "rows": 415,
+   "note": "same-day read, discarded: 84 pairs already empty"
+  }
+ ]
+}
