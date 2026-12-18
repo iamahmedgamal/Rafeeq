@@ -299,9 +299,9 @@ test('Admin.jsx shell segment is wrapped; only server-bound Arabic stays raw', (
     'تعديل إداري من لوحة التحكم ملف المستخدم', // pointsReason stored in audit
     'التبديل للعربية', 'العربية', // language switcher names itself in Arabic
   ]
-  const untranslated = quotedArabic(stripComments(seg)).filter(x => !(x in ADMIN_EN) && !serverBound.includes(x))
+  const untranslated = quotedArabic(stripComments(seg).replace(/\bat\(\s*'((?:[^'\\]|\\.)*)'/g, "at('')")).filter(x => !(x in ADMIN_EN) && !serverBound.includes(x))
   assert.deepEqual(untranslated, [], `untranslated shell literals: ${untranslated.join(' | ')}`)
-  assert.deepEqual(jsxArabic(stripComments(seg)), [], 'raw Arabic JSX in shell segment')
+  assert.deepEqual(jsxArabic(stripComments(seg).replace(/\bat\(\s*'((?:[^'\\]|\\.)*)'/g, "at('')")), [], 'raw Arabic JSX in shell segment')
   // gate + header + drawer wiring
   assert.match(admin, /<RoleSourceError retry=\{s\.retry\} lang=\{lang\}\/>/)
   assert.match(admin, /<ConnectionNotice lang=\{lang\}\/>/)

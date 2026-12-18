@@ -134,7 +134,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
         <div className="overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">
           <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">{at('الحد')}</th><th className="p-1 text-start">{at('الحيّ (شغال للمستخدمين)')}</th><th className="p-1 text-start">{at('المسودة')}</th></tr></thead>
-          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))} lang={lang}/>)}</tbody>
+          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">{at('آخر نشر: {date}',{date:history[0]?versionPublishedAt(history[0].publishedAt, lang):at('مفيش نسخة منشورة مقروءة لسه')})}</p>

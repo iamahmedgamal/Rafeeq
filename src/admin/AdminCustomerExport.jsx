@@ -230,7 +230,7 @@ export default function AdminCustomerExport({lang='ar'}={}) {
       />
       {!!audit.length&&<><p className="text-xs">{at('محمّل {n} عملية.',{n:audit.length})}</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
-          <bdi>{exportAuditDate(row.ts)}</bdi><span>{at('معرّف العملية')} <bdi className="break-all">{auditField(row.id,at('مش مسجّل'))}</bdi></span><span>{at('بواسطة')} <bdi>{auditField(row.by,at('مش مسجّل'))}</bdi></span><bdi>{at(sectionText(row.section,Object.fromEntries(SECTIONS)))}</bdi><span>{at('المجموعة')} <bdi>{auditField(row.collection,at('مش مسجّلة'))}</bdi></span>
+          <bdi>{exportAuditDate(row.ts,lang)}</bdi><span>{at('معرّف العملية')} <bdi className="break-all">{auditField(row.id,at('مش مسجّل'))}</bdi></span><span>{at('بواسطة')} <bdi>{auditField(row.by,at('مش مسجّل'))}</bdi></span><bdi>{sectionText(row.section,Object.fromEntries(SECTIONS.map(([k,v])=>[k,at(v)])),lang)}</bdi><span>{at('المجموعة')} <bdi>{auditField(row.collection,at('مش مسجّلة'))}</bdi></span>
           <span>{at(({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status)} · {Number.isFinite(row.count)?at('{n} سجل',{n:row.count}):at('عدد السجلات مش مسجّل')}</span>
         </li>)}
       </ul></>}

@@ -6,7 +6,7 @@ import { fittedLabels, lineGeometry } from './chartGeometry'
 // Same data shape and empty rule as ColumnChart, drawn as a line: [{ x: '2026-12-02', y: 12 }].
 // A gap in the record is dropped, never drawn as zero, so a missing day cannot look like a
 // day with no activity. No Firebase here: the caller owns loading and the source state.
-export function LineChart({ data, height = 168, label = '', valueLabel = '', emptyText = 'لا توجد بيانات في الفترة دي' }) {
+export function LineChart({ data, height = 168, label = '', valueLabel = '', emptyText = 'لا توجد بيانات في الفترة دي', lang = 'ar' }) {
   const box = useRef(null)
   const [width, setWidth] = useState(0)
   useEffect(() => {
@@ -41,7 +41,7 @@ export function LineChart({ data, height = 168, label = '', valueLabel = '', emp
           </g>
         ))}
         {shown.map(i => (
-          <text key={'l' + g.dots[i].key} x={g.dots[i].labelX} y={g.height - 6} textAnchor='middle' fontSize={g.fontSize} className='fill-slate-400'>{arDateTime(g.dots[i].key, { time: false, year: false }) || String(g.dots[i].key)}</text>
+          <text key={'l' + g.dots[i].key} x={g.dots[i].labelX} y={g.height - 6} textAnchor='middle' fontSize={g.fontSize} className='fill-slate-400'>{arDateTime(g.dots[i].key, { time: false, year: false, lang }) || String(g.dots[i].key)}</text>
         ))}
       </svg>
       {hover !== null && (

@@ -106,6 +106,7 @@ export const ADMIN_EN_PRODUCTS = {
   "مصدر الحملة HTTPS": "Campaign source (HTTPS)",
   "السبب أو نطاق المراجعة": "Reason or review scope",
   "معندناش معلومات كفاية": "Not enough information",
+  "منتج بدون اسم نصي": "Product with no text name",
   "نتيجة المراجعة وسببها": "Review result and reason",
   "مشروبات": "Drinks",
   "أغذية": "Food",
