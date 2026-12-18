@@ -196,8 +196,9 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       <p className="text-sm">{at('كل معيار محدد محتاج مصدر وتاريخ وسبب. إدراج منتج في حملة محتاج دليل من الحملة نفسها؛ بلد أو جنسية الشركة وحدها مش سبب للإدراج.')}</p>
       {criteriaState!=='ready'&&<p role={criteriaState==='error'?'alert':'status'} className="mt-2 text-sm font-semibold">{criteriaState==='error'?at('معايير التصنيف ما اتحمّلتش.'):at('معايير التصنيف')+': '+at('لسه ما اتقرأتش')}</p>}
       <div className="my-3 flex flex-wrap gap-3">{Object.entries(PRODUCT_REVIEW_DIMENSIONS).map(([key,label])=><label key={key} className="flex min-h-11 items-center gap-1 text-sm">
-        <input type="checkbox" className="accent-brand" checked={candidateCriteria.includes(key)} disabled={key==='campaign'||busy} onChange={event=>setCandidateCriteria(value=>event.target.checked?[...value,key]:value.filter(item=>item!==key))}/>{at(label)}
+        <input type="checkbox" className="accent-brand" checked={candidateCriteria.includes(key)} disabled={key==='campaign'||busy} aria-describedby={key==='campaign'?'product-criteria-campaign-reason':undefined} onChange={event=>setCandidateCriteria(value=>event.target.checked?[...value,key]:value.filter(item=>item!==key))}/>{at(label)}
       </label>)}</div>
+      <p id="product-criteria-campaign-reason" className="text-xs leading-6">{at('«الحملات المعلنة» إلزامي: التصنيف ما بيتحسبش من غير دليل من الحملة نفسها، فالمعيار ده ثابت ومش بيتشال.')}</p>
       <Button disabled={busy||criteria===undefined} onClick={publishCriteria}>{at('نشر المعايير وإعادة السجلات للمراجعة')}</Button>
     </Card>}
     <Card title={at('اقتراحات الرادار')}><p className="text-xs" title={at('ترتيب ثابت بالهوية، 50 في الدفعة، مش الأحدث. الدفعات قراءة متغيرة مش لقطة ثابتة، وتحديث القائمة بيرجع لأول دفعة. العدد فوق من الخادم مستقل عن الدفعات المحمّلة.')}>{readLanded(result.pending?.state)?at('محمّل {count} اقتراح.',{count:suggestions.length}):at('عدد الاقتراحات المحمّلة مش معروف لأن القراءة ما اكتملتش.')}</p>
