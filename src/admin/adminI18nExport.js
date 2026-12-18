@@ -4,6 +4,7 @@ export const ADMIN_EN_EXPORT = {
   'Firestore بيتقرأ من لقطة واحدة. حسابات Firebase Auth بتتقرأ مباشرة وممكن تتغيّر أثناء التصدير.': 'Firestore is read from one snapshot. Firebase Auth accounts are read directly and may change during export.',
   '{n} سجل': '{n} records',
   'أول تصدير هيتسجل هنا بعد ما تدوس «ابدأ التصدير» فوق.': 'The first export will be recorded here after you press “Start export” above.',
+  'أول تصدير هيتسجل هنا.': 'The first export will be recorded here.',
   'إعادة محاولة السجل': 'Retry log',
   'اتجهز {n} سجل…': '{n} records prepared…',
   'استكمال التصدير': 'Continue export',
