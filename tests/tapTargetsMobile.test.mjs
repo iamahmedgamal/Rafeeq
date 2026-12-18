@@ -56,6 +56,13 @@ test('no touched control is left without a desktop reset', () => {
     const source = read(path)
     assert.match(source, pattern, `${path}: the touched control lost its desktop reset`)
   }
-  // the sidebar and the top bar are untouched by this patch, by decision
-  assert.ok(!/min-h-11/.test(read('src/admin/AdminNavigation.jsx').split('\n').filter(l=>/sidebar|nav/i.test(l)).join('\n')))
+  // 18 Dec 2026 (Muse, 400536ea): the sidebar is inside the 44px sweep now, so the old
+  // "no min-h-11 anywhere in the nav" assertion measured a decision that had changed, not a
+  // regression. The rule that survives is the one this test exists for: a touched control keeps its
+  // desktop reset. The sign-out control is the nav's touched control and it must still carry one.
+  const nav = read('src/admin/AdminNavigation.jsx')
+  const signOut = nav.split('\n').find(l => l.includes('onClick={onSignOut}'))
+  assert.ok(signOut, 'the nav still has its sign-out control')
+  assert.match(signOut, /min-h-11/, 'the sign-out control is in the touch sweep')
+  assert.match(signOut, /sm:min-h-9/, 'the sign-out control keeps its desktop reset')
 })
