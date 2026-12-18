@@ -30,19 +30,24 @@ test('stored price fields cannot surface through landing settings', () => {
     ['apkUrl', 'copy', 'customFaqs', 'playStoreUrl', 'showMockups'])
 })
 
-test('help and about say free with no Pro, in the pages and their generator', () => {
-  for (const f of ['public/help/index.html', 'public/about/index.html', 'scripts/gen-seo.mjs']) {
+test('help, about and the services download card state the free claim precisely, with no Pro', () => {
+  const ar = 'تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب.'
+  const en = 'Downloading Rafeeq and using its basic features are free, with no account needed.'
+  for (const f of ['public/help/index.html', 'public/about/index.html', 'public/services/index.html',
+    'public/en/help/index.html', 'public/en/about/index.html', 'scripts/gen-seo.mjs']) {
     const src = read(f)
     assert.ok(!/\bPro\b/.test(src), f)
-    assert.ok(!src.includes('الخدمات الأساسية مجانية'), f)
+    assert.ok(!src.includes('رفيق مجاني') && !/Rafeeq is free|free app/.test(src), `${f}: absolute free claim`)
+    for (const price of ['34.99', '89.99', '299.99', '99.99', '339.99']) assert.ok(!src.includes(price), `${f}: ${price}`)
   }
-  assert.ok(read('public/help/index.html').includes('نعم، رفيق مجاني وبيشتغل من غير حساب.'))
-  assert.ok(read('scripts/gen-seo.mjs').includes('نعم، رفيق مجاني وبيشتغل من غير حساب.'),
-    'generator carries the same line, so regeneration cannot bring Pro back')
-  assert.ok(read('public/about/index.html').includes('رفيق مجاني.'))
-  assert.ok(read('scripts/gen-seo.mjs').includes('رفيق مجاني.'))
+  assert.ok(read('public/help/index.html').includes(`<h2>هل التطبيق مجاني؟</h2><p>نعم، ${ar}</p>`))
+  assert.ok(read('public/about/index.html').includes(`<p>${ar}</p>`))
+  assert.ok(read('public/services/index.html').includes(ar), 'services download card carries the claim')
+  assert.ok(read('public/en/help/index.html').includes(`<h2>Is the app free?</h2><p>Yes. ${en}</p>`))
+  assert.ok(read('public/en/about/index.html').includes(en))
+  const gen = read('scripts/gen-seo.mjs')
+  assert.ok(gen.includes(ar) && gen.includes(en), 'generator carries both lines, so regeneration keeps the claim')
 })
-
 test('support stays: the two donation buttons are not prices', () => {
   const landing = read('src/site/SiteLanding.jsx')
   assert.ok(landing.includes('id="support"'))
