@@ -204,6 +204,38 @@ def write_index(repo, idx_path, idx, rows, origins, travel_date, read_date, note
         fh.write("\n")
 
 
+def write_test_set_dates(repo, idx, travel_date, read_date):
+    """Write the dates the tests are allowed to pin, from the index the build just wrote.
+
+    Two tests pinned the set's dates in their own source and broke on every rebuild; the builder that
+    changes the data never touched them, so a person fixed them by hand after each build. The dates now
+    live in tests/fixtures/transportSetDates.json, written here, and tests/transportSetDates.test.mjs
+    fails the moment the fixture and the index disagree.
+    """
+    def dates_for(kind):
+        if kind == "bus":
+            set_ = idx["buses"]["sets"][travel_date]
+        else:
+            set_ = (idx["trains"].get("sets") or {}).get(travel_date) or {}
+        travel = set_.get("travelDate") or travel_date
+        frm = set_.get("fetchedFrom") or set_.get("fetchedAt") or read_date
+        to = set_.get("fetchedTo") or set_.get("fetchedAt") or read_date
+        return {"travelDate": travel, "readFrom": frm, "readTo": to, "key": "%s|%s|%s" % (travel, frm, to)}
+
+    body = {
+        "_comment": ("The dates of the transport sets this tree ships. Written by "
+                     "recipes/daily_transport_set.py on every build and checked against the index by "
+                     "tests/transportSetDates.test.mjs, so a test never pins a date the set no longer holds."),
+        "bus": dates_for("bus"),
+        "train": dates_for("train"),
+    }
+    path = os.path.join(repo, "tests/fixtures/transportSetDates.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(body, ensure_ascii=False, indent=2) + "\n")
+    return path
+
+
 def write_fare_coverage(repo, rows, travel_date, read_date):
     gb = [r for r in rows if r["operator"] == GB]
     pairs = len({r["sourceUrl"] for r in gb})
@@ -304,6 +336,7 @@ def main():
 
     origins = write_chunks(args.repo, rows, args.travel_date, prev_date)
     write_index(args.repo, idx_path, idx, rows, origins, args.travel_date, args.read_date, note)
+    dates_path = write_test_set_dates(args.repo, idx, args.travel_date, args.read_date)
     write_fare_coverage(args.repo, rows, args.travel_date, args.read_date)
     write_operators(args.repo, rows, args.travel_date)
 
