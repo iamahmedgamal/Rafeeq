@@ -125,6 +125,7 @@ def main():
             steps = trip.get("steps") or [{}]
             train = (steps[0].get("train") or {}).get("name")
             depart = trip.get("timeStart")
+            route_ids = [stop.get("id") for stop in (steps[0].get("route") or [])]
             for class_id, cost in (trip.get("classesCostMap") or {}).items():
                 rows.append({
                     "train": train,
@@ -133,6 +134,9 @@ def main():
                     "class": class_id,
                     "classAr": class_names.get(class_id),
                     "depart": depart,
+                    "arrive": trip.get("timeFinish"),
+                    "duration": trip.get("duration"),
+                    "routeIds": route_ids,
                     "fareRaw": cost,
                     "currency": trip.get("currency"),
                     "seatsAvailable": trip.get("seatsAvailable"),
