@@ -4,8 +4,10 @@ import {Button,Card} from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import { failureText } from '../utils/failureText'
 import {adminText,adminDir} from './adminI18n'
+import { OFFICE_TOTAL } from '../data/officesIndex.js'
+import { fmtNum } from './ui'
 
-// One button that moves the 4444-row offices directory out of the app bundle and into the database. The same shape
+// One button that moves the bundled offices directory (OFFICE_TOTAL rows) out of the app bundle and into the database. The same shape
 // as the school catalog sync: it writes and updates rows and never removes one, so it is safe to press twice - the
 // second press writes nothing and says so.
 export default function OfficeCatalogSync({canEdit,lang='ar'}){
@@ -35,11 +37,11 @@ export default function OfficeCatalogSync({canEdit,lang='ar'}){
     finally{setBusy(false)}
   }
   const countText=state==='ready'&&review?(Number.isFinite(review.docsInCollection)?at('{docs} مستند في المجموعة · العدد المسجّل {count}',{docs:review.docsInCollection,count:review.count}):at('العدد المسجّل {count}',{count:review.count})):(state==='loading'?at('بيتقرأ…'):at('لسه ما اتقرأش عدد المكاتب على الخادم'))
-  return <Card title={at('مزامنة دليل المكاتب')} subtitle={at('4444 مكتب في التطبيق بيتحوّلوا لمستند لكل مكتب في قاعدة البيانات. المزامنة بتضيف اللي ناقص وتحدّث اللي اتغيّر، ومش بتحذف حاجة.')} actions={<Button disabled={busy} onClick={loadState}>{busy?at('بيتنفّذ…'):at('مزامنة الآن')}</Button>}>
+  return <Card title={at('مزامنة دليل المكاتب')} subtitle={at('{total} مكتب في التطبيق بيتحوّلوا لمستند لكل مكتب في قاعدة البيانات. المزامنة بتضيف اللي ناقص وتحدّث اللي اتغيّر، ومش بتحذف حاجة.', { total: fmtNum(OFFICE_TOTAL, lang) })} actions={<Button disabled={busy} onClick={loadState}>{busy?at('بيتنفّذ…'):at('مزامنة الآن')}</Button>}>
     <p role="status" className="text-xs font-bold text-slate-600 dark:text-slate-300">{countText}</p>
     {message&&<p role="status" className="mt-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{message}</p>}
     {error&&<p role="alert" className="mt-2 text-xs font-bold text-rose-700 dark:text-rose-300">{error}</p>}
     {state==='error'&&<p className="mt-1 text-xs">{at('العدد مش معروف لحد ما القراءة تنجح.')}</p>}
-    <ConfirmModal dir={adminDir(lang)} open={!!review} title={at('مزامنة دليل المكاتب')} confirmText={at('ابدأ المزامنة')} cancelText={at('إلغاء')} confirmDisabled={busy} cancelDisabled={busy} error={confirmError} onCancel={()=>{if(!busy){setReview(null);setConfirmError('')}}} onConfirm={run} message={review?<span className="block space-y-2 break-words"><span className="block">{at('هيقرا دليل المكاتب المدمج (4444) ويكتب سجل لكل مكتب في `officesDirectory`: اللي مش موجود بيتضاف، واللي اتغيّر محتواه بيتحدّث، واللي مطابق بيتخطّى.')}</span><span className="block">{at('حاليًا على الخادم: {docs} · العدد المسجّل: {count}.',{docs:Number.isFinite(review.docsInCollection)?at('{docs} مستند',{docs:review.docsInCollection}):at('عدد المستندات مش مسجّل'),count:Number.isFinite(review.count)?review.count:at('مش مسجّل')})}</span><span className="block">{at('مفيش حذف: أي مكتب في السحابة ومش في النسخة هيفضل موجود.')}</span></span>:''}/>
+    <ConfirmModal dir={adminDir(lang)} open={!!review} title={at('مزامنة دليل المكاتب')} confirmText={at('ابدأ المزامنة')} cancelText={at('إلغاء')} confirmDisabled={busy} cancelDisabled={busy} error={confirmError} onCancel={()=>{if(!busy){setReview(null);setConfirmError('')}}} onConfirm={run} message={review?<span className="block space-y-2 break-words"><span className="block">{at('هيقرا دليل المكاتب المدمج ({total}) ويكتب سجل لكل مكتب في `officesDirectory`: اللي مش موجود بيتضاف، واللي اتغيّر محتواه بيتحدّث، واللي مطابق بيتخطّى.',{total:fmtNum(OFFICE_TOTAL,lang)})}</span><span className="block">{at('حاليًا على الخادم: {docs} · العدد المسجّل: {count}.',{docs:Number.isFinite(review.docsInCollection)?at('{docs} مستند',{docs:review.docsInCollection}):at('عدد المستندات مش مسجّل'),count:Number.isFinite(review.count)?review.count:at('مش مسجّل')})}</span><span className="block">{at('مفيش حذف: أي مكتب في السحابة ومش في النسخة هيفضل موجود.')}</span></span>:''}/>
   </Card>
 }

@@ -1,0 +1,15 @@
+{
+  "_comment": "The dates of the transport sets this tree ships. Written by recipes/daily_transport_set.py on every build and checked against the index by tests/transportSetDates.test.mjs, so a test never pins a date the set no longer holds.",
+  "bus": {
+    "travelDate": "2026-12-17",
+    "readFrom": "2026-12-16",
+    "readTo": "2026-12-16",
+    "key": "2026-12-17|2026-12-16|2026-12-16"
+  },
+  "train": {
+    "travelDate": "2026-12-17",
+    "readFrom": "2026-12-16",
+    "readTo": "2026-12-16",
+    "key": "2026-12-17|2026-12-16|2026-12-16"
+  }
+}

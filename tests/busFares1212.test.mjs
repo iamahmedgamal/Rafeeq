@@ -10,6 +10,8 @@ import { BUS_FARE_COVERAGE as c } from '../src/data/busFareCoverage.js'
 // and every row's own source query, dates, operator and published names. What remains here is the coverage study,
 // which keeps its own read and travel dates and prints them on the screen as such.
 const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
+// The set's dates live in the fixture the builder writes (tests/fixtures/transportSetDates.json), not here.
+const setDates = JSON.parse(readFileSync('tests/fixtures/transportSetDates.json', 'utf8'))
 
 test('the coverage line states what is covered and what is not, from the numbers the study was built with', () => {
   assert.equal(c.pairsPossible, c.stationsListed * (c.stationsListed - 1))
@@ -18,8 +20,8 @@ test('the coverage line states what is covered and what is not, from the numbers
   // Recomputed 16 Dec 2026 from the Go Bus read of the 2026-12-16 travel date, the one travel day that operator appears
   // on. The denominators stay the operator's own station list, dated separately, so a stale list cannot masquerade as a
   // count of our rows.
-  assert.equal(c.readAt, '2026-12-16')
-  assert.equal(c.travelDate, '2026-12-17')
+  assert.equal(c.readAt, setDates.bus.readTo)
+  assert.equal(c.travelDate, setDates.bus.travelDate)
   assert.equal(c.stationsListedReadAt, '2026-12-08')
   assert.ok(idx.buses.dates.includes(c.travelDate), 'the coverage line dates itself to a travel day the index holds')
   // the covered count is the priced pairs of that day's own rows, so it cannot drift from the data

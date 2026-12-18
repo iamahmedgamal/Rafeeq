@@ -6,15 +6,16 @@ import {adminDir,adminText} from './adminI18n.js'
 import DateInput from '../components/ui/DateInput.jsx'
 export const TRAVEL_FIELD_NAMES={intro:'مقدمة الدولة',visaCentersNote:'ملاحظة فروع التأشيرة',name:'اسم المركز',city:'مدينة المركز',address:'العنوان',addressNote:'تنبيه العنوان',phone:'الهاتف',email:'البريد الإلكتروني',days:'أيام استقبال الطلبات',appointmentHours:'فترات المواعيد (سطر لكل فترة HH:MM-HH:MM)',note:'ملاحظة التواصل'}
 const modeTitles={travelOverview:'مقدمة الدولة وملاحظة الفروع',travelCenter:'بيانات مركز موجود',visaContact:'تواصل البعثة المرتبط بالتأشيرة'}
-function targetsFor(kind){return VISA_GUIDES.flatMap(g=>kind==='travelOverview'?[{id:g.id,label:g.country,base:g,keys:{countryId:g.id}}]:kind==='travelCenter'?[...(g.medicalCenters||[]).map(r=>({...r,directory:'medical'})),...(g.visaCenters||[]).map(r=>({...r,directory:'visa'}))].map(r=>({id:r.id,label:`${g.country} / ${r.directory==='medical'?'فحص':'تأشيرة'} / ${r.name} / ${r.city||r.address}`,base:r,keys:{countryId:g.id,centerId:r.id}})):g.types.filter(t=>t.contact).map(t=>({id:`${g.id}/${t.id}`,label:`${g.country} / ${t.name}`,base:t.contact,keys:{countryId:g.id,typeId:t.id}})))}
+import { directoryWord } from './travelRecordLabels.js'
+function targetsFor(kind,lang='ar'){return VISA_GUIDES.flatMap(g=>kind==='travelOverview'?[{id:g.id,label:g.country,base:g,keys:{countryId:g.id}}]:kind==='travelCenter'?[...(g.medicalCenters||[]).map(r=>({...r,directory:'medical'})),...(g.visaCenters||[]).map(r=>({...r,directory:'visa'}))].map(r=>({id:r.id,label:`${g.country} / ${directoryWord(r.directory,lang)} / ${r.name} / ${r.city||r.address}`,base:r,keys:{countryId:g.id,centerId:r.id}})):g.types.filter(t=>t.contact).map(t=>({id:`${g.id}/${t.id}`,label:`${g.country} / ${t.name}`,base:t.contact,keys:{countryId:g.id,typeId:t.id}})))}
 export default function TravelReferenceEditor({kind,items,ready,busy,propose,setMessage,abandon,markDirty,lang='ar'}){
  const at=(ar,vars)=>adminText(lang,ar,vars)
 
  const[pick,setPick]=useState(''),[form,setForm]=useState({}),[selected,setSelected]=useState({}),[sourceUrl,setSourceUrl]=useState(''),[sourceDate,setSourceDate]=useState('')
- const targets=targetsFor(kind),target=targets.find(t=>t.id===pick),fields=Object.keys(CONTENT_KINDS[kind].fields).filter(k=>k!=='visaCentersNote'||target?.base.visaCentersNote)
+ const targets=targetsFor(kind,lang),target=targets.find(t=>t.id===pick),fields=Object.keys(CONTENT_KINDS[kind].fields).filter(k=>k!=='visaCentersNote'||target?.base.visaCentersNote)
  const old=target&&items.find(r=>r.kind===kind&&Object.entries(target.keys).every(([k,v])=>r[k]===v))
  // Key changes intentionally remount this editor. Selection uses stable IDs, never row labels.
- useEffect(()=>{const targets=targetsFor(kind),t=targets.find(r=>r.id===pick),hit=t&&items.find(r=>r.kind===kind&&Object.entries(t.keys).every(([k,v])=>r[k]===v));setForm(Object.fromEntries(Object.keys(CONTENT_KINDS[kind].fields).map(k=>{const v=hit?.patch[k]??t?.base[k]??'';return[k,Array.isArray(v)?v.join('\n'):v]})));setSelected(Object.fromEntries(Object.keys(hit?.patch||{}).map(k=>[k,true])));setSourceUrl(hit?.sourceUrl||'');setSourceDate(hit?.sourceDate||'')},[kind,pick,items])
+ useEffect(()=>{const targets=targetsFor(kind,lang),t=targets.find(r=>r.id===pick),hit=t&&items.find(r=>r.kind===kind&&Object.entries(t.keys).every(([k,v])=>r[k]===v));setForm(Object.fromEntries(Object.keys(CONTENT_KINDS[kind].fields).map(k=>{const v=hit?.patch[k]??t?.base[k]??'';return[k,Array.isArray(v)?v.join('\n'):v]})));setSelected(Object.fromEntries(Object.keys(hit?.patch||{}).map(k=>[k,true])));setSourceUrl(hit?.sourceUrl||'');setSourceDate(hit?.sourceDate||'')},[kind,pick,items,lang])
  const change=(setter,value)=>{markDirty();setter(value)}
  const review=()=>{
   if(!target)return

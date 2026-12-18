@@ -285,7 +285,11 @@ test('overview and shell components: every at() key translated, no raw Arabic JS
 })
 
 test('Admin.jsx shell segment is wrapped; only server-bound Arabic stays raw', () => {
-  const seg = admin.slice(admin.indexOf('admin-attention-bar') - 2000, admin.indexOf("{tab==='services'"))
+  // Start on a line boundary: a fixed character offset lands inside a string once the shell is edited above it,
+  // and a slice that begins mid-string pairs every later quote with the wrong partner (a translated label then
+  // reads as an untranslated fragment). The marker and the end marker are unchanged.
+  const segFrom = Math.max(0, admin.lastIndexOf('\n', admin.indexOf('admin-attention-bar') - 2000) + 1)
+  const seg = admin.slice(segFrom, admin.indexOf("{tab==='services'"))
   const ats = atLiterals(seg)
   assert.ok(ats.length >= 140, `shell at() call sites ${ats.length}`)
   for (const key of new Set(ats)) if (ARABIC.test(key)) assert.ok(ADMIN_EN[key], `shell missing: ${key}`)
@@ -340,4 +344,15 @@ test('Admin.jsx passes lang to Overview, Desk and Audience; overview children fo
   const overview = read('../src/admin/AdminOverview.jsx')
   assert.match(overview, /<ManualPresence lang=\{lang\}/)
   assert.ok(overview.includes('lang={lang} />') && overview.includes('<ActivityTimeline'))
+})
+
+// 18 Dec: the sidebar carries the product name and its subtitle from adminApps.js through adminText, and the
+// subtitle «لوحة التحكم» had no English entry, so every English screen kept one Arabic word above it while the
+// screen itself measured zero. The guard asks the question at the source: every string adminApps.js renders
+// through adminText must have an English entry.
+test('the sidebar app name and subtitle are translated', () => {
+  const apps = fs.readFileSync(new URL('../src/admin/adminApps.js', import.meta.url), 'utf8')
+  const strings = [...apps.matchAll(/(?:name|subtitle):\s*'([^']+)'/g)].map(m => m[1])
+  assert.ok(strings.length >= 2, `app strings found: ${strings.length}`)
+  for (const s of strings) assert.ok(ADMIN_EN[s], `no English entry for the sidebar string: ${s}`)
 })

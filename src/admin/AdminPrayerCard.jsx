@@ -73,7 +73,7 @@ function CardLook({ src, label, heading, countdownLabel }) {
 }
 
 function SelectedBadge({ label }) {
-  return <span className="absolute end-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white shadow"><span aria-hidden="true">✓</span>{label}</span>
+  return <span className="absolute end-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white shadow"><span aria-hidden="true">✓</span>{label}</span>
 }
 
 export default function AdminPrayerCard({ lang = 'ar' } = {}) {
@@ -229,7 +229,7 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
             {chosenDefault === '' && <SelectedBadge label={at('المختارة')} />}
             <span className="block aspect-[1200/498] w-full rounded-lg border border-line bg-nile dark:border-night-line" aria-hidden="true" />
             <span className="mt-1.5 block text-xs font-bold">{at('بدون (زي ما هو)')}</span>
-            {chosenDefault === '' && <span className="block text-[11px] font-bold text-brand dark:text-brand-light">{at('دي الخلفية المختارة حاليًا')}</span>}
+            {chosenDefault === '' && <span className="block text-xs font-bold text-brand dark:text-brand-light">{at('دي الخلفية المختارة حاليًا')}</span>}
           </button>
           {PRAYER_CARD_PRESETS.map(preset => <button key={preset.id} type="button" aria-pressed={chosenDefault === preset.id} disabled={!preset.ready} onClick={() => setDefault({ preset: preset.id })} className={tileCls(chosenDefault === preset.id) + ' disabled:opacity-60'}>
             {chosenDefault === preset.id && <SelectedBadge label={at('المختارة')} />}
@@ -237,14 +237,14 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
               ? <img src={preset.src} alt="" className="aspect-[1200/498] w-full rounded-lg object-cover" />
               : <span className="grid aspect-[1200/498] w-full place-items-center rounded-lg border border-dashed border-line px-1 text-center text-[12px] font-bold dark:border-night-line">{at('الصورة في الطريق')}</span>}
             <span className="mt-1.5 block text-xs font-bold">{at(preset.name)}</span>
-            {chosenDefault === preset.id && <span className="block text-[11px] font-bold text-brand dark:text-brand-light">{at('دي الخلفية المختارة حاليًا')}</span>}
+            {chosenDefault === preset.id && <span className="block text-xs font-bold text-brand dark:text-brand-light">{at('دي الخلفية المختارة حاليًا')}</span>}
             {!preset.ready && <span className="block text-[12px] text-slate-500 dark:text-slate-400">{at('مستنية الصورة المرخّصة')}</span>}
           </button>)}
           <button type="button" aria-pressed={chosenDefault === 'upload'} onClick={() => pickImage('default')} className={tileCls(chosenDefault === 'upload')}>
             {chosenDefault === 'upload' && <SelectedBadge label={at('المختارة')} />}
             {value.default?.image ? <img src={value.default.image} alt="" className="aspect-[1200/498] w-full rounded-lg object-cover" /> : <span aria-hidden="true" className="grid aspect-[1200/498] w-full place-items-center rounded-lg border border-dashed border-line text-lg font-bold dark:border-night-line">+</span>}
             <span className="mt-1.5 block text-xs font-bold">{at('ارفع صورة من جهازك')}</span>
-            <span className="block text-[11px] text-slate-600 dark:text-slate-300">{chosenDefault === 'upload' ? at('دي الخلفية المختارة حاليًا') : at('بديل للصور الجاهزة')}</span>
+            <span className="block text-xs text-slate-600 dark:text-slate-300">{chosenDefault === 'upload' ? at('دي الخلفية المختارة حاليًا') : at('بديل للصور الجاهزة')}</span>
           </button>
         </div>
         {value.default?.image && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{at('وزن الصورة المرفوعة: {size} من أصل {max} كيلوبايت.', { size: kb(value.default.image, lang), max: PRAYER_CARD_MAX_BYTES / 1024 })}</p>}

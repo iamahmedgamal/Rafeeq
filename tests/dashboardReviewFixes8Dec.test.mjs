@@ -16,7 +16,11 @@ test('the reward-policy subtitle does not promise an unnamed publish step', () =
 })
 
 test('the note about what stopping the grants does not stop is open, not collapsed', () => {
-  assert.match(policy, /<details className="my-2 text-sm" open><summary className="cursor-pointer font-bold">\{at\('لو أوقفت المنح'\)\}<\/summary>/)
+  // 18 Dec 2026: the summary gained `flex min-h-11 items-center` with the 44px touch rule, so the
+  // old class string stopped matching. The question is the same: the note is a details element that
+  // starts open, and its summary is the «لو أوقفت المنح» line.
+  assert.match(policy, /<details className="my-2 text-sm" open>/)
+  assert.match(policy, /<summary className="[^"]*cursor-pointer[^"]*font-bold[^"]*">\{at\('لو أوقفت المنح'\)\}<\/summary>/)
 })
 
 test('the screen says whether what it shows is what the server has, and when that last changed', () => {

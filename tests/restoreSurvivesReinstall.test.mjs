@@ -181,8 +181,14 @@ async function openPhone() {
 // The screen settles when its text stops changing: a fixed sleep is a race on a loaded machine, where
 // the esbuild bundle and the storage read take longer than any number picked in advance. Poll for a still
 // screen, with a hard ceiling so a real hang fails loudly with what the screen actually said.
-const SETTLE_QUIET_MS = 300
-const SETTLE_CEILING_MS = 5000
+// 18 Dec 2026: this file failed under `--test-concurrency=8` and passed alone, so the waits are not
+// budgets for a loaded machine. A 300ms quiet window can be a pause between two renders when eight files
+// are competing for the CPU, and the test would then act on a screen that had not finished; 5s and 6s
+// ceilings are the same bet. The quiet window and the ceilings are now generous enough that only a real
+// hang reaches them — the assertions themselves are unchanged, and a hang still fails with what the
+// screen said.
+const SETTLE_QUIET_MS = 900
+const SETTLE_CEILING_MS = 20000
 async function settled(w, label) {
   const text = () => w.document.body.textContent.replace(/\s+/g, ' ')
   const started = Date.now()
@@ -213,7 +219,7 @@ async function mount(w, user) {
 }
 
 const screenText = w => w.document.body.textContent.replace(/\s+/g, ' ')
-async function waitFor(w, pattern, ms = 6000) {
+async function waitFor(w, pattern, ms = 20000) {
   const started = Date.now()
   while (Date.now() - started < ms) {
     if (pattern.test(screenText(w))) return true

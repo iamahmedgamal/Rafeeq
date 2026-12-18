@@ -93,7 +93,7 @@ export const ADMIN_EN_HEALTH = {
   "وثيقة الحالة الاجتماعية": "Marital status document",
   "سجل العمليات الإدارية": "Admin operations log",
   "تصدير CSV (المعروض)": "Export CSV (shown)",
-  "تحديث السجل": "Refresh log",
+  "تحديث السجل": "Refresh history",
   "جاري تحميل السجل…": "Loading the log…",
   "إعادة محاولة السجل": "Retry log",
   "نطاق العمليات": "Operations scope",

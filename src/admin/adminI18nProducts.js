@@ -8,6 +8,7 @@
 // PRODUCT_REVIEW_DIMENSIONS in utils/products.js) so the English screen has no Arabic leftovers.
 // Keys already present in adminI18n.js (e.g. sourceMessage states) are not repeated here.
 export const ADMIN_EN_PRODUCTS = {
+  "«الحملات المعلنة» إلزامي: التصنيف ما بيتحسبش من غير دليل من الحملة نفسها، فالمعيار ده ثابت ومش بيتشال.": "\"Announced campaigns\" is mandatory: a product is not classified without evidence from the campaign itself, so this criterion is fixed and cannot be removed.",
   "فيه مسودة منتج أو دفعة غير محفوظة. تتجاهلها؟": "There is an unsaved product or batch draft. Discard it?",
   "معايير التصنيف ما اتحمّلتش.": "The classification criteria did not load.",
   "سجلات اتحدّثت في الدفعة دي: {updated}.": "Records updated in this batch: {updated}.",

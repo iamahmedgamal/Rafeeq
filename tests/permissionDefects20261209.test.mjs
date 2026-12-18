@@ -180,9 +180,15 @@ test('defect 2: a 1 EGP receipt fails against the price of record, and the price
       await promoHandler({ method: 'POST', headers: { authorization: 'Bearer owner' }, body: { action: 'admin_update_pricing', patch: { ...AMOUNTS, yearlyEgp: 349.99 }, expected: { ...EXPECTED }, reason: 'تعديل سعر التجديد السنوي' } }, res)
       assert.equal(res.code, 200)
       const writes = JSON.parse(ownerPricing.commits()[0].body).writes
-      assert.equal(writes.length, 2)
+      // 18 Dec 2026: the pricing save now writes the public support-link projection in the same
+      // commit (api/promo.js:547, and the reason is in firestore.rules above the settings rule: support
+      // buttons read settings/supportLinks so prices never reach a public visitor). The question is
+      // unchanged — one commit carrying the price, its audit row, and the projection — so the count is
+      // three and each name is checked.
+      assert.equal(writes.length, 3)
       assert.ok(writes[0].update.name.endsWith('/settings/pricing'))
-      assert.ok(writes[1].update.name.includes('/auditLog/'))
+      assert.ok(writes[1].update.name.endsWith('/settings/supportLinks'))
+      assert.ok(writes[2].update.name.includes('/auditLog/'))
     } finally { ownerPricing.restore() }
   })
 })

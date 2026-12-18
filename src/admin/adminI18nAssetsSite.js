@@ -1,5 +1,10 @@
 // English for profile assets and site content screens.
 export const ADMIN_EN_ASSETS_SITE = {
+  // The Nile starter set. The stored name stays Arabic (it is published data the app reads); the dashboard
+  // draws it through at() so an English screen does not show an Arabic button label.
+  'شراع النيل': 'Nile Sail',
+  'بوصلة النعناع': 'Mint Compass',
+  'أفق النيل': 'Nile Horizon',
   '15 في الدفعة. ترتيب تاريخ النشر والهوية. السجل بدون تاريخ نشر مش ضمن القراءة، والدفعات مش لقطة ثابتة. تحميل التاريخ مش بيستبدل المسودة.': '15 per batch. Ordered by publish date and id. Records without a publish date are not in the read, and batches are not a fixed snapshot. Loading history does not replace the draft.',
   'أصل جديد': 'New asset',
   'أضف مجموعة النيل كمسودات ({n} من {total} لسه مش مضافة)': 'Add the Nile set as drafts ({n} of {total} not added yet)',

@@ -60,8 +60,12 @@ const installPush = line => `<div class="card"><strong>حمّل تطبيق رف�
 // Muse 17 Dec: only about, help and support are published in English. The schools and transit guides are not —
 // /en/schools and /en/transit redirect to the download page, so they are not paired here and no hreflang points
 // at a redirect. The Arabic /schools and /transit redirect too, which is why they never carried an alternate.
+// 18 Dec: the two home pages are a pair too. / is the Arabic shell, /en/ is the generated
+// English landing, and an English reader who lands on /en/ has to be able to reach the
+// Arabic home and the other way round. Muse wrote these alternates into public/en/index.html
+// by hand and every regeneration wiped them; the pair belongs here instead.
 const LANG_PAIRS = Object.freeze({
-  '/about/': '/en/about/', '/help/': '/en/help/', '/support/': '/en/support/'
+  '/': '/en/', '/about/': '/en/about/', '/help/': '/en/help/', '/support/': '/en/support/'
 })
 const counterpartOf = (path, en) => {
   if (en) { const ar = Object.entries(LANG_PAIRS).find(([, e]) => e === path); return ar ? ar[0] : '/' }
@@ -400,7 +404,7 @@ write('/support/', page({
   title: 'ادعم رفيق',
   desc: 'دعم رفيق اختياري: طرق الدعم المتاحة عبر إنستاباي وباي بال، وإنفاقك مش شرط لاستخدام التطبيق ولا بيفتح ميزات.',
   body: '<h1>ادعم رفيق</h1>'
-    + '<p>رفيق متاح للتحميل مجاناً. لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر. الدعم اختياري تمامًا، والدعم مش بيفتح ميزات.</p>'
+    + '<p>تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب. لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر. الدعم اختياري تمامًا، ومش شرط لاستخدام التطبيق ولا بيفتح ميزات.</p>'
     + `<p style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0"><a class="cta" href="${esc(INSTAPAY)}" rel="noopener">إنستاباي</a><a class="cta" href="${esc(PAYPAL)}" rel="noopener">باي بال</a></p>`
     + '<p class="note">اللينكات بتفتح بره الموقع في تطبيق الدفع بتاعك. رفيق مش بياخد بيانات دفع ومش بيحتفظ بحاجة عن التحويل.</p>'
     + '<p><a href="/">الصفحة الرئيسية</a> · <a href="/help/">المساعدة</a> · <a href="/about/">عن رفيق</a></p>',
@@ -440,7 +444,7 @@ write('/en/support/', page({
   path: '/en/support/', lang: 'en',
   title: 'Support Rafeeq',
   desc: 'Supporting Rafeeq is optional: ways to support through InstaPay and PayPal. Paying is never a condition for using the app and unlocks nothing.',
-  body: `<div class="hero"><h1>Support Rafeeq</h1><p>Rafeeq is available to download. If it helped you, your support helps keep it going and growing. Support is entirely optional and unlocks nothing.</p></div><div class="pay-grid"><div class="pay-card"><span class="pay-logo"><img src="/instapay-logo.png" alt="InstaPay"></span><strong>Support with InstaPay</strong><p>From inside Egypt, through your bank or wallet app.</p><a class="cta" data-support-link="instapay" href="${esc(INSTAPAY)}" rel="noopener">Open InstaPay</a></div><div class="pay-card"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.5 20H4.3a.6.6 0 0 1-.6-.7L6.2 4.6a.9.9 0 0 1 .9-.7h5.7c2.6 0 4.2 1.2 3.8 3.6-.5 3-2.5 4.4-5.4 4.4H9.4l-1 6.2a.9.9 0 0 1-.9.9z"/><path fill="#0079C1" d="M10.4 20H7.8l1-6.1h1.7c2.4 0 4.2-1 4.7-3.6.7.5 1.1 1.4.9 2.6-.5 2.9-2.5 4.3-5.2 4.3H9.8l-.4 2.8z"/></svg></span><strong>Support with PayPal</strong><p>From anywhere in the world.</p><a class="cta" data-support-link="paypal" href="${esc(PAYPAL)}" rel="noopener">Open PayPal</a></div></div><div class="card"><strong>What your support does</strong><ul><li>Helps keep Rafeeq available to everyone, with no account needed.</li><li>Helps add and verify more services, transit data and features.</li><li>Never unlocks anything: every user gets the same app, supporter or not.</li></ul></div><p class="note">The links open outside the site, in your payment app. Rafeeq takes no payment details and keeps nothing about the transfer.</p>`,
+  body: `<div class="hero"><h1>Support Rafeeq</h1><p>Rafeeq is available to download. If it helped you, your support helps keep it going and growing. Support is entirely optional and unlocks nothing.</p></div><div class="pay-grid"><div class="pay-card"><span class="pay-logo"><img src="/instapay-logo.png" alt="InstaPay"></span><strong>Support with InstaPay</strong><p>From inside Egypt, through your bank or wallet app.</p><a class="cta" data-support-link="instapay" href="${esc(INSTAPAY)}" rel="noopener">Open InstaPay</a></div><div class="pay-card"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.5 20H4.3a.6.6 0 0 1-.6-.7L6.2 4.6a.9.9 0 0 1 .9-.7h5.7c2.6 0 4.2 1.2 3.8 3.6-.5 3-2.5 4.4-5.4 4.4H9.4l-1 6.2a.9.9 0 0 1-.9.9z"/><path fill="#0079C1" d="M10.4 20H7.8l1-6.1h1.7c2.4 0 4.2-1 4.7-3.6.7.5 1.1 1.4.9 2.6-.5 2.9-2.5 4.3-5.2 4.3H9.8l-.4 2.8z"/></svg></span><strong>Support with PayPal</strong><p>From anywhere in the world.</p><a class="cta" data-support-link="paypal" href="${esc(PAYPAL)}" rel="noopener">Open PayPal</a></div></div><div class="card"><strong>What your support does</strong><ul><li>Helps keep downloading Rafeeq and using its basic features free, with no account needed.</li><li>Helps add and verify more services, transit data and features.</li><li>Never unlocks anything: supporting changes nothing about what you can use.</li></ul></div><p class="note">The links open outside the site, in your payment app. Rafeeq takes no payment details and keeps nothing about the transfer.</p>`,
   push: null,
   extraHead: '<script type="module" src="/support-links-runtime.js"></script>'
 }))

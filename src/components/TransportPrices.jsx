@@ -4,6 +4,7 @@ import { trEn } from '../utils/i18nContent'
 import {orderPriceRows, routePriceLabel} from '../utils/routePrice'
 import IndependenceBanner from './IndependenceBanner'
 import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportPriceDates'
+import {loadTransportIndex,TRANSPORT_FETCH_TIMEOUT_MS,TRANSPORT_MAX_BYTES} from '../utils/transportIndexSource'
 import {arDate} from '../utils/dateFormat.js'
 import busOperators from '../data/transportOperators.json'
 import {latinDigitsDeep} from '../utils/digits.js'
@@ -30,16 +31,37 @@ const lsSet=(ver,mode,file,rows)=>{
     if(extra.length>=LS_MAX)for(const k of extra.slice(0,extra.length-(LS_MAX-1)))localStorage.removeItem(k)
   }catch{/* quota or private mode: memory cache still covers this session */}
 }
-const loadChunk=(ver,mode,file)=>{
+// A set that arrived from the network names files the build never saw, and the same file name can hold the
+// build-day rows under a new date. So when the index came from the network the rows come from the network first,
+// and the bundled copy is the fallback — never the other way round.
+const chunkUrl=(mode,file)=>`/data/transportPrices/${encodeURIComponent(mode)}/${encodeURIComponent(file)}`
+const fetchChunk=async(mode,file)=>{
+  if(typeof fetch!=='function')throw new Error('no fetch')
+  // Same two limits as the index: ten seconds and five megabytes, then the bundled rows answer instead of a
+  // screen that waits for a slow network or swallows a wrong file.
+  const controller=typeof AbortController==='function'?new AbortController():null
+  const timer=controller?setTimeout(()=>controller.abort(),TRANSPORT_FETCH_TIMEOUT_MS):null
+  try{
+    const response=await fetch(chunkUrl(mode,file),{cache:'no-store',signal:controller?controller.signal:undefined})
+    if(!response||!response.ok)throw new Error('chunk '+response?.status)
+    const text=await response.text()
+    if(typeof text!=='string'||text.length>TRANSPORT_MAX_BYTES)throw new Error('chunk too large')
+    const rows=JSON.parse(text)
+    if(!Array.isArray(rows))throw new Error('chunk is not a row list')
+    return rows
+  }finally{if(timer)clearTimeout(timer)}
+}
+const loadChunk=(ver,mode,file,preferNetwork)=>{
   const key=ver+'/'+mode+'/'+file
   if(chunkCache.has(key))return chunkCache.get(key)
   const p=(async()=>{
     const cached=lsGet(ver,mode,file)
     if(cached)return latinDigitsDeep(cached)
     const loader=chunkLoaders[`../data/transportPrices/${mode}/${file}`]
-    if(!loader)throw new Error('missing chunk '+key)
-    const mod=await loader()
-    const rows=mod.default||mod
+    const fromBundle=async()=>{if(!loader)throw new Error('missing chunk '+key);const mod=await loader();return mod.default||mod}
+    const rows=preferNetwork
+      ? await fetchChunk(mode,file).catch(fromBundle)
+      : await fromBundle()
     lsSet(ver,mode,file,rows)
     return latinDigitsDeep(rows)
   })()
@@ -51,6 +73,7 @@ const loadChunk=(ver,mode,file)=>{
 export default function TransportPrices({kind}){
   const mode=kind==='train'?'train':'bus'
   const [index,setIndex]=useState(null)
+  const [indexSource,setIndexSource]=useState('')
   const [err,setErr]=useState(false)
   const [day,setDay]=useState('')
   const [from,setFrom]=useState('')
@@ -60,7 +83,13 @@ export default function TransportPrices({kind}){
   const [limit,setLimit]=useState(PAGE)
   // 'time' is the order the list always had; the two price orders are what item 46 asked for.
   const [order,setOrder]=useState('time')
-  const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
+  // 18 Dec 2026: the index comes from the network first (the site publishes it), the device cache second, and
+  // the copy inside the build last, so a person offline still sees prices with the date they were read.
+  const load=async e=>{if(!e.target.open||index||err)return
+    const storage=(()=>{try{return window.localStorage}catch{return null}})()
+    const out=await loadTransportIndex({fetchImpl:typeof fetch==='function'?fetch:null,storage,
+      bundled:()=>import('../data/transportPrices.index.json').then(m=>m.default||m)})
+    if(out.index){setIndex(out.index);setIndexSource(out.source)}else setErr(true)}
   // Each kind is dated by its own set. The scalar date pair in the index is the bus values only
   // and must never be used for trains; priceDatesFor is the only place that decides.
   const dates=useMemo(()=>index?priceDatesFor(index,mode,day):null,[index,mode,day])
@@ -96,9 +125,9 @@ export default function TransportPrices({kind}){
     if(!entry){setRows(null);return}
     let alive=true
     setRowsErr(false);setRows(null)
-    loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+    loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file,indexSource==='network').then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
     return()=>{alive=false}
-  },[mode,entry,dates])
+  },[mode,entry,dates,indexSource])
   // The list's own order first - departure for trains, cheapest for buses - and the price orders on top of it.
   // A price order never drops a row: one without a readable price goes last, because a missing price is not a
   // cheap one, and hiding it would be the app deciding for the person.
@@ -121,6 +150,7 @@ export default function TransportPrices({kind}){
       <p className="leading-6 text-amber-800 dark:text-amber-200">{ts('أقل سعر ظاهر لرحلات يوم')} <bdi>{arDate(dates.travelDate)}</bdi> فقط، {read.single?<>{ts('اتقرا يوم')} <bdi>{arDate(read.from)}</bdi></>:<>{ts('اتقرا من')} <bdi>{arDate(read.from)}</bdi> {ts('إلى')} <bdi>{arDate(read.to)}</bdi></>}. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?ts('التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.'):<>التغطية عينة: {sample.names.length===1?ts('مشغل واحد'):sample.names.length===2?'مشغلين':sample.names.length+ts(' مشغلين')} ({sample.names.join(ts('، '))}) على {sample.days===2?ts('يومين'):sample.days+' أيام'} سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية زي ما كل مشغل بينشرها في مصدره.</>}{dates&&dates.disagree?<> {ts('القسمين مش على نفس اليوم: الأتوبيسات يوم')} <bdi>{arDate(dates.buses.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.buses.fetchedAt)}</bdi>{ts(')، والقطارات يوم')} <bdi>{arDate(dates.trains.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
       {mode==='bus'&&busDates.length>1&&<label className="flex items-center gap-2">
         <span className="font-bold text-nile dark:text-white">{ts('يوم السفر')}</span>
+      {index&&indexSource&&indexSource!=='network'&&<p data-testid="transport-index-source" className="mt-1 text-slate-500 dark:text-slate-400">{ts('الأسعار دي من نسخة محفوظة على الجهاز، مش قراءة جديدة — تاريخ القراءة فوق.')}</p>}
         <select aria-label={ts("يوم السفر")} value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{busDates.map(d=><option key={d.date} value={d.date}>{arDate(d.date)}</option>)}</select>
       </label>}
       <div className="grid grid-cols-2 gap-2">

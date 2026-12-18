@@ -26,6 +26,7 @@ export const ADMIN_EN_OVERVIEW = {
   "على {scope} بس · مش كل الحسابات": "On {scope} only · not all accounts",
   "عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا": "The total install count has not been read yet, so there is no share here",
   "من {installs} سجل مثبّت عليه التطبيق{share}": "Of {installs} records with the app installed{share}",
+  "v{version} · من {installs} سجل مثبّت عليه التطبيق{share}": "v{version} · of {installs} records with the app installed{share}",
   "عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا": "The install count was not read from the server, so there is no number here",
   "آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه": "The latest published release was not read from GitHub, so installs cannot be compared against it",
   "مفيش سجل مثبّت على آخر إصدار منشور{published} — من {installs} سجل مثبّت عليه التطبيق{newest}": "No record has the latest published release installed{published} — of {installs} records with the app installed{newest}",

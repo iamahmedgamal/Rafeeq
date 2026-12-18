@@ -484,13 +484,10 @@ async function handle(context) {
     return Response.redirect(target.toString(), 301);
   }
 
-  // The English landing is the same shell at a clean address; SiteLanding reads the
-  // path and renders English LTR, so /en is linkable and shareable, not a saved toggle.
-  if (path === "/en") {
-    const shellUrl = new URL("/", url);
-    shellUrl.search = url.search;
-    return next(new Request(shellUrl, request));
-  }
+  // 18 Dec: /en used to be rewritten to "/" on the belief that SiteLanding read the path.
+  // It does not — it takes the language from localStorage (getSavedLang), so a first-time
+  // visitor at /en got the Arabic page and public/en/index.html was never served. The
+  // generated English landing is a full page of its own, so it is served as written.
 
   if (
     PAGE_ROUTES.has(path) ||
