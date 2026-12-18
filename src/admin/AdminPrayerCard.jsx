@@ -263,9 +263,9 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
                   {PRAYER_CARD_PRESETS.map(preset => <option key={preset.id} value={preset.id} disabled={!preset.ready}>{at(preset.name)}{preset.ready ? '' : at(' (الصورة في الطريق)')}</option>)}
                 </select>
               </label>
-              <label className="grid gap-1 text-xs font-bold">{at('من')}<DateInput className={inputCls} value={row.from || ''} onChange={event => patchRow(row.id, { from: event.target.value })} />
+              <label className="grid gap-1 text-xs font-bold">{at('من')}<DateInput lang={lang} className={inputCls} value={row.from || ''} onChange={event => patchRow(row.id, { from: event.target.value })} />
               </label>
-              <label className="grid gap-1 text-xs font-bold">{at('لحد')}<DateInput className={inputCls} value={row.to || ''} onChange={event => patchRow(row.id, { to: event.target.value })} />
+              <label className="grid gap-1 text-xs font-bold">{at('لحد')}<DateInput lang={lang} className={inputCls} value={row.to || ''} onChange={event => patchRow(row.id, { to: event.target.value })} />
               </label>
               <Button onClick={() => pickImage(row.id)}>{at('ارفع صورة')}</Button>
               <Button variant="danger" onClick={() => { if (window.confirm(at('تشيل الخلفية المجدولة دي من المسودة؟ النشر بس هو اللي بيوصّل الحذف للمستخدمين.'))) removeRow(row.id) }}>{at('شيل')}</Button>
