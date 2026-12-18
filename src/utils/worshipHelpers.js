@@ -41,9 +41,9 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
   // days of disagreement would otherwise leave a could-be-Eid day uncovered), and 10-13 of Dhul-Hijjah.
   if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay>=1&&(hDay<=2||(unresolved&&hDay<=3))))return null
   if(hMonth===1&&hDay===10)return{title:wt("صيام يوم عاشوراء"),detail:wt("يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه."),kind:'ashura'}
-  if(hMonth===1&&hDay===9)return{title:wt("تاسوعاء (وغداً عاشوراء)"),detail:wt("فرصة لصيام يومي تاسوعاء وعاشوراء."),kind:'ashura'}
+  if(hMonth===1&&hDay===9)return{title:wt("تاسوعاء (وغدًا عاشوراء)"),detail:wt("فرصة لصيام يومي تاسوعاء وعاشوراء."),kind:'ashura'}
   if([13,14,15].includes(hDay))return{title:wt("الأيام البيض ({day} هجرياً)", {day: (hDay)}),detail:wt("من صيام ثلاثة أيام من كل شهر، كصيام الدهر."),kind:'white'}
-  if(hDay===12)return{title:wt("غداً بداية الأيام البيض (13 هجرياً)"),detail:wt("ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري."),kind:'white'}
+  if(hDay===12)return{title:wt("غدًا بداية الأيام البيض (13 هجرياً)"),detail:wt("ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري."),kind:'white'}
   if(wd===1||wd===4)return{title:wd===1?wt("صيام الاثنين"):wt("صيام الخميس"),detail:wt("تُعرض الأعمال يومي الاثنين والخميس."),kind:'sunnah'}
   if(wd===0||wd===3)return{title:wd===0?wt("صيام غدًا الاثنين"):wt("صيام غدًا الخميس"),detail:wt("سُنة مستحبة. انوِ الصيام قبل الفجر."),kind:'sunnah',tomorrow:true}
   return null
@@ -154,7 +154,7 @@ export function getDatedPrayerState(snapshot, calendar, now = new Date()) {
   }
 }
 
-// The day a next prayer falls on, for the home card. Empty when it is today, «غداً» when it is tomorrow, and the
+// The day a next prayer falls on, for the home card. Empty when it is today, «غدًا» when it is tomorrow, and the
 // weekday otherwise: the card used to carry no day at all and an unrelated fasting pill sat where a day label reads.
 const AR_WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
 const EN_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -164,7 +164,7 @@ export function prayerDayLabel(dateKey, todayKey, lang = 'ar') {
   const now = new Date(todayKey + 'T00:00:00Z')
   if (Number.isNaN(day.getTime()) || Number.isNaN(now.getTime())) return ''
   const diff = Math.round((day - now) / 86400000)
-  if (diff === 1) return lang === 'en' ? 'tomorrow' : wt("غداً")
+  if (diff === 1) return lang === 'en' ? 'tomorrow' : wt("غدًا")
   const names = lang === 'en' ? EN_WEEKDAYS : AR_WEEKDAYS
   return names[day.getUTCDay()] || ''
 }

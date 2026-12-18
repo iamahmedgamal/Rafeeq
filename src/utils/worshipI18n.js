@@ -4,7 +4,7 @@
 // Keyed by the Arabic source string, same pattern as adminI18n.js / trEn: an untranslated string
 // stays visibly Arabic and fails the coverage test instead of silently pretending.
 // Templates use {name} placeholders; worshipText fills them after lookup.
-// Entries: 539 (native mirror: i18n/WorshipChrome.kt, generated from the same source).
+// Entries: 540 (native mirror: i18n/WorshipChrome.kt, generated from the same source).
 import { getSavedLang } from './i18nData.js'
 
 export const EN_WORSHIP_CHROME = {
@@ -65,7 +65,6 @@ export const EN_WORSHIP_CHROME = {
   "متبقي {n}": "{n} left",
   "ص": "AM",
   "م": "PM",
-  "غداً": "Tomorrow",
   "غدًا": "Tomorrow",
   "يوم": "day",
   "أيام": "days",
@@ -115,19 +114,19 @@ export const EN_WORSHIP_CHROME = {
   "يكفّر السنة الماضية والباقية بإذن الله.": "It expiates the past year and the coming year, by Allah's permission.",
   "صيام يوم عاشوراء": "Fasting the Day of Ashura",
   "يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه.": "It expiates the past year; fasting Tasua or the eleventh day with it is recommended.",
-  "تاسوعاء (وغداً عاشوراء)": "Tasua (and tomorrow is Ashura)",
+  "تاسوعاء (وغدًا عاشوراء)": "Tasua (and tomorrow is Ashura)",
   "فرصة لصيام يومي تاسوعاء وعاشوراء.": "A chance to fast Tasua and Ashura.",
   "الأيام البيض ({day} هجرياً)": "The White Days ({day} AH)",
   "من صيام ثلاثة أيام من كل شهر، كصيام الدهر.": "Fasting three days every month is like fasting all the time.",
-  "غداً بداية الأيام البيض (13 هجرياً)": "Tomorrow the White Days begin (13 AH)",
+  "غدًا بداية الأيام البيض (13 هجرياً)": "Tomorrow the White Days begin (13 AH)",
   "ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري.": "Remind yourself to fast the 13th, 14th and 15th of the Hijri month.",
   "صيام الاثنين": "Monday fast",
   "صيام الخميس": "Thursday fast",
   "تُعرض الأعمال يومي الاثنين والخميس.": "Deeds are presented on Mondays and Thursdays.",
   "صيام غدًا الاثنين": "Fasting tomorrow, Monday",
   "صيام غدًا الخميس": "Fasting tomorrow, Thursday",
-  "غداً الاثنين": "Tomorrow is Monday",
-  "غداً الخميس": "Tomorrow is Thursday",
+  "غدًا الاثنين": "Tomorrow is Monday",
+  "غدًا الخميس": "Tomorrow is Thursday",
   "سُنة مستحبة. انوِ الصيام قبل الفجر.": "A recommended Sunnah. Make the intention to fast before Fajr.",
   "سُنة مستحبة — انوِ الصيام قبل الفجر.": "A recommended Sunnah — make the intention to fast before Fajr.",
   "الصلاة في السفر": "Prayer while travelling",
@@ -536,9 +535,9 @@ export const EN_WORSHIP_CHROME = {
   "🌙 أذكار قبل النوم والملك": "🌙 Adhkar before sleep and Surah Al-Mulk",
   "اختم يومك بأذكار النوم والوضوء قبل المنام.": "End your day with the sleep adhkar and wudu before bed.",
   "🌿 تذكير بصيام غدٍ الاثنين": "🌿 Reminder to fast tomorrow, Monday",
-  "غداً الاثنين يوم تُعرض فيه الأعمال على الله، هنيئاً للصائمين.": "Tomorrow, Monday, deeds are presented to Allah; glad tidings to those who fast.",
+  "غدًا الاثنين يوم تُعرض فيه الأعمال على الله، هنيئاً للصائمين.": "Tomorrow, Monday, deeds are presented to Allah; glad tidings to those who fast.",
   "🌿 تذكير بصيام غدٍ الخميس": "🌿 Reminder to fast tomorrow, Thursday",
-  "غداً الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.": "Tomorrow, Thursday, is a blessed Prophetic Sunnah of fasting; we remind you of the intention to fast and of suhoor.",
+  "غدًا الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.": "Tomorrow, Thursday, is a blessed Prophetic Sunnah of fasting; we remind you of the intention to fast and of suhoor.",
   "من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (اضغط لفتح ص 293).": "Whoever reads Surah Al-Kahf on Friday will have light between the two Fridays (tap to open p. 293).",
   "حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.": "Keep your prayers on time — Rafeeq is with you every step.",
   "أذان أحمد العيمادي": "Adhan by Ahmed Al-Imadi",
