@@ -244,6 +244,9 @@ export const ADMIN_EN_SHELL_OVERVIEW = {
 }
 
 export const ADMIN_EN_SHELL = {
+  // The sidebar subtitle beside the product name (adminApps.js). It stayed Arabic in English mode:
+  // the coverage count for the Website settings segments read 0 while the shell above them was mixed.
+  'لوحة التحكم': 'Dashboard',
   // Gate / session
   'لوحة رفيق — الإدارة': 'Rafeeq dashboard — Admin',
   'جاري التحميل…': 'Loading…',
