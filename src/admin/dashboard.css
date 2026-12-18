@@ -7,15 +7,15 @@
    Logical properties throughout, so Arabic RTL and English LTR mirror cleanly. */
 
 /* ---------- shell & main column ---------- */
-.rf-admin-shell.rf-admin-shell {
+.rf-admin-shell.rf-admin-shell:not(.rf-admin-gate) {
   background:
     radial-gradient(1100px 420px at 85% -120px, rgb(189 229 217 / .38), transparent 62%),
     rgb(var(--c-paper));
   color: rgb(var(--c-ink));
   font-family: Alexandria, system-ui, sans-serif;
 }
-.dark .rf-admin-shell.rf-admin-shell,
-.rf-admin-shell.dark.rf-admin-shell {
+.dark .rf-admin-shell.rf-admin-shell:not(.rf-admin-gate),
+.rf-admin-shell.dark.rf-admin-shell:not(.rf-admin-gate) {
   background:
     radial-gradient(1100px 420px at 85% -120px, rgb(15 118 110 / .22), transparent 62%),
     rgb(var(--c-night));
@@ -49,14 +49,14 @@
   background: rgb(255 255 255 / .10);
   box-shadow: 0 0 0 3px rgb(189 229 217 / .22);
 }
-.rf-admin-shell .rf-admin-sidebar form[role="search"] input::placeholder { color: rgb(255 255 255 / .62); }
+.rf-admin-shell .rf-admin-sidebar form[role="search"] input::placeholder { color: rgb(255 255 255 / .72); }
 
 /* Group heads and rows: 44px targets, readable labels, one clear active state. */
 .rf-admin-shell .rf-admin-sidebar .rf-nav-group-head {
   min-height: 44px;
   border-radius: 9px;
   color: rgb(189 229 217 / .80) !important;
-  letter-spacing: .01em;
+  letter-spacing: 0;
 }
 .rf-admin-shell .rf-admin-sidebar .rf-nav-group-head:hover { color: #fff !important; background: rgb(255 255 255 / .06) !important; }
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list { gap: 3px; }
@@ -152,9 +152,9 @@
   background: linear-gradient(180deg, #F4B942, #0F766E);
 }
 .rf-admin-shell .rf-admin-page-header h1 {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: -.01em;
+  letter-spacing: 0;
   color: #123F46;
 }
 .rf-admin-shell .rf-admin-page-header p {
@@ -189,8 +189,8 @@ html.dark .rf-admin-shell .rf-admin-page-header {
   box-shadow: 0 16px 36px -30px rgb(0 0 0 / .85) !important;
 }
 .rf-admin-shell .rf-a-card > header { padding: 14px 18px !important; }
-.rf-admin-shell h2.rf-card-title { font-size: 15px !important; font-weight: 700 !important; }
-.rf-admin-shell .rf-card-sub { font-size: 12.5px !important; line-height: 1.65; color: #546C70 !important; }
+.rf-admin-shell h2.rf-card-title { font-size: 16px !important; font-weight: 700 !important; }
+.rf-admin-shell .rf-card-sub { font-size: 12px !important; line-height: 1.65; color: #546C70 !important; }
 .dark .rf-admin-shell .rf-card-sub,
 .rf-admin-shell.dark .rf-card-sub { color: rgb(203 225 219 / .78) !important; }
 @media (hover: hover) {
@@ -216,8 +216,9 @@ html.dark .rf-admin-shell .rf-admin-page-header {
   background: linear-gradient(90deg, #0F766E, #BDE5D9);
 }
 .rf-admin-shell .rf-a-stat-empty::before { display: none; }
-.rf-admin-shell .rf-a-stat-label { font-size: 13px !important; font-weight: 600 !important; color: #42565B !important; }
-.rf-admin-shell .rf-a-stat-num { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.rf-admin-shell .rf-a-stat-label { font-size: 13.5px !important; font-weight: 600 !important; color: #42565B !important; }
+.rf-admin-shell .rf-a-stat-num { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.rf-admin-shell .rf-a-stat-num:not(.rf-a-stat-text) { letter-spacing: -.01em; }
 .rf-admin-shell .rf-a-stat-foot { color: #546C70 !important; line-height: 1.65; }
 .dark .rf-admin-shell .rf-a-stat-label,
 .rf-admin-shell.dark .rf-a-stat-label { color: rgb(203 225 219 / .9) !important; }
@@ -255,7 +256,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding-inline: 6px;
   margin-inline: -6px;
   border-radius: 8px;
@@ -279,14 +280,18 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 .rf-admin-shell textarea:focus {
   border-color: #0F766E;
   box-shadow: 0 0 0 3px rgb(15 118 110 / .18);
-  outline: none;
+}
+.rf-admin-shell input:focus-visible,
+.rf-admin-shell select:focus-visible,
+.rf-admin-shell textarea:focus-visible {
+  outline: 3px solid rgb(15 118 110 / .65);
+  outline-offset: 1px;
 }
 .rf-admin-shell input[type="checkbox"],
 .rf-admin-shell input[type="radio"] { accent-color: #0F766E; width: 18px; height: 18px; }
-.rf-admin-shell ::placeholder { color: #6B8287; opacity: 1; }
+.rf-admin-shell ::placeholder { color: #4E666A; opacity: 1; }
 .dark .rf-admin-shell ::placeholder,
-.rf-admin-shell.dark ::placeholder { color: rgb(203 225 219 / .55); }
-.rf-admin-shell .rf-admin-main button { border-radius: 10px; }
+.rf-admin-shell.dark ::placeholder { color: rgb(232 241 239 / .68); }
 .rf-admin-shell .rf-admin-main button.bg-brand {
   background: linear-gradient(180deg, #128276, #0F766E);
   box-shadow: 0 10px 22px -14px rgb(15 118 110 / .8);
@@ -304,10 +309,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   box-shadow: 0 16px 34px -20px rgb(18 63 70 / .55);
 }
 /* Bar tracks (BarList and progress rows): mint track, teal fill. */
-.rf-admin-shell .rf-admin-main [class~="h-2"] { height: 9px; background: rgb(189 229 217 / .55); }
-.dark .rf-admin-shell .rf-admin-main [class~="h-2"],
-.rf-admin-shell.dark .rf-admin-main [class~="h-2"] { background: rgb(255 255 255 / .10); }
-.rf-admin-shell .rf-admin-main [class~="h-2"] > div { background: linear-gradient(90deg, #0F766E, #2A9D8F); }
+.rf-admin-shell .rf-admin-main [class~="h-2"] { height: 9px; }
 
 /* ---------- focus, touch, motion ---------- */
 .rf-admin-shell :focus-visible {
@@ -334,7 +336,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 @media (max-width: 640px) {
   .rf-admin-shell .rf-admin-main { padding-top: 16px; padding-inline: 14px; }
   .rf-admin-shell .rf-admin-page-header { padding: 16px 18px; border-radius: 14px; }
-  .rf-admin-shell .rf-admin-page-header h1 { font-size: 19px; }
+  .rf-admin-shell .rf-admin-page-header h1 { font-size: 20px; }
   .rf-admin-shell .rf-a-card > header { padding: 12px 14px !important; }
   .rf-admin-shell .rf-admin-main th,
   .rf-admin-shell .rf-admin-main td { padding: 10px 12px !important; }

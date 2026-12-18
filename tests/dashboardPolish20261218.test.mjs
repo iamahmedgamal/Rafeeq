@@ -54,3 +54,28 @@ test('mobile drawer shares the sidebar styling', () => {
   const admin = read('src/Admin.jsx')
   assert.match(admin, /rf-admin-sidebar absolute inset-y-0 w-\[min\(320px,88vw\)\]/, 'drawer aside carries the sidebar class')
 })
+
+// Seven fixes over da15494a, pinned so the polish sheet cannot regress them again.
+test('dashboard polish seven fixes hold', () => {
+  const css = read('src/admin/dashboard.css')
+  // 1. The always-dark sign-in gate keeps its own background in light mode too.
+  assert.match(css, /\.rf-admin-shell\.rf-admin-shell:not\(\.rf-admin-gate\)/, 'gate excluded from shell background')
+  // 2. Placeholder contrast restored (the sheet had regressed the c449ce97 fix).
+  assert.match(css, /::placeholder \{ color: #4E666A/, 'light placeholder 6.12:1')
+  assert.match(css, /rgb\(232 241 239 \/ \.68\)/, 'dark placeholder restored')
+  assert.ok(!css.includes('#6B8287'), 'failing placeholder colour gone')
+  // 3. Fields never lose their outline; keyboard focus gets a visible ring.
+  assert.ok(!/input[^{]*:focus[^{]*\{[^}]*outline: none/.test(css), 'no outline:none on field focus')
+  assert.match(css, /input:focus-visible[^{]*\{[^}]*outline: 3px/, 'field focus-visible ring')
+  // 4. No blanket button radius squaring pill/avatar buttons.
+  assert.ok(!css.includes('.rf-admin-main button { border-radius'), 'button radius not hijacked')
+  // 5. Bar tracks keep their semantic colours; only the height is set here.
+  assert.ok(!/\[class~="h-2"\] > div/.test(css), 'bar fill colour not forced')
+  assert.match(css, /\[class~="h-2"\] \{ height: 9px; \}/, 'bar height only')
+  // 6. Arabic type: no letter-spacing disconnecting letters, scale steps kept.
+  assert.ok(!/rf-nav-group-head \{[^}]*letter-spacing: \.01em/.test(css), 'group head letter-spacing 0')
+  assert.match(css, /rf-admin-page-header h1 \{\s*font-size: 20px/, 'page title on the 20 step')
+  assert.match(css, /h2\.rf-card-title \{ font-size: 16px/, 'card title on the 16 step')
+  // 7. Table sort buttons are 44px targets at every pointer type.
+  assert.match(css, /thead th button \{[^}]*min-height: 44px/, 'sort target 44')
+})
