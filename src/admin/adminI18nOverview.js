@@ -242,4 +242,6 @@ export const ADMIN_EN_OVERVIEW = {
   "من الإطلاق (2 ديسمبر 2026)": "since launch (2 December 2026)",
   "إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك": "Only GitHub releases published after launch. Downloads after launch of an older release are not counted, and the counter includes your own downloads",
   " · {share}%": " · {share}%",
+  " · {share}": " · {share}",
+  " · من {installs} سجل مثبّت عليه التطبيق{share}": " · of {installs} records with the app installed{share}",
 }

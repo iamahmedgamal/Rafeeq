@@ -24,8 +24,9 @@ test('an unread count names its state instead of a dash', () => {
 })
 
 test('the health badge says what it counts', () => {
-  assert.match(health, /at\('مفيش أخطاء · \{n\} قيمة مش منشورة رسميًا',\{n:dataWarningSummary\.distinct\}\)/, 'warnings are named with their number')
-  assert.match(health, /at\('\{n\} خطأ\{detail\}',\{n:dataIssues\.length/, 'errors are named with their number')
+  // 18 Dec: the badge count goes through fmtNum in Muse's v4 so the digits localise; the badge still names the number.
+  assert.match(health, /at\('مفيش أخطاء · \{n\} قيمة مش منشورة رسميًا',\{n:(?:fmtNum\()?dataWarningSummary\.distinct/, 'warnings are named with their number')
+  assert.match(health, /at\('\{n\} خطأ\{detail\}',\{n:(?:fmtNum\()?dataIssues\.length/, 'errors are named with their number')
   assert.match(health, /مفيش أخطاء ولا تحذيرات/, 'and a clean screen says so plainly')
   assert.ok(!health.includes("'الفحوص الهيكلية ناجحة'"), 'no green success badge that ignores the warnings')
 })

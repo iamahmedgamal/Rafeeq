@@ -23,5 +23,6 @@ test('the screen can read the state and flip it', () => {
   assert.match(api, /watch: \{ enabled: watch\.state\?\.enabled !== false, lastRunAt: watch\.state\?\.lastRunAt \|\| null/, 'the revision read carries the watcher state')
   assert.match(screen, /action: 'hijri_watch_toggle'/, 'the screen sends the toggle')
   assert.match(screen, /at\('[^']*آخر فحص: \{when\}\.',\{when:arDateTime\(new Date\(watch\.lastRunAt\),\{lang\}\)\}\)/, 'and shows the last run')
-  assert.match(screen, /watch\?\.enabled === false \? at\('تشغيل الفحص'\) : at\('إيقاف الفحص'\)/, 'the button says what it will do')
+  // 18 Dec: Muse's v4 added the unread state ahead of the two actions; the button still says what it will do.
+  assert.match(screen, /watch\.enabled === false \? at\('تشغيل الفحص'\) : at\('إيقاف الفحص'\)/, 'the button says what it will do')
 })

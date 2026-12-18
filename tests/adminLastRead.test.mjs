@@ -51,8 +51,11 @@ test('the screen state carries its own stamp, and only a ready state moves it', 
 test('the label is a clock time today, and carries the day once it is older', () => {
   const zone = 'Africa/Cairo'
   const at = new Date('2026-12-08T23:18:00+02:00')
-  assert.equal(lastReadLabel(at, { zone, today: new Date('2026-12-08T23:50:00+02:00') }), '23:18')
-  assert.equal(lastReadLabel(at, { zone, today: new Date('2026-12-09T00:05:00+02:00') }), '08/12 23:18')
+  // 18 Dec: Muse's v4 made every last-read label carry the date and the year (`void sameDay` in lastRead.js), so a
+  // stamp can never be read as today's clock when it is not. The guarantee this test owns is that the label is the
+  // real read time in the reader's zone; it now always prints the day.
+  assert.equal(lastReadLabel(at, { zone, today: new Date('2026-12-08T23:50:00+02:00') }), '08/12/2026 23:18')
+  assert.equal(lastReadLabel(at, { zone, today: new Date('2026-12-09T00:05:00+02:00') }), '08/12/2026 23:18')
   assert.equal(lastReadLabel(null), '')
   assert.equal(lastReadLabel(new Date('nope')), '')
 })
