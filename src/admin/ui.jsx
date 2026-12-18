@@ -8,7 +8,7 @@ export const cx = (...a) => a.filter(Boolean).join(' ')
 
 export function PageHeader({ title, subtitle, actions, equalActions = false }) {
   return (
-    <div className="rf-admin-page-header mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+    <div className={cx('rf-admin-page-header mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2', !subtitle && 'rf-page-header--bare')}>
       <h1 className="min-w-0 text-[20px] font-semibold leading-tight text-nile dark:text-white">{title}</h1>
       {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
       {subtitle && <p className="order-last w-full max-w-3xl text-[13px] leading-6 text-slate-600 dark:text-slate-300">{subtitle}</p>}
@@ -35,14 +35,14 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
 
 export function Button({ variant = 'secondary', size = 'md', className = '', ...p }) {
   const v = {
-    primary: 'bg-brand text-white hover:bg-brand/90 disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 disabled:opacity-100 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line',
-    dark: 'bg-nile text-white hover:bg-nile/90 dark:bg-brand disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 disabled:opacity-100 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line',
-    secondary: 'border border-line bg-white text-nile hover:bg-paper dark:border-night-line dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night',
-    ghost: 'text-nile hover:bg-nile/5 dark:text-slate-200 dark:hover:bg-white/5',
-    danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300'
+    primary: 'bg-brand text-white hover:bg-brand/90 disabled:bg-slate-200 disabled:text-slate-700 disabled:hover:bg-slate-200 disabled:opacity-100 dark:disabled:bg-night-line dark:disabled:text-slate-200 dark:disabled:hover:bg-night-line',
+    dark: 'bg-nile text-white hover:bg-nile/90 dark:bg-brand disabled:bg-slate-200 disabled:text-slate-700 disabled:hover:bg-slate-200 disabled:opacity-100 dark:disabled:bg-night-line dark:disabled:text-slate-200 dark:disabled:hover:bg-night-line',
+    secondary: 'border border-line bg-white text-nile hover:bg-paper disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-700 disabled:hover:bg-slate-100 dark:border-night-line dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night dark:disabled:border-night-line dark:disabled:bg-night dark:disabled:text-slate-200 dark:disabled:hover:bg-night',
+    ghost: 'text-nile hover:bg-nile/5 disabled:bg-slate-100 disabled:text-slate-700 dark:text-slate-200 dark:hover:bg-white/5 dark:disabled:bg-night dark:disabled:text-slate-200',
+    danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300 dark:disabled:border-night-line dark:disabled:bg-night dark:disabled:text-slate-200'
   }[variant]
   const s = size === 'sm' ? 'min-h-11 px-3 py-2 text-xs sm:min-h-8 sm:py-1' : 'min-h-11 px-3.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5'
-  return <button type="button" className={cx('inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50', v, s, className)} {...p} />
+  return <button type="button" className={cx('inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-100', v, s, className)} {...p} />
 }
 
 const TONES = {
@@ -70,15 +70,15 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
   const unread = value === '\u2014'
   const numeric = /^[\d.,%+\-\u2014\s]+$/.test(String(value ?? ''))
   return (
-    <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-between gap-3 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
-      <div className="flex items-center gap-1.5">
+    <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-start gap-2 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
+      <div className="flex min-h-10 items-start gap-1.5">
         {Icon && <Icon size={22} aria-hidden="true" className="shrink-0 rounded-lg bg-mint-wash p-1 text-brand dark:bg-brand/20 dark:text-brand-light" />}
         <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
       </div>
       {/* Equal heights are kept on purpose: a row of cards that ends ragged reads as broken. The free space is
           shared above and below the number (my-auto) instead of collecting under the foot, which is what made a
           216px card with 142px of content look empty. */}
-      <div className="my-auto min-w-0">
+      <div className="mt-1 min-w-0">
         {unread
           ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">{adminText(lang, 'لسه ما اتحمّلش')}</p>
           : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')} dir="ltr" style={{ textAlign: 'end' }}>{value}</p>}
@@ -175,7 +175,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
                 <th key={c.key} scope="col" aria-sort={sort?.key===c.key?(sort.dir==='asc'?'ascending':'descending'):undefined} className={cx('whitespace-nowrap px-4 py-2.5 font-semibold', c.align === 'end' ? 'text-end' : 'text-start')} style={c.width ? { width: c.width } : undefined}>
                   {c.sortable === false ? c.label : (
                     <button type="button" className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white" onClick={() => {setPage(0);setSort(s => ({ key: c.key, dir: s?.key === c.key && s.dir === 'desc' ? 'asc' : 'desc' }))}}>
-                      {c.label}<ArrowDownUp size={11} aria-hidden="true" className={sort?.key === c.key ? 'text-brand' : 'opacity-40'} />
+                      {c.label}<ArrowDownUp size={13} aria-hidden="true" className={sort?.key === c.key ? 'shrink-0 text-brand dark:text-mint' : 'shrink-0 text-slate-500 dark:text-slate-300'} />
                     </button>
                   )}
                 </th>

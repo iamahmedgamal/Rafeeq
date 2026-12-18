@@ -26,7 +26,7 @@ export default function DatePicker({ value = '', onChange, min = '', max = '', l
   // A day outside what the caller allows is shown but cannot be chosen, so the grid never hides a day that exists.
   const outOfRange = iso => (Boolean(min) && iso < min) || (Boolean(max) && iso > max)
   return <>
-    <button type="button" id={id} title={title} disabled={disabled} aria-required={required || undefined} onClick={() => { setView(monthKey(value) || view); setOpen(true) }} aria-label={label} data-testid="date-picker-open" className={`inline-flex min-h-11 items-center justify-center gap-1.5 ${className}`}>
+    <button type="button" id={id} title={title} disabled={disabled} aria-required={required || undefined} onClick={() => { setView(monthKey(value) || view); setOpen(true) }} aria-label={label} data-testid="date-picker-open" data-empty={value ? undefined : 'true'} className={`inline-flex min-h-11 items-center justify-center gap-1.5 ${className}`}>
       <CalendarDays size={14} aria-hidden="true" />
       <bdi dir="auto" className="font-extrabold">{value ? arDate(value, lang) : (lang === 'en' ? 'dd/mm/yyyy' : 'يوم/شهر/سنة')}</bdi>
     </button>

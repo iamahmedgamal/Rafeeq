@@ -146,33 +146,49 @@ export default function AdminHijri({lang='ar'}={}) {
           </p>
           {/* Locked (state unread) or busy: the stop button must look disabled, not like a live secondary
               button at half opacity. When the check is off this same button is «تشغيل الفحص» and stays live. */}
-          <Button className="disabled:border-transparent disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line" disabled={busy || !watch} onClick={toggleWatch}>{watch?.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>
+          <Button className="disabled:border-transparent disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line" disabled={busy || !watch} onClick={toggleWatch}>{!watch ? at('حالة الفحص مش مقروءة') : watch.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>
         </div>
       </Card>
       {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:arDate(missed.night,lang)})}</div>}
       <Card title={at('الشهور المحفوظة')}>
-        <div className="divide-y">
-          <CardState lang={lang}
-            state={loadState}
-            empty={rows.length === 0}
-            text={loadState === 'loading' ? at('جاري تحميل الشهور من الخادم…') : loadState === 'error' ? at('الشهور مش مقروءة من الخادم — القراءة فشلت.') : at('مفيش شهور محفوظة لحد الآن.')}
-            next={loadState === 'error' ? at('حدّث الصفحة وجرّب تاني.') : at('أول شهر بتحفظه من الفورم اللي تحت هيظهر هنا.')}/>
-          {rows.map(row => {
-            // The owner reads a month by its name, not by «7/1448». The name comes from the same table the app uses,
-            // and a stored name from the statement still wins over it.
-            const monthName = row.monthName || HIJRI_MONTHS_AR[Number(row.hm) - 1] || ''
-            return (
-              <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                <span>{monthName ? `${at(monthName)} ${row.hy}` : `${row.hm}/${row.hy}`}</span>
-                <span>{arDate(row.start, lang)}</span>
-                {/* The statement link is stored with the row and was never shown, so nobody could check where a month came from. */}
-                {row.source && /^https?:\/\//.test(row.source) && <a className="text-brand underline" href={row.source} target="_blank" rel="noreferrer">{at('البيان')}</a>}
-                <span className="text-slate-500">{row.sourceKind === 'manual' ? at('تحديد يدوي') : at('بيان دار الإفتاء')}</span>
-                <span className="text-slate-500 dark:text-slate-400">{at('بواسطة')} <bdi>{row.confirmedBy || at('مش مسجّل')}</bdi></span>
-              </div>
-            )
-          })}
-        </div>
+        <CardState lang={lang}
+          state={loadState}
+          empty={rows.length === 0}
+          text={loadState === 'loading' ? at('جاري تحميل الشهور من الخادم…') : loadState === 'error' ? at('الشهور مش مقروءة من الخادم — القراءة فشلت.') : at('مفيش شهور محفوظة لحد الآن.')}
+          next={loadState === 'error' ? at('حدّث الصفحة وجرّب تاني.') : at('أول شهر بتحفظه من الفورم اللي تحت هيظهر هنا.')}
+        />
+        {rows.length > 0 && <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead>
+              <tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200">
+                <th scope="col" className="px-2 py-1.5 text-start">{at('الشهر')}</th>
+                <th scope="col" className="px-2 py-1.5 text-start">{at('التاريخ')}</th>
+                <th scope="col" className="px-2 py-1.5 text-start">{at('البيان')}</th>
+                <th scope="col" className="px-2 py-1.5 text-start">{at('طريقة التحديد')}</th>
+                <th scope="col" className="px-2 py-1.5 text-start">{at('بواسطة')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(row => {
+                // The owner reads a month by its name, not by «7/1448». The name comes from the same table the app uses,
+                // and a stored name from the statement still wins over it.
+                const monthName = row.monthName || HIJRI_MONTHS_AR[Number(row.hm) - 1] || ''
+                return (
+                  <tr key={`${row.hy}-${row.hm}`} className="border-t border-line align-middle dark:border-night-line">
+                    <th scope="row" className="px-2 py-1.5 text-start align-middle font-bold">{monthName ? `${at(monthName)} ${row.hy}` : `${row.hm}/${row.hy}`}</th>
+                    <td className="px-2 py-1.5 align-middle">{arDate(row.start, lang)}</td>
+                    {/* The statement link is stored with the row and was never shown, so nobody could check where a
+                        month came from. Every link reads «البيان», so its accessible name carries the month. */}
+                    <td className="px-2 py-1.5 align-middle">{row.source && /^https?:\/\//.test(row.source) && <a className="inline-flex min-h-11 items-center text-brand underline sm:min-h-9" href={row.source} target="_blank" rel="noreferrer" aria-label={at('بيان {month} {year}', { month: monthName ? at(monthName) : row.hm, year: row.hy })}>{at('البيان')}</a>}</td>
+                    <td className="px-2 py-1.5 align-middle text-slate-500 dark:text-slate-400">{row.sourceKind === 'manual' ? at('تحديد يدوي') : at('بيان دار الإفتاء')}</td>
+                    <td className="px-2 py-1.5 align-middle text-slate-500 dark:text-slate-400"><bdi>{row.confirmedBy || at('مش مسجّل')}</bdi></td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>}
+
       </Card>
       <Card title={at('تحديد شهر يدويًا')}>
         <div className="grid gap-3 sm:grid-cols-2">

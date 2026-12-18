@@ -522,3 +522,26 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- v4 review fixes 2026-12-18 ---------- */
+/* A header with no subtitle is a title, not a banner: no gradient box repeating the top bar. */
+.rf-admin-shell.rf-admin-shell .rf-admin-page-header.rf-page-header--bare {
+  min-height: 0; padding: 4px 2px !important; border: 0 !important;
+  background: none !important; box-shadow: none;
+}
+.rf-admin-shell.rf-admin-shell .rf-admin-page-header.rf-page-header--bare::before { content: none; }
+/* Disabled controls stay visibly disabled but their label stays readable, light and dark. */
+.rf-admin-shell .rf-admin-main button:disabled { opacity: 1; cursor: not-allowed; }
+.rf-admin-shell .rf-admin-main button.bg-brand:disabled {
+  background: rgb(226 232 240) !important; color: rgb(51 65 85) !important;
+}
+.dark .rf-admin-shell .rf-admin-main button.bg-brand:disabled,
+.rf-admin-shell.dark .rf-admin-main button.bg-brand:disabled {
+  background: rgb(var(--c-night-line)) !important; color: rgb(226 232 240) !important;
+}
+/* An empty date field is a placeholder, not an entered value. */
+.rf-admin-shell [data-testid="date-picker-open"][data-empty="true"] bdi {
+  font-weight: 400; color: rgb(100 116 139);
+}
+.dark .rf-admin-shell [data-testid="date-picker-open"][data-empty="true"] bdi,
+.rf-admin-shell.dark [data-testid="date-picker-open"][data-empty="true"] bdi { color: rgb(148 163 184); }

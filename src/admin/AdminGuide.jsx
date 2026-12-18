@@ -101,7 +101,7 @@ const NEEDS_CODE = [
 export default function AdminGuide({ lang = 'ar' }) {
   const at = ar => adminText(lang, ar)
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-[72ch] space-y-4">
       <PageHeader
         title={at('دليل الاستخدام')}
         

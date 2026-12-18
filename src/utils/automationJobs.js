@@ -13,7 +13,7 @@ export const AUTOMATION_JOBS = [
     name: 'B. رادار المصالح والرسوم الحكومية (Government Radar)',
     schedule: '0 5 * * *',
     category: 'radar',
-    description: 'يفحص المصادر الحكومية المعتمدة ويضع التغييرات المكتشفة في طابور المراجعة (Detected → Needs Verification).',
+    description: 'يفحص المصادر الحكومية المعتمدة ويضع التغييرات المكتشفة في طابور المراجعة (اتكشف ← محتاج تحقق).',
     retryPolicy: 'max_2_retries_exponential'
   },
   {

@@ -180,7 +180,6 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
     <div className="space-y-4" dir={adminDir(lang)}>
       <PageHeader title={at('المهام المجدولة')} subtitle={at('نتائج الفحوص للمراجعة فقط — مفيش نشر تلقائي. مفاتيح التشغيل من إعدادات الخادم وبتظهر بنفس الحالة على كل الأجهزة.')}
         actions={<Button onClick={() => executeJobNow(AUTOMATION_JOBS[0])} disabled={!!busyJob || !jobsKnown(jobsSource) || jobsState.data_watchdog?.enabled===false}>{at(busyJob?'جاري التنفيذ...':!jobsKnown(jobsSource)?'الحالة غير معروفة':jobsState.data_watchdog?.enabled===false?'الزر متوقف':'تشغيل فحص جودة البيانات')}</Button>} />
-      <OsmSourceReview lang={lang}/>
       {lastReport && <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h2 className="text-sm font-bold">{at(AUTOMATION_JOBS.find(job=>job.id===lastReport.jobId)?.name||'')}</h2>
         <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
@@ -220,19 +219,21 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
             <div key={job.id} className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 flex flex-col justify-between gap-3">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="text-sm font-extrabold text-nile dark:text-white">{at(job.name)}</h3>
-                  <button
+                  <h3 className="text-sm font-extrabold text-nile dark:text-white">{(()=>{const m=/^([A-G])\.\s*(.*)$/.exec(at(job.name));return m?<><bdi dir="ltr">{m[1]}.</bdi>{' '}{m[2]}</>:at(job.name)})()}</h3>
+                  {!implemented
+                    ? <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 dark:bg-white/10 dark:text-slate-100">{at(manualOnly?'يدوي فقط':'غير منفّذ')}</span>
+                    :                   <button
                     type="button"
                     aria-pressed={toggleOn}
                     disabled={!!busyJob||jobsSave==='saving'||denied||!known||!implemented}
                     onClick={() => toggleJob(job.id)}
-                    className={`min-h-11 sm:min-h-9 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-60 ${
-                      toggleOn ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
+                    className={`min-h-11 sm:min-h-9 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-100 ${
+                      toggleOn ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-100'
                     }`}
                   >
                     {toggleOn ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
-                    <span>{at(!implemented?(manualOnly?'يدوي فقط':'غير منفّذ'):denied?'يحتاج صلاحية القسم':!known?'الحالة غير معروفة':enabled ? 'شغالة' : 'متوقف')}</span>
-                  </button>
+                    <span>{at(denied?'يحتاج صلاحية القسم':!known?'الحالة غير معروفة':enabled ? 'شغالة' : 'متوقف')}</span>
+                  </button>}
                 </div>
                 {/* dir=auto + plaintext bidi: the «(Detected → Needs Verification)» tail inside the Arabic
                     sentence kept its parentheses and arrow in the wrong order without isolation. */}
@@ -251,7 +252,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                   type="button"
                   disabled={!known || !enabled || !!busyJob||denied||!implemented}
                   onClick={() => executeJobNow(job)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed sm:min-h-9 ${implemented?'bg-brand text-white disabled:opacity-50':'bg-slate-200 text-slate-500 opacity-70 dark:bg-night dark:text-slate-400'}`}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed sm:min-h-9 ${implemented?'bg-brand text-white disabled:opacity-50':'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-100'}`}
                 >
                   <Play size={12} />
                   <span>{at(denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !implemented?(manualOnly?'يدوي فقط — الطابور بيتغذّى من الرادار':'غير منفّذ'):!known?'الحالة غير معروفة':!enabled?'الزر متوقف':busyJob?'جاري التنفيذ...':'تشغيل يدوي الآن')}</span>
@@ -263,6 +264,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
       </div>
 
       
+      <OsmSourceReview lang={lang}/>
       {/* Interactive Official Government Portals Registry & Health Monitor */}
       <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">

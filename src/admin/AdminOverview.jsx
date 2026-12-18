@@ -314,6 +314,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const measuredQueues = queue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value).filter(Number.isFinite)
   const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length }, lang)
   const queueNeeds = measuredQueues.filter(value => value > 0).length
+  const queueItems = measuredQueues.filter(value => value > 0).reduce((sum, value) => sum + value, 0)
   const queueShown = visibleQueue.length > 0 || canReadTickets
   // (declared at the top of the component: `status()` reads it before this point in the body)
   // A function declaration, not a const arrow: the first read of `status` is above this line, so as a const it sat in
@@ -352,17 +353,17 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const latestFoot = headlineCounted != null
     ? headlineInstalls == null
       ? at('عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا')
-      : latestVersion
-        ? at('v{version} · من {installs} سجل مثبّت عليه التطبيق{share}', { version: latestVersion, installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}%', { share: headlineShare }) })
-        : at('من {installs} سجل مثبّت عليه التطبيق{share}', { installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}%', { share: headlineShare }) })
+      : at('من {installs} سجل مثبّت عليه التطبيق{share}', { installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}', { share: `\u2066${headlineShare}%\u2069` }) })
+
     : headlineInstalls == null
       ? at('عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
       : !(publishedRelease?.version || versionCompare?.latestV)
         ? at('آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه')
         : at('مفيش سجل مثبّت على آخر إصدار منشور{published} — من {installs} سجل مثبّت عليه التطبيق{newest}', { published: publishedRelease?.version ? ` (v${publishedRelease.version})` : '', installs: fmtNum(headlineInstalls), newest: newestBuild?.tag ? at(' · أحدث بناء على GitHub {tag}{pre}', { tag: newestBuild.tag, pre: newestBuild.prerelease ? at(' (تجريبي)') : '' }) : '' })
   const prevRow = versionCompare?.previous && numOrNull(versionCompare.previous.n) != null ? versionCompare.previous : null
+  const prevShare = prevRow && headlineInstalls ? Math.round((prevRow.n / headlineInstalls) * 100) : null
   const previousFoot = prevRow
-    ? (prevRow.v ? `v${prevRow.v}` : at('إصدار أقدم من غير رقم مسجل'))
+    ? `${prevRow.v ? `v${prevRow.v}` : at('إصدار أقدم من غير رقم مسجل')}${headlineInstalls == null ? at(' · عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش مقام ولا نسبة هنا') : at(' · من {installs} سجل مثبّت عليه التطبيق{share}', { installs: fmtNum(headlineInstalls), share: prevShare == null ? '' : ` · \u2066${prevShare}%\u2069` })}`
     : headlineInstalls == null
       ? at('العدّ لسه ما اتقراش')
       : at('مفيش إصدار أقدم مسجل')
@@ -395,7 +396,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of
           five dashed chips, so an unread source reads as a state, not as five broken numbers. */}
       {queueShown&&<div className="min-w-0">
-        <Card title={<span className="inline-flex items-center gap-2">{at('محتاج انتباهك')}{queueNeeds>0&&<span title={at('أقسام فيها شغل مستني')} aria-label={at('أقسام فيها شغل مستني')} className="rf-num inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{fmtNum(queueNeeds)}{measuredQueues.length<queue.length?'+':''}</span>}</span>} subtitle={queueNote||undefined} pad={false}>
+        <Card title={<span className="inline-flex items-center gap-2">{at('محتاج انتباهك')}{queueNeeds>0&&<span title={at('أقسام فيها شغل مستني')} aria-label={at('أقسام فيها شغل مستني')} className="rf-num inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{at('{sections} فئة · {items} بلاغ',{sections:fmtNum(queueNeeds),items:fmtNum(queueItems)})}{measuredQueues.length<queue.length?'+':''}</span>}</span>} subtitle={queueNote||undefined} pad={false}>
           {visibleQueue.length ? (
             <ul className="divide-y divide-line dark:divide-night-line">
               {visibleQueue.map(item => {
