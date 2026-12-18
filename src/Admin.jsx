@@ -53,6 +53,7 @@ import SectionFinder from './admin/SectionFinder'
 import { canUseCommunityAdmin } from './utils/communityAdminAccess'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
+import './admin/dashboard.css'
 import {getAdminLang,saveAdminLang,adminText,adminDir} from './admin/adminI18n'
 import { summarizePayments } from './admin/paymentMetrics'
 import { pendingAdminSources, readAdminSource, sourceFailure, sourceHasData } from './admin/sourceStatus'
@@ -1054,49 +1055,44 @@ function AdminSession({s}){
     setTab(k)
     setMobileNavOpen(false)
   }
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} lang={lang} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
+  const sidebar=<AdminNavigation sidebarCollapsed={desktopNavigation&&sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} lang={lang} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={adminDir(lang)}>
-    <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">{at('انتقل إلى المحتوى')}</a>
+    <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:font-bold focus:text-nile dark:focus:bg-night-2 dark:focus:text-white">{at('انتقل إلى المحتوى')}</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
-    {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label={at('أقسام لوحة التحكم')}><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white min-h-11 sm:min-h-0 min-w-11 sm:min-w-0" aria-label={at('إغلاق القائمة')}><XIcon size={18}/></button>{sidebar}</aside></div>}
+    {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label={at('أقسام لوحة التحكم')}><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="rf-admin-sidebar absolute inset-y-0 w-[min(320px,88vw)] bg-nile shadow-2xl" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white min-h-11 min-w-11" aria-label={at('إغلاق القائمة')}><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
       {/* A preview build runs against the real database. The bar sits above the sticky header, in the page flow, so it
           is the first thing on the screen and it never covers a control: the buttons stay, the confirm dialogs open,
           and nothing is written. */}
       {PREVIEW_READONLY&&<div data-testid="preview-readonly-banner" role="status" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-amber-300 px-4 py-2 text-center text-[13px] font-bold leading-6 text-amber-950"><span>{at('نسخة معاينة — القراءة فقط، مفيش حفظ.')}</span><span className="font-normal">{at('كل الأزرار زي العادي، وأي تأكيد مش بيكتب على البيانات الحقيقية.')}</span></div>}
       <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white px-4 py-1.5 dark:border-night-line dark:bg-night lg:px-6">
-        <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night min-h-11 sm:min-h-0 min-w-11 sm:min-w-0" aria-label={at('القائمة')}><Menu size={19}/></button>
+        <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night min-h-11 min-w-11" aria-label={at('القائمة')}><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-expanded={!sidebarCollapsed} aria-label={at(sidebarCollapsed?'توسيع القائمة':'طي القائمة')}>{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
-        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-xs text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="block text-[15px] font-semibold leading-snug">{curNav[1]}</p></div>
+        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-[12px] font-semibold text-brand dark:text-brand-light lg:block">{curGroup}</p><p className="block text-base font-bold leading-snug text-nile dark:text-white">{curNav[1]}</p></div>
         <button type="button" onClick={()=>setCmdOpen(true)} className="hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-paper px-3 text-[13px] text-slate-500 hover:border-brand/40 md:flex dark:border-night-line dark:bg-night"><Search size={15}/><span className="flex-1 text-start">{at('بحث وأوامر')}</span><kbd className="rounded border border-line bg-white px-1.5 text-xs font-semibold dark:border-night-line dark:bg-night-2" dir="ltr">Ctrl K</kbd></button>
-        <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night min-h-11 sm:min-h-0 min-w-11 sm:min-w-0" aria-label={at('بحث')}><Search size={18}/></button>
+        <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night min-h-11 min-w-11" aria-label={at('بحث')}><Search size={18}/></button>
         <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'min-h-11 sm:min-h-9 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title={at('معاينة التطبيق')} aria-label={at('معاينة التطبيق')}><ChevronsUpDown size={16} className="rotate-90"/><span className="hidden sm:inline">{at('معاينة التطبيق')}</span></button>
         <button type="button" onClick={()=>setLang(lang==='en'?'ar':'en')} aria-pressed={lang==='en'} aria-label={lang==='en'?'التبديل للعربية':'Switch to English'} className="min-h-11 sm:min-h-9 rounded-lg px-2.5 py-2 text-xs font-bold hover:bg-paper dark:hover:bg-night">{lang==='en'?'العربية':'English'}</button>
-        <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night min-h-11 sm:min-h-0" aria-pressed={adminDark} aria-label={at('الوضع الليلي')}>{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
+        <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night min-h-11" aria-pressed={adminDark} aria-label={at('الوضع الليلي')}>{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
         <ConnectionNotice lang={lang}/>
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
-          <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?at('{n} تذكرة مفتوحة',{n:openCount}):''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE}):''}</span>
+          <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400" />{openCount>0?at('{n} تذكرة مفتوحة',{n:openCount}):''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE}):''}</span>
           <div className="flex shrink-0 gap-1.5">
-            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">{at('التذاكر')}</button>}
-            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">{at('الدفع')}</button>}
+            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand hover:bg-mint-wash dark:text-brand-light dark:hover:bg-white/5">{at('التذاكر')}</button>}
+            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand hover:bg-mint-wash dark:text-brand-light dark:hover:bg-white/5">{at('الدفع')}</button>}
           </div>
         </div>}
         {u360Notice&&<div role="alert" className="fixed inset-x-3 top-3 z-[60] flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] font-medium text-rose-800 shadow-lg dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200"><span>{u360Notice}</span><button type="button" onClick={()=>setU360Notice('')} className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-xs font-bold">{at('إغلاق')}</button></div>}
         {u360Busy&&<div role="status" className="fixed inset-x-3 top-3 z-[60] rounded-xl border border-line bg-white px-4 py-3 text-[13px] font-semibold shadow-lg dark:border-night-line dark:bg-night-2">{at('جاري قراءة ملف المستخدم من الخادم…')}</div>}
-        {msg&&<div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-brand/25 bg-mint-wash px-4 py-2.5 text-[13px] font-medium text-nile dark:border-brand/30 dark:bg-brand/15 dark:text-white"><span>{msg}</span><button type="button" onClick={()=>setMsg('')} className="shrink-0 text-slate-500 hover:text-nile dark:hover:text-white min-h-11 sm:min-h-0 min-w-11 sm:min-w-0" aria-label={at('إغلاق')}><XIcon size={15}/></button></div>}
+        {msg&&<div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-brand/25 bg-mint-wash px-4 py-2.5 text-[13px] font-medium text-nile dark:border-brand/30 dark:bg-brand/15 dark:text-white"><span>{msg}</span><button type="button" onClick={()=>setMsg('')} className="shrink-0 text-slate-500 hover:text-nile dark:hover:text-white min-h-11 min-w-11" aria-label={at('إغلاق')}><XIcon size={15}/></button></div>}
 
         {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={closeUserPanel}>
       <div ref={userPanelRef} role="dialog" aria-modal="true" aria-label={at('ملف المستخدم')} className="w-full max-w-4xl max-h-[92vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-3 sm:p-5 text-start shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 border-b border-softgray pb-2 dark:border-night-line">
           <div className="min-w-0"><h3 className="font-extrabold text-base">{at('ملف المستخدم: {name}',{name:user360.cp?.displayName||user360.u.name||at('بدون اسم')})}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||at('مفيش إيميل')} · @{user360.cp?.username||at('بدون يوزرنيم')} · {at('كود الدعوة: {code}',{code:at(inviteCodeText(user360.cp))})} · {at('مدعو من: {by}',{by:user360.cp?(user360.cp.referredBy||at('مباشر')):at('مش معروف')})} · {at('دعوات مطابقة في العينة: {n}',{n:at(matchedInvitesText(d.profilesLoaded,(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length))})}</p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-bold">
-            <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">{at('النقاط: {n}',{n:user360.cp?.points??at('مش معروفة')})}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">{at('المشاركات في العينة: {n}',{n:postsStatus==='ready'?u360Posts.length:at('لسه')})}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">{at('المدفوعات في العينة: {n}',{n:d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:at('لسه')})}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">{at('التذاكر في العينة: {n}',{n:d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:at('لسه')})}</span>
-          </div></div>
+          </div>
           <button onClick={closeUserPanel} className="min-h-11 shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold sm:min-h-9 dark:bg-night">{at('إغلاق')}</button>
         </div>
         <div className="rounded-2xl border border-brand/25 bg-brand/5 p-3 text-xs leading-6" data-testid="user360-source-status"><p>{at('هوية الحساب:')} <bdi className="break-all" dir="ltr">{user360.u.uid}</bdi></p><p>{at('قراءة الملف من الخادم:')} <bdi dir="ltr" className="inline-block">{arDateTime(new Date(user360.readAt),{lang})} {at('القاهرة')}</bdi>{at('. الأرقام المرتبطة أدناه من العينات الموضحة، مش إجماليات الحساب.')}</p>{!user360.cp&&<p className="text-amber-800 dark:text-amber-200">{at('مفيش ملف مجتمع في القراءة دي. الباقة والنقاط والتوثيق غير معروفين، مش صفر أو مجاني مؤكد.')}</p>}</div>
@@ -1119,7 +1115,6 @@ function AdminSession({s}){
           u360FormBaseline.current={displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagPatch(customTagText(cp.customTag),cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,manualBadges:cp.manualBadges||[]};setU360SaveStatus(at('اتقرت بيانات الملف من الخادم، وبدأت مسودة جديدة.'));return at('اتحدث ملف المستخدم من الخادم.')
         })}>{at('إعادة قراءة ملف المستخدم')}</Button>
         {u360SaveStatus&&<p role="status" className="rounded-xl border border-brand/30 p-3 text-xs leading-6">{u360SaveStatus}</p>}
-        <p className="text-xs text-slate-500">{at('الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. المنشورات 20 في الدفعة مع تحميل التالي بترتيب الهوية، مش ترتيب زمني.')}</p>
         {u360Edit&&<div data-user-section="profile" className="scroll-mt-36 space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">{at('تخصيص الحساب (اختيار مرئي مباشر)')}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -1133,9 +1128,9 @@ function AdminSession({s}){
             <label className="mb-1 block text-xs font-bold text-slate-500">{at('اختر الأفاتار (يشمل PRO و VIP):')}</label>
             <div className="grid max-h-40 grid-cols-6 gap-1.5 overflow-y-auto rounded-xl bg-paper p-2 dark:bg-night">
               <div className="col-span-full flex flex-wrap items-center gap-2 pb-1">
-                <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-brand/15 px-2.5 py-1 text-xs font-bold text-brand hover:bg-brand/25 sm:min-h-0">{at('رفع صورة أفاتار مخصصة')}<input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={addCustomAvatar}/>
+                <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-brand/15 px-2.5 py-1 text-xs font-bold text-brand hover:bg-brand/25">{at('رفع صورة أفاتار مخصصة')}<input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={addCustomAvatar}/>
                 </label>
-                {customAvatars.map(ca=><button type="button" key={ca.id} onClick={()=>setU360Edit({...u360Edit,avatarId:ca.url})} className={'rounded-full p-0.5 min-h-11 sm:min-h-0 min-w-11 sm:min-w-0 '+(u360Edit.avatarId===ca.url?'ring-2 ring-brand':'')}><AvatarSvg avatarId={ca.url} size="sm"/></button>)}
+                {customAvatars.map(ca=><button type="button" key={ca.id} onClick={()=>setU360Edit({...u360Edit,avatarId:ca.url})} className={'rounded-full p-0.5 min-h-11 min-w-11 '+(u360Edit.avatarId===ca.url?'ring-2 ring-brand':'')}><AvatarSvg avatarId={ca.url} size="sm"/></button>)}
               </div>
               {AVATARS.map(av=><button type="button" key={av.id} title={at(av.label)} onClick={()=>setU360Edit({...u360Edit,avatarId:av.id})} className={'min-h-11 min-w-11 sm:min-h-9 sm:min-w-9 flex flex-col items-center rounded-xl p-1 transition '+(u360Edit.avatarId===av.id?'ring-2 ring-brand bg-white dark:bg-night-2':'opacity-80 hover:opacity-100')}>
                 <AvatarSvg still avatarId={av.id} frameId={u360Edit.frameId||'default'} isPro={av.proOnly} size="sm"/>
@@ -1249,7 +1244,6 @@ function AdminSession({s}){
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 dark:border-night-line">
             <div>
               <h3 className="text-sm font-extrabold text-nile dark:text-white">{at('📱 معاينة التطبيق الحقيقي (المنشور حالياً)')}</h3>
-              <p className="text-xs text-slate-500">{at('هذا هو التطبيق نفسه كما يراه المستخدمون الآن. بعد أي حفظ اضغط «تحديث».')}</p>
             </div>
             <div className="flex gap-2"><a href={previewApp.previewUrl} target="_blank" rel="noopener" className="rounded-xl bg-brand px-3 py-1 text-xs font-bold text-white">{at('فتح في صفحة كاملة')}</a><button type="button" onClick={()=>setLivePreviewOpen(false)} className="min-h-11 sm:min-h-9 rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">{at('إغلاق المعاينة')}</button></div>
           </div>
@@ -1268,7 +1262,7 @@ function AdminSession({s}){
           {tab==='home'&&<div className="space-y-4">
             <AdminOverview canCleanNotifications={role==='owner'} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
-              <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex min-h-11 w-full items-center justify-between text-sm font-extrabold text-nile sm:min-h-0 dark:text-mint">
+              <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex min-h-11 w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
                 <span>{at('تصدير البيانات وإدارة الإحصائيات')}</span>
                 <span className="text-xs text-brand">{openSet.dashTools?at('إخفاء ▲'):at('فتح ▼')}</span>
               </button>
@@ -1303,7 +1297,7 @@ function AdminSession({s}){
           {tab==='staff'&&top&&<AdminStaff actorRole={role} lang={lang}/>}
 
           {tab==='schools'&&<div className="space-y-4">
-            <PageHeader title={at('دليل المدارس')} subtitle={at('راجع المدارس أو حدّث الدليل.')}
+            <PageHeader title={at('دليل المدارس')}
               actions={<>{can(s,'services')&&<Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
                 const result=await adminApi('/api/sync-schools',{},60000)
                 if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||at('فشلت مزامنة دليل المدارس.'))
@@ -1313,7 +1307,7 @@ function AdminSession({s}){
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')} lang={lang}/>
           </div>}
           {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
-            <PageHeader title={at('إعدادات الموقع')} subtitle={at('عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار.')}
+            <PageHeader title={at('إعدادات الموقع')}
               actions={<><Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'],true)}>{staticLoading?at('جاري القراءة…'):at('تحديث من السيرفر')}</Button><Button variant="primary" onClick={saveWebsiteSettings} disabled={saving||staticLoading||!settingsReady}>{saving?at('جاري الحفظ…'):at('حفظ إعدادات الموقع')}</Button></>}/>
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{at('إعدادات الموقع ما اتحمّلتش.')} <Button size="sm" onClick={loadStatic}>{at(at('حاول تاني'))}</Button></p>}
             {settingsReady&&![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())&&<p role="status" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{at(at('القراءة نجحت، بس مفيش نصوص للموقع متخزّنة. الموقع بيعرض نصه الافتراضي دلوقتي. تقدر تحفظ التوجلات والروابط عادي، والنصوص اختيارية.'))}</p>}
@@ -1339,7 +1333,6 @@ function AdminSession({s}){
             {websiteSection==='sections'&&<Card title={at('الأقسام والأسئلة الشائعة')}>
               <fieldset className="mb-3" data-testid="landing-sections-toggle">
                 <legend className="mb-1 text-xs font-bold">{at(at('اللي بيظهر للزوّار'))}</legend>
-                <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{at(at('المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي. دي مش تنقّل بين أقسام.'))}</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'قسم «ادعم رفيق» في الموقع']].map(([checked,setChecked,label])=>
                     <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{at(label)}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?at('ظاهر'):at('مخفي')}</span></label>)}
@@ -1366,8 +1359,6 @@ function AdminSession({s}){
           {tab==='social'&&can(s,'settings')&&<div className="space-y-4">
             <PageHeader title={at('بطاقات السوشيال ميديا')} subtitle={at('مولّد بوست جاهز للنشر بهوية رفيق: بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع.')} />
             <div className={card+' space-y-3'}>
-              <h3 className="font-bold text-sm">{at(at('مولّد بطاقات السوشيال ميديا'))}</h3>
-              <p className="text-xs text-slate-500">{at(at('صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.'))}</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <input aria-label={at('عنوان البوست الرئيسي')} className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder={at('عنوان البوست الرئيسي')}/>
                 <input aria-label={at('الشارة العلوية')} className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder={at('الشارة العلوية')}/>
@@ -1375,7 +1366,6 @@ function AdminSession({s}){
               </div>
               {socialPreview.url&&<img data-testid="social-card-preview" src={socialPreview.url} alt={at('معاينة بطاقة البوست قبل التحميل')} className="mx-auto block w-full max-w-[240px] rounded-xl border border-line dark:border-night-line"/>}
               {socialPreview.error&&<p role="alert" className="text-xs text-rose-600">{socialPreview.error}</p>}
-              <p className="text-xs text-slate-500">{at(at('المعاينة دي هي نفس البطاقة اللي الزرار بينزّلها.'))}</p>
               <button type="button" onClick={async()=>{
                 if(!socialPostTitle.trim()&&!socialPostBody.trim()){setMsg(at('اكتب عنوان أو نص للبوست الأول. البطاقة الفاضية مش هتتولّد.'));return}
                 try{
@@ -1395,7 +1385,6 @@ function AdminSession({s}){
 
           {tab==='family'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold text-sm">{at(at('تنبيهات الخزنة'))}</h2>
               {can(s,'settings')&&<VaultAlertSettings lang={lang}/>}
               
             </div>
@@ -1420,8 +1409,7 @@ function AdminSession({s}){
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
+                <div className="flex flex-wrap items-center justify-end gap-2">
                   <button type="button" onClick={()=>setTab('guide')} className="min-h-11 sm:min-h-9 shrink-0 rounded-xl border border-line px-3 py-1.5 text-xs font-bold text-brand dark:border-night-line dark:text-mint">{at(at('دليل الاستخدام'))}</button>
                 </div>
                 <div className="rf-admin-subtabs flex flex-wrap gap-1.5">
@@ -1460,7 +1448,7 @@ function AdminSession({s}){
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-extrabold text-nile dark:text-mint">{at(at('تخصيص أسماء الأقسام والغرف (تعديل مباشر)'))}</p>
-                  <button type="button" onClick={()=>{if(!Object.keys(labelsCfg).length){return}setConfirmDlg({title:at('استعادة أسماء الأقسام الافتراضية؟'),message:at('الأسماء المعدّلة في المسودة دي هتضيع وترجع الافتراضية. مفيش حاجة اتحفظت على الخادم لحد ما تدوس حفظ الإعدادات.'),onConfirm:()=>setLabelsCfg({})})}} className="text-xs font-bold text-rose-600 underline min-h-11 sm:min-h-0">{at(at('استعادة الافتراضي'))}</button>
+                  <button type="button" onClick={()=>{if(!Object.keys(labelsCfg).length){return}setConfirmDlg({title:at('استعادة أسماء الأقسام الافتراضية؟'),message:at('الأسماء المعدّلة في المسودة دي هتضيع وترجع الافتراضية. مفيش حاجة اتحفظت على الخادم لحد ما تدوس حفظ الإعدادات.'),onConfirm:()=>setLabelsCfg({})})}} className="text-xs font-bold text-rose-600 underline min-h-11">{at(at('استعادة الافتراضي'))}</button>
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {[['services','قسم المصالح (افتراضي: خلّص ورقك)'],['transit','قسم المواصلات (افتراضي: أروح إزاي؟)'],['worship','قسم العبادات (افتراضي: صلاتك ومصحفك)'],['community','اسم المجتمع (افتراضي: المجتمع)'],['bills','قسم الفواتير (افتراضي: فواتيرك بكام؟)'],['vault','قسم الخزنة (افتراضي: خزنة أوراقك)'],['schools','قسم المدارس (افتراضي: مدارس ولادك)'],['abroad','قسم الخارج (افتراضي: السفر والعملات)'],['room_services','غرفة مجتمع المصالح'],['room_transit','غرفة مجتمع المواصلات']].map(([k,ph])=>(
@@ -1475,19 +1463,19 @@ function AdminSession({s}){
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-extrabold text-nile dark:text-mint">{at(at('إدارة هاشتاجات المجتمع (الفلاتر)'))}</p>
-                  <button type="button" onClick={()=>setConfirmDlg({title:at('استعادة هاشتاجات المجتمع الافتراضية؟'),message:at('قائمة الهاشتاجات المعدّلة في المسودة دي هتضيع وترجع الافتراضية. مفيش حاجة اتحفظت على الخادم لحد ما تدوس حفظ الإعدادات.'),onConfirm:()=>setCommunityTags(POST_TAGS)})} className="text-xs font-bold text-rose-600 underline min-h-11 sm:min-h-0">{at(at('استعادة الافتراضي'))}</button>
+                  <button type="button" onClick={()=>setConfirmDlg({title:at('استعادة هاشتاجات المجتمع الافتراضية؟'),message:at('قائمة الهاشتاجات المعدّلة في المسودة دي هتضيع وترجع الافتراضية. مفيش حاجة اتحفظت على الخادم لحد ما تدوس حفظ الإعدادات.'),onConfirm:()=>setCommunityTags(POST_TAGS)})} className="text-xs font-bold text-rose-600 underline min-h-11">{at(at('استعادة الافتراضي'))}</button>
                 </div>
                 <div className="space-y-1.5">
                   {communityTags.map((tg,idx)=>(
                     <div key={tg.id+idx} className="flex items-center gap-2">
                       <input aria-label={at('اسم الهاشتاج')} className={inp} value={tg.label} onChange={e=>setCommunityTags(prev=>prev.map((x,i)=>i===idx?{...x,label:e.target.value}:x))} placeholder={at('اسم الهاشتاج')}/>
-                      <button type="button" onClick={()=>setConfirmDlg({title:at('حذف الهاشتاج من المسودة؟'),message:at('«{label}» هيتشال من قائمة الهاشتاجات في المسودة دي. مفيش حاجة اتحفظت على الخادم لحد ما تدوس حفظ الإعدادات.',{label:tg.label||at('من غير اسم')}),onConfirm:()=>setCommunityTags(prev=>prev.filter((_,i)=>i!==idx))})} className="shrink-0 rounded-xl bg-rose-100 px-2.5 py-2 text-xs font-bold text-rose-700 min-h-11 sm:min-h-0">{at(at('حذف'))}</button>
+                      <button type="button" onClick={()=>setConfirmDlg({title:at('حذف الهاشتاج من المسودة؟'),message:at('«{label}» هيتشال من قائمة الهاشتاجات في المسودة دي. مفيش حاجة اتحفظت على الخادم لحد ما تدوس حفظ الإعدادات.',{label:tg.label||at('من غير اسم')}),onConfirm:()=>setCommunityTags(prev=>prev.filter((_,i)=>i!==idx))})} className="shrink-0 rounded-xl bg-rose-100 px-2.5 py-2 text-xs font-bold text-rose-700 min-h-11">{at(at('حذف'))}</button>
                     </div>
                   ))}
                 </div>
                 <div className="flex items-center gap-2 pt-1">
                   <input aria-label={at('هاشتاج جديد (مثال: نصيحة، تجربة، استفسار...)')} className={inp} value={newTagLabel} onChange={e=>setNewTagLabel(e.target.value)} placeholder={at('هاشتاج جديد (مثال: نصيحة، تجربة، استفسار...)')}/>
-                  <button type="button" onClick={()=>{const lbl=newTagLabel.trim();if(!lbl){setMsg(at('اكتب اسم الهاشتاج الأول، مفيش هاشتاج اتضاف.'));return}const id='tag_'+Date.now().toString(36);setCommunityTags(prev=>[...prev,{id,label:lbl,color:'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'}]);setNewTagLabel('')}} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white min-h-11 sm:min-h-0">{at(at('+ إضافة'))}</button>
+                  <button type="button" onClick={()=>{const lbl=newTagLabel.trim();if(!lbl){setMsg(at('اكتب اسم الهاشتاج الأول، مفيش هاشتاج اتضاف.'));return}const id='tag_'+Date.now().toString(36);setCommunityTags(prev=>[...prev,{id,label:lbl,color:'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'}]);setNewTagLabel('')}} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white min-h-11">{at(at('+ إضافة'))}</button>
                 </div>
               </div>
 
@@ -1536,7 +1524,6 @@ function AdminSession({s}){
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="text-xs font-extrabold text-nile dark:text-mint">{at(at('المساعد الذكي (Gemini Free Tier + أوفلاين)'))}</p>
-                      <p className="text-xs text-slate-500">{at(at('يعمل بحد يومي لكل مستخدم لحماية الباقة المجانية، ومعه بديل محلي أوفلاين.'))}</p>
                     </div>
                     <button type="button" onClick={()=>setAiOn(v=>!v)} className={'min-h-11 sm:min-h-9 shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-extrabold '+(aiOn?'bg-emerald-600 text-white':'bg-slate-200 text-slate-700 dark:bg-night-2 dark:text-slate-300')}>{aiOn?at('مفعل ✓'):at('معطل')}</button>
                   </div>

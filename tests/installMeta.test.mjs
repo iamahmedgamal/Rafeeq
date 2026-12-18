@@ -67,7 +67,7 @@ test('a malformed digest is dropped, not printed', () => {
 })
 
 test('a stranger learns what the app is before the download, and where it comes from', () => {
-  const lede = page.indexOf('رفيق تطبيق مصري مجاني بيجمع')
+  const lede = page.indexOf('رفيق تطبيق مصري بيجمع')
   const button = page.indexOf('class="btn apk-dl"')
   assert.ok(lede > 0, 'the page never says what Rafeeq is')
   assert.ok(lede < button, 'the description sits below the download button, where a stranger has already been asked to install')

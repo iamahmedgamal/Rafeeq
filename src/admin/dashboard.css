@@ -1,0 +1,444 @@
+/* Rafeeq dashboard polish — dashboard only.
+   Imported by src/Admin.jsx (the lazy admin chunk), never by the public site:
+   the landing build does not include Admin at all, and every selector below is
+   scoped to .rf-admin-shell, so no marketing page can pick any of this up.
+   Identity: Nile Night #123F46, Teal #0F766E, Mint #BDE5D9, Sun #F4B942,
+   Porcelain #F4F7F6, Alexandria (already loaded by main.jsx).
+   Logical properties throughout, so Arabic RTL and English LTR mirror cleanly. */
+
+/* ---------- shell & main column ---------- */
+.rf-admin-shell.rf-admin-shell:not(.rf-admin-gate) {
+  background:
+    radial-gradient(1100px 420px at 85% -120px, rgb(189 229 217 / .38), transparent 62%),
+    rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
+  font-family: Alexandria, system-ui, sans-serif;
+}
+/* !important is load-bearing in dark: index.css paints the dark shell
+   #070B14 !important (html.dark .rf-admin-shell.rf-admin-shell), which
+   silently killed this radial. (0,4,0) beats its (0,3,1). */
+.dark .rf-admin-shell.rf-admin-shell:not(.rf-admin-gate),
+.rf-admin-shell.dark.rf-admin-shell:not(.rf-admin-gate) {
+  background:
+    radial-gradient(1100px 420px at 85% -120px, rgb(15 118 110 / .22), transparent 62%),
+    rgb(var(--c-night)) !important;
+}
+.rf-admin-shell .rf-admin-main {
+  max-width: 1360px;
+  padding-top: 24px;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px);
+}
+.rf-admin-shell ::selection { background: #BDE5D9; color: #123F46; }
+
+/* ---------- sign-in gate: always dark, whatever the saved theme ---------- */
+/* The gate gradient lives in index.css (.rf-admin-gate), but the dark-shell
+   rule above it in that file is !important and flattened the gate to
+   #070B14 whenever the saved preference was dark (the default). Restate
+   the same gradient here at (0,3,1) !important so it wins in both themes. */
+html .rf-admin-shell.rf-admin-gate.rf-admin-gate {
+  background:
+    radial-gradient(760px 500px at 88% -12%, rgb(var(--c-brand) / .30), transparent 62%),
+    radial-gradient(620px 440px at 6% 110%, rgb(var(--c-brass) / .10), transparent 55%),
+    linear-gradient(163deg, rgb(var(--c-night-2)) 0%, rgb(var(--c-night)) 58%) !important;
+}
+/* With a light preference the shell's slate-400 floor (#546C70, meant for
+   white cards) landed on the dark gate at 2.73:1. The gate keeps the
+   dark-theme grey in both preferences: #8FA8AC is 6.08:1 on night-2. */
+.rf-admin-shell.rf-admin-gate .text-slate-400 { color: #8FA8AC; }
+/* Same always-dark reason for keyboard focus: solid teal is 2.79:1 on the gate card,
+   under the 3:1 floor, whenever the saved preference is light. Mint is 14.03:1. */
+.rf-admin-shell.rf-admin-gate :focus-visible { outline-color: #BDE5D9; }
+/* tracking-tight disconnects Arabic letters in the gate title. */
+.rf-admin-shell.rf-admin-gate h1 { letter-spacing: 0; }
+
+/* ---------- sidebar (desktop rail + mobile drawer share this) ---------- */
+.rf-admin-shell .rf-admin-sidebar {
+  background: linear-gradient(180deg, #164A53 0%, #123F46 34%, #0C2E34 100%) !important;
+  border-inline-end: 1px solid rgb(189 229 217 / .16);
+  color: #fff;
+}
+/* Dark: index.css repaints the sidebar flat #0D1116 !important at (0,3,0)
+   (.rf-admin-shell.dark .rf-admin-sidebar), so the Nile gradient above was
+   dead in the default theme. Same gradient, one class heavier. */
+.rf-admin-shell.dark.rf-admin-shell .rf-admin-sidebar {
+  background: linear-gradient(180deg, #164A53 0%, #123F46 34%, #0C2E34 100%) !important;
+}
+.rf-admin-shell .rf-admin-sidebar nav > div:first-child img {
+  box-shadow: 0 0 0 1px rgb(189 229 217 / .35), 0 8px 20px -10px rgb(0 0 0 / .55);
+  border-radius: 10px;
+}
+/* Instant section search: a real field, not a faint outline. */
+.rf-admin-shell .rf-admin-sidebar form[role="search"] > div {
+  border-radius: 11px;
+  border-color: rgb(255 255 255 / .18);
+  background: rgb(255 255 255 / .07);
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.rf-admin-shell .rf-admin-sidebar form[role="search"] > div:focus-within {
+  border-color: rgb(189 229 217 / .75);
+  background: rgb(255 255 255 / .10);
+  box-shadow: 0 0 0 3px rgb(189 229 217 / .22);
+}
+.rf-admin-shell .rf-admin-sidebar form[role="search"] input::placeholder { color: rgb(255 255 255 / .72); }
+
+/* Group heads and rows: 44px targets, readable labels, one clear active state. */
+.rf-admin-shell .rf-admin-sidebar .rf-nav-group-head {
+  min-height: 44px;
+  border-radius: 9px;
+  color: rgb(189 229 217 / .80) !important;
+  letter-spacing: 0;
+}
+.rf-admin-shell .rf-admin-sidebar .rf-nav-group-head:hover { color: #fff !important; background: rgb(255 255 255 / .06) !important; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list { gap: 3px; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button {
+  min-height: 44px;
+  padding: 9px 12px;
+  gap: 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgb(234 245 242 / .84) !important;
+}
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button svg { color: rgb(189 229 217 / .72); }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button:hover {
+  background: rgb(255 255 255 / .09) !important;
+  color: #fff !important;
+}
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button:hover svg { color: #BDE5D9; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"],
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] {
+  background: linear-gradient(90deg, rgb(15 118 110 / .62), rgb(15 118 110 / .34)) !important;
+  color: #fff !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgb(189 229 217 / .22) !important;
+}
+/* Dark active was dead too: index.css sets a white/5.5% fill !important at
+   (0,4,1) (.rf-admin-shell.dark .rf-admin-sidebar button[aria-current]),
+   beating the (0,3,3) teal above, Sun icon included. (0,5,3) restores it. */
+.rf-admin-shell.dark .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"],
+.rf-admin-shell.dark .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] {
+  background: linear-gradient(90deg, rgb(15 118 110 / .62), rgb(15 118 110 / .34)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgb(189 229 217 / .22) !important;
+}
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"] svg,
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"] svg { color: #F4B942; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[aria-current="page"]::before,
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button[data-active="true"]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: #F4B942;
+}
+/* Count badges: Sun on Nile, tabular, never clipped by the label. */
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list .rf-num {
+  background: #F4B942;
+  color: #123F46;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+}
+/* Footer identity: the role line was white/45 — under contrast on Nile.
+   index.css also tracks it .07em (.04em in dark), disconnecting the Arabic
+   role word; letter-spacing stays 0 in both themes. */
+.rf-admin-shell .rf-admin-sidebar [class*="text-white/45"] { color: rgb(255 255 255 / .68) !important; letter-spacing: 0 !important; }
+.rf-admin-shell .rf-admin-sidebar [class*="text-white/50"] { color: rgb(255 255 255 / .72) !important; }
+.rf-admin-shell .rf-admin-sidebar .rf-admin-scroll { scrollbar-color: rgb(189 229 217 / .35) transparent; }
+.rf-admin-shell .rf-admin-sidebar .rf-admin-scroll::-webkit-scrollbar-thumb { background: rgb(189 229 217 / .32); }
+
+/* ---------- sticky header ---------- */
+.rf-admin-shell header.sticky {
+  min-height: 60px;
+  background: rgb(255 255 255 / .97) !important;
+  border-bottom: 1px solid rgb(var(--c-line));
+  box-shadow: 0 14px 34px -28px rgb(18 63 70 / .45);
+}
+/* html.dark variant included: index.css paints the dark bar navy
+   rgb(10 16 30 / .78) !important at (0,3,2), beating the (0,3,1) form. */
+.dark .rf-admin-shell header.sticky,
+.rf-admin-shell.dark header.sticky,
+html.dark .rf-admin-shell.rf-admin-shell header.sticky {
+  background: rgb(var(--c-night) / .97) !important;
+  border-bottom-color: rgb(var(--c-night-line));
+  box-shadow: 0 14px 34px -28px rgb(0 0 0 / .8);
+}
+.rf-admin-shell header.sticky button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+}
+.rf-admin-shell header.sticky button:hover { background: rgb(189 229 217 / .45); color: #123F46; }
+.dark .rf-admin-shell header.sticky button:hover,
+.rf-admin-shell.dark header.sticky button:hover { background: rgb(255 255 255 / .08); color: #fff; }
+
+/* ---------- page header ---------- */
+/* !important throughout: the v2 block in index.css strips this banner
+   (padding/background/border/radius all !important), which left only the
+   ::before bar painting over the title text. The banner is the design;
+   make it actually render. */
+.rf-admin-shell .rf-admin-page-header {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 24px !important;
+  border-radius: 18px !important;
+  border: 1px solid rgb(var(--c-line)) !important;
+  background: linear-gradient(120deg, rgb(189 229 217 / .55), #fff 64%) !important;
+  box-shadow: 0 16px 36px -30px rgb(18 63 70 / .5);
+}
+.rf-admin-shell .rf-admin-page-header::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #F4B942, #0F766E);
+}
+.rf-admin-shell .rf-admin-page-header h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: #123F46;
+}
+.rf-admin-shell .rf-admin-page-header p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #42565B;
+  max-width: 76ch;
+}
+/* (0,4,0)/(0,4,1): index.css dark banner rules are !important at (0,3,1). */
+.dark .rf-admin-shell.rf-admin-shell .rf-admin-page-header,
+.rf-admin-shell.dark.rf-admin-shell .rf-admin-page-header,
+html.dark .rf-admin-shell.rf-admin-shell .rf-admin-page-header {
+  background: linear-gradient(120deg, rgb(15 118 110 / .28), rgb(var(--c-night-2)) 68%) !important;
+  border: 1px solid rgb(var(--c-night-line)) !important;
+}
+.dark .rf-admin-shell .rf-admin-page-header h1,
+.rf-admin-shell.dark .rf-admin-page-header h1 { color: #fff; }
+.dark .rf-admin-shell .rf-admin-page-header p,
+.rf-admin-shell.dark .rf-admin-page-header p { color: rgb(203 225 219 / .88); }
+
+/* ---------- cards & stats ---------- */
+.rf-admin-shell .rf-a-card,
+.rf-admin-shell .rf-admin-card {
+  border-radius: 16px !important;
+  border-color: rgb(var(--c-line));
+  box-shadow: 0 1px 2px rgb(18 63 70 / .05), 0 16px 36px -30px rgb(18 63 70 / .38) !important;
+}
+.dark .rf-admin-shell .rf-a-card,
+.dark .rf-admin-shell .rf-admin-card,
+.rf-admin-shell.dark .rf-a-card,
+.rf-admin-shell.dark .rf-admin-card {
+  border-color: rgb(var(--c-night-line));
+  box-shadow: 0 16px 36px -30px rgb(0 0 0 / .85) !important;
+}
+.rf-admin-shell .rf-a-card > header { padding: 14px 18px !important; }
+.rf-admin-shell h2.rf-card-title { font-size: 16px !important; font-weight: 700 !important; }
+.rf-admin-shell .rf-card-sub { font-size: 12px !important; line-height: 1.65; color: #546C70 !important; }
+.dark .rf-admin-shell .rf-card-sub,
+.rf-admin-shell.dark .rf-card-sub { color: rgb(203 225 219 / .78) !important; }
+@media (hover: hover) {
+  .rf-admin-shell button.rf-a-card:hover {
+    border-color: rgb(15 118 110 / .45);
+    box-shadow: 0 2px 4px rgb(18 63 70 / .06), 0 20px 40px -30px rgb(18 63 70 / .5) !important;
+  }
+}
+.rf-admin-shell .rf-a-stat {
+  position: relative;
+  overflow: hidden;
+  min-height: 116px;
+  padding: 18px;
+  border-radius: 16px;
+}
+.rf-admin-shell .rf-a-stat::before {
+  content: '';
+  position: absolute;
+  inset-inline: 16px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #0F766E, #BDE5D9);
+}
+.rf-admin-shell .rf-a-stat-empty::before { display: none; }
+.rf-admin-shell .rf-a-stat-label { font-size: 13.5px !important; font-weight: 600 !important; color: #42565B !important; }
+.rf-admin-shell .rf-a-stat-num { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.rf-admin-shell .rf-a-stat-num:not(.rf-a-stat-text) { letter-spacing: -.01em; }
+.rf-admin-shell .rf-a-stat-foot { color: #546C70 !important; line-height: 1.65; }
+.dark .rf-admin-shell .rf-a-stat-label,
+.rf-admin-shell.dark .rf-a-stat-label { color: rgb(203 225 219 / .9) !important; }
+.dark .rf-admin-shell .rf-a-stat-foot,
+.rf-admin-shell.dark .rf-a-stat-foot { color: rgb(203 225 219 / .75) !important; }
+
+/* ---------- tables ---------- */
+.rf-admin-shell .rf-admin-main table { font-variant-numeric: tabular-nums; }
+.rf-admin-shell .rf-admin-main table thead th {
+  background: #EAF3F0 !important;
+  color: #123F46 !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 10px 16px !important;
+  border-bottom: 1px solid rgb(var(--c-line));
+}
+.dark .rf-admin-shell .rf-admin-main table thead th,
+.rf-admin-shell.dark .rf-admin-main table thead th,
+html.dark .rf-admin-shell .rf-admin-main table thead th {
+  background: rgb(var(--c-night)) !important;
+  color: #BDE5D9 !important;
+  border-bottom-color: rgb(var(--c-night-line));
+}
+.rf-admin-shell .rf-admin-main th,
+.rf-admin-shell .rf-admin-main td { padding: 12px 16px !important; line-height: 1.6; }
+.rf-admin-shell .rf-admin-main tbody tr:nth-child(even) td { background: rgb(18 63 70 / .025); }
+.dark .rf-admin-shell .rf-admin-main tbody tr:nth-child(even) td,
+.rf-admin-shell.dark .rf-admin-main tbody tr:nth-child(even) td { background: rgb(255 255 255 / .022) !important; }
+@media (hover: hover) {
+  .rf-admin-shell .rf-admin-main tbody tr:hover td { background: rgb(189 229 217 / .38); }
+  .dark .rf-admin-shell .rf-admin-main tbody tr:hover td,
+  .rf-admin-shell.dark .rf-admin-main tbody tr:hover td { background: rgb(15 118 110 / .16) !important; }
+}
+.rf-admin-shell .rf-admin-main thead th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 6px;
+  margin-inline: -6px;
+  border-radius: 8px;
+}
+.rf-admin-shell .rf-admin-main [role="region"] { scrollbar-width: thin; scrollbar-color: rgb(15 118 110 / .4) transparent; }
+
+/* ---------- forms & buttons ---------- */
+.rf-admin-shell input:not([type="checkbox"]):not([type="radio"]),
+.rf-admin-shell select { min-height: 44px; }
+.rf-admin-shell input,
+.rf-admin-shell select,
+.rf-admin-shell textarea {
+  border-radius: 10px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.rf-admin-shell input:not([type="checkbox"]):not([type="radio"]):hover,
+.rf-admin-shell select:hover,
+.rf-admin-shell textarea:hover { border-color: rgb(15 118 110 / .5); }
+.rf-admin-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+.rf-admin-shell select:focus,
+.rf-admin-shell textarea:focus {
+  border-color: #0F766E;
+  box-shadow: 0 0 0 3px rgb(15 118 110 / .18);
+}
+/* Solid outline: teal at .65 alpha composites to 2.80:1 on white and
+   2.16:1 on night — under the 3:1 non-text floor. Solid teal is 5.47:1
+   on white; dark takes Mint (14.03:1 on night). */
+.rf-admin-shell input:focus-visible,
+.rf-admin-shell select:focus-visible,
+.rf-admin-shell textarea:focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 1px;
+}
+.dark .rf-admin-shell input:focus-visible,
+.dark .rf-admin-shell select:focus-visible,
+.dark .rf-admin-shell textarea:focus-visible,
+.rf-admin-shell.dark input:focus-visible,
+.rf-admin-shell.dark select:focus-visible,
+.rf-admin-shell.dark textarea:focus-visible { outline-color: #BDE5D9; }
+.rf-admin-shell input[type="checkbox"],
+.rf-admin-shell input[type="radio"] { accent-color: #0F766E; width: 18px; height: 18px; }
+.rf-admin-shell ::placeholder { color: #4E666A; opacity: 1; }
+.dark .rf-admin-shell ::placeholder,
+.rf-admin-shell.dark ::placeholder { color: rgb(232 241 239 / .68); }
+.rf-admin-shell .rf-admin-main button.bg-brand {
+  background: linear-gradient(180deg, #128276, #0F766E);
+  box-shadow: 0 10px 22px -14px rgb(15 118 110 / .8);
+}
+.rf-admin-shell .rf-admin-main button.bg-brand:hover:not(:disabled) { filter: brightness(1.06); }
+.rf-admin-shell .rf-admin-subtabs button { min-height: 44px; border-radius: 10px; }
+
+/* ---------- charts ---------- */
+.rf-admin-shell .rf-admin-main figure { margin: 0; }
+.rf-admin-shell .rf-admin-main figure svg text { fill: #4D666B; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.dark .rf-admin-shell .rf-admin-main figure svg text,
+.rf-admin-shell.dark .rf-admin-main figure svg text { fill: rgb(167 196 189 / .92); }
+.rf-admin-shell .rf-admin-main figure > div {
+  border-radius: 10px;
+  box-shadow: 0 16px 34px -20px rgb(18 63 70 / .55);
+}
+/* Bar tracks (BarList and progress rows): mint track, teal fill. */
+.rf-admin-shell .rf-admin-main [class~="h-2"] { height: 9px; }
+
+/* ---------- focus, touch, motion ---------- */
+.rf-admin-shell :focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 2px;
+}
+.dark .rf-admin-shell :focus-visible,
+.rf-admin-shell.dark :focus-visible { outline-color: #BDE5D9; }
+.rf-admin-shell .rf-admin-sidebar :focus-visible { outline-color: #F4B942; }
+@media (pointer: coarse) {
+  .rf-admin-shell button,
+  .rf-admin-shell [role="button"],
+  .rf-admin-shell select { min-height: 44px; }
+  /* Width too: icon buttons that shrink to 36px from sm: up (sidebar sign-out)
+     stayed 36 wide on a coarse-pointer tablet even with the height floor. */
+  .rf-admin-shell button,
+  .rf-admin-shell [role="button"] { min-width: 44px; }
+  .rf-admin-shell .rf-admin-main thead th button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-admin-shell *,
+  .rf-admin-shell *::before,
+  .rf-admin-shell *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .rf-admin-shell .rf-admin-main { padding-top: 16px; padding-inline: 14px; }
+  .rf-admin-shell .rf-admin-page-header { padding: 16px 18px !important; border-radius: 14px !important; }
+  .rf-admin-shell .rf-admin-page-header h1 { font-size: 20px; }
+  .rf-admin-shell .rf-a-card > header { padding: 12px 14px !important; }
+  .rf-admin-shell .rf-admin-main th,
+  .rf-admin-shell .rf-admin-main td { padding: 10px 12px !important; }
+  .rf-admin-shell .rf-a-stat { padding: 14px; min-height: 104px; }
+}
+
+/* ---------- print: content only ---------- */
+@media print {
+  .rf-admin-shell .rf-admin-sidebar,
+  .rf-admin-shell header.sticky { display: none !important; }
+  .rf-admin-shell .rf-admin-main { max-width: none; padding: 0; }
+}
+
+/* ---------- reorganize 2026-12-18: no filler, one rhythm ----------
+   Ahmed: dashboard must have no useless data/filler, symmetric, buttons
+   and order correct. One spacing scale (8/12/16/20), one radius set,
+   every control 44px, primary action first in reading order via flex. */
+.rf-admin-shell .rf-admin-main { padding-inline: 20px; }
+.rf-admin-shell .rf-admin-page-header { padding: 16px 20px !important; border-radius: 14px !important; box-shadow: none; }
+.rf-admin-shell .rf-admin-page-header p { line-height: 1.6; max-width: 68ch; }
+.rf-admin-shell .rf-a-card, .rf-admin-shell .rf-admin-card { border-radius: 14px !important; box-shadow: none !important; }
+.rf-admin-shell .rf-a-card > header { padding: 12px 16px !important; }
+.rf-admin-shell .rf-a-stat { min-height: 96px; padding: 14px 16px; border-radius: 14px; }
+.rf-admin-shell .rf-admin-main button { min-height: 44px; border-radius: 10px; }
+.rf-admin-shell .rf-admin-main th, .rf-admin-shell .rf-admin-main td { padding: 10px 14px !important; vertical-align: middle; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list { gap: 2px; }
+.rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button { padding: 8px 12px; }
+@media (max-width: 640px) {
+  .rf-admin-shell .rf-admin-main { padding-inline: 12px; }
+  .rf-admin-shell .rf-a-stat { min-height: 88px; padding: 12px 14px; }
+  .rf-admin-shell .rf-admin-page-header { padding: 14px 16px !important; }
+}
+.rf-admin-shell .rf-admin-main :focus-visible { scroll-margin-top: 76px; }
+@media (pointer: coarse) {
+  .rf-admin-shell .rf-admin-main a, .rf-admin-shell .rf-admin-main label { min-height: 44px; }
+  .rf-admin-shell .rf-admin-main a { display: inline-flex; align-items: center; }
+}
+.rf-admin-shell .rf-admin-main .text-slate-500 { color: #4E666A !important; }
+.dark .rf-admin-shell .rf-admin-main .text-slate-500, .rf-admin-shell.dark .rf-admin-main .text-slate-500 { color: rgb(203 225 219 / .82) !important; }
+.rf-admin-shell header.sticky h1, .rf-admin-shell header.sticky h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) { .rf-admin-shell header.sticky a[href*="preview"] { display: none; } }

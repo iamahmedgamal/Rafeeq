@@ -10,7 +10,7 @@ import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,canRefresh,afterRefresh} from '.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
-import { Activity, AlertTriangle, Bell, BellRing, Crown, Download, History, LifeBuoy, RefreshCw, Smartphone, MessageCircle, Users } from 'lucide-react'
+import { Activity, AlertTriangle, Download, History, LifeBuoy, RefreshCw, Smartphone, MessageCircle, Users } from 'lucide-react'
 import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
 import { queueStateLabel, withDeadline } from './queueState'
@@ -312,7 +312,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // The card counts sections with work waiting, not the items inside them: a sum printed under a label about queues
   // read as a queue count. Only rows that were actually read are measured, and the foot says how many were.
   const measuredQueues = queue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value).filter(Number.isFinite)
-  const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length })
+  const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length }, lang)
   const queueNeeds = measuredQueues.filter(value => value > 0).length
   const queueShown = visibleQueue.length > 0 || canReadTickets
   // (declared at the top of the component: `status()` reads it before this point in the body)
@@ -391,15 +391,10 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           since launch, installs on the published build, installs on the one before it - lead that row, so the
           numbers a daily check reads are the first thing under the card. */}
       <div className="mb-4 flex flex-col gap-4">
-      <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
-        <Stat lang={lang} label={at('تنزيلات APK {launch}', { launch: at(LAUNCH_LABEL) })} value={headline.downloads == null ? at('لسه') : fmtNum(headline.downloads)} icon={Download} foot={at(sourceMessage(downloads.state)) || at(headline.downloadsFoot)} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat lang={lang} label={at('التطبيق على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : fmtNum(headline.latest)} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat lang={lang} label={at('التطبيق على الإصدار اللي قبله')} value={headline.previous == null ? at('لسه') : fmtNum(headline.previous)} icon={History} foot={previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-      </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of
           five dashed chips, so an unread source reads as a state, not as five broken numbers. */}
-      {queueShown&&<div className="order-1 min-w-0">
+      {queueShown&&<div className="min-w-0">
         <Card title={at('محتاج انتباهك')} subtitle={queueNote||undefined} pad={false}>
           {visibleQueue.length ? (
             <ul className="divide-y divide-line dark:divide-night-line">
@@ -418,6 +413,11 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           )}
         </Card>
       </div>}
+      <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
+        <Stat lang={lang} label={at('تنزيلات APK {launch}', { launch: at(LAUNCH_LABEL) })} value={headline.downloads == null ? at('لسه') : fmtNum(headline.downloads)} icon={Download} foot={at(sourceMessage(downloads.state)) || at(headline.downloadsFoot)} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat lang={lang} label={at('التطبيق على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : fmtNum(headline.latest)} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat lang={lang} label={at('التطبيق على الإصدار اللي قبله')} value={headline.previous == null ? at('لسه') : fmtNum(headline.previous)} icon={History} foot={previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+      </div>
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
@@ -459,7 +459,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
             {storedSeries?.unreadable && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">{at('العدّ اليومي على الخادم ما اتقراش المرة دي. اللي تحت من سجلات التطبيق المحمّلة، مش من عدّ الخادم.')}</p>}
           </Card>
         </div>
-        <Card title={at('إصدارات التطبيق المستخدمة')} subtitle={at('تثبيتات التطبيق لكل إصدار · «غير ذلك» = الباقي')}><div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-2.5 py-1.5 text-xs text-slate-600 dark:bg-night dark:text-slate-300"><b>{at('آخر Android منشور')}</b> {androidRelease?<> <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi> {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt), { lang })}</time>} <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl} target="_blank" rel="noreferrer">{at('تحميل APK')}</a> {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`} target="_blank" rel="noreferrer">{at('تشغيل النشر المتحقق')}</a>} </>:<span className="text-slate-500">{at('بيانات النشر المتحقق منها مش متاحة حاليًا.')}</span>}</div>{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{at('{old} من {of} سجل فيه رقم إصدار مقروء على إصدار أقدم من', { old: outdated.old, of: outdated.of })} <bdi dir="ltr">v{publishedVersion}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi>{at(' مش إصدار منشور على GitHub، و{n} سجل بيقولوا إنهم عليه{installs}{web}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.', { n: fmtNum(unpublishedVersion.n), installs: unpublishedVersion.installs != null ? at('، منهم {n} سجل مثبّت عليه التطبيق', { n: fmtNum(unpublishedVersion.installs) }) : '', web: unpublishedVersion.web ? at(' و{n} جلسة ويب', { n: fmtNum(unpublishedVersion.web) }) : '' })}</p>}{uc && versionSplitData && versionSplitData.gap > 0 && <p role="status" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">{at('مجموع الإصدارات المسماة ({named}) أكبر من عدّ السجلات اللي فيها رقم إصدار ({withVer}) بـ{gap} — العدّين من استعلامين مختلفين على نفس المجموعة، فالنسب هنا محسوبة على مجموع الأجزاء، والفرق محتاج مراجعة.', { named: fmtNum(versionSplitData.named), withVer: fmtNum(versionSplitData.withVer), gap: fmtNum(versionSplitData.gap) })}</p>}{uc && versionSplitData ? <BarList lang={lang} items={versionSplitData.items.map(item => ({ ...item, label: at(item.label) }))} total={versionSplitData.denom} scaleToTotal emptyText={at('لا توجد بيانات إصدار')} /> : <Empty title={status('userCounts')} />}{uc && versionSplitData && <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{at('السجل = صف واحد في مجموعة')} <bdi dir="ltr">users</bdi>{at('. «فيه رقم إصدار» = السجل اللي الحقل')} <bdi dir="ltr">appVersion</bdi> {at('بتاعه مش فاضي: {denom} سجل، منهم {native} مثبّت عليه التطبيق', { denom: fmtNum(versionSplitData.denom), native: fmtNum(uc.native) })} (<bdi dir="ltr">native = true</bdi>) {at('و{web} جلسة ويب. النسبة جوه كل صف من نفس المقام.', { web: fmtNum(Math.max(0, versionSplitData.denom - uc.native)) })}</p>}{/* The sentence reads versionCompare, so it carries the same guard the block it came from had: a null compare
+        <Card title={at('إصدارات التطبيق المستخدمة')} subtitle={at('تثبيتات التطبيق لكل إصدار · «غير ذلك» = الباقي')}><div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-2.5 py-1.5 text-xs text-slate-600 dark:bg-night dark:text-slate-300"><b>{at('آخر Android منشور')}</b> {androidRelease?<> <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi> {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt), { lang })}</time>} <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl} target="_blank" rel="noreferrer">{at('تحميل APK')}</a> {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`} target="_blank" rel="noreferrer">{at('تشغيل النشر المتحقق')}</a>} </>:<span className="text-slate-500">{at('بيانات النشر المتحقق منها مش متاحة حاليًا.')}</span>}</div>{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{at('{old} من {of} سجل فيه رقم إصدار مقروء على إصدار أقدم من', { old: outdated.old, of: outdated.of })} <bdi dir="ltr">v{publishedVersion}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi>{at(' مش إصدار منشور على GitHub، و{n} سجل بيقولوا إنهم عليه{installs}{web}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.', { n: fmtNum(unpublishedVersion.n), installs: unpublishedVersion.installs != null ? at('، منهم {n} سجل مثبّت عليه التطبيق', { n: fmtNum(unpublishedVersion.installs) }) : '', web: unpublishedVersion.web ? at(' و{n} جلسة ويب', { n: fmtNum(unpublishedVersion.web) }) : '' })}</p>}{uc && versionSplitData && versionSplitData.gap > 0 && <p role="status" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">{at('مجموع الإصدارات المسماة ({named}) أكبر من عدّ السجلات اللي فيها رقم إصدار ({withVer}) بـ{gap} — العدّين من استعلامين مختلفين على نفس المجموعة، فالنسب هنا محسوبة على مجموع الأجزاء، والفرق محتاج مراجعة.', { named: fmtNum(versionSplitData.named), withVer: fmtNum(versionSplitData.withVer), gap: fmtNum(versionSplitData.gap) })}</p>}{uc && versionSplitData ? <BarList lang={lang} items={versionSplitData.items.map(item => ({ ...item, label: at(item.label) }))} total={versionSplitData.denom} scaleToTotal emptyText={at('لا توجد بيانات إصدار')} /> : <Empty title={status('userCounts')} />}{/* The sentence reads versionCompare, so it carries the same guard the block it came from had: a null compare
               (userCounts not loaded, or no version rows) took the whole home section down on 2026-12-11. */}
               {versionCompare && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('جلسات الويب (native false) مش محسوبة هنا{latest}.', { latest: versionCompare.webLatest != null ? at(': على آخر إصدار {n} جلسة', { n: fmtNum(versionCompare.webLatest) }) : '' })}</p>}</Card>
       </div>
@@ -538,7 +538,6 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{at(label)}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{at(definition)}</dd></div>)}
         </dl>
       </details>
-      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-600"><Bell size={12} />{at('سجلات التطبيق المحمّلة: {loaded} · الإجمالي المحفوظ: {total}.', { loaded: d.usersLoaded ? fmtNum(users.length) : at('لسه ما اتقرأتش'), total: total == null ? at('لسه ما اتقراش') : fmtNum(total) })}</p>
       </details>
     </div>
   )

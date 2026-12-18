@@ -203,8 +203,8 @@ export default function SiteLanding() {
     root.dir = en ? 'ltr' : 'rtl'
     document.title = en ? 'Rafeeq — with you at every step' : 'رفيق — معاك في كل خطوة'
     document.querySelector('meta[name="description"]')?.setAttribute('content', en
-      ? 'Rafeeq — with you at every step. An Egyptian app for your prayer and Mushaf, your papers, your transit, your spending, and asking someone who tried. Free, no account, unofficial.'
-      : 'رفيق — معاك في كل خطوة. تطبيق مصري لصلاتك ومصحفك، خلّص ورقك، مواصلاتك، مصروفاتك، واسأل مجرب. مجاني، من غير حساب، وغير رسمي.')
+      ? 'Rafeeq — with you at every step. An Egyptian app for your prayer and Mushaf, your papers, your transit, your spending, and asking someone who tried. Downloading Rafeeq and using its basic features are free, with no account needed. Unofficial.'
+      : 'رفيق — معاك في كل خطوة. تطبيق مصري لصلاتك ومصحفك، خلّص ورقك، مواصلاتك، مصروفاتك، واسأل مجرب. تحميله واستخدامه الأساسي مجانًا، ومن غير حساب، وغير رسمي.')
     return () => { root.lang = previousLang; root.dir = previousDir }
   }, [lang, en])
 
@@ -270,7 +270,7 @@ export default function SiteLanding() {
   ].filter(Boolean)
 
   const FAQ = [...customFaqs,
-    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، رفيق مجاني وبيشتغل من غير حساب.', 'Yes. Rafeeq is free and works without an account.')],
+    [tx('هل تحميل رفيق واستخدامه الأساسي مجانًا؟', 'Is downloading Rafeeq and using its basic features free?'), tx('أيوه، تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب.', 'Yes. Downloading Rafeeq and using its basic features are free, with no account needed.')],
     [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من المصدر الرسمي قبل أي إجراء.', 'No. Rafeeq is independent and not part of any government body. Check the official source before acting.')],
     [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت».', 'Tap Download, open the file, allow installs from your browser if asked, then Install.')],
     [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('المصحف بعد أول تحميل وبيانات التطبيق الأساسية شغالين من غير نت. تحديث الأسعار والمواعيد محتاج نت.', 'The Mushaf after its first download and the core app data work offline. Price and timetable updates need a connection.')],
@@ -332,7 +332,7 @@ export default function SiteLanding() {
             </div>
             <p className="rs-cta-note">{tx('لأندرويد 7 أو أحدث، ولسه مفيش نسخة آيفون.','For Android 7 or newer; there is no iPhone version yet.')} <a className="rs-inline-link" href={en ? '/en/install.html' : '/install.html'}>{tx('خطوات التثبيت','Install steps')}</a></p>
             <ul className="rs-trust">
-              {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')], [Lock, tx('بياناتك على موبايلك', 'Your data stays on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
+              {[[Check, tx('تحميل مجاني', 'Free download')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')], [Lock, tx('بياناتك على موبايلك', 'Your data stays on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
           </div>
           {showMockups && <>
@@ -439,7 +439,7 @@ export default function SiteLanding() {
         <div className="rs-wrap rs-final-inner">
           <img src="/brand/rafeeq-icon-light.svg" width="72" height="72" alt="" />
           <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل خطوة', 'Take Rafeeq with you at every step')}</h2>
-          <p className="rs-lead">{tx('مجاني وبيشتغل من غير حساب.', 'Free, and works without an account.')}</p>
+          <p className="rs-lead">{tx('تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب.', 'Downloading Rafeeq and using its basic features are free, with no account needed.')}</p>
           <div className="rs-cta-row rs-cta-center">
             <DownloadLink {...download} big />
             <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
@@ -452,7 +452,7 @@ export default function SiteLanding() {
           <header className="rs-support-head rs-reveal">
             <span className="rs-support-heart"><Heart size={22} aria-hidden="true" /></span>
             <h2 className="rs-h2">{tx('ادعم رفيق', 'Support Rafeeq')}</h2>
-            <p>{tx('رفيق مجاني وبيتطوّر باستمرار. لو حابب تدعم المطوّر، اختار وسيلة والدفع هيفتح عندها على طول. الدعم اختياري ومن غير مقابل.', 'Rafeeq is free and keeps improving. If you would like to support the developer, pick a method and payment opens there directly. Support is optional, with nothing in return.')}</p>
+            <p>{tx('تحميل رفيق واستخدامه الأساسي مجانًا، وبيتطوّر باستمرار. لو حابب تدعم المطوّر، اختار وسيلة والدفع هيفتح عندها على طول. الدعم اختياري ومن غير مقابل.', 'Downloading Rafeeq and using its basic features are free, and it keeps improving. If you would like to support the developer, pick a method and payment opens there directly. Support is optional, with nothing in return.')}</p>
           </header>
           <div className="rs-support-grid">
             {supportInstapayUrl && (

@@ -196,7 +196,7 @@ export default function AdminCustomerExport({lang='ar'}={}) {
   }
 
   return <div className="space-y-4" dir={adminDir(lang)}>
-    <PageHeader title={at('تصدير بيانات العملاء')} subtitle={at('التصدير الكامل متاح للمالك فقط. هيتطلب تأكيد الدخول بجوجل وهتتسجل العملية في سجل التدقيق.')}/>
+    <PageHeader title={at('تصدير بيانات العملاء')} subtitle={at('للمالك فقط — بيطلب تأكيد دخول بجوجل وبيتسجل في سجل التدقيق.')}/>
     <LastRead at={lastRead} state={auditState} lang={lang} />
     <Card title={at('نطاق التصدير')}>
       <form className="space-y-4" onSubmit={event=>{event.preventDefault();exportData()}}>
@@ -207,28 +207,28 @@ export default function AdminCustomerExport({lang='ar'}={}) {
           <label className="grid gap-1 text-sm font-bold">{at('لحد تاريخ')}<DateInput lang={lang} className={inputCls}  disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
           <label className="grid gap-1 text-sm font-bold">{at('صيغة الملف')}<select className={inputCls} disabled={busy} value={format} onChange={e=>setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV</option></select></label>
         </div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at('سيب معرّف المستخدم فاضي لتصدير كل الحسابات في القسم المختار. الفترة بتتحسب بتوقيت UTC. احفظ الملف في مكان خاص.')}</p>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at('معرّف فاضي = كل الحسابات في القسم. الفترة بـUTC. احفظ الملف في مكان خاص.')}</p>
         <div className="flex flex-wrap gap-2">
           <Button onClick={recheck} disabled={busy}>{at('تأكيد الدخول بجوجل')}</Button>
           <Button type="submit" variant="primary" disabled={busy||!authAt}>{at(busy?'جاري التحضير…':'بدء التصدير')}</Button>
-          {resume&&<p className="text-xs leading-6">{at('الاستكمال محفوظ داخل الصفحة والجلسة الحالية فقط، مش بعد إعادة التحميل. احفظ كل جزء قبل الاستكمال. المؤشر له مدة صلاحية 45 دقيقة من بداية التصدير. الاستكمال لنفس القسم والفترة والصيغة اللي بدأت بيهم، حتى لو غيّرت الاختيارات فوق. بداية جديدة تنشئ تصدير منفصل.')}</p>}
-          {!authAt&&<p role="status" className="w-full text-xs font-bold text-amber-800 dark:text-amber-200">{at('التصدير مقفول لحد ما تأكّد الدخول بجوجل بالزرار اللي جنبه.')}</p>}
           {resume&&<Button onClick={()=>exportData(true)} disabled={busy||!authAt}>{at('استكمال التصدير')}</Button>}
-          {download&&<a href={download.url} download={download.name} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{at('تحميل الجزء الجاهز')}</a>}
+          {download&&<a href={download.url} download={download.name} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 py-2 text-sm font-bold">{at('تحميل الجزء الجاهز')}</a>}
         </div>
+        {!authAt&&<p role="status" className="text-xs font-bold text-amber-800 dark:text-amber-200">{at('أكّد الدخول بجوجل الأول — التصدير مقفول لحد ما تأكّد.')}</p>}
+        {resume&&<p className="text-xs leading-6">{at('الاستكمال من نفس الصفحة والجلسة بس، لنفس القسم والفترة والصيغة، والمؤشر صالح 45 دقيقة من البداية. احفظ كل جزء قبل الاستكمال؛ بداية جديدة = تصدير منفصل.')}</p>}
         {status&&<p role="status" className="text-sm">{status}</p>}
         {error&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}
       </form>
     </Card>
     <Card title={at('سجل التصدير')} actions={<Button disabled={auditState==='loading'} onClick={()=>loadAudit(false)}>{at('تحديث سجل التصدير')}</Button>}>
-      <CardState
+      <CardState lang={lang}
         state={auditState}
         empty={!audit.length}
         text={at(auditState==='error'?'دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.':auditState==='ready'?'مفيش عمليات تصدير مسجلة.':'')}
-        next={at(auditState==='ready'?'أول تصدير هيتسجل هنا بعد ما تدوس «ابدأ التصدير» فوق.':auditState==='error'?'دوس «إعادة محاولة السجل» وجرّب تاني.':'دوس «تحديث سجل التصدير».')}
-        lang={lang}
-        action={auditState==='error'?<Button onClick={()=>loadAudit(false)}>{at('إعادة محاولة السجل')}</Button>:null}/>
-      {!!audit.length&&<><p className="text-xs">{at('محمّل {n} عملية. 20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.',{n:audit.length})}</p><ul className="space-y-2 text-sm">
+        next={at(auditState==='ready'?'أول تصدير هيتسجل هنا.':auditState==='error'?'دوس «إعادة محاولة السجل» وجرّب تاني.':'دوس «تحديث سجل التصدير».')}
+        action={auditState==='error'?<Button onClick={()=>loadAudit(false)}>{at('إعادة محاولة السجل')}</Button>:null}
+      />
+      {!!audit.length&&<><p className="text-xs">{at('محمّل {n} عملية.',{n:audit.length})}</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
           <bdi>{exportAuditDate(row.ts)}</bdi><span>{at('معرّف العملية')} <bdi className="break-all">{auditField(row.id,at('مش مسجّل'))}</bdi></span><span>{at('بواسطة')} <bdi>{auditField(row.by,at('مش مسجّل'))}</bdi></span><bdi>{at(sectionText(row.section,Object.fromEntries(SECTIONS)))}</bdi><span>{at('المجموعة')} <bdi>{auditField(row.collection,at('مش مسجّلة'))}</bdi></span>
           <span>{at(({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status)} · {Number.isFinite(row.count)?at('{n} سجل',{n:row.count}):at('عدد السجلات مش مسجّل')}</span>

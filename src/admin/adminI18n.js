@@ -38,7 +38,6 @@ import { ADMIN_EN_EDITORS2 } from './adminI18nEditors2.js'
 import { ADMIN_EN_PRODUCT_REVIEW } from './adminI18nProductReview.js'
 import { ADMIN_EN_FARES_SUGGESTIONS } from './adminI18nFaresSuggestions.js'
 import { ADMIN_EN_SUMMARY } from './adminI18nSummary.js'
-import { ADMIN_EN_CARD_STATE } from './adminI18nCardState.js'
 import { ADMIN_EN_RESIDUALS1 } from './adminI18nResiduals1.js'
 import { ADMIN_EN_RESIDUALS2 } from './adminI18nResiduals2.js'
 import { ADMIN_EN_RESIDUALS3 } from './adminI18nResiduals3.js'
@@ -90,7 +89,6 @@ export const ADMIN_EN = {
   ...ADMIN_EN_REWARDS,
   ...ADMIN_EN_PRAYER_CARD,
   ...ADMIN_EN_EXPORT,
-  ...ADMIN_EN_CARD_STATE,
   ...ADMIN_EN_TRANSIT_RECORDS,
   ...ADMIN_EN_STAFF_PRICES,
   ...ADMIN_EN_PACKS,
@@ -784,6 +782,42 @@ export const ADMIN_EN = {
   "اعرض الإيصال بالحجم الكامل": "View the receipt full size",
   "،": ",",
   "الخادم رفض الطلب، ومفيش حاجة اتأكدت. حدّث الصفحة وجرّب تاني.": "The server refused the request and nothing was confirmed. Refresh the page and try again.",
+  // Shortened dashboard copy 2026-12-18 (no filler): English for every reworded string.
+  "اتحفظ «{name}» {state}. {detail}": "Saved “{name}” {state}. {detail}",
+  "اختلافات للمراجعة فقط، مش اختيار تلقائي.": "Differences are for review only, not an automatic choice.",
+  "التغيير ما اتحفظش، فرجعنا للحالة الأخيرة المعروفة. جرّب تاني، ولو اتكرر راجع صلاحية الإعدادات.": "The change was not saved, so we returned to the last known state. Try again; if it repeats, check the settings permission.",
+  "الجدولة اليومية مش هتنفّذها طول ما هي متوقفة.": "The daily schedule will not run it while it is stopped.",
+  "المفاتيح ما اتحمّلتش من الخادم، فالتغيير متوقف. اضغط «إعادة قراءة مفاتيح التشغيل».": "The switches did not load from the server, so changes are stopped. Press “Re-read run switches”.",
+  "المفاتيح محمّلة من الخادم.": "Switches loaded from the server.",
+  "المهمة متوقفة من الإعدادات، فما اتنفذتش — ده مش رفض صلاحية. اضغط «إعادة قراءة مفاتيح التشغيل».": "The job is stopped in settings, so it did not run — this is not a permission refusal. Press “Re-read run switches”.",
+  "تعذر تحميل المفاتيح من الخادم: {detail}. الحالة تحت من المتصفح ومش مؤكدة، والتغيير متوقف لحد ما القراءة تنجح.": "Could not load switches from the server: {detail}. The state below is from the browser and unconfirmed; changes are stopped until the read succeeds.",
+  "تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ.": "Could not load the log batch. What loaded before is kept.",
+  "جاري تحميل المفاتيح من الخادم… الحالة تحت من المتصفح ولسه مش مؤكدة.": "Loading switches from the server… The state below is from the browser and not yet confirmed.",
+  "روابط مراجع الدليل ({n} بوابة)": "Guide reference links ({n} portals)",
+  "سجل تشغيل المهام": "Job run log",
+  "للمراجعة فقط — افحص الهوية والمحتوى في قسم المجتمع قبل أي قرار. السجلات بدون تاريخ مش ضمن العينة.": "For review only — check identity and content in Community before any decision. Undated records are not in the sample.",
+  "مراجع فقط — فتح الرابط مش إثبات مراجعة أو توفر حالي.": "References only — opening a link does not prove review or current availability.",
+  "مفيش تشغيلات مؤرخة مسجلة.": "No dated runs recorded.",
+  "نتائج الفحوص للمراجعة فقط — مفيش نشر تلقائي. مفاتيح التشغيل من إعدادات الخادم وبتظهر بنفس الحالة على كل الأجهزة.": "Check results are for review only — nothing publishes automatically. Run switches come from server settings and show the same state on every device.",
+  "أول 6 من {total} — الزرار فوق بيعرض اللي محتاجة تحقق بس.": "First 6 of {total} — the button above shows only those needing verification.",
+  "إدخال غير مؤكد، مش اعتماد رسمي. لو السجل اتغيّر، الحفظ هيتوقف والمسودة تفضل موجودة.": "An unconfirmed entry, not official approval. If the record changes, saving stops and the draft stays.",
+  "اختار الخدمة، عدّل الرقم، واكتب مصدرًا رسميًا. الحفظ إدخال غير مؤكد — مش مراجعة رسمية، ومش بيغيّر فحص باقي الحقول.": "Choose the service, edit the amount, and write an official source. Saving is an unconfirmed entry — not an official review, and it does not change checks on other fields.",
+  "الرسوم المخزّنة مش مقروءة، والحفظ مقفول لحد ما القراءة تنجح. جرّب «تحديث البيانات» فوق.": "Stored fees are not readable, and saving is locked until the read succeeds. Try “Refresh data” above.",
+  "المصدر رابط HTTPS يفتح، مش اسم جهة.": "The source is an opening HTTPS link, not an authority name.",
+  "حالة المراجعة مش مقروءة. جرّب «تحديث البيانات» فوق.": "Review state is not readable. Try “Refresh data” above.",
+  "حالة مراجعة الرسوم": "Fee review state",
+  "أكّد الدخول بجوجل الأول — التصدير مقفول لحد ما تأكّد.": "Confirm Google sign-in first — export is locked until you confirm.",
+  "الاستكمال من نفس الصفحة والجلسة بس، لنفس القسم والفترة والصيغة، والمؤشر صالح 45 دقيقة من البداية. احفظ كل جزء قبل الاستكمال؛ بداية جديدة = تصدير منفصل.": "Resume only from the same page and session, for the same section, period and format; the cursor is valid for 45 minutes from the start. Save each part before resuming; a new start is a separate export.",
+  "للمالك فقط — بيطلب تأكيد دخول بجوجل وبيتسجل في سجل التدقيق.": "Owner only — it asks for Google sign-in confirmation and is recorded in the audit log.",
+  "محمّل {n} عملية.": "{n} operations loaded.",
+  "معرّف فاضي = كل الحسابات في القسم. الفترة بـUTC. احفظ الملف في مكان خاص.": "Empty ID = all accounts in the section. The period is in UTC. Save the file somewhere private.",
+  "الشهور مش مقروءة من الخادم — القراءة فشلت.": "Months are not readable from the server — the read failed.",
+  "الفحص الليلي شغال كل 20 دقيقة في نافذة الليل. آخر فحص: {when}.": "The nightly check runs every 20 minutes in the night window. Last check: {when}.",
+  "الفحص الليلي متوقف — مفيش بيان بيتقرا.": "The nightly check is stopped — no statement is being read.",
+  "الفحص الليلي مفعّل ولسه ما اشتغلش.": "The nightly check is enabled and has not run yet.",
+  "تحديد شهر يدويًا": "Set a month manually",
+  "الجدولة هتنفّذها في موعدها.": "The schedule will run it on time.",
+  "الجدولة مش هتنفّذها طول ما هي متوقفة.": "The schedule will not run it while it is stopped.",
 }
 export function adminText(lang, ar, vars) {
   const text = lang === 'en' ? (ADMIN_EN[ar] || ar) : ar
