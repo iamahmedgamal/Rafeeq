@@ -183,7 +183,7 @@ export const ADMIN_EN_CATALOG_IMPORT = {
   "المنتجات والبدائل": "Products directory",
   // OfficeCatalogSync.jsx (exclusive to this screen)
   "مزامنة دليل المكاتب": "Sync offices directory",
-  "4444 مكتب في التطبيق بيتحوّلوا لمستند لكل مكتب في قاعدة البيانات. المزامنة بتضيف اللي ناقص وتحدّث اللي اتغيّر، ومش بتحذف حاجة.": "4444 offices in the app become one document per office in the database. Sync adds what is missing and updates what changed, and deletes nothing.",
+  "{total} مكتب في التطبيق بيتحوّلوا لمستند لكل مكتب في قاعدة البيانات. المزامنة بتضيف اللي ناقص وتحدّث اللي اتغيّر، ومش بتحذف حاجة.": "{total} offices in the app become one document per office in the database. Sync adds what is missing and updates what changed, and deletes nothing.",
   "بيتنفّذ…": "Running…",
   "مزامنة الآن": "Sync now",
   "{docs} مستند في المجموعة · العدد المسجّل {count}": "{docs} documents in the collection · recorded count {count}",
@@ -196,7 +196,7 @@ export const ADMIN_EN_CATALOG_IMPORT = {
   "دليل المكاتب: {count} مكتب. جديد {created} · اتحدّث {updated} · من غير تغيير {unchanged} · في السحابة ومش في النسخة {stale} (مش هيتشالوا).": "Offices directory: {count} offices. New {created} · updated {updated} · unchanged {unchanged} · in the cloud but not in this version {stale} (they will not be removed).",
   "العدد مش معروف لحد ما القراءة تنجح.": "The count is unknown until the read succeeds.",
   "ابدأ المزامنة": "Start sync",
-  "هيقرا دليل المكاتب المدمج (4444) ويكتب سجل لكل مكتب في `officesDirectory`: اللي مش موجود بيتضاف، واللي اتغيّر محتواه بيتحدّث، واللي مطابق بيتخطّى.": "It reads the bundled offices directory (4444) and writes one record per office in `officesDirectory`: missing ones are added, changed ones are updated, and identical ones are skipped.",
+  "هيقرا دليل المكاتب المدمج ({total}) ويكتب سجل لكل مكتب في `officesDirectory`: اللي مش موجود بيتضاف، واللي اتغيّر محتواه بيتحدّث، واللي مطابق بيتخطّى.": "It reads the bundled offices directory ({total}) and writes one record per office in `officesDirectory`: missing ones are added, changed ones are updated, and identical ones are skipped.",
   "حاليًا على الخادم: {docs} · العدد المسجّل: {count}.": "Currently on the server: {docs} · recorded count: {count}.",
   "{docs} مستند": "{docs} documents",
   "عدد المستندات مش مسجّل": "document count not recorded",
