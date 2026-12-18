@@ -202,19 +202,19 @@ export default function AdminCustomerExport({lang='ar'}={}) {
       <form className="space-y-4" onSubmit={event=>{event.preventDefault();exportData()}}>
         <div className="grid items-end gap-3 sm:grid-cols-2">
           <label className="grid gap-1 text-sm font-bold">{at('القسم')}<select className={inputCls} disabled={busy} value={scope.section} onChange={e=>setScope(s=>({...s,section:e.target.value}))}>{SECTIONS.map(([value,label])=><option key={value} value={value}>{at(label)}</option>)}</select></label>
-          <label className="grid gap-1 text-sm font-bold">{at('معرّف مستخدم محدد')}<input className={inputCls} dir="ltr" maxLength={128} pattern="[A-Za-z0-9_\-]{1,128}" disabled={busy} placeholder="UID" value={scope.uid} onChange={e=>setScope(s=>({...s,uid:e.target.value}))}/></label>
+          <label className="grid gap-1 text-sm font-bold">{at('معرّف مستخدم محدد')}<input className={inputCls} dir="ltr" maxLength={128} pattern="[A-Za-z0-9_\-]{1,128}" disabled={busy} placeholder="UID" value={scope.uid} onChange={e=>setScope(s=>({...s,uid:e.target.value}))}/>{!scope.uid.trim()&&<span role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-2 py-1 text-xs font-bold text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">{at('المعرّف فاضي = التصدير هيشمل كل الحسابات في القسم.')}</span>}</label>
           <label className="grid gap-1 text-sm font-bold">{at('من تاريخ')}<DateInput lang={lang} className={inputCls+' text-start'} disabled={busy} value={scope.from} onChange={e=>setScope(s=>({...s,from:e.target.value}))}/></label>
           <label className="grid gap-1 text-sm font-bold">{at('لحد تاريخ')}<DateInput lang={lang} className={inputCls+' text-start'} disabled={busy} min={scope.from||undefined} value={scope.to} onChange={e=>setScope(s=>({...s,to:e.target.value}))}/></label>
           <label className="grid gap-1 text-sm font-bold sm:col-span-2">{at('صيغة الملف')}<select className={inputCls+' w-full'} disabled={busy} value={format} onChange={e=>setFormat(e.target.value)}><option value="json">JSON</option><option value="csv">CSV</option></select></label>
         </div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at('معرّف فاضي = كل الحسابات في القسم. الفترة بـUTC. احفظ الملف في مكان خاص.')}</p>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at('الفترة بتوقيت UTC. احفظ الملف في مكان خاص.')}</p>
+        {!authAt&&<p role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-2 py-1 text-xs font-bold text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">{at('أكّد الدخول بجوجل الأول — التصدير مقفول لحد ما تأكّد.')}</p>}
         <div className="flex flex-wrap gap-2">
           <Button onClick={recheck} disabled={busy}>{at('تأكيد الدخول بجوجل')}</Button>
           <Button type="submit" variant="primary" disabled={busy||!authAt}>{at(busy?'جاري التحضير…':'بدء التصدير')}</Button>
           {resume&&<Button onClick={()=>exportData(true)} disabled={busy||!authAt}>{at('استكمال التصدير')}</Button>}
           {download&&<a href={download.url} download={download.name} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 py-2 text-sm font-bold">{at('تحميل الجزء الجاهز')}</a>}
         </div>
-        {!authAt&&<p role="status" className="text-xs font-bold text-amber-800 dark:text-amber-200">{at('أكّد الدخول بجوجل الأول — التصدير مقفول لحد ما تأكّد.')}</p>}
         {resume&&<p className="text-xs leading-6">{at('الاستكمال من نفس الصفحة والجلسة بس، لنفس القسم والفترة والصيغة، والمؤشر صالح 45 دقيقة من البداية. احفظ كل جزء قبل الاستكمال؛ بداية جديدة = تصدير منفصل.')}</p>}
         {status&&<p role="status" className="text-sm">{status}</p>}
         {error&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}

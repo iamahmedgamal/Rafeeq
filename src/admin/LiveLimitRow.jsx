@@ -11,12 +11,12 @@ export default function LiveLimitRow({ label, live, draftValue, min, max, readSt
   const shownLive = at(liveFieldText({ readState, value: live }))
   const shownDraft = draftValue === '' || draftValue === null || draftValue === undefined ? at('فاضي فعلًا') : String(draftValue)
   const changed = readState === 'ready' && shownLive !== shownDraft
-  return <tr className="border-t border-line align-middle dark:border-night-line">
-    <th scope="row" className="px-2 py-1.5 text-start align-middle font-bold">{label}</th>
+  return <tr className={"border-t border-line align-middle dark:border-night-line"+(changed?" bg-amber-50 dark:bg-amber-950/30":"")}>
+    <th scope="row" className="px-2 py-1.5 text-start align-middle font-bold">{label}{changed&&<span className="ms-2 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-100">{at('معدّل عن الحيّ')}</span>}</th>
     <td className="px-2 py-1.5 align-middle"><bdi className="block tabular-nums text-slate-600 dark:text-slate-300">{shownLive}</bdi></td>
     <td className="px-2 py-1.5 align-middle">
       {readState === 'ready'
-        ? <label className="grid gap-1"><span className="sr-only">{label}</span><input className={inputCls.replace('w-full', 'w-36 max-w-full') + ' tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'} type="number" min={min} max={max} value={draftValue} onChange={e => onChange(Number(e.target.value))} /></label>
+        ? <label className="grid gap-1"><span className="sr-only">{label}</span><input className={inputCls.replace('w-full', 'w-full max-w-60') + ' tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'} type="number" min={min} max={max} value={draftValue} onChange={e => onChange(Number(e.target.value))} /></label>
         : <bdi className="block text-xs text-slate-500 dark:text-slate-400">{at(liveReadText(readState))}</bdi>}
       {changed && <bdi className="mt-1 block text-xs font-bold tabular-nums text-amber-700 dark:text-amber-200">{`${shownLive} → ${shownDraft}`}</bdi>}
     </td>

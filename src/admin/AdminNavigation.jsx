@@ -1,5 +1,5 @@
 import { normalizeSectionSearch, sectionMatches } from './sectionSearch.js'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown, LayoutDashboard, LogOut, Search, X } from 'lucide-react'
 import { readAdminApp } from './adminApps'
 import { adminText } from './adminI18n'
@@ -24,6 +24,17 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
     if (!activeSection) return
     setToggledGroups(o => (o[activeSection] === false ? { ...o, [activeSection]: true } : o))
   }, [tab, activeSection])
+  const scrollRef = useRef(null)
+  useEffect(() => {
+    const box = scrollRef.current
+    const el = box?.querySelector('[data-active="true"]')
+    if (box && el) {
+      const top = el.offsetTop - box.offsetTop
+      if (top < box.scrollTop || top + el.offsetHeight > box.scrollTop + box.clientHeight) {
+        box.scrollTop = Math.max(0, top - box.clientHeight / 2)
+      }
+    }
+  }, [tab, toggledGroups])
   const app = readAdminApp()
   const searchId = useId()
   const needle = normalizeSectionSearch(search)
@@ -85,7 +96,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
       )}
       {/* The footer (account, sign-out, version) is the next flex child, and the list keeps its own padding at the
           bottom so the last section never ends under it on a short screen. */}
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-2.5 pb-10 rf-admin-scroll">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-2.5 pb-10 rf-admin-scroll">
         {needle && drawn.length > 0 && matches.length > drawn.length && (
           <ul className="rf-nav-list border-b border-white/15 pb-2">
             {matches.filter(item => !drawn.includes(item)).map(row)}
@@ -109,7 +120,8 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
           // A section holding one screen named after itself would print the same words twice. Show it once.
           const whole = NAV.filter(n => ids.includes(n[2]))
           const selfNamed = whole.length === 1 && whole[0][1] === gl
-          const expanded = sidebarCollapsed || !!needle || selfNamed || (toggledGroups[gl] ?? (gl === activeSection || OPEN_BY_DEFAULT.map(at).includes(gl)))
+          const holdsActive = items.some(([k]) => k === tab)
+          const expanded = sidebarCollapsed || !!needle || selfNamed || holdsActive || (toggledGroups[gl] ?? (gl === activeSection || at(activeSection || '') === gl || OPEN_BY_DEFAULT.map(at).includes(gl)))
           return (
             <div key={gl}>
               {!sidebarCollapsed && !selfNamed && (

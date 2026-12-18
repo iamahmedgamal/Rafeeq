@@ -11,5 +11,5 @@ export function totalFoot(known, total, fmt, lang='ar') {
 export function loadedShareFoot(loaded, part, fmt, lang='ar') {
   if(lang==='en')return !loaded?'No loaded records':`${fmt(Math.round((part / loaded) * 100))}% of loaded`
   if (!loaded) return 'مفيش سجلات محمّلة'
-  return `${fmt(Math.round((part / loaded) * 100))}% من المحمّل`
+  return `\u2066${fmt(Math.round((part / loaded) * 100))}%\u2069 من المحمّل`
 }

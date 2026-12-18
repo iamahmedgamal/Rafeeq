@@ -146,7 +146,7 @@ export default function AdminHijri({lang='ar'}={}) {
           </p>
           {/* Locked (state unread) or busy: the stop button must look disabled, not like a live secondary
               button at half opacity. When the check is off this same button is «تشغيل الفحص» and stays live. */}
-          <Button className="disabled:border-transparent disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line" disabled={busy || !watch} onClick={toggleWatch}>{watch?.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>
+          <Button className="disabled:border-transparent disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line" disabled={busy || !watch} onClick={toggleWatch}>{!watch ? at('حالة الفحص مش مقروءة') : watch.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>
         </div>
       </Card>
       {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:arDate(missed.night,lang)})}</div>}
@@ -160,11 +160,11 @@ export default function AdminHijri({lang='ar'}={}) {
         {rows.length > 0 && <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead>
-              <tr className="text-xs text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200">
                 <th scope="col" className="px-2 py-1.5 text-start">{at('الشهر')}</th>
-                <th scope="col" className="px-2 py-1.5 text-start">{at('أول يوم')}</th>
+                <th scope="col" className="px-2 py-1.5 text-start">{at('التاريخ')}</th>
                 <th scope="col" className="px-2 py-1.5 text-start">{at('البيان')}</th>
-                <th scope="col" className="px-2 py-1.5 text-start">{at('المصدر')}</th>
+                <th scope="col" className="px-2 py-1.5 text-start">{at('طريقة التحديد')}</th>
                 <th scope="col" className="px-2 py-1.5 text-start">{at('بواسطة')}</th>
               </tr>
             </thead>

@@ -138,9 +138,9 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
         <div className="overflow-x-auto">
         {/* Fixed column widths and a capped table width: the live values are short numbers, and the auto layout
             stretched that column into a ~45% void beside them on a wide card. */}
-        <table className="w-full min-w-[420px] max-w-[720px] table-fixed text-sm">
-          <colgroup><col/><col className="w-40"/><col className="w-48"/></colgroup>
-          <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th scope="col" className="px-2 py-1 text-start">{at('الحد')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('الحيّ')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('المسودة')}</th></tr></thead>
+        <table className="w-full min-w-[420px] table-fixed text-sm">
+          <colgroup><col/><col className="w-48 sm:w-64"/><col className="w-56 sm:w-72"/></colgroup>
+          <thead><tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200"><th scope="col" className="px-2 py-1 text-start">{at('الحد')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('الحيّ')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('المسودة')}</th></tr></thead>
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)&&!HIDDEN_LIMIT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
         </div>

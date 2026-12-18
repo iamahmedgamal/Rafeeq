@@ -20,12 +20,13 @@ export function lastReadLabel(at, { zone, today = new Date() } = {}) {
     .formatToParts(when).map(part => [part.type, part.value]))
   const time = parts({ hour: '2-digit', minute: '2-digit', hour12: false })
   const clock = `${time.hour}:${time.minute}`
-  const day = parts({ day: '2-digit', month: '2-digit' })
+  const day = parts({ day: '2-digit', month: '2-digit', year: 'numeric' })
   const now = today instanceof Date ? today : new Date(today)
   const sameDay = Number.isFinite(now.getTime())
     && new Intl.DateTimeFormat('en-GB', { ...stamp, day: '2-digit', month: '2-digit', year: 'numeric' }).format(when)
       === new Intl.DateTimeFormat('en-GB', { ...stamp, day: '2-digit', month: '2-digit', year: 'numeric' }).format(now)
-  return sameDay ? clock : `${day.day}/${day.month} ${clock}`
+  void sameDay
+  return `${day.day}/${day.month}/${day.year} ${clock}`
 }
 
 // The next {state, lastRead} for a screen. Kept here, pure, so the rule that a failed read never moves the stamp is
