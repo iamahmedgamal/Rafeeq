@@ -78,7 +78,7 @@ const langAlternates = (path, en) => {
   return `<link rel="alternate" hreflang="ar" href="${ORIGIN}${ar}"><link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${ar}">`
 }
 
-function page({ path, title, desc, body, push, lang = 'ar' }) {
+function page({ path, title, desc, body, push, lang = 'ar', extraHead = '' }) {
   const en = lang === 'en'
   const url = `${ORIGIN}${path}`
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: toLatinDigits(title), description: toLatinDigits(desc), url, inLanguage: lang, isPartOf: { '@type': 'WebSite', name: en ? 'Rafeeq' : 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
@@ -92,7 +92,7 @@ ${en
 ${body}
 <p class="note">${en ? 'Rafeeq is an independent, unofficial Egyptian app and does not represent any government body. Always check the official source before acting.' : 'رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.'}</p>
 ${push === null ? '' : (push || (en ? installPushEn : installPush(PUSH_SERVICE)))}
-</main><script src="/site-motion.js" defer></script></body></html>`
+</main><script src="/site-motion.js" defer></script>${extraHead}</body></html>`
 }
 
 // A day the reader sees is written in words: «9 ديسمبر 2026», not 09/12/2026 and not 2026-12-09. The machine
@@ -444,8 +444,9 @@ write('/en/support/', page({
   path: '/en/support/', lang: 'en',
   title: 'Support Rafeeq',
   desc: 'Supporting Rafeeq is optional: ways to support through InstaPay and PayPal. Paying is never a condition for using the app and unlocks nothing.',
-  body: `<div class="hero"><h1>Support Rafeeq</h1><p>Rafeeq is available to download. If it helped you, your support helps keep it going and growing. Support is entirely optional and unlocks nothing.</p></div><div class="pay-grid"><div class="pay-card"><span class="pay-logo"><img src="/instapay-logo.png" alt="InstaPay"></span><strong>Support with InstaPay</strong><p>From inside Egypt, through your bank or wallet app.</p><a class="cta" href="${esc(INSTAPAY)}" rel="noopener">Open InstaPay</a></div><div class="pay-card"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.5 20H4.3a.6.6 0 0 1-.6-.7L6.2 4.6a.9.9 0 0 1 .9-.7h5.7c2.6 0 4.2 1.2 3.8 3.6-.5 3-2.5 4.4-5.4 4.4H9.4l-1 6.2a.9.9 0 0 1-.9.9z"/><path fill="#0079C1" d="M10.4 20H7.8l1-6.1h1.7c2.4 0 4.2-1 4.7-3.6.7.5 1.1 1.4.9 2.6-.5 2.9-2.5 4.3-5.2 4.3H9.8l-.4 2.8z"/></svg></span><strong>Support with PayPal</strong><p>From anywhere in the world.</p><a class="cta" href="${esc(PAYPAL)}" rel="noopener">Open PayPal</a></div></div><div class="card"><strong>What your support does</strong><ul><li>Helps keep Rafeeq available to everyone, with no account needed.</li><li>Helps add and verify more services, transit data and features.</li><li>Never unlocks anything: every user gets the same app, supporter or not.</li></ul></div><p class="note">The links open outside the site, in your payment app. Rafeeq takes no payment details and keeps nothing about the transfer.</p>`,
-  push: null
+  body: `<div class="hero"><h1>Support Rafeeq</h1><p>Rafeeq is available to download. If it helped you, your support helps keep it going and growing. Support is entirely optional and unlocks nothing.</p></div><div class="pay-grid"><div class="pay-card"><span class="pay-logo"><img src="/instapay-logo.png" alt="InstaPay"></span><strong>Support with InstaPay</strong><p>From inside Egypt, through your bank or wallet app.</p><a class="cta" data-support-link="instapay" href="${esc(INSTAPAY)}" rel="noopener">Open InstaPay</a></div><div class="pay-card"><span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.5 20H4.3a.6.6 0 0 1-.6-.7L6.2 4.6a.9.9 0 0 1 .9-.7h5.7c2.6 0 4.2 1.2 3.8 3.6-.5 3-2.5 4.4-5.4 4.4H9.4l-1 6.2a.9.9 0 0 1-.9.9z"/><path fill="#0079C1" d="M10.4 20H7.8l1-6.1h1.7c2.4 0 4.2-1 4.7-3.6.7.5 1.1 1.4.9 2.6-.5 2.9-2.5 4.3-5.2 4.3H9.8l-.4 2.8z"/></svg></span><strong>Support with PayPal</strong><p>From anywhere in the world.</p><a class="cta" data-support-link="paypal" href="${esc(PAYPAL)}" rel="noopener">Open PayPal</a></div></div><div class="card"><strong>What your support does</strong><ul><li>Helps keep Rafeeq available to everyone, with no account needed.</li><li>Helps add and verify more services, transit data and features.</li><li>Never unlocks anything: every user gets the same app, supporter or not.</li></ul></div><p class="note">The links open outside the site, in your payment app. Rafeeq takes no payment details and keeps nothing about the transfer.</p>`,
+  push: null,
+  extraHead: '<script type="module" src="/support-links-runtime.js"></script>'
 }))
 urls.push('/en/support/', '/en/privacy', '/en/install', '/en/terms')
 // One page per governorate, each row carrying its own source and its own review date.
