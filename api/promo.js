@@ -48,6 +48,17 @@ export function cleanPricingPatch(input = {}) {
 
 // The owner edited against a copy they read; anything that moved since then stops the save instead of
 // overwriting a change they never saw.
+// The only part of pricing a public visitor may receive: the two support destinations. Written by
+// admin_update_pricing in the same commit as settings/pricing, so the projection can never drift from
+// the price of record, and it carries no amounts, note or retired paymentEmails field.
+export function supportLinksProjection(patch = {}, updatedAt = '') {
+  return {
+    instapayHandle: String(patch.instapayHandle || '').trim(),
+    paypalUrl: String(patch.paypalUrl || '').trim(),
+    updatedAt
+  }
+}
+
 export function pricingMovedSinceRead(current, expected, patch) {
   const before = expected && typeof expected === 'object' ? expected : {}
   const now = current && typeof current === 'object' ? current : {}
@@ -533,6 +544,7 @@ export default async function handler(req, res) {
         method: 'POST', headers: fsHeaders,
         body: JSON.stringify({ writes: [
           partialUpdateWrite(`${docPath}/settings/pricing`, { ...patch, updatedAt: nowIso }, curRaw ? { updateTime: curRaw.updateTime } : { exists: false }),
+          partialUpdateWrite(`${docPath}/settings/supportLinks`, supportLinksProjection(patch, nowIso)),
           partialUpdateWrite(`${docPath}/auditLog/${randomUUID()}`, {
             action: 'pricing_update', target: 'settings/pricing', by: staff.email, reason, changes: auditFields, ts: nowIso
           }, { exists: false })

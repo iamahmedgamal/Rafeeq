@@ -19,7 +19,8 @@ test('billing settings capture review, and the price of record is written by the
  // A save that moves an amount has to say why, in five characters or more, and the reason goes into the audit row.
  assert.match(block,/amountsMoved && reason\.length < 5/)
  assert.match(block,/action: 'pricing_update', target: 'settings\/pricing', by: staff\.email, reason, changes: auditFields/)
- assert.equal((block.match(/partialUpdateWrite\(/g)||[]).length,2,'price and audit row are one commit')
+ assert.equal((block.match(/partialUpdateWrite\(/g)||[]).length,3,'price, public support-links projection and audit row are one commit')
+ assert.match(block,/settings\/supportLinks.*supportLinksProjection\(patch, nowIso\)/)
  assert.ok(block.indexOf('settings/pricing')<block.indexOf(':commit'))
 })
 

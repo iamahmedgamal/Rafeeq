@@ -1,6 +1,7 @@
 import { INSTAPAY, PAYPAL } from '../config.js'
 
-// One place decides where a Pro payment goes. The dashboard saves these into settings/pricing; the app's subscribe
+// One place decides where a Pro payment goes. The dashboard saves these into settings/pricing and the API
+// projects the two destinations to settings/supportLinks for public support buttons; the app's subscribe
 // card, the website support buttons and the dashboard's approval screen all resolve them here, so neither keeps
 // its own copy of a link. A stored value is only honoured when it is an HTTPS link on the payment service's own
 // host; anything else (http, another site, a javascript: URL) falls back to the configured destination instead

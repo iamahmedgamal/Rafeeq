@@ -38,6 +38,7 @@ await env.withSecurityRulesDisabled(async c => {
   await setDoc(doc(db, 'userReports', 'ureport'), { reason: 'spam', status: 'open' })
   await setDoc(doc(db, 'presence', 'someone'), { tab: 'home', ts: 1 })
   await setDoc(doc(db, 'settings', 'pricing'), { showPlans: true, yearlyEgp: 299.99 })
+  await setDoc(doc(db, 'settings', 'supportLinks'), { instapayHandle: 'https://ipn.eg/S/x', paypalUrl: 'https://paypal.me/x' })
   await setDoc(doc(db, 'settings', 'app'), { siteTitle: 'fixture' })
   await setDoc(doc(db, 'auditLog', 'seed'), { by: 'iamahmedgamal.ag@gmail.com' })
 })
@@ -129,8 +130,15 @@ test('defect 2: the price of record cannot be written from a browser, and is sti
   await assertFails(setDoc(doc(OWNER, 'settings', 'pricing'), { showPlans: true, yearlyEgp: 1 }))
   // The other settings the dashboard does write are untouched.
   await assertSucceeds(setDoc(doc(SETTINGS, 'settings', 'app'), { siteTitle: 'changed' }))
-  // Users still see the price.
-  await assertSucceeds(getDoc(doc(GUEST, 'settings', 'pricing')))
+  // Signed-in users and settings staff still see the price; visitors and anonymous sessions do not
+  // receive the full document, only the two-link support projection.
+  await assertFails(getDoc(doc(GUEST, 'settings', 'pricing')))
+  await assertFails(getDoc(doc(ANON, 'settings', 'pricing')))
+  await assertSucceeds(getDoc(doc(account('member-pricing'), 'settings', 'pricing')))
+  await assertSucceeds(getDoc(doc(SETTINGS, 'settings', 'pricing')))
+  await assertSucceeds(getDoc(doc(GUEST, 'settings', 'supportLinks')))
+  await assertFails(setDoc(doc(SETTINGS, 'settings', 'supportLinks'), { paypalUrl: 'https://paypal.me/evil' }))
+  await assertFails(setDoc(doc(OWNER, 'settings', 'supportLinks'), { paypalUrl: 'https://paypal.me/evil' }))
   await env.withSecurityRulesDisabled(async c => {
     assert.equal((await getDoc(doc(c.firestore(), 'settings', 'pricing'))).data().yearlyEgp, 299.99)
   })

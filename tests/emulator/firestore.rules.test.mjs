@@ -51,11 +51,18 @@ test('quota hardening rejects anonymous presence and barcode-miss writes', async
 test('public settings are allowlisted and community enumeration requires a real sign-in',async()=>{
  await env.withSecurityRulesDisabled(async c=>{
   await setDoc(doc(c.firestore(),'settings','pricing'),{price:1})
+  await setDoc(doc(c.firestore(),'settings','supportLinks'),{instapayHandle:'https://ipn.eg/S/x',paypalUrl:'https://paypal.me/x'})
   await setDoc(doc(c.firestore(),'settings','privateFixture'),{internal:true})
   await setDoc(doc(c.firestore(),'communityProfiles','public-fixture'),{displayName:'fixture'})
   await setDoc(doc(c.firestore(),'usernames','public-fixture'),{uid:'public-fixture'})
  })
- await assertSucceeds(getDoc(doc(unauth,'settings','pricing')))
+ // Full pricing never reaches a visitor or an anonymous session; a real sign-in (app/dashboard) still reads it.
+ await assertFails(getDoc(doc(unauth,'settings','pricing')))
+ await assertFails(getDoc(doc(anon,'settings','pricing')))
+ await assertSucceeds(getDoc(doc(g1,'settings','pricing')))
+ // The public projection is exactly the two support links, readable by visitors and writable by no client.
+ await assertSucceeds(getDoc(doc(unauth,'settings','supportLinks')))
+ await assertFails(setDoc(doc(g1,'settings','supportLinks'),{paypalUrl:'https://paypal.me/evil'}))
  await assertFails(getDoc(doc(unauth,'settings','privateFixture')))
  for(const name of ['communityProfiles','usernames']){
   await assertSucceeds(getDoc(doc(unauth,name,'public-fixture')))
