@@ -51,7 +51,7 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
     return d.toISOString().slice(0, 10)
   })
   // The axis printed 12-09: a machine date read month-first. The dashboard has one date shape and it is words.
-  const labels = days.map(d => arDate(d))
+  const labels = days.map(d => arDate(d, { lang, time: false, year: false }))
   const dailyUsers = days.map(day => users.filter(u => String(u.firstSeen || '').slice(0, 10) === day).length)
 
   const dailyEvents = days.map(day => events.filter(e => {

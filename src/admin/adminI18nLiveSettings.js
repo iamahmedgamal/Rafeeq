@@ -142,6 +142,7 @@ export const ADMIN_EN_LIVE_SETTINGS = {
   // Values arriving through at(variable): liveReadState.js and versionRowText.js fallbacks
   "لسه ما اتقرأش": "Not read yet",
   "فشلت القراءة": "Reading failed",
+  "فاضي فعلًا": "Really empty",
   "تاريخ النشر مش مسجّل": "Publish date not recorded",
   "معرّف النسخة مش مسجّل": "Version ID not recorded",
   "اعمل معاينة للمسودة الحالية الأول، وبعدها هيتفتح النشر.": "Preview the current draft first, then publishing will unlock.",
