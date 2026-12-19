@@ -202,6 +202,23 @@ if (buildInfo.version) data.app.version = buildInfo.version
 if (buildInfo.build) data.app.build = buildInfo.build
 else if (buildInfo.version) data.app.build = ''
 const stamp = buildInfo.version ? `${esc(data.app.nameAr || data.app.name)} ${esc(buildInfo.version)}${buildInfo.build ? ` (build ${esc(buildInfo.build)})` : ''}` : ''
+// A share-alike archive the page names has to be a file a reader can open. `open-data-archive/` is a repository
+// folder, not a URL, so a small archive is copied into the published tree at build time - one copy, written from the
+// archive itself, so the published file can never say something the archive does not. The 5 MB ceiling is Ahmed's
+// (19 Dec 2026): above it the page links the repository instead of shipping the file.
+const PUBLISHED_ARCHIVE_LIMIT = 5 * 1024 * 1024
+const archiveDir = path.join(root, 'open-data-archive')
+const publishedDir = path.join(root, 'public', 'open-data')
+if (fs.existsSync(archiveDir) && !check) {
+  fs.mkdirSync(publishedDir, { recursive: true })
+  for (const entry of fs.readdirSync(archiveDir, { withFileTypes: true })) {
+    if (!entry.isFile()) continue
+    const from = path.join(archiveDir, entry.name)
+    const size = fs.statSync(from).size
+    if (size > PUBLISHED_ARCHIVE_LIMIT) continue
+    fs.copyFileSync(from, path.join(publishedDir, entry.name))
+  }
+}
 validate(data, path.relative(root, dataPath))
 const html = renderHtml(data)
 const md = renderMd(data)

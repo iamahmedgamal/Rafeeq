@@ -244,7 +244,7 @@ Product data from Open Food Facts (https://world.openfoodfacts.org), available u
 - `src/data/productsOpenFoodFacts.json`
 - `src/data/productsOffEgypt.json`
 - `src/data/productsOffEgypt622.json`
-- `open-data-archive/egypt-products-open-food-facts.json`
+- `public/open-data/egypt-products-open-food-facts.json`
 
 ## Licence texts
 
