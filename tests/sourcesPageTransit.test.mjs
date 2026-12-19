@@ -43,7 +43,7 @@ test('the bus prices are one row: the latest reading day, then the earlier ones,
   // 2026-12-12 set on 13 Dec 2026, the 2026-12-12 read left with the 2026-12-13 set on 14 Dec 2026, and the 2026-12-13
   // read left with the 2026-12-14 set on 15 Dec 2026. The 2026-12-15 set is read on one day: all 1,042 of its rows carry
   // 2026-12-15 as their own read date. The rule above still holds: the row prints the latest reading day, never a travel day.
-  assert.deepEqual(sorted, ['2026-12-16'], 'the days the data holds')
+  assert.deepEqual(sorted, ['2026-12-18'], 'the days the data holds')
   for (const t of prices.buses.dates) assert.ok(t === r.read || !r.earlier.includes(t) || reads.has(t), 'a travel day is not a reading day unless the data says it was read')
   assert.ok(!rows.some(x => x.id.startsWith('bus-prices-')), 'no per-travel-day rows')
 })
