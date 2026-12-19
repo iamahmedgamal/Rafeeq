@@ -113,6 +113,17 @@ export default function AdminGuide({ lang = 'ar' }) {
           {at('الشريط مقسّم أربع مجموعات: شغل اليوم، المستخدمون، المحتوى، التحكم. الشاشة اللي مش ظاهرة معناها إن دورك مش مسموح له بيها.')}
         </p>
       </Card>
+      {/* Muse's Guide note: a long page with no way in. Four sections, four links, one line — the dashboard already has a
+          sidebar, so a second one inside the page would be two of them. Each link jumps to its own section below. */}
+      <nav aria-label={at('محتويات الدليل')} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
+        <span className="font-bold text-nile dark:text-white">{at('المحتويات:')}</span>
+        {SECTIONS.map((section, i) => (
+          <span key={section.id} className="inline-flex items-center gap-x-2">
+            {i > 0 && <span aria-hidden="true" className="text-slate-400">·</span>}
+            <a href={`#${section.id}`} className="inline-flex min-h-11 items-center text-brand underline dark:text-mint sm:min-h-9">{at(section.title)}</a>
+          </span>
+        ))}
+      </nav>
       <Card>
         <h2 className="text-sm font-bold text-nile dark:text-white">{at('أربع حالات لكل كارت بيقرا من الخادم')}</h2>
         <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">{at('أي كارت في اللوحة بيجيب بياناته من الخادم بيمر بواحدة من الأربعة دول. السطر اللي تحت الكارت هو اللي بيقول إنت فين، ومكتوب هنا مرة واحدة عشان ميتكررش في كل شاشة:')}</p>
@@ -127,7 +138,8 @@ export default function AdminGuide({ lang = 'ar' }) {
         <p className="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">{at('«فاضي» مش معناها «فشل»: الفاضي قراية نجحت ومفيش فيها حاجة، والفشل قراية ما وصلتش. كل سطر من الأربعة بيعرّفك الخطوة اللي بعده.')}</p>
       </Card>
       {SECTIONS.map(section => (
-        <Card key={section.id}>
+        <div key={section.id} id={section.id} className="scroll-mt-24">
+        <Card>
           <h2 className="text-base font-bold text-nile dark:text-white">{at(section.title)}</h2>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{at(section.lead)}</p>
           <ul className="mt-3 space-y-3">
@@ -143,6 +155,7 @@ export default function AdminGuide({ lang = 'ar' }) {
             ))}
           </ul>
         </Card>
+        </div>
       ))}
       <Card>
         <h2 className="text-sm font-bold text-nile dark:text-white">{at('اللي محتاج كود مش إعداد')}</h2>

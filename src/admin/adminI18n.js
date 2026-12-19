@@ -761,6 +761,8 @@ export const ADMIN_EN = {
   "خلص": "done",
   "لسه ما اتقرأش": "Not read yet",
   "التفاصيل: ": "Detail: ",
+  "المحتويات:": "Contents:",
+  "محتويات الدليل": "Guide contents",
   "ملف الحساب لسه ما اتقراش، فالنقاط مش معروفة — افتح الملف لتحميلها": "This account's profile has not been read, so its points are unknown — open the file to load them",
   "آخر قراءة {time}": "Last read {time}",
   " · من الكاش": " · from cache",
