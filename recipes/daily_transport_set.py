@@ -94,6 +94,8 @@ def earliest_seats(slot):
 
 
 _ISO_WARNED = set()
+# A date, a time to the second, an optional fraction, and a zone that is REQUIRED: a bare
+# "2026-12-19T07:15:29" names no instant, so it is not accepted as one.
 ISO_SHAPE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$")
 
 
@@ -120,13 +122,28 @@ def read_iso_of(doc, label=""):
     return ""
 
 
+def as_instant(value):
+    """One recorded time as an aware datetime.
+
+    fromisoformat on Python 3.10 rejects both a trailing Z and a +HHMM zone, so the two shapes
+    the refreshes actually write would never parse and every comparison would quietly fall back
+    to text - where "2026-12-19T06:00:00Z" sorts before "2026-12-19T07:15:29+0200" even though
+    06:00Z is 08:00+02, i.e. the later instant. Normalise both shapes first.
+    """
+    text = value.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    text = re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", text)
+    return dt.datetime.fromisoformat(text)
+
+
 def earliest_iso(values):
     """The earlier of the recorded read times, compared as instants when they parse and as text when they do not."""
     usable = [v for v in values if v]
     if not usable:
         return ""
     try:
-        return min(usable, key=lambda v: dt.datetime.fromisoformat(v))
+        return min(usable, key=as_instant)
     except ValueError:
         return min(usable)
 
