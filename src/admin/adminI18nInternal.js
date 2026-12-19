@@ -49,7 +49,7 @@ export const ADMIN_EN_INTERNAL = {
   'رسالة الدعوة': 'Invite message',
   'هو كود دعوة المستخدم، وبيتستبدل بكوده لما يبعت الدعوة.': 'is the user invite code, replaced by their code when they send the invite.',
   'بطاقات السوشيال ميديا': 'Social media cards',
-  'مولّد بوست جاهز للنشر بهوية رفيق: بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع.': 'Ready-to-post generator in Rafeeq identity: makes an image to download; it is not a site setting.',
+  'بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع.': 'Makes an image you download; it is not a site setting.',
   'مولّد بطاقات السوشيال ميديا': 'Social media card generator',
   'صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.': 'Design and download an official social post in Rafeeq identity (Nile green + emerald + gold) ready for Facebook and Instagram in one click, no design software.',
   'عنوان البوست الرئيسي': 'Main post title',

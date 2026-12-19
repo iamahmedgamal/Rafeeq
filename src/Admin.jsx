@@ -1358,7 +1358,7 @@ function AdminSession({s}){
           </div>}
 
           {tab==='social'&&can(s,'settings')&&<div className="space-y-4">
-            <PageHeader title={at('بطاقات السوشيال ميديا')} subtitle={at('مولّد بوست جاهز للنشر بهوية رفيق: بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع.')} />
+            <PageHeader title={at('بطاقات السوشيال ميديا')} subtitle={at('بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع.')} />
             <div className={card+' space-y-3'}>
               <div className="grid gap-2 sm:grid-cols-2">
                 <input aria-label={at('عنوان البوست الرئيسي')} className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder={at('عنوان البوست الرئيسي')}/>
