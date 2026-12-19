@@ -32,9 +32,36 @@ jobs:
           disable-animations: true
           script: |
             bash scripts/shots.sh
+      # A screenshot file that exists but is empty is not a screenshot. On 15 Dec 2026 this job went green while four
+      # of its nine files were 0 bytes: the run reported success and handed over four files that show nothing. A green
+      # check that delivers nothing is worse than no check, so every file has to be a real picture or the job is red.
+      - name: every shot is a real picture, or the job is red
+        if: always()
+        run: |
+          set -euo pipefail
+          min=5120
+          bad=0
+          count=0
+          shopt -s nullglob
+          for f in shots/*.png; do
+            count=$((count+1))
+            size=$(stat -c%s "$f")
+            if [ "$size" -lt "$min" ]; then
+              echo "::error file=$f::${size} bytes is not a picture (minimum ${min})"
+              bad=$((bad+1))
+            fi
+          done
+          echo "shot files: ${count} · too small or empty: ${bad}"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no screenshots at all in shots/"
+            exit 1
+          fi
+          if [ "$bad" -gt 0 ]; then
+            exit 1
+          fi
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: shots-2.11.2-455
           path: shots/
-          if-no-files-found: warn
+          if-no-files-found: error
