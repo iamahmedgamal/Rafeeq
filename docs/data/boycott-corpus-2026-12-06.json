@@ -71646,6 +71646,24 @@
    "checkedAt": "2026-12-19",
    "note": "Row added 19 December 2026 from the second identification pass. Egyptian owner: the Economical Group - Kamara Happy Sweet, Qalyubia. Tawtaw biscuits are the same company, not a second brand, so both names live on this row. Egyptian ownership is not a boycott condition.",
    "tierSource": "lane-B pass 2"
+  },
+  {
+   "id": "BX736-001",
+   "name": "Dixie Mills",
+   "display": "Dixie Mills",
+   "bo": "no",
+   "action": "add",
+   "owner": "Green Meadows for Food Industries (Egypt), Sixth of October - Dixie Mills is its Egyptian label, launched 2020",
+   "sources": [
+    "https://dixie-mills.com/",
+    "https://fodlink.com/ar/dixie-mills",
+    "https://almalnews.com/2084391/"
+   ],
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Verified 19 December 2026: Dixie Mills is an Egyptian label made by Green Meadows for Food Industries (جرين ميدوز للصناعات الغذائية), Sixth of October, launched in the Egyptian market in 2020. The brand's own site, the FODlink company profile and Al-Mal's 12 November 2025 report all place the maker in Egypt, and no American, Israeli or Emirati owner or stake was found. Egyptian ownership is not a boycott condition. Caveat written by the barcode pass: the commercial registry and the shareholder structure were not examined, so this rests on the cited sources alone.",
+   "checkedAt": "2026-12-19",
+   "note": "Added 19 December 2026 from the barcode pass (squizz-22-actions): the product row 6224000698959 carried no brand, and the maker had no row in this corpus. The verdict is the Egyptian-ownership one; the caveat about the registry and the shareholders is part of the basis, not a footnote.",
+   "tierSource": "barcode pass 2026-12-19"
   }
  ],
  "batch": "BX522",

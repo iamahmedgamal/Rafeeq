@@ -24923,6 +24923,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'lane-B pass 2'
   },
   {
+    id: 'BX736-001',
+    brand: 'Dixie Mills',
+    company: 'Green Meadows for Food Industries (Egypt), Sixth of October - Dixie Mills is its Egyptian label, launched 2020',
+    tier: 'egypt-local-verified',
+    source: 'https://dixie-mills.com/',
+    checkedAt: '2026-12-19',
+    note: 'Added 19 December 2026 from the barcode pass (squizz-22-actions): the product row 6224000698959 carried no brand, and the maker had no row in this corpus. The verdict is the Egyptian-ownership one; the caveat about the registry and the shareholders is part of the basis, not a footnote.',
+    tierSource: 'barcode pass 2026-12-19'
+  },
+  {
     id: 'BX74-001',
     brand: 'Veet',
     company: 'Reckitt plc (UK)',
