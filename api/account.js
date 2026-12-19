@@ -429,7 +429,7 @@ return async function handler(req, res) {
               await fetcher(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
                 method: 'POST',
                 headers: { Authorization: `Bearer ${fcmToken}`, 'Content-Type': 'application/json' },
-                body: JSON.stringify(fcmMessage(token, 'رفيق', 'طلب حذف حسابك هيتنفذ بكرة. لو غيّرت رأيك، تقدر تلغيه من التطبيق أو الموقع لحد معاد التنفيذ.', { route: 'profile' }))
+                body: JSON.stringify(fcmMessage(token, 'طلب حذف حسابك هيتنفذ بكرة', 'لو غيّرت رأيك، تقدر تلغيه من التطبيق أو الموقع لحد معاد التنفيذ.', { route: 'profile' }))
               })
             }
           } catch { /* push is best-effort; remindedAt already prevents a repeat */ }

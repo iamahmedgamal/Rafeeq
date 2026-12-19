@@ -563,8 +563,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
       notifs.push({
         id:10000+dayIndex*5+prayerIndex,
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
-        title:`حان الآن موعد أذان ${label}`,
-        body:'رفيق معاك في كل خطوة.',
+        title:`حان الآن وقت ${label}`,
         schedule:{at,allowWhileIdle:true},
         sound:ch.sound,
         extra: { targetTab: 'worship' }
