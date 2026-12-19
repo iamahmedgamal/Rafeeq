@@ -92,7 +92,10 @@ export default function PaperGuide({ paper, service, issuer, authority = null, k
       })}
       {facts.gapFee && <p data-testid="paper-fee-unknown" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(PAPER_FEE_UNKNOWN)}</p>}
 {facts.gapFee && serviceFees.length > 0 && <div data-testid="paper-service-fees" className="mt-1 space-y-1 border-t border-slate-100 pt-1 dark:border-night-line">
-        <p className="text-xs font-bold leading-5 text-slate-600 dark:text-slate-300">{ts('الورقة نفسها ملهاش رسم منشور، لكن الخدمة اللي بتطلبها منشورة رسومها:')}</p>
+        {/* The figure belongs to the service, not to the paper: the sentence names the service and the rows carry
+            its own channel labels, and the page it was read on sits right under them. A bare number here would read
+            as the price of the paper. */}
+        <p data-testid="paper-service-fees-title" className="text-xs font-bold leading-5 text-slate-600 dark:text-slate-300">{ts('الورقة نفسها ملهاش رسم منشور. الرسوم اللي تحت دي رسوم خدمة {name} اللي بتطلبها، مش رسوم الورقة:', { name: (service && service.name) || '' })}</p>
         {serviceFees.map((row, i) => <div key={i} className="flex items-start justify-between gap-2"><span className="min-w-0 text-xs leading-5 text-slate-600 dark:text-slate-300">{row.label}</span><span className="shrink-0 text-xs font-extrabold text-brand rf-num dark:text-mint">{row.price}</span></div>)}
         {!!serviceFeeUrl && <button type="button" data-testid="paper-service-fees-source" onClick={() => onOpenAuthority && onOpenAuthority(serviceFeeUrl)} className="break-all text-start text-xs font-bold text-brand underline dark:text-mint"><bdi dir="ltr">{serviceFeeUrl}</bdi></button>}
       </div>}

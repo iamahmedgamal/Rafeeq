@@ -203,6 +203,8 @@ export const PAPER_RULES = [
   { kind: 'issued', serviceId: 'military-cert', match: /^\s*(?:أصل |صورة )?(?:شهادة (?:الجيش|التجنيد|الموقف من التجنيد)|موقف التجنيد|مستند التجنيد)/ },
   { kind: 'issued', serviceId: 'family-record', match: /^\s*(?:أصل |صورة )?(?:قيد عائلي|قيد الأسرة|مستخرج قيد عائلي)/ },
   { kind: 'issued', serviceId: 'marriage-doc', match: /^\s*(?:أصل |صورة )?(?:قسيمة زواج|وثيقة الزواج)/ },
+  // The lists write «شهادة الزواج» as often as «وثيقة الزواج»; the same catalogue service answers both.
+  { kind: 'issued', serviceId: 'marriage-doc', match: /^\s*(?:أصل |صورة )?شهادة الزواج/ },
   { kind: 'issued', serviceId: 'death-cert', match: /^\s*(?:أصل |صورة )?(?:شهادة وفاة|قسيمة وفاة)/ },
   { kind: 'issued', serviceId: 'travel-movements-cert', match: /^\s*(?:أصل |صورة )?شهادة تحركات/ },
   { kind: 'issued', serviceId: 'ration-card', match: /^\s*(?:أصل |صورة )?بطاقة التموين/ },
@@ -239,6 +241,9 @@ export const PAPER_RULES = [
   // something already in his hand.
   { kind: 'copy', match: /(?:^|\s)صورة (?:من |ضوئية )?(?:أصل )?/ },
   { kind: 'copy', match: /^\s*أصل [^،]+ (?:مع|و) ?صورة/ },
+  // «البطاقة التالفة» and its siblings are documents the person brings, not copies of something: calling them a
+  // photocopy would tell him to photograph the card he is supposed to hand over. They stay unknown until a page
+  // says where they come from (20 Dec 2026).
 
   // Things the applicant prepares.
   { kind: 'self', match: /(?:^|\s)(?:\d+ )?صور(?:ة)? (?:شمسية|ملونة|فوتوغرافية)|4×6|4x6/ },
