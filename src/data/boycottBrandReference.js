@@ -26436,10 +26436,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'MIG462-122',
     brand: 'كريم نيفيا Nivea cream',
     company: 'Beiersdorf',
-    tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d9%83%d8%b1%d9%8a%d9%85-%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea-cream/',
+    tier: 'israeli-registered-subsidiary',
+    source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194',
     checkedAt: '2026-12-19',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says. 19 December 2026: registration restored to the Beiersdorf entity registered in Israel (ALPA-BDF LTD, 515865194), with the listing page kept only for the reason.',
     tierSource: 'transcript'
   },
   {

@@ -1823,7 +1823,8 @@
    "checkedAt": "2026-12-05",
    "rulingDate": "2026-12-04",
    "tierSource": "transcript",
-   "retired_into": "BX335-001"
+   "retired_into": "BX335-001",
+   "superseded_by": "BX335-001"
   },
   {
    "id": "BX120-002",
@@ -6922,7 +6923,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Be Cleopatra is an Egyptian detergents and cosmetics factory in Old Cairo (factorya.net factory page + company LinkedIn). Egyptian-owned = NO. [Withdrawn 2026-12-06: the row rested on factorya.net and LinkedIn, both directories, and no owner-side page was found.]",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Withdrawn from the table 2026-12-06 (BX502-CLEOPATRA) on Main's instruction: a shipped verdict may not rest on a directory. Checked tonight and found no owner-side page: becleopatra.com is a natural face and body care brand with a Manial El-Roda address, not the Samannoud soap factory this row named, and the only other records are atlasdatabase, factorya.net and LinkedIn. Omit rather than guess, so the brand goes back to not_ruled and needs an owner page or a pack read.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Withdrawn from the table 2026-12-06 (BX502-CLEOPATRA) on Main's instruction: a shipped verdict may not rest on a directory. Checked tonight and found no owner-side page: becleopatra.com is a natural face and body care brand with a Manial El-Roda address, not the Samannoud soap factory this row named, and the only other records are atlasdatabase, factorya.net and LinkedIn. Omit rather than guess, so the brand goes back to not_ruled and needs an owner page or a pack read. 2026-12-19: closed with no successor - no row replaced it, so there is nothing to point at.",
    "rules": [
     "R-05",
     "R-12"
@@ -23518,7 +23519,8 @@
     "موروكان أويل"
    ],
    "tierSource": "inferred-from-note",
-   "retired_into": "BX233-004"
+   "retired_into": "BX233-004",
+   "superseded_by": "BX233-004"
   },
   {
    "id": "BX234-001",
@@ -23861,7 +23863,8 @@
    "note": "YES (verdict from BX144-CORR-001, BDS campaign page). Availability not verified to the new standard: the Egypt premium page loads but no plan price is readable in the page text, because the plan table is rendered by script. Needs the browser to read the EGP plan price before the availability sentence goes back. Retired (BX398-DUPLICATES-2, 2026-12-05): the same brand is already rowed as BX142-003, which carries the basis. This row was only visible once the checks ran over the full base and the whole range instead of the tail. Verdict unchanged either way.",
    "checkedAt": "2026-12-05",
    "tierSource": "transcript",
-   "retired_into": "BX142-003"
+   "retired_into": "BX142-003",
+   "superseded_by": "BX142-003"
   },
   {
    "id": "BX236-003",
@@ -24367,7 +24370,8 @@
    ],
    "rules_source": "written",
    "tierSource": "transcript",
-   "retired_into": "BX41-001"
+   "retired_into": "BX41-001",
+   "superseded_by": "BX41-001"
   },
   {
    "id": "BX239-006",
@@ -24397,7 +24401,8 @@
    ],
    "rules_source": "written",
    "tierSource": "transcript",
-   "retired_into": "BX41-002"
+   "retired_into": "BX41-002",
+   "superseded_by": "BX41-002"
   },
   {
    "id": "BX239-007",
@@ -25873,7 +25878,8 @@
    "rules_source": "inferred",
    "tierSource": "transcript",
    "retired_into": "BX324-004",
-   "no_name_migration": true
+   "no_name_migration": true,
+   "superseded_by": "BX324-004"
   },
   {
    "id": "BX246-002",
@@ -31581,7 +31587,8 @@
    "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Withdrawn 2026-12-06 (BX477) on Main's instruction: the row rested on amazon.eg, a tijarahub listing and a LinkedIn page, none of which is an owner or press page, so its verdict is not one this lane can stand behind. The brand returns to not_ruled until an owner page or a press report is read.",
    "tierSource": "inferred-from-note",
    "withdrawn": true,
-   "withdrawn_reason": "Withdrawn on a source ruling, not merged into another row: no owner or press page stands behind its verdict, so the name stays in not_ruled and must not resolve to a row."
+   "withdrawn_reason": "Withdrawn on a source ruling, not merged into another row: no owner or press page stands behind its verdict, so the name stays in not_ruled and must not resolve to a row.",
+   "superseded_by": "BX507-002"
   },
   {
    "id": "BX308-002",
@@ -33849,7 +33856,8 @@
    "tierSource": "transcript",
    "retirement_blocked": true,
    "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated.",
-   "retired_into": "BX188-007"
+   "retired_into": "BX188-007",
+   "superseded_by": "BX188-007"
   },
   {
    "id": "BX328-001",
@@ -34543,7 +34551,8 @@
     "R-14"
    ],
    "tierSource": "transcript",
-   "retired_into": "BX124-002"
+   "retired_into": "BX124-002",
+   "superseded_by": "BX124-002"
   },
   {
    "id": "BX331-002",
@@ -34570,7 +34579,8 @@
     "R-14"
    ],
    "tierSource": "transcript",
-   "retired_into": "BX125-005"
+   "retired_into": "BX125-005",
+   "superseded_by": "BX125-005"
   },
   {
    "id": "BX331-003",
@@ -34600,7 +34610,8 @@
    "tierSource": "transcript",
    "retirement_blocked": true,
    "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated.",
-   "retired_into": "BX188-007"
+   "retired_into": "BX188-007",
+   "superseded_by": "BX188-007"
   },
   {
    "id": "BX335-001",
@@ -37139,7 +37150,8 @@
    "tierSource": "inferred-from-note",
    "retired_into": "BX46-001",
    "no_name_migration": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "superseded_by": "BX46-001"
   },
   {
    "id": "BX47-001",
@@ -37170,7 +37182,8 @@
    "tierSource": "inferred-from-note",
    "retired_into": "BX46-001",
    "no_name_migration": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "superseded_by": "BX46-001"
   },
   {
    "id": "BX47-002",
@@ -37223,7 +37236,8 @@
    "tierSource": "inferred-from-note",
    "retired_into": "BX46-001",
    "no_name_migration": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "superseded_by": "BX46-001"
   },
   {
    "id": "BX47-004",
@@ -37255,7 +37269,8 @@
    "tierSource": "inferred-from-note",
    "retired_into": "BX299-001",
    "no_name_migration": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "superseded_by": "BX299-001"
   },
   {
    "id": "BX47-005",
@@ -37287,7 +37302,8 @@
    "tierSource": "inferred-from-note",
    "retired_into": "BX299-001",
    "no_name_migration": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "superseded_by": "BX299-001"
   },
   {
    "id": "BX47-006",
@@ -37320,7 +37336,8 @@
    "tierSource": "inferred-from-note",
    "retired_into": "BX299-001",
    "no_name_migration": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "superseded_by": "BX299-001"
   },
   {
    "id": "BX47-007",
@@ -37351,7 +37368,8 @@
    "tierSource": "inferred-from-note",
    "retired_into": "BX299-001",
    "no_name_migration": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "superseded_by": "BX299-001"
   },
   {
    "id": "BX47-008",
@@ -40038,7 +40056,8 @@
    "action": "retire",
    "checkedAt": "2026-12-05",
    "tierSource": "transcript",
-   "retired_into": "BX260-004"
+   "retired_into": "BX260-004",
+   "superseded_by": "BX260-004"
   },
   {
    "id": "BX67-004",
@@ -40053,7 +40072,8 @@
    "action": "retire",
    "checkedAt": "2026-12-05",
    "tierSource": "transcript",
-   "retired_into": "BX260-003"
+   "retired_into": "BX260-003",
+   "superseded_by": "BX260-003"
   },
   {
    "id": "BX67-005",
@@ -40068,7 +40088,8 @@
    "action": "retire",
    "checkedAt": "2026-12-05",
    "tierSource": "transcript",
-   "retired_into": "BX260-005"
+   "retired_into": "BX260-005",
+   "superseded_by": "BX260-005"
   },
   {
    "id": "BX67-006",
@@ -40211,7 +40232,8 @@
    "action": "retire",
    "checkedAt": "2026-12-05",
    "tierSource": "transcript",
-   "retired_into": "BX244-006"
+   "retired_into": "BX244-006",
+   "superseded_by": "BX244-006"
   },
   {
    "id": "BX68-002",
@@ -40229,7 +40251,8 @@
    "action": "retire",
    "checkedAt": "2026-12-05",
    "tierSource": "transcript",
-   "retired_into": "BX244-003"
+   "retired_into": "BX244-003",
+   "superseded_by": "BX244-003"
   },
   {
    "id": "BX68-003",
@@ -40247,7 +40270,8 @@
    "action": "retire",
    "checkedAt": "2026-12-05",
    "tierSource": "transcript",
-   "retired_into": "BX245-005"
+   "retired_into": "BX245-005",
+   "superseded_by": "BX245-005"
   },
   {
    "id": "BX68-004",
@@ -45959,7 +45983,8 @@
    "display": "7UP, Pepsi",
    "withdrawn": true,
    "withdrawal_reason": "The brand field holds two brands, 7UP and Pepsi, and a row that is two brands can only carry one verdict, so a 7UP bottle matching it would get Pepsi's answer. Pepsi has its own row (BX401-001); 7UP has none yet. (BX524-C)",
-   "no_name_migration": true
+   "no_name_migration": true,
+   "superseded_by": "BX401-001"
   },
   {
    "id": "MIG462-002",
@@ -46177,7 +46202,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Bake rollz",
-   "retired_into": "BX75-005"
+   "retired_into": "BX75-005",
+   "superseded_by": "BX75-005"
   },
   {
    "id": "MIG462-010",
@@ -46347,7 +46373,8 @@
    "tierSource": "inferred-from-note",
    "display": "Chipita",
    "withdrawn": true,
-   "withdrawal_reason": "Chipita is a company, and the packs it makes in Egypt carry 7Days and Bake Rolls, which have their own rows. The name Chipita is not printed on a product a shopper holds."
+   "withdrawal_reason": "Chipita is a company, and the packs it makes in Egypt carry 7Days and Bake Rolls, which have their own rows. The name Chipita is not printed on a product a shopper holds.",
+   "superseded_by": "BX274-001"
   },
   {
    "id": "MIG462-016",
@@ -46795,7 +46822,8 @@
    "display": "Froneri",
    "withdrawal_reason": "Froneri is the ice-cream joint venture, not a brand; its Egyptian products carry the Nestle and Cadbury brand names, which have their own rows.",
    "retired_into": "BX601-066",
-   "needs_review": false
+   "needs_review": false,
+   "superseded_by": "BX601-066"
   },
   {
    "id": "MIG462-031",
@@ -47158,7 +47186,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Johnson's",
-   "retired_into": "BX57-002"
+   "retired_into": "BX57-002",
+   "superseded_by": "BX57-002"
   },
   {
    "id": "MIG462-045",
@@ -47438,7 +47467,8 @@
    "tierSource": "transcript",
    "display": "Mcvitiee",
    "retired_into": "BX83-001",
-   "no_name_migration": true
+   "no_name_migration": true,
+   "superseded_by": "BX83-001"
   },
   {
    "id": "MIG462-055",
@@ -47675,7 +47705,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Nesstle",
-   "retired_into": "MIG462-065"
+   "retired_into": "MIG462-065",
+   "superseded_by": "MIG462-065"
   },
   {
    "id": "MIG462-063",
@@ -47903,7 +47934,8 @@
    "tierSource": "transcript",
    "display": "PepsiCo Inc.",
    "retired_into": "BX89-001",
-   "no_name_migration": true
+   "no_name_migration": true,
+   "superseded_by": "BX89-001"
   },
   {
    "id": "MIG462-070",
@@ -48320,7 +48352,8 @@
    ],
    "tierSource": "transcript",
    "display": "Safi",
-   "retired_into": "BX128-001"
+   "retired_into": "BX128-001",
+   "superseded_by": "BX128-001"
   },
   {
    "id": "MIG462-083",
@@ -48427,7 +48460,8 @@
    "tierSource": "transcript",
    "display": "The Coca-Cola Company",
    "retired_into": "BX199-001",
-   "no_name_migration": true
+   "no_name_migration": true,
+   "superseded_by": "BX199-001"
   },
   {
    "id": "MIG462-087",
@@ -48715,7 +48749,7 @@
    "sources": [
     "https://www.waitrose.com/ecom/products/no1-chablis/274884-833672-833673"
    ],
-   "note": "Waitrose is a United Kingdom grocery chain with no Egyptian store; the cited page is its own online shop. (BX523-A)",
+   "note": "Waitrose is a United Kingdom grocery chain with no Egyptian store; the cited page is its own online shop. (BX523-A) 2026-12-19: closed with no successor - no row replaced it, so there is nothing to point at.",
    "tier": "owner-ruling",
    "tier_basis": "YES. Main's own-label rule of 6 December 2026: own-label commissioning counts as production. Waitrose's own product page for No.1 Chablis states it is made exclusively for Waitrose & Partners by J. Moreau & Fils and carries the label 'Waitrose own label' (waitrose.com, read live 6 December 2026). The catalogue read is waitrose.com. John Lewis Partnership owns Waitrose.",
    "checkedAt": "2026-12-06",
@@ -48915,7 +48949,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "cadbyry",
-   "retired_into": "BX77-002"
+   "retired_into": "BX77-002",
+   "superseded_by": "BX77-002"
   },
   {
    "id": "MIG462-103",
@@ -49476,11 +49511,13 @@
    "owner": "Beiersdorf",
    "action": "add",
    "sources": [
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
     "https://albadeel.org/%d9%83%d8%b1%d9%8a%d9%85-%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea-cream/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
-   "tier": "albadeel-boycott-list",
-   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Nivea cream page, read on 19 December 2026, marks it boycotted because it is a product of the German Beiersdorf company, Germany is among the states backing the Zionist entity, and Beiersdorf also invests in Israeli startups. The page that used to be cited, Beiersdorf's note on non-controlling interests, said nothing about Israel; it was replaced and the tier now matches what the source actually says, which is the listing, not a registered Israeli subsidiary.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says. 2026-12-19: registration restored to the Beiersdorf entity registered in Israel (ALPA-BDF LTD, 515865194), with the listing page kept only for the reason.",
+   "tier": "israeli-registered-subsidiary",
+   "tier_basis": "YES. Two sourced steps. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests - the Beiersdorf entity registered in Israel, which is the same registration the other Beiersdorf rows in this reference rest on. Step two, the reason: albadeel's Nivea cream page, read on 19 December 2026, marks the brand boycotted because it is a product of the German Beiersdorf company, Germany is among the states backing the entity, and Beiersdorf also invests in Israeli startups.",
    "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -49500,8 +49537,8 @@
    "rulingSourceFamily": "Beiersdorf",
    "reasonCriterion": "Israeli stake: the page states in its own words that Beiersdorf holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "كريم نيفيا Nivea cream؟ لأنها من منتجات شركة بايرسدورف الألمانية ، وبالإضافة إلى أن ألمانيا من أكثر الدول دعمًا للكيان الصهيوني، فإن شركة بايرسدورف أيضًا تستثمر بشركات ناشئة إسرائيلية. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل",
-   "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Nivea cream."
+   "sourceGrade": "government register (Israel) + filing + boycott-list",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report note naming Alpa-BDF, and the albadeel Nivea page for the reason."
   },
   {
    "id": "MIG462-123",
@@ -50443,7 +50480,8 @@
     "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000371074"
    ],
    "checkedAt": "2026-12-06",
-   "note": "Retired the same day it was written (BX525-TM-04): collapsed into BX284-003 instead of standing as a second row. Egyptian trademark records name one registrant for both lines, شركة هارفست فودز - شركة مساهمة مصرية, holding هارفست فوودز in class 30 (EG/352821, 2017) and in class 29, where canned foul and fasolia sit (EG/268047, 2011; EG/371073 and EG/371074, 2018). Same registrant, same verdict, one row. Do not split it again for being a different product: a second row folds to the same brand key and is shadowed by BX284-003 in the app's lookup, so it would answer with the other row's verdict without saying so."
+   "note": "Retired the same day it was written (BX525-TM-04): collapsed into BX284-003 instead of standing as a second row. Egyptian trademark records name one registrant for both lines, شركة هارفست فودز - شركة مساهمة مصرية, holding هارفست فوودز in class 30 (EG/352821, 2017) and in class 29, where canned foul and fasolia sit (EG/268047, 2011; EG/371073 and EG/371074, 2018). Same registrant, same verdict, one row. Do not split it again for being a different product: a second row folds to the same brand key and is shadowed by BX284-003 in the app's lookup, so it would answer with the other row's verdict without saying so.",
+   "superseded_by": "BX284-003"
   },
   {
    "id": "BX508-001",
@@ -59600,7 +59638,8 @@
    "tierSource": "verdict pass 17 Dec 2026 (BX702)",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Daco Bello's own site states the 1974 French company and the French almond chain; confidence high",
-   "retired_into": "BX541-035"
+   "retired_into": "BX541-035",
+   "superseded_by": "BX541-035"
   },
   {
    "id": "BX702-004",
@@ -59624,7 +59663,8 @@
    "tierSource": "verdict pass 17 Dec 2026 (BX702)",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Agrovim's own ILIADA page; confidence high",
-   "retired_into": "BX424-004"
+   "retired_into": "BX424-004",
+   "superseded_by": "BX424-004"
   },
   {
    "id": "BX702-005",
@@ -59855,7 +59895,8 @@
    "tierSource": "verdict pass 17 Dec 2026 (BX705)",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "The company's own Arabic site naming the Al-Aqel group; confidence medium-high",
-   "retired_into": "BX511-016"
+   "retired_into": "BX511-016",
+   "superseded_by": "BX511-016"
   },
   {
    "id": "BX705-003",
@@ -71671,7 +71712,8 @@
    "checkedAt": "2026-12-19",
    "note": "RETIRED 19 December 2026, duplicate: BX320-003 already answers Dixie Mills with the same verdict (no) and the same tier (Egyptian ownership, Green Meadows for Food Industries, Sixth of October). Two rows for one brand and one verdict let one row cover the other, which the reference test refuses. The three sources this row carried were folded into BX320-003 before the retirement, so nothing is lost.",
    "tierSource": "barcode pass 2026-12-19",
-   "retired_into": "BX320-003"
+   "retired_into": "BX320-003",
+   "superseded_by": "BX320-003"
   }
  ],
  "batch": "BX522",
