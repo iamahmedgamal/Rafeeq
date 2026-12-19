@@ -13,6 +13,10 @@ import { requireStaff } from './_auth.js'
 import { PACK_CLASSES } from '../src/utils/packManifest.js'
 import { sanitizeRows, TRANSIT_TYPES } from '../src/utils/packValidation.js'
 import { liveConfiguration } from '../src/utils/liveControl.js'
+// The transit networks the pack carries beside the rows, generated from the same source the app's floor file is built
+// from (`scripts/build-transit-pack-networks.mjs`). A pack without them answers a replacing reader with nothing: the
+// metro, LRT and monorail, train and superjet screens go empty on a device that prefers the pack over its own file.
+import { TRANSIT_PACK_NETWORKS, TRANSIT_PACK_NETWORK_KEYS } from './transitPackNetworks.js'
 
 // A manifest changes when the owner publishes, which is rare; five minutes of edge caching costs nothing and keeps
 // the Firestore read count flat.
@@ -102,6 +106,12 @@ export const BUNDLED_KEYS = Object.freeze({
   services: ['BUILTIN', 'EMERGENCY'],
   transitData: ['meta', 'sources', 'cta_lines', 'collective_minibus_lines', 'stops', 'gtfs_routes', 'fares_official']
 })
+// The second half of the transit body: the network keys. They are not rows and not derivable from one - a station is
+// not a row the collection holds - so they travel from the source the device's own floor file is written from.
+export const NETWORK_KEYS = TRANSIT_PACK_NETWORK_KEYS
+// A stored pack body is one Firestore field, and a document is capped at 1 MiB. A body that does not fit is refused
+// at render time, where the reason can name the class, rather than at write time where the failure names nothing.
+export const PACK_BODY_LIMIT = 900000
 
 // `type` is the operator label on a bus row and the kind on a hub, station or train, so those four kind words are the
 // only values that are not an operator name.
@@ -173,6 +183,9 @@ export function bundledView(name, docs, publishedAt) {
   return {
     meta: { built: String(publishedAt || '').slice(0, 10) },
     sources: {},
+    // The networks ride beside the rows: a reader that looks for `LRT_AND_MONORAIL` before it looks for rows finds the
+    // whole network instead of an empty container, whichever shape it prefers.
+    ...TRANSIT_PACK_NETWORKS,
     cta_lines: cta.map(ctaLineFromRow),
     collective_minibus_lines: collective.map(row => ({ line: clean(row?.no) || clean(row?.targetNo), route_ar: clean(row?.route) })),
     stops: stops.map(stopFromRow),
@@ -301,8 +314,15 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
     // no rows look like a class the owner emptied on purpose. A class the manifest does not name is already handled on
     // the device: packClient answers 'not-published' and the read falls through to Firestore and then the built-ins.
     if (!body.rows.length) continue
+    const stored = JSON.stringify(body)
+    if (stored.length > PACK_BODY_LIMIT) {
+      // Not truncated and not stored half: a body over the document limit leaves the class out of the manifest and
+      // says why, because a pack that looks published and answers with half the data is worse than no pack.
+      dropped.push({ class: name, id: '', name, reason: 'body-too-large', bytes: stored.length })
+      continue
+    }
     packs[name] = version
-    writes.push({ path: packDocPath(name, version), data: { class: name, version, publishedAt, body: JSON.stringify(body) } })
+    writes.push({ path: packDocPath(name, version), data: { class: name, version, publishedAt, body: stored } })
   }
   for (const name of PACK_DOCUMENTS) {
     if (scope && !scope.includes(name)) continue
