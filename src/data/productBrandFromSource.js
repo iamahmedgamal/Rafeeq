@@ -5308,4 +5308,28 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. Obour Land's own product page lists \"Soft cheese with Cheddar Cheese 500gm (Size 500 gm x 12; Flavor: Cheddar)\", and the catalogue name reads \"عبورلاند جبنة شيدر 500جرام بلتيتن\". The verdict comes from the brand row BX284-001, not from this page.",
   },
+{
+    gtin: "6224008637363",
+    brand: "Lamar",
+    source: "https://www.lamaregypt.com/ar/products",
+    readDate: '2026-12-19',
+    evidence: 'brand own product listing names this line',
+    note: "Catalogue row had no brand. The brand's own page names the line \"عصير أناناس\", and the catalogue name reads \"لمار عصير اناناس\". The verdict comes from the brand row BX82-001, not from this page.",
+  },
+{
+    gtin: "6223003693961",
+    brand: "Bashayer",
+    source: "https://sakrgroup.net/brands/bashayer/",
+    readDate: '2026-12-19',
+    evidence: 'brand own product listing names this line',
+    note: "Catalogue row had no brand. The brand's own page names the line \"Bashayer apple juice (the page lists apple among the Bashayer juice flavours)\", and the catalogue name reads \"Bashayer apple\". The verdict comes from the brand row BX421-001, not from this page.",
+  },
+{
+    gtin: "6223003694067",
+    brand: "Bashayer",
+    source: "https://sakrgroup.net/brands/bashayer/",
+    readDate: '2026-12-19',
+    evidence: 'brand own product listing names this line',
+    note: "Catalogue row had no brand. The brand's own page names the line \"Bashayer mango juice (the page lists mango among the Bashayer juice flavours)\", and the catalogue name reads \"Mango bashayer fruit drink\". The verdict comes from the brand row BX421-001, not from this page.",
+  },
 ]
