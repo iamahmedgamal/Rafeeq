@@ -88,6 +88,8 @@ import {cairoDay} from './utils/dailyCards'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
+import PaperGuide from './components/PaperGuide'
+import {PAPER_ISSUERS,paperIssuer,paperOf} from './utils/paperGuide'
 import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from './utils/appContent'
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
@@ -181,7 +183,9 @@ const SVC_CATS={
   'ضرائب وأعمال':['tax-card','tax-card-extract','commercial-reg','gafi-company','e-invoice-receipt','work-permit','practice-license','skill-measure-cert','real-estate-tax','income-tax','iscore-bounced-cheques','iscore-credit-report','gafi-dsid3','gafi-dsid6'],
   'عدادات وفواتير':['smart-electricity-meter','power-bill-installment','water-meter-install','electricity-tariff','water-tariff','fuel-prices']
 }
-const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد عائلي','family-record'],['زواج','marriage-doc'],['وفاة','death-cert'],['فيش','criminal-record'],['تجنيد','military-cert'],['جيش','military-cert'],['تأمين','insurance'],['جواز','passport'],['رخصة','driving'],['تموين','ration-card'],['إقامة','address-change']]
+// Which paper is issued by which service: one table in utils/paperGuide.js, read by the estimate, the
+// «محتاج ورق تاني الأول؟» fold and the paper page alike.
+const DOC_DEPS=PAPER_ISSUERS
 
 const lsJ=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}}
 const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
@@ -200,7 +204,7 @@ function ClampText({text,limit=220}){
   return <>{open?full:full.slice(0,limit).trimEnd()+'… '}<button type="button" onClick={()=>setOpen(v=>!v)} className="font-bold text-brand dark:text-mint">{open?'اقفل':'اقرا الباقي'}</button></>
 }
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
-  const [itemsBase,setItems]=useState(()=>BUILTIN.map(row=>latinDigitsDeep(row))),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list'),[placesAsk,setPlacesAsk]=useState(0)
+  const [itemsBase,setItems]=useState(()=>BUILTIN.map(row=>latinDigitsDeep(row))),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list'),[placesAsk,setPlacesAsk]=useState(0),[paper,setPaper]=useState(null)
   const [cloudFields,setCloudFields]=useState({})
   const [q,setQ]=useState(''),[cat,setCat]=useState(ts('الكل')),[catOpen,setCatOpen]=useState(false)
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
@@ -248,6 +252,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
   const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
+  // The paper page (19 Dec): a paper row used to be a tick box and a dead end — where the paper comes from, how it
+  // is issued and what it costs were only reachable through the «محتاج ورق تاني الأول؟» fold, and only for the
+  // papers that fold listed. The row itself now opens the three answers, from the checklist, the conditional
+  // papers fold and the missing papers in «مشاويري», so every paper in the app has the same page behind it.
+  const openPaper=(s,v,doc,from='list')=>{const p=paperOf(doc);setPaper({svcId:s?s.id:'',svcName:s?s.name:'',caseName:v?v.name:'',text:p.text,if:p.if,condition:p.condition,from});setView('paper')}
   const varsOf=s=>VARIANTS[s.id]||[]
   const curVarOf=s=>varsOf(s).find(v=>v.id===varPick[s.id])
   const docsRaw=(s,v)=>(v&&v.docs)||s.docs||[],docsOf=tripDocs,stepsOf=(s,v)=>{const rs=s.steps||[],vs=(v&&v.steps)||[];return vs.length>rs.length?vs:rs},feesOf=(s,v)=>feeRowsForReader((v&&v.fees)||s.fees||[])
@@ -298,11 +307,18 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <p className="text-slate-500">{rows.some(r=>r.feePicked)?ts('الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.'):ts('الرقم تقديري على الفئة الافتراضية، والأسعار بتتغير فراجعها قبل الدفع.')}</p>
         <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?ts('مش محسوب للحالة المحذوفة'):total+ts(' ج.م'))+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?ts('غير متاحة للحالة المحذوفة'):Object.keys(missing).length?Object.keys(missing).join(ts('، ')):ts('كل الأوراق جاهزة'))+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:ts('مشاويري من رفيق'),text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>{ts('مشاركة مشواري واتساب')}</button>
         <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?ts('الأوراق الناقصة: غير متاحة للحالة المحذوفة'):ts('الأوراق الناقصة ({count})', {count: Object.keys(missing).length})}</p>
-          {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
-            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ts(' (مطلوبة في {count})', {count: arCount(ss.length,REQUIRED_TRIP_COUNT)})}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('إزاي أطلعها؟')}</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?ts('قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.'):ts('كل الأوراق جاهزة معاك.')}</p>}
+          {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>
+            <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ts(' (مطلوبة في {count})', {count: arCount(ss.length,REQUIRED_TRIP_COUNT)})}</span><button type="button" onClick={()=>openPaper(null,null,d,'trips')} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('إزاي أطلعها؟')}</button></li>)}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?ts('قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.'):ts('كل الأوراق جاهزة معاك.')}</p>}
         </div></div>}
     </div>}
 
+  if(view==='paper'&&paper){
+    const askService=paper.svcId?byId(paper.svcId):null
+    // The issuing record is the paper's own service in this catalogue; without one the page says which of the
+    // three answers the authority does not publish rather than inventing any of them.
+    const issuer=paperIssuer(paper.text,paper.svcId,byId)
+    return <PaperGuide paper={paper} service={askService} issuer={issuer} onBack={()=>setView(paper.from==='trips'?'trips':'list')} onOpenService={id=>{setView('list');goSvc(id)}}/>
+  }
   const cur=openId?byId(openId):null
   if(cur){
     const vs=varsOf(cur),v=curVarOf(cur)
@@ -441,28 +457,34 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
               </div>
               <ul className="divide-y divide-slate-100 dark:divide-night-line">
                 {main.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
-                  <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
+                  <button type="button" aria-pressed={r.checked} aria-label={ts('علّم على الورقة')} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-h-11 min-w-11 shrink-0 items-start justify-center pt-1">
                     {r.checked
-                      ?<span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
-                      :<span className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
-                    <span className="min-w-0">
+                      ?<span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
+                      :<span className="h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
+                  </button>
+                  <button type="button" data-testid="paper-open" onClick={()=>openPaper(cur,v,r.d,'list')} className="flex min-w-0 flex-1 items-start gap-1 text-right">
+                    <span className="min-w-0 flex-1">
                       {r.iff&&<span className="block text-xs font-bold leading-5 text-brand-ink dark:text-mint">{r.iff}</span>}
                       <span className={'block text-xs font-bold leading-5 '+(r.checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{r.nm}</span>
                       {docCondition(docsRaw(cur,v)[r.i])&&<span className="mt-0.5 block text-xs font-normal leading-4 text-slate-500 dark:text-slate-400">{docCondition(docsRaw(cur,v)[r.i])}</span>}
                     </span>
+                    <ChevronLeft size={14} className="mt-1 shrink-0 text-slate-400 dark:text-slate-500"/>
                   </button>
                 </li>)}
               </ul>
               {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':ts('المصدر: '))}{n.title}{lang==='en'?' on ':ts(' · آخر مراجعة ')}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
               {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">أوراق زيادة لحالتك ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
-                  <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
+                  <button type="button" aria-pressed={r.checked} aria-label={ts('علّم على الورقة')} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-h-11 min-w-11 shrink-0 items-start justify-center pt-1">
                     {r.checked
-                      ?<span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
-                      :<span className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
-                    <span className="min-w-0">
+                      ?<span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
+                      :<span className="h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
+                  </button>
+                  <button type="button" data-testid="paper-open" onClick={()=>openPaper(cur,v,r.d,'list')} className="flex min-w-0 flex-1 items-start gap-1 text-right">
+                    <span className="min-w-0 flex-1">
                       <span className="block text-xs font-bold leading-5 text-brand-ink dark:text-mint">{r.iff}</span>
                       <span className={'block text-xs leading-5 '+(r.checked?'text-slate-400 line-through':'text-slate-600 dark:text-slate-300')}>{r.nm}</span>
                     </span>
+                    <ChevronLeft size={14} className="mt-1 shrink-0 text-slate-400 dark:text-slate-500"/>
                   </button>
                 </li>)}</ul></details>}
               {depRows.length>0&&<details data-testid="service-docs-deps" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">محتاج ورق تاني الأول؟ ({depRows.length})</summary><div className="mt-2 space-y-1">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('افتحها')}</button></div>)}</div></details>}
