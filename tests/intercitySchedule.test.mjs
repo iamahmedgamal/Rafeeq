@@ -7,7 +7,8 @@ import { scheduleLine } from '../src/utils/intercitySchedule.js'
 // never published. The sentence follows the value, not the date stamp.
 test('a value with a clock time keeps its label', () => {
   assert.equal(scheduleLine({ schedule: 'قيام 00:01 (عينة 27 نوفمبر)', scheduleVerifiedAt: '2026-11-26' }), 'الموعد المسجّل: قيام 00:01 (عينة 27 نوفمبر)')
-  assert.equal(scheduleLine({ schedule: 'قيام 07:30' }), 'موعد غير مؤكد (اتأكد من الشركة): قيام 07:30')
+  // 19 Dec 2026: the label on an unverified time is a step now («موعد من الشركة — راجعها»), not a word of doubt.
+  assert.equal(scheduleLine({ schedule: 'قيام 07:30' }), 'موعد من الشركة — راجعها: قيام 07:30')
 })
 
 test('a ride count is never printed as a recorded time', () => {

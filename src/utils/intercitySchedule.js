@@ -9,7 +9,7 @@ export function scheduleLine(row) {
   const value = String(row?.schedule || '').trim()
   const verified = !!row?.scheduleVerifiedAt
   if (!value) return 'مفيش موعد مسجّل — راجع الشركة'
-  if (CLOCK.test(value)) return `${verified ? 'الموعد المسجّل' : 'موعد غير مؤكد (اتأكد من الشركة)'}: ${value}`
+  if (CLOCK.test(value)) return `${verified ? 'الموعد المسجّل' : 'موعد من الشركة — راجعها'}: ${value}`
   if (NOT_A_TIME.test(value)) return 'مفيش موعد مسجّل — راجع الشركة'
   return `مفيش موعد بالدقيقة، وموقع الشركة بيقول: ${value}`
 }

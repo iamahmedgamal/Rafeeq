@@ -113,8 +113,8 @@ export function enrSampleNote(train){
 export function enrRecordFlag(train){
   if(train?.sampleDate)return ''
   const no=trainNumber(train?.no)
-  if(no==='2032')return 'غير مؤكد: الرقم أو الموعد'
-  if(no==='2026'&&/^القاهرة/.test(String(train?.line||'')))return 'غير مؤكد: الرقم أو الاتجاه'
-  if(no==='965'&&/المنصورة/.test(String(train?.line||'')))return 'الدرجة غير مؤكدة'
+  if(no==='2032')return 'راجع الشركة: الرقم أو الموعد'
+  if(no==='2026'&&/^القاهرة/.test(String(train?.line||'')))return 'راجع الشركة: الرقم أو الاتجاه'
+  if(no==='965'&&/المنصورة/.test(String(train?.line||'')))return 'راجع الشركة: الدرجة مش مؤكدة'
   return ''
 }

@@ -31,7 +31,7 @@ export function busProvenanceKey(row) {
 
 export function busProvenanceNote(row) {
   if (!row) return ''
-  if (row.contentEdit) return 'التشغيل الحالي غير مؤكد، راجع الجهة قبل التحرك.'
+  if (row.contentEdit) return 'التشغيل الحالي مش من الجهة — راجعها قبل التحرك.'
   if (row.sourceDateUnrecorded === true)
     return 'مسار من صفحة حي رسمية من غير تاريخ نشر، مش تأكيد تشغيل حالي.'
   return 'مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.'

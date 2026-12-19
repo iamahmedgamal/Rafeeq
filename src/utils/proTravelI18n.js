@@ -114,7 +114,7 @@ export const EN_PRO_TRAVEL_CHROME = {
   "تعذر إتمام الشراء دلوقتي": "The purchase could not be completed right now",
   "خطأ": "Error",
   "تعذر الاتصال بالخادم": "Could not connect to the server",
-  "تعذر تحميل رصيدك والمكافآت. الرصيد غير مؤكد. أعد التحميل قبل أي استبدال.": "Your balance and rewards could not be loaded. The balance is unconfirmed; reload before redeeming anything.",
+  "تعذر تحميل رصيدك والمكافآت. الرصيد مش متاح دلوقتي — أعد التحميل قبل أي استبدال.": "Your balance and rewards could not be loaded. The balance is unconfirmed; reload before redeeming anything.",
   "تعذر تحميل رصيدك والمكافآت.": "Your balance and rewards could not be loaded.",
   "تعذر تحميل الترتيب.": "The leaderboard could not be loaded.",
   "تعذر إتمام العملية. جرّب تاني.": "The action could not be completed. Try again.",

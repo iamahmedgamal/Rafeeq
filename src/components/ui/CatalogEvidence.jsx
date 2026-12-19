@@ -4,7 +4,7 @@ import { arDate } from '../../utils/dateFormat'
 const labels={
   recorded:['مراجعة مسجّلة','Review recorded'],
   stale:['مراجعة قديمة · محتاجة تحديث','Older review · update needed'],
-  unknown:['المصدر أو تاريخ المراجعة غير مؤكد','Source or review date unconfirmed']
+  unknown:['راجع المصدر قبل ما تعتمد على الرقم','Source or review date unconfirmed']
 }
 
 export default function CatalogEvidence({record,lang='ar',suppressUnknown=false}) {
