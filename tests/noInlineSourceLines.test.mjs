@@ -92,8 +92,24 @@ test('the screens cleaned for item 13 carry their «المصادر» control', (
 // The shape rule found more than the field list did: these screens still print a link of their own. Every one of them
 // needs a decision - is this debt, or is the link the screen's job? - before anything is removed. OfficialSources is
 // the sources page itself, and VaccineEvidence and TransferTips cite an official source inside medical and transport
-// copy; those are not the same as a source beside every row. A count may only go down, a file that reaches zero
+// copy; those are not the same as a source beside every row.
+//
+// 19 December 2026: VaccineEvidence.jsx no longer exists - it went with the health hub in 2c7670a6 - so the medical
+// citation this note used to protect has no screen to protect today. If medical copy starts citing a source again, the
+// exemption is a named entry in EXEMPT below, with its reason, and not a silent gap. A count may only go down, a file that reaches zero
 // leaves the list, and a screen that is not on this list must print nothing.
+// Exempt by name and reason, never by luck (Ahmed, 19 December 2026): a rule that lets a link through by accident is the
+// same defect as one that misses it. The next person who writes «المصدر» beside the licence must find a line here that
+// says why it stays, not a gap they have to guess at.
+const EXEMPT = [
+  {
+    // The ODbL credit line is not a citation beside a row: the licence itself requires the attribution and the link to
+    // the licence text, so removing it would break the terms the product data is published under.
+    reason: 'licence: the ODbL attribution the product data is published under requires this link',
+    matches: (tag) => /href="https:\/\/opendatacommons\.org\/licenses\/odbl\//.test(tag),
+  },
+]
+
 const KNOWN = new Map([
     ['Abroad.jsx', 1],
     ['BrandReference.jsx', 3],
@@ -110,11 +126,14 @@ const KNOWN = new Map([
 test('no screen prints a link to a source beside a row, whatever the field is called', () => {
   const files = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isFile() && /\.jsx$/.test(e.name)).map(e => e.name)
   const leaks = []
+  const exemptHits = new Map()
   for (const f of files) {
     const src = read(f)
     for (const m of src.matchAll(/<a\b[\s\S]{0,320}?<\/a>/g)) {
       const tag = m[0]
       if (/href=\{(?:telHref|placeMapUrl|mailto|`https:\/\/www\.google\.com\/maps)/.test(tag)) continue
+      const exempt = EXEMPT.find((e) => e.matches(tag))
+      if (exempt) { exemptHits.set(exempt.reason, (exemptHits.get(exempt.reason) || 0) + 1); continue }
       const href = tag.match(/href=\{([^}]*)\}/)
       const named = href && /[Ss]ource|brandHost|sourceHost/.test(href[1])
       const worded = /(?:^|[^\w])(?:المصدر|Source)(?:[^\w]|$)/.test(tag.replace(/<[^>]*>/g, '')) || /brandHost|sourceHost/.test(tag)
@@ -133,4 +152,8 @@ test('no screen prints a link to a source beside a row, whatever the field is ca
   assert.deepEqual(grew, [], 'these screens gained a source link beside a row')
   const stale = [...KNOWN.keys()].filter(f => !seen.has(f))
   assert.deepEqual(stale, [], 'these screens hold no source link any more, so drop them from the list')
+  // A named exemption that no longer matches anything is dead weight in the same way a stale KNOWN entry is: it tells
+  // the next reader a link is protected when it is not. The licence line has to still be there for it to be exempt.
+  const deadExemptions = EXEMPT.filter((e) => !exemptHits.has(e.reason)).map((e) => e.reason)
+  assert.deepEqual(deadExemptions, [], 'a named exemption matches nothing in the screens any more; drop it or fix it')
 })
