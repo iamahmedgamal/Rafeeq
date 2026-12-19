@@ -39,3 +39,17 @@ The 2026-12-06 defect: every row carried its own correct dates, and `routePriceL
 row label was honest. The section header above it printed the top-level scalar dates, which were the bus values, so
 the same screen said 2026-12-07 over rows dated 2026-12-02. A review that checked either level alone passed it.
 When a screen prints a date, check the row label and the section header against each other.
+
+## Seats are a snapshot, never "available now"
+
+`seatsAvailable` on a train row is what the operator's own answer said at `priceFetchedAt`, not a live count: 72% of
+the 2026-12-21 rows carry 0 simply because the read happened before those seats went on sale. A screen that shows it
+must print it with the day it was read ("آخر قراءة" + the date). Never «متاح الآن», never a bare number.
+
+`trainTypeAr` is absent, not null, in the 2026-12-19 set. A reader must tolerate the key being missing rather than
+checking for null: `journey.trainTypeAr && …` and `.filter(Boolean)` are the pattern in
+`src/components/RailJourneyFinder.jsx`.
+
+The trains are dated sets under `meta.sets.trainsByDate`, one per travel day, and the header `trains.total` /
+`trains.origins` still describe the 2026-12-19 set for readers that have not moved. `TransportPrices.jsx` and
+`RailJourneyFinder.jsx` read the header today, so a newer day is in the data and not yet on the screen.
