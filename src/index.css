@@ -177,7 +177,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Public website */
 .rf-landing { min-height: 100vh; overflow: hidden; background: var(--rf-bg); color: var(--rf-ink); }
-.rf-site-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: auto; padding: 14px 24px; background: color-mix(in srgb, var(--rf-bg) 92%, transparent); backdrop-filter: blur(16px); }
+/* WebView 91 has no color-mix(): the plain colour is the fallback, and the mix refines it where it is understood. */
+.rf-site-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: auto; padding: 14px 24px; background: var(--rf-bg); background: color-mix(in srgb, var(--rf-bg) 92%, transparent); backdrop-filter: blur(16px); }
 .rf-site-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--rf-teal); font-size: 18px; font-weight: 800; }
 .rf-site-brand img { width: 38px; height: 38px; border-radius: 12px; }
 .rf-site-nav a:not(.rf-nav-cta) { text-decoration: none; }
@@ -1093,10 +1094,15 @@ html.amoled .rf-sheet-surface { background-color: rgb(var(--c-night-2)); }
 @keyframes spinkf{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(12deg)}90%{transform:rotate(-8deg)}}
 @keyframes chew{0%,100%{transform:translateX(-.8px)}50%{transform:translateX(.8px)}}
 /* Dashboard: dark page edge and scrollbar, no white strip at the corner. */
+/* WebView 91 has no :has(). The class the admin shell puts on <html> names the same thing, so the page edge and
+   the native chrome stay dark there too. The :has() rules stay and win where they are understood. */
+html.rf-admin-root { color-scheme: dark; background-color: #0a1a1c; }
 :root:has(.rf-admin-shell) { color-scheme: dark; background-color: #0a1a1c; }
 /* The public website is a dark surface end to end. Declaring it here keeps the browser's own
    chrome (scrollbars, overscroll, native controls) dark instead of light under a dark page. */
+html.rs-site-root { color-scheme: dark; background-color: #061418; }
 :root:has(.rs-site) { color-scheme: dark; background-color: #061418; }
+html.rs-site-root body { background-color: #061418; }
 :root:has(.rs-site) body { background-color: #061418; }
 
 /* Admin dark restyle (concept approved by Ahmed, Dec 3 19:36 preview, "نفذ"): deep navy,
@@ -1107,6 +1113,7 @@ html.dark .rf-admin-shell.rf-admin-shell, .rf-admin-shell.dark.rf-admin-shell {
     radial-gradient(ellipse 60% 40% at 0% 0%, rgb(var(--c-brand) / .10), transparent 70%),
     #070B14 !important;
 }
+html.dark.rf-admin-root { background-color: #070B14; }
 html.dark:has(.rf-admin-shell) { background-color: #070B14; }
 .dark .rf-admin-shell .rf-a-card,
 .dark .rf-admin-shell .rf-admin-card {

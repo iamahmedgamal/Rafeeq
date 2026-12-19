@@ -137,6 +137,9 @@ export function logDownloadClick(version) {
 }
 
 export default function SiteLanding() {
+  // WebView 91 (Chrome 91) has no :has(), so the fallback rules in index.css and site.css name this surface by a
+  // class on <html>. The :has() rules stay and take over wherever the browser understands them.
+  useEffect(()=>{const root=document.documentElement;root.classList.add('rs-site-root');return()=>root.classList.remove('rs-site-root')},[])
   const [lang, setLang] = useState(getSavedLang)
   const switchLang = () => setLang(setSavedLang(lang === 'en' ? 'ar' : 'en'))
   const en = lang === 'en'

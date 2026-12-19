@@ -851,6 +851,8 @@ function AdminSession({s}){
     return success
   })
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
+  // WebView 91 (Chrome 91) has no :has(), so the fallback rules in index.css name the shell by a class on <html>.
+  useEffect(()=>{const root=document.documentElement;root.classList.add('rf-admin-root');return()=>root.classList.remove('rf-admin-root')},[])
   // The stored latestBuild only moves when someone saves this form, so it can sit behind the published release
   // for months. The build the app compares against is the release API's, so that one is read when the screen opens.
   const [publishedRelease,setPublishedRelease]=useState(null)

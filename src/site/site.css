@@ -405,6 +405,8 @@
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* WebView 91 has no :has(); the class on <html> names the same surface. */
+  html.rs-site-root { scroll-behavior: smooth; }
   html:has(.rs-site) { scroll-behavior: smooth; }
 
   /* the hero arrives in order: badge, name, line, buttons, notes, then the phones */
