@@ -48,7 +48,9 @@ test('audience copy matches the paged reads and the pick button cannot be presse
   assert.ok(audience.includes('disabled={picked.includes(o.id)}'))
   assert.ok(audience.includes("at('موجود في مجموعة الإرسال')"))
   assert.ok(audience.includes("at('[حالة غير معروفة] ')"), 'unknown ticket status is not labelled closed')
-  assert.ok(audience.includes("o.platform||at('منصة مش مسجلة')"))
+  // 2026-12-19 Muse spec: platform names render through platformText (android -> Android), so the same
+  // claim is asserted on the formatter, and a missing platform is still named rather than left blank.
+  assert.ok(audience.includes("platformText(o.platform)||at('منصة مش مسجلة')"))
 })
 
 test('desk never calls a future date «now» or «SLA excellent», and unknown states stay unknown', () => {

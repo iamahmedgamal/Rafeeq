@@ -67,6 +67,7 @@ export const ADMIN_EN_AUDIENCE = {
   "القراءة فشلت": "Read failed",
   "إجمالي سجلات المستخدمين: {total} — عدّاد من فهرسة المجموعة، مش قراية مستند لكل مستخدم.": "Total user records: {total} — a count from the collection index, not a document read per user.",
   "إجمالي سجلات المستخدمين: {total}": "Total user records: {total}",
+  "محمّل {loaded} من {total} — الأحدث بآخر ظهور": "Loaded {loaded} of {total} — newest by last seen",
   "عن الأرقام وحدودها": "About numbers and their limits",
   "إجمالي السجلات عدّاد من فهرس المجموعة، مش قراية مستند لكل مستخدم. ": "The total is a count from the collection index, not a document read per user. ",
   "العدد الكلي مش مقروء من الخادم دلوقتي — ده مش صفر، القراءة فشلت.": "The total count could not be read from the server right now — that is not zero; the read failed.",

@@ -461,8 +461,9 @@ export function NotifyTools({ setMsg, lang = 'ar' }) {
     finally { setBusy(false) }
   }
   return (
-    <Card title={at('اختبار الإشعارات')} subtitle={at('ابعت إشعار لجهازك انت بس، عشان تتأكد إن الإرسال من السيرفر شغال قبل أي حملة.')}>
+    <Card>
       <div className="flex flex-wrap items-center gap-3">
+        <b className="text-sm">{at('اختبار الإشعارات')}</b>
         <Button variant="primary" onClick={sendToMe} disabled={busy}>{busy ? at('جاري الإرسال…') : at('ابعت إشعار تجريبي لجهازي')}</Button>
         <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{at('لازم تكون فاتح التطبيق بنفس حساب جوجل ومفعّل الإشعارات.')}</p>
       </div>

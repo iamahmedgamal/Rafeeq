@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
@@ -45,6 +45,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
   const [drafts, setDrafts] = useState({})
   const [award, setAward] = useState(null)
   const [seed, setSeed] = useState([])
+  const [loadError, setLoadError] = useState('')
 
   const loadAward = async () => {
     try {
@@ -56,7 +57,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
   }
 
   const load = async () => {
-    setBusy('load'); setMsg('')
+    setBusy('load'); setMsg(''); setLoadError('')
     loadAward()
     try {
       const [suggestions, misses] = await Promise.all([
@@ -90,10 +91,13 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
       setRows(merged)
       import('../data/productsSeed').then(m => setSeed(m.EGYPT_PRODUCTS_SEED || [])).catch(() => {})
     } catch {
-      setMsg(at('تعذّر تحميل الطابور. راجع الصلاحيات والاتصال.'))
+      setLoadError(at('الطابور ما اتحمّلش. راجع الصلاحيات والاتصال.'))
     }
     setBusy('')
   }
+
+  // Muse: the queue loads by itself when the screen opens, like the rest of the dashboard.
+  useEffect(() => { load() }, [])
 
   const draftOf = id => drafts[id] || {}
   const setDraft = (id, patch) => setDrafts(all => ({ ...all, [id]: { ...(all[id] || {}), ...patch } }))
@@ -136,16 +140,16 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     setBusy('')
   }
   const dropBarcode = row => setRows(list => (list || []).filter(item => item.id !== row.id))
+  const pending = (rows || []).filter(item => item.status === 'pending').length
   const shown = (rows || []).filter(item => (status === 'all' || item.status === status) && (kind === 'all' || item.kind === kind))
 
   return <Card dir={adminDir(lang)}
-    title={at('اقتراحات وبلاغات المستخدمين')}
-    subtitle={at('خمسة أنواع في طابور واحد: منتج ناقص، تعديل على بيانات موجودة، معلومة غلط، اقتراح عام، وباركود مش موجود.')}
-    actions={<>
-      <Button size="sm" variant="primary" onClick={load} disabled={!!busy}>{rows ? at('حدّث الطابور') : at('حمّل الطابور')}</Button>
-    </>}
+    title={<>{at('اقتراحات وبلاغات المستخدمين')}{rows && <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">{at('{n} مستني',{n:pending})}</span>}</>}
+    actions={<Button size="sm" onClick={load} disabled={!!busy}>{at('تحديث')}</Button>}
   >
     {msg && <p role="status" className="mb-3 text-sm">{msg}</p>}
+    {loadError && <div className="flex flex-wrap items-center gap-2"><p role="alert" className="text-sm font-bold text-rose-600 dark:text-rose-300">{loadError}</p><Button size="sm" onClick={load} disabled={!!busy}>{at('حاول تاني')}</Button></div>}
+    {!rows && !loadError && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{at('بيحمّل الطابور…')}</p>}
     {rows && <>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
         {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-white dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({rows.filter(item => item.status === key).length})</button>)}
@@ -154,7 +158,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
         {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? at('كل الأنواع') : at(KIND_LABELS[key])}</button>)}
       </div>
     </>}
-    {rows && !shown.length && <Empty title={at(kind !== 'all' ? 'مفيش صفوف بالنوع والحالة دول في المحمّل' : status === 'pending' ? 'مفيش حاجة مستنية في المحمّل' : 'مفيش صفوف بالحالة دي في المحمّل')} body={kind !== 'all' ? at('جرّب «كل الأنواع» أو حدّث الطابور؛ المحمّل أحدث 50 من كل مصدر بس.') : status === 'pending' ? at('اللي في المحمّل اتراجع. المحمّل أحدث 50 من كل مصدر بس.') : ''} />}
+    {rows && !shown.length && <Empty title={at(kind !== 'all' ? 'مفيش صفوف بالنوع والحالة دول في المحمّل' : status === 'pending' ? 'مفيش اقتراحات مستنية' : 'مفيش صفوف بالحالة دي في المحمّل')} body={kind !== 'all' ? at('جرّب «كل الأنواع» أو حدّث الطابور؛ المحمّل أحدث 50 من كل مصدر بس.') : status === 'pending' ? at('اللي في المحمّل اتراجع. المحمّل أحدث 50 من كل مصدر بس.') : ''} />}
     <ul className="space-y-2">
       {shown.map(item => {
         if (item.source === 'barcode') return <BarcodeMissRow key={item.id} row={item.row} seed={seed} canClearWatchers={canClearWatchers} onDone={dropBarcode} lang={lang} />
