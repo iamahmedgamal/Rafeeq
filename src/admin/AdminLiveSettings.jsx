@@ -137,8 +137,9 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
             The rows scroll inside their own box now, the way DataTable already does it. */}
         <div className="overflow-x-auto">
         {/* Fixed column widths and a capped table width: the live values are short numbers, and the auto layout
-            stretched that column into a ~45% void beside them on a wide card. */}
-        <table className="w-full min-w-[420px] table-fixed text-sm">
+            stretched that column into a ~45% void beside them on a wide card. The cap is on the table itself, so the
+            label column stops growing at a readable measure instead of opening a void in the middle (Muse's Plans note). */}
+        <table className="w-full min-w-[420px] max-w-4xl table-fixed text-sm">
           <colgroup><col/><col className="w-48 sm:w-64"/><col className="w-56 sm:w-72"/></colgroup>
           <thead><tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200"><th scope="col" className="px-2 py-1 text-start">{at('الحد')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('الحيّ')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('المسودة')}</th></tr></thead>
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)&&!HIDDEN_LIMIT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
