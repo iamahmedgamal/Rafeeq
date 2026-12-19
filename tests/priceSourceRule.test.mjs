@@ -24,7 +24,7 @@ test('the screen refuses the bare name before it opens the review, and says why'
   assert.match(source, /role=\{st\.tone==='error'\?'alert':'status'\}/, 'and the refusal is announced as a refusal, not as a saved change')
   assert.ok(!source.includes("if(!src.trim()||changed.some(entry=>!entry.price))"), 'a non-empty name no longer passes')
   assert.match(source, /placeholder=\{at\('رابط HTTPS للمصدر \(https:\/\/…\)'\)\}/, 'the field asks for a link')
-  assert.match(source, /المصدر لازم رابط HTTPS يفتح، مش اسم جهة/, 'and the line under it says why a name is not enough')
+  assert.match(source, /المصدر رابط HTTPS يفتح، مش اسم جهة/, 'and the line under it says why a name is not enough')
 })
 
 test('the log count waits for the read and its sentence is whole', () => {
@@ -36,12 +36,12 @@ test('the log count waits for the read and its sentence is whole', () => {
 })
 
 test('a list cut to six rows says it is cut', () => {
-  assert.match(source, /loadState==='ready'&&!onlyUnconfirmed&&reviewList\.length>6&&<p[^>]*>\{at\('بيظهر أول 6 خدمات من \{total\} هنا\.[^']*',\{total:reviewList\.length\}\)\}/, 'the review grid discloses the cut')
+  assert.match(source, /loadState==='ready'&&!onlyUnconfirmed&&reviewList\.length>6&&<p[^>]*>\{at\('أول 6 من \{total\} — الزرار فوق بيعرض اللي محتاجة تحقق بس\.',\{total:reviewList\.length\}\)\}/, 'the review grid discloses the cut')
 })
 
 test('a failed services read does not present built-in prices as the stored ones', () => {
   assert.match(source, /loadState!=='ready'\?at\('\{name\} · الرسوم مش مقروءة',\{name:x\.name\}\)/, 'the select says the prices were not read')
   assert.match(source, /\{loadState==='ready'&&fees\.map\(/, 'the fee rows only render from a read')
-  assert.match(source, /الرسوم المخزّنة مش مقروءة، فمفيش أرقام معروضة هنا تتعدّل/, 'and the card says why it has no numbers')
-  assert.match(source, /حالة مراجعة الرسوم مش مقروءة، فمفيش خدمات معروضة هنا/, 'the review grid does not show built-in dates as a read review state')
+  assert.match(source, /الرسوم المخزّنة مش مقروءة، والحفظ مقفول لحد ما القراءة تنجح/, 'and the card says why it has no numbers')
+  assert.match(source, /حالة المراجعة مش مقروءة. جرّب «تحديث البيانات» فوق/, 'the review grid does not show built-in dates as a read review state')
 })

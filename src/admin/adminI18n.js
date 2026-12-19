@@ -789,6 +789,7 @@ export const ADMIN_EN = {
   "التغيير ما اتحفظش، فرجعنا للحالة الأخيرة المعروفة. جرّب تاني، ولو اتكرر راجع صلاحية الإعدادات.": "The change was not saved, so we returned to the last known state. Try again; if it repeats, check the settings permission.",
   "الجدولة اليومية مش هتنفّذها طول ما هي متوقفة.": "The daily schedule will not run it while it is stopped.",
   "المفاتيح ما اتحمّلتش من الخادم، فالتغيير متوقف. اضغط «إعادة قراءة مفاتيح التشغيل».": "The switches did not load from the server, so changes are stopped. Press “Re-read run switches”.",
+  "المفتاح بيوقف تنفيذ المهمة من الداشبورد، مش تعطيل لجدول الخادم.": "A key stops the job running from the dashboard; it does not disable the server schedule.",
   "المفاتيح محمّلة من الخادم.": "Switches loaded from the server.",
   "المهمة متوقفة من الإعدادات، فما اتنفذتش — ده مش رفض صلاحية. اضغط «إعادة قراءة مفاتيح التشغيل».": "The job is stopped in settings, so it did not run — this is not a permission refusal. Press “Re-read run switches”.",
   "تعذر تحميل المفاتيح من الخادم: {detail}. الحالة تحت من المتصفح ومش مؤكدة، والتغيير متوقف لحد ما القراءة تنجح.": "Could not load switches from the server: {detail}. The state below is from the browser and unconfirmed; changes are stopped until the read succeeds.",

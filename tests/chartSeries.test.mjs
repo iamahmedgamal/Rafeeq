@@ -67,6 +67,6 @@ test('the overview names what the chart counts, and an unfiltered series is said
 test('the first chart is titled for what it draws', () => {
   const src = fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
   assert.ok(src.includes("serverFirst ? at('أول فتح للتطبيق يومياً') : at('أول ظهور في السجلات يومياً')"))
-  assert.ok(src.includes("<LineChart data={serverFirst} label={at('أول فتح للتطبيق يومياً')} valueLabel={at('أول فتح')}"))
+  assert.ok(src.includes("<LineChart lang={lang} data={serverFirst} label={at('أول فتح للتطبيق يومياً')} valueLabel={at('أول فتح')}"))
   assert.ok(!src.includes("<LineChart data={serverFirst} label={at('أول ظهور في السجلات يومياً')}"))
 })

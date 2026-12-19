@@ -37,5 +37,6 @@ test('the saved list reads a month by name, and links the statement it came from
   const screen = readFileSync(new URL('../src/admin/AdminHijri.jsx', import.meta.url), 'utf8')
   assert.match(screen, /const monthName = row\.monthName \|\| HIJRI_MONTHS_AR\[Number\(row\.hm\) - 1\] \|\| ''/, 'the app table names the month')
   assert.match(screen, /monthName \? `\$\{at\(monthName\)\} \$\{row\.hy\}`/, 'the row reads «رجب 1448»')
-  assert.match(screen, /<a className="text-brand underline" href=\{row\.source\} target="_blank" rel="noreferrer">\{at\('البيان'\)\}<\/a>/, 'the statement link is shown')
+  // 19 Dec 2026: the link grew a 44px touch target and an accessible name carrying the month. Same guarantee: linked.
+  assert.match(screen, /href=\{row\.source\} target="_blank" rel="noreferrer" aria-label=\{at\('بيان \{month\} \{year\}'/, 'the statement link is shown')
 })

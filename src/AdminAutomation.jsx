@@ -195,6 +195,10 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
 
       {/* Manual job controls */}
       <section data-testid="automation-jobs-source" aria-live="polite" className="rounded-2xl border border-line bg-white p-4 text-xs dark:border-night-line dark:bg-night-2">
+        {/* The line the guide and this screen have to agree on: a key here stops the job from the dashboard, it is
+            not a server-schedule disable. It went missing in the 18 Dec copy cleanup and the guide still says it, so
+            staff read two different things about the same switch. */}
+        <p className="mb-1 text-slate-600 dark:text-slate-300">{at('المفتاح بيوقف تنفيذ المهمة من الداشبورد، مش تعطيل لجدول الخادم.')}</p>
         {jobsKnown(jobsSource)
           ? <p className="text-slate-600 dark:text-slate-300">{at('المفاتيح محمّلة من الخادم.')}{at(jobsSave==='saving'?' جاري الحفظ…':jobsSave==='saved'?' آخر تغيير اتحفظ.':jobsSave==='error'?' آخر تغيير ما اتحفظش.':'')}</p>
           : jobsSource==='loading'

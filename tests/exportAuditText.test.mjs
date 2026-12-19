@@ -22,7 +22,9 @@ test('a missing audit value is named instead of printing nothing or undefined', 
 test('the audit row labels the id, the operator, the section and the collection', () => {
   const src = readFileSync(new URL('../src/admin/AdminCustomerExport.jsx', import.meta.url), 'utf8')
   assert.match(src, /معرّف العملية/)
-  assert.match(src, /sectionText\(row\.section,Object\.fromEntries\(SECTIONS\)\)/)
+  // 19 Dec 2026: the section is localised through at() before it is named, so the assertion follows the call that
+  // does it. Same guarantee: the row says which section the action touched.
+  assert.match(src, /sectionText\(row\.section,Object\.fromEntries\(SECTIONS\.map\(\(\[k,v\]\)=>\[k,at\(v\)\]\)\),lang\)/)
   assert.match(src, /بواسطة/)
   assert.match(src, /المجموعة/)
   assert.ok(!/<bdi>\{row\.section\}<\/bdi>/.test(src))

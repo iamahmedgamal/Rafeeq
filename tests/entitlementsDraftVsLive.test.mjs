@@ -10,11 +10,13 @@ const row = fs.readFileSync(new URL('../src/admin/LiveLimitRow.jsx', import.meta
 const block = panel.slice(panel.indexOf("kind==='entitlements'?<div"), panel.indexOf("kind==='entitlements'?<div") + 2600)
 
 test('the limits tab shows the live values beside the draft, in two readable columns', () => {
-  assert.ok(block.includes('الحيّ (شغال للمستخدمين)'), 'the live column is named')
+  // 19 Dec 2026: the column header is «الحيّ» and the sentence above the table names it as the live one, so the
+  // assertion follows the label to where it now sits. The rule is unchanged: the live column is named, not implied.
+  assert.ok(block.includes('{at(\'الحيّ\')}') || block.includes('«الحيّ» هو اللي شغال دلوقتي'), 'the live column is named')
   assert.ok(block.includes('المسودة'), 'the draft column is named')
   assert.ok(block.includes('shownLimit(baseline[key])'), 'the live column reads the published policy, not the draft')
   assert.ok(/<input[^>]*value=\{draftValue\}/.test(row), 'the draft column stays editable')
-  assert.ok(!/readOnly|disabled/.test(block.split('الحيّ (شغال للمستخدمين)')[1].split('المسودة')[0]), 'the live column is not an input at all')
+  assert.ok(!/readOnly|disabled/.test(block.split("{at('الحيّ')}")[1].split("{at('المسودة')}")[0]), 'the live column is not an input at all')
 })
 
 test('the draft is labelled as a draft that has not reached users', () => {
@@ -27,5 +29,5 @@ test('a changed row shows the before and after, and the card shows the last publ
   // 19 Dec 2026 (Muse's removal list): the second «آخر نشر» line under the table repeated the sentence above it, so it
   // went. The guarantee stays where the sentence now lives: the publish line above the limits.
   assert.ok(panel.includes("at('آخر نشر ل{name}: {date}.'"), 'the last publish time is stated once, above the limits')
-  assert.ok(block.includes('versionPublishedAt(history[0].publishedAt, lang)'))
+  assert.ok(panel.includes('versionPublishedAt(history[0].publishedAt, lang)'))
 })

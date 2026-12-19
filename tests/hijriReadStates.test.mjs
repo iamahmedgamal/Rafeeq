@@ -22,6 +22,8 @@ test('the failed-read line announces itself, and the last column says whose name
   // (tests/adminCardState.test.mjs holds that mapping)
   assert.match(src, /loadState === 'error' \? at\('الشهور مش مقروءة من الخادم/)
   assert.match(readFileSync(new URL('../src/admin/CardState.jsx', import.meta.url), 'utf8'), /line\.role === 'alert' \? ALARM : MUTED/)
-  assert.match(src, /\{at\('بواسطة'\)\} <bdi>\{row\.confirmedBy \|\| at\('مش مسجّل'\)\}<\/bdi>/)
+  // 19 Dec 2026: the header cell and the value cell are separate elements now; the rule is asserted in two places.
+  assert.match(src, /\{at\('بواسطة'\)\}/, 'the last column is named')
+  assert.match(src, /<bdi>\{row\.confirmedBy \|\| at\('مش مسجّل'\)\}<\/bdi>/, 'and its value names who set the month')
   assert.ok(!/<span className="text-slate-400">\{row\.confirmedBy\}<\/span>/.test(src))
 })
