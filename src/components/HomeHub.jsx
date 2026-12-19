@@ -21,6 +21,7 @@ import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../util
 import { getCoordsIfAllowed, getLocationPermissionState, LOCATION_DENIED_HINT, onLocationPermission } from '../utils/location'
 import { haptic } from '../utils/haptics'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
+import { usePrayerTableVersion } from '../utils/usePrayerTable'
 import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { clearObsoleteGpsPrayerNotifications, FRIDAY_KAHF_LINE, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
@@ -58,6 +59,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // return was reading GPS and making two network calls. A return now refreshes at most once every five minutes; a
   // change of the Cairo day refreshes regardless, so the prayer times never sit on yesterday's.
   const lastSync=useRef({at:0,day:''})
+  // A published prayer table can change while this card is open; the version is in the sync effect's key so
+  // the day is recomputed in the same session.
+  const prayerTable=usePrayerTableVersion()
   const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   // No times and a refused location look identical on the card until it says why. This is that why.
   const [locDenied,setLocDenied]=useState(false)
@@ -141,7 +145,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     lastSync.current={at:now,day:todayKey}
     syncLocationData()
     return()=>{live=false}
-  },[todayKey,worshipActive,abroadActive,resume])
+  },[todayKey,worshipActive,abroadActive,resume,prayerTable])
 
   const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products directory':c.t):(lang==='ar'&&!isBannedLabel(remoteCfg?.labels?.[c.id])&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
   const cardDesc=c=>c.id==='cards'?(lang==='en'?'Preview and share public cards':c.d):c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d

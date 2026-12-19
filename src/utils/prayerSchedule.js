@@ -7,6 +7,7 @@ import { prayerCountryCities } from '../data/prayerCountryCities.js'
 import { countryForTimeZone } from '../data/timeZoneCountries.js'
 import { applyHighLatitudeToDays, readHighLatitudeRule } from './highLatitude.js'
 import { localMethodId, localPrayerDays, localTimeZone } from './prayerLocal.js'
+import { prayerTableVersion } from '../data/prayerMethodParams.js'
 import { asrShadowFactor, readAsrSchool } from './asrSchool.js'
 import { localeRegion, resolvePrayerCountry } from './deviceCountry.js'
 
@@ -148,16 +149,20 @@ function deviceSchedule(location, now = new Date(), cachedZone = '') {
   calendar = applyHighLatitudeToDays(calendar, { latitude: coords[0], longitude: coords[1], rule: readHighLatitudeRule(), asrFactor: asrShadowFactor(location.asrSchool) })
   const current = calendar.find(day => day.dateKey === today)
   if (!current) return null
-  const snapshot = { ...current, timezoneVersion: 2, source: 'device',
+  const snapshot = { ...current, timezoneVersion: 2, source: 'device', prayerTable: prayerTableVersion(),
     ...prayerSnapshotFields(location, countryPlace(location) || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city))) }
   return { snapshot, calendar, refreshed: true }
 }
 
 export function readPrayerSchedule(location, now = new Date()) {
   const cached=readCachedPrayerSchedule(),{snapshot}=cached
+  // A saved day belongs to the prayer table it was computed with. When the panel publishes a corrected
+  // angle or a precaution minute, the stamp stops matching and the day is computed again here, in the same
+  // session, instead of the screen showing the old angle until the calendar rolls over.
   if (snapshot?.city === location.city && (snapshot.coordTag || '') === location.coordTag
     && (snapshot.asrSchool || '') === (location.asrSchool || '')
     && (snapshot.highLatitudeRule || 'seventh') === readHighLatitudeRule()
+    && (snapshot.source !== 'device' || snapshot.prayerTable === prayerTableVersion())
     && Boolean(snapshot.locationIsGps) === Boolean(location.coordTag)) return cached
   // Nothing saved for this place: the device's own computation is the first paint, so the card has
   // today's times before any network call finishes. A rejected legacy GPS snapshot is not a place to
@@ -176,13 +181,13 @@ export function loadPrayerSchedule(location, now = new Date()) {
   // computation is not: the provider is asked again on the next open, so a phone that was offline at
   // noon and online at night ends up showing the provider's own times and the table that belongs to
   // them.
-  if (cached.snapshot?.source !== 'device' && cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
+  if (cached.snapshot?.source !== 'device' && cached.snapshot?.dateKey === today && (cached.snapshot?.prayerTable || prayerTableVersion()) === prayerTableVersion() && cached.calendar?.some(day => day.dateKey > today)) {
     return Promise.resolve(cached)
   }
   // The cached month already carries today's row: a new day with no network must not leave the
   // screen empty while the times sit in localStorage.
   const cachedDay = cached.calendar?.find(day => day.dateKey === today)
-  const key = JSON.stringify([location.city, location.coordTag, today, location.asrSchool || '', readHighLatitudeRule()])
+  const key = JSON.stringify([location.city, location.coordTag, today, location.asrSchool || '', readHighLatitudeRule(), prayerTableVersion()])
   if (requests.has(key)) return requests.get(key)
   const promise = (async () => {
     const device = deviceSchedule(location, now, cached.snapshot?.timezone || '')

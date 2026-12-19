@@ -9,6 +9,7 @@ import { arabicCount, PAGE_COUNT } from '../utils/arabicCount'
 import { SectionSwitch, EmptyState} from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
+import { usePrayerTableVersion } from '../utils/usePrayerTable'
 import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
 import { isPublishedForCountry, methodScope, methodsForCountry } from '../data/prayerMethodScope'
@@ -865,6 +866,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // playback now: it keeps reciting with the screen off, and the app, the notification and the lock screen
   // are the only things that stop it.
 
+  // The published prayer table is part of this screen's key: a correction lands on the open screen.
+  const prayerTable = usePrayerTableVersion()
   useEffect(() => {
     if (sub !== 'prayers') return
     const updateClock = () => setPrayerClock(new Date())
@@ -916,7 +919,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
     return ()=>{cancelled=true}
-  }, [sub, city, country, prayerDateKey, prayerResume, methodOverride, hlRule, asrSchool])
+  }, [sub, city, country, prayerDateKey, prayerResume, methodOverride, hlRule, asrSchool, prayerTable])
 
   // Deny-state awareness for the prayers screen: re-read both permission states on open and on
   // returning from Android settings, so the grant cards below flip themselves without a reload.

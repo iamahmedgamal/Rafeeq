@@ -26,6 +26,8 @@ test('the first open after the app was closed still syncs at once', () => {
   assert.ok(/if\(lastSync\.current\.at&&!due\)/.test(home), 'zero is falsy, so the first run always goes through')
 })
 
-test('the sync still follows the day, worship, abroad and the return', () => {
-  assert.ok(/\},\[todayKey,worshipActive,abroadActive,resume\]\)/.test(home), 'the same dependencies as before')
+test('the sync still follows the day, worship, abroad, the return, and the published prayer table', () => {
+  // 19 Dec 2026: the published prayer table joined the key on purpose. A corrected angle has to land on the card
+  // that is already open, not on tomorrow's first paint, and the guard still holds the list to these five.
+  assert.ok(/\},\[todayKey,worshipActive,abroadActive,resume,prayerTable\]\)/.test(home), 'the table is the fifth dependency, and there are no others')
 })

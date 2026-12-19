@@ -31,7 +31,7 @@ test('the screen offers the four rules with a note and a source each, and shows 
   assert.match(worship, /بتوصي بيها \{rule\.source\}/)
   assert.match(worship, /saveHighLatitudeRule\(rule\.id\);setHlRule\(rule\.id\)/)
   // The rule is a dependency of the load: changing it has to recompute the times.
-  assert.match(worship, /prayerResume, methodOverride, hlRule, asrSchool\]\)/)
+  assert.match(worship, /prayerResume, methodOverride, hlRule, asrSchool, prayerTable\]\)/)
 })
 
 test('the stored rule survives a restart, and an unknown value falls back to the seventh', async () => {
@@ -69,5 +69,5 @@ test('changing the rule breaks the cached schedule instead of re-showing the old
   // re-serve a calendar the previous rule already divided.
   assert.match(schedule, /highLatitudeRule: readHighLatitudeRule\(\)/)
   assert.match(schedule, /\(snapshot\.highLatitudeRule \|\| 'seventh'\) === readHighLatitudeRule\(\)/)
-  assert.match(schedule, /location\.asrSchool \|\| '', readHighLatitudeRule\(\)\]\)/)
+  assert.match(schedule, /location\.asrSchool \|\| '', readHighLatitudeRule\(\), prayerTableVersion\(\)\]\)/)
 })

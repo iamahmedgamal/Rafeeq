@@ -89,6 +89,31 @@ function mergeOverride(row, patch) {
 
 // What the panel published, already validated by utils/appContent.js. Passing nothing clears it, which is
 // what a withdrawn publication does.
+//
+// A publication carries a version, a short fingerprint of the rows themselves. The saved schedule stamps it
+// (utils/prayerSchedule.js), so a correction published while the app is open is not hidden behind a day-old
+// snapshot: the stamp no longer matches, the day is computed again with the new angle, and the screens that
+// are open re-run their load instead of waiting for tomorrow.
+const listeners = new Set()
+let VERSION = fingerprint({})
+
+function fingerprint(map) {
+  const parts = Object.keys(map).sort().map(id => id + ':' + JSON.stringify(map[id]))
+  let hash = 2166136261
+  for (const character of parts.join('|')) {
+    hash ^= character.codePointAt(0)
+    hash = Math.imul(hash, 16777619)
+  }
+  return (hash >>> 0).toString(16)
+}
+
+export function prayerTableVersion() { return VERSION }
+
+export function subscribePrayerTable(listener) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
 export function setPrayerMethodOverrides(map) {
   const clean = {}
   for (const [id, patch] of Object.entries(map && typeof map === 'object' ? map : {})) {
@@ -98,6 +123,10 @@ export function setPrayerMethodOverrides(map) {
     clean[method] = patch
   }
   OVERRIDES = clean
+  const next = fingerprint(clean)
+  if (next === VERSION) return
+  VERSION = next
+  for (const listener of [...listeners]) { try { listener(VERSION) } catch {} }
 }
 
 export function prayerMethodOverrides() { return OVERRIDES }
