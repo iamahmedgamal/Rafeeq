@@ -2,7 +2,7 @@ import { getSavedLang } from '../utils/i18nData'
 import { trEn } from '../utils/i18nContent'
 import { ChevronLeft } from 'lucide-react'
 import { feeStateOf } from '../utils/feeState'
-import { serviceChannel, channelLabel, feeCaveat } from '../utils/submissionChannel'
+import { feeCaveat } from '../utils/submissionChannel'
 import { paperFacts, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN } from '../utils/paperGuide'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
@@ -17,7 +17,6 @@ const cardCls = 'rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 // rows are the shapes the service page already draws.
 export default function PaperGuide({ paper, service, issuer, onBack, onOpenService }) {
   const facts = paperFacts(issuer)
-  const channel = issuer ? serviceChannel(issuer, null) : null
   const caseLine = [service && service.name, paper && paper.caseName].filter(Boolean).join(' — ')
   const openLabel = issuer ? ts('افتح خدمة {name} كاملة', { name: issuer.name }) : ts('افتح صفحة الخدمة اللي بتطلبها')
   const openId = issuer ? issuer.id : service && service.id
@@ -42,7 +41,6 @@ export default function PaperGuide({ paper, service, issuer, onBack, onOpenServi
 
     <section aria-label={ts('إزاي تطلعها')} className={cardCls + ' space-y-1.5'}>
       <h3 className="text-[13px] font-extrabold text-nile dark:text-white">{ts('إزاي تطلعها')}</h3>
-      {channel && (channel.online || channel.office) && <p data-testid="paper-channel" className="inline-flex rounded-full bg-emerald/15 px-2 py-0.5 text-xs font-bold text-brand-ink dark:text-mint">{channelLabel(channel)}</p>}
       {!!facts.online && <p data-testid="paper-online" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{facts.online}</p>}
       {facts.steps.length > 0 && <ol className="space-y-1">{facts.steps.map((step, i) => <li key={i} className="flex items-start gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-xs font-extrabold text-brand rf-num dark:bg-night dark:text-mint">{i + 1}</span><span className="min-w-0">{step}</span></li>)}</ol>}
       {facts.gapHow && <p data-testid="paper-how-unknown" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(PAPER_HOW_UNKNOWN)}</p>}
@@ -60,7 +58,7 @@ export default function PaperGuide({ paper, service, issuer, onBack, onOpenServi
         </div>
       })}
       {facts.gapFee && <p data-testid="paper-fee-unknown" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(PAPER_FEE_UNKNOWN)}</p>}
-      {!facts.gapFee && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{feeCaveat(!!(channel && channel.online))}</p>}
+      {!facts.gapFee && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{feeCaveat(!!facts.online)}</p>}
     </section>
 
     {!!openId && <button type="button" data-testid="paper-open-service" onClick={() => onOpenService(openId)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white"><ChevronLeft size={14} />{openLabel}</button>}
