@@ -27,7 +27,9 @@ const MACHINE = new Map([
   ['src/data/officialOfficePlaces.js', 970],
   ['src/data/abroad.js', 11],
   ['src/data/assistantInfo.js', 2],
-  ['src/data/boycottBrandReference.js', 2602],
+  // 19 Dec 2026: 9331bf4a (Squizz and Dixie Mills from the barcode pass) added two dated brand rows: 2602 -> 2604.
+  // Owner of that data: the web agent.
+  ['src/data/boycottBrandReference.js', 2604],
   ['src/data/brandLogosMuse.js', 1],
   ['src/data/brandPolicyRelationships.js', 15],
   ['src/data/busFareCoverage.js', 3],
@@ -54,7 +56,8 @@ const MACHINE = new Map([
   ['src/data/nileBus.js', 1],
   ['src/data/nurseriesGiza.js', 1023],
   ['src/data/officialPoints.js', 1],
-  ['src/data/places.js', 42],
+  // 19 Dec 2026: office-058 (مرور حدائق الأهرام) merged into office-1553, so its one coordinate date left: 42 -> 41.
+  ['src/data/places.js', 41],
   ['src/data/offices/ambulance.js', 14],
   ['src/data/publishedAddresses.js', 1],
   ['src/data/offices/civil.js', 73],
@@ -74,7 +77,8 @@ const MACHINE = new Map([
   ['src/data/offices/traffic.js', 26],
   ['src/data/offices/water.js', 153],
   ['src/data/prayerCountryOverrides.js', 3],
-  ['src/data/productBrandFromSource.js', 150],
+  // 19 Dec 2026: 9331bf4a added four dated product rows in the same pass: 150 -> 154. Owner: the web agent.
+  ['src/data/productBrandFromSource.js', 154],
   ['src/data/productsSeed.js', 375],
   ['src/data/schools.js', 194],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],

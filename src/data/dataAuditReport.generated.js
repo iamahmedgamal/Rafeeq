@@ -2,9 +2,9 @@
 // Do not edit by hand. Run `npm run audit:data` after changing either file; `npm run build` runs it too.
 export const DATA_AUDIT_REPORT = {
   "version": 1,
-  "dataFingerprint": "sha256:4507d3a05a4338a7d6e0299bd086929e5905ae70857587d476e4aa7067474325",
+  "dataFingerprint": "sha256:978e4dcdc78ae542861e7e1110b14f0c63ba2225e36881452385693bca447b85",
   "totals": {
-    "places": 1102,
+    "places": 1100,
     "placeCategories": 23,
     "services": 103,
     "verifiedSources": 8
@@ -14,28 +14,14 @@ export const DATA_AUDIT_REPORT = {
     "sample": []
   },
   "warnings": {
-    "count": 4,
+    "count": 2,
     "sample": [
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1553",
-        "duplicateId": "office-058",
-        "distanceKm": 3.602264431161299,
-        "reason": "name_match"
-      },
       {
         "kind": "duplicate_candidate",
         "primaryId": "office-1620",
         "duplicateId": "office-1632",
         "distanceKm": 0.10760591114489199,
         "reason": "proximity"
-      },
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1553",
-        "duplicateId": "office-058",
-        "distanceKm": 3.602264431161299,
-        "reason": "name_match"
       },
       {
         "kind": "duplicate_candidate",
@@ -52,25 +38,13 @@ export const DATA_AUDIT_REPORT = {
       "sample": []
     },
     "duplicateCandidates": {
-      "count": 4,
+      "count": 2,
       "sample": [
-        {
-          "primaryId": "office-1553",
-          "duplicateId": "office-058",
-          "distanceKm": 3.602264431161299,
-          "reason": "name_match"
-        },
         {
           "primaryId": "office-1620",
           "duplicateId": "office-1632",
           "distanceKm": 0.10760591114489199,
           "reason": "proximity"
-        },
-        {
-          "primaryId": "office-1553",
-          "duplicateId": "office-058",
-          "distanceKm": 3.602264431161299,
-          "reason": "name_match"
         },
         {
           "primaryId": "office-1620",
