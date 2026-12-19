@@ -159,9 +159,10 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
         {/* Measured on 17 Dec 2026 at 390px: this table laid the screen out 605px wide, so half of it sat off-screen.
             The rows scroll inside their own box now, the way DataTable already does it. */}
         <div className="overflow-x-auto">
-        {/* Fixed column widths, and the width cap is on the card (19 Dec): the cap used to sit on the table, so the
-            space the table gave up came back as empty card beside it. The draft column is `w-px`. */}
-        <table className="w-full min-w-[420px] max-w-4xl table-fixed text-sm">
+        {/* The width cap is on the card (19 Dec): it used to sit on the table, so the space the table gave up came back
+            as empty card beside it. The draft column is `w-px`, and the table is auto-layout: under `table-fixed` a
+            `w-px` column is one pixel wide and the input inside it is clipped. */}
+        <table className="w-full min-w-[420px] max-w-4xl text-sm">
           <colgroup><col/><col className="w-48 sm:w-64"/><col className="w-px"/></colgroup>
           <thead><tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200"><th scope="col" className="px-2 py-1 text-start">{at('الحد')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('الحيّ')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('المسودة (مش حيّة)')}</th></tr></thead>
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)&&!HIDDEN_LIMIT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} hint={LIMIT_EFFECTS[key]} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
