@@ -1628,15 +1628,6 @@ export const PAPER_AUTHORITIES = [
     readAt: "2026-12-19",
   },
   {
-    // batch 4 (19 Dec 2026): أصل ترخيص التشغيل المنتهي في حالة التجديد
-    match: [new RegExp("^\\s*أصل\\s+ترخيص\\s+التشغيل\\s+المنتهي\\s+في\\s+حالة\\s+التجديد")],
-    name: "وزارة الزراعة — قطاع تنمية الثروة الحيوانية والداجنة",
-    where: "مديرية الزراعة",
-    how: "أصل ترخيص التشغيل المنتهي في حالة التجديد.",
-    url: "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%A7%D9%84%D8%A3%D9%84%D8%A8%D8%A7%D9%86",
-    readAt: "2026-12-19",
-  },
-  {
     // batch 4 (19 Dec 2026): مستند الملكية أو الايجار الخاص بمركز تجميع ألبان
     match: [new RegExp("^\\s*مستند\\s+الملكية\\s+أو\\s+الايجار\\s+الخاص\\s+بمركز\\s+تجميع")],
     name: "الشهر العقاري / مالك مركز الألبان",
@@ -1652,15 +1643,6 @@ export const PAPER_AUTHORITIES = [
     where: "من الإدارة الزراعية",
     how: "من إجراءات ترخيص مشتل إنتاج شتلات الخضر: رسم كروكي + محضر معاينة.",
     url: "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B4%D8%AA%D9%84-%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%B4%D8%AA%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1",
-    readAt: "2026-12-19",
-  },
-  {
-    // batch 4 (19 Dec 2026): رسم كروكي + محضر معاينه
-    match: [new RegExp("^\\s*رسم\\s+كروكي\\s+\\+\\s+محضر\\s+معاينه")],
-    name: "الإدارة الزراعية المختصة",
-    where: "من الإدارة الزراعية",
-    how: "من إجراءات ترخيص صوب إنتاج شتلات الخضر: رسم كروكي + محضر معاينة.",
-    url: "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D8%B5%D9%88%D8%A8-%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%B4%D8%AA%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1",
     readAt: "2026-12-19",
   },
   {
@@ -1735,15 +1717,7 @@ export const PAPER_AUTHORITIES = [
     url: "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
     readAt: "2026-12-19",
   },
-  {
-    // batch 4 (19 Dec 2026): الهوية الشخصية
-    match: [new RegExp("^\\s*الهوية\\s+الشخصية")],
-    name: "مصلحة الأحوال المدنية — وزارة الداخلية",
-    where: "من السجل المدني",
-    how: "من المستندات المطلوبة لسداد الرسوم النهائية لتراخيص المحال العامة: الهوية الشخصية.",
-    url: "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-    readAt: "2026-12-19",
-  },
+
 ]
 
 // Papers someone looked for on the authority's own pages and did not find published (19 Dec 2026, traffic and
@@ -1893,12 +1867,7 @@ export const PAPER_LOOKED = [
     checkedAt: "2026-12-19",
     reason: "كتالوج خدمات الشركة القابضة لكهرباء مصر مش بينشر نموذج شكوى الفاتورة ولا حقوله ولا شرط تجميع فواتير؛ وصفحة «المستندات المطلوبة» على الموقع بتخص توصيل التغذية فقط.",
   },
-  {
-    // batch 4 (19 Dec 2026): مفيش مستندات مطلوبة للخدمة دي؛ اللي بتشترطه الصفحة إن بطاقة الرقم القومي تكون سارية
-    match: [new RegExp("^\\s*مفيش\\s+مستندات\\s+مطلوبة\\s+للخدمة\\s+دي؛\\s+اللي\\s+بتشترطه(?=[\\s\\S]*الصفحة\\s+إن\\s+بطاقة)")],
-    reason: "مفيش صفحة خدمة منشورة لطلب موافقة فحص أمني على مصر الرقمية في تصنيفات الخدمات اللي اتفتحت النهاردة، فمقدرناش نتحقق من شرط بطاقة الرقم القومي السارية اللي الورقة بتتكلم عنه.",
-    checkedAt: "2026-12-19",
-  },
+
 ]
 
 // The published fee rows for a service, in its own channels, or null when the service is not in the table at all.
