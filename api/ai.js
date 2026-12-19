@@ -405,16 +405,20 @@ export default async function handler(req, res) {
 
     // The marker never reaches the person reading the answer. When the model looked at the data it was given and did
     // not find the answer, the question itself becomes a row in the suggestions queue - the value is what the person
-    // asked, never something the model made up. A marker with no context behind it is not filed: an assistant that
-    // says «مش عندي» without looking would fill the queue with noise.
+    // asked, never something the model made up. The prompt always carries a data section (matched services, or the
+    // line that says nothing matched), so «searched» is recorded as what that section actually held: an empty section
+    // is the case where the data is most likely missing, and dropping it would hide the rows worth having.
     const split = splitMissingMarker(gOut.answer)
     const answer = split.answer || gOut.answer
-    if (split.missing && String(combinedCtx || '').trim()) {
+    if (split.missing) {
+      const ctx = String(combinedCtx || '').trim()
       const filed = missingSuggestion({
         uid: ownerId || uid || '',
         question: cleanQ,
         answer,
-        searched: `بيانات الخدمات الموثقة (${String(combinedCtx).length} حرف) — مفيش مطابقة للسؤال`,
+        searched: ctx
+          ? `بيانات الخدمات الموثقة المطابقة للسؤال (${ctx.length} حرف) — مفيش فيها الإجابة`
+          : 'بيانات الخدمات الموثقة: مفيش أي مطابقة للسؤال',
         missing: split.missing,
         conversationId: convId || '',
         source: '',

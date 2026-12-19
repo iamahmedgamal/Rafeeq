@@ -60,7 +60,9 @@ test('the endpoint strips the marker before answering, and files only when it lo
   const api = read('api/ai.js')
   assert.match(api, /splitMissingMarker\(gOut\.answer\)/, 'the answer is not split from its marker')
   assert.match(api, /answer, model: gOut\.model/, 'the response does not carry the stripped answer')
-  assert.match(api, /String\(combinedCtx \|\| ''\)\.trim\(\)/, 'a marker with no context behind it is filed anyway')
+  // An empty data section is filed too, and says so: the prompt always carries one, and a question that matched
+  // nothing is the likeliest missing row, not a reason to drop it.
+  assert.match(api, /بيانات الخدمات الموثقة: مفيش أي مطابقة للسؤال/)
   assert.match(api, /suggestions\/\$\{encodeURIComponent\(filed\.id\)\}/, 'the row is not written to the suggestions collection')
 })
 
