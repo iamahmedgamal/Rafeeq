@@ -37,7 +37,7 @@ export const AUTOMATION_JOBS = [
     name: 'E. مراقب المجتمع ومكافحة السبام (Community Moderation)',
     schedule: '*/30 * * * *',
     category: 'moderation',
-    description: 'مراجعة يدوية لأحدث 80 منشور و80 بلاغ: تشابه النصوص وأولوية بلاغات الأعضاء فقط، من غير حذف أو حظر.',
+    description: 'مراجعة يدوية لأحدث 80 منشور و 80 بلاغ: تشابه النصوص وأولوية بلاغات الأعضاء فقط، من غير حذف أو حظر.',
     retryPolicy: 'no_retry'
   },
   {
@@ -48,7 +48,7 @@ export const AUTOMATION_JOBS = [
     description: 'فحص إعدادات المنظومة فقط: وجود إعداد قاعدة البيانات وعدد المراجع المسجلة. مش اختبار اتصال أو روابط أو وصول إشعارات.',
     retryPolicy: 'max_1_retry'
   },
-  {id:'source_health',name:'فحص وصول المصادر العامة',schedule:'manual',category:'health',description:'فحص يدوي لثلاث صفحات عامة ثابتة: مصر الرقمية والداخلية ومحافظة القاهرة، بحد 6 ثواني و256 كيلوبايت لكل صفحة. مفيش سعر أو نشر أو مراقبة دورية. الوصول مش ضمان صحة البيانات أو شروط استخدامها.',retryPolicy:'no_retry'},
+  {id:'source_health',name:'فحص وصول المصادر العامة',schedule:'manual',category:'health',description:'فحص يدوي لثلاث صفحات عامة ثابتة: مصر الرقمية والداخلية ومحافظة القاهرة، بحد 6 ثواني و 256 كيلوبايت لكل صفحة. مفيش سعر أو نشر أو مراقبة دورية. الوصول مش ضمان صحة البيانات أو شروط استخدامها.',retryPolicy:'no_retry'},
   {
     id: 'ai_usage_monitor',
     name: 'G. مراقب استهلاك وكاش الذكاء الاصطناعي (AI Usage Monitor)',

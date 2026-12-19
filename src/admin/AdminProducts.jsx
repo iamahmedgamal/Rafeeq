@@ -132,7 +132,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       setDraft(value=>({...value,imageUrl}));setImageMessage(at('الصورة جاهزة للمعاينة. لسه ما اتنشرتش.'))
     }catch(error){
       if(epoch!==imageEpoch.current)return
-      setImageMessage(error.message==='file'?at('اختار صورة JPG أو PNG أو WebP أو GIF، أكبر من صفر وبحد أقصى 10 ميجابايت. الصورة السابقة محفوظة.'):error.message==='dimensions'?at('أبعاد الصورة كبيرة جدًا. الحد 8192 لكل ضلع و32 مليون بكسل. الصورة السابقة محفوظة.'):at('الصورة ما اتحمّلتش. اتأكد من الملف وجرّب تاني. الصورة السابقة محفوظة.'))
+      setImageMessage(error.message==='file'?at('اختار صورة JPG أو PNG أو WebP أو GIF، أكبر من صفر وبحد أقصى 10 ميجابايت. الصورة السابقة محفوظة.'):error.message==='dimensions'?at('أبعاد الصورة كبيرة جدًا. الحد 8192 لكل ضلع و 32 مليون بكسل. الصورة السابقة محفوظة.'):at('الصورة ما اتحمّلتش. اتأكد من الملف وجرّب تاني. الصورة السابقة محفوظة.'))
     }finally{if(epoch===imageEpoch.current){imageRequest.current=null;setImageBusy(false)}}
   }
   const openSuggestion = async row => {

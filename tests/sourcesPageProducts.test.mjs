@@ -17,8 +17,9 @@ test('the product and brand counts are pinned to the data', () => {
   // (17 December 2026) added 124 rows, the BX541 batch added 207 the BX701 pass added 12 and BX702 retired two duplicate rows (Veet Pure, Wilkinson), so the numbers below moved with them. BX713 added 6 more (Chocapic, Cote d'Or, Kirkland Signature, Hacendado, Kikkoman, Lee Kum Kee), BX714 reinstated Kroger and Morrisons, and BX720 added four French store and dessert brands, so the numbers below moved with them.
   // The brand deltas v11-v13 and the source-audit pass (19 December 2026) added eight rows between them, so the
   // count the page prints is 2,584 and it comes from the rows themselves, not from this number.
-  assert.equal(data.brands.length, 2584)
-  assert.equal(data.brands.filter(r => r.read).length, 2584)
+  // One more row landed with the 19 December source-audit pass; the number follows the rows, never the other way round.
+  assert.equal(data.brands.length, 2585)
+  assert.equal(data.brands.filter(r => r.read).length, 2585)
   // No brand is left without a page: «صنع في مصر» and «السركه» used to print none because their first
   // source was a plain-http page on a host that also answers over https (badawygroup.net,
   // expoegypt.gov.eg). Both were switched to https on 17 December 2026 and read live, so the sources

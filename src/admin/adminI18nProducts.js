@@ -20,7 +20,7 @@ export const ADMIN_EN_PRODUCTS = {
   "دفعة اقتراحات الرادار ما اتحمّلتش. السجلات السابقة والمؤشر محفوظين، جرّب تاني.": "The radar suggestions batch did not load. Previous records and the cursor are kept; try again.",
   "الصورة جاهزة للمعاينة. لسه ما اتنشرتش.": "The image is ready to preview. It has not been published yet.",
   "اختار صورة JPG أو PNG أو WebP أو GIF، أكبر من صفر وبحد أقصى 10 ميجابايت. الصورة السابقة محفوظة.": "Choose a JPG, PNG, WebP or GIF image, larger than zero and at most 10 MB. The previous image is kept.",
-  "أبعاد الصورة كبيرة جدًا. الحد 8192 لكل ضلع و32 مليون بكسل. الصورة السابقة محفوظة.": "The image dimensions are too large. The limit is 8192 per side and 32 million pixels. The previous image is kept.",
+  "أبعاد الصورة كبيرة جدًا. الحد 8192 لكل ضلع و 32 مليون بكسل. الصورة السابقة محفوظة.": "The image dimensions are too large. The limit is 8192 per side and 32 million pixels. The previous image is kept.",
   "الصورة ما اتحمّلتش. اتأكد من الملف وجرّب تاني. الصورة السابقة محفوظة.": "The image did not load. Check the file and try again. The previous image is kept.",
   "المنتج المرتبط بالاقتراح مش موجود.": "The product linked to this suggestion does not exist.",
   "المنتج المرتبط بالاقتراح ما اتحمّلش.": "The product linked to this suggestion did not load.",

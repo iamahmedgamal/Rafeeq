@@ -35,7 +35,7 @@ export const ADMIN_EN_REWARDS = {
   'تكلفة النقاط': 'Points cost',
   'تم حفظ المكافأة. حدّث القائمة لقراءة أحدث نسخة.': 'Reward saved. Refresh the list to read the latest version.',
   'جاري القراءة من الخادم…': 'Reading from server…',
-  'حد صفحة: أحدث 100 مكافأة و25 عملية استبدال، مش كل التاريخ.': 'Page limit: latest 100 rewards and 25 redemptions, not all history.',
+  'حد صفحة: أحدث 100 مكافأة و 25 عملية استبدال، مش كل التاريخ.': 'Page limit: latest 100 rewards and 25 redemptions, not all history.',
   'حد مرات الاستبدال لكل حساب': 'Redemption limit per account',
   'طابق المعرّف من ملف المستخدم قبل التأكيد. مفيش تحقق بصري من اسم صاحب الحساب هنا.': 'Match the ID from the user file before confirming. There is no visual check of the account owner\u2019s name here.',
   'ظاهرة ومتاحة للاستبدال': 'Visible and available for redemption',
