@@ -86,7 +86,9 @@ const MACHINE = new Map([
   // 485 -> 508. Owner of that data: the boycott classification agent.
   // 19 Dec 2026: the second pack-image batch added 69 dated rows: 508 -> 577.
   // Owner of that data: the boycott classification agent.
-  ['src/data/productBrandFromSource.js', 577],
+  // 19 Dec 2026: the merged confirmed-brand file added 74 dated rows: 577 -> 651.
+  // Owner of that data: the boycott classification agent.
+  ['src/data/productBrandFromSource.js', 651],
   ['src/data/productsSeed.js', 375],
   ['src/data/schools.js', 194],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
