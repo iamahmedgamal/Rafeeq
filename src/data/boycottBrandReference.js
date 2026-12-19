@@ -19857,9 +19857,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'TVN',
     company: 'No owner page found for «TVN»; the pack is registered under a GS1 Egypt barcode (6224011266161)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «TVN» (5 records: Isolate Barre proteinée / TVN Whey Isolate Protein Bar Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «TVN» (5 records: Isolate Barre proteinée / TVN Whey Isolate Protein Bar Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19867,9 +19867,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'GRO',
     company: 'No owner page found for «GRO»; the pack is registered under a GS1 Egypt barcode (6225000473713)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «GRO» (4 records: Almond Milk (Unsweetened) / Barista Coconut Milk). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «GRO» (4 records: Almond Milk (Unsweetened) / Barista Coconut Milk). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19877,9 +19877,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Naturesta',
     company: 'No owner page found for «Naturesta»; the pack is registered under a GS1 Egypt barcode (6223013870048)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Naturesta» (4 records: Tomato Paste Low Calories / Sweet Chili Lime Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Naturesta» (4 records: Tomato Paste Low Calories / Sweet Chili Lime Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19887,9 +19887,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Alda',
     company: 'No owner page found for «Alda»; the pack is registered under a GS1 Egypt barcode (6223005620927)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Alda» (2 records: Pasta / Spaghetti). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Alda» (2 records: Pasta / Spaghetti). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19897,9 +19897,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Blox',
     company: 'No owner page found for «Blox»; the pack is registered under a GS1 Egypt barcode (6222024106788)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Blox» (2 records: Tea Biscuits / wafer blox). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Blox» (2 records: Tea Biscuits / wafer blox). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19907,9 +19907,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'free',
     company: 'No owner page found for «free»; the pack is registered under a GS1 Egypt barcode (6224008845195)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «free» (2 records: free gluten / Stevia Dark Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «free» (2 records: free gluten / Stevia Dark Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 3 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19917,9 +19917,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nordic',
     company: 'No owner page found for «Nordic»; the pack is registered under a GS1 Egypt barcode (6225001209922)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Nordic» (2 records: Fillet Salmon / Peeled Shrimps Large). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Nordic» (2 records: Fillet Salmon / Peeled Shrimps Large). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19927,9 +19927,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'PANAMA',
     company: 'No owner page found for «PANAMA»; the pack is registered under a GS1 Egypt barcode (6224000282288)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «PANAMA» (2 records: Jus de mangue / Panama goyave). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «PANAMA» (2 records: Jus de mangue / Panama goyave). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19937,9 +19937,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'MBH Company',
     company: 'No owner page found for «MBH Company»; the pack is registered under a GS1 Egypt barcode (6224003250192)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «MBH Company» (1 record: Mango Drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «MBH Company» (1 record: Mango Drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19947,9 +19947,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Shanda for foodstuffs',
     company: 'No owner page found for «Shanda for foodstuffs»; the pack is registered under a GS1 Egypt barcode (6224000702878)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Shanda for foodstuffs» (1 record: Oat Choco). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Shanda for foodstuffs» (1 record: Oat Choco). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19957,9 +19957,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sure Good Foods',
     company: 'No owner page found for «Sure Good Foods»; the pack is registered under a GS1 Egypt barcode (6224008530466)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sure Good Foods» (1 record: Mixed Vegetables). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sure Good Foods» (1 record: Mixed Vegetables). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19967,9 +19967,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'inci',
     company: 'No owner page found for «inci»; the pack is registered under a GS1 Egypt barcode (6223001147398)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «inci» (1 record: Whole Green Olives). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «inci» (1 record: Whole Green Olives). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19977,9 +19977,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Adams Gardem',
     company: 'No owner page found for «Adams Gardem»; the pack is registered under a GS1 Egypt barcode (6223015161076)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Adams Gardem» (1 record: Peanut Butter (Crunchy)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Adams Gardem» (1 record: Peanut Butter (Crunchy)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19987,9 +19987,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ahl Al Khair',
     company: 'No owner page found for «Ahl Al Khair»; the pack is registered under a GS1 Egypt barcode (6225000661226)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ahl Al Khair» (1 record: Aged Rumi Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ahl Al Khair» (1 record: Aged Rumi Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -19997,9 +19997,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Alsham Nebras',
     company: 'No owner page found for «Alsham Nebras»; the pack is registered under a GS1 Egypt barcode (6224008640561)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Alsham Nebras» (1 record: Pizza Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Alsham Nebras» (1 record: Pizza Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20007,9 +20007,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Arabic Something',
     company: 'No owner page found for «Arabic Something»; the pack is registered under a GS1 Egypt barcode (6224008698180)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Arabic Something» (1 record: Okra). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Arabic Something» (1 record: Okra). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20017,9 +20017,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Aria Cheese',
     company: 'No owner page found for «Aria Cheese»; the pack is registered under a GS1 Egypt barcode (6223007944380)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Aria Cheese» (1 record: Feta Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Aria Cheese» (1 record: Feta Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20027,9 +20027,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'B white',
     company: 'No owner page found for «B white»; the pack is registered under a GS1 Egypt barcode (6223004373428)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «B white» (1 record: B white). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «B white» (1 record: B white). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20037,9 +20037,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Besty Food',
     company: 'No owner page found for «Besty Food»; the pack is registered under a GS1 Egypt barcode (6224008161523)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Besty Food» (1 record: Halva). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Besty Food» (1 record: Halva). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20047,9 +20047,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Bon Dushi',
     company: 'No owner page found for «Bon Dushi»; the pack is registered under a GS1 Egypt barcode (6221022003419)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Bon Dushi» (1 record: ELBOW/MACARONI/CODITOS). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Bon Dushi» (1 record: ELBOW/MACARONI/CODITOS). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20057,9 +20057,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Breakfast Coffee',
     company: 'No owner page found for «Breakfast Coffee»; the pack is registered under a GS1 Egypt barcode (6221295001600)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Breakfast Coffee» (1 record: TURKEY & CHEESE). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Breakfast Coffee» (1 record: TURKEY & CHEESE). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20067,9 +20067,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Broukli congle',
     company: 'No owner page found for «Broukli congle»; the pack is registered under a GS1 Egypt barcode (6222000401586)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Broukli congle» (1 record: Montana). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Broukli congle» (1 record: Montana). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20077,9 +20077,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'By Luck',
     company: 'No owner page found for «By Luck»; the pack is registered under a GS1 Egypt barcode (6223005408013)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «By Luck» (1 record: By Luck Date Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «By Luck» (1 record: By Luck Date Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20087,9 +20087,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ca va',
     company: 'No owner page found for «ca va»; the pack is registered under a GS1 Egypt barcode (6223005621573)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ca va» (1 record: spaghetti). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ca va» (1 record: spaghetti). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20097,9 +20097,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Carb Add',
     company: 'No owner page found for «Carb Add»; the pack is registered under a GS1 Egypt barcode (6223007820462)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Carb Add» (1 record: Carb Powder). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Carb Add» (1 record: Carb Powder). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20107,9 +20107,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cargo Brown',
     company: 'No owner page found for «Cargo Brown»; the pack is registered under a GS1 Egypt barcode (6224000038373)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Cargo Brown» (1 record: Brown Rice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Cargo Brown» (1 record: Brown Rice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20117,9 +20117,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chef\'s Dirty',
     company: 'No owner page found for «Chef\'s Dirty»; the pack is registered under a GS1 Egypt barcode (6222035267713)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Chef\'s Dirty» (1 record: Veggie Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Chef\'s Dirty» (1 record: Veggie Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20127,9 +20127,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chew Chee',
     company: 'No owner page found for «Chew Chee»; the pack is registered under a GS1 Egypt barcode (6223016370590)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Chew Chee» (1 record: Peach Sour Candy). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Chew Chee» (1 record: Peach Sour Candy). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20137,9 +20137,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chew Chew',
     company: 'No owner page found for «Chew Chew»; the pack is registered under a GS1 Egypt barcode (6223016370019)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Chew Chew» (1 record: Worms). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Chew Chew» (1 record: Worms). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20147,9 +20147,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Choco cake',
     company: 'No owner page found for «Choco cake»; the pack is registered under a GS1 Egypt barcode (6223000551769)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Choco cake» (1 record: Twinkies). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Choco cake» (1 record: Twinkies). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20157,9 +20157,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'City One',
     company: 'No owner page found for «City One»; the pack is registered under a GS1 Egypt barcode (6222016705869)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «City One» (1 record: Cappuccino - hazelnut flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «City One» (1 record: Cappuccino - hazelnut flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 1 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20167,9 +20167,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'CRE ADD',
     company: 'No owner page found for «CRE ADD»; the pack is registered under a GS1 Egypt barcode (6223007822817)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «CRE ADD» (1 record: Creatine Monohydrate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «CRE ADD» (1 record: Creatine Monohydrate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20177,9 +20177,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Daily sensitivity protection+ strong teeth & healthy gums',
     company: 'No owner page found for «Daily sensitivity protection+ strong teeth & healthy gums»; the pack is registered under a GS1 Egypt barcode (6223013530898)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Daily sensitivity protection+ strong teeth & healthy gums» (1 record: Sensodyne). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Daily sensitivity protection+ strong teeth & healthy gums» (1 record: Sensodyne). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20187,9 +20187,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dairy plus',
     company: 'No owner page found for «Dairy plus»; the pack is registered under a GS1 Egypt barcode (6223000204696)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dairy plus» (1 record: Feta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dairy plus» (1 record: Feta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20197,9 +20197,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dan GoPro Hipro',
     company: 'No owner page found for «Dan GoPro Hipro»; the pack is registered under a GS1 Egypt barcode (6223002389636)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dan GoPro Hipro» (1 record: Hipro cookies& cream). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dan GoPro Hipro» (1 record: Hipro cookies& cream). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20207,9 +20207,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Derby original',
     company: 'No owner page found for «Derby original»; the pack is registered under a GS1 Egypt barcode (6224008532019)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Derby original» (1 record: Derby). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Derby original» (1 record: Derby). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20217,9 +20217,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Diet Food',
     company: 'No owner page found for «Diet Food»; the pack is registered under a GS1 Egypt barcode (6222023704794)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Diet Food» (1 record: Peach Jam Zero Added Sugar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Diet Food» (1 record: Peach Jam Zero Added Sugar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20227,9 +20227,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dolcito Gelateria',
     company: 'No owner page found for «Dolcito Gelateria»; the pack is registered under a GS1 Egypt barcode (6221295047615)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dolcito Gelateria» (1 record: Dolcito Gelateria Lite). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dolcito Gelateria» (1 record: Dolcito Gelateria Lite). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20237,9 +20237,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dr Salt',
     company: 'No owner page found for «Dr Salt»; the pack is registered under a GS1 Egypt barcode (6224007250082)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dr Salt» (1 record: Salt). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dr Salt» (1 record: Salt). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 8 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20247,9 +20247,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'E.IPICO MED SRL',
     company: 'No owner page found for «E.IPICO MED SRL»; the pack is registered under a GS1 Egypt barcode (6221032314468)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «E.IPICO MED SRL» (1 record: hidrocortizon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «E.IPICO MED SRL» (1 record: hidrocortizon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20257,9 +20257,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Egypt Trade',
     company: 'No owner page found for «Egypt Trade»; the pack is registered under a GS1 Egypt barcode (6224000124199)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Egypt Trade» (1 record: March). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Egypt Trade» (1 record: March). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20267,9 +20267,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'El Dinamo',
     company: 'No owner page found for «El Dinamo»; the pack is registered under a GS1 Egypt barcode (6225000788022)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «El Dinamo» (1 record: Energy Drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «El Dinamo» (1 record: Energy Drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20277,9 +20277,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'El Gassar',
     company: 'No owner page found for «El Gassar»; the pack is registered under a GS1 Egypt barcode (6221999900018)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «El Gassar» (1 record: Sugar Can Molasses). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «El Gassar» (1 record: Sugar Can Molasses). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20287,9 +20287,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'El tor',
     company: 'No owner page found for «El tor»; the pack is registered under a GS1 Egypt barcode (6224009812493)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «El tor» (1 record: Chicken shawarma frozen). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «El tor» (1 record: Chicken shawarma frozen). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20297,9 +20297,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Eljoker dessert',
     company: 'No owner page found for «Eljoker dessert»; the pack is registered under a GS1 Egypt barcode (6224008264347)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Eljoker dessert» (1 record: Jola). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Eljoker dessert» (1 record: Jola). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20307,9 +20307,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Food Club',
     company: 'No owner page found for «Food Club»; the pack is registered under a GS1 Egypt barcode (6224000856700)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Food Club» (1 record: Golden Sweet Whole Kernel Corn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Food Club» (1 record: Golden Sweet Whole Kernel Corn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 3 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20317,9 +20317,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Frozy Pina Colada',
     company: 'No owner page found for «Frozy Pina Colada»; the pack is registered under a GS1 Egypt barcode (6225000871144)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Frozy Pina Colada» (1 record: Healthy Egyptian Pouch). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Frozy Pina Colada» (1 record: Healthy Egyptian Pouch). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20327,9 +20327,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'GB Farms',
     company: 'No owner page found for «GB Farms»; the pack is registered under a GS1 Egypt barcode (6222011301806)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «GB Farms» (1 record: Seedless Grapes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «GB Farms» (1 record: Seedless Grapes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX725)'
   },
   {
@@ -20337,9 +20337,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Guilt Free',
     company: 'No owner page found for «Guilt Free»; the pack is registered under a GS1 Egypt barcode (6222023703315)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Guilt Free» (1 record: Hot Barbecue). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Guilt Free» (1 record: Hot Barbecue). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20347,9 +20347,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Harvest food',
     company: 'No owner page found for «Harvest food»; the pack is registered under a GS1 Egypt barcode (6223000762073)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Harvest food» (1 record: El bawadi). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Harvest food» (1 record: El bawadi). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20357,9 +20357,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Harvestina King',
     company: 'No owner page found for «Harvestina King»; the pack is registered under a GS1 Egypt barcode (6223007435024)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Harvestina King» (1 record: Bajela). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Harvestina King» (1 record: Bajela). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20367,9 +20367,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Healthy Zero',
     company: 'No owner page found for «Healthy Zero»; the pack is registered under a GS1 Egypt barcode (6224003814233)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Healthy Zero» (1 record: Texas Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Healthy Zero» (1 record: Texas Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20377,9 +20377,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Herbal Tea',
     company: 'No owner page found for «Herbal Tea»; the pack is registered under a GS1 Egypt barcode (6223004491313)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Herbal Tea» (1 record: Anise Tee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Herbal Tea» (1 record: Anise Tee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 1 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20387,9 +20387,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hydro Add',
     company: 'No owner page found for «Hydro Add»; the pack is registered under a GS1 Egypt barcode (6223007822329)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Hydro Add» (1 record: Chocolate Ice Cream Protein Powder). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Hydro Add» (1 record: Chocolate Ice Cream Protein Powder). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20397,9 +20397,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'it‘s a boom',
     company: 'No owner page found for «it‘s a boom»; the pack is registered under a GS1 Egypt barcode (6224011288026)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «it‘s a boom» (1 record: caramelized biscuits peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «it‘s a boom» (1 record: caramelized biscuits peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20407,9 +20407,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'K Eats',
     company: 'No owner page found for «K Eats»; the pack is registered under a GS1 Egypt barcode (6223003119973)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «K Eats» (1 record: Sumac Chicken Salad). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «K Eats» (1 record: Sumac Chicken Salad). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20417,9 +20417,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kemet Eats',
     company: 'No owner page found for «Kemet Eats»; the pack is registered under a GS1 Egypt barcode (6224009812134)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kemet Eats» (1 record: Harissa Ta\'ameya). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kemet Eats» (1 record: Harissa Ta\'ameya). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20427,9 +20427,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'King of Egg',
     company: 'No owner page found for «King of Egg»; the pack is registered under a GS1 Egypt barcode (6223000680759)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «King of Egg» (1 record: HERBS RICE CAKES). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «King of Egg» (1 record: HERBS RICE CAKES). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20437,9 +20437,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kippis Kettle Cooked Chips',
     company: 'No owner page found for «Kippis Kettle Cooked Chips»; the pack is registered under a GS1 Egypt barcode (6224003517264)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kippis Kettle Cooked Chips» (1 record: Red Rush). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kippis Kettle Cooked Chips» (1 record: Red Rush). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20447,9 +20447,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Les Secrets',
     company: 'No owner page found for «Les Secrets»; the pack is registered under a GS1 Egypt barcode (6224011721462)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Les Secrets» (1 record: Italian Seasoning). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Les Secrets» (1 record: Italian Seasoning). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20457,9 +20457,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Limes Gardens',
     company: 'No owner page found for «Limes Gardens»; the pack is registered under a GS1 Egypt barcode (6224010936300)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Limes Gardens» (1 record: Sun Dried Tomatoes In Olive Oil And Herbs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Limes Gardens» (1 record: Sun Dried Tomatoes In Olive Oil And Herbs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20467,9 +20467,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Look Me',
     company: 'No owner page found for «Look Me»; the pack is registered under a GS1 Egypt barcode (6224002536952)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Look Me» (1 record: Choco Croissant). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Look Me» (1 record: Choco Croissant). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20477,9 +20477,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Max Iso Meal',
     company: 'No owner page found for «Max Iso Meal»; the pack is registered under a GS1 Egypt barcode (6224009096954)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Max Iso Meal» (1 record: Max protein meal). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Max Iso Meal» (1 record: Max protein meal). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20487,9 +20487,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'MEISTER BEER',
     company: 'No owner page found for «MEISTER BEER»; the pack is registered under a GS1 Egypt barcode (6223000085301)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «MEISTER BEER» (1 record: BEER). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «MEISTER BEER» (1 record: BEER). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20497,9 +20497,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mr. Food',
     company: 'No owner page found for «Mr. Food»; the pack is registered under a GS1 Egypt barcode (6224009179411)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mr. Food» (1 record: Canned Sweet Corn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mr. Food» (1 record: Canned Sweet Corn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 8 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20507,9 +20507,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'MULTI Care',
     company: 'No owner page found for «MULTI Care»; the pack is registered under a GS1 Egypt barcode (6224007326176)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «MULTI Care» (1 record: Cal-Preg). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «MULTI Care» (1 record: Cal-Preg). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20517,9 +20517,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Munch A Bunch',
     company: 'No owner page found for «Munch A Bunch»; the pack is registered under a GS1 Egypt barcode (6223000227077)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Munch A Bunch» (1 record: Coffee Bisuits). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Munch A Bunch» (1 record: Coffee Bisuits). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20527,9 +20527,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nadoo fruit drink',
     company: 'No owner page found for «Nadoo fruit drink»; the pack is registered under a GS1 Egypt barcode (6224007509722)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Nadoo fruit drink» (1 record: Mango juice 🧃🧃🧃). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Nadoo fruit drink» (1 record: Mango juice 🧃🧃🧃). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20537,9 +20537,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'New Time Brunch',
     company: 'No owner page found for «New Time Brunch»; the pack is registered under a GS1 Egypt barcode (6223003192006)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «New Time Brunch» (1 record: Plain Toast Bread). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «New Time Brunch» (1 record: Plain Toast Bread). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20547,9 +20547,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Niveau Farms',
     company: 'No owner page found for «Niveau Farms»; the pack is registered under a GS1 Egypt barcode (6223003740306)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Niveau Farms» (1 record: Bobby Bohnen, Ägypten). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Niveau Farms» (1 record: Bobby Bohnen, Ägypten). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20557,9 +20557,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nougat Delights',
     company: 'No owner page found for «Nougat Delights»; the pack is registered under a GS1 Egypt barcode (6223011430671)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Nougat Delights» (1 record: Abu Auf). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Nougat Delights» (1 record: Abu Auf). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20567,9 +20567,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'OG Original Grandma’s',
     company: 'No owner page found for «OG Original Grandma’s»; the pack is registered under a GS1 Egypt barcode (6223000416112)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «OG Original Grandma’s» (1 record: OG Tarte Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «OG Original Grandma’s» (1 record: OG Tarte Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20577,9 +20577,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Omara Land',
     company: 'No owner page found for «Omara Land»; the pack is registered under a GS1 Egypt barcode (6224008313618)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Omara Land» (1 record: Processed Cheese With Cheddar Flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Omara Land» (1 record: Processed Cheese With Cheddar Flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20597,9 +20597,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'PONTE VECCHIO',
     company: 'No owner page found for «PONTE VECCHIO»; the pack is registered under a GS1 Egypt barcode (6223009320281)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «PONTE VECCHIO» (1 record: ショートパスタシェル). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «PONTE VECCHIO» (1 record: ショートパスタシェル). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20607,9 +20607,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Poppin Hearts',
     company: 'No owner page found for «Poppin Hearts»; the pack is registered under a GS1 Egypt barcode (6224002300089)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Poppin Hearts» (1 record: Smoochy Popcorn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Poppin Hearts» (1 record: Smoochy Popcorn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20617,9 +20617,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Premium quality',
     company: 'No owner page found for «Premium quality»; the pack is registered under a GS1 Egypt barcode (6223004490330)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Premium quality» (1 record: رقائق شوفان). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Premium quality» (1 record: رقائق شوفان). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20627,9 +20627,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Pro Protein',
     company: 'No owner page found for «Pro Protein»; the pack is registered under a GS1 Egypt barcode (6224001746093)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Pro Protein» (1 record: Lotus High Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Pro Protein» (1 record: Lotus High Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20637,9 +20637,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Real Nutrition',
     company: 'No owner page found for «Real Nutrition»; the pack is registered under a GS1 Egypt barcode (6224011749237)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Real Nutrition» (1 record: Real Rice Cake - Milk Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Real Nutrition» (1 record: Real Rice Cake - Milk Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20647,9 +20647,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Richie way',
     company: 'No owner page found for «Richie way»; the pack is registered under a GS1 Egypt barcode (6224003116047)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Richie way» (1 record: Pistachio chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Richie way» (1 record: Pistachio chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20657,9 +20657,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'riffle chips',
     company: 'No owner page found for «riffle chips»; the pack is registered under a GS1 Egypt barcode (6222035202615)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «riffle chips» (1 record: تايجر كتشب طماطم🍅). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «riffle chips» (1 record: تايجر كتشب طماطم🍅). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20667,9 +20667,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'RIVA Pharma',
     company: 'No owner page found for «RIVA Pharma»; the pack is registered under a GS1 Egypt barcode (6221079001024)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «RIVA Pharma» (1 record: Rivaclav). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «RIVA Pharma» (1 record: Rivaclav). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 7 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20677,9 +20677,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Roarz Jaguar',
     company: 'No owner page found for «Roarz Jaguar»; the pack is registered under a GS1 Egypt barcode (6222035240068)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Roarz Jaguar» (1 record: Baked Pretzels Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Roarz Jaguar» (1 record: Baked Pretzels Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20687,9 +20687,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sama Cream',
     company: 'No owner page found for «Sama Cream»; the pack is registered under a GS1 Egypt barcode (6225000238930)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sama Cream» (1 record: White Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sama Cream» (1 record: White Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20697,9 +20697,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'sauce\'n saucer',
     company: 'No owner page found for «sauce\'n saucer»; the pack is registered under a GS1 Egypt barcode (6223005084903)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «sauce\'n saucer» (1 record: sauce\'n saucer mayonnaise). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «sauce\'n saucer» (1 record: sauce\'n saucer mayonnaise). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20707,9 +20707,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Seapoint farms',
     company: 'No owner page found for «Seapoint farms»; the pack is registered under a GS1 Egypt barcode (6224475004217)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Seapoint farms» (1 record: Seaweed crisps pumpkin sesame). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Seapoint farms» (1 record: Seaweed crisps pumpkin sesame). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20717,9 +20717,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Seniora Plus',
     company: 'No owner page found for «Seniora Plus»; the pack is registered under a GS1 Egypt barcode (6224011823678)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Seniora Plus» (1 record: Suksukaniya). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Seniora Plus» (1 record: Suksukaniya). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20727,9 +20727,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Siford products',
     company: 'No owner page found for «Siford products»; the pack is registered under a GS1 Egypt barcode (6223001631446)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Siford products» (1 record: Ranja 🐟 smocked). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Siford products» (1 record: Ranja 🐟 smocked). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20737,9 +20737,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Silo food',
     company: 'No owner page found for «Silo food»; the pack is registered under a GS1 Egypt barcode (6223007946414)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Silo food» (1 record: Wafer). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Silo food» (1 record: Wafer). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20747,9 +20747,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'So Much',
     company: 'No owner page found for «So Much»; the pack is registered under a GS1 Egypt barcode (6221065004176)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «So Much» (1 record: Chili Flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «So Much» (1 record: Chili Flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20757,9 +20757,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sun cone',
     company: 'No owner page found for «Sun cone»; the pack is registered under a GS1 Egypt barcode (6224009431281)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sun cone» (1 record: Cheesy discs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sun cone» (1 record: Cheesy discs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20767,9 +20767,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sweet & Slim',
     company: 'No owner page found for «Sweet & Slim»; the pack is registered under a GS1 Egypt barcode (6223004404375)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sweet & Slim» (1 record: hot chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sweet & Slim» (1 record: hot chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20777,9 +20777,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sweet Lemon',
     company: 'No owner page found for «Sweet Lemon»; the pack is registered under a GS1 Egypt barcode (6222035231189)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sweet Lemon» (1 record: Big Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sweet Lemon» (1 record: Big Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20787,9 +20787,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tasty Bites',
     company: 'No owner page found for «Tasty Bites»; the pack is registered under a GS1 Egypt barcode (6223000370001)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tasty Bites» (1 record: Mixed Vegetables). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tasty Bites» (1 record: Mixed Vegetables). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20797,9 +20797,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tayba Gourmet',
     company: 'No owner page found for «Tayba Gourmet»; the pack is registered under a GS1 Egypt barcode (6224008054344)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tayba Gourmet» (1 record: Cottage Cheese With Black Seeds). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tayba Gourmet» (1 record: Cottage Cheese With Black Seeds). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20807,9 +20807,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Teyab Shana',
     company: 'No owner page found for «Teyab Shana»; the pack is registered under a GS1 Egypt barcode (6224001234880)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Teyab Shana» (1 record: Karak Tea). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Teyab Shana» (1 record: Karak Tea). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20817,9 +20817,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'The hub',
     company: 'No owner page found for «The hub»; the pack is registered under a GS1 Egypt barcode (6224003064409)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «The hub» (1 record: Orange). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «The hub» (1 record: Orange). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20827,9 +20827,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Three Chefs',
     company: 'No owner page found for «Three Chefs»; the pack is registered under a GS1 Egypt barcode (6222006201883)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Three Chefs» (1 record: Chicken Pane). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Three Chefs» (1 record: Chicken Pane). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20837,9 +20837,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Times garden',
     company: 'No owner page found for «Times garden»; the pack is registered under a GS1 Egypt barcode (6224010936133)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Times garden» (1 record: Baked beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Times garden» (1 record: Baked beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20857,9 +20857,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'top chef',
     company: 'No owner page found for «top chef»; the pack is registered under a GS1 Egypt barcode (6224007691236)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «top chef» (1 record: ocra zero). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «top chef» (1 record: ocra zero). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 7 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20867,9 +20867,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'top jelly',
     company: 'No owner page found for «top jelly»; the pack is registered under a GS1 Egypt barcode (6223004965050)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «top jelly» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «top jelly» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20877,9 +20877,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Top Value',
     company: 'No owner page found for «Top Value»; the pack is registered under a GS1 Egypt barcode (6224000389116)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Top Value» (1 record: Peanut Butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Top Value» (1 record: Peanut Butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20897,9 +20897,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Vanilla Flavor Wafer',
     company: 'No owner page found for «Vanilla Flavor Wafer»; the pack is registered under a GS1 Egypt barcode (6223000411537)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Vanilla Flavor Wafer» (1 record: Original Grandmas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Vanilla Flavor Wafer» (1 record: Original Grandmas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20907,9 +20907,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Veggie Chips',
     company: 'No owner page found for «Veggie Chips»; the pack is registered under a GS1 Egypt barcode (6222035267690)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Veggie Chips» (1 record: Sour Cream & Onion Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Veggie Chips» (1 record: Sour Cream & Onion Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20917,9 +20917,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Vida Celeiro',
     company: 'No owner page found for «Vida Celeiro»; the pack is registered under a GS1 Egypt barcode (622442617136)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Vida Celeiro» (1 record: Mistura para Brownie e Muffins). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Vida Celeiro» (1 record: Mistura para Brownie e Muffins). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20927,9 +20927,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Wadowice Skawina',
     company: 'No owner page found for «Wadowice Skawina»; the pack is registered under a GS1 Egypt barcode (6224222828202)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Wadowice Skawina» (1 record: Korsarz). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Wadowice Skawina» (1 record: Korsarz). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20937,9 +20937,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'West End Cuisine',
     company: 'No owner page found for «West End Cuisine»; the pack is registered under a GS1 Egypt barcode (622998316804)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «West End Cuisine» (1 record: West End Cuisine Chicken Skewers). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «West End Cuisine» (1 record: West End Cuisine Chicken Skewers). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20947,9 +20947,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'White seeds',
     company: 'No owner page found for «White seeds»; the pack is registered under a GS1 Egypt barcode (6220373703535)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «White seeds» (1 record: Protein bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «White seeds» (1 record: Protein bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20957,9 +20957,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Wonder I’ll',
     company: 'No owner page found for «Wonder I’ll»; the pack is registered under a GS1 Egypt barcode (6224009922161)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Wonder I’ll» (1 record: Caramelised biscuits ice cream). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Wonder I’ll» (1 record: Caramelised biscuits ice cream). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20967,9 +20967,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Yalla Koffi',
     company: 'No owner page found for «Yalla Koffi»; the pack is registered under a GS1 Egypt barcode (6223004405327)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Yalla Koffi» (1 record: Mocha Latte). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Yalla Koffi» (1 record: Mocha Latte). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20977,9 +20977,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Yopo Flip',
     company: 'No owner page found for «Yopo Flip»; the pack is registered under a GS1 Egypt barcode (6224010623262)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Yopo Flip» (1 record: Greek Yoghurt Granola with Nuts). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Yopo Flip» (1 record: Greek Yoghurt Granola with Nuts). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20987,9 +20987,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Zaina Farms',
     company: 'No owner page found for «Zaina Farms»; the pack is registered under a GS1 Egypt barcode (6224008308164)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Zaina Farms» (1 record: Frozen Minced Spinach). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Zaina Farms» (1 record: Frozen Minced Spinach). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20997,9 +20997,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Zero Popped Protein',
     company: 'No owner page found for «Zero Popped Protein»; the pack is registered under a GS1 Egypt barcode (6224001925290)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Zero Popped Protein» (1 record: Rice cakes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Zero Popped Protein» (1 record: Rice cakes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21007,9 +21007,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Zero Treat',
     company: 'No owner page found for «Zero Treat»; the pack is registered under a GS1 Egypt barcode (6224002352347)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Zero Treat» (1 record: Healthy Ranch Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Zero Treat» (1 record: Healthy Ranch Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21017,9 +21017,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Zooty Pop',
     company: 'No owner page found for «Zooty Pop»; the pack is registered under a GS1 Egypt barcode (6222020806002)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Zooty Pop» (1 record: ORANGE FLAVOURED ICE). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Zooty Pop» (1 record: ORANGE FLAVOURED ICE). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21027,9 +21027,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Zuleika silk',
     company: 'No owner page found for «Zuleika silk»; the pack is registered under a GS1 Egypt barcode (6220001276660)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Zuleika silk» (1 record: ZULEIKA SILK Intimate Deodorant Spray Alcohol-Free & Fragrance-Free, For External Use Only 150 Milli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Zuleika silk» (1 record: ZULEIKA SILK Intimate Deodorant Spray Alcohol-Free & Fragrance-Free, For External Use Only 150 Milli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21037,9 +21037,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Aerahova',
     company: 'No owner page found for «Aerahova»; the pack is registered under a GS1 Egypt barcode (622314181970)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Aerahova» (1 record: Hummus bio). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Aerahova» (1 record: Hummus bio). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21047,9 +21047,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ägypthen',
     company: 'No owner page found for «Ägypthen»; the pack is registered under a GS1 Egypt barcode (6223000662052)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ägypthen» (1 record: Chilli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ägypthen» (1 record: Chilli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21057,9 +21057,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ahmed',
     company: 'No owner page found for «Ahmed»; the pack is registered under a GS1 Egypt barcode (6223003693947)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ahmed» (1 record: Guava). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ahmed» (1 record: Guava). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21067,9 +21067,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ajoilo',
     company: 'No owner page found for «Ajoilo»; the pack is registered under a GS1 Egypt barcode (6224000045050)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ajoilo» (1 record: Flamingo Seasoned Cheese Puffs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ajoilo» (1 record: Flamingo Seasoned Cheese Puffs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21077,9 +21077,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Al-Riff',
     company: 'No owner page found for «Al-Riff»; the pack is registered under a GS1 Egypt barcode (6224009850242)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Al-Riff» (1 record: Artischocken). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Al-Riff» (1 record: Artischocken). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21087,9 +21087,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Amara',
     company: 'No owner page found for «Amara»; the pack is registered under a GS1 Egypt barcode (6223007520706)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Amara» (1 record: Guava nectar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Amara» (1 record: Guava nectar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21097,9 +21097,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Aoyasuiye',
     company: 'No owner page found for «Aoyasuiye»; the pack is registered under a GS1 Egypt barcode (6225480185885)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Aoyasuiye» (1 record: Aoyasuiye cuticle nipper). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Aoyasuiye» (1 record: Aoyasuiye cuticle nipper). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21107,9 +21107,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Athena',
     company: 'No owner page found for «Athena»; the pack is registered under a GS1 Egypt barcode (6224010543126)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Athena» (1 record: Халапеньо Jalapeno). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Athena» (1 record: Халапеньо Jalapeno). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21117,9 +21117,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Atona',
     company: 'No owner page found for «Atona»; the pack is registered under a GS1 Egypt barcode (6224000250126)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Atona» (1 record: this way chocolate drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Atona» (1 record: this way chocolate drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21127,9 +21127,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Baladi',
     company: 'No owner page found for «Baladi»; the pack is registered under a GS1 Egypt barcode (6225000114883)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Baladi» (1 record: Egyptians Sourdough Bread). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Baladi» (1 record: Egyptians Sourdough Bread). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21137,9 +21137,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Balckhawk',
     company: 'No owner page found for «Balckhawk»; the pack is registered under a GS1 Egypt barcode (6225000482319)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Balckhawk» (1 record: Lean Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Balckhawk» (1 record: Lean Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21147,9 +21147,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'bf4thbcb',
     company: 'No owner page found for «bf4thbcb»; the pack is registered under a GS1 Egypt barcode (6223013840829)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «bf4thbcb» (1 record: bxTV). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «bf4thbcb» (1 record: bxTV). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21157,9 +21157,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Blackhawk',
     company: 'No owner page found for «Blackhawk»; the pack is registered under a GS1 Egypt barcode (6225000468528)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Blackhawk» (1 record: Cashew Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Blackhawk» (1 record: Cashew Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21167,9 +21167,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Boom',
     company: 'No owner page found for «Boom»; the pack is registered under a GS1 Egypt barcode (6224011288460)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Boom» (1 record: Boom Biscuits - Vanilla). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Boom» (1 record: Boom Biscuits - Vanilla). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21177,9 +21177,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Breakfast',
     company: 'No owner page found for «Breakfast»; the pack is registered under a GS1 Egypt barcode (6221295010138)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Breakfast» (1 record: Tortilla). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Breakfast» (1 record: Tortilla). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21187,9 +21187,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'byluk',
     company: 'No owner page found for «byluk»; the pack is registered under a GS1 Egypt barcode (6223012615305)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «byluk» (1 record: byluck). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «byluk» (1 record: byluck). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21197,9 +21197,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'canarya',
     company: 'No owner page found for «canarya»; the pack is registered under a GS1 Egypt barcode (6224008506065)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «canarya» (1 record: lim). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «canarya» (1 record: lim). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21207,9 +21207,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chicketita',
     company: 'No owner page found for «Chicketita»; the pack is registered under a GS1 Egypt barcode (6224007892756)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Chicketita» (1 record: Chicken Strips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Chicketita» (1 record: Chicken Strips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21217,9 +21217,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chipsee',
     company: 'No owner page found for «Chipsee»; the pack is registered under a GS1 Egypt barcode (6221031490118)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Chipsee» (1 record: Salt Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Chipsee» (1 record: Salt Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21227,9 +21227,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cler',
     company: 'No owner page found for «Cler»; the pack is registered under a GS1 Egypt barcode (6221155058447)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Cler» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Cler» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21237,9 +21237,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'cocktail',
     company: 'No owner page found for «cocktail»; the pack is registered under a GS1 Egypt barcode (6223000036648)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «cocktail» (1 record: diamond). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «cocktail» (1 record: diamond). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21247,9 +21247,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'com@',
     company: 'No owner page found for «com@»; the pack is registered under a GS1 Egypt barcode (6224000788124)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «com@» (1 record: فازلين). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «com@» (1 record: فازلين). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21257,9 +21257,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cranky',
     company: 'No owner page found for «Cranky»; the pack is registered under a GS1 Egypt barcode (6229090832054)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Cranky» (1 record: Protein Puffs - Nacho Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Cranky» (1 record: Protein Puffs - Nacho Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21267,9 +21267,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'CUEL',
     company: 'No owner page found for «CUEL»; the pack is registered under a GS1 Egypt barcode (6224002352590)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «CUEL» (1 record: Protein Crisp Bar, Salted Caramel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «CUEL» (1 record: Protein Crisp Bar, Salted Caramel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21277,9 +21277,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'D\'amore',
     company: 'No owner page found for «D\'amore»; the pack is registered under a GS1 Egypt barcode (6224001053030)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «D\'amore» (1 record: White Chocolate Cappuccino). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «D\'amore» (1 record: White Chocolate Cappuccino). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21287,9 +21287,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Daboo',
     company: 'No owner page found for «Daboo»; the pack is registered under a GS1 Egypt barcode (6223005580443)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Daboo» (1 record: White Chocolate Hazelnut Biscuit). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Daboo» (1 record: White Chocolate Hazelnut Biscuit). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21297,9 +21297,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dairymaid',
     company: 'No owner page found for «Dairymaid»; the pack is registered under a GS1 Egypt barcode (6222020806026)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dairymaid» (1 record: Berry Medley Fruit Ice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dairymaid» (1 record: Berry Medley Fruit Ice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21307,9 +21307,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Danypain',
     company: 'No owner page found for «Danypain»; the pack is registered under a GS1 Egypt barcode (6223002381661)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Danypain» (1 record: Strawberry Yogurt). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Danypain» (1 record: Strawberry Yogurt). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21317,9 +21317,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dara',
     company: 'No owner page found for «Dara»; the pack is registered under a GS1 Egypt barcode (6223003395445)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dara» (1 record: Red Kidney Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dara» (1 record: Red Kidney Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21327,9 +21327,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Delicious',
     company: 'No owner page found for «Delicious»; the pack is registered under a GS1 Egypt barcode (6221168988243)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Delicious» (1 record: Premium Japanese Whole Wheat). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Delicious» (1 record: Premium Japanese Whole Wheat). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -21357,9 +21357,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Delta',
     company: 'No owner page found for «Delta»; the pack is registered under a GS1 Egypt barcode (6224000484309)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Delta» (1 record: Peas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Delta» (1 record: Peas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21367,9 +21367,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dido\'s',
     company: 'No owner page found for «Dido\'s»; the pack is registered under a GS1 Egypt barcode (6224003288089)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dido\'s» (1 record: Chocolate Fruit Cookie). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dido\'s» (1 record: Chocolate Fruit Cookie). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21377,9 +21377,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dooda',
     company: 'No owner page found for «Dooda»; the pack is registered under a GS1 Egypt barcode (6224008528647)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dooda» (1 record: Gummys). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dooda» (1 record: Gummys). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21387,9 +21387,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dose',
     company: 'No owner page found for «Dose»; the pack is registered under a GS1 Egypt barcode (6225001135610)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dose» (1 record: Hydration Wild Berries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dose» (1 record: Hydration Wild Berries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21397,9 +21397,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Eipico',
     company: 'No owner page found for «Eipico»; the pack is registered under a GS1 Egypt barcode (6221032222664)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Eipico» (1 record: Lactulose). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Eipico» (1 record: Lactulose). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21407,9 +21407,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Eishna',
     company: 'No owner page found for «Eishna»; the pack is registered under a GS1 Egypt barcode (6225000957312)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Eishna» (1 record: Baladi Bread Made From Date Seed Flour). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Eishna» (1 record: Baladi Bread Made From Date Seed Flour). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21417,9 +21417,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'El-king',
     company: 'No owner page found for «El-king»; the pack is registered under a GS1 Egypt barcode (6224009001422)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «El-king» (1 record: Tea Plain). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «El-king» (1 record: Tea Plain). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21427,9 +21427,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Elmtnkh',
     company: 'No owner page found for «Elmtnkh»; the pack is registered under a GS1 Egypt barcode (6223000663691)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Elmtnkh» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Elmtnkh» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21437,9 +21437,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Elzohour',
     company: 'No owner page found for «Elzohour»; the pack is registered under a GS1 Egypt barcode (6224000807078)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Elzohour» (1 record: Peanut candy). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Elzohour» (1 record: Peanut candy). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21447,9 +21447,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Emilco',
     company: 'No owner page found for «Emilco»; the pack is registered under a GS1 Egypt barcode (6224007235188)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Emilco» (1 record: فيرى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Emilco» (1 record: فيرى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21457,9 +21457,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Epec',
     company: 'No owner page found for «Epec»; the pack is registered under a GS1 Egypt barcode (6225000030824)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Epec» (1 record: Pasteurized Egg White). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Epec» (1 record: Pasteurized Egg White). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21467,9 +21467,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Episab',
     company: 'No owner page found for «Episab»; the pack is registered under a GS1 Egypt barcode (6223007532242)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Episab» (1 record: Piments jalapeno). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Episab» (1 record: Piments jalapeno). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21477,9 +21477,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Everest',
     company: 'No owner page found for «Everest»; the pack is registered under a GS1 Egypt barcode (6224007227626)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Everest» (1 record: Everest Frozen Mango). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Everest» (1 record: Everest Frozen Mango). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21487,9 +21487,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Excellence',
     company: 'No owner page found for «Excellence»; the pack is registered under a GS1 Egypt barcode (6222035262565)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Excellence» (1 record: Potato Chips with Truffle and Honey Flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Excellence» (1 record: Potato Chips with Truffle and Honey Flavor). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21497,9 +21497,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fabri',
     company: 'No owner page found for «Fabri»; the pack is registered under a GS1 Egypt barcode (6224001600012)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Fabri» (1 record: Rollana Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Fabri» (1 record: Rollana Chocolate). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21507,9 +21507,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Faith',
     company: 'No owner page found for «Faith»; the pack is registered under a GS1 Egypt barcode (6224008527541)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Faith» (1 record: Faith Gold). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Faith» (1 record: Faith Gold). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21517,9 +21517,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Falcon',
     company: 'No owner page found for «Falcon»; the pack is registered under a GS1 Egypt barcode (6224009096985)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Falcon» (1 record: Max protein meal dark chocolate cinnamon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Falcon» (1 record: Max protein meal dark chocolate cinnamon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21527,9 +21527,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Farha',
     company: 'No owner page found for «Farha»; the pack is registered under a GS1 Egypt barcode (6225000267886)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Farha» (1 record: زيت خليط 900ملي فرحه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Farha» (1 record: زيت خليط 900ملي فرحه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21537,9 +21537,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Findus',
     company: 'No owner page found for «Findus»; the pack is registered under a GS1 Egypt barcode (62265669)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Findus» (1 record: Croustibat). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Findus» (1 record: Croustibat). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21547,9 +21547,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Flona',
     company: 'No owner page found for «Flona»; the pack is registered under a GS1 Egypt barcode (6223005051615)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Flona» (1 record: Spread cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Flona» (1 record: Spread cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21557,9 +21557,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Foodigo',
     company: 'No owner page found for «Foodigo»; the pack is registered under a GS1 Egypt barcode (6224000234287)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Foodigo» (1 record: MOLOKHIA). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Foodigo» (1 record: MOLOKHIA). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21567,9 +21567,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Foodprint',
     company: 'No owner page found for «Foodprint»; the pack is registered under a GS1 Egypt barcode (6224008265931)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Foodprint» (1 record: Nino oats). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Foodprint» (1 record: Nino oats). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21577,9 +21577,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'foodway',
     company: 'No owner page found for «foodway»; the pack is registered under a GS1 Egypt barcode (6223006721012)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «foodway» (1 record: Foodway Okra Zero). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «foodway» (1 record: Foodway Okra Zero). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21587,9 +21587,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'FORK',
     company: 'No owner page found for «FORK»; the pack is registered under a GS1 Egypt barcode (6224009320189)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «FORK» (1 record: Beef Kofta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «FORK» (1 record: Beef Kofta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21597,9 +21597,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'forno',
     company: 'No owner page found for «forno»; the pack is registered under a GS1 Egypt barcode (6221333002927)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «forno» (1 record: MEDITERRANEAN GREEK MIX). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «forno» (1 record: MEDITERRANEAN GREEK MIX). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21607,9 +21607,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fransoma',
     company: 'No owner page found for «Fransoma»; the pack is registered under a GS1 Egypt barcode (6223000039311)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Fransoma» (1 record: Guava drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Fransoma» (1 record: Guava drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21617,9 +21617,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'freee',
     company: 'No owner page found for «freee»; the pack is registered under a GS1 Egypt barcode (6224008845386)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «freee» (1 record: Spinach Creste Di Gallo Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «freee» (1 record: Spinach Creste Di Gallo Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21627,9 +21627,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fromarsac',
     company: 'No owner page found for «Fromarsac»; the pack is registered under a GS1 Egypt barcode (6222710093590)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Fromarsac» (1 record: St morêt leger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Fromarsac» (1 record: St morêt leger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21637,9 +21637,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Frutties',
     company: 'No owner page found for «Frutties»; the pack is registered under a GS1 Egypt barcode (6224010616363)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Frutties» (1 record: Tamarind Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Frutties» (1 record: Tamarind Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21647,9 +21647,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'FUEL',
     company: 'No owner page found for «FUEL»; the pack is registered under a GS1 Egypt barcode (6224002352576)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «FUEL» (1 record: Creatine Bar with Whey Protein Isolate, French Vanilla). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «FUEL» (1 record: Creatine Bar with Whey Protein Isolate, French Vanilla). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21657,9 +21657,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Gastromer',
     company: 'No owner page found for «Gastromer»; the pack is registered under a GS1 Egypt barcode (622559663392)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Gastromer» (1 record: Rillettes saumon ciboulette). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Gastromer» (1 record: Rillettes saumon ciboulette). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21667,9 +21667,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Gebnalco',
     company: 'No owner page found for «Gebnalco»; the pack is registered under a GS1 Egypt barcode (6224007500477)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Gebnalco» (1 record: Gebnalco). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Gebnalco» (1 record: Gebnalco). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21677,9 +21677,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Gersey',
     company: 'No owner page found for «Gersey»; the pack is registered under a GS1 Egypt barcode (6224007717394)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Gersey» (1 record: Ice Cream Biscoti). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Gersey» (1 record: Ice Cream Biscoti). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21687,9 +21687,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ghaleb',
     company: 'No owner page found for «Ghaleb»; the pack is registered under a GS1 Egypt barcode (6222000400398)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ghaleb» (1 record: Half-Fried Falafel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ghaleb» (1 record: Half-Fried Falafel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21697,9 +21697,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Giant',
     company: 'No owner page found for «Giant»; the pack is registered under a GS1 Egypt barcode (622267559932)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Giant» (1 record: Everything Bagel Cashews). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Giant» (1 record: Everything Bagel Cashews). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21707,9 +21707,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ginni\'s',
     company: 'No owner page found for «Ginni\'s»; the pack is registered under a GS1 Egypt barcode (6224704666612)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ginni\'s» (1 record: Honey Roasted Peanuts). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ginni\'s» (1 record: Honey Roasted Peanuts). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21717,9 +21717,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'GL20',
     company: 'No owner page found for «GL20»; the pack is registered under a GS1 Egypt barcode (6224002017017)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «GL20» (1 record: Corn Cakes Cheese & Herbs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «GL20» (1 record: Corn Cakes Cheese & Herbs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21727,9 +21727,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Goodprotein',
     company: 'No owner page found for «Goodprotein»; the pack is registered under a GS1 Egypt barcode (62200516)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Goodprotein» (1 record: Collagen Booster). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Goodprotein» (1 record: Collagen Booster). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21737,9 +21737,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Grand',
     company: 'No owner page found for «Grand»; the pack is registered under a GS1 Egypt barcode (6223005594389)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Grand» (1 record: Grand). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Grand» (1 record: Grand). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21747,9 +21747,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hayah',
     company: 'No owner page found for «Hayah»; the pack is registered under a GS1 Egypt barcode (6224008838067)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Hayah» (1 record: Starline). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Hayah» (1 record: Starline). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21757,9 +21757,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'hfub',
     company: 'No owner page found for «hfub»; the pack is registered under a GS1 Egypt barcode (6224007704240)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «hfub» (1 record: Adel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «hfub» (1 record: Adel). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21767,9 +21767,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hia',
     company: 'No owner page found for «Hia»; the pack is registered under a GS1 Egypt barcode (6222000506410)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Hia» (1 record: Sunflower Oil). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Hia» (1 record: Sunflower Oil). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21777,9 +21777,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hinto',
     company: 'No owner page found for «Hinto»; the pack is registered under a GS1 Egypt barcode (6223006210035)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Hinto» (1 record: Butter bites). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Hinto» (1 record: Butter bites). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21787,9 +21787,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hipta',
     company: 'No owner page found for «Hipta»; the pack is registered under a GS1 Egypt barcode (6224002083012)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Hipta» (1 record: طماطم جافة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Hipta» (1 record: طماطم جافة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21797,9 +21797,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hunni',
     company: 'No owner page found for «Hunni»; the pack is registered under a GS1 Egypt barcode (6224000491758)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Hunni» (1 record: Honey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Hunni» (1 record: Honey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21807,9 +21807,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Icon',
     company: 'No owner page found for «Icon»; the pack is registered under a GS1 Egypt barcode (6225000854826)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Icon» (1 record: Cheddar Cheese Puffs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Icon» (1 record: Cheddar Cheese Puffs). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21817,9 +21817,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ishin',
     company: 'No owner page found for «Ishin»; the pack is registered under a GS1 Egypt barcode (6224003597242)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ishin» (1 record: Rice Stick 5 mm). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ishin» (1 record: Rice Stick 5 mm). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21827,9 +21827,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'jnggmmbb',
     company: 'No owner page found for «jnggmmbb»; the pack is registered under a GS1 Egypt barcode (6225000425637)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «jnggmmbb» (1 record: nmnni). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «jnggmmbb» (1 record: nmnni). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21837,9 +21837,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Jump',
     company: 'No owner page found for «Jump»; the pack is registered under a GS1 Egypt barcode (6224000887612)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Jump» (1 record: Bis kamara). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Jump» (1 record: Bis kamara). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21847,9 +21847,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kabaely',
     company: 'No owner page found for «Kabaely»; the pack is registered under a GS1 Egypt barcode (6224000945282)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kabaely» (1 record: Chocolate Wafer). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kabaely» (1 record: Chocolate Wafer). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21857,9 +21857,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kaldini',
     company: 'No owner page found for «Kaldini»; the pack is registered under a GS1 Egypt barcode (6223000710746)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kaldini» (1 record: Queso Untable Triangular). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kaldini» (1 record: Queso Untable Triangular). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21867,9 +21867,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'karim',
     company: 'No owner page found for «karim»; the pack is registered under a GS1 Egypt barcode (62211819)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «karim» (1 record: Smoked salmon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «karim» (1 record: Smoked salmon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21877,9 +21877,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'kebs',
     company: 'No owner page found for «kebs»; the pack is registered under a GS1 Egypt barcode (6221022226177)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «kebs» (1 record: Delicia pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «kebs» (1 record: Delicia pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21887,9 +21887,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'KEEJO',
     company: 'No owner page found for «KEEJO»; the pack is registered under a GS1 Egypt barcode (6223006311145)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «KEEJO» (1 record: Maple syrup 100% pure). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «KEEJO» (1 record: Maple syrup 100% pure). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21897,9 +21897,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'kelly',
     company: 'No owner page found for «kelly»; the pack is registered under a GS1 Egypt barcode (6224008756293)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «kelly» (1 record: oat flakes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «kelly» (1 record: oat flakes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21907,9 +21907,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'KHagag',
     company: 'No owner page found for «KHagag»; the pack is registered under a GS1 Egypt barcode (6224007772423)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «KHagag» (1 record: FoX فوكس). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «KHagag» (1 record: FoX فوكس). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21917,9 +21917,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'KIK',
     company: 'No owner page found for «KIK»; the pack is registered under a GS1 Egypt barcode (6224010076204)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «KIK» (1 record: Lemon Popsicle). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «KIK» (1 record: Lemon Popsicle). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21927,9 +21927,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kreija',
     company: 'No owner page found for «Kreija»; the pack is registered under a GS1 Egypt barcode (6223000226100)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kreija» (1 record: Kreija Biscuits). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kreija» (1 record: Kreija Biscuits). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21937,9 +21937,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'L.M',
     company: 'No owner page found for «L.M»; the pack is registered under a GS1 Egypt barcode (62211611)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «L.M» (1 record: Lm red. 41). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «L.M» (1 record: Lm red. 41). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21947,9 +21947,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Lamsa',
     company: 'No owner page found for «Lamsa»; the pack is registered under a GS1 Egypt barcode (6224010968189)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Lamsa» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Lamsa» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21957,9 +21957,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Landgarten',
     company: 'No owner page found for «Landgarten»; the pack is registered under a GS1 Egypt barcode (62273695)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Landgarten» (1 record: Bio Mandeln Tomate - Kräuter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Landgarten» (1 record: Bio Mandeln Tomate - Kräuter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21967,9 +21967,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Lilia',
     company: 'No owner page found for «Lilia»; the pack is registered under a GS1 Egypt barcode (6223000418451)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Lilia» (1 record: Potato Chips Ketchup). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Lilia» (1 record: Potato Chips Ketchup). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21977,9 +21977,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Lopez',
     company: 'No owner page found for «Lopez»; the pack is registered under a GS1 Egypt barcode (6223004222214)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Lopez» (1 record: Guava Nectar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Lopez» (1 record: Guava Nectar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21987,9 +21987,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Luxor',
     company: 'No owner page found for «Luxor»; the pack is registered under a GS1 Egypt barcode (6222000431873)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Luxor» (1 record: Chopped spinach). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Luxor» (1 record: Chopped spinach). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -21997,9 +21997,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Machine',
     company: 'No owner page found for «Machine»; the pack is registered under a GS1 Egypt barcode (6225000617162)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Machine» (1 record: ناتشيتو صلصه مكسيكي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Machine» (1 record: ناتشيتو صلصه مكسيكي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22007,9 +22007,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'macro',
     company: 'No owner page found for «macro»; the pack is registered under a GS1 Egypt barcode (6224007384497)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «macro» (1 record: lit up cleanser). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «macro» (1 record: lit up cleanser). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22017,9 +22017,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Magical',
     company: 'No owner page found for «Magical»; the pack is registered under a GS1 Egypt barcode (6224008528869)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Magical» (1 record: Gummy butterflies). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Magical» (1 record: Gummy butterflies). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22027,9 +22027,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mama’schoice',
     company: 'No owner page found for «Mama’schoice»; the pack is registered under a GS1 Egypt barcode (622127006620)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mama’schoice» (1 record: Fried calamari). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mama’schoice» (1 record: Fried calamari). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22037,9 +22037,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mansour',
     company: 'No owner page found for «Mansour»; the pack is registered under a GS1 Egypt barcode (6223000717004)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mansour» (1 record: Labanita). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mansour» (1 record: Labanita). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22047,9 +22047,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Manutti',
     company: 'No owner page found for «Manutti»; the pack is registered under a GS1 Egypt barcode (6223016701271)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Manutti» (1 record: Cherry Syrup). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Manutti» (1 record: Cherry Syrup). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22057,9 +22057,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'matera',
     company: 'No owner page found for «matera»; the pack is registered under a GS1 Egypt barcode (6223005500243)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «matera» (1 record: tektak). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «matera» (1 record: tektak). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22067,9 +22067,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'MEGAW',
     company: 'No owner page found for «MEGAW»; the pack is registered under a GS1 Egypt barcode (6225000279384)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «MEGAW» (1 record: Whey Protein Isolate 90%). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «MEGAW» (1 record: Whey Protein Isolate 90%). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22087,9 +22087,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Melts',
     company: 'No owner page found for «Melts»; the pack is registered under a GS1 Egypt barcode (6223015783919)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Melts» (1 record: Greek Yoghurt Mango). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Melts» (1 record: Greek Yoghurt Mango). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22097,9 +22097,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Meri',
     company: 'No owner page found for «Meri»; the pack is registered under a GS1 Egypt barcode (6223001055693)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Meri» (1 record: Honey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Meri» (1 record: Honey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 3 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22107,9 +22107,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Milano',
     company: 'No owner page found for «Milano»; the pack is registered under a GS1 Egypt barcode (6224008372226)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Milano» (1 record: Macaroni). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Milano» (1 record: Macaroni). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22117,9 +22117,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Miller\'s',
     company: 'No owner page found for «Miller\'s»; the pack is registered under a GS1 Egypt barcode (6223000912867)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Miller\'s» (1 record: Mac & Cheese Powder). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Miller\'s» (1 record: Mac & Cheese Powder). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22127,9 +22127,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'MIMA',
     company: 'No owner page found for «MIMA»; the pack is registered under a GS1 Egypt barcode (6224009905515)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «MIMA» (1 record: MIMA GARDENS FETA WHT CHEESE). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «MIMA» (1 record: MIMA GARDENS FETA WHT CHEESE). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22137,9 +22137,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'miro',
     company: 'No owner page found for «miro»; the pack is registered under a GS1 Egypt barcode (6224000178130)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «miro» (1 record: miro). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «miro» (1 record: miro). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22147,9 +22147,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mitco',
     company: 'No owner page found for «Mitco»; the pack is registered under a GS1 Egypt barcode (6223000671788)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mitco» (1 record: Jumbo Burger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mitco» (1 record: Jumbo Burger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22157,9 +22157,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mixy',
     company: 'No owner page found for «Mixy»; the pack is registered under a GS1 Egypt barcode (6223001200215)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mixy» (1 record: Mixy Cilli & Lemon 185gm). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mixy» (1 record: Mixy Cilli & Lemon 185gm). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22167,9 +22167,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nadoo',
     company: 'No owner page found for «Nadoo»; the pack is registered under a GS1 Egypt barcode (6224007509760)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Nadoo» (1 record: Cocktail jus drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Nadoo» (1 record: Cocktail jus drink). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22177,9 +22177,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nawras',
     company: 'No owner page found for «Nawras»; the pack is registered under a GS1 Egypt barcode (6223012015334)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Nawras» (1 record: Drueblader/Grape Leaves). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Nawras» (1 record: Drueblader/Grape Leaves). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22187,9 +22187,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'nistli',
     company: 'No owner page found for «nistli»; the pack is registered under a GS1 Egypt barcode (6221007020981)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «nistli» (1 record: halib). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «nistli» (1 record: halib). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22197,9 +22197,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Oatexi',
     company: 'No owner page found for «Oatexi»; the pack is registered under a GS1 Egypt barcode (6224002146663)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Oatexi» (1 record: Oat Rings Harissa & Lemon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Oatexi» (1 record: Oat Rings Harissa & Lemon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22207,9 +22207,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Odess',
     company: 'No owner page found for «Odess»; the pack is registered under a GS1 Egypt barcode (6224009210657)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Odess» (1 record: White Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Odess» (1 record: White Cheese). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22217,9 +22217,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Optima',
     company: 'No owner page found for «Optima»; the pack is registered under a GS1 Egypt barcode (6224008073413)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Optima» (1 record: moinoxidil). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Optima» (1 record: moinoxidil). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22227,9 +22227,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'oronge',
     company: 'No owner page found for «oronge»; the pack is registered under a GS1 Egypt barcode (6224008227113)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «oronge» (1 record: Marcho). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «oronge» (1 record: Marcho). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22237,9 +22237,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'OSO',
     company: 'No owner page found for «OSO»; the pack is registered under a GS1 Egypt barcode (6224010934580)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «OSO» (1 record: Oso Blanco Malt Drink Apple). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «OSO» (1 record: Oso Blanco Malt Drink Apple). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22247,9 +22247,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ovsanie',
     company: 'No owner page found for «Ovsanie»; the pack is registered under a GS1 Egypt barcode (62217927)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ovsanie» (1 record: Vkusnashka). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ovsanie» (1 record: Vkusnashka). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22257,9 +22257,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'PeriPella',
     company: 'No owner page found for «PeriPella»; the pack is registered under a GS1 Egypt barcode (6223005906366)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «PeriPella» (1 record: Peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «PeriPella» (1 record: Peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22267,9 +22267,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Pido',
     company: 'No owner page found for «Pido»; the pack is registered under a GS1 Egypt barcode (6224003078406)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Pido» (1 record: Biscuits With Cocoa). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Pido» (1 record: Biscuits With Cocoa). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22277,9 +22277,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Pokito',
     company: 'No owner page found for «Pokito»; the pack is registered under a GS1 Egypt barcode (6223000035580)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Pokito» (1 record: Pokito). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Pokito» (1 record: Pokito). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22287,9 +22287,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Poplay',
     company: 'No owner page found for «Poplay»; the pack is registered under a GS1 Egypt barcode (6224009598809)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Poplay» (1 record: Caramel and Pistachio Popcorn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Poplay» (1 record: Caramel and Pistachio Popcorn). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22297,9 +22297,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Promis',
     company: 'No owner page found for «Promis»; the pack is registered under a GS1 Egypt barcode (622380000748)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Promis» (1 record: Substitue de repas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Promis» (1 record: Substitue de repas). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 1 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22307,9 +22307,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Puffster',
     company: 'No owner page found for «Puffster»; the pack is registered under a GS1 Egypt barcode (6224002858191)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Puffster» (1 record: Puffster). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Puffster» (1 record: Puffster). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22317,9 +22317,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Punky',
     company: 'No owner page found for «Punky»; the pack is registered under a GS1 Egypt barcode (6223000227183)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Punky» (1 record: Fingers Onion Cream Snacks). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Punky» (1 record: Fingers Onion Cream Snacks). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22327,9 +22327,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ranim',
     company: 'No owner page found for «Ranim»; the pack is registered under a GS1 Egypt barcode (6224009126781)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ranim» (1 record: Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ranim» (1 record: Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22337,9 +22337,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ray',
     company: 'No owner page found for «Ray»; the pack is registered under a GS1 Egypt barcode (6223015761795)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ray» (1 record: Kettle Cooked Potatoes Sea Salt Flavored Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ray» (1 record: Kettle Cooked Potatoes Sea Salt Flavored Chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22347,9 +22347,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'REQAF',
     company: 'No owner page found for «REQAF»; the pack is registered under a GS1 Egypt barcode (6224002402134)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «REQAF» (1 record: Coffee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «REQAF» (1 record: Coffee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22417,9 +22417,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Romano',
     company: 'No owner page found for «Romano»; the pack is registered under a GS1 Egypt barcode (6224000065867)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Romano» (1 record: Tuna). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Romano» (1 record: Tuna). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22427,9 +22427,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Rotus',
     company: 'No owner page found for «Rotus»; the pack is registered under a GS1 Egypt barcode (6224009543434)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Rotus» (1 record: Loutas Spride). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Rotus» (1 record: Loutas Spride). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22437,9 +22437,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'SALMA',
     company: 'No owner page found for «SALMA»; the pack is registered under a GS1 Egypt barcode (6224008341109)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «SALMA» (1 record: Green Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «SALMA» (1 record: Green Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22447,9 +22447,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sama',
     company: 'No owner page found for «Sama»; the pack is registered under a GS1 Egypt barcode (6223013132405)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sama» (1 record: Chocolate Sama Cream). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sama» (1 record: Chocolate Sama Cream). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22457,9 +22457,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Seropipe',
     company: 'No owner page found for «Seropipe»; the pack is registered under a GS1 Egypt barcode (6224008073932)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Seropipe» (1 record: Hair conditioner). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Seropipe» (1 record: Hair conditioner). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22467,9 +22467,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Shahed',
     company: 'No owner page found for «Shahed»; the pack is registered under a GS1 Egypt barcode (6223002611669)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Shahed» (1 record: شهد ستريبس الدجاج الحار 750 جرام). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Shahed» (1 record: شهد ستريبس الدجاج الحار 750 جرام). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22477,9 +22477,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Shahia',
     company: 'No owner page found for «Shahia»; the pack is registered under a GS1 Egypt barcode (6223005363305)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Shahia» (1 record: Syltede drueblad). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Shahia» (1 record: Syltede drueblad). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22487,9 +22487,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'shahya',
     company: 'No owner page found for «shahya»; the pack is registered under a GS1 Egypt barcode (6224000481803)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «shahya» (1 record: mixed pickles). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «shahya» (1 record: mixed pickles). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22497,9 +22497,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Shipsey',
     company: 'No owner page found for «Shipsey»; the pack is registered under a GS1 Egypt barcode (6221031491177)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Shipsey» (1 record: Salt shipsey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Shipsey» (1 record: Salt shipsey). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22507,9 +22507,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'show',
     company: 'No owner page found for «show»; the pack is registered under a GS1 Egypt barcode (6224007788264)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «show» (1 record: show bear). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «show» (1 record: show bear). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22517,9 +22517,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Silva',
     company: 'No owner page found for «Silva»; the pack is registered under a GS1 Egypt barcode (6225000092433)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Silva» (1 record: Frozen Fava Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Silva» (1 record: Frozen Fava Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22527,9 +22527,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'SMAX',
     company: 'No owner page found for «SMAX»; the pack is registered under a GS1 Egypt barcode (6223000500194)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «SMAX» (1 record: الصاروخ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «SMAX» (1 record: الصاروخ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22537,9 +22537,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Snackit',
     company: 'No owner page found for «Snackit»; the pack is registered under a GS1 Egypt barcode (6224001832024)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Snackit» (1 record: Apple Cinnamon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Snackit» (1 record: Apple Cinnamon). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22547,9 +22547,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Snakdip',
     company: 'No owner page found for «Snakdip»; the pack is registered under a GS1 Egypt barcode (6224000582081)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Snakdip» (1 record: Nacho Chips (sweet Chili Dip)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Snakdip» (1 record: Nacho Chips (sweet Chili Dip)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22557,9 +22557,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sofianopoulo',
     company: 'No owner page found for «Sofianopoulo»; the pack is registered under a GS1 Egypt barcode (6224000803278)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sofianopoulo» (1 record: Sofianopoulo Coffee ساده وسط). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sofianopoulo» (1 record: Sofianopoulo Coffee ساده وسط). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22567,9 +22567,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'SojaSun',
     company: 'No owner page found for «SojaSun»; the pack is registered under a GS1 Egypt barcode (6223290082080)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «SojaSun» (1 record: SojaSun Abricot Goyave). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «SojaSun» (1 record: SojaSun Abricot Goyave). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22577,9 +22577,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Solymar',
     company: 'No owner page found for «Solymar»; the pack is registered under a GS1 Egypt barcode (6224010239791)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Solymar» (1 record: Natural Orange Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Solymar» (1 record: Natural Orange Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22587,9 +22587,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sommer',
     company: 'No owner page found for «Sommer»; the pack is registered under a GS1 Egypt barcode (6223000351314)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sommer» (1 record: Juhayna light yogurt). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sommer» (1 record: Juhayna light yogurt). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22597,9 +22597,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'sparkle',
     company: 'No owner page found for «sparkle»; the pack is registered under a GS1 Egypt barcode (6221009001452)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «sparkle» (1 record: Shampoo Sparkle). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «sparkle» (1 record: Shampoo Sparkle). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22607,9 +22607,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Spring',
     company: 'No owner page found for «Spring»; the pack is registered under a GS1 Egypt barcode (6223013120877)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Spring» (1 record: مياه فوارة بنكهة الأناناس). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Spring» (1 record: مياه فوارة بنكهة الأناناس). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 9 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22617,9 +22617,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'squares',
     company: 'No owner page found for «squares»; the pack is registered under a GS1 Egypt barcode (6223004772832)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «squares» (1 record: Green Land). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «squares» (1 record: Green Land). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22637,9 +22637,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Stockmeyer',
     company: 'No owner page found for «Stockmeyer»; the pack is registered under a GS1 Egypt barcode (6221125002289)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Stockmeyer» (1 record: Cervelatwurst). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Stockmeyer» (1 record: Cervelatwurst). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22647,9 +22647,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tabuny',
     company: 'No owner page found for «Tabuny»; the pack is registered under a GS1 Egypt barcode (6223000439555)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tabuny» (1 record: Ägyptisches Baladi-Brot). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tabuny» (1 record: Ägyptisches Baladi-Brot). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22657,9 +22657,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tassimo',
     company: 'No owner page found for «Tassimo»; the pack is registered under a GS1 Egypt barcode (62265577)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tassimo» (1 record: café au lait). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tassimo» (1 record: café au lait). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22667,9 +22667,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tazij',
     company: 'No owner page found for «Tazij»; the pack is registered under a GS1 Egypt barcode (6221053025558)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tazij» (1 record: Beef Burger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tazij» (1 record: Beef Burger). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22677,9 +22677,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'TBS',
     company: 'No owner page found for «TBS»; the pack is registered under a GS1 Egypt barcode (6224009337446)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «TBS» (1 record: TBS salty chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «TBS» (1 record: TBS salty chips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22687,9 +22687,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tempura',
     company: 'No owner page found for «Tempura»; the pack is registered under a GS1 Egypt barcode (6223005083531)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tempura» (1 record: Marinated Chicken). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tempura» (1 record: Marinated Chicken). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22697,9 +22697,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ten',
     company: 'No owner page found for «ten»; the pack is registered under a GS1 Egypt barcode (6224003517042)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ten» (1 record: Vanilla Cherry Cola). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ten» (1 record: Vanilla Cherry Cola). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22707,9 +22707,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'This',
     company: 'No owner page found for «This»; the pack is registered under a GS1 Egypt barcode (6223000228807)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «This» (1 record: Soy Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «This» (1 record: Soy Sauce). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22717,9 +22717,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tido',
     company: 'No owner page found for «Tido»; the pack is registered under a GS1 Egypt barcode (6223000553657)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tido» (1 record: Todo). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tido» (1 record: Todo). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22727,9 +22727,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tobias',
     company: 'No owner page found for «Tobias»; the pack is registered under a GS1 Egypt barcode (6223009320489)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tobias» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tobias» (1 record: Penne Pasta). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22737,9 +22737,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Totchy',
     company: 'No owner page found for «Totchy»; the pack is registered under a GS1 Egypt barcode (6224004722162)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Totchy» (1 record: Roasted Pepper). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Totchy» (1 record: Roasted Pepper). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22747,9 +22747,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Triple-B',
     company: 'No owner page found for «Triple-B»; the pack is registered under a GS1 Egypt barcode (6225000443631)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Triple-B» (1 record: Cookie Dough Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Triple-B» (1 record: Cookie Dough Protein Bar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22757,9 +22757,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tristevia',
     company: 'No owner page found for «Tristevia»; the pack is registered under a GS1 Egypt barcode (6225000458512)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tristevia» (1 record: Tristevia). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tristevia» (1 record: Tristevia). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22767,9 +22767,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tunayo',
     company: 'No owner page found for «Tunayo»; the pack is registered under a GS1 Egypt barcode (6223005801302)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tunayo» (1 record: Light Meat Tuna In Brine). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tunayo» (1 record: Light Meat Tuna In Brine). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22777,9 +22777,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'turbo',
     company: 'No owner page found for «turbo»; the pack is registered under a GS1 Egypt barcode (6225000008380)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «turbo» (1 record: dry yeast). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «turbo» (1 record: dry yeast). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22787,9 +22787,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'türkische',
     company: 'No owner page found for «türkische»; the pack is registered under a GS1 Egypt barcode (6222002300214)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «türkische» (1 record: Tee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «türkische» (1 record: Tee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22797,9 +22797,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'UPI',
     company: 'No owner page found for «UPI»; the pack is registered under a GS1 Egypt barcode (6225000273139)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «UPI» (1 record: UPI Mass Gainer). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «UPI» (1 record: UPI Mass Gainer). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22807,9 +22807,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Valerno',
     company: 'No owner page found for «Valerno»; the pack is registered under a GS1 Egypt barcode (6224003593497)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Valerno» (1 record: Butter Beans - Fagioli Cannellini). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Valerno» (1 record: Butter Beans - Fagioli Cannellini). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22817,9 +22817,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'vegietut',
     company: 'No owner page found for «vegietut»; the pack is registered under a GS1 Egypt barcode (6224001333026)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «vegietut» (1 record: frozen mixed vegitables). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «vegietut» (1 record: frozen mixed vegitables). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22827,9 +22827,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Vie',
     company: 'No owner page found for «Vie»; the pack is registered under a GS1 Egypt barcode (6224002622013)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Vie» (1 record: Peanut Caramel With Almond Butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Vie» (1 record: Peanut Caramel With Almond Butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22837,9 +22837,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Virtac',
     company: 'No owner page found for «Virtac»; the pack is registered under a GS1 Egypt barcode (6221024230110)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Virtac» (1 record: Guava Nectar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Virtac» (1 record: Guava Nectar). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22847,9 +22847,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Viva',
     company: 'No owner page found for «Viva»; the pack is registered under a GS1 Egypt barcode (6221046022144)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Viva» (1 record: Viva Apple Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Viva» (1 record: Viva Apple Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22857,9 +22857,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Vixis',
     company: 'No owner page found for «Vixis»; the pack is registered under a GS1 Egypt barcode (6224003668515)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Vixis» (1 record: Cocktail). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Vixis» (1 record: Cocktail). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22867,9 +22867,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'vodo',
     company: 'No owner page found for «vodo»; the pack is registered under a GS1 Egypt barcode (6224003035027)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «vodo» (1 record: vodo rice cake). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «vodo» (1 record: vodo rice cake). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22877,9 +22877,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'wanxing',
     company: 'No owner page found for «wanxing»; the pack is registered under a GS1 Egypt barcode (6222848132000)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «wanxing» (1 record: Knoblauch). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «wanxing» (1 record: Knoblauch). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22887,9 +22887,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'WatchMe',
     company: 'No owner page found for «WatchMe»; the pack is registered under a GS1 Egypt barcode (6225000581852)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «WatchMe» (1 record: Creatine Micronized). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «WatchMe» (1 record: Creatine Micronized). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22897,9 +22897,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'weal\'s',
     company: 'No owner page found for «weal\'s»; the pack is registered under a GS1 Egypt barcode (6223009653235)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «weal\'s» (1 record: زعتر محوج ويلز 10جم). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «weal\'s» (1 record: زعتر محوج ويلز 10جم). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22907,9 +22907,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Wimzy',
     company: 'No owner page found for «Wimzy»; the pack is registered under a GS1 Egypt barcode (6224009922673)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Wimzy» (1 record: Wimzy). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Wimzy» (1 record: Wimzy). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22917,9 +22917,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Yalla',
     company: 'No owner page found for «Yalla»; the pack is registered under a GS1 Egypt barcode (6223004404955)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Yalla» (1 record: Coffee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Yalla» (1 record: Coffee). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22927,9 +22927,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Yeeda',
     company: 'No owner page found for «Yeeda»; the pack is registered under a GS1 Egypt barcode (6224004929257)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Yeeda» (1 record: Ice Jelly Tea Tropical Flavor\'s). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Yeeda» (1 record: Ice Jelly Tea Tropical Flavor\'s). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22937,9 +22937,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Yollo’s',
     company: 'No owner page found for «Yollo’s»; the pack is registered under a GS1 Egypt barcode (6224010074026)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Yollo’s» (1 record: Corn Flakes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Yollo’s» (1 record: Corn Flakes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22947,9 +22947,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Yumminess',
     company: 'No owner page found for «Yumminess»; the pack is registered under a GS1 Egypt barcode (6223005200259)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Yumminess» (1 record: Red Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Yumminess» (1 record: Red Beans). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22957,9 +22957,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Zaghloul',
     company: 'No owner page found for «Zaghloul»; the pack is registered under a GS1 Egypt barcode (6224000531959)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Zaghloul» (1 record: Dried prunes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Zaghloul» (1 record: Dried prunes). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22967,9 +22967,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Zazio',
     company: 'No owner page found for «Zazio»; the pack is registered under a GS1 Egypt barcode (6224007516577)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Zazio» (1 record: Zazio). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Zazio» (1 record: Zazio). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22977,9 +22977,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ابن الاصول',
     company: 'No owner page found for «ابن الاصول»; the pack is registered under a GS1 Egypt barcode (6224011385053)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ابن الاصول» (1 record: ارز ابيض رتبة ثانية). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ابن الاصول» (1 record: ارز ابيض رتبة ثانية). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22987,9 +22987,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'البيت الشامي',
     company: 'No owner page found for «البيت الشامي»; the pack is registered under a GS1 Egypt barcode (6223005360182)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «البيت الشامي» (1 record: مخلل مشكل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «البيت الشامي» (1 record: مخلل مشكل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22997,9 +22997,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'الريف المصري',
     company: 'No owner page found for «الريف المصري»; the pack is registered under a GS1 Egypt barcode (6224001170287)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «الريف المصري» (1 record: بيض). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «الريف المصري» (1 record: بيض). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23007,9 +23007,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'الله اعلم',
     company: 'No owner page found for «الله اعلم»; the pack is registered under a GS1 Egypt barcode (6224008913146)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «الله اعلم» (1 record: الله اعلم peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «الله اعلم» (1 record: الله اعلم peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23017,9 +23017,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'المطبخ المصري',
     company: 'No owner page found for «المطبخ المصري»; the pack is registered under a GS1 Egypt barcode (6223000663653)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «المطبخ المصري» (1 record: Vermicelli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «المطبخ المصري» (1 record: Vermicelli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23027,9 +23027,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'اوليفار شانه',
     company: 'No owner page found for «اوليفار شانه»; the pack is registered under a GS1 Egypt barcode (6224009247660)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «اوليفار شانه» (1 record: زيت الزيتون البكر اكسترا اول). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «اوليفار شانه» (1 record: زيت الزيتون البكر اكسترا اول). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23037,9 +23037,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ست البيت',
     company: 'No owner page found for «ست البيت»; the pack is registered under a GS1 Egypt barcode (6223006620476)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ست البيت» (1 record: زيت ست البيت). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ست البيت» (1 record: زيت ست البيت). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23047,9 +23047,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'سي خالد',
     company: 'No owner page found for «سي خالد»; the pack is registered under a GS1 Egypt barcode (6224008292609)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «سي خالد» (1 record: بطارخ رنجه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «سي خالد» (1 record: بطارخ رنجه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23057,9 +23057,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'صافولا مصر الادبية السويس',
     company: 'No owner page found for «صافولا مصر الادبية السويس»; the pack is registered under a GS1 Egypt barcode (6223000264126)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «صافولا مصر الادبية السويس» (1 record: حلوة للقلى والطبخ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «صافولا مصر الادبية السويس» (1 record: حلوة للقلى والطبخ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23067,9 +23067,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'قروسه 9',
     company: 'No owner page found for «قروسه 9»; the pack is registered under a GS1 Egypt barcode (6224008195092)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «قروسه 9» (1 record: كبريت 1ج). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «قروسه 9» (1 record: كبريت 1ج). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23077,9 +23077,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'كامل اسواق',
     company: 'No owner page found for «كامل اسواق»; the pack is registered under a GS1 Egypt barcode (6224007537879)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «كامل اسواق» (1 record: مطهر). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «كامل اسواق» (1 record: مطهر). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23087,9 +23087,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'كنور نارميتل',
     company: 'No owner page found for «كنور نارميتل»; the pack is registered under a GS1 Egypt barcode (6221048810169)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «كنور نارميتل» (1 record: مرقه دجاج كنور). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «كنور نارميتل» (1 record: مرقه دجاج كنور). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23097,9 +23097,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ماركة مسجلة',
     company: 'No owner page found for «ماركة مسجلة»; the pack is registered under a GS1 Egypt barcode (6223000494103)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ماركة مسجلة» (1 record: مولتو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ماركة مسجلة» (1 record: مولتو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23107,9 +23107,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'مايت سينما',
     company: 'No owner page found for «مايت سينما»; the pack is registered under a GS1 Egypt barcode (6222045501098)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «مايت سينما» (1 record: كريم تفتيح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «مايت سينما» (1 record: كريم تفتيح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23117,9 +23117,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'محمد جمعه',
     company: 'No owner page found for «محمد جمعه»; the pack is registered under a GS1 Egypt barcode (6224010282223)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «محمد جمعه» (1 record: محمد جمعه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «محمد جمعه» (1 record: محمد جمعه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23127,9 +23127,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'مربى التين',
     company: 'No owner page found for «مربى التين»; the pack is registered under a GS1 Egypt barcode (6223000055168)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «مربى التين» (1 record: مربى التين). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «مربى التين» (1 record: مربى التين). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23137,9 +23137,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'مسسة العساف',
     company: 'No owner page found for «مسسة العساف»; the pack is registered under a GS1 Egypt barcode (6223000090190)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «مسسة العساف» (1 record: معسل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «مسسة العساف» (1 record: معسل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23147,9 +23147,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'أحمر',
     company: 'No owner page found for «أحمر»; the pack is registered under a GS1 Egypt barcode (6221155079343)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «أحمر» (1 record: شاي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «أحمر» (1 record: شاي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23157,9 +23157,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'أقرفس',
     company: 'No owner page found for «أقرفس»; the pack is registered under a GS1 Egypt barcode (6223001362159)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «أقرفس» (1 record: تونيك). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «أقرفس» (1 record: تونيك). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23167,9 +23167,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'افندي',
     company: 'No owner page found for «افندي»; the pack is registered under a GS1 Egypt barcode (6224010414822)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «افندي» (1 record: ذرة فشار افندي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «افندي» (1 record: ذرة فشار افندي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23177,9 +23177,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'الأصدقاء',
     company: 'No owner page found for «الأصدقاء»; the pack is registered under a GS1 Egypt barcode (6224003056725)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «الأصدقاء» (1 record: Cottage Cheese with Chili). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «الأصدقاء» (1 record: Cottage Cheese with Chili). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23187,9 +23187,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'الصقر',
     company: 'No owner page found for «الصقر»; the pack is registered under a GS1 Egypt barcode (6224000323486)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «الصقر» (1 record: ارز بسمتي هندي من). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «الصقر» (1 record: ارز بسمتي هندي من). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23197,9 +23197,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'العين',
     company: 'No owner page found for «العين»; the pack is registered under a GS1 Egypt barcode (6224001130397)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «العين» (1 record: صلصه طماطم). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «العين» (1 record: صلصه طماطم). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23207,9 +23207,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'الو',
     company: 'No owner page found for «الو»; the pack is registered under a GS1 Egypt barcode (6229852456771)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «الو» (1 record: ألو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «الو» (1 record: ألو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23217,9 +23217,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'بطاطا',
     company: 'No owner page found for «بطاطا»; the pack is registered under a GS1 Egypt barcode (6224008126386)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «بطاطا» (1 record: حداق الامرات). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «بطاطا» (1 record: حداق الامرات). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23227,9 +23227,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'بونو',
     company: 'No owner page found for «بونو»; the pack is registered under a GS1 Egypt barcode (6224000121143)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «بونو» (1 record: ملح بونو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «بونو» (1 record: ملح بونو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 9 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23237,9 +23237,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'تلةنم',
     company: 'No owner page found for «تلةنم»; the pack is registered under a GS1 Egypt barcode (6223001930044)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «تلةنم» (1 record: ماء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «تلةنم» (1 record: ماء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23247,9 +23247,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'جلانس',
     company: 'No owner page found for «جلانس»; the pack is registered under a GS1 Egypt barcode (6224000693909)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «جلانس» (1 record: Match). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «جلانس» (1 record: Match). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23257,9 +23257,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'جنيه',
     company: 'No owner page found for «جنيه»; the pack is registered under a GS1 Egypt barcode (6223000710067)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «جنيه» (1 record: تونه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «جنيه» (1 record: تونه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23267,9 +23267,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'رنا',
     company: 'No owner page found for «رنا»; the pack is registered under a GS1 Egypt barcode (6222024102469)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «رنا» (1 record: تمريكو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «رنا» (1 record: تمريكو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23277,9 +23277,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'زبادى',
     company: 'No owner page found for «زبادى»; the pack is registered under a GS1 Egypt barcode (6223001365921)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «زبادى» (1 record: كولا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «زبادى» (1 record: كولا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23287,9 +23287,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'سجائر',
     company: 'No owner page found for «سجائر»; the pack is registered under a GS1 Egypt barcode (6221004503364)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «سجائر» (1 record: سيجارة كيلوباترا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «سجائر» (1 record: سيجارة كيلوباترا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23297,9 +23297,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'شبيب',
     company: 'No owner page found for «شبيب»; the pack is registered under a GS1 Egypt barcode (6221031003981)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «شبيب» (1 record: شيبسي جبنة متبلة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «شبيب» (1 record: شيبسي جبنة متبلة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23307,9 +23307,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'صابعين',
     company: 'No owner page found for «صابعين»; the pack is registered under a GS1 Egypt barcode (6221134010985)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «صابعين» (1 record: Twix choco hazelnut 20 days). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «صابعين» (1 record: Twix choco hazelnut 20 days). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23317,9 +23317,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'صغير',
     company: 'No owner page found for «صغير»; the pack is registered under a GS1 Egypt barcode (6221134010954)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «صغير» (1 record: twix choco huz). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «صغير» (1 record: twix choco huz). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23327,9 +23327,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'عادي',
     company: 'No owner page found for «عادي»; the pack is registered under a GS1 Egypt barcode (6224009991211)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «عادي» (1 record: عادي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «عادي» (1 record: عادي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23337,9 +23337,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'فرست',
     company: 'No owner page found for «فرست»; the pack is registered under a GS1 Egypt barcode (6224000354671)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «فرست» (1 record: عسل كلوكوز). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «فرست» (1 record: عسل كلوكوز). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23347,9 +23347,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'فريدا',
     company: 'No owner page found for «فريدا»; the pack is registered under a GS1 Egypt barcode (6224009893287)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «فريدا» (1 record: معطر فريدا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «فريدا» (1 record: معطر فريدا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23357,9 +23357,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'فودي',
     company: 'No owner page found for «فودي»; the pack is registered under a GS1 Egypt barcode (6224000856809)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «فودي» (1 record: ذرة حلو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «فودي» (1 record: ذرة حلو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23367,9 +23367,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'كابتن',
     company: 'No owner page found for «كابتن»; the pack is registered under a GS1 Egypt barcode (6224000349615)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «كابتن» (1 record: زيت كابتن ( اكليل)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «كابتن» (1 record: زيت كابتن ( اكليل)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23377,9 +23377,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'كاتشب',
     company: 'No owner page found for «كاتشب»; the pack is registered under a GS1 Egypt barcode (6224001581274)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «كاتشب» (1 record: شيف سيكرت كاتشب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «كاتشب» (1 record: شيف سيكرت كاتشب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23387,9 +23387,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'كنزي',
     company: 'No owner page found for «كنزي»; the pack is registered under a GS1 Egypt barcode (6223005120502)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «كنزي» (1 record: طماطم صلصه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «كنزي» (1 record: طماطم صلصه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23397,9 +23397,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'لبن',
     company: 'No owner page found for «لبن»; the pack is registered under a GS1 Egypt barcode (6224010157279)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «لبن» (1 record: نايس ميلك حليب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «لبن» (1 record: نايس ميلك حليب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23407,9 +23407,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'مارينا',
     company: 'No owner page found for «مارينا»; the pack is registered under a GS1 Egypt barcode (6224010092419)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «مارينا» (1 record: ذرة حلوه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «مارينا» (1 record: ذرة حلوه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23417,9 +23417,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'مصريه',
     company: 'No owner page found for «مصريه»; the pack is registered under a GS1 Egypt barcode (6222055400046)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «مصريه» (1 record: Premium French Fries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «مصريه» (1 record: Premium French Fries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23427,9 +23427,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'مكڤتيز',
     company: 'No owner page found for «مكڤتيز»; the pack is registered under a GS1 Egypt barcode (6222024106344)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «مكڤتيز» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «مكڤتيز» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23437,9 +23437,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ميرسين',
     company: 'No owner page found for «ميرسين»; the pack is registered under a GS1 Egypt barcode (6222000415415)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ميرسين» (1 record: فاصوليا خضراء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ميرسين» (1 record: فاصوليا خضراء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23447,9 +23447,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'نور',
     company: 'No owner page found for «نور»; the pack is registered under a GS1 Egypt barcode (6224007250020)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «نور» (1 record: ملح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «نور» (1 record: ملح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23457,9 +23457,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'هيلثي',
     company: 'No owner page found for «هيلثي»; the pack is registered under a GS1 Egypt barcode (6224008470304)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «هيلثي» (1 record: لبن رايب بالفراولة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «هيلثي» (1 record: لبن رايب بالفراولة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23467,9 +23467,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ويوء',
     company: 'No owner page found for «ويوء»; the pack is registered under a GS1 Egypt barcode (6223000470121)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ويوء» (1 record: تؤو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ويوء» (1 record: تؤو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23477,9 +23477,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: '（株）エスエルジャパン',
     company: 'No owner page found for «（株）エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372974)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «（株）エスエルジャパン» (1 record: ショートパスタ ペンネ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «（株）エスエルジャパン» (1 record: ショートパスタ ペンネ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23487,9 +23487,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'エスエルジャパン',
     company: 'No owner page found for «エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372981)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «エスエルジャパン» (1 record: ショートパスタ ロティーニ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «エスエルジャパン» (1 record: ショートパスタ ロティーニ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23497,9 +23497,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fit',
     company: 'No owner page found for «Fit»; the pack\'s barcode is 725765236852',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Fit» (5 records: Fit Bar / Fit Bar coffee). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Fit» (5 records: Fit Bar / Fit Bar coffee). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23507,9 +23507,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Madina',
     company: 'No owner page found for «Madina»; the pack\'s barcode is 5060192447279',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Madina» (2 records: Madina Ajwa Dates Jumbo Gift Box 300g / Agwa Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Madina» (2 records: Madina Ajwa Dates Jumbo Gift Box 300g / Agwa Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23517,9 +23517,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Bio skincare',
     company: 'No owner page found for «Bio skincare»; the pack\'s barcode is 5060040701034',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Bio skincare» (1 record: Olive face & body scrub). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Bio skincare» (1 record: Olive face & body scrub). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23527,9 +23527,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Organic company',
     company: 'No owner page found for «Organic company»; the pack\'s barcode is 5796424211034',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Organic company» (1 record: Baladi eggs). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Organic company» (1 record: Baladi eggs). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 7 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23537,9 +23537,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Al Yassin',
     company: 'No owner page found for «Al Yassin»; the pack\'s barcode is 616050684918',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Al Yassin» (1 record: تشکر سکری). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Al Yassin» (1 record: تشکر سکری). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23547,9 +23547,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'dr. vitamin',
     company: 'No owner page found for «dr. vitamin»; the pack\'s barcode is 4580546017268',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «dr. vitamin» (1 record: ALOE VERA). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «dr. vitamin» (1 record: ALOE VERA). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23557,9 +23557,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'DWARF SKIPJACK',
     company: 'No owner page found for «DWARF SKIPJACK»; the pack\'s barcode is 8852111003751',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «DWARF SKIPJACK» (1 record: Light Meat Tuna). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «DWARF SKIPJACK» (1 record: Light Meat Tuna). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23567,9 +23567,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Farmhouse Biscuits',
     company: 'No owner page found for «Farmhouse Biscuits»; the pack\'s barcode is 5017162007605',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Farmhouse Biscuits» (1 record: Caramel Fudge Biscuits). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Farmhouse Biscuits» (1 record: Caramel Fudge Biscuits). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23577,9 +23577,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fikra cheese',
     company: 'No owner page found for «Fikra cheese»; the pack\'s barcode is 5202390017247',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Fikra cheese» (1 record: Fikra cheese). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Fikra cheese» (1 record: Fikra cheese). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23587,9 +23587,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Flor de Mayo',
     company: 'No owner page found for «Flor de Mayo»; the pack\'s barcode is 8428390829209',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Flor de Mayo» (1 record: Mini eau de parfum mujer Ms Mistery). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Flor de Mayo» (1 record: Mini eau de parfum mujer Ms Mistery). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23597,9 +23597,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Gelato Factory',
     company: 'No owner page found for «Gelato Factory»; the pack\'s barcode is 3505000050538',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Gelato Factory» (1 record: Chocolate Ice cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Gelato Factory» (1 record: Chocolate Ice cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23607,9 +23607,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'GLS Pharmaceuticals',
     company: 'No owner page found for «GLS Pharmaceuticals»; the pack\'s barcode is 4640033073617',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «GLS Pharmaceuticals» (1 record: Multi Vitamins). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «GLS Pharmaceuticals» (1 record: Multi Vitamins). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23617,9 +23617,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Go Fresh',
     company: 'No owner page found for «Go Fresh»; the pack\'s barcode is 8691707095127',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Go Fresh» (1 record: Chocolate Coated Waver). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Go Fresh» (1 record: Chocolate Coated Waver). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23627,9 +23627,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Go On Nutrition',
     company: 'No owner page found for «Go On Nutrition»; the pack\'s barcode is 5900617034809',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Go On Nutrition» (1 record: GoOn vitamin l-carnitine magnesium 7 vitamins). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Go On Nutrition» (1 record: GoOn vitamin l-carnitine magnesium 7 vitamins). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23637,9 +23637,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Good Seoul',
     company: 'No owner page found for «Good Seoul»; the pack\'s barcode is 8809950200117',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Good Seoul» (1 record: Tobokki). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Good Seoul» (1 record: Tobokki). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23647,9 +23647,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Gourmet kitchen',
     company: 'No owner page found for «Gourmet kitchen»; the pack\'s barcode is 5055566971603',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Gourmet kitchen» (1 record: Strawberry Extra Jam). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Gourmet kitchen» (1 record: Strawberry Extra Jam). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23657,9 +23657,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Granville St',
     company: 'No owner page found for «Granville St»; the pack\'s barcode is 745178143394',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Granville St» (1 record: Double Chocolate Rice Crispy Square). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Granville St» (1 record: Double Chocolate Rice Crispy Square). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23667,9 +23667,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Granville ST Egypt',
     company: 'No owner page found for «Granville ST Egypt»; the pack\'s barcode is 745178143424',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Granville ST Egypt» (1 record: Matcha Rose Rice Crispy Square). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Granville ST Egypt» (1 record: Matcha Rose Rice Crispy Square). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23677,9 +23677,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'he shun yuan',
     company: 'No owner page found for «he shun yuan»; the pack\'s barcode is 6926064108190',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «he shun yuan» (1 record: hoisin sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «he shun yuan» (1 record: hoisin sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23687,9 +23687,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Healthy choice',
     company: 'No owner page found for «Healthy choice»; the pack\'s barcode is 72655000841',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Healthy choice» (1 record: Power bowl roasted red pepper & egg white shakshuka). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Healthy choice» (1 record: Power bowl roasted red pepper & egg white shakshuka). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23697,9 +23697,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kevin Levrone',
     company: 'No owner page found for «Kevin Levrone»; the pack\'s barcode is 5903719249829',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kevin Levrone» (1 record: Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kevin Levrone» (1 record: Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23707,9 +23707,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Magic Chef',
     company: 'No owner page found for «Magic Chef»; the pack\'s barcode is 14940191612',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Magic Chef» (1 record: Blue Cheese Dressing). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Magic Chef» (1 record: Blue Cheese Dressing). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23717,9 +23717,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Magical Marchzone',
     company: 'No owner page found for «Magical Marchzone»; the pack\'s barcode is 6223011330803',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Magical Marchzone» (1 record: Mini Marshmallows). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Magical Marchzone» (1 record: Mini Marshmallows). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23727,9 +23727,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mamma’s Choice',
     company: 'No owner page found for «Mamma’s Choice»; the pack\'s barcode is 5283000511263',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mamma’s Choice» (1 record: Allunettes). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mamma’s Choice» (1 record: Allunettes). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23737,9 +23737,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mayoka Juice',
     company: 'No owner page found for «Mayoka Juice»; the pack\'s barcode is 4260646291132',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mayoka Juice» (1 record: Mayoka). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mayoka Juice» (1 record: Mayoka). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23747,9 +23747,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mega Chips',
     company: 'No owner page found for «Mega Chips»; the pack\'s barcode is 4810279004830',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mega Chips» (1 record: Mega chips hot). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mega Chips» (1 record: Mega chips hot). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23757,9 +23757,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Morning Fresh',
     company: 'No owner page found for «Morning Fresh»; the pack\'s barcode is 5000101510816',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Morning Fresh» (1 record: Cussons Morning Fresh Original Fresh Dishwashing Liquid 450ml). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Morning Fresh» (1 record: Cussons Morning Fresh Original Fresh Dishwashing Liquid 450ml). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23767,9 +23767,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mr. Brownie',
     company: 'No owner page found for «Mr. Brownie»; the pack\'s barcode is 8411037885218',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mr. Brownie» (1 record: Cookies). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mr. Brownie» (1 record: Cookies). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23777,9 +23777,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Od gourmet',
     company: 'No owner page found for «Od gourmet»; the pack\'s barcode is 4711476617109',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Od gourmet» (1 record: Ice coffe). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Od gourmet» (1 record: Ice coffe). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23787,9 +23787,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'organic smile',
     company: 'No owner page found for «organic smile»; the pack\'s barcode is 20062026',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «organic smile» (1 record: بودر بنجر مجفف). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «organic smile» (1 record: بودر بنجر مجفف). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23797,9 +23797,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Own Snacks',
     company: 'No owner page found for «Own Snacks»; the pack\'s barcode is 745760017638',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Own Snacks» (1 record: Almond Granola). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Own Snacks» (1 record: Almond Granola). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23807,9 +23807,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Paradox Chocolate',
     company: 'No owner page found for «Paradox Chocolate»; the pack\'s barcode is 4850043640284',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Paradox Chocolate» (1 record: Chocolate bonbons &quot;Paradox Chocolate&quot;). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Paradox Chocolate» (1 record: Chocolate bonbons &quot;Paradox Chocolate&quot;). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23817,9 +23817,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'redcorn 1',
     company: 'No owner page found for «redcorn 1»; the pack\'s barcode is 810044572285',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «redcorn 1» (1 record: preworkou). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «redcorn 1» (1 record: preworkou). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23827,9 +23827,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Rich Cut',
     company: 'No owner page found for «Rich Cut»; the pack\'s barcode is 60383064631',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Rich Cut» (1 record: Lamb T Bone Loin Steak). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Rich Cut» (1 record: Lamb T Bone Loin Steak). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23837,9 +23837,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'RIO PROFESSIONAL',
     company: 'No owner page found for «RIO PROFESSIONAL»; the pack\'s barcode is 736542035506',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «RIO PROFESSIONAL» (1 record: protien). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «RIO PROFESSIONAL» (1 record: protien). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23847,9 +23847,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Rizi World',
     company: 'No owner page found for «Rizi World»; the pack\'s barcode is 6252016103013',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Rizi World» (1 record: Coconut Milk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Rizi World» (1 record: Coconut Milk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23857,9 +23857,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Salaam Cola',
     company: 'No owner page found for «Salaam Cola»; the pack\'s barcode is 5060900684828',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Salaam Cola» (1 record: Salaam Cola). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Salaam Cola» (1 record: Salaam Cola). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23867,9 +23867,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Schokolade Am Stiel',
     company: 'No owner page found for «Schokolade Am Stiel»; the pack\'s barcode is 4002996001029',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Schokolade Am Stiel» (1 record: Vollmilch). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Schokolade Am Stiel» (1 record: Vollmilch). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23877,9 +23877,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Shirakiku Brand',
     company: 'No owner page found for «Shirakiku Brand»; the pack\'s barcode is 74410490041',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Shirakiku Brand» (1 record: Dry Wakame). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Shirakiku Brand» (1 record: Dry Wakame). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23887,9 +23887,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك',
     company: 'No owner page found for «sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك»; the pack\'s barcode is 721820241694',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك» (1 record: مسحوق سيسان 2كيلو عادي وفوق اوتوماتك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك» (1 record: مسحوق سيسان 2كيلو عادي وفوق اوتوماتك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23897,9 +23897,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Smoke House',
     company: 'No owner page found for «Smoke House»; the pack\'s barcode is 123456789135',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Smoke House» (1 record: Fully Cooked Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Smoke House» (1 record: Fully Cooked Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23907,9 +23907,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sour Pink',
     company: 'No owner page found for «Sour Pink»; the pack\'s barcode is 8850632603689',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sour Pink» (1 record: ساور بانك كولا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sour Pink» (1 record: ساور بانك كولا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23917,9 +23917,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Spready To Go',
     company: 'No owner page found for «Spready To Go»; the pack\'s barcode is 744556016886',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Spready To Go» (1 record: Peanut Butter Powder). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Spready To Go» (1 record: Peanut Butter Powder). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23927,9 +23927,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Start BROOK',
     company: 'No owner page found for «Start BROOK»; the pack\'s barcode is 654542222330',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Start BROOK» (1 record: منتج غير مسمّى). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Start BROOK» (1 record: منتج غير مسمّى). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23937,9 +23937,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Superior 14',
     company: 'No owner page found for «Superior 14»; the pack\'s barcode is 5999860880721',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Superior 14» (1 record: 100% Hydro Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Superior 14» (1 record: 100% Hydro Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23947,9 +23947,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'T\'chew crew',
     company: 'No owner page found for «T\'chew crew»; the pack\'s barcode is 512484414124',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «T\'chew crew» (1 record: Maamoul). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «T\'chew crew» (1 record: Maamoul). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23957,9 +23957,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Taj El Tomoor',
     company: 'No owner page found for «Taj El Tomoor»; the pack\'s barcode is 6291100191789',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Taj El Tomoor» (1 record: Arabian Golden Date). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Taj El Tomoor» (1 record: Arabian Golden Date). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23967,9 +23967,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'tanour elsham',
     company: 'No owner page found for «tanour elsham»; the pack\'s barcode is 6335003120603',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «tanour elsham» (1 record: Hummus bread). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «tanour elsham» (1 record: Hummus bread). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23977,9 +23977,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Whey Core By Superior 14',
     company: 'No owner page found for «Whey Core By Superior 14»; the pack\'s barcode is 5999886994426',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Whey Core By Superior 14» (1 record: Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Whey Core By Superior 14» (1 record: Whey Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23987,9 +23987,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'النيل الابيض white nile',
     company: 'No owner page found for «النيل الابيض white nile»; the pack\'s barcode is 273698206058',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «النيل الابيض white nile» (1 record: خبز دقيق كامل بالردة). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «النيل الابيض white nile» (1 record: خبز دقيق كامل بالردة). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23997,9 +23997,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'bin',
     company: 'No owner page found for «bin»; the pack\'s barcode is 8697433165448',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «bin» (1 record: Dried Apricots). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «bin» (1 record: Dried Apricots). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24007,9 +24007,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Carfor',
     company: 'No owner page found for «Carfor»; the pack\'s barcode is 7622201640613',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Carfor» (1 record: OREO). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Carfor» (1 record: OREO). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24017,9 +24017,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Checkers',
     company: 'No owner page found for «Checkers»; the pack\'s barcode is 9555540004823',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Checkers» (1 record: Hazelnut Chocolate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Checkers» (1 record: Hazelnut Chocolate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24027,9 +24027,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chocoloco',
     company: 'No owner page found for «Chocoloco»; the pack\'s barcode is 8855044048332',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Chocoloco» (1 record: Pineapple Coconut Milk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Chocoloco» (1 record: Pineapple Coconut Milk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24037,9 +24037,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Club',
     company: 'No owner page found for «Club»; the pack\'s barcode is 5391521835642',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Club» (1 record: Orange With Real Bits 1.75l). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Club» (1 record: Orange With Real Bits 1.75l). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 8 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24047,9 +24047,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cocoloco',
     company: 'No owner page found for «Cocoloco»; the pack\'s barcode is 8855044049711',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Cocoloco» (1 record: Coconut Milk Drink). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Cocoloco» (1 record: Coconut Milk Drink). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24057,9 +24057,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Dados',
     company: 'No owner page found for «Dados»; the pack\'s barcode is 721820229777',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Dados» (1 record: Korean Coleology powder drink mix - strawberry). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Dados» (1 record: Korean Coleology powder drink mix - strawberry). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24067,9 +24067,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Daniz',
     company: 'No owner page found for «Daniz»; the pack\'s barcode is 745125149257',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Daniz» (1 record: No Sugar Higher Protein Ice cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Daniz» (1 record: No Sugar Higher Protein Ice cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24077,9 +24077,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'dermolab',
     company: 'No owner page found for «dermolab»; the pack\'s barcode is 8009518323948',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «dermolab» (1 record: maschera peel off). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «dermolab» (1 record: maschera peel off). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24087,9 +24087,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Digs',
     company: 'No owner page found for «Digs»; the pack\'s barcode is 735745000229',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Digs» (1 record: Double fudge brownie). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Digs» (1 record: Double fudge brownie). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24097,9 +24097,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Distingo',
     company: 'No owner page found for «Distingo»; the pack\'s barcode is 6625000351057',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Distingo» (1 record: Angel Hair Pistachio). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Distingo» (1 record: Angel Hair Pistachio). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24107,9 +24107,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'EARPHONES',
     company: 'No owner page found for «EARPHONES»; the pack\'s barcode is 8695871026413',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «EARPHONES» (1 record: سماعه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «EARPHONES» (1 record: سماعه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24117,9 +24117,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'elanco',
     company: 'No owner page found for «elanco»; the pack\'s barcode is 724089202161',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «elanco» (1 record: Small Cat). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «elanco» (1 record: Small Cat). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24127,9 +24127,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Elephant',
     company: 'No owner page found for «Elephant»; the pack\'s barcode is 6292758627071',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Elephant» (1 record: Chicken Prawn Dumpling). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Elephant» (1 record: Chicken Prawn Dumpling). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24137,9 +24137,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Emmentaler',
     company: 'No owner page found for «Emmentaler»; the pack\'s barcode is 2114851004501',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Emmentaler» (1 record: Emmental Cheese NZ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Emmentaler» (1 record: Emmental Cheese NZ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24147,9 +24147,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Everbuild',
     company: 'No owner page found for «Everbuild»; the pack\'s barcode is 850052404048',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Everbuild» (1 record: Iso Bulid Whey Chocolate Hazelnut). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Everbuild» (1 record: Iso Bulid Whey Chocolate Hazelnut). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24157,9 +24157,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fettarm',
     company: 'No owner page found for «Fettarm»; the pack\'s barcode is 2987027189285',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Fettarm» (1 record: Dhbukk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Fettarm» (1 record: Dhbukk). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24167,9 +24167,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'figs',
     company: 'No owner page found for «figs»; the pack\'s barcode is 8697433165455',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «figs» (1 record: Dried Figs). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «figs» (1 record: Dried Figs). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24177,9 +24177,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Freeway',
     company: 'No owner page found for «Freeway»; the pack\'s barcode is 4056489787600',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Freeway» (1 record: Tropical Crush). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Freeway» (1 record: Tropical Crush). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24187,9 +24187,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Freyma\'s',
     company: 'No owner page found for «Freyma\'s»; the pack\'s barcode is 3800225340410',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Freyma\'s» (1 record: Snack Cheese & Onion). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Freyma\'s» (1 record: Snack Cheese & Onion). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24197,9 +24197,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'gipoy',
     company: 'No owner page found for «gipoy»; the pack\'s barcode is 5281001118702',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «gipoy» (1 record: sanita). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «gipoy» (1 record: sanita). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24207,9 +24207,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Harison',
     company: 'No owner page found for «Harison»; the pack\'s barcode is 6291103541710',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Harison» (1 record: Italian Premium Chocolate Truffles). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Harison» (1 record: Italian Premium Chocolate Truffles). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24217,9 +24217,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Harva',
     company: 'No owner page found for «Harva»; the pack\'s barcode is 6363367732439',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Harva» (1 record: Harva German capsules natural Weight Loss support 400 ml 30 Capsule). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Harva» (1 record: Harva German capsules natural Weight Loss support 400 ml 30 Capsule). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24227,9 +24227,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Higher',
     company: 'No owner page found for «Higher»; the pack\'s barcode is 3228021060040',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Higher» (1 record: Tub). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Higher» (1 record: Tub). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24237,9 +24237,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hormuz',
     company: 'No owner page found for «Hormuz»; the pack\'s barcode is 8938504246049',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Hormuz» (1 record: Fresh Fillet Fish). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Hormuz» (1 record: Fresh Fillet Fish). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24247,9 +24247,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Karin',
     company: 'No owner page found for «Karin»; the pack\'s barcode is 9850225265477',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Karin» (1 record: Crazy Colors أزرق). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Karin» (1 record: Crazy Colors أزرق). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24257,9 +24257,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ketonista',
     company: 'No owner page found for «Ketonista»; the pack\'s barcode is 6774433200903',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ketonista» (1 record: Zero Sugar Ice Cream Choco Chips Peanut Butter). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ketonista» (1 record: Zero Sugar Ice Cream Choco Chips Peanut Butter). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24267,9 +24267,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kings',
     company: 'No owner page found for «Kings»; the pack\'s barcode is 70601947',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kings» (1 record: Ana Syllinum). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kings» (1 record: Ana Syllinum). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24277,9 +24277,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Kinza',
     company: 'No owner page found for «Kinza»; the pack\'s barcode is 6287034101277',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Kinza» (1 record: Pomegranate Soda). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Kinza» (1 record: Pomegranate Soda). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24287,9 +24287,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'korees',
     company: 'No owner page found for «korees»; the pack\'s barcode is 9023800431011',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «korees» (1 record: koores). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «korees» (1 record: koores). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24297,9 +24297,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Lactima',
     company: 'No owner page found for «Lactima»; the pack\'s barcode is 5901126011404',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Lactima» (1 record: Cheddar Slices). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Lactima» (1 record: Cheddar Slices). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24307,9 +24307,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Liliom',
     company: 'No owner page found for «Liliom»; the pack\'s barcode is 6214961209257',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Liliom» (1 record: Pistachio Chocolate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Liliom» (1 record: Pistachio Chocolate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24317,9 +24317,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'locão',
     company: 'No owner page found for «locão»; the pack\'s barcode is 420660795298',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «locão» (1 record: pure urea). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «locão» (1 record: pure urea). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24327,9 +24327,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'mahmoud',
     company: 'No owner page found for «mahmoud»; the pack\'s barcode is 725765711731',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «mahmoud» (1 record: moahe). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «mahmoud» (1 record: moahe). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24337,9 +24337,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Marsa',
     company: 'No owner page found for «Marsa»; the pack\'s barcode is 769503575353',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Marsa» (1 record: Morceaux De Maquereaux À La Sauce Tomate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Marsa» (1 record: Morceaux De Maquereaux À La Sauce Tomate). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24347,9 +24347,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Marvelous',
     company: 'No owner page found for «Marvelous»; the pack\'s barcode is 634240129599',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Marvelous» (1 record: Hydro Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Marvelous» (1 record: Hydro Protein). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24357,9 +24357,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'medi-peel',
     company: 'No owner page found for «medi-peel»; the pack\'s barcode is 8809409343082',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «medi-peel» (1 record: luxury). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «medi-peel» (1 record: luxury). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24367,9 +24367,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Milkyfood',
     company: 'No owner page found for «Milkyfood»; the pack\'s barcode is 6111246722176',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Milkyfood» (1 record: منتج غير مسمّى). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Milkyfood» (1 record: منتج غير مسمّى). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24377,9 +24377,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mozn',
     company: 'No owner page found for «Mozn»; the pack\'s barcode is 6772504535039',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Mozn» (1 record: Pistachio cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Mozn» (1 record: Pistachio cream). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24387,9 +24387,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nabtah',
     company: 'No owner page found for «Nabtah»; the pack\'s barcode is 745110276500',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Nabtah» (1 record: Buckwheat Pasta). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Nabtah» (1 record: Buckwheat Pasta). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 3 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24397,9 +24397,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nutzzi',
     company: 'No owner page found for «Nutzzi»; the pack\'s barcode is 735202421123',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Nutzzi» (1 record: Cashews). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Nutzzi» (1 record: Cashews). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24407,9 +24407,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'OVO',
     company: 'No owner page found for «OVO»; the pack\'s barcode is 6625000433098',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «OVO» (1 record: Egg Whites). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «OVO» (1 record: Egg Whites). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24417,9 +24417,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'OYO',
     company: 'No owner page found for «OYO»; the pack\'s barcode is 6772504766259',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «OYO» (1 record: Cheese Popcorn). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «OYO» (1 record: Cheese Popcorn). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24427,9 +24427,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'packt',
     company: 'No owner page found for «packt»; the pack\'s barcode is 9781784392512',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «packt» (1 record: Selenium testing tools). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «packt» (1 record: Selenium testing tools). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24437,9 +24437,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Plyms',
     company: 'No owner page found for «Plyms»; the pack\'s barcode is 6281055704516',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Plyms» (1 record: Light Meat Tuna). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Plyms» (1 record: Light Meat Tuna). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24447,9 +24447,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Poppin',
     company: 'No owner page found for «Poppin»; the pack\'s barcode is 9310273211838',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Poppin» (1 record: Microwave popcorn raw). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Poppin» (1 record: Microwave popcorn raw). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24457,9 +24457,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Puidor',
     company: 'No owner page found for «Puidor»; the pack\'s barcode is 5281010941452',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Puidor» (1 record: Ranch Dressing). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Puidor» (1 record: Ranch Dressing). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24467,9 +24467,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Ricarica',
     company: 'No owner page found for «Ricarica»; the pack\'s barcode is 8050999570918',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Ricarica» (1 record: Box ricarica sapone mani Argan, 900 ml). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Ricarica» (1 record: Box ricarica sapone mani Argan, 900 ml). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24477,9 +24477,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Rigamonti',
     company: 'No owner page found for «Rigamonti»; the pack\'s barcode is 8004147917339',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Rigamonti» (1 record: tr). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Rigamonti» (1 record: tr). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24487,9 +24487,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Safawi',
     company: 'No owner page found for «Safawi»; the pack\'s barcode is 6287010990611',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Safawi» (1 record: Premium Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Safawi» (1 record: Premium Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24497,9 +24497,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'samehmadig',
     company: 'No owner page found for «samehmadig»; the pack\'s barcode is 6934177707452',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «samehmadig» (1 record: samehmadig). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «samehmadig» (1 record: samehmadig). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24507,9 +24507,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sedjet',
     company: 'No owner page found for «Sedjet»; the pack\'s barcode is 6241201030500',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Sedjet» (1 record: Honey Mustard). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Sedjet» (1 record: Honey Mustard). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24517,9 +24517,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Siafa',
     company: 'No owner page found for «Siafa»; the pack\'s barcode is 6281106253826',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Siafa» (1 record: Sukkary Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Siafa» (1 record: Sukkary Dates). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24527,9 +24527,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ss2322440@gmail.com',
     company: 'No owner page found for «ss2322440@gmail.com»; the pack\'s barcode is 1097361203',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «ss2322440@gmail.com» (1 record: ss2322440@gmail.com). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «ss2322440@gmail.com» (1 record: ss2322440@gmail.com). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24537,9 +24537,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Strawberry',
     company: 'No owner page found for «Strawberry»; the pack\'s barcode is 6224008528012',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Strawberry» (1 record: Marshzone). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Strawberry» (1 record: Marshzone). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24547,9 +24547,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'SUISSE',
     company: 'No owner page found for «SUISSE»; the pack\'s barcode is 7898934739010',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «SUISSE» (1 record: Chocolate Quente). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «SUISSE» (1 record: Chocolate Quente). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24557,9 +24557,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Taanayel',
     company: 'No owner page found for «Taanayel»; the pack\'s barcode is 5283003404715',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Taanayel» (1 record: ca). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Taanayel» (1 record: ca). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24567,9 +24567,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'TOTO',
     company: 'No owner page found for «TOTO»; the pack\'s barcode is 8695504172388',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «TOTO» (1 record: TOTO Biscuits). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «TOTO» (1 record: TOTO Biscuits). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24577,9 +24577,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'VAND',
     company: 'No owner page found for «VAND»; the pack\'s barcode is 5712873374434',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «VAND» (1 record: VAND Salling | 0,5 l | 4,40/L.). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «VAND» (1 record: VAND Salling | 0,5 l | 4,40/L.). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24587,9 +24587,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Verona',
     company: 'No owner page found for «Verona»; the pack\'s barcode is 6975420287277',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Verona» (1 record: Pad PU transparent). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Verona» (1 record: Pad PU transparent). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24597,9 +24597,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Vive',
     company: 'No owner page found for «Vive»; the pack\'s barcode is 4088600572956',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Vive» (1 record: Vive Lemon 2l). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Vive» (1 record: Vive Lemon 2l). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 1 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24607,9 +24607,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Wafee',
     company: 'No owner page found for «Wafee»; the pack\'s barcode is 7622202350092',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Wafee» (1 record: Mandolin). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Wafee» (1 record: Mandolin). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24617,9 +24617,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Welatain',
     company: 'No owner page found for «Welatain»; the pack\'s barcode is 6624000699275',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Welatain» (1 record: Spicy chicken strips). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Welatain» (1 record: Spicy chicken strips). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24627,9 +24627,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Yasmeen',
     company: 'No owner page found for «Yasmeen»; the pack\'s barcode is 6253501821788',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Yasmeen» (1 record: Peanuts With Cranberry Sweet Bar). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Yasmeen» (1 record: Peanuts With Cranberry Sweet Bar). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24637,9 +24637,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'أبو عمر',
     company: 'No owner page found for «أبو عمر»; the pack\'s barcode is 1040500000079',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «أبو عمر» (1 record: سودانية). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «أبو عمر» (1 record: سودانية). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24647,9 +24647,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'الصقر للصناعات الغذائيو',
     company: 'No owner page found for «الصقر للصناعات الغذائيو»; the pack\'s barcode is 225403695121',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «الصقر للصناعات الغذائيو» (1 record: بشاير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «الصقر للصناعات الغذائيو» (1 record: بشاير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24657,9 +24657,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'العراب بيور',
     company: 'No owner page found for «العراب بيور»; the pack\'s barcode is 6772504408081',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «العراب بيور» (1 record: rose water). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «العراب بيور» (1 record: rose water). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24667,9 +24667,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'بيت جدي',
     company: 'No owner page found for «بيت جدي»; the pack\'s barcode is 6335003120511',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «بيت جدي» (1 record: Barley Bread خبز الشعير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «بيت جدي» (1 record: Barley Bread خبز الشعير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24677,9 +24677,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'دواجن الوفاء',
     company: 'No owner page found for «دواجن الوفاء»; the pack\'s barcode is 2397500015985',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «دواجن الوفاء» (1 record: Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «دواجن الوفاء» (1 record: Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24687,9 +24687,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'سلاح التلميذ',
     company: 'No owner page found for «سلاح التلميذ»; the pack\'s barcode is 7220057128233',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «سلاح التلميذ» (1 record: سلاح التلميذ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «سلاح التلميذ» (1 record: سلاح التلميذ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24697,9 +24697,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'شركة ‏ارض ‏الواحة',
     company: 'No owner page found for «شركة ‏ارض ‏الواحة»; the pack\'s barcode is 6772504789111',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «شركة ‏ارض ‏الواحة» (1 record: LA Vista sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «شركة ‏ارض ‏الواحة» (1 record: LA Vista sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24707,9 +24707,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'غسول للفم',
     company: 'No owner page found for «غسول للفم»; the pack\'s barcode is 8433295052843',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «غسول للفم» (1 record: AGRAD-o). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «غسول للفم» (1 record: AGRAD-o). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24717,9 +24717,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'من تركيا',
     company: 'No owner page found for «من تركيا»; the pack\'s barcode is 659833',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «من تركيا» (1 record: تركيا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «من تركيا» (1 record: تركيا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24727,9 +24727,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'الكبوس',
     company: 'No owner page found for «الكبوس»; the pack\'s barcode is 6253505463298',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «الكبوس» (1 record: شهاب الكبوس). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «الكبوس» (1 record: شهاب الكبوس). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24737,9 +24737,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'المتحدة',
     company: 'No owner page found for «المتحدة»; the pack\'s barcode is 9614000462044',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «المتحدة» (1 record: Rice Cake). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «المتحدة» (1 record: Rice Cake). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24747,9 +24747,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'تتبتبن',
     company: 'No owner page found for «تتبتبن»; the pack\'s barcode is 8683522295820',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «تتبتبن» (1 record: ممبم). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «تتبتبن» (1 record: ممبم). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24757,9 +24757,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'رويال',
     company: 'No owner page found for «رويال»; the pack\'s barcode is 6040391219678',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «رويال» (1 record: شاي كركديه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «رويال» (1 record: شاي كركديه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24767,9 +24767,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'كيتكو',
     company: 'No owner page found for «كيتكو»; the pack\'s barcode is 6271001330456',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «كيتكو» (1 record: كيتكو ستيكس بطاطس بابريكا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «كيتكو» (1 record: كيتكو ستيكس بطاطس بابريكا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 8 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24777,9 +24777,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'منضفات',
     company: 'No owner page found for «منضفات»; the pack\'s barcode is 6281105682252',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «منضفات» (1 record: كيك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «منضفات» (1 record: كيك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24787,9 +24787,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'نعناع',
     company: 'No owner page found for «نعناع»; the pack\'s barcode is 14120930',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «نعناع» (1 record: سكوتش). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «نعناع» (1 record: سكوتش). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24797,9 +24797,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: '24',
     company: 'No owner page found for «24»; the pack\'s barcode is 6281008107517',
     tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «24» (1 record: TeeMo). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «24» (1 record: TeeMo). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
