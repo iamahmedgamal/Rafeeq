@@ -533,15 +533,15 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 /* Disabled controls stay visibly disabled but their label stays readable, light and dark. */
 .rf-admin-shell .rf-admin-main button:disabled { opacity: 1; cursor: not-allowed; }
 .rf-admin-shell .rf-admin-main button.bg-brand:disabled {
-  background: rgb(226 232 240) !important; color: rgb(51 65 85) !important;
+  background: rgb(var(--c-line)) !important; color: var(--rf-ink) !important;
 }
 .dark .rf-admin-shell .rf-admin-main button.bg-brand:disabled,
 .rf-admin-shell.dark .rf-admin-main button.bg-brand:disabled {
-  background: rgb(var(--c-night-line)) !important; color: rgb(226 232 240) !important;
+  background: rgb(var(--c-night-line)) !important; color: var(--rf-ink) !important;
 }
 /* An empty date field is a placeholder, not an entered value. */
 .rf-admin-shell [data-testid="date-picker-open"][data-empty="true"] bdi {
-  font-weight: 400; color: rgb(100 116 139);
+  font-weight: 400; color: rgb(var(--c-ink) / .68);
 }
 .dark .rf-admin-shell [data-testid="date-picker-open"][data-empty="true"] bdi,
-.rf-admin-shell.dark [data-testid="date-picker-open"][data-empty="true"] bdi { color: rgb(148 163 184); }
+.rf-admin-shell.dark [data-testid="date-picker-open"][data-empty="true"] bdi { color: var(--rf-ink); opacity: .7; }

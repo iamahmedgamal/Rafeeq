@@ -1,7 +1,7 @@
 // Which dates a transport price section is allowed to claim.
 // transportPrices.index.json carries one scalar travelDate/fetchedAt pair plus a per-set pair.
-// The scalar pair is the BUS values only: meta.dateScope says the 19,393 train rows are dated
-// 2026-12-02 and must never be labelled with the bus date. This module is the one place that
+// The scalar pair is the BUS values only: meta.dateScope says the 19,876 train rows are dated
+// 2026-12-19 and must never be labelled with the bus date. This module is the one place that
 // decides, so a component cannot reach for the scalar and get away with it.
 //
 // A set's read date is a range when its rows were read on more than one day. Printing one day for a
