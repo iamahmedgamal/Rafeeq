@@ -12,6 +12,9 @@ test('Open Food Facts catalogue rows are valid, sourced, dated and carry no boyc
   const ids = new Set()
   for (const r of rows) {
     assert.ok(normalizeProduct(r), r.id)
+    // `classification` stays unknown even on a ruled row: normalizeProduct() drops a row whose classification is
+    // not unknown unless it also carries a campaign, a reason and an https campaign source. The ruling travels in
+    // `verdict` and currentProductClassification() reads it from there.
     assert.equal(r.classification, 'unknown')
     assert.equal(r.campaign, '')
     assert.equal(r.campaignSource, '')
@@ -31,16 +34,30 @@ test('catalogue rows do not duplicate or override the existing seed rows', () =>
 
 import { currentProductClassification, productBrowseKeys, productBrowseKey } from '../src/utils/products.js'
 
-test('catalogue data stays unconfirmed; derived policy requires an exact verified brand relationship', () => {
+// 20 Dec 2026: the catalogue is no longer unruled by definition. The boycott batch
+// (docs/data/products-final-2026-12-20) gave 1,795 rows a verdict with its basis, and a row that carries one shows
+// it - src/utils/products.js currentProductClassification() reads `verdict` before it reads anything else. The
+// question this test asks is now: the row shows the verdict it carries, a row without one stays unknown, and no
+// row claims a verdict without saying what it rests on.
+test('a catalogue row shows the verdict it carries, and a row without one stays unconfirmed', () => {
+  let ruled = 0
   for (const r of rows) {
+    const corpus = String(r.verdict || '').trim().toLowerCase()
+    const expected = corpus === 'yes' ? 'listed'
+      : corpus === 'no' ? 'reviewed'
+      : findBrandReference(r.brand)?.tier === 'rafeeq-verified-family-policy' ? 'listed' : 'unknown'
     for (const criteria of [null, { version: '' }, { version: 'v1' }, { version: '_' }])
-      assert.equal(currentProductClassification(r, criteria), findBrandReference(r.brand)?.tier==='rafeeq-verified-family-policy'?'listed':'unknown', r.id)
+      assert.equal(currentProductClassification(r, criteria), expected, r.id)
+    // The facet keys are built from the raw `classification`, which stays unknown on a ruled row.
     const keys = new Set(productBrowseKeys(r))
-    for (const other of ['reviewed', 'listed'])
-      assert.ok(!keys.has(productBrowseKey({ classification: `_:${other}` })), r.id + ' ' + other)
-    assert.ok(keys.has(productBrowseKey({ classification: '_:unknown' })), r.id)
+    assert.ok(keys.has(productBrowseKey({ classification: '_:unknown' })), r.id + ' unknown facet')
+    if (corpus) {
+      ruled++
+      assert.ok(String(r.verdictBasis || '').trim(), r.id + ' carries a verdict and no basis')
+    }
     assert.equal(r.alternatives.length, 0)
   }
+  assert.ok(ruled > 0, 'the batch ruled on catalogue rows and none of them show a verdict')
 })
 
 test('share-alike compliance files ship with the data and match the bundled copy', () => {

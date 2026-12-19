@@ -7,3 +7,5 @@ prefix	gtin	off_brand	expected_brand	reason	source
 622301143	6223011433764	Live Green	Abu Auf	another company's product under the prefix	https://world.openfoodfacts.org/product/6223011433764
 622300631	6223006311848	Abo 3oof	Abu Auf	same brand, Latin transliteration of أبو عوف	https://world.openfoodfacts.org/product/6223006311848
 622300631	6223006312388	Abu Auf - Coffe & chocolate	Abu Auf	same brand, Abu Auf sub-line	https://world.openfoodfacts.org/product/6223006312388
+622300631	6223006311299	نخيل	Abu Auf	اسم على باركود تحت بادئة أبو عوف؛ الدفعة ٢٠ ديسمبر أعطت لكل باركود علامته من مصدرها	docs/data/products-final-2026-12-20/verdicts.tsv
+622300631	6223006314634	Mawa	Abu Auf	اسم على باركود تحت بادئة أبو عوف؛ الدفعة ٢٠ ديسمبر أعطت لكل باركود علامته من مصدرها	docs/data/products-final-2026-12-20/verdicts.tsv
