@@ -93,10 +93,31 @@ def earliest_seats(slot):
     return None
 
 
-def read_iso_of(doc):
-    """The exact time a baseline was read, as the refresh wrote it, or '' when it did not record one."""
+_ISO_WARNED = set()
+ISO_SHAPE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$")
+
+
+def read_iso_of(doc, label=""):
+    """The exact time a baseline was read, as the refresh wrote it, or '' when it did not record one.
+
+    A field called Iso that carries something which is not a timestamp is worse than a field left
+    empty: empty says "we did not record it", a wrong value says "here is the time" and lies. The
+    refreshes always write ISO, so a value that fails the shape check came from a hand-written
+    baseline - and whoever wrote it needs to hear about it, not have it dropped in silence.
+    """
     value = (doc or {}).get("readAt")
-    return value.strip() if isinstance(value, str) else ""
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    value = value.strip()
+    if ISO_SHAPE.match(value):
+        return value
+    # One line per offending baseline, however many times the same document is asked about.
+    key = (label, value)
+    if key not in _ISO_WARNED:
+        _ISO_WARNED.add(key)
+        print("readAt is not an ISO timestamp, publishing no read time%s: %r"
+              % (" for " + label if label else "", value), file=sys.stderr)
+    return ""
 
 
 def earliest_iso(values):
@@ -113,6 +134,10 @@ def earliest_iso(values):
 def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
     agg = {}
     missing_en = 0
+    # Read once per baseline, not once per row: a hand-written baseline with a bad readAt has to
+    # say so in the log exactly once, not 866 times.
+    iso_by_operator = {GB: read_iso_of(gobus_doc, "go-bus"),
+                       SJ: read_iso_of(sj_doc, "super jet")}
     for trip in gobus_doc.get("trips", []):
         if not trip.get("serviceName") or trip.get("price") is None:
             continue
@@ -180,7 +205,7 @@ def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
         # The read time of the source this row came from, with its zone, beside the day it already publishes.
         # Taken from the baseline's own readAt, which the refresh writes when it reads; a baseline that carries
         # no readAt publishes no ISO rather than a time nobody recorded.
-        iso = read_iso_of(gobus_doc if operator == GB else sj_doc)
+        iso = iso_by_operator.get(operator, "")
         if iso:
             rows[-1]["priceFetchedAtIso"] = iso
     rows.sort(key=lambda r: (r["originAr"] or "", r["destinationAr"] or "", r["serviceClass"] or ""))
@@ -364,7 +389,7 @@ def main():
             "screen opens on the newest day we hold." % (args.travel_date, args.read_date))
 
     origins = write_chunks(args.repo, rows, args.travel_date, prev_date)
-    set_iso = earliest_iso([read_iso_of(gb_doc), read_iso_of(sj_doc)])
+    set_iso = earliest_iso([read_iso_of(gb_doc, "go-bus"), read_iso_of(sj_doc, "super jet")])
     write_index(args.repo, idx_path, idx, rows, origins, args.travel_date, args.read_date, note, set_iso)
     dates_path = write_test_set_dates(args.repo, idx, args.travel_date, args.read_date)
     write_fare_coverage(args.repo, rows, args.travel_date, args.read_date)
