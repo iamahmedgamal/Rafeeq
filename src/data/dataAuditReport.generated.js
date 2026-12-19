@@ -2,7 +2,7 @@
 // Do not edit by hand. Run `npm run audit:data` after changing either file; `npm run build` runs it too.
 export const DATA_AUDIT_REPORT = {
   "version": 1,
-  "dataFingerprint": "sha256:559200443870554fb786a26f69984705724956983bf25761063fa8aa3d9b10de",
+  "dataFingerprint": "sha256:c15fac87242e4d35484d0df1d77ae8ea0b1655980b9bbdbd0fe56fb56d4358d0",
   "totals": {
     "places": 1104,
     "placeCategories": 23,
@@ -14,7 +14,7 @@ export const DATA_AUDIT_REPORT = {
     "sample": []
   },
   "warnings": {
-    "count": 22,
+    "count": 23,
     "sample": [
       {
         "kind": "duplicate_candidate",
@@ -165,8 +165,13 @@ export const DATA_AUDIT_REPORT = {
   },
   "services": {
     "missingLinks": {
-      "count": 0,
-      "sample": []
+      "count": 1,
+      "sample": [
+        {
+          "id": "family-record",
+          "name": "القيد العائلي"
+        }
+      ]
     },
     "undatedCount": 103,
     "dated": []
