@@ -134,6 +134,7 @@ export const EN_WORSHIP_CHROME = {
   "تُعرض الأعمال يومي الاثنين والخميس.": "Deeds are presented on Mondays and Thursdays.",
   "صيام غدًا الاثنين": "Fasting tomorrow, Monday",
   "صيام غدًا الخميس": "Fasting tomorrow, Thursday",
+  "صيام اليوم": "Fasting today",
   "غدًا الاثنين": "Tomorrow is Monday",
   "غدًا الخميس": "Tomorrow is Thursday",
   "سُنة مستحبة. انوِ الصيام قبل الفجر.": "A recommended Sunnah. Make the intention to fast before Fajr.",

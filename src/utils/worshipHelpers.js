@@ -48,6 +48,25 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
   return null
 }
 
+// What the card says about a day the person is living, as opposed to what a message says the night before.
+// Muse's 19 Dec decision stands for messages: one fast must not produce three of them in the same evening, so
+// getFastingReminder says nothing on a Monday or a Thursday. The card still has to answer the morning question —
+// a person opening the app on a Monday should know the day is a fast without having to remember last night's
+// notice — so the day itself gets its own line here, and only here.
+export function fastingForDay(hijriDateStr='',now=new Date(),timezone,opts={}){
+  const settled=getFastingReminder(hijriDateStr,now,timezone,opts)
+  if(settled)return settled
+  // An unresolved day could be Eid: no fast suggestion on a day nobody has settled.
+  if(opts?.unresolved===true)return null
+  const parts=String(hijriDateStr||'').split('-').map(Number)
+  const hDay=parts[0]||0,hMonth=parts[1]||0
+  // Eid days never carry a fasting suggestion, whatever the weekday.
+  if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay>=1&&hDay<=2))return null
+  const wd=timezone?new Date(localDateKey(now,timezone)+'T12:00:00Z').getUTCDay():now.getDay()
+  if(wd!==1&&wd!==4)return null
+  return{title:wt("صيام اليوم"),detail:wt("سُنة مستحبة — انوِ الصيام قبل الفجر."),kind:'sunnah',today:true}
+}
+
 const PRAYER_LIST=[
   ['Fajr','الفجر'],
   ['Dhuhr','الظهر'],

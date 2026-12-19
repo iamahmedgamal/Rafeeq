@@ -17,7 +17,7 @@ import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
 import { createHoldTimer } from '../utils/pressHold'
-import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
+import { getDatedPrayerState, fastingForDay, prayerDayLabel } from '../utils/worshipHelpers'
 import { getCoordsIfAllowed, getLocationPermissionState, LOCATION_DENIED_HINT, onLocationPermission } from '../utils/location'
 import { haptic } from '../utils/haptics'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
@@ -258,7 +258,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // The fasting line reads the same resolved day as the date above it, and an unsettled day is passed as
   // unsettled so it can only say that the month edge is near.
   const todayHijriDay=pt?.dateKey===todayKey?dayHijri({dateKey:todayKey,calendarDay:todayCalendarDay,snapshot:pt}):null
-  const fastingToday=todayHijriDay?.date?getFastingReminder(todayHijriDay.date,new Date(),pt.timezone,{unresolved:!todayHijriDay.resolved}):null
+  const fastingToday=todayHijriDay?.date?fastingForDay(todayHijriDay.date,new Date(),pt.timezone,{unresolved:!todayHijriDay.resolved}):null
   const tomorrowKey=nextDateKey(todayKey)
   const tomorrowCalendarDay=calendar?.find?.(d=>d?.dateKey===tomorrowKey)||null
   const tomorrowHijriDay=todayHijriDay?.date?dayHijri({dateKey:tomorrowKey,calendarDay:tomorrowCalendarDay,snapshot:pt}):null

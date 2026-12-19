@@ -44,7 +44,7 @@ import { allowMushafAutoDownload, getMushafRunState, mushafLinkNoteShown, startM
 import { canTellLinkType, readConnection, subscribeConnection } from '../utils/mushafWifi'
 import MushafLinkNote from './MushafLinkNote'
 import MushafOfflineBar from './MushafOfflineBar'
-import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
+import {  fastingForDay, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import QiblaCard from './QiblaCard'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils/nativeSystem'
@@ -1212,7 +1212,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const todayHijri = prayerToday?.dateKey
     ? dayHijri({ dateKey: prayerToday.dateKey, calendarDay: prayerToday, snapshot: prayers })
     : { date: prayerToday?.hijri || '', resolved: false }
-  const fasting = getFastingReminder(todayHijri.date, prayerClock, prayers?.timezone, { unresolved: !todayHijri.resolved })
+  const fasting = fastingForDay(todayHijri.date, prayerClock, prayers?.timezone, { unresolved: !todayHijri.resolved })
   // The date on this screen is the same date the home header shows: Egypt's announced month row when the place
   // is in Egypt, the provider's own date only when there is no row for the day. The provider and Dar al-Ifta
   // disagree by a day at the start of some months, and one screen must not say a different day than the other.

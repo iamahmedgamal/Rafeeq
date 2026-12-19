@@ -79,8 +79,10 @@ test('v1.5.0: Unique referral codes, Metro map image, Family Pro split & Dashboa
 
 test('v1.5.0: Worship.jsx passes hijri string first to getFastingReminder (no Date.getDay crash)', () => {
   const w = read('src/components/Worship.jsx')
-  assert.doesNotMatch(w, /getFastingReminder\(\s*now/)
+  assert.doesNotMatch(w, /(?:getFastingReminder|fastingForDay)\(\s*now/)
   // The first argument is still the Hijri string, now the one the date line above it resolved (Egypt's announced
   // row in Egypt, the provider's date elsewhere), with the day's settled flag passed alongside it.
-  assert.match(w, /getFastingReminder\(todayHijri\.date,\s*prayerClock,\s*prayers\?\.timezone,\s*\{ unresolved: !todayHijri\.resolved \}\)/)
+  // The card reads fastingForDay since 19 Dec: getFastingReminder stays the message path, which says nothing
+  // on a Monday or a Thursday, and the card has to answer for the day itself. Same arguments, same day.
+  assert.match(w, /fastingForDay\(todayHijri\.date,\s*prayerClock,\s*prayers\?\.timezone,\s*\{ unresolved: !todayHijri\.resolved \}\)/)
 })

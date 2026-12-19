@@ -19,7 +19,7 @@ import ConfirmModal from '../components/ui/ConfirmModal'
 import PrayerCardFace from '../components/PrayerCardFace'
 import { formatPrayerTime } from '../utils/prayerCalendar'
 import { prayerLocation, readPrayerSchedule } from '../utils/prayerSchedule'
-import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
+import { getDatedPrayerState, fastingForDay, prayerDayLabel } from '../utils/worshipHelpers'
 import { dayHijri, nextDateKey } from '../utils/dailyEvents'
 import { FRIDAY_KAHF_LINE, liveLineForDay, weekdayOfKey } from '../utils/liveLine'
 import { remainingAr, remainingClock } from '../utils/dateFormat'
@@ -54,7 +54,7 @@ function CardLook({ src, label, heading, countdownLabel }) {
   const tomorrowKey = nextDateKey(todayKey)
   const tomorrowCalendarDay = schedule.calendar?.find?.(day => day?.dateKey === tomorrowKey) || null
   const tomorrowHijriDay = todayHijriDay?.date ? dayHijri({ dateKey: tomorrowKey, calendarDay: tomorrowCalendarDay, snapshot: schedule.snapshot }) : null
-  const fastingToday = todayHijriDay?.date ? getFastingReminder(todayHijriDay.date, now, schedule.snapshot?.timezone, { unresolved: !todayHijriDay.resolved }) : null
+  const fastingToday = todayHijriDay?.date ? fastingForDay(todayHijriDay.date, now, schedule.snapshot?.timezone, { unresolved: !todayHijriDay.resolved }) : null
   const resolvedLine = todayHijriDay?.date ? liveLineForDay({ dateKey: todayKey, hijri: todayHijriDay.date, resolved: todayHijriDay.resolved, hijriSource: todayHijriDay.source, tomorrowHijri: tomorrowHijriDay?.date || '', tomorrowResolved: tomorrowHijriDay?.resolved === true, fasting: fastingToday }) : null
   const liveLine = weekdayOfKey(todayKey) === 5
     ? (() => { const [occasion, ...rest] = FRIDAY_KAHF_LINE.split(' · '); return { occasion, detail: rest.join(' · ') } })()
