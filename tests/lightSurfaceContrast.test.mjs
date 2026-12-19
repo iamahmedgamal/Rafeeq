@@ -52,9 +52,9 @@ test('dark keeps the brand ink above AA on the night page', () => {
 // The sites that failed on this head, pinned so the fix cannot drift back to the fill colour.
 test('the prayer times and the profile headings carry the readable ink, not the fill colour', () => {
   const worship = read('src/components/Worship.jsx')
-  // The cell now reads {timesUsable?formatPrayerTime(…):'—'} — a day the high-latitude rule cannot settle prints no
-  // time — and the ink it prints with is unchanged, which is what this line guards.
-  assert.match(worship, /font-bold text-brand-ink dark:text-mint" dir="ltr">\{timesUsable\?formatPrayerTime/,
+  // The cell prints the time only on a day the high-latitude rule can settle (19 Dec 2026: the six dashed cells are
+  // gone and the grid is not drawn at all), and the ink it prints with is unchanged, which is what this line guards.
+  assert.match(worship, /font-bold text-brand-ink dark:text-mint" dir="ltr">\{formatPrayerTime/,
     'the prayer times read brand-ink on the page')
   const app = read('src/App.jsx')
   assert.doesNotMatch(app, /mb-2 px-1 text-\[12px\] font-bold tracking-wide text-slate-500/,

@@ -58,7 +58,12 @@ test('a warned day prints no clock and no countdown, on the prayer screen and on
   assert.match(worship, /const timesUsable = dayTimesUsable\(prayers\)/)
   assert.match(worship, /const nextPrayer = timesUsable \? dated\.next : null/)
   assert.match(worship, /const prayerProg = timesUsable \? dated\.progress : null/)
-  assert.match(worship, /timesUsable\?formatPrayerTime\(prayerToday\.timings\[k\],lang\):'—'/)
+  // 19 Dec 2026: a dash where a time belongs is not information, so the grid is not drawn at all on a day the rule
+  // cannot settle - the six cells and their «—» are gone, and one line says the times are not available. The question
+  // this line asks is unchanged: a warned day prints no clock.
+  assert.match(worship, /\{timesUsable \? \(\s*<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">/, 'the times render only when the day is usable')
+  assert.match(worship, /data-testid="prayer-times-unavailable"/, 'and a day that is not usable says so in one line')
+  assert.doesNotMatch(worship, /formatPrayerTime\(prayerToday\.timings\[k\],lang\):'—'/, 'no cell prints a dash where a time belongs')
   assert.match(home, /const np=dayTimesUsable\(pt\)\?dated\.next:null/)
 })
 
