@@ -141,14 +141,15 @@
    "owner": "Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma's own site",
    "action": "correct",
    "sources": [
+    "https://www.adia.ae/en/investments/private-equity/portfolio/case-studies/galderma",
     "https://www.amazon.eg/-/en/Beauty-Cetaphil/s?rh=n%3A18017988031%2Cp_4%3ACetaphil",
     "https://www.galderma.com/cetaphil"
    ],
    "price_source": null,
    "tier": "parent-company-rule",
    "tier_basis": "YES. factor that decided it: an Emirati shareholder of the brand's owner — Galderma is held by a consortium that a wholly owned subsidiary of ADIA (Abu Dhabi Investment Authority) co-led with EQT Partners when it bought Galderma from Nestle in October 2019 for CHF 10.2 billion, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). The ownership through ADIA is confirmed; the size of its current stake is not published, and the row says so rather than implying a figure. Under R-19 and R-20 an Emirati share counts controlling or not, direct or indirect, so the brand is boycotted.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 2026-12-17 (BX716): verdict moved NO -> YES on R-19 and R-20. The owner Galderma has an Emirati shareholder one level up: a wholly owned ADIA subsidiary co-led the consortium that bought Galderma from Nestle in October 2019, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). Ownership through ADIA is confirmed; the current percentage is not published, and that is written here rather than assumed. No row Ahmed ruled on himself was moved: this row had no earlier ruling of his.",
+   "checkedAt": "2026-12-19",
+   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 2026-12-17 (BX716): verdict moved NO -> YES on R-19 and R-20. The owner Galderma has an Emirati shareholder one level up: a wholly owned ADIA subsidiary co-led the consortium that bought Galderma from Nestle in October 2019, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). Ownership through ADIA is confirmed; the current percentage is not published, and that is written here rather than assumed. No row Ahmed ruled on himself was moved: this row had no earlier ruling of his.Ownership citation added 19 December 2026: this note named adia.ae as the page that carries the ownership, and the row did not cite it. The ADIA case-study page for Galderma is now on the row and says in its own words that in October 2019 a consortium co-led by a wholly owned subsidiary of ADIA and private equity firm EQT bought Galderma.",
    "tierSource": "transcript",
    "display": "Cetaphil"
   },
@@ -15136,14 +15137,13 @@
    "owner": "Town Group (Egypt)",
    "action": "refresh",
    "sources": [
-    "https://townteam.com/pages/about-town-team",
-    "https://linkedin.com/company/towngrouporg"
+    "https://townteam.com/pages/about-town-team"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Town Team is an Egyptian brand of Town Group (founded 1998, Egypt HQ, own factories in Sadat and Tanta) - Egyptian-owned rule. Sister label River Nine is under the same owner.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "checkedAt": "2026-12-19",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.Dead citation removed 19 December 2026: linkedin.com/company/towngrouporg returned no content when read, so it is off the row; the company's own About page carries the claim.",
    "tierSource": "transcript",
    "display": "Town Team"
   },
@@ -54357,14 +54357,14 @@
    "owner": "Artisan Republic Eatery (Cairo, Egypt)",
    "action": "add",
    "sources": [
-    "https://sceneeats.com/Fresh/R-publique-Artisan-Bakery-Brings",
+    "https://sceneeats.com/Fresh/R-publique-Artisan-Bakery-Brings-Europe-s-Best-Pastries-to-Cairo-Supermarkets",
     "https://world.openfoodfacts.org/product/2200010184013/biscs-"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. جنسية الشركة: مصرية — République / Artisan Republic مخبز في القاهرة. An Egyptian food publication covers the Cairo bakery supplying supermarkets; medium because the token and the bakery name differ slightly.",
-   "checkedAt": "2026-12-17",
-   "note": "An Egyptian food publication covers the Cairo bakery supplying supermarkets; medium because the token and the bakery name differ slightly.",
+   "checkedAt": "2026-12-19",
+   "note": "An Egyptian food publication covers the Cairo bakery supplying supermarkets; medium because the token and the bakery name differ slightly.Citation fixed 19 December 2026: the SceneEats link was cut before the article slug, so it opened a page that never named the bakery. The full article names République Artisan Bakery and its Cairo supermarket supply.",
    "tierSource": "transcript",
    "sourceGrade": "press",
    "sourceGradeBasis": "evidence_class recorded by the 17 December 2026 verdict pass; confidence medium"
@@ -57456,13 +57456,14 @@
    "owner": "Danone Egypt (Danone S.A., France)",
    "action": "add",
    "sources": [
+    "https://ir.strauss-group.com/wp-content/uploads/2024/08/Reporting-Package-English-FY-2025.pdf",
     "https://www.danone.eg/our-brands/hipro.html"
    ],
    "price_source": null,
-   "tier": "us-parent-rule",
-   "tier_basis": "YES. parent company: Danone, boycotted under Ahmed's ruling (Danone holds ~20% of Israel's Strauss)",
-   "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "tier": "parent-company-rule",
+   "tier_basis": "YES. Parent company: Danone (Compagnie Gervais Danone S.A., France), boycotted under Ahmed's ruling. Strauss Group's own 2025 annual report says in its own words that \"20% of the shares of Strauss Health are held by the French corporation, Danone\", and that in 1996 the French concern Danone acquired 20% of the dairy's shares (read 19 December 2026). HiPro is a Danone Egypt brand on Danone Egypt's own page. Corrected 19 December 2026: the row was filed under us-parent-rule, which named the wrong rule - the parent is French, not American, and what decides this row is the boycotted parent.",
+   "checkedAt": "2026-12-19",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.Corrected 19 December 2026: the only cited page was Danone Egypt's HiPro page, which names Danone but says nothing about Strauss, so the deciding claim had no source on the row. Strauss Group's own annual report is now cited and carries the sentence this row rests on. The tier was us-parent-rule and is now parent-company-rule, because the parent is French.",
    "tierSource": "transcript",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -63199,14 +63200,14 @@
    "action": "add",
    "owner": "No owner page found for «Tom (The Other Milk)»; the pack is registered under a GS1 Egypt barcode (6224008637431)",
    "sources": [
-    "https://albadeel.org/",
-    "https://bdsmovement.net/"
+    "https://albadeel.org/wp-json/wp/v2/search?search=Tom%20%28The%20Other%20Milk%29&per_page=5",
+    "https://bdsmovement.net/Guide-to-BDS-Boycott"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
-   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «Tom (The Other Milk)» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
-   "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Tom (The Other Milk)» (1 record: Almond Milk (Unsweetened)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «Tom (The Other Milk)» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites an empty search result on the albadeel list and the BDS guide, both read 19 December 2026.",
+   "checkedAt": "2026-12-19",
+   "note": "Catalogue token «Tom (The Other Milk)» (1 record: Almond Milk (Unsweetened)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint now on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.",
    "tierSource": "verdict pass 17 Dec 2026 (BX726)",
    "sourceGrade": "list-absence check + GS1 Egypt barcode",
    "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
@@ -63283,14 +63284,14 @@
    "action": "add",
    "owner": "No owner page found for «Utah Truffles»; the pack is registered under a GS1 Egypt barcode (6224321131869)",
    "sources": [
-    "https://albadeel.org/",
-    "https://bdsmovement.net/"
+    "https://albadeel.org/wp-json/wp/v2/search?search=Utah%20Truffles&per_page=5",
+    "https://bdsmovement.net/Guide-to-BDS-Boycott"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
-   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «Utah Truffles» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
-   "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Utah Truffles» (1 record: Dark Chocolate Truffles). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «Utah Truffles» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites an empty search result on the albadeel list and the BDS guide, both read 19 December 2026.",
+   "checkedAt": "2026-12-19",
+   "note": "Catalogue token «Utah Truffles» (1 record: Dark Chocolate Truffles). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint now on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.",
    "tierSource": "verdict pass 17 Dec 2026 (BX726)",
    "sourceGrade": "list-absence check + GS1 Egypt barcode",
    "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
@@ -65782,14 +65783,14 @@
    "action": "add",
    "owner": "No owner page found for «Meloky»; the pack is registered under a GS1 Egypt barcode (6224008959687)",
    "sources": [
-    "https://albadeel.org/",
-    "https://bdsmovement.net/"
+    "https://albadeel.org/wp-json/wp/v2/search?search=Meloky&per_page=5",
+    "https://bdsmovement.net/Guide-to-BDS-Boycott"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
-   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «Meloky» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
-   "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Meloky» (1 record: Chicken Strips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «Meloky» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites an empty search result on the albadeel list and the BDS guide, both read 19 December 2026.",
+   "checkedAt": "2026-12-19",
+   "note": "Catalogue token «Meloky» (1 record: Chicken Strips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint now on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.",
    "tierSource": "verdict pass 17 Dec 2026 (BX728)",
    "sourceGrade": "list-absence check + GS1 Egypt barcode",
    "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
@@ -66807,18 +66808,18 @@
    "name": "Squizz",
    "display": "Squizz",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "action": "add",
-   "owner": "No owner page found for «Squizz»; the pack is registered under a GS1 Egypt barcode (6222020807474)",
+   "owner": "Nestlé S.A. (Vevey, Switzerland) - Squizz is a Nestlé Egypt ice-cream line",
    "sources": [
-    "https://albadeel.org/",
-    "https://bdsmovement.net/"
+    "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d8%b3%d9%83%d9%88%d9%8a%d8%b2-%d9%86%d8%b3%d8%aa%d9%84%d9%87-nestle-squizz-ice-cream/",
+    "https://www.carrefouregypt.com/mafegy/en/other-formats/nestle-squiz-up-ice-cream-mango120m/p/467953"
    ],
    "price_source": null,
-   "tier": "egypt-local-verified",
-   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «Squizz» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
-   "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Squizz» (1 record: Twist Orange Pineapple Strawberry). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tier": "albadeel-boycott-list",
+   "tier_basis": "YES. Verified 19 December 2026: the albadeel page for Nestlé Squizz ice cream states the product is boycotted because it is one of Nestlé's products, that Nestlé owns Osem the Israeli food company, and that it invests in the occupying entity's technology sector. Squizz is a Nestlé line in Egypt: Carrefour Egypt lists Nestlé Squizz Up ice cream, and four sibling Squizz GTINs in our own catalogue carry Nestlé as their brand. The earlier row cleared it on a GS1 Egypt barcode and never reached the owner.",
+   "checkedAt": "2026-12-19",
+   "note": "Catalogue token «Squizz» (1 record: Twist Orange Pineapple Strawberry). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.Verdict changed 19 December 2026 from NO to YES. The row rested on a GS1 Egypt barcode and on the two list home pages; a search of the albadeel list for the brand returns its Nestlé Squizz page, which states the boycott reason in its own words. The cleared verdict was wrong, not just uncited.",
    "tierSource": "verdict pass 17 Dec 2026 (BX730)",
    "sourceGrade": "list-absence check + GS1 Egypt barcode",
    "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"

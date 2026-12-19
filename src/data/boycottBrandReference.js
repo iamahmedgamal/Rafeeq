@@ -154,9 +154,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cetaphil',
     company: 'Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma\'s own site',
     tier: 'parent-company-rule',
-    source: 'https://www.galderma.com/cetaphil',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 17 December 2026 (BX716): verdict moved NO -> YES on R-19 and R-20. The owner Galderma has an Emirati shareholder one level up: a wholly owned ADIA subsidiary co-led the consortium that bought Galderma from Nestle in October 2019, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). Ownership through ADIA is confirmed; the current percentage is not published, and that is written here rather than assumed. No row Ahmed ruled on himself was moved: this row had no earlier ruling of his.',
+    source: 'https://www.adia.ae/en/investments/private-equity/portfolio/case-studies/galderma',
+    checkedAt: '2026-12-19',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 17 December 2026 (BX716): verdict moved NO -> YES on R-19 and R-20. The owner Galderma has an Emirati shareholder one level up: a wholly owned ADIA subsidiary co-led the consortium that bought Galderma from Nestle in October 2019, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). Ownership through ADIA is confirmed; the current percentage is not published, and that is written here rather than assumed. No row Ahmed ruled on himself was moved: this row had no earlier ruling of his.Ownership citation added 19 December 2026: this note named adia.ae as the page that carries the ownership, and the row did not cite it. The ADIA case-study page for Galderma is now on the row and says in its own words that in October 2019 a consortium co-led by a wholly owned subsidiary of ADIA and private equity firm EQT bought Galderma.',
     tierSource: 'transcript'
   },
   {
@@ -5363,8 +5363,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Town Group (Egypt)',
     tier: 'egypt-local-verified',
     source: 'https://townteam.com/pages/about-town-team',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    checkedAt: '2026-12-19',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.Dead citation removed 19 December 2026: linkedin.com/company/towngrouporg returned no content when read, so it is off the row; the company\'s own About page carries the claim.',
     tierSource: 'transcript'
   },
   {
@@ -15242,10 +15242,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX541-039',
     brand: 'Hipro',
     company: 'Danone Egypt (Danone S.A., France)',
-    tier: 'us-parent-rule',
-    source: 'https://www.danone.eg/our-brands/hipro.html',
-    checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    tier: 'parent-company-rule',
+    source: 'https://ir.strauss-group.com/wp-content/uploads/2024/08/Reporting-Package-English-FY-2025.pdf',
+    checkedAt: '2026-12-19',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.Corrected 19 December 2026: the only cited page was Danone Egypt\'s HiPro page, which names Danone but says nothing about Strauss, so the deciding claim had no source on the row. Strauss Group\'s own annual report is now cited and carries the sentence this row rests on. The tier was us-parent-rule and is now parent-company-rule, because the parent is French.',
     tierSource: 'transcript'
   },
   {
@@ -18255,9 +18255,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Artisan Republic Eatery',
     company: 'Artisan Republic Eatery (Cairo, Egypt)',
     tier: 'egypt-local-verified',
-    source: 'https://sceneeats.com/Fresh/R-publique-Artisan-Bakery-Brings',
-    checkedAt: '2026-12-17',
-    note: 'An Egyptian food publication covers the Cairo bakery supplying supermarkets; medium because the token and the bakery name differ slightly.',
+    source: 'https://sceneeats.com/Fresh/R-publique-Artisan-Bakery-Brings-Europe-s-Best-Pastries-to-Cairo-Supermarkets',
+    checkedAt: '2026-12-19',
+    note: 'An Egyptian food publication covers the Cairo bakery supplying supermarkets; medium because the token and the bakery name differ slightly.Citation fixed 19 December 2026: the SceneEats link was cut before the article slug, so it opened a page that never named the bakery. The full article names République Artisan Bakery and its Cairo supermarket supply.',
     tierSource: 'transcript'
   },
   {
@@ -20847,9 +20847,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tom (The Other Milk)',
     company: 'No owner page found for «Tom (The Other Milk)»; the pack is registered under a GS1 Egypt barcode (6224008637431)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Tom (The Other Milk)» (1 record: Almond Milk (Unsweetened)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Tom (The Other Milk)» (1 record: Almond Milk (Unsweetened)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint now on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -20887,9 +20887,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Utah Truffles',
     company: 'No owner page found for «Utah Truffles»; the pack is registered under a GS1 Egypt barcode (6224321131869)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Utah Truffles» (1 record: Dark Chocolate Truffles). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Utah Truffles» (1 record: Dark Chocolate Truffles). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint now on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -22077,9 +22077,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Meloky',
     company: 'No owner page found for «Meloky»; the pack is registered under a GS1 Egypt barcode (6224008959687)',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Meloky» (1 record: Chicken Strips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Meloky» (1 record: Chicken Strips). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint now on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
     tierSource: 'verdict pass 17 Dec 2026 (BX728)'
   },
   {
@@ -22625,11 +22625,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX730-022',
     brand: 'Squizz',
-    company: 'No owner page found for «Squizz»; the pack is registered under a GS1 Egypt barcode (6222020807474)',
-    tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Squizz» (1 record: Twist Orange Pineapple Strawberry). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    company: 'Nestlé S.A. (Vevey, Switzerland) - Squizz is a Nestlé Egypt ice-cream line',
+    tier: 'albadeel-boycott-list',
+    source: 'https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d8%b3%d9%83%d9%88%d9%8a%d8%b2-%d9%86%d8%b3%d8%aa%d9%84%d9%87-nestle-squizz-ice-cream/',
+    checkedAt: '2026-12-19',
+    note: 'Catalogue token «Squizz» (1 record: Twist Orange Pineapple Strawberry). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Verdict changed 19 December 2026 from NO to YES. The row rested on a GS1 Egypt barcode and on the two list home pages; a search of the albadeel list for the brand returns its Nestlé Squizz page, which states the boycott reason in its own words. The cleared verdict was wrong, not just uncited.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
