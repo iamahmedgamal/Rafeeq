@@ -27,11 +27,13 @@ const rowsOf = file => {
   return rows.length
 }
 
-// The station a chunk belongs to, read off the chunk itself. A reader has to know the station name before it can
-// load a file, so the file list carries it - the header set has always carried the same field.
-const originOf = file => {
+// The station a chunk belongs to, read off the chunk itself. A reader has to know which station a file is for before
+// it can load it, and nothing may be derived from a file name: the header set lists its origins, and a dated set has
+// to do the same. Both names are carried - the Arabic one the picker shows, and the operator's own spelling.
+const stationOf = file => {
   const rows = JSON.parse(readFileSync(path.join(TRAIN_DIR, file), 'utf8'))
-  return rows.length ? String(rows[0].originAr || rows[0].origin || '') : ''
+  const first = rows.length ? rows[0] : {}
+  return { originAr: String(first.originAr || ''), origin: String(first.origin || '') }
 }
 
 // The files of one day, as they are on disk. Nothing is derived from a count: the directory is the truth, so a day
@@ -62,7 +64,8 @@ for (const rel of INDEXES) {
     const files = []
     for (const name of names) {
       if (!existsSync(path.join(TRAIN_DIR, name))) { problems.push(`${rel}: ${date} names ${name}, which is not there`); continue }
-      files.push({ name, origin: originOf(name), rows: rowsOf(name), sha256: sha256(name) })
+      const station = stationOf(name)
+      files.push({ name, originAr: station.originAr, origin: station.origin, rows: rowsOf(name), sha256: sha256(name) })
     }
     const total = files.reduce((n, f) => n + f.rows, 0)
     if (Number.isFinite(set?.rows) && total !== set.rows) problems.push(`${rel}: ${date} says ${set.rows} rows and its files hold ${total}`)

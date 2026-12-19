@@ -115,7 +115,9 @@ export default function TransportPrices({kind}){
     if(!index)return []
     // The trains are dated too: the day's own set names the file per station, so a journey on 21 December reads the
     // 21 December rows instead of the header day's. Nothing is derived from a file name.
-    if(mode==='train')return (dates.files||[]).map(f=>({origin:f.origin,file:f.name,rows:f.rows}))
+    // The station the picker shows is the Arabic name the chunk itself carries; `origin` on the same entry is the
+    // operator's own spelling. Both come from the file, neither is derived from its name.
+    if(mode==='train')return (dates.files||[]).map(f=>({origin:f.originAr||f.origin,file:f.name,rows:f.rows}))
     const set=(index.buses.sets||{})[dates.travelDate]
     return set?set.origins:[]
   },[index,mode,dates])

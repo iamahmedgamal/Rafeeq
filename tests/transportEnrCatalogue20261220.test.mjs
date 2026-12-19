@@ -106,6 +106,9 @@ test('every dated train set names its own files, and the numbers add up', () => 
     for (const file of set.files) {
       assert.match(file.name, /^train-[\w-]+\.json$/)
       assert.match(file.sha256, /^[0-9a-f]{64}$/, `${file.name} has no sha256`)
+      // The station has to travel with the file: nothing may work it out from the file name.
+      assert.ok(file.originAr, `${file.name} does not say which station it is for`)
+      assert.ok(file.origin, `${file.name} does not carry the operator's spelling`)
     }
   }
   // A reader must not have to derive a name: the set for a later day lists files named for that day.
