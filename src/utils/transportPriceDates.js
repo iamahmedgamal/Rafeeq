@@ -22,6 +22,30 @@ export function busSets (index) {
     .map(d => ({ ...pair(sets[d]), date: d, total: Number(sets[d].total) || 0 }))
 }
 
+// The trains, one set per travel day. A set read on its own day comes back with about half the rows of one read a
+// day early, so a set is either complete or it is not, and the flag travels with it from the index.
+export function trainSets (index) {
+  const sets = (index && index.meta && index.meta.sets && index.meta.sets.trainsByDate) || {}
+  return Object.entries(sets)
+    .filter(([, set]) => set && set.travelDate)
+    .map(([date, set]) => ({
+      ...pair(set),
+      date,
+      rows: Number(set.rows) || 0,
+      complete: set.complete === true,
+      files: Array.isArray(set.files) ? set.files : []
+    }))
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+}
+
+// The day a section opens on: the newest COMPLETE set, never a partial one and never "yesterday" by habit. A partial
+// day is still readable, but it has to be picked on purpose and it says so on the screen.
+export function defaultTrainSet (sets) {
+  const complete = sets.filter(set => set.complete)
+  const pool = complete.length ? complete : sets
+  return pool.length ? pool[pool.length - 1] : null
+}
+
 export function priceSets (index) {
   const meta = (index && index.meta) || {}
   const sets = meta.sets || {}
@@ -35,21 +59,39 @@ export function priceSets (index) {
     : pair(sets.buses).travelDate
       ? pair(sets.buses)
       : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }
+  // Trains are one set per travel day too. The default is the newest complete set: a day read on the day itself holds
+  // about half the rows, and opening on it would show a partial day as if it were the whole one.
+  const trainDated = trainSets(index)
+  const trainPick = defaultTrainSet(trainDated)
   // Trains never fall back to the scalar pair. An empty pair means "not dated", and the
   // component then makes no date claim rather than an untrue one.
-  const trains = pair(sets.trains).travelDate
-    ? pair(sets.trains)
-    : { travelDate: str(meta.travelDateTrains), fetchedAt: str(meta.fetchedAtTrains), fetchedFrom: '', fetchedTo: '' }
-  return { buses, trains, disagree: !same(buses, trains), busesDates: dated }
+  const trains = trainPick
+    ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, complete: trainPick.complete, files: trainPick.files, date: trainPick.date }
+    : pair(sets.trains).travelDate
+      ? pair(sets.trains)
+      : { travelDate: str(meta.travelDateTrains), fetchedAt: str(meta.fetchedAtTrains), fetchedFrom: '', fetchedTo: '' }
+  return { buses, trains, disagree: !same(buses, trains), busesDates: dated, trainsDates: trainDated }
 }
 
 // travelDate picks one of the bus sets. Without it the newest set is the answer, so every existing
 // caller keeps working; a date the index does not carry is ignored rather than rendered as blank.
 export function priceDatesFor (index, kind, travelDate) {
   const sets = priceSets(index)
-  const picked = kind === 'train' ? null : sets.busesDates.find(x => x.date === travelDate)
-  const own = kind === 'train' ? sets.trains : (picked || sets.buses)
-  return { ...own, kind: kind === 'train' ? 'train' : 'bus', disagree: sets.disagree, buses: sets.buses, trains: sets.trains, dates: sets.busesDates }
+  const picked = kind === 'train'
+    ? (sets.trainsDates || []).find(x => x.date === travelDate) || null
+    : sets.busesDates.find(x => x.date === travelDate)
+  const own = kind === 'train' ? (picked || sets.trains) : (picked || sets.buses)
+  return {
+    ...own,
+    kind: kind === 'train' ? 'train' : 'bus',
+    disagree: sets.disagree,
+    buses: sets.buses,
+    trains: sets.trains,
+    dates: sets.busesDates,
+    // Every day this section can show, with the ones that are partial marked: the picker offers them all, and a
+    // partial one is only ever reached on purpose.
+    days: kind === 'train' ? (sets.trainsDates || []) : sets.busesDates
+  }
 }
 
 // The read date(s) a section may print. from/to fall back to fetchedAt when a set does not carry a
@@ -57,7 +99,12 @@ export function priceDatesFor (index, kind, travelDate) {
 export function readRange (dates) {
   const from = str(dates && (dates.fetchedFrom || dates.fetchedAt))
   const to = str(dates && (dates.fetchedTo || dates.fetchedAt))
-  if (!from) return { from: '', to: '', single: true }
+  if (!from) return { from: '', to: '', single: true, unknown: true }
+  // A read cannot happen after the day it is for. When a set claims that, the read time was not recorded and the
+  // stored value is the travel date standing in for it: printing it would date the read tomorrow. Say it is missing
+  // instead of printing a day that has not happened.
+  const travelDate = str(dates && dates.travelDate)
+  if (travelDate && from.slice(0, 10) >= travelDate) return { from: '', to: '', single: true, unknown: true }
   return { from, to: to || from, single: from === (to || from) }
 }
 

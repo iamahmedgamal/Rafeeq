@@ -15,15 +15,28 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
   // One file belongs to one set: the same file named by two dates would serve one day's rows under
   // the other day's date line, which is the defect this file layout exists to prevent.
   assert.equal(new Set(busFiles).size, busFiles.length, 'a bus chunk file is referenced by more than one travel date')
-  for (const [mode, lists] of [['train', [idx.trains.origins]], ['bus', busSets.map(s => s.origins)]]) {
+  // The trains are dated too: every dated set names its own files, and the header set keeps the original names. A
+  // directory that holds only the header's files would mean the later days were never written.
+  const trainDated = Object.values((idx.meta.sets && idx.meta.sets.trainsByDate) || {}).map(s => s.files || [])
+  for (const [mode, lists] of [['train', [idx.trains.origins, ...trainDated]], ['bus', busSets.map(s => s.origins)]]) {
     const files = readdirSync(`src/data/transportPrices/${mode}`).sort()
-    assert.deepEqual(files, lists.flat().map(o => o.file).sort())
-    for (const o of lists.flat()) assert.equal(JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${o.file}`, 'utf8')).length, o.rows)
+    // The header day's files are named twice (once by trains.origins, once by its own dated set), so the expected
+    // list is a set: a file named by two places is still one file on disk.
+    const expected = [...new Set(lists.flat().map(o => o.file || o.name))].sort()
+    assert.deepEqual(files, expected)
+    for (const o of lists.flat()) {
+      const file = o.file || o.name
+      assert.equal(JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${file}`, 'utf8')).length, o.rows)
+    }
   }
   // Index agrees with the files it points at, rather than pinning a total that grows every
   // refresh: the ENR read of 2026-12-08 took trains from 19,393 to 19,891 and an exact number
   // here fails for the best possible reason. The agreement is the assertion that matters.
   assert.equal(idx.trains.origins.reduce((a, o) => a + o.rows, 0), d.trains.length)
+  // And each dated set's own files add up to the rows the set claims.
+  for (const [date, set] of Object.entries((idx.meta.sets && idx.meta.sets.trainsByDate) || {})) {
+    assert.equal((set.files || []).reduce((a, f) => a + f.rows, 0), set.rows, 'train set ' + date)
+  }
   assert.equal(busSets.flatMap(s => s.origins).reduce((a, o) => a + o.rows, 0), d.buses.length)
   assert.equal(busSets.reduce((a, s) => a + s.total, 0), idx.buses.total)
 })

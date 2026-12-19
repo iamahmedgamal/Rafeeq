@@ -287,7 +287,13 @@ def write_test_set_dates(repo, idx, travel_date, read_date):
         if kind == "bus":
             set_ = idx["buses"]["sets"][travel_date]
         else:
-            set_ = (idx["trains"].get("sets") or {}).get(travel_date) or {}
+            # The trains open on the newest COMPLETE day, the same rule the web reads by: a day read on its own day
+            # comes back with about half the rows, so it is never the day a section opens on.
+            by_date = (idx.get("meta", {}).get("sets", {}) or {}).get("trainsByDate") or {}
+            complete = [d for d, s in by_date.items() if s.get("complete") is True]
+            pool = complete or list(by_date)
+            pick = max(pool) if pool else travel_date
+            set_ = by_date.get(pick) or (idx["trains"].get("sets") or {}).get(travel_date) or {}
         travel = set_.get("travelDate") or travel_date
         frm = set_.get("fetchedFrom") or set_.get("fetchedAt") or read_date
         to = set_.get("fetchedTo") or set_.get("fetchedAt") or read_date

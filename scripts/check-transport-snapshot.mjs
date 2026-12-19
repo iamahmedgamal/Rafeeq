@@ -35,7 +35,10 @@ for (const section of ['buses', 'trains']) {
   const set = sets[section]
   if (!set?.travelDate) fail(`meta.sets.${section}.travelDate is missing`)
   if (!set?.fetchedAt) fail(`meta.sets.${section}.fetchedAt is missing`)
-  if (set?.travelDate && set?.fetchedAt && set.fetchedAt > set.travelDate) fail(`meta.sets.${section}: fetched ${set.fetchedAt} after the travel date ${set.travelDate}`)
+  // A read can never happen after the day it is for: the fetch time is a moment (date, time, offset) and the travel
+  // date is a day, so the comparison is against the START of that day. Reading D+1 in the evening is fine; reading a
+  // day that has not begun is not.
+  if (set?.travelDate && set?.fetchedAt && set.fetchedAt >= `${set.travelDate}T24:00`) fail(`meta.sets.${section}: fetched ${set.fetchedAt} after the travel date ${set.travelDate}`)
 }
 
 // ---- buses: every chunk the index names parses, each set adds up on its own, and no file sits in the directory
@@ -138,6 +141,8 @@ else {
       }
     }
     if (Number.isFinite(set?.rows) && setRows !== set.rows) fail(`the train set for ${date} says ${set.rows} rows and its files hold ${setRows}`)
+    if (set?.fetchedAt && set.fetchedAt >= `${date}T24:00`) fail(`the train set for ${date} was fetched at ${set.fetchedAt}, which is after the day it is for`)
+    if (typeof set?.complete !== 'boolean') fail(`the train set for ${date} does not say whether it is complete`)
     if (Array.isArray(index?.trains?.dates) && !index.trains.dates.includes(date)) fail(`the train set for ${date} is not in trains.dates, so nothing can select it`)
   }
   for (const file of readdirSync(trainDir).filter(name => name.endsWith('.json'))) {

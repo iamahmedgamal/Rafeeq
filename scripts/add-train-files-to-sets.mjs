@@ -16,6 +16,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEXES = ['public/data/transport-prices.index.json', 'src/data/transportPrices.index.json']
 const TRAIN_DIR = path.join(root, 'public/data/transportPrices/train')
 const checkOnly = process.argv.includes('--check')
+// A set holding less than this share of the widest day is a partial read, and the web must not open on it.
+const COMPLETE_SHARE = 0.9
 const problems = []
 
 const sha256 = file => createHash('sha256').update(readFileSync(path.join(TRAIN_DIR, file))).digest('hex')
@@ -23,6 +25,13 @@ const rowsOf = file => {
   const rows = JSON.parse(readFileSync(path.join(TRAIN_DIR, file), 'utf8'))
   if (!Array.isArray(rows)) throw new Error(`${file} is not a list of rows`)
   return rows.length
+}
+
+// The station a chunk belongs to, read off the chunk itself. A reader has to know the station name before it can
+// load a file, so the file list carries it - the header set has always carried the same field.
+const originOf = file => {
+  const rows = JSON.parse(readFileSync(path.join(TRAIN_DIR, file), 'utf8'))
+  return rows.length ? String(rows[0].originAr || rows[0].origin || '') : ''
 }
 
 // The files of one day, as they are on disk. Nothing is derived from a count: the directory is the truth, so a day
@@ -53,11 +62,18 @@ for (const rel of INDEXES) {
     const files = []
     for (const name of names) {
       if (!existsSync(path.join(TRAIN_DIR, name))) { problems.push(`${rel}: ${date} names ${name}, which is not there`); continue }
-      files.push({ name, rows: rowsOf(name), sha256: sha256(name) })
+      files.push({ name, origin: originOf(name), rows: rowsOf(name), sha256: sha256(name) })
     }
     const total = files.reduce((n, f) => n + f.rows, 0)
     if (Number.isFinite(set?.rows) && total !== set.rows) problems.push(`${rel}: ${date} says ${set.rows} rows and its files hold ${total}`)
     set.files = files
+  }
+  // A day read on its own day comes back with roughly half the rows of a day read a day early: ENR only offers a
+  // train while it still has seats, so the nearest day is the emptiest. A set is complete when it holds at least 90%
+  // of the widest day the index carries - the threshold is stated here because a number without one is a guess.
+  const widest = Math.max(...Object.values(byDate).map(set => Number(set?.rows) || 0), 0)
+  for (const set of Object.values(byDate)) {
+    set.complete = widest > 0 ? (Number(set?.rows) || 0) >= widest * COMPLETE_SHARE : false
   }
   if (checkOnly) continue
   writeFileSync(full, JSON.stringify(index, null, 1) + '\n', 'utf8')

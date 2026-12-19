@@ -119,7 +119,10 @@ if (RUNNING && (!args.date || !/^\d{4}-\d{2}-\d{2}$/.test(args.date))) {
 const OUT = args.out ? args.out : join(REPO, "app/src/main/assets/data");
 const PACE_MS = Number(args.pace ?? 250);
 const LIMIT = Number(args.limit ?? 0);
-const READ_AT = args.readAt || new Date().toISOString().slice(0, 10);
+// The moment of the read, with its time and offset - not a date and not the travel date. `priceFetchedAt` answers
+// "when did we see this", `priceTravelDate` answers "which day is it for", and a single field cannot do both: the
+// 21 December rows carried 2026-12-21 as their fetch time, which is a day that had not happened yet.
+const READ_AT = args.readAt || new Date().toISOString();
 const wantTrains = args.trains === true || String(args.operators || "").split(",").includes("enr");
 const wanted = String(args.operators || "superjet,gobus,highjet,bluebus")
   .split(",")

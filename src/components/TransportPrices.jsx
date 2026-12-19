@@ -102,7 +102,6 @@ export default function TransportPrices({kind}){
   const read=useMemo(()=>readRange(dates),[dates])
   // Buses carry one set per travel date; the date is picked before the origin, and the origins are
   // that set's own. A date the index does not hold shows an empty list, never another day's stations.
-  const busDates=useMemo(()=>index?priceSets(index).busesDates:[],[index])
   // The sample sentence counts and names the operators the rows carry. The list is generated from the rows and
   // guarded by tests/transportOperators.test.mjs, so a set that gains or loses an operator changes the sentence.
   const sample=useMemo(()=>{
@@ -114,7 +113,9 @@ export default function TransportPrices({kind}){
   },[])
   const origins=useMemo(()=>{
     if(!index)return []
-    if(mode==='train')return index.trains.origins
+    // The trains are dated too: the day's own set names the file per station, so a journey on 21 December reads the
+    // 21 December rows instead of the header day's. Nothing is derived from a file name.
+    if(mode==='train')return (dates.files||[]).map(f=>({origin:f.origin,file:f.name,rows:f.rows}))
     const set=(index.buses.sets||{})[dates.travelDate]
     return set?set.origins:[]
   },[index,mode,dates])
@@ -153,12 +154,15 @@ export default function TransportPrices({kind}){
         ?<><a href="https://obs.enr.gov.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('حجز تذاكر السكة الحديد (ENR)')}</a><span data-testid="primum-class-source">{ts('فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19')}</span></>
         :<><a href="https://go-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('جو باص')}</a><a href="https://www.superjet.com.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('سوبر جيت')}</a><a href="https://www.eg-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('إيجيبت باص')}</a><a href="https://whitebusegypt.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('وايت باص')}</a><a href="https://highbus-eg.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('هاي باص')}</a><a href="https://horustrans.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('حورس')}</a><a href="https://www.ontime-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('أون تايم')}</a><a href="https://expresselwadi.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">{ts('إكسبريس الوادي')}</a></>}
         <span>{ts('(مواقع الشركات نفسها، مش رفيق)')}</span></p>
-      <p className="leading-6 text-amber-800 dark:text-amber-200">{ts('أقل سعر ظاهر لرحلات يوم')} <bdi>{arDate(dates.travelDate)}</bdi> فقط، {read.single?<>{ts('اتقرا يوم')} <bdi>{arDate(read.from)}</bdi></>:<>{ts('اتقرا من')} <bdi>{arDate(read.from)}</bdi> {ts('إلى')} <bdi>{arDate(read.to)}</bdi></>}. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?ts('التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.'):<>التغطية عينة: {sample.names.length===1?ts('مشغل واحد'):sample.names.length===2?'مشغلين':sample.names.length+ts(' مشغلين')} ({sample.names.join(ts('، '))}) على {sample.days===2?ts('يومين'):sample.days+' أيام'} سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية زي ما كل مشغل بينشرها في مصدره.</>}{dates&&dates.disagree?<> {ts('القسمين مش على نفس اليوم: الأتوبيسات يوم')} <bdi>{arDate(dates.buses.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.buses.fetchedAt)}</bdi>{ts(')، والقطارات يوم')} <bdi>{arDate(dates.trains.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
-      {mode==='bus'&&busDates.length>1&&<label className="flex items-center gap-2">
+      <p className="leading-6 text-amber-800 dark:text-amber-200">{ts('أقل سعر ظاهر لرحلات يوم')} <bdi>{arDate(dates.travelDate)}</bdi> فقط، {read.unknown?<>{ts('وقت القراءة مش مسجل')}</>:read.single?<>{ts('اتقرا يوم')} <bdi>{arDate(read.from)}</bdi></>:<>{ts('اتقرا من')} <bdi>{arDate(read.from)}</bdi> {ts('إلى')} <bdi>{arDate(read.to)}</bdi></>}. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?ts('التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.'):<>التغطية عينة: {sample.names.length===1?ts('مشغل واحد'):sample.names.length===2?'مشغلين':sample.names.length+ts(' مشغلين')} ({sample.names.join(ts('، '))}) على {sample.days===2?ts('يومين'):sample.days+' أيام'} سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية زي ما كل مشغل بينشرها في مصدره.</>}{dates&&dates.disagree?<> {ts('القسمين مش على نفس اليوم: الأتوبيسات يوم')} <bdi>{arDate(dates.buses.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.buses.fetchedAt)}</bdi>{ts(')، والقطارات يوم')} <bdi>{arDate(dates.trains.travelDate)}</bdi> {ts('(اتقرات')} <bdi>{arDate(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
+      {(dates.days||[]).length>1&&<label className="flex items-center gap-2">
         <span className="font-bold text-nile dark:text-white">{ts('يوم السفر')}</span>
       {index&&indexSource&&indexSource!=='network'&&<p data-testid="transport-index-source" className="mt-1 text-slate-500 dark:text-slate-400">{ts('الأسعار دي من نسخة محفوظة على الجهاز، مش قراءة جديدة — تاريخ القراءة فوق.')}</p>}
-        <select aria-label={ts("يوم السفر")} value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{busDates.map(d=><option key={d.date} value={d.date}>{arDate(d.date)}</option>)}</select>
+        <select aria-label={ts("يوم السفر")} value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{dates.days.map(d=><option key={d.date} value={d.date}>{d.complete===false?ts('{date} (ناقصة)',{date:arDate(d.date)}):arDate(d.date)}</option>)}</select>
       </label>}
+      {/* A partial day is readable and it says so. A day read on its own day comes back with about half the rows,
+          and a screen that prints it like the others is telling the user the network is thinner than it is. */}
+      {dates.complete===false&&<p data-testid="transport-partial-day" role="status" className="leading-6 text-rose-700 dark:text-rose-300">{ts('داتا يوم {date} لسه ناقصة — اتقرت في يوم السفر نفسه، فمش كل الرحلات كانت معروضة. اختار يوم تاني من «يوم السفر» لو عايز يوم كامل.',{date:arDate(dates.travelDate)})}</p>}
       <div className="grid grid-cols-2 gap-2">
         <select aria-label={ts("من")} value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">{ts('من')}</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
         <select aria-label={ts("إلى")} value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from||!rows}><option value="">{from&&!rows?ts('جاري تحميل الوجهات…'):ts('إلى')}</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>

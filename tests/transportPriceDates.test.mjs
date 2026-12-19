@@ -11,13 +11,19 @@ const load = (mode, list) => list.flatMap(o => JSON.parse(readFileSync(`src/data
 const setDates = JSON.parse(readFileSync('tests/fixtures/transportSetDates.json', 'utf8'))
 
 test('each kind is dated by its own set, never by the scalar pair', () => {
-  for (const [kind, key] of [['bus', 'buses'], ['train', 'trains']]) {
-    const set = idx.meta.sets[key]
-    assert.ok(set && set.travelDate, 'index must carry meta.sets.' + key)
-    const d = priceDatesFor(idx, kind)
-    assert.equal(d.travelDate, set.travelDate, kind + ' travel date')
-    assert.equal(d.fetchedAt, set.fetchedAt, kind + ' read date')
-  }
+  const buses = idx.meta.sets.buses
+  assert.ok(buses && buses.travelDate, 'index must carry meta.sets.buses')
+  assert.equal(priceDatesFor(idx, 'bus').travelDate, buses.travelDate, 'bus travel date')
+  // The trains are one set per travel day now, and the section opens on the newest COMPLETE day - a day read on its
+  // own day holds about half the rows and must never be the default. The header (meta.sets.trains) describes the
+  // 19 December set for readers that have not moved, so it is not the answer any more.
+  const days = priceSets(idx).trainsDates
+  assert.ok(days.length, 'index must carry meta.sets.trainsByDate')
+  const complete = days.filter(d => d.complete)
+  const newest = (complete.length ? complete : days).slice(-1)[0]
+  const d = priceDatesFor(idx, 'train')
+  assert.equal(d.travelDate, newest.travelDate, 'train travel date')
+  assert.equal(d.complete, newest.complete, 'train completeness')
 })
 
 test('the two sets really do disagree, so the rule has teeth', () => {
@@ -29,14 +35,18 @@ test('the two sets really do disagree, so the rule has teeth', () => {
   assert.equal(priceSets(split).trains.travelDate, '2026-12-13')
   assert.equal(priceSets(split).buses.travelDate, '2026-12-12')
   assert.equal(priceSets(idx).buses.travelDate, idx.meta.sets.buses.travelDate)
-  assert.equal(priceSets(idx).trains.travelDate, idx.meta.sets.trains.travelDate)
+  // The trains no longer come from the header set: they come from the newest complete dated set.
+  const days = priceSets(idx).trainsDates.filter(d => d.complete)
+  assert.equal(priceSets(idx).trains.travelDate, (days.length ? days : priceSets(idx).trainsDates).slice(-1)[0].travelDate)
 })
 
 test('every set the index carries is covered by priceSets', () => {
   const s = priceSets(idx)
-  for (const key of ['buses', 'trains']) {
-    assert.equal(s[key].travelDate, idx.meta.sets[key].travelDate, key)
-    assert.equal(s[key].fetchedAt, idx.meta.sets[key].fetchedAt, key)
+  assert.equal(s.buses.travelDate, idx.meta.sets.buses.travelDate, 'buses')
+  assert.equal(s.buses.fetchedAt, idx.meta.sets.buses.fetchedAt, 'buses')
+  // Every dated train set the index carries is reachable by picking its day.
+  for (const day of s.trainsDates) {
+    assert.equal(priceDatesFor(idx, 'train', day.date).travelDate, day.travelDate, day.date)
   }
   // the per-date bus pairs are the same pairs the sets themselves carry
   for (const d of idx.buses.dates) {
@@ -48,11 +58,22 @@ test('every set the index carries is covered by priceSets', () => {
 })
 
 test('the read range matches the read dates actually in each set\'s own chunks', () => {
-  const sets = [['train', idx.trains.origins, priceDatesFor(idx, 'train')], ...idx.buses.dates.map(d => ['bus', idx.buses.sets[d].origins, priceDatesFor(idx, 'bus', d)])]
+  const dated = priceSets(idx).trainsDates
+  const sets = [
+    ...dated.map(day => ['train', (day.files || []).map(f => ({ file: f.name })), priceDatesFor(idx, 'train', day.date)]),
+    ...idx.buses.dates.map(d => ['bus', idx.buses.sets[d].origins, priceDatesFor(idx, 'bus', d)])
+  ]
   for (const [mode, origins, dates] of sets) {
     const rows = load(mode, origins)
     const read = [...new Set(rows.map(r => String(r.priceFetchedAt)))].sort()
     const rr = readRange(dates)
+    // A read stamped on or after the day it is for was not recorded: the stored value is the travel date standing in
+    // for it, and the range says so instead of printing a day that has not happened.
+    const impossible = read.length > 0 && read[0].slice(0, 10) >= dates.travelDate
+    if (impossible) {
+      assert.equal(rr.unknown, true, mode + ' ' + dates.travelDate + ' prints a read date it cannot know')
+      continue
+    }
     assert.equal(rr.from, read[0], mode + ' first read date')
     assert.equal(rr.to, read[read.length - 1], mode + ' last read date')
     assert.equal(rr.single, read.length === 1, mode + ' single vs range')
