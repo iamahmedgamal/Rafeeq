@@ -199,7 +199,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
       calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(device ? 8000 : 15000))
     } catch (error) {
       if (cachedDay) {
-        const offlineSnapshot = { ...cachedDay, timezoneVersion: 2,
+        const offlineSnapshot = { ...cachedDay, timezoneVersion: 2, prayerTable: cachedDay.prayerTable || cached.snapshot?.prayerTable || prayerTableVersion(),
           ...(cached.snapshot?.source === 'device' || cachedDay.computed === 'device' ? { source: 'device' } : {}),
           ...prayerSnapshotFields(location, countryPlace(location) || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city))),
           offline: true }
@@ -256,7 +256,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
     days = applyHighLatitudeToDays(days, { latitude: location.latitude, longitude: location.longitude, rule: readHighLatitudeRule(), asrFactor: asrShadowFactor(location.asrSchool) })
     const current = days.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
-    const snapshot = { ...current, timezoneVersion: 2, ...(countryAmbiguous ? { countryAmbiguous: true } : {}),
+    const snapshot = { ...current, timezoneVersion: 2, prayerTable: prayerTableVersion(), ...(countryAmbiguous ? { countryAmbiguous: true } : {}),
       ...(deviceCountry ? { deviceCountry } : {}),
       ...prayerSnapshotFields(location, countryPlace(location) || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city))) }
     return { snapshot, calendar: days, refreshed: true }
