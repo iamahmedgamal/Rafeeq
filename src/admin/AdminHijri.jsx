@@ -181,7 +181,7 @@ export default function AdminHijri({lang='ar'}={}) {
                     <td className="px-2 py-1.5 align-middle">{arDate(row.start, lang)}</td>
                     {/* The statement link is stored with the row and was never shown, so nobody could check where a
                         month came from. Every link reads «البيان», so its accessible name carries the month. */}
-                    <td className="px-2 py-1.5 align-middle">{row.source && /^https?:\/\//.test(row.source) && <a className="inline-flex min-h-11 items-center text-brand underline sm:min-h-9" href={row.source} target="_blank" rel="noreferrer" aria-label={at('بيان {month} {year}', { month: monthName ? at(monthName) : row.hm, year: row.hy })} title={at('بيان {month} {year}', { month: monthName ? at(monthName) : row.hm, year: row.hy })}>{at('البيان')}</a>}</td>
+                    <td className="px-2 py-1.5 align-middle">{row.source && /^https?:\/\//.test(row.source) && <a className="inline-flex min-h-11 items-center text-brand underline" href={row.source} target="_blank" rel="noreferrer" aria-label={at('بيان {month} {year}', { month: monthName ? at(monthName) : row.hm, year: row.hy })} title={at('بيان {month} {year}', { month: monthName ? at(monthName) : row.hm, year: row.hy })}>{at('البيان')}</a>}</td>
                     <td className="px-2 py-1.5 align-middle text-slate-500 dark:text-slate-400">{row.sourceKind === 'manual' ? at('تحديد يدوي') : at('بيان دار الإفتاء')}</td>
                     <td className="px-2 py-1.5 align-middle text-slate-500 dark:text-slate-400"><bdi>{row.confirmedBy || at('مش مسجّل')}</bdi></td>
                   </tr>

@@ -95,7 +95,7 @@ function ItemValue({ item, at, lang = 'ar' }) {
  const rowText=row=>typeof row==='string'?row:`${row.label}: ${row.amount||row.price} (${states[row.state]||row.state})${row.kind?' · '+costKinds[row.kind]:''}${row.note?' · '+row.note:''}`
  return item ? <div className="space-y-1 break-words text-xs leading-6">
     {Object.entries(item.patch).map(([key, value]) => <div key={key}><b>{at(fieldNames[key] || key)}: </b><span className="whitespace-pre-wrap">{Array.isArray(value) ? value.map(rowText).join('\n') : key === 'classification' ? ({document:at('ورقة للتجهيز'),guidance:at('شرط أو تنبيه، مش ورقة')}[value] || value) : value}</span></div>)}
-    <p><a className="font-bold text-brand underline" href={item.sourceUrl} target="_blank" rel="noreferrer">{at('المصدر')}</a> · <bdi>{arDate(item.sourceDate, lang)}</bdi></p>
+    <p><a className="inline-flex min-h-11 items-center font-bold text-brand underline" href={item.sourceUrl} target="_blank" rel="noreferrer">{at('المصدر')}</a> · <bdi>{arDate(item.sourceDate, lang)}</bdi></p>
   </div> : <p className="text-xs">{at('النص الأصلي بدون تعديل منشور.')}</p>
 }
 function changesBetween(before, after) {

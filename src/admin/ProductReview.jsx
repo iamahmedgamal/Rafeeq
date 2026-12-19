@@ -2,7 +2,7 @@ import {adminDir,adminText} from './adminI18n.js'
 import {PRODUCT_CATEGORIES,PRODUCT_REVIEW_DIMENSIONS} from '../utils/products'
 const fields={name:'الاسم العربي',nameEn:'الاسم الإنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو الحملات المراجعة',campaignSource:'مصدر الحملة',reason:'سبب التصنيف ونطاق المراجعة',imageUrl:'صورة المنتج'}
 const classifications={unknown:'معندناش معلومات كفاية لتحديد موقفه',reviewed:'غير مدرج ضمن الحملات المراجعة',listed:'مدرج ضمن حملة موثقة'}
-function Value({value,lang='ar'}){const at=(ar,vars)=>adminText(lang,ar,vars);return typeof value==='string'&&value.startsWith('https://')?<a href={value} target="_blank" rel="noreferrer" className="block break-all text-brand underline dark:text-mint" dir="ltr">{value}</a>:<span className="block whitespace-pre-wrap break-words" dir="auto">{value||at('غير مسجل')}</span>}
+function Value({value,lang='ar'}){const at=(ar,vars)=>adminText(lang,ar,vars);return typeof value==='string'&&value.startsWith('https://')?<a href={value} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center block break-all text-brand underline dark:text-mint" dir="ltr">{value}</a>:<span className="block whitespace-pre-wrap break-words" dir="auto">{value||at('غير مسجل')}</span>}
 export default function ProductReview({product,evidence={},lang='ar'}){
  const at=(ar,vars)=>adminText(lang,ar,vars)
  return <div dir={adminDir(lang)} aria-label={at('تفاصيل المنتج قبل النشر')} className="space-y-3 text-sm">

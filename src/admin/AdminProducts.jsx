@@ -189,7 +189,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       <div className="space-y-2">
         <label className="grid gap-1 text-sm">{at('سجلات JSON')}<textarea dir="ltr" rows={4} maxLength={16000} className={inputCls} value={batchText} onChange={event=>{setBatchText(event.target.value);setBatchPreview(null)}}/></label>
         <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(!batchText.trim()||window.confirm(at('تستبدل مسودة الدفعة بالمراجع المرشحة؟'))){setBatchText(JSON.stringify(PRODUCT_REVIEW_LEADS,null,2));setBatchPreview(null)}}}>{at('حمّل مراجع البحث المرشحة')}</Button><Button onClick={inspectBatch}>{at('معاينة الدفعة')}</Button><Button disabled={busy||!batchPreview} onClick={stageBatch}>{at('حفظ في الرادار')}</Button></div>
-        {batchPreview&&<ul className="space-y-1">{batchPreview.map(row=><li key={row.key} className="break-words text-sm">{row.name} · <a href={row.source} target="_blank" rel="noreferrer" className="underline">{at('المصدر المرشح')}</a></li>)}</ul>}
+        {batchPreview&&<ul className="space-y-1">{batchPreview.map(row=><li key={row.key} className="break-words text-sm">{row.name} · <a href={row.source} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{at('المصدر المرشح')}</a></li>)}</ul>}
       </div>
     </Card>
     {canSetCriteria&&<Card title={at('معايير التصنيف')}>
@@ -205,7 +205,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       <p role="status" className="text-sm">{result.pending ? at(sourceMessage(result.pending.state)) || (!suggestions.length?at('مفيش اقتراحات مستنية المراجعة ضمن النتائج.'):''):at('لسه ما اتقرأتش: اقتراحات الرادار.')}</p>
       <ul className="space-y-2">{suggestions.map(row=><li key={row.id} className="flex flex-wrap items-center gap-2 text-sm">
         <span className="min-w-0 break-words font-bold">{row.title}</span>
-        {row.sourceUrl&&<a className="text-brand underline dark:text-mint" href={row.sourceUrl} target="_blank" rel="noreferrer">{at('مصدر الاقتراح')}</a>}
+        {row.sourceUrl&&<a className="inline-flex min-h-11 items-center text-brand underline dark:text-mint" href={row.sourceUrl} target="_blank" rel="noreferrer">{at('مصدر الاقتراح')}</a>}
         <Button disabled={busy} onClick={()=>openSuggestion(row)}>{at('مراجعة الاقتراح')}</Button>
       </li>)}</ul>
       {pendingBusy&&<p role="status">{at('جاري تحميل دفعة الاقتراحات…')}</p>}{pendingMore&&<Button disabled={busy||pendingBusy} onClick={()=>pageSuggestions(true)}>{at('تحميل 50 اقتراح منتج آخر')}</Button>}
@@ -255,8 +255,8 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       </div>
       {preview&&(normalized?<div className="mt-3 space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
         <p className="break-words font-bold">{normalized.name||normalized.nameEn}</p>
-        <p className="break-words text-sm"><bdi>{arDate(normalized.verifiedAt, lang)}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">{at('مصدر بيانات المنتج')}</a></p>
-        {normalized.campaign&&<p className="break-words text-sm"><a className="underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
+        <p className="break-words text-sm"><bdi>{arDate(normalized.verifiedAt, lang)}</bdi> · <a className="inline-flex min-h-11 items-center underline" href={normalized.source} target="_blank" rel="noreferrer">{at('مصدر بيانات المنتج')}</a></p>
+        {normalized.campaign&&<p className="break-words text-sm"><a className="inline-flex min-h-11 items-center underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
         <ProductReview product={normalized} evidence={reviewEvidence||{}} lang={lang}/>
         <label className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> {at('راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.')}</label>
         {criteriaState!=='ready'&&<p role={criteriaState==='error'?'alert':'status'} className="text-sm font-semibold">{criteriaState==='error'?at('معايير التصنيف ما اتحمّلتش.'):at('معايير التصنيف')+': '+at('لسه ما اتقرأتش')}</p>}

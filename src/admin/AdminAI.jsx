@@ -306,7 +306,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <div>
             <p className="font-bold">{at('نماذج المساعد بالترتيب (كلها في الفئة المجانية)')}</p>
             <ol className="mt-1 list-decimal ps-5 text-xs" dir="ltr">{ASSISTANT_MODELS.map(m => <li key={m}>{m}{ASSISTANT_MODEL_NOTES.retires[m] ? ' (retires ' + ASSISTANT_MODEL_NOTES.retires[m] + ')' : ''}</li>)}</ol>
-            <p className="mt-2 text-xs text-slate-500">{at('راجعتها يوم {date} من', { date: arDate(ASSISTANT_MODEL_NOTES.checkedAt, { lang }) })} <a className="underline" href={ASSISTANT_MODEL_NOTES.pricing} target="_blank" rel="noreferrer">{at('صفحة الأسعار')}</a> {at('و')} <a className="underline" href={ASSISTANT_MODEL_NOTES.deprecations} target="_blank" rel="noreferrer">{at('صفحة الإيقاف')}</a>{at('. القايمة ثابتة في الكود ومش بتتعدل من هنا عشان ما يتختارش نموذج مدفوع. في الفئة المجانية جوجل ممكن تستخدم المحتوى لتحسين منتجاتها، والشروط ممكن تتغير.')}</p>
+            <p className="mt-2 text-xs text-slate-500">{at('راجعتها يوم {date} من', { date: arDate(ASSISTANT_MODEL_NOTES.checkedAt, { lang }) })} <a className="inline-flex min-h-11 items-center underline" href={ASSISTANT_MODEL_NOTES.pricing} target="_blank" rel="noreferrer">{at('صفحة الأسعار')}</a> {at('و')} <a className="inline-flex min-h-11 items-center underline" href={ASSISTANT_MODEL_NOTES.deprecations} target="_blank" rel="noreferrer">{at('صفحة الإيقاف')}</a>{at('. القايمة ثابتة في الكود ومش بتتعدل من هنا عشان ما يتختارش نموذج مدفوع. في الفئة المجانية جوجل ممكن تستخدم المحتوى لتحسين منتجاتها، والشروط ممكن تتغير.')}</p>
           </div>
           <div>
             <p className="font-bold">{at('آخر تقرير لفحص روابط المصادر')}</p>

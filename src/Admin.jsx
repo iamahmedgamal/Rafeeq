@@ -1247,7 +1247,7 @@ function AdminSession({s}){
             <div>
               <h3 className="text-sm font-extrabold text-nile dark:text-white">{at('📱 معاينة التطبيق الحقيقي (المنشور حالياً)')}</h3>
             </div>
-            <div className="flex gap-2"><a href={previewApp.previewUrl} target="_blank" rel="noopener" className="rounded-xl bg-brand px-3 py-1 text-xs font-bold text-white">{at('فتح في صفحة كاملة')}</a><button type="button" onClick={()=>setLivePreviewOpen(false)} className="min-h-11 sm:min-h-9 rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">{at('إغلاق المعاينة')}</button></div>
+            <div className="flex gap-2"><a href={previewApp.previewUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-xl bg-brand px-3 py-1 text-xs font-bold text-white">{at('فتح في صفحة كاملة')}</a><button type="button" onClick={()=>setLivePreviewOpen(false)} className="min-h-11 sm:min-h-9 rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">{at('إغلاق المعاينة')}</button></div>
           </div>
           <div className="flex flex-col items-center gap-2">
             <iframe key={previewApp.id+previewKey} title={at('معاينة التطبيق')} src={previewApp.previewUrl} className="h-[640px] w-[390px] max-w-full rounded-[28px] border-4 border-nile bg-white shadow-lg"/>

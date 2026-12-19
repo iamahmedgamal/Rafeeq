@@ -120,7 +120,7 @@ export default function AdminGuide({ lang = 'ar' }) {
         {SECTIONS.map((section, i) => (
           <span key={section.id} className="inline-flex items-center gap-x-2">
             {i > 0 && <span aria-hidden="true" className="text-slate-400">·</span>}
-            <a href={`#${section.id}`} className="inline-flex min-h-11 items-center text-brand underline dark:text-mint sm:min-h-9">{at(section.title)}</a>
+            <a href={`#${section.id}`} className="inline-flex min-h-11 items-center text-brand underline dark:text-mint">{at(section.title)}</a>
           </span>
         ))}
       </nav>
