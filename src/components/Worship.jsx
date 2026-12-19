@@ -1869,14 +1869,20 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {prayerToday?.timings && (
               <div className="space-y-2">
                 {hijriLine && <p data-testid="prayer-hijri-date" className="text-xs text-slate-500 dark:text-slate-400">{hijriLine} · {/^\d{4}-\d{2}-\d{2}$/.test(prayerToday.dateKey||'')?new Date(prayerToday.dateKey+'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):prayerToday.date}</p>}
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {prayerNames.map(([k, label]) => (
-                    <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
-                      <span className="font-bold">{label}</span>
-                      <span className="font-bold text-brand-ink dark:text-mint" dir="ltr">{timesUsable?formatPrayerTime(prayerToday.timings[k],lang):'—'}</span>
-                    </div>
-                  ))}
-                </div>
+                {/* A dash where a time belongs is not information: six cards each holding «—» say the same nothing six
+                    times. The grid is not drawn at all; one line says what is true and what to do about it. */}
+                {timesUsable ? (
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {prayerNames.map(([k, label]) => (
+                      <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
+                        <span className="font-bold">{label}</span>
+                        <span className="font-bold text-brand-ink dark:text-mint" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p role="status" data-testid="prayer-times-unavailable" className="rounded-2xl bg-cream px-3 py-2.5 text-start text-xs font-semibold leading-5 text-slate-600 dark:bg-night dark:text-slate-300">{wt("المواقيت مش متاحة دلوقتي — اسحب للتحديث")}</p>
+                )}
                 {timesUsable && <ShareCardButton label={wt("شارك المواقيت")} filename="rafeeq-prayer-times.png" title={wt("مواقيت الصلاة")} spec={() => prayerCardSpec({ times: Object.fromEntries(prayerNames.map(([k]) => [k.toLowerCase(), prayerToday.timings[k]])), dateLabel: hijriLine || prayerToday.date || '', place: prayers?.gov || prayerCityLabel(city) || '' })} />}
               </div>
             )}

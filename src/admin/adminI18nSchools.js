@@ -96,7 +96,7 @@ export const ADMIN_EN_SCHOOLS = {
   'نسخ الهوية': 'Copy ID',
   'هترجع بيانات كل مدرسة للي كانت عليه قبل مزامنة {when}: {count}.': 'Every school\u2019s data will return to what it was before the {when} sync: {count}.',
   'هوية المدرسة المختارة': 'Selected school ID',
-  'هيقرا المصدر والدليل المدمج، ويكتب سجل لكل مدرسة في `schoolsCatalog`: اللي مش موجود بيتضاف، واللي اتغيّر محتواه بيتحدّث، واللي مطابق بيتخطّى.': 'It will read the source and the bundled directory, and write a record for every school in `schoolsCatalog`: missing ones are added, changed ones are updated, and matching ones are skipped.',
+  'هيقرا المصدر والدليل المدمج، ويكتب سجل لكل مدرسة في سجل المدارس: اللي مش موجود بيتضاف، واللي اتغيّر محتواه بيتحدّث، واللي مطابق بيتخطّى.': 'It will read the source and the bundled directory, and write a record for every school in `schoolsCatalog`: missing ones are added, changed ones are updated, and matching ones are skipped.',
   'وقت المزامنة مش مسجّل': 'sync time not recorded',
   // SchoolHistory
   'إزالة السجل السحابي والرجوع للدليل الأساسي لو موجود': 'Remove the cloud record and return to the base directory if present',

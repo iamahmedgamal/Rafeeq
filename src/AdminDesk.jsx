@@ -26,7 +26,10 @@ const ticketEmptyBody=(f,q,loaded,lang)=>{const term=(q||'').trim();const filter
 const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'],answered:['تم الرد','bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-mint'],closed:['مغلقة','bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']}
 // Canned replies are customer-facing text: they stay Arabic in the draft exactly as sent to the
 // customer; only the button label is translated for the dashboard language.
-const CANNED=['شكراً لتواصلك معانا! هنراجع المعلومة ونحدّثها في أقرب وقت.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك وصلنا وضفناه لقائمة التطوير، شكراً لمشاركتك.']
+// A canned reply goes out as the company to a real customer, so it says what happens and where the customer sees it,
+// and it never promises a step or a date it cannot keep: «هنراجع ونحدّثها في أقرب وقت» is a promise with no step and
+// no place. The rule is a verb and a place, no promise.
+const CANNED=['وصلتنا ملاحظتك. لو المعلومة اتأكدت هتتحدّث في التطبيق، وهتلاقي التحديث في نفس الشاشة.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك متسجل عندنا. لو دخل التطبيق هتلاقيه في نفس الشاشة.']
 const inp='min-h-11 sm:min-h-9 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 // The kind is an internal id. Printing it put the latin word «message» under the customer's name.
 const subj=(x,lang)=>x.serviceName&&x.serviceId!=='suggestion'?adminText(lang,'بلاغ: {name}',{name:x.serviceName}):(x.kind?adminText(lang,ticketKindLabel(x.kind)):(x.serviceName||adminText(lang,'رسالة')))

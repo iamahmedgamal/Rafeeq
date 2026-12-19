@@ -57,7 +57,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
             <div className={card+' space-y-3'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-bold text-sm">{at('إدارة قوالب ومواعيد الإشعارات الذكية التلقائية (Smart Notifications Studio)')}</h2>
+                  <h2 className="font-bold text-sm">{at('إدارة قوالب ومواعيد الإشعارات')}</h2>
                   <p className="text-xs text-slate-500">{at('تعمل تلقائياً على موبايلات المستخدمين حسب المواعيد المحددة، ويمكن لكل مستخدم ضبط كل فئة (بصوت / صامت / إيقاف).')}</p>
                 </div>
                 <button type="button" onClick={()=>{if(window.confirm(at('استعادة القوالب الافتراضية؟ القوالب الحالية في المسودة هتتستبدل كلها، ومفيش تراجع. الحفظ لسه محتاج تأكيدك بعدها.')))setSmartTemplates(DEFAULT_SMART_TEMPLATES)}} className="inline-flex min-h-11 items-center text-xs font-bold text-rose-600 underline">{at('استعادة القوالب الافتراضية')}</button>
@@ -147,7 +147,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
             </div>
 
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold text-sm">{at('📿 إدارة الأذكار والأدعية السحابية (Adhkar & Istikhara Manager)')}</h2>
+              <h2 className="font-bold text-sm">{at('إدارة الأذكار والأدعية')}</h2>
               <p className="text-xs text-slate-500">{at('أضف أذكاراً أو أدعية جديدة لتظهر فوراً لجميع المستخدمين داخل قسم «صلاتك ← الأذكار» دون الحاجة لتحديث التطبيق.')}</p>
               <div className="grid gap-2 sm:grid-cols-3">
                 <select aria-label={at('فئة الذكر الجديد')} className={inp} value={newDhikrCat} onChange={e=>setNewDhikrCat(e.target.value)}>

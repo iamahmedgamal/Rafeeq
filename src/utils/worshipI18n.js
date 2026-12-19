@@ -4,10 +4,12 @@
 // Keyed by the Arabic source string, same pattern as adminI18n.js / trEn: an untranslated string
 // stays visibly Arabic and fails the coverage test instead of silently pretending.
 // Templates use {name} placeholders; worshipText fills them after lookup.
-// Entries: 540 (native mirror: i18n/WorshipChrome.kt, generated from the same source).
+// Entries: 541 (native mirror: i18n/WorshipChrome.kt, generated from the same source).
 import { getSavedLang } from './i18nData.js'
 
 export const EN_WORSHIP_CHROME = {
+  // Six cards each holding a dash said nothing six times: the grid is not drawn and one line says what is true.
+  "المواقيت مش متاحة دلوقتي — اسحب للتحديث": "Prayer times are not available right now, pull to refresh.",
   "جارٍ تحميل المصحف…": "Loading the Mushaf…",
   "العبادات": "Worship",
   "أقسام العبادات": "Worship sections",

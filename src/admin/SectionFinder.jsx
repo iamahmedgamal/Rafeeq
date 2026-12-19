@@ -33,7 +33,7 @@ export default function SectionFinder({ tabs, recent, current, onChoose, onClose
       <button type="button" onClick={onClose} aria-label={at('إغلاق البحث')} className="grid h-11 w-11 place-items-center"><X size={18}/></button>
     </div>
     <p role="status" className="text-xs text-slate-600 dark:text-slate-300">
-      {!rows.length ? at('مفيش نتيجة. جرّب كلمة زي «تذاكر» أو «تحديث».') : query.trim() ? at('عدد النتائج {n}', { n: rows.length }) : recent.length ? at('آخر الأقسام اللي فتحتها في الأول') : at('اختار قسم أو استخدم الأسهم واضغط Enter')}
+      {!rows.length ? at('مفيش نتيجة. جرّب كلمة زي «تذاكر» أو «تحديث».') : query.trim() ? at('عدد النتائج {n}', { n: rows.length }) : recent.length ? at('آخر الأقسام اللي فتحتها في الأول') : at('اختار قسم أو استخدم الأسهم وزرار الإدخال')}
     </p>
     <div id="section-results" role="listbox" aria-label={at('الأقسام المتاحة')} ref={list}
       className="max-h-[50dvh] overflow-y-auto overscroll-contain space-y-1">

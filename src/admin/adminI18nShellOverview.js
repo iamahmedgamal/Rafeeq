@@ -276,7 +276,7 @@ export const ADMIN_EN_SHELL = {
   'مفيش نتيجة. جرّب كلمة زي «تذاكر» أو «تحديث».': 'No result. Try a word like “tickets” or “refresh”.',
   'عدد النتائج {n}': '{n} results',
   'آخر الأقسام اللي فتحتها في الأول': 'Your recently opened sections first',
-  'اختار قسم أو استخدم الأسهم واضغط Enter': 'Choose a section or use the arrows and press Enter',
+  'اختار قسم أو استخدم الأسهم وزرار الإدخال': 'Choose a section or use the arrows and the Enter key',
   'الأقسام المتاحة': 'Available sections',
   'القسم الحالي': 'Current section',
   'فتح ←': 'Open →',

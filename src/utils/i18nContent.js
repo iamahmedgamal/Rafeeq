@@ -273,6 +273,9 @@ export const EN_EMERGENCY = {
 }
 
 const EN_UI = {
+  // An unknown arrival time and an unavailable rate are said, not dashed (Ahmed, 19 Dec 2026).
+  'وقت الوصول مش معروف': 'arrival time unknown',
+  'سعر الصرف مش متاح دلوقتي': 'the exchange rate is not available right now',
   'الرقم مش من الجهة نفسها — اتصل وتأكد': 'The number is not from the office itself — call and check',
   'الترتيب بالمسافة التقريبية. إحداثيات كتير من المدارس من دليل قديم — اتأكد من العنوان قبل ما تروح.': 'Ranking is by approximate distance. Many school coordinates come from an old directory — confirm the address before you go.',
   'بعض بيانات الدليل قديمة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات — راجع الجهة قبل ما تروح.': 'Some directory data is old. Any recorded review covers its own fields only, and is not a confirmation of coordinates or costs — check with the office before you go.',

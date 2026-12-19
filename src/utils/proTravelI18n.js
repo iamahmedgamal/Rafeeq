@@ -6,10 +6,12 @@
 // never visa/embassy data content. Keyed by the Arabic source string; an
 // untranslated string stays visibly Arabic and fails the coverage test.
 // Templates use {name} placeholders; proTravelText fills them after lookup.
-// Entries: 262 (native mirror: i18n/ProTravelChrome.kt, generated from the same source).
+// Entries: 263 (native mirror: i18n/ProTravelChrome.kt, generated from the same source).
 import { getSavedLang } from './i18nData.js'
 
 export const EN_PRO_TRAVEL_CHROME = {
+  // A date the plan does not carry says so instead of printing a dash.
+  'مش متاح': 'Not available',
   "ما قدرناش نوصل بالسيرفر. اتأكد من النت وجرّب تاني — مفيش حاجة اتسجلت.": "We could not reach the server. Check your connection and try again — nothing was saved.",
   "حصل خطأ والطلب ما اتسجلش. جرّب تاني.": "Something went wrong and nothing was saved. Try again.",
   "العملية ما تمتش. جرّب تاني.": "It did not go through. Try again.",
@@ -235,7 +237,7 @@ export const EN_PRO_TRAVEL_CHROME = {
   "اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه.": "Enter the InstaPay account or PayPal email you transferred from.",
   "ارفق صورة إيصال أو PDF قبل إرسال الطلب.": "Attach a receipt image or PDF before sending the request.",
   "تعذر تأكيد حفظ طلب الدفع": "Saving the payment request could not be confirmed",
-  "اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص.": "Payment request ({requestId}) was recorded for review. Review is manual, and we will message you as soon as it is done.",
+  "اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وحالة الطلب بتظهر في «باقات Pro» أول ما تفتح التطبيق.": "Payment request ({requestId}) was recorded for review. Review is manual, and the request status shows in Pro plans as soon as you open the app.",
   "تم تجهيز الإيميل ببيانات التحويل ونسخ عنوان الدعم ({recipients}).": "The email was prepared with the transfer details and the support address was copied ({recipients}).",
   "تم فتح الإيميل ونسخ عنوان الدعم ({recipients}) — لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال.": "The email was opened and the support address copied ({recipients}) — do not forget to write the InstaPay account you transferred from and attach the receipt.",
   "· حتى": "· until",

@@ -151,7 +151,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
                 {Object.keys(rates.rates).map(k => <option key={k} value={k}>{trEn(CURRENCY_NAMES_AR[k] || k, lang)}</option>)}
               </select>
             ) : null}
-            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (convertExchangeAmount(egpInput, exchangeRateValue(rates.rates[convCur]), egpToForeign)?.toLocaleString('ar-EG-u-nu-latn',{minimumFractionDigits:2,maximumFractionDigits:2}) + (egpToForeign ? ' ' + convCur : (en?' EGP':' ج.م'))) : '—'}</strong></span>
+            <span className="text-slate-500">≈ <strong className="text-brand">{rates.rates?.[convCur] ? (convertExchangeAmount(egpInput, exchangeRateValue(rates.rates[convCur]), egpToForeign)?.toLocaleString('ar-EG-u-nu-latn',{minimumFractionDigits:2,maximumFractionDigits:2}) + (egpToForeign ? ' ' + convCur : (en?' EGP':' ج.م'))) : trEn('سعر الصرف مش متاح دلوقتي', lang)}</strong></span>
           </div>
         </div>
       )}

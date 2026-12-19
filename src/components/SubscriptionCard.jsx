@@ -30,7 +30,7 @@ const LEGACY_MANUAL_PAYMENT = !IS_PLAY_BUILD
 // 9 Dec: the renewal date printed «18/12/2026» in the middle of an Arabic screen. The day is still the Cairo day
 // (the plan's own clock), but it is said the way every other date in the app is said.
 const fmtDate = iso => {
-  if (!iso) return '—'
+  if (!iso) return pt('مش متاح')
   try {
     const day = new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
     return arDate(day)
@@ -354,7 +354,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
 
       setPayerAccount('')
       setReceiptData('')
-      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus, lang }) : `${pt('اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص.', { requestId: j.requestId })}` })
+      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus, lang }) : `${pt('اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وحالة الطلب بتظهر في «باقات Pro» أول ما تفتح التطبيق.', { requestId: j.requestId })}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The payment request was not saved. Try again.':'طلب الدفع ما اتسجلش. جرّب تاني.') })
     } finally {
@@ -381,7 +381,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
               <p className="text-xs font-bold text-slate-500">{pt('جاري التحقق من الباقة...')}</p>
             ) : isPro ? (
               <p className="text-xs font-extrabold leading-5 text-nile dark:text-white">
-                {pt(packageName || 'رفيق Pro')} ✓ <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">{pt('· حتى')} <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span>
+                {pt(packageName || 'رفيق Pro')} ✓ {expiresAt ? <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">{pt('· حتى')} <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span> : null}
               </p>
             ) : (
               <p className="text-xs font-extrabold text-nile dark:text-white leading-snug">

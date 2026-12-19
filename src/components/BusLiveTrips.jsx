@@ -224,7 +224,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
             return (
               <div key={trip.id} data-testid="bus-live-trip" className="rounded-2xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-sm font-extrabold text-nile dark:text-white">{clockOf(trip.departAt)} ← {trip.arriveAt ? clockOf(trip.arriveAt) : '—'}{nextDay ? ts(' (اليوم اللي بعده)') : ''}</span>
+                  <span className="text-sm font-extrabold text-nile dark:text-white">{clockOf(trip.departAt)} ← {trip.arriveAt ? clockOf(trip.arriveAt) : ts('وقت الوصول مش معروف')}{nextDay ? ts(' (اليوم اللي بعده)') : ''}</span>
                   <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{trip.className || ts('الدرجة مش معلنة على موقعهم')}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
