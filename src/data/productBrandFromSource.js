@@ -1381,7 +1381,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
   },
   {
     gtin: "6221007028925",
-    brand: "Dairy Milk",
+    brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/6221007028925",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
@@ -2197,7 +2197,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
   },
   {
     gtin: "6222020802714",
-    brand: "Dairy Milk",
+    brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/6222020802714",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
@@ -3757,7 +3757,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
   },
   {
     gtin: "7622202205101",
-    brand: "Dairy Milk",
+    brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202205101",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
@@ -3765,7 +3765,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
   },
   {
     gtin: "7622202228322",
-    brand: "Dairy Milk",
+    brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202228322",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
@@ -3773,7 +3773,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
   },
   {
     gtin: "7622202228360",
-    brand: "Dairy Milk",
+    brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202228360",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
@@ -3781,7 +3781,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
   },
   {
     gtin: "7622202229619",
-    brand: "Dairy Milk",
+    brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202229619",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
