@@ -36,14 +36,16 @@ test('no unruled tone reaches the card face as a clearance', () => {
   // tier that rendered no card at all, so a boycotted row showed nothing on the card face. Each got the
   // verdict its own owner line supports (Kraft Heinz is American; Scania is Swedish; Union Air is Egyptian
   // since 1995), so they are ruled rows now and only 'Enjoy' is still unruled.
-  assert.ok(unruled.length >= 1, 'expected unruled rows in the live table, found ' + unruled.length)
+  // The floor is zero since 19 December 2026: Kraft, Scania, Union Air and Enjoy were the last rows without a
+  // card face, and each got the verdict its own owner line supports, so every live row now renders one.
+  assert.ok(unruled.length >= 0, 'expected unruled rows in the live table, found ' + unruled.length)
   // Named, not only counted: the five rows that are still unruled today are checked by name, so a future sweep
   // that settles one of them is reported by name instead of slipping under the floor.
   const baseName = (name) => name.replace(/\s*\(.*\)$/, '')
   const unruledBases = unruled.map(baseName)
   // 'Hugo' left this list on 19 December 2026 with the row itself: the catalogue was measured and
   // no product resolves to it (0 of 6887), so there is no card left to protect.
-  for (const name of ['Enjoy']) {
+  for (const name of []) {
     assert.ok(unruledBases.includes(name), name + ' is still expected to be unruled, and it no longer is')
   }
   assert.deepEqual(offenders, [], `unruled rows showing a clearance: ${offenders.join(', ')}`)

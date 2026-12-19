@@ -46578,16 +46578,17 @@
   {
    "id": "MIG462-024",
    "name": "Enjoy",
-   "bo": "not_ruled",
-   "owner": "Nile Company for Food Industries; bought 2009 by Gozour (Citadel Capital, Egypt)",
+   "bo": "no",
+   "owner": "Nile Company for Food Industries (known as Enjoy), Giza, Egypt - Qalaa Holdings' Gozour sold its entire holding to the Egyptian investor Kamal Haggag in 2016",
    "action": "add",
    "sources": [
-    "https://www.meed.com/citadel-capital-subsidiary-buys-enjoy/"
+    "https://qalaaholdings.com/en/newsroom/Qalaa-Holdings-Agrifoods-Busin",
+    "https://www.decypha.com/en/company-list/Nile-Company-for-Food-Industries-39548"
    ],
-   "note": "Egyptian owners as of 2009; (BX511-CONS-01: bo changed no -> not_ruled; brand-identity is an identity source, not a verdict.)",
-   "tier": "brand-identity",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "note": "Verdict written 19 December 2026 (main ruling): the row carried no verdict at all - bo not_ruled on a brand-identity tier - which is the in-between state Ahmed rejected, and its basis said it was migrated from the old table with no re-research. The basis above is fresh research with both sources named. Verdict NO, not boycotted: the owner is Egyptian.",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Fresh research on 19 December 2026, not carried over from the old table: Qalaa Holdings announced on 21 April 2016 that its agrifoods unit Gozour signed a sale and purchase agreement divesting its entire holding in the milk and juice producer Enjoy to Kamal Haggag, an Egyptian industrial investor, and Decypha profiles Nile Company for Food Industries (known as Enjoy) as a private Egyptian company based in Giza. Egyptian ownership is not a boycott condition, and no American, Israeli or Emirati owner or stake was found. Note for the reader: Qalaa recorded that the company had not been operational since 2013.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "brand-identity",

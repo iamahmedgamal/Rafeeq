@@ -25650,11 +25650,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-024',
     brand: 'Enjoy',
-    company: 'Nile Company for Food Industries; bought 2009 by Gozour (Citadel Capital, Egypt)',
-    tier: 'brand-identity',
-    source: 'https://www.meed.com/citadel-capital-subsidiary-buys-enjoy/',
-    checkedAt: '2026-12-01',
-    note: 'Egyptian owners as of 2009; (BX511-CONS-01: bo changed no -> not_ruled; brand-identity is an identity source, not a verdict.)',
+    company: 'Nile Company for Food Industries (known as Enjoy), Giza, Egypt - Qalaa Holdings\' Gozour sold its entire holding to the Egyptian investor Kamal Haggag in 2016',
+    tier: 'egypt-local-verified',
+    source: 'https://qalaaholdings.com/en/newsroom/Qalaa-Holdings-Agrifoods-Busin',
+    checkedAt: '2026-12-19',
+    note: 'Verdict written 19 December 2026 (main ruling): the row carried no verdict at all - bo not_ruled on a brand-identity tier - which is the in-between state Ahmed rejected, and its basis said it was migrated from the old table with no re-research. The basis above is fresh research with both sources named. Verdict NO, not boycotted: the owner is Egyptian.',
     tierSource: 'inferred-from-note'
   },
   {
