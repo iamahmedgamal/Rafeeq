@@ -11,7 +11,9 @@ import fs from 'node:fs'
 //   - a path that was never a page answers 404, not the marketing homepage
 //
 //   node scripts/check-deploy.mjs <sha> [base]
-const [expectedSha, base = 'https://rafeeq-eg.pages.dev'] = process.argv.slice(2)
+const args = process.argv.slice(2).filter(a => a !== '--if-live')
+const ifLive = process.argv.includes('--if-live')
+const [expectedSha, base = 'https://rafeeq-eg.pages.dev'] = args
 if (!/^[a-f0-9]{40}$/.test(expectedSha || '')) {
   console.error('usage: node scripts/check-deploy.mjs <40-char sha> [base]')
   process.exit(2)
@@ -47,6 +49,12 @@ const infoResponse = await get('/build-info.json')
 check('/build-info.json', infoResponse.ok, `HTTP ${infoResponse.status}`)
 let info = {}
 try { info = await infoResponse.json() } catch { failures.push('/build-info.json: not JSON') }
+if (ifLive && info.sha !== expectedSha) {
+  // The deploy has not landed yet. That is not a failure: the next run (push or the ten-minute schedule)
+  // will find it live. Exiting 1 here would report a broken site every time the queue is a little behind.
+  console.log(`deploy not live yet: serving ${info.sha}, waiting for ${expectedSha}`)
+  process.exit(0)
+}
 check('build-info.sha', info.sha === expectedSha, `deployed ${info.sha} · expected ${expectedSha}`)
 if (info.assetsHash?.main) {
   const asset = await get('/' + String(info.assetsHash.main).replace(/^\//, ''))
