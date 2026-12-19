@@ -197,6 +197,32 @@ jobs:
             *) gradle :app:assembleWebsiteRelease --stacktrace ;;
           esac
 
+      # A build number that has already been published is not a build: an APK with the same versionCode as the one
+      # on a phone is never offered as an update, so the work ships and reaches nobody. 458 went out on 18 and again
+      # on 19 December for exactly that reason (main, 19 Dec). This refuses the repeat before anything is signed.
+      - name: Refuse a versionCode that is already published
+        working-directory: native
+        env:
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          manifest="https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json"
+          published="$(curl -fsSL --max-time 20 "$manifest" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("build", 0))')" || {
+            echo "::error::could not read the published android-release.json — refusing to guess a build number"
+            exit 1
+          }
+          if [ "${VARIANT:-website}" = "play" ]; then
+            code="$(sed -n 's/^val playVersionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
+            code=$((code + 1))
+          else
+            code="$(sed -n 's/^ *versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
+          fi
+          echo "build to publish: $code · already published: $published"
+          if [ -z "$code" ] || [ "$code" -le "$published" ]; then
+            echo "::error::versionCode $code is not ahead of the published build $published. Bump it: a repeated number never reaches anyone who already installed the app."
+            exit 1
+          fi
+
       - name: Sign the APK with the published key, then verify the certificate
         id: apk
         working-directory: native
