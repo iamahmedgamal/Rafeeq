@@ -113,20 +113,34 @@ test('the traffic-fine certificate row says no fee is published and names the pa
   assert(/https:\/\/digital\.gov\.eg\/categories\/terms\//.test(r.fieldProvenance['current-tariff']||''),'the tariff provenance does not name its pages by URL')
   assert(r.fieldProvenance['payment-title-description'],'the conflict between the payment page title and its description is not recorded')
 })
-test('the notary family states no published fee, names the page it read, and carries no invented figure',()=>{
-  for(const id of ['notary','legal-aid-notary','car-poa','marital-affairs-poa','notary-appointment-booking']){
+test('the notary family states the fee the authority publishes, on the page that publishes it',()=>{
+  // Re-pinned 19 ديسمبر 2026. The old pin said this family states no published fee, because the digital.gov.eg terms
+  // pages carry no fee section. The authority's own service page does publish one: rern.gov.eg/service-details carries
+  // «رسوم الخدمة 40 جنيه» for a general power of attorney and 41 for the legal-aid one, with the conditions beside it
+  // (the fee moves with the number of first-party people and the pages, and the insured form costs extra). A pin that
+  // says «no figure» would now hide a published price from the reader, so it asks the new question instead: the figure
+  // is the page's, the row opens that page, and the conditions it prints travel with it.
+  const published={
+    notary:{price:'40 جنيه',url:'https://rern.gov.eg/service-details/7a0c5617-d212-4033-a0bc-e95cee42f419'},
+    'legal-aid-notary':{price:'41 جنيه',url:'https://rern.gov.eg/service-details/8069a3df-f574-40b9-931d-19fab2ade440'},
+    'car-poa':{price:'20 جنيه',url:'https://rern.gov.eg/service-details/c42a5182-ce0d-4624-917a-7cb6a36709b2'},
+    'marital-affairs-poa':{price:'40 جنيه',url:'https://rern.gov.eg/service-details/68a1fde6-97ff-4e67-bc57-c78819d739cf'},
+  }
+  for(const [id,want] of Object.entries(published)){
     const r=row(id)
     assert.equal(r.fees.length,1,id+': the fee rows changed shape')
     const f=r.fees[0]
-    assert(!/[0-9\u0660-\u0669]/.test(f.price||''),id+': a notary figure appeared without a page that publishes one')
-    assert.equal(f.state,'not_published',id+': the fee is not recorded as unpublished')
-    assert(/^https:\/\/digital\.gov\.eg\//.test(f.source||''),id+': the row does not open the page it was checked against')
-    assert((f.verdictText||'').length>40&&!/غير مؤكد/.test(f.verdictText||''),id+': the row does not say what the page actually holds')
-    // Re-pinned 9 ديسمبر 2026: the four notary pages were opened again today and still print no fee, so their
-    // read date moves to today. The booking page was not part of that pass, so it keeps 7 December.
-    const readOn={'notary':'9 ديسمبر 2026','legal-aid-notary':'9 ديسمبر 2026','car-poa':'9 ديسمبر 2026','marital-affairs-poa':'9 ديسمبر 2026','notary-appointment-booking':'7 ديسمبر 2026'}
-    assert(r.fieldProvenance['current-tariff'].includes(readOn[id]),id+': the read date is not recorded')
+    assert.equal(f.price,want.price,id+': the printed fee is not the one the service page states')
+    assert.equal(f.state,'current',id+': a fee the authority publishes is not marked as published')
+    assert.equal(f.source,want.url,id+': the row does not open the service page that publishes the fee')
+    assert.equal(f.sourceKind,'official',id+': the source kind is missing')
+    assert.equal(r.feesReadAt,'2026-12-19',id+': the read date is not recorded')
+    assert(/بيختلف|دمغة|النموذج المؤمَّن/.test(f.note||''),id+': the conditions the page prints beside the figure are dropped')
   }
+  const booking=row('notary-appointment-booking')
+  assert.equal(booking.fees.length,1,'notary-appointment-booking: the fee rows changed shape')
+  assert.equal(booking.fees[0].state,'not_published','notary-appointment-booking: the booking page publishes no fee')
+  assert(!/[0-9\u0660-\u0669]/.test(booking.fees[0].price||''),'notary-appointment-booking: a figure appeared without a page that publishes one')
 })
 test('the real-estate-tax rates open the ministry article that publishes them, and the date is the read date',()=>{
   const r=row('real-estate-tax')
