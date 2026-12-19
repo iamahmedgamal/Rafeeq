@@ -1224,6 +1224,14 @@ export const BUILTIN=[
     ],
     "fees": [
       {
+        "label": "رسم القيد العائلي (الرسوم المقررة بهيئة الأحوال المدنية)",
+        "price": "25 جنيهًا",
+        "state": "current",
+        "source": "https://cso.moi.gov.eg/about",
+        "sourceKind": "official",
+        "readAt": "2026-12-19"
+      },
+      {
         "label": "الرسم الرسمي ومصاريف الخدمة أو التوصيل",
         "price": "",
         "state": "not_published",
