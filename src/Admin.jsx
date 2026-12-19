@@ -1080,7 +1080,7 @@ function AdminSession({s}){
         <button type="button" onClick={()=>setLang(lang==='en'?'ar':'en')} aria-pressed={lang==='en'} aria-label={lang==='en'?'التبديل للعربية':'Switch to English'} className="min-h-11 sm:min-h-9 rounded-lg px-2.5 py-2 text-xs font-bold hover:bg-paper dark:hover:bg-night">{lang==='en'?'العربية':'English'}</button>
         <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night min-h-11" aria-pressed={adminDark} aria-label={at('الوضع الليلي')}>{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
       </header>
-      <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
+      <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-3 px-3 py-4 lg:px-6">
         <ConnectionNotice lang={lang}/>
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
           <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400" />{openCount>0?at('{n} تذكرة مفتوحة',{n:openCount}):''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE}):''}</span>
@@ -1264,7 +1264,7 @@ function AdminSession({s}){
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">{at('جاري تحميل القسم…')}</div>}>
           {queueIntent&&<div role="status" data-testid="queue-intent" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span>{at('جاي من طابور الرئيسية: «{label}». السيرفر عدّ {count}، والقسم ده بيقرا صفحته لوحده، فالمعروض هنا ممكن يكون أقل لحد ما تحمّل.',{label:at(queueIntent.label),count:queueIntent.count==null?at('العناصر المستنية'):queueIntent.count})}</span><button type="button" onClick={()=>{clearQueueIntent();setIntentTick(x=>x+1)}} className="min-h-11 shrink-0 rounded-lg border border-amber-400 px-3 py-1 dark:border-amber-700 sm:min-h-9">{at('إخفاء')}</button></div>}
           {tab==='home'||!GATED_TABS.has(tab)||openedTabs.has(tab)?(<>
-          {tab==='home'&&<div className="space-y-4">
+          {tab==='home'&&<div className="space-y-3">
             <AdminOverview canCleanNotifications={role==='owner'} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex min-h-11 w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
@@ -1289,7 +1289,7 @@ function AdminSession({s}){
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk lang={lang} onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='suggestions'&&(can(s,'catalog')||can(s,'services'))&&<AdminSuggestions lang={lang} canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'} lang={lang}/>}
-          {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg} lang={lang}/><AdminAudience lang={lang} canReadTickets={can(s,'tickets')}/></div>}
+          {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-3"><NotifyTools setMsg={setMsg} lang={lang}/><AdminAudience lang={lang} canReadTickets={can(s,'tickets')}/></div>}
           {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg} lang={lang}/>}
           {tab==='users'&&<AdminUsers lang={lang} d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
           {tab==='ai'&&<AdminAI lang={lang} users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai ?? 'not_requested'} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag(at('جاري الفحص…'));const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?at('يعمل — {model}',{model:r.model||'Gemini'}):at('لا يعمل — {reason}{hint}',{reason:r.reason||r.error||at('سبب غير معروف'),hint:r.reason==='no_key'?at(' (أضف GEMINI_API_KEY في Vercel)'):''}))}}/>}
@@ -1301,7 +1301,7 @@ function AdminSession({s}){
 
           {tab==='staff'&&top&&<AdminStaff actorRole={role} lang={lang}/>}
 
-          {tab==='schools'&&<div className="space-y-4">
+          {tab==='schools'&&<div className="space-y-3">
             <PageHeader title={at('دليل المدارس')}
               actions={<>{can(s,'services')&&<Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
                 const result=await adminApi('/api/sync-schools',{},60000)
@@ -1311,7 +1311,7 @@ function AdminSession({s}){
               {can(s,'settings')&&<Button onClick={()=>{setSetSub('app');setOpenSet(old=>({...old,patcher:true}));go('set')}}>{at(at('فتح مستورد JSON'))}</Button>}</>}/>
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')} lang={lang}/>
           </div>}
-          {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
+          {tab==='website'&&can(s,'settings')&&<div className="space-y-3">
             <PageHeader title={at('إعدادات الموقع')}
               actions={<><Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'],true)}>{staticLoading?at('جاري القراءة…'):at('تحديث من السيرفر')}</Button><Button variant="primary" onClick={saveWebsiteSettings} disabled={saving||staticLoading||!settingsReady}>{saving?at('جاري الحفظ…'):at('حفظ إعدادات الموقع')}</Button></>}/>
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{at('إعدادات الموقع ما اتحمّلتش.')} <Button size="sm" onClick={loadStatic}>{at(at('حاول تاني'))}</Button></p>}

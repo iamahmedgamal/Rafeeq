@@ -830,7 +830,7 @@ export const ADMIN_EN = {
   'مش هينفع يتنشر لسه. ناقص: {list}.': 'Cannot publish yet. Missing: {list}.',
   'حسابات مسجّلة': 'Registered accounts',
   'ومعاهم {anon} جلسة مجهولة — فتح من غير تسجيل دخول، مش حساب': '{anon} anonymous sessions besides them — opens with no sign-in, not accounts',
-  'المقامات مختلفة لأن كل رقم بيعدّ مجموعة: {all} كل السجلات، {native} تثبيت فتح التطبيق، و{withVer} سجل فيه رقم إصدار مقروء. والتثبيت بيتحسب أول ما التطبيق يفتح: إعادة التثبيت أو مسح بيانات التطبيق بتعمل سجل جديد، والتثبيت اللي ما جاش من تحميل على GitHub بيتحسب برضه، والتجريبي داخل.': 'The denominators differ because each number counts a set: {all} all records, {native} installs that opened the app, and {withVer} records with a readable version. An install is counted once the app opens: reinstalling or clearing the app data makes a new record, and an install that never came from a GitHub download counts too. Test builds are included.',
+  'المقامات مختلفة: {all} سجل · {native} تثبيت · {withVer} برقم إصدار. إعادة التثبيت بتعمل سجل جديد.': 'The denominators differ: {all} records · {native} installs · {withVer} with a version. Reinstalling makes a new record.',
   'اللي شغال دلوقتي: {name}.': 'Live right now: {name}.',
   'مفيش نسخة منشورة من {name} لسه، والتطبيق شغال على الافتراضي المدمج في الكود.': 'There is no published version of {name} yet, and the app runs on the default built into the code.',
   'مش قادرين نقرا نسخ {name}، فمش عارفين إذا كانت اتنشرت قبل كده ولا لأ.': 'We cannot read the {name} versions, so we do not know whether any were ever published.',

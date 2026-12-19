@@ -42,7 +42,8 @@ test('draft discards in Admin.jsx ask before they destroy typed work', () => {
 
 test('audience copy matches the paged reads and the pick button cannot be pressed twice', () => {
   assert.ok(!audience.includes('أحدث 500 تذكرة'), 'support history is not the old flat 500')
-  assert.ok(audience.includes('التذاكر المحمّلة في الشاشة دي بس'))
+  // 2026-12-19 density pass (Muse: «تقليل الشرح والفراغات»): the same claim, shorter wording.
+  assert.ok(audience.includes('تاريخ الدعم من تذاكر الشاشة دي بس'), 'support history still names the tickets loaded on this screen only')
   assert.ok(!audience.includes('DateTimeInput'), 'dead scheduling import is gone')
   assert.ok(audience.includes('disabled={picked.includes(o.id)}'))
   assert.ok(audience.includes("at('موجود في مجموعة الإرسال')"))

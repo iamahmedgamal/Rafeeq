@@ -447,7 +447,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
       </div>
       {/* Three denominators on one screen (all records / app installed / readable version) read as a
           contradiction until the groups are named together, once, in one small line. */}
-      {Number.isFinite(uc?.all)&&Number.isFinite(uc?.native)&&Number.isFinite(versionSplitData?.denom)&&<p className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('المقامات مختلفة لأن كل رقم بيعدّ مجموعة: {all} كل السجلات، {native} تثبيت فتح التطبيق، و{withVer} سجل فيه رقم إصدار مقروء. والتثبيت بيتحسب أول ما التطبيق يفتح: إعادة التثبيت أو مسح بيانات التطبيق بتعمل سجل جديد، والتثبيت اللي ما جاش من تحميل على GitHub بيتحسب برضه، والتجريبي داخل.', { all: fmtNum(uc.all), native: fmtNum(uc.native), withVer: fmtNum(versionSplitData.denom) })}</p>}
+      {Number.isFinite(uc?.all)&&Number.isFinite(uc?.native)&&Number.isFinite(versionSplitData?.denom)&&<p className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('المقامات مختلفة: {all} سجل · {native} تثبيت · {withVer} برقم إصدار. إعادة التثبيت بتعمل سجل جديد.', { all: fmtNum(uc.all), native: fmtNum(uc.native), withVer: fmtNum(versionSplitData.denom) })}</p>}
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">

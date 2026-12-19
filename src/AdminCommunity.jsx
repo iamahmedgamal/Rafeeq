@@ -20,7 +20,7 @@ import { failureText } from './utils/failureText'
 import { orderByPriority, orderLine } from './admin/listOrder'
 import { adminText, adminDir } from './admin/adminI18n'
 
-const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
+const card = 'rounded-2xl border border-softgray bg-white p-3 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-navy dark:border-night-line dark:bg-night dark:text-line'
 const valueText=(v,at)=>Array.isArray(v)?(v.length?v.join(at('، ')):at('فاضية')):v&&typeof v==='object'?at('سجل محفوظ'):String(v)
 const COMMUNITY_STATUS_LABELS = { active: 'منشور', hold: 'معلّق للمراجعة', hidden: 'مخفي', deleted: 'محذوف', deleted_by_user: 'حذفه المستخدم' }
@@ -450,7 +450,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
       <div className={card + ' flex flex-wrap items-center justify-between gap-2'}>
         <div>
           <h2 className="font-bold">{at('إدارة المجتمع وقاعدة بيانات الأعضاء')}</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{at('راجع البوستات والبلاغات والأعضاء، وتحكم فيهم من نفس المكان.')}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{at('البلاغات والأعضاء من نفس المكان.')}</p>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="min-h-11 sm:min-h-9 mt-2 rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?at('جاري تأكيد بيانات المجتمع...'):at('تحديث بيانات المجتمع')}</button>
           <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('عن الأرقام وحدودها')}</summary><p className="mt-1 leading-6">{at('العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره. والبلاغات: 80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر يبدأ بأحدث 40 ومعاه 50 معلّق، أو كل الحالات بترتيب الهوية عند اختيارها، 50 في الدفعة. تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.')}</p></details>
         </div>
@@ -479,7 +479,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
 
       {sub === 'posts' && (
         <div className="space-y-2.5">
-          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">{at('نطاق سجل المنشورات')}<select aria-label={at('نطاق سجل المنشورات')} disabled={postBusy||dataLoading} className={inp} value={postScope} onChange={e=>resetPostScope(e.target.value)}><option value="recent">{at('الأحدث بتاريخ مسجل')}</option><option value="all">{at('كل السجلات بترتيب الهوية، يشمل بدون تاريخ')}</option></select></label><p>{postScope==='all'?at('الترتيب هنا بالهوية مش الأحدث، يشمل المحذوف واللي بدون تاريخ.'):at('الأحدث أولًا للسجلات اللي عندها تاريخ فقط. اختر كل السجلات لو محتاج السجلات القديمة أو بدون تاريخ.')}{at(' تحميل 80 في الدفعة، مش كل قاعدة البيانات مرة واحدة.')}</p>{postError&&<p role="alert">{postError}</p>}</div>
+          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">{at('نطاق سجل المنشورات')}<select aria-label={at('نطاق سجل المنشورات')} disabled={postBusy||dataLoading} className={inp} value={postScope} onChange={e=>resetPostScope(e.target.value)}><option value="recent">{at('الأحدث بتاريخ مسجل')}</option><option value="all">{at('كل السجلات بترتيب الهوية، يشمل بدون تاريخ')}</option></select></label><p>{postScope==='all'?at('بالهوية، ويشمل المحذوف وبدون تاريخ.'):at('الأحدث أولًا، اللي عندها تاريخ بس.')}{at(' 80 في الدفعة.')}</p>{postError&&<p role="alert">{postError}</p>}</div>
           <div className="flex flex-wrap gap-1.5">
             {[['all', at('كل البوستات')], ['hold', at('معلّق للمراجعة ({count})',{count:posts.filter(p => p.status === 'hold').length})], ['active', at('منشور')], ['hidden', at('مخفي')]].map(([fk, fl]) => (
               <button key={fk} aria-pressed={postFilter===fk} onClick={() => setPostFilter(fk)} className={'min-h-11 sm:min-h-9 rounded-xl px-2.5 py-1 text-xs font-bold ' + (postFilter === fk ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{fl}</button>
