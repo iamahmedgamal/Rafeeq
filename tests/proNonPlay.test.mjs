@@ -27,9 +27,12 @@ test('manual purchase is a non-Play switch; Play block is Play only', () => {
   assert.match(c, /submit_payment_proof/)
   assert.match(c, /plan\.id !== 'quarterly'/)
 })
-test('upsell is disabled on Play builds and wired to locked items and account banner', () => {
+test('upsell is on in every build and wired to locked items and account banner', () => {
   const u = read('src/components/ProUpsell.jsx')
-  assert.match(u, /PRO_UPSELL_ENABLED = !IS_PLAY_BUILD/)
+  // 19 Dec 2026: the store build showed a bare price list with no reason to buy it, so the upsell is no longer
+  // a direct-APK-only switch. The plans card behind it still picks the payment path this build carries.
+  assert.match(u, /PRO_UPSELL_ENABLED = true/)
+  assert.ok(!u.includes('IS_PLAY_BUILD'), 'the upsell no longer reads the store-build flag')
   assert.match(u, /export function ProBanner/)
   const a = read('src/App.jsx')
   assert.ok((a.match(/openProUpsell/g) || []).length >= 3)

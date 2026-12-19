@@ -6,9 +6,12 @@ import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 
 // Play flavour: no APK installer plugin, no REQUEST_INSTALL_PACKAGES, no USE_EXACT_ALARM (SCHEDULE_EXACT_ALARM stays).
+// The voice-dictation mic pair stays in the store build (19 Dec 2026), added by scripts/play-mic-permissions.sh.
 const MANIFEST = `<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application>
@@ -42,6 +45,8 @@ test('apply removes installer, FileProvider and restricted permissions; restore 
   const m = fs.readFileSync(path.join(main, 'AndroidManifest.xml'), 'utf8')
   assert.ok(!m.includes('REQUEST_INSTALL_PACKAGES') && !m.includes('USE_EXACT_ALARM') && !m.includes('FileProvider'))
   assert.ok(m.includes('android.permission.SCHEDULE_EXACT_ALARM') && m.includes('android.permission.INTERNET') && m.includes('RafeeqAudioService'))
+  // The mic pair is not a restricted permission: the strip leaves it, and the verifier requires it.
+  assert.ok(m.includes('android.permission.RECORD_AUDIO') && m.includes('android.permission.MODIFY_AUDIO_SETTINGS'))
   assert.ok(!fs.existsSync(path.join(main, 'java/eg/rafeeq/app/ApkInstallerPlugin.java')))
   const a = fs.readFileSync(path.join(main, 'java/eg/rafeeq/app/MainActivity.java'), 'utf8')
   assert.ok(!a.includes('ApkInstaller') && a.includes('MediaNotifPlugin'))
@@ -64,9 +69,11 @@ test('build paths strip the installer for Play only and keep the direct APK step
   const wf = fs.readFileSync('.github/workflows/android-apk.yml', 'utf8')
   const playStep = wf.slice(wf.indexOf('Build Play Store AAB'), wf.indexOf('Enable self-update permission'))
   assert.ok(playStep.includes('play-strip-installer.sh apply') && playStep.includes('play-strip-installer.sh restore') && playStep.includes('verify-play-manifest.sh'))
+  assert.ok(playStep.includes('play-mic-permissions.sh'), 'the store manifest gets the mic pair before it is verified')
   assert.ok(wf.slice(wf.indexOf('Enable self-update permission')).includes('direct-apk-permissions.sh'))
   const sh = fs.readFileSync('scripts/build-play-aab.sh', 'utf8')
   assert.ok(sh.includes('play-strip-installer.sh apply') && sh.includes('verify-play-manifest.sh'))
+  assert.ok(sh.includes('play-mic-permissions.sh'))
 })
 
 test('missing exact-alarm permission degrades to an in-app prompt, not a silent failure', () => {

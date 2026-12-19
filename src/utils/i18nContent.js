@@ -9,11 +9,6 @@ export const EN_SERVICES = {
     online: 'Available online via Digital Egypt or at computerized Egypt Post branches',
     note: 'Many major post offices operate evening shifts until 6:00 PM.'
   },
-  'poison-centers': {
-    name: 'Poison Control & Critical Emergency (24/7)',
-    online: 'Call 137 or 123 immediately — do not wait for online booking',
-    note: 'Ain Shams and Kasr Al-Ainy Poison Control Centers operate 24/7.'
-  },
   'notary': {
     name: 'Real Estate & Notary Public (Shahr El-Aqary)',
     online: 'Book appointments via Digital Egypt or "Arghab fi Amal Tawkeel" app',
@@ -129,11 +124,6 @@ export const EN_SERVICES = {
     online: 'Apply & inquire via Ministry of Social Solidarity (MOSS) portal or local unit',
     note: 'Requires social & income eligibility verification.'
   },
-  'state-treatment': {
-    name: 'State-Funded Medical Treatment Decision',
-    online: 'Submitted by accredited public/university hospitals to Specialized Medical Councils',
-    note: 'Emergency cases receive expedited electronic approval within 48 hours.'
-  },
   'gafi-company': {
     name: 'Company or Sole Proprietorship Setup (GAFI)',
     online: 'Online reservation & electronic incorporation via GAFI Investors Portal',
@@ -163,11 +153,6 @@ export const EN_SERVICES = {
     name: 'Real Estate Property Tax Inquiry & Payment',
     online: 'Available via Digital Egypt & Real Estate Tax Authority',
     note: 'Primary family residence is exempt up to the statutory threshold.'
-  },
-  'universal-health': {
-    name: 'Universal Health Insurance Registration',
-    online: 'Register via Digital Egypt or nearest Family Medicine Unit (in covered governorates)',
-    note: 'Covers all registered dependents after a comprehensive family checkup.'
   },
   'power-bill-installment': {
     name: 'Electricity Bill Appeal or Debt Installment',

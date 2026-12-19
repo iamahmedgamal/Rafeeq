@@ -35,10 +35,17 @@ test('radio: native start resets the shared state and the page ignores a stale f
   for (const k of ['prepare_timeout', 'mp_error:', 'resolve:', '"stall"']) assert.ok(svc.includes(k), k)
 })
 
-test('Play flavour hides donation links; AI answers have an in-app report; AAB check is wired', () => {
+test('donations and the support dialog are in every build; AI answers have an in-app report; AAB check is wired', () => {
+  // 19 Dec 2026: the store build carries the donation block, the support dialog and the voice expense button
+  // again. Only the self-update path and the manual payment methods stay out of it.
   const app = read('src/App.jsx')
-  assert.match(app, /\{!IS_PLAY_BUILD&&<SupportChoiceDialog/)
-  assert.match(app, /\{!IS_PLAY_BUILD&&<>\s*\n\s*<p className="mb-3 flex items-start gap-2/)
+  assert.ok(!app.includes('IS_PLAY_BUILD'), 'no store-build gate is left in the app shell')
+  assert.match(app, /<SupportChoiceDialog/)
+  assert.match(app, /href=\{INSTAPAY\}/)
+  assert.match(app, /href=\{PAYPAL\}/)
+  const budget = read('src/components/BudgetPanel.jsx')
+  assert.ok(!budget.includes('IS_PLAY_BUILD'), 'the voice expense button is ungated')
+  assert.match(budget, /onClick=\{startVoiceExpense\}/)
   assert.ok(!read('src/components/AiAssistant.jsx').includes('mailto:rafeeqapp'))
   assert.match(read('src/components/AiAssistant.jsx'), /report_answer/)
   assert.match(read('api/ai.js'), /action === 'report_answer'/)

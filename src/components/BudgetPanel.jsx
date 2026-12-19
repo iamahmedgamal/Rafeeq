@@ -4,7 +4,6 @@ import {ExternalLink,Info, Camera, BookText, Utensils, Bus, Pill, Zap, Graduatio
 // Line icons for budget categories, matching the مصروفاتك icon set (no emoji).
 const CAT_ICONS={food:Utensils,transit:Bus,health:Pill,bills:Zap,schools:GraduationCap,other:Package}
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { IS_PLAY_BUILD } from '../utils/updater'
 import {EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {budgetPeriod, monthBudget, parseAmount} from '../utils/budgetTotals'
 import {loadExpenses, saveExpenses, EXPENSES_CHANGED_EVENT, catOf, loadBudgetLimit, saveBudgetLimit, deleteExpense} from '../utils/expensesStore'
@@ -134,9 +133,9 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           placeholder={et('مثال: 150 جنيه بنزين، أو الصق رسالة خصم البنك / إنستا باي...')}
           className="min-w-0 flex-1 basis-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold dark:border-night-line dark:bg-night"
         />
-        {!IS_PLAY_BUILD&&<button type="button" onClick={startVoiceExpense} className={'rounded-xl px-3 py-2 text-xs font-extrabold text-white '+(voiceBusy?'bg-rose-600 animate-pulse':'bg-nile dark:bg-brand')}>
+        <button type="button" onClick={startVoiceExpense} className={'rounded-xl px-3 py-2 text-xs font-extrabold text-white '+(voiceBusy?'bg-rose-600 animate-pulse':'bg-nile dark:bg-brand')}>
           {voiceBusy?et('جاري الاستماع...'):et('بالصوت')}
-        </button>}
+        </button>
         <button type="button" onClick={()=>addSmartExpense()} className="rounded-xl bg-brand px-3.5 py-2 text-xs font-extrabold text-white">
           {et('+ تسجيل')}
         </button>
