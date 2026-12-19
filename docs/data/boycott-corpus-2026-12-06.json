@@ -47503,12 +47503,12 @@
    "owner": "Mars, Incorporated (McLean, VA, USA) - Milky Way is a Mars brand",
    "action": "add",
    "sources": [
-    "https://www.mars.com/about",
-    "https://www.mars.com/made-by-mars"
+    "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "https://www.mars.com/about"
    ],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): Mars Incorporated's own brand index lists Milky Way, the same page the corpus already relies on for M&M's (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product's page and is not reused.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.",
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): Mars Incorporated's own brand index lists Milky Way, the same page the corpus already relies on for M&M's (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product's page and is not reused.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.Citation written 19 December 2026: the brand index names the brand but not the owner's country, so the row now cites Mars's own press release of 11 December 2025, dated from McLean, Virginia, and its About page, which describes Mars as a family-owned company.",
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Verified 19 December 2026, not carried over: Milky Way is a Mars brand, and Mars describes itself on its own site as a global, family-owned company headquartered in McLean, Virginia, USA. An American company is boycotted under the adopted classification rule.",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: Milky Way is a Mars brand, and Mars's own press release of 11 December 2025 is dated from McLean, Virginia and describes Mars, Incorporated as a family-owned company. An American company is boycotted under the adopted classification rule.",
    "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -47532,11 +47532,12 @@
    "owner": "Mondelēz International, Inc. (Chicago, IL, USA)",
    "action": "add",
    "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
     "https://www.mondelezinternational.com/"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.Citation written 19 December 2026: the row now cites Mondelēz's annual report on file with the US SEC, which gives Virginia as the state of incorporation and Chicago, Illinois as the principal office; the Moro page was the citation after the 6 December change and is not cited on this row any more.",
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Verified 19 December 2026, not carried over: Mondelēz International is a US company incorporated in Virginia and headquartered in Chicago, per its own corporate site. An American company is boycotted under the adopted classification rule.",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: Mondelēz International's annual report on file with the US SEC gives Virginia as its state of incorporation and Chicago, Illinois as its principal office. An American company is boycotted under the adopted classification rule.",
    "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -48548,7 +48549,7 @@
     "https://albadeel.org/%d8%aa%d8%b1%d9%8a%d8%b3%d9%8a%d9%85%d9%8a-tresemme/",
     "https://www.unilever.com/"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.Basis written 19 December 2026: the row said its basis was migrated with no re-research. The albadeel page was read live and the reason it gives is written above. Verdict unchanged at YES.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The page cited before that change was a page for a different product, and the row was moved to the albadeel Dove page at the time. The row now cites the albadeel Tresemme page, read live on 19 December 2026, which says in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.Basis written 19 December 2026: the row said its basis was migrated with no re-research. The albadeel page was read live and the reason it gives is written above. Verdict unchanged at YES.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "YES. Verified 19 December 2026, not carried over: the albadeel page for Tresemme states that the brand is boycotted because it is one of Unilever products and Unilever holds major stakes in several Israeli companies, including Strauss. Unilever is the parent of the products on this row.",
    "checkedAt": "2026-12-19",
@@ -48853,12 +48854,12 @@
    "owner": "Mars, Incorporated (McLean, VA, USA) - Wrigley is a Mars subsidiary",
    "action": "add",
    "sources": [
-    "https://www.mars.com/about",
-    "https://www.mars.com/made-by-mars"
+    "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "https://www.mars.com/about"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.Citation written 19 December 2026: the Extra page names Wrigley but not the owner's country, so the row now cites Mars's own press release of 11 December 2025, dated from McLean, Virginia, and its About page, which describes Mars as a family-owned company.",
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Verified 19 December 2026, not carried over: Wrigley is a Mars subsidiary, and Mars describes itself on its own site as a global, family-owned company headquartered in McLean, Virginia, USA. An American company is boycotted under the adopted classification rule.",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: Wrigley is a Mars subsidiary, and Mars's own press release of 11 December 2025 is dated from McLean, Virginia and describes Mars, Incorporated as a family-owned company. An American company is boycotted under the adopted classification rule.",
    "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
