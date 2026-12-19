@@ -494,7 +494,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
               {versionCompare && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('جلسات الويب (native false) مش محسوبة هنا{latest}.', { latest: versionCompare.webLatest != null ? at(': على آخر إصدار {n} جلسة', { n: fmtNum(versionCompare.webLatest) }) : '' })}</p>}</Card>
       </div>
 
-      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="overview-details"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('تفاصيل إضافية')}</summary>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="overview-details"><summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3.5 before:inset-x-0 before:content-[''] sm:min-h-0">{at('تفاصيل إضافية')}</summary>
       <div className="mt-4">
         <Card title={at('الناس')} subtitle={at('طريقة التسجيل المحفوظة لكل سجل')}>
           {authStats || summarySplit || d.usersLoaded ? <BarList lang={lang} items={providers.map(item => ({ ...item, label: at(item.label) }))} total={authStats?.total ?? (summarySplit ? summary.usersTotal : users.length)} scaleToTotal /> : <Empty title={status('users')} />}
@@ -511,7 +511,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         <Card title={at('التطبيق مثبّت على الجهاز')} subtitle={uc ? at('من {all} سجل، بالحقل native اللي التطبيق بيكتبه بنفسه', { all: fmtNum(uc.all) }) : undefined}>{uc ? <BarList lang={lang} sort={false} items={[{ label: at('مثبّت عليه التطبيق'), value: uc.native }, { label: at('جلسة ويب أو متصفح'), value: Math.max(0, uc.all - uc.native) }]} total={uc.all} scaleToTotal /> : <Empty title={status('userCounts')} />}</Card>
       </div>
 
-      <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('مؤشرات تانية')}</summary>
+      <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3.5 before:inset-x-0 before:content-[''] sm:min-h-0">{at('مؤشرات تانية')}</summary>
         <div className="mt-3 space-y-4">
           <section>
             <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">{at('الشغل المستني')}</p>
@@ -552,13 +552,13 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
       </details>
 
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="about-numbers">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('عن الأرقام وحدودها')}</summary>
+        <summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3.5 before:inset-x-0 before:content-[''] sm:min-h-0">{at('عن الأرقام وحدودها')}</summary>
         <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{at('المؤشرات بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة تحفظ الحصة المجانية. قراءتين ثقيلتين بس يدويتين عند الحاجة: عينة أحداث أكبر وقراءة Auth. «لسه» معناها الرقم ما اتقراش، مش صفر.')}</p>
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         {at('نسخة الموقع · {sha}', { sha: import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12) })}
       </p>}
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('حالة مصادر الداشبورد')}</summary>
+        <summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3.5 before:inset-x-0 before:content-[''] sm:min-h-0">{at('حالة مصادر الداشبورد')}</summary>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">
           {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', userCounts:'عدّ السجلات والإصدارات', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', ai:'سجل المساعد' }).map(([key,label]) =>
             <div key={key}><dt className="font-semibold">{at(label)}</dt><dd>{status(key) || at('اتحمّل من السيرفر')}</dd></div>
@@ -566,7 +566,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         </dl>
       </details>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="metric-definitions">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('تعريف الأرقام وحدودها')}</summary>
+        <summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3.5 before:inset-x-0 before:content-[''] sm:min-h-0">{at('تعريف الأرقام وحدودها')}</summary>
         <dl className="mt-3 space-y-4">
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{at(label)}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{at(definition)}</dd></div>)}
         </dl>

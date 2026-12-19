@@ -1,3 +1,6 @@
+// 20 Dec 2026: a 21px <summary> on a desktop is a 21px target, and 48dp is a touch rule, not a layout choice.
+// The disclosures keep their exact height and their sm:min-h-0 reset; the target is extended by a transparent
+// before: layer (-inset-y-3.5), so the row height and the 4/8/12/16/24 spacing are untouched.
 // Touch targets are a phone problem. The panel's own convention is 44px on a phone and the denser desktop size from
 // `sm` up (see Button and Segmented in src/admin/ui.jsx), so every control that had no mobile minimum gets one and the
 // desktop layout stays exactly as it was. The sidebar is deliberately out of scope: it changes the shape of the whole
@@ -19,7 +22,7 @@ test('the table sort header is left alone, and the reason is recorded', () => {
 
 test('the users disclosures and links get a phone target', () => {
   const users = read('src/admin/AdminUsers.jsx')
-  assert.equal((users.match(/<summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">/g) || []).length, 3)
+  assert.equal((users.match(/<summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3\.5 before:inset-x-0 before:content-\[''\] sm:min-h-0">/g) || []).length, 3)
   // 2026-12-09: «المزيد» was demoted from a bordered button to a quiet text link by decision; the phone target it
   // must keep is the 44px one, and the desktop size stays as it was.
   // 18 Dec: Muse's v3 made «المزيد» a bordered control again; the guarantee this test owns is the 44px phone target.
@@ -36,7 +39,7 @@ test('the invitations text buttons get a phone target', () => {
 
 test('the community disclosures and colour inputs get a phone target', () => {
   const community = read('src/AdminCommunity.jsx')
-  assert.equal((community.match(/<summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">/g) || []).length, 2)
+  assert.equal((community.match(/<summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3\.5 before:inset-x-0 before:content-\[''\] sm:min-h-0">/g) || []).length, 2)
   assert.equal((community.match(/className="h-11 w-full rounded-xl sm:h-9"/g) || []).length, 2)
 })
 
@@ -50,9 +53,9 @@ test('the health scan button and the services disclosure get a phone target', ()
 // shared table header is the one that must not leave a 44px band above every table on a desktop.
 test('no touched control is left without a desktop reset', () => {
   const touched = [
-    ['src/admin/AdminUsers.jsx', /<summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">/],
+    ['src/admin/AdminUsers.jsx', /<summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3\.5 before:inset-x-0 before:content-\[''\] sm:min-h-0">/],
     ['src/admin/AdminGrowth.jsx', /inline-flex min-h-11 items-center font-semibold text-brand hover:underline sm:min-h-0/],
-    ['src/AdminCommunity.jsx', /<summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">/],
+    ['src/AdminCommunity.jsx', /<summary className="relative inline-flex min-h-11 cursor-pointer items-center font-bold before:absolute before:-inset-y-3\.5 before:inset-x-0 before:content-\[''\] sm:min-h-0">/],
     ['src/AdminHealth.jsx', /className="flex min-h-11 w-full items-center justify-between font-bold text-right sm:min-h-0"/]
   ]
   for (const [path, pattern] of touched) {
