@@ -420,9 +420,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         </Card>
       </div>}
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
-        {/* Muse's Overview note: a label that ran to two lines to say a date lifted the whole row and left 31px of empty card
-            under its neighbours. The label names the number; the date moves to the line under it, where the source already is. */}
-        <Stat lang={lang} label={at('تنزيلات APK')} value={headline.downloads == null ? at('لسه') : fmtNum(headline.downloads)} icon={Download} foot={[at(sourceMessage(downloads.state)) || at(headline.downloadsFoot), at(LAUNCH_LABEL)].filter(Boolean).join(' · ')} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat lang={lang} label={at('تنزيلات APK {launch}', { launch: at(LAUNCH_LABEL) })} value={headline.downloads == null ? at('لسه') : fmtNum(headline.downloads)} icon={Download} foot={at(sourceMessage(downloads.state)) || at(headline.downloadsFoot)} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat lang={lang} label={at('التطبيق على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : fmtNum(headline.latest)} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat lang={lang} label={at('التطبيق على الإصدار اللي قبله')} value={headline.previous == null ? at('لسه') : fmtNum(headline.previous)} icon={History} foot={previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
