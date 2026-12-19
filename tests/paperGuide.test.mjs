@@ -5,7 +5,7 @@ import { BUILTIN } from '../src/data/services.js'
 import { EN_TRANSIT_SERVICES_CHROME } from '../src/utils/transitServicesI18n.js'
 import {
   PAPER_ISSUERS, PAPER_AUTHORITIES, PAPER_LOOKED, classifyPaper, paperIssuerId, paperIssuer, paperOf, paperFacts,
-  paperAuthority, paperLooked, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN,
+  paperAuthority, paperLooked, paperFeeRows, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN,
 } from '../src/utils/paperGuide.js'
 
 // One paper, three answers (19 Dec 2026): the checklist row opens a page that says where the paper comes from, how
@@ -152,4 +152,24 @@ test('a copy of a document is not the document, and the original is still named'
   const issued = classifyPaper('أصل بطاقة الرقم القومي أو أصل جواز السفر بالنسبة للأجانب')
   assert.equal(issued.kind, 'issued')
   assert.equal(issued.serviceId, 'id-card')
+})
+
+test('a published fee keeps its channel, and an unpublished one stays unpublished', () => {
+  // The lost-ID replacement is published for the online portal only. The paper page shows that one row and not a
+  // counter price nobody publishes.
+  const lost = paperFeeRows('id-lost')
+  assert.equal(lost.length, 1)
+  assert.match(lost[0].price, /175/)
+  assert.match(lost[0].label, /أونلاين/)
+  // The criminal record prints the fee and the martyr stamp as two separate lines: adding them would publish a
+  // figure no page publishes.
+  const record = paperFeeRows('criminal-record')
+  assert.ok(record.some((row) => /42/.test(row.price)))
+  assert.ok(record.some((row) => /طابع/.test(row.label) && /5/.test(row.price)))
+  // A service the authority prices nowhere keeps no rows, and the page says so instead of a number.
+  assert.deepEqual(paperFeeRows('driving'), [])
+  assert.equal(paperFeeRows('no-such-service'), null)
+  const facts = paperFacts({ id: 'driving', office: 'المرور', online: '', steps: [], fees: [{ label: 'x', price: '9' }] })
+  assert.equal(facts.gapFee, true)
+  assert.deepEqual(facts.fees, [])
 })

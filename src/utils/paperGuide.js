@@ -10,6 +10,153 @@ import { docText, docIf, docCondition } from './serviceTemplate.js'
 import { feeRowsForReader } from './feeState.js'
 import { stepsFor } from './servicePapers.js'
 
+// What each service's own page says the paper costs, in the channel it says it for (19 Dec 2026).
+//
+// A fee is not one number. The civil registry counter and the ministry's online portal price the same paper
+// differently, and the criminal record prints the fee and the martyr stamp as two lines on purpose, so a table
+// that added them would publish a figure no page publishes. Each row keeps its channel, and a service the
+// authority prices nowhere keeps no rows at all: the page then says «مفيش رسم منشور» instead of a number.
+// Rows were read on the pages cited in url; the ones that came from the paper research (the registration fees)
+// carry the same source page as the rest of the civil registry table.
+export const PAPER_FEES = {
+  "id-card": {
+    rows: [
+      { label: "الرقم القومي — الاستمارة العادية", price: "50 ج.م", channel: "مكتب السجل المدني" },
+      { label: "الرقم القومي — العاجلة", price: "125 ج.م", channel: "مكتب السجل المدني" },
+      { label: "الرقم القومي — الخاصة", price: "175 ج.م", channel: "مكتب السجل المدني" },
+      { label: "استمارة رقم قومي عادية", price: "50 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+      { label: "استمارة رقم قومي مستعجلة", price: "125 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+      { label: "استمارة رقم قومي فورية", price: "175 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+      { label: "الرقم القومي — عاجل في نفس اليوم", price: "305 ج.م", channel: "مكتب السجل المدني" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "id-lost": {
+    rows: [
+      { label: "بطاقة رقم قومي (بدل فاقد/تالف)", price: "175 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "birth-cert": {
+    rows: [
+      { label: "شهادة الميلاد المميكنة — أول مرة", price: "45 ج.م", channel: "مكتب السجل المدني" },
+      { label: "شهادة الميلاد المميكنة — تاني مرة", price: "25 ج.م", channel: "مكتب السجل المدني" },
+      { label: "شهادة ميلاد مميكنة أول مرة", price: "80 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+      { label: "شهادة ميلاد مميكنة (تاني مرة)", price: "65 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "death-cert": {
+    rows: [
+      { label: "شهادة وفاة مميكنة", price: "65 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+      { label: "قيد الوفاة", price: "25 ج.م", channel: "مكتب الصحة (تبليغ/قيد)" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "marriage-doc": {
+    rows: [
+      { label: "وثيقة زواج مميكنة", price: "70 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+      { label: "قيد الزواج أو الطلاق", price: "40 ج.م", channel: "مكتب الصحة (قيد)" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "family-record": {
+    rows: [
+      { label: "القيد العائلي", price: "25 ج.م", channel: "مكتب السجل المدني" },
+      { label: "قيد عائلي مميكن تاني مرة", price: "65 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+      { label: "قيد فردي مميكن", price: "65 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "address-change": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+  "passport": {
+    rows: [
+      { label: "رسم إصدار جواز السفر المميكن", price: "705 ج.م", channel: "مكتب الجوازات" },
+      { label: "بدل فاقد أو تالف", price: "1155 ج.م", channel: "مكتب الجوازات" },
+      { label: "قيمة الخدمة المميزة", price: "500 ج.م", channel: "خدمة جواز السفر المميز (استخراج واستلام نفس اليوم)" },
+      { label: "قيمة الخدمة العاجلة", price: "100 ج.م", channel: "خدمة جواز السفر العاجل (استلام يوم العمل التالي)" },
+    ],
+    url: "https://moi.gov.eg/passports/home/getpassport/1",
+    readAt: "2026-12-19",
+  },
+  "passport-renew": {
+    rows: [
+      { label: "رسم إصدار الجواز المميكن عند التجديد", price: "705 ج.م", channel: "مكتب الجوازات" },
+      { label: "قيمة الخدمة المميزة", price: "500 ج.م", channel: "خدمة جواز السفر المميز (استخراج واستلام نفس اليوم)" },
+      { label: "قيمة الخدمة العاجلة", price: "100 ج.م", channel: "خدمة جواز السفر العاجل (استلام يوم العمل التالي)" },
+    ],
+    url: "https://moi.gov.eg/passports/home/getpassport/1",
+    readAt: "2026-12-19",
+  },
+  "criminal-record": {
+    rows: [
+      { label: "الصحيفة المميكنة — الرسم", price: "42 ج.م", channel: "مكتب (مميكن)" },
+      { label: "طابع الشهيد", price: "5 ج.م", channel: "مكتب (مميكن)" },
+      { label: "الورقية العاجلة — الرسم", price: "27 ج.م", channel: "مكتب (ورقي عاجل/أحمر)" },
+      { label: "طابع الشهيد", price: "5 ج.م", channel: "مكتب (ورقي عاجل/أحمر)" },
+      { label: "الورقية العادية — الرسم", price: "23 ج.م", channel: "مكتب (ورقي عادي/أخضر)" },
+      { label: "طابع الشهيد", price: "5 ج.م", channel: "مكتب (ورقي عادي/أخضر)" },
+      { label: "المميكنة أونلاين شاملة التوصيل بالبريد", price: "84 ج.م", channel: "أونلاين بالتوصيل للمنزل" },
+      { label: "طابع الشهيد", price: "5 ج.م", channel: "أونلاين بالتوصيل للمنزل" },
+    ],
+    url: "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+    readAt: "2026-12-19",
+  },
+  "integrated-card": {
+    rows: [
+      { label: "رسوم إدارية عند التقديم", price: "50 ج.م", channel: "أونلاين/بنك ناصر أو فوري" },
+      { label: "مبلغ عند استلام البطاقة", price: "110 ج.م", channel: "عند الاستلام" },
+    ],
+    url: "https://www.moss.gov.eg/الأسئلة-الشائعة/",
+    readAt: "2026-12-19",
+  },
+  "driving": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+  "driving-renew": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+  "military-cert": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+  "travel-permit": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+  "work-stub": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+  "ration-card": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+  "insurance": {
+    rows: [],
+    readAt: "2026-12-19",
+    // The authority publishes no tariff for this service; the page must not invent one.
+  },
+}
+
 // Which paper is issued by which service — as ordered rules, not bare keywords (19 Dec 2026).
 //
 // The first version of this table was a list of substrings, and a substring is not a subject: «صورة بطاقة التموين»
@@ -1216,6 +1363,15 @@ export const PAPER_LOOKED = [
   },
 ]
 
+// The published fee rows for a service, in its own channels, or null when the service is not in the table at all.
+// A service the authority prices nowhere is in the table with no rows, which is a different answer from a service
+// nobody priced yet, and the page says the first one.
+export function paperFeeRows(serviceId) {
+  const entry = PAPER_FEES[serviceId]
+  if (!entry) return null
+  return entry.rows.map((row) => ({ label: `${row.channel} — ${row.label}`, price: row.price }))
+}
+
 export function paperLooked(text) {
   const line = String(text || '')
   if (!line) return null
@@ -1238,7 +1394,9 @@ export function paperFacts(issuer, authority = null) {
   const steps = issuer ? stepsFor(issuer, null) : []
   // The authority pages that print a price print it for one channel (civil registry counter, or the online
   // portal), so the row keeps the channel in its own words and the page never moves a figure from one to the other.
-  const fees = issuer ? feeRowsForReader(issuer.fees || [])
+  const published = issuer ? paperFeeRows(issuer.id) : null
+  const fees = issuer
+    ? (published !== null ? published : feeRowsForReader(issuer.fees || []))
     : (authority && String(authority.fee || '').trim() ? [{ label: 'الرسوم على صفحة الجهة', price: String(authority.fee).trim() }] : [])
   return {
     where,
