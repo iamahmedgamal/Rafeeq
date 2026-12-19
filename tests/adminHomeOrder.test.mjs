@@ -65,7 +65,8 @@ test('the usage strip is gone from the home tab, and the three numbers only it c
 })
 
 test('each number is printed once: the downloads tile left the collapsed block it used to hide in', () => {
-  assert.equal(count('تنزيلات APK {launch}'), 1)
+  // 2026-12-19: the label names the number and the launch date moved out of it (the foot says what the count covers).
+  assert.equal(count("at('تنزيلات APK')"), 1)
   assert.equal(count("title={at('إصدارات التطبيق المستخدمة')}"), 1)
 })
 
