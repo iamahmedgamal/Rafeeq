@@ -22,7 +22,12 @@ test('the four headline counters name an unread source instead of printing a das
   // sessions are named under the number instead of subtracted from it. The guarantee is the same one: an unread
   // source ends in «لسه», never a dash and never a zero.
   assert.ok(src.includes("fmtNum(summary.usersGoogle + summary.usersPassword)"))
-  const accountsCard = src.slice(src.indexOf("label={at('حسابات مسجّلة')}"), src.indexOf("label={at('حسابات مسجّلة')}") + 700)
+  // 19 Dec 2026: the label is now chosen by the same test as the value - «حسابات مسجّلة» only when the sign-in split was
+  // read, «كل السجلات» when the card falls back to the whole record count. The needle follows the element, and the
+  // guarantee it protects is unchanged: an unread count still says «لسه».
+  const accountsLabel = "label={at(summarySplit && Number.isFinite(summary.usersPassword) ? 'حسابات مسجّلة' : 'كل السجلات')}"
+  assert.ok(src.includes(accountsLabel), 'the accounts card is where this test thinks it is')
+  const accountsCard = src.slice(src.indexOf(accountsLabel), src.indexOf(accountsLabel) + 700)
   assert.ok(accountsCard.includes("at('لسه')"), 'an unread count still says «لسه»')
   // 2026-12-11: the active-in-30-days tile is gone by the owner's call. `lastSeen >= now-30d` over a nine-day-old
   // collection counted every record (1,235 of 1,236) and read as engagement, so the number was removed rather than

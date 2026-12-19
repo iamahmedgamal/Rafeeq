@@ -247,4 +247,5 @@ export const ADMIN_EN_OVERVIEW = {
   " · {share}%": " · {share}%",
   " · {share}": " · {share}",
   " · من {installs} تثبيت فتح التطبيق{share}": " · of {installs} installs that opened the app{share}",
+  "كل السجلات": "All records",
 }
