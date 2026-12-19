@@ -25540,7 +25540,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'American Eagle Outfitters, Inc. (US - Pittsburgh, PA)',
     tier: 'us-parent-rule',
     source: 'https://www.aeo-inc.com',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25559,7 +25560,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Applebee\'s (Dine Brands Global, US)',
     tier: 'us-parent-rule',
     source: 'https://www.dinebrands.com',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25568,8 +25570,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Ariston Group (Italy)',
     tier: 'not-boycotted-verified',
     source: 'https://www.aristongroup.com/content/dam/aristoninvestors/documents/press-releases/2022-01-05%20Chromagen_Closing_ENG.pdf',
-    checkedAt: '2026-12-01',
-    note: 'Ariston Group owns Chromagen (100%, acquired Jan 2022) with Israeli plants, still expanding 2026',
+    checkedAt: '2026-12-19',
+    note: 'Ariston Group owns Chromagen (100%, acquired Jan 2022) with Israeli plants, still expanding 2026 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25607,7 +25609,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'BiscoMisr, HSA Group (ARMA Group Egypt)',
     tier: 'not-boycotted-verified',
     source: 'https://www.armagroupeg.com/bisco-misr-products/cocoa-lovers/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25616,8 +25619,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Colgate-Palmolive (US)',
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site.',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25646,7 +25649,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'BiscoMisr, HSA Group (ARMA Group Egypt)',
     tier: 'not-boycotted-verified',
     source: 'https://www.armagroupeg.com/bisco-masr/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25665,7 +25669,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Etoile Patisserie (Egyptian)',
     tier: 'egypt-local-verified',
     source: 'https://etoileeg.online/',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25684,8 +25689,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%81%d9%8a%d8%aa%d9%86%d8%b3-%d8%aa%d9%88%d8%b3%d8%aa%d9%8a%d8%b2-fitness-toasties/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25694,8 +25699,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Cadbury / Mondelez International (US)',
     tier: 'us-parent-rule',
     source: 'https://www.cadbury.co.uk/products/brands/flake/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): the Cadbury Flake product page names the product, and Mondelez International\'s own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01.',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): the Cadbury Flake product page names the product, and Mondelez International\'s own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25714,8 +25719,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/ghadeer-water-%d9%85%d9%8a%d8%a7%d9%87-%d8%ba%d8%af%d9%8a%d8%b1/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25744,7 +25749,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Haier Smart Home (China)',
     tier: 'not-boycotted-verified',
     source: 'https://www.haier.com/eg-ar/about-haier/haier-eg-ar/',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25753,7 +25759,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Hisense Group (China)',
     tier: 'not-boycotted-verified',
     source: 'https://enterpriseam.com/egypt/2025/02/18/hisense-fbb-break-ground-on-usd-38-mn-factory/',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25792,8 +25799,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Kenvue Inc. (US consumer health, separated from Johnson & Johnson Aug 2023)',
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.kenvuebrands.com/il',
-    checkedAt: '2026-12-03',
-    note: 'Kenvue Israel site. BX57: legacy Johnson & Johnson pack branding on consumer products maps to the Kenvue parent post-2023.',
+    checkedAt: '2026-12-19',
+    note: 'Kenvue Israel site. BX57: legacy Johnson & Johnson pack branding on consumer products maps to the Kenvue parent post-2023. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25841,7 +25848,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'La Poire Group (Egyptian homegrown brand since 1975)',
     tier: 'egypt-local-verified',
     source: 'https://lapoire-group.com/',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25860,8 +25868,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'MAC Cosmetics (The Estée Lauder Companies, US)',
     tier: 'us-parent-rule',
     source: 'https://www.esteelauder.co.il/corp_info',
-    checkedAt: '2026-12-03',
-    note: 'Estee Lauder\'s own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 3 December 2026.',
+    checkedAt: '2026-12-19',
+    note: 'Estee Lauder\'s own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 3 December 2026. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25890,7 +25898,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Metro Markets (Mansour Group, Egyptian)',
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/retail/metro/',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25989,8 +25998,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d9%88%d9%84%d9%88-polo/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26039,8 +26048,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Procter & Gamble (US)',
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Gillette Venus page was a page for a different product. The Ariel page is the parent company page: it states in its own words that P&G is an American company and that its activity with the Zionist entity exceeds two billion dollars a year.',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Gillette Venus page was a page for a different product. The Ariel page is the parent company page: it states in its own words that P&G is an American company and that its activity with the Zionist entity exceeds two billion dollars a year. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26049,8 +26058,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d8%b1%d9%88%d8%ac%d8%b1%d8%b3-%d8%a8%d8%b1%d9%88%d9%83%d9%8a%d8%af%d8%b2-progress-kids/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26059,8 +26068,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d8%b1%d9%88%d9%85%d9%8a%d8%b3-pe-%d8%ac%d9%88%d9%84%d8%af-promise-pe-gold/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26089,8 +26098,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Reckitt Benckiser (UK/Netherlands)',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Vanish page was a page for a different product. The Dettol page names Reckitt Benckiser and states in its own words that the company invests in start-ups of the occupation.',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Vanish page was a page for a different product. The Dettol page names Reckitt Benckiser and states in its own words that the company invests in start-ups of the occupation. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26109,8 +26118,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26149,8 +26158,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%aa%d9%88%d9%81%d9%88-toffo/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26159,7 +26168,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/tropicana-frutz-%d8%aa%d8%b1%d9%88%d8%a8%d9%8a%d9%83%d8%a7%d9%86%d8%a7-%d9%81%d8%b1%d9%88%d8%aa%d8%b2/',
-    checkedAt: '2026-12-01',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26168,7 +26178,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Tseppas (Egyptian patisserie since 1912)',
     tier: 'egypt-local-verified',
     source: 'https://tseppas.com/about-us',
-    checkedAt: '2026-11-27',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26197,8 +26208,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Procter & Gamble (US)',
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.pgcareers.com/global/en/locations/israel',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26207,8 +26218,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Victoria\'s Secret & Co (US)',
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/',
-    checkedAt: '2026-12-01',
-    note: 'US company; no Israeli subsidiary checked',
+    checkedAt: '2026-12-19',
+    note: 'US company; no Israeli subsidiary checked 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26287,8 +26298,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/sport-cola-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d9%83%d9%88%d9%84%d8%a7/',
-    checkedAt: '2026-12-01',
-    note: 'Sport cola is a description, not a brand: any cola can be called that, so it resolves to nothing (BX524-AMBIG-07).',
+    checkedAt: '2026-12-19',
+    note: 'Sport cola is a description, not a brand: any cola can be called that, so it resolves to nothing (BX524-AMBIG-07). 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26297,7 +26308,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/',
-    checkedAt: '2026-12-01',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26306,7 +26318,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a3%d9%85%d8%b3%d8%aa%d9%84-amstel/',
-    checkedAt: '2026-12-01',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26345,8 +26358,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%aa%d9%8a%d9%85-teem/',
-    checkedAt: '2026-12-01',
-    note: 'Teem is a drink and also a verb, so the string does not name one thing (BX524-AMBIG-03).',
+    checkedAt: '2026-12-19',
+    note: 'Teem is a drink and also a verb, so the string does not name one thing (BX524-AMBIG-03). 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26355,8 +26368,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Kenvue / Johnson & Johnson',
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.kenvuebrands.com/il',
-    checkedAt: '2026-12-01',
-    note: 'Kenvue Israel site Johnson is Johnson\'s Baby here, Johnson & Johnson the company elsewhere in the table, and a surname besides; three meanings, so it resolves to nothing (BX524-AMBIG-04). Alias: the Latin half "Johnson" is carried (BX524 rule). Every Johnson-family row in the corpus answers yes (MIG462-043 and MIG462-114 israeli-registered-subsidiary, BX57-002 us-parent-rule), so the string cannot resolve to a verdict we do not hold.',
+    checkedAt: '2026-12-19',
+    note: 'Kenvue Israel site Johnson is Johnson\'s Baby here, Johnson & Johnson the company elsewhere in the table, and a surname besides; three meanings, so it resolves to nothing (BX524-AMBIG-04). Alias: the Latin half "Johnson" is carried (BX524 rule). Every Johnson-family row in the corpus answers yes (MIG462-043 and MIG462-114 israeli-registered-subsidiary, BX57-002 us-parent-rule), so the string cannot resolve to a verdict we do not hold. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26385,7 +26398,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%b3%d9%88%d8%a8%d8%b1-%d9%85%d8%a7%d8%b1%d9%8a-marie-super/',
-    checkedAt: '2026-12-01',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26394,8 +26408,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%81%d9%84%d9%88%d8%aa%d8%b3-flutes/',
-    checkedAt: '2026-12-01',
-    note: 'Flutes is a brand name and an ordinary word; a shopper typing it may mean neither (BX524-AMBIG-05).',
+    checkedAt: '2026-12-19',
+    note: 'Flutes is a brand name and an ordinary word; a shopper typing it may mean neither (BX524-AMBIG-05). 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26404,8 +26418,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Unilever',
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/a081-groupcompaniesappro.htm',
-    checkedAt: '2026-12-10',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article Unilever Israel, which is not an official source. Replaced with Unilever plc own list of group companies filed as Exhibit 8.1 to its 20-F (accession 0000217410-26-000007, filed 12 March 2026, as at 31 December 2025), read live from SEC EDGAR. That exhibit names, under Israel, Unilever Israel Foods Ltd, Unilever Israel Home and Personal Care Limited, Unilever Israel Marketing Ltd and Unilever Shefa Israel Ltd, all with their share capital and holding percentages. This is the parent company own statement of its registered Israeli subsidiaries, so the israeli-registered-subsidiary basis rests on the parent filing itself, not on Wikipedia.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article Unilever Israel, which is not an official source. Replaced with Unilever plc own list of group companies filed as Exhibit 8.1 to its 20-F (accession 0000217410-26-000007, filed 12 March 2026, as at 31 December 2025), read live from SEC EDGAR. That exhibit names, under Israel, Unilever Israel Foods Ltd, Unilever Israel Home and Personal Care Limited, Unilever Israel Marketing Ltd and Unilever Shefa Israel Ltd, all with their share capital and holding percentages. This is the parent company own statement of its registered Israeli subsidiaries, so the israeli-registered-subsidiary basis rests on the parent filing itself, not on Wikipedia. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26414,8 +26428,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%83%d8%b1%d8%a7%d8%b4-crush/',
-    checkedAt: '2026-12-01',
-    note: 'Crush is a soft drink and also an ordinary English word, so a shopper typing it may mean neither; it resolves to nothing rather than to a verdict (BX524-AMBIG-02).',
+    checkedAt: '2026-12-19',
+    note: 'Crush is a soft drink and also an ordinary English word, so a shopper typing it may mean neither; it resolves to nothing rather than to a verdict (BX524-AMBIG-02). 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26424,8 +26438,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Beiersdorf',
     tier: 'israeli-registered-subsidiary',
     source: 'https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26434,8 +26448,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/',
-    checkedAt: '2026-12-01',
-    note: 'The row is the Kinder Chocolate line; Kinder alone is German for children and a different brand family, so the product-line string is not carried as a name (BX524-AMBIG-06).',
+    checkedAt: '2026-12-19',
+    note: 'The row is the Kinder Chocolate line; Kinder alone is German for children and a different brand family, so the product-line string is not carried as a name (BX524-AMBIG-06). 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {

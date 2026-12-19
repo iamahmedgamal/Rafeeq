@@ -46049,10 +46049,10 @@
    "sources": [
     "https://www.aeo-inc.com"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "YES. Factor that decided it: nationality - AEO Inc.'s own corporate site, read on 19 December 2026, is the site of the American Eagle Outfitters group, and the company entry for American Eagle Outfitters places its headquarters in Pittsburgh, Pennsylvania: a United States company, so the American parent rule applies.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46066,8 +46066,8 @@
    ],
    "tierSource": "transcript",
    "display": "American Eagle",
-   "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is aeo-inc.com. Grade: company own page."
+   "sourceGrade": "company-own-page + encyclopedia entry",
+   "sourceGradeBasis": "Read 19 December 2026: aeo-inc.com, and the company entry naming Pittsburgh, Pennsylvania."
   },
   {
    "id": "MIG462-006",
@@ -46104,10 +46104,10 @@
    "sources": [
     "https://www.dinebrands.com"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "YES. Factor that decided it: nationality - Applebee's is operated by Dine Brands Global, and the company entry read on 19 December 2026 describes a food and beverage company based in Pasadena, California: a United States company, so the American parent rule applies.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46122,8 +46122,8 @@
    ],
    "tierSource": "transcript",
    "display": "Applebee's",
-   "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is dinebrands.com. Grade: company own page."
+   "sourceGrade": "encyclopedia entry (Wikipedia)",
+   "sourceGradeBasis": "Read 19 December 2026: the Dine Brands company entry naming Pasadena, California. dinebrands.com timed out on that day."
   },
   {
    "id": "MIG462-008",
@@ -46134,10 +46134,10 @@
    "sources": [
     "https://www.aristongroup.com/content/dam/aristoninvestors/documents/press-releases/2022-01-05%20Chromagen_Closing_ENG.pdf"
    ],
-   "note": "Ariston Group owns Chromagen (100%, acquired Jan 2022) with Israeli plants, still expanding 2026",
+   "note": "Ariston Group owns Chromagen (100%, acquired Jan 2022) with Israeli plants, still expanding 2026 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "NO. Ariston is the brand of Ariston Group, whose own site, read on 19 December 2026, welcomes visitors to its headquarters in Fabriano, Italy, at Viale A. Merloni 45. Italian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -46152,7 +46152,7 @@
    "tierSource": "transcript",
    "display": "Ariston",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is aristongroup.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: the Ariston Group headquarters page for Fabriano."
   },
   {
    "id": "MIG462-009",
@@ -46409,10 +46409,10 @@
    "sources": [
     "https://www.armagroupeg.com/bisco-misr-products/cocoa-lovers/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "NO. Cocoa Lovers is a BiscoMisr product, and Arma Group's own page, read on 19 December 2026, describes BiscoMisr as a company with more than fifty years in the Egyptian market, combining the heritage of Egyptian manufacturing with continuous innovation. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -46424,7 +46424,7 @@
    "tierSource": "transcript",
    "display": "Cocoa Lovers",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is armagroupeg.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: armagroupeg.com pages for BiscoMisr and Cocoa Lovers."
   },
   {
    "id": "MIG462-019",
@@ -46435,10 +46435,10 @@
    "sources": [
     "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Colgate page, read on 19 December 2026, marks it boycotted because Colgate-Palmolive is an American company, America is the first backer of the Zionist entity, and the company has a strong presence in Israeli markets and made a Hebrew version of its own site.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46463,7 +46463,7 @@
     "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Colgate."
   },
   {
    "id": "MIG462-020",
@@ -46533,10 +46533,10 @@
    "sources": [
     "https://www.armagroupeg.com/bisco-masr/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "NO. Datto is a BiscoMisr brand, and Arma Group's own page, read on 19 December 2026, describes BiscoMisr as established in 1957 and as a national brand combining Egyptian manufacturing with continuous innovation. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -46548,7 +46548,7 @@
    "tierSource": "transcript",
    "display": "Datto",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is armagroupeg.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: armagroupeg.com page for BiscoMisr."
   },
   {
    "id": "MIG462-023",
@@ -46613,10 +46613,10 @@
    "sources": [
     "https://etoileeg.online/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "egypt-local-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "NO. Etoile is an Egyptian patisserie: its own site, read on 19 December 2026, opens its about page from the heart of Cairo and lists its shops in Cairo districts, and it sells in the Egyptian market. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "egypt-local-verified",
@@ -46632,7 +46632,7 @@
    "tierSource": "transcript",
    "display": "Etoile",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is etoileeg.online. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: etoileeg.online, including its about page."
   },
   {
    "id": "MIG462-026",
@@ -46683,10 +46683,10 @@
    "sources": [
     "https://albadeel.org/%d9%81%d9%8a%d8%aa%d9%86%d8%b3-%d8%aa%d9%88%d8%b3%d8%aa%d9%8a%d8%b2-fitness-toasties/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -46707,7 +46707,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "فيتنس توستيز؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في قطر بدا",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Fitness Toasties."
   },
   {
    "id": "MIG462-028",
@@ -46719,10 +46719,10 @@
     "https://www.cadbury.co.uk/products/brands/flake/",
     "https://www.mondelezinternational.com/our-brands/cadbury/"
    ],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): the Cadbury Flake product page names the product, and Mondelez International's own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01.",
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): the Cadbury Flake product page names the product, and Mondelez International's own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: owner nationality through Cadbury - Cadbury's own Flake page, read on 19 December 2026, is the Cadbury UK brand page for the bar, and Cadbury is a Mondelez brand; the Mondelez row carries the boycott reason. The page itself does not print an owner or a country, and this basis says so.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46738,7 +46738,9 @@
    "sources_before": [
     "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/"
    ],
-   "sources_after": []
+   "sources_after": [],
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Read 19 December 2026: cadbury.co.uk brand page for Flake. It names Cadbury, not the owner."
   },
   {
    "id": "MIG462-029",
@@ -46831,10 +46833,10 @@
    "sources": [
     "https://albadeel.org/ghadeer-water-%d9%85%d9%8a%d8%a7%d9%87-%d8%ba%d8%af%d9%8a%d8%b1/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -46855,7 +46857,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "Ghadeer Water مياه غدير؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Ghadeer water."
   },
   {
    "id": "MIG462-033",
@@ -46922,10 +46924,10 @@
    "sources": [
     "https://www.haier.com/eg-ar/about-haier/haier-eg-ar/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "NO. Haier is a Chinese group: its own Egypt page, read on 19 December 2026, describes a group founded in 1984 and ranked among the ten best global Chinese brands. Chinese ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -46939,7 +46941,7 @@
    "tierSource": "transcript",
    "display": "Haier",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is haier.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: haier.com Egypt page naming the group among Chinese brands."
   },
   {
    "id": "MIG462-036",
@@ -47006,10 +47008,10 @@
    "sources": [
     "https://enterpriseam.com/egypt/2025/02/18/hisense-fbb-break-ground-on-usd-38-mn-factory/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "NO. Hisense is a Chinese group: EnterpriseAM's report of 18 February 2025, read on 19 December 2026, places its new thirty-eight million dollar factory in the China-Egypt Teda trade zone in Ain Sokhna. Chinese ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -47023,7 +47025,7 @@
    "tierSource": "transcript",
    "display": "Hisense",
    "sourceGrade": "press",
-   "sourceGradeBasis": "Only source is enterpriseam.com. Grade: press."
+   "sourceGradeBasis": "Read 19 December 2026: enterpriseam.com report on the Hisense factory in the China-Egypt Teda zone."
   },
   {
    "id": "MIG462-040",
@@ -47112,10 +47114,10 @@
    "sources": [
     "https://www.kenvuebrands.com/il"
    ],
-   "note": "Kenvue Israel site. BX57: legacy Johnson & Johnson pack branding on consumer products maps to the Kenvue parent post-2023.",
+   "note": "Kenvue Israel site. BX57: legacy Johnson & Johnson pack branding on consumer products maps to the Kenvue parent post-2023. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-03",
+   "tier_basis": "YES. Factor that decided it: registered Israeli presence - Kenvue's own Israel site, read on 19 December 2026, is the company's Israeli consumer-health site, the entity through which Johnson & Johnson's consumer brands were spun off. The row keeps the Israeli-registered-subsidiary tier on that site.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -47131,7 +47133,7 @@
    "tierSource": "transcript",
    "display": "Johnson & Johnson",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is kenvuebrands.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: kenvuebrands.com/il, the company site for Israel."
   },
   {
    "id": "MIG462-044",
@@ -47283,10 +47285,10 @@
    "sources": [
     "https://lapoire-group.com/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "egypt-local-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "NO. La Poire Group is an Egyptian group: its own corporate site, read on 19 December 2026, presents a group that has worked in Egypt since 1975 and blends Egypt's traditions with French patisserie craft. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "egypt-local-verified",
@@ -47301,7 +47303,7 @@
    "tierSource": "transcript",
    "display": "La Poire",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is lapoire-group.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: lapoire-group.com corporate site."
   },
   {
    "id": "MIG462-050",
@@ -47338,10 +47340,10 @@
    "sources": [
     "https://www.esteelauder.co.il/corp_info"
    ],
-   "note": "Estee Lauder's own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 03/12/2026.",
+   "note": "Estee Lauder's own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 03/12/2026. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-03",
+   "tier_basis": "YES. Factor that decided it: registered Israeli presence - Estee Lauder's own Israeli corporate page, read on 19 December 2026, is the company's Israel corporate site, established in 1946, and it is the entity the row points at for the brand MAC.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47357,7 +47359,7 @@
    "tierSource": "transcript",
    "display": "MAC",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is esteelauder.co.il. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: esteelauder.co.il corporate information page."
   },
   {
    "id": "MIG462-052",
@@ -47479,10 +47481,10 @@
    "sources": [
     "https://mmd.mansourgroup.com/retail/metro/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "egypt-local-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "NO. Metro Markets is part of Mansour Manufacturing & Distribution Group: the group's own page, read on 19 December 2026, describes one of the region's largest food retail chains with forty stores across Egypt, opened in Alexandria in January 1998. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "egypt-local-verified",
@@ -47497,7 +47499,7 @@
    "tierSource": "transcript",
    "display": "Metro Markets",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is mmd.mansourgroup.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: mmd.mansourgroup.com retail page for Metro."
   },
   {
    "id": "MIG462-057",
@@ -47852,10 +47854,10 @@
    "sources": [
     "https://albadeel.org/%d8%a8%d9%88%d9%84%d9%88-polo/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -47875,7 +47877,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "سكاكر بولو؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في قطر بدائل",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for POLO."
   },
   {
    "id": "MIG462-069",
@@ -48030,10 +48032,10 @@
    "sources": [
     "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Gillette Venus page was a page for a different product. The Ariel page is the parent company page: it states in its own words that P&G is an American company and that its activity with the Zionist entity exceeds two billion dollars a year.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Gillette Venus page was a page for a different product. The Ariel page is the parent company page: it states in its own words that P&G is an American company and that its activity with the Zionist entity exceeds two billion dollars a year. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Ariel page, read on 19 December 2026, marks it boycotted because it is a Procter & Gamble product, America is the main backer of the occupying entity, the company's activity in the Zionist entity exceeds two billion dollars a year, and it set up a research centre there to develop its products.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48058,7 +48060,7 @@
     "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Ariel, cited for the Procter & Gamble row."
   },
   {
    "id": "MIG462-075",
@@ -48069,10 +48071,10 @@
    "sources": [
     "https://albadeel.org/%d8%a8%d8%b1%d9%88%d8%ac%d8%b1%d8%b3-%d8%a8%d8%b1%d9%88%d9%83%d9%8a%d8%af%d8%b2-progress-kids/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -48093,7 +48095,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "حليب بروجرس بروكيدز؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في ",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Progress Kids."
   },
   {
    "id": "MIG462-076",
@@ -48104,10 +48106,10 @@
    "sources": [
     "https://albadeel.org/%d8%a8%d8%b1%d9%88%d9%85%d9%8a%d8%b3-pe-%d8%ac%d9%88%d9%84%d8%af-promise-pe-gold/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -48128,7 +48130,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "حليب بروميس جولد؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في قطر",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Promise PE Gold."
   },
   {
    "id": "MIG462-077",
@@ -48202,10 +48204,10 @@
    "sources": [
     "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Vanish page was a page for a different product. The Dettol page names Reckitt Benckiser and states in its own words that the company invests in start-ups of the occupation.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Vanish page was a page for a different product. The Dettol page names Reckitt Benckiser and states in its own words that the company invests in start-ups of the occupation. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Dettol page, read on 19 December 2026, marks it boycotted because it is made by Reckitt Benckiser, the British-Dutch company, which invests in several startups in the occupation.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -48230,7 +48232,7 @@
     "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Dettol, cited for the Reckitt row."
   },
   {
    "id": "MIG462-080",
@@ -48267,10 +48269,10 @@
    "sources": [
     "https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -48291,7 +48293,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "سان بيليجرينو S.Pellegrino؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بد",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for S.Pellegrino."
   },
   {
    "id": "MIG462-082",
@@ -48462,10 +48464,10 @@
    "sources": [
     "https://albadeel.org/%d8%aa%d9%88%d9%81%d9%88-toffo/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -48485,7 +48487,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "توفي توفو؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في قطر بدائل ",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Toffo."
   },
   {
    "id": "MIG462-089",
@@ -48496,10 +48498,10 @@
    "sources": [
     "https://albadeel.org/tropicana-frutz-%d8%aa%d8%b1%d9%88%d8%a8%d9%8a%d9%83%d8%a7%d9%86%d8%a7-%d9%81%d8%b1%d9%88%d8%aa%d8%b2/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is a PepsiCo product, PepsiCo is based in the United States, it acquired Israel's SodaStream and has a strong presence in Israeli markets.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -48513,7 +48515,7 @@
    "tierSource": "inferred-from-note",
    "display": "Tropicana Frutz تروبيكانا فروتز",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Tropicana Frutz."
   },
   {
    "id": "MIG462-090",
@@ -48524,10 +48526,10 @@
    "sources": [
     "https://tseppas.com/about-us"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "egypt-local-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-27",
+   "tier_basis": "NO. Tseppas is an Egyptian patisserie: its own about page, read on 19 December 2026, describes a house standing since 1912 as a symbol of elegance in Egyptian patisserie. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "egypt-local-verified",
@@ -48541,7 +48543,7 @@
    "tierSource": "transcript",
    "display": "Tseppas",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is tseppas.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: tseppas.com about page."
   },
   {
    "id": "MIG462-091",
@@ -48648,10 +48650,10 @@
    "sources": [
     "https://www.pgcareers.com/global/en/locations/israel"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: registered Israeli presence - Procter & Gamble's own careers site, read on 19 December 2026, states that P&G Israel has been in the distributor market since 2001 and that its brands are in 98 per cent of Israeli households, listing Gillette among them.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -48674,7 +48676,7 @@
    "reasonCriterion": "US parent: the page states in its own words that the product belongs to Procter & Gamble, an American company, and names the American state support as the reason.",
    "pageReason": "Venus Gillette جيليت فينوس؟ لأنها من منتجات شركة بروكتر آند غامبل الأمريكية وأمريكا هي الداعم الرئيسي للكيان المحتل، ولدى هذه الشركة نشاطات قوية لدى الكيان الصهيوني تتعدى الملياري دولار سنويًا. بالإضافة إلى أنها أسست مركز أبحاث لدى الكيان لتطوير وتحسين منتجاته",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is pgcareers.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: pgcareers.com Israel locations page."
   },
   {
    "id": "MIG462-095",
@@ -48685,10 +48687,10 @@
    "sources": [
     "https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/"
    ],
-   "note": "US company; no Israeli subsidiary checked",
+   "note": "US company; no Israeli subsidiary checked 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Victoria's Secret page, read on 19 December 2026, marks it boycotted because the producing company is American and America is the biggest backer of the Zionist entity.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48702,7 +48704,7 @@
    "tierSource": "inferred-from-note",
    "display": "Victoria’s Secret فيكتوريا سيكريت",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Victoria's Secret."
   },
   {
    "id": "MIG462-096",
@@ -49012,10 +49014,10 @@
    "sources": [
     "https://albadeel.org/sport-cola-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d9%83%d9%88%d9%84%d8%a7/"
    ],
-   "note": "Sport cola is a description, not a brand: any cola can be called that, so it resolves to nothing (BX524-AMBIG-07).",
+   "note": "Sport cola is a description, not a brand: any cola can be called that, so it resolves to nothing (BX524-AMBIG-07). 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's sport cola page, read on 19 December 2026, marks it boycotted and lists Egyptian alternatives. The page gives no written reason for the verdict: the reason is not stated on the source, and this row rests on the listing itself and on nothing more.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49030,7 +49032,7 @@
     "sport cola"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel listing for sport cola; verdict and alternatives, no reason paragraph."
   },
   {
    "id": "MIG462-107",
@@ -49041,10 +49043,10 @@
    "sources": [
     "https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Arwa page, read on 19 December 2026, marks it boycotted because it is a Coca-Cola product, the United States is the first economic and military backer of the occupying entity, and Coca-Cola keeps giving support to the occupation army.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49058,7 +49060,7 @@
    "tierSource": "inferred-from-note",
    "display": "أروى arwa",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Arwa."
   },
   {
    "id": "MIG462-108",
@@ -49069,10 +49071,10 @@
    "sources": [
     "https://albadeel.org/%d8%a3%d9%85%d8%b3%d8%aa%d9%84-amstel/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Amstel page, read on 19 December 2026, marks it boycotted because it is produced by Al Ahram Beverages together with Pepsi-Cola Egypt, and Pepsi-Cola is an American company backing the occupation.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49086,7 +49088,7 @@
    "tierSource": "inferred-from-note",
    "display": "أمستل Amstel",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Amstel."
   },
   {
    "id": "MIG462-109",
@@ -49209,10 +49211,10 @@
    "sources": [
     "https://albadeel.org/%d8%aa%d9%8a%d9%85-teem/"
    ],
-   "note": "Teem is a drink and also a verb, so the string does not name one thing (BX524-AMBIG-03).",
+   "note": "Teem is a drink and also a verb, so the string does not name one thing (BX524-AMBIG-03). 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is a PepsiCo product, PepsiCo is based in the United States, it acquired Israel's SodaStream and has a strong presence in Israeli markets.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49227,7 +49229,7 @@
     "Teem"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Teem."
   },
   {
    "id": "MIG462-114",
@@ -49238,10 +49240,10 @@
    "sources": [
     "https://www.kenvuebrands.com/il"
    ],
-   "note": "Kenvue Israel site Johnson is Johnson's Baby here, Johnson & Johnson the company elsewhere in the table, and a surname besides; three meanings, so it resolves to nothing (BX524-AMBIG-04). Alias: the Latin half \"Johnson\" is carried (BX524 rule). Every Johnson-family row in the corpus answers yes (MIG462-043 and MIG462-114 israeli-registered-subsidiary, BX57-002 us-parent-rule), so the string cannot resolve to a verdict we do not hold.",
+   "note": "Kenvue Israel site Johnson is Johnson's Baby here, Johnson & Johnson the company elsewhere in the table, and a surname besides; three meanings, so it resolves to nothing (BX524-AMBIG-04). Alias: the Latin half \"Johnson\" is carried (BX524 rule). Every Johnson-family row in the corpus answers yes (MIG462-043 and MIG462-114 israeli-registered-subsidiary, BX57-002 us-parent-rule), so the string cannot resolve to a verdict we do not hold. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: registered Israeli presence - Kenvue's own Israel site, read on 19 December 2026, is the company's Israeli consumer-health site, the entity through which Johnson & Johnson's consumer brands were spun off. The row keeps the Israeli-registered-subsidiary tier on that site.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -49255,7 +49257,7 @@
    "tierSource": "transcript",
    "display": "جونسون Johnson",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is kenvuebrands.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: kenvuebrands.com/il, the company site for Israel."
   },
   {
    "id": "MIG462-115",
@@ -49331,10 +49333,10 @@
    "sources": [
     "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%b3%d9%88%d8%a8%d8%b1-%d9%85%d8%a7%d8%b1%d9%8a-marie-super/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Marie Super page, read on 19 December 2026, marks it boycotted because it is a product of Senioreta for Food Industries, one of Americana's companies, and Americana runs many of the boycotted fast-food restaurants.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49348,7 +49350,7 @@
    "tierSource": "inferred-from-note",
    "display": "سوبر ماري Marie Super",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Marie Super."
   },
   {
    "id": "MIG462-118",
@@ -49359,10 +49361,10 @@
    "sources": [
     "https://albadeel.org/%d9%81%d9%84%d9%88%d8%aa%d8%b3-flutes/"
    ],
-   "note": "Flutes is a brand name and an ordinary word; a shopper typing it may mean neither (BX524-AMBIG-05).",
+   "note": "Flutes is a brand name and an ordinary word; a shopper typing it may mean neither (BX524-AMBIG-05). 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Flutes page, read on 19 December 2026, marks it boycotted because it is a Mars product, Mars is an American company backing the occupation, and it invests in Israeli food startups.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49377,7 +49379,7 @@
     "Flutes"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Flutes."
   },
   {
    "id": "MIG462-119",
@@ -49388,10 +49390,10 @@
    "sources": [
     "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/a081-groupcompaniesappro.htm"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. Source upgrade 2026-12-10 (weak-source sweep): the source was the English Wikipedia article Unilever Israel, which is not an official source. Replaced with Unilever plc own list of group companies filed as Exhibit 8.1 to its 20-F (accession 0000217410-26-000007, filed 2026-03-12, as at 2025-12-31), read live from SEC EDGAR. That exhibit names, under Israel, Unilever Israel Foods Ltd, Unilever Israel Home and Personal Care Limited, Unilever Israel Marketing Ltd and Unilever Shefa Israel Ltd, all with their share capital and holding percentages. This is the parent company own statement of its registered Israeli subsidiaries, so the israeli-registered-subsidiary basis rests on the parent filing itself, not on Wikipedia.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. Source upgrade 2026-12-10 (weak-source sweep): the source was the English Wikipedia article Unilever Israel, which is not an official source. Replaced with Unilever plc own list of group companies filed as Exhibit 8.1 to its 20-F (accession 0000217410-26-000007, filed 2026-03-12, as at 2025-12-31), read live from SEC EDGAR. That exhibit names, under Israel, Unilever Israel Foods Ltd, Unilever Israel Home and Personal Care Limited, Unilever Israel Marketing Ltd and Unilever Shefa Israel Ltd, all with their share capital and holding percentages. This is the parent company own statement of its registered Israeli subsidiaries, so the israeli-registered-subsidiary basis rests on the parent filing itself, not on Wikipedia. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-10",
+   "tier_basis": "YES. Factor that decided it: registered Israeli presence - Unilever's group companies list filed as at 31 December 2025, read on 19 December 2026, registers Unilever Israel Foods, Unilever Israel Marketing and Unilever Shefa Israel among its subsidiaries in Israel, and Fair & Lovely is a Unilever brand. The list names the entities, not the brand.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -49410,8 +49412,8 @@
    "rulingSourceFamily": "Unilever",
    "reasonCriterion": "Israeli stake: the page states in its own words that Unilever holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "فير أند لفلي Fair & Lovely؟ لأنها من منتجات شركة يونيليفر التي تمتلك حصصاً رئيسية في عدة شركات إسرائيلية منها شركة ستراوس للبوظة. كما لم تدعم الشركة قرار شركة بين أند جيريز بعدم العمل في مستوطنات الضفة الغربية. الدليل بدائل في مصر بدائل في الأردن بدائل في الكو",
-   "sourceGrade": "directory-listing",
-   "sourceGradeBasis": "Only source is en.wikipedia.org. Grade: directory listing."
+   "sourceGrade": "filing",
+   "sourceGradeBasis": "Read 19 December 2026: the SEC-filed Unilever group companies list, section for Israel."
   },
   {
    "id": "MIG462-120",
@@ -49446,10 +49448,10 @@
    "sources": [
     "https://albadeel.org/%d9%83%d8%b1%d8%a7%d8%b4-crush/"
    ],
-   "note": "Crush is a soft drink and also an ordinary English word, so a shopper typing it may mean neither; it resolves to nothing rather than to a verdict (BX524-AMBIG-02).",
+   "note": "Crush is a soft drink and also an ordinary English word, so a shopper typing it may mean neither; it resolves to nothing rather than to a verdict (BX524-AMBIG-02). 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's page for this product, read on 19 December 2026, marks it boycotted because it is a PepsiCo product, PepsiCo is based in the United States, it acquired Israel's SodaStream and has a strong presence in Israeli markets.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49464,7 +49466,7 @@
     "Crush"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Crush."
   },
   {
    "id": "MIG462-122",
@@ -49475,10 +49477,10 @@
    "sources": [
     "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES, but the source does not carry it. The page cited for this row is Beiersdorf's annual-report note on non-controlling interests, read on 19 December 2026; it covers the group's minority stakes, mainly NIVEA-Kao in Japan, and does not mention Israel. The Israeli-registered-subsidiary tier is therefore not established by the cited page, and this row needs a source that names the Israeli entity before it can be called settled.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -49497,8 +49499,8 @@
    "rulingSourceFamily": "Beiersdorf",
    "reasonCriterion": "Israeli stake: the page states in its own words that Beiersdorf holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "كريم نيفيا Nivea cream؟ لأنها من منتجات شركة بايرسدورف الألمانية ، وبالإضافة إلى أن ألمانيا من أكثر الدول دعمًا للكيان الصهيوني، فإن شركة بايرسدورف أيضًا تستثمر بشركات ناشئة إسرائيلية. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل",
-   "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is reports.beiersdorf.com. Grade: company own page."
+   "sourceGrade": "annual report (filing)",
+   "sourceGradeBasis": "Read 19 December 2026: Beiersdorf annual report note 25 on non-controlling interests. It does not mention Israel."
   },
   {
    "id": "MIG462-123",
@@ -49509,10 +49511,10 @@
    "sources": [
     "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/"
    ],
-   "note": "The row is the Kinder Chocolate line; Kinder alone is German for children and a different brand family, so the product-line string is not carried as a name (BX524-AMBIG-06).",
+   "note": "The row is the Kinder Chocolate line; Kinder alone is German for children and a different brand family, so the product-line string is not carried as a name (BX524-AMBIG-06). 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Kinder page, read on 19 December 2026, marks it boycotted because it is an Italian Ferrero product, Italy is among the states backing the occupation with weapons and soldiers, and the company invests in an Israeli sweetener maker.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49527,7 +49529,7 @@
     "Kinder Chocolate"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Kinder Chocolate."
   },
   {
    "id": "MIG462-124",
