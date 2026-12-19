@@ -21,7 +21,11 @@ const WEB_FILES = [
   'src/utils/failureText.js', 'src/utils/planPricing.js', 'src/utils/proLogic.js',
 ]
 const NATIVE_ROOT = '../../native-widgets/app/src/main/java/eg/rafeeq/app'
-const nativeDir = d => fs.readdirSync(new URL(`${NATIVE_ROOT}/${d}/`, import.meta.url), { recursive: true })
+const NATIVE_MISSING = !fs.existsSync(new URL(NATIVE_ROOT, import.meta.url))
+// The native half lives in a sibling checkout that is not always present next to this repo. When it is absent the
+// test says so and skips, instead of passing on the web half alone or crashing the whole file.
+const SKIP_NATIVE = 'the native-widgets checkout is not next to this repo, so the native half is not checked'
+const nativeDir = d => NATIVE_MISSING ? [] : fs.readdirSync(new URL(`${NATIVE_ROOT}/${d}/`, import.meta.url), { recursive: true })
   .filter(f => String(f).endsWith('.kt')).map(f => `${d}/${f}`)
 const NATIVE_FILES = [
   'util/FailureText.kt', ...nativeDir('pro'), ...nativeDir('abroad'), 'lanes/AbroadLane.kt',
@@ -72,7 +76,7 @@ function literals(text, jsx = false) {
   return out
 }
 
-test('every Pro/travel/util-error chrome string in web + native has an English entry', () => {
+test('every Pro/travel/util-error chrome string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const dictNorm = new Set([
     ...Object.keys(EN_PRO_TRAVEL_CHROME).map(norm),
     ...Object.keys(EN_TRANSIT_SERVICES_CHROME).map(norm),
@@ -108,7 +112,7 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(proTravelText('en', 'سفر وفلوس'), 'Travel and money')
 })
 
-test('native mirror carries the same entries as the web dictionary', () => {
+test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProTravelChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
@@ -116,7 +120,7 @@ test('native mirror carries the same entries as the web dictionary', () => {
   for (const [ar, en] of pairs) assert.equal(EN_PRO_TRAVEL_CHROME[ar], en, `native/web drift: ${ar}`)
 })
 
-test('wiring: display sites call the dictionary, stored values stay Arabic', () => {
+test('wiring: display sites call the dictionary, stored values stay Arabic', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const read = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
   const readNative = f => fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8')
   assert.match(read('src/components/ProGate.jsx'), /pt\('ميزة رفيق Pro'\)/)

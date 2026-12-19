@@ -19,8 +19,12 @@ const WEB_FILES = [
   'src/utils/communityProfile.js',
 ]
 const NATIVE_ROOT = '../../native-widgets/app/src/main/java/eg/rafeeq/app'
+const NATIVE_MISSING = !fs.existsSync(new URL(NATIVE_ROOT, import.meta.url))
+// The native half lives in a sibling checkout that is not always present next to this repo. When it is absent the
+// test says so and skips, instead of passing on the web half alone or crashing the whole file.
+const SKIP_NATIVE = 'the native-widgets checkout is not next to this repo, so the native half is not checked'
 const NATIVE_FILES = [
-  ...fs.readdirSync(new URL(`${NATIVE_ROOT}/community/ui/`, import.meta.url))
+  ...(fs.existsSync(new URL(`${NATIVE_ROOT}/community/ui/`, import.meta.url)) ? fs.readdirSync(new URL(`${NATIVE_ROOT}/community/ui/`, import.meta.url)) : [])
     .filter(f => f.endsWith('.kt')).map(f => `community/ui/${f}`),
   'community/CommunityLogic.kt', 'community/PostDraft.kt',
   'community/RankSvg.kt', 'community/CommunityData.kt',
@@ -56,7 +60,7 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every community UI string in web + native has an English entry', () => {
+test('every community UI string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const dictNorm = new Set(Object.keys(EN_COMMUNITY).map(norm))
   const missing = []
   let checked = 0
@@ -94,7 +98,7 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(ct('إلغاء'), 'إلغاء') // no saved language in node: Arabic unchanged
 })
 
-test('native mirror carries the same entries as the web dictionary', () => {
+test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/CommunityChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])

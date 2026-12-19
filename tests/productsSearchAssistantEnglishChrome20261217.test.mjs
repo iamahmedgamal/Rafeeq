@@ -17,6 +17,10 @@ const WEB_FILES = [
   'src/utils/assistantGuidance.js', 'src/utils/globalSearch.js', 'src/utils/barcodeMiss.js',
 ]
 const NATIVE_ROOT = '../../native-widgets/app/src/main/java/eg/rafeeq/app'
+const NATIVE_MISSING = !fs.existsSync(new URL(NATIVE_ROOT, import.meta.url))
+// The native half lives in a sibling checkout that is not always present next to this repo. When it is absent the
+// test says so and skips, instead of passing on the web half alone or crashing the whole file.
+const SKIP_NATIVE = 'the native-widgets checkout is not next to this repo, so the native half is not checked'
 const NATIVE_FILES = [
   'products/ui/ProductsScreen.kt', 'products/ui/ProductSheet.kt', 'products/ui/BarcodeScan.kt',
   'products/ui/ProductImage.kt', 'products/ui/BundledMarks.kt', 'search/ui/SearchSheet.kt',
@@ -137,7 +141,7 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every products/search/assistant chrome string in web + native has an English entry', () => {
+test('every products/search/assistant chrome string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const dictNorm = new Set(Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).map(norm))
   const missing = []
   let checked = 0
@@ -168,7 +172,7 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(productsSearchAssistantText('en', 'باركود: {code}', { code: '6223' }), 'Barcode: 6223')
 })
 
-test('native mirror carries the same entries as the web dictionary', () => {
+test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProductsSearchAssistantChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
@@ -176,7 +180,7 @@ test('native mirror carries the same entries as the web dictionary', () => {
   for (const [ar, en] of pairs) assert.equal(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME[ar], en, `native/web drift: ${ar}`)
 })
 
-test('wiring is in place and search chips keep Arabic queries', () => {
+test('wiring is in place and search chips keep Arabic queries', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const nat = NATIVE_FILES.map(f => fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8')).join('\n')
   assert.ok((nat.match(/ProductsSearchAssistantChrome\.tr\(/g) || []).length >= 90, 'native wiring missing')
   assert.ok(nat.includes('listOf("بطاقة", "ميكروباص", "طوارئ", "سورة الكهف")'), 'search chip queries must stay Arabic')
