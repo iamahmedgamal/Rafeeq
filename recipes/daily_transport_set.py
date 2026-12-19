@@ -180,7 +180,7 @@ def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
         # The read time of the source this row came from, with its zone, beside the day it already publishes.
         # Taken from the baseline's own readAt, which the refresh writes when it reads; a baseline that carries
         # no readAt publishes no ISO rather than a time nobody recorded.
-        iso = read_iso_of(gb_doc if operator == GB else sj_doc)
+        iso = read_iso_of(gobus_doc if operator == GB else sj_doc)
         if iso:
             rows[-1]["priceFetchedAtIso"] = iso
     rows.sort(key=lambda r: (r["originAr"] or "", r["destinationAr"] or "", r["serviceClass"] or ""))
