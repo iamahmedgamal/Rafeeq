@@ -58,6 +58,8 @@ if (!flag('force') && existsSync(indexPath)) {
 
 const args = [fetcher, '--date', date, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250')]
 if (arg('limit', '')) args.push('--limit', arg('limit', ''))
+// --force re-reads a day the index already holds, including the operators it holds a mark for.
+if (flag('force')) args.push('--force')
 if (flag('dry-run')) args.push('--dry-run')
 try {
   const output = execFileSync(process.execPath, args, { cwd: root, encoding: 'utf8' })

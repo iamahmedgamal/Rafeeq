@@ -1,0 +1,96 @@
+// A daily read that can be cut off without losing the day.
+//
+// Ahmed, 20 Dec 2026: the full read stays (no --limit, a narrow day is refused), but it must checkpoint after every
+// operator and the next run must continue where the last one stopped instead of starting over. A run killed at the
+// six-hour ceiling used to lose the whole day's read, because the files were only written at the very end.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { mergeWebSet, sourcesAlreadyRead, webChunkName } from '../scripts/transport-fetch.mjs'
+
+const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
+const origin = (operator, name, rows) => ({ operator, origin: name, file: `${operator}.json`, rows })
+
+test('a chunk file is named for its operator, so two operators never write the same file', () => {
+  const a = webChunkName('bus', '2026-12-20', 'gobus', 1)
+  const b = webChunkName('bus', '2026-12-20', 'superjet', 1)
+  assert.notEqual(a, b)
+  assert.match(a, /^bus-1220-gobus-01\.json$/)
+})
+
+test('the day is merged, not replaced: the last operator does not erase the ones before it', () => {
+  const index = { meta: {}, buses: { dates: [], total: 0, sets: {} }, trains: { total: 0, origins: [] } }
+  mergeWebSet(index, 'bus', '2026-12-20', [origin('gobus', 'الجيزة', 40)], '2026-12-20')
+  mergeWebSet(index, 'bus', '2026-12-20', [origin('superjet', 'الجيزة', 25)], '2026-12-20')
+  const day = index.buses.sets['2026-12-20']
+  assert.equal(day.origins.length, 2, 'the second operator replaced the first')
+  assert.equal(day.total, 65)
+  assert.equal(index.buses.total, 65)
+  // A re-read of one operator replaces only its own rows.
+  mergeWebSet(index, 'bus', '2026-12-20', [origin('superjet', 'الجيزة', 30)], '2026-12-20')
+  assert.equal(index.buses.sets['2026-12-20'].total, 70)
+  assert.equal(index.buses.sets['2026-12-20'].origins.length, 2)
+})
+
+test('the header names the widest day, and a newer narrower day does not take it', () => {
+  const index = { meta: {}, buses: { dates: [], total: 0, sets: {} }, trains: { total: 0, origins: [] } }
+  mergeWebSet(index, 'bus', '2026-12-19', [origin('gobus', 'الجيزة', 900), origin('superjet', 'الجيزة', 372)], '2026-12-19')
+  mergeWebSet(index, 'bus', '2026-12-20', [origin('gobus', 'الجيزة', 40)], '2026-12-20')
+  assert.equal(index.meta.sets.buses.travelDate, '2026-12-19', 'a one-operator day became the day the screen opens on')
+  // The header carries the widest day's own read date: the check refuses a snapshot fetched after the day it names.
+  assert.equal(index.meta.sets.buses.fetchedAt, '2026-12-19')
+  // Once the new day is wider (40 + 1300 > 1272), it takes the header.
+  mergeWebSet(index, 'bus', '2026-12-20', [origin('superjet', 'الجيزة', 1300)], '2026-12-20')
+  assert.equal(index.meta.sets.buses.travelDate, '2026-12-20')
+  assert.equal(index.meta.sets.buses.fetchedAt, '2026-12-20')
+})
+
+test('a run continues from the operators the index already holds for that day', () => {
+  const index = { meta: { sources: { '2026-12-20': { gobus: { rows: 40, at: '2026-12-20' } } } } }
+  assert.deepEqual(Object.keys(sourcesAlreadyRead(index, '2026-12-20')), ['gobus'])
+  assert.deepEqual(sourcesAlreadyRead(index, '2026-12-21'), {})
+  assert.deepEqual(sourcesAlreadyRead(null, '2026-12-20'), {})
+})
+
+test('the read checkpoints after every operator and the job has its own ceiling', () => {
+  const fetcher = read('scripts/transport-fetch.mjs')
+  assert.match(fetcher, /await flush\(key\)/, 'the loop does not write after each operator')
+  assert.match(fetcher, /await flush\("enr"\)/, 'the trains are not written when they finish')
+  assert.match(fetcher, /sourcesAlreadyRead\(webIndex, args\.date\)/, 'a run does not look for what is already read')
+  const workflow = read('.github/workflows/transport-refresh.yml')
+  assert.match(workflow, /timeout-minutes: 180/)
+  assert.doesNotMatch(workflow, /--limit/, 'the job must not cap the read: a narrow day is refused')
+})
+
+test('one operator at a time lands in the index, with a mark the next run can read', async () => {
+  const { mkdtemp, readFile, readdir } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { writeWebShape } = await import('../scripts/transport-fetch.mjs')
+  const dir = await mkdtemp(join(tmpdir(), 'rafeeq-web-'))
+  const row = (operator, origin) => ({
+    id: `${operator}-${origin}`, operator, originAr: origin, destinationAr: 'المعادي',
+    serviceClass: 'Economy', earliestDeparture: '2026-12-20T07:30', priceTravelDate: '2026-12-20',
+    priceFetchedAt: '2026-12-20', startFrom: 120,
+  })
+
+  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة'), row('gobus', 'المنصورة')], '2026-12-20', { key: 'gobus', rows: 2 })
+  await writeWebShape(dir, 'bus', '2026-12-20', [row('superjet', 'الجيزة')], '2026-12-20', { key: 'superjet', rows: 1 })
+
+  const index = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
+  const day = index.buses.sets['2026-12-20']
+  assert.equal(day.origins.length, 3, 'the second operator replaced the first operator’s origins')
+  assert.equal(day.total, 3)
+  assert.deepEqual(Object.keys(sourcesAlreadyRead(index, '2026-12-20')).sort(), ['gobus', 'superjet'])
+
+  // A re-read of one operator rewrites only its own files: a day's files must add up to the day's total.
+  const before = await readdir(join(dir, 'transportPrices', 'bus'))
+  assert.equal(before.filter(f => f.includes('-gobus-')).length, 2, 'one chunk file per origin, per operator')
+  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة')], '2026-12-20', { key: 'gobus', rows: 1 })
+  const after = await readdir(join(dir, 'transportPrices', 'bus'))
+  assert.equal(after.filter(f => f.includes('-gobus-')).length, 1, 'a stale chunk file was left behind')
+  assert.equal(after.filter(f => f.includes('-superjet-')).length, 1, 'another operator’s chunk was touched')
+  const reread = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
+  assert.equal(reread.buses.sets['2026-12-20'].origins.length, 2)
+  assert.equal(reread.buses.sets['2026-12-20'].total, 2)
+})

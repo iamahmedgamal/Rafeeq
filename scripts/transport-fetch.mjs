@@ -24,7 +24,7 @@
  * Exit codes: 0 wrote (or dry-ran) cleanly; 1 a source refused or failed; 2 bad arguments.
  */
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -101,7 +101,10 @@ function parseArgs(argv) {
 }
 
 const args = parseArgs(process.argv.slice(2));
-if (!args.date || !/^\d{4}-\d{2}-\d{2}$/.test(args.date)) {
+// True only when this file is the program being run. A test imports the pure helpers above, and importing must not
+// start a network read or exit on a missing --date.
+const RUNNING = !!(process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]);
+if (RUNNING && (!args.date || !/^\d{4}-\d{2}-\d{2}$/.test(args.date))) {
   console.error("--date YYYY-MM-DD is required (the travel date the fares are for)");
   process.exit(2);
 }
@@ -486,10 +489,86 @@ async function writeChunks(outDir, mode, operator, date, rows) {
  * It merges into the existing index instead of replacing it: a travel day the run did not re-read keeps its set
  * and its chunks, because dropping it would silently remove every operator this run did not ask for.
  */
-async function writeWebShape(webOut, mode, date, rows, readAt) {
+/**
+ * The name of one web chunk file. The operator is in the name because a day is written one operator at a time: two
+ * operators both numbering their first origin 01 would otherwise write the same file and the second would erase the
+ * first, which the snapshot check reads as a day that shrank.
+ */
+export function webChunkName(mode, date, operator, index) {
+  const stamp = date.slice(5).replace("-", "");
+  return `${mode}-${stamp}-${operator}-${String(index).padStart(2, "0")}.json`;
+}
+
+/**
+ * One day of the web index, with one more operator's origins in it.
+ *
+ * A checkpoint after every operator means the set is written several times a day, so it is MERGED, never replaced:
+ * the origins already in the index stay, the incoming ones are added under operator|origin, and the day's total is
+ * the sum of what the merged set holds. Replacing it would drop every operator this pass did not read - and on the
+ * last operator of the day that is every operator but one.
+ *
+ * The header (meta.sets.buses) names the widest day, newest first on a tie: the screen opens on it, and a newer but
+ * narrower day is the failure the 20 Dec native index showed - twelve-day-old rows under a fresh date.
+ */
+export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperator = "" } = {}) {
+  index.meta = index.meta || {};
+  index.meta.sets = index.meta.sets || {};
+  const side = mode === "train" ? "trains" : "buses";
+  const block = index[side] || (index[side] = { dates: [], total: 0, origins: [] });
+  if (mode === "train") {
+    block.origins = origins;
+    block.total = origins.reduce((n, o) => n + (o.rows || 0), 0);
+    block.dates = [date];
+    index.meta.sets.trains = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
+    return index;
+  }
+  block.sets = block.sets || {};
+  const previous = block.sets[date];
+  const merged = new Map();
+  // The operator being written is replaced whole, not merged: its old files are deleted before the new ones are
+  // written, so an origin it no longer reports must leave the index with them - otherwise the index names rows that
+  // are not on disk, and the check adds up files against a total that still counts them.
+  for (const o of previous ? previous.origins || [] : []) {
+    if (replaceOperator && o.operator === replaceOperator) continue;
+    merged.set(`${o.operator || ""}|${o.origin}`, o);
+  }
+  for (const o of origins) merged.set(`${o.operator || ""}|${o.origin}`, o);
+  const kept = [...merged.values()];
+  block.sets[date] = {
+    travelDate: date,
+    fetchedAt: readAt,
+    fetchedFrom: readAt,
+    fetchedTo: readAt,
+    total: kept.reduce((n, o) => n + (o.rows || 0), 0),
+    origins: kept,
+  };
+  block.dates = [...new Set([...(block.dates || []), date])].sort();
+  block.total = Object.values(block.sets).reduce((sum, set) => sum + (set.total || 0), 0);
+  index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
+  index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
+  const widest = Object.entries(block.sets)
+    .map(([day, set]) => [day, Number(set?.total) || 0])
+    .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
+  // The header carries the day's OWN read date, never this run's: the check refuses a snapshot fetched after the day
+  // it names, and naming a fresh read date on an old day is exactly that.
+  if (widest) {
+    const own = block.sets[widest[0]] || {};
+    index.meta.sets.buses = { travelDate: widest[0], fetchedAt: own.fetchedAt || readAt, fetchedFrom: own.fetchedFrom || readAt, fetchedTo: own.fetchedTo || readAt };
+  }
+  return index;
+}
+
+/** Which sources this day already has in the index: a run that was cut off continues instead of starting over. */
+export function sourcesAlreadyRead(webIndex, date) {
+  const marks = webIndex?.meta?.sources?.[date];
+  return marks && typeof marks === "object" ? marks : {};
+}
+
+export async function writeWebShape(webOut, mode, date, rows, readAt, mark = null) {
   const base = webOut;
   const dir = join(base, "transportPrices", mode);
   await mkdir(dir, { recursive: true });
+  const operator = String(rows[0]?.operator || "unknown");
   const webRows = rows.map((r) => ({
     id: r.id,
     operator: r.operator,
@@ -514,13 +593,23 @@ async function writeWebShape(webOut, mode, date, rows, readAt) {
     byOrigin.get(key).push(row);
   }
   const stamp = date.slice(5).replace("-", "");
+  // This operator's own files for this day are rewritten, not added to: a re-read that finds one origin fewer must
+  // not leave yesterday's extra file behind, because the check adds up every file in the directory.
+  try {
+    const existing = await readdir(dir);
+    for (const name of existing) {
+      if (name.startsWith(`${mode}-${stamp}-${operator}-`) && name.endsWith(".json")) {
+        await unlink(join(dir, name)).catch(() => {});
+      }
+    }
+  } catch {}
   const origins = [];
   let n = 0;
   for (const [origin, list] of byOrigin) {
     n += 1;
-    const file = `${mode}-${stamp}-${String(n).padStart(2, "0")}.json`;
+    const file = webChunkName(mode, date, operator, n);
     await writeFile(join(dir, file), JSON.stringify(list, null, 1) + "\n", "utf8");
-    origins.push({ origin, file, rows: list.length });
+    origins.push({ origin, file, rows: list.length, operator });
   }
 
   const indexPath = join(base, "transport-prices.index.json");
@@ -530,24 +619,11 @@ async function writeWebShape(webOut, mode, date, rows, readAt) {
   } catch {
     index = { meta: {}, trains: { total: 0, origins: [] }, buses: { dates: [], total: 0, sets: {} } };
   }
-  index.meta = index.meta || {};
-  index.meta.sets = index.meta.sets || {};
-  const side = mode === "train" ? "trains" : "buses";
-  const block = index[side] || (index[side] = { dates: [], total: 0, origins: [] });
-  if (mode === "bus") {
-    block.sets = block.sets || {};
-    block.sets[date] = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt, total: webRows.length, origins };
-    block.dates = [...new Set([...(block.dates || []), date])].sort();
-    block.total = Object.values(block.sets).reduce((sum, set) => sum + (set.total || 0), 0);
-    index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
-    index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
-    // The header keeps pointing at the day that covers every operator, never at a one-operator day.
-    if (!index.meta.sets.buses) index.meta.sets.buses = index.meta.sets.busesByDate[date];
-  } else {
-    block.origins = origins;
-    block.total = webRows.length;
-    block.dates = [date];
-    index.meta.sets.trains = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
+  mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator });
+  if (mark && mark.key) {
+    index.meta.sources = index.meta.sources || {};
+    index.meta.sources[date] = index.meta.sources[date] || {};
+    index.meta.sources[date][mark.key] = { rows: Number(mark.rows) || 0, at: readAt };
   }
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return origins.length;
@@ -559,13 +635,86 @@ async function main() {
   index.buses = index.buses || { dates: [], sets: {}, total: 0 };
   index.trains = index.trains || { origins: [] };
 
-  const report = { date: args.date, readAt: READ_AT, dryRun: args.dryRun === true, sources: {} };
+  // A run that was cut off yesterday - or an hour ago - continues instead of starting over. The web index is the only
+  // place that survives between runs (the app shape is written to a temp directory by the job), so the marks live
+  // there: one entry per operator per travel date, written with that operator's rows.
+  let webIndex = null;
+  if (args.webOut) {
+    try { webIndex = JSON.parse(await readFile(join(args.webOut, "transport-prices.index.json"), "utf8")); } catch { webIndex = null; }
+  }
+  const already = args.force ? {} : sourcesAlreadyRead(webIndex, args.date);
+
+  const report = { date: args.date, readAt: READ_AT, dryRun: args.dryRun === true, resumed: Object.keys(already), sources: {}, checkpoints: [] };
   const collected = [];
+
+  /** Write everything read so far, in both shapes. Called after every operator: a run killed at the sixth hour keeps
+   *  the operators it finished instead of losing the whole day. A failed checkpoint is reported, never fatal. */
+  const flush = async (label) => {
+    if (report.dryRun) return;
+    try {
+      const busOrigins = [];
+      const trainOrigins = [];
+      for (const c of collected) {
+        if (c.rows.length === 0) continue;
+        const origins = await writeChunks(OUT, c.train ? "train" : "bus", c.operator, args.date, c.rows);
+        (c.train ? trainOrigins : busOrigins).push(...origins);
+      }
+      if (busOrigins.length) {
+        index.buses.dates = [...new Set([...(index.buses.dates || []), args.date])];
+        index.buses.sets = index.buses.sets || {};
+        const previous = index.buses.sets[args.date];
+        const merged = new Map();
+        const rewritten = new Set(busOrigins.map((o) => o.operator));
+        for (const o of previous ? previous.origins || [] : []) {
+          if (o.operator && rewritten.has(o.operator)) continue;
+          merged.set(`${o.operator || ""}|${o.origin}`, o);
+        }
+        for (const o of busOrigins) merged.set(`${o.operator}|${o.origin}`, o);
+        index.buses.sets[args.date] = {
+          travelDate: args.date,
+          fetchedAt: READ_AT,
+          total: [...merged.values()].reduce((n, o) => n + (o.rows || 0), 0),
+          origins: [...merged.values()],
+        };
+        index.buses.total = Object.values(index.buses.sets).reduce((n, s) => n + (s.total || 0), 0);
+      }
+      if (trainOrigins.length) {
+        index.trains.origins = trainOrigins;
+        index.trains.total = trainOrigins.reduce((n, o) => n + (o.rows || 0), 0);
+        index.meta.sets = index.meta.sets || {};
+        index.meta.sets.trains = { travelDate: args.date, fetchedAt: READ_AT };
+      }
+      await mkdir(OUT, { recursive: true });
+      await writeFile(join(OUT, "transportPrices.index.json"), JSON.stringify(index, null, 1) + "\n", "utf8");
+    } catch (err) {
+      // The rows are still in memory and the next checkpoint tries again; losing a checkpoint is not losing the read.
+      report.checkpoints.push({ after: label, shape: "app", error: String(err?.message || err) });
+    }
+    // Both shapes from one pass, each on its own: the app reads the assets above, the site reads the web repo, and a
+    // failure in one is not a reason to skip the other.
+    if (args.webOut) {
+      report.web = report.web || {};
+      for (const c of collected) {
+        if (c.rows.length === 0) continue;
+        try {
+          const chunks = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length });
+          report.web[c.key] = { chunks, rows: c.rows.length };
+        } catch (err) {
+          report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
+        }
+      }
+    }
+    report.checkpoints.push({ after: label, at: new Date().toISOString(), rows: collected.reduce((n, c) => n + c.rows.length, 0) });
+  };
 
   for (const key of wanted) {
     const src = SOURCES[key];
     if (!src) {
       report.sources[key] = { error: "unknown operator" };
+      continue;
+    }
+    if (already[key]) {
+      report.sources[key] = { skipped: "already read for this date", rows: Number(already[key].rows) || 0 };
       continue;
     }
     try {
@@ -590,20 +739,24 @@ async function main() {
           report.sources[key].coverageError = String(err.message || err);
         }
       }
+      await flush(key);
     } catch (err) {
       report.sources[key] = { rows: 0, refused: err instanceof Refused, error: String(err.message || err) };
       if (err instanceof Refused) break; // a refusal ends the run: no retry, no hammering
     }
   }
 
-  if (wantTrains) {
+  if (wantTrains && !already.enr) {
     try {
       const out = await fetchEnr(args.date, LIMIT);
       collected.push({ key: "enr", operator: SOURCES.enr.operator, rows: out.rows, train: true });
       report.sources.enr = { rows: out.rows.length, refused: false };
+      await flush("enr");
     } catch (err) {
       report.sources.enr = { rows: 0, refused: err instanceof Refused, error: String(err.message || err) };
     }
+  } else if (wantTrains && already.enr) {
+    report.sources.enr = { skipped: "already read for this date", rows: Number(already.enr.rows) || 0 };
   }
 
   if (report.dryRun) {
@@ -611,49 +764,9 @@ async function main() {
     return;
   }
 
-  const busOrigins = [];
-  const trainOrigins = [];
-  for (const c of collected) {
-    if (c.rows.length === 0) continue;
-    const origins = await writeChunks(OUT, c.train ? "train" : "bus", c.operator, args.date, c.rows);
-    (c.train ? trainOrigins : busOrigins).push(...origins);
-  }
-
-  if (busOrigins.length) {
-    index.buses.dates = [...new Set([...(index.buses.dates || []), args.date])];
-    index.buses.sets = index.buses.sets || {};
-    const previous = index.buses.sets[args.date];
-    const merged = new Map();
-    for (const o of previous ? previous.origins || [] : []) merged.set(`${o.operator || ""}|${o.origin}`, o);
-    for (const o of busOrigins) merged.set(`${o.operator}|${o.origin}`, o);
-    index.buses.sets[args.date] = {
-      travelDate: args.date,
-      fetchedAt: READ_AT,
-      total: [...merged.values()].reduce((n, o) => n + (o.rows || 0), 0),
-      origins: [...merged.values()],
-    };
-    index.buses.total = Object.values(index.buses.sets).reduce((n, s) => n + (s.total || 0), 0);
-  }
-  if (trainOrigins.length) {
-    index.trains.origins = trainOrigins;
-    index.trains.total = trainOrigins.reduce((n, o) => n + (o.rows || 0), 0);
-    index.meta = index.meta || {};
-    index.meta.sets = index.meta.sets || {};
-    index.meta.sets.trains = { travelDate: args.date, fetchedAt: READ_AT };
-  }
-
-  await writeFile(join(OUT, "transportPrices.index.json"), JSON.stringify(index, null, 1) + "\n", "utf8");
-
-  // Both shapes from one pass: the app reads the assets above, the site reads the web repo.
-  if (args.webOut) {
-    report.web = {};
-    for (const c of collected) {
-      if (c.rows.length === 0) continue;
-      const chunks = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT);
-      report.web[c.key] = { chunks, rows: c.rows.length };
-    }
-  }
+  await flush("end");
   console.log(JSON.stringify(report, null, 2));
 }
 
-await main();
+// Run only when executed, so a test can import the pure parts above without starting a network read.
+if (RUNNING) await main();

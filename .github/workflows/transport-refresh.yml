@@ -27,6 +27,9 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    # A cap of its own, so a read that stalls is a failure that says so instead of a job GitHub kills at six hours
+    # after the last checkpoint. The read checkpoints after every operator, so what finished is already written.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
