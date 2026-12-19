@@ -9464,8 +9464,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Mondelez International (US) brand, made under licence by Froneri (Nestle joint venture)',
     tier: 'us-parent-rule',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.Reference pinned 19 December 2026: the basis said "same basis as the Oreo ice-cream row" without naming the row, so a change to that row would leave this verdict resting on nothing a reader can find. It now names BX264-003, whose own basis is written out in full.',
     tierSource: 'transcript'
   },
   {
