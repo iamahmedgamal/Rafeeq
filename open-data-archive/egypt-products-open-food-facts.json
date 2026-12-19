@@ -2574,7 +2574,7 @@
     "verifiedAt": "2026-11-21",
     "gtin": "06224011241564",
     "classification": "unknown",
-    "brand": "v",
+    "brand": "V",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -2585,7 +2585,9 @@
     "alternatives": [],
     "category": "food",
     "id": "06224011241564",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Apple Vinegar",
@@ -4689,7 +4691,9 @@
     "alternatives": [],
     "category": "drinks",
     "id": "05206542010698",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Halawa",
@@ -5358,7 +5362,7 @@
     "verifiedAt": "2026-11-21",
     "gtin": "06224008267034",
     "classification": "unknown",
-    "brand": "Mango juice",
+    "brand": "Sup Top",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -5369,7 +5373,9 @@
     "alternatives": [],
     "category": "food",
     "id": "06224008267034",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Couverture Chocolate",
@@ -8238,25 +8244,6 @@
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
   },
   {
-    "name": "فينادون",
-    "nameEn": "فينادون",
-    "source": "https://world.openfoodfacts.org/product/6221060001231",
-    "verifiedAt": "2026-11-21",
-    "gtin": "06221060001231",
-    "classification": "unknown",
-    "brand": "صح",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "id": "06221060001231",
-    "listed": false
-  },
-  {
     "name": "شيتوس بافس",
     "nameEn": "Cheetos Puffs Dangerously Cheesy",
     "source": "https://world.openfoodfacts.org/product/6221031490354",
@@ -9334,7 +9321,7 @@
     "verifiedAt": "2026-11-21",
     "gtin": "06222009500228",
     "classification": "unknown",
-    "brand": "بسكويت",
+    "brand": "Lambada",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -9344,7 +9331,9 @@
     "campaignSource": "",
     "alternatives": [],
     "id": "06222009500228",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Nescafé gold",
@@ -9708,7 +9697,7 @@
     "verifiedAt": "2026-11-21",
     "gtin": "06223007310536",
     "classification": "unknown",
-    "brand": "",
+    "brand": "Al Bayan",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -9718,7 +9707,9 @@
     "campaignSource": "",
     "alternatives": [],
     "id": "06223007310536",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Molasses",
@@ -10660,32 +10651,13 @@
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
   },
   {
-    "name": "فادي",
-    "nameEn": "فادي",
-    "source": "https://world.openfoodfacts.org/product/6941399004139",
-    "verifiedAt": "2026-11-21",
-    "gtin": "06941399004139",
-    "classification": "unknown",
-    "brand": "",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "id": "06941399004139",
-    "listed": false
-  },
-  {
     "name": "فاين",
     "nameEn": "فاين",
     "source": "https://world.openfoodfacts.org/product/08601483",
     "verifiedAt": "2026-11-21",
     "gtin": "00000008601483",
     "classification": "unknown",
-    "brand": "",
+    "brand": "Fine",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -10695,7 +10667,9 @@
     "campaignSource": "",
     "alternatives": [],
     "id": "00000008601483",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Feta cheese",
@@ -10851,7 +10825,7 @@
     "verifiedAt": "2026-11-21",
     "gtin": "06224008794349",
     "classification": "unknown",
-    "brand": "",
+    "brand": "Gravis",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -10861,7 +10835,9 @@
     "campaignSource": "",
     "alternatives": [],
     "id": "06224008794349",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Ana Syllinum",
@@ -11101,7 +11077,7 @@
     "verifiedAt": "2026-11-21",
     "gtin": "06221031492464",
     "classification": "unknown",
-    "brand": "",
+    "brand": "Doritos",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -11111,7 +11087,9 @@
     "campaignSource": "",
     "alternatives": [],
     "id": "06221031492464",
-    "listed": false
+    "listed": false,
+    "verdict": "yes",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Nescafé Classic",
@@ -12905,7 +12883,7 @@
     "verifiedAt": "2026-11-21",
     "gtin": "06224011241076",
     "classification": "unknown",
-    "brand": "Vitamin Sparkling Drink",
+    "brand": "V",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -12915,7 +12893,9 @@
     "campaignSource": "",
     "alternatives": [],
     "id": "06224011241076",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Flour Tortilla",
@@ -13357,25 +13337,6 @@
     "verdictBasis": "مفيش أي مصدر بيقول إنه مقاطع — مراجعة بتاريخ ٢٠ ديسمبر"
   },
   {
-    "name": "dueto",
-    "nameEn": "dueto",
-    "source": "https://world.openfoodfacts.org/product/6224007717585",
-    "verifiedAt": "2026-11-21",
-    "gtin": "06224007717585",
-    "classification": "unknown",
-    "brand": "food",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "id": "06224007717585",
-    "listed": false
-  },
-  {
     "name": "Heat Protect 48H Deo Roll-On Anti-Transpirant",
     "nameEn": "",
     "source": "https://world.openfoodfacts.org/product/3600524093068",
@@ -13564,7 +13525,9 @@
     "alternatives": [],
     "category": "personal",
     "id": "06223014650984",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Garnier Hand Superfood Cocoa & Ceramide 48H Reparing Balm 75 ml - Vegan",
@@ -18383,7 +18346,9 @@
     "alternatives": [],
     "category": "food",
     "id": "05000159558440",
-    "listed": false
+    "listed": false,
+    "verdict": "yes",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "SNICKERS Minis approx 28",
@@ -18425,7 +18390,9 @@
     "alternatives": [],
     "category": "food",
     "id": "05000159561358",
-    "listed": false
+    "listed": false,
+    "verdict": "yes",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "M$m tins 200g",
@@ -26584,7 +26551,7 @@
     "verifiedAt": "2026-11-22",
     "gtin": "06223001241362",
     "classification": "unknown",
-    "brand": "TM",
+    "brand": "Famora",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -26595,7 +26562,9 @@
     "alternatives": [],
     "category": "food",
     "id": "06223001241362",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "windex",
@@ -28406,26 +28375,6 @@
     "listed": false,
     "verdict": "no",
     "verdictBasis": "مفيش أي مصدر بيقول إنه مقاطع — مراجعة بتاريخ ٢٠ ديسمبر"
-  },
-  {
-    "name": "Gummies",
-    "nameEn": "Gummies",
-    "source": "https://world.openfoodfacts.org/product/6223004963414",
-    "verifiedAt": "2026-11-22",
-    "gtin": "06223004963414",
-    "classification": "unknown",
-    "brand": "Gummies",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "category": "food",
-    "id": "06223004963414",
-    "listed": false
   },
   {
     "name": "Sour Gummy Worms",
@@ -30784,29 +30733,6 @@
     "listed": false,
     "verdict": "no",
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
-  },
-  {
-    "name": "اسبانجاه 1",
-    "nameEn": "",
-    "source": "https://world.openfoodfacts.org/product/6224000077495",
-    "verifiedAt": "2026-11-22",
-    "gtin": "06224000077495",
-    "classification": "unknown",
-    "brand": "1",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "category": "food",
-    "id": "06224000077495",
-    "listed": false,
-    "aliases": [
-      "اسبانجاه"
-    ]
   },
   {
     "name": "Onion Rings",
@@ -35834,7 +35760,7 @@
     "verifiedAt": "2026-11-22",
     "gtin": "06225000434318",
     "classification": "unknown",
-    "brand": "Organic",
+    "brand": "Organic Bliss",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -35845,7 +35771,9 @@
     "alternatives": [],
     "category": "food",
     "id": "06225000434318",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Chocolate flavoref candy",
@@ -38077,26 +38005,6 @@
     "listed": false,
     "verdict": "no",
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
-  },
-  {
-    "name": "formaggio a pasta filato 540",
-    "nameEn": "formaggio a pasta filato",
-    "source": "https://world.openfoodfacts.org/product/8002330013493",
-    "verifiedAt": "2026-11-22",
-    "gtin": "08002330013493",
-    "classification": "unknown",
-    "brand": "smart",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "category": "food",
-    "id": "08002330013493",
-    "listed": false
   },
   {
     "name": "Jj",
@@ -40387,33 +40295,6 @@
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
   },
   {
-    "name": "Matzah",
-    "nameEn": "Matzah",
-    "source": "https://world.openfoodfacts.org/product/0622962273850",
-    "verifiedAt": "2026-11-22",
-    "gtin": "00622962273850",
-    "classification": "unknown",
-    "brand": "Streets",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "evidence": {
-      "egyptSelectionTag": "en:egypt",
-      "countriesTags": [
-        "en:egypt"
-      ],
-      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
-      "lastModifiedT": 1732814711
-    },
-    "id": "00622962273850",
-    "listed": false
-  },
-  {
     "name": "Cocoa spread",
     "nameEn": "Cocoa spread",
     "source": "https://world.openfoodfacts.org/product/6224011773195",
@@ -41775,33 +41656,6 @@
     "listed": false,
     "verdict": "no",
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
-  },
-  {
-    "name": "Iced Coffee With Milk",
-    "nameEn": "Iced Coffee With Milk",
-    "source": "https://world.openfoodfacts.org/product/6224008470434",
-    "verifiedAt": "2026-11-22",
-    "gtin": "06224008470434",
-    "classification": "unknown",
-    "brand": "Healthy",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "evidence": {
-      "egyptSelectionTag": "en:egypt",
-      "countriesTags": [
-        "en:egypt"
-      ],
-      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
-      "lastModifiedT": 1729499831
-    },
-    "id": "06224008470434",
-    "listed": false
   },
   {
     "name": "Greek Double Zero Strawberry",
@@ -44297,33 +44151,6 @@
     "listed": false,
     "verdict": "no",
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
-  },
-  {
-    "name": "Cheesy discs with black seeds",
-    "nameEn": "Cheesy discs with black seeds",
-    "source": "https://world.openfoodfacts.org/product/6224009431052",
-    "verifiedAt": "2026-11-22",
-    "gtin": "06224009431052",
-    "classification": "unknown",
-    "brand": "Healthy snack",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "evidence": {
-      "egyptSelectionTag": "en:egypt",
-      "countriesTags": [
-        "en:egypt"
-      ],
-      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
-      "lastModifiedT": 1720438154
-    },
-    "id": "06224009431052",
-    "listed": false
   },
   {
     "name": "Vanilla Protein Whey Isolate",
@@ -48424,7 +48251,7 @@
     "verifiedAt": "2026-11-22",
     "gtin": "06224001925047",
     "classification": "unknown",
-    "brand": "Egyptian",
+    "brand": "Zero",
     "parent": "",
     "origin": "",
     "manufacture": "",
@@ -48442,7 +48269,9 @@
       "lastModifiedT": 1694554692
     },
     "id": "06224001925047",
-    "listed": false
+    "listed": false,
+    "verdict": "no",
+    "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التالتة ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-3.json)"
   },
   {
     "name": "Flaminco",
@@ -48878,33 +48707,6 @@
     "listed": false,
     "verdict": "yes",
     "verdictBasis": "مطابقة العلامة على مرجع العلامات — الدفعة التانية ٢٠ ديسمبر (docs/data/products-final-2026-12-20/verdict-patch-2.json)"
-  },
-  {
-    "name": "White rice",
-    "nameEn": "White rice",
-    "source": "https://world.openfoodfacts.org/product/6223000660027",
-    "verifiedAt": "2026-11-22",
-    "gtin": "06223000660027",
-    "classification": "unknown",
-    "brand": "Egyptian Rice",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "",
-    "reason": "",
-    "campaignSource": "",
-    "alternatives": [],
-    "evidence": {
-      "egyptSelectionTag": "en:egypt",
-      "countriesTags": [
-        "en:egypt"
-      ],
-      "searchBackend": "search.openfoodfacts.org (search-a-licious)",
-      "lastModifiedT": 1679780144
-    },
-    "id": "06223000660027",
-    "listed": false
   },
   {
     "name": "Vanilla yogurt",

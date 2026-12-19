@@ -1,0 +1,410 @@
+{
+ "what": "The brandless rows removed from the catalogue on 20 Dec 2026, with the reason each one was removed.",
+ "batch": "docs/data/products-final-2026-12-20/removed-3.txt",
+ "removedAt": "2026-12-20",
+ "counts": {
+  "removed": 40
+ },
+ "rows": [
+  {
+   "gtin": "08002330013493",
+   "name": "formaggio a pasta filato",
+   "nameEn": "formaggio a pasta filato",
+   "brand": "smart",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/8002330013493",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06291100176892",
+   "name": "bkor",
+   "nameEn": "bkor",
+   "brand": "bk",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6291100176892",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224007717585",
+   "name": "dueto",
+   "nameEn": "dueto",
+   "brand": "food",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224007717585",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06221060001231",
+   "name": "فينادون",
+   "nameEn": "",
+   "brand": "صح",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6221060001231",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06941399004139",
+   "name": "فادي",
+   "nameEn": "",
+   "brand": "٢",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6941399004139",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224000077495",
+   "name": "اسبانجاه",
+   "nameEn": "",
+   "brand": "1",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224000077495",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224009794744",
+   "name": "كوكيز العبد",
+   "nameEn": "كوكيز العبد",
+   "brand": "Cookies",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224009794744",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06223000660027",
+   "name": "White rice",
+   "nameEn": "White rice",
+   "brand": "Egyptian Rice",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6223000660027",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06223004963414",
+   "name": "Gummies",
+   "nameEn": "Gummies",
+   "brand": "Gummies",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6223004963414",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224010439290",
+   "name": "Chocolate Spread With Hazelnut",
+   "nameEn": "Chocolate Spread With Hazelnut",
+   "brand": "Healthy",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224010439290",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224008470014",
+   "name": "Full Cream Milk",
+   "nameEn": "Full Cream Milk",
+   "brand": "Healthy",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224008470014",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224008470434",
+   "name": "Iced Coffee With Milk",
+   "nameEn": "Iced Coffee With Milk",
+   "brand": "Healthy",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224008470434",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224009431052",
+   "name": "Cheesy discs with black seeds",
+   "nameEn": "Cheesy discs with black seeds",
+   "brand": "Healthy snack",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224009431052",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06224011088725",
+   "name": "Peanut Butter Powder",
+   "nameEn": "Peanut Butter Powder",
+   "brand": "Pure Butter",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224011088725",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt.json"
+  },
+  {
+   "gtin": "06223001062769",
+   "name": "منتج غير مسمّى",
+   "nameEn": "Unnamed product",
+   "brand": "Golden",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6223001062769",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224008454021",
+   "name": "pistaches grillées",
+   "nameEn": "pistaches grillées",
+   "brand": "Jo",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224008454021",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06225000128309",
+   "name": "منتج غير مسمّى",
+   "nameEn": "Unnamed product",
+   "brand": "6225000128309",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6225000128309",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06223000209738",
+   "name": "الحلوب الشامية",
+   "nameEn": "الحلوب الشامية",
+   "brand": "a r e",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6223000209738",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06223001751007",
+   "name": "French fries",
+   "nameEn": "French fries",
+   "brand": "American quality",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6223001751007",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224009377817",
+   "name": "Altuwq",
+   "nameEn": "Altuwq",
+   "brand": "Egypt",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224009377817",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224010205994",
+   "name": "Dark Chocolate Hazelnut",
+   "nameEn": "Dark Chocolate Hazelnut",
+   "brand": "Egypt",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224010205994",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224008152361",
+   "name": "Datteln",
+   "nameEn": "Datteln",
+   "brand": "Egypt",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224008152361",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224008506041",
+   "name": "canarya",
+   "nameEn": "canarya",
+   "brand": "k",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224008506041",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06221134010640",
+   "name": "Bounty Wafer Rolls",
+   "nameEn": "Bounty Wafer Rolls",
+   "brand": "Mars",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6221134010640",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224007809280",
+   "name": "Delta",
+   "nameEn": "Delta",
+   "brand": "Mixed Vegetables",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224007809280",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06223001200857",
+   "name": "Pretzo",
+   "nameEn": "Pretzo",
+   "brand": "Original",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6223001200857",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06227299417362",
+   "name": "Eat natural",
+   "nameEn": "Eat natural",
+   "brand": "Protein",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6227299417362",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224009209170",
+   "name": "فراوله",
+   "nameEn": "",
+   "brand": "فوود",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224009209170",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224009209163",
+   "name": "فراوله",
+   "nameEn": "",
+   "brand": "فوود",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224009209163",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06224009337620",
+   "name": "شبسي",
+   "nameEn": "",
+   "brand": "١",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224009337620",
+   "verifiedAt": "2026-12-15",
+   "from": "productsOffEgypt622.json"
+  },
+  {
+   "gtin": "06221060001231",
+   "name": "فينادون",
+   "nameEn": "فينادون",
+   "brand": "صح",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6221060001231",
+   "verifiedAt": "2026-11-21",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "06941399004139",
+   "name": "فادي",
+   "nameEn": "فادي",
+   "brand": "",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6941399004139",
+   "verifiedAt": "2026-11-21",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "06224007717585",
+   "name": "dueto",
+   "nameEn": "dueto",
+   "brand": "food",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224007717585",
+   "verifiedAt": "2026-11-21",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "06223004963414",
+   "name": "Gummies",
+   "nameEn": "Gummies",
+   "brand": "Gummies",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6223004963414",
+   "verifiedAt": "2026-11-22",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "06224000077495",
+   "name": "اسبانجاه 1",
+   "nameEn": "",
+   "brand": "1",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6224000077495",
+   "verifiedAt": "2026-11-22",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "08002330013493",
+   "name": "formaggio a pasta filato 540",
+   "nameEn": "formaggio a pasta filato",
+   "brand": "smart",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/8002330013493",
+   "verifiedAt": "2026-11-22",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "00622962273850",
+   "name": "Matzah",
+   "nameEn": "Matzah",
+   "brand": "Streets",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/0622962273850",
+   "verifiedAt": "2026-11-22",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "06224008470434",
+   "name": "Iced Coffee With Milk",
+   "nameEn": "Iced Coffee With Milk",
+   "brand": "Healthy",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224008470434",
+   "verifiedAt": "2026-11-22",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "06224009431052",
+   "name": "Cheesy discs with black seeds",
+   "nameEn": "Cheesy discs with black seeds",
+   "brand": "Healthy snack",
+   "reason": "مفيش صورة عبوة ومفيش صفحة مطابقة للباركود (اتجرّب: صورة الكتالوج، Open Food Facts بالباركود، Open Food Facts بالاسم، Bestway بالباركود)",
+   "source": "https://world.openfoodfacts.org/product/6224009431052",
+   "verifiedAt": "2026-11-22",
+   "from": "productsOpenFoodFacts.json"
+  },
+  {
+   "gtin": "06223000660027",
+   "name": "White rice",
+   "nameEn": "White rice",
+   "brand": "Egyptian Rice",
+   "reason": "صورة العبوة موجودة بس مفيش براند مقروء عليها",
+   "source": "https://world.openfoodfacts.org/product/6223000660027",
+   "verifiedAt": "2026-11-22",
+   "from": "productsOpenFoodFacts.json"
+  }
+ ]
+}
