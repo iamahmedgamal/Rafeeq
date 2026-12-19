@@ -760,6 +760,7 @@ export const ADMIN_EN = {
   "محمّل {have} · الإجمالي مش متاح دلوقتي": "Loaded {have} · total not available now",
   "خلص": "done",
   "لسه ما اتقرأش": "Not read yet",
+  "ملف الحساب لسه ما اتقراش، فالنقاط مش معروفة — افتح الملف لتحميلها": "This account's profile has not been read, so its points are unknown — open the file to load them",
   "آخر قراءة {time}": "Last read {time}",
   " · من الكاش": " · from cache",
   "مراجعة تعديل سجل دفع": "Payment record change review",
