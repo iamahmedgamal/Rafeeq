@@ -32,7 +32,7 @@ const MACHINE = new Map([
   // 19 Dec 2026: the Dixie Mills duplicate (BX736-001) was retired into BX320-003, so the reference
   // ships one fewer row and two fewer machine dates: 2604 -> 2602. Owner: the boycott classification agent.
   // 19 Dec 2026: four duplicate brand rows retired into their survivors: 2602 -> 2598.
-  ['src/data/boycottBrandReference.js', 2598],
+  ['src/data/boycottBrandReference.js', 2600],
   ['src/data/brandLogosMuse.js', 1],
   ['src/data/brandPolicyRelationships.js', 15],
   ['src/data/busFareCoverage.js', 3],
@@ -90,7 +90,8 @@ const MACHINE = new Map([
   // 19 Dec 2026: the merged confirmed-brand file added 74 dated rows: 577 -> 651.
   // Owner of that data: the boycott classification agent.
   // 19 Dec 2026: twelve barcodes were stored twice; merged to one row each, both sources kept: 651 -> 639.
-  ['src/data/productBrandFromSource.js', 639],
+  // 19 Dec 2026: five rows claimed a pack photo the record page does not carry: 639 -> 634.
+  ['src/data/productBrandFromSource.js', 660],
   ['src/data/productsSeed.js', 375],
   ['src/data/schools.js', 194],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],

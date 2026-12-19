@@ -1256,14 +1256,6 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Schweppes, and the catalogue name reads \"شويبس اناناس950م\". The verdict comes from the brand row BX130-001, not from this image.",
   },
 {
-    gtin: "5449000266224",
-    brand: "Coca-Cola",
-    source: "https://world.openfoodfacts.org/product/5449000266224",
-    readDate: '2026-12-19',
-    evidence: 'pack front image, read visually',
-    note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Coca-Cola, and the catalogue name reads \"Coca-Cola\". The verdict comes from the brand row BX199-001, not from this image.",
-  },
-{
     gtin: "5449000266248",
     brand: "Sprite",
     source: "https://world.openfoodfacts.org/product/5449000266248",
@@ -1278,14 +1270,6 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Sprite, and the catalogue name reads \"سبرايت لتر\". The verdict comes from the brand row BX199-002, not from this image.",
-  },
-{
-    gtin: "5449000298195",
-    brand: "Coca-Cola",
-    source: "https://world.openfoodfacts.org/product/5449000298195",
-    readDate: '2026-12-19',
-    evidence: 'pack front image, read visually',
-    note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Coca-Cola, and the catalogue name reads \"Coca-Cola 2.45\". The verdict comes from the brand row BX199-001, not from this image.",
   },
 {
     gtin: "6221007003748",
@@ -2096,16 +2080,6 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه يوسفي مندرين\". The verdict comes from the brand row BX289-002, not from this image.",
-  },
-{
-    gtin: "6222014334245",
-    brand: "Juhayna",
-    source: "https://world.openfoodfacts.org/product/6222014334245",
-    readDate: '2026-12-19',
-    evidence: 'pack front image, read visually',
-    note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه عصير مكس بيري\". The verdict comes from the brand row BX289-002, not from this image.",
-    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
-    alsoSourcedEvidence: "brand own product listing names this line",
   },
 {
     gtin: "6222014334337",
@@ -3426,14 +3400,6 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Abu Auf, and the catalogue name reads \"ابو عوف بافس جبنه\". The verdict comes from the brand row BX283-001, not from this image.",
-  },
-{
-    gtin: "6223013530744",
-    brand: "Sensodyne",
-    source: "https://world.openfoodfacts.org/product/6223013530744",
-    readDate: '2026-12-19',
-    evidence: 'pack front image, read visually',
-    note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Sensodyne, and the catalogue name reads \"Sensodyne multi blancheur\". The verdict comes from the brand row BX44-002, not from this image.",
   },
 {
     gtin: "6224000054540",
@@ -4818,14 +4784,6 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     readDate: '2026-12-19',
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Lion, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
-  },
-{
-    gtin: "6223001086017",
-    brand: "Dreem",
-    source: "https://world.openfoodfacts.org/product/6223001086017",
-    readDate: '2026-12-19',
-    evidence: "pack front image, read visually",
-    note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
 {
     gtin: "6223001089117",
