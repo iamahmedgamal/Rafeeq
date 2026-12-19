@@ -1,0 +1,151 @@
+{
+ "_note": "Barcodes whose GS1 record does not belong to the brand the catalogue row is filed under. These are evidence, not verdicts: the rows stay in the catalogue, carry no brand, and removing one is Ahmed's decision. Nothing here is read by the app - it exists so the evidence survives the conversation.",
+ "read_date": "2026-12-19",
+ "source_action_file": "squizz-22-actions-2026-12-19-68449a37.json",
+ "status": "candidate for removal - Ahmed decides",
+ "rows": [
+  {
+   "barcode": "07300398000402",
+   "catalogue_name": "سكويز ليمون فراولة  لتر",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOpenFoodFacts.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300398000402",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Coop Sverige AB (السويد، licence 730039)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07300398000662",
+   "catalogue_name": "سكويز برتقال اناناس لتر",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300398000662",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Coop Sverige AB (السويد، licence 730039)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07300398000730",
+   "catalogue_name": "سكويز برتقال ٢٥٠ ملي",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300398000730",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Coop Sverige AB (السويد، licence 730039)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07300398000006",
+   "catalogue_name": "سكويز جوافة ٢٥٠ ملي",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300398000006",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Coop Sverige AB (السويد، licence 730039)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07300398000150",
+   "catalogue_name": "سكويز صلصة حارة",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOpenFoodFacts.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300398000150",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Coop Sverige AB (السويد، licence 730039)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07300398000709",
+   "catalogue_name": "سكويز فراولة جوافة لتر",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300398000709",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Coop Sverige AB (السويد، licence 730039)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07300398000396",
+   "catalogue_name": "سكويز ليموناده ٢٥٠ ملي",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300398000396",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Coop Sverige AB (السويد، licence 730039)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07305582220734",
+   "catalogue_name": "سكويز جوافة",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7305582220734",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم لا شيء — الباركود غير مسجّل في GS1، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07305582220307",
+   "catalogue_name": "سكويز ليمون فراولة ٢٥٠ ملي",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7305582220307",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم لا شيء — الباركود غير مسجّل في GS1، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07305582220109",
+   "catalogue_name": "سكويز ليموناده",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7305582220109",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم لا شيء — الباركود غير مسجّل في GS1، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "07300382220250",
+   "catalogue_name": "سكويز برتقال لتر",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=7300382220250",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم لا شيء — الباركود غير مسجّل في GS1، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "00787416423332",
+   "catalogue_name": "سكويز برتقال جوافة لتر",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=0787416423332",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Rook's Recipes, Inc. (الولايات المتحدة، licence 0787416)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  },
+  {
+   "barcode": "00787416423349",
+   "catalogue_name": "سكويز برتقال جوافة ٢٥٠ ملي",
+   "catalogue_brand": "",
+   "catalogue_file": "productsOffEgypt.json",
+   "gs1_evidence": "https://www.gs1.org/services/verified-by-gs1?gtin=0787416423349",
+   "note_ar": "الباركود مسجّل في سجل GS1 باسم Rook's Recipes, Inc. (الولايات المتحدة، licence 0787416)، ومفيش دليل إنه منتج سكويز مصري.",
+   "verdict": "unchanged - no verdict written",
+   "row_removed": false,
+   "do_not_remove": true
+  }
+ ]
+}
