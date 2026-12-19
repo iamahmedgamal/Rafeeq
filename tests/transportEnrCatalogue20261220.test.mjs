@@ -59,3 +59,39 @@ test('the snapshot check counts each set on its own and floors each date against
   assert.match(checker, /no set points at it/, 'a file nobody can select is not reported')
   assert.match(checker, /for the same day - a read that came back smaller is partial/, 'the floor is not per date')
 })
+
+test('the trains are left alone while the index carries the per-date shape', async () => {
+  const { mkdtemp, readFile, readdir, writeFile, mkdir } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { writeWebShape } = await import('../scripts/transport-fetch.mjs')
+  const dir = await mkdtemp(join(tmpdir(), 'rafeeq-trains-'))
+  await mkdir(join(dir, 'transportPrices', 'train'), { recursive: true })
+  const seeded = {
+    meta: { sets: { trains: { travelDate: '2026-12-19', fetchedAt: '2026-12-18' }, trainsByDate: { '2026-12-19': { rows: 19876 } } } },
+    trains: { total: 19876, origins: [], dates: ['2026-12-19'] },
+    buses: { dates: [], total: 0, sets: {} },
+  }
+  await writeFile(join(dir, 'transport-prices.index.json'), JSON.stringify(seeded), 'utf8')
+  const row = { id: 'x', operator: 'ENR', originAr: 'القاهرة', destinationAr: 'أسوان', priceTravelDate: '2026-12-21' }
+  const out = await writeWebShape(dir, 'train', '2026-12-21', [row], '2026-12-20', { key: 'enr', rows: 1 })
+  assert.match(out.skipped, /per-train row/, 'the writer claims it wrote trains it cannot shape')
+  assert.deepEqual(await readdir(join(dir, 'transportPrices', 'train')), [], 'chunk files were written for a set that will not be recorded')
+  const after = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
+  assert.deepEqual(Object.keys(after.meta.sets.trainsByDate), ['2026-12-19'], 'the dated sets were rewritten')
+})
+
+test('the patched snapshot carries three dated train sets, and every row is a train', () => {
+  const index = JSON.parse(read('public/data/transport-prices.index.json'))
+  const byDate = index?.meta?.sets?.trainsByDate || {}
+  assert.deepEqual(Object.keys(byDate).sort(), ['2026-12-19', '2026-12-20', '2026-12-21'])
+  assert.equal(byDate['2026-12-21'].rows, 19924)
+  assert.equal(index.trains.total, 19876, 'the header no longer describes the 19 December set')
+  const rows = JSON.parse(read('public/data/transportPrices/train/train-1221-01.json'))
+  for (const key of ['trainNumber', 'departAr', 'arriveAr', 'durationMinutes', 'trainTypeAr', 'seatsAvailable', 'stopsAr']) {
+    assert.ok(key in rows[0], `a train row has no ${key}`)
+  }
+  const checker = read('scripts/check-transport-snapshot.mjs')
+  assert.match(checker, /for \(const \[date, set\] of Object\.entries\(trainsByDate\)\)/, 'the trains are not counted per dated set')
+  assert.match(checker, /no set points at it/, 'a train file nobody can select is not reported')
+})

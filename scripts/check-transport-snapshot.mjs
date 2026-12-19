@@ -85,12 +85,16 @@ if (busOrigins.size && Array.isArray(index?.buses?.origins) && index.buses.origi
   if (busOrigins.size !== index.buses.origins.length) fail(`the chunks carry ${busOrigins.size} origins and the index lists ${index.buses.origins.length}`)
 }
 
-// ---- trains: the index names a file per origin, with its row count and its hash. Both are checked, because a chunk
-// replaced under an unchanged index is the failure this catches.
+// ---- trains: the header set names a file per origin, and each dated set in meta.sets.trainsByDate owns the files
+// named for its day. Counted per set, never over the whole directory: the directory keeps every day ever read, so a
+// whole-directory sum can only match one day's total - and the day it stops matching is the day the job works.
 const trainDir = path.join(root, DIR, 'train')
 let trainRows = 0
 const trainOrigins = new Set()
 const listedOrigins = new Set()
+const trainsByDate = sets?.trainsByDate && typeof sets.trainsByDate === 'object' ? sets.trainsByDate : {}
+const trainFilesSeen = new Set()
+const trainStamp = date => String(date).slice(5).replace('-', '')
 if (!existsSync(trainDir)) fail(`${DIR}/train is missing`)
 else {
   const listed = Array.isArray(index?.trains?.origins) ? index.trains.origins : []
@@ -98,6 +102,7 @@ else {
     const rel = `${DIR}/train/${entry.file}`
     if (!existsSync(path.join(root, rel))) { fail(`trains origin «${entry.origin}» names ${entry.file}, which is not there`); continue }
     listedOrigins.add(entry.origin)
+    trainFilesSeen.add(entry.file)
     const digest = sha256(rel)
     if (entry.sha256 && digest !== entry.sha256) fail(`${entry.file}: sha256 is ${digest.slice(0, 12)}… and the index says ${String(entry.sha256).slice(0, 12)}…`)
     let rows
@@ -108,8 +113,38 @@ else {
     for (const row of rows) if (row?.originAr) trainOrigins.add(row.originAr)
   }
   for (const origin of trainOrigins) if (!listedOrigins.has(origin)) fail(`trains: «${origin}» appears in a chunk and not in the index, so its rows can never be picked`)
+
+  // One dated set at a time. Its files are the ones named for its day: train-1221-01.json and its siblings.
+  for (const [date, set] of Object.entries(trainsByDate)) {
+    // The header day keeps the original file names (train-01.json …) because the readers that have not moved to
+    // trainsByDate still load exactly those; every later day is named for its own date.
+    if (date === sets?.trains?.travelDate && listedOrigins.size) {
+      if (Number.isFinite(set?.rows) && trainRows !== set.rows) fail(`the train set for ${date} says ${set.rows} rows and its header files hold ${trainRows}`)
+      if (Array.isArray(index?.trains?.dates) && !index.trains.dates.includes(date)) fail(`the train set for ${date} is not in trains.dates, so nothing can select it`)
+      continue
+    }
+    const prefix = `train-${trainStamp(date)}-`
+    const files = readdirSync(trainDir).filter(name => name.startsWith(prefix) && name.endsWith('.json'))
+    let setRows = 0
+    for (const file of files) {
+      trainFilesSeen.add(file)
+      let rows
+      try { rows = JSON.parse(readFileSync(path.join(trainDir, file), 'utf8')) } catch { fail(`${file} does not parse`); continue }
+      if (!Array.isArray(rows)) { fail(`${file} is not a list of rows`); continue }
+      setRows += rows.length
+      for (const row of rows) {
+        if (row?.priceTravelDate && row.priceTravelDate !== date) fail(`${file} sits in the set for ${date} and its rows are dated ${row.priceTravelDate}`)
+      }
+    }
+    if (!files.length) fail(`the train set for ${date} names no files (${prefix}*)`)
+    if (Number.isFinite(set?.rows) && setRows !== set.rows) fail(`the train set for ${date} says ${set.rows} rows and its files hold ${setRows}`)
+    if (Array.isArray(index?.trains?.dates) && !index.trains.dates.includes(date)) fail(`the train set for ${date} is not in trains.dates, so nothing can select it`)
+  }
+  for (const file of readdirSync(trainDir).filter(name => name.endsWith('.json'))) {
+    if (!trainFilesSeen.has(file)) fail(`${file} is in the train directory and no set points at it, so its rows can never be picked`)
+  }
 }
-if (Number.isFinite(index?.trains?.total) && trainRows !== index.trains.total) fail(`trains.total says ${index.trains.total} rows and the chunks hold ${trainRows}`)
+if (Number.isFinite(index?.trains?.total) && trainRows !== index.trains.total) fail(`trains.total says ${index.trains.total} rows and the header set's files hold ${trainRows}`)
 if (Array.isArray(index?.trains?.dates) && sets?.trains?.travelDate && !index.trains.dates.includes(sets.trains.travelDate)) fail(`trains.dates does not include the travel date ${sets.trains.travelDate}`)
 
 // ---- the scalar pair must name a day the index carries, and when the index says how big each day is, it must name
@@ -145,18 +180,19 @@ if (againstAt > -1 && process.argv[againstAt + 1]) {
       const before = Number(beforeSets?.[date]?.total)
       if (Number.isFinite(before) && rows < before) fail(`buses ${date}: the snapshot holds ${rows} rows and ${ref} held ${before} for the same day - a read that came back smaller is partial, not a cheaper day`)
     }
-    // The trains are one set at a time, so their floor is the previous train set's own day.
-    const beforeTrainsDate = previous?.meta?.sets?.trains?.travelDate
-    const beforeTrains = Number(previous?.trains?.total)
-    if (Number.isFinite(beforeTrains) && beforeTrainsDate && beforeTrainsDate === sets?.trains?.travelDate && trainRows < beforeTrains) {
-      fail(`trains ${beforeTrainsDate}: the snapshot holds ${trainRows} rows and ${ref} held ${beforeTrains} - a read that came back smaller is partial, not a cheaper day`)
+    // The trains, per dated set, for the same reason as the buses.
+    const beforeTrainSets = previous?.meta?.sets?.trainsByDate && typeof previous.meta.sets.trainsByDate === 'object' ? previous.meta.sets.trainsByDate : {}
+    for (const [date, set] of Object.entries(trainsByDate)) {
+      const before = Number(beforeTrainSets?.[date]?.rows)
+      const now = Number(set?.rows) || 0
+      if (Number.isFinite(before) && now < before) fail(`trains ${date}: the snapshot holds ${now} rows and ${ref} held ${before} for the same day - a read that came back smaller is partial, not a cheaper day`)
     }
   } catch {
     fail(`could not read ${INDEX} at ${ref} to compare against`)
   }
 }
 
-const summary = { buses: { rows: busRows, origins: busOrigins.size }, trains: { rows: trainRows, origins: listedOrigins.size }, sets: { buses: sets?.buses?.travelDate, trains: sets?.trains?.travelDate } }
+const summary = { buses: { rows: busRows, origins: busOrigins.size }, trains: { headerRows: trainRows, origins: listedOrigins.size, dated: Object.fromEntries(Object.entries(trainsByDate).map(([d, s]) => [d, Number(s?.rows) || 0])) }, sets: { buses: sets?.buses?.travelDate, trains: sets?.trains?.travelDate } }
 if (problems.length) {
   console.error(`transport snapshot check FAILED (${problems.length}):`)
   for (const problem of problems) console.error(' - ' + problem)

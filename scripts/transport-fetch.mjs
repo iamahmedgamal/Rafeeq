@@ -566,6 +566,10 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   const side = mode === "train" ? "trains" : "buses";
   const block = index[side] || (index[side] = { dates: [], total: 0, origins: [] });
   if (mode === "train") {
+    // The trains moved to a per-date shape (meta.sets.trainsByDate) with a richer row per TRAIN, and that shape is the
+    // transport agent's design, not this script's. Writing this script's per-pair row into it would put two different
+    // row shapes in one file, so the trains are left untouched until the fetcher produces that shape.
+    if (index.meta.sets.trainsByDate && typeof index.meta.sets.trainsByDate === "object") return index;
     block.origins = origins;
     block.total = origins.reduce((n, o) => n + (o.rows || 0), 0);
     block.dates = [date];
@@ -618,6 +622,18 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   const base = webOut;
   const dir = join(base, "transportPrices", mode);
   await mkdir(dir, { recursive: true });
+  // Read the index first: whether the trains may be written at all depends on the shape it already carries, and
+  // writing chunk files for a set that will not be recorded leaves files no reader can find.
+  const indexPath = join(base, "transport-prices.index.json");
+  let index;
+  try {
+    index = JSON.parse(await readFile(indexPath, "utf8"));
+  } catch {
+    index = { meta: {}, trains: { total: 0, origins: [] }, buses: { dates: [], total: 0, sets: {} } };
+  }
+  if (mode === "train" && index?.meta?.sets?.trainsByDate && typeof index.meta.sets.trainsByDate === "object") {
+    return { chunks: 0, skipped: "trains use the per-date shape and a per-train row this script does not build" };
+  }
   const operator = String(rows[0]?.operator || "unknown");
   const webRows = rows.map((r) => ({
     id: r.id,
@@ -664,13 +680,6 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     origins.push({ origin, file, rows: list.length, operator });
   }
 
-  const indexPath = join(base, "transport-prices.index.json");
-  let index;
-  try {
-    index = JSON.parse(await readFile(indexPath, "utf8"));
-  } catch {
-    index = { meta: {}, trains: { total: 0, origins: [] }, buses: { dates: [], total: 0, sets: {} } };
-  }
   mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator });
   if (mark && mark.key) {
     index.meta.sources = index.meta.sources || {};
@@ -678,7 +687,7 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     index.meta.sources[date][mark.key] = { rows: Number(mark.rows) || 0, at: readAt };
   }
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
-  return origins.length;
+  return { chunks: origins.length, skipped: "" };
 }
 
 async function main() {
@@ -749,8 +758,8 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const chunks = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length });
-          report.web[c.key] = { chunks, rows: c.rows.length };
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length });
+          report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
         }
