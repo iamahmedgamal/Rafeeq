@@ -901,6 +901,8 @@ const EN_UI = {
   'مثال 2025': 'e.g. 2025',
   'يوم السفر (اختياري)': 'Travel date (optional)',
   'يوم السفر': 'Travel date',
+  'الانطلاق': 'Departure',
+  'غير مذكور': 'Not stated',
   'اختار النهارده أو يوم بعده.': 'Pick today or a later day.',
   'اعرض القطارات': 'Show the trains',
   'اعرض نتائج أكتر': 'Show more results',
