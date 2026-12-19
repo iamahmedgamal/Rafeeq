@@ -10810,7 +10810,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.dixie-mills.com/en/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. 19 December 2026: the barcode pass added a second Dixie Mills row (BX736-001) with the same verdict and the same tier, which made two rows for one brand and one verdict. Its three sources were folded into this row and the duplicate was removed, so the brand keeps one row and no evidence was dropped.',
     tierSource: 'transcript'
   },
   {
@@ -24923,16 +24923,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'lane-B pass 2'
   },
   {
-    id: 'BX736-001',
-    brand: 'Dixie Mills',
-    company: 'Green Meadows for Food Industries (Egypt), Sixth of October - Dixie Mills is its Egyptian label, launched 2020',
-    tier: 'egypt-local-verified',
-    source: 'https://dixie-mills.com/',
-    checkedAt: '2026-12-19',
-    note: 'Added 19 December 2026 from the barcode pass (squizz-22-actions): the product row 6224000698959 carried no brand, and the maker had no row in this corpus. The verdict is the Egyptian-ownership one; the caveat about the registry and the shareholders is part of the basis, not a footnote.',
-    tierSource: 'barcode pass 2026-12-19'
-  },
-  {
     id: 'BX74-001',
     brand: 'Veet',
     company: 'Reckitt plc (UK)',
@@ -25559,7 +25549,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Anastasia Beverly Hills, Inc. (private) (US)',
     tier: 'us-parent-rule',
     source: 'https://www.happi.com/top-company-profile/anastasia-beverly-hills/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25606,8 +25597,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'PepsiCo (Chipsy Egypt)',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pepsico202510-kexhibit21.htm',
-    checkedAt: '2026-12-01',
-    note: 'Chipsy Forno is a Chipsy product, and the Chipsy brand is on the albadeel list (kept consistent with it). PepsiCo\'s subsidiary list names Chipsy for Food Industries S.A.E. Second source: https://madeometer.com/p/69b00bd8ddbbade3e4cd4cea/Chipsy-Forno-Fusion-Mediterranean-Greek-Mix (Chipsy Forno product page).',
+    checkedAt: '2026-12-19',
+    note: 'Chipsy Forno is a Chipsy product, and the Chipsy brand is on the albadeel list (kept consistent with it). PepsiCo\'s subsidiary list names Chipsy for Food Industries S.A.E. Second source: https://madeometer.com/p/69b00bd8ddbbade3e4cd4cea/Chipsy-Forno-Fusion-Mediterranean-Greek-Mix (Chipsy Forno product page). 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25635,7 +25626,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'شركة مونديليز',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/',
-    checkedAt: '2026-12-01',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25682,8 +25674,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Ferrero (Italy)',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a%d8%b1%d9%88-%d8%b1%d9%88%d8%b4%d9%8a%d9%87-ferrero-rocher/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25742,8 +25734,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Yıldız Holding via pladis (Turkey)',
     tier: 'not-boycotted-verified',
     source: 'https://www.foodprocessing.com/workforce/people-on-the-move/news/55017401/godiva-integrated-into-pladis-names-steve-lesnard-ceo',
-    checkedAt: '2026-12-01',
-    note: 'No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak.',
+    checkedAt: '2026-12-19',
+    note: 'No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25770,8 +25762,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Dewavrin Cosmetics (France, family-owned)',
     tier: 'not-boycotted-verified',
     source: 'https://www.dewavrin.com/?lang=en',
-    checkedAt: '2026-12-01',
-    note: 'Isispharma is printed on its own dermo-cosmetic packs sold in Egyptian pharmacies, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)',
+    checkedAt: '2026-12-19',
+    note: 'Isispharma is printed on its own dermo-cosmetic packs sold in Egyptian pharmacies, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A) 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25830,7 +25822,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'MGA Entertainment (United States)',
     tier: 'us-parent-rule',
     source: 'https://www.mgae.com/modern-slavery-act-statement/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25877,7 +25870,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Juhayna Food Industries (Pharon Investment 50.1%, RIMCO 10.9%, Baladna 16.3%, free float 22.7%; Masreya plant acquired 2005) (Egypt)',
     tier: 'not-boycotted-verified',
     source: 'https://www.juhayna.com/ownership-profile/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -25886,8 +25880,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Nestlé (Switzerland)',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/آيس-كريم-ميجا-نستله-nestle-mega-ice-cream/',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26005,7 +25999,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Perdue Farms (family-owned) (US)',
     tier: 'us-parent-rule',
     source: 'https://corporate.perduefarms.com/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26021,11 +26016,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-072',
     brand: 'Power Crunch',
-    company: 'Ferrero Group (Italy), acquired Jan 2025. Ownership: ferrero.com news',
+    company: 'Ferrero Group (Italy). Ferrero announced the agreement to acquire Power Crunch from Bio-Nutritional Research Group on 24 January 2025',
     tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/',
-    checkedAt: '2026-12-01',
-    note: 'albadeel page last modified 15 February 2025 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (15 February 2025 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch.',
+    source: 'https://www.ferrero.com/us/en/news-stories/news/ferrero-group-acquires-leading-protein-snack-company-power-crunch',
+    checkedAt: '2026-12-19',
+    note: 'albadeel page last modified 15 February 2025 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (15 February 2025 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26034,7 +26029,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Campbell\'s (US)',
     tier: 'us-parent-rule',
     source: 'https://brandtree.org/brand/prego',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26103,7 +26099,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Rodolfi Mansueto S.p.A. (completely family-owned) (IT)',
     tier: 'not-boycotted-verified',
     source: 'https://tomatonews.com/interview-aldo-rodolfi/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26132,7 +26129,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'The Kroger Co. (US)',
     tier: 'us-parent-rule',
     source: 'https://www.thekrogerco.com/about/our-business/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26141,8 +26139,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Maison Thiriet (France, family-owned)',
     tier: 'not-boycotted-verified',
     source: 'https://fr.wikipedia.org/wiki/Maison_Thiriet_(entreprise)',
-    checkedAt: '2026-12-01',
-    note: 'Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found. Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the French state company directory lists the trading companies but says nothing about family ownership, and no document stating the family-owned claim was found. Verdict unchanged; listed for a data decision.',
+    checkedAt: '2026-12-19',
+    note: 'Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found. Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the French state company directory lists the trading companies but says nothing about family ownership, and no document stating the family-owned claim was found. Verdict unchanged; listed for a data decision. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26229,8 +26227,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'White Castle System, Inc. (US)',
     tier: 'us-parent-rule',
     source: 'https://www.whitecastle.com/about-us/our-history',
-    checkedAt: '2026-12-10',
-    note: 'Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article, which is not an official source. Replaced with the company own history page at https://www.whitecastle.com/about-us/our-history, read live, which states that in 1921 Billy Ingram launched a family-owned business selling five-cent square hamburgers. Ownership and state, read the same day from the Delaware Division of Corporations name search: WHITE CASTLE SYSTEM, INC., file number 336316, formed 1 October 1934, Corporation, registered agent Computershare Entity Solutions (Delaware) Ltd, and the record carries OHIO as its state. Stated limit: Delaware publishes no stable per-entity URL, so that record is cited by file number here rather than by link, and the row source is the company own page.',
+    checkedAt: '2026-12-19',
+    note: 'Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article, which is not an official source. Replaced with the company own history page at https://www.whitecastle.com/about-us/our-history, read live, which states that in 1921 Billy Ingram launched a family-owned business selling five-cent square hamburgers. Ownership and state, read the same day from the Delaware Division of Corporations name search: WHITE CASTLE SYSTEM, INC., file number 336316, formed 1 October 1934, Corporation, registered agent Computershare Entity Solutions (Delaware) Ltd, and the record carries OHIO as its state. Stated limit: Delaware publishes no stable per-entity URL, so that record is cited by file number here rather than by link, and the row source is the company own page. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26239,7 +26237,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'The Wonderful Company (US)',
     tier: 'us-parent-rule',
     source: 'https://www.wonderful.com/press/Wonderful-Fortune-Best-Place-To-Work/',
-    checkedAt: '2026-11-30',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {
@@ -26268,8 +26267,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'KONTI Group (owner Borys Kolesnikov) (Ukraine)',
     tier: 'not-boycotted-verified',
     source: 'https://en.wikipedia.org/wiki/Konti_Group',
-    checkedAt: '2026-11-30',
-    note: 'Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the Ukrainian company register has no free public search, and the group\'s own sites returned 403. Verdict unchanged; listed for a data decision.',
+    checkedAt: '2026-12-19',
+    note: 'Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the Ukrainian company register has no free public search, and the group\'s own sites returned 403. Verdict unchanged; listed for a data decision. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26445,7 +26444,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: '',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%84%d9%8a%d8%ac%d9%88%d8%b1%d9%8a-liguori/',
-    checkedAt: '2026-12-01',
+    checkedAt: '2026-12-19',
+    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
   },
   {

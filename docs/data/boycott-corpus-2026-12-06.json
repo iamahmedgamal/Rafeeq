@@ -32765,13 +32765,16 @@
    "action": "correct",
    "sources": [
     "https://www.dixie-mills.com/en/",
-    "https://www.eba.org.eg/members/1400"
+    "https://www.eba.org.eg/members/1400",
+    "https://dixie-mills.com/",
+    "https://fodlink.com/ar/dixie-mills",
+    "https://almalnews.com/2084391/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Dixie Mills' own site sells the sauce range in Egyptian pounds, and the Egyptian Businessmen's Association member entry names Green Meadows for Food Industries in 6th of October City as the company producing Dixie Mills and Mainz. Egyptian ownership is not a boycott condition, and no Israeli owner, plant or stake was found.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. 2026-12-19: the barcode pass added a second Dixie Mills row (BX736-001) with the same verdict and the same tier, which made two rows for one brand and one verdict. Its three sources were folded into this row and the duplicate was removed, so the brand keeps one row and no evidence was dropped.",
    "tierSource": "transcript",
    "display": "Dixie Mills"
   },
@@ -46075,10 +46078,10 @@
    "sources": [
     "https://www.happi.com/top-company-profile/anastasia-beverly-hills/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - happi's company profile, read on 19 December 2026, gives the headquarters as 10635 Santa Monica Blvd, Beverly Hills, California: a United States company, so the American parent rule applies.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46089,8 +46092,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Anastasia Beverly Hills",
-   "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is happi.com. Grade: company own page."
+   "sourceGrade": "press",
+   "sourceGradeBasis": "Read 19 December 2026: happi top-company profile for Anastasia Beverly Hills."
   },
   {
    "id": "MIG462-007",
@@ -46355,10 +46358,10 @@
    "sources": [
     "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pepsico202510-kexhibit21.htm"
    ],
-   "note": "Chipsy Forno is a Chipsy product, and the Chipsy brand is on the albadeel list (kept consistent with it). PepsiCo's subsidiary list names Chipsy for Food Industries S.A.E. Second source: https://madeometer.com/p/69b00bd8ddbbade3e4cd4cea/Chipsy-Forno-Fusion-Mediterranean-Greek-Mix (Chipsy Forno product page).",
+   "note": "Chipsy Forno is a Chipsy product, and the Chipsy brand is on the albadeel list (kept consistent with it). PepsiCo's subsidiary list names Chipsy for Food Industries S.A.E. Second source: https://madeometer.com/p/69b00bd8ddbbade3e4cd4cea/Chipsy-Forno-Fusion-Mediterranean-Greek-Mix (Chipsy Forno product page). 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: nationality - PepsiCo's Exhibit 21 subsidiaries list, as of 27 December 2025 and read on 19 December 2026, carries Chipsy for Food Industries S.A.E. and Chipsy International for Food Industries S.A.E., both Egypt, as PepsiCo subsidiaries. The parent is American.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46369,8 +46372,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Chipsy Forno",
-   "sourceGrade": "registry-or-filing",
-   "sourceGradeBasis": "Only source is sec.gov. Grade: registry or filing."
+   "sourceGrade": "filing",
+   "sourceGradeBasis": "Read 19 December 2026: PepsiCo's Exhibit 21 subsidiary list filed with the SEC."
   },
   {
    "id": "MIG462-017",
@@ -46471,10 +46474,10 @@
    "sources": [
     "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Cadbury Dairy Milk page, read on 19 December 2026, marks the product boycotted and gives its reason: it is one of Mondelez's products, and Mondelez invests in Israeli food startups. The owner field names Mondelez.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -46489,7 +46492,7 @@
    "tierSource": "transcript",
    "display": "Dairy Milk",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Cadbury Dairy Milk."
   },
   {
    "id": "MIG462-021",
@@ -46640,10 +46643,10 @@
    "sources": [
     "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a%d8%b1%d9%88-%d8%b1%d9%88%d8%b4%d9%8a%d9%87-ferrero-rocher/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Ferrero Rocher page, read on 19 December 2026, marks it boycotted because it is a product of the Italian Ferrero company, Italy is among the states backing the occupation with weapons and soldiers, and the company invests in an Israeli sweetener maker.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -46669,7 +46672,7 @@
     "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a%d8%b1%d9%88-%d8%b1%d9%88%d8%b4%d9%8a%d9%87-ferrero-rocher/"
    ],
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Ferrero Rocher."
   },
   {
    "id": "MIG462-027",
@@ -46893,10 +46896,10 @@
    "sources": [
     "https://www.foodprocessing.com/workforce/people-on-the-move/news/55017401/godiva-integrated-into-pladis-names-steve-lesnard-ceo"
    ],
-   "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak.",
+   "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "NO. Godiva has been owned by Turkey's Yildiz Holding since 2008, which created Pladis (foodprocessing.com, read on 19 December 2026). Turkish ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -46907,8 +46910,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Godiva",
-   "sourceGrade": "press",
-   "sourceGradeBasis": "Only source is foodprocessing.com. Grade: press."
+   "sourceGrade": "trade press",
+   "sourceGradeBasis": "Read 19 December 2026: foodprocessing.com report on Godiva inside Pladis, naming Yildiz Holding as owner since 2008."
   },
   {
    "id": "MIG462-035",
@@ -47031,10 +47034,10 @@
    "sources": [
     "https://www.dewavrin.com/?lang=en"
    ],
-   "note": "Isispharma is printed on its own dermo-cosmetic packs sold in Egyptian pharmacies, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)",
+   "note": "Isispharma is printed on its own dermo-cosmetic packs sold in Egyptian pharmacies, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A) 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "NO. Isispharma's owner is Dewavrin Cosmetics, described on its own site, read on 19 December 2026, as a French industrial group with international reach. French ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -47046,7 +47049,7 @@
    "tierSource": "transcript",
    "display": "Isispharma",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is dewavrin.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: dewavrin.com own site describing the French group."
   },
   {
    "id": "MIG462-041",
@@ -47226,10 +47229,10 @@
    "sources": [
     "https://www.mgae.com/modern-slavery-act-statement/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - MGA Entertainment's own modern slavery statement, read on 19 December 2026, names L.O.L. Surprise! among its brands and describes MGA Entertainment Inc. as a United States toy maker founded in 1979.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47241,7 +47244,7 @@
    "tierSource": "transcript",
    "display": "LOL Surprise",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is mgae.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: MGA Entertainment own statement naming the brand."
   },
   {
    "id": "MIG462-048",
@@ -47392,10 +47395,10 @@
    "sources": [
     "https://www.juhayna.com/ownership-profile/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "NO. Juhayna's own ownership profile, read on 19 December 2026, lists Pharon Investment at 50.1 per cent, RIMCO Investments at 10.9 per cent, free float at 22.7 per cent and Baladna at 16.3 per cent, on the Egyptian exchange. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -47407,7 +47410,7 @@
    "tierSource": "transcript",
    "display": "Masreya",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is juhayna.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: Juhayna own ownership profile."
   },
   {
    "id": "MIG462-054",
@@ -47444,10 +47447,10 @@
    "sources": [
     "https://albadeel.org/آيس-كريم-ميجا-نستله-nestle-mega-ice-cream/"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Nestle Mega ice cream page, read on 19 December 2026, marks it boycotted because it is one of Nestle's products, Nestle owns Israel's Osem food industries, and it also invests in the entity's technology sector.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -47465,7 +47468,7 @@
    "reasonCriterion": "Israeli stake: the page states in its own words that Nestle holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "آيس كريم ميجا نستله؟ لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية. بالإضافة لاستثمارها في القطاع التكنولوجي لدى الكيان الصهيوني. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في ",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Nestle Mega ice cream."
   },
   {
    "id": "MIG462-056",
@@ -47909,10 +47912,10 @@
    "sources": [
     "https://corporate.perduefarms.com/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - Perdue's corporate site, read on 19 December 2026, opens the company history in Salisbury, Maryland: a United States company.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47924,7 +47927,7 @@
    "tierSource": "transcript",
    "display": "Perdue",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is corporate.perduefarms.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: Perdue corporate site."
   },
   {
    "id": "MIG462-071",
@@ -47960,15 +47963,16 @@
    "id": "MIG462-072",
    "name": "Power Crunch",
    "bo": "yes",
-   "owner": "Ferrero Group (Italy), acquired Jan 2025. Ownership: ferrero.com news",
+   "owner": "Ferrero Group (Italy). Ferrero announced the agreement to acquire Power Crunch from Bio-Nutritional Research Group on 24 January 2025",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/"
+    "https://www.ferrero.com/us/en/news-stories/news/ferrero-group-acquires-leading-protein-snack-company-power-crunch",
+    "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a%d8%b1%d9%88-%d8%b1%d9%88%d8%b4%d9%8a%d9%87-ferrero-rocher/"
    ],
-   "note": "albadeel page last modified 2025-02-15 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (2025-02-15 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch.",
+   "note": "albadeel page last modified 2025-02-15 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (2025-02-15 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Two sourced steps, and the row says which source carries which. Step one, ownership: Ferrero's own announcement of 24 January 2025 states that Ferrero Group signed an agreement to acquire Power Crunch from Bio-Nutritional Research Group. Step two, the reason: albadeel's Ferrero Rocher page, read on 19 December 2026, marks Ferrero products boycotted because Ferrero is Italian, Italy backs the occupation with weapons and soldiers, and the company invests in an Israeli sweetener maker. The Kinder page this row used to cite did not name Power Crunch at all and was removed rather than kept as decoration.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -47988,8 +47992,8 @@
    "sources_after": [
     "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/"
    ],
-   "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGrade": "company-own-page + boycott-list",
+   "sourceGradeBasis": "Read 19 December 2026: ferrero.com announcement of the Power Crunch acquisition for the ownership, and the albadeel Ferrero Rocher page for the reason."
   },
   {
    "id": "MIG462-073",
@@ -48000,10 +48004,10 @@
    "sources": [
     "https://brandtree.org/brand/prego"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - brandtree's ownership page, read on 19 December 2026, answers the question of who owns Prego with Campbell's, a United States company.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48014,8 +48018,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Prego",
-   "sourceGrade": "directory-listing",
-   "sourceGradeBasis": "Only source is brandtree.org. Grade: directory listing."
+   "sourceGrade": "brand-ownership database",
+   "sourceGradeBasis": "Read 19 December 2026: brandtree ownership page for Prego."
   },
   {
    "id": "MIG462-074",
@@ -48237,10 +48241,10 @@
    "sources": [
     "https://tomatonews.com/interview-aldo-rodolfi/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "NO. Rodolfi Mansueto SpA is an Italian tomato processor: the owner's own interview on Tomato News, read on 19 December 2026, places the firm and its crop work in Italy. Italian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -48251,8 +48255,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Rodolfi",
-   "sourceGrade": "press",
-   "sourceGradeBasis": "Only source is tomatonews.com. Grade: press."
+   "sourceGrade": "trade press (interview)",
+   "sourceGradeBasis": "Read 19 December 2026: Tomato News interview with Aldo Rodolfi of Rodolfi Mansueto SpA, Italy."
   },
   {
    "id": "MIG462-081",
@@ -48353,10 +48357,10 @@
    "sources": [
     "https://www.thekrogerco.com/about/our-business/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - Kroger's own-business page, read on 19 December 2026, places the company headquarters in Cincinnati, Ohio and describes the thirty-two food factories that make its own-brand products. Simple Truth is one of those Kroger own brands, but the name is not printed on the page; the row rests on Kroger's ownership of the line and on the American parent, and it says so rather than implying the page names the brand.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48368,7 +48372,7 @@
    "tierSource": "transcript",
    "display": "Simple Truth",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is thekrogerco.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: Kroger own-business page. It names the own-brand factories, not Simple Truth."
   },
   {
    "id": "MIG462-085",
@@ -48432,10 +48436,10 @@
    "sources": [
     "https://fr.wikipedia.org/wiki/Maison_Thiriet_(entreprise)"
    ],
-   "note": "Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found. Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the French state company directory lists the trading companies but says nothing about family ownership, and no document stating the family-owned claim was found. Verdict unchanged; listed for a data decision.",
+   "note": "Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found. Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the French state company directory lists the trading companies but says nothing about family ownership, and no document stating the family-owned claim was found. Verdict unchanged; listed for a data decision. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "NO. Maison Thiriet is a French frozen-food company: the French company register entry (Sirene, INSEE) read on 19 December 2026 records THIRIET DISTRIBUTION, a simplified joint-stock company, with its registered office in Eloyes, France. French ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -48446,8 +48450,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Thiriet",
-   "sourceGrade": "directory-listing",
-   "sourceGradeBasis": "Only source is fr.wikipedia.org. Grade: directory listing."
+   "sourceGrade": "government register (France)",
+   "sourceGradeBasis": "Read 19 December 2026: annuaire-entreprises.data.gouv.fr entry for THIRIET DISTRIBUTION (Sirene/RNE), registered office in Eloyes."
   },
   {
    "id": "MIG462-088",
@@ -48774,10 +48778,10 @@
    "sources": [
     "https://www.whitecastle.com/about-us/our-history"
    ],
-   "note": "Source upgrade 2026-12-10 (weak-source sweep): the source was the English Wikipedia article, which is not an official source. Replaced with the company own history page at https://www.whitecastle.com/about-us/our-history, read live, which states that in 1921 Billy Ingram launched a family-owned business selling five-cent square hamburgers. Ownership and state, read the same day from the Delaware Division of Corporations name search: WHITE CASTLE SYSTEM, INC., file number 336316, formed 1934-10-01, Corporation, registered agent Computershare Entity Solutions (Delaware) Ltd, and the record carries OHIO as its state. Stated limit: Delaware publishes no stable per-entity URL, so that record is cited by file number here rather than by link, and the row source is the company own page.",
+   "note": "Source upgrade 2026-12-10 (weak-source sweep): the source was the English Wikipedia article, which is not an official source. Replaced with the company own history page at https://www.whitecastle.com/about-us/our-history, read live, which states that in 1921 Billy Ingram launched a family-owned business selling five-cent square hamburgers. Ownership and state, read the same day from the Delaware Division of Corporations name search: WHITE CASTLE SYSTEM, INC., file number 336316, formed 1934-10-01, Corporation, registered agent Computershare Entity Solutions (Delaware) Ltd, and the record carries OHIO as its state. Stated limit: Delaware publishes no stable per-entity URL, so that record is cited by file number here rather than by link, and the row source is the company own page. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-10",
+   "tier_basis": "YES. Factor that decided it: nationality - White Castle's own history page, read on 19 December 2026, describes a family-owned chain selling sliders since 1921, and the company entry read the same day records its corporate headquarters in Columbus, Ohio: a United States company.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48788,8 +48792,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "White Castle",
-   "sourceGrade": "directory-listing",
-   "sourceGradeBasis": "Only source is en.wikipedia.org. Grade: directory listing."
+   "sourceGrade": "company-own-page + encyclopedia entry",
+   "sourceGradeBasis": "Read 19 December 2026: White Castle own history page, and the company entry naming Columbus, Ohio."
   },
   {
    "id": "MIG462-099",
@@ -48830,10 +48834,10 @@
    "sources": [
     "https://www.wonderful.com/press/Wonderful-Fortune-Best-Place-To-Work/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - the Wonderful Company's own press page, read on 19 December 2026, describes a privately held company headquartered in Los Angeles, California: a United States company.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48845,7 +48849,7 @@
    "tierSource": "transcript",
    "display": "Wonderful",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is wonderful.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: Wonderful Company own press page."
   },
   {
    "id": "MIG462-101",
@@ -48951,10 +48955,10 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Konti_Group"
    ],
-   "note": "Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the Ukrainian company register has no free public search, and the group's own sites returned 403. Verdict unchanged; listed for a data decision.",
+   "note": "Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the Ukrainian company register has no free public search, and the group's own sites returned 403. Verdict unchanged; listed for a data decision. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "NO. Konti Group is a Ukrainian confectioner: the company entry read on 19 December 2026 gives its headquarters as Kostiantynivka, Donetsk Oblast, founded in 1997. Ukrainian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -48965,8 +48969,8 @@
    "aliases": [],
    "tierSource": "inferred-from-note",
    "display": "konti",
-   "sourceGrade": "directory-listing",
-   "sourceGradeBasis": "Only source is en.wikipedia.org. Grade: directory listing."
+   "sourceGrade": "encyclopedia entry (Wikipedia)",
+   "sourceGradeBasis": "Read 19 December 2026: the Konti Group company entry."
   },
   {
    "id": "MIG462-105",
@@ -49534,10 +49538,10 @@
    "sources": [
     "https://albadeel.org/%d9%84%d9%8a%d8%ac%d9%88%d8%b1%d9%8a-liguori/"
    ],
-   "note": "",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Liguori page, read on 19 December 2026, marks it boycotted and lists Egyptian alternatives. The source gives no written reason for the verdict: the reason is not stated on the source, and this row rests on the listing itself and on nothing more.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -49551,7 +49555,7 @@
    "tierSource": "inferred-from-note",
    "display": "ليجوري Liguori",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Only source is albadeel.org. Grade: boycott list."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel listing for Liguori. It carries the verdict and the alternatives, and no reason paragraph."
   },
   {
    "id": "BX479-003",
@@ -71652,7 +71656,7 @@
    "name": "Dixie Mills",
    "display": "Dixie Mills",
    "bo": "no",
-   "action": "add",
+   "action": "retire",
    "owner": "Green Meadows for Food Industries (Egypt), Sixth of October - Dixie Mills is its Egyptian label, launched 2020",
    "sources": [
     "https://dixie-mills.com/",
@@ -71662,8 +71666,9 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Verified 19 December 2026: Dixie Mills is an Egyptian label made by Green Meadows for Food Industries (جرين ميدوز للصناعات الغذائية), Sixth of October, launched in the Egyptian market in 2020. The brand's own site, the FODlink company profile and Al-Mal's 12 November 2025 report all place the maker in Egypt, and no American, Israeli or Emirati owner or stake was found. Egyptian ownership is not a boycott condition. Caveat written by the barcode pass: the commercial registry and the shareholder structure were not examined, so this rests on the cited sources alone.",
    "checkedAt": "2026-12-19",
-   "note": "Added 19 December 2026 from the barcode pass (squizz-22-actions): the product row 6224000698959 carried no brand, and the maker had no row in this corpus. The verdict is the Egyptian-ownership one; the caveat about the registry and the shareholders is part of the basis, not a footnote.",
-   "tierSource": "barcode pass 2026-12-19"
+   "note": "RETIRED 19 December 2026, duplicate: BX320-003 already answers Dixie Mills with the same verdict (no) and the same tier (Egyptian ownership, Green Meadows for Food Industries, Sixth of October). Two rows for one brand and one verdict let one row cover the other, which the reference test refuses. The three sources this row carried were folded into BX320-003 before the retirement, so nothing is lost.",
+   "tierSource": "barcode pass 2026-12-19",
+   "retired_into": "BX320-003"
   }
  ],
  "batch": "BX522",

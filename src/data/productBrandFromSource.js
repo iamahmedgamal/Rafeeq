@@ -1233,6 +1233,6 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     source: 'https://dixie-mills.com/',
     readDate: '2026-12-19',
     evidence: 'brand site dixie-mills.com (ketchup 265 gm, EGP, launched 2020); FODlink profile; Al-Mal 12 Nov 2025; retailer listing on the same barcode',
-    note: "Catalogue row had no brand. Dixie Mills is an Egyptian label made by Green Meadows for Food Industries, Sixth of October, launched 2020 (brand site, FODlink, Al-Mal, read 19 December 2026). The verdict comes from the brand row BX736-001, not from this link.",
+    note: "Catalogue row had no brand. Dixie Mills is an Egyptian label made by Green Meadows for Food Industries, Sixth of October, launched 2020 (brand site, FODlink, Al-Mal, read 19 December 2026). The verdict comes from the brand row BX320-003, not from this link.",
   },
 ]
