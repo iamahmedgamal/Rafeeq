@@ -208,6 +208,11 @@ test('no Arabic UI text outside at() on promos/growth/play screens', () => {
   const allowed = [
     'حوّل قيمة الباقة على InstaPay أو PayPal، وبعدها ارفع صورة الإيصال من هنا في التطبيق — مفيش داعي تبعت حاجة على الإيميل.',
     'نسخة جديدة فيها تحسينات وإصلاحات.', 'تحديث رفيق',
+    // 19 Dec 2026: the push body the announce button sends when the release notes are empty. It is content that
+    // arrives on an Arabic user's phone, not dashboard chrome, so translating it would put an English notification
+    // in front of Arabic users; the test's own allow-list already carries that category. If this body ever becomes
+    // dashboard copy, it belongs in at(), not here.
+    'نسخة جديدة من رفيق متاحة للتحديث.',
     'مستنية المراجعة', 'اتفعّلت', 'الكود اتبعت', 'مرفوضة', 'مستردة', 'الكل',
     // bare fallbacks translated by the enclosing at():
     'غير محددة', 'نعم', 'لا',

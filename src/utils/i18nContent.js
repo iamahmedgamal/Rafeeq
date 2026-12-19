@@ -988,7 +988,9 @@ const EN_UI = {
   'اتقرأت': 'read',
   'دي تعريفة المحافظة (قرار المحافظ) — مش سعر موقف معيّن.': "This is the governorate fare (the governor's decision), not a fare for one terminal.",
   // Added 2026-12-17: every trEn() Arabic literal now has an English entry.
-  'سعر الصرف مش متاح دلوقتي. آخر سعر محفوظ أقدم من 48 ساعة، ومش هنعرض رقم قديم على إنه حالي.': 'Exchange rate unavailable right now. The last saved rate is over 48 hours old, and we will not show an old number as current.',
+  // The window is a placeholder now: fxWindowWords() fills it from GENEH_DISPLAY_MAX_AGE, so the sentence cannot
+  // name a ceiling the code does not use (19 Dec 2026: the text said 48 hours while the code allowed 96).
+  'سعر الصرف مش متاح دلوقتي. آخر سعر محفوظ أقدم من {window}، ومش هنعرض رقم قديم على إنه حالي.': 'Exchange rate unavailable right now. The last saved rate is older than {window}, and we will not show an old number as current.',
   'آخر تحديث لهذه الأسعار يوم ': 'These rates were last updated on ',
   ' — مش النهاردة. اتأكد من البنك قبل ما تعتمد على الرقم.': ' — not today. Check with the bank before relying on the number.',
   'مراجعة بيانات الدليل الأصلي: ': 'Original directory data review: ',

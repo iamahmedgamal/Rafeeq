@@ -8,6 +8,7 @@ import { writeTicket } from '../utils/ticketWrite'
 import { db, ensureAuth } from '../firebase'
 import { APP_VERSION, APP_BUILD } from '../utils/updater'
 import { orderedRates } from '../utils/fxLabels'
+import { fxWindowWords } from '../utils/genehFx'
 import { rateSourceNote } from '../utils/rateSourceNote'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
@@ -106,7 +107,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
       </header>
       <div id="travel-panel-visas" role="tabpanel" aria-labelledby="travel-tab-visas" hidden={section!=='visas'}><VisaGuide initialCountry={initialCountry} lang={lang} /></div>
       <div id="travel-panel-currency" role="tabpanel" aria-labelledby="travel-tab-currency" hidden={section!=='currency'} className="space-y-4">
-      {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? trEn('جارٍ التحقق من مصدر أسعار العملات…', lang) : trEn('سعر الصرف مش متاح دلوقتي. آخر سعر محفوظ أقدم من 48 ساعة، ومش هنعرض رقم قديم على إنه حالي.', lang)}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">{trEn('إعادة المحاولة', lang)}</button></div>}
+      {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? trEn('جارٍ التحقق من مصدر أسعار العملات…', lang) : trEn('سعر الصرف مش متاح دلوقتي. آخر سعر محفوظ أقدم من {window}، ومش هنعرض رقم قديم على إنه حالي.', lang, {window: (lang === 'en' ? fxWindowWords().en : fxWindowWords().ar)})}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">{trEn('إعادة المحاولة', lang)}</button></div>}
       {rates && !fxExpired && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">

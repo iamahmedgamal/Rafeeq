@@ -7,6 +7,16 @@ export const GENEH_MAX_AGE = 48 * 60 * 60 * 1000
 // published rate is Thursday's, and a card that shows nothing every weekend tells the reader less than a
 // number with its date on it. Past four days it is an archive, not a price, and nothing is shown.
 export const GENEH_DISPLAY_MAX_AGE = 96 * 60 * 60 * 1000
+// The sentence beside the empty rate card names the window the code actually uses. Written by hand it said
+// «أقدم من 48 ساعة» while GENEH_DISPLAY_MAX_AGE was 96 (19 Dec 2026): the reader was told a ceiling the code did not
+// use, so a 70-hour-old rate on screen looked like a bug in the sentence. The words now come from the constant, and
+// tests/fxWindowWordsMatchTheCode.test.mjs fails if the number in the text and the number in the code part ways.
+export function fxWindowWords(maxAgeMs = GENEH_DISPLAY_MAX_AGE) {
+  const hours = Math.round(maxAgeMs / 3600000)
+  const days = hours / 24
+  if (Number.isInteger(days)) return { hours, ar: days === 1 ? 'يوم' : `${days} أيام`, en: days === 1 ? 'a day' : `${days} days` }
+  return { hours, ar: hours === 1 ? 'ساعة' : `${hours} ساعة`, en: hours === 1 ? 'an hour' : `${hours} hours` }
+}
 const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0
 const validTime = (value, now, maxAgeMs = GENEH_MAX_AGE) => typeof value === 'string' && Number.isFinite(Date.parse(value)) && Date.parse(value) > 0 && Date.parse(value) <= now + 300000 && now - Date.parse(value) <= maxAgeMs
 export function normalizeGenehFx(payloads, now = Date.now(), maxAgeMs = GENEH_MAX_AGE) {
