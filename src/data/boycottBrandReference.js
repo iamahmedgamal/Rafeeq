@@ -25698,7 +25698,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Flake',
     company: 'Cadbury / Mondelez International (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.cadbury.co.uk/products/brands/flake/',
+    source: 'https://www.mondelezinternational.com/our-brands/cadbury/',
     checkedAt: '2026-12-19',
     note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): the Cadbury Flake product page names the product, and Mondelez International\'s own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
@@ -26417,7 +26417,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'فير أند لفلي Fair & Lovely',
     company: 'Unilever',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/a081-groupcompaniesappro.htm',
+    source: 'https://www.hul.co.in/brands/beauty-wellbeing/glow-lovely/',
     checkedAt: '2026-12-19',
     note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article Unilever Israel, which is not an official source. Replaced with Unilever plc own list of group companies filed as Exhibit 8.1 to its 20-F (accession 0000217410-26-000007, filed 12 March 2026, as at 31 December 2025), read live from SEC EDGAR. That exhibit names, under Israel, Unilever Israel Foods Ltd, Unilever Israel Home and Personal Care Limited, Unilever Israel Marketing Ltd and Unilever Shefa Israel Ltd, all with their share capital and holding percentages. This is the parent company own statement of its registered Israeli subsidiaries, so the israeli-registered-subsidiary basis rests on the parent filing itself, not on Wikipedia. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'inferred-from-note'
@@ -26436,8 +26436,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'MIG462-122',
     brand: 'كريم نيفيا Nivea cream',
     company: 'Beiersdorf',
-    tier: 'israeli-registered-subsidiary',
-    source: 'https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html',
+    tier: 'albadeel-boycott-list',
+    source: 'https://albadeel.org/%d9%83%d8%b1%d9%8a%d9%85-%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea-cream/',
     checkedAt: '2026-12-19',
     note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'

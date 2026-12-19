@@ -46716,12 +46716,12 @@
    "owner": "Cadbury / Mondelez International (US)",
    "action": "add",
    "sources": [
-    "https://www.cadbury.co.uk/products/brands/flake/",
-    "https://www.mondelezinternational.com/our-brands/cadbury/"
+    "https://www.mondelezinternational.com/our-brands/cadbury/",
+    "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/"
    ],
    "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): the Cadbury Flake product page names the product, and Mondelez International's own Cadbury brand page names the owner; the US nationality that carries this tier is the one already established for Mondelez rows (BX154-001, BX165-002). Neither page is the page removed in BX-CITE-01. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Factor that decided it: owner nationality through Cadbury - Cadbury's own Flake page, read on 19 December 2026, is the Cadbury UK brand page for the bar, and Cadbury is a Mondelez brand; the Mondelez row carries the boycott reason. The page itself does not print an owner or a country, and this basis says so.",
+   "tier_basis": "YES. Two sourced steps. Step one, ownership: Mondelez International's own brands page, read on 19 December 2026, carries Cadbury as one of its brands. Step two, the reason: albadeel's Cadbury Dairy Milk page, read the same day, marks Mondelez products boycotted because Mondelez invests in Israeli food startups. The Cadbury Flake product page named the brand and no owner, so it is no longer the citation for this row.",
    "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -46739,8 +46739,8 @@
     "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/"
    ],
    "sources_after": [],
-   "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Read 19 December 2026: cadbury.co.uk brand page for Flake. It names Cadbury, not the owner."
+   "sourceGrade": "company-own-page + boycott-list",
+   "sourceGradeBasis": "Read 19 December 2026: the Mondelez brands page for the ownership, and the albadeel Mondelez reason page for the reason."
   },
   {
    "id": "MIG462-029",
@@ -49388,11 +49388,12 @@
    "owner": "Unilever",
    "action": "add",
    "sources": [
+    "https://www.hul.co.in/brands/beauty-wellbeing/glow-lovely/",
     "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/a081-groupcompaniesappro.htm"
    ],
    "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. Source upgrade 2026-12-10 (weak-source sweep): the source was the English Wikipedia article Unilever Israel, which is not an official source. Replaced with Unilever plc own list of group companies filed as Exhibit 8.1 to its 20-F (accession 0000217410-26-000007, filed 2026-03-12, as at 2025-12-31), read live from SEC EDGAR. That exhibit names, under Israel, Unilever Israel Foods Ltd, Unilever Israel Home and Personal Care Limited, Unilever Israel Marketing Ltd and Unilever Shefa Israel Ltd, all with their share capital and holding percentages. This is the parent company own statement of its registered Israeli subsidiaries, so the israeli-registered-subsidiary basis rests on the parent filing itself, not on Wikipedia. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "YES. Factor that decided it: registered Israeli presence - Unilever's group companies list filed as at 31 December 2025, read on 19 December 2026, registers Unilever Israel Foods, Unilever Israel Marketing and Unilever Shefa Israel among its subsidiaries in Israel, and Fair & Lovely is a Unilever brand. The list names the entities, not the brand.",
+   "tier_basis": "YES. Two sourced steps. Step one, ownership: HUL's own brand page, read on 19 December 2026, names Fair & Lovely as its flagship skin-care brand, since rebranded Glow & Lovely, and HUL is Unilever's Indian listed company. Step two, the Israeli entities: Unilever's group companies list filed as at 31 December 2025, read the same day, registers Unilever Israel Foods, Unilever Israel Marketing and Unilever Shefa Israel among its subsidiaries in Israel. The list names the companies, not the brand, and this basis says so.",
    "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -49412,8 +49413,8 @@
    "rulingSourceFamily": "Unilever",
    "reasonCriterion": "Israeli stake: the page states in its own words that Unilever holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "فير أند لفلي Fair & Lovely؟ لأنها من منتجات شركة يونيليفر التي تمتلك حصصاً رئيسية في عدة شركات إسرائيلية منها شركة ستراوس للبوظة. كما لم تدعم الشركة قرار شركة بين أند جيريز بعدم العمل في مستوطنات الضفة الغربية. الدليل بدائل في مصر بدائل في الأردن بدائل في الكو",
-   "sourceGrade": "filing",
-   "sourceGradeBasis": "Read 19 December 2026: the SEC-filed Unilever group companies list, section for Israel."
+   "sourceGrade": "company-own-page + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the HUL brand page for the ownership, and the SEC-filed Unilever group companies list for the Israeli entities."
   },
   {
    "id": "MIG462-120",
@@ -49475,11 +49476,11 @@
    "owner": "Beiersdorf",
    "action": "add",
    "sources": [
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
+    "https://albadeel.org/%d9%83%d8%b1%d9%8a%d9%85-%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea-cream/"
    ],
    "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
-   "tier": "israeli-registered-subsidiary",
-   "tier_basis": "YES, but the source does not carry it. The page cited for this row is Beiersdorf's annual-report note on non-controlling interests, read on 19 December 2026; it covers the group's minority stakes, mainly NIVEA-Kao in Japan, and does not mention Israel. The Israeli-registered-subsidiary tier is therefore not established by the cited page, and this row needs a source that names the Israeli entity before it can be called settled.",
+   "tier": "albadeel-boycott-list",
+   "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Nivea cream page, read on 19 December 2026, marks it boycotted because it is a product of the German Beiersdorf company, Germany is among the states backing the Zionist entity, and Beiersdorf also invests in Israeli startups. The page that used to be cited, Beiersdorf's note on non-controlling interests, said nothing about Israel; it was replaced and the tier now matches what the source actually says, which is the listing, not a registered Israeli subsidiary.",
    "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -49499,8 +49500,8 @@
    "rulingSourceFamily": "Beiersdorf",
    "reasonCriterion": "Israeli stake: the page states in its own words that Beiersdorf holds stakes in or invests in Israeli companies, and gives that as the reason.",
    "pageReason": "كريم نيفيا Nivea cream؟ لأنها من منتجات شركة بايرسدورف الألمانية ، وبالإضافة إلى أن ألمانيا من أكثر الدول دعمًا للكيان الصهيوني، فإن شركة بايرسدورف أيضًا تستثمر بشركات ناشئة إسرائيلية. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل",
-   "sourceGrade": "annual report (filing)",
-   "sourceGradeBasis": "Read 19 December 2026: Beiersdorf annual report note 25 on non-controlling interests. It does not mention Israel."
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Nivea cream."
   },
   {
    "id": "MIG462-123",
