@@ -40,7 +40,11 @@ export default async function handler(req, res) {
   if (req.query?.action === 'daily_gold') return handleDailyGoldCron(req,res)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const { uids = [], all = false } = req.body || {}
-  const title = String(req.body?.title || 'رفيق').trim().slice(0, MAX_TITLE)
+  // A broadcast sent without a title still has to name the app in the reader's language. A token carries no
+  // language of its own, so the fallback follows the sender's `lang` (Arabic when it says nothing), and the
+  // dashboard's own title always wins over it.
+  const lang = req.body?.lang === 'en' ? 'en' : 'ar'
+  const title = String(req.body?.title || (lang === 'en' ? 'Rafeeq' : 'رفيق')).trim().slice(0, MAX_TITLE)
   const body = String(req.body?.body || '').trim().slice(0, MAX_BODY)
   // where a tap on the notification lands in the app (App.jsx routeFromNotif)
   const targetTab = NOTIFY_TABS.includes(req.body?.targetTab) ? req.body.targetTab : (all ? 'inbox' : '')
