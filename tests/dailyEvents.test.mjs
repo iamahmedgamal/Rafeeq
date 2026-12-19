@@ -16,9 +16,12 @@ test('date arithmetic rolls the month and the year', () => {
 
 test('an ordinary night says nothing', () => {
   // Tuesday 8 Dec 2026: not a white day, not a Monday or Thursday.
-  assert.equal(night({ tomorrowKey: '2026-12-08', tomorrowHijri: '21-06-1448' }), null)
+  // Monday 7 Dec 2026 evening, about Tuesday 8 Dec: the pair has to be consecutive, or the weekday
+  // the rule reads belongs to a different day than the one the notice is about.
+  assert.equal(night({ dateKey: '2026-12-07', tomorrowKey: '2026-12-08', tomorrowHijri: '21-06-1448' }), null)
   // Sunday 6 Dec 2026: tomorrow is Sunday, nothing to fast.
-  assert.equal(night({ tomorrowKey: '2026-12-06', tomorrowHijri: '19-06-1448' }), null)
+  // Saturday 5 Dec 2026 evening, about Sunday 6 Dec: nothing to fast on a Sunday.
+  assert.equal(night({ dateKey: '2026-12-05', tomorrowKey: '2026-12-06', tomorrowHijri: '19-06-1448' }), null)
 })
 
 test('the evening before Monday and Thursday carries the fast', () => {

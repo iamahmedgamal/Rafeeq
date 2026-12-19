@@ -70,17 +70,15 @@ export function fastingNotice({ dateKey, tomorrowKey, tomorrowHijri, settled = t
   if (hMonth === 9 && hDay !== 1) return null
   // The 12th is the night before the white days, already covered by the 13th's own reminder.
   if (hDay === 12) return null
-  const noon = new Date(`${tomorrowKey}T12:00:00Z`)
+  const noon = new Date(`${dateKey}T12:00:00Z`)
   if (!Number.isFinite(noon.getTime())) return null
-  // getFastingReminder reads the Hijri day it is given and the weekday of `now`; passing tomorrow's
-  // own noon makes its "tomorrow" wording and its Monday/Thursday rule agree with the notification.
+  // getFastingReminder reads the Hijri day it is given and the weekday of `now`. `now` is the evening the
+  // notice goes out, because the Monday/Thursday rule speaks about tomorrow («صيام غدًا الاثنين») and fires
+  // on the Sunday and Wednesday evenings. Passing tomorrow's own noon made that rule never fire at all.
   const reminder = getFastingReminder(tomorrowHijri, noon, 'UTC')
   if (!reminder || reminder.kind === 'boundary') return null
   // That rule also speaks about "tomorrow" on a Sunday and a Wednesday, which would be a day later
   // than the day this notification is about. Only the day's own occasions are kept here.
-  // The day-before suggestion belongs on tomorrow's card, not in tonight's notice. It used to be spotted by the
-  // title's first word; the title now says «صيام غدًا …», so the reminder says it itself.
-  if (reminder.kind === 'sunnah' && reminder.tomorrow === true) return null
   return { at, title: reminder.title, body: reminder.detail || '', kind: reminder.kind }
 }
 

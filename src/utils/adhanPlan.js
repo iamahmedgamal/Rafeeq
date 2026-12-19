@@ -60,7 +60,7 @@ export function buildAdhanPlan({ prefs, days, now = new Date(), coveredUntil = 0
         kind: 'alert',
         prayer: key,
         label,
-        title: `حان الآن وقت ${label}`,
+        title: `حان الآن موعد أذان ${label}`,
         channelId: channel.id,
         channelName: `تنبيه صلاة ${(PRAYER_VOICES[key] || {}).label || label}`,
         channelSound: String(channel.sound || ''),
