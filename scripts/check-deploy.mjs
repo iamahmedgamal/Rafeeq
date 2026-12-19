@@ -11,9 +11,13 @@ import fs from 'node:fs'
 //   - a path that was never a page answers 404, not the marketing homepage
 //
 //   node scripts/check-deploy.mjs <sha> [base]
-const args = process.argv.slice(2).filter(a => a !== '--if-live')
-const ifLive = process.argv.includes('--if-live')
-const [expectedSha, base = 'https://rafeeq-eg.pages.dev'] = args
+const argv = process.argv.slice(2)
+const flag = name => argv.includes(name)
+const value = name => { const i = argv.indexOf(name); return i > -1 ? argv[i + 1] : undefined }
+const ifLive = flag('--if-live')
+const waitSeconds = Math.max(0, Number(value('--wait') || 0))
+const [expectedSha, base = 'https://rafeeq-eg.pages.dev'] = argv.filter((a, i) =>
+  !a.startsWith('--') && !(i > 0 && argv[i - 1] === '--wait'))
 if (!/^[a-f0-9]{40}$/.test(expectedSha || '')) {
   console.error('usage: node scripts/check-deploy.mjs <40-char sha> [base]')
   process.exit(2)
@@ -49,6 +53,13 @@ const infoResponse = await get('/build-info.json')
 check('/build-info.json', infoResponse.ok, `HTTP ${infoResponse.status}`)
 let info = {}
 try { info = await infoResponse.json() } catch { failures.push('/build-info.json: not JSON') }
+// A deploy takes a minute or two to land. Waiting a bounded moment keeps the push run useful without turning
+// the job into a long poll; past the bound it reports the deploy as not live yet and exits clean.
+const deadline = Date.now() + waitSeconds * 1000
+while (ifLive && info.sha !== expectedSha && Date.now() < deadline) {
+  await new Promise(r => setTimeout(r, 5000))
+  try { info = await (await get('/build-info.json')).json() } catch { /* keep the last answer */ }
+}
 if (ifLive && info.sha !== expectedSha) {
   // The deploy has not landed yet. That is not a failure: the next run (push or the ten-minute schedule)
   // will find it live. Exiting 1 here would report a broken site every time the queue is a little behind.

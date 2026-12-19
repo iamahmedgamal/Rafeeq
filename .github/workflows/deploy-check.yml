@@ -6,11 +6,13 @@
 #
 # It never blocks a deployment: continue-on-error, and a deploy that has not landed yet is a skip, not a failure.
 name: deploy check
+# Push only. Three workflows in this repo carry Ahmed's rule from 6 December 2026 in their own header: nothing runs
+# on GitHub on a schedule, because a schedule spends his Actions allowance without anyone asking. A ten-minute cron
+# here would have been the first real cron in the tree and the exact thing that rule stopped, so there is none: the
+# push run waits a bounded forty seconds for the deploy to land and then asks the site.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '*/10 * * * *'
 permissions:
   contents: read
 concurrency:
@@ -31,4 +33,4 @@ jobs:
             scripts/check-deploy.mjs
           sparse-checkout-cone-mode: false
       - name: ask the live site
-        run: node scripts/check-deploy.mjs "$GITHUB_SHA" --if-live
+        run: node scripts/check-deploy.mjs "$GITHUB_SHA" --if-live --wait 40
