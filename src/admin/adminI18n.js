@@ -816,7 +816,7 @@ export const ADMIN_EN = {
   "الشهور مش مقروءة من الخادم — القراءة فشلت.": "Months are not readable from the server — the read failed.",
   "الفحص الليلي شغال كل 20 دقيقة في نافذة الليل. آخر فحص: {when}.": "The nightly check runs every 20 minutes in the night window. Last check: {when}.",
   "الفحص الليلي متوقف — مفيش بيان بيتقرا.": "The nightly check is stopped — no statement is being read.",
-  "الفحص الليلي مفعّل ولسه ما اشتغلش.": "The nightly check is enabled and has not run yet.",
+  "الفحص الليلي مفعّل — لسه ما اشتغلش ولا مرة، وهيروح لوحده في أول نافذة ليل.": "The nightly check is on — it has not run yet; it will run on its own in the next night window.",
   "تحديد شهر يدويًا": "Set a month manually",
   "الجدولة هتنفّذها في موعدها.": "The schedule will run it on time.",
   "الجدولة مش هتنفّذها طول ما هي متوقفة.": "The schedule will not run it while it is stopped.",

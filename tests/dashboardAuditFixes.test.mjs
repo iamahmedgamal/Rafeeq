@@ -95,7 +95,7 @@ test('the nightly-check card says one thing about a check that never ran', () =>
   const hijri = read('src/admin/AdminHijri.jsx')
   // 18 Dec: Muse's v3 shortened the sentence to «الفحص الليلي مفعّل ولسه ما اشتغلش.»; the contradiction
   // the card used to print is still gone, which is the guarantee this test owns.
-  assert.ok(hijri.includes('الفحص الليلي مفعّل ولسه ما اشتغلش.'), 'the card says the check is on and has not run yet')
+  assert.ok(hijri.includes('الفحص الليلي مفعّل — لسه ما اشتغلش ولا مرة، وهيروح لوحده في أول نافذة ليل.'), 'the card says the check is on and has not run yet')
   assert.equal(hijri.includes('لسه مفيش فحص مسجل'), false, 'the contradicting second half is gone')
 })
 
