@@ -144,7 +144,6 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)&&!HIDDEN_LIMIT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">{at('آخر نشر: {date}',{date:history[0]?versionPublishedAt(history[0].publishedAt, lang):at('مفيش نسخة منشورة مقروءة لسه')})}</p>
       </div>:<div className="space-y-3">
         {readState!=='ready'&&<p role="status" className="rounded-xl bg-paper p-3 text-sm font-bold dark:bg-night">{at('{state}: البنر والأقسام مش معروضة، لأن الإعدادات المنشورة لسه ما اتقرأتش. مفيش قيمة بتتعرض على إنها الحالية.',{state:at(liveReadText(readState))})}</p>}
         {readState==='ready'&&<><div className="grid gap-2 sm:grid-cols-2">

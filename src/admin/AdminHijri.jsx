@@ -144,9 +144,11 @@ export default function AdminHijri({lang='ar'}={}) {
               </>
             )}
           </p>
-          {/* Locked (state unread) or busy: the stop button must look disabled, not like a live secondary
-              button at half opacity. When the check is off this same button is «تشغيل الفحص» and stays live. */}
-          <Button className="disabled:border-transparent disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line" disabled={busy || !watch} onClick={toggleWatch}>{!watch ? at('حالة الفحص مش مقروءة') : watch.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>
+          {/* The stop control exists only while there is a check to stop. An unread state used to draw a disabled
+              «حالة الفحص مش مقروءة» button and an off check drew a live «إيقاف الفحص» that stopped nothing; both read
+              as controls the owner has and does not. Now: on -> stop, off -> start, unread -> no button (the line
+              beside it already says the state is unread). */}
+          {watch && <Button className="disabled:border-transparent disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line" disabled={busy} onClick={toggleWatch}>{watch.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>}
         </div>
       </Card>
       {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:arDate(missed.night,lang)})}</div>}

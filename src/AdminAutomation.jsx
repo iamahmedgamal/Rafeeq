@@ -12,7 +12,7 @@ import { AUTOMATION_JOBS_CACHE_KEY, jobsKnown, jobsMapFrom, jobsPayload } from '
 import { readDocumentNow } from './utils/confirmedWrite'
 import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
-import {IMPLEMENTED_AUTOMATION_JOBS,MANUAL_ONLY_AUTOMATION_JOBS} from './utils/automationJobs'
+import {HIDDEN_AUTOMATION_JOBS,IMPLEMENTED_AUTOMATION_JOBS,MANUAL_ONLY_AUTOMATION_JOBS} from './utils/automationJobs'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminDir, adminText } from './admin/adminI18n'
 const formatRunDate=(value,lang='ar')=>{try{const d=typeof value?.toDate==='function'?value.toDate():typeof value==='object'&&Number.isFinite(value?.seconds)?new Date(value.seconds*1000):new Date(value);return value&&Number.isFinite(d.getTime())?arDateTime(d,{lang}):''}catch{return ''}}
@@ -202,7 +202,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
             : <div role="alert" className="space-y-1"><p className="font-bold text-amber-900 dark:text-amber-100">{at('تعذر تحميل المفاتيح من الخادم: {detail}. الحالة تحت من المتصفح ومش مؤكدة، والتغيير متوقف لحد ما القراءة تنجح.',{detail:at(sourceMessage(jobsSource))})}</p><button type="button" className="inline-flex min-h-11 items-center px-2 font-bold text-brand underline sm:min-h-9" onClick={loadJobs}>{at('إعادة قراءة مفاتيح التشغيل')}</button></div>}
       </section>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        {AUTOMATION_JOBS.map(job => {
+        {AUTOMATION_JOBS.filter(job => !HIDDEN_AUTOMATION_JOBS.has(job.id)).map(job => {
           const st = jobsState[job.id] || {}
           const known = jobsKnown(jobsSource)
           const enabled = st.enabled !== false
