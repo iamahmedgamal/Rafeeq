@@ -254,7 +254,10 @@ export const PAPER_ISSUERS = PAPER_RULES
 // A line that opens with «صورة» is a photocopy whatever document it names, and a line that opens with «أصل» is the
 // document itself. The distinction decides the answer: a copy of a passport is not something the passport office
 // issues, but the passport behind it is, and the page says both.
-const COPY_PREFIX = /^\s*صورة(?:\s|$)|صورة من |صورة ضوئية|صورة كاملة من كل صفحاته/
+// A copy is not an issuance: «صور» (plural) and «صور من» read the same way as «صورة» and «صورة من», and a
+// line that starts with either is a photocopy of a paper the person already holds, so it must not borrow the
+// issuing service's price table (19 Dec: «صور بطاقات الزوجين» was printing the national-ID issuance fees).
+const COPY_PREFIX = /^\s*(?:صور|صورة)(?:\s|$)|^\s*(?:صور|صورة)\s*من\s|صورة ضوئية|صور ضوئية|صورة كاملة من كل صفحاته/
 
 function issuedRule(line, currentServiceId) {
   for (const rule of PAPER_RULES) {
