@@ -29,11 +29,13 @@ export function fxRefreshDecision(state, now) {
   return { allow: true, month, attempts: used + 1, lastAttemptMs: now }
 }
 
-function response(snapshot, stale, reason, retryAtMs, now, detail) {
+function response(snapshot, stale, reason, retryAtMs, now, detail, lastFailureAt) {
   const safe = validStoredFx(snapshot, now) ? snapshot : null
   // providerUpdatedAt is the provider's own timestamp (CBE rates can sit unchanged for days);
   // fetchedAt is when OUR last successful refresh ran. UIs must key staleness off fetchedAt only.
-  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, providerUpdatedAt: safe?.updatedAt || null, fetchedAt: safe?.fetchedAt || null, ...(detail ? { detail } : {}) }
+  // lastFailureAt answers "since when" from outside the deployment: without it the only way to date an
+  // outage was to read the stored row, so a caller saw a 503 and could not tell an hour from a week.
+  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, providerUpdatedAt: safe?.updatedAt || null, fetchedAt: safe?.fetchedAt || null, ...(Number.isFinite(lastFailureAt) ? { lastFailureAt } : {}), ...(detail ? { detail } : {}) }
 }
 
 // Storage CAS reserves an attempt before any provider call. Failed calls/crashes consume the slot.
@@ -45,11 +47,11 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
   const plan = fxRefreshDecision(state, now)
   // While waiting, carry the last failure instead of a bare 'waiting': a silent wait is indistinguishable
   // from a healthy one.
-  if (!plan.allow) return response(state.snapshot, true, plan.reason, plan.retryAtMs || state.retryAtMs, now, plan.reason === 'waiting' ? state.lastFailure : undefined)
+  if (!plan.allow) return response(state.snapshot, true, plan.reason, plan.retryAtMs || state.retryAtMs, now, plan.reason === 'waiting' ? state.lastFailure : undefined, state.lastFailureAt)
   const reserved = await reserve(row, { ...state, month: plan.month, attempts: plan.attempts, lastAttemptMs: now, ...(Number.isFinite(plan.retryAtMs) ? { retryAtMs: plan.retryAtMs } : {}) })
   if (!reserved) {
     const winner = (await read())?.state || {}
-    return response(winner.snapshot, true, 'pending', winner.retryAtMs, now)
+    return response(winner.snapshot, true, 'pending', winner.retryAtMs, now, winner.lastFailure, winner.lastFailureAt)
   }
   const base = Number.isFinite(plan.retryAtMs) ? plan.retryAtMs : 0
   let retryAtMs = base
@@ -72,7 +74,7 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
     const detail = String(error?.message || error).replace(/[^A-Za-z0-9_ :.-]/g, '').slice(0, 40)
     // Record why it failed on the durable row, so the next caller can say it out loud.
     await finish(reserved, { lastFailure: detail, lastFailureAt: now, ...(retryAtMs > base ? { retryAtMs } : {}) }).catch(() => false)
-    return response(state.snapshot, true, 'unavailable', retryAtMs, now, detail)
+    return response(state.snapshot, true, 'unavailable', retryAtMs, now, detail, now)
   }
 }
 
@@ -153,7 +155,10 @@ export async function handleExchangeRates(req, res) {
       return result
     })().finally(() => { pending = null })
     const result = await pending
-    return res.status(result.snapshot ? 200 : 503).json(result)
+    // 503 says the server is down. When the provider has no rate we can vouch for, the server is up and the
+    // answer is "no number today": 200 with available:false, the reason, and since when. A 503 here turned a
+    // quiet upstream into what looks like an outage and hid the cause from every caller.
+    return res.status(200).json({ ...result, available: Boolean(result.snapshot) })
   } catch (error) {
     console.error('fx_handler_failed', String(error?.message || error).slice(0, 80))
     return res.status(503).json({ error: 'fx_unavailable' })
