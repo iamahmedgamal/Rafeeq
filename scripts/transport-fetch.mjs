@@ -72,10 +72,18 @@ const SOURCES = {
   enr: {
     name: "ENR",
     operator: "enr",
-    stations: "https://obs.enr.gov.eg/api/v1/serviceTripPoints/obsStations",
+    // Two different lists, for two different jobs, and confusing them is what makes the read impossible:
+    //  - `origins` (?type=0) is the 39 main stations the pair loop walks: 39 x 38 = 1,482 pairs.
+    //  - `catalogue` (no filter) is every station, 4,058 of them, and its only job is NAMING the stops of a journey.
+    // Walking every pair of the catalogue is 4,058 x 4,057 = 16.5 million requests - 48 days at the pace this script
+    // keeps. "Full coverage" for the trains means the 39 origins, never every station (Ahmed, 20 Dec 2026).
+    origins: "https://obs.enr.gov.eg/api/v1/serviceTripPoints/obsStations?type=0",
+    catalogue: "https://obs.enr.gov.eg/api/v1/serviceTripPoints/obsStations",
+    // skip_places_information=false: the answer carries the journey's own stops, in order, as station ids. With it
+    // true the route collapses to from/to and the search screen loses every intermediate station.
     trips: (from, to, date) =>
       `https://obs.enr.gov.eg/api/v1/tickets/search?from=${from}&to=${to}&departureDate=${date}` +
-      `&transfers=false&with_reservations=true&without_reservations=false&skip_places_information=true&project=enr`,
+      `&transfers=false&with_reservations=true&without_reservations=false&skip_places_information=false&project=enr`,
     tokenEnv: null,
   },
 };
@@ -396,15 +404,25 @@ async function fetchBlueBus(date) {
 
 async function fetchEnr(date, budget) {
   const src = SOURCES.enr;
-  const stations = await getJsonOrStop(src.stations, src.tokenEnv, "enr stations");
-  if (!stations.ok || !Array.isArray(stations.json)) throw new Error("enr stations: no usable answer");
-  const active = stations.json
+  const origins = await getJsonOrStop(src.origins, src.tokenEnv, "enr origins");
+  if (!origins.ok || !Array.isArray(origins.json)) throw new Error("enr origins: no usable answer");
+  const active = origins.json
     .filter((s) => s && s.active !== false && s.id)
-    .map((s) => ({ id: String(s.id), name: (s.localizationMap && s.localizationMap.ar) || s.name || String(s.id) }));
+    .map((s) => ({ id: String(s.id), name: arabicName(s) || String(s.id) }));
+
+  // The catalogue names every station a journey passes through. It is read once and never walked: its size (4,058)
+  // is why it cannot be the pair list.
+  const catalogue = await getJsonOrStop(src.catalogue, src.tokenEnv, "enr catalogue");
+  const nameOf = new Map();
+  if (catalogue.ok && Array.isArray(catalogue.json)) {
+    for (const s of catalogue.json) if (s && s.id) nameOf.set(String(s.id), arabicName(s) || s.name || String(s.id));
+  }
 
   // Directed pairs, capped: ENR answers availability, and only pairs with seats on sale produce a row.
   const rows = [];
   let done = 0;
+  let withPath = 0;
+  let pathStops = 0;
   for (const a of active) {
     for (const b of active) {
       if (a.id === b.id) continue;
@@ -420,6 +438,8 @@ async function fetchEnr(date, budget) {
         .map((t) => String(t.departureTime ?? t.departure_time ?? "").slice(11, 16))
         .filter((t) => /^\d{2}:\d{2}$/.test(t))
         .sort();
+      const stops = journeyStops(trips[0], nameOf);
+      if (stops.length > 2) { withPath += 1; pathStops += stops.length; }
       rows.push({
         id: `enr-${a.id}-${b.id}-${date}`,
         operator: src.name,
@@ -427,6 +447,7 @@ async function fetchEnr(date, budget) {
         originAr: a.name,
         destination: b.name,
         destinationAr: b.name,
+        stopsAr: stops.length ? stops : [a.name, b.name],
         serviceClass: null,
         startFrom: fares.length ? Math.min(...fares) : null,
         departureCount: trips.length,
@@ -437,7 +458,36 @@ async function fetchEnr(date, budget) {
       });
     }
   }
-  return { rows };
+  return { rows, coverage: { pairs: done, rows: rows.length, withPath, pathStops, catalogue: nameOf.size } };
+}
+
+/** The Arabic name a station carries, whichever field this endpoint put it in. */
+export function arabicName(station) {
+  const map = station?.localizationMap || station?.localization || {};
+  return map.ar || "";
+}
+
+/**
+ * A journey's stops, in order, in Arabic.
+ *
+ * The answer carries the route as station ids under steps[].route[]; the names come from the catalogue. A station the
+ * catalogue does not know keeps its id rather than disappearing: a gap you can see is better than a path that looks
+ * complete and is not. The first trip is used because every trip on a pair shares the route.
+ */
+export function journeyStops(trip, nameOf) {
+  const steps = Array.isArray(trip?.steps) ? [...trip.steps] : [];
+  if (!steps.length) return [];
+  steps.sort((x, y) => (Number(x.sequenceNumber) || 0) - (Number(y.sequenceNumber) || 0));
+  const out = [];
+  for (const step of steps) {
+    for (const point of Array.isArray(step.route) ? step.route : []) {
+      const id = String(point?.id || "");
+      if (!id) continue;
+      const name = nameOf.get(id) || id;
+      if (out[out.length - 1] !== name) out.push(name);
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- output
@@ -576,7 +626,9 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     destination: r.destinationAr || r.destination,
     originAr: r.originAr || r.origin,
     destinationAr: r.destinationAr || r.destination,
-    stopsAr: [r.originAr || r.origin, r.destinationAr || r.destination].filter(Boolean),
+    // The journey's own stops when the row has them, from/to only as the fallback: a route collapsed to two stops is
+    // what broke the search screen, not a missing field.
+    stopsAr: Array.isArray(r.stopsAr) && r.stopsAr.length ? r.stopsAr : [r.originAr || r.origin, r.destinationAr || r.destination].filter(Boolean),
     serviceClass: (r.serviceClass || "").replace(/\s+/g, "").toLowerCase() || null,
     earliestDeparture: r.earliestDeparture ? String(r.earliestDeparture).slice(-5) : null,
     priceTravelDate: r.priceTravelDate || date,
@@ -703,6 +755,11 @@ async function main() {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
         }
       }
+    }
+    // A file the wrapper watches: the moment it changes, what finished so far is committed to the branch. A checkpoint
+    // that only lives in the working tree is lost with the job, which is what the first version of this got wrong.
+    if (process.env.RAFEEQ_CHECKPOINT_FILE) {
+      await writeFile(process.env.RAFEEQ_CHECKPOINT_FILE, JSON.stringify({ after: label, at: new Date().toISOString(), sources: Object.keys(report.web || {}) }) + "\n", "utf8").catch(() => {});
     }
     report.checkpoints.push({ after: label, at: new Date().toISOString(), rows: collected.reduce((n, c) => n + c.rows.length, 0) });
   };

@@ -9,10 +9,12 @@
 //
 // Usage: node scripts/refresh-transport-prices.mjs [--date YYYY-MM-DD] [--dry-run] [--limit N] [--pace MS]
 import { existsSync, readFileSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { cairoTomorrow } from './transport-date.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const fetcher = path.join(root, 'scripts/transport-fetch.mjs')
@@ -22,10 +24,9 @@ const arg = (name, fallback) => {
 }
 const flag = name => process.argv.includes(`--${name}`)
 
-// The day the read is for: today in Cairo. A traveller looks for today's trip first, so a job that always reads
-// tomorrow fills a day nobody is on yet and leaves today empty. Each run adds its own day, and the days accumulate.
-const cairoToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
-const date = arg('date', cairoToday())
+// The day the read is for: TOMORROW in Cairo, published as tomorrow's set. The rule and its reason live in
+// scripts/transport-date.mjs.
+const date = arg('date', cairoTomorrow())
 const appOut = path.join(os.tmpdir(), 'rafeeq-app-transport-assets')
 
 if (!existsSync(fetcher)) {
@@ -61,12 +62,51 @@ if (arg('limit', '')) args.push('--limit', arg('limit', ''))
 // --force re-reads a day the index already holds, including the operators it holds a mark for.
 if (flag('force')) args.push('--force')
 if (flag('dry-run')) args.push('--dry-run')
-try {
-  const output = execFileSync(process.execPath, args, { cwd: root, encoding: 'utf8' })
-  console.log(output.trim())
-} catch (error) {
+// The read writes a checkpoint after every operator. The job's own commit step runs at the end, so without this a job
+// killed at the ceiling loses everything it read - the checkpoints only existed in the runner's working tree.
+const checkpointFile = path.join(os.tmpdir(), `rafeeq-transport-checkpoint-${process.pid}.json`)
+const commitCheckpoint = () => {
+  try {
+    execFileSync('git', ['config', 'user.name'], { cwd: root, stdio: 'ignore' })
+  } catch {
+    execFileSync('git', ['config', 'user.name', 'rafeeq transport'], { cwd: root })
+    execFileSync('git', ['config', 'user.email', 'transport@rafeeq.local'], { cwd: root })
+  }
+  execFileSync('git', ['add', 'public/data/transport-prices.index.json', 'public/data/transportPrices'], { cwd: root })
+  const changed = (() => {
+    try { execFileSync('git', ['diff', '--cached', '--quiet'], { cwd: root }); return false } catch { return true }
+  })()
+  if (!changed) return false
+  execFileSync('git', ['commit', '-m', `transport: checkpoint ${date}, read ${new Date().toISOString().slice(0, 10)}`], { cwd: root, stdio: 'ignore' })
+  // The branch stays one reviewable snapshot: each checkpoint replaces the previous one instead of stacking.
+  execFileSync('git', ['push', '--force', 'origin', 'HEAD:refs/heads/transport-data'], { cwd: root, stdio: 'ignore' })
+  return true
+}
+
+let lastCheckpoint = ''
+const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, RAFEEQ_CHECKPOINT_FILE: checkpointFile }, stdio: ['ignore', 'pipe', 'pipe'] })
+let stdout = ''
+let stderr = ''
+child.stdout.on('data', (d) => { stdout += d })
+child.stderr.on('data', (d) => { stderr += d })
+const timer = setInterval(() => {
+  let mark = ''
+  try { mark = readFileSync(checkpointFile, 'utf8') } catch { return }
+  if (!mark || mark === lastCheckpoint) return
+  lastCheckpoint = mark
+  try {
+    if (commitCheckpoint()) console.log(`::notice::checkpoint committed (${mark.trim()})`)
+  } catch (error) {
+    // A failed checkpoint commit is reported and the read carries on: the next one tries again.
+    console.error(`::warning::checkpoint commit failed: ${String(error?.message || error)}`)
+  }
+}, 10_000)
+const exitCode = await new Promise((resolve) => child.on('close', resolve))
+clearInterval(timer)
+if (exitCode !== 0) {
   console.error('::error::the read failed')
-  console.error(String(error?.stdout || '').trim())
-  console.error(String(error?.stderr || '').trim())
+  console.error(stdout.trim())
+  console.error(stderr.trim())
   process.exit(1)
 }
+console.log(stdout.trim())

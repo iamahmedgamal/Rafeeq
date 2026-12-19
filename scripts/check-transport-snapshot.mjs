@@ -38,27 +38,51 @@ for (const section of ['buses', 'trains']) {
   if (set?.travelDate && set?.fetchedAt && set.fetchedAt > set.travelDate) fail(`meta.sets.${section}: fetched ${set.fetchedAt} after the travel date ${set.travelDate}`)
 }
 
-// ---- buses: every chunk parses, the rows add up to the index total, and each row is dated by the set it belongs to.
+// ---- buses: every chunk the index names parses, each set adds up on its own, and no file sits in the directory
+// without a set that points at it.
+//
+// Counted per SET, not per directory: the directory keeps every day that was ever read, so a whole-directory sum can
+// only ever match one day's total. The first morning this job read two days, that comparison would have called a good
+// snapshot broken - and the opposite mistake (a file nobody can select) is what the 6 Dec refresh shipped.
 const busDir = path.join(root, DIR, 'bus')
 let busRows = 0
 const busOrigins = new Set()
 const busDates = new Set(Array.isArray(index?.buses?.dates) ? index.buses.dates : [])
+const busSets = index?.buses?.sets && !Array.isArray(index.buses.sets) ? index.buses.sets : {}
+const listedBusFiles = new Set()
+const rowsByDate = {}
 if (!existsSync(busDir)) fail(`${DIR}/bus is missing`)
 else {
-  for (const file of readdirSync(busDir).filter(name => name.endsWith('.json'))) {
-    let rows
-    try { rows = JSON.parse(readFileSync(path.join(busDir, file), 'utf8')) } catch { fail(`${file} does not parse`); continue }
-    if (!Array.isArray(rows)) { fail(`${file} is not a list of rows`); continue }
-    busRows += rows.length
-    for (const row of rows) {
-      if (row?.originAr) busOrigins.add(row.originAr)
-      if (row?.priceTravelDate && busDates.size && !busDates.has(row.priceTravelDate)) fail(`${file}: a row is dated ${row.priceTravelDate}, which the index does not list as a bus date`)
+  for (const [date, set] of Object.entries(busSets)) {
+    let setRows = 0
+    for (const entry of Array.isArray(set?.origins) ? set.origins : []) {
+      const file = String(entry?.file || '')
+      if (!file) { fail(`the set for ${date} has an origin with no file`); continue }
+      listedBusFiles.add(file)
+      let rows
+      try { rows = JSON.parse(readFileSync(path.join(busDir, file), 'utf8')) } catch { fail(`${file} does not parse`); continue }
+      if (!Array.isArray(rows)) { fail(`${file} is not a list of rows`); continue }
+      if (Number.isFinite(entry?.rows) && rows.length !== entry.rows) fail(`${file}: the index says ${entry.rows} rows and the file holds ${rows.length}`)
+      setRows += rows.length
+      busRows += rows.length
+      for (const row of rows) {
+        if (row?.originAr) busOrigins.add(row.originAr)
+        // The row carries the day it is for, and it has to be the day of the set that names it.
+        if (row?.priceTravelDate && row.priceTravelDate !== date) fail(`${file} sits in the set for ${date} and its rows are dated ${row.priceTravelDate}`)
+      }
     }
+    rowsByDate[date] = setRows
+    if (Number.isFinite(set?.total) && setRows !== set.total) fail(`the set for ${date} says ${set.total} rows and its files hold ${setRows}`)
+    if (!busDates.has(date)) fail(`the set for ${date} is not in buses.dates, so nothing can select it`)
+  }
+  for (const file of readdirSync(busDir).filter(name => name.endsWith('.json'))) {
+    if (!listedBusFiles.has(file)) fail(`${file} is in the directory and no set points at it, so its rows can never be picked`)
   }
 }
-if (Number.isFinite(index?.buses?.total) && busRows !== index.buses.total) fail(`buses.total says ${index.buses.total} rows and the chunks hold ${busRows}`)
-if (busOrigins.size && Array.isArray(index?.buses?.origins) && index.buses.origins.length && busOrigins.size !== index.buses.origins.length) {
-  fail(`the chunks carry ${busOrigins.size} origins and the index lists ${index.buses.origins.length}`)
+const summedSets = Object.values(busSets).reduce((n, set) => n + (Number(set?.total) || 0), 0)
+if (Number.isFinite(index?.buses?.total) && summedSets !== index.buses.total) fail(`buses.total says ${index.buses.total} rows and the sets add up to ${summedSets}`)
+if (busOrigins.size && Array.isArray(index?.buses?.origins) && index.buses.origins.length) {
+  if (busOrigins.size !== index.buses.origins.length) fail(`the chunks carry ${busOrigins.size} origins and the index lists ${index.buses.origins.length}`)
 }
 
 // ---- trains: the index names a file per origin, with its row count and its hash. Both are checked, because a chunk
@@ -112,10 +136,20 @@ if (againstAt > -1 && process.argv[againstAt + 1]) {
   const ref = process.argv[againstAt + 1]
   try {
     const previous = JSON.parse(execFileSync('git', ['show', `${ref}:${INDEX}`], { cwd: root, encoding: 'utf8' }))
-    for (const section of ['buses', 'trains']) {
-      const before = Number(previous?.[section]?.total)
-      const now = section === 'buses' ? busRows : trainRows
-      if (Number.isFinite(before) && now < before) fail(`${section}: the snapshot holds ${now} rows and ${ref} held ${before} - a read that came back smaller is partial, not a cheaper day`)
+    // Per DATE, not in aggregate. The snapshot gains a day every run, and a day read on its own day legitimately holds
+    // fewer rows than the day before it (ENR sells seats, so the nearest day is the emptiest one). Comparing totals
+    // across days would refuse a good read on the first morning it ran; comparing a date with itself is the rule that
+    // actually catches a partial read.
+    const beforeSets = previous?.buses?.sets && !Array.isArray(previous.buses.sets) ? previous.buses.sets : {}
+    for (const [date, rows] of Object.entries(rowsByDate)) {
+      const before = Number(beforeSets?.[date]?.total)
+      if (Number.isFinite(before) && rows < before) fail(`buses ${date}: the snapshot holds ${rows} rows and ${ref} held ${before} for the same day - a read that came back smaller is partial, not a cheaper day`)
+    }
+    // The trains are one set at a time, so their floor is the previous train set's own day.
+    const beforeTrainsDate = previous?.meta?.sets?.trains?.travelDate
+    const beforeTrains = Number(previous?.trains?.total)
+    if (Number.isFinite(beforeTrains) && beforeTrainsDate && beforeTrainsDate === sets?.trains?.travelDate && trainRows < beforeTrains) {
+      fail(`trains ${beforeTrainsDate}: the snapshot holds ${trainRows} rows and ${ref} held ${beforeTrains} - a read that came back smaller is partial, not a cheaper day`)
     }
   } catch {
     fail(`could not read ${INDEX} at ${ref} to compare against`)
