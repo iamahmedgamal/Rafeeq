@@ -1293,24 +1293,6 @@ export const BUILTIN=[
         "note": "بطاقة رقم قومى (بدل فاقد/ تالف) 175 جنية — من قايمة الوثائق المتاحة أونلاين على صفحة القطاع"
       },
       {
-        "label": "استمارة عادية",
-        "price": "50",
-        "state": "current",
-        "source": "https://cso.moi.gov.eg/about",
-        "sourceKind": "official",
-        "sourceDate": "2026-12-08",
-        "note": "الاستلام بعد 15 يوماً"
-      },
-      {
-        "label": "استمارة مستعجلة",
-        "price": "125",
-        "state": "current",
-        "source": "https://cso.moi.gov.eg/about",
-        "sourceKind": "official",
-        "sourceDate": "2026-12-08",
-        "note": "الاستلام بعد 72 ساعة"
-      },
-      {
         "label": "استمارة فورية",
         "price": "175",
         "state": "current",
