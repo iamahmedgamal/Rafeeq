@@ -115,28 +115,28 @@ else {
   for (const origin of trainOrigins) if (!listedOrigins.has(origin)) fail(`trains: «${origin}» appears in a chunk and not in the index, so its rows can never be picked`)
 
   // One dated set at a time. Its files are the ones named for its day: train-1221-01.json and its siblings.
+  // Every dated set names its own files: a reader never derives a file name from a date, and a day that came back
+  // with one station fewer says so in its own list instead of quietly showing less.
   for (const [date, set] of Object.entries(trainsByDate)) {
-    // The header day keeps the original file names (train-01.json …) because the readers that have not moved to
-    // trainsByDate still load exactly those; every later day is named for its own date.
-    if (date === sets?.trains?.travelDate && listedOrigins.size) {
-      if (Number.isFinite(set?.rows) && trainRows !== set.rows) fail(`the train set for ${date} says ${set.rows} rows and its header files hold ${trainRows}`)
-      if (Array.isArray(index?.trains?.dates) && !index.trains.dates.includes(date)) fail(`the train set for ${date} is not in trains.dates, so nothing can select it`)
-      continue
-    }
-    const prefix = `train-${trainStamp(date)}-`
-    const files = readdirSync(trainDir).filter(name => name.startsWith(prefix) && name.endsWith('.json'))
+    const listedFiles = Array.isArray(set?.files) ? set.files : []
+    if (!listedFiles.length) { fail(`the train set for ${date} names no files`); continue }
     let setRows = 0
-    for (const file of files) {
+    for (const entry of listedFiles) {
+      const file = String(entry?.name || '')
+      if (!file) { fail(`the train set for ${date} has a file entry with no name`); continue }
       trainFilesSeen.add(file)
+      if (!existsSync(path.join(trainDir, file))) { fail(`the train set for ${date} names ${file}, which is not there`); continue }
       let rows
       try { rows = JSON.parse(readFileSync(path.join(trainDir, file), 'utf8')) } catch { fail(`${file} does not parse`); continue }
       if (!Array.isArray(rows)) { fail(`${file} is not a list of rows`); continue }
+      if (Number.isFinite(entry?.rows) && rows.length !== entry.rows) fail(`${file}: the set says ${entry.rows} rows and the file holds ${rows.length}`)
+      const digest = sha256(path.join(DIR, 'train', file))
+      if (entry?.sha256 && digest !== entry.sha256) fail(`${file}: sha256 is ${digest.slice(0, 12)}… and the set says ${String(entry.sha256).slice(0, 12)}…`)
       setRows += rows.length
       for (const row of rows) {
         if (row?.priceTravelDate && row.priceTravelDate !== date) fail(`${file} sits in the set for ${date} and its rows are dated ${row.priceTravelDate}`)
       }
     }
-    if (!files.length) fail(`the train set for ${date} names no files (${prefix}*)`)
     if (Number.isFinite(set?.rows) && setRows !== set.rows) fail(`the train set for ${date} says ${set.rows} rows and its files hold ${setRows}`)
     if (Array.isArray(index?.trains?.dates) && !index.trains.dates.includes(date)) fail(`the train set for ${date} is not in trains.dates, so nothing can select it`)
   }

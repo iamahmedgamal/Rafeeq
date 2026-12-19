@@ -53,3 +53,8 @@ checking for null: `journey.trainTypeAr && …` and `.filter(Boolean)` are the p
 The trains are dated sets under `meta.sets.trainsByDate`, one per travel day, and the header `trains.total` /
 `trains.origins` still describe the 2026-12-19 set for readers that have not moved. `TransportPrices.jsx` and
 `RailJourneyFinder.jsx` read the header today, so a newer day is in the data and not yet on the screen.
+
+Every dated train set names its own files: `meta.sets.trainsByDate["YYYY-MM-DD"].files` is a list of
+`{name, rows, sha256}`, the same facts the header carries in `trains.origins[]`. A reader takes the file names from
+that list; it never derives `train-MMDD-NN.json` from the date, because a day that came back with one station fewer
+would then ask for a file that is not there.

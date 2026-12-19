@@ -95,3 +95,23 @@ test('the patched snapshot carries three dated train sets, and every row is a tr
   assert.match(checker, /for \(const \[date, set\] of Object\.entries\(trainsByDate\)\)/, 'the trains are not counted per dated set')
   assert.match(checker, /no set points at it/, 'a train file nobody can select is not reported')
 })
+
+test('every dated train set names its own files, and the numbers add up', () => {
+  const index = JSON.parse(read('public/data/transport-prices.index.json'))
+  const byDate = index?.meta?.sets?.trainsByDate || {}
+  for (const [date, set] of Object.entries(byDate)) {
+    assert.ok(Array.isArray(set.files) && set.files.length, `the train set for ${date} names no files`)
+    const sum = set.files.reduce((n, f) => n + (Number(f.rows) || 0), 0)
+    assert.equal(sum, set.rows, `the files for ${date} do not add up to its rows`)
+    for (const file of set.files) {
+      assert.match(file.name, /^train-[\w-]+\.json$/)
+      assert.match(file.sha256, /^[0-9a-f]{64}$/, `${file.name} has no sha256`)
+    }
+  }
+  // A reader must not have to derive a name: the set for a later day lists files named for that day.
+  const later = byDate['2026-12-21']
+  assert.ok(later.files.every(f => f.name.startsWith('train-1221-')))
+  const checker = read('scripts/check-transport-snapshot.mjs')
+  assert.match(checker, /const listedFiles = Array\.isArray\(set\?\.files\)/, 'the checker does not read the file list')
+  assert.match(checker, /names no files/, 'a dated set with no file list is not reported')
+})

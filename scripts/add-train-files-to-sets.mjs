@@ -1,0 +1,73 @@
+// Gives every dated train set the list of files it owns, instead of leaving a reader to guess the names.
+//
+// Ahmed, 20 Dec 2026: deriving `train-MMDD-01..39` from the date is not a contract - the first day with 38 files
+// instead of 39 makes a reader ask for a file that is not there, and it either falls over or shows a day that is
+// missing a station without saying so. So each set carries its own list: name, rows and sha256, the same facts the
+// header set has always carried in trains.origins[].
+//
+// Usage: node scripts/add-train-files-to-sets.mjs [--check]
+//   --check  report what is missing or wrong and exit 1 instead of writing.
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const INDEXES = ['public/data/transport-prices.index.json', 'src/data/transportPrices.index.json']
+const TRAIN_DIR = path.join(root, 'public/data/transportPrices/train')
+const checkOnly = process.argv.includes('--check')
+const problems = []
+
+const sha256 = file => createHash('sha256').update(readFileSync(path.join(TRAIN_DIR, file))).digest('hex')
+const rowsOf = file => {
+  const rows = JSON.parse(readFileSync(path.join(TRAIN_DIR, file), 'utf8'))
+  if (!Array.isArray(rows)) throw new Error(`${file} is not a list of rows`)
+  return rows.length
+}
+
+// The files of one day, as they are on disk. Nothing is derived from a count: the directory is the truth, so a day
+// that came back with one station fewer says so in its own list.
+const filesForDay = date => {
+  const stamp = String(date).slice(5).replace('-', '')
+  if (!existsSync(TRAIN_DIR)) return []
+  return readdirSync(TRAIN_DIR)
+    .filter(name => name.startsWith(`train-${stamp}-`) && name.endsWith('.json'))
+    .sort()
+}
+
+let wrote = false
+for (const rel of INDEXES) {
+  const full = path.join(root, rel)
+  if (!existsSync(full)) continue
+  const index = JSON.parse(readFileSync(full, 'utf8'))
+  const sets = index?.meta?.sets
+  const byDate = sets?.trainsByDate
+  if (!byDate || typeof byDate !== 'object') continue
+  const headerDate = sets?.trains?.travelDate || ''
+  for (const [date, set] of Object.entries(byDate)) {
+    // The header day keeps its original file names and the index already names them; every later day is named for
+    // its own date.
+    const names = date === headerDate && Array.isArray(index?.trains?.origins)
+      ? index.trains.origins.map(o => o.file)
+      : filesForDay(date)
+    const files = []
+    for (const name of names) {
+      if (!existsSync(path.join(TRAIN_DIR, name))) { problems.push(`${rel}: ${date} names ${name}, which is not there`); continue }
+      files.push({ name, rows: rowsOf(name), sha256: sha256(name) })
+    }
+    const total = files.reduce((n, f) => n + f.rows, 0)
+    if (Number.isFinite(set?.rows) && total !== set.rows) problems.push(`${rel}: ${date} says ${set.rows} rows and its files hold ${total}`)
+    set.files = files
+  }
+  if (checkOnly) continue
+  writeFileSync(full, JSON.stringify(index, null, 1) + '\n', 'utf8')
+  wrote = true
+  console.log(`${rel}: files listed for ${Object.keys(byDate).join(', ')}`)
+}
+
+if (problems.length) {
+  console.error('train set files FAILED:')
+  for (const problem of problems) console.error(' - ' + problem)
+  process.exit(1)
+}
+if (!wrote && !checkOnly) console.log('no index carried meta.sets.trainsByDate; nothing to do')
