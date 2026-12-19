@@ -29,12 +29,19 @@ export function sizeLabel(bytes) {
   return Number.isFinite(mb) && mb > 0 ? `${mb.toFixed(1)} ميجابايت` : ''
 }
 
+// The English page carries the same number in MB: an Android file manager prints decimal megabytes in either language.
+export function sizeLabelEn(bytes) {
+  const mb = Number(bytes) / 1e6
+  return Number.isFinite(mb) && mb > 0 ? `${mb.toFixed(1)} MB` : ''
+}
+
 // Day month year in Cairo with Latin digits, the digit system the install page uses.
-export function dateLabel(iso) {
+export function dateLabel(iso, lang = 'ar') {
   if (!iso) return ''
   const at = new Date(iso)
   if (Number.isNaN(at.getTime())) return ''
-  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(at)
+  const locale = lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn'
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(at)
 }
 
 // The newest published release, whatever the site's own version says, or null when it cannot be read.
@@ -103,31 +110,35 @@ export async function releaseApk(version, fetchImpl = fetch) {
   return null
 }
 
-export function installMeta({ version, apkUrl, release } = {}) {
+export function installMeta({ version, apkUrl, release } = {}, lang = 'ar') {
   if (!version || !apkUrl) throw new Error('public/version.json must carry version and apkUrl')
-  const size = sizeLabel(release?.size)
-  const date = dateLabel(release?.publishedAt)
+  const en = lang === 'en'
+  const size = en ? sizeLabelEn(release?.size) : sizeLabel(release?.size)
+  const date = dateLabel(release?.publishedAt, en ? 'en' : 'ar')
   const releaseVersion = String(release?.version || '')
+  const copy = en
+    ? { prefix: 'Latest published release: ', published: 'published', missing: 'The latest published release cannot be read right now, so this page does not name a number.', download: 'Download Rafeeq', file: 'the file is about', check: 'Check the file', digest: 'The SHA-256 of the file you downloaded from the link above should be:', copyButton: 'Copy', signer: "The app's signing digest shows the file you have was signed with the same Rafeeq key we publish with, and is not a copy changed on the way. Any tool that reads APK files on a phone or a computer can show it:", mismatch: 'If the digest is not the one above, this is not the file we published: delete it and download it again from the link above.' }
+    : { prefix: 'آخر إصدار منشور للتحميل: ', published: 'نُشر في', missing: 'آخر إصدار منشور للتحميل مش متاح دلوقتي، فالصفحة مش بتقول رقم.', download: 'حمّل رفيق', file: 'الملف حوالي', check: 'التأكد من الملف', digest: 'بصمة الملف اللي نزّلته من الرابط اللي فوق (<bdi dir="ltr" style="white-space:nowrap">SHA-256</bdi>) المفروض تكون:', copyButton: 'نسخ', signer: 'وبصمة توقيع التطبيق بتثبت إن الملف اللي معاك متوقّع بنفس مفتاح رفيق اللي بننشر بيه، ومش نسخة اتعدّلت في الطريق. تقدر تشوفها بأي أداة بتقرا ملفات APK على الموبايل أو الكمبيوتر:', mismatch: 'لو البصمة مش زي اللي فوق، الملف مش هو اللي نزّلناه من صفحة الإصدارات — امسحه ونزّله تاني من الرابط اللي فوق.' }
   // The download block says what the button hands over, and only the published release can say that.
   const releaseLine = releaseVersion
-    ? [`آخر إصدار منشور للتحميل: ${releaseVersion}`, size, date && `نُشر في ${date}`].filter(Boolean).join(' · ')
-    : 'آخر إصدار منشور للتحميل مش متاح دلوقتي، فالصفحة مش بتقول رقم.'
-  const label = releaseVersion ? (size ? `حمّل رفيق ${releaseVersion} · ${size}` : `حمّل رفيق ${releaseVersion}`) : 'حمّل رفيق'
+    ? [`${copy.prefix}${releaseVersion}`, size, date && `${copy.published} ${date}`].filter(Boolean).join(' · ')
+    : copy.missing
+  const label = releaseVersion ? (size ? `${copy.download} ${releaseVersion} · ${size}` : `${copy.download} ${releaseVersion}`) : copy.download
   const hash = /^[0-9a-f]{64}$/.test(String(release?.sha256 || ''))
-    ? `<section><h2>التأكد من الملف</h2>`
-      + `<p>بصمة الملف اللي نزّلته من الرابط اللي فوق (<bdi dir="ltr" style="white-space:nowrap">SHA-256</bdi>) المفروض تكون:</p>`
-      + `<p class="hash"><button type="button" class="copy" data-copy="${release.sha256}">نسخ</button><code dir="ltr">${release.sha256}</code></p>`
+    ? `<section><h2>${copy.check}</h2>`
+      + `<p>${copy.digest}</p>`
+      + `<p class="hash"><button type="button" class="copy" data-copy="${release.sha256}">${copy.copyButton}</button><code dir="ltr">${release.sha256}</code></p>`
       + (/^[0-9a-f]{64}$/.test(String(release?.signer || ''))
-        ? `<p>وبصمة توقيع التطبيق بتثبت إن الملف اللي معاك متوقّع بنفس مفتاح رفيق اللي بننشر بيه، ومش نسخة اتعدّلت في الطريق. تقدر تشوفها بأي أداة بتقرا ملفات APK على الموبايل أو الكمبيوتر:</p>`
-          + `<p class="hash"><button type="button" class="copy" data-copy="${release.signer}">نسخ</button><code dir="ltr">${release.signer}</code></p>`
+        ? `<p>${copy.signer}</p>`
+          + `<p class="hash"><button type="button" class="copy" data-copy="${release.signer}">${copy.copyButton}</button><code dir="ltr">${release.signer}</code></p>`
         : '')
-      + `<p>لو البصمة مش زي اللي فوق، الملف مش هو اللي نزّلناه من صفحة الإصدارات — امسحه ونزّله تاني من الرابط اللي فوق.</p></section>`
+      + `<p>${copy.mismatch}</p></section>`
     : ''
   return {
     url: apkUrl,
     release: releaseLine,
     label,
-    sizeNote: size ? ` (الملف حوالي ${size})` : '',
+    sizeNote: size ? ` (${copy.file} ${size})` : '',
     hash
   }
 }
@@ -145,13 +156,20 @@ export function renderInstallPage(html, meta) {
   return out
 }
 
+// Both install pages carry the tokens: the Arabic one at the root and the English twin the site serves at /en/install.
+// A page this does not reach ships the comment tokens themselves, which is a download button that goes to /<!--APK_URL-->
+// and a release line with nothing in it. The English page gets English strings, not the Arabic ones.
+export const INSTALL_PAGES = [['install.html', 'ar'], ['en/install.html', 'en']]
+
 // Called from the build once dist exists. Returns what it wrote, or null when this build has no install page.
 export async function applyInstallMeta(distDir, version, fetchImpl = fetch) {
-  const file = join(distDir, 'install.html')
-  if (!existsSync(file)) return null
+  const pages = INSTALL_PAGES.map(([rel, lang]) => [join(distDir, rel), lang]).filter(([file]) => existsSync(file))
+  if (!pages.length) return null
   const release = await latestRelease(fetchImpl)
   if (!release) console.warn('[install-meta] no published release could be read; the download block will not name a version, size or date')
-  const html = renderInstallPage(readFileSync(file, 'utf8'), installMeta({ version: version?.version, apkUrl: version?.apkUrl, release }))
-  writeFileSync(file, html)
-  return { version: version.version, releaseVersion: release?.version ?? null, size: release?.size ?? null, publishedAt: release?.publishedAt ?? null, sha256: release?.sha256 ?? null }
+  for (const [file, lang] of pages) {
+    const html = renderInstallPage(readFileSync(file, 'utf8'), installMeta({ version: version?.version, apkUrl: version?.apkUrl, release }, lang))
+    writeFileSync(file, html)
+  }
+  return { version: version.version, releaseVersion: release?.version ?? null, size: release?.size ?? null, publishedAt: release?.publishedAt ?? null, sha256: release?.sha256 ?? null, pages: pages.map(([file]) => file) }
 }

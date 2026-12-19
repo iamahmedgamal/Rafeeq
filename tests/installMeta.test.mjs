@@ -110,3 +110,35 @@ test('the built install page, when a build is present, agrees with version.json'
   assert.match(html, /أندرويد 7 أو أحدث/)
   assert.doesNotMatch(html, /<!--APK_/, 'built page still carries a placeholder')
 })
+
+test('both install pages are rendered: the English twin too, and in English', async () => {
+  const os = await import('node:os')
+  const path = await import('node:path')
+  const { applyInstallMeta } = await import('../scripts/install-meta.mjs')
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'install-meta-'))
+  fs.mkdirSync(path.join(dir, 'en'), { recursive: true })
+  for (const rel of ['install.html', 'en/install.html']) fs.copyFileSync('public/' + rel, path.join(dir, rel))
+  // The English page carries the same tokens: a build that only fills the root page ships a download
+  // button whose href is the comment token itself, and a release line with nothing in it.
+  assert.ok(fs.readFileSync('public/en/install.html', 'utf8').includes('<!--APK_URL-->'), 'the English page carries the tokens the build fills')
+  const stub = async url => ({
+    ok: true,
+    json: async () => url.endsWith('/latest')
+      ? { tag_name: 'v2.10.56', assets: [{ name: 'rafeeq.apk', size: 18828615 }], published_at: '2026-12-06T18:08:00Z' }
+      : {}
+  })
+  const wrote = await applyInstallMeta(dir, version, stub)
+  assert.equal(wrote.pages.length, 2, 'the build fills both install pages')
+  for (const rel of ['install.html', 'en/install.html']) {
+    const html = fs.readFileSync(path.join(dir, rel), 'utf8')
+    assert.doesNotMatch(html, /<!--APK_/, rel + ' still carries a placeholder')
+    assert.ok(html.includes(`href="${version.apkUrl}"`), rel + ' download button does not point at the APK')
+  }
+  const en = fs.readFileSync(path.join(dir, 'en/install.html'), 'utf8')
+  assert.ok(en.includes('Latest published release: 2.10.56'), 'the English page names the release in English')
+  assert.ok(en.includes('Download Rafeeq 2.10.56'), 'the English button carries an English label')
+  assert.doesNotMatch(en, /ميجابايت|آخر إصدار منشور/, 'Arabic release copy on the English page')
+  const ar = fs.readFileSync(path.join(dir, 'install.html'), 'utf8')
+  assert.ok(ar.includes('آخر إصدار منشور للتحميل: 2.10.56'), 'the Arabic page still names the release in Arabic')
+  fs.rmSync(dir, { recursive: true, force: true })
+})
