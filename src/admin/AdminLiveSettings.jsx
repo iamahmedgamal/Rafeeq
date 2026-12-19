@@ -23,6 +23,24 @@ const shownLimit=v=>v===''||v===null||v===undefined||!Number.isFinite(Number(v))
 // Medical scope is cancelled, so the medication transition row is a remnant: it leaves every display surface
 // (table, preview, publish confirmation) while its stored value stays untouched in the draft and the publish.
 const HIDDEN_LIMIT_KEYS=['reminderGraceDays']
+// What each number stops, and what a person meets when they reach it. Written from the code that enforces the limit,
+// not from the field name: a bare «12» is a value, and a limit the operator cannot explain is a limit he cannot set.
+//   proMembers        api/family.js:144 and :256 answer 409 «الأسرة وصلت للحد الأقصى لعدد الأعضاء»
+//   freeDocuments     Vault.jsx:53 refuses a new document at the limit; Vault.jsx:900 keeps the over-limit documents
+//   proDocuments      same path, Pro ceiling
+//   documentMiB       Vault.jsx:58 refuses a document over the size; vaultRestore.js:19 refuses it on restore
+//   vaultMiB          Vault.jsx:58 refuses a save that would pass the total; :275 refuses a backup bigger than it
+//   renewalGraceHours server/_renewalGrace.js:31 — one verified grace, and 0 closes it
+//   proNoticeFinalDays proNotices.js:14 — the final notice, and 0 leaves only the seven-day one
+const LIMIT_EFFECTS={
+  proMembers:'أعضاء الأسرة في حساب Pro. عند الحد، إضافة عضو جديد بترجع برسالة «الأسرة وصلت للحد الأقصى لعدد الأعضاء».',
+  freeDocuments:'المستندات النشطة في الخزنة للحساب المجاني. عند الحد، إضافة مستند جديد بتترفض؛ والمستندات الزيادة مش بتتمسح، بتختار اللي يفضل نشط.',
+  proDocuments:'المستندات النشطة في الخزنة لحساب Pro. عند الحد، إضافة مستند جديد بتترفض؛ والمستندات الزيادة مش بتتمسح.',
+  documentMiB:'أقصى حجم للمستند الواحد. المستند الأكبر من كده بيترفض وقت الحفظ، ونسخة احتياطية فيها مستند أكبر بتترفض عند الاسترجاع.',
+  vaultMiB:'إجمالي مساحة الخزنة. الحفظ اللي هيعدّي المساحة بيترفض، وملف نسخة احتياطية أكبر من المساحة بيترفض.',
+  renewalGraceHours:'مهلة التجديد الموثّق: ساعات بتتضاف مرة واحدة بعد انتهاء Pro لما يتحقق تحويل. صفر بيقفل المهلة خالص.',
+  proNoticeFinalDays:'التنبيه الأخير قبل انتهاء Pro، بالأيام. صفر بيشيل التنبيه الأخير ويسيب تنبيه السبعة أيام.'
+}
 const draftOf=(kind,raw)=>{
   if(kind==='entitlements')return entitlementPolicy(raw)
   const value=liveConfiguration(raw)||{schemaVersion:1,cards:[],banner:{}}
@@ -133,6 +151,11 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
     <Panel embedded={embedded} title={at('مسودة على الجهاز')}>
       {kind==='entitlements'?<div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{at('مسودة')}</span><p className="text-xs text-slate-500 dark:text-slate-400">{at('التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.')}</p></div>
+        {/* A changed row already carries its own badge; the count is here because the answer to "did I publish this?"
+            has to be readable without scanning seven rows for an amber tint. */}
+        {(()=>{const changed=Object.keys(LIMIT_EFFECTS).filter(key=>readState==='ready'&&shownLimit(baseline[key])!==null&&String(shownLimit(baseline[key]))!==String(draft[key])).length
+          if(!changed)return null
+          return <p data-testid="draft-not-live" role="status" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{at('{n} حد متعدّل في المسودة. المستخدمين لسه على القيم الحيّة — التغيير بيوصلهم بالنشر بس.',{n:changed})}</p>})()}
         {/* Measured on 17 Dec 2026 at 390px: this table laid the screen out 605px wide, so half of it sat off-screen.
             The rows scroll inside their own box now, the way DataTable already does it. */}
         <div className="overflow-x-auto">
@@ -141,8 +164,8 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
             label column stops growing at a readable measure instead of opening a void in the middle (Muse's Plans note). */}
         <table className="w-full min-w-[420px] max-w-4xl table-fixed text-sm">
           <colgroup><col/><col className="w-48 sm:w-64"/><col className="w-56 sm:w-72"/></colgroup>
-          <thead><tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200"><th scope="col" className="px-2 py-1 text-start">{at('الحد')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('الحيّ')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('المسودة')}</th></tr></thead>
-          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)&&!HIDDEN_LIMIT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
+          <thead><tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200"><th scope="col" className="px-2 py-1 text-start">{at('الحد')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('الحيّ')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('المسودة (مش حيّة)')}</th></tr></thead>
+          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)&&!HIDDEN_LIMIT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} hint={LIMIT_EFFECTS[key]} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
         </div>
       </div>:<div className="space-y-3">
@@ -184,7 +207,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
       </div>}
       {limitIssues.length>0&&<p role="alert" className="mt-3 rounded-xl bg-amber-50 p-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{at('{count} حد خارج المسموح: {issues}. النشر مقفول لحد ما تظبطها.',{count:limitIssues.length,issues:limitIssues.map(({key,min,max,reason})=>at('{field} {value} والمسموح من {min} إلى {max}',{field:at(fields[key]),value:reason==='empty'?at('فاضي'):'('+draft[key]+')',min,max})).join(at('، '))})}</p>}
       <div className="mt-4 flex gap-2"><Button onClick={()=>setPreview(previewCurrent?false:signature)}>{at('معاينة')}</Button><Button variant="primary" disabled={busy||version===null||!previewCurrent||limitIssues.length>0} onClick={()=>propose()}>{at('نشر المسودة')}</Button></div>
-      {version!==null&&!previewCurrent&&!limitIssues.length&&<p role="status" className="mt-2 text-xs text-slate-600 dark:text-slate-300">{at('اعمل معاينة للمسودة الحالية الأول، وبعدها هيتفتح النشر.')}</p>}
+      {version!==null&&!previewCurrent&&!limitIssues.length&&<p role="status" data-testid="publish-locked" className="mt-2 flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-extrabold text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span aria-hidden="true">🔒</span>{at('النشر مقفول: اعمل معاينة للمسودة الأول.')}</p>}
       {version===null&&<p role="status" className="mt-2 text-xs text-slate-600 dark:text-slate-300">{at('بتحديث نسخة السيرفر… النشر هيتفتح بعد ما النسخة توصل.')}</p>}
       {kind==='entitlements'&&version!==null&&<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{at('الحدود اللي فوق مسودة على الجهاز. اللي شغال للمستخدمين دلوقتي هو المنشور على الخادم، وده بيتغيّر لما تنشر بس.')}</p>}
       {previewCurrent&&<div className="mt-3 rounded-xl bg-paper p-3 text-sm dark:bg-night" aria-label={at('معاينة المسودة')}>

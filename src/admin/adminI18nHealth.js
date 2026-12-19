@@ -246,4 +246,5 @@ export const ADMIN_EN_HEALTH = {
   "نشر الباقات": "Publish packs",
   "نشر محتوى نقاط": "Publish points content",
   "نشر من طابور الرادار": "Publish from radar queue",
+  "آخر فحص": "Last checked",
 }

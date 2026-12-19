@@ -92,18 +92,20 @@ export default function AdminHealth({lang='ar'}){
     setBusy(true);const out=[]
     try{
     const tok='Bearer '+await auth.currentUser.getIdToken()
-    const probe=async(name,fn)=>{const t0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,note:e.message||at('فشل')})}setChecks([...out])}
+    // Every row keeps the moment it was asked: a probe run ten minutes ago is not evidence about now, and the row
+    // has to say which one it is. A full run stamps the set once, so the card can print "last full check".
+    const probe=async(name,fn)=>{const t0=Date.now();const at0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,checkedAt:at0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,checkedAt:at0,note:e.message||at('فشل')})}setChecks([...out])}
     const probes=PROBES(tok,at)
     for(const [name,fn] of probes)await probe(name,fn)
-    }catch{setChecks([{name:at('جلسة المشرف'),ok:false,ms:0,note:at('سجّل الدخول تاني وحاول مرة تانية.')}])}
+    }catch{setChecks([{name:at('جلسة المشرف'),ok:false,ms:0,checkedAt:Date.now(),note:at('سجّل الدخول تاني وحاول مرة تانية.')}])}
     finally{setBusy(false)}
   }
-  const probeOne=async(name,fn)=>{const t0=Date.now();let row;try{const note=await fn();row={name,ok:true,ms:Date.now()-t0,note}}catch(e){row={name,ok:false,ms:Date.now()-t0,note:e.message||at('فشل')}}setChecks(previous=>previous.map(c=>c.name===name?row:c))}
+  const probeOne=async(name,fn)=>{const t0=Date.now();const at0=Date.now();let row;try{const note=await fn();row={name,ok:true,ms:Date.now()-t0,checkedAt:at0,note}}catch(e){row={name,ok:false,ms:Date.now()-t0,checkedAt:at0,note:e.message||at('فشل')}}setChecks(previous=>previous.map(c=>c.name===name?row:c))}
   const rerun=async name=>{
     if(busy||retrying)return
     setRetrying(name)
     try{const tok='Bearer '+await auth.currentUser.getIdToken();const entry=PROBES(tok,at).find(([n])=>at(n)===name);if(entry)await probeOne(entry[0],entry[1]);else await run()}
-    catch{setChecks(previous=>previous.map(c=>c.name===name?{...c,ok:false,ms:0,note:at('سجّل الدخول تاني وحاول مرة تانية.')}:c))}
+    catch{setChecks(previous=>previous.map(c=>c.name===name?{...c,ok:false,ms:0,checkedAt:Date.now(),note:at('سجّل الدخول تاني وحاول مرة تانية.')}:c))}
     finally{setRetrying('')}
   }
   const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
@@ -120,7 +122,23 @@ export default function AdminHealth({lang='ar'}){
   return <div className="space-y-3" dir={adminDir(lang)}>
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">{at('التكاملات والسجل')}</h2><button type="button" disabled={busy} onClick={run} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 sm:min-h-9">{at(busy?'بيفحص...':'افحص الآن')}</button></div>
-      {checks.map(c=><div key={c.name} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span className="min-w-0 truncate">{at(c.name)}</span><span className="flex min-w-0 items-center gap-2"><span className={c.ok?'font-bold text-emerald-700':'font-bold text-red-600'}>{at(c.ok?'شغال':'مشكلة')}{c.ms>0&&<> · <bdi>{c.ms}</bdi> {at('م.ث')}</>}{c.note&&c.note!==at('شغال')?` · ${c.note}`:''}</span><Button size="sm" className="shrink-0" disabled={busy||!!retrying} onClick={()=>rerun(at(c.name))}>{at(retrying===at(c.name)?'بيفحص…':'أعد الفحص')}</Button></span></div>)}
+      {/* One row per integration: the state is a chip, the detail is a separate line, and the moment of the check is
+          printed. A failing integration is a different card, not the same sentence in another colour, because a red
+          word inside a green row is read as a note rather than as a fault. */}
+      {checks.map(c=><div key={c.name} data-testid={'probe-'+c.ok} className={'rounded-xl border p-2.5 text-sm '+(c.ok?'border-slate-200 dark:border-night-line':'border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/40')}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="min-w-0 truncate font-bold">{at(c.name)}</span>
+          <span className="flex min-w-0 flex-wrap items-center gap-2">
+            <span className={'rounded-full px-2 py-0.5 text-xs font-extrabold '+(c.ok?'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-100':'bg-red-600 text-white')}>{at(c.ok?'شغال':'مشكلة')}</span>
+            {c.ms>0&&<bdi className="text-xs tabular-nums text-slate-600 dark:text-slate-300">{c.ms} {at('م.ث')}</bdi>}
+            <Button size="sm" className="shrink-0" disabled={busy||!!retrying} onClick={()=>rerun(at(c.name))}>{at(retrying===at(c.name)?'بيفحص…':'أعد الفحص')}</Button>
+          </span>
+        </div>
+        <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-600 dark:text-slate-300">
+          {Number.isFinite(c.checkedAt)&&<span>{at('آخر فحص')}: <bdi>{arDateTime(c.checkedAt,{lang})}</bdi></span>}
+          {c.note&&c.note!==at('شغال')&&<span>{at('التفاصيل')}: {c.note}</span>}
+        </p>
+      </div>)}
       {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">{at('اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.')}</p>}
     </div>
     <Card title={at('حالة مراجعة المدفوعات')} actions={<Button onClick={checkAgedPayments} disabled={agedPayments.state==='loading'}>{at(agedPayments.state==='loading'?'بيتحمّل…':'تحديث')}</Button>}>

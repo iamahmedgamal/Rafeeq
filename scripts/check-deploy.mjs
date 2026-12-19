@@ -53,18 +53,20 @@ const infoResponse = await get('/build-info.json')
 check('/build-info.json', infoResponse.ok, `HTTP ${infoResponse.status}`)
 let info = {}
 try { info = await infoResponse.json() } catch { failures.push('/build-info.json: not JSON') }
-// A deploy takes a minute or two to land. Waiting a bounded moment keeps the push run useful without turning
-// the job into a long poll; past the bound it reports the deploy as not live yet and exits clean.
+// A deploy takes a minute or two to land, and this site's builds have taken longer than that on a busy queue.
+// Waiting a bounded moment keeps the push run useful without turning the job into a long poll; past the bound the
+// check has not verified anything, and an unverified check that exits 0 is a green badge that means nothing.
 const deadline = Date.now() + waitSeconds * 1000
 while (ifLive && info.sha !== expectedSha && Date.now() < deadline) {
   await new Promise(r => setTimeout(r, 5000))
   try { info = await (await get('/build-info.json')).json() } catch { /* keep the last answer */ }
 }
 if (ifLive && info.sha !== expectedSha) {
-  // The deploy has not landed yet. That is not a failure: the next run (push or the ten-minute schedule)
-  // will find it live. Exiting 1 here would report a broken site every time the queue is a little behind.
-  console.log(`deploy not live yet: serving ${info.sha}, waiting for ${expectedSha}`)
-  process.exit(0)
+  // Could not verify: the build this push produced is not the one the site is serving. Fail loudly instead of
+  // reporting a pass nobody earned - a green check is read as proof, and proof of nothing is worse than no check.
+  console.log(`could not verify: serving ${info.sha || '(no sha)'}, expected ${expectedSha} after ${waitSeconds}s`)
+  console.log('the deploy has not landed yet; run this again once it has, or raise --wait')
+  process.exit(1)
 }
 check('build-info.sha', info.sha === expectedSha, `deployed ${info.sha} · expected ${expectedSha}`)
 if (info.assetsHash?.main) {

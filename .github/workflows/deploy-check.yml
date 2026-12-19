@@ -4,12 +4,13 @@
 # deployed site. Ahmed's rule is that GitHub never builds this project; a request is not a build, and the point is
 # that nobody has to open the site by hand to find out it is broken.
 #
-# It never blocks a deployment: continue-on-error, and a deploy that has not landed yet is a skip, not a failure.
+# A run that cannot verify FAILS. The first version of this file exited 0 when the deploy had not landed yet, so a
+# busy Cloudflare queue produced a green check that had asked the site nothing - and a green check is read as proof.
+# The wait is now long enough for this site's builds and the run goes red with "could not verify" instead.
 name: deploy check
 # Push only. Three workflows in this repo carry Ahmed's rule from 6 December 2026 in their own header: nothing runs
-# on GitHub on a schedule, because a schedule spends his Actions allowance without anyone asking. A ten-minute cron
-# here would have been the first real cron in the tree and the exact thing that rule stopped, so there is none: the
-# push run waits a bounded forty seconds for the deploy to land and then asks the site.
+# on GitHub on a schedule, because a schedule spends his Actions allowance without anyone asking. There is no cron
+# here: the push run waits for the deploy to land and then asks the site.
 on:
   push:
     branches: [main]
@@ -21,8 +22,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    continue-on-error: true
-    timeout-minutes: 2
+    timeout-minutes: 6
     steps:
       # Only the files the check reads: the route list and the generated service page names.
       - uses: actions/checkout@v4
@@ -33,4 +33,4 @@ jobs:
             scripts/check-deploy.mjs
           sparse-checkout-cone-mode: false
       - name: ask the live site
-        run: node scripts/check-deploy.mjs "$GITHUB_SHA" --if-live --wait 40
+        run: node scripts/check-deploy.mjs "$GITHUB_SHA" --if-live --wait 240
