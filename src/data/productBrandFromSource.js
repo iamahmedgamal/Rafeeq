@@ -5332,4 +5332,20 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own page names the line \"Bashayer mango juice (the page lists mango among the Bashayer juice flavours)\", and the catalogue name reads \"Mango bashayer fruit drink\". The verdict comes from the brand row BX421-001, not from this page.",
   },
+{
+    gtin: "6221007028024",
+    brand: "Nescafe",
+    source: "https://world.openfoodfacts.org/product/6221007028024",
+    readDate: '2026-12-19',
+    evidence: 'catalogue name is the brand word itself',
+    note: "The row's own name is the brand word and its brand field carries a junk token \"ت\", not a name. The record page is cited for the product and the brand row BX120-002 for the owner.",
+  },
+{
+    gtin: "6223005405593",
+    brand: "taw taw",
+    source: "https://world.openfoodfacts.org/product/6223005405593",
+    readDate: '2026-12-19',
+    evidence: 'catalogue name is the brand word itself',
+    note: "The row's own name is the brand word and its brand field carries a junk token \"hs\", not a name. The record page is cited for the product and the brand row BX541-100 for the owner; that row is the Happy Sweet Company (taw taw) row, and Kamara is the same company.",
+  },
 ]
