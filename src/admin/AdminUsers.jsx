@@ -124,7 +124,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     { key: 'points', label: at('النقاط'), align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null,lang)}</span> },
     { key: 'firstAt', label: at('أول دخول'), render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen,lang)}</span> },
     { key: 'lastAt', label: at('آخر ظهور'), render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen,lang)}</span> },
-    { key: 'open', label: '', sortable: false, render: () => <span className="whitespace-nowrap text-xs font-bold text-brand dark:text-mint">{at('افتح الملف')} <span aria-hidden="true">{lang==='en'?'›':'‹'}</span></span> }
+    { key: 'open', label: at('الإجراء'), sortable: false, render: () => <span className="whitespace-nowrap text-xs font-bold text-brand dark:text-mint">{at('افتح الملف')} <span aria-hidden="true">{lang==='en'?'›':'‹'}</span></span> }
   ]
 
   if (!d.usersLoaded) return <div dir={adminDir(lang)}>
