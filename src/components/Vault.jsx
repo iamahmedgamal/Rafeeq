@@ -238,6 +238,8 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const [restoreFile,setRestoreFile]=useState(null)
   const [restorePin,setRestorePin]=useState('')
   const [restoreBusy,setRestoreBusy]=useState(false)
+  // A pull of this account's documents is in flight: the list is not empty, it is not here yet.
+  const [cloudRestoring,setCloudRestoring]=useState(false)
   const restoreLock=useRef(false)
   const fallbackBusy=useRef(false)
   const sessionEpoch=useRef(0)
@@ -419,7 +421,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   },[docs,remoteCfg?.vaultAlertDays])
 
   const finishUnlock=k=>{setKey(k);setUnlocked(true);setPinIn('');setErr('');try{localStorage.removeItem(ATTEMPTS_KEY)}catch{}}
-  const lock=()=>{sessionEpoch.current++;setKey(null);setDocs([]);setView(null);setUnlocked(false)}
+  const lock=()=>{sessionEpoch.current++;setKey(null);setDocs([]);setView(null);setUnlocked(false);setCloudRestoring(false)}
 
   const unlockPinBody=async()=>{
     const epoch=sessionEpoch.current
@@ -442,7 +444,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       }
       if(!upgraded)assertVaultIdentity()
       if(epoch!==sessionEpoch.current)return
-      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.deleted)setCloudNotice(vt('{count} مستند اتمسح من جهاز تاني، واتشال من هنا كمان',{count:r.deleted}));else if(r?.restored)setCloudNotice(vt('مستند كان اتمسح على جهاز تاني ورجع، لأنه اتعدّل بعد المسح'));if(!r?.ok){if(r?.reason==='denied')setErr(vt('السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.'));return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)void reloadDocsWhenFree(k)})}
+      if(k){
+        // The account may hold documents this phone has not got yet: a reinstall that kept its lock, or a
+        // local store that was wiped. Until that pull answers the list is not empty, so the screen says it
+        // is still coming instead of «الخزنة فاضية».
+        setCloudRestoring(true)
+        finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(async r=>{if(r?.deleted)setCloudNotice(vt('{count} مستند اتمسح من جهاز تاني، واتشال من هنا كمان',{count:r.deleted}));else if(r?.restored)setCloudNotice(vt('مستند كان اتمسح على جهاز تاني ورجع، لأنه اتعدّل بعد المسح'));if(!r?.ok){if(r?.reason==='denied')setErr(vt('السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.'));return}if(r.conflicts)setCloudConflicts(r.conflicts);await reloadDocsWhenFree(k)}).finally(()=>setCloudRestoring(false))}
       else{
         localStorage.setItem(ATTEMPTS_KEY,JSON.stringify({fails:Number(st.fails||0)+1,lastFail:Date.now()}))
         setErr(vt('الرقم السري غير صحيح'))
@@ -724,6 +731,13 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         setErr(pulled.reason==='unreachable'?(vt('تعذر الوصول للنسخة السحابية.')):(vt('مفيش نسخة سحابية للحساب ده.')));return
       }
       if(!pulled.meta){setErr(vt('مفيش نسخة سحابية للحساب ده.'));return}
+      // The lock is not the whole vault: the documents it opens are on the account too, sealed with the key
+      // this PIN derives. They come down here, with the lock and before the PIN is asked, because the
+      // alternative is the screen that lies: a phone holding the restored lock and an empty store, saying
+      // «الخزنة فاضية» while the copy is still on its way. The rows are stored as they arrive and opened by
+      // the unlock that follows. A pull that fails does not block the lock: the merge on unlock runs again,
+      // so the documents still come down once the account answers.
+      await mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).catch(()=>null)
       localStorage.setItem(VK.meta,JSON.stringify(pulled.meta));setMeta(pulled.meta)
       // The lock is back, so the setup screen is over and the PIN prompt is what comes next.
       setIntroDone(true);setUnlocked(false);setImportedLock(true)
@@ -912,7 +926,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       </div>
     })}
 
-    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">{vt('الخزنة فاضية. اضغط «إضافة مستند» لحفظ بطاقتك أو أوراقك على جهازك بأمان.')}</div>}
+    {!docs.length&&!adding&&<div role="status" className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">{cloudRestoring?vt('بسترجع مستنداتك من السحابة…'):vt('الخزنة فاضية. اضغط «إضافة مستند» لحفظ بطاقتك أو أوراقك على جهازك بأمان.')}</div>}
 
     {view&&createPortal(<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
       <div ref={viewPanelRef} dir={lang==='en'?'ltr':'rtl'} role="dialog" aria-modal="true" aria-label={vt('عرض المستند')} tabIndex={-1} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>

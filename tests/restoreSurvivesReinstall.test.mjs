@@ -295,12 +295,22 @@ async function documentOnPhone(UID, key) {
   return { title: opened.title, cat: opened.cat, expiry: opened.expiry, images: opened.images, createdAt: opened.createdAt }
 }
 
+// Uninstalling is a deletion that finished. indexedDB reports onblocked when a connection is still
+// open, and the database is only gone when onsuccess fires: resolving on onblocked let the delete land
+// later, over the data the new mount had just written, which reads as a lost vault and is a failure that
+// was reported as a pass. A delete that never finishes now fails here, with the reason, instead of
+// quietly leaving the old data in place for the next assertion to trip over.
 async function dropDatabase(w, name) {
-  await new Promise(resolve => {
+  let blocked = false
+  await new Promise((resolve, reject) => {
     const request = w.indexedDB.deleteDatabase(name)
-    request.onsuccess = () => resolve()
-    request.onerror = () => resolve()
-    request.onblocked = () => resolve()
+    const watchdog = setTimeout(
+      () => reject(new Error(`deleting ${name} never finished${blocked ? ' (blocked: a connection is still open)' : ''}`)),
+      20000
+    )
+    request.onsuccess = () => { clearTimeout(watchdog); resolve() }
+    request.onerror = () => { clearTimeout(watchdog); reject(request.error || new Error(`could not delete ${name}`)) }
+    request.onblocked = () => { blocked = true }
   })
 }
 

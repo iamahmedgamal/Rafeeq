@@ -111,5 +111,10 @@ test('the save writes the time on the sealed row, before it reaches the store', 
     'the sealed row carries the moment it was saved')
   assert.ok(save.indexOf('updatedAt:new Date().toISOString()') < save.indexOf('await saveManagedDocument'),
     'and it is set before the local write')
-  assert.match(source, /if\(r\.added\|\|r\.replaced\)void reloadDocsWhenFree\(k\)/, 'a replaced document refreshes the list too, through the retry that survives a busy vault')
+  // 19 Dec 2026: the reload after the cloud merge is no longer gated on `added||replaced`. A pull that
+  // found the row already written, by another pull that was still running, left the screen on the list it
+  // had loaded before that row existed: the "document never came back to the list" failure. A replaced
+  // document still refreshes the list, and so does one that was already there.
+  assert.match(source, /await reloadDocsWhenFree\(k\)\}/, 'the list is rebuilt after the merge, added or not')
+  assert.ok(!/if\(r\.added\|\|r\.replaced\)void reloadDocsWhenFree\(k\)/.test(source), 'the reload is not gated on this merge having written something')
 })

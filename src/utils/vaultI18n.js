@@ -42,6 +42,7 @@ export const EN_VAULT = {
   "ابدأ إعداد الخزنة": "Set up Vault",
   "بجرّب السحابة…": "Checking the cloud…",
   "استعيد القفل من السحابة": "Restore the lock from the cloud",
+  "بسترجع مستنداتك من السحابة…": "Restoring your documents from the cloud…",
   "احتفظ بالرقم السري والنسخة الاحتياطية المشفّرة في مكانين آمنين. الدعم ما يقدرش يسترجع الرقم أو يفك تشفير ملفاتك.": "Keep your PIN and an encrypted backup in separate safe places. Support cannot recover the PIN or decrypt your files.",
   "الخزنة مقفولة": "Vault Locked",
   "مستنداتك محفوظة ومشفّرة بخصوصية تامة.": "Your documents are encrypted and stored locally.",
