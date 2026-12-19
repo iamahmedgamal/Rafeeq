@@ -34,12 +34,18 @@ const dashboardOnly=process.env.VITE_DASHBOARD_ONLY==='1'||(process.env.CF_PAGES
 // A preview build opens the real console against the real database, so it is built read-only: the alias below swaps
 // every `firebase/firestore` import for a wrapper whose write functions refuse, and adminApi refuses server actions.
 const previewReadonly=process.env.PREVIEW_READONLY==='1'||process.env.VITE_PREVIEW_READONLY==='1'
-// `audio` was on this list until 19 Dec 2026 and that is why the adhan never played: the manifest's start_url is `/`
-// and its scope is `/`, so the installed app runs on this very host, and src/utils/notificationPrefs.js asks it for
-// /audio/adhan/*.ogg and /audio/prayer_*.mp3 at the moment the adhan should sound. A pruned folder answered 404 with
-// the 404 page (4.7 MB of audio). What the app fetches at runtime does not get pruned, however small the landing wants
-// to be.
-const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','product-logos','brand-logos','profile-starter','rank-insignia','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
+// Nothing the app fetches at runtime is pruned, whatever the landing wants to weigh (Ahmed, 19 Dec 2026).
+//
+// `audio` was on this list until that day, and that is why the adhan never played: the manifest's start_url is `/` and
+// its scope is `/`, so the installed app runs on this very host, and src/utils/notificationPrefs.js asks it for
+// /audio/adhan/*.ogg and /audio/prayer_*.mp3 at the moment the adhan should sound. The landing build copied the folder
+// into dist and then deleted it, so the request answered 404 with the 404 page. The same was true of the avatars, the
+// rank badges, the product and brand logos and the open-data archive: all of them are asked for by the app, all of them
+// were pruned. 15 MB of brand logos on Cloudflare Pages is not a problem; a broken logo on a user's screen is.
+//
+// What is left here is only what no screen asks for: the two install manifests. Even the oversized Cairo maps stay -
+// a screen links them, so a visitor who taps the link gets the map instead of the 404 page.
+const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json']
 // Every generated section (services, schools, transit) is part of the landing now, so their pages, their
 // sitemap entries and the links between them ship exactly as generated. Nothing here deletes or redirects
 // a section: a page that is not in the build answers with the homepage, which tells the visitor nothing.
