@@ -71740,6 +71740,30 @@
    "tierSource": "barcode pass 2026-12-19",
    "retired_into": "BX320-003",
    "superseded_by": "BX320-003"
+  },
+  {
+   "id": "BX522-001",
+   "name": "Vebix / فيبكس (personal care, Egypt)",
+   "aliases": [
+    "Vebix",
+    "فيبكس",
+    "Vebix deo"
+   ],
+   "display": "Vebix",
+   "bo": "no",
+   "action": "correct",
+   "owner": "Vebi Pharma srl (Borgoricco, Italy), part of Leonardo Lifescience Group (Italy); Misr Pyramids Group carries the brand in Egypt",
+   "sources": [
+    "https://www.vebixpharma.it/en/contacts.html",
+    "https://www.vebixpharma.it/en/catalog/dermo-cosmetic.html",
+    "https://www.vebi.it/nasce-leonardo-lifescience-group/",
+    "https://mpg-eg.com/vebix/"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Vebix is Vebi Pharma srl's own brand. Vebi Pharma's contacts page gives its registered office as Via Desman 43, 35010 Borgoricco (PD), Italy, VAT 04825660279. Vebi's own site announces Leonardo Lifescience Group, described as the first independent Made-in-Italy group in the sector, formed by Vebi Istituto Biochimico and Bleu Line; Vebi Pharma was founded in 2024 as the evolution of Vebi Istituto Biochimico, established 1945. The Vebix catalogue page says the products are formulated and produced in Italy. No Israeli entity, no boycotted parent and no listed stake was found. Caveat: the shareholder structure was not examined beyond the group announcement and the registered office.",
+   "checkedAt": "2026-12-19",
+   "note": "Added 19 December 2026 for nine catalogue barcodes whose name is the brand word and whose brand field is empty. Misr Pyramids Group (Obour City, Cairo) carries the brand in Egypt; the owner is Italian, so the Egyptian distributor does not change the verdict.",
+   "tierSource": "barcode pass 2026-12-19"
   }
  ],
  "batch": "BX522",

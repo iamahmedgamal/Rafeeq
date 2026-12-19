@@ -14365,6 +14365,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
+    id: 'BX522-001',
+    brand: 'Vebix',
+    company: 'Vebi Pharma srl (Borgoricco, Italy), part of Leonardo Lifescience Group (Italy); Misr Pyramids Group carries the brand in Egypt',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.vebixpharma.it/en/contacts.html',
+    checkedAt: '2026-12-19',
+    note: 'Added 19 December 2026 for nine catalogue barcodes whose name is the brand word and whose brand field is empty. Misr Pyramids Group (Obour City, Cairo) carries the brand in Egypt; the owner is Italian, so the Egyptian distributor does not change the verdict.',
+    tierSource: 'barcode pass 2026-12-19'
+  },
+  {
     id: 'BX53-001',
     brand: 'Bisco Misr',
     company: 'Arma Group (Hayel Saeed Anam Group, Yemen/UAE) since 2025',

@@ -1380,6 +1380,7 @@ export const BRAND_ALIASES = {
   'halwanibros': ['حلواني إخوان', 'حلاوة حلواني', 'طحينة حلواني', 'halawani bros', 'حلواني', 'حلوانى اخوان', 'Halwani', 'Halwani Bros Egypt', 'Halwani Broa', 'Halawani', 'Halwani Bros'],
   'babyjoy': ['BabyJoy / Sofy', 'بيبي جوي'],
   'kelloggs': ['كيلوجز', 'كورن فليكس كيلوجز', 'Kellog’s', 'Kellogg\'s'],
+  'vebix': ['Vebix', 'فيبكس', 'Vebix deo'],
   'biscomisr': ['Bisco Misr', 'بسكو مصر', 'Bisco', 'بسكومصر', 'بسكو', 'BiscoMisr'],
   'scotchbrite': ['Scotch-Brite', 'سكوتش برايت', 'سكوتش بريت', 'Scotch-Brite / 3M'],
   'clorox': ['Clorox', 'كلوركس'],
