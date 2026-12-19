@@ -82,7 +82,9 @@ const MACHINE = new Map([
   // 19 Dec 2026: 9331bf4a added four dated product rows in the same pass: 150 -> 154. Owner: the web agent.
   // 19 Dec 2026: the pack-image pass added 331 dated rows, each read off the pack front for its barcode:
   // 154 -> 485. Owner of that data: the boycott classification agent.
-  ['src/data/productBrandFromSource.js', 485],
+  // 19 Dec 2026: the first fame pass added 23 dated rows, each confirmed on the brand's own product page:
+  // 485 -> 508. Owner of that data: the boycott classification agent.
+  ['src/data/productBrandFromSource.js', 508],
   ['src/data/productsSeed.js', 375],
   ['src/data/schools.js', 194],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
