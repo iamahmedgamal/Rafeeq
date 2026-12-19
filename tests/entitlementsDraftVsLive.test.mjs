@@ -28,6 +28,9 @@ test('a changed row shows the before and after, and the card shows the last publ
   assert.ok(/changed && <bdi[^>]*>\{`\$\{shownLive\} → \$\{shownDraft\}`\}/.test(row), 'each changed row carries its own diff')
   // 19 Dec 2026 (Muse's removal list): the second «آخر نشر» line under the table repeated the sentence above it, so it
   // went. The guarantee stays where the sentence now lives: the publish line above the limits.
-  assert.ok(panel.includes("at('آخر نشر ل{name}: {date}.'"), 'the last publish time is stated once, above the limits')
-  assert.ok(panel.includes('versionPublishedAt(history[0].publishedAt, lang)'))
+  // The publish time lives in the log below the table, where the published versions are listed with their dates; the
+  // line above the limits names what is live instead of printing the same timestamp twice (Muse's Plans note).
+  assert.ok(panel.includes("at('اللي شغال دلوقتي: {name}.'"), 'the line above the limits says what is live')
+  // The date is printed where the versions are listed, so the log carries it and the line above does not repeat it.
+  assert.ok(panel.includes('versionPublishedAt('), 'the log still prints the published date')
 })

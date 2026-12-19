@@ -822,7 +822,7 @@ export const ADMIN_EN = {
   "الجدولة هتنفّذها في موعدها.": "The schedule will run it on time.",
   "الجدولة مش هتنفّذها طول ما هي متوقفة.": "The schedule will not run it while it is stopped.",
   'المقامات مختلفة لأن كل رقم بيعدّ مجموعة: {all} كل السجلات، {native} سجل مثبّت عليه التطبيق، و{withVer} سجل فيه رقم إصدار مقروء.': 'The denominators differ because each figure counts a different group: {all} all records, {native} records with the app installed, and {withVer} records with a readable version number.',
-  'آخر نشر ل{name}: {date}.': 'Last publish of {name}: {date}.',
+  'اللي شغال دلوقتي: {name}.': 'Live right now: {name}.',
   'مفيش نسخة منشورة من {name} لسه، والتطبيق شغال على الافتراضي المدمج في الكود.': 'There is no published version of {name} yet, and the app runs on the default built into the code.',
   'مش قادرين نقرا نسخ {name}، فمش عارفين إذا كانت اتنشرت قبل كده ولا لأ.': 'We cannot read the {name} versions, so we do not know whether any were ever published.',
   'بيان {month} {year}': 'Statement for {month} {year}',
