@@ -46,6 +46,7 @@ export const ADMIN_EN_HEALTH = {
   "{n} خطأ{detail}": "{n} errors{detail}",
   " · {n} قيمة مش منشورة": " · {n} unpublished values",
   "مفيش أخطاء · {n} قيمة مش منشورة رسميًا": "No errors · {n} values not officially published",
+  "{n} قيمة مش منشورة رسميًا": "{n} values not officially published",
   "مفيش أخطاء ولا تحذيرات": "No errors or warnings",
   "مواقع وخدمات مكانية": "Places & location services",
   "مدارس": "Schools",

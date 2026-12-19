@@ -830,6 +830,8 @@ export const ADMIN_EN = {
   'حالة الفحص مش مقروءة': 'Check state not loaded',
   'مفيش أخطاء · {n} مكان مواعيده مش منشورة رسميًا': 'No errors · {n} places with no officially published hours',
   'مفيش أخطاء · {n} تحذير': 'No errors · {n} warnings',
+  '{n} مكان مواعيده مش منشورة رسميًا': '{n} places with no officially published hours',
+  '{n} تحذير': '{n} warnings',
   '{sections} فئة · {items} بلاغ': '{sections} categories · {items} reports',
   'قسم واحد · {items} بلاغ': '1 category · {items} reports',
   '{sections} فئة · بلاغ واحد': '{sections} categories · 1 report',

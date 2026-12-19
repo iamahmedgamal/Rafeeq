@@ -8,8 +8,12 @@ import { readFileSync } from 'node:fs'
 const source = readFileSync(new URL('../src/AdminHealth.jsx', import.meta.url), 'utf8')
 
 test('each bundled count names its module in Arabic and keeps the path in the title', () => {
+  // 19 Dec 2026 (Muse's removal list): the sentence printed four times under the four counts now prints once, above
+  // them. What must not come back is a count with no source at all: the line above covers the four, and the
+  // recorded-absences line keeps its own.
   const lines = source.match(/من ملف (الأماكن|المدارس|الخدمات|المواصلات) المدمج · بيانات التطبيق، مش قراءة من السيرفر/g) || []
-  assert.equal(lines.length, 5, 'a count still prints a number with no source line')
+  assert.equal(lines.length, 1, 'the source sentence is printed once, above the counts, and the absences line keeps its own')
+  assert.match(source, /الأرقام الأربعة من ملفات التطبيق المدمجة، مش قراءة من السيرفر/, 'one line above the four counts says they are bundled')
   assert.ok(!/من src\/data/.test(source.replace(/title=\{at\('[^']*'\)\}/g, '')), 'a code path is still read aloud inside an Arabic sentence')
   for (const path of ['src/data/places.js', 'src/data/schools.js', 'src/data/services.js', 'src/data/transit.js']) {
     assert.ok(source.includes(`title={at('من ${path}.`), `${path} is not carried in a title`)

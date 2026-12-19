@@ -60,7 +60,10 @@ test('AdminCharts and SummaryStrip name loading/error and offer retry; completen
 test('AdminHealth transit tile names its real source and rerun is never dead', () => {
   const health = read('src/AdminHealth.jsx')
   assert.match(health, /محطات نقل مدرجة[\s\S]*?src\/data\/transit\.js/)
-  assert.match(health, /من ملف المواصلات المدمج/)
+  // 19 Dec 2026 (Muse's removal list): the source sentence left the four tiles and sits once above them. The tile
+  // still names its module by path; the sentence above still says the numbers are bundled, not read from the server.
+  assert.match(health, /الأرقام الأربعة من ملفات التطبيق المدمجة، مش قراءة من السيرفر/)
+  assert.match(health, /src\/data\/transit\.js/)
   // The session-failure row is not a probe: rerun falls back to the full check.
   assert.match(health, /if\(entry\)await probeOne\(entry\[0\],entry\[1\]\);else await run\(\)/)
 })
