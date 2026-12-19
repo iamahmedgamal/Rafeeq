@@ -121,7 +121,11 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     { key: 'provider', label: at('طريقة الدخول'), render: r => <Badge tone={PROVIDER_LABELS[providerOf(r)] && providerOf(r) !== 'anonymous' ? 'brand' : 'neutral'}>{at(PROVIDER_LABELS[providerOf(r)]||'') || at('قيمة غير معروفة: {value}',{value:providerOf(r)})}</Badge> },
     { key: 'platform', label: at('نظام جهاز آخر دخول'), render: r => <span className="text-sm">{at(shownOr(PLATFORM_LABELS[r.platform] || r.platform))}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''}</span> },
     { key: 'isPro', label: at('الباقة'), sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{r.recordsRead ? (r.sub ? (r.pro.tier === 'expired' ? at('منتهي{when}',{when:r.pro.expiresAt?' '+arDateTime(r.pro.expiresAt,{time:false,timeZone:'Africa/Cairo',lang}):''}) : at('مجاني')) : at('مفيش سجل اشتراك')) : <span className="text-slate-500 italic dark:text-slate-400" title={at('سجل الاشتراك لسه ما اتقراش')}>{at('لسه ما اتقراش')}</span>}</span>) },
-    { key: 'points', label: at('النقاط'), align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null,lang)}</span> },
+    // Muse's Users note: «لسه» sat next to «0» with nothing saying they are different things. An unread profile is not
+    // a zero, so the cell says which one it is when the number is missing.
+    { key: 'points', label: at('النقاط'), align: 'end', render: r => profiles.has(r.uid)
+      ? <span className="rf-num">{fmtNum(r.points,lang)}</span>
+      : <span className="italic text-slate-500 dark:text-slate-400" title={at('ملف الحساب لسه ما اتقراش، فالنقاط مش معروفة — افتح الملف لتحميلها')}>{at('لسه ما اتقرأش')}</span> },
     { key: 'firstAt', label: at('أول دخول'), render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen,lang)}</span> },
     { key: 'lastAt', label: at('آخر ظهور'), render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen,lang)}</span> },
     { key: 'open', label: at('الإجراء'), sortable: false, render: () => <span className="whitespace-nowrap text-xs font-bold text-brand dark:text-mint">{at('افتح الملف')} <span aria-hidden="true">{lang==='en'?'›':'‹'}</span></span> }
