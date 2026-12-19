@@ -147,7 +147,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
     {embedded&&<h2 className="border-t border-line pt-4 text-base font-extrabold text-nile dark:border-night-line dark:text-white">{at('الباقات والحدود')}</h2>}
     <p role="status" className="text-xs font-bold text-slate-600 dark:text-slate-300">{publishStateText}</p>
     {!loading&&version===null&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">{at('الإعدادات المنشورة ما اتقرتش، فمفيش قيمة معروضة تحت: الخانات مقفولة ومفيش خانة بتتعرض على إنها الحالية. اضغط «تحديث من السيرفر».')}</p>}
-    <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 space-y-4">
+    <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 max-w-4xl space-y-4">
     <Panel embedded={embedded} title={at('مسودة على الجهاز')}>
       {kind==='entitlements'?<div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{at('مسودة')}</span><p className="text-xs text-slate-500 dark:text-slate-400">{at('التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.')}</p></div>
@@ -159,11 +159,10 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
         {/* Measured on 17 Dec 2026 at 390px: this table laid the screen out 605px wide, so half of it sat off-screen.
             The rows scroll inside their own box now, the way DataTable already does it. */}
         <div className="overflow-x-auto">
-        {/* Fixed column widths and a capped table width: the live values are short numbers, and the auto layout
-            stretched that column into a ~45% void beside them on a wide card. The cap is on the table itself, so the
-            label column stops growing at a readable measure instead of opening a void in the middle (Muse's Plans note). */}
+        {/* Fixed column widths, and the width cap is on the card (19 Dec): the cap used to sit on the table, so the
+            space the table gave up came back as empty card beside it. The draft column is `w-px`. */}
         <table className="w-full min-w-[420px] max-w-4xl table-fixed text-sm">
-          <colgroup><col/><col className="w-48 sm:w-64"/><col className="w-56 sm:w-72"/></colgroup>
+          <colgroup><col/><col className="w-48 sm:w-64"/><col className="w-px"/></colgroup>
           <thead><tr className="border-b border-line bg-paper text-xs font-bold text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200"><th scope="col" className="px-2 py-1 text-start">{at('الحد')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('الحيّ')}</th><th scope="col" className="whitespace-normal break-words px-2 py-1 text-start">{at('المسودة (مش حيّة)')}</th></tr></thead>
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).filter(([key])=>!UNWIRED_ENTITLEMENT_KEYS.includes(key)&&!HIDDEN_LIMIT_KEYS.includes(key)).map(([key,[min,max]])=><LiveLimitRow lang={lang} key={key} label={at(fields[key])} hint={LIMIT_EFFECTS[key]} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>

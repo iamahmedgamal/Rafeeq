@@ -7,7 +7,9 @@ const panel = fs.readFileSync(new URL('../src/admin/AdminLiveSettings.jsx', impo
 // its read state (unread, failed read, empty, a real zero). The assertions follow the markup to where it now lives;
 // every guarantee they carried is unchanged.
 const row = fs.readFileSync(new URL('../src/admin/LiveLimitRow.jsx', import.meta.url), 'utf8')
-const block = panel.slice(panel.indexOf("kind==='entitlements'?<div"), panel.indexOf("kind==='entitlements'?<div") + 2600)
+// 19 Dec 2026: the window grew with the comment that explains the width fix; the slice still starts at the
+// entitlements branch and still ends after its table.
+const block = panel.slice(panel.indexOf("kind==='entitlements'?<div"), panel.indexOf("kind==='entitlements'?<div") + 3400)
 
 test('the limits tab shows the live values beside the draft, in two readable columns', () => {
   // 19 Dec 2026: the column header is «الحيّ» and the sentence above the table names it as the live one, so the

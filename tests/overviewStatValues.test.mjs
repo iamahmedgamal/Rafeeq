@@ -18,9 +18,12 @@ test('the four headline counters name an unread source instead of printing a das
   assert.ok(src.includes("value: proUsersLoaded?proUsersCount:null, text: proUsersLoaded?null:'لسه'"))
   // 2026-12-11: the summary's usersTotal was read and thrown away; it is now the fallback when the collection count
   // has not landed, and the tile still ends in «لسه» rather than a dash.
-  // 2026-12-19: the card prints signed-in accounts, not every record, so the value is all minus the anonymous
-  // sessions. The guarantee is the same one: an unread source ends in «لسه».
-  assert.ok(src.includes("value={Number.isFinite(uc?.all)&&Number.isFinite(uc?.anonymous)?fmtNum(uc.all-uc.anonymous):Number.isFinite(total)?fmtNum(total):at('لسه')}"))
+  // 2026-12-19: an account is a recorded sign-in (Google + password), read from the server summary, and the anonymous
+  // sessions are named under the number instead of subtracted from it. The guarantee is the same one: an unread
+  // source ends in «لسه», never a dash and never a zero.
+  assert.ok(src.includes("fmtNum(summary.usersGoogle + summary.usersPassword)"))
+  const accountsCard = src.slice(src.indexOf("label={at('حسابات مسجّلة')}"), src.indexOf("label={at('حسابات مسجّلة')}") + 700)
+  assert.ok(accountsCard.includes("at('لسه')"), 'an unread count still says «لسه»')
   // 2026-12-11: the active-in-30-days tile is gone by the owner's call. `lastSeen >= now-30d` over a nine-day-old
   // collection counted every record (1,235 of 1,236) and read as engagement, so the number was removed rather than
   // relabelled, and the server count behind it was removed with it.

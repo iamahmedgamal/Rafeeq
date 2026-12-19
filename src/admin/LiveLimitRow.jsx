@@ -17,9 +17,9 @@ export default function LiveLimitRow({ label, hint, live, draftValue, min, max, 
           reach it, in the words the enforcing code answers with. Without it «12» is a value nobody can act on. */}
       {hint&&<span className="mt-0.5 block text-[11px] font-normal leading-5 text-slate-500 dark:text-slate-400">{at(hint)}</span>}</th>
     <td className="px-2 py-1.5 text-start align-middle"><span className="block tabular-nums text-slate-600 dark:text-slate-300">{shownLive}</span></td>
-    <td className="px-2 py-1.5 text-start align-middle">
+    <td className="whitespace-nowrap px-2 py-1.5 text-start align-middle">
       {readState === 'ready'
-        ? <label className="grid gap-1"><span className="sr-only">{label}</span><input className={inputCls.replace('w-full', 'w-full max-w-60') + ' tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'} type="number" min={min} max={max} value={draftValue} onChange={e => onChange(Number(e.target.value))} /></label>
+        ? <label className="grid gap-1"><span className="sr-only">{label}</span><input className={inputCls.replace('w-full', 'w-24 max-w-24') + ' tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'} type="number" min={min} max={max} value={draftValue} onChange={e => onChange(Number(e.target.value))} /></label>
         : <bdi className="block text-xs text-slate-500 dark:text-slate-400">{at(liveReadText(readState))}</bdi>}
       {changed && <bdi className="mt-1 block text-xs font-bold tabular-nums text-amber-700 dark:text-amber-200">{`${shownLive} → ${shownDraft}`}</bdi>}
     </td>
