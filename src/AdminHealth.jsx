@@ -170,7 +170,10 @@ export default function AdminHealth({lang='ar'}){
       {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">{logScope==='all'?at('مفيش عمليات متسجلة لسه. أول إجراء من اللوحة (حفظ أو نشر أو حذف) بيظهر هنا لوحده، بسجل مين عمله ووقت إيه.'):at('السجلات المؤرخة')+' — '+at('كل العمليات بالهوية، يشمل بدون تاريخ')}</p>:!visibleLog.length?<p className="text-sm text-slate-500 dark:text-slate-400">{at('نتائج البحث في المحمّل: {n}، مش بحث شامل في قاعدة البيانات.',{n:0})}</p>:<ul className="space-y-2">
         {visibleLog.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
           <p className="font-bold" dir="auto">{auditActionLabel(row.action).startsWith('عملية غير معروفة: ')?at('عملية غير معروفة: {action}',{action:row.action}):at(auditActionLabel(row.action))}</p>
-          <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>
+          {/* Muse's Integrations note: the detail printed as a bare token glued to the row, so «cardTemplates» or a
+              file path read as a stray word. It carries its own label now, and a long path breaks at its own
+              separators instead of being cut by hand. */}
+          {row.detail && <p className="mt-1 break-words text-slate-600 dark:text-slate-300"><span className="text-slate-500 dark:text-slate-400">{at('التفاصيل: ')}</span><bdi dir="auto">{row.detail}</bdi></p>}
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400">
             <bdi>{row.by||row.actor||at('المنفّذ غير مسجل')}</bdi>
             {Number.isFinite(row.date?.getTime())&&<time dateTime={row.date.toISOString()}>{arDateTime(row.date,{lang})}</time>}
