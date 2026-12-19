@@ -50,6 +50,29 @@ function reviewedDate(value, now) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date.getTime() <= now ? value : ''
 }
 
+// Why the preview refuses a record. normalizeProduct answers null for six different reasons and the screen printed
+// one generic sentence for all of them, so a first-time admin was told to «review the name, source, date and barcode»
+// without being told which of them was the one missing (19 Dec 2026, fresh-admin walkthrough). The rules here are the
+// same ones normalizeProduct applies, in the same order; the labels are the ones the form prints.
+export function productBlockers(raw, now = Date.now()) {
+  const out = []
+  const name = field(raw?.name, 100), nameEn = field(raw?.nameEn, 100)
+  if (!name && !nameEn) out.push('الاسم (عربي أو إنجليزي)')
+  if (!isValidHttpsUrl(sourceOf(raw))) out.push('رابط المصدر (https)')
+  if (!reviewedDate(raw?.verifiedAt, now)) out.push('تاريخ التحقق (يوم مش في المستقبل)')
+  if (!PRODUCT_CLASSIFICATIONS.includes(raw?.classification)) out.push('التصنيف')
+  if (raw?.gtin && !productBarcode(raw.gtin)) out.push('الباركود (أرقام صحيحة)')
+  if (PRODUCT_CLASSIFICATIONS.includes(raw?.classification) && raw.classification !== 'unknown') {
+    if (!field(raw?.campaign, 140)) out.push('الحملة')
+    if (!isValidHttpsUrl(sourceOf({ source: raw?.campaignSource }))) out.push('رابط مصدر الحملة (https)')
+    if (!field(raw?.reason, 360)) out.push('سبب التصنيف')
+  }
+  const alternatives = Array.isArray(raw?.alternatives) ? raw.alternatives : []
+  if (alternatives.some(item => !field(item?.name, 100) || !isValidHttpsUrl(sourceOf(item)))) out.push('البدائل (كل بديل له اسم ورابط https)')
+  if (raw?.category && !Object.hasOwn(PRODUCT_CATEGORIES, raw.category)) out.push('الفئة')
+  return out
+}
+
 export function normalizeProduct(raw, now = Date.now()) {
   const name = field(raw?.name, 100)
   const nameEn = field(raw?.nameEn, 100)

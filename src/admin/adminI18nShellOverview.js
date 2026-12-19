@@ -3,6 +3,7 @@
 // contract as adminI18n.js: untranslated stays visibly Arabic in the coverage count.
 export const ADMIN_EN_SHELL_OVERVIEW = {
   // LastReadLine
+  'مش هينفع يتنشر لسه. ناقص: {list}.': 'Cannot publish yet. Missing: {list}.',
   'آخر قراءة ناجحة: ': 'Last successful read: ',
   'آخر قراءة: ': 'Last read: ',
   'بتوقيت القاهرة': 'Cairo time',

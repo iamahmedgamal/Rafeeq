@@ -827,6 +827,7 @@ export const ADMIN_EN = {
   'ومعاهم {anon} جلسة مجهولة — فتح من غير تسجيل دخول، مش حساب{left}': '{anon} anonymous sessions besides them — opens with no sign-in, not accounts{left}',
   ' · و{old} سجل من قبل ما نسجّل طريقة الدخول': ' · and {old} records from before the sign-in method was recorded',
   'من {installs} تثبيت فتح التطبيق · ومعاهم {anon} جلسة مجهولة — فتح من غير تسجيل دخول، مش حساب{left}': 'Of {installs} installs that opened the app · {anon} anonymous sessions besides them — opens with no sign-in, not accounts{left}',
+  'مش هينفع يتنشر لسه. ناقص: {list}.': 'Cannot publish yet. Missing: {list}.',
   'حسابات مسجّلة': 'Registered accounts',
   'ومعاهم {anon} جلسة مجهولة — فتح من غير تسجيل دخول، مش حساب': '{anon} anonymous sessions besides them — opens with no sign-in, not accounts',
   'المقامات مختلفة لأن كل رقم بيعدّ مجموعة: {all} كل السجلات، {native} تثبيت فتح التطبيق، و{withVer} سجل فيه رقم إصدار مقروء. والتثبيت بيتحسب أول ما التطبيق يفتح: إعادة التثبيت أو مسح بيانات التطبيق بتعمل سجل جديد، والتثبيت اللي ما جاش من تحميل على GitHub بيتحسب برضه، والتجريبي داخل.': 'The denominators differ because each number counts a set: {all} all records, {native} installs that opened the app, and {withVer} records with a readable version. An install is counted once the app opens: reinstalling or clearing the app data makes a new record, and an install that never came from a GitHub download counts too. Test builds are included.',

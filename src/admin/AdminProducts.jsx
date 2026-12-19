@@ -9,7 +9,7 @@ import BarcodeMissesPanel from './BarcodeMissesPanel'
 import { useEffect, useRef, useState } from 'react'
 import { collection, doc, documentId, getCountFromServer, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
-import { currentProductClassification, normalizeProduct, productEvidence, productCriteria, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
+import { currentProductClassification, normalizeProduct, productBlockers, productEvidence, productCriteria, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS } from '../utils/products'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { readAdminSource, sourceMessage } from './sourceStatus'
@@ -261,7 +261,13 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
         <label className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> {at('راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.')}</label>
         {criteriaState!=='ready'&&<p role={criteriaState==='error'?'alert':'status'} className="text-sm font-semibold">{criteriaState==='error'?at('معايير التصنيف ما اتحمّلتش.'):at('معايير التصنيف')+': '+at('لسه ما اتقرأتش')}</p>}
         <Button variant="primary" disabled={busy||imageBusy||!reviewed||criteria===undefined} onClick={()=>send('product_publish')}>{at('اعتماد ونشر')}</Button>
-      </div>:<p className="mt-2 text-sm" role="alert">{at('راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.')}</p>)}
+      </div>:<div className="mt-2 text-sm" role="alert">
+          {/* The preview refused the record. It says which fields it refused it for, by the names the form uses, so
+              nobody has to hunt through 25 inputs for the one that is empty (19 Dec, fresh-admin walkthrough). */}
+          {(()=>{const missing=productBlockers(draft);return missing.length
+            ? <p>{at('مش هينفع يتنشر لسه. ناقص: {list}.', { list: missing.join(' · ') })}</p>
+            : <p>{at('راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.')}</p>})()}
+        </div>)}
       {message&&<p className="mt-2 text-sm" role="status">{message}</p>}
     </Card>
     <BarcodeMissesPanel canClearWatchers={canClearWatchers} lang={lang}/>

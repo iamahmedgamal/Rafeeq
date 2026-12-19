@@ -8,6 +8,7 @@
 // Stored values stay Arabic (the queue intent label in sessionStorage included); only display is translated.
 export const ADMIN_EN_OVERVIEW = {
   // Literal at() keys in AdminOverview.jsx, in file order
+  "مش هينفع يتنشر لسه. ناقص: {list}.": "Cannot publish yet. Missing: {list}.",
   "بعد دقيقة": "in a minute",
   "بعد {m} دقيقة": "in {m} minutes",
   "وصلنا لحد الاستخدام. المحاولة الجاية {wait}. المعروض آخر بيانات محفوظة.": "Usage limit reached. Next attempt {wait}. Showing the last saved data.",
