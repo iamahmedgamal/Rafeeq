@@ -101,7 +101,9 @@ const NEEDS_CODE = [
 export default function AdminGuide({ lang = 'ar' }) {
   const at = ar => adminText(lang, ar)
   return (
-    <div className="mx-auto w-full max-w-[72ch] space-y-4">
+    // Muse's Guide note: this page alone was capped and centred, so its column started on a different edge than every
+    // other screen. It keeps the same width as the rest of the dashboard now.
+    <div className="w-full space-y-4">
       <PageHeader
         title={at('دليل الاستخدام')}
         
