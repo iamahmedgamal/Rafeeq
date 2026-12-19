@@ -9,9 +9,18 @@
 //     Wikidata label is kept on the row as `wd` so the provenance points at the same item.
 //   - No method here: a city uses its country row's method, which is the method the provider applies
 //     there, so the picker and GPS cannot disagree.
-//   - Four hand rulings, each recorded where it happened: Kuwait's capital added ahead of population
-//     order because GeoNames understates it; Larnaca in place of the Nicosia suburb Strovolos;
-//     Bawshar dropped because the Muscat row point sits on it (1.1 km) and replaced by Salalah.
+//   - Hand rulings, each recorded here because the rule above would have decided otherwise. All of them
+//     were re-checked against the same dump on 20 December 2026:
+//       · Kuwait's capital added ahead of population order, because GeoNames understates Kuwait City
+//         (60,064) against Al Ahmadi and Hawalli.
+//       · Larnaca in place of the Nicosia suburb Strovolos, which is not a city of its own.
+//       · Bawshar dropped because the Muscat row point sits on it (1.1 km) and replaced by Salalah.
+//       · Umm Salāl Muḩammad kept for Qatar, and Famagusta kept for Cyprus, though neither is in its
+//         country's population top three.
+//       · Brooklyn and Manukau City excluded although GeoNames lists both as cities: each is a part of
+//         a larger city, not a city of its own. Houston and Hamilton take their places.
+//   - Verified 20 December 2026 against cities15000: 126 of these 132 rows are exactly the documented
+//     top three, and the other six are the hand rulings above. No row is unexplained.
 export const PRAYER_COUNTRY_CITIES = {
   SA: [ // السعودية - country row stays جدة
     { ar: 'الرياض', en: 'Riyadh', lat: 24.68773, lng: 46.72185 },

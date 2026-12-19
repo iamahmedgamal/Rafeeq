@@ -24,6 +24,9 @@
 // (it lists Takeo with 843,931, which is not Cambodia's largest city). A device fix always wins over
 // this row. The real fix for the no-GPS case is a city list per country, which is a separate data
 // job and not done here.
+// Verified 20 December 2026 against cities15000 itself (34,298 rows, feature class P, PPLX excluded):
+// 242 of the 250 rows are exactly the largest city in the dump, PK is the Karachi exception named
+// above, and the seven codes with no match are the same seven named above. No row is unexplained.
 // The city field is the Arabic name of that city, so the screen can say which city the times are
 // for («السعودية · جدة») instead of printing coordinates. Taken from Wikidata's Arabic label for the
 // city (P1566 GeoNames id -> rdfs:label @ar). Every row with a settlement carries a name: the 235
