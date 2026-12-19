@@ -3,7 +3,11 @@ import { normalizeGenehFx, GENEH_CODES, GENEH_DISPLAY_MAX_AGE } from '../src/uti
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
 
 export const FX_REFRESH_MS = 60 * 60 * 1000
-export const FX_MONTHLY_CAP = 4500 // Each reserved bundle uses six calls; hourly demand stays below1000/day.
+export const FX_MONTHLY_CAP = 4500
+// A provider may ask us to come back later; it may not switch the feature off. Six days of silence came from one
+// far-future retry-after that the gate honoured without a ceiling, so no attempt ran and nobody noticed. An hour
+// is the longest wait the rate can justify: the CBE publishes once a working day.
+export const FX_RETRY_CEILING_MS = 60 * 60 * 1000 // Each reserved bundle uses six calls; hourly demand stays below1000/day.
 const FUTURE = 5 * 60 * 1000
 const PROVIDER_URL = 'https://api.geneh.app/v1/rates/'
 let memory = null
@@ -26,7 +30,11 @@ export function fxRefreshDecision(state, now) {
   // anchoring on the attempt pushed the next try a full hour out and every caller in between was told
   // 'waiting' - a healthy-sounding word for a refresh that had in fact failed.
   const anchor = Number.isFinite(state?.lastSuccessMs) ? state.lastSuccessMs : (state?.lastAttemptMs || 0)
-  const next = Math.max(anchor + FX_REFRESH_MS, Number.isFinite(state?.retryAtMs) ? state.retryAtMs : 0)
+  // A stored retry time further out than the ceiling is not honoured at all: it was written under a rule we no
+  // longer accept, and sliding it forward one hour at a time would block forever, since the clamp would always
+  // land one hour past whatever "now" asks. Dropping it leaves the hourly window above as the only limit.
+  const storedRetry = Number.isFinite(state?.retryAtMs) && state.retryAtMs <= now + FX_RETRY_CEILING_MS ? state.retryAtMs : 0
+  const next = Math.max(anchor + FX_REFRESH_MS, storedRetry)
   if (now < next) return { allow: false, reason: 'waiting', retryAtMs: next }
   // retryAtMs means one thing only: the provider asked us to come back at a time. Our own hourly
   // window is derived above and must not be written back as if the provider had set it.
@@ -66,8 +74,12 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
     const result = await upstream()
     if (result.status === 429) {
       const seconds = Number(result.retryAfter)
-      const until = Number.isFinite(seconds) && seconds >= 0 ? now + seconds * 1000 : Date.parse(result.retryAfter)
-      if (Number.isFinite(until)) retryAtMs = Math.max(retryAtMs, until)
+      const asked = Number.isFinite(seconds) && seconds >= 0 ? now + seconds * 1000 : Date.parse(result.retryAfter)
+      if (Number.isFinite(asked)) {
+        const until = Math.min(asked, now + FX_RETRY_CEILING_MS)
+        if (until < asked) console.error('retry_clamped from=' + new Date(asked).toISOString() + ' to=' + new Date(until).toISOString())
+        retryAtMs = Math.max(retryAtMs, until)
+      }
     }
     if (!result.ok) throw Error('upstream_' + result.status)
     const snapshot = normalizeGenehFx(result.body, now)
@@ -79,8 +91,11 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
   } catch (error) {
     console.error('fx_refresh_failed', String(error?.message || error).slice(0, 80))
     const detail = String(error?.message || error).replace(/[^A-Za-z0-9_ :.-]/g, '').slice(0, 40)
-    // Record why it failed on the durable row, so the next caller can say it out loud.
-    await finish(reserved, { lastFailure: detail, lastFailureAt: now, ...(retryAtMs > base ? { retryAtMs } : {}) }).catch(() => false)
+    // Record why it failed on the durable row, so the next caller can say it out loud. A silent failure to write
+    // this is how the outage lost its start date: the row kept a failure from six days earlier and every caller
+    // read that as the latest one. If the write does not land, say so in the log with the time it was for.
+    const recorded = await finish(reserved, { lastFailure: detail, lastFailureAt: now, ...(retryAtMs > base ? { retryAtMs } : {}) }).catch(() => false)
+    if (!recorded) console.error('fx_failure_not_recorded detail=' + detail + ' at=' + new Date(now).toISOString())
     return response(state.snapshot, true, 'unavailable', retryAtMs, now, detail, now)
   }
 }

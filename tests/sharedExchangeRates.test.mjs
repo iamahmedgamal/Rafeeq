@@ -7,6 +7,22 @@ function store(initial=null){let row=initial,seq=initial?1:0,calls=0;return {rea
 test('shared FX CAS race makes one upstream request and keeps durable reservation',async()=>{const s=store();await Promise.all(Array.from({length:25},()=>refreshSharedFx({...s,now})));assert.equal(s.calls(),1);assert.equal(s.row().state.attempts,1);assert.equal(validStoredFx(s.row().state.snapshot,now),true)})
 test('shared FX enforces hourly monotonic refresh and serves successful cache',async()=>{const s=store();const first=await refreshSharedFx({...s,now});assert.equal(first.stale,false);const second=await refreshSharedFx({...s,now:now+FX_REFRESH_MS-1});assert.equal(s.calls(),1);assert.equal(second.reason,'cache');await refreshSharedFx({...s,now:now+FX_REFRESH_MS});assert.equal(s.calls(),2)})
 test('shared FX failures and crashes consume reserved quota/slot without retry loops',async()=>{const s=store();const result=await refreshSharedFx({...s,upstream:async()=>{throw Error('offline')},now});assert.equal(result.snapshot,null);assert.equal(s.row().state.attempts,1);assert.equal((await refreshSharedFx({...s,now:now+1000})).reason,'waiting');assert.equal(s.calls(),0)})
+test('a retry-after is clamped to an hour, and a stored far-future retry cannot switch the rate off',async()=>{
+  const {FX_RETRY_CEILING_MS}=await import('../server/_exchangeRates.js')
+  const week=7*24*3600
+  const s=store()
+  let attempts=0
+  await refreshSharedFx({...s,upstream:async()=>{attempts++;return {ok:false,status:429,retryAfter:String(week)}},now})
+  assert.equal(s.row().state.retryAtMs,now+FX_RETRY_CEILING_MS,'seven days becomes one hour')
+  assert.equal((await refreshSharedFx({...s,now:now+FX_RETRY_CEILING_MS-1})).reason,'waiting')
+  assert.equal(attempts,1,'the hour is respected, and it is one hour not seven days')
+  // A value written before the ceiling existed must not keep blocking either.
+  const legacy=store({state:{month:'2026-11',attempts:1,lastAttemptMs:now-3600000,retryAtMs:now+6*24*3600000},version:'1'})
+  const after=await refreshSharedFx({...legacy,now:now+FX_RETRY_CEILING_MS})
+  assert.equal(after.reason,'refreshed','a six-day-old wait no longer blocks after the ceiling')
+  assert.equal(legacy.calls(),1)
+})
+
 test('shared FX respects429Retry-After beyond normal refresh and never caches error data',async()=>{const s=store();await refreshSharedFx({...s,upstream:async()=>({ok:false,status:429,retryAfter:'3600'}),now});assert.equal(s.row().state.retryAtMs,now+3600000);assert.equal((await refreshSharedFx({...s,now:now+FX_REFRESH_MS-1})).reason,'waiting');assert.equal(s.calls(),0)})
 test('shared FX quota cap and month rollover are fail closed for malformed state',()=>{assert.equal(fxRefreshDecision({month:'2026-11',attempts:FX_MONTHLY_CAP},now).reason,'quota');assert.equal(fxRefreshDecision({month:'2026-11',attempts:-1},now).allow,false);assert.equal(fxRefreshDecision({month:'2026-12',attempts:1},now).allow,false);assert.equal(fxRefreshDecision({month:'2026-10',attempts:4500},now).attempts,1);assert.equal(fxRefreshDecision({month:'2026-11',attempts:1,lastAttemptMs:now+3600000},now).allow,false)})
 test('shared FX does not claim refresh success when durable snapshot write fails',async()=>{const s=store();const result=await refreshSharedFx({...s,finish:async()=>false,now});assert.equal(result.snapshot,null);assert.equal(result.reason,'storage');assert.equal(s.row().state.attempts,1)})
