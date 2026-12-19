@@ -232,13 +232,47 @@ function feesSection(s) {
 }
 
 for (const s of list) {
+  // A step the source already numbers is a sub-step, not another main step. death-cert copies the source's
+  // «1. / 2. / 3.» lines as steps of their own, so an ordered list numbered them again and the reader saw
+  // «1.6.», «2.7.», «3.8.» — two numbers glued together (19 Dec 2026). They now render inside the step they
+  // belong to, numbered as the source numbers them.
+  const STEP_NUMBER = /^\s*(\d{1,2})[.)]\s+/
+  const stepsHtml = (steps) => {
+    const items = []
+    for (const raw of steps || []) {
+      const text = String(raw == null ? '' : raw)
+      const m = text.match(STEP_NUMBER)
+      if (m && items.length) {
+        const parent = items[items.length - 1]
+        if (!parent.sub.length) parent.subStart = Number(m[1])
+        parent.sub.push(text.replace(STEP_NUMBER, ''))
+      } else {
+        items.push({ text: text.replace(STEP_NUMBER, ''), sub: [], subStart: 1 })
+      }
+    }
+    return items.map((it) => {
+      const sub = it.sub.length ? `<ol class="substeps" start="${it.subStart}">${it.sub.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''
+      return `<li>${esc(it.text)}${sub}</li>`
+    }).join('')
+  }
   const p = `/services/${slug(s)}/`
   const feesHasSource = feesSectionStatesSource(s)
+  // A document line is a string, or a line the source only asks for in some cases. Printing the object gave
+  // the reader «[object Object]» 43 times across 12 pages (19 Dec 2026), so the line is read here the way the
+  // app already reads it: the document, and the case it applies to in brackets after it.
+  const docLine = (d) => {
+    if (typeof d === 'string') return d
+    if (!d || typeof d !== 'object') return ''
+    const text = typeof d.text === 'string' ? d.text : ''
+    const when = typeof d.if === 'string' ? d.if : ''
+    if (!text) return when
+    return when ? `${text} (${when})` : text
+  }
   const body = `<h1>${esc(s.name)}</h1>
 <p class="note">آخر مراجعة: ${reviewDate(s) ? esc(arDate(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>${dateFacts(s)}
 ${s.online ? `<p>${esc(s.online)}</p>` : ''}
-${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
-${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
+${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => docLine(d)).filter(Boolean).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
+${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${stepsHtml(s.steps)}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
 ${feesSection(s)}
 <p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
 ${s.note ? `<p class="card"><strong>ملاحظة الخدمة:</strong> ${esc(s.note)}</p>` : ''}
