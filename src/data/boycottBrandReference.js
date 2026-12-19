@@ -602,7 +602,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -612,7 +612,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/sites/default/files/2025-02/annual-review-2024-en.pdf',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -632,7 +632,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nido',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -798,7 +798,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.deliveryhero.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Basis named 19 December 2026: the owner line itself records the finding - Delivery Hero SE is German, and the Israeli companies registry was searched with no Delivery Hero entity found. That finding is the basis, so it is written here rather than left on the owner line alone. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -931,7 +931,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nesquik',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -941,7 +941,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/milo',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -951,7 +951,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/brands/specialized-nutrition.html',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -961,7 +961,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/content/dam/corp/global/danonecom/medias/medias-en/2019/localnews/Danone_Egypt_Receives_BCorp_Certification.pdf',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -971,7 +971,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/nutrition-health/early-childhood',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Source line updated 10 December 2026: nestle.com/brands/allbrands/nan answers 404; it now cites Nestle\'s early-childhood page, which lists NAN Sinergity+ as a Nestle brand, opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Source line updated 10 December 2026: nestle.com/brands/allbrands/nan answers 404; it now cites Nestle\'s early-childhood page, which lists NAN Sinergity+ as a Nestle brand, opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -981,7 +981,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle-mena.com/en/brands/s-26-gold',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Source line updated 10 December 2026: nestle.com/brands/allbrands/s-26 answers 404; it now cites the S-26 Gold brand page on Nestle\'s Middle East and North Africa site, opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Source line updated 10 December 2026: nestle.com/brands/allbrands/s-26 answers 404; it now cites the S-26 Gold brand page on Nestle\'s Middle East and North Africa site, opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1512,7 +1512,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.telegram.org/faq',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Telegram FZ-LLC is a Dubai free-zone registration; the company was founded in Russia and operates worldwide. Registration is not origin (R-17), so on origin and operations Telegram is not Emirati. The verdict stays NO.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Telegram FZ-LLC is a Dubai free-zone registration; the company was founded in Russia and operates worldwide. Registration is not origin (R-17), so on origin and operations Telegram is not Emirati. The verdict stays NO. Basis named 19 December 2026 (R-17): Telegram was launched in 2013 by the Russian Durov brothers and its base is Dubai; a registration or head office is not a nationality, so R-18 does not apply. Source read: telegram.org/press and AP, 19 December 2026. Verdict unchanged.',
     tierSource: 'lane-A pass 3'
   },
   {
@@ -1782,7 +1782,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.marksandspencer.com/food/l/drinks/alcoholic-drinks/wine',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX149-006, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1982,7 +1982,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.sothebys.com/en/press/sothebys-to-offer-wines-direct-from-the-chanel-vineyards-chateaux-rauzan-segla-and-canon-from-one-bank-to-another',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX150-015, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -2762,7 +2762,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/fitness',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3234,7 +3234,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3244,7 +3244,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3254,7 +3254,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3264,7 +3264,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3274,7 +3274,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3364,7 +3364,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.swvl.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Swvl is recorded as «Egypt/UAE» with no single origin stated. Egyptian founders, Dubai listing and HQ: ambiguous. The verdict stays NO.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Swvl is recorded as «Egypt/UAE» with no single origin stated. Egyptian founders, Dubai listing and HQ: ambiguous. The verdict stays NO. Basis named 19 December 2026 (R-17): Swvl was founded in Cairo in 2017 by Mostafa Kandil and later moved its headquarters to Dubai; origin and operations are Egyptian, and a head office is not a nationality, so R-18 does not apply. Source read: the founder\'s statement to MENAbytes and the SEC 20-F, 19 December 2026. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3927,12 +3927,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     id: 'BX181-003',
-    brand: 'Movenpick',
+    brand: 'Movenpick Hotels',
     company: 'Accor SA (France)',
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514774603',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company. Split 19 December 2026 (main ruling): in a product catalogue the bare word Mövenpick means the ice cream, not the hotel group. The hotel row keeps Accor and now carries its own name; the plain key belongs to the ice cream row BX323-009 (Nestlé through Froneri). Verdict unchanged for the hotel row.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -4428,7 +4428,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ikea.com/eg/en/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX187-005, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5808,7 +5808,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5818,7 +5818,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5828,7 +5828,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5838,7 +5838,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6370,7 +6370,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/dairy/coffee-mate',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6380,7 +6380,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6822,7 +6822,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6832,7 +6832,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6842,7 +6842,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8436,7 +8436,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://anghami.com/en/plus',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Anghami was founded in Lebanon and is headquartered in Abu Dhabi. A head office is not an origin (R-17), so its nationality is Lebanese by origin, Emirati by HQ: ambiguous. The verdict stays NO.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Anghami was founded in Lebanon and is headquartered in Abu Dhabi. A head office is not an origin (R-17), so its nationality is Lebanese by origin, Emirati by HQ: ambiguous. The verdict stays NO. Basis named 19 December 2026 (R-17): Anghami was founded in Beirut in 2012 and set up its global headquarters in Abu Dhabi in 2021; origin is Lebanese and a headquarters is not a nationality, so R-18 does not apply. Source read: the Abu Dhabi media office announcement and ADGM\'s listing notice, 19 December 2026. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8578,7 +8578,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/gcc/en/our-brands/raffaello',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8668,7 +8668,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferreroprofessional.com/int/en/products/kinder/kinder-country',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8708,7 +8708,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands/kinder',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8768,7 +8768,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestlehealthscience.com/brands/peptamen',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8778,7 +8778,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.purina.eu/brands/felix',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9299,7 +9299,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/us/en/all-brands-united-states',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9475,7 +9475,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nescafe.com/coffees/range/gold',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9485,7 +9485,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9495,7 +9495,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.lipton.com/ca/en/our-teas/yellow-label%C2%AE-black-tea/',
     checkedAt: '2026-12-07',
-    note: 'Owner ruling 7 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 7 December 2026: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.',
+    note: 'Owner ruling 7 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 7 December 2026: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source. Parent-company rule named 19 December 2026: the parent is the brand on row BX200-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9675,7 +9675,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.oetker-gruppe.de/en/business-divisions/beverages',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX273-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9755,7 +9755,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9765,7 +9765,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9775,7 +9775,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9785,7 +9785,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9815,7 +9815,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nesquik',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10880,7 +10880,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.unilever.com/brands/home-care/domestos/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-091, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10890,7 +10890,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-091, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10900,7 +10900,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/brands/dairy-plant-based-products/actimel.html',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10925,12 +10925,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     id: 'BX323-009',
-    brand: 'Movenpick ice cream',
+    brand: 'Movenpick',
     company: 'Nestle (Switzerland), made through Froneri (Nestle/R&R ice-cream joint venture)',
     tier: 'owner-ruling',
     source: 'https://www.bus-ex.com/article/nestlr-egypt',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged. Took the plain key 19 December 2026 (main ruling): a catalogue product called Mövenpick is the ice cream, and the owner is Nestlé through Froneri, not Accor. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11444,7 +11444,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=KIT%20KAT&offices=EG',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11918,7 +11918,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.retail-week.com/finance/ferrero-completes-112m-acquisition-of-chocolatier-thorntons/5078149.article',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-026, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -12867,7 +12867,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/investors/overview/mergers-and-acquisitions/wyeth-nutrition-acquisition',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -12887,7 +12887,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nan',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -14297,11 +14297,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX512-001',
     brand: 'Firehouse Subs',
-    company: 'Restaurant Brands International (Canada); Middle East development through a Dubai-based Apparel Group master franchise (UAE and Oman)',
+    company: 'Restaurant Brands International (Canada); Firehouse Subs is the American sandwich brand on RBI\'s own brand list, and Middle East development runs through a Dubai-based Apparel Group master franchise (UAE and Oman)',
     tier: 'owner-ruling',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: New row 6 December 2026 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group\'s brands and Firehouse Subs is one of the four on RBI\'s own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand\'s own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group\'s deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found.',
+    note: 'Owner ruling 5 December 2026: New row 6 December 2026 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group\'s brands and Firehouse Subs is one of the four on RBI\'s own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand\'s own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group\'s deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found. Owner line completed 19 December 2026: it named the group and the franchisee but not that Firehouse Subs is an American brand on RBI\'s own brand list. The verdict rests on Ahmed\'s 5 December 2026 RBI ruling, not on nationality, so the verdict is unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -14371,7 +14371,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Bisco, which folded to a key no row carried. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Bisco Misr is owned by Arma Group / Hayel Saeed Anam, a Yemeni group with a UAE presence. Yemeni origin, so not Emirati on R-17; the UAE leg needs its own evidence. The verdict stays NO.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Bisco, which folded to a key no row carried. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Bisco Misr is owned by Arma Group / Hayel Saeed Anam, a Yemeni group with a UAE presence. Yemeni origin, so not Emirati on R-17; the UAE leg needs its own evidence. The verdict stays NO. Basis named 19 December 2026: the owner is Yemeni - Hayel Saeed Anam Group bought Bisco Misr through Arma Group / Nile Valley Industries, completed 2025 - and Yemeni ownership is not a boycott condition, so R-18 does not apply. Source read: hsaglobal.com and hashemlaw.com, 19 December 2026. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -14534,7 +14534,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://world.openfoodfacts.org/product/6223002381654',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 6 December 2026: Barcode 6223002381654 passes the EAN check digit. Open Food Facts records it under the brand string "Hipro" and the country Egypt. Verdict, owner and tier are brand row BX511-035\'s, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row\'s name or an alias, not a substring of a longer brand, and the product name matches the row\'s category.',
+    note: 'Owner ruling 6 December 2026: Barcode 6223002381654 passes the EAN check digit. Open Food Facts records it under the brand string "Hipro" and the country Egypt. Verdict, owner and tier are brand row BX511-035\'s, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row\'s name or an alias, not a substring of a longer brand, and the product name matches the row\'s category. Parent-company rule named 19 December 2026: the parent is the brand on row BX174-001, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -14644,7 +14644,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://world.openfoodfacts.org/product/6221007038757',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 6 December 2026: Barcode 6221007038757 passes the check digit. Open Food Facts records it under the brand string "Bonjorno" and the country Egypt, with the product name "Cappuccino Double Shot". Verdict, owner and tier are brand row BX84-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand.',
+    note: 'Owner ruling 6 December 2026: Barcode 6221007038757 passes the check digit. Open Food Facts records it under the brand string "Bonjorno" and the country Egypt, with the product name "Cappuccino Double Shot". Verdict, owner and tier are brand row BX84-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -17597,7 +17597,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://dielnahar.com/كرنفاليتا-وسكويز-آب-زيادة-حتى-10-جنيهات-ف/',
     checkedAt: '2026-12-17',
-    note: 'Owner ruling 17 December 2026: Egyptian press prices كرنفاليتا under Dolce ice cream; the app\'s Dolce row (BX480-003) is owner-ruling under Nestlé/Froneri.',
+    note: 'Owner ruling 17 December 2026: Egyptian press prices كرنفاليتا under Dolce ice cream; the app\'s Dolce row (BX480-003) is owner-ruling under Nestlé/Froneri. Parent-company rule named 19 December 2026: the parent is the brand on row BX480-003, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -17697,7 +17697,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://tijarahub.com/food-and-beverage/food-items/breakfast-foods/cocoa-flakes-250-gm',
     checkedAt: '2026-12-17',
-    note: 'Wholesale listing gives a UAE head office and a +971 number; not a company statement, so medium. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Delancey sits at Sharjah Media City, a free zone: a registration address, not an origin. Ambiguous. The verdict stays NO.',
+    note: 'Wholesale listing gives a UAE head office and a +971 number; not a company statement, so medium. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Delancey sits at Sharjah Media City, a free zone: a registration address, not an origin. Ambiguous. The verdict stays NO. Basis named 19 December 2026 (R-17): Delancey is an Egyptian ice-cream maker - Alborsa reported its new production line in Egypt in December 2022 - and Sharjah Media City is a registration, not a nationality, so R-18 does not apply. Source read: alborsaanews.com, 19 December 2026. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -18057,7 +18057,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://tijarahub.com/primos/',
     checkedAt: '2026-12-17',
-    note: 'Wholesale profile gives a UAE head office and an Egypt branch in Maadi; no owner statement, so medium. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Primo\'s is recorded as «UAE head office; Cairo branch» and nothing states where the company is from. Ambiguous. The verdict stays NO.',
+    note: 'Wholesale profile gives a UAE head office and an Egypt branch in Maadi; no owner statement, so medium. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Primo\'s is recorded as «UAE head office; Cairo branch» and nothing states where the company is from. Ambiguous. The verdict stays NO. Basis named 19 December 2026 (R-17): Primo\'s is an Egyptian pizza chain founded in Cairo in 2014 by Moustafa Ali; a UAE head office is not a nationality, so R-18 does not apply. Source read: the founder\'s profile and trade press, 19 December 2026. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -20585,11 +20585,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX726-026',
     brand: 'Paradise Fun',
-    company: 'No owner page found for «Paradise Fun»; the pack is registered under a GS1 Egypt barcode (6223000030929)',
+    company: 'EGYTCO (Egyptian trade and distribution company, est. 1973; plant in Borg El Arab, Alexandria) - Paradise is its brand per the brand site',
     tier: 'egypt-local-verified',
-    source: 'https://albadeel.org/',
+    source: 'https://www.paradiseeveryday.com/about.html',
     checkedAt: '2026-12-17',
-    note: 'Catalogue token «Paradise Fun» (1 record: Mango Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.',
+    note: 'Catalogue token «Paradise Fun» (1 record: Mango Juice). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026. Owner corrected 19 December 2026: the row said no owner page existed; paradiseeveryday.com/about.html names EGYTCO (Egypt) and the Alexandria plant. Verdict unchanged.',
     tierSource: 'verdict pass 17 Dec 2026 (BX726)'
   },
   {
@@ -24853,6 +24853,76 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'lane-B pass 1'
   },
   {
+    id: 'BX735-001',
+    brand: 'Power Stick',
+    company: 'A.P. Deauville LLC (Easton, PA, USA)',
+    tier: 'us-parent-rule',
+    source: 'https://apdeauville.com/',
+    checkedAt: '2026-12-19',
+    note: 'Row added 19 December 2026 from the second identification pass. American owner: A.P. Deauville LLC, Easton, Pennsylvania, whose own site carries the Power Stick line. An American company is boycotted under the adopted classification rule.',
+    tierSource: 'lane-B pass 2'
+  },
+  {
+    id: 'BX735-002',
+    brand: 'Warheads',
+    company: 'Impact Confections (Janesville, WI, USA)',
+    tier: 'us-parent-rule',
+    source: 'https://www.impactconfections.com/',
+    checkedAt: '2026-12-19',
+    note: 'Row added 19 December 2026 from the second identification pass. American owner: Impact Confections of Janesville, Wisconsin, whose own site carries Warheads. An American company is boycotted under the adopted classification rule.',
+    tierSource: 'lane-B pass 2'
+  },
+  {
+    id: 'BX735-003',
+    brand: 'Stella',
+    company: 'Al Ahram Beverages Company (Egypt) - owned by Heineken N.V. (Netherlands), a brewer',
+    tier: 'owner-ruling',
+    source: 'https://www.alahrambeverages.com/',
+    checkedAt: '2026-12-19',
+    note: 'Owner ruling 19 December 2026: Row added 19 December 2026 from the second identification pass. The owner line carries both facts a reader needs: the Egyptian company (Al Ahram Beverages) and its parent (Heineken N.V., Netherlands). The verdict rests on the parent, not on the Egyptian company: Ahmed ruled on 6 December 2026 that any brand whose parent produces alcohol is boycotted.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX735-004',
+    brand: 'Today (Egypt)',
+    company: 'الشركة المصرية السويسرية لفود توداي (Egyptian Swiss Company for Food Today, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.foodtodayeg.com/Section-163/',
+    checkedAt: '2026-12-19',
+    note: 'Row added 19 December 2026 from the second identification pass. Egyptian owner, named in full: the Egyptian Swiss Company for Food Today. This is not the Jordanian chocolate company also called Today - the Egyptian shelf brand is a different company, and the full name is what keeps the two apart. The bare name «Today» is not claimed by this row: another live row already carries it, and the two companies are different.',
+    tierSource: 'lane-B pass 2'
+  },
+  {
+    id: 'BX735-005',
+    brand: 'Squeez',
+    company: 'Fruit Republic (6th of October, Giza, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.squeez-eg.com/',
+    checkedAt: '2026-12-19',
+    note: 'Row added 19 December 2026 from the second identification pass. Egyptian owner: Fruit Republic, 6th of October City, Giza. Egyptian ownership is not a boycott condition and no Israeli entity or boycotted stake was found.',
+    tierSource: 'lane-B pass 2'
+  },
+  {
+    id: 'BX735-006',
+    brand: 'Food Line',
+    company: 'Food Line Factory - المتحدة للصناعات الغذائية (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://foodline-eg.com/',
+    checkedAt: '2026-12-19',
+    note: 'Row added 19 December 2026 from the second identification pass. Egyptian owner: Food Line Factory, the United Company for Food Industries. Egyptian ownership is not a boycott condition.',
+    tierSource: 'lane-B pass 2'
+  },
+  {
+    id: 'BX735-007',
+    brand: 'Kamara',
+    company: 'شركة المجموعة الاقتصادية - كمارا هابي سويت (Economical Group - Kamara Happy Sweet, Qalyubia, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
+    checkedAt: '2026-12-19',
+    note: 'Row added 19 December 2026 from the second identification pass. Egyptian owner: the Economical Group - Kamara Happy Sweet, Qalyubia. Tawtaw biscuits are the same company, not a second brand, so both names live on this row. Egyptian ownership is not a boycott condition.',
+    tierSource: 'lane-B pass 2'
+  },
+  {
     id: 'BX74-001',
     brand: 'Veet',
     company: 'Reckitt plc (UK)',
@@ -25167,7 +25237,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/news/nestle-signs-agreement-egyptian-instant-coffee-company-caravan',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -25309,7 +25379,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water/nestle-pure-life',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -25508,7 +25578,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Nestle-Aero-Bubbles-Milk-Chocolate/dp/B01IQRC57E',
     checkedAt: '2026-12-10',
-    note: 'Owner ruling 10 December 2026: Wrong citation removed 6 December 2026 (BX-CITE-01): the Nestle water page cited here was a different product and a different brand, and albadeel carries no Bubbly page. Verdict settled 10 December 2026: YES through the parent. Aero Bubbly is Nestle\'s bubbly chocolate, sold in Egypt, and Nestle is boycotted by name in this corpus; the row now carries the listing that names Nestle as the manufacturer.',
+    note: 'Owner ruling 10 December 2026: Wrong citation removed 6 December 2026 (BX-CITE-01): the Nestle water page cited here was a different product and a different brand, and albadeel carries no Bubbly page. Verdict settled 10 December 2026: YES through the parent. Aero Bubbly is Nestle\'s bubbly chocolate, sold in Egypt, and Nestle is boycotted by name in this corpus; the row now carries the listing that names Nestle as the manufacturer. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -25685,16 +25755,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-039',
-    brand: 'Hugo (قائمة 2023، مش Hugo Boss)',
-    company: 'not established - the published 2023 Egyptian list names شركة هوجو with no product, owner or country, and nothing found ties the name to Hugo Boss or to any other named company',
-    tier: 'egypt-press-reported-list',
-    source: 'https://www.cairo24.com/1896213',
-    checkedAt: '2026-12-10',
-    note: 'Verdict settled 10 December 2026: YES on the published Egyptian list that names شركة هوجو (cairo24, 4 November 2023). No Egyptian product, pack or manufacturer called Hugo was found: a Carrefour Egypt search returns nothing for the name and the Egyptian uses of it are Hugo Boss perfume and clothing retailers. The row stays separate from BX187-004 (Hugo Boss) because nothing ties the two names together, and the name now says so.',
-    tierSource: 'ownership re-check 10 Dec'
-  },
-  {
     id: 'MIG462-040',
     brand: 'Isispharma',
     company: 'Dewavrin Cosmetics (France, family-owned)',
@@ -25737,11 +25797,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-045',
     brand: 'Kraft',
-    company: 'Kraft',
-    tier: 'egypt-press-reported-list',
-    source: 'https://albadeel.org/%d9%83%d8%b1%d8%a7%d9%81%d8%aa-kraft/',
+    company: 'Kraft Heinz Company (Pittsburgh, PA, USA; NASDAQ: KHC) - Kraft is its brand',
+    tier: 'us-parent-rule',
+    source: 'https://www.kraftheinzcompany.com/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    note: 'Row repaired 19 December 2026: it carried a press-list tier that renders no card, so a boycotted row showed nothing on the card face, and its owner line said only «Kraft». The owner is now named (Kraft Heinz, USA) and the tier is the rule the verdict rests on. Verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
@@ -25876,7 +25936,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://spinneys-egypt.com/en/nestle-extreme-choco-brownies-cono-ice-cream-110ml',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged. Parent-company rule named 19 December 2026: the parent is the brand on row MIG462-065, itself boycotted. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -26049,11 +26109,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-083',
     brand: 'Scania',
-    company: 'Scania',
-    tier: 'egypt-press-reported-list',
-    source: 'https://www.cairo24.com/1896213',
+    company: 'Scania CV AB (publ), Södertälje, Sweden - part of TRATON SE (Germany)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.scania.com/content/dam/group/investor-relations/annual-reports/2025/scania-cv-ab-arsredovisning-2025.pdf',
     checkedAt: '2026-12-10',
-    note: 'Ownership and list conflict recorded 10 December 2026, both facts kept side by side so a reader sees them together. Ownership: the brand belongs to Scania CV AB (publ), Sodertalje, Sweden, and TRATON SE lists Scania among its brands; TRATON SE describes itself as a European company incorporated under the laws of the European Union and the Federal Republic of Germany, headquartered in Munich. All three are official company pages read 10 December 2026, not a registry and not an SEC filing: https://www.scania.com/group/en/home/about-scania/scania-in-brief.html , https://traton.com/en/company/brands-and-services.html , https://traton.com/en/company/about-us.html . No American or Israeli company appears in that chain. List side: the cited Egyptian press piece names the company inside its list of boycott companies, which is why the tier stays egypt-press-reported-list. Checked and not found: a search of albadeel.org for Scania returned no results (https://albadeel.org/?s=scania , read 10 December 2026). The row records the disagreement instead of resolving it.',
+    note: 'Ownership and list conflict recorded 10 December 2026, both facts kept side by side so a reader sees them together. Ownership: the brand belongs to Scania CV AB (publ), Sodertalje, Sweden, and TRATON SE lists Scania among its brands; TRATON SE describes itself as a European company incorporated under the laws of the European Union and the Federal Republic of Germany, headquartered in Munich. All three are official company pages read 10 December 2026, not a registry and not an SEC filing: https://www.scania.com/group/en/home/about-scania/scania-in-brief.html , https://traton.com/en/company/brands-and-services.html , https://traton.com/en/company/about-us.html . No American or Israeli company appears in that chain. List side: the cited Egyptian press piece names the company inside its list of boycott companies, which is why the tier stays egypt-press-reported-list. Checked and not found: a search of albadeel.org for Scania returned no results (https://albadeel.org/?s=scania , read 10 December 2026). The row records the disagreement instead of resolving it.Verdict corrected 19 December 2026 (main ruling): the row was YES on an Egyptian press-list tier that renders no card, with no researched basis. The owner is Swedish, which is not a boycott condition, so the verdict is NO and the basis names the owner and the source.',
     tierSource: 'transcript'
   },
   {
@@ -26117,10 +26177,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'MIG462-092',
     brand: 'Union Air',
     company: 'Unionaire Group (Egyptian-owned since 1995; brand has an older American origin, hence the old press lists)',
-    tier: 'egypt-press-reported-list',
-    source: 'https://unionaire.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d8%a7/',
+    tier: 'egypt-local-verified',
+    source: 'https://unionaire.com/about-us/',
     checkedAt: '2026-11-27',
-    note: ' Unionaire (BX139-003) exists with the opposite verdict; the resemblance between the two names is not evidence that they are one company, and Unionaire\'s own site does not name Union Air, so both rows stay. (BX524-E) Alias kept from the shipped table 6 December 2026 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling.',
+    note: 'Unionaire (BX139-003) exists with the opposite verdict; the resemblance between the two names is not evidence that they are one company, and Unionaire\'s own site does not name Union Air, so both rows stay. (BX524-E) Alias kept from the shipped table 6 December 2026 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling.Verdict corrected 19 December 2026 (main ruling): the row was YES on a press-list tier that renders no card. The owner line already recorded Egyptian ownership since 1995 with an older American origin, which is the R-17 case, so the verdict is NO and the basis is written. Unionaire and Union Air are still two rows: the resemblance is not evidence that they are one company.',
     tierSource: 'transcript'
   },
   {
