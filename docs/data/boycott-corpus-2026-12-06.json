@@ -46006,10 +46006,10 @@
    "sources": [
     "https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group"
    ],
-   "note": " 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "note": " 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 2026-12-19: the inherited ownership clause was replaced with the owner page it was standing on.",
    "tier": "owner-ruling",
-   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Abu Auf coffee — Agthia Group, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - the company that owns the brand is Emirati. Agthia's own release, read on 19 December 2026, announces that it consolidated a further ten per cent stake in Abu Auf Group and now holds 80 per cent of it; Agthia is an Abu Dhabi company. Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). The ownership rests on the release itself, not on an inherited line.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -46021,7 +46021,7 @@
    "tierSource": "transcript",
    "display": "Abu Auf - Coffe & chocolate",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is agthia.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: the owner's own page naming the brand and the group."
   },
   {
    "id": "MIG462-003",
@@ -46032,10 +46032,10 @@
    "sources": [
     "https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group"
    ],
-   "note": " 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "note": " 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 2026-12-19: the inherited ownership clause was replaced with the owner page it was standing on.",
    "tier": "owner-ruling",
-   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Abu Auf instant coffee — Agthia Group, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. Factor that decided it: nationality - the company that owns the brand is Emirati. Agthia's own release, read on 19 December 2026, announces that it consolidated a further ten per cent stake in Abu Auf Group and now holds 80 per cent of it; Agthia is an Abu Dhabi company. Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). The ownership rests on the release itself, not on an inherited line.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -46047,7 +46047,7 @@
    "tierSource": "transcript",
    "display": "Abu Auf Instant Coffee Gold",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is agthia.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: the owner's own page naming the brand and the group."
   },
   {
    "id": "MIG462-004",
@@ -47356,10 +47356,10 @@
    "sources": [
     "https://iffco.com/brands/london-dairy/"
    ],
-   "note": "London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "note": "London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 2026-12-19: the inherited ownership clause was replaced with the owner page it was standing on.",
    "tier": "owner-ruling",
-   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (London Dairy — IFFCO, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-02",
+   "tier_basis": "YES. Factor that decided it: nationality - the company that owns the brand is Emirati. London Dairy's own brand page on IFFCO's site, read on 19 December 2026, carries the brand inside IFFCO's portfolio, and IFFCO is a UAE group. Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). The ownership rests on the company page, not on an inherited line.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -47371,7 +47371,7 @@
    "tierSource": "transcript",
    "display": "London Dairy",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is iffco.com. Grade: company own page."
+   "sourceGradeBasis": "Read 19 December 2026: the owner's own page naming the brand and the group."
   },
   {
    "id": "MIG462-051",

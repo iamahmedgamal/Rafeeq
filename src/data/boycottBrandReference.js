@@ -25480,8 +25480,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Agthia Group (ADQ), about 80% of Auf Group; Auf family founders remain shareholders (UAE / Egypt)',
     tier: 'owner-ruling',
     source: 'https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group',
-    checkedAt: '2026-11-30',
-    note: 'Owner ruling 30 November 2026:  17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
+    checkedAt: '2026-12-19',
+    note: 'Owner ruling 19 December 2026:  17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 19 December 2026: the inherited ownership clause was replaced with the owner page it was standing on.',
     tierSource: 'transcript'
   },
   {
@@ -25490,8 +25490,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Agthia Group (ADQ), about 80% of Auf Group; Auf family founders remain shareholders (UAE / Egypt)',
     tier: 'owner-ruling',
     source: 'https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group',
-    checkedAt: '2026-11-30',
-    note: 'Owner ruling 30 November 2026:  17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
+    checkedAt: '2026-12-19',
+    note: 'Owner ruling 19 December 2026:  17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 19 December 2026: the inherited ownership clause was replaced with the owner page it was standing on.',
     tierSource: 'transcript'
   },
   {
@@ -25818,8 +25818,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'IFFCO (UAE)',
     tier: 'owner-ruling',
     source: 'https://iffco.com/brands/london-dairy/',
-    checkedAt: '2026-12-02',
-    note: 'Owner ruling 2 December 2026: London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/3 October 2025/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
+    checkedAt: '2026-12-19',
+    note: 'Owner ruling 19 December 2026: London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/3 October 2025/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 19 December 2026: the inherited ownership clause was replaced with the owner page it was standing on.',
     tierSource: 'transcript'
   },
   {
