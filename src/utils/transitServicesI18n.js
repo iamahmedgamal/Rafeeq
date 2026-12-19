@@ -186,6 +186,7 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "إزاي تطلعها": "How it is issued",
   "بكام": "How much",
   "مطلوبة في: ": "Required by: ",
+  "مصدر القايمة: ": "List source: ",
   "افتح خدمة {name} كاملة": "Open the full {name} service",
   "افتح صفحة الخدمة اللي بتطلبها": "Open the service that asks for it",
   "افتح صفحة الجهة": "Open the authority's page",

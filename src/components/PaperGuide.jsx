@@ -50,6 +50,9 @@ export default function PaperGuide({ paper, service, issuer, authority = null, k
       {!!paper.if && <p className="text-xs font-bold leading-5 text-brand-ink dark:text-mint">{paper.if}</p>}
       {!!paper.condition && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{paper.condition}</p>}
       {!!caseLine && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('مطلوبة في: ')}<b className="text-nile dark:text-slate-200">{caseLine}</b></p>}
+      {/* Where the list itself came from, in the same words and the same slot the service page uses (App.jsx):
+          a paper's page must not look better sourced than the list that named it. */}
+      {!!String((service && service.docsSource) || '').trim() && <p data-testid="paper-docs-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('مصدر القايمة: ')}{service.docsSource}</p>}
     </div>
 
     {notADocument && <section aria-label={ts('نوع الورقة')} className={cardCls + ' space-y-1.5'}>
