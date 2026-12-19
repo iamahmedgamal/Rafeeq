@@ -1,11 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 // Ahmed 2026-12-17: one calm name per family — «خلّص ورقك» for paperwork,
 // «دليل المنتجات» for products, no duplicate or politically-loaded naming.
-const roots = ['src', '../native-widgets/app/src/main', 'public']
+const siblingRoot = '../native-widgets/app/src/main'
+const roots = ['src', siblingRoot, 'public']
+const localRoots = roots.filter(root => root !== siblingRoot)
 const banned = ['بدّل منتجك', 'دليل المنتجات والمقاطعة', 'مقاطعة المنتجات', 'دليل المنتجات والبدائل', 'ورقك ومصالحك', 'ورقك والمصالح']
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -15,15 +17,30 @@ function walk(dir, out = []) {
   }
   return out
 }
-test('no duplicate or loaded section labels remain', () => {
+function scanHits(rootList) {
   const hits = []
-  for (const root of roots) for (const f of walk(root)) {
-    // The sanitizer definitions name the banned labels to drop dashboard titles
-    // saved before the unification; every other occurrence is a live label.
+  for (const root of rootList) for (const f of walk(root)) {
     const s = readFileSync(f, 'utf8').split('\n').filter(line => !line.includes('BANNED_LABELS')).join('\n')
     for (const b of banned) if (s.includes(b)) hits.push(`${f}: ${b}`)
   }
-  assert.deepEqual(hits, [])
+  return hits
+}
+function scan(t, rootList) {
+  let scanned = 0
+  for (const root of rootList) for (const _f of walk(root)) scanned++
+  t.diagnostic(`scanned ${scanned} file(s) under ${rootList.join(', ')}`)
+  return scanned
+}
+test('no duplicate or loaded section labels remain (this repo)', t => {
+  // The native app lives in a sibling checkout this repo does not carry; that root is
+  // covered by its own test below, which skips (visibly) when the checkout is absent.
+  const scanned = scan(t, localRoots)
+  assert.ok(scanned > 0, 'the scan found no files at all - a green result would mean nothing')
+  assert.deepEqual(scanHits(localRoots), [])
+})
+test('no duplicate or loaded section labels remain (native app sibling checkout)', { skip: existsSync(siblingRoot) ? false : `${siblingRoot} not present - sibling checkout, nothing scanned` }, t => {
+  scan(t, [siblingRoot])
+  assert.deepEqual(scanHits([siblingRoot]), [])
 })
 test('a dashboard title saved before the unification is dropped, not displayed', async () => {
   const { liveConfiguration, isBannedLabel } = await import('../src/utils/liveControl.js')
