@@ -46,7 +46,7 @@ export const ADMIN_EN_FARES_SUGGESTIONS = {
   'الشطب ما اتحفظش.': 'Discard was not saved.',
   'اتشطب. الصف لسه محفوظ وبيظهر في فلتر «مشطوب».': 'Discarded. Row still kept and shows in “Discarded” filter.',
   'اقتراحات وبلاغات المستخدمين': 'User suggestions and reports',
-  'خمسة أنواع في طابور واحد: منتج ناقص، تعديل على بيانات موجودة، معلومة غلط، اقتراح عام، وباركود مش موجود. القبول بيسجّل النقاط في دفتر النقاط{award}.': 'Five types in one queue: missing product, edit to existing data, wrong information, general suggestion, and missing barcode. Acceptance records points in points ledger{award}.',
+  'خمسة أنواع في طابور واحد: منتج ناقص، تعديل على بيانات موجودة، معلومة غلط، اقتراح عام، وباركود مش موجود.': 'Five types in one queue: missing product, edit to existing data, wrong information, general suggestion, and missing barcode.',
   ' ({n} نقطة للاقتراح)': ' ({n} points per suggestion)',
   '{n} مستني في المحمّل': '{n} waiting in loaded',
   'حدّث الطابور': 'Refresh queue',

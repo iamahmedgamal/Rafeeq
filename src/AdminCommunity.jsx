@@ -487,6 +487,21 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
           </div>
           {filteredPosts.map(p => (
             <div key={p.id} className={card + ' space-y-2 text-xs'}>
+              {editId === p.id ? (
+                <div className="space-y-2 pt-1">
+                  <input aria-label={at('عنوان المنشور المعدل')} className={inp} value={editTitle} onChange={e => setEditTitle(e.target.value)} />
+                  <textarea aria-label={at('نص المنشور المعدل')} className={inp} rows={3} value={editBody} onChange={e => setEditBody(e.target.value)} />
+                  <div className="flex gap-2">
+                    <button disabled={editSaving} onClick={() => planEdit({type:'post',postId:p.id,expectedBody:editExpected?.body,expectedTitle:editExpected?.title},editBody,editTitle)} className="min-h-11 sm:min-h-9 rounded-xl bg-brand px-3 py-1.5 font-bold text-white">{at('حفظ التعديل')}</button>
+                    <button disabled={editSaving} onClick={() => {if(editTitle===(editExpected?.title??editTitle)&&editBody===(editExpected?.body??editBody)){setEditId(null);return}setDiscardAsk({kind:'postEdit',run:()=>setEditId(null)})}} className="min-h-11 sm:min-h-9 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">{at('إلغاء')}</button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p className="font-bold text-sm" dir="auto">{p.deletedByUser && <span className="me-1 rounded bg-rose-100 px-1.5 py-0.5 text-xs font-bold text-rose-700">{at('حذفه المستخدم ({date})',{date:fmtDate(p.deletedAt)})}</span>}{p.title}</p>
+                  <p className="text-slate-600 dark:text-slate-300" dir="auto">{p.body}</p>
+                </>
+              )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <button type="button" onClick={() => onInspectUser?.(p.uid)} className="min-h-11 sm:min-h-9 font-bold text-brand hover:underline" dir="auto">{p.authorName}</button> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500" title={p.room}>{({services:at('خلّص ورقك'),transit:at('مواصلاتك')})[p.room]||p.room}</span> · <span title={p.status} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-night">{({published:at('منشور'),hidden:at('مخفي'),deleted:at('محذوف'),deleted_by_user:at('حذفه المستخدم'),pending:at('معلّق للمراجعة')})[p.status]||(p.status?<bdi dir="ltr">{p.status}</bdi>:at('غير مسجلة'))}</span>
@@ -503,25 +518,10 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
                   {p.status==='active'&&!p.qualifiedAt&&<button type="button" onClick={()=>{setAwardError('');setAwardReview({post:p})}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">{at('اعتماد مساهمة')}</button>}
                   {p.status !== 'active' && <button disabled={contentSaving} onClick={() => planContent(p,'active')} className="min-h-11 sm:min-h-9 rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">{at('إظهار')}</button>}
                   {p.status === 'active' && <button disabled={contentSaving} onClick={() => planContent(p,'hidden')} className="min-h-11 sm:min-h-9 rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">{at('إخفاء')}</button>}
-                  {!['deleted','deleted_by_user'].includes(p.status)&&!p.deletedByUser&&<button disabled={contentSaving} onClick={() => planContent(p,'deleted')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">{at('حذف')}</button>}
+                  <span aria-hidden="true" className="mx-1 h-6 w-px self-center bg-line dark:bg-night-line" />{!['deleted','deleted_by_user'].includes(p.status)&&!p.deletedByUser&&<button disabled={contentSaving} onClick={() => planContent(p,'deleted')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-600 px-2.5 py-1 font-bold text-white">{at('حذف')}</button>}
                   {(['deleted','deleted_by_user'].includes(p.status)||p.deletedByUser)&&<button type="button" disabled={purgeSaving} onClick={()=>planPurge('post',p.id)} className="min-h-11 sm:min-h-9 rounded-lg bg-red-700 px-2.5 py-1 font-bold text-white" title={at('مسح السجل نهائي مع سجل تدقيق')}>{at('حذف نهائي')}</button>}
                 </div>
               </div>
-              {editId === p.id ? (
-                <div className="space-y-2 pt-1">
-                  <input aria-label={at('عنوان المنشور المعدل')} className={inp} value={editTitle} onChange={e => setEditTitle(e.target.value)} />
-                  <textarea aria-label={at('نص المنشور المعدل')} className={inp} rows={3} value={editBody} onChange={e => setEditBody(e.target.value)} />
-                  <div className="flex gap-2">
-                    <button disabled={editSaving} onClick={() => planEdit({type:'post',postId:p.id,expectedBody:editExpected?.body,expectedTitle:editExpected?.title},editBody,editTitle)} className="min-h-11 sm:min-h-9 rounded-xl bg-brand px-3 py-1.5 font-bold text-white">{at('حفظ التعديل')}</button>
-                    <button disabled={editSaving} onClick={() => {if(editTitle===(editExpected?.title??editTitle)&&editBody===(editExpected?.body??editBody)){setEditId(null);return}setDiscardAsk({kind:'postEdit',run:()=>setEditId(null)})}} className="min-h-11 sm:min-h-9 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-night">{at('إلغاء')}</button>
-                  </div>
-                </div>
-              ) : (
-                <>
-                  <p className="font-bold text-sm" dir="auto">{p.deletedByUser && <span className="me-1 rounded bg-rose-100 px-1.5 py-0.5 text-xs font-bold text-rose-700">{at('حذفه المستخدم ({date})',{date:fmtDate(p.deletedAt)})}</span>}{p.title}</p>
-                  <p className="text-slate-600 dark:text-slate-300" dir="auto">{p.body}</p>
-                </>
-              )}
               <button type="button" aria-expanded={!!commentHistory[p.id]?.open} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-3 py-2 font-bold text-brand dark:text-mint" onClick={()=>commentHistory[p.id]?.open?setCommentHistory(old=>({...old,[p.id]:{...old[p.id],open:false}})):loadCommentHistory(p.id)}>{at('سجل التعليقات، بما فيها المحذوفة')}</button>
               {commentHistory[p.id]?.open&&<section aria-label={at('سجل تعليقات المنشور')} className="space-y-2 rounded-xl border border-line p-3">
                 <p className="text-slate-500" title={at('50 تعليق في الدفعة بترتيب الهوية، مش الأحدث، بما فيها اللي من غير تاريخ.')}>{at('سجل للإدارة فقط، والعرض ده مش بيعيد نشر أي تعليق.')}</p>

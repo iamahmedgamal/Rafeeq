@@ -35,7 +35,7 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
           {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">{actions}</div>}
         </header>
       )}
-      <div className={pad ? 'p-4' : ''}>{children}</div>
+      {children ? <div className={pad ? 'p-4' : ''}>{children}</div> : null}
     </section>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
@@ -54,10 +54,10 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
       if (!check.ok) setMsg(check.error)
     } catch { setAward(null); setMsg(at('قيمة نقاط القبول ما اتقرأتش، فمش معروضة هنا. القبول لسه بيسجّل نقاطه من إعدادات الخادم.')) }
   }
-  useEffect(() => { loadAward() }, [])
 
   const load = async () => {
     setBusy('load'); setMsg('')
+    loadAward()
     try {
       const [suggestions, misses] = await Promise.all([
         getDocsFromServer(query(collection(db, 'suggestions'), orderBy('createdAt', 'desc'), limit(PAGE))),
@@ -136,14 +136,12 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     setBusy('')
   }
   const dropBarcode = row => setRows(list => (list || []).filter(item => item.id !== row.id))
-  const pending = (rows || []).filter(item => item.status === 'pending').length
   const shown = (rows || []).filter(item => (status === 'all' || item.status === status) && (kind === 'all' || item.kind === kind))
 
   return <Card dir={adminDir(lang)}
     title={at('اقتراحات وبلاغات المستخدمين')}
-    subtitle={at('خمسة أنواع في طابور واحد: منتج ناقص، تعديل على بيانات موجودة، معلومة غلط، اقتراح عام، وباركود مش موجود. القبول بيسجّل النقاط في دفتر النقاط{award}.',{award:award!==null?at(' ({n} نقطة للاقتراح)',{n:award}):''})}
+    subtitle={at('خمسة أنواع في طابور واحد: منتج ناقص، تعديل على بيانات موجودة، معلومة غلط، اقتراح عام، وباركود مش موجود.')}
     actions={<>
-      {rows && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{at('{n} مستني في المحمّل',{n:pending})}</span>}
       <Button size="sm" variant="primary" onClick={load} disabled={!!busy}>{rows ? at('حدّث الطابور') : at('حمّل الطابور')}</Button>
     </>}
   >
