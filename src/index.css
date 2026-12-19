@@ -852,9 +852,12 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 .dark button.rf-a-card:hover { box-shadow: 0 16px 32px -16px rgb(0 0 0 / .65) !important; }
 /* Big numbers read like a dashboard, not a document */
 .rf-a-card .rf-num { letter-spacing: -.015em; }
-/* Tables: faint zebra so long lists stay scannable (hover color still wins) */
-.rf-admin-shell tbody tr:nth-child(even) td { background: rgb(var(--c-nile) / .016); }
-.dark .rf-admin-shell tbody tr:nth-child(even) td { background: rgb(255 255 255 / .02); }
+/* Tables: faint zebra so long lists stay scannable (hover color still wins). The row header cell is part of the row:
+   striping only `td` left the month/name column unshaded and cut a notch out of every second row. */
+.rf-admin-shell tbody tr:nth-child(even) > td,
+.rf-admin-shell tbody tr:nth-child(even) > th { background: rgb(var(--c-nile) / .016); }
+.dark .rf-admin-shell tbody tr:nth-child(even) > td,
+.dark .rf-admin-shell tbody tr:nth-child(even) > th { background: rgb(255 255 255 / .02); }
 
 
 /* ——— Admin gate (pre-auth screens): always-dark brand sign-in ——— */
@@ -1291,8 +1294,9 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   letter-spacing: 0;
 }
 .rf-admin-main th, .rf-admin-main td { padding: 11px 16px !important; }
-.rf-admin-shell.dark tbody tr:nth-child(even) td { background: transparent !important; }
-@media (hover:hover) { .dark .rf-admin-shell .rf-admin-main tbody tr:hover td { background: rgb(255 255 255 / .025) !important; } }
+.rf-admin-shell.dark tbody tr:nth-child(even) > td,
+.rf-admin-shell.dark tbody tr:nth-child(even) > th { background: transparent !important; }
+@media (hover:hover) { .dark .rf-admin-shell .rf-admin-main tbody tr:hover > td, .dark .rf-admin-shell .rf-admin-main tbody tr:hover > th { background: rgb(255 255 255 / .025) !important; } }
 /* Buttons keep a single, small radius and never jump. */
 .rf-admin-shell button { transition: background-color .14s ease, border-color .14s ease, color .14s ease; }
 .rf-admin-shell button:active { transform: none !important; }

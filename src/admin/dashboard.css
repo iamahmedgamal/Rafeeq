@@ -298,13 +298,22 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 }
 .rf-admin-shell .rf-admin-main th,
 .rf-admin-shell .rf-admin-main td { padding: 12px 16px !important; line-height: 1.6; }
-.rf-admin-shell .rf-admin-main tbody tr:nth-child(even) td { background: rgb(18 63 70 / .025); }
-.dark .rf-admin-shell .rf-admin-main tbody tr:nth-child(even) td,
-.rf-admin-shell.dark .rf-admin-main tbody tr:nth-child(even) td { background: rgb(255 255 255 / .022) !important; }
+/* The stripe covers the row's header cell too. A row header (`th scope=row`: the month, the plan name) is a cell of
+   the same row, and striping only `td` cut a vertical notch out of every second row - the Hijri table lost its month
+   column and the plans table lost its name column. */
+.rf-admin-shell .rf-admin-main tbody tr:nth-child(even) > td,
+.rf-admin-shell .rf-admin-main tbody tr:nth-child(even) > th { background: rgb(18 63 70 / .025); }
+.dark .rf-admin-shell .rf-admin-main tbody tr:nth-child(even) > td,
+.dark .rf-admin-shell .rf-admin-main tbody tr:nth-child(even) > th,
+.rf-admin-shell.dark .rf-admin-main tbody tr:nth-child(even) > td,
+.rf-admin-shell.dark .rf-admin-main tbody tr:nth-child(even) > th { background: rgb(255 255 255 / .022) !important; }
 @media (hover: hover) {
-  .rf-admin-shell .rf-admin-main tbody tr:hover td { background: rgb(189 229 217 / .38); }
-  .dark .rf-admin-shell .rf-admin-main tbody tr:hover td,
-  .rf-admin-shell.dark .rf-admin-main tbody tr:hover td { background: rgb(15 118 110 / .16) !important; }
+  .rf-admin-shell .rf-admin-main tbody tr:hover > td,
+  .rf-admin-shell .rf-admin-main tbody tr:hover > th { background: rgb(189 229 217 / .38); }
+  .dark .rf-admin-shell .rf-admin-main tbody tr:hover > td,
+  .dark .rf-admin-shell .rf-admin-main tbody tr:hover > th,
+  .rf-admin-shell.dark .rf-admin-main tbody tr:hover > td,
+  .rf-admin-shell.dark .rf-admin-main tbody tr:hover > th { background: rgb(15 118 110 / .16) !important; }
 }
 .rf-admin-shell .rf-admin-main thead th button {
   display: inline-flex;
