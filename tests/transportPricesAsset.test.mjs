@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { routePriceValid, routePriceLabel } from '../src/utils/routePrice.js'
 
 const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
@@ -18,7 +18,9 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
   // The trains are dated too: every dated set names its own files, and the header set keeps the original names. A
   // directory that holds only the header's files would mean the later days were never written.
   const trainDated = Object.values((idx.meta.sets && idx.meta.sets.trainsByDate) || {}).map(s => s.files || [])
-  for (const [mode, lists] of [['train', [idx.trains.origins, ...trainDated]], ['bus', busSets.map(s => s.origins)]]) {
+  // Only the header day ships inside the bundle. A later day lives on the site and is fetched when it is picked, so
+  // 42 MB of JSON does not go through the bundle graph for a day most visits never open.
+  for (const [mode, lists] of [['train', [idx.trains.origins]], ['bus', busSets.map(s => s.origins)]]) {
     const files = readdirSync(`src/data/transportPrices/${mode}`).sort()
     // The header day's files are named twice (once by trains.origins, once by its own dated set), so the expected
     // list is a set: a file named by two places is still one file on disk.
@@ -33,6 +35,12 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
   // refresh: the ENR read of 2026-12-08 took trains from 19,393 to 19,891 and an exact number
   // here fails for the best possible reason. The agreement is the assertion that matters.
   assert.equal(idx.trains.origins.reduce((a, o) => a + o.rows, 0), d.trains.length)
+  // The dated days that are not the header live in public/data, which is what the site serves.
+  for (const day of trainDated) {
+    for (const file of day) {
+      assert.ok(existsSync(`public/data/transportPrices/train/${file.name}`), `${file.name} is named by the index and not on the site`)
+    }
+  }
   // And each dated set's own files add up to the rows the set claims.
   for (const [date, set] of Object.entries((idx.meta.sets && idx.meta.sets.trainsByDate) || {})) {
     assert.equal((set.files || []).reduce((a, f) => a + f.rows, 0), set.rows, 'train set ' + date)

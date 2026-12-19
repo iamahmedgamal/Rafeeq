@@ -65,7 +65,9 @@ test('rows for a set that came from the network are fetched, not taken from the 
   // The same file name can hold the build-day rows under a new date, so the bundle is only the fallback when the
   // index arrived from the network.
   assert.match(prices, /const chunkUrl=\(mode,file\)=>`\/data\/transportPrices\/\$\{encodeURIComponent\(mode\)\}\/\$\{encodeURIComponent\(file\)\}`/)
-  assert.match(prices, /const rows=preferNetwork\s*\?\s*await fetchChunk\(mode,file\)\.catch\(fromBundle\)\s*:\s*await fromBundle\(\)/)
+  // Three cases now, because only the header day ships inside the bundle: network first when the index came from the
+  // network, the bundle when the chunk is in it, and the site when it is not (a day added after the build).
+  assert.match(prices, /const rows=preferNetwork\s*\?\s*await fetchChunk\(mode,file\)\.catch\(fromBundle\)\s*:\s*loader\s*\?\s*await fromBundle\(\)\s*:\s*await fetchChunk\(mode,file\)/)
   assert.match(prices, /loadChunk\(snapshotKey\(index,mode,dates\.travelDate\),mode,entry\.file,indexSource==='network'\)/)
   assert.match(prices, /if\(!Array\.isArray\(rows\)\)throw new Error\('chunk is not a row list'\)/, 'a non-list answer is refused')
 })

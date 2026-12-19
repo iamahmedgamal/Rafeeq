@@ -61,9 +61,13 @@ const loadChunk=(ver,mode,file,preferNetwork)=>{
     if(cached)return latinDigitsDeep(cached)
     const loader=chunkLoaders[`../data/transportPrices/${mode}/${file}`]
     const fromBundle=async()=>{if(!loader)throw new Error('missing chunk '+key);const mod=await loader();return mod.default||mod}
+    // Only the header day's chunks ship inside the bundle. A later day is fetched from the site, and a day the site
+    // does not have yet fails here rather than at build time - the bundle stays small enough to build and to load.
     const rows=preferNetwork
       ? await fetchChunk(mode,file).catch(fromBundle)
-      : await fromBundle()
+      : loader
+        ? await fromBundle()
+        : await fetchChunk(mode,file)
     lsSet(ver,mode,file,rows)
     return latinDigitsDeep(rows)
   })()
@@ -150,6 +154,9 @@ export default function TransportPrices({kind}){
   return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
     <summary className="flex min-h-11 cursor-pointer items-center font-extrabold text-nile dark:text-white">{kind==='train'?ts('أسعار قطارات'):ts('أسعار أتوبيسات جو باص وسوبر جيت')}{dates&&dates.travelDate?ts(' ليوم {date} (عينة)', {date: arDate(dates.travelDate)}):ts(' (عينة)')}</summary>
     {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">{ts('القائمة ما اتحمّلتش. جرّب تاني.')}</p>}
+      {/* A day whose rows are not on the site yet says so: the screen keeps working, it just has nothing for that day
+          instead of falling over on a missing file. */}
+      {rowsErr&&dates&&dates.travelDate&&<p role="status" className="mt-2 text-amber-800 dark:text-amber-200">{ts('داتا يوم {date} مش متاحة دلوقتي — جرّب يوم تاني من «يوم السفر».',{date:arDate(dates.travelDate)})}</p>}
     {!index&&!err&&<p role="status" className="mt-2 text-slate-500">{ts('جاري التحميل…')}</p>}
     {index&&<div className="mt-2 space-y-2">
       <p data-testid="transport-price-sources" className="flex flex-wrap items-center gap-x-3 gap-y-1 leading-6 text-slate-600 dark:text-slate-300">المصدر:{kind==='train'

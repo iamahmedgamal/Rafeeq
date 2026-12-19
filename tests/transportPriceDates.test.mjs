@@ -1,11 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { priceSets, priceDatesFor, readRange, snapshotKey } from '../src/utils/transportPriceDates.js'
 
 const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
 const comp = readFileSync('src/components/TransportPrices.jsx', 'utf8')
-const load = (mode, list) => list.flatMap(o => JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${o.file}`, 'utf8')))
+// A chunk lives in the bundle when it is the header day, and on the site when it is a later day: the test reads
+// whichever copy exists rather than assuming the bundle still carries every day.
+const load = (mode, list) => list.flatMap(o => {
+  const file = o.file || o.name
+  const bundled = `src/data/transportPrices/${mode}/${file}`
+  return JSON.parse(readFileSync(existsSync(bundled) ? bundled : `public/data/transportPrices/${mode}/${file}`, 'utf8'))
+})
 // The set's dates come from the fixture the builder writes, never from this file: a pinned date breaks on
 // the next rebuild and the builder would not know to change it.
 const setDates = JSON.parse(readFileSync('tests/fixtures/transportSetDates.json', 'utf8'))

@@ -910,6 +910,7 @@ const EN_UI = {
   'يوم السفر (اختياري)': 'Travel date (optional)',
   'يوم السفر': 'Travel date',
   'وقت القراءة مش مسجل': 'The read time was not recorded',
+  'داتا يوم {date} مش متاحة دلوقتي — جرّب يوم تاني من «يوم السفر».': 'The data for {date} is not available right now - try another day under «Travel date».',
   '{date} (ناقصة)': '{date} (partial)',
   'داتا يوم {date} لسه ناقصة — اتقرت في يوم السفر نفسه، فمش كل الرحلات كانت معروضة. اختار يوم تاني من «يوم السفر» لو عايز يوم كامل.': 'The {date} data is still partial - it was read on the travel day itself, so not every trip was on sale yet. Pick another day under «Travel date» for a complete day.',
   'الانطلاق': 'Departure',
