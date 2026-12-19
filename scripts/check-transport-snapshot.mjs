@@ -88,6 +88,13 @@ else {
 if (Number.isFinite(index?.trains?.total) && trainRows !== index.trains.total) fail(`trains.total says ${index.trains.total} rows and the chunks hold ${trainRows}`)
 if (Array.isArray(index?.trains?.dates) && sets?.trains?.travelDate && !index.trains.dates.includes(sets.trains.travelDate)) fail(`trains.dates does not include the travel date ${sets.trains.travelDate}`)
 
+// ---- the scalar pair must name the newest set. The native index of 20 Dec 2026 carried five bus dates and named
+// 2026-12-07 in meta.sets.buses, so the screen opened on a twelve-day-old day while newer rows sat in the same file.
+if (busDates.size && sets?.buses?.travelDate) {
+  const newest = [...busDates].sort().at(-1)
+  if (sets.buses.travelDate !== newest) fail(`meta.sets.buses names ${sets.buses.travelDate} and the newest bus set in the index is ${newest}`)
+}
+
 // ---- the floor: fewer rows than the snapshot before this one is a partial read, not a smaller day.
 const againstAt = process.argv.indexOf('--against')
 if (againstAt > -1 && process.argv[againstAt + 1]) {
