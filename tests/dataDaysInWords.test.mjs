@@ -84,7 +84,9 @@ const MACHINE = new Map([
   // 154 -> 485. Owner of that data: the boycott classification agent.
   // 19 Dec 2026: the first fame pass added 23 dated rows, each confirmed on the brand's own product page:
   // 485 -> 508. Owner of that data: the boycott classification agent.
-  ['src/data/productBrandFromSource.js', 508],
+  // 19 Dec 2026: the second pack-image batch added 69 dated rows: 508 -> 577.
+  // Owner of that data: the boycott classification agent.
+  ['src/data/productBrandFromSource.js', 577],
   ['src/data/productsSeed.js', 375],
   ['src/data/schools.js', 194],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
