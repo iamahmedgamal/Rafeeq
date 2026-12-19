@@ -1,12 +1,37 @@
+// School admission flows: what a parent does, and where each step comes from.
+//
+// Read and checked 20 December 2026, against the ministry's own statement and its letter to the
+// directorates. What those say, and what this file used to say without either:
+//   - First grade: age is 6 to 9 years on 1 October of the new school year; kindergarten is 4 full
+//     years minimum. Registration runs 1-30 June through emis.gov.eg only. Coordination is done by
+//     each educational directorate by density and local conditions. The paper file goes to the school
+//     after the preliminary result is announced, and the electronic registration is not final until
+//     the papers match it. Egyptian nationality only.
+//   - Two things this file used to state as fact have no published text behind them: a 15-day
+//     deadline for the paper file (the ministry says «في المواعيد المحددة»), and choosing wishes by
+//     residential square with a utility receipt (the ministry's letter speaks of density and
+//     geographic conditions). Both are marked «مش متأكد» in place rather than deleted: the school
+//     still asks for proof of residence, and the parent still has to ask when the file is due.
+//   - Transfers: Cairo's directorate opened electronic transfers from 1 July to 15 August 2026 for
+//     2026-2027, submitted at eduserv.cairo.gov.eg/Transfers. Every governorate publishes its own
+//     window, so the dates on that row are Cairo's and the row says so.
+//   - Private schools: age and interview are the school's own published rules, not the ministry's.
+//   - Nile / Japanese / STEM: each step already carries its own page and read date in its text.
+// Sources, read 20 December 2026:
+//   https://www.maspero.eg/egypt/2026/05/09/952622/  (ministry statement, 9 May 2026)
+//   https://www.matnnews.com/282568                  (the letter to the directorates, 10 May 2026)
+//   https://tansikgprim.emis.gov.eg/                 (the application platform itself)
+//   https://moe.gov.eg/what-s-on/news/regis/         (the ministry's page, same rules, 2025 edition)
+//   https://www.cairomoe.net/                        (Cairo directorate transfers, 30 June 2026)
 export const SCHOOL_FLOWS = [
   {
     id: 'gov_first',
     label: 'أول مرة — مدرسة حكومية / تجريبية لغات',
-    age: 'السن المعتمد: من 4 سنوات لـ KG1، ومن 6 سنوات للصف الأول الابتدائي (يُحسب في 1 أكتوبر).',
+    age: 'السن المعتمد: من 4 سنوات لـ KG1، ومن 6 لـ 9 سنوات للصف الأول الابتدائي (يُحسب في 1 أكتوبر). المصدر: خطاب الوزارة للمديريات، مايو 2026.',
     steps: [
-      'التقديم الإلكتروني عبر منصة وزارة التربية والتعليم (emis.gov.eg) خلال شهر يونيو.',
-      'اختيار الرغبات حسب المربع السكني وإيصال المرافق.',
-      'متابعة نتيجة التنسيق وتسليم الملف الورقي بالمدرسة خلال 15 يوماً من القبول.'
+      'التقديم الإلكتروني عبر منصة وزارة التربية والتعليم (emis.gov.eg) من 1 إلى 30 يونيو — ده الموعد المنشور لـ2026/2027.',
+      'اختيار الرغبات — مش متأكد: إحنا بنقول «حسب المربع السكني وإيصال المرافق»، وخطاب الوزارة المنشور بيقول التنسيق حسب الكثافة والظروف الجغرافية ومش بينص على المربع السكني ولا على إيصال المرافق. المدرسة ممكن تطلب إثبات سكن، فاسأل الإدارة التعليمية.',
+      'متابعة نتيجة القبول المبدئي على نفس موقع التقديم، وبعدها تسليم الملف الورقي للمدرسة — مش متأكد من مدة الـ15 يوم: المنشور بيقول «في المواعيد المحددة» من غير رقم، فاسأل المدرسة عن آخر ميعاد.'
     ],
     docs: [
       { label: 'شهادة ميلاد كمبيوتر حديثة للطفل + 5 صور منها', serviceId: 'birth-cert' },
@@ -19,7 +44,7 @@ export const SCHOOL_FLOWS = [
   {
     id: 'priv_first',
     label: 'أول مرة — مدرسة خاصة / دولية',
-    age: 'القبول يخضع لسن المدرسة المعلن (عادة من 3.5 إلى 4 سنوات لـ KG1) مع مقابلة شخصية للطفل وولي الأمر.',
+    age: 'القبول يخضع لسن المدرسة المعلن (عادة من 3.5 إلى 4 سنوات لـ KG1) مع مقابلة شخصية للطفل وولي الأمر. مفيش قاعدة مركزية من الوزارة للمدارس الخاصة، فالصفحة الرسمية للمدرسة هي المصدر.',
     steps: [
       'التواصل مع المدرسة وسحب ملف التقديم وتحديد ميعاد المقابلة الشخصية (Interview).',
       'اجتياز الطفل للمقابلة وسداد المصروفات المقررة لحجز المكان.',
@@ -49,7 +74,7 @@ export const SCHOOL_FLOWS = [
   {
     id: 'transfer_gov_priv',
     label: 'تحويل من حكومي إلى خاص (أو العكس)',
-    age: 'مواعيد التحويل السنوية غالباً من 1 يوليو حتى منتصف أغسطس عبر الإدارات التعليمية أو منصة المحافظة.',
+    age: 'التحويل الإلكتروني بالقاهرة لـ2026/2027: من 1 يوليو إلى 15 أغسطس 2026 عبر eduserv.cairo.gov.eg/Transfers (مديرية التربية والتعليم بالقاهرة، 30 يونيو 2026). كل محافظة بتعلن مواعيدها، فاتأكد من مديريتك.',
     steps: [
       'سحب طلب التحويل (4 نسخ) من المدرسة الحالية أو التقديم الإلكتروني بالمحافظة.',
       'الحصول على موافقة المدرسة المحوَّل إليها (حسب الكثافة) ثم موافقة المدرسة الحالية.',
