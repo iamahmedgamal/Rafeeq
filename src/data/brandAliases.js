@@ -1567,6 +1567,8 @@ export const BRAND_ALIASES = {
   'كيتكو': ['كيتكو'],
   'منضفات': ['منضفات'],
   'نعناع': ['نعناع'],
+  'bigbabol': ['BigBabol', 'Big Babol', 'بيج بابول', 'بيجابول'],
+  'prime': ['Prime', 'Prime Hydration', 'برايم', 'برايم هيدريشن'],
   'veet': ['Veet', 'فيت', 'Veet Pure'],
   'pritt': ['بريت', 'Pritt'],
   'editafoodindustries': ['Edita Food Industries', 'إيديتا', 'Edita'],

@@ -116,7 +116,31 @@ export function brandPresentation(row) {
     }
   }
   if (row.tier === 'egypt-boycott-americana') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['شركة أمريكانا (مشغّل كنتاكي وبيتزا هت وكريسبي كريم وهارديز في مصر) هي المتضرر الأكبر من المقاطعة في مصر وفق تقرير الجزيرة نت (سبتمبر 2025). بيتزا هت من أهداف حملات المقاطعة اللي بتدعمها BDS.', 'Americana, the Egypt operator of KFC, Pizza Hut, Krispy Kreme and Hardee\'s, is the main target of the boycott in Egypt per Al Jazeera (Sept 2025). Pizza Hut is a boycott target supported by BDS.'] }
-  if (row.tier === 'owner-ruling') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['العلامة أو الشركة الأم بتاعتها مدرجة كمقاطعة في التصنيف المعتمد. افتح المصدر للتفاصيل.', "The brand, or the company that owns it, is listed as boycotted under the adopted classification. Open the source for details."] }
+  // An owner ruling turns on who owns the brand, and the source under such a row is the page proving that
+  // ownership - not a page that states the rule. A generic "listed under the adopted classification" sends
+  // the reader to a page that never explains the verdict they just read, so the line names the rule that
+  // decided it. Emirati ownership is R-18 (Ahmed, 17 December 2026: «الإماراتي يبقى مقاطعة زي الأمريكي
+  // والإسرائيلي»); any other owner ruling names the parent the row itself records, so the reader sees who
+  // decided it. A row whose owner line carries a franchise or a non-Emirati parent first (RBI in Canada with
+  // a Dubai-based master franchisee) is not an Emirati ruling and keeps the general line.
+  if (row.tier === 'owner-ruling') {
+    const ownerText = String(row.company || row.owner || '')
+    const emirati = /emirat|\buae\b|abu dhabi|dubai|الإمارات|الامارات/i.test(ownerText)
+    const franchise = /franchis|master franchise|licen[cs]ee/i.test(ownerText)
+    const lead = ownerText.split(/;|\//)[0] || ''
+    const otherParent = /\b(canada|united states|american|israel)\b/i.test(lead)
+    if (emirati && !franchise && !otherParent) {
+      return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['الشركة الأم إماراتية، وقاعدة المقاطعة عندنا بتشمل الشركات الإماراتية زي الأمريكية والإسرائيلية (قاعدة R-18، 17 ديسمبر 2026). افتح المصدر للتفاصيل.', 'The parent company is Emirati, and our boycott criterion covers Emirati companies the same way it covers American and Israeli ones (R-18, 17 December 2026). Open the source for details.'] }
+    }
+    const parent = String(row.company || '').split(/[;(]/)[0].trim()
+    const who = parent.length > 3 && parent.length < 70 ? parent : ''
+    return {
+      ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt,
+      reason: who
+        ? ['حكم المالك: ' + who + ' مدرجة كمقاطعة في التصنيف المعتمد. افتح المصدر للتفاصيل.', 'Owner ruling: ' + who + ' is boycotted under the adopted classification. Open the source for details.']
+        : ['العلامة أو الشركة الأم بتاعتها مدرجة كمقاطعة في التصنيف المعتمد. افتح المصدر للتفاصيل.', 'The brand, or the company that owns it, is listed as boycotted under the adopted classification. Open the source for details.'],
+    }
+  }
   if (row.tier === 'albadeel-boycott-list') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['العلامة مدرجة كمقاطعة في دليل البدائل (albadeel.org). افتح المصدر للتفاصيل.', 'The brand is listed as boycotted in the albadeel.org alternatives guide. Open the source for details.'] }
   if (row.tier === 'community-boycott-list') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['العلامة مدرجة كمقاطعة في قوائم مجتمعية أو تقارير منظمات، وليست هدف أولوية رسمي لـ BDS. افتح المصدر للتفاصيل.', 'The brand is listed as boycotted on community lists or NGO reports. It is not an official BDS priority target. Open the source for details.'] }
   if (row.tier === 'bds-priority') return { ar: 'مقاطعة وفق BDS', en: 'Boycott called for by BDS', tone: 'boycott', checkedAt, reason: reasons[key] || ['تدرج BDS العلامة ضمن أهداف المقاطعة ذات الأولوية. افتح المصدر لتفاصيل الحملة.', 'BDS lists this brand as a priority boycott target. Open the source for its explanation.'] }

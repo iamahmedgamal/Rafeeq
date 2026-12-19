@@ -7327,7 +7327,7 @@
    "tier": "owner-ruling",
    "tier_basis": "YES. factor that decided it: an Emirati ownership stake — any Emirati share in the brand's owner is a boycott reason whether or not it controls (R-19), the same any-stake reading the American and Israeli rule has used since 2 December 2026 (R-03). Noon AD Holdings is held by Saudi Arabia's Public Investment Fund, whose own portfolio page lists the Noon investment, and by Mohamed Alabbar of the UAE. The Saudi fund is the larger holder; under R-19 that is not a test, and the Emirati stake alone decides the row. The Israeli register was searched for Noon and every candidate read live is a name collision (Noon Aesthetics 514720192, Mem.Shin.Noon 5154195 and similar), so no Noon entity exists there.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. 2026-12-17 (BX712): verdict moved NO -> YES on R-19 — any Emirati ownership share is a boycott reason, controlling or not (Muse, 17 December 2026, on Ahmed's own any-stake rule of 2 December 2026). Owner and sources unchanged; the earlier note read the mixed Saudi and Emirati ownership as \"the Emirati leg alone does not decide it\", which was waiting on a rule that is now settled.",
+   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. 2026-12-17 (BX712): verdict moved NO -> YES on R-19 — any Emirati ownership share is a boycott reason, controlling or not (Muse, 17 December 2026, on Ahmed's own any-stake rule of 2 December 2026). Owner and sources unchanged; the earlier note read the mixed Saudi and Emirati ownership as \"the Emirati leg alone does not decide it\", which was waiting on a rule that is now settled. Basis named 19 December 2026 (R-18): the owner is Emirati, and Ahmed ruled on 17 December 2026 that an Emirati company is boycotted like an American or Israeli one. Verdict unchanged.",
    "tierSource": "transcript",
    "display": "Noon",
    "sourceGrade": "registry-or-filing",
@@ -29354,7 +29354,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Turkish: Kervan Gida's own brand page carries Bebeto, and its about page describes Kervan as Turkey's largest soft-candy producer with 116,000 square metres of plant. Turkish ownership is not a boycott condition, and no Israeli operation or boycotted stake was found. Carrefour Egypt carries the Bebeto jelly range.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Why not boycotted, in words: a Turkish brand - Kervan Gida's own site carries Bebeto - with no American or Israeli owner and no boycotted-company stake, and it is not on the albadeel or BDS lists we rely on.",
    "tierSource": "transcript",
    "display": "Bebeto"
   },
@@ -32901,7 +32901,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Qalaa Holdings announced in November 2015 the sale of 100 per cent of Rashidi El Mizan to Saudi Arabia's Olayan Financing Company, Olayan's own site lists REM as an acquired company, and a 2022 trade report calls REM a subsidiary of Saudi-owned Olayan. Saudi ownership is not a boycott condition, and no Israeli owner, plant or stake was found.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Why not boycotted, in words: the owner is Saudi - Olayan Group bought 100% from Qalaa Holdings in November 2015 - and Saudi ownership is not a boycott condition; no Israeli owner, plant or stake was found.",
    "tierSource": "transcript",
    "display": "El Rashidi El Mizan"
   },
@@ -71458,6 +71458,54 @@
    "tierSource": "verdict pass 17 Dec 2026 (BX733)",
    "sourceGrade": "boycott-list",
    "sourceGradeBasis": "The printed brand is on the published boycott lists checked 17 December 2026; confidence high"
+  },
+  {
+   "id": "BX734-001",
+   "name": "BigBabol / بيج بابول (chewing gum, Egypt)",
+   "aliases": [
+    "BigBabol",
+    "Big Babol",
+    "بيج بابول",
+    "بيجابول"
+   ],
+   "bo": "no",
+   "owner": "Perfetti Van Melle SPA (Lainate, Italy) - the brand site is owned by PVM",
+   "action": "add",
+   "sources": [
+    "https://bigbabol.it/note-legali/",
+    "https://bigbabol.it/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Italian: the legal notice on the brand's own site states the site's owner is PERFETTI VAN MELLE SPA of Via XXV Aprile 7, Lainate (MI), Italy. Italian ownership is not a boycott condition, no American or Israeli owner was found, and the brand is not on the albadeel or BDS lists we rely on.",
+   "checkedAt": "2026-12-19",
+   "note": "Why not boycotted, written rather than inferred from absence: an Italian confectionery group (Perfetti Van Melle SPA, Lainate), no American or Israeli ownership, and the brand is not on the albadeel or BDS lists we rely on.",
+   "tierSource": "lane-B pass 1",
+   "display": "BigBabol"
+  },
+  {
+   "id": "BX734-002",
+   "name": "Prime / برايم (hydration drink)",
+   "aliases": [
+    "Prime",
+    "Prime Hydration",
+    "برايم",
+    "برايم هيدريشن"
+   ],
+   "bo": "yes",
+   "owner": "Congo Brands (Louisville, KY, USA) - PRIME is listed among the brands Congo Brands created",
+   "action": "add",
+   "sources": [
+    "https://www.congobrands.com/",
+    "https://drinkprime.com/"
+   ],
+   "price_source": null,
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. American: Congo Brands' own site, read 19 December 2026, names PRIME among the brands it created and gives its address as Louisville, KY 40223. An American company is boycotted under the adopted classification rule.",
+   "checkedAt": "2026-12-19",
+   "note": "Boycotted under the adopted classification rule: the owner is an American company (Congo Brands, Louisville KY), whose own site names PRIME among the brands it created.",
+   "tierSource": "lane-B pass 1",
+   "display": "Prime"
   }
  ],
  "batch": "BX522",

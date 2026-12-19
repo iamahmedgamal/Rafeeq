@@ -92,7 +92,9 @@ test('a row with no brand takes the brand a company source names for that barcod
 test('no invented rows: every sourced brand exists in the reference, with a source and a read date', () => {
   assert.ok(productBrandFromSource.length > 0)
   for (const row of productBrandFromSource) {
-    assert.match(row.gtin, /^\d{13}$/)
+    // A GTIN here is the barcode the app resolves after stripping leading zeros: 13 digits for an
+    // EAN-13, and 8 for an EAN-8 pack (productBarcode accepts 8, 12, 13 and 14). BigBabol is an EAN-8.
+    assert.match(row.gtin, /^(\d{8}|\d{12,14})$/)
     assert.match(row.source, /^https:\/\//)
     assert.match(row.readDate, /^\d{4}-\d{2}-\d{2}$/)
     assert.ok(findBrandReference(row.brand), 'brand not in the reference: ' + row.brand)

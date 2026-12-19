@@ -2320,7 +2320,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.pif.gov.sa/en/our-investments/our-portfolio/noon-investment/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. 17 December 2026 (BX712): verdict moved NO -> YES on R-19 — any Emirati ownership share is a boycott reason, controlling or not (Muse, 17 December 2026, on Ahmed\'s own any-stake rule of 2 December 2026). Owner and sources unchanged; the earlier note read the mixed Saudi and Emirati ownership as "the Emirati leg alone does not decide it", which was waiting on a rule that is now settled.',
+    note: 'Owner ruling 5 December 2026: Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. 17 December 2026 (BX712): verdict moved NO -> YES on R-19 — any Emirati ownership share is a boycott reason, controlling or not (Muse, 17 December 2026, on Ahmed\'s own any-stake rule of 2 December 2026). Owner and sources unchanged; the earlier note read the mixed Saudi and Emirati ownership as "the Emirati leg alone does not decide it", which was waiting on a rule that is now settled. Basis named 19 December 2026 (R-18): the owner is Emirati, and Ahmed ruled on 17 December 2026 that an Emirati company is boycotted like an American or Israeli one. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9745,7 +9745,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://kervangida.com/en/our-brands/bebeto',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Why not boycotted, in words: a Turkish brand - Kervan Gida\'s own site carries Bebeto - with no American or Israeli owner and no boycotted-company stake, and it is not on the albadeel or BDS lists we rely on.',
     tierSource: 'transcript'
   },
   {
@@ -10860,7 +10860,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Why not boycotted, in words: the owner is Saudi - Olayan Group bought 100% from Qalaa Holdings in November 2015 - and Saudi ownership is not a boycott condition; no Israeli owner, plant or stake was found.',
     tierSource: 'transcript'
   },
   {
@@ -24831,6 +24831,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-17',
     note: 'Catalogue token «Volvic» is the Danone water. Danone brand, so boycotted under the any-stake rule.',
     tierSource: 'verdict pass 17 Dec 2026 (BX733)'
+  },
+  {
+    id: 'BX734-001',
+    brand: 'BigBabol',
+    company: 'Perfetti Van Melle SPA (Lainate, Italy) - the brand site is owned by PVM',
+    tier: 'not-boycotted-verified',
+    source: 'https://bigbabol.it/note-legali/',
+    checkedAt: '2026-12-19',
+    note: 'Why not boycotted, written rather than inferred from absence: an Italian confectionery group (Perfetti Van Melle SPA, Lainate), no American or Israeli ownership, and the brand is not on the albadeel or BDS lists we rely on.',
+    tierSource: 'lane-B pass 1'
+  },
+  {
+    id: 'BX734-002',
+    brand: 'Prime',
+    company: 'Congo Brands (Louisville, KY, USA) - PRIME is listed among the brands Congo Brands created',
+    tier: 'us-parent-rule',
+    source: 'https://www.congobrands.com/',
+    checkedAt: '2026-12-19',
+    note: 'Boycotted under the adopted classification rule: the owner is an American company (Congo Brands, Louisville KY), whose own site names PRIME among the brands it created.',
+    tierSource: 'lane-B pass 1'
   },
   {
     id: 'BX74-001',
