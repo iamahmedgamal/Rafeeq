@@ -19,6 +19,13 @@ import { stepsFor } from './servicePapers.js'
 // Rows were read on the pages cited in url; the ones that came from the paper research (the registration fees)
 // carry the same source page as the rest of the civil registry table.
 export const PAPER_FEES = {
+  "skill-measure-cert": {
+    rows: [
+      { label: "شهادة قياس مستوى المهارة", price: "40 ج.م", channel: "حوالة بريدية باسم مدير مديرية القوى العاملة" },
+    ],
+    url: "https://www.labour.gov.eg/ar/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A/",
+    readAt: "2026-12-19",
+  },
   "id-card": {
     rows: [
       { label: "الرقم القومي — الاستمارة العادية", price: "50 ج.م", channel: "مكتب السجل المدني" },
@@ -155,38 +162,11 @@ export const PAPER_FEES = {
     readAt: "2026-12-19",
     // The authority publishes no tariff for this service; the page must not invent one.
   },
-  "skill-measure": {
-    rows: [
-      { label: "شهادة قياس مستوى المهارة", price: "40 ج.م", channel: "حوالة بريدية باسم مدير مديرية القوى العاملة" },
-    ],
-    url: "https://www.labour.gov.eg/ar/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A/",
-    readAt: "2026-12-19",
-  },
+
   // المفاتيح دي بتيجي من ملف الـcensus بأسماء جداوله؛ من غيرها الـrenderer بيرجّع null للصف.
-  "id-card-issuance": {
-    rows: [
-      { label: "استمارة عادية", price: "50 ج.م", channel: "مكتب السجل المدني" },
-      { label: "استمارة مستعجلة", price: "125 ج.م", channel: "مكتب السجل المدني" },
-      { label: "استمارة فورية", price: "175 ج.م", channel: "مكتب السجل المدني" },
-      { label: "استمارة عاجلة في نفس اليوم", price: "305 ج.م", channel: "مكتب السجل المدني" },
-    ],
-    url: "https://cso.moi.gov.eg/about",
-    readAt: "2026-12-19",
-  },
-  "id-card-replacement-online": {
-    rows: [
-      { label: "بدل فاقد أو تالف أونلاين", price: "175 ج.م", channel: "أونلاين (بوابة الوزارة)" },
-    ],
-    url: "https://cso.moi.gov.eg/about",
-    readAt: "2026-12-19",
-  },
-  "family-record-extract": {
-    rows: [
-      { label: "قيد عائلي مطبوع مسبقًا (استخراج)", price: "65 ج.م", channel: "أونلاين (بوابة الوزارة)" },
-    ],
-    url: "https://cso.moi.gov.eg/about",
-    readAt: "2026-12-19",
-  },
+
+
+
 }
 
 // Which paper is issued by which service — as ordered rules, not bare keywords (19 Dec 2026).
@@ -204,6 +184,9 @@ export const PAPER_FEES = {
 //   note   — a sentence about the service (what the page does not list), not something to bring
 // Anything the rules cannot place stays unknown, and the page keeps saying it has no published source.
 export const PAPER_RULES = [
+  // 19 Dec: one anchored rule, tested against every catalogue doc line — it moves exactly two lines
+  // (dg-d586f7cd, dg-33434c39), both of which read «الهوية الشخصية» and nothing else.
+  { kind: 'issued', serviceId: 'id-card', match: /^\s*الهوية الشخصية\s*$/ },
   // The document itself, named as the subject of the line.
   { kind: 'issued', serviceId: 'birth-cert', match: /^\s*(?:أصل |صورة )?شهادة (?:الميلاد|ميلاد)/ },
   { kind: 'issued', serviceId: 'id-card', match: /^\s*(?:أصل |صورة )?(?:بطاقة (?:الرقم القومي|تحقيق الشخصية|شخصية|عائلية)|بطاقة رقم قومي)/, not: /تموين/ },
@@ -1756,6 +1739,27 @@ export const PAPER_AUTHORITIES = [
 // utilities sector batch). Kept with the date and the reason so the page can say the search happened instead of
 // leaving the reader to wonder whether anyone tried. Nothing here is ever shown as an issuer.
 export const PAPER_LOOKED = [
+  {
+    match: ['النماذج المدرجة: الفحص البيئي'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسوم اخرى» — مفيش بند للنماذج (251 / 253 / 101 مرور)',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    match: ['شرط عدم سريان ترخيص المركبة'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«تكون رسوم رخص القيادة وتجديدها كالآتى»',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    match: ['إفادة قسم المرور المصدر'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسوم اخرى» — مفيش بند للإفادات',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيهوش رسم على الإفادة.',
+  },
   // ملاحظة عرض: رسم «بدل تالف» موجود فعلًا في جدول المرور (200 مليم قيادة / 400 مليم تسيير) — الشاشة لازم تفرّق بين
   // المستند (تقديم الرخصة التالفة) ورسم البدل نفسه، وإلا القارئ يفهم إن البدل مجاني.
   // روابط المنيا على http: نفس الهوست على https بيرجع timeout (اتجرب 19 ديسمبر)، ومتتحولش لزرار للمستخدم (mixed content في PWA).
