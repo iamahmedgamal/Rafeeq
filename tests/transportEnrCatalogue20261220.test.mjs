@@ -115,3 +115,22 @@ test('every dated train set names its own files, and the numbers add up', () => 
   assert.match(checker, /const listedFiles = Array\.isArray\(set\?\.files\)/, 'the checker does not read the file list')
   assert.match(checker, /names no files/, 'a dated set with no file list is not reported')
 })
+
+test('a written set records when its read started and when it finished', async () => {
+  const { mkdtemp, readFile } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { writeWebShape } = await import('../scripts/transport-fetch.mjs')
+  const dir = await mkdtemp(join(tmpdir(), 'rafeeq-clock-'))
+  const row = { id: 'b1', operator: 'gobus', originAr: 'الجيزة', destinationAr: 'المنصورة', priceTravelDate: '2026-12-21', priceFetchedAt: '2026-12-20T01:21:12+02:00' }
+  await writeWebShape(dir, 'bus', '2026-12-21', [row], '2026-12-20T01:21:12+02:00', { key: 'gobus', rows: 1, finished: false })
+  const midway = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
+  const set = midway.buses.sets['2026-12-21']
+  assert.match(set.readStartedAt, /^\d{4}-\d{2}-\d{2}T/, 'the set does not say when the read started')
+  assert.equal(set.readFinishedAt, undefined, 'a checkpoint in the middle of a read claims the read finished')
+  await writeWebShape(dir, 'bus', '2026-12-21', [row], '2026-12-20T01:39:14+02:00', { key: 'gobus', rows: 1, finished: true })
+  const done = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
+  assert.match(done.buses.sets['2026-12-21'].readFinishedAt, /^\d{4}-\d{2}-\d{2}T/)
+  // The start is the earliest one, not the last write's clock.
+  assert.equal(done.buses.sets['2026-12-21'].readStartedAt, set.readStartedAt)
+})

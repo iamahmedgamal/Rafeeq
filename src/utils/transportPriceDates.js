@@ -8,7 +8,17 @@
 // set read across two is its own small lie, so fetchedFrom/fetchedTo come from the rows themselves
 // and readRange says whether the set is single-dated.
 const str = v => (v == null ? '' : String(v))
-const pair = s => ({ travelDate: str(s && s.travelDate), fetchedAt: str(s && s.fetchedAt), fetchedFrom: str(s && s.fetchedFrom), fetchedTo: str(s && s.fetchedTo) })
+const pair = s => ({
+  travelDate: str(s && s.travelDate),
+  fetchedAt: str(s && s.fetchedAt),
+  fetchedFrom: str(s && s.fetchedFrom),
+  fetchedTo: str(s && s.fetchedTo),
+  // The moment the read started and the moment it finished, in the reader's own time zone. `fetchedAt` is a date and
+  // cannot answer "when did we see this": the 21 December set shipped with the travel date as its fetch time, a day
+  // that had not happened yet.
+  readStartedAt: str(s && s.readStartedAt),
+  readFinishedAt: str(s && s.readFinishedAt)
+})
 const same = (a, b) => a.travelDate === b.travelDate && a.fetchedAt === b.fetchedAt
 
 // The bus side is not one set any more: it is one set per travel date, and the picker chooses the
@@ -97,6 +107,16 @@ export function priceDatesFor (index, kind, travelDate) {
 // The read date(s) a section may print. from/to fall back to fetchedAt when a set does not carry a
 // range, so an older index still renders one date rather than nothing.
 export function readRange (dates) {
+  // A set that carries the clock of its own read says so with it: the finish is what the reader prints, and the start
+  // is what makes a range. A set that has only a finish says the start was not recorded instead of inventing one.
+  const finished = str(dates && dates.readFinishedAt)
+  const started = str(dates && dates.readStartedAt)
+  if (finished) {
+    const finishDay = finished.slice(0, 10)
+    const startDay = started ? started.slice(0, 10) : ''
+    if (startDay && startDay !== finishDay) return { from: startDay, to: finishDay, single: false, startUnknown: false, clock: { start: started, finish: finished } }
+    return { from: finishDay, to: finishDay, single: true, startUnknown: !startDay, clock: { start: started, finish: finished } }
+  }
   const from = str(dates && (dates.fetchedFrom || dates.fetchedAt))
   const to = str(dates && (dates.fetchedTo || dates.fetchedAt))
   if (!from) return { from: '', to: '', single: true, unknown: true }

@@ -135,3 +135,21 @@ test('the component names both sets when their dates differ and renders the read
   assert.ok(/disagree/.test(comp), 'the amber line must name both sets when they disagree')
   assert.ok(/read\.single/.test(comp), 'the amber line must print one date when the set is single-dated')
 })
+
+test('the read clock decides the day, and a missing start says so instead of inventing one', () => {
+  // Ahmed, 20 Dec 2026: the 21 December set was read 01:21-01:39 on 20 December. `fetchedAt` is a date and cannot say
+  // that; the set carries both ends of its own read, and the screen takes the day from them.
+  const clock = { travelDate: '2026-12-21', readStartedAt: '2026-12-20T01:21:12+02:00', readFinishedAt: '2026-12-20T01:39:14+02:00' }
+  const both = readRange(clock)
+  assert.equal(both.from, '2026-12-20')
+  assert.equal(both.single, true)
+  assert.equal(both.startUnknown, false)
+  // The 20 December set has a finish and no start: the day shown is the finish, and the start is reported missing.
+  const onlyFinish = readRange({ travelDate: '2026-12-20', readFinishedAt: '2026-12-20T00:53:00+02:00' })
+  assert.equal(onlyFinish.from, '2026-12-20')
+  assert.equal(onlyFinish.startUnknown, true)
+  // A set with no clock keeps the old behaviour, so an older index still renders.
+  assert.equal(readRange({ travelDate: '2026-12-19', fetchedAt: '2026-12-18' }).from, '2026-12-18')
+  // And the pair carries the two fields through, or they would never reach readRange.
+  assert.equal(priceDatesFor({ meta: { sets: { trains: clock } } }, 'train').readFinishedAt, '2026-12-20T01:39:14+02:00')
+})

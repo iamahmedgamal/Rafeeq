@@ -123,6 +123,10 @@ const LIMIT = Number(args.limit ?? 0);
 // "when did we see this", `priceTravelDate` answers "which day is it for", and a single field cannot do both: the
 // 21 December rows carried 2026-12-21 as their fetch time, which is a day that had not happened yet.
 const READ_AT = args.readAt || new Date().toISOString();
+// When this run started reading. A set carries both ends of its read, because "when did we see this" is a moment and
+// a date cannot answer it: the 21 December rows shipped with the travel date as their fetch time, which was a day
+// that had not happened yet (Ahmed, 20 Dec 2026).
+const READ_STARTED_AT = new Date().toISOString();
 const wantTrains = args.trains === true || String(args.operators || "").split(",").includes("enr");
 const wanted = String(args.operators || "superjet,gobus,highjet,bluebus")
   .split(",")
@@ -569,7 +573,7 @@ export function webChunkName(mode, date, operator, index) {
  * The header (meta.sets.buses) names the widest day, newest first on a tie: the screen opens on it, and a newer but
  * narrower day is the failure the 20 Dec native index showed - twelve-day-old rows under a fresh date.
  */
-export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperator = "" } = {}) {
+export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperator = "", readStartedAt = "", readFinishedAt = "" } = {}) {
   index.meta = index.meta || {};
   index.meta.sets = index.meta.sets || {};
   const side = mode === "train" ? "trains" : "buses";
@@ -582,7 +586,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     block.origins = origins;
     block.total = origins.reduce((n, o) => n + (o.rows || 0), 0);
     block.dates = [date];
-    index.meta.sets.trains = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
+    index.meta.sets.trains = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt, readStartedAt: readStartedAt || undefined, readFinishedAt: readFinishedAt || undefined };
     return index;
   }
   block.sets = block.sets || {};
@@ -597,11 +601,15 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   }
   for (const o of origins) merged.set(`${o.operator || ""}|${o.origin}`, o);
   const kept = [...merged.values()];
+  const previousStart = previous && previous.readStartedAt ? previous.readStartedAt : ""
   block.sets[date] = {
     travelDate: date,
     fetchedAt: readAt,
     fetchedFrom: readAt,
     fetchedTo: readAt,
+    // The earliest start this day was read at, and the finish only once the run has actually finished writing it.
+    readStartedAt: previousStart || readStartedAt,
+    ...(readFinishedAt ? { readFinishedAt } : (previous && previous.readFinishedAt ? { readFinishedAt: previous.readFinishedAt } : {})),
     total: kept.reduce((n, o) => n + (o.rows || 0), 0),
     origins: kept,
   };
@@ -689,7 +697,7 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     origins.push({ origin, file, rows: list.length, operator });
   }
 
-  mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator });
+  mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator, readStartedAt: READ_STARTED_AT, readFinishedAt: mark && mark.finished ? readAt : "" });
   if (mark && mark.key) {
     index.meta.sources = index.meta.sources || {};
     index.meta.sources[date] = index.meta.sources[date] || {};
@@ -719,7 +727,7 @@ async function main() {
 
   /** Write everything read so far, in both shapes. Called after every operator: a run killed at the sixth hour keeps
    *  the operators it finished instead of losing the whole day. A failed checkpoint is reported, never fatal. */
-  const flush = async (label) => {
+  const flush = async (label, { finished = false } = {}) => {
     if (report.dryRun) return;
     try {
       const busOrigins = [];
@@ -767,7 +775,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
@@ -858,7 +866,7 @@ async function main() {
     return;
   }
 
-  await flush("end");
+  await flush("end", { finished: true });
   console.log(JSON.stringify(report, null, 2));
 }
 
