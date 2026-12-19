@@ -12,6 +12,9 @@ export const cx = (...a) => a.filter(Boolean).join(' ')
 // still accepted so no call site has to change, and it is deliberately not drawn.
 export function PageHeader({ title, subtitle, actions, equalActions = false }) {
   void title
+  // A screen that brings neither a sentence nor an action has nothing for the banner to hold, and an empty banner is
+  // a band of colour with no meaning. The shell bar already names the screen, so the header simply is not drawn.
+  if (!subtitle && !actions) return null
   return (
     <div className={cx('rf-admin-page-header mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2', !subtitle && 'rf-page-header--bare')}>
       {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
