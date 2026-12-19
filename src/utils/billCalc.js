@@ -123,6 +123,15 @@ export function calcGasBill(m3, slabs = DEFAULT_GAS_SLABS) {
 }
 
 
+// A one- or two-letter keyword is a word on its own or it is not a match. «وي» (WE) is inside «تحويل», so a
+// substring test filed a transfer as a bill: the category that names transfers is «مصروفات متنوعة وتحويلات»,
+// and the bill table is not the place for one. Longer keywords keep the substring test they always had, so the
+// word forms people actually type (فاتورة/فواتير) still match.
+const SHORT_KEYWORD = /^.{1,2}$/u
+const keywordHits = (text, kw) => SHORT_KEYWORD.test(kw)
+  ? new RegExp(`(^|[^\\p{L}\\p{N}])${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}\\p{N}]|$)`, 'u').test(text)
+  : text.includes(kw)
+
 export const EXPENSE_CATEGORIES = [
   { id: 'food', label: 'أكل وطلبات وسوبرماركت', keywords: ['اكل', 'أكل', 'طلبات', 'دليفري', 'مطعم', 'سوبرماركت', 'كارفور', 'كازيون', 'خضار', 'فاكهة', 'لبن', 'عيش', 'غداء', 'عشاء', 'فطار', 'قهوة'] },
   { id: 'transit', label: 'مواصلات وبنزين وسيارة', keywords: ['مواصلات', 'بنزين', 'اوبر', 'أوبر', 'كريم', 'ان درايف', 'مترو', 'قطار', 'سوبر جيت', 'تذكرة', 'صيانة سيارة', 'زيت', 'ركنة'] },
@@ -181,7 +190,7 @@ export function parseSmartExpenseText(rawText = '') {
   const lower = normalizedDigits.toLowerCase()
   let matchedCat = EXPENSE_CATEGORIES[EXPENSE_CATEGORIES.length - 1]
   for (const cat of EXPENSE_CATEGORIES) {
-    if (cat.keywords.some(kw => lower.includes(kw))) {
+    if (cat.keywords.some(kw => keywordHits(lower, kw))) {
       matchedCat = cat
       break
     }

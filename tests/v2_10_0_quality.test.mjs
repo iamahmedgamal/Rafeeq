@@ -15,6 +15,16 @@ test('expense amounts: thousands separators, Arabic digits and decimals', () => 
   assert.ok(Number.isNaN(parseAmountToken('1,5,0')))
   assert.equal(extractAmount('1,500 جنيه بنزين'), 1500)
   assert.equal(parseSmartExpenseText('1,500 جنيه بنزين').category, 'transit')
+
+// «وي» (WE) is a two-letter keyword, and it sits inside «تحويل» — a substring test filed a transfer as a bill even
+// though «تحويل» is listed under «مصروفات متنوعة وتحويلات». A transfer is not a bill.
+test('a transfer is not a bill: a two-letter keyword only matches as a word', () => {
+  assert.equal(parseSmartExpenseText('تحويل 500 جنيه').category, 'other')
+  assert.equal(parseSmartExpenseText('تحويل 1200').category, 'other')
+  assert.equal(parseSmartExpenseText('وي 200').category, 'bills')
+  assert.equal(parseSmartExpenseText('فاتورة كهرباء 300').category, 'bills')
+  assert.equal(parseSmartExpenseText('إنترنت 250').category, 'bills')
+})
 })
 
 test('prayer cities: every governorate has coordinates in Egypt', () => {
