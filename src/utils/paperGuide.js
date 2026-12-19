@@ -219,6 +219,8 @@ export const PAPER_RULES = [
   { kind: 'issued', serviceId: 'tax-card', match: /البطاق[ةه] الضريبي[ةه]/ },
   { kind: 'issued', serviceId: 'notary', match: /^\s*(?:توكيل|التوكيلات|سند الصفة في التوكيل)/ },
   { kind: 'issued', serviceId: 'work-stub', match: /^\s*كعب العمل/ },
+  // The craft-practice licence is a service in this catalogue; the work stub asks for it by its short name.
+  { kind: 'issued', serviceId: 'practice-license', match: /^\s*(?:رخصة مزاولة المهنة|ترخيص بمزاولة الحرفة)/ },
   // Sector batch (19 Dec 2026, traffic and utilities, read on psm.gov.eg, traffic.moi.gov.eg, eehc and hcww):
   // the vehicle and licence papers are the catalogue's own services, so the row opens the page that issues it.
   { kind: 'issued', serviceId: 'car-license-renewal', match: /^\s*(?:أصل |صورة )?(?:رخصة تسيير|تجديد رخصة (?:المركبة|السيارة)|رخصة السيارة)/, not: /لأول مرة/ },
@@ -254,6 +256,18 @@ export const PAPER_RULES = [
   // A sentence about the service, not something to bring. Most of the rows that look like papers are one of these:
   // what the authority's page does not list, what the fee depends on, what the channel requires. Saying so is the
   // honest answer, and it is different from «no published source».
+  // The lines that are not papers, read as they are written (20 Dec 2026): sentences about the page, fields the
+  // request asks for, and the two documents the applicant writes himself. A kind here is a reading of the line,
+  // not a source: it says what the thing is, so the page stops claiming it has no source for a paper.
+  { kind: 'note', match: /^\s*(?:لقيد الأفراد: قسم المستندات|الاستعلام والاستدلال عن سجل تجاري|صفحة المستخرج بتغطي|للإيصال الإلكتروني:|التوكيل لأكتر من طرف:|لو الشهادة للشهر العقاري)/ },
+  { kind: 'data', match: /^\s*(?:التليفون الأرضي والمحمول|الختم أو التوقيع الإلكتروني|تكويد السلع والخدمات|صفة طالب الترخيص)/ },
+  { kind: 'self', match: /^\s*(?:سند الدعوى|إقرار يوقع بالمحكمة)/ },
+  // Photocopies of documents the person already holds, written as the requirement rather than the copy.
+  { kind: 'copy', match: /^\s*(?:عن نفسه|للتوكيل العام الرسمي عن نفسه):/ },
+  { kind: 'copy', match: /^\s*ما يثبت شخصيتك ومحل إقامتك/, not: /وسنك|الغرامات/ },
+  { kind: 'copy', match: /^\s*إثبات الشخصية ومحل الإقامة \(بطاقة الرقم القومي\)/ },
+  { kind: 'copy', match: /^\s*بطاقة المواطن \(المذكورة وحدها/ },
+  { kind: 'copy', match: /^\s*المؤهل \(الأصل للإطلاع\)/ },
   { kind: 'note', match: /^\s*(?:لم نثبت|دي قائمة|الصفحة|لا يوجد|قائمة المستندات|الاتنين|بصفة|مسار|المستخرج|في الحالتين|أن يكون|للفاقد|حدد|مش محتاج|الاستمارة|مرفقات|البيانات|الطلب|قيد الأفراد|التظلم|سداد|البيع|لو مقدم|القيد والتجديد|ما يفيد|المستندات|لا نعمم|أي مستند|الرسوم|الخدمة|بيتطلب|بيتحدد|الشروط|خطوات|إجراء|بعد|قبل|المدخلات المطلوبة|صفحة المصلحة|قسم المستندات في صفحة|الصفحات لا تعرض|مفيش مستندات|لا تعني عبارة|الكتالوج المنشور|خبر الماكينات|للصفحات الثلاث|استعلام رخص)/ },
   // The request asks the person to type or confirm a value.
   { kind: 'data', match: /^\s*(?:اسم|رقم|الاسم|تاريخ|موقف|كود)\s/ },
@@ -349,7 +363,7 @@ export const PAPER_AUTHORITIES = [
     // A school enrolment statement is issued by the school's own education administration. The page we read is the
     // Giza directorate's, and it says so itself: the statement printed from the directorate's site is the official
     // one once the administration registers the data, and other governorates take the request at the school.
-    match: ['قيد دراسي', 'القيد الدراسي', 'إثبات القيد', 'بيان قيد', 'قيد طالب'],
+    match: ['قيد دراسي', 'القيد الدراسي', 'قيد مدرسي', 'إثبات القيد', 'بيان قيد', 'قيد طالب'],
     name: 'المدرسة أو الإدارة التعليمية التابعة لها',
     where: 'الإدارة التعليمية التابعة للمدرسة',
     how: 'في الجيزة بيتطلب أونلاين من موقع المديرية (gizaedu.net) والبيان المطبوع معتمد بعد ما الإدارة تسجل البيانات، والتسليم من الإدارة أو بتوصيل. في محافظات تانية بيتطلب من المدرسة أو الإدارة مباشرة.',
