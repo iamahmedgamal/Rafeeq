@@ -4,7 +4,7 @@ import fs from 'node:fs'
 const src=fs.readFileSync(new URL('../src/admin/AdminOverview.jsx',import.meta.url),'utf8')
 test('events sample sizes come from the shared constants, no literal limits or 5000',()=>{
  assert.ok(!/limit\((300|1000|5000)\)/.test(src)); assert.ok(!src.includes('(5000)')); assert.ok(!/setEventsCap\((300|1000|5000)\)/.test(src))
- assert.ok(src.includes('limit(EVENTS_SAMPLE_LARGE)')&&src.includes('limit(EVENTS_SAMPLE_LIGHT)')&&src.includes("at('عينة أحداث أكبر ({n})', { n: EVENTS_SAMPLE_LARGE })"))
+ assert.ok(src.includes('limit(EVENTS_SAMPLE_LARGE)')&&src.includes('limit(EVENTS_SAMPLE_LIGHT)')&&src.includes("at('عينة أحداث أكبر ({n})', { n: fmtNum(EVENTS_SAMPLE_LARGE) })"))
 })
 test('both refresh buttons are gated and a quota result stops the events read',()=>{
  assert.ok(src.includes("guard('overview')")&&src.includes("guard('events')"))

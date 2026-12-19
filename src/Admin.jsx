@@ -696,7 +696,10 @@ function AdminSession({s}){
             return [...new Set(tags)].sort((a,b)=>compareVersionLabels(b,a)).slice(0,12)
           }catch{return null}
         }
-        const [all,launch,active7,withVer,native,fromReleases]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since7))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),namesFromReleases()])
+        // `anonymous` is a separate count, not a footnote on `all`: a record with provider 'anonymous' is a browser
+        // session that never signed in, so a total printed on its own told the owner he had 1,260 accounts. The screen
+        // now prints the signed-in records as the number and names the anonymous sessions under it.
+        const [all,anonymous,launch,active7,withVer,native,fromReleases]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('provider','==','anonymous'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since7))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),namesFromReleases()])
         // If the release list cannot be reached, the names still have to be right: fall back to naming versions from
         // the 100 most recent records. An empty list would count zero installs on the published build, and that zero
         // would be printed as measured.
@@ -731,7 +734,7 @@ function AdminSession({s}){
             counted={versions:[...counted.versions,...more.versions],nativeVersions:[...counted.nativeVersions,...more.nativeVersions],webVersions:[...counted.webVersions,...more.webVersions]}
           }
         }
-        return {all,launch,active7,withVer,native,versions:counted.versions.sort((a,b)=>b.n-a.n),nativeVersions:counted.nativeVersions.sort((a,b)=>b.n-a.n),webVersions:counted.webVersions.sort((a,b)=>b.n-a.n)}
+        return {all,anonymous,launch,active7,withVer,native,versions:counted.versions.sort((a,b)=>b.n-a.n),nativeVersions:counted.nativeVersions.sort((a,b)=>b.n-a.n),webVersions:counted.webVersions.sort((a,b)=>b.n-a.n)}
       }:null,
       // events used to be read here (200 rows) and nothing ever requested it: the overview reads events with its own
       // reader and cache, and the events family lists no sources. A reader nothing asks for is a trap for the next tab.
