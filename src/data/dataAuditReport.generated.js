@@ -14,15 +14,8 @@ export const DATA_AUDIT_REPORT = {
     "sample": []
   },
   "warnings": {
-    "count": 2,
+    "count": 1,
     "sample": [
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1620",
-        "duplicateId": "office-1632",
-        "distanceKm": 0.10760591114489199,
-        "reason": "proximity"
-      },
       {
         "kind": "duplicate_candidate",
         "primaryId": "office-1620",
@@ -38,14 +31,8 @@ export const DATA_AUDIT_REPORT = {
       "sample": []
     },
     "duplicateCandidates": {
-      "count": 2,
+      "count": 1,
       "sample": [
-        {
-          "primaryId": "office-1620",
-          "duplicateId": "office-1632",
-          "distanceKm": 0.10760591114489199,
-          "reason": "proximity"
-        },
         {
           "primaryId": "office-1620",
           "duplicateId": "office-1632",

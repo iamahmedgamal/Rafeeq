@@ -71,7 +71,16 @@ function auditPlaces(places) {
     errors.push({ kind: 'duplicate_id', id, category, count })
   }
 
-  const candidates = detectDuplicatePlaces(places)
+  // A place that serves two services is one row in two categories, so the same pair comes back once per
+  // category: office-1620 and office-1632 sit in `driving` and `driving-renew`, and the report counted one
+  // duplicate pair as two. The reader sees one pair, so the report carries one.
+  const seenPairs = new Set()
+  const candidates = detectDuplicatePlaces(places).filter(pair => {
+    const key = [pair.primaryId, pair.duplicateId].sort().join('\u0000')
+    if (seenPairs.has(key)) return false
+    seenPairs.add(key)
+    return true
+  })
   const byId = new Map(places.map(place => [`${place.category}\u0000${place.id}`, place]))
   const copiedRows = []
   for (const pair of candidates) {
