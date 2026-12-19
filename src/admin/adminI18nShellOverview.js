@@ -51,6 +51,8 @@ export const ADMIN_EN_SHELL_OVERVIEW = {
   'التطبيق على آخر إصدار منشور': 'App on the latest published release',
   'التطبيق على الإصدار اللي قبله': 'App on the previous release',
   'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك': 'Only GitHub releases published after launch. Downloads after launch of an older release are not counted, and the counter includes your own downloads',
+  'تنزيلات APK': 'APK downloads',
+  'التحميلات من بعد الإطلاق، شاملة تثبيتك': 'Downloads since launch, including your own install',
   'عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا': 'The total install count has not been read yet, so there is no share here',
   'من {installs} سجل مثبّت عليه التطبيق': 'of {installs} records with the app installed',
   'عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا': 'The install count was not read from the server, so there is no number here',

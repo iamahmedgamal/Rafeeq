@@ -10,9 +10,11 @@ const nf = new Intl.NumberFormat('en-US')
 const num = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null)
 export const fmtHeadline = v => (v == null ? 'لسه' : nf.format(Math.round(v)))
 
-// Downloads are GitHub's own counter on the published APK file, counted from the launch-night build onward. GitHub
-// keeps one counter per release file and cannot split it by date, so the foot states the window it really covers.
-export const DOWNLOADS_FOOT = 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'
+// Downloads are GitHub's own counter on the published APK file, counted from the launch-night build onward. The foot
+// has to fit one line: the old sentence ran to three, lifted the whole stat row, and left the two shorter cards 49px of
+// empty card beside the tall one. This one says what the number counts and drops the "not counted" clause, which was
+// what made it long - a stat card is for what the number means, not for what is missing from it.
+export const DOWNLOADS_FOOT = 'التحميلات من بعد الإطلاق، شاملة تثبيتك'
 
 // `versionCompare` is the same object the version card uses (uc.nativeVersions against the published version), so the
 // headline and the card are two readings of one field set and cannot disagree. `published` is the newest release that
