@@ -30,7 +30,9 @@ test('the barcode result keeps one state line and makes no safe or unsafe claim'
   // Ahmed, 15 Dec: a record nobody ruled on prints no badge word, so the «معندناش حكم عليه» label is gone from the
   // card face. The one line that stops a reader taking an empty slot as a clearance stays, and no barcode claim is made.
   assert.doesNotMatch(s, /معندناش حكم عليه/)
-  assert.match(s, /ده مش معناه إنه مش مقاطعة/)
+  // Re-pinned 19 Dec 2026: the card face now carries nothing about boycotting when there is no verdict, so the line
+  // that used to hedge is gone with the badge. The explanation lives in the «عن البيانات» panel.
+  assert.doesNotMatch(s, /ده مش معناه إنه مش مقاطعة/)
   assert.doesNotMatch(s, /لقينا المنتج بالباركود/)
 })
 

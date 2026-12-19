@@ -165,6 +165,8 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "تصحيح للسجل: ": "Correction for record: ",
   "تصفح كل الخدمات": "Browse all services",
   "من غير حكم": "No verdict",
+  "آخر تحديث لبيانات المنتج": "Product data updated",
+  "آخر تحديث لبيانات المنتج ": "Product data updated ",
   "تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.": "Send a product name and its source to Radar for review and publication.",
   "تقصد «{label}»؟": "Did you mean “{label}”?",
   "تمام": "OK",

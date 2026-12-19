@@ -32,8 +32,12 @@ test('a brand-level verdict keeps its source, on the sources page instead of the
   assert.match(sourcesPage, /r\.read \? arDate\(r\.read\)/, 'and the day it was read')
 })
 
-test('the uncertainty sentence belongs to the state with no verdict, not to every unknown', () => {
-  assert.match(dir, /\{exact&&!brandHit&&<p[^>]*>\{tr\('ده مش معناه إنه مش مقاطعة\.'/)
+test('a product with no verdict carries no boycott sentence at all', () => {
+  // Re-pinned 19 Dec 2026 on the owner's decision: a card with no verdict prints nothing about boycotting — no badge
+  // and no hedging sentence. «ده مش معناه إنه مش مقاطعة» read as an apology drawn on an empty space, and the one place
+  // that explains what a missing verdict means is the «عن البيانات» panel, which still says it.
+  assert.doesNotMatch(dir, /ده مش معناه إنه مش مقاطعة/)
+  assert.match(dir, /واللي من غير حكم مش حكم بالمقاطعة ولا بعدمها/)
   assert.ok(!dir.includes("brandHit?tr('ده سجل على مستوى العلامة"))
 })
 

@@ -7,10 +7,10 @@ const priced = card.fees.filter(f => /[0-9\u0660-\u0669]/.test(f.price))
 
 test('the national ID card carries the ministry tariff, not a "no published tariff" line', () => {
   assert.ok(!card.fees.some(f => /مفيش تعريفة/.test(f.verdictText || '')), 'the old no-tariff verdict is gone')
-  // 19 Dec 2026: three, not four. The page's own fee table lists 50, 125 and 175 and stops there; the 305 «عاجلة
-  // في نفس اليوم» row was not on that page or anywhere else on the site, so it came out. A figure nobody publishes
-  // is not a price (the parent's rule), and the row now says what the page actually holds.
-  assert.equal(priced.length, 3, 'the three published form rows are there')
+  // 19 Dec 2026: four. The first read of this page missed the fourth row because the online-documents section spells
+  // the currency «جنية» and the scan looked for «جنيه» only; the table does print «( 305 ) جنية استمارة رقم قومى عاجلة
+  // فى نفس اليوم» under «خامساً: الرسوم المقررة». The row is back with its page and its read day.
+  assert.equal(priced.length, 4, 'the four published form rows are there')
   for (const f of priced) {
     assert.equal(f.state, 'current', f.label + ': a published ministry figure is current')
     assert.equal(f.source, 'https://cso.moi.gov.eg/about', f.label + ': the row opens the ministry page')
@@ -25,7 +25,8 @@ test('the four form prices and their delivery times are the ministry numbers, un
   const rows = [
     ['عادية', '50 ج.م', '15 يوم'],
     ['مستعجلة', '125 ج.م', '72 ساعة'],
-    ['فورية', '175 ج.م', '24 ساعة']
+    ['فورية', '175 ج.م', '24 ساعة'],
+    ['عاجلة', '305 ج.م', 'نفس اليوم']
   ]
   for (const [kind, price, eta] of rows) {
     const row = byLabel(kind)
@@ -35,9 +36,9 @@ test('the four form prices and their delivery times are the ministry numbers, un
   }
 })
 
-test('the VIP, express and same-day numbers that the ministry does not publish are not in the card', () => {
+test('the VIP and express numbers that the ministry does not publish are not in the card', () => {
   const all = card.fees.map(f => f.price + ' ' + f.label).join(' | ')
-  assert.ok(!/515|800|305/.test(all), 'an unpublished VIP or same-day figure must not appear as a card fee')
+  assert.ok(!/515|800/.test(all), 'an unpublished VIP figure must not appear as a card fee')
 })
 
 // The card used to carry two more rows: postal delivery (50 EGP per five documents) and an electronic collection

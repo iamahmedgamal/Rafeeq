@@ -10,13 +10,11 @@ const card = BUILTIN.find(r => r.id === 'id-card')
 
 // The reader is choosing between four prices that buy four different waiting times. Two chips reading «مستعجل» and
 // «عاجل» with only an amount between them left the time, which is the whole difference, behind a tap.
-test('the three national ID prices reach the screen with the delivery time each one buys', () => {
-  // Re-pinned 19 Dec 2026: three, not four. The ministry table stops at 175 and prints no same-day «عاجلة» price,
-  // so the 305 row left the catalogue and there is no fourth delivery time to print.
+test('the four national ID prices reach the screen with the delivery time each one buys', () => {
   const opts = normalizeOptions(card, null, card.fees)
-  assert.equal(opts.length, 3)
+  assert.equal(opts.length, 4)
   const rows = opts.map(o => `${o.label} ${o.fee} ${o.duration}`)
-  for (const eta of ['15 يوم', '72 ساعة', '24 ساعة']) {
+  for (const eta of ['15 يوم', '72 ساعة', '24 ساعة', 'نفس اليوم']) {
     assert.ok(rows.some(r => r.includes(eta)), 'a price reaches the screen without its delivery time: ' + eta)
   }
   assert.match(app, /\{o\.duration&&<span[^>]*>\{o\.duration\}<\/span>\}/, 'the option chip does not print the delivery time')

@@ -13,10 +13,17 @@ test('each licence service adds the law table as a second, undated row that prin
     const rows=BUILTIN.find(s=>s.id===id).fees
     const law=rows.filter(f=>f.source===TBL)
     assert.equal(law.length,1,`${id} carries the table once`)
-    assert.equal(law[0].price,'',`${id} prints no figure from the table`)
-    assert.equal(law[0].state,'not_published')
-    assert.match(law[0].verdictText,/المبلغ المحصل بيظهر في الوحدة/)
-    assert.match(law[0].verdictText,/8 ديسمبر 2026/)
+    // Re-pinned 19 Dec 2026: the table's own figure may be printed when the row says, in its own label, that it is a
+    // part of the fee and not what the counter collects. 1 جنيه read as the licence price would mislead; 1 جنيه on a
+    // row labelled «جزء من الرسم، مش إجمالي ما يُدفع» is the law's own number and says so.
+    if (law[0].price) {
+      assert.match(law[0].label,/جزء من الرسم، مش إجمالي ما يُدفع/,`${id} prints the table's figure without saying it is a part`)
+      assert.equal(law[0].state,'undated',`${id} dates a row the page does not date`)
+    } else {
+      assert.equal(law[0].state,'not_published',`${id} prints no figure, so the row is a stated absence`)
+      assert.match(law[0].verdictText,/المبلغ المحصل بيظهر في الوحدة/)
+      assert.match(law[0].verdictText,/8 ديسمبر 2026/)
+    }
     assert.ok(rows.some(f=>f.state==='not_published'),`${id} keeps the row that says the service page publishes no tariff`)
   }
 })
