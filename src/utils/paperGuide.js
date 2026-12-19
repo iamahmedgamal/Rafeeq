@@ -155,6 +155,38 @@ export const PAPER_FEES = {
     readAt: "2026-12-19",
     // The authority publishes no tariff for this service; the page must not invent one.
   },
+  "skill-measure": {
+    rows: [
+      { label: "شهادة قياس مستوى المهارة", price: "40 ج.م", channel: "حوالة بريدية باسم مدير مديرية القوى العاملة" },
+    ],
+    url: "https://www.labour.gov.eg/ar/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A/",
+    readAt: "2026-12-19",
+  },
+  // المفاتيح دي بتيجي من ملف الـcensus بأسماء جداوله؛ من غيرها الـrenderer بيرجّع null للصف.
+  "id-card-issuance": {
+    rows: [
+      { label: "استمارة عادية", price: "50 ج.م", channel: "مكتب السجل المدني" },
+      { label: "استمارة مستعجلة", price: "125 ج.م", channel: "مكتب السجل المدني" },
+      { label: "استمارة فورية", price: "175 ج.م", channel: "مكتب السجل المدني" },
+      { label: "استمارة عاجلة في نفس اليوم", price: "305 ج.م", channel: "مكتب السجل المدني" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "id-card-replacement-online": {
+    rows: [
+      { label: "بدل فاقد أو تالف أونلاين", price: "175 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
+  "family-record-extract": {
+    rows: [
+      { label: "قيد عائلي مطبوع مسبقًا (استخراج)", price: "65 ج.م", channel: "أونلاين (بوابة الوزارة)" },
+    ],
+    url: "https://cso.moi.gov.eg/about",
+    readAt: "2026-12-19",
+  },
 }
 
 // Which paper is issued by which service — as ordered rules, not bare keywords (19 Dec 2026).
@@ -1724,6 +1756,137 @@ export const PAPER_AUTHORITIES = [
 // utilities sector batch). Kept with the date and the reason so the page can say the search happened instead of
 // leaving the reader to wonder whether anyone tried. Nothing here is ever shown as an issuer.
 export const PAPER_LOOKED = [
+  // ملاحظة عرض: رسم «بدل تالف» موجود فعلًا في جدول المرور (200 مليم قيادة / 400 مليم تسيير) — الشاشة لازم تفرّق بين
+  // المستند (تقديم الرخصة التالفة) ورسم البدل نفسه، وإلا القارئ يفهم إن البدل مجاني.
+  // روابط المنيا على http: نفس الهوست على https بيرجع timeout (اتجرب 19 ديسمبر)، ومتتحولش لزرار للمستخدم (mixed content في PWA).
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['شهادة براءة الذمة'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«تكون رسوم رخص القيادة وتجديدها كالآتى»',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['الرخصة التالفة'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسوم اخرى»: رسم فاقد أو تالف لرخصة تسيير أية مركبة 400 مليم، ولرخصة القيادة 200 مليم',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['الرخصة السابقة'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«تكون رسوم رخص القيادة وتجديدها كالآتى»',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['طلب على النموذج المعد لذلك'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسوم رخص قيادة مركبات النقل السريع» و«رسوم اخرى» بس — مفيش بند لنماذج الطلبات',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['فقد اللوحات المعدنية'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسم سنوى مقابل إستعمال اللوحتين المعدنيتين للمركبة» — مفيش رسم على الإبلاغ أو البدل',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['النماذج المدرجة: الفحص البيئي'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسوم اخرى» — مفيش بند للنماذج (251 / 253 / 101 مرور)',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['طلب استخراج شهادة بيانات'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسوم اخرى» — مفيش بند لشهادة بيانات مركبة',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['شرط عدم سريان ترخيص المركبة'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«تكون رسوم رخص القيادة وتجديدها كالآتى»',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['إفادة قسم المرور المصدر'],
+    checkedAt: '2026-12-19',
+    url: 'https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx',
+    evidence: '«رسوم اخرى» — مفيش بند للإفادات',
+    reason: 'الجدول بيغطي رخص القيادة والتسيير واللوحات والضرائب، ومفيش فيه رسم على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['أصل ترخيص التشغيل المنتهي في حالة التجديد'],
+    checkedAt: '2026-12-19',
+    url: 'http://www.minia.gov.eg/New_Services/Lists/List/DispForm.aspx?ID=195',
+    evidence: '«اصل الترخيص بتشغيل المشروع فى حالة التجديد» — ورسم الخدمة 153.10 ج م',
+    reason: 'الرسم على الخدمة نفسها، ومفيش رسم منشور على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['ترخيص التشغيل المنتهي .'],
+    checkedAt: '2026-12-19',
+    url: 'http://www.minia.gov.eg/New_Services/Lists/List/DispForm.aspx?ID=195',
+    evidence: '«اصل الترخيص بتشغيل المشروع فى حالة التجديد» — ورسم الخدمة 153.10 ج م',
+    reason: 'الرسم على الخدمة نفسها، ومفيش رسم منشور على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['مستند الملكية أو الايجار الخاص بالمنشأة'],
+    checkedAt: '2026-12-19',
+    url: 'http://www.minia.gov.eg/New_Services/Lists/List/DispForm.aspx?ID=195',
+    evidence: '«صورة من مستند الملكية أو عقد الإيجار الموثق بالشهر العقارى» — ورسم الخدمة 153.10 ج م',
+    reason: 'الرسم على الخدمة نفسها، ومفيش رسم منشور على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['ترخيص إقامة أو ما يثبت ظهورها بالتصوير الجوي أو محضر مخالفة'],
+    checkedAt: '2026-12-19',
+    url: 'http://www.minia.gov.eg/New_Services/Lists/List/DispForm.aspx?ID=195',
+    evidence: '«صورة الترخيص بإقامة المشروع ... أو ما يثبت انه مقام قبل العمل بالقانون رقم 116 لسنة 1983» — ورسم الخدمة 153.10 ج م',
+    reason: 'الرسم على الخدمة نفسها، ومفيش رسم منشور على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['ترخيص إقامة أو ما يثبت ظهورها بالتصوير الجوي أو ما يفيد إقامتها'],
+    checkedAt: '2026-12-19',
+    url: 'http://www.minia.gov.eg/New_Services/Lists/List/DispForm.aspx?ID=195',
+    evidence: '«صورة الترخيص بإقامة المشروع ... أو ما يثبت انه مقام قبل العمل بالقانون رقم 116 لسنة 1983» — ورسم الخدمة 153.10 ج م',
+    reason: 'الرسم على الخدمة نفسها، ومفيش رسم منشور على المستند ده.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['محضر اجتماع جماعة الشركاء المتضمن موافقة الشركاء'],
+    checkedAt: '2026-12-19',
+    url: 'https://www.investinegypt.gov.eg/PublishingImages/Lists/We%20Can%20Help/AllItems/%D8%AF%D9%84%D9%8A%D9%84%20%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B1%D8%B3%D9%88%D9%85%20%D9%88%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D9%8A%D8%B3.pdf',
+    evidence: 'ص٤–٦ قوائم المستندات · ص٧ جدول رسوم شركات الأموال · ص١١ جدول رسوم شركات الأشخاص — مفيش رسم على المحاضر',
+    reason: 'الجهة بتنشر جداول رسومها، والمحضر مش مسعّر في أي منها.',
+  },
+  {
+    // ورقة من غير رسم منشور: الحكم مبني على قائمة الرسوم المقروءة نفسها
+    match: ['قرار رئيس الهيئة بالتقسيم'],
+    checkedAt: '2026-12-19',
+    url: 'https://www.investinegypt.gov.eg/PublishingImages/Lists/We%20Can%20Help/AllItems/%D8%AF%D9%84%D9%8A%D9%84%20%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B1%D8%B3%D9%88%D9%85%20%D9%88%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D9%8A%D8%B3.pdf',
+    evidence: 'ص٤–٦ قوائم المستندات · ص٧ وص١١ جداول الرسوم — مفيش رسم على قرار رئيس الهيئة',
+    reason: 'الجهة بتنشر جداول رسومها، والقرار مش مسعّر في أي منها.',
+  },
   { match: ['شهادة الفحص الفني', 'نتيجة الفحص'], checkedAt: '2026-12-19', reason: 'الفحص مذكور جوه شروط تجديد الرخصة، ومفيش صفحة بتنشر الشهادة نفسها.' },
   { match: ['لوحات معدنية'], checkedAt: '2026-12-19', reason: 'اللوحات بتتصرف مع الترخيص، ومفيش صفحة بتنشر إجراء البدل لوحده.' },
   { match: ['اشتراك غاز', 'عقد غاز', 'غاز طبيعي'], checkedAt: '2026-12-19', reason: 'موقع الشركة الرسمي مفيهوش صفحة بتنشر مستند الاشتراك أو شروطه.' },
@@ -1930,6 +2093,41 @@ export const PAPER_ORIGINAL_LINE = 'الأصل بيتطلع من: '
 // Said when someone did look: the search happened, on the date, and the authority publishes nothing. It is a
 // different statement from «no published source» — one admits nobody looked, the other reports a search.
 export const PAPER_LOOKED_LINE = 'دوّرنا على الجهة اللي بتصدر الورقة دي في {date}، ومفيش صفحة رسمية بتنشرها: {reason}'
+
+// A verdict is a claim about an authority, so it travels with the page it was read on and the line it read there
+// (Main, 19 Dec). A row that records neither prints the sentence above exactly as it always read: the two clauses
+// below appear only when the row holds the page, so no row can claim a search it did not write down.
+export const PAPER_LOOKED_SOURCE_LINE = 'الصفحة اللي قريناها: {url}'
+export const PAPER_LOOKED_EVIDENCE_LINE = 'اللي اتقرا منها: {evidence}'
+
+// The sentence alone. The page prints this and then the source as its own tappable link, because a reader on a
+// phone has to be able to open the page a verdict was read on, not copy an address out of a paragraph.
+export function paperLookedSentence(looked, dateText) {
+  if (!looked) return ''
+  return PAPER_LOOKED_LINE
+    .replace('{date}', String(dateText == null ? '' : dateText))
+    .replace('{reason}', String(looked.reason || '').trim())
+}
+
+// The page the verdict was read on and the line it read there, or empty strings when the row records neither.
+export function paperLookedSource(looked) {
+  return {
+    url: String((looked && looked.url) || '').trim(),
+    evidence: String((looked && looked.evidence) || '').trim(),
+  }
+}
+
+// The same verdict as one line of text, for a surface that cannot hold a link. A row that records no source prints
+// the sentence exactly as it always read.
+export function paperLookedLine(looked, dateText) {
+  const base = paperLookedSentence(looked, dateText)
+  if (!base) return ''
+  const { url, evidence } = paperLookedSource(looked)
+  const extra = []
+  if (url) extra.push(PAPER_LOOKED_SOURCE_LINE.replace('{url}', url))
+  if (evidence) extra.push(PAPER_LOOKED_EVIDENCE_LINE.replace('{evidence}', evidence))
+  return extra.length ? base + ' ' + extra.join(' ') : base
+}
 
 export const PAPER_WHERE_UNKNOWN = 'مفيش عندنا مصدر منشور لمكان استخراج الورقة دي؛ اسأل الجهة اللي بتطلبها.'
 export const PAPER_HOW_UNKNOWN = 'مفيش خطوات منشورة عندنا لاستخراج الورقة دي؛ اسأل الجهة اللي بتطلبها.'

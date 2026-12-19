@@ -5,7 +5,8 @@ import { feeStateOf } from '../utils/feeState'
 import { arDate } from '../utils/dateFormat.js'
 import { feeCaveat } from '../utils/submissionChannel'
 import {
-  paperFacts, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN, PAPER_LOOKED_LINE,
+  paperFacts, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN, paperLookedSentence, paperLookedSource,
+  PAPER_LOOKED_EVIDENCE_LINE,
   PAPER_COPY_LINE, PAPER_SELF_LINE, PAPER_DATA_LINE, PAPER_NOTE_LINE, PAPER_ORIGINAL_LINE,
 } from '../utils/paperGuide'
 
@@ -27,6 +28,7 @@ export default function PaperGuide({ paper, service, issuer, authority = null, k
   const facts = paperFacts(issuer, authority)
   const caseLine = [service && service.name, paper && paper.caseName].filter(Boolean).join(' — ')
   const notADocument = kind === 'self' || kind === 'data' || kind === 'note'
+  const lookedSource = paperLookedSource(looked)
   const lineFor = { self: PAPER_SELF_LINE, data: PAPER_DATA_LINE, note: PAPER_NOTE_LINE }[kind] || ''
   const openLabel = issuer ? ts('افتح خدمة {name} كاملة', { name: issuer.name })
     : authority ? ts('افتح صفحة الجهة')
@@ -56,7 +58,11 @@ export default function PaperGuide({ paper, service, issuer, authority = null, k
       <p data-testid="paper-where" className="text-xs leading-6 text-slate-600 dark:text-slate-300">
         {kind === 'copy'
           ? ts(PAPER_COPY_LINE) + (facts.where ? ' ' + ts(PAPER_ORIGINAL_LINE) + facts.where : '')
-          : facts.gapWhere ? (looked ? ts(PAPER_LOOKED_LINE, { date: arDate(looked.checkedAt), reason: looked.reason }) : ts(PAPER_WHERE_UNKNOWN)) : facts.where}
+          : facts.gapWhere ? (looked ? <>
+            {paperLookedSentence(looked, arDate(looked.checkedAt))}
+            {!!lookedSource.url && <> <button type="button" data-testid="paper-looked-source" onClick={() => onOpenAuthority && onOpenAuthority(lookedSource.url)} className="break-all text-start font-bold text-brand underline dark:text-mint"><bdi dir="ltr">{lookedSource.url}</bdi></button></>}
+            {!!lookedSource.evidence && <> <span data-testid="paper-looked-evidence" className="font-bold text-nile dark:text-slate-200">{ts(PAPER_LOOKED_EVIDENCE_LINE, { evidence: lookedSource.evidence })}</span></>}
+          </> : ts(PAPER_WHERE_UNKNOWN)) : facts.where}
       </p>
     </section>}
 

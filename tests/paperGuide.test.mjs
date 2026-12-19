@@ -1,12 +1,33 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+import { build } from 'esbuild'
 import { BUILTIN } from '../src/data/services.js'
 import { EN_TRANSIT_SERVICES_CHROME } from '../src/utils/transitServicesI18n.js'
 import {
   PAPER_ISSUERS, PAPER_AUTHORITIES, PAPER_LOOKED, classifyPaper, paperIssuerId, paperIssuer, paperOf, paperFacts,
   paperAuthority, paperLooked, paperFeeRows, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN,
+  paperLookedLine, paperLookedSentence, paperLookedSource, PAPER_LOOKED_LINE,
 } from '../src/utils/paperGuide.js'
+
+const require = createRequire(import.meta.url)
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
+
+// The paper page itself, rendered the way the app renders it. A unit test on the sentence cannot prove the screen
+// shows the source: only the markup can.
+async function renderPaperGuides(lookedRows) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'paper-looked-'))
+  const entry = `import React from 'react';import {renderToStaticMarkup as render} from 'react-dom/server';
+import PaperGuide from './src/components/PaperGuide.jsx';const rows=${JSON.stringify(lookedRows)};
+export const htmls=rows.map((l,i)=>render(<PaperGuide key={i} paper={{text:'خطاب من التأمينات'}} service={null} issuer={null} authority={null} kind='single' looked={l} onBack={()=>{}} onOpenService={()=>{}} onOpenAuthority={()=>{}}/>));`
+  const out = path.join(dir, 'pg.cjs')
+  await build({ stdin: { contents: entry, resolveDir: root, loader: 'jsx' }, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', define: { 'import.meta.env': '{}' }, outfile: out })
+  return require(out).htmls
+}
 
 // One paper, three answers (19 Dec 2026): the checklist row opens a page that says where the paper comes from, how
 // it is issued and what it costs. Everything on that page is read from the issuing service's own record, and the
@@ -172,4 +193,44 @@ test('a published fee keeps its channel, and an unpublished one stays unpublishe
   const facts = paperFacts({ id: 'driving', office: 'المرور', online: '', steps: [], fees: [{ label: 'x', price: '9' }] })
   assert.equal(facts.gapFee, true)
   assert.deepEqual(facts.fees, [])
+})
+
+// A verdict says an authority published nothing. That is a claim about someone else's page, so the page it was read
+// on and the line it read travel with it (Main, 19 Dec): a verdict without its link cannot be defended, and a reader
+// cannot check it. A row that records neither keeps the sentence it always had, byte for byte.
+test('a verdict prints the page it was read on and the line it read there', () => {
+  const full = paperLookedLine({
+    checkedAt: '2026-12-19',
+    reason: 'الصفحة بتنشر الخدمة ومفيش عليها رسم.',
+    url: 'https://labour.gov.eg/training',
+    evidence: 'قيمة الحوالة البريدية ٤٠ جنيهًا.',
+  }, '19/12/2026')
+  assert.ok(full.includes('https://labour.gov.eg/training'), 'the verdict does not print the page it was read on')
+  assert.ok(full.includes('قيمة الحوالة البريدية ٤٠ جنيهًا.'), 'the verdict does not print the line it read')
+  assert.ok(full.startsWith('دوّرنا على الجهة اللي بتصدر الورقة دي في 19/12/2026'), 'the verdict sentence changed shape')
+})
+
+test('a verdict that records no source prints exactly the sentence it printed before', () => {
+  const bare = paperLookedLine({ checkedAt: '2026-12-19', reason: 'الصفحة مفيهاش رسم منشور.' }, '19/12/2026')
+  assert.equal(bare, PAPER_LOOKED_LINE
+    .replace('{date}', '19/12/2026')
+    .replace('{reason}', 'الصفحة مفيهاش رسم منشور.'))
+  assert.ok(!bare.includes('الصفحة اللي قريناها'), 'an unsourced verdict grew a source clause')
+})
+
+test('the paper page prints the page a verdict was read on as a link a reader can tap', async () => {
+  const [withSource, bare] = await renderPaperGuides([
+    { checkedAt: '2026-12-19', reason: 'مفيش رسم منشور على صفحة الجهة.', url: 'https://labour.gov.eg/training', evidence: 'الحوالة البريدية ٤٠ جنيهًا.' },
+    { checkedAt: '2026-12-19', reason: 'مفيش رسم منشور على صفحة الجهة.' },
+  ])
+  assert.match(withSource, /data-testid="paper-looked-source"/, 'the page printed no source control')
+  assert.match(withSource, /https:\/\/labour\.gov\.eg\/training/, 'the page does not print the address it was read on')
+  // A control that opens the page, not an inline source link: Ahmed, 10 Dec, item 13 (tests/noInlineSourceLines).
+  assert.ok(!/<a\b[^>]*labour/.test(withSource), 'the source came back as an inline link')
+  const component = fs.readFileSync(new URL('../src/components/PaperGuide.jsx', import.meta.url), 'utf8')
+  assert.match(component, /onOpenAuthority\(lookedSource\.url\)/, 'the control does not open the page that was read')
+  assert.match(withSource, /الحوالة البريدية ٤٠ جنيهًا/, 'the page printed no evidence line')
+  assert.ok(withSource.includes('مفيش رسم منشور على صفحة الجهة.'), 'the verdict sentence is gone')
+  assert.ok(!/paper-looked-source/.test(bare), 'a verdict with no recorded page printed a link')
+  assert.ok(bare.includes('مفيش رسم منشور على صفحة الجهة.'), 'the unsourced verdict lost its sentence')
 })
