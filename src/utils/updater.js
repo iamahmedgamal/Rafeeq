@@ -15,9 +15,22 @@ export async function installedAppVersion() {
   try {
     const info=await globalThis.window?.Capacitor?.Plugins?.App?.getInfo()
     const build=Number(info?.build)
-    if(info?.version&&Number.isSafeInteger(build)&&build>0)return {version:info.version,build}
+    if(info?.version&&Number.isSafeInteger(build)&&build>0)return {version:info.version,build,source:'native'}
   }catch{}
-  return {version:APP_VERSION,build:APP_BUILD}
+  // The two constants above are the WEB bundle's build, not the APK on this device. They are the right answer for a
+  // browser session, which has no installed app, and they are marked as such so a native record never borrows them.
+  return {version:APP_VERSION,build:APP_BUILD,source:'bundle'}
+}
+
+// What a user record is allowed to say about the version it runs. A native install whose own version could not be
+// read records nothing rather than the bundle's constant: the constant names a web build, so on an installed app it
+// becomes a version no release ever published, and the overview then compares installs against a release they never
+// had. 2.10.58 was exactly that - a bundle number between 6 and 13 December 2026, never a tag and never a release -
+// and 513 records carried it (19 Dec 2026).
+export function versionFieldsForRecord(installed, isNative) {
+  if(!installed||!installed.version)return {}
+  if(isNative&&installed.source!=='native')return {}
+  return {appVersion:installed.version,appBuild:installed.build}
 }
 
 // Same origin as PROD_API_ORIGIN in utils/apiBase.js.

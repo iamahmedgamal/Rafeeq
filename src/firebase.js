@@ -1,5 +1,5 @@
 import { apiUrl } from './utils/apiBase'
-import {installedAppVersion} from './utils/updater'
+import {installedAppVersion,versionFieldsForRecord} from './utils/updater'
 import {eventDocId,eventMeta} from './utils/eventMeta.js'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously} from 'firebase/auth'
@@ -172,4 +172,5 @@ let first=localStorage.getItem('rfq_first');if(!first){first=new Date().toISOStr
 let lastIp='';try{const r=await fetch(apiUrl('/api/ip'));if(r.ok)lastIp=(await r.json()).ip||''}catch{}
 const provider=u.isAnonymous?'anonymous':((u.providerData||[])[0]?.providerId||'password')
 const installedApp=await installedAppVersion()
-await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',provider,device:ua.slice(0,120),platform,appVersion:installedApp.version,appBuild:installedApp.build,lastIp,firstSeen:first,lastSeen:serverTimestamp(),native:!!window.Capacitor?.isNativePlatform?.(),push:!window.Capacitor?.isNativePlatform?.()&&('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}
+const nativeApp=!!window.Capacitor?.isNativePlatform?.()
+await setDoc(doc(db,'users',u.uid),{email:(u.email||'').toLowerCase(),name:u.displayName||'',provider,device:ua.slice(0,120),platform,...versionFieldsForRecord(installedApp,nativeApp),lastIp,firstSeen:first,lastSeen:serverTimestamp(),native:nativeApp,push:!nativeApp&&('Notification' in window)&&Notification.permission==='granted',standalone:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)},{merge:true})}catch{}}

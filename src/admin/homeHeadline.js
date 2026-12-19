@@ -34,6 +34,8 @@ export function headlineNumbers({ downloads, versionCompare, published, newestBu
   // denominator is a number nobody measured, and a share of a zero is not a reading either.
   const share = counted != null && installs ? Math.round((counted / installs) * 100) : null
   const publishedName = published?.version ? ` (v${published.version})` : ''
+  // When the newest published release landed, so a zero reads as «it just came out» rather than as a count that failed.
+  const publishedOn = published?.publishedOn ? at(' · اتنشر {on}', { on: published.publishedOn }) : ''
   const newestLine = newestBuild?.tag ? at(' · أحدث بناء على GitHub {tag}', { tag: newestBuild.tag }) + (newestBuild.prerelease ? at(' (تجريبي)') : '') : ''
   return {
     downloads: downloaded,
@@ -49,7 +51,7 @@ export function headlineNumbers({ downloads, versionCompare, published, newestBu
         ? at('عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
         : !(published?.version || versionCompare?.latestV)
           ? at('آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه')
-          : at('مفيش سجل مثبّت على آخر إصدار منشور{name} — من {installs} تثبيت فتح التطبيق{newest}', { name: publishedName, installs: fmtHeadline(installs), newest: newestLine }),
+          : at('مفيش سجل مثبّت على آخر إصدار منشور{name}{on} — من {installs} تثبيت فتح التطبيق{newest}', { name: publishedName, on: publishedOn, installs: fmtHeadline(installs), newest: newestLine }),
     previous: previous ? previous.n : null,
     // «مفيش إصدار أقدم مسجل» is a claim about the world, and it is only true when the count landed and listed no
     // older build. Said over a read that never happened, it told the reader there is no older release when nobody

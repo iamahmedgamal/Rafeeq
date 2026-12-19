@@ -354,6 +354,11 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // count of installs on the published build could not be read against a build. Same source as the
   // branches below: publishedRelease.version, falling back to the latest version the compare read reports.
   const latestVersion = publishedRelease?.version || versionCompare?.latestV
+  // The date the newest published release landed, beside a zero. Without it a zero reads as a count that failed or as
+  // people refusing to update; with it the reader sees a release that came out hours ago (19 Dec 2026, v2.11.1).
+  const publishedOn = publishedRelease?.publishedAt && Number.isFinite(Number(publishedRelease.publishedAt))
+    ? arDateTime(new Date(Number(publishedRelease.publishedAt)), { lang })
+    : ''
   const latestFoot = headlineCounted != null
     ? headlineInstalls == null
       ? at('عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا')
@@ -363,7 +368,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
       ? at('عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
       : !(publishedRelease?.version || versionCompare?.latestV)
         ? at('آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه')
-        : at('مفيش سجل مثبّت على آخر إصدار منشور{published} — من {installs} تثبيت فتح التطبيق{newest}', { published: publishedRelease?.version ? ` (v${publishedRelease.version})` : '', installs: fmtNum(headlineInstalls), newest: newestBuild?.tag ? at(' · أحدث بناء على GitHub {tag}{pre}', { tag: newestBuild.tag, pre: newestBuild.prerelease ? at(' (تجريبي)') : '' }) : '' })
+        : at('مفيش سجل مثبّت على آخر إصدار منشور{published}{on} — من {installs} تثبيت فتح التطبيق{newest}', { published: publishedRelease?.version ? ` (v${publishedRelease.version})` : '', on: publishedOn ? at(' · اتنشر {on}', { on: publishedOn }) : '', installs: fmtNum(headlineInstalls), newest: newestBuild?.tag ? at(' · أحدث بناء على GitHub {tag}{pre}', { tag: newestBuild.tag, pre: newestBuild.prerelease ? at(' (تجريبي)') : '' }) : '' })
   const prevRow = versionCompare?.previous && numOrNull(versionCompare.previous.n) != null ? versionCompare.previous : null
   const prevShare = prevRow && headlineInstalls ? Math.round((prevRow.n / headlineInstalls) * 100) : null
   const previousFoot = prevRow
