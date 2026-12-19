@@ -1,5 +1,7 @@
 // English for notification templates screen.
 export const ADMIN_EN_NOTIFICATIONS = {
+  'المتغيرات اللي بتتحط في النص:': 'Values the text carries:',
+  'لازم يفضل في النص': 'must stay in the text',
   'بعد الحفظ:': 'After saving:',
   '(نص مخصص محفوظ):': '(saved custom text):',
   '(نص الكود):': '(code text):',

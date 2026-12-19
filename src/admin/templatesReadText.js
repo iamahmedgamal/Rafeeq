@@ -5,10 +5,12 @@ export function templatesReadText({ state, stored, total, lang='ar' }) {
   if (state === 'ready') {
     const count = stored && typeof stored === 'object' ? Object.keys(stored).length : null
     if (count === null) return lang==='en'?'Read succeeded, but no count available':'القراءة نجحت، لكن مفيش عدد متاح'
-    if(lang==='en')return count===0?`Read: no custom text saved (0 of ${total})`:`Read: ${count} custom texts saved of ${total}`
+    if(lang==='en')return count===0?`No custom text saved (0 of ${total})`:`${count} custom texts saved of ${total}`
+    // «مقروء:» in front of the sentence was a label the reader has to decode before the fact: the count is the
+    // answer, and it says itself (Ahmed, 19 Dec: «كفاية، من غير تصنيف قبله»).
     return count === 0
-      ? `مقروء: مفيش نص مخصص محفوظ (0 من ${total})`
-      : `مقروء: ${count} نص مخصص محفوظ من ${total}`
+      ? `مفيش نص مخصص محفوظ (0 من ${total})`
+      : `${count} نص مخصص محفوظ من ${total}`
   }
   if (state === 'error') return lang==='en'?'Message texts read failed, so no count':'فشلت قراءة نصوص الرسائل، فمفيش عدد'
   if (state === 'loading') return lang==='en'?'Reading message texts…':'جاري قراءة نصوص الرسائل…'

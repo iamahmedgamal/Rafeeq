@@ -4,17 +4,28 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  NOTIFICATION_TEMPLATES, fillNotificationTemplate, normalizeNotificationTemplates, renderNotification, validNotificationTemplate
+  NOTIFICATION_TEMPLATES, fillNotificationTemplate, normalizeNotificationTemplates, notificationDate, renderNotification, validNotificationTemplate
 } from '../src/utils/notificationTemplates.js'
 
-const payment = { requestId: 'REQ-1042', until: '2027-01-15' }
+// The sending path spells the date before it fills the template, so the test passes what the server passes.
+const payment = { requestId: 'REQ-1042', until: notificationDate('2027-01-15') }
+
+test('a date in a message is spelled, because 2027-01-15 reads as 15-01-2027 in an Arabic line', () => {
+  // Right-to-left text reorders the three numbers around the hyphens, so the reader sees 15-01-2027 and cannot tell
+  // which is the day. The copy spells it; anything that is not an ISO day passes through untouched.
+  assert.equal(notificationDate('2027-01-15'), '15 يناير 2027')
+  assert.equal(notificationDate('2026-12-01'), '1 ديسمبر 2026')
+  assert.equal(notificationDate('15 يناير 2027'), '15 يناير 2027')
+  assert.equal(notificationDate(''), '')
+  assert.equal(notificationDate(null), '')
+})
 
 test('with nothing stored the code string is what goes out', () => {
   const out = renderNotification('payment_activated', payment, {})
   assert.equal(out.source, 'code')
   // 16 Dec 2026, Muse's final copy: the Pro notice says what happened and carries the request number.
   assert.equal(out.title, 'رفيق Pro اتفعّل')
-  assert.equal(out.body, 'اشتراكك شغال لحد 2027-01-15. طلبك رقم REQ-1042.')
+  assert.equal(out.body, 'اشتراكك شغال لحد 15 يناير 2027. طلبك رقم REQ-1042.')
 })
 
 test('a stored template replaces the code string and keeps the values', () => {
@@ -22,7 +33,7 @@ test('a stored template replaces the code string and keeps the values', () => {
   const out = renderNotification('payment_activated', payment, stored)
   assert.equal(out.source, 'custom')
   assert.equal(out.title, 'رفيق برو اتفعّل')
-  assert.equal(out.body, 'دفعتك REQ-1042 اتأكدت، والاشتراك لحد 2027-01-15.')
+  assert.equal(out.body, 'دفعتك REQ-1042 اتأكدت، والاشتراك لحد 15 يناير 2027.')
 })
 
 test('a stored template that lost a value falls back to the code string', () => {
@@ -64,7 +75,7 @@ test('the sending paths ask the store for the copy instead of carrying it inline
   const paymentReview = readFileSync(new URL('../server/_paymentReview.js', import.meta.url), 'utf8')
   const transit = readFileSync(new URL('../server/_transitModeration.js', import.meta.url), 'utf8')
   const community = readFileSync(new URL('../api/community.js', import.meta.url), 'utf8')
-  assert.match(paymentReview, /storedNotification\('payment_activated', \{ requestId, until: expiresAt\.slice\(0, 10\) \}\)/)
+  assert.match(paymentReview, /storedNotification\('payment_activated', \{ requestId, until: notificationDate\(expiresAt\.slice\(0, 10\)\) \}\)/, 'the sending path hands the store a spelled date, not a hyphenated one the reader has to decode')
   assert.match(transit, /storedNotification\('transit_reward', \{ points: rewardedPts, route: route\.name \|\| '' \}\)/)
   for (const key of ['community_mention', 'community_reply', 'community_comment', 'community_like_post', 'community_like_comment']) {
     assert.ok(community.includes(`storedNotification('${key}'`) || community.includes(`'community_like_post' : 'community_like_comment'`), key)

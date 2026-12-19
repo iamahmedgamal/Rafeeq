@@ -2,6 +2,7 @@ import { cleanPaymentReference } from '../src/utils/receiptImage.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { storedNotification } from './_notificationTemplatesStore.js'
+import { notificationDate } from '../src/utils/notificationTemplates.js'
 
 const reviewable = new Set(['pending', 'processing', 'approved'])
 
@@ -73,7 +74,7 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
     }, rawSub ? { updateTime: rawSub.updateTime } : { exists: false }))
     writes.push(partialUpdateWrite(path('communityProfiles', uid), { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }))
     // The copy comes from the panel when it has one, and from the repo otherwise.
-    const notice = await storedNotification('payment_activated', { requestId, until: expiresAt.slice(0, 10) })
+    const notice = await storedNotification('payment_activated', { requestId, until: notificationDate(expiresAt.slice(0, 10)) })
     writes.push(partialUpdateWrite(path('messages', `payment_${requestId}`), {
       toUids:[uid], title:notice.title, body:notice.body, kind:'notification', targetTab:'profile',
       from:'payment', ts:nowIso

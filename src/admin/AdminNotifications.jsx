@@ -52,9 +52,20 @@ export function NotificationTemplateCard({ tpl, state, onEdit, onBackToCode, lan
         <p>{state.preview.body}</p>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{at('القيم اللي جوه الأقواس مثال للتوضيح، مش بيانات مستخدم حقيقي.')}</p>
       </div>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-        {at('المتغيرات المتاحة: {vars} · لازم يفضل فيها {required}',{vars:Object.keys(tpl.params).map(name=>`{${name}}`).join(' '),required:tpl.required.map(name=>`{${name}}`).join(' ')})}
-      </p>
+      {/* A bare list of {requestId} {until} makes the editor guess what each one is. Every value now says what it
+          stands for, and the ones that must survive an edit say so (Ahmed, 19 Dec). */}
+      <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+        <p>{at('المتغيرات اللي بتتحط في النص:')}</p>
+        <ul className="mt-1 space-y-0.5">
+          {Object.keys(tpl.params).map(name => (
+            <li key={name}>
+              <bdi dir="ltr">{`{${name}}`}</bdi>
+              {tpl.paramHelp?.[name] ? <> — {at(tpl.paramHelp[name])}</> : null}
+              {tpl.required.includes(name) ? <>{' · '}{at('لازم يفضل في النص')}</> : null}
+            </li>
+          ))}
+        </ul>
+      </div>
     </Card>
   )
 }

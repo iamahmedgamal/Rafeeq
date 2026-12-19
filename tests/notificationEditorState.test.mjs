@@ -17,7 +17,7 @@ test('a template nobody touched and never stored sends the code text and counts 
   assert.equal(state.problem, '')
   assert.equal(state.value.title, code.title)
   // 16 Dec 2026, Muse's final copy for the Pro notice.
-  assert.equal(state.preview.body, 'اشتراكك شغال لحد 2027-01-15. طلبك رقم REQ-1042.')
+  assert.equal(state.preview.body, 'اشتراكك شغال لحد 15 يناير 2027. طلبك رقم REQ-1042.')
 })
 
 test('a stored row is what the preview shows and what goes out', () => {
@@ -25,7 +25,7 @@ test('a stored row is what the preview shows and what goes out', () => {
   assert.equal(state.outgoingFrom, 'stored')
   assert.equal(state.differs, false)
   assert.equal(state.preview.source, 'custom')
-  assert.equal(state.preview.body, 'دفعتك REQ-1042 اتأكدت، والاشتراك لحد 2027-01-15.')
+  assert.equal(state.preview.body, 'دفعتك REQ-1042 اتأكدت، والاشتراك لحد 15 يناير 2027.')
 })
 
 test('a draft that dropped a value is named, and the code text is what the preview shows', () => {
@@ -43,7 +43,7 @@ test('the same draft beside a stored row keeps the stored text in force, not the
   assert.match(state.problem, /لازم يفضل فيه/)
   assert.equal(state.outgoingFrom, 'stored')
   assert.equal(state.preview.source, 'custom')
-  assert.equal(state.preview.body, 'دفعتك REQ-1042 اتأكدت، والاشتراك لحد 2027-01-15.')
+  assert.equal(state.preview.body, 'دفعتك REQ-1042 اتأكدت، والاشتراك لحد 15 يناير 2027.')
 })
 
 test('typing a template back to the code text is not a change', () => {

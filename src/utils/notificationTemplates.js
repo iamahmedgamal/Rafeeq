@@ -7,6 +7,19 @@
 // settings/notificationTemplates; when it has not, or when what it stored is not usable, the code string is what goes
 // out. A message that reaches a person never depends on the panel having been right.
 
+// A date in a message is read by a person, in an Arabic sentence, right to left. «2027-01-15» printed there comes
+// out as 15-01-2027 to the eye and leaves the reader guessing which number is the day, so the copy spells it.
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+export function notificationDate(value) {
+  const text = String(value == null ? '' : value)
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  if (!iso) return text
+  const [, year, month, day] = iso
+  const monthName = AR_MONTHS[Number(month) - 1]
+  if (!monthName) return text
+  return `${Number(day)} ${monthName} ${year}`
+}
+
 export const NOTIFICATION_TEMPLATE_LIMITS = Object.freeze({ title: 120, body: 320 })
 
 export const NOTIFICATION_TEMPLATES = Object.freeze([
@@ -16,7 +29,8 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     where: 'صندوق المستخدم بعد مراجعة الدفع',
     title: 'رفيق Pro اتفعّل',
     body: 'اشتراكك شغال لحد {until}. طلبك رقم {requestId}.',
-    params: { requestId: 'REQ-1042', until: '2027-01-15' },
+    params: { requestId: 'REQ-1042', until: notificationDate('2027-01-15') },
+    paramHelp: { requestId: 'رقم الطلب', until: 'تاريخ انتهاء الاشتراك' },
     required: ['requestId', 'until']
   },
   {
@@ -26,6 +40,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     title: '+{points} نقطة',
     body: 'خط «{route}» اتعتمد، والنقاط دخلت حسابك.',
     params: { points: '15', route: 'المعادي - التحرير' },
+    paramHelp: { points: 'عدد النقاط المضافة', route: 'اسم الخط اللي اتعتمد' },
     required: ['points', 'route']
   },
   {
@@ -35,6 +50,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     title: '+{points} نقطة',
     body: 'اقتراحك اتقبل، والنقاط دخلت حسابك. شكرًا إنك بتكبّر رفيق.',
     params: { points: '20' },
+    paramHelp: { points: 'عدد النقاط المضافة' },
     required: ['points']
   },
   {
@@ -44,6 +60,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     title: '{name} ذكرك في المجتمع',
     body: '«{text}»',
     params: { name: 'سارة', text: 'ممكن حد يقولي مواعيد مترو العتبة؟' },
+    paramHelp: { name: 'اسم اللي كتب', text: 'نص المشاركة اللي اتذكرت فيها' },
     required: ['name', 'text']
   },
   {
@@ -53,6 +70,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     title: '{name} رد عليك',
     body: '«{text}»',
     params: { name: 'سارة', text: 'أنا جربتها امبارح وكانت مزدحمة.' },
+    paramHelp: { name: 'اسم اللي رد', text: 'نص الرد' },
     required: ['name', 'text']
   },
   {
@@ -62,6 +80,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     title: '{name} علّق على مشاركتك',
     body: '«{text}»',
     params: { name: 'سارة', text: 'شكرًا على المعلومة، استفدت منها.' },
+    paramHelp: { name: 'اسم اللي علّق', text: 'نص التعليق' },
     required: ['name', 'text']
   },
   {
@@ -71,6 +90,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     title: '{name} أعجب بمشاركتك',
     body: '«{text}»',
     params: { name: 'سارة', text: 'مواعيد مترو العتبة' },
+    paramHelp: { name: 'اسم اللي عمل إعجاب', text: 'عنوان المشاركة' },
     required: ['name', 'text']
   },
   {
@@ -80,6 +100,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     title: '{name} أعجب بتعليقك',
     body: '«{text}»',
     params: { name: 'سارة', text: 'أنا جربتها امبارح' },
+    paramHelp: { name: 'اسم اللي عمل إعجاب', text: 'نص التعليق' },
     required: ['name', 'text']
   }
 ])
