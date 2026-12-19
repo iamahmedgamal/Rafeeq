@@ -304,7 +304,7 @@ export default function SiteLanding() {
             {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="rs-nav-side">
-            <button type="button" onClick={switchLang} className="rs-lang-btn" lang={en ? 'ar' : 'en'} aria-label={tx('Switch to English', 'التبديل للعربية')}>{en ? 'العربية' : 'English'}</button>
+            <button type="button" onClick={switchLang} className="rs-lang-btn" lang={en ? 'ar' : 'en'} aria-label={tx('Switch to English', 'التبديل للعربية')}><span className="rs-lang-full">{en ? 'العربية' : 'English'}</span><span className="rs-lang-short">{en ? 'ع' : 'EN'}</span></button>
             <span className="rs-nav-download">
               <DownloadLink {...download} />
             </span>
