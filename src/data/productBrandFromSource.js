@@ -3,7 +3,7 @@
 // in here keeps saying it has no record with us - this file is the only place a missing brand is filled,
 // and nothing is ever inferred from the number.
 export const PRODUCT_BRAND_FROM_SOURCE = [
-  {
+{
     gtin: '6223000756218',
     brand: 'Domty',
     source: 'https://domty.org/product_category/cheese/',
@@ -11,7 +11,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site, product line match',
     note: 'Feta Cheese is listed on Domty own site; the catalogue row carries no brand at all',
   },
-  {
+{
     gtin: '6223000756546',
     brand: 'Domty',
     source: 'https://domty.org/product_category/juice/',
@@ -19,7 +19,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site, product line match',
     note: 'Orange premium drink, juice line on Domty own site',
   },
-  {
+{
     gtin: '6223000756577',
     brand: 'Domty',
     source: 'https://domty.org/product_category/juice/',
@@ -27,7 +27,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site, product line match',
     note: 'Guava premium drink, juice line on Domty own site',
   },
-  {
+{
     gtin: '6223000756737',
     brand: 'Domty',
     source: 'https://domty.org/product_category/juice/',
@@ -35,7 +35,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site, product line match',
     note: 'Peach premium drink, juice line on Domty own site',
   },
-  {
+{
     gtin: '6223000758366',
     brand: 'Domty',
     source: 'https://domty.org/product_category/juice/',
@@ -43,7 +43,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site, product line match',
     note: 'Mango guava drink, juice line on Domty own site',
   },
-  {
+{
     gtin: '80777410',
     brand: 'BigBabol',
     source: 'https://bigbabol.it/',
@@ -51,15 +51,17 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site, brand-name match',
     note: 'The catalogue row is the bare word "Big babol" with no brand; the brand site is owned by Perfetti Van Melle SPA and names BigBabol as its line',
   },
-  {
+{
     gtin: '810116127696',
     brand: 'Prime',
     source: 'https://drinkprime.com/',
     readDate: '2026-12-19',
     evidence: 'brand site, product line match',
     note: 'Catalogue row "PRIME HYDRATION ORANGE"; Prime Hydration is the brand on drinkprime.com and Congo Brands lists PRIME among the brands it created',
+    alsoSourcedAt: "https://congobrands.com/",
+    alsoSourcedEvidence: "identification source named by the second pass",
   },
-  {
+{
     gtin: '6223001365754',
     brand: 'Aquafina',
     source: 'https://contact.pepsico.com/aquafina/about-us',
@@ -67,7 +69,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand owner page + retailer listing on the same barcode',
     note: 'Catalogue row "Apuafina Sparkling water"; Elnozom lists this exact barcode as أكوافينا (Aquafina) sparkling water 250 ml, and Aquafina is a PepsiCo brand',
   },
-  {
+{
     gtin: '6221012251240',
     brand: "Temmy's",
     source: 'https://spinneys-egypt.com/en/product/235598',
@@ -75,7 +77,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'retailer listing on the same barcode',
     note: 'Catalogue row "Choco scoops"; Spinneys Egypt lists Temmy\'s Choco Scoops 250 g, and the same barcode appears in the product link',
   },
-  {
+{
     gtin: '6223007430524',
     brand: 'El Rashidi El Mizan',
     source: 'https://www.elrashidielmizan.net/',
@@ -83,7 +85,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site + retailer listing on the same barcode',
     note: 'Catalogue row "Molasses Rashidy"; the brand site lists molasses among its products and Mahmoud El Far lists this exact barcode as الرشيدي الميزان عسل أسود 350 جم',
   },
-  {
+{
     gtin: '7690109101284',
     brand: 'Bebeto',
     source: 'https://kervangida.com/en/our-brands/bebeto',
@@ -91,7 +93,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand owner page + retailer listing on the same barcode',
     note: 'Catalogue row "Bebto pink white"; Amazon.eg lists the same barcode as Bebeto pink and white marshmallow, and Kervan Gıda names Bebeto as its brand',
   },
-  {
+{
     gtin: '6221155114938',
     brand: 'Axe',
     source: 'https://www.adamonline.com/en/product/500585-axe-deo-body-spraygold-temptation-fresh-48h-150ml',
@@ -99,7 +101,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'retailer listing on the same barcode',
     note: 'Catalogue row "Gold temptation"; Adam Pharmacies lists the same barcode as Axe Deo Body Spray Gold Temptation 150 ml',
   },
-  {
+{
     gtin: '6224010035089',
     brand: 'Tik tik',
     source: 'https://mahmoudelfar.com/products/%D8%AA%D9%8A%D9%83-%D8%AA%D9%8A%D9%83-%D9%85%D9%83%D8%B1%D9%88%D9%86%D9%87-%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9-%D8%A7%D9%84%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1-%D9%85%D8%A7%D9%83-%D8%A7%D9%86%D8%AF-%D8%AA%D8%B4%D9%8A%D8%B2--6224010035089',
@@ -107,7 +109,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'retailer listing on the same barcode',
     note: 'Catalogue row "Instant Pasta Mac&Cheese"; the listing carries the same barcode and names Tik Tik instant macaroni',
   },
-  {
+{
     gtin: '3228022070062',
     brand: 'Obour Land',
     source: 'https://obourland.com/product/istanbolly-cheese-250gm/',
@@ -115,7 +117,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site, product line match',
     note: 'Catalogue row "Istanboil cheese"; Obour Land own site carries the Istanbolly cheese line',
   },
-  {
+{
     gtin: '6223000430019',
     brand: 'Rich Bake',
     source: 'https://www.hyperone.com.eg/500-6223000430019',
@@ -123,7 +125,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'retailer listing on the same barcode',
     note: 'Catalogue row "Normal toast bread"; HyperOne lists this barcode as Rich Bake normal toast bread 500 g',
   },
-  {
+{
     gtin: '6222014335563',
     brand: 'Juhayna',
     source: 'https://www.dumyah.com/en/grocery/beverages/bottled-beverages-water-and-drink-mixes/juices/fruit-juice/juhayna-pure-peach-mango-juice-1l-refreshing-natural-beverage',
@@ -131,15 +133,17 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'retailer listing on the same barcode',
     note: 'Catalogue row "Pure Mango Peach juice"; the listing carries the same barcode and names Juhayna Pure Peach and Mango 1 L',
   },
-  {
+{
     gtin: '6223006311299',
     brand: 'Abu Auf',
     source: 'https://www.abuauf.com/products/maamoul-dates-cinnamon-box',
     readDate: '2026-12-19',
     evidence: 'brand site, product line match',
     note: 'Catalogue row "معمول ابو عوف بلح"; Abu Auf own site carries the maamoul dates line',
+    alsoSourcedAt: "https://www.abuauf.com/en/about",
+    alsoSourcedEvidence: "identification source named by the second pass",
   },
-  {
+{
     gtin: '6221007001904',
     brand: 'Movenpick',
     source: 'https://world.openfoodfacts.org/product/6221007001904',
@@ -147,7 +151,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'catalogue name carries the brand token and the category',
     note: 'The row\'s own name is "Ice cream movenpick" with an empty brand field. The name names the brand and the category, and the owner is the ice cream row BX323-009 (Nestle through Froneri) - not the hotel row. No retailer page for this barcode was found on 19 December 2026, so the record page is cited for the product and the brand row for the owner.',
   },
-  {
+{
     gtin: '6221007001942',
     brand: 'Movenpick',
     source: 'https://world.openfoodfacts.org/product/6221007001942',
@@ -155,7 +159,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'catalogue name carries the brand token and the category',
     note: 'The row\'s own name is "Ice cream movenpick" with an empty brand field. The name names the brand and the category, and the owner is the ice cream row BX323-009 (Nestle through Froneri) - not the hotel row. No retailer page for this barcode was found on 19 December 2026, so the record page is cited for the product and the brand row for the owner.',
   },
-  {
+{
     gtin: '6221007002277',
     brand: 'Movenpick',
     source: 'https://world.openfoodfacts.org/product/6221007002277',
@@ -163,7 +167,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'catalogue name carries the brand token and the category',
     note: 'The row\'s own name is "Ice cream movenpick" with an empty brand field. The name names the brand and the category, and the owner is the ice cream row BX323-009 (Nestle through Froneri) - not the hotel row. No retailer page for this barcode was found on 19 December 2026, so the record page is cited for the product and the brand row for the owner.',
   },
-  {
+{
     gtin: '815195017128',
     brand: "Power Stick",
     source: 'https://apdeauville.com/',
@@ -171,7 +175,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from apdeauville.com (أمريكي — إيه بي دوفيل). The verdict comes from the brand row BX735-001, not from this link.",
   },
-  {
+{
     gtin: '810116128037',
     brand: "Prime",
     source: 'https://congobrands.com/',
@@ -179,15 +183,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from congobrands.com (أمريكي — كونجو براندز تسمّي PRIME من برانداتها). The verdict comes from the brand row BX734-002, not from this link.",
   },
-  {
-    gtin: '810116127696',
-    brand: "Prime",
-    source: 'https://congobrands.com/',
-    readDate: '2026-12-19',
-    evidence: 'identification source named by the second pass',
-    note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from congobrands.com (أمريكي — كونجو براندز تسمّي PRIME من برانداتها). The verdict comes from the brand row BX734-002, not from this link.",
-  },
-  {
+{
     gtin: '810113012735',
     brand: "Prime",
     source: 'https://congobrands.com/',
@@ -195,7 +191,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from congobrands.com (أمريكي — كونجو براندز تسمّي PRIME من برانداتها). The verdict comes from the brand row BX734-002, not from this link.",
   },
-  {
+{
     gtin: '810116128044',
     brand: "Prime",
     source: 'https://congobrands.com/',
@@ -203,7 +199,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from congobrands.com (أمريكي — كونجو براندز تسمّي PRIME من برانداتها). The verdict comes from the brand row BX734-002, not from this link.",
   },
-  {
+{
     gtin: '810116126682',
     brand: "Prime",
     source: 'https://congobrands.com/',
@@ -211,7 +207,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from congobrands.com (أمريكي — كونجو براندز تسمّي PRIME من برانداتها). The verdict comes from the brand row BX734-002, not from this link.",
   },
-  {
+{
     gtin: '6281013165076',
     brand: "Rabea tea",
     source: 'https://www.juhayna.com/media-center/rabea-tea-joins-the-family-of-tiba-company-for-trade-and-distribution/',
@@ -219,7 +215,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.juhayna.com (سعودي (باعشن) — توزيع تيبا/جهينة في مصر). The verdict comes from the brand row BX35-003, not from this link.",
   },
-  {
+{
     gtin: '6223000496725',
     brand: "Twinkies",
     source: 'https://edita.com.eg/our-brands/twinkies/',
@@ -227,7 +223,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from edita.com.eg (مصري متحقق — إيديتا تملك حقوق العلامة في المنطقة). The verdict comes from the brand row BX246-003, not from this link.",
   },
-  {
+{
     gtin: '6223004373961',
     brand: "Sensodyne",
     source: 'https://www.haleonhealthpartner.com/en-eg/oral-health/brands/sensodyne/products/',
@@ -235,7 +231,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.haleonhealthpartner.com (هيلون — فرع مسجل في إسرائيل حسب مرجع رفيق). The verdict comes from the brand row BX44-002, not from this link.",
   },
-  {
+{
     gtin: '5449000098504',
     brand: "Dasani",
     source: 'https://www.coca-cola.com/us/en/brands/dasani',
@@ -243,7 +239,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.coca-cola.com (أمريكي — كوكاكولا). The verdict comes from the brand row BX94-003, not from this link.",
   },
-  {
+{
     gtin: '6223000053331',
     brand: "El Rashidi El Mizan",
     source: 'https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/',
@@ -251,7 +247,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from dailynewsegypt.com (سعودي (عليان) — مفيش ملكية أمريكية أو إسرائيلية). The verdict comes from the brand row BX322-003, not from this link.",
   },
-  {
+{
     gtin: '6223000080160',
     brand: "Stella",
     source: 'https://www.alahrambeverages.com/',
@@ -259,7 +255,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.alahrambeverages.com (شركة أم بتنتج خمور (هاينكن) — قاعدة الخمور). The verdict comes from the brand row BX735-003, not from this link.",
   },
-  {
+{
     gtin: '6223000081211',
     brand: "Stella",
     source: 'https://www.alahrambeverages.com/',
@@ -267,7 +263,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.alahrambeverages.com (شركة أم بتنتج خمور (هاينكن) — قاعدة الخمور). The verdict comes from the brand row BX735-003, not from this link.",
   },
-  {
+{
     gtin: '6221155059192',
     brand: "Sunsilk",
     source: 'https://www.unilever.com/brands/',
@@ -275,7 +271,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.unilever.com (يونيليفر — على قوائم المقاطعة المعتمدة في رفيق). The verdict comes from the brand row BX109-006, not from this link.",
   },
-  {
+{
     gtin: '6223017030813',
     brand: "Durra",
     source: 'https://www.egydir.com/index.php/ar/8959/about',
@@ -283,7 +279,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.egydir.com (مصري — مصانع العاشر من رمضان). The verdict comes from the brand row BX437-001, not from this link.",
   },
-  {
+{
     gtin: '6222014335662',
     brand: "Juhayna",
     source: 'https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/',
@@ -291,7 +287,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from english.mubasher.info (مصري متحقق — مدرج في البورصة المصرية). The verdict comes from the brand row BX289-002, not from this link.",
   },
-  {
+{
     gtin: '8721264380807',
     brand: "Warheads",
     source: 'https://www.impactconfections.com/',
@@ -299,7 +295,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.impactconfections.com (أمريكي — إمباكت كونفكشنز). The verdict comes from the brand row BX735-002, not from this link.",
   },
-  {
+{
     gtin: '9858401208034',
     brand: "Warheads",
     source: 'https://www.impactconfections.com/',
@@ -307,7 +303,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.impactconfections.com (أمريكي — إمباكت كونفكشنز). The verdict comes from the brand row BX735-002, not from this link.",
   },
-  {
+{
     gtin: '6223001875017',
     brand: "Almarai",
     source: 'https://www.almarai.com/en/contact-us/',
@@ -315,7 +311,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.almarai.com (سعودي — مفيش ملكية أمريكية أو إسرائيلية). The verdict comes from the brand row BX284-005, not from this link.",
   },
-  {
+{
     gtin: '6224008286035',
     brand: "ARKAN",
     source: 'https://arkanfoods.co/ar/about-us',
@@ -323,7 +319,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from arkanfoods.co (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX601-096, not from this link.",
   },
-  {
+{
     gtin: '6221030000165',
     brand: "ELSHAMADAN",
     source: 'https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae',
@@ -331,7 +327,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.atlasdatabase.com (مصري متحقق). The verdict comes from the brand row BX541-243, not from this link.",
   },
-  {
+{
     gtin: '6223007670579',
     brand: "Bravo",
     source: 'https://rightfoodsegypt.com/bravo-potato-chips/',
@@ -339,7 +335,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from rightfoodsegypt.com (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX601-115, not from this link.",
   },
-  {
+{
     gtin: '6224009337651',
     brand: "Bravo",
     source: 'https://rightfoodsegypt.com/bravo-potato-chips/',
@@ -347,7 +343,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from rightfoodsegypt.com (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX601-115, not from this link.",
   },
-  {
+{
     gtin: '6223000754740',
     brand: "Domty",
     source: 'https://domty.org/ar/financial-report/',
@@ -355,7 +351,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from domty.org (مصري متحقق — مدرج في البورصة المصرية). The verdict comes from the brand row BX75-007, not from this link.",
   },
-  {
+{
     gtin: '6223012618337',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -363,7 +359,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — بسكويت تاو تاو من نفس الشركة). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223005596833',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -371,7 +367,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — بسكويت تاو تاو من نفس الشركة). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223005596048',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -379,7 +375,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — بسكويت تاو تاو من نفس الشركة). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223005598592',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -387,7 +383,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — بسكويت تاو تاو من نفس الشركة). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223005599971',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -395,7 +391,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — بسكويت تاو تاو من نفس الشركة). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223012618450',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -403,7 +399,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — بسكويت تاو تاو من نفس الشركة). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223005611109',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -411,7 +407,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6223005615831',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -419,7 +415,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6223005615848',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -427,7 +423,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6223013845312',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -435,7 +431,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6223013845329',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -443,7 +439,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6224008592631',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -451,7 +447,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6223005617804',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -459,7 +455,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6224008592914',
     brand: "Today (Egypt)",
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%85%D8%AF%D9%8A%D8%B1%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%D8%A9-%D9%84%D9%81%D9%88%D8%AF-%D8%AA%D9%88%D8%AF%D8%A7%D9%8A-%D9%86%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1%D9%87%D8%A7-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-31296',
@@ -467,7 +463,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtodayeg.com (مصري متحقق — الشركة المصرية السويسرية لفود توداي). The verdict comes from the brand row BX735-004, not from this link.",
   },
-  {
+{
     gtin: '6223000492130',
     brand: "Twinkies",
     source: 'https://edita.com.eg/our-brands/twinkies/',
@@ -475,7 +471,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from edita.com.eg (مصري متحقق — إيديتا تملك حقوق العلامة في المنطقة). The verdict comes from the brand row BX246-003, not from this link.",
   },
-  {
+{
     gtin: '6223000557037',
     brand: "Twinkies",
     source: 'https://edita.com.eg/our-brands/twinkies/',
@@ -483,7 +479,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from edita.com.eg (مصري متحقق — إيديتا تملك حقوق العلامة في المنطقة). The verdict comes from the brand row BX246-003, not from this link.",
   },
-  {
+{
     gtin: '6223000554203',
     brand: "Twinkies",
     source: 'https://edita.com.eg/our-brands/twinkies/',
@@ -491,7 +487,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from edita.com.eg (مصري متحقق — إيديتا تملك حقوق العلامة في المنطقة). The verdict comes from the brand row BX246-003, not from this link.",
   },
-  {
+{
     gtin: '6223000555293',
     brand: "Twinkies",
     source: 'https://edita.com.eg/our-brands/twinkies/',
@@ -499,7 +495,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from edita.com.eg (مصري متحقق — إيديتا تملك حقوق العلامة في المنطقة). The verdict comes from the brand row BX246-003, not from this link.",
   },
-  {
+{
     gtin: '6221134004151',
     brand: "Galaxy chocolate",
     source: 'https://www.mars.com/our-brands/mars-wrigley',
@@ -507,7 +503,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.mars.com (أمريكي — مارس). The verdict comes from the brand row BX260-005, not from this link.",
   },
-  {
+{
     gtin: '6224009794362',
     brand: "El Abd",
     source: 'https://elabdfoods.com/about-us',
@@ -515,7 +511,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from elabdfoods.com (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX96-001, not from this link.",
   },
-  {
+{
     gtin: '6221155214287',
     brand: "Knorr",
     source: 'https://www.unilever.com/brands/',
@@ -523,7 +519,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.unilever.com (يونيليفر — على قوائم المقاطعة المعتمدة في رفيق). The verdict comes from the brand row BX119-007, not from this link.",
   },
-  {
+{
     gtin: '6223000754771',
     brand: "Domty",
     source: 'https://domty.org/ar/financial-report/',
@@ -531,7 +527,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from domty.org (مصري متحقق — مدرج في البورصة المصرية). The verdict comes from the brand row BX75-007, not from this link.",
   },
-  {
+{
     gtin: '6223000757420',
     brand: "Domty",
     source: 'https://domty.org/ar/financial-report/',
@@ -539,7 +535,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from domty.org (مصري متحقق — مدرج في البورصة المصرية). The verdict comes from the brand row BX75-007, not from this link.",
   },
-  {
+{
     gtin: '6223000750070',
     brand: "Domty",
     source: 'https://domty.org/ar/financial-report/',
@@ -547,7 +543,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from domty.org (مصري متحقق — مدرج في البورصة المصرية). The verdict comes from the brand row BX75-007, not from this link.",
   },
-  {
+{
     gtin: '255414352423',
     brand: "Juhayna",
     source: 'https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/',
@@ -555,7 +551,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from english.mubasher.info (مصري متحقق — مدرج في البورصة المصرية). The verdict comes from the brand row BX289-002, not from this link.",
   },
-  {
+{
     gtin: '6223000055960',
     brand: "El Rashidi El Mizan",
     source: 'https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/',
@@ -563,7 +559,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from dailynewsegypt.com (سعودي (عليان) — مفيش ملكية أمريكية أو إسرائيلية). The verdict comes from the brand row BX322-003, not from this link.",
   },
-  {
+{
     gtin: '6223000335130',
     brand: "Juhayna",
     source: 'https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/',
@@ -571,7 +567,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from english.mubasher.info (مصري متحقق — مدرج في البورصة المصرية). The verdict comes from the brand row BX289-002, not from this link.",
   },
-  {
+{
     gtin: '6223009440309',
     brand: "Spuds",
     source: 'https://www.foodtripegypt.com/spuds-premium-potato-chips/',
@@ -579,7 +575,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.foodtripegypt.com (مصري متحقق — Food Trip، البراند على موقع الشركة). The verdict comes from the brand row BX376-004, not from this link.",
   },
-  {
+{
     gtin: '7300398000730',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -587,7 +583,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7300398000662',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -595,7 +591,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '787416423349',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -603,7 +599,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '787416423332',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -611,7 +607,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7300382220250',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -619,7 +615,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7305582220734',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -627,7 +623,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7300398000006',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -635,7 +631,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7300398000150',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -643,7 +639,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7300398000709',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -651,7 +647,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7305582220307',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -659,7 +655,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7300398000402',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -667,7 +663,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7305582220109',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -675,7 +671,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '7300398000396',
     brand: "Squeez",
     source: 'https://fruitrepublicholding.com/',
@@ -683,7 +679,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from fruitrepublicholding.com (مصري متحقق — فروت ريبابليك). The verdict comes from the brand row BX735-005, not from this link.",
   },
-  {
+{
     gtin: '6223000260005',
     brand: "Rawabi",
     source: 'https://www.savola.com/en/investments/food-investments/savola-foods/rawabi',
@@ -691,7 +687,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.savola.com (سعودي (صافولا) — مفيش ملكية أمريكية أو إسرائيلية). The verdict comes from the brand row BX91-003, not from this link.",
   },
-  {
+{
     gtin: '201114070679',
     brand: "Snickers",
     source: 'https://www.mars.com/our-brands/mars-wrigley',
@@ -699,7 +695,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.mars.com (أمريكي — مارس). The verdict comes from the brand row BX67-002, not from this link.",
   },
-  {
+{
     gtin: '4310043653016',
     brand: "Snickers",
     source: 'https://www.mars.com/our-brands/mars-wrigley',
@@ -707,7 +703,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.mars.com (أمريكي — مارس). The verdict comes from the brand row BX67-002, not from this link.",
   },
-  {
+{
     gtin: '6221134032963',
     brand: "Snickers",
     source: 'https://www.mars.com/our-brands/mars-wrigley',
@@ -715,7 +711,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.mars.com (أمريكي — مارس). The verdict comes from the brand row BX67-002, not from this link.",
   },
-  {
+{
     gtin: '6221333001784',
     brand: "Chipsy",
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
@@ -723,7 +719,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.sec.gov (أمريكي — بيبسيكو). The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: '6221030009793',
     brand: "ELSHAMADAN",
     source: 'https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae',
@@ -731,7 +727,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.atlasdatabase.com (مصري متحقق). The verdict comes from the brand row BX541-243, not from this link.",
   },
-  {
+{
     gtin: '6221030009809',
     brand: "ELSHAMADAN",
     source: 'https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae',
@@ -739,7 +735,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.atlasdatabase.com (مصري متحقق). The verdict comes from the brand row BX541-243, not from this link.",
   },
-  {
+{
     gtin: '6223002612604',
     brand: "Shahd",
     source: 'https://amwalalghad.com/2022/09/13/',
@@ -747,7 +743,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amwalalghad.com (مصري متحقق — دواجن شهد، كايرو ثري إيه). The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: '6223002611614',
     brand: "Shahd",
     source: 'https://amwalalghad.com/2022/09/13/',
@@ -755,7 +751,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amwalalghad.com (مصري متحقق — دواجن شهد، كايرو ثري إيه). The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: '6223002611560',
     brand: "Shahd",
     source: 'https://amwalalghad.com/2022/09/13/',
@@ -763,7 +759,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amwalalghad.com (مصري متحقق — دواجن شهد، كايرو ثري إيه). The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: '6223002611485',
     brand: "Shahd",
     source: 'https://amwalalghad.com/2022/09/13/',
@@ -771,7 +767,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amwalalghad.com (مصري متحقق — دواجن شهد، كايرو ثري إيه). The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: '6223002611652',
     brand: "Shahd",
     source: 'https://amwalalghad.com/2022/09/13/',
@@ -779,7 +775,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amwalalghad.com (مصري متحقق — دواجن شهد، كايرو ثري إيه). The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: '6223002611430',
     brand: "Shahd",
     source: 'https://amwalalghad.com/2022/09/13/',
@@ -787,7 +783,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amwalalghad.com (مصري متحقق — دواجن شهد، كايرو ثري إيه). The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: '6223002611447',
     brand: "Shahd",
     source: 'https://amwalalghad.com/2022/09/13/',
@@ -795,7 +791,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amwalalghad.com (مصري متحقق — دواجن شهد، كايرو ثري إيه). The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: '6223000500828',
     brand: "Tiger",
     source: 'https://egyptfoodsgroup.com/about-us/',
@@ -803,7 +799,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from egyptfoodsgroup.com (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX52-001, not from this link.",
   },
-  {
+{
     gtin: '6223000410066',
     brand: "Lion",
     source: 'https://www.potatopro.com/companies/lion',
@@ -811,7 +807,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.potatopro.com (أمريكانا — مقاطعة موثقة في مصر لمشغّل الامتياز). The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: '6223000410615',
     brand: "Lion",
     source: 'https://www.potatopro.com/companies/lion',
@@ -819,7 +815,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.potatopro.com (أمريكانا — مقاطعة موثقة في مصر لمشغّل الامتياز). The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: '6223000506677',
     brand: "Tiger",
     source: 'https://egyptfoodsgroup.com/about-us/',
@@ -827,7 +823,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from egyptfoodsgroup.com (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX52-001, not from this link.",
   },
-  {
+{
     gtin: '6223000501719',
     brand: "Tiger",
     source: 'https://egyptfoodsgroup.com/about-us/',
@@ -835,7 +831,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from egyptfoodsgroup.com (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX52-001, not from this link.",
   },
-  {
+{
     gtin: '6221031490552',
     brand: "Chipsy Forno",
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
@@ -843,7 +839,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.sec.gov (أمريكي — بيبسيكو). The verdict comes from the brand row MIG462-016, not from this link.",
   },
-  {
+{
     gtin: '6223000415535',
     brand: "Lion",
     source: 'https://www.potatopro.com/companies/lion',
@@ -851,7 +847,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.potatopro.com (أمريكانا — مقاطعة موثقة في مصر لمشغّل الامتياز). The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: '6223000501726',
     brand: "Tiger",
     source: 'https://egyptfoodsgroup.com/about-us/',
@@ -859,7 +855,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from egyptfoodsgroup.com (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX52-001, not from this link.",
   },
-  {
+{
     gtin: '6223000410110',
     brand: "Lion",
     source: 'https://www.potatopro.com/companies/lion',
@@ -867,7 +863,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.potatopro.com (أمريكانا — مقاطعة موثقة في مصر لمشغّل الامتياز). The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: '6224008853411',
     brand: "Fresh Farm",
     source: 'https://freshfarmgroup.com/about',
@@ -875,7 +871,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from freshfarmgroup.com (مصري متحقق — مدينة العبور). The verdict comes from the brand row BX446-001, not from this link.",
   },
-  {
+{
     gtin: '6224008286714',
     brand: "ARKAN",
     source: 'https://arkanfoods.co/ar/about-us',
@@ -883,7 +879,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from arkanfoods.co (مصري متحقق — موقع الشركة). The verdict comes from the brand row BX601-096, not from this link.",
   },
-  {
+{
     gtin: '214411431838',
     brand: "Abu Auf",
     source: 'https://www.abuauf.com/en/about',
@@ -891,7 +887,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.abuauf.com (قرار مالك معتمد في مرجع رفيق (Agthia، أبوظبي) — التصنيف المعتمد مقاطعة). The verdict comes from the brand row BX283-001, not from this link.",
   },
-  {
+{
     gtin: '285604360938',
     brand: "Abu Auf",
     source: 'https://www.abuauf.com/en/about',
@@ -899,7 +895,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.abuauf.com (قرار مالك معتمد في مرجع رفيق (Agthia، أبوظبي) — التصنيف المعتمد مقاطعة). The verdict comes from the brand row BX283-001, not from this link.",
   },
-  {
+{
     gtin: '214404760945',
     brand: "Abu Auf",
     source: 'https://www.abuauf.com/en/about',
@@ -907,7 +903,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.abuauf.com (قرار مالك معتمد في مرجع رفيق (Agthia، أبوظبي) — التصنيف المعتمد مقاطعة). The verdict comes from the brand row BX283-001, not from this link.",
   },
-  {
+{
     gtin: '6221034111584',
     brand: "Food Line",
     source: 'https://foodline-eg.com/',
@@ -915,7 +911,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from foodline-eg.com (مصري متحقق — مصنع فود لاين، السادس من أكتوبر). The verdict comes from the brand row BX735-006, not from this link.",
   },
-  {
+{
     gtin: '6221034114714',
     brand: "Food Line",
     source: 'https://foodline-eg.com/',
@@ -923,7 +919,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from foodline-eg.com (مصري متحقق — مصنع فود لاين، السادس من أكتوبر). The verdict comes from the brand row BX735-006, not from this link.",
   },
-  {
+{
     gtin: '6221031491504',
     brand: "Chipsy Forno",
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
@@ -931,7 +927,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.sec.gov (أمريكي — بيبسيكو). The verdict comes from the brand row MIG462-016, not from this link.",
   },
-  {
+{
     gtin: '6223004765377',
     brand: "Abu Auf",
     source: 'https://www.abuauf.com/en/about',
@@ -939,7 +935,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.abuauf.com (قرار مالك معتمد في مرجع رفيق (Agthia، أبوظبي) — التصنيف المعتمد مقاطعة). The verdict comes from the brand row BX283-001, not from this link.",
   },
-  {
+{
     gtin: '6223000272855',
     brand: "Coffee Break",
     source: 'https://amgroup-egypt.com/',
@@ -947,7 +943,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amgroup-egypt.com (مصري متحقق). The verdict comes from the brand row BX484-003, not from this link.",
   },
-  {
+{
     gtin: '6223000270189',
     brand: "Coffee Break",
     source: 'https://amgroup-egypt.com/',
@@ -955,7 +951,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from amgroup-egypt.com (مصري متحقق). The verdict comes from the brand row BX484-003, not from this link.",
   },
-  {
+{
     gtin: '6223005400932',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -963,7 +959,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — كمارا هابي سويت، القناطر الخيرية). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223005408310',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -971,7 +967,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — كمارا هابي سويت، القناطر الخيرية). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223012613004',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -979,7 +975,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — كمارا هابي سويت، القناطر الخيرية). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6221030000066',
     brand: "Katakito",
     source: 'https://www.trademarkelite.com/trademark/trademark-detail/98251472/KATAKITO',
@@ -987,7 +983,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.trademarkelite.com (مصري متحقق — شركة الشمعدان). The verdict comes from the brand row BX541-036, not from this link.",
   },
-  {
+{
     gtin: '6221030100063',
     brand: "Katakito",
     source: 'https://www.trademarkelite.com/trademark/trademark-detail/98251472/KATAKITO',
@@ -995,7 +991,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.trademarkelite.com (مصري متحقق — شركة الشمعدان). The verdict comes from the brand row BX541-036, not from this link.",
   },
-  {
+{
     gtin: '6223001085263',
     brand: "Dreem",
     source: 'https://dreem.com.eg/contactus.html',
@@ -1003,7 +999,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from dreem.com.eg (مصري متحقق). The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: '6223012615152',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -1011,7 +1007,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — كمارا هابي سويت، القناطر الخيرية). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6223012612724',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -1019,7 +1015,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — كمارا هابي سويت، القناطر الخيرية). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '6221073010442',
     brand: "Corona (chocolate)",
     source: 'https://ar.wikipedia.org/wiki/كورونا_(شركة)',
@@ -1027,7 +1023,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from ar.wikipedia.org (مصري — كورونا شوكولاتة). The verdict comes from the brand row BX154-002, not from this link.",
   },
-  {
+{
     gtin: '6221073010435',
     brand: "Corona (chocolate)",
     source: 'https://ar.wikipedia.org/wiki/كورونا_(شركة)',
@@ -1035,7 +1031,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from ar.wikipedia.org (مصري — كورونا شوكولاتة). The verdict comes from the brand row BX154-002, not from this link.",
   },
-  {
+{
     gtin: '6221073011340',
     brand: "Corona (chocolate)",
     source: 'https://ar.wikipedia.org/wiki/كورونا_(شركة)',
@@ -1043,7 +1039,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from ar.wikipedia.org (مصري — كورونا شوكولاتة). The verdict comes from the brand row BX154-002, not from this link.",
   },
-  {
+{
     gtin: '6221073011241',
     brand: "Corona (chocolate)",
     source: 'https://ar.wikipedia.org/wiki/كورونا_(شركة)',
@@ -1051,7 +1047,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from ar.wikipedia.org (مصري — كورونا شوكولاتة). The verdict comes from the brand row BX154-002, not from this link.",
   },
-  {
+{
     gtin: '6224000432164',
     brand: "Dina Farms",
     source: 'https://www.dinafarms.com/about',
@@ -1059,7 +1055,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.dinafarms.com (مصري متحقق). The verdict comes from the brand row BX285-004, not from this link.",
   },
-  {
+{
     gtin: '6221033177253',
     brand: "Heinz",
     source: 'https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm',
@@ -1067,7 +1063,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.sec.gov (أمريكي — كرافت هاينز). The verdict comes from the brand row BX78-002, not from this link.",
   },
-  {
+{
     gtin: '6223012612588',
     brand: "taw taw",
     source: 'https://tqrir.net/company/27c0d02c-shrka-almgmoaa-alektsadya-kmara-haba-soyt/',
@@ -1075,7 +1071,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from tqrir.net (مصري متحقق — كمارا هابي سويت، القناطر الخيرية). The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: '8935001723479',
     brand: "Chupa Chups",
     source: 'https://www.perfettivanmelle.com/our-brands/chupa-chups/',
@@ -1083,15 +1079,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.perfettivanmelle.com (هولندي/إيطالي خاص — مفيش ملكية أمريكية أو إسرائيلية). The verdict comes from the brand row BX111-001, not from this link.",
   },
-  {
-    gtin: '6223006311299',
-    brand: "Abu Auf",
-    source: 'https://www.abuauf.com/en/about',
-    readDate: '2026-12-19',
-    evidence: 'identification source named by the second pass',
-    note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.abuauf.com (قرار مالك معتمد في مرجع رفيق (Agthia، أبوظبي) — التصنيف المعتمد مقاطعة). The verdict comes from the brand row BX283-001, not from this link.",
-  },
-  {
+{
     gtin: '6223006311312',
     brand: "Abu Auf",
     source: 'https://www.abuauf.com/en/about',
@@ -1099,7 +1087,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.abuauf.com (قرار مالك معتمد في مرجع رفيق (Agthia، أبوظبي) — التصنيف المعتمد مقاطعة). The verdict comes from the brand row BX283-001, not from this link.",
   },
-  {
+{
     gtin: '6223006311305',
     brand: "Abu Auf",
     source: 'https://www.abuauf.com/en/about',
@@ -1107,7 +1095,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.abuauf.com (قرار مالك معتمد في مرجع رفيق (Agthia، أبوظبي) — التصنيف المعتمد مقاطعة). The verdict comes from the brand row BX283-001, not from this link.",
   },
-  {
+{
     gtin: '6223013120167',
     brand: "Moussy",
     source: 'https://linkedin.com/company/ayman-shahin-for-export-asg',
@@ -1115,7 +1103,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from linkedin.com (مصري — مجموعة أيمن شاهين). The verdict comes from the brand row BX601-070, not from this link.",
   },
-  {
+{
     gtin: '6223013120044',
     brand: "Moussy",
     source: 'https://linkedin.com/company/ayman-shahin-for-export-asg',
@@ -1123,7 +1111,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from linkedin.com (مصري — مجموعة أيمن شاهين). The verdict comes from the brand row BX601-070, not from this link.",
   },
-  {
+{
     gtin: '6223013120105',
     brand: "Moussy",
     source: 'https://linkedin.com/company/ayman-shahin-for-export-asg',
@@ -1131,7 +1119,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from linkedin.com (مصري — مجموعة أيمن شاهين). The verdict comes from the brand row BX601-070, not from this link.",
   },
-  {
+{
     gtin: '76162978',
     brand: "Moussy",
     source: 'https://linkedin.com/company/ayman-shahin-for-export-asg',
@@ -1139,7 +1127,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from linkedin.com (مصري — مجموعة أيمن شاهين). The verdict comes from the brand row BX601-070, not from this link.",
   },
-  {
+{
     gtin: '6223013120136',
     brand: "Moussy",
     source: 'https://linkedin.com/company/ayman-shahin-for-export-asg',
@@ -1147,7 +1135,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from linkedin.com (مصري — مجموعة أيمن شاهين). The verdict comes from the brand row BX601-070, not from this link.",
   },
-  {
+{
     gtin: '6223013120198',
     brand: "Moussy",
     source: 'https://linkedin.com/company/ayman-shahin-for-export-asg',
@@ -1155,7 +1143,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from linkedin.com (مصري — مجموعة أيمن شاهين). The verdict comes from the brand row BX601-070, not from this link.",
   },
-  {
+{
     gtin: '8901905501161',
     brand: "monginis",
     source: 'https://www.madeinegyptgate.com/factories/',
@@ -1163,7 +1151,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.madeinegyptgate.com (مصري متحقق — مصنع في الجيزة). The verdict comes from the brand row BX541-172, not from this link.",
   },
-  {
+{
     gtin: '8901905501185',
     brand: "monginis",
     source: 'https://www.madeinegyptgate.com/factories/',
@@ -1171,7 +1159,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.madeinegyptgate.com (مصري متحقق — مصنع في الجيزة). The verdict comes from the brand row BX541-172, not from this link.",
   },
-  {
+{
     gtin: '8901905501178',
     brand: "monginis",
     source: 'https://www.madeinegyptgate.com/factories/',
@@ -1179,7 +1167,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.madeinegyptgate.com (مصري متحقق — مصنع في الجيزة). The verdict comes from the brand row BX541-172, not from this link.",
   },
-  {
+{
     gtin: '8901905501208',
     brand: "monginis",
     source: 'https://www.madeinegyptgate.com/factories/',
@@ -1187,7 +1175,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from www.madeinegyptgate.com (مصري متحقق — مصنع في الجيزة). The verdict comes from the brand row BX541-172, not from this link.",
   },
-  {
+{
     gtin: '6225000617155',
     brand: "Nachito",
     source: 'https://nachito-eg.com/',
@@ -1195,7 +1183,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from nachito-eg.com (مصري متحقق). The verdict comes from the brand row BX541-198, not from this link.",
   },
-  {
+{
     gtin: '6223000498132',
     brand: "HoHos",
     source: 'https://edita.com.eg/our-brands/hohos/',
@@ -1203,7 +1191,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'identification source named by the second pass',
     note: "Catalogue row had no brand; identified in the second pass on 19 December 2026 from edita.com.eg (مصري متحقق — إيديتا). The verdict comes from the brand row BX75-003, not from this link.",
   },
-  {
+{
     gtin: '6221007028505',
     brand: 'Squizz',
     source: 'https://www.gs1.org/services/verified-by-gs1?gtin=6221007028505',
@@ -1211,7 +1199,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'GS1 registry: licence key 6221007 = Nestle Egypt S.A.E., brand name Squizz',
     note: "Catalogue row had no brand. GS1's own record names Nestle Egypt S.A.E. under licence key 6221007 with the brand name Squizz (read 19 December 2026), and the verdict comes from the Squizz brand row BX730-022, not from this link.",
   },
-  {
+{
     gtin: '6221007016007',
     brand: 'Squizz',
     source: 'https://www.gs1.org/services/verified-by-gs1?gtin=6221007016007',
@@ -1219,7 +1207,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'GS1 registry: licence key 6221007 = Nestle Egypt S.A.E., brand name Squizz',
     note: "Catalogue row had no brand. GS1's own record names Nestle Egypt S.A.E. under licence key 6221007 with the brand name Squizz (read 19 December 2026), and the verdict comes from the Squizz brand row BX730-022, not from this link.",
   },
-  {
+{
     gtin: '6221007026587',
     brand: 'Squizz',
     source: 'https://www.gs1.org/services/verified-by-gs1?gtin=6221007026587',
@@ -1227,7 +1215,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'GS1 registry: licence key 6221007 = Nestle Egypt S.A.E., brand name Squizz',
     note: "Catalogue row had no brand. GS1's own record names Nestle Egypt S.A.E. under licence key 6221007 with the brand name Squizz (read 19 December 2026), and the verdict comes from the Squizz brand row BX730-022, not from this link.",
   },
-  {
+{
     gtin: '6224000698959',
     brand: 'Dixie Mills',
     source: 'https://dixie-mills.com/',
@@ -1235,7 +1223,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand site dixie-mills.com (ketchup 265 gm, EGP, launched 2020); FODlink profile; Al-Mal 12 Nov 2025; retailer listing on the same barcode',
     note: "Catalogue row had no brand. Dixie Mills is an Egyptian label made by Green Meadows for Food Industries, Sixth of October, launched 2020 (brand site, FODlink, Al-Mal, read 19 December 2026). The verdict comes from the brand row BX320-003, not from this link.",
   },
-  {
+{
     gtin: "294611437236",
     brand: "Abu Auf",
     source: "https://world.openfoodfacts.org/product/294611437236",
@@ -1243,7 +1231,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Abu Auf, and the catalogue name reads \"ابو عوف معمول فروله\". The verdict comes from the brand row BX283-001, not from this image.",
   },
-  {
+{
     gtin: "3073781014082",
     brand: "Kiri",
     source: "https://world.openfoodfacts.org/product/3073781014082",
@@ -1251,7 +1239,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kiri, and the catalogue name reads \"kiri x6\". The verdict comes from the brand row BX292-002, not from this image.",
   },
-  {
+{
     gtin: "3073781162141",
     brand: "Kiri",
     source: "https://world.openfoodfacts.org/product/3073781162141",
@@ -1259,7 +1247,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kiri, and the catalogue name reads \"kiri dippi\". The verdict comes from the brand row BX292-002, not from this image.",
   },
-  {
+{
     gtin: "5449000005540",
     brand: "Schweppes",
     source: "https://world.openfoodfacts.org/product/5449000005540",
@@ -1267,7 +1255,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Schweppes, and the catalogue name reads \"شويبس اناناس950م\". The verdict comes from the brand row BX130-001, not from this image.",
   },
-  {
+{
     gtin: "5449000266224",
     brand: "Coca-Cola",
     source: "https://world.openfoodfacts.org/product/5449000266224",
@@ -1275,7 +1263,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Coca-Cola, and the catalogue name reads \"Coca-Cola\". The verdict comes from the brand row BX199-001, not from this image.",
   },
-  {
+{
     gtin: "5449000266248",
     brand: "Sprite",
     source: "https://world.openfoodfacts.org/product/5449000266248",
@@ -1283,7 +1271,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Sprite, and the catalogue name reads \"Sprite\". The verdict comes from the brand row BX199-002, not from this image.",
   },
-  {
+{
     gtin: "5449000295583",
     brand: "Sprite",
     source: "https://world.openfoodfacts.org/product/5449000295583",
@@ -1291,7 +1279,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Sprite, and the catalogue name reads \"سبرايت لتر\". The verdict comes from the brand row BX199-002, not from this image.",
   },
-  {
+{
     gtin: "5449000298195",
     brand: "Coca-Cola",
     source: "https://world.openfoodfacts.org/product/5449000298195",
@@ -1299,7 +1287,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Coca-Cola, and the catalogue name reads \"Coca-Cola 2.45\". The verdict comes from the brand row BX199-001, not from this image.",
   },
-  {
+{
     gtin: "6221007003748",
     brand: "Maggi",
     source: "https://world.openfoodfacts.org/product/6221007003748",
@@ -1307,7 +1295,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Maggi, and the catalogue name reads \"Maggi\". The verdict comes from the brand row BX120-003, not from this image.",
   },
-  {
+{
     gtin: "6221007005964",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007005964",
@@ -1315,7 +1303,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Nescafe Gold\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007011927",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007011927",
@@ -1323,7 +1311,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Nescafe sugar free 2 in 1\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007013990",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007013990",
@@ -1331,7 +1319,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"nescafe black\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007019688",
     brand: "Nesquik",
     source: "https://world.openfoodfacts.org/product/6221007019688",
@@ -1339,7 +1327,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nesquik, and the catalogue name reads \"nesquik\". The verdict comes from the brand row BX131-001, not from this image.",
   },
-  {
+{
     gtin: "6221007022190",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007022190",
@@ -1347,7 +1335,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Nescafe Gold\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007025917",
     brand: "Cerelac",
     source: "https://world.openfoodfacts.org/product/6221007025917",
@@ -1355,7 +1343,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Cerelac, and the catalogue name reads \"Cerelac\". The verdict comes from the brand row BX120-004, not from this image.",
   },
-  {
+{
     gtin: "6221007026488",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007026488",
@@ -1363,7 +1351,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Nescafe Gold\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007028116",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007028116",
@@ -1371,7 +1359,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"nescafé caramel\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007028277",
     brand: "Oreo",
     source: "https://world.openfoodfacts.org/product/6221007028277",
@@ -1379,7 +1367,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oreo, and the catalogue name reads \"Oreo icecream\". The verdict comes from the brand row BX77-001, not from this image.",
   },
-  {
+{
     gtin: "6221007028925",
     brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/6221007028925",
@@ -1387,7 +1375,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dairy Milk, and the catalogue name reads \"Dairy milk ice cream\". The verdict comes from the brand row MIG462-020, not from this image.",
   },
-  {
+{
     gtin: "6221007029045",
     brand: "Maggi",
     source: "https://world.openfoodfacts.org/product/6221007029045",
@@ -1395,7 +1383,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Maggi, and the catalogue name reads \"Maggi\". The verdict comes from the brand row BX120-003, not from this image.",
   },
-  {
+{
     gtin: "6221007030300",
     brand: "Cerelac",
     source: "https://world.openfoodfacts.org/product/6221007030300",
@@ -1403,7 +1391,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Cerelac, and the catalogue name reads \"cerelac\". The verdict comes from the brand row BX120-004, not from this image.",
   },
-  {
+{
     gtin: "6221007030584",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007030584",
@@ -1411,7 +1399,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Nescafe GOLD Latte\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007033370",
     brand: "Cerelac",
     source: "https://world.openfoodfacts.org/product/6221007033370",
@@ -1419,7 +1407,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Cerelac, and the catalogue name reads \"Cerelac\". The verdict comes from the brand row BX120-004, not from this image.",
   },
-  {
+{
     gtin: "6221007033554",
     brand: "Cerelac",
     source: "https://world.openfoodfacts.org/product/6221007033554",
@@ -1427,7 +1415,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Cerelac, and the catalogue name reads \"CERELAC\". The verdict comes from the brand row BX120-004, not from this image.",
   },
-  {
+{
     gtin: "6221007036319",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007036319",
@@ -1435,7 +1423,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Nescafe 3 en 1\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007037651",
     brand: "Nesquik",
     source: "https://world.openfoodfacts.org/product/6221007037651",
@@ -1443,7 +1431,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nesquik, and the catalogue name reads \"Nesquik\". The verdict comes from the brand row BX131-001, not from this image.",
   },
-  {
+{
     gtin: "6221007037859",
     brand: "Cerelac",
     source: "https://world.openfoodfacts.org/product/6221007037859",
@@ -1451,7 +1439,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Cerelac, and the catalogue name reads \"Cerelac\". The verdict comes from the brand row BX120-004, not from this image.",
   },
-  {
+{
     gtin: "6221007041993",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007041993",
@@ -1459,7 +1447,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Coffee gold nescafe 95gm\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221007042020",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6221007042020",
@@ -1467,7 +1455,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"Nescafe Refill Gold 190g\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6221012000275",
     brand: "Kellogg's",
     source: "https://world.openfoodfacts.org/product/6221012000275",
@@ -1475,7 +1463,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kellogg's, and the catalogue name reads \"Kelloggs coco pops fills chocolate cream\". The verdict comes from the brand row BX52-006, not from this image.",
   },
-  {
+{
     gtin: "6221012003917",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012003917",
@@ -1483,7 +1471,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"Temmys\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221012030012",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012030012",
@@ -1491,7 +1479,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"temmy honey pop\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221012030098",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012030098",
@@ -1499,7 +1487,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"تيميز سويت فليكس\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221012030241",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012030241",
@@ -1507,7 +1495,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"Temmy's Choco Scoops\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221012251011",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012251011",
@@ -1515,7 +1503,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"Temmys honey pops\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221012251073",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012251073",
@@ -1523,7 +1511,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"Temmys choco pops\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221012251110",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012251110",
@@ -1531,7 +1519,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"Temmys FRSIT RINGS RGER\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221012251202",
     brand: "Temmy's",
     source: "https://world.openfoodfacts.org/product/6221012251202",
@@ -1539,7 +1527,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Temmy's, and the catalogue name reads \"Temmys\". The verdict comes from the brand row BX277-001, not from this image.",
   },
-  {
+{
     gtin: "6221024030017",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024030017",
@@ -1547,7 +1535,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"Confiture Strawberry Vitrac\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024050015",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024050015",
@@ -1555,7 +1543,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"مربى فيتراك فراولة 700\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024050022",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024050022",
@@ -1563,7 +1551,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"مربى فيتراك مشمش700\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024050190",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024050190",
@@ -1571,7 +1559,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"Vitrac\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024120022",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024120022",
@@ -1579,7 +1567,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"فيتراك قمرالدين\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024120244",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024120244",
@@ -1587,7 +1575,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"فيتراك تمر هندي\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024140112",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024140112",
@@ -1595,7 +1583,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"Vitrac nectar guava\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024220012",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024220012",
@@ -1603,7 +1591,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"Confiture de Fraise Light Vitrac\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024240119",
     brand: "Vitrac",
     source: "https://world.openfoodfacts.org/product/6221024240119",
@@ -1611,7 +1599,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Vitrac, and the catalogue name reads \"Vitrac Nectar De Goyave 1 L\". The verdict comes from the brand row BX88-001, not from this image.",
   },
-  {
+{
     gtin: "6221024270437",
     brand: "Hero Delicia",
     source: "https://world.openfoodfacts.org/product/6221024270437",
@@ -1619,7 +1607,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Hero Delicia, and the catalogue name reads \"hero pineapple jam\". The verdict comes from the brand row BX309-002, not from this image.",
   },
-  {
+{
     gtin: "6221024280368",
     brand: "Hero Delicia",
     source: "https://world.openfoodfacts.org/product/6221024280368",
@@ -1627,7 +1615,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Hero Delicia, and the catalogue name reads \"hero jam small rasberry\". The verdict comes from the brand row BX309-002, not from this image.",
   },
-  {
+{
     gtin: "6221031002120",
     brand: "Chipsy",
     source: "https://world.openfoodfacts.org/product/6221031002120",
@@ -1635,7 +1623,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Chipsy, and the catalogue name reads \"شيبسي جبنه\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6221031002137",
     brand: "Chipsy",
     source: "https://world.openfoodfacts.org/product/6221031002137",
@@ -1643,7 +1631,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Chipsy, and the catalogue name reads \"شيبسي كباب عالفحم\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6221031003950",
     brand: "Chipsy",
     source: "https://world.openfoodfacts.org/product/6221031003950",
@@ -1651,7 +1639,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Chipsy, and the catalogue name reads \"شيبسي كباب حله 15ج\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6221031003974",
     brand: "Chipsy",
     source: "https://world.openfoodfacts.org/product/6221031003974",
@@ -1659,7 +1647,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Chipsy, and the catalogue name reads \"شيبسي طماطم سوبر 15ج\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6221031490668",
     brand: "Chipsy",
     source: "https://world.openfoodfacts.org/product/6221031490668",
@@ -1667,7 +1655,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Chipsy, and the catalogue name reads \"شيبسي جبنه متبله\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6221033000667",
     brand: "Heinz",
     source: "https://world.openfoodfacts.org/product/6221033000667",
@@ -1675,7 +1663,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Heinz, and the catalogue name reads \"Ketchup Heinz\". The verdict comes from the brand row BX78-002, not from this image.",
   },
-  {
+{
     gtin: "6221033000780",
     brand: "Heinz",
     source: "https://world.openfoodfacts.org/product/6221033000780",
@@ -1683,7 +1671,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Heinz, and the catalogue name reads \"Mayonnaise Heinz\". The verdict comes from the brand row BX78-002, not from this image.",
   },
-  {
+{
     gtin: "6221033001602",
     brand: "Heinz",
     source: "https://world.openfoodfacts.org/product/6221033001602",
@@ -1691,7 +1679,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Heinz, and the catalogue name reads \"Ketchup Extra Hot Heinz\". The verdict comes from the brand row BX78-002, not from this image.",
   },
-  {
+{
     gtin: "6221033001619",
     brand: "Heinz",
     source: "https://world.openfoodfacts.org/product/6221033001619",
@@ -1699,7 +1687,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Heinz, and the catalogue name reads \"Ketchup Grill Heinz\". The verdict comes from the brand row BX78-002, not from this image.",
   },
-  {
+{
     gtin: "6221033111158",
     brand: "Heinz",
     source: "https://world.openfoodfacts.org/product/6221033111158",
@@ -1707,7 +1695,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Heinz, and the catalogue name reads \"heinz tomato puree\". The verdict comes from the brand row BX78-002, not from this image.",
   },
-  {
+{
     gtin: "6221033211117",
     brand: "Heinz",
     source: "https://world.openfoodfacts.org/product/6221033211117",
@@ -1715,7 +1703,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Heinz, and the catalogue name reads \"Heinz tomato puree\". The verdict comes from the brand row BX78-002, not from this image.",
   },
-  {
+{
     gtin: "6221134003543",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134003543",
@@ -1723,7 +1711,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy Flutes 22.5g 10+1 Free\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134005103",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134005103",
@@ -1731,7 +1719,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy smooth milk\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134009033",
     brand: "Twix",
     source: "https://world.openfoodfacts.org/product/6221134009033",
@@ -1739,7 +1727,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twix, and the catalogue name reads \"Twix\". The verdict comes from the brand row BX260-004, not from this image.",
   },
-  {
+{
     gtin: "6221134009415",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134009415",
@@ -1747,7 +1735,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy JEWELS\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134010510",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134010510",
@@ -1755,7 +1743,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"Bounty roll\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134010541",
     brand: "Twix",
     source: "https://world.openfoodfacts.org/product/6221134010541",
@@ -1763,7 +1751,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twix, and the catalogue name reads \"Twix 2x Wafers Box 36x22.5g\". The verdict comes from the brand row BX260-004, not from this image.",
   },
-  {
+{
     gtin: "6221134010725",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134010725",
@@ -1771,7 +1759,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy Flutes 20days\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134011203",
     brand: "Snickers",
     source: "https://world.openfoodfacts.org/product/6221134011203",
@@ -1779,7 +1767,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Snickers, and the catalogue name reads \"SNICKERS WAFER ROLLS\". The verdict comes from the brand row BX67-002, not from this image.",
   },
-  {
+{
     gtin: "6221134011623",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134011623",
@@ -1787,7 +1775,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy Flutes\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134012057",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134012057",
@@ -1795,7 +1783,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy Sea salt Chocolate\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134012224",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134012224",
@@ -1803,7 +1791,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy kenz Milk Hazelnut\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134012415",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134012415",
@@ -1811,7 +1799,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy Miniatures 117g×2\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134013047",
     brand: "Snickers",
     source: "https://world.openfoodfacts.org/product/6221134013047",
@@ -1819,7 +1807,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Snickers, and the catalogue name reads \"Snickers Box 24x40g\". The verdict comes from the brand row BX67-002, not from this image.",
   },
-  {
+{
     gtin: "6221134013443",
     brand: "Twix",
     source: "https://world.openfoodfacts.org/product/6221134013443",
@@ -1827,7 +1815,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twix, and the catalogue name reads \"Twix salted caramel 5×2\". The verdict comes from the brand row BX260-004, not from this image.",
   },
-  {
+{
     gtin: "6221134013481",
     brand: "Twix",
     source: "https://world.openfoodfacts.org/product/6221134013481",
@@ -1835,7 +1823,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twix, and the catalogue name reads \"Twix salted caramel\". The verdict comes from the brand row BX260-004, not from this image.",
   },
-  {
+{
     gtin: "6221134013542",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134013542",
@@ -1843,7 +1831,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"Bounty wafer rolls ×1\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134013672",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134013672",
@@ -1851,7 +1839,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"Bounty wafer rolls\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134013849",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134013849",
@@ -1859,7 +1847,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy jewels\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134014365",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134014365",
@@ -1867,7 +1855,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"Bounty Minis 275 g\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134014372",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134014372",
@@ -1875,7 +1863,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"BOUNTY CHOCOLATE\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134014402",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134014402",
@@ -1883,7 +1871,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"BOUNTY MINIS\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134014433",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134014433",
@@ -1891,7 +1879,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"Bounty Box 24(2x25g)\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134014457",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134014457",
@@ -1899,7 +1887,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bounty, and the catalogue name reads \"Bounty Trio 75g\". The verdict comes from the brand row BX260-003, not from this image.",
   },
-  {
+{
     gtin: "6221134014860",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134014860",
@@ -1907,7 +1895,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"galaxy caramel mini\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134014891",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134014891",
@@ -1915,7 +1903,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"Galaxy minis caramel\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134030532",
     brand: "Galaxy chocolate",
     source: "https://world.openfoodfacts.org/product/6221134030532",
@@ -1923,7 +1911,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Galaxy chocolate, and the catalogue name reads \"galaxy crispy\". The verdict comes from the brand row BX260-005, not from this image.",
   },
-  {
+{
     gtin: "6221134030914",
     brand: "Twix",
     source: "https://world.openfoodfacts.org/product/6221134030914",
@@ -1931,7 +1919,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twix, and the catalogue name reads \"Twix\". The verdict comes from the brand row BX260-004, not from this image.",
   },
-  {
+{
     gtin: "6221155074171",
     brand: "Lipton",
     source: "https://world.openfoodfacts.org/product/6221155074171",
@@ -1939,7 +1927,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lipton, and the catalogue name reads \"Lipton Green Tea\". The verdict comes from the brand row BX200-001, not from this image.",
   },
-  {
+{
     gtin: "6221155134431",
     brand: "Rexona",
     source: "https://world.openfoodfacts.org/product/6221155134431",
@@ -1947,7 +1935,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Rexona, and the catalogue name reads \"Rexona\". The verdict comes from the brand row BX109-004, not from this image.",
   },
-  {
+{
     gtin: "6221155149183",
     brand: "Rexona",
     source: "https://world.openfoodfacts.org/product/6221155149183",
@@ -1955,7 +1943,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Rexona, and the catalogue name reads \"rexona\". The verdict comes from the brand row BX109-004, not from this image.",
   },
-  {
+{
     gtin: "6221155149206",
     brand: "Rexona",
     source: "https://world.openfoodfacts.org/product/6221155149206",
@@ -1963,7 +1951,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Rexona, and the catalogue name reads \"rexona\". The verdict comes from the brand row BX109-004, not from this image.",
   },
-  {
+{
     gtin: "6221155149268",
     brand: "Rexona",
     source: "https://world.openfoodfacts.org/product/6221155149268",
@@ -1971,7 +1959,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Rexona, and the catalogue name reads \"rexona\". The verdict comes from the brand row BX109-004, not from this image.",
   },
-  {
+{
     gtin: "6221333001920",
     brand: "Doritos",
     source: "https://world.openfoodfacts.org/product/6221333001920",
@@ -1979,7 +1967,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Doritos, and the catalogue name reads \"دوريتوس\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6221333002811",
     brand: "Chipsy",
     source: "https://world.openfoodfacts.org/product/6221333002811",
@@ -1987,7 +1975,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Chipsy, and the catalogue name reads \"شيبسي شطه وليمون 20ج\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6221333003849",
     brand: "Doritos",
     source: "https://world.openfoodfacts.org/product/6221333003849",
@@ -1995,7 +1983,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Doritos, and the catalogue name reads \"Chips Doritos Hot & Lemon\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6222014300479",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014300479",
@@ -2003,7 +1991,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه خوخ\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014300929",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014300929",
@@ -2011,7 +1999,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna stirred\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014301179",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014301179",
@@ -2019,7 +2007,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhana stirred\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014301247",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014301247",
@@ -2027,7 +2015,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna puddinng DouBle chocolate\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014310881",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014310881",
@@ -2035,7 +2023,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Mix chocolate juhayna\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014310898",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014310898",
@@ -2043,7 +2031,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Mix juhayna\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014330544",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014330544",
@@ -2051,7 +2039,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه اناناس\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014330643",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014330643",
@@ -2059,7 +2047,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna apple\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014330650",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014330650",
@@ -2067,7 +2055,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna mango peach\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014330742",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014330742",
@@ -2075,7 +2063,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه عنب احمر\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014332777",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014332777",
@@ -2083,7 +2071,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna guava\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014332791",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014332791",
@@ -2091,15 +2079,17 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna pure grapes\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014332814",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014332814",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه بيور\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6222014334238",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014334238",
@@ -2107,15 +2097,17 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه يوسفي مندرين\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014334245",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014334245",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه عصير مكس بيري\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6222014334337",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014334337",
@@ -2123,31 +2115,37 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه تفاح كمثرى\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014336164",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014336164",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينه عصير اناناس\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6222014336188",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014336188",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna Apple Juice 1 Liter\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6222014350658",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014350658",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna plain yogurt 5×1\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6222014351877",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014351877",
@@ -2155,7 +2153,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna skimmed yoghurt\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014352416",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014352416",
@@ -2163,15 +2161,17 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"جهينة رايب\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014354274",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014354274",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna plaiin yogurt\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6222014354281",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014354281",
@@ -2179,15 +2179,17 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna lIGHt\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222014354342",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014354342",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna plain yogurt\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6222014354526",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6222014354526",
@@ -2195,7 +2197,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna mix\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6222020802714",
     brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/6222020802714",
@@ -2203,7 +2205,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dairy Milk, and the catalogue name reads \"Dairy milk ice cream\". The verdict comes from the brand row MIG462-020, not from this image.",
   },
-  {
+{
     gtin: "6222020803490",
     brand: "Oreo",
     source: "https://world.openfoodfacts.org/product/6222020803490",
@@ -2211,7 +2213,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oreo, and the catalogue name reads \"Oreo chocolate icecream\". The verdict comes from the brand row BX77-001, not from this image.",
   },
-  {
+{
     gtin: "6222020803513",
     brand: "Oreo",
     source: "https://world.openfoodfacts.org/product/6222020803513",
@@ -2219,7 +2221,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oreo, and the catalogue name reads \"Oreo icecream\". The verdict comes from the brand row BX77-001, not from this image.",
   },
-  {
+{
     gtin: "6222020805135",
     brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/6222020805135",
@@ -2227,7 +2229,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Cadbury Dairy Milk, and the catalogue name reads \"CADBURY DAIRY MILK\". The verdict comes from the brand row BX77-002, not from this image.",
   },
-  {
+{
     gtin: "6222024101103",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6222024101103",
@@ -2235,7 +2237,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"كت كت اولكر\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6222024102902",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6222024102902",
@@ -2243,7 +2245,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"Ulker chocosandwich\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6222024102926",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6222024102926",
@@ -2251,7 +2253,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"Ulker Dark chocolate\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6222024102933",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6222024102933",
@@ -2259,7 +2261,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"Ulker choco sandwich dark vanilla\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6222024103398",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6222024103398",
@@ -2267,7 +2269,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"Ulker Milk chocolate coconut\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6222024107365",
     brand: "Halley",
     source: "https://world.openfoodfacts.org/product/6222024107365",
@@ -2275,7 +2277,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halley, and the catalogue name reads \"Biskrem duo\". The verdict comes from the brand row BX423-007, not from this image.",
   },
-  {
+{
     gtin: "6222035205739",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6222035205739",
@@ -2283,7 +2285,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"Tiger Excellence\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000037027",
     brand: "Faragalla",
     source: "https://world.openfoodfacts.org/product/6223000037027",
@@ -2291,7 +2293,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Faragalla, and the catalogue name reads \"Faragello\". The verdict comes from the brand row BX160-001, not from this image.",
   },
-  {
+{
     gtin: "6223000080054",
     brand: "Birell",
     source: "https://world.openfoodfacts.org/product/6223000080054",
@@ -2299,7 +2301,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Birell, and the catalogue name reads \"بيريل شعير\". The verdict comes from the brand row BX158-002, not from this image.",
   },
-  {
+{
     gtin: "6223000081808",
     brand: "Fayrouz",
     source: "https://world.openfoodfacts.org/product/6223000081808",
@@ -2307,7 +2309,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fayrouz, and the catalogue name reads \"Fayrouz mousseux malt\". The verdict comes from the brand row BX158-001, not from this image.",
   },
-  {
+{
     gtin: "6223000082508",
     brand: "Fayrouz",
     source: "https://world.openfoodfacts.org/product/6223000082508",
@@ -2315,7 +2317,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fayrouz, and the catalogue name reads \"Fayrouz apple\". The verdict comes from the brand row BX158-001, not from this image.",
   },
-  {
+{
     gtin: "6223000083475",
     brand: "Fayrouz",
     source: "https://world.openfoodfacts.org/product/6223000083475",
@@ -2323,7 +2325,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fayrouz, and the catalogue name reads \"Fayrouz\". The verdict comes from the brand row BX158-001, not from this image.",
   },
-  {
+{
     gtin: "6223000083499",
     brand: "Fayrouz",
     source: "https://world.openfoodfacts.org/product/6223000083499",
@@ -2331,7 +2333,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fayrouz, and the catalogue name reads \"Fayrouz\". The verdict comes from the brand row BX158-001, not from this image.",
   },
-  {
+{
     gtin: "6223000083536",
     brand: "Fayrouz",
     source: "https://world.openfoodfacts.org/product/6223000083536",
@@ -2339,7 +2341,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fayrouz, and the catalogue name reads \"Fayrouz\". The verdict comes from the brand row BX158-001, not from this image.",
   },
-  {
+{
     gtin: "6223000273142",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/6223000273142",
@@ -2347,31 +2349,37 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"نسكافيه كوفي بريك\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "6223000350003",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6223000350003",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna milk 🥛\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6223000350461",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6223000350461",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna Mix vanilla milk\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6223000351482",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6223000351482",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna plain yogurt\". The verdict comes from the brand row BX289-002, not from this image.",
+    alsoSourcedAt: "https://www.juhayna.com/ar/brands/",
+    alsoSourcedEvidence: "brand own product listing names this line",
   },
-  {
+{
     gtin: "6223000354810",
     brand: "Juhayna",
     source: "https://world.openfoodfacts.org/product/6223000354810",
@@ -2379,7 +2387,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Juhayna, and the catalogue name reads \"Juhayna\". The verdict comes from the brand row BX289-002, not from this image.",
   },
-  {
+{
     gtin: "6223000410011",
     brand: "Lion",
     source: "https://world.openfoodfacts.org/product/6223000410011",
@@ -2387,7 +2395,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lion, and the catalogue name reads \"Lion\". The verdict comes from the brand row BX269-002, not from this image.",
   },
-  {
+{
     gtin: "6223000410219",
     brand: "Lion",
     source: "https://world.openfoodfacts.org/product/6223000410219",
@@ -2395,7 +2403,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lion, and the catalogue name reads \"Lion chicken\". The verdict comes from the brand row BX269-002, not from this image.",
   },
-  {
+{
     gtin: "6223000417560",
     brand: "Lion",
     source: "https://world.openfoodfacts.org/product/6223000417560",
@@ -2403,7 +2411,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lion, and the catalogue name reads \"Lion chips\". The verdict comes from the brand row BX269-002, not from this image.",
   },
-  {
+{
     gtin: "6223000490211",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000490211",
@@ -2411,7 +2419,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"molto mine blue\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000491430",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000491430",
@@ -2419,7 +2427,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"Twinkies Original\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000491508",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000491508",
@@ -2427,7 +2435,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"Twinkies Chocolate\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000491621",
     brand: "Oniro",
     source: "https://world.openfoodfacts.org/product/6223000491621",
@@ -2435,7 +2443,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oniro, and the catalogue name reads \"ONIRO\". The verdict comes from the brand row BX423-008, not from this image.",
   },
-  {
+{
     gtin: "6223000491720",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000491720",
@@ -2443,7 +2451,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"HOHOS MIX\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000491768",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000491768",
@@ -2451,7 +2459,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"TWINKIES STRAWBRRY\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000491812",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000491812",
@@ -2459,7 +2467,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"molto mix\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000492000",
     brand: "Todo",
     source: "https://world.openfoodfacts.org/product/6223000492000",
@@ -2467,7 +2475,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Todo, and the catalogue name reads \"Todo bomb\". The verdict comes from the brand row BX75-004, not from this image.",
   },
-  {
+{
     gtin: "6223000492109",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000492109",
@@ -2475,7 +2483,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"TWINKIES ICING\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000492321",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000492321",
@@ -2483,7 +2491,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز البيتزا\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000492369",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000492369",
@@ -2491,7 +2499,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز مكس الجبن\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000492406",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000492406",
@@ -2499,7 +2507,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"bake rolz\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000493922",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000493922",
@@ -2507,7 +2515,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"ميني مولتو\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000493977",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000493977",
@@ -2515,7 +2523,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز الزبدة توابل\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000493991",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000493991",
@@ -2523,7 +2531,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز الخل والملح\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000494011",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000494011",
@@ -2531,7 +2539,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز الحلو والحار\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000495148",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000495148",
@@ -2539,7 +2547,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"Molto crosaint\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000495797",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000495797",
@@ -2547,7 +2555,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"هوهوز عادي\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000495926",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000495926",
@@ -2555,7 +2563,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"Hohos\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000496343",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000496343",
@@ -2563,7 +2571,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"Molto mini magnum chocolate\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000496367",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000496367",
@@ -2571,7 +2579,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"Molto strawberry\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000497210",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000497210",
@@ -2579,7 +2587,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"HOHOS\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000497890",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000497890",
@@ -2587,7 +2595,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"molto caramell\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000498095",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000498095",
@@ -2595,7 +2603,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"هوهوز فاملي\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000498231",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000498231",
@@ -2603,7 +2611,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"HOHOs 7LE\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000499344",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000499344",
@@ -2611,7 +2619,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"Bake Rolz Wheat Snacks\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000499382",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000499382",
@@ -2619,7 +2627,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"bake rolls chili lime\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000501627",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000501627",
@@ -2627,7 +2635,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"Tiger Sweet Chili\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000501641",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000501641",
@@ -2635,7 +2643,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"TIGER\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000501870",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000501870",
@@ -2643,7 +2651,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"Tiger 22gm Salt\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000506608",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000506608",
@@ -2651,7 +2659,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"Chips tiger\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000506684",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000506684",
@@ -2659,7 +2667,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"tiger chile & lemon\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000506752",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000506752",
@@ -2667,7 +2675,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"tiger\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000506769",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000506769",
@@ -2675,7 +2683,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"TIGER\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000508596",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000508596",
@@ -2683,7 +2691,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"Tiger\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000508619",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6223000508619",
@@ -2691,7 +2699,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"Tiger\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000551851",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000551851",
@@ -2699,7 +2707,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"Twinkies\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000552049",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6223000552049",
@@ -2707,7 +2715,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"مولتو مينى ماجنم مكس تشيز كيك فراولة\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "6223000553091",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000553091",
@@ -2715,7 +2723,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"bake rolz cheese sicy\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000553114",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000553114",
@@ -2723,7 +2731,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"bake rolls pizza\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000555170",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000555170",
@@ -2731,7 +2739,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"هوهوز كينج احمر\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000555828",
     brand: "Oniro",
     source: "https://world.openfoodfacts.org/product/6223000555828",
@@ -2739,7 +2747,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oniro, and the catalogue name reads \"Oniro\". The verdict comes from the brand row BX423-008, not from this image.",
   },
-  {
+{
     gtin: "6223000555866",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000555866",
@@ -2747,7 +2755,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز جينه مكس حجم سوبر\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000556566",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000556566",
@@ -2755,7 +2763,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"توينكيز دوز\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000556573",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000556573",
@@ -2763,7 +2771,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"Twinkies duo strawberry\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000556597",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000556597",
@@ -2771,7 +2779,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"توينكيز\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000556702",
     brand: "Twinkies",
     source: "https://world.openfoodfacts.org/product/6223000556702",
@@ -2779,7 +2787,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twinkies, and the catalogue name reads \"Twinkies original super\". The verdict comes from the brand row BX246-003, not from this image.",
   },
-  {
+{
     gtin: "6223000556764",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000556764",
@@ -2787,7 +2795,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز كانشب حجم عائلي\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000556818",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000556818",
@@ -2795,7 +2803,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز ستيكس مشاوي\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000556832",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000556832",
@@ -2803,7 +2811,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز سايكس فراخ كاري\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000556955",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000556955",
@@ -2811,7 +2819,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"بيك رولز ستيكس سجق شرقي\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223000558553",
     brand: "Todo",
     source: "https://world.openfoodfacts.org/product/6223000558553",
@@ -2819,7 +2827,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Todo, and the catalogue name reads \"todo bomb\". The verdict comes from the brand row BX75-004, not from this image.",
   },
-  {
+{
     gtin: "6223000558584",
     brand: "Oniro",
     source: "https://world.openfoodfacts.org/product/6223000558584",
@@ -2827,7 +2835,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oniro, and the catalogue name reads \"Oniro\". The verdict comes from the brand row BX423-008, not from this image.",
   },
-  {
+{
     gtin: "6223000558614",
     brand: "Oniro",
     source: "https://world.openfoodfacts.org/product/6223000558614",
@@ -2835,7 +2843,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oniro, and the catalogue name reads \"Oniro\". The verdict comes from the brand row BX423-008, not from this image.",
   },
-  {
+{
     gtin: "6223000559796",
     brand: "Oniro",
     source: "https://world.openfoodfacts.org/product/6223000559796",
@@ -2843,7 +2851,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oniro, and the catalogue name reads \"Oniro\". The verdict comes from the brand row BX423-008, not from this image.",
   },
-  {
+{
     gtin: "6223000559918",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/6223000559918",
@@ -2851,7 +2859,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows HoHos, and the catalogue name reads \"هوهوز كريمه\". The verdict comes from the brand row BX75-003, not from this image.",
   },
-  {
+{
     gtin: "6223000559963",
     brand: "Oniro",
     source: "https://world.openfoodfacts.org/product/6223000559963",
@@ -2859,7 +2867,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oniro, and the catalogue name reads \"Oniro\". The verdict comes from the brand row BX423-008, not from this image.",
   },
-  {
+{
     gtin: "6223000755150",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000755150",
@@ -2867,7 +2875,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"8 بلتات دومتى فيتا\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000756515",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000756515",
@@ -2875,7 +2883,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"دومتي\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000756553",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000756553",
@@ -2883,7 +2891,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"Domty plus\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000756584",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000756584",
@@ -2891,7 +2899,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"دومتي تفاح\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000756591",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000756591",
@@ -2899,7 +2907,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"دومتي برتقال\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000756607",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000756607",
@@ -2907,7 +2915,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"دومتي كوكتيل\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000756614",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000756614",
@@ -2915,7 +2923,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"دومتي\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000758304",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000758304",
@@ -2923,7 +2931,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"Domty\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000758359",
     brand: "Domty",
     source: "https://world.openfoodfacts.org/product/6223000758359",
@@ -2931,7 +2939,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Domty, and the catalogue name reads \"دومتي مانجو جوافه\". The verdict comes from the brand row BX75-007, not from this image.",
   },
-  {
+{
     gtin: "6223000895566",
     brand: "Bake Rolz",
     source: "https://world.openfoodfacts.org/product/6223000895566",
@@ -2939,7 +2947,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Bake Rolz, and the catalogue name reads \"Bake rolz\". The verdict comes from the brand row BX75-005, not from this image.",
   },
-  {
+{
     gtin: "6223001200055",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200055",
@@ -2947,7 +2955,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"Pretzo pretzels Mixy\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200086",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200086",
@@ -2955,7 +2963,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"بريتزو ميكسي طماطم\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200505",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200505",
@@ -2963,7 +2971,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"Pretzo\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200550",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200550",
@@ -2971,7 +2979,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"بريتزو ميكسي شطة و ليمون\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200635",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200635",
@@ -2979,7 +2987,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"Pretzo Mini Sticks Salt 185gm\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200673",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200673",
@@ -2987,7 +2995,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"Pretzo Mini Sticks Salt 185gm\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200680",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200680",
@@ -2995,7 +3003,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"Pretzo Mini Sticks Cheese 185gm\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200697",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200697",
@@ -3003,7 +3011,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"Pretzo Mini Sticks tomato 185gm\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200758",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200758",
@@ -3011,7 +3019,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"Pretzo\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001200765",
     brand: "Pretzo",
     source: "https://world.openfoodfacts.org/product/6223001200765",
@@ -3019,7 +3027,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pretzo, and the catalogue name reads \"بريتزو ستيكس طماطم\". The verdict comes from the brand row BX269-007, not from this image.",
   },
-  {
+{
     gtin: "6223001342182",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001342182",
@@ -3027,7 +3035,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade multispray clean linen\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001342229",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001342229",
@@ -3035,7 +3043,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade multispray fresh\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001343561",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001343561",
@@ -3043,7 +3051,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade Morning freshness\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001346777",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001346777",
@@ -3051,7 +3059,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade holder vanilla\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001346937",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001346937",
@@ -3059,7 +3067,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade aerosol blooming peony & cherry\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001346944",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001346944",
@@ -3067,7 +3075,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade holder cherry\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001346975",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001346975",
@@ -3075,7 +3083,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade Air Freshner\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001346982",
     brand: "Glade",
     source: "https://world.openfoodfacts.org/product/6223001346982",
@@ -3083,7 +3091,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Glade, and the catalogue name reads \"Glade holder orient\". The verdict comes from the brand row BX242-001, not from this image.",
   },
-  {
+{
     gtin: "6223001360056",
     brand: "Aquafina",
     source: "https://world.openfoodfacts.org/product/6223001360056",
@@ -3091,7 +3099,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Aquafina, and the catalogue name reads \"Aquafina Natural Water\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6223001363002",
     brand: "Pepsi",
     source: "https://world.openfoodfacts.org/product/6223001363002",
@@ -3099,7 +3107,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pepsi, and the catalogue name reads \"Pepsi\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6223001363675",
     brand: "Pepsi",
     source: "https://world.openfoodfacts.org/product/6223001363675",
@@ -3107,7 +3115,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pepsi, and the catalogue name reads \"Pepsi cola glass\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6223001366065",
     brand: "Pepsi",
     source: "https://world.openfoodfacts.org/product/6223001366065",
@@ -3115,7 +3123,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Pepsi, and the catalogue name reads \"Pepsi Plastic\". The verdict comes from the brand row undefined, not from this image.",
   },
-  {
+{
     gtin: "6223001388234",
     brand: "Rich Bake",
     source: "https://world.openfoodfacts.org/product/6223001388234",
@@ -3123,7 +3131,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Rich Bake, and the catalogue name reads \"Rich bake\". The verdict comes from the brand row BX97-001, not from this image.",
   },
-  {
+{
     gtin: "6223001858904",
     brand: "Faragalla",
     source: "https://world.openfoodfacts.org/product/6223001858904",
@@ -3131,7 +3139,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Faragalla, and the catalogue name reads \"Faragello Gold Mango Juice\". The verdict comes from the brand row BX160-001, not from this image.",
   },
-  {
+{
     gtin: "6223001874300",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223001874300",
@@ -3139,7 +3147,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعي حليب خالي الدسم ١ لتر تتراباك\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223001875000",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223001875000",
@@ -3147,7 +3155,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"Almarai berries yogurt\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223001877202",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223001877202",
@@ -3155,7 +3163,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعي مكس فراولة\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223001878308",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223001878308",
@@ -3163,7 +3171,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"لبن المراعى خالى دسم\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223001878520",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223001878520",
@@ -3171,7 +3179,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعى رايب\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223002384181",
     brand: "Danone",
     source: "https://world.openfoodfacts.org/product/6223002384181",
@@ -3179,7 +3187,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Danone, and the catalogue name reads \"Danone\". The verdict comes from the brand row BX174-001, not from this image.",
   },
-  {
+{
     gtin: "6223003697723",
     brand: "Twist",
     source: "https://world.openfoodfacts.org/product/6223003697723",
@@ -3187,7 +3195,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twist, and the catalogue name reads \"Twist peach\". The verdict comes from the brand row BX511-014, not from this image.",
   },
-  {
+{
     gtin: "6223003800147",
     brand: "Halley",
     source: "https://world.openfoodfacts.org/product/6223003800147",
@@ -3195,7 +3203,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halley, and the catalogue name reads \"Biskrem\". The verdict comes from the brand row BX423-007, not from this image.",
   },
-  {
+{
     gtin: "6223003800352",
     brand: "Halley",
     source: "https://world.openfoodfacts.org/product/6223003800352",
@@ -3203,7 +3211,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halley, and the catalogue name reads \"Biskrem duo\". The verdict comes from the brand row BX423-007, not from this image.",
   },
-  {
+{
     gtin: "6223003801892",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6223003801892",
@@ -3211,7 +3219,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"اولكر كات كات تات 12 حبة\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6223003803322",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6223003803322",
@@ -3219,7 +3227,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"بسكويت اولكر\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6223003806408",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/6223003806408",
@@ -3227,7 +3235,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"ÜLKER kat kat\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "6223004224348",
     brand: "Faragalla",
     source: "https://world.openfoodfacts.org/product/6223004224348",
@@ -3235,7 +3243,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Faragalla, and the catalogue name reads \"Faragello Gold\". The verdict comes from the brand row BX160-001, not from this image.",
   },
-  {
+{
     gtin: "6223004760563",
     brand: "Abu Auf",
     source: "https://world.openfoodfacts.org/product/6223004760563",
@@ -3243,7 +3251,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Abu Auf, and the catalogue name reads \"abu auf-quinoa red\". The verdict comes from the brand row BX283-001, not from this image.",
   },
-  {
+{
     gtin: "6223006050686",
     brand: "Add-Me",
     source: "https://world.openfoodfacts.org/product/6223006050686",
@@ -3251,7 +3259,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Add-Me, and the catalogue name reads \"اد مي كراميل\". The verdict comes from the brand row BX506-002, not from this image.",
   },
-  {
+{
     gtin: "6223006051225",
     brand: "Add-Me",
     source: "https://world.openfoodfacts.org/product/6223006051225",
@@ -3259,7 +3267,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Add-Me, and the catalogue name reads \"ADD Me SC tomate oignon ail et poivron\". The verdict comes from the brand row BX506-002, not from this image.",
   },
-  {
+{
     gtin: "6223006052123",
     brand: "Add-Me",
     source: "https://world.openfoodfacts.org/product/6223006052123",
@@ -3267,7 +3275,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Add-Me, and the catalogue name reads \"ADD Me SC tomate Arrabiata 375g\". The verdict comes from the brand row BX506-002, not from this image.",
   },
-  {
+{
     gtin: "6223006312586",
     brand: "Abu Auf",
     source: "https://world.openfoodfacts.org/product/6223006312586",
@@ -3275,7 +3283,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Abu Auf, and the catalogue name reads \"ابو عوف قهوة فاتح محوج ١٠٠ جم\". The verdict comes from the brand row BX283-001, not from this image.",
   },
-  {
+{
     gtin: "6223006313576",
     brand: "Abu Auf",
     source: "https://world.openfoodfacts.org/product/6223006313576",
@@ -3283,7 +3291,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Abu Auf, and the catalogue name reads \"ابو عوف\". The verdict comes from the brand row BX283-001, not from this image.",
   },
-  {
+{
     gtin: "6223006710610",
     brand: "Kellogg's",
     source: "https://world.openfoodfacts.org/product/6223006710610",
@@ -3291,7 +3299,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kellogg's, and the catalogue name reads \"Kellogg's instant noodles\". The verdict comes from the brand row BX52-006, not from this image.",
   },
-  {
+{
     gtin: "6223006711358",
     brand: "Kellogg's",
     source: "https://world.openfoodfacts.org/product/6223006711358",
@@ -3299,7 +3307,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kellogg's, and the catalogue name reads \"Kelloggs instant noodles curry chicken flavor\". The verdict comes from the brand row BX52-006, not from this image.",
   },
-  {
+{
     gtin: "6223006711464",
     brand: "Kellogg's",
     source: "https://world.openfoodfacts.org/product/6223006711464",
@@ -3307,7 +3315,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kellogg's, and the catalogue name reads \"Kelloggs instant noodles special chicken flavor\". The verdict comes from the brand row BX52-006, not from this image.",
   },
-  {
+{
     gtin: "6223006711471",
     brand: "Kellogg's",
     source: "https://world.openfoodfacts.org/product/6223006711471",
@@ -3315,7 +3323,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kellogg's, and the catalogue name reads \"Kelloggs instant noodles vegetables flavor\". The verdict comes from the brand row BX52-006, not from this image.",
   },
-  {
+{
     gtin: "6223006711518",
     brand: "Kellogg's",
     source: "https://world.openfoodfacts.org/product/6223006711518",
@@ -3323,7 +3331,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Kellogg's, and the catalogue name reads \"Kelloggs instant noodles premium fried noodles\". The verdict comes from the brand row BX52-006, not from this image.",
   },
-  {
+{
     gtin: "6223007520652",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223007520652",
@@ -3331,7 +3339,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعي عصير تفاح لتر\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223007525459",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223007525459",
@@ -3339,7 +3347,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعى جبنة فيتا\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223007525763",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223007525763",
@@ -3347,7 +3355,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعى شيدر، 500جرام\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223007526623",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223007526623",
@@ -3355,7 +3363,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعى زيتون 250جرام\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223007526630",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223007526630",
@@ -3363,7 +3371,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعى زيتون 500جرام\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6223007790239",
     brand: "Twist",
     source: "https://world.openfoodfacts.org/product/6223007790239",
@@ -3371,7 +3379,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twist, and the catalogue name reads \"Twist mangue\". The verdict comes from the brand row BX511-014, not from this image.",
   },
-  {
+{
     gtin: "6223009440026",
     brand: "Spuds",
     source: "https://world.openfoodfacts.org/product/6223009440026",
@@ -3379,7 +3387,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Spuds, and the catalogue name reads \"Spuds Sour Cream Onion\". The verdict comes from the brand row BX376-004, not from this image.",
   },
-  {
+{
     gtin: "6223009440040",
     brand: "Spuds",
     source: "https://world.openfoodfacts.org/product/6223009440040",
@@ -3387,7 +3395,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Spuds, and the catalogue name reads \"Spuds Chips Prime Ribs\". The verdict comes from the brand row BX376-004, not from this image.",
   },
-  {
+{
     gtin: "6223009441207",
     brand: "Spuds",
     source: "https://world.openfoodfacts.org/product/6223009441207",
@@ -3395,7 +3403,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Spuds, and the catalogue name reads \"spuds craft cooked\". The verdict comes from the brand row BX376-004, not from this image.",
   },
-  {
+{
     gtin: "6223009441252",
     brand: "Spuds",
     source: "https://world.openfoodfacts.org/product/6223009441252",
@@ -3403,7 +3411,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Spuds, and the catalogue name reads \"spuds\". The verdict comes from the brand row BX376-004, not from this image.",
   },
-  {
+{
     gtin: "6223009442754",
     brand: "Spuds",
     source: "https://world.openfoodfacts.org/product/6223009442754",
@@ -3411,7 +3419,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Spuds, and the catalogue name reads \"Spuds duqqa\". The verdict comes from the brand row BX376-004, not from this image.",
   },
-  {
+{
     gtin: "6223011438028",
     brand: "Abu Auf",
     source: "https://world.openfoodfacts.org/product/6223011438028",
@@ -3419,7 +3427,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Abu Auf, and the catalogue name reads \"ابو عوف بافس جبنه\". The verdict comes from the brand row BX283-001, not from this image.",
   },
-  {
+{
     gtin: "6223013530744",
     brand: "Sensodyne",
     source: "https://world.openfoodfacts.org/product/6223013530744",
@@ -3427,7 +3435,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Sensodyne, and the catalogue name reads \"Sensodyne multi blancheur\". The verdict comes from the brand row BX44-002, not from this image.",
   },
-  {
+{
     gtin: "6224000054540",
     brand: "Twist",
     source: "https://world.openfoodfacts.org/product/6224000054540",
@@ -3435,7 +3443,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twist, and the catalogue name reads \"Twist mango néctar\". The verdict comes from the brand row BX511-014, not from this image.",
   },
-  {
+{
     gtin: "6224000054557",
     brand: "Twist",
     source: "https://world.openfoodfacts.org/product/6224000054557",
@@ -3443,7 +3451,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twist, and the catalogue name reads \"Twist\". The verdict comes from the brand row BX511-014, not from this image.",
   },
-  {
+{
     gtin: "6224000054588",
     brand: "Twist",
     source: "https://world.openfoodfacts.org/product/6224000054588",
@@ -3451,7 +3459,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twist, and the catalogue name reads \"Twist ananas\". The verdict comes from the brand row BX511-014, not from this image.",
   },
-  {
+{
     gtin: "6224000054595",
     brand: "Twist",
     source: "https://world.openfoodfacts.org/product/6224000054595",
@@ -3459,7 +3467,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twist, and the catalogue name reads \"Twist\". The verdict comes from the brand row BX511-014, not from this image.",
   },
-  {
+{
     gtin: "6224000054625",
     brand: "Twist",
     source: "https://world.openfoodfacts.org/product/6224000054625",
@@ -3467,7 +3475,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Twist, and the catalogue name reads \"Twist cocktail nectar\". The verdict comes from the brand row BX511-014, not from this image.",
   },
-  {
+{
     gtin: "6224000432195",
     brand: "Dina Farms",
     source: "https://world.openfoodfacts.org/product/6224000432195",
@@ -3475,7 +3483,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dina Farms, and the catalogue name reads \"حليب بالشوكولاته مزارع دينا\". The verdict comes from the brand row BX285-004, not from this image.",
   },
-  {
+{
     gtin: "6224000432522",
     brand: "Dina Farms",
     source: "https://world.openfoodfacts.org/product/6224000432522",
@@ -3483,7 +3491,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dina Farms, and the catalogue name reads \"عصير مزارع دينا ليمون\". The verdict comes from the brand row BX285-004, not from this image.",
   },
-  {
+{
     gtin: "6224000432836",
     brand: "Dina Farms",
     source: "https://world.openfoodfacts.org/product/6224000432836",
@@ -3491,7 +3499,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dina Farms, and the catalogue name reads \"Dina farms\". The verdict comes from the brand row BX285-004, not from this image.",
   },
-  {
+{
     gtin: "6224000698898",
     brand: "Dixie Mills",
     source: "https://world.openfoodfacts.org/product/6224000698898",
@@ -3499,7 +3507,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dixie Mills, and the catalogue name reads \"burger dixie mills\". The verdict comes from the brand row BX320-003, not from this image.",
   },
-  {
+{
     gtin: "6224001105029",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224001105029",
@@ -3507,7 +3515,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"Lamar Semi-skimmed Milk 1L\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224001105036",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224001105036",
@@ -3515,7 +3523,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"LAMAR FULL CREAM\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224001105913",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224001105913",
@@ -3523,7 +3531,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"لمار خوخ\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224007244029",
     brand: "President",
     source: "https://world.openfoodfacts.org/product/6224007244029",
@@ -3531,7 +3539,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows President, and the catalogue name reads \"President\". The verdict comes from the brand row BX90-002, not from this image.",
   },
-  {
+{
     gtin: "6224008245063",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224008245063",
@@ -3539,7 +3547,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"Lino Muesli\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224008245070",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224008245070",
@@ -3547,7 +3555,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"lino muesli fruit mix\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224008245131",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224008245131",
@@ -3555,7 +3563,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"Lino granola bar apple nd cinnamon\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224008245148",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224008245148",
@@ -3563,7 +3571,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"Lino granola bar coco nd almond\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224008245155",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224008245155",
@@ -3571,7 +3579,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"Lino granola bar choco nd hazelnut\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224008245599",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224008245599",
@@ -3579,7 +3587,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"lino original flakes\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224008245605",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224008245605",
@@ -3587,7 +3595,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"lino honey rings oats\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224008637073",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224008637073",
@@ -3595,7 +3603,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"LAMAR BANANA MILK\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224008637301",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224008637301",
@@ -3603,7 +3611,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"لمار كوكتيل\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224008637318",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224008637318",
@@ -3611,7 +3619,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"لمار جوافه\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224008637332",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224008637332",
@@ -3619,7 +3627,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"لمار مانجو\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224008637356",
     brand: "Lamar",
     source: "https://world.openfoodfacts.org/product/6224008637356",
@@ -3627,7 +3635,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lamar, and the catalogue name reads \"لمار أناناس\". The verdict comes from the brand row BX82-001, not from this image.",
   },
-  {
+{
     gtin: "6224010081062",
     brand: "Nestlé",
     source: "https://world.openfoodfacts.org/product/6224010081062",
@@ -3635,7 +3643,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nestlé, and the catalogue name reads \"Nestle Pure Life\". The verdict comes from the brand row MIG462-065, not from this image.",
   },
-  {
+{
     gtin: "6224010081178",
     brand: "Nestlé",
     source: "https://world.openfoodfacts.org/product/6224010081178",
@@ -3643,7 +3651,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nestlé, and the catalogue name reads \"Nestle pure life\". The verdict comes from the brand row MIG462-065, not from this image.",
   },
-  {
+{
     gtin: "6224010124028",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/6224010124028",
@@ -3651,7 +3659,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Scrunch, and the catalogue name reads \"Scrunch dark\". The verdict comes from the brand row BX461-001, not from this image.",
   },
-  {
+{
     gtin: "6224010124059",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/6224010124059",
@@ -3659,7 +3667,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Scrunch, and the catalogue name reads \"Scrunch Mint Chocolate\". The verdict comes from the brand row BX461-001, not from this image.",
   },
-  {
+{
     gtin: "6224010124066",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/6224010124066",
@@ -3667,7 +3675,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Scrunch, and the catalogue name reads \"Scrunch peppermint\". The verdict comes from the brand row BX461-001, not from this image.",
   },
-  {
+{
     gtin: "6224010124103",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/6224010124103",
@@ -3675,7 +3683,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Scrunch, and the catalogue name reads \"Scrunch\". The verdict comes from the brand row BX461-001, not from this image.",
   },
-  {
+{
     gtin: "6224010124110",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/6224010124110",
@@ -3683,7 +3691,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Scrunch, and the catalogue name reads \"Scrunch nut bar\". The verdict comes from the brand row BX461-001, not from this image.",
   },
-  {
+{
     gtin: "6224010124141",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/6224010124141",
@@ -3691,7 +3699,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Scrunch, and the catalogue name reads \"Scrunch coconut bar\". The verdict comes from the brand row BX461-001, not from this image.",
   },
-  {
+{
     gtin: "6224010124172",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/6224010124172",
@@ -3699,7 +3707,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Scrunch, and the catalogue name reads \"Scrunch cranberry\". The verdict comes from the brand row BX461-001, not from this image.",
   },
-  {
+{
     gtin: "6224010293403",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224010293403",
@@ -3707,7 +3715,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"لينو حلقات شوفان سيراتشا\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6224010293458",
     brand: "Lino Oats",
     source: "https://world.openfoodfacts.org/product/6224010293458",
@@ -3715,7 +3723,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Lino Oats, and the catalogue name reads \"Lino oat rings cheese\". The verdict comes from the brand row BX314-003, not from this image.",
   },
-  {
+{
     gtin: "6225000332928",
     brand: "Nestlé",
     source: "https://world.openfoodfacts.org/product/6225000332928",
@@ -3723,7 +3731,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nestlé, and the catalogue name reads \"Nestle sparking water\". The verdict comes from the brand row MIG462-065, not from this image.",
   },
-  {
+{
     gtin: "6225000332942",
     brand: "Nestlé",
     source: "https://world.openfoodfacts.org/product/6225000332942",
@@ -3731,7 +3739,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nestlé, and the catalogue name reads \"Nestle pure fizz lemon\". The verdict comes from the brand row MIG462-065, not from this image.",
   },
-  {
+{
     gtin: "6225000332966",
     brand: "Nestlé",
     source: "https://world.openfoodfacts.org/product/6225000332966",
@@ -3739,7 +3747,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nestlé, and the catalogue name reads \"Nestle pure fizz green apple\". The verdict comes from the brand row MIG462-065, not from this image.",
   },
-  {
+{
     gtin: "6225000752566",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6225000752566",
@@ -3747,7 +3755,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعي جبنه سائل الشيدر\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6723000556813",
     brand: "Molto",
     source: "https://world.openfoodfacts.org/product/6723000556813",
@@ -3755,7 +3763,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Molto, and the catalogue name reads \"Molto mini king\". The verdict comes from the brand row BX75-002, not from this image.",
   },
-  {
+{
     gtin: "7622202205101",
     brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202205101",
@@ -3763,7 +3771,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dairy Milk, and the catalogue name reads \"Dairy milk hozel nut\". The verdict comes from the brand row MIG462-020, not from this image.",
   },
-  {
+{
     gtin: "7622202228322",
     brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202228322",
@@ -3771,7 +3779,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dairy Milk, and the catalogue name reads \"Dairy milk almond\". The verdict comes from the brand row MIG462-020, not from this image.",
   },
-  {
+{
     gtin: "7622202228360",
     brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202228360",
@@ -3779,7 +3787,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dairy Milk, and the catalogue name reads \"Dairy milk classic\". The verdict comes from the brand row MIG462-020, not from this image.",
   },
-  {
+{
     gtin: "7622202229619",
     brand: "Cadbury Dairy Milk",
     source: "https://world.openfoodfacts.org/product/7622202229619",
@@ -3787,7 +3795,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Dairy Milk, and the catalogue name reads \"Dairy milk hazelnut\". The verdict comes from the brand row MIG462-020, not from this image.",
   },
-  {
+{
     gtin: "7622202282775",
     brand: "Oreo",
     source: "https://world.openfoodfacts.org/product/7622202282775",
@@ -3795,7 +3803,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oreo, and the catalogue name reads \"oreo\". The verdict comes from the brand row BX77-001, not from this image.",
   },
-  {
+{
     gtin: "7622202310492",
     brand: "Oreo",
     source: "https://world.openfoodfacts.org/product/7622202310492",
@@ -3803,7 +3811,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oreo, and the catalogue name reads \"Oreo chocolate cream\". The verdict comes from the brand row BX77-001, not from this image.",
   },
-  {
+{
     gtin: "7622202831621",
     brand: "Oreo",
     source: "https://world.openfoodfacts.org/product/7622202831621",
@@ -3811,7 +3819,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oreo, and the catalogue name reads \"Oreo 6 psc\". The verdict comes from the brand row BX77-001, not from this image.",
   },
-  {
+{
     gtin: "7622210953001",
     brand: "Oreo",
     source: "https://world.openfoodfacts.org/product/7622210953001",
@@ -3819,7 +3827,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Oreo, and the catalogue name reads \"مثلما اوريو\". The verdict comes from the brand row BX77-001, not from this image.",
   },
-  {
+{
     gtin: "80914662",
     brand: "BigBabol",
     source: "https://world.openfoodfacts.org/product/80914662",
@@ -3827,7 +3835,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows BigBabol, and the catalogue name reads \"Big babol str\". The verdict comes from the brand row BX734-001, not from this image.",
   },
-  {
+{
     gtin: "8410379958109",
     brand: "Hero Delicia",
     source: "https://world.openfoodfacts.org/product/8410379958109",
@@ -3835,7 +3843,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Hero Delicia, and the catalogue name reads \"Hero baby nutradefence\". The verdict comes from the brand row BX309-002, not from this image.",
   },
-  {
+{
     gtin: "8445290249388",
     brand: "Nescafe",
     source: "https://world.openfoodfacts.org/product/8445290249388",
@@ -3843,7 +3851,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Nescafe, and the catalogue name reads \"نسكافيه\". The verdict comes from the brand row BX120-002, not from this image.",
   },
-  {
+{
     gtin: "8690504439325",
     brand: "Ulker",
     source: "https://world.openfoodfacts.org/product/8690504439325",
@@ -3851,7 +3859,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Ulker, and the catalogue name reads \"اولكر عيدان جبن ٢٥٠غم\". The verdict comes from the brand row BX59-003, not from this image.",
   },
-  {
+{
     gtin: "8990800022543",
     brand: "Mentos",
     source: "https://world.openfoodfacts.org/product/8990800022543",
@@ -3859,7 +3867,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Mentos, and the catalogue name reads \"Mentos mint\". The verdict comes from the brand row BX111-002, not from this image.",
   },
-  {
+{
     gtin: "8990800022550",
     brand: "Mentos",
     source: "https://world.openfoodfacts.org/product/8990800022550",
@@ -3867,7 +3875,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Mentos, and the catalogue name reads \"Mentos\". The verdict comes from the brand row BX111-002, not from this image.",
   },
-  {
+{
     gtin: "8990800022567",
     brand: "Mentos",
     source: "https://world.openfoodfacts.org/product/8990800022567",
@@ -3875,7 +3883,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Mentos, and the catalogue name reads \"Mentos grapo\". The verdict comes from the brand row BX111-002, not from this image.",
   },
-  {
+{
     gtin: "959722779278",
     brand: "Danone",
     source: "https://world.openfoodfacts.org/product/959722779278",
@@ -3883,7 +3891,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Danone, and the catalogue name reads \"danone greek\". The verdict comes from the brand row BX174-001, not from this image.",
   },
-  {
+{
     gtin: "6221029000138",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
@@ -3891,7 +3899,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلواني بيف برجر 16 قطعة\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
   },
-  {
+{
     gtin: "6221029000152",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
@@ -3899,7 +3907,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلوانى برجر 400\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
   },
-  {
+{
     gtin: "6221029100111",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
@@ -3907,7 +3915,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلواني بانيه الدجاج\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
   },
-  {
+{
     gtin: "6221029100159",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
@@ -3915,7 +3923,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلواني بانيه الدجاج الحار\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
   },
-  {
+{
     gtin: "6221029100210",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
@@ -3923,7 +3931,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلواني ناجتس الدجاج\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
   },
-  {
+{
     gtin: "6221029210162",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
@@ -3931,7 +3939,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلواني ستيك برجر\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
   },
-  {
+{
     gtin: "6221029210865",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
@@ -3939,7 +3947,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلواني ناجتس\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
   },
-  {
+{
     gtin: "6222014300035",
     brand: "Juhayna",
     source: "https://www.juhayna.com/ar/brands/",
@@ -3947,15 +3955,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Light Yogurt - Juhayna\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
   },
-  {
-    gtin: "6222014332814",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"جهينه بيور\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
+{
     gtin: "6222014334221",
     brand: "Juhayna",
     source: "https://www.juhayna.com/ar/brands/",
@@ -3963,79 +3963,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"جهينه عصير يوسفي\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
   },
-  {
-    gtin: "6222014334245",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"جهينه عصير مكس بيري\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6222014336164",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"جهينه عصير اناناس\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6222014336188",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Juhayna Apple Juice 1 Liter\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6222014350658",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Juhayna plain yogurt 5×1\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6222014354274",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Juhayna plaiin yogurt\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6222014354342",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Juhayna plain yogurt\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6223000350003",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Juhayna milk 🥛\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6223000350461",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Juhayna Mix vanilla milk\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
-    gtin: "6223000351482",
-    brand: "Juhayna",
-    source: "https://www.juhayna.com/ar/brands/",
-    readDate: '2026-12-19',
-    evidence: 'brand own product listing names this line',
-    note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"Juhayna plain yogurt\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX289-002, not from this link.",
-  },
-  {
+{
     gtin: "6223001820369",
     brand: "Koki",
     source: "https://www.koki.com.eg/koki-frozen-chicken.html",
@@ -4043,7 +3971,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"كوكي اوراك الدجاج مع بطاطس\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX301-002, not from this link.",
   },
-  {
+{
     gtin: "6223001822851",
     brand: "Koki",
     source: "https://www.koki.com.eg/koki-frozen-chicken.html",
@@ -4051,7 +3979,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"كوكي صدور دجاج بانيه 8 قطع علبة\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX301-002, not from this link.",
   },
-  {
+{
     gtin: "6223001824060",
     brand: "Koki",
     source: "https://www.koki.com.eg/koki-frozen-chicken.html",
@@ -4059,14 +3987,15 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"كوكي صدور دجاج بانيه\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX301-002, not from this link.",
   },
-  {
+{
     gtin: "6223007651783",
     brand: "Halwani Bros",
     source: "https://www.halwani.com/products-egypt/",
     readDate: '2026-12-19',
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. The brand's own product page lists the line the catalogue name carries (\"حلواني برجر 25\"), so the maker is named by the company and not by the shop listing. The verdict comes from the brand row BX52-004, not from this link.",
-  },  {
+  },
+{
     gtin: "6221029020112",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029020112",
@@ -4074,7 +4003,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني سوسيس كوكتيل بقري ٣٥٠ جرام\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029020617",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029020617",
@@ -4082,7 +4011,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني سجق شرقي ٣٥٠ جرام\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029040158",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029040158",
@@ -4090,7 +4019,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني اخوان لحم مفروم\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029040219",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029040219",
@@ -4098,7 +4027,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني كفتة بقري ٣٥٠ جرام\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029060415",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029060415",
@@ -4106,7 +4035,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني سمبوسك لحم\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029060514",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029060514",
@@ -4114,7 +4043,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني سمبوسك جبن\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029100319",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029100319",
@@ -4122,7 +4051,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني شيش طاووق\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029170114",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029170114",
@@ -4130,7 +4059,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني هوت دوج بقري مبرد\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029170213",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029170213",
@@ -4138,7 +4067,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني بيف فرانكفورتر مبرد\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029170756",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029170756",
@@ -4146,7 +4075,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني سجق شرقي ٩٠٠ جرام\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029170831",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029170831",
@@ -4154,7 +4083,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني هوت دوج بقري مجمد\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210230",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210230",
@@ -4162,7 +4091,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني كرانشي أجنحة الدجاج\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210254",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210254",
@@ -4170,7 +4099,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني دبوس الدجاج ٧٠٠ جرام\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210261",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210261",
@@ -4178,7 +4107,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني دبوس الدجاج الحار\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210278",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210278",
@@ -4186,7 +4115,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني اصابع الدجاج\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210285",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210285",
@@ -4194,7 +4123,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني هوت شوتس الدجاج\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210315",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210315",
@@ -4202,7 +4131,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني وجبة الدجاج\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210322",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210322",
@@ -4210,7 +4139,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني وجبة الدجاج الحارة\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210339",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210339",
@@ -4218,7 +4147,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني ستريبس الدجاج الحار\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210674",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210674",
@@ -4226,7 +4155,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني كوردن بلو\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210681",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210681",
@@ -4234,7 +4163,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني تشيكن كييف\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029210889",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029210889",
@@ -4242,7 +4171,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"حلواني ستريبس الدجاج الحار\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029500133",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029500133",
@@ -4250,7 +4179,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"Halawani Bros Plain Halawa\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6221029700557",
     brand: "Halwani Bros",
     source: "https://world.openfoodfacts.org/product/6221029700557",
@@ -4258,7 +4187,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Halwani Bros, and the catalogue name reads \"طحينه حلوانى وزن صافي ١٢٠ جرام\". The verdict comes from the brand row BX52-004, not from this image.",
   },
-  {
+{
     gtin: "6222035202608",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6222035202608",
@@ -4266,7 +4195,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"تايجر\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6222035232438",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6222035232438",
@@ -4274,7 +4203,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"تايجر شطه\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6222035262640",
     brand: "Tiger",
     source: "https://world.openfoodfacts.org/product/6222035262640",
@@ -4282,7 +4211,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Tiger, and the catalogue name reads \"تايجر كيتلي\". The verdict comes from the brand row BX52-001, not from this image.",
   },
-  {
+{
     gtin: "6223000498316",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000498316",
@@ -4290,7 +4219,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"Freska\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000553626",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000553626",
@@ -4298,7 +4227,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا صوابع\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000554371",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000554371",
@@ -4306,7 +4235,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000554401",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000554401",
@@ -4314,7 +4243,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000554432",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000554432",
@@ -4322,7 +4251,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000558102",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000558102",
@@ -4330,7 +4259,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فرسكا\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000558300",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000558300",
@@ -4338,7 +4267,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000558461",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000558461",
@@ -4346,7 +4275,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223000558492",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6223000558492",
@@ -4354,7 +4283,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا\". The verdict comes from the brand row BX75-006, not from this image.",
   },
-  {
+{
     gtin: "6223001822653",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001822653",
@@ -4362,7 +4291,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي ستريبس ٤٠٠ جرام علبة\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001822875",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001822875",
@@ -4370,7 +4299,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي ناجتس ٢٠ قطعة علبة\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001823520",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001823520",
@@ -4378,7 +4307,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي دبوس الدجاج\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001823537",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001823537",
@@ -4386,7 +4315,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي وجبة الدجاج مع بطاطس\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001823551",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001823551",
@@ -4394,7 +4323,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي دبوس الدجاج حارة\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001823568",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001823568",
@@ -4402,7 +4331,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي وجبة دجاج مع بطاطس حارة\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001824091",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001824091",
@@ -4410,7 +4339,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي ستريبس\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001824244",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001824244",
@@ -4418,7 +4347,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي ستريبس حار\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001824428",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001824428",
@@ -4426,7 +4355,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي بيف برجر ٢٠ قطعة\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001824497",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001824497",
@@ -4434,7 +4363,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي بيف هوت دوج ٣٠ قطعة\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001827597",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001827597",
@@ -4442,7 +4371,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي جولد وجبة فراخ\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001827603",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001827603",
@@ -4450,7 +4379,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي جولد تشيكن تندر\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001827627",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001827627",
@@ -4458,7 +4387,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي جولد هوت دوج\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001827641",
     brand: "Koki",
     source: "https://world.openfoodfacts.org/product/6223001827641",
@@ -4466,7 +4395,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Koki, and the catalogue name reads \"كوكي جولد جمبري\". The verdict comes from the brand row BX301-002, not from this image.",
   },
-  {
+{
     gtin: "6223001875208",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223001875208",
@@ -4474,7 +4403,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"عصير بيتي مانجو\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223001879114",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223001879114",
@@ -4482,7 +4411,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"بيتى عصير مانجو\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223001879121",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223001879121",
@@ -4490,7 +4419,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"بيتى عصير جوافة\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223001879145",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223001879145",
@@ -4498,7 +4427,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"بيتى عصير كوكتيل\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223007513579",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223007513579",
@@ -4506,7 +4435,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"عرض عصير بيتي باندل اتنين ووفر ١٠ ج\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223007523943",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223007523943",
@@ -4514,7 +4443,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"Beyti bee\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223007523950",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223007523950",
@@ -4522,7 +4451,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"Beyti bee\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223007525275",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223007525275",
@@ -4530,7 +4459,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"بيتي بلس برتقال\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223007526555",
     brand: "Beyti",
     source: "https://world.openfoodfacts.org/product/6223007526555",
@@ -4538,7 +4467,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Beyti, and the catalogue name reads \"عصير بيتي باندل عرض اتنين وفر ١٠ ج\". The verdict comes from the brand row BX289-001, not from this image.",
   },
-  {
+{
     gtin: "6223007527330",
     brand: "Almarai",
     source: "https://world.openfoodfacts.org/product/6223007527330",
@@ -4546,7 +4475,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Almarai, and the catalogue name reads \"المراعى،، 60 حم\". The verdict comes from the brand row BX284-005, not from this image.",
   },
-  {
+{
     gtin: "6224008853282",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853282",
@@ -4554,7 +4483,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم مفروم بقري ٣٥٠ جرام\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6224008853299",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853299",
@@ -4562,7 +4491,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم سجق شرقي ٣٥٠ جرام\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6224008853305",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853305",
@@ -4570,7 +4499,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم كفتة سيخ ٣٥٠ جرام\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6224008853312",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853312",
@@ -4578,7 +4507,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم برجر بقري ٤٠٠ جرام\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6224008853923",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853923",
@@ -4586,7 +4515,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم برجر جامبو ١.٥ كيلو\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6224008853930",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853930",
@@ -4594,7 +4523,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم سجق شرقي ٨٥٠ جرام\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6224008853954",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853954",
@@ -4602,7 +4531,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم كفتة سيخ\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6224008853978",
     brand: "Fresh Farm",
     source: "https://world.openfoodfacts.org/product/6224008853978",
@@ -4610,14 +4539,15 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Fresh Farm, and the catalogue name reads \"فريش فارم مفروم بقري\". The pack prints Fresh Farm; Fresh Electric is the company behind it. The verdict comes from the brand row BX446-001, not from this image.",
   },
-  {
+{
     gtin: "6770399669327",
     brand: "Freska",
     source: "https://world.openfoodfacts.org/product/6770399669327",
     readDate: '2026-12-19',
     evidence: 'pack front image, read visually',
     note: "Catalogue row had no brand. The brand is printed on the pack: the front image for this barcode shows Freska, and the catalogue name reads \"فريسكا بوندوق\". The verdict comes from the brand row BX75-006, not from this image.",
-  },  {
+  },
+{
     gtin: "111404432448",
     brand: "Dina Farms",
     source: "https://world.openfoodfacts.org/product/111404432448",
@@ -4625,7 +4555,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dina Farms, and the record for this barcode is cited. The verdict comes from the brand row BX285-004, not from this link.",
   },
-  {
+{
     gtin: "204100124165",
     brand: "Scrunch",
     source: "https://world.openfoodfacts.org/product/204100124165",
@@ -4633,7 +4563,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Scrunch, and the record for this barcode is cited. The verdict comes from the brand row BX461-001, not from this link.",
   },
-  {
+{
     gtin: "214402592647",
     brand: "HoHos",
     source: "https://world.openfoodfacts.org/product/214402592647",
@@ -4641,7 +4571,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints HoHos, and the record for this barcode is cited. The verdict comes from the brand row BX75-003, not from this link.",
   },
-  {
+{
     gtin: "292633001619",
     brand: "Heinz",
     source: "https://spinneys-egypt.com/en/product/heinz-ketchup-grill-flavor-doy-pack-125g",
@@ -4649,7 +4579,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Heinz, and the record for this barcode is cited. The verdict comes from the brand row BX78-002, not from this link.",
   },
-  {
+{
     gtin: "515910555057",
     brand: "Bake Rolz",
     source: "https://spinneys-egypt.com/en/product/412156",
@@ -4657,7 +4587,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Bake Rolz, and the record for this barcode is cited. The verdict comes from the brand row BX75-005, not from this link.",
   },
-  {
+{
     gtin: "6221000006036",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6221000006036",
@@ -4665,7 +4595,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6221024002052",
     brand: "Vitrac",
     source: "https://spinneys-egypt.com/en/product/vitrac-apricot-jam-430-gm-spinneys",
@@ -4673,7 +4603,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Vitrac, and the record for this barcode is cited. The verdict comes from the brand row BX88-001, not from this link.",
   },
-  {
+{
     gtin: "6221024120237",
     brand: "Vitrac",
     source: "https://spinneys-egypt.com/en/product/vitrac-carob-syrup-650-ml",
@@ -4681,7 +4611,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Vitrac, and the record for this barcode is cited. The verdict comes from the brand row BX88-001, not from this link.",
   },
-  {
+{
     gtin: "6221031006180",
     brand: "Cheetos",
     source: "https://world.openfoodfacts.org/product/6221031006180",
@@ -4689,7 +4619,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Cheetos, and the record for this barcode is cited. The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: "6221031006388",
     brand: "Cheetos",
     source: "https://world.openfoodfacts.org/product/6221031006388",
@@ -4697,7 +4627,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Cheetos, and the record for this barcode is cited. The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: "6221031006395",
     brand: "Cheetos",
     source: "https://world.openfoodfacts.org/product/6221031006395",
@@ -4705,7 +4635,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Cheetos, and the record for this barcode is cited. The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: "6221031006463",
     brand: "Cheetos",
     source: "https://world.openfoodfacts.org/product/6221031006463",
@@ -4713,7 +4643,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Cheetos, and the record for this barcode is cited. The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: "6221031496400",
     brand: "Cheetos",
     source: "https://world.openfoodfacts.org/product/6221031496400",
@@ -4721,7 +4651,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Cheetos, and the record for this barcode is cited. The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: "6221134032468",
     brand: "Bounty",
     source: "https://world.openfoodfacts.org/product/6221134032468",
@@ -4729,7 +4659,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Bounty, and the record for this barcode is cited. The verdict comes from the brand row BX260-003, not from this link.",
   },
-  {
+{
     gtin: "6221333000732",
     brand: "Doritos",
     source: "https://spinneys-egypt.com/en/product/tortilla-chips-w-flaming-hot-70g",
@@ -4737,7 +4667,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Doritos, and the record for this barcode is cited. The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: "6221333003726",
     brand: "Cheetos",
     source: "https://world.openfoodfacts.org/product/6221333003726",
@@ -4745,7 +4675,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Cheetos, and the record for this barcode is cited. The verdict comes from the brand row undefined, not from this link.",
   },
-  {
+{
     gtin: "6222020803155",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6222020803155",
@@ -4753,7 +4683,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6222020804558",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6222020804558",
@@ -4761,7 +4691,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6222024103459",
     brand: "Ulker",
     source: "https://spinneys-egypt.com/en/product/product-1513",
@@ -4769,7 +4699,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Ulker, and the record for this barcode is cited. The verdict comes from the brand row BX59-003, not from this link.",
   },
-  {
+{
     gtin: "6222024103480",
     brand: "Ulker",
     source: "https://spinneys-egypt.com/en/product/ulker-tamr-27g",
@@ -4777,7 +4707,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Ulker, and the record for this barcode is cited. The verdict comes from the brand row BX59-003, not from this link.",
   },
-  {
+{
     gtin: "6223000204832",
     brand: "Panda",
     source: "https://world.openfoodfacts.org/product/6223000204832",
@@ -4785,7 +4715,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Panda, and the record for this barcode is cited. The verdict comes from the brand row BX43-002, not from this link.",
   },
-  {
+{
     gtin: "6223000204870",
     brand: "Panda",
     source: "https://world.openfoodfacts.org/product/6223000204870",
@@ -4793,7 +4723,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Panda, and the record for this barcode is cited. The verdict comes from the brand row BX43-002, not from this link.",
   },
-  {
+{
     gtin: "6223000204948",
     brand: "Panda",
     source: "https://world.openfoodfacts.org/product/6223000204948",
@@ -4801,7 +4731,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Panda, and the record for this barcode is cited. The verdict comes from the brand row BX43-002, not from this link.",
   },
-  {
+{
     gtin: "6223000204962",
     brand: "Panda",
     source: "https://world.openfoodfacts.org/product/6223000204962",
@@ -4809,7 +4739,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Panda, and the record for this barcode is cited. The verdict comes from the brand row BX43-002, not from this link.",
   },
-  {
+{
     gtin: "6223000204979",
     brand: "Panda",
     source: "https://world.openfoodfacts.org/product/6223000204979",
@@ -4817,7 +4747,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Panda, and the record for this barcode is cited. The verdict comes from the brand row BX43-002, not from this link.",
   },
-  {
+{
     gtin: "6223000204993",
     brand: "Panda",
     source: "https://world.openfoodfacts.org/product/6223000204993",
@@ -4825,7 +4755,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Panda, and the record for this barcode is cited. The verdict comes from the brand row BX43-002, not from this link.",
   },
-  {
+{
     gtin: "6223000410097",
     brand: "Lion",
     source: "https://spinneys-egypt.com/en/product/lion-potato-chips-with-chili-lemon-88-98g-471883",
@@ -4833,7 +4763,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Lion, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223000411087",
     brand: "Lion",
     source: "https://spinneys-egypt.com/en/product/lion-zigz-potato-chips-w-chili-lemon-55-65g",
@@ -4841,7 +4771,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Lion, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223000411094",
     brand: "Lion",
     source: "https://www.americanafoods.com/product-category/snacks/potato-chips/ ; https://spinneys-egypt.com/en/product/lion-zigz-potato-chips-w-spiced-cheese-55-65g",
@@ -4849,7 +4779,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints ZIGZ, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223000411476",
     brand: "Lion",
     source: "https://www.americanafoods.com/product-category/snacks/potato-chips/ ; https://spinneys-egypt.com/en/product/lion-zigz-potato-chips-w-spices-55-65g",
@@ -4857,7 +4787,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints ZIGZ, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223000415375",
     brand: "Lion",
     source: "https://www.americanafoods.com/product-category/snacks/potato-chips/ ; https://spinneys-egypt.com/en/product/lion-zigz-potato-chips-w-tomato-jalapeno-55-65g",
@@ -4865,7 +4795,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints ZIGZ, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223000417454",
     brand: "Lion",
     source: "https://spinneys-egypt.com/en/product/412914",
@@ -4873,7 +4803,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Lion, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223000417850",
     brand: "Lion",
     source: "https://spinneys-egypt.com/en/product/lion-potato-chips-with-kebab-55-65g",
@@ -4881,7 +4811,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Lion, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223000418079",
     brand: "Lion",
     source: "https://spinneys-egypt.com/en/product/lion-potato-chips-with-chicken-55-65g",
@@ -4889,7 +4819,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Lion, and the record for this barcode is cited. The verdict comes from the brand row BX269-002, not from this link.",
   },
-  {
+{
     gtin: "6223001086017",
     brand: "Dreem",
     source: "https://world.openfoodfacts.org/product/6223001086017",
@@ -4897,7 +4827,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: "6223001089117",
     brand: "Dreem",
     source: "https://world.openfoodfacts.org/product/6223001089117",
@@ -4905,7 +4835,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: "6223001089254",
     brand: "Dreem",
     source: "https://world.openfoodfacts.org/product/6223001089254",
@@ -4913,7 +4843,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: "6223001342205",
     brand: "Glade",
     source: "https://spinneys-egypt.com/en/product/glade-air-freshner-spray-multie-lavender-460ml",
@@ -4921,7 +4851,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Glade, and the record for this barcode is cited. The verdict comes from the brand row BX242-001, not from this link.",
   },
-  {
+{
     gtin: "6223001877172",
     brand: "Almarai",
     source: "https://spinneys-egypt.com/en/product/339592",
@@ -4929,7 +4859,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Almarai, and the record for this barcode is cited. The verdict comes from the brand row BX284-005, not from this link.",
   },
-  {
+{
     gtin: "6223002611423",
     brand: "Shahd",
     source: "https://world.openfoodfacts.org/product/6223002611423",
@@ -4937,7 +4867,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Shahd, and the record for this barcode is cited. The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: "6223002611577",
     brand: "Shahd",
     source: "https://world.openfoodfacts.org/product/6223002611577",
@@ -4945,7 +4875,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Shahd, and the record for this barcode is cited. The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: "6223002612611",
     brand: "Shahd",
     source: "https://world.openfoodfacts.org/product/6223002612611",
@@ -4953,7 +4883,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Shahd, and the record for this barcode is cited. The verdict comes from the brand row BX427-003, not from this link.",
   },
-  {
+{
     gtin: "6223003941444",
     brand: "Dreem",
     source: "https://world.openfoodfacts.org/product/6223003941444",
@@ -4961,7 +4891,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: "6223003943158",
     brand: "Dreem",
     source: "https://world.openfoodfacts.org/product/6223003943158",
@@ -4969,7 +4899,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: "6223003943363",
     brand: "Dreem",
     source: "https://world.openfoodfacts.org/product/6223003943363",
@@ -4977,7 +4907,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: "6223003943882",
     brand: "Dreem",
     source: "https://spinneys-egypt.com/en/product/dreem-corn-flour-240gm",
@@ -4985,7 +4915,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Dreem, and the record for this barcode is cited. The verdict comes from the brand row BX262-001, not from this link.",
   },
-  {
+{
     gtin: "6223004224522",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6223004224522",
@@ -4993,7 +4923,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6223004224546",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6223004224546",
@@ -5001,7 +4931,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6223004224553",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6223004224553",
@@ -5009,7 +4939,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6223004224683",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6223004224683",
@@ -5017,7 +4947,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6223004226397",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6223004226397",
@@ -5025,7 +4955,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6223004226472",
     brand: "Paradise Fun",
     source: "https://world.openfoodfacts.org/product/6223004226472",
@@ -5033,7 +4963,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Paradise, and the record for this barcode is cited. The verdict comes from the brand row BX726-026, not from this link.",
   },
-  {
+{
     gtin: "6223004760211",
     brand: "Abu Auf",
     source: "https://spinneys-egypt.com/en/product/abu-auf-instant-coffee-gold-45-gm",
@@ -5041,7 +4971,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Abu Auf, and the record for this barcode is cited. The verdict comes from the brand row BX283-001, not from this link.",
   },
-  {
+{
     gtin: "6223005594709",
     brand: "taw taw",
     source: "https://world.openfoodfacts.org/product/6223005594709",
@@ -5049,7 +4979,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints TAW TAW, and the record for this barcode is cited. The verdict comes from the brand row BX541-100, not from this link.",
   },
-  {
+{
     gtin: "6223006711501",
     brand: "Kellogg's",
     source: "https://spinneys-egypt.com/en/product/product-713",
@@ -5057,7 +4987,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Kellogg's, and the record for this barcode is cited. The verdict comes from the brand row BX52-006, not from this link.",
   },
-  {
+{
     gtin: "6224000060152",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060152",
@@ -5065,7 +4995,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060206",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060206",
@@ -5073,7 +5003,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060237",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060237",
@@ -5081,7 +5011,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060244",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060244",
@@ -5089,7 +5019,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060534",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060534",
@@ -5097,7 +5027,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060558",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060558",
@@ -5105,7 +5035,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060572",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060572",
@@ -5113,7 +5043,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060596",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060596",
@@ -5121,7 +5051,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000060602",
     brand: "Deli",
     source: "https://world.openfoodfacts.org/product/6224000060602",
@@ -5129,7 +5059,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Dili, and the record for this barcode is cited. The verdict comes from the brand row BX447-001, not from this link.",
   },
-  {
+{
     gtin: "6224000625511",
     brand: "Atyab",
     source: "https://world.openfoodfacts.org/product/6224000625511",
@@ -5137,7 +5067,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Atyab, and the record for this barcode is cited. The verdict comes from the brand row BX76-002, not from this link.",
   },
-  {
+{
     gtin: "6224000625757",
     brand: "Atyab",
     source: "https://world.openfoodfacts.org/product/6224000625757",
@@ -5145,7 +5075,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Atyab, and the record for this barcode is cited. The verdict comes from the brand row BX76-002, not from this link.",
   },
-  {
+{
     gtin: "6224000625771",
     brand: "Atyab",
     source: "https://world.openfoodfacts.org/product/6224000625771",
@@ -5153,7 +5083,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Atyab, and the record for this barcode is cited. The verdict comes from the brand row BX76-002, not from this link.",
   },
-  {
+{
     gtin: "6224000625788",
     brand: "Atyab",
     source: "https://world.openfoodfacts.org/product/6224000625788",
@@ -5161,7 +5091,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Atyab, and the record for this barcode is cited. The verdict comes from the brand row BX76-002, not from this link.",
   },
-  {
+{
     gtin: "6224000625795",
     brand: "Atyab",
     source: "https://world.openfoodfacts.org/product/6224000625795",
@@ -5169,7 +5099,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Atyab, and the record for this barcode is cited. The verdict comes from the brand row BX76-002, not from this link.",
   },
-  {
+{
     gtin: "6224007330258",
     brand: "Atyab",
     source: "https://world.openfoodfacts.org/product/6224007330258",
@@ -5177,7 +5107,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "pack front image, read visually",
     note: "Catalogue row had no brand. The pack prints Atyab, and the record for this barcode is cited. The verdict comes from the brand row BX76-002, not from this link.",
   },
-  {
+{
     gtin: "6224008637059",
     brand: "Lamar",
     source: "https://spinneys-egypt.com/en/product/lamar-milk-with-chocolate-200-ml",
@@ -5185,7 +5115,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Lamar, and the record for this barcode is cited. The verdict comes from the brand row BX82-001, not from this link.",
   },
-  {
+{
     gtin: "6224008709930",
     brand: "Obour Land",
     source: "https://spinneys-egypt.com/en/product/obour-land-milk-full-cream-500ml",
@@ -5193,7 +5123,7 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Obour Land, and the record for this barcode is cited. The verdict comes from the brand row BX284-001, not from this link.",
   },
-  {
+{
     gtin: "754444044112",
     brand: "Snickers",
     source: "https://spinneys-egypt.com/en/product/snickers-wafer-roll-w-peanuts-25gm",
@@ -5201,11 +5131,12 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Snickers, and the record for this barcode is cited. The verdict comes from the brand row BX67-002, not from this link.",
   },
-  {
+{
     gtin: "7622202304774",
     brand: "Cadbury Dairy Milk",
     source: "https://spinneys-egypt.com/en/product/cadbury-milk-chocolate-bubbly-87-g",
     readDate: '2026-12-19',
     evidence: "retailer listing naming the brand",
     note: "Catalogue row had no brand. The pack prints Cadbury Dairy Milk, and the record for this barcode is cited. The verdict comes from the brand row BX77-002, not from this link.",
-  },]
+  },
+]
