@@ -93,6 +93,23 @@ def earliest_seats(slot):
     return None
 
 
+def read_iso_of(doc):
+    """The exact time a baseline was read, as the refresh wrote it, or '' when it did not record one."""
+    value = (doc or {}).get("readAt")
+    return value.strip() if isinstance(value, str) else ""
+
+
+def earliest_iso(values):
+    """The earlier of the recorded read times, compared as instants when they parse and as text when they do not."""
+    usable = [v for v in values if v]
+    if not usable:
+        return ""
+    try:
+        return min(usable, key=lambda v: dt.datetime.fromisoformat(v))
+    except ValueError:
+        return min(usable)
+
+
 def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
     agg = {}
     missing_en = 0
@@ -160,6 +177,12 @@ def build_rows(gobus_doc, sj_doc, travel_date, read_date, pair_en):
             # without the field - never 0, because 0 means sold out.
             "seatsAvailable": earliest_seats(slot),
         })
+        # The read time of the source this row came from, with its zone, beside the day it already publishes.
+        # Taken from the baseline's own readAt, which the refresh writes when it reads; a baseline that carries
+        # no readAt publishes no ISO rather than a time nobody recorded.
+        iso = read_iso_of(gb_doc if operator == GB else sj_doc)
+        if iso:
+            rows[-1]["priceFetchedAtIso"] = iso
     rows.sort(key=lambda r: (r["originAr"] or "", r["destinationAr"] or "", r["serviceClass"] or ""))
     return rows, missing_en
 
@@ -184,7 +207,7 @@ def write_chunks(repo, rows, travel_date, prev_date):
     return origins
 
 
-def write_index(repo, idx_path, idx, rows, origins, travel_date, read_date, note):
+def write_index(repo, idx_path, idx, rows, origins, travel_date, read_date, note, fetched_at_iso=""):
     buses = idx["buses"]
     buses["dates"] = [travel_date]
     buses["total"] = len(rows)
@@ -192,10 +215,16 @@ def write_index(repo, idx_path, idx, rows, origins, travel_date, read_date, note
         "travelDate": travel_date, "fetchedAt": read_date,
         "fetchedFrom": read_date, "fetchedTo": read_date,
         "total": len(rows), "origins": origins}}
+    if fetched_at_iso:
+        buses["sets"][travel_date]["fetchedAtIso"] = fetched_at_iso
     buses["note"] = note
     meta = idx["meta"]
     meta.setdefault("sets", {})["buses"] = {"travelDate": travel_date, "fetchedAt": read_date,
                                             "fetchedFrom": read_date, "fetchedTo": read_date}
+    # The set is only as fresh as its oldest read: the two operators are read at two times, so the set-level
+    # field states the earlier one and no screen can claim the whole set is newer than its oldest row.
+    if fetched_at_iso:
+        meta["sets"]["buses"]["fetchedAtIso"] = fetched_at_iso
     meta["sets"]["busesByDate"] = {travel_date: meta["sets"]["buses"]}
     meta["travelDateBuses"] = travel_date
     meta["fetchedAtBuses"] = read_date
@@ -335,7 +364,8 @@ def main():
             "screen opens on the newest day we hold." % (args.travel_date, args.read_date))
 
     origins = write_chunks(args.repo, rows, args.travel_date, prev_date)
-    write_index(args.repo, idx_path, idx, rows, origins, args.travel_date, args.read_date, note)
+    set_iso = earliest_iso([read_iso_of(gb_doc), read_iso_of(sj_doc)])
+    write_index(args.repo, idx_path, idx, rows, origins, args.travel_date, args.read_date, note, set_iso)
     dates_path = write_test_set_dates(args.repo, idx, args.travel_date, args.read_date)
     write_fare_coverage(args.repo, rows, args.travel_date, args.read_date)
     write_operators(args.repo, rows, args.travel_date)

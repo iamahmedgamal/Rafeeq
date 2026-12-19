@@ -63,6 +63,12 @@ def hhmm(value):
     return "%s:%s" % (m.group(1), m.group(2)) if m else None
 
 
+def read_iso_of(doc):
+    """The exact time the baseline was read, as the refresh wrote it, or '' when it did not record one."""
+    value = (doc or {}).get("readAt")
+    return value.strip() if isinstance(value, str) else ""
+
+
 def build_rows(doc, travel_date, read_date, stations, classes, divisor):
     rows, missing = [], 0
     for trip in doc.get("trips", []):
@@ -103,6 +109,11 @@ def build_rows(doc, travel_date, read_date, stations, classes, divisor):
             "departAr": hhmm(trip.get("depart")),
             "arriveAr": hhmm(trip.get("arrive")),
         })
+        # The read time of this baseline, with its zone, beside the day the row already publishes. No readAt in
+        # the baseline means no ISO field: a time nobody recorded is not published.
+        iso = read_iso_of(doc)
+        if iso:
+            rows[-1]["priceFetchedAtIso"] = iso
     rows.sort(key=lambda r: (r["originAr"] or "", r["destinationAr"] or "", r["trainNumber"] or "", r["departAr"] or ""))
     return rows, missing
 
@@ -159,6 +170,8 @@ def main():
     meta = idx["meta"]
     meta.setdefault("sets", {})["trains"] = {"travelDate": args.travel_date, "fetchedAt": args.read_date,
                                              "fetchedFrom": args.read_date, "fetchedTo": args.read_date}
+    if read_iso_of(doc):
+        meta["sets"]["trains"]["fetchedAtIso"] = read_iso_of(doc)
     meta["travelDateTrains"] = args.travel_date
     meta["fetchedAtTrains"] = args.read_date
     meta["trainsNote"] = note
