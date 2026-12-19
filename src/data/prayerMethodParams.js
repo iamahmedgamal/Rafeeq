@@ -57,11 +57,57 @@ export const PRAYER_METHOD_PARAMS = {
 // The parameters for one method, or null when the method is not one the device can compute. A row
 // without an angle at all (15, 99) has nothing to compute with, so it is refused here rather than
 // reaching the arithmetic and answering something plausible.
+//
+// The panel can publish a correction to any of these rows (19 Dec 2026, kind prayerMethod in
+// utils/appContent.js): the authority moves an angle or adds a precaution minute, and the device should
+// compute the new figure without waiting for a release. A correction is applied only over a method this
+// build ships, and only in the shape the arithmetic reads: an Isha is an angle or a count of minutes,
+// never both, so publishing one form clears the other instead of leaving the older one to win.
+let OVERRIDES = {}
+const OFFSET_KEYS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
+const offsetKey = prayer => 'offset' + prayer
+
+function mergeOverride(row, patch) {
+  if (!patch) return row
+  const next = { ...row }
+  for (const [field, value] of Object.entries(patch)) {
+    if (field.startsWith('offset')) continue
+    next[field] = value
+  }
+  if (Number.isFinite(patch.ishaMinutes)) delete next.ishaAngle
+  if (Number.isFinite(patch.ishaAngle)) delete next.ishaMinutes
+  if (Number.isFinite(patch.maghribMinutes)) delete next.maghribAngle
+  const offsets = { ...(row.offsets || {}) }
+  for (const prayer of OFFSET_KEYS) {
+    const value = patch[offsetKey(prayer)]
+    if (Number.isInteger(value)) { if (value === 0) delete offsets[prayer]; else offsets[prayer] = value }
+  }
+  if (Object.keys(offsets).length) next.offsets = offsets
+  else delete next.offsets
+  return next
+}
+
+// What the panel published, already validated by utils/appContent.js. Passing nothing clears it, which is
+// what a withdrawn publication does.
+export function setPrayerMethodOverrides(map) {
+  const clean = {}
+  for (const [id, patch] of Object.entries(map && typeof map === 'object' ? map : {})) {
+    const method = Number(id)
+    const shipped = PRAYER_METHOD_PARAMS[method]
+    if (!shipped || shipped.local === false || !patch || typeof patch !== 'object') continue
+    clean[method] = patch
+  }
+  OVERRIDES = clean
+}
+
+export function prayerMethodOverrides() { return OVERRIDES }
+
 export function prayerMethodParams(method) {
   const id = Number(method)
   if (!Number.isFinite(id)) return null
-  const row = PRAYER_METHOD_PARAMS[id]
-  if (!row || row.local === false) return null
+  const shipped = PRAYER_METHOD_PARAMS[id]
+  if (!shipped || shipped.local === false) return null
+  const row = mergeOverride(shipped, OVERRIDES[id])
   if (!Number.isFinite(row.fajrAngle)) return null
   if (!Number.isFinite(row.ishaAngle) && !Number.isFinite(row.ishaMinutes)) return null
   return row
