@@ -294,11 +294,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <p className={ready?'text-emerald':'text-slate-600 dark:text-slate-300'}>{gone?ts('فيه حالة اتحذفت من الخدمة. افتحها وراجع الأوراق الأول.'):ready?ts('أوراقك كلها متعلّم عليها. راجع الرسوم قبل الدفع، لأنها بتتغير.'):ts('لسه ناقصك {count} {documents} من الأوراق المطلوبة. التفاصيل تحت.', {count: n, documents: n>10?ts('ورقة'):ts('ورق')})}</p>
         </section>})()}
       {!rows.length&&<EmptyState title={ts("مفيش مشاوير لسه.")} description={ts("افتح أي مصلحة، اختار اللي عايز تعمله، واضغط «ضيف لمشاويري».")} action={<button type="button" onClick={()=>setView('list')} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">{ts('افتح المصالح')}</button>}/>}
-      {rows.map(({t,s,v})=>{const ds=docsOf(s,v),done=ds.filter((_,i)=>docHave[dk(s,v,i)]).length,f=feesOf(s,v)[t.fee]||feesOf(s,v)[0]
+      {rows.map(({t,s,v})=>{const ds=docsOf(s,v),uncond=ds.map((_,i)=>i).filter(i=>!docIf(docsRaw(s,v)[i])),done=uncond.filter(i=>docHave[dk(s,v,i)]).length,f=feesOf(s,v)[t.fee]||feesOf(s,v)[0]
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
           <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
           {(()=>{const fr=tripFeeRows(f,t.feePicked===false&&feesOf(s,v).length>1);return <>
-            <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?ts('مش محسوبة للحالة المحذوفة'):ts('{done} من {total}', {done: done, total: ds.length})}</p>
+            <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?ts('مش محسوبة للحالة المحذوفة'):ts('{done} من {total}', {done: done, total: uncond.length})}</p>
             <p data-testid="trip-fee-amount" className="text-xs text-slate-500">الرسوم: {fr&&fr.amount?fr.amount:ts('غير معلنة')}{fr&&fr.tag?` · ${fr.tag}`:''}</p>
             {fr&&fr.variant&&<p data-testid="trip-fee-category" className="text-xs text-slate-500">الفئة: {fr.variant}{fr.defaultVariant?ts(' (الافتراضية)'):''}</p>}
           </>})()}
@@ -480,6 +480,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   </button>
                 </li>)}
               </ul>
+              {!!(cur.docsSource||'').trim()&&<p data-testid="service-docs-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('مصدر القايمة: ')}{cur.docsSource}</p>}
               {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':ts('المصدر: '))}{n.title}{lang==='en'?' on ':ts(' · آخر مراجعة ')}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
               {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">أوراق زيادة لحالتك ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
                   <button type="button" aria-pressed={r.checked} aria-label={ts('علّم على الورقة')} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-h-11 min-w-11 shrink-0 items-start justify-center pt-1">

@@ -184,6 +184,14 @@ export const PAPER_FEES = {
 //   note   — a sentence about the service (what the page does not list), not something to bring
 // Anything the rules cannot place stays unknown, and the page keeps saying it has no published source.
 export const PAPER_RULES = [
+  // 19 Dec: split lines that carry a published price, and the two guards for a card the person already holds.
+  // Every rule is anchored to the exact line text produced by the split.
+  { kind: 'issued', serviceId: 'marriage-doc', match: /^\s*قسيمة الزواج(?: أو الطلاق)?\s*$/ },
+  { kind: 'issued', serviceId: 'birth-cert', match: /^\s*شهادات ميلاد الأطفال\s*$/ },
+  { kind: 'issued', serviceId: 'death-cert', match: /^\s*شهادات الوفاة\s*$/ },
+  { kind: 'issued', serviceId: 'skill-measure-cert', match: /^\s*شهادة قياس مستوى المهارة(?: وترخيص مزاولة الحرفة)?\s*$/ },
+  { kind: 'issued', match: /^\s*بطاقة الرقم القومي القديمة\s*$/ },
+  { kind: 'issued', match: /^\s*بطاقة الرقم القومي القديمة \(مركز خدمات مصر\)\s*\.?\s*$/ },
   // 19 Dec: one anchored rule, tested against every catalogue doc line — it moves exactly two lines
   // (dg-d586f7cd, dg-33434c39), both of which read «الهوية الشخصية» and nothing else.
   { kind: 'issued', serviceId: 'id-card', match: /^\s*الهوية الشخصية\s*$/ },

@@ -58,6 +58,24 @@ test('the services still waiting for the map are the ones listed, and the list o
   assert.deepEqual(waiting, [])
 })
 
+// The rule the map exists for, checked from the catalogue side: every service that shows a document line must have a
+// map entry, and that entry must carry exactly the lines the service shows. Removing a service's entry - not just a
+// line inside it - fails here, which is the regression the line-level checks above cannot see.
+test('every service that shows document lines has a map entry that covers them', () => {
+  const missing = [], uncovered = []
+  for (const row of BUILTIN) {
+    const docs = docsOf(row)
+    if (!docs.length) continue
+    const entry = MAP[row.id]
+    if (!entry) { missing.push(row.id); continue }
+    if (entry.screenKept) continue
+    const kept = keptOf(row.id)
+    if (kept.length !== docs.length || !kept.every(t => docs.includes(t))) uncovered.push(row.id)
+  }
+  assert.deepEqual(missing, [], 'a service shows lines but has no entry in the map: ' + missing.join(', '))
+  assert.deepEqual(uncovered, [], 'the map does not carry exactly the lines the service shows: ' + uncovered.join(', '))
+})
+
 test('the bundled module is the map, byte for byte', async () => {
   const mod = (await import('../src/data/serviceSourceMap.js')).default
   assert.deepEqual(mod, map, 'serviceSourceMap.js drifted from serviceSourceMap.json - run npm run seo')
