@@ -5300,4 +5300,12 @@ export const PRODUCT_BRAND_FROM_SOURCE = [
     evidence: 'brand own product listing names this line',
     note: "Catalogue row had no brand. Americana's own product portfolio for Egypt lists \"Americana Chips - Barbeque\" under its potato chips, and the catalogue name reads \"امريكانا شيبس باربكيو\". The verdict comes from the brand row BX312-004, not from this page.",
   },
+{
+    gtin: "6223006520776",
+    brand: "Obour Land",
+    source: "https://obourland.com/product/soft-cheese-with-cheddar-cheese-500gm",
+    readDate: '2026-12-19',
+    evidence: 'brand own product listing names this line',
+    note: "Catalogue row had no brand. Obour Land's own product page lists \"Soft cheese with Cheddar Cheese 500gm (Size 500 gm x 12; Flavor: Cheddar)\", and the catalogue name reads \"عبورلاند جبنة شيدر 500جرام بلتيتن\". The verdict comes from the brand row BX284-001, not from this page.",
+  },
 ]
