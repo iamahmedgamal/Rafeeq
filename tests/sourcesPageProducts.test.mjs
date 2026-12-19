@@ -20,8 +20,10 @@ test('the product and brand counts are pinned to the data', () => {
   // One more row landed with the 19 December source-audit pass; the number follows the rows, never the other way round.
   // 19 Dec 2026: the Dixie Mills duplicate retired into one row (BX736-001 -> BX320-003 through retired_into), so
   // 2,585 became 2,584 - 2,583 corpus rows plus the one Open Food Facts summary row. The number follows the rows.
-  assert.equal(data.brands.length, 2584)
-  assert.equal(data.brands.filter(r => r.read).length, 2584)
+  // Later the same day four more duplicate rows merged into one each (Friska/Freska, Betty/Beyti and two more), so
+  // 2,584 became 2,580 - 2,579 corpus rows plus the one Open Food Facts summary row. The number follows the rows.
+  assert.equal(data.brands.length, 2580)
+  assert.equal(data.brands.filter(r => r.read).length, 2580)
   // No brand is left without a page: «صنع في مصر» and «السركه» used to print none because their first
   // source was a plain-http page on a host that also answers over https (badawygroup.net,
   // expoegypt.gov.eg). Both were switched to https on 17 December 2026 and read live, so the sources
