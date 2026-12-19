@@ -17,6 +17,8 @@ export const PACK_LABELS = Object.freeze({
   transitData: 'بيانات المواصلات',
   intercityData: 'بيانات السفر بين المحافظات',
   cardTemplates: 'البطاقات اليومية',
+  profileAssets: 'ملفات البروفايل',
+  customAvatars: 'أفاتار مخصصة',
 })
 
 const PACK_LABELS_EN = Object.freeze({
@@ -27,7 +29,9 @@ const PACK_LABELS_EN = Object.freeze({
   services: 'Government services',
   transitData: 'Transport data',
   intercityData: 'Intercity travel data',
-  cardTemplates: 'Daily cards'
+  cardTemplates: 'Daily cards',
+  profileAssets: 'Profile assets',
+  customAvatars: 'Custom avatars'
 })
 export const packLabel = (name, lang = 'ar') => (lang === 'en' ? PACK_LABELS_EN[name] : PACK_LABELS[name]) || name
 

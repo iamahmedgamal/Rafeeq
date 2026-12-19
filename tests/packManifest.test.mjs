@@ -68,5 +68,8 @@ test('every class the client knows is named here', () => {
   // cardTemplates joined on 17 Dec 2026: the daily cards the owner edits in the studio had no class of their own, so
   // they only ever reached a device through the six-hour Firestore read. Muse asked for the class; the guard keeps its
   // meaning - this list is every class the client knows, and a class added anywhere else has to be added here too.
-  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'intercityData', 'prayerCard', 'services', 'transitData'])
+  // profileAssets and customAvatars joined on 19 Dec 2026 by the owner's decision: the app reads the studio
+  // assets and the custom avatar list off this channel, not off settings/*, so the class has to exist for the
+  // publish to carry it. The guard keeps its meaning: a class added anywhere else is added here too.
+  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'customAvatars', 'intercityData', 'prayerCard', 'profileAssets', 'services', 'transitData'])
 })

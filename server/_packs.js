@@ -31,7 +31,11 @@ export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData']
 // The published settings documents that travel as packs. `cardTemplates` is here because the daily cards the owner
 // edits in the studio are the one document the native reader already reads off this channel: without a class of its
 // own it never left Firestore, so a card edit waited for the six-hour read on the device instead of minutes.
-export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'prayerCard']
+// `profileAssets` and `customAvatars` (19 Dec 2026): the app reads the studio assets and the custom avatar list
+// off this channel, not off settings/*, so a document that never travels as a pack leaves the catalogue on the
+// device empty and the screen that shows it hidden. A name the device has not been taught yet is skipped by its
+// own id gate, so publishing these costs nothing until that reader lands.
+export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'prayerCard', 'profileAssets', 'customAvatars']
 export const packDocPath = (name, version) => `packs/${name}_${version}`
 
 const VERSION = /^[a-f0-9]{16,64}$/i
