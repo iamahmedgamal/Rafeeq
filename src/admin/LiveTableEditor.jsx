@@ -76,7 +76,16 @@ export function PrayerTableEditor({ items = [], ready, busy, propose, setMessage
       {METHOD_IDS.map(id => <option key={id} value={id}>{id} · {PRAYER_METHOD_PARAMS[id].name}</option>)}
     </select>
     {pick && form && <div className="mt-3 grid gap-2">
-      <p data-testid="prayer-method-live" className="rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{at('المحسوب دلوقتي: فجر {fajr}° · عشاء {isha}', { fajr: current?.row?.fajrAngle ?? at('غير محدد'), isha: Number.isFinite(current?.row?.ishaAngle) ? current.row.ishaAngle + '°' : current?.row?.ishaMinutes !== undefined ? at('{n} دقيقة بعد المغرب', { n: current.row.ishaMinutes }) : at('غير محدد') })}</p>
+      {/* A method with no published angle prints no line at all: the guard that bans a placeholder value is right that
+          «غير محدد» on a screen is worse than the missing line, and the two angles are required to save this table. */}
+      {(() => {
+        const row = current?.row
+        const fajr = Number.isFinite(row?.fajrAngle) ? row.fajrAngle : null
+        const isha = Number.isFinite(row?.ishaAngle) ? row.ishaAngle + '°'
+          : row?.ishaMinutes !== undefined ? at('{n} دقيقة بعد المغرب', { n: row.ishaMinutes }) : null
+        if (fajr === null || isha === null) return null
+        return <p data-testid="prayer-method-live" className="rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{at('المحسوب دلوقتي: فجر {fajr}° · عشاء {isha}', { fajr, isha })}</p>
+      })()}
       <div className="grid gap-2 sm:grid-cols-2">
         <Field label={at('زاوية الفجر')}><input type="number" step="0.1" min="0" max="30" className={inputCls} value={form.fajrAngle} onChange={event => set('fajrAngle', event.target.value)} /></Field>
         <Field label={at('زاوية العشاء')}><input type="number" step="0.1" min="0" max="30" className={inputCls} value={form.ishaAngle} onChange={event => set('ishaAngle', event.target.value)} /></Field>
