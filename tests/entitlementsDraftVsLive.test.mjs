@@ -24,6 +24,8 @@ test('the draft is labelled as a draft that has not reached users', () => {
 
 test('a changed row shows the before and after, and the card shows the last publish', () => {
   assert.ok(/changed && <bdi[^>]*>\{`\$\{shownLive\} → \$\{shownDraft\}`\}/.test(row), 'each changed row carries its own diff')
-  assert.ok(block.includes('آخر نشر: '), 'the last publish time sits with the publish controls')
+  // 19 Dec 2026 (Muse's removal list): the second «آخر نشر» line under the table repeated the sentence above it, so it
+  // went. The guarantee stays where the sentence now lives: the publish line above the limits.
+  assert.ok(panel.includes("at('آخر نشر ل{name}: {date}.'"), 'the last publish time is stated once, above the limits')
   assert.ok(block.includes('versionPublishedAt(history[0].publishedAt, lang)'))
 })
