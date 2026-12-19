@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { lastReadParts, nextReadSnapshot } from './lastRead'
-import { arDate } from '../utils/dateFormat'
+import { arDateTime } from '../utils/dateFormat'
 import { adminText } from './adminI18n.js'
 
 // The read state a screen already keeps, with the time of its last finished read beside it. A screen that holds its
@@ -21,7 +21,8 @@ export default function LastRead({ at, state = 'ready', className = '', lang = '
     <p className={'text-xs leading-6 text-slate-500 dark:text-slate-400 ' + className}>
       {adminText(lang, state === 'error' ? 'آخر قراءة ناجحة: ' : 'آخر قراءة: ')}
       {/* The time is isolated and left-to-right: in an RTL line «20:19» reads as 2019, and the clock is Cairo's. */}
-      <bdi>{arDate(parts.when, lang)}</bdi> <bdi dir="ltr">{parts.clock}</bdi> {adminText(lang, 'بتوقيت القاهرة')}
+      {/* One clock on the dashboard: the same 12-hour words Overview prints, not a second 24-hour one beside it. */}
+      <bdi>{arDateTime(parts.when, { lang })}</bdi> {adminText(lang, 'بتوقيت القاهرة')}
     </p>
   )
 }
