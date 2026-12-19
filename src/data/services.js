@@ -541,6 +541,8 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://moi.gov.eg/passports/home/getpassport/1",
         "sourceKind": "official"
+      ,
+        "readAt": "2026-12-19"
       },
       {
         "label": "بدل فاقد أو تالف",
@@ -548,6 +550,8 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://moi.gov.eg/passports/home/getpassport/1",
         "sourceKind": "official"
+      ,
+        "readAt": "2026-12-19"
       },
       {
         "label": "خدمة مميزة (التسليم في نفس اليوم، بقنواتها المحددة)",
@@ -555,6 +559,8 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://moi.gov.eg/passports/home/getpassport/1",
         "sourceKind": "official"
+      ,
+        "readAt": "2026-12-19"
       },
       {
         "label": "خدمة عاجل (التسليم يوم العمل التالي)",
@@ -562,6 +568,8 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://moi.gov.eg/passports/home/getpassport/1",
         "sourceKind": "official"
+      ,
+        "readAt": "2026-12-19"
       }
     ],
     "fieldProvenance": {
@@ -1036,6 +1044,8 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://moi.gov.eg/passports/home/getpassport/1",
         "sourceKind": "official"
+      ,
+        "readAt": "2026-12-19"
       },
       {
         "label": "خدمة مميزة (التسليم في نفس اليوم، بقنواتها المحددة)",
@@ -1043,6 +1053,8 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://moi.gov.eg/passports/home/getpassport/1",
         "sourceKind": "official"
+      ,
+        "readAt": "2026-12-19"
       },
       {
         "label": "خدمة عاجل (التسليم يوم العمل التالي)",
@@ -1050,6 +1062,8 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://moi.gov.eg/passports/home/getpassport/1",
         "sourceKind": "official"
+      ,
+        "readAt": "2026-12-19"
       }
     ],
     "fieldProvenance": {
