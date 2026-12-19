@@ -1,0 +1,44 @@
+// The daily transport refresh: it exists, it is scheduled, it carries data only, and it never publishes.
+//
+// Ahmed, 20 Dec 2026: the transport prices were a day old on the live site and nothing was scheduled to refresh them.
+// The job must read, rebuild the chunks and the index in one pass, check coverage and row counts, commit - and stop.
+// A commit to main builds the site, which is publishing; so the job writes to a branch and a person moves it.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+
+const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
+
+test('the transport refresh is scheduled daily and can be run by hand', () => {
+  const workflow = read('.github/workflows/transport-refresh.yml')
+  assert.match(workflow, /^\s{2}schedule:/m, 'no schedule: block, so nothing refreshes it')
+  assert.match(workflow, /cron: '[^']+'/, 'no cron expression')
+  assert.match(workflow, /workflow_dispatch:/, 'it cannot be run by hand')
+  assert.match(workflow, /contents: write/, 'it cannot commit without contents: write')
+})
+
+test('the refresh job carries data only and never publishes', () => {
+  const workflow = read('.github/workflows/transport-refresh.yml')
+  // The rules are about what the job runs, not about what its comments say, so the comments are stripped first.
+  const steps = workflow.split('\n').filter(line => !line.trim().startsWith('#')).join('\n')
+  assert.doesNotMatch(steps, /android|apk|gradle/i, 'the job pulls in an app build')
+  // Publishing is the gate: the commit goes to a branch, and no deploy step exists in the file.
+  assert.match(workflow, /refs\/heads\/transport-data/, 'the commit does not name the transport-data branch')
+  assert.doesNotMatch(steps, /wrangler|pages deploy|cloudflare|deploy/i, 'the job deploys by itself')
+  assert.doesNotMatch(workflow, /HEAD:main|HEAD:refs\/heads\/main/, 'the job commits to main, which builds and publishes the site')
+})
+
+test('the snapshot check refuses a read that came back smaller', () => {
+  const script = read('scripts/check-transport-snapshot.mjs')
+  assert.match(script, /--against/, 'no floor to compare against')
+  assert.match(script, /partial, not a cheaper day/, 'the shrinkage failure has no reason attached')
+  // The coverage rule from src/data/transportPrices/README.md: an origin in a chunk and not in the index is unreachable.
+  assert.match(script, /can never be picked/)
+})
+
+test('the refresh script refuses to invent a read when there is no fetcher', () => {
+  const script = read('scripts/refresh-transport-prices.mjs')
+  assert.match(script, /transport-fetch\.mjs/, 'the fetcher it needs is not named')
+  assert.match(script, /process\.exit\(2\)/, 'a missing fetcher does not fail the run')
+  assert.ok(existsSync(new URL('../scripts/check-transport-snapshot.mjs', import.meta.url)))
+})

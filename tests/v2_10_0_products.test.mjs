@@ -43,9 +43,13 @@ test('a catalogue row shows the verdict it carries, and a row without one stays 
   let ruled = 0
   for (const r of rows) {
     const corpus = String(r.verdict || '').trim().toLowerCase()
-    const expected = corpus === 'yes' ? 'listed'
+    // The brand reference outranks a row's own verdict: currentProductClassification() asks the reference first, so a
+    // row the batch cleared under a brand the reference lists stays listed. The row keeps its verdict; the card says
+    // what the reference says.
+    const expected = findBrandReference(r.brand)?.tier === 'rafeeq-verified-family-policy' ? 'listed'
+      : corpus === 'yes' ? 'listed'
       : corpus === 'no' ? 'reviewed'
-      : findBrandReference(r.brand)?.tier === 'rafeeq-verified-family-policy' ? 'listed' : 'unknown'
+      : 'unknown'
     for (const criteria of [null, { version: '' }, { version: 'v1' }, { version: '_' }])
       assert.equal(currentProductClassification(r, criteria), expected, r.id)
     // The facet keys are built from the raw `classification`, which stays unknown on a ruled row.

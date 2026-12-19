@@ -1,0 +1,56 @@
+# The daily transport price snapshot: read, rebuild the chunks and the index in one pass, check it, commit it to a
+# branch, and stop there.
+#
+# Two rules this file holds:
+#   1. Data only. No app build, no Android, no APK: the job is minutes, not an hour of runner time.
+#   2. It never publishes. The commit lands on the transport-data branch and main is not touched, so nothing reaches
+#      the live site without a person moving it there. Prices that feed the app go through a gate.
+#
+# The check step is the floor: a read that comes back with fewer rows than the day before is a partial read, and the
+# job fails instead of committing it. See scripts/check-transport-snapshot.mjs.
+name: Transport prices refresh
+
+on:
+  schedule:
+    # 03:20 Cairo (UTC+2 in winter), so the run lands before the day starts and after the previous day's sets exist.
+    - cron: '20 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transport-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read the snapshot
+        run: node scripts/refresh-transport-prices.mjs
+
+      - name: Check the snapshot before it is committed
+        run: node scripts/check-transport-snapshot.mjs --against HEAD
+
+      - name: Commit the data to the transport-data branch, and stop
+        run: |
+          set -euo pipefail
+          git config user.name "rafeeq transport"
+          git config user.email "transport@rafeeq.local"
+          git add public/data/transport-prices.index.json public/data/transportPrices
+          if git diff --cached --quiet; then
+            echo "The snapshot did not change; nothing to commit."
+            exit 0
+          fi
+          git commit -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)"
+          # This one branch stays a single reviewable snapshot instead of a pile of daily commits.
+          git push --force origin HEAD:refs/heads/transport-data
+          echo "::notice::Committed to transport-data. main is untouched; publishing is a person's decision."

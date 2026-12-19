@@ -1,0 +1,114 @@
+// Checks a transport price snapshot before it is committed: the index, the chunks, the dates and the coverage.
+//
+// Why this exists: the app builds its pickers from the index and loads a chunk only for the file the index names
+// (src/data/transportPrices/README.md). An index that points at rows that are gone, or a chunk whose origin is not in
+// the index, shows a date over prices that are not there - and the 2026-12-06 refresh shipped exactly that: 10 rows
+// under الأقصر were in the data and could never be selected.
+//
+// It is also the floor against a bad read: a snapshot that came back with fewer rows than the one before it is a
+// partial read, not a cheaper day, and it fails here instead of on the user's screen.
+//
+// Usage: node scripts/check-transport-snapshot.mjs [--against <git-ref>]
+//   --against  compare the totals with the index at that ref and fail when the snapshot shrank.
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const INDEX = 'public/data/transport-prices.index.json'
+const DIR = 'public/data/transportPrices'
+const problems = []
+const fail = message => problems.push(message)
+
+const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
+const sha256 = file => createHash('sha256').update(readFileSync(path.join(root, file))).digest('hex')
+
+if (!existsSync(path.join(root, INDEX))) {
+  console.error(`${INDEX} is missing`)
+  process.exit(1)
+}
+const index = readJson(INDEX)
+const sets = index?.meta?.sets || {}
+for (const section of ['buses', 'trains']) {
+  const set = sets[section]
+  if (!set?.travelDate) fail(`meta.sets.${section}.travelDate is missing`)
+  if (!set?.fetchedAt) fail(`meta.sets.${section}.fetchedAt is missing`)
+  if (set?.travelDate && set?.fetchedAt && set.fetchedAt > set.travelDate) fail(`meta.sets.${section}: fetched ${set.fetchedAt} after the travel date ${set.travelDate}`)
+}
+
+// ---- buses: every chunk parses, the rows add up to the index total, and each row is dated by the set it belongs to.
+const busDir = path.join(root, DIR, 'bus')
+let busRows = 0
+const busOrigins = new Set()
+const busDates = new Set(Array.isArray(index?.buses?.dates) ? index.buses.dates : [])
+if (!existsSync(busDir)) fail(`${DIR}/bus is missing`)
+else {
+  for (const file of readdirSync(busDir).filter(name => name.endsWith('.json'))) {
+    let rows
+    try { rows = JSON.parse(readFileSync(path.join(busDir, file), 'utf8')) } catch { fail(`${file} does not parse`); continue }
+    if (!Array.isArray(rows)) { fail(`${file} is not a list of rows`); continue }
+    busRows += rows.length
+    for (const row of rows) {
+      if (row?.originAr) busOrigins.add(row.originAr)
+      if (row?.priceTravelDate && busDates.size && !busDates.has(row.priceTravelDate)) fail(`${file}: a row is dated ${row.priceTravelDate}, which the index does not list as a bus date`)
+    }
+  }
+}
+if (Number.isFinite(index?.buses?.total) && busRows !== index.buses.total) fail(`buses.total says ${index.buses.total} rows and the chunks hold ${busRows}`)
+if (busOrigins.size && Array.isArray(index?.buses?.origins) && index.buses.origins.length && busOrigins.size !== index.buses.origins.length) {
+  fail(`the chunks carry ${busOrigins.size} origins and the index lists ${index.buses.origins.length}`)
+}
+
+// ---- trains: the index names a file per origin, with its row count and its hash. Both are checked, because a chunk
+// replaced under an unchanged index is the failure this catches.
+const trainDir = path.join(root, DIR, 'train')
+let trainRows = 0
+const trainOrigins = new Set()
+const listedOrigins = new Set()
+if (!existsSync(trainDir)) fail(`${DIR}/train is missing`)
+else {
+  const listed = Array.isArray(index?.trains?.origins) ? index.trains.origins : []
+  for (const entry of listed) {
+    const rel = `${DIR}/train/${entry.file}`
+    if (!existsSync(path.join(root, rel))) { fail(`trains origin «${entry.origin}» names ${entry.file}, which is not there`); continue }
+    listedOrigins.add(entry.origin)
+    const digest = sha256(rel)
+    if (entry.sha256 && digest !== entry.sha256) fail(`${entry.file}: sha256 is ${digest.slice(0, 12)}… and the index says ${String(entry.sha256).slice(0, 12)}…`)
+    let rows
+    try { rows = JSON.parse(readFileSync(path.join(root, rel), 'utf8')) } catch { fail(`${entry.file} does not parse`); continue }
+    if (!Array.isArray(rows)) { fail(`${entry.file} is not a list of rows`); continue }
+    if (Number.isFinite(entry.rows) && rows.length !== entry.rows) fail(`${entry.file}: the index says ${entry.rows} rows and the file holds ${rows.length}`)
+    trainRows += rows.length
+    for (const row of rows) if (row?.originAr) trainOrigins.add(row.originAr)
+  }
+  for (const origin of trainOrigins) if (!listedOrigins.has(origin)) fail(`trains: «${origin}» appears in a chunk and not in the index, so its rows can never be picked`)
+}
+if (Number.isFinite(index?.trains?.total) && trainRows !== index.trains.total) fail(`trains.total says ${index.trains.total} rows and the chunks hold ${trainRows}`)
+if (Array.isArray(index?.trains?.dates) && sets?.trains?.travelDate && !index.trains.dates.includes(sets.trains.travelDate)) fail(`trains.dates does not include the travel date ${sets.trains.travelDate}`)
+
+// ---- the floor: fewer rows than the snapshot before this one is a partial read, not a smaller day.
+const againstAt = process.argv.indexOf('--against')
+if (againstAt > -1 && process.argv[againstAt + 1]) {
+  const ref = process.argv[againstAt + 1]
+  try {
+    const previous = JSON.parse(execFileSync('git', ['show', `${ref}:${INDEX}`], { cwd: root, encoding: 'utf8' }))
+    for (const section of ['buses', 'trains']) {
+      const before = Number(previous?.[section]?.total)
+      const now = section === 'buses' ? busRows : trainRows
+      if (Number.isFinite(before) && now < before) fail(`${section}: the snapshot holds ${now} rows and ${ref} held ${before} - a read that came back smaller is partial, not a cheaper day`)
+    }
+  } catch {
+    fail(`could not read ${INDEX} at ${ref} to compare against`)
+  }
+}
+
+const summary = { buses: { rows: busRows, origins: busOrigins.size }, trains: { rows: trainRows, origins: listedOrigins.size }, sets: { buses: sets?.buses?.travelDate, trains: sets?.trains?.travelDate } }
+if (problems.length) {
+  console.error(`transport snapshot check FAILED (${problems.length}):`)
+  for (const problem of problems) console.error(' - ' + problem)
+  console.error(JSON.stringify(summary))
+  process.exit(1)
+}
+console.log('transport snapshot ok ' + JSON.stringify(summary))
