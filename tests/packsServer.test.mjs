@@ -198,7 +198,11 @@ test('the pack body carries the envelope the client checks', () => {
   assert.equal(body.class, 'services')
   assert.equal(body.version, version)
   assert.equal(body.publishedAt, '2026-12-07T00:00:00.000Z')
-  assert.equal(version, packHash(stableJson(body.rows)))
+  // 19 Dec 2026: the version now hashes the whole body, not only the rows. The body carries the bundled shape as well
+  // as the rows, and a shape that changed while the rows did not has to publish: a version hashed over the rows alone
+  // would equal the stored one, the publish path writes nothing when the manifest does not move, and the device would
+  // keep reading the old body. publishedAt stays out of the hash, so an unchanged publish still moves nothing.
+  assert.equal(version, packHash(stableJson({ schemaVersion: 1, class: 'services', rows: body.rows, BUILTIN: body.rows, EMERGENCY: [] })))
   const doc = buildPackDocument('appContent', { schemaVersion: 1, items: [] }, fixedNow())
   assert.equal(doc.body.class, 'appContent')
   assert.deepEqual(doc.body.document, { schemaVersion: 1, items: [] })

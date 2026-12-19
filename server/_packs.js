@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto'
 import { fromFsDoc, toFsDoc } from './_firebaseAdmin.js'
 import { requireStaff } from './_auth.js'
 import { PACK_CLASSES } from '../src/utils/packManifest.js'
-import { sanitizeRows } from '../src/utils/packValidation.js'
+import { sanitizeRows, TRANSIT_TYPES } from '../src/utils/packValidation.js'
 import { liveConfiguration } from '../src/utils/liveControl.js'
 
 // A manifest changes when the owner publishes, which is rare; five minutes of edge caching costs nothing and keeps
@@ -92,10 +92,106 @@ export function buildManifest(packs, publishedAt) {
   return { schemaVersion: 1, publishedAt, packs: clean }
 }
 
+// ---------- the bundled shape ----------
+// The app parses its own asset files, not a flat row list: `data/bus-data.json` is
+// {meta, sources, cta_lines, stops, gtfs_routes, fares_official} and `data/services.json` is {BUILTIN, EMERGENCY}.
+// A pack published only as `rows` reaches a device whose reader has no branch for it, so a dashboard edit stops at the
+// manifest. Both shapes travel in one body: `rows` stays exactly as it was for the readers that merge by id, and the
+// bundled keys ride beside it under the same names and the same nesting as the asset file.
+export const BUNDLED_KEYS = Object.freeze({
+  services: ['BUILTIN', 'EMERGENCY'],
+  transitData: ['meta', 'sources', 'cta_lines', 'collective_minibus_lines', 'stops', 'gtfs_routes', 'fares_official']
+})
+
+// `type` is the operator label on a bus row and the kind on a hub, station or train, so those four kind words are the
+// only values that are not an operator name.
+const TRANSIT_KINDS = new Set(['hub', 'train', 'metro', 'bus'])
+const clean = value => (typeof value === 'string' ? value.trim() : '')
+const firstFilled = (row, keys) => {
+  for (const key of keys) {
+    const value = row?.[key]
+    if (typeof value === 'string' && value.trim()) return value.trim()
+    if (typeof value === 'number' && Number.isFinite(value)) return value
+  }
+  return ''
+}
+
+// A field the row does not carry is published blank, never filled from the bundled file: that file is the floor the
+// device already has, and a value the source never said must not be made to outrank it.
+export function ctaLineFromRow(row) {
+  const type = clean(row?.type)
+  return {
+    id: clean(row?.id),
+    line: clean(row?.no) || clean(row?.targetNo),
+    fare_egp: firstFilled(row, ['fare_egp', 'fare']),
+    route_ar: clean(row?.route),
+    pdf_page: firstFilled(row, ['pdf_page', 'documentPage', 'sourcePage']),
+    operator: TRANSIT_KINDS.has(type) ? clean(row?.operator) : type,
+    gtfs_route_ids: firstFilled(row, ['gtfs_route_ids', 'gtfsRouteIds'])
+  }
+}
+
+// A row with a coordinate is a stop, and the bundled stop keeps its coordinate as the number it was read as.
+export function stopFromRow(row) {
+  return {
+    stop_id: clean(row?.id),
+    stop_name: clean(row?.name) || clean(row?.stop),
+    lat: row?.lat,
+    lon: row?.lng,
+    official_cta_lines: clean(row?.official_cta_lines)
+  }
+}
+
+// Which section of the asset file a bus row belongs to. The collection's own label decides, because the file's two
+// bus sections are labelled the same way: a collective line says «نقل جماعي» / «ميكروباص» / «ميني باص», and every
+// other bus row is a CTA line.
+const COLLECTIVE_LABEL = /نقل\s*جماعي|ميكروباص|ميني\s*باص/
+export function busSectionOf(row) {
+  const label = clean(row?.no) || clean(row?.targetNo)
+  const type = clean(row?.type)
+  return COLLECTIVE_LABEL.test(label) || COLLECTIVE_LABEL.test(type) ? 'collective' : 'cta'
+}
+
+// The bundled keys for one class, built only out of what the rows themselves say. A section the collection has no rows
+// for is published as the empty container the asset file uses, so the shape holds even when the data is not there yet.
+export function bundledView(name, docs, publishedAt) {
+  if (name === 'services') return { BUILTIN: docs, EMERGENCY: [] }
+  if (name !== 'transitData') return {}
+  // A bus line is a row whose type is `bus` itself or one of the operator labels the collection uses for a bus
+  // (the live collection carries `type: "bus"` on the row it holds). A hub, a station and a train are not bus lines.
+  const buses = docs.filter(row => {
+    const type = clean(row?.type)
+    if (!TRANSIT_TYPES.includes(type)) return false
+    return type === 'bus' || !TRANSIT_KINDS.has(type)
+  })
+  const stops = docs.filter(row => Number.isFinite(row?.lat) && Number.isFinite(row?.lng))
+  // The asset file keeps the CTA lines and the collective minibus lines in two sections with two key sets, so a row
+  // goes to the section its own label names. The label is the row's own text, not a guess: «نقل جماعي 129» is a
+  // collective line in the collection exactly as it is in the file, and «هيئة النقل العام 59» is a CTA line.
+  const collective = buses.filter(row => busSectionOf(row) === 'collective')
+  const cta = buses.filter(row => busSectionOf(row) !== 'collective')
+  return {
+    meta: { built: String(publishedAt || '').slice(0, 10) },
+    sources: {},
+    cta_lines: cta.map(ctaLineFromRow),
+    collective_minibus_lines: collective.map(row => ({ line: clean(row?.no) || clean(row?.targetNo), route_ar: clean(row?.route) })),
+    stops: stops.map(stopFromRow),
+    gtfs_routes: [],
+    fares_official: []
+  }
+}
+
 export function buildPack(name, rows, publishedAt) {
   const { docs, droppedRows } = sanitizeRows(name, Array.isArray(rows) ? rows : [])
-  const version = packHash(stableJson(docs))
-  return { version, body: { schemaVersion: 1, class: name, version, publishedAt, rows: docs }, droppedRows }
+  // The version hashes the whole body, not only the rows. The body now carries two shapes of the same content, and a
+  // body whose shape changed while its rows did not must still publish: a version hashed over the rows alone would be
+  // identical to the stored one, and the publish path writes nothing when the manifest does not move, so the device
+  // would keep reading the old body forever.
+  // publishedAt stays out of the hash, as it always has: a publish that changes nothing must not move the manifest,
+  // and a date inside the hash would give every publish a new version and re-download every pack.
+  const version = packHash(stableJson({ schemaVersion: 1, class: name, rows: docs, ...bundledView(name, docs, '') }))
+  const body = { schemaVersion: 1, class: name, version, publishedAt, rows: docs, ...bundledView(name, docs, publishedAt) }
+  return { version, body, droppedRows }
 }
 
 export function buildPackDocument(name, document, publishedAt) {
