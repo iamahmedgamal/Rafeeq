@@ -5,7 +5,7 @@ import { feeStateOf } from '../utils/feeState'
 import { arDate } from '../utils/dateFormat.js'
 import { feeCaveat } from '../utils/submissionChannel'
 import {
-  paperFacts, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN, paperLookedSentence, paperLookedSource,
+  paperFacts, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN, paperLookedSentence, paperLookedSource, PAPER_FEES,
   PAPER_LOOKED_EVIDENCE_LINE,
   PAPER_COPY_LINE, PAPER_SELF_LINE, PAPER_DATA_LINE, PAPER_NOTE_LINE, PAPER_ORIGINAL_LINE,
 } from '../utils/paperGuide'
@@ -29,6 +29,9 @@ export default function PaperGuide({ paper, service, issuer, authority = null, k
   const caseLine = [service && service.name, paper && paper.caseName].filter(Boolean).join(' — ')
   const notADocument = kind === 'self' || kind === 'data' || kind === 'note'
   const lookedSource = paperLookedSource(looked)
+  const serviceFeeEntry = service && service.id ? PAPER_FEES[service.id] : null
+  const serviceFees = serviceFeeEntry && serviceFeeEntry.rows ? serviceFeeEntry.rows.map(r => ({ label: r.channel + ' — ' + r.label, price: r.price })) : []
+  const serviceFeeUrl = String((serviceFeeEntry && serviceFeeEntry.url) || '').trim()
   const lineFor = { self: PAPER_SELF_LINE, data: PAPER_DATA_LINE, note: PAPER_NOTE_LINE }[kind] || ''
   const openLabel = issuer ? ts('افتح خدمة {name} كاملة', { name: issuer.name })
     : authority ? ts('افتح صفحة الجهة')
@@ -85,6 +88,12 @@ export default function PaperGuide({ paper, service, issuer, authority = null, k
         </div>
       })}
       {facts.gapFee && <p data-testid="paper-fee-unknown" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(PAPER_FEE_UNKNOWN)}</p>}
+{facts.gapFee && serviceFees.length > 0 && <div data-testid="paper-service-fees" className="mt-1 space-y-1 border-t border-slate-100 pt-1 dark:border-night-line">
+        <p className="text-xs font-bold leading-5 text-slate-600 dark:text-slate-300">{ts('الورقة نفسها ملهاش رسم منشور، لكن الخدمة اللي بتطلبها منشورة رسومها:')}</p>
+        {serviceFees.map((row, i) => <div key={i} className="flex items-start justify-between gap-2"><span className="min-w-0 text-xs leading-5 text-slate-600 dark:text-slate-300">{row.label}</span><span className="shrink-0 text-xs font-extrabold text-brand rf-num dark:text-mint">{row.price}</span></div>)}
+        {!!serviceFeeUrl && <button type="button" data-testid="paper-service-fees-source" onClick={() => onOpenAuthority && onOpenAuthority(serviceFeeUrl)} className="break-all text-start text-xs font-bold text-brand underline dark:text-mint"><bdi dir="ltr">{serviceFeeUrl}</bdi></button>}
+      </div>}
+      {facts.gapFee && !facts.gapWhere && !!lookedSource.url && <p data-testid="paper-fee-source" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts('الحكم ده من قراءة صفحة الجهة:')} <button type="button" data-testid="paper-fee-source-link" onClick={() => onOpenAuthority && onOpenAuthority(lookedSource.url)} className="break-all text-start font-bold text-brand underline dark:text-mint"><bdi dir="ltr">{lookedSource.url}</bdi></button>{!!lookedSource.evidence && <> <span data-testid="paper-fee-source-evidence" className="font-bold text-nile dark:text-slate-200">{ts(PAPER_LOOKED_EVIDENCE_LINE, { evidence: lookedSource.evidence })}</span></>}</p>}
       {!facts.gapFee && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{feeCaveat(!!facts.online)}</p>}
     </section>}
 

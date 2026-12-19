@@ -23,7 +23,7 @@ async function renderPaperGuides(lookedRows) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'paper-looked-'))
   const entry = `import React from 'react';import {renderToStaticMarkup as render} from 'react-dom/server';
 import PaperGuide from './src/components/PaperGuide.jsx';const rows=${JSON.stringify(lookedRows)};
-export const htmls=rows.map((l,i)=>render(<PaperGuide key={i} paper={{text:'خطاب من التأمينات'}} service={null} issuer={null} authority={null} kind='single' looked={l} onBack={()=>{}} onOpenService={()=>{}} onOpenAuthority={()=>{}}/>));`
+export const htmls=rows.map((r,i)=>render(<PaperGuide key={i} paper={{text:'خطاب من التأمينات'}} service={r.service===undefined?null:r.service} issuer={r.issuer||null} authority={null} kind='single' looked={r.looked||r} onBack={()=>{}} onOpenService={()=>{}} onOpenAuthority={()=>{}}/>));`
   const out = path.join(dir, 'pg.cjs')
   await build({ stdin: { contents: entry, resolveDir: root, loader: 'jsx' }, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', define: { 'import.meta.env': '{}' }, outfile: out })
   return require(out).htmls
@@ -233,4 +233,31 @@ test('the paper page prints the page a verdict was read on as a link a reader ca
   assert.ok(withSource.includes('مفيش رسم منشور على صفحة الجهة.'), 'the verdict sentence is gone')
   assert.ok(!/paper-looked-source/.test(bare), 'a verdict with no recorded page printed a link')
   assert.ok(bare.includes('مفيش رسم منشور على صفحة الجهة.'), 'the unsourced verdict lost its sentence')
+})
+
+// A paper whose issuer is known still takes its fee from the verdict. The fee answer is the place a reader looks for
+// a number, so that is where the page it was read on has to be: a «مفيش رسم منشور» there without its link is the
+// same naked claim as anywhere else.
+test('the fee answer carries the page it was read on when the paper has a known issuer', async () => {
+  const [html] = await renderPaperGuides([{
+    issuer: { id: 'driving', name: 'رخصة القيادة الخاصة', office: 'وحدة المرور أو مركز خدمات مصر', docs: [], fees: [] },
+    looked: { checkedAt: '2026-12-19', reason: 'الجدول مفيهوش رسم على المستند ده.', url: 'https://traffic.moi.gov.eg/fees', evidence: '«رسوم اخرى» — مفيش بند للإفادات' },
+  }])
+  assert.match(html, /data-testid="paper-fee-source-link"/, 'the fee answer printed no source control')
+  assert.match(html, /https:\/\/traffic\.moi\.gov\.eg\/fees/, 'the fee answer does not print the page it was read on')
+  assert.match(html, /رسوم اخرى/, 'the fee answer printed no evidence line')
+})
+
+// The document and the service are two different fees. A page that prints only «مفيش رسم منشور» for a damaged
+// licence reads as «the replacement is free», while the traffic table publishes 200 millimes for driving and 400
+// for a vehicle licence. The service's own rows are printed beside the gap and named as the service's (Main, 19 Dec).
+test('a paper with no fee of its own still shows what the service that asks for it charges', async () => {
+  const [html] = await renderPaperGuides([{
+    service: { id: 'id-lost', name: 'بطاقة الرقم القومي: بدل فاقد أو تالف' },
+    issuer: { id: 'lost-driving-license', name: 'بدل فاقد رخصة القيادة', office: 'وحدة المرور أو مركز خدمات مصر', docs: [], fees: [] },
+    looked: { checkedAt: '2026-12-19', reason: 'الجدول مفيهوش رسم على المستند ده.', url: 'https://traffic.moi.gov.eg/fees', evidence: '«رسوم اخرى»' },
+  }])
+  assert.match(html, /data-testid="paper-service-fees"/, 'the service fee was not shown beside the gap')
+  assert.match(html, /الورقة نفسها ملهاش رسم منشور/, 'the page does not say which of the two fees it is showing')
+  assert.match(html, /175/, 'no figure from the service table is printed')
 })
