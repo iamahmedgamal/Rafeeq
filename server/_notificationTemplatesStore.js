@@ -3,6 +3,7 @@
 // The code string is the floor: a template the panel never touched, a document that does not exist, a read that
 // fails, or a stored row that no longer validates all end the same way, with the copy that is in the repo. A person
 // receiving a message never depends on this store being healthy.
+import { randomUUID } from 'node:crypto'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
 import { normalizeNotificationTemplates, renderNotification } from '../src/utils/notificationTemplates.js'
 
@@ -40,22 +41,35 @@ export async function readNotificationTemplates({ fresh = false } = {}) {
   }
 }
 
+// What the change log says about one save. Pure, so the shape is testable without a database, and the store
+// commits it with the templates themselves.
+export function notificationTemplateAudit({ actor = '', changedKeys = [], at }) {
+  return { action: 'save_notification_templates', detail: TEMPLATES_DOC, by: actor, ts: at, changedKeys: [...changedKeys] }
+}
+
 // One write of the whole set, conditional on the revision the screen read, so a second editor is told to look again
 // instead of silently losing the first one's change.
-export async function saveNotificationTemplates(templates, baseRevision = null) {
+//
+// The audit entry travels in the same commit (19 Dec 2026): the panel's promise is that every edit is in the change
+// log, and a log written after the fact can be lost while the change it describes has already landed.
+export async function saveNotificationTemplates(templates, baseRevision = null, { actor = '' } = {}) {
   const fs = await firestore()
   if (!fs) return { ok: false, unavailable: true }
   const current = await readNotificationTemplates({ fresh: true })
   if (!current.available) return { ok: false, unavailable: true }
   if (String(baseRevision || '') !== String(current.revision || '')) return { ok: false, conflict: true }
+  const changedKeys = Object.keys(templates || {}).filter(key => JSON.stringify(templates[key]) !== JSON.stringify(current.templates[key]))
+  const auditId = randomUUID(), publishedAt = new Date().toISOString()
   const write = partialUpdateWrite(`${fs.root}/settings/${TEMPLATES_DOC}`, {
-    schemaVersion: 1, templates, updatedAt: new Date().toISOString()
+    schemaVersion: 1, templates, updatedAt: publishedAt
   }, current.revision ? { updateTime: current.revision } : { exists: false })
-  const response = await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [write] }) })
+  const audit = partialUpdateWrite(`${fs.root}/auditLog/${auditId}`, notificationTemplateAudit({ actor, changedKeys, at: publishedAt }), { exists: false })
+  audit.update.fields.ts = { timestampValue: publishedAt }
+  const response = await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [write, audit] }) })
   if (!response.ok) return { ok: false, conflict: response.status === 409 || response.status === 412 }
   cache = { at: 0, templates: {}, revision: null }
   const after = await readNotificationTemplates({ fresh: true })
-  return { ok: true, revision: after.revision }
+  return { ok: true, revision: after.revision, changedKeys }
 }
 
 // What the message says. Never throws and never returns null for a known key.

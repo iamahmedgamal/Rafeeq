@@ -1,4 +1,5 @@
 import {BUILTIN as BUILTIN_SERVICES} from '../data/services.js'
+import {PRAYER_METHOD_PARAMS} from '../data/prayerMethodParams.js'
 import { hasArabicIndicDigits, isValidIsoDate } from './dataValidation.js'
 import { contentContradictions } from './contentContradictions.js'
 import { uiTextIssue } from './uiText.js'
@@ -51,7 +52,13 @@ export const CONTENT_KINDS = Object.freeze({
   holidayRow: { fields: { name: 'string', note: 'string', closes: 'holidayStatus' }, key: ['itemId'] },
   // A string a screen shows. The key must be one the app ships (see uiText.js), and the value may only be shorter
   // than the sentence it replaces, so the layout it was measured against cannot be broken from the dashboard.
-  uiText: { fields: { text: 'string' }, key: ['itemId'], ownCopy: true }
+  uiText: { fields: { text: 'string' }, key: ['itemId'], ownCopy: true },
+  // Live tables (19 Dec 2026). The two tables the panel could not reach: the numbers the device computes prayer
+  // times with, and the prices the transport screen prints. Both are corrections of a row the build already
+  // ships - the id is looked up in the shipped table before anything is accepted - so a publication can fix a
+  // figure but can never invent a method or a trip the app has no screen for.
+  prayerMethod: { fields: { fajrAngle: 'angle', ishaAngle: 'angle', ishaMinutes: 'minutes', maghribAngle: 'angle', maghribMinutes: 'minutes', offsetFajr: 'offset', offsetSunrise: 'offset', offsetDhuhr: 'offset', offsetAsr: 'offset', offsetMaghrib: 'offset', offsetIsha: 'offset', name: 'string' }, key: ['itemId'] },
+  transportPriceRow: { fields: { price: 'price', departure: 'clock', note: 'string' }, key: ['itemId'] }
 })
 const MAX_STR = 600
 const MAX_LIST = 20
@@ -116,6 +123,16 @@ export function validateOverrideItem(item) {
       patch[field] = fees
     }
     else if (type === 'coordinate') {if(typeof v!=='number'||!Number.isFinite(v)||Math.abs(v)>(field==='lat'?90:180))return null;patch[field]=v}
+    // A prayer angle is the sun's depth below the horizon: nothing outside 0-30 degrees is a method anyone
+    // publishes. Minutes are a count from Maghrib (Isha) or a correction, and a correction larger than half an
+    // hour would move a prayer past its neighbour rather than align it with a published table.
+    else if (type === 'angle') { if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 30) return null; patch[field] = Math.round(v * 10) / 10 }
+    else if (type === 'minutes') { if (!Number.isInteger(v) || v < 0 || v > 180) return null; patch[field] = v }
+    else if (type === 'offset') { if (!Number.isInteger(v) || v < -30 || v > 30) return null; patch[field] = v }
+    // A fare is whole pounds: the operator's own pages quote pounds, and a fraction of a pound is a misread
+    // unit (the Super Jet rows that arrived in piastres had to be divided by 100).
+    else if (type === 'price') { if (!Number.isInteger(v) || v < 1 || v > 100000) return null; patch[field] = v }
+    else if (type === 'clock') { if (typeof v !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) return null; patch[field] = v }
     else if (type === 'string') { const s = cleanString(v); if (s === null) return null; patch[field] = s }
     else {
       if (!Array.isArray(v) || !v.length || v.length > MAX_LIST) return null
@@ -166,6 +183,20 @@ export function validateOverrideItem(item) {
   if (item.kind === 'vaccineEvidenceNote' && !(url.hostname === 'edaegypt.gov.eg' || url.hostname.endsWith('.edaegypt.gov.eg'))) return null
   if (!Object.keys(patch).length) return null
   if (item.kind === 'uiText' && uiTextIssue(ids.itemId, patch.text)) return null
+  // A prayer row is only a method the build ships, and it has to keep a computable shape: Fajr is the angle
+  // every method needs, and an Isha is either an angle or a count of minutes, never neither.
+  if (item.kind === 'prayerMethod') {
+    const shipped = PRAYER_METHOD_PARAMS[Number(ids.itemId)]
+    if (!shipped || shipped.local === false) return null
+    if (!Number.isFinite(patch.fajrAngle)) return null
+    if (!Number.isFinite(patch.ishaAngle) && !Number.isFinite(patch.ishaMinutes)) return null
+    if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
+  }
+  // A transport row is corrected with its price; a departure or a note may travel with it.
+  if (item.kind === 'transportPriceRow') {
+    if (!Number.isInteger(patch.price)) return null
+    if (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password) return null
+  }
   if (Object.keys(item.patch || {}).some(f => !(f in spec.fields))) return null
   // Our own copy carries no invented source: it is a statement about us, not a claim about the world.
   return { kind: item.kind, ...ids, patch, ...(url ? { sourceUrl: url.href } : {}), ...(item.sourceDate ? { sourceDate: item.sourceDate } : {}) }
@@ -242,6 +273,44 @@ export function upsertContentItem(items, rawItem) {
   const spec = CONTENT_KINDS[item.kind]
   const same = i => i.kind === item.kind && spec.key.every(k => i[k] === item[k])
   return { items: [...(items || []).filter(i => !same(i)), item] }
+}
+
+// --- Live tables -----------------------------------------------------------------------------------------
+// The prayer rows the panel published, keyed by method id, for data/prayerMethodParams.js to merge over the
+// shipped table. Every row is re-validated here: a stored document is not trusted just because it was written,
+// and a row that stops validating falls back to the angle the build ships.
+export function prayerMethodOverrideMap(items) {
+  const out = {}
+  for (const raw of items || []) {
+    if (raw?.kind !== 'prayerMethod') continue
+    const item = validateOverrideItem(raw)
+    if (item) out[item.itemId] = item.patch
+  }
+  return out
+}
+
+// The transport rows the panel corrected, applied over the snapshot rows the screen loaded. A row keeps its own
+// operator, route and dates: the correction replaces the price and, when given, the departure and the note, and
+// carries the source it was read from so the screen can print it beside the figure.
+export function mergeTransportPriceRows(rows, items) {
+  const byId = new Map()
+  for (const raw of items || []) {
+    if (raw?.kind !== 'transportPriceRow') continue
+    const item = validateOverrideItem(raw)
+    if (item) byId.set(item.itemId, item)
+  }
+  if (!byId.size || !Array.isArray(rows)) return rows
+  return rows.map(row => {
+    const hit = byId.get(row?.id)
+    if (!hit) return row
+    return {
+      ...row,
+      startFrom: hit.patch.price,
+      ...(hit.patch.departure ? { earliestDeparture: hit.patch.departure } : {}),
+      ...(hit.patch.note ? { priceNote: hit.patch.note } : {}),
+      priceSource: { url: hit.sourceUrl, date: hit.sourceDate }
+    }
+  })
 }
 
 // Embassy/consulate id used by embassyNote overrides: the English city name lowercased, non-alphanumerics to '-'.

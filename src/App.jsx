@@ -90,7 +90,8 @@ import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
 import PaperGuide from './components/PaperGuide'
 import {PAPER_ISSUERS,paperIssuer,paperOf} from './utils/paperGuide'
-import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from './utils/appContent'
+import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides,prayerMethodOverrideMap} from './utils/appContent'
+import {setPrayerMethodOverrides} from './data/prayerMethodParams'
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import HomeHub from './components/HomeHub'
@@ -1619,6 +1620,11 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
   useEffect(()=>{installedAppVersion().then(setWhatsNewInstalled)},[])
   const {isPro:appIsPro,ownExpiresAt:proExpiry,loading:entitlementLoading}=useSubscription()
   const policy=usePublishedConfig('entitlements',entitlementPolicy)
+  // The prayer table the panel published (19 Dec 2026): a method's angle or precaution minutes corrected from
+  // the dashboard reaches the device's own computation on the next content read, without a release. The rows
+  // are re-validated by prayerMethodOverrideMap, so a damaged document leaves the shipped angles in place.
+  const prayerTable=usePublishedConfig('appContent',normalizeAppContent)
+  useEffect(()=>{setPrayerMethodOverrides(prayerMethodOverrideMap(prayerTable?.items))},[prayerTable])
   const {value:live,status:liveStatus}=usePublishedConfig('liveControl',liveConfiguration,true)
   const {value:dailyConfig,status:dailyStatus}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
   const cardsActive=liveSection(live,'cards').state==='active'

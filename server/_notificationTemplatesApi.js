@@ -21,7 +21,7 @@ export async function handleNotificationTemplates(req, res) {
   if (confirmed !== true) return res.status(400).json({ error: 'راجع المعاينة وأكّد الحفظ قبل ما النص يتغير.' })
   const normalized = normalizeNotificationTemplates(templates)
   if (!normalized.ok) return res.status(400).json({ error: normalized.error })
-  const saved = await saveNotificationTemplates(normalized.templates, baseRevision)
+  const saved = await saveNotificationTemplates(normalized.templates, baseRevision, { actor: staff.email || '' })
   if (saved.unavailable) return res.status(503).json({ error: 'حفظ النصوص مش متاح حاليًا.' })
   if (saved.conflict) return res.status(409).json({ error: 'فيه نسخة أحدث من النصوص. حدّث الصفحة وراجعها قبل الحفظ.' })
   if (!saved.ok) return res.status(503).json({ error: 'الحفظ ما اتأكدش. جرّب تاني.' })

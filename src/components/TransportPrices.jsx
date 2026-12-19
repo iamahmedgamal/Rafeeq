@@ -8,6 +8,8 @@ import {loadTransportIndex,TRANSPORT_FETCH_TIMEOUT_MS,TRANSPORT_MAX_BYTES} from 
 import {arDate} from '../utils/dateFormat.js'
 import busOperators from '../data/transportOperators.json'
 import {latinDigitsDeep} from '../utils/digits.js'
+import {usePublishedConfig} from '../utils/publishedConfig'
+import {mergeTransportPriceRows,normalizeAppContent} from '../utils/appContent'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
@@ -78,7 +80,11 @@ export default function TransportPrices({kind}){
   const [day,setDay]=useState('')
   const [from,setFrom]=useState('')
   const [to,setTo]=useState('')
-  const [rows,setRows]=useState(null)
+  const [rawRows,setRawRows]=useState(null)
+  // The price the owner published from the panel wins over the snapshot row, and the row keeps the date it was
+  // read: a corrected fare is still a figure for that travel day, with the source the panel saved beside it.
+  const appContent=usePublishedConfig('appContent',normalizeAppContent)
+  const rows=useMemo(()=>rawRows?mergeTransportPriceRows(rawRows,appContent?.items):null,[rawRows,appContent])
   const [rowsErr,setRowsErr]=useState(false)
   const [limit,setLimit]=useState(PAGE)
   // 'time' is the order the list always had; the two price orders are what item 46 asked for.
@@ -122,10 +128,10 @@ export default function TransportPrices({kind}){
     return [...seen].sort((a,b)=>a.localeCompare(b))
   },[rows])
   useEffect(()=>{
-    if(!entry){setRows(null);return}
+    if(!entry){setRawRows(null);return}
     let alive=true
-    setRowsErr(false);setRows(null)
-    loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file,indexSource==='network').then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+    setRowsErr(false);setRawRows(null)
+    loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file,indexSource==='network').then(r=>{if(alive)setRawRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
     return()=>{alive=false}
   },[mode,entry,dates,indexSource])
   // The list's own order first - departure for trains, cheapest for buses - and the price orders on top of it.
