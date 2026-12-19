@@ -88,11 +88,22 @@ else {
 if (Number.isFinite(index?.trains?.total) && trainRows !== index.trains.total) fail(`trains.total says ${index.trains.total} rows and the chunks hold ${trainRows}`)
 if (Array.isArray(index?.trains?.dates) && sets?.trains?.travelDate && !index.trains.dates.includes(sets.trains.travelDate)) fail(`trains.dates does not include the travel date ${sets.trains.travelDate}`)
 
-// ---- the scalar pair must name the newest set. The native index of 20 Dec 2026 carried five bus dates and named
-// 2026-12-07 in meta.sets.buses, so the screen opened on a twelve-day-old day while newer rows sat in the same file.
+// ---- the scalar pair must name a day the index carries, and when the index says how big each day is, it must name
+// the widest one. The native index of 20 Dec 2026 carried five bus dates and named 2026-12-07 - the oldest and the
+// smallest - so the screen opened on a twelve-day-old day while newer rows sat in the same file. A day that is newer
+// but narrower (one operator read, not every operator) is not the one to open on either.
 if (busDates.size && sets?.buses?.travelDate) {
-  const newest = [...busDates].sort().at(-1)
-  if (sets.buses.travelDate !== newest) fail(`meta.sets.buses names ${sets.buses.travelDate} and the newest bus set in the index is ${newest}`)
+  const header = sets.buses.travelDate
+  if (!busDates.has(header)) fail(`meta.sets.buses names ${header}, which is not one of the bus dates in the index`)
+  const byDate = index?.buses?.sets
+  if (byDate && !Array.isArray(byDate) && typeof byDate === 'object') {
+    const totals = Object.entries(byDate).map(([date, set]) => [date, Number(set?.total) || 0])
+    if (totals.length > 1) {
+      const widest = totals.sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0]
+      const headerTotal = Number(byDate[header]?.total) || 0
+      if (headerTotal < widest[1]) fail(`meta.sets.buses names ${header} with ${headerTotal} rows, and ${widest[0]} holds ${widest[1]}`)
+    }
+  }
 }
 
 // ---- the floor: fewer rows than the snapshot before this one is a partial read, not a smaller day.
