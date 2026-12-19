@@ -215,7 +215,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       setForm({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
       setLineNo('')
       setShowForm(false)
-      setMsg(isEn ? 'Your suggestion is saved as unconfirmed. Every suggestion is reviewed, and the ones that hold up help other riders find the line.' : ts('وصلنا اقتراحك واتحفظ بحالة «غير مؤكد». كل اقتراح بيتراجع، واللي بيتأكد منه بيساعد ركاب تانيين يلاقوا الخط صح.'))
+      setMsg(isEn ? 'Your suggestion is saved for review. Every suggestion is reviewed, and the ones that hold up help other riders find the line.' : ts('وصلنا اقتراحك واتحفظ للمراجعة. كل اقتراح بيتراجع، واللي بيتأكد منه بيساعد ركاب تانيين يلاقوا الخط صح.'))
     } catch {
       setMsg(isEn ? 'Failed to save route. Check your connection.' : tx('ct-save-failed'))
     }

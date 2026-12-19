@@ -76,7 +76,7 @@ export default function TripPlanner() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-extrabold text-sm text-nile dark:text-white">{ts('قطار')} {t.no} · {t.type}</span>
           {t.nextAfterDesired && <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{ts('أقرب قيام بعد وقتك')}</span>}
-          {t.unconfirmed && <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{ts('غير مؤكد')}</span>}
+          {t.unconfirmed && <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{ts('السعر: راجع الشركة')}</span>}
         </div>
         <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{t.boardAt} ← {t.alightAt}</p>
         <p className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><Clock size={13} aria-hidden="true" />{ts(t.boardIsOrigin ? 'قيام' : 'قيام أول الخط')} {t.dep} · {ts(t.alightIsTerminus ? 'وصول' : 'وصول آخر الخط')} {t.arr}</p>

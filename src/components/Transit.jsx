@@ -607,7 +607,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               <div className="flex flex-wrap items-center gap-2">
                 {brtSolved.fare!=null
                   ?<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">التذكرة: {brtSolved.fare} ج.م</span>
-                  :<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">{ts('التذكرة: غير مؤكدة رسميًا')}</span>}
+                  :<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">{ts('التذكرة: راجع المحطة')}</span>}
                 <span className="font-bold">{arabicCount(brtSolved.count,STATION_COUNT)} · ~{brtSolved.minutes} دقيقة</span>
               </div>
               {brtSolved.fare!=null&&<button type="button" onClick={()=>logTripExpense(ts('ترددي BRT: {from} ← {to}', {from: brtFrom, to: brtTo}),brtSolved.fare)} className="min-h-11 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{ts('+ سجل التكلفة')}</button>}
@@ -727,8 +727,8 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
                 <span className="min-w-0">{h.fareVerifiedAt?<>{ts('الأجرة:')} <strong className="text-brand">{h.fare}</strong></>:ts('الأجرة غير موثقة حالياً')}</span>
                 {h.verification&&h.verification.source&&h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">{ts('الاتجاهات ↗')}</a>}
               </div>
-              {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&!(sharedSource&&h.verification&&h.verification.source===sharedSource.source)&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">{ts('بيانات الموقف غير مؤكدة رسمياً — اتأكد من تشغيل الخطوط قبل التحرك.')}</p>}
-              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {arDate(h.contentEdit.sourceDate)}. مش تأكيد تشغيل الخطوط.</p>}
+              {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&!(sharedSource&&h.verification&&h.verification.source===sharedSource.source)&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">{ts('بيانات الموقف مش من جهة رسمية — راجع المحطة قبل ما تتحرك.')}</p>}
+              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي · {arDate(h.contentEdit.sourceDate)}. راجع المحطة قبل التحرك.</p>}
               {h.note&&h.verification&&h.verification.source&&!(sharedSource&&h.verification.source===sharedSource.source)&&<p className="text-xs text-slate-400">{h.note}</p>}
             </div></Fragment>)}
           </div>
@@ -764,8 +764,8 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               <BusRouteDetail row={b}/>
               <BusPrintedRoute row={b}/>
               {b.note&&b.sourceTier!=='community'&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
-              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">{ts('تعديل يدوي غير مؤكد ·')} <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi>{ts('. المصدر القديم مش تأكيد للمسار الجديد.')}</p>}
-              {b.unconfirmed&&!b.contentEdit&&b.sourceTier!=='community'&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">{ts('بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.')}</p>}
+              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">{ts('تعديل يدوي ·')} <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi>{ts('. المصدر القديم مش تأكيد للمسار الجديد.')}</p>}
+              {b.unconfirmed&&!b.contentEdit&&b.sourceTier!=='community'&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">{ts('بيانات الخط مش من جهة رسمية — راجع المحطة قبل ما تتحرك.')}</p>}
               <BusSourceStatus row={b}/>
               {b.sourceTier!=='community'&&<BusProvenanceNote row={b} grouped={!!run.groupNote}/>}
             </div>
@@ -934,7 +934,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
             {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
             {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}
-            {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">{ts('بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.')}</span>}
+            {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">{ts('بيانات الخط مش من جهة رسمية — راجع الشركة قبل ما تتحرك.')}</span>}
           </div>
           {(()=>{const n=SUPERJET_APP_NOTES[item.id];if(!n)return null;const m=SUPERJET_SAMPLE_24.meta
             const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${arDate(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`

@@ -86,7 +86,7 @@ export default function VisaGuide({ initialCountry = '', lang = 'ar' }) {
       </div>
       <p data-testid="visa-coverage-limit" className="rounded-xl border border-line px-3 py-2 text-xs leading-6 dark:border-night-line">{trEn('إحنا بنغطي الأنواع اللي في القايمة دي بس. فيه أنواع تانية للدولة دي زي تأشيرة الطالب أو تصريح العمل مش مغطاة عندنا، فشوف كل الأنواع على البوابة الرسمية', lang)}{portal ? <>: <a href={portal.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">{portal.name}</a></> : null}</p>
       {selectionRemoved&&<p role="status" className="rounded-xl border border-amber-300 p-3 text-xs leading-6">{trEn('الدولة أو النوع اللي اخترته لم يعد متاحًا في النسخة الجديدة. المعروض الآن موضح في الاختيارات والعنوان؛ اختار من جديد قبل تجهيز الأوراق.', lang)}</p>}
-      {t.creationSource&&<p data-testid="visa-created-source" className="rounded-xl border border-amber-300 p-3 text-xs leading-6">{trEn('حالة أضافها فريق رفيق، ليست تأكيد أهلية أو قبول أو اكتمال أوراق. الرسوم والفحص الطبي غير مؤكدة.', lang)}  {trEn('· آخر مراجعة', lang)} <bdi dir="auto">{arDate(t.creationSource.date)}</bdi></p>}
+      {t.creationSource&&<p data-testid="visa-created-source" className="rounded-xl border border-amber-300 p-3 text-xs leading-6">{trEn('حالة أضافها فريق رفيق، ليست تأكيد أهلية أو قبول أو اكتمال أوراق. الرسوم والفحص الطبي بيتأكدوا من الجهة قبل السفر.', lang)}  {trEn('· آخر مراجعة', lang)} <bdi dir="auto">{arDate(t.creationSource.date)}</bdi></p>}
       {(() => {
         const channels = visaAvailabilityFor(g.id, t.id)
         if (!channels.length) return null

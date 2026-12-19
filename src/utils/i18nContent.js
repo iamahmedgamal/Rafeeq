@@ -273,6 +273,11 @@ export const EN_EMERGENCY = {
 }
 
 const EN_UI = {
+  'الرقم مش من الجهة نفسها — اتصل وتأكد': 'The number is not from the office itself — call and check',
+  'الترتيب بالمسافة التقريبية. إحداثيات كتير من المدارس من دليل قديم — اتأكد من العنوان قبل ما تروح.': 'Ranking is by approximate distance. Many school coordinates come from an old directory — confirm the address before you go.',
+  'بعض بيانات الدليل قديمة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات — راجع الجهة قبل ما تروح.': 'Some directory data is old. Any recorded review covers its own fields only, and is not a confirmation of coordinates or costs — check with the office before you go.',
+  '(راجع الرقم)': '(check the number)',
+  'حالة أضافها فريق رفيق، ليست تأكيد أهلية أو قبول أو اكتمال أوراق. الرسوم والفحص الطبي بيتأكدوا من الجهة قبل السفر.': 'A case added by the Rafeeq team; it is not a confirmation of eligibility, acceptance or complete papers. Fees and the medical check are confirmed with the authority before travel.',
   '⭐ المفضلة': '⭐ Favourites',
   'مواعيد منشورة، مش متأكدين منها': 'Published hours, not confirmed',
   'حاول تاني': 'Try again',

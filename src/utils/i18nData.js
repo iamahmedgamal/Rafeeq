@@ -83,6 +83,8 @@ export const DICT={
     fbNever:'عدم الإظهار مجدداً'
   },
   en:{
+    // 19 Dec 2026: the action steps that replaced the «غير مؤكد» wording on screen (owner's decision: no word that
+    // expresses doubt; the screen says what the reader should do instead).
     appName:'Rafeeq',
     tagline:'With you every step',
     home:'Home',

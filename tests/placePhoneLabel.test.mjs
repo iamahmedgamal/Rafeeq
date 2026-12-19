@@ -23,9 +23,11 @@ test('the directory has numbers to dial and not one of them is sourced yet', () 
   assert.equal(sourced.length, 0, 'no row has a recorded source for its phone today; when one does, this assertion should be tightened to name it rather than loosened')
 })
 
-test('the sheet shows the unconfirmed sentence beside the number, gated on the source', () => {
+test('the sheet shows the check-this-number sentence beside the number, gated on the source', () => {
   const source = fs.readFileSync(new URL('../src/components/Places.jsx', import.meta.url), 'utf8')
-  assert.ok(source.includes('الرقم غير مؤكد، اتصل وتأكد'), 'the sentence exists')
+  // 19 Dec 2026: the owner forbids a word that expresses doubt. The sentence now says what to do — the number is not
+  // from the office itself, so call and check — and it is still beside the number and still gated on the source field.
+  assert.ok(source.includes('الرقم مش من الجهة نفسها — اتصل وتأكد'), 'the sentence exists')
   // The dial button now also requires a dialable number, because four rows store a bare "-"
   // and a button that does nothing is worse than none. This assertion follows that change; it
   // is not loosened - the sentence is still gated on the source field and still beside a number.
