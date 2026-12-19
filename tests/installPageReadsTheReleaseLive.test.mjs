@@ -35,3 +35,9 @@ test('the page keeps a working download when the read never happens', () => {
   assert.match(ar, /class="btn apk-dl" href="<!--APK_URL-->"/, 'the built link stays in the markup')
   assert.match(reader, /if \(!window\.fetch\) return markFallback\(\)/)
 })
+
+test('the verification section follows the file that is actually served', () => {
+  assert.match(reader, /d\.apkSha256/, 'the served hash is read')
+  assert.match(reader, /code\.textContent = hash/, 'the printed hash is replaced')
+  assert.match(reader, /removeChild\(sections\[i\]\)/, 'no hash beats a hash for another build')
+})

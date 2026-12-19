@@ -34,6 +34,24 @@
         button.textContent = (en ? 'Download Rafeeq ' : 'حمّل رفيق ') + d.version + (sizeText ? ' · ' + sizeText : '')
         button.setAttribute('href', d.apkUrl)
       }
+      // The verification section names the file this page hands over. If the served release is a different file from
+      // the one the page was built around, a stale hash would tell the reader their correct download is tampered with -
+      // so the hash is replaced with the served one, and when the endpoint carries no hash the section is removed
+      // rather than left pointing at another build.
+      var hash = String(d.apkSha256 || '')
+      var sections = document.querySelectorAll('section')
+      for (var i = 0; i < sections.length; i++) {
+        var code = sections[i].querySelector('code[dir="ltr"]')
+        if (!code) continue
+        if (/^[0-9a-f]{64}$/.test(hash)) {
+          code.textContent = hash
+          var copy = sections[i].querySelector('button.copy')
+          if (copy) copy.setAttribute('data-copy', hash)
+        } else {
+          sections[i].parentNode.removeChild(sections[i])
+        }
+        break
+      }
     })
     .catch(markFallback)
 })()

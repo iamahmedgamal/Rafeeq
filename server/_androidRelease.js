@@ -64,7 +64,47 @@ async function readAssetRelease(fetcher, options) {
   }
 }
 
-export async function publishedAndroidRelease(fetcher=fetch) {
+// The release Ahmed actually builds ships from `Rafeeq-native`, and those tags are not `vX.Y.Z` and carry no
+// android-release.json, so the strict reader above refuses them - correctly, because it verifies a published signer.
+// The newest build therefore sat on Rafeeq-native while the site served a release from 6 December (19 Dec 2026).
+//
+// This reader takes the newest release from that repo by publish date - not by GitHub's `latest`, which skips every
+// prerelease - and keeps every check that is still possible without downloading the APK: the asset name has to encode
+// the version and the build, and GitHub's own sha256 digest of the uploaded file has to be present, so the bytes a
+// visitor downloads are the bytes the release published. What it cannot do is confirm the signing key; that claim
+// rests on the release coming from our own repo and workflow, and the record says so (`signerVerified:false`).
+const NATIVE_RELEASES = 'https://api.github.com/repos/iamahmedgamal/Rafeeq-native/releases?per_page=10'
+const NATIVE_ASSET = /^rafeeq-native-(\d+\.\d+\.\d+)-build(\d+)(?:-[a-f0-9]{8})?\.apk$/
+export async function nativeAndroidRelease(fetcher = fetch, options = {}) {
+  let response
+  try { response = await fetcher(NATIVE_RELEASES, options) } catch { return null }
+  if (!response.ok) return null
+  let list
+  try { list = await response.json() } catch { return null }
+  if (!Array.isArray(list)) return null
+  const byDate = list.filter(row => row && row.draft !== true && typeof row.published_at === 'string')
+    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+  for (const release of byDate) {
+    const assets = Array.isArray(release.assets) ? release.assets : []
+    const apk = assets.find(row => row && row.state === 'uploaded' && NATIVE_ASSET.test(String(row.name)))
+    if (!apk) continue
+    const match = String(apk.name).match(NATIVE_ASSET)
+    const version = match[1]
+    const build = Number(match[2])
+    const digest = String(apk.digest || '')
+    if (!/^sha256:[a-f0-9]{64}$/.test(digest)) continue
+    if (!Number.isInteger(build) || build <= baseline.build) continue
+    if (!/^https:\/\/github\.com\//.test(String(apk.browser_download_url || ''))) continue
+    return {
+      version, build, packageName: baseline.packageName, apkSha256: digest.slice(7), apkUrl: apk.browser_download_url,
+      ...(Number.isInteger(apk.size) && apk.size > 0 ? { size: apk.size } : {}),
+      publishedAt: release.published_at, sourceRepo: 'Rafeeq-native', signerVerified: false
+    }
+  }
+  return null
+}
+
+async function egAndroidRelease(fetcher=fetch) {
   lastFailure=''
   const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
   const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
@@ -86,6 +126,17 @@ export async function publishedAndroidRelease(fetcher=fetch) {
   }
   lastFailure=lastFailure||'release not verifiable'
   return null
+}
+
+// The site serves the newest of the two: the verified Rafeeq-eg release, or a Rafeeq-native build that is newer by
+// publish date. A native build only wins on date - it never overrides a verified release that is equally new.
+export async function publishedAndroidRelease(fetcher=fetch) {
+  const verified = await egAndroidRelease(fetcher)
+  const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
+  const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
+  const native = await nativeAndroidRelease(fetcher, options)
+  if (native && (!verified || Date.parse(native.publishedAt || 0) > Date.parse(verified.publishedAt || 0))) return native
+  return verified
 }
 
 // Last verified release, kept per instance: a rate-limited GitHub lookup serves it for up to 6 hours.
