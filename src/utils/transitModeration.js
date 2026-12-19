@@ -1,5 +1,5 @@
 export const ROUTE_STATUSES = {
-  unconfirmed: { label: 'غير مؤكد', tone: 'gold' },
+  unconfirmed: { label: 'راجع الجهة', tone: 'gold' },
   community_confirmed: { label: 'مؤكد مجتمعياً', tone: 'emerald' },
   needs_review: { label: 'يحتاج مراجعة', tone: 'coral' },
   verified: { label: 'راجعه فريق رفيق', tone: 'emerald' },

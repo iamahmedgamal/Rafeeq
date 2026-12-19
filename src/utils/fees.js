@@ -109,7 +109,7 @@ export function feeStateTag(fee) {
   if (fee.state === 'reported') return 'مصدر صحفي'
   if (fee.state === 'not_published') return 'الجهة مش ناشرة تعريفة'
   if (fee.state === 'no_fee_by_nature') return 'مفيش رسم بطبيعته'
-  return 'غير مؤكد'
+  return 'راجع الجهة'
 }
 
 export function feeIsUnconfirmed(fee) {

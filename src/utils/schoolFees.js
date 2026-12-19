@@ -1,5 +1,8 @@
 // Presentation helpers for school fee rows (egyptschools.info data). Pure, no UI.
-export const UNCONFIRMED_LABEL = 'غير مؤكد'
+// The data value and the words on screen are two different things: the import writes «غير مؤكد» into the field, and
+// the reader sees a step («اتأكد قبل ما تروح»). The helper that reads the field compares against the data value.
+export const UNCONFIRMED_DATA = 'غير مؤكد'
+export const UNCONFIRMED_LABEL = 'اتأكد قبل ما تروح'
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 
 export function formatFee(n) {
@@ -39,7 +42,7 @@ export function feeView(school, { staleBefore = 2025 } = {}) {
 
 export function schoolGovernorate(school) {
   const first = String(school?.area || '').split('·')[0].trim()
-  return first && first !== UNCONFIRMED_LABEL ? first : ''
+  return first && first !== UNCONFIRMED_DATA && first !== UNCONFIRMED_LABEL ? first : ''
 }
 
 export function schoolStages(school) {

@@ -7,7 +7,9 @@ import { feeStateTag, parseFeeRange, formatFeeRange } from '../src/utils/fees.js
 // official host; the rest are free text, because the honest answer to "how much" is sometimes a sentence.
 const STATES = ['current', 'unconfirmed', 'undated', 'conflict', 'reported', 'not_published']
 const LABELS = {
-  unconfirmed: 'غير مؤكد',
+  // 19 Dec 2026: the owner forbids a word that expresses doubt, so the unconfirmed tag is a step now («راجع الجهة»)
+  // instead of «غير مؤكد». The rule this map guards is unchanged: every state prints words, never its raw key.
+  unconfirmed: 'راجع الجهة',
   undated: 'بدون تاريخ',
   conflict: 'تعارض',
   reported: 'مصدر صحفي',
