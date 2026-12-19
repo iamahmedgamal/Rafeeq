@@ -15,6 +15,9 @@
 //   - duplicate candidates: the same name, one name inside the other, or the same first word within 120 m. Two
 //     branches of one office chain share a name without being a mistake, so a person decides, not the build.
 //   - a service without an http(s) link, or without a verification date.
+//   - a fee row that shows a price without the http(s) source that states it. A card that prints a number has
+//     to name the page the number comes from; a row whose source went missing reads as an official price
+//     with nothing behind it.
 //
 // Usage: node scripts/audit-data.mjs          rewrite the report, then exit 1 if the data has an error
 //        node scripts/audit-data.mjs --check  write nothing, fail when the committed report is out of date
@@ -87,12 +90,19 @@ function auditPlaces(places) {
 
 function auditServices(services) {
   const missingLinks = []
+  const feesWithoutSource = []
   const dated = []
   for (const service of services) {
     if (!service.link || !/^https?:\/\//i.test(service.link)) missingLinks.push({ id: service.id, name: service.name })
+    for (const fee of service.fees || []) {
+      if (!fee || !fee.price) continue
+      if (!fee.source || !/^https?:\/\//i.test(fee.source)) {
+        feesWithoutSource.push({ id: service.id, name: service.name, price: String(fee.price) })
+      }
+    }
     if (service.verifiedAt) dated.push({ id: service.id, verifiedAt: service.verifiedAt })
   }
-  return { missingLinks, dated, undatedCount: services.length - dated.length }
+  return { missingLinks, feesWithoutSource, dated, undatedCount: services.length - dated.length }
 }
 
 function buildReport() {
@@ -103,6 +113,7 @@ function buildReport() {
   const warnings = [
     ...placeAudit.candidates.map(pair => ({ kind: 'duplicate_candidate', ...pair })),
     ...serviceAudit.missingLinks.map(row => ({ kind: 'service_missing_link', ...row })),
+    ...serviceAudit.feesWithoutSource.map(row => ({ kind: 'fee_without_source_link', ...row })),
     ...(serviceAudit.undatedCount ? [{ kind: 'services_without_verification_date', count: serviceAudit.undatedCount }] : [])
   ]
 
@@ -126,6 +137,7 @@ function buildReport() {
     },
     services: {
       missingLinks: { count: serviceAudit.missingLinks.length, sample: serviceAudit.missingLinks.slice(0, SAMPLE) },
+      feesWithoutSource: { count: serviceAudit.feesWithoutSource.length, sample: serviceAudit.feesWithoutSource.slice(0, SAMPLE) },
       undatedCount: serviceAudit.undatedCount,
       dated: serviceAudit.dated
     }

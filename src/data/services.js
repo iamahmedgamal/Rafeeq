@@ -1222,6 +1222,10 @@ export const BUILTIN=[
     "name": "القيد العائلي",
     "online": "صفحة القطاع تذكر قيدًا عائليًا مميكنًا ثاني مرة ضمن المتاح عبر الإنترنت. أول استخراج والقيد الفردي لهما متطلبات لم تتحقق هنا.",
     "docsSource": "مركز خدمات مصر لخدمة قيد عائلي مطبوع مسبقًا",
+    "link": "https://cso.moi.gov.eg/about",
+    "sourceUrl": "https://cso.moi.gov.eg/about",
+    "sourceTitle": "قطاع الأحوال المدنية: التعريف بالقطاع",
+    "checkedAt": "2026-12-19",
     "docs": [
       "صور بطاقات الزوجين",
       "قسيمة الزواج أو الطلاق",
@@ -1273,6 +1277,7 @@ export const BUILTIN=[
       "smart-kiosk-support"
     ],
     "extraSources": [
+      "https://www.khadamatmisr.gov.eg/node/66",
       "https://cso.moi.gov.eg/questions",
       "https://www.moi.gov.eg/home/directoryservices"
     ],
