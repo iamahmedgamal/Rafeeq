@@ -30502,7 +30502,8 @@
    "name": "Beyti / بيتي (milk, juice, yoghurt, Egypt)",
    "aliases": [
     "بيتي",
-    "Beyti"
+    "Beyti",
+    "Betty"
    ],
    "bo": "no",
    "owner": "Almarai (Saudi Arabia); Beyti is its Egyptian subsidiary",
@@ -30516,7 +30517,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Saudi parent: Beyti's own site calls it an Almarai subsidiary, and Almarai bought PepsiCo's 48 per cent stake in the company in 2023, per Enterprise's report. Saudi ownership is not a boycott condition, and no Israeli operation or boycotted stake was found. Carrefour Egypt carries the full-cream milk.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. 2026-12-19: the catalogue writes بيتي as Betty in some rows; that spelling now answers to this row. Betty Crocker is a different row (BX273-003) and keeps its own verdict.",
    "tierSource": "transcript",
    "display": "Beyti"
   },
@@ -41123,24 +41124,26 @@
    "name": "Freska (Egypt)",
    "aliases": [
     "Freska",
-    "فريسكا"
+    "فريسكا",
+    "Friska"
    ],
    "bo": "no",
    "owner": "Edita Food Industries S.A.E. (Egypt, EGX-listed)",
    "action": "correct",
    "sources": [
-    "https://edita.com.eg/our-brands/",
-    "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "https://edita.com.eg/quantum-investment-bv-increases-stake-in-edita-food-industries-in-egp-1-26-billion-transaction/",
-    "https://www.billionaires.africa/2025/12/24/hani-berzi-quantum-invest-increases-edita-food-stake/"
+    "https://edita.com.eg/ar/edita-food-industries-launches-new-wafer-product-freska-sticks/",
+    "https://brandtree.org/brand/freska",
+    "https://ir.edita.com.eg/en/share-corporate-information-overview"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
-   "tier_basis": "NO. Edita Food Industries S.A.E. is Egyptian and listed on the Egyptian Exchange. Its controlling shareholder is Quantum Investment B.V., the vehicle through which Egyptian businessman Hani Berzi holds his interest - 48.75% after the December 2025 block trade that lifted it from 45.07% (Edita's own announcement; the IR shareholding page still shows 48%), with 42% free float. Berzi is Edita's chief executive and managing director and founded the company. Egyptian ownership is not boycotted under the criteria, and no Israeli or boycotted-company link was found. Freska is an Edita brand carried on edita.com.eg/our-brands/.",
-   "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.",
+   "tier_basis": "NO. Freska is Edita Food Industries' wafer line: Edita's own release of 24 March 2020 announces Freska Sticks inside its wafer segment, and the ownership record read on 19 December 2026 states Freska is owned by Edita (Egypt, EGX: EFID). Edita is an Egyptian company listed on the Egyptian exchange, Egyptian ownership is not a boycott condition, and no Israeli entity and no boycotted-company stake was found. The catalogue also spells the brand Friska, so that spelling now answers to this row.",
+   "checkedAt": "2026-12-19",
+   "note": "Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. 2026-12-19: the Friska spelling added as an alias and the Edita ownership written into the basis.",
    "tierSource": "transcript",
-   "display": "Freska"
+   "display": "Freska",
+   "sourceGrade": "owner press release + ownership database + stock-exchange profile",
+   "sourceGradeBasis": "Read 19 December 2026: Edita own release naming Freska Sticks, the ownership record naming Edita, and Edita investor relations for the EGX listing."
   },
   {
    "id": "BX75-007",

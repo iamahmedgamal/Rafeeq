@@ -10108,7 +10108,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://beyti.eg/corporate/about-beyti/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. 19 December 2026: the catalogue writes بيتي as Betty in some rows; that spelling now answers to this row. Betty Crocker is a different row (BX273-003) and keeps its own verdict.',
     tierSource: 'transcript'
   },
   {
@@ -25001,9 +25001,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Freska',
     company: 'Edita Food Industries S.A.E. (Egypt, EGX-listed)',
     tier: 'egypt-local-verified',
-    source: 'https://edita.com.eg/our-brands/',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    source: 'https://edita.com.eg/ar/edita-food-industries-launches-new-wafer-product-freska-sticks/',
+    checkedAt: '2026-12-19',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. 19 December 2026: the Friska spelling added as an alias and the Edita ownership written into the basis.',
     tierSource: 'transcript'
   },
   {
