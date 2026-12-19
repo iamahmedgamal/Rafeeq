@@ -18,8 +18,10 @@ test('the product and brand counts are pinned to the data', () => {
   // The brand deltas v11-v13 and the source-audit pass (19 December 2026) added eight rows between them, so the
   // count the page prints is 2,584 and it comes from the rows themselves, not from this number.
   // One more row landed with the 19 December source-audit pass; the number follows the rows, never the other way round.
-  assert.equal(data.brands.length, 2585)
-  assert.equal(data.brands.filter(r => r.read).length, 2585)
+  // 19 Dec 2026: the Dixie Mills duplicate retired into one row (BX736-001 -> BX320-003 through retired_into), so
+  // 2,585 became 2,584 - 2,583 corpus rows plus the one Open Food Facts summary row. The number follows the rows.
+  assert.equal(data.brands.length, 2584)
+  assert.equal(data.brands.filter(r => r.read).length, 2584)
   // No brand is left without a page: «صنع في مصر» and «السركه» used to print none because their first
   // source was a plain-http page on a host that also answers over https (badawygroup.net,
   // expoegypt.gov.eg). Both were switched to https on 17 December 2026 and read live, so the sources
