@@ -42,3 +42,20 @@ test('a build at or below the baseline is not served', async () => {
   const out = await nativeAndroidRelease(ok([release('r', '2026-12-19T15:05:48Z', { name: 'rafeeq-native-2.8.0-build280.apk', size: 1, digest: 'sha256:' + 'd'.repeat(64) })]))
   assert.equal(out, null)
 })
+
+test('a newer native build wins even when the verified release carries no publish date', async () => {
+  const { publishedAndroidRelease } = await import('../server/_androidRelease.js')
+  const routes = {
+    'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json': { version: '2.11.1', build: 458, packageName: 'eg.rafeeq.app', apkSha256: 'e'.repeat(64), signer: '8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73' },
+    'https://api.github.com/repos/iamahmedgamal/Rafeeq-native/releases?per_page=10': [
+      { tag_name: 'r', draft: false, prerelease: false, published_at: '2026-12-19T15:05:48Z', assets: [{ name: 'rafeeq-native-2.11.1-build459.apk', state: 'uploaded', size: 11676858, digest: 'sha256:' + 'f'.repeat(64), browser_download_url: 'https://github.com/iamahmedgamal/Rafeeq-native/releases/download/r/x.apk' }] }
+    ]
+  }
+  const fetcher = async url => {
+    const body = routes[url]
+    return body ? { ok: true, json: async () => body } : { ok: false, status: 404 }
+  }
+  const out = await publishedAndroidRelease(fetcher)
+  assert.equal(out.build, 459)
+  assert.equal(out.sourceRepo, 'Rafeeq-native')
+})
