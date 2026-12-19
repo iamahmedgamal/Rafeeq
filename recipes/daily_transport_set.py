@@ -354,12 +354,27 @@ def write_operators(repo, rows, travel_date):
         fh.write(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
 
 
+def is_bytecode(path):
+    """True for the interpreter's own output: __pycache__/ and *.pyc, and nothing else.
+
+    The guard protects the data from a wrong path. Byte-code is not data - it is what the
+    interpreter leaves behind when a recipe or a test is imported - so a guard that fails on it
+    fails for the wrong reason, and a guard that fails for the wrong reason teaches people to
+    step around it. This is an explicit list, not a blanket ignore: a stray .py, .json or .txt
+    outside src/data/ and tests/ still stops the build.
+    """
+    parts = path.replace("\\", "/").split("/")
+    return parts[-1].endswith(".pyc") or (len(parts) > 1 and parts[-2] == "__pycache__")
+
+
 def guard(repo, prev_total, new_total, max_delta_pct):
     out = subprocess.run(["git", "status", "--porcelain"], cwd=repo, capture_output=True, text=True).stdout
     bad = []
     for line in out.splitlines():
         path = line[3:].strip().strip('"')
         if path.startswith("src/data/") or path.startswith("tests/"):
+            continue
+        if is_bytecode(path):
             continue
         bad.append(path)
     problems = []
