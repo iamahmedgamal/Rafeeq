@@ -15199,16 +15199,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'BX541-031',
-    brand: 'Hunter\'s Gourmet',
-    company: 'Hunter Foods, Dubai, United Arab Emirates',
-    tier: 'owner-ruling',
-    source: 'https://www.jafza.ae/community/stories/hunter-foods/',
-    checkedAt: '2026-12-15',
-    note: 'Owner ruling 15 December 2026: Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
-    tierSource: 'transcript'
-  },
-  {
     id: 'BX541-034',
     brand: 'MYPROTEIN',
     company: 'THG plc (THG Nutrition), Manchester, United Kingdom',
@@ -17115,7 +17105,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.tmdn.org/tmdsview-cdc/trademark/data/EG500000000476337',
     checkedAt: '2026-12-16',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 19 December 2026: merged the duplicate row BX722-003; its sources moved here.',
     tierSource: 'transcript'
   },
   {
@@ -17847,7 +17837,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://florentinefoods.com/pages/من-نحن',
     checkedAt: '2026-12-17',
-    note: 'Own about page: founded in Egypt in 2020.',
+    note: 'Own about page: founded in Egypt in 2020. 19 December 2026: merged the duplicate row BX701-015; its sources moved here.',
     tierSource: 'transcript'
   },
   {
@@ -19003,7 +18993,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.hunterfoods.com/overview/',
     checkedAt: '2026-12-17',
-    note: 'Owner ruling 17 December 2026: Catalogue token «هنترز» is Hunter\'s Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted. 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
+    note: 'Owner ruling 17 December 2026: Catalogue token «هنترز» is Hunter\'s Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted. 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 19 December 2026: merged the duplicate row BX541-031; its sources moved here.',
     tierSource: 'transcript'
   },
   {
@@ -19014,16 +19004,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://eva-cosmetics.com/',
     checkedAt: '2026-12-17',
     note: 'Catalogue token «Skin Clinic» is Eva Skin Clinic collagen (the product record also names Eva). Egyptian company, so not boycotted.',
-    tierSource: 'verdict pass 17 Dec 2026 (BX701)'
-  },
-  {
-    id: 'BX701-015',
-    brand: 'Florentine',
-    company: 'Florentine Foods (Egypt)',
-    tier: 'egypt-local-verified',
-    source: 'https://florentinefoods.com/products/%D8%AD%D9%84%D8%A7%D9%88%D8%A9-%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9-%D9%81%D9%84%D9%88%D8%B1%D9%86%D8%AA%D9%8A%D9%86-400-%D8%AC%D8%B1%D8%A7%D9%85-%D8%B2%D9%8A%D8%B1%D9%88-%D8%B3%D9%83%D8%B1-1',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Florentine» is Florentine Foods\' sugar-free halva. Egyptian brand, so not boycotted.',
     tierSource: 'verdict pass 17 Dec 2026 (BX701)'
   },
   {
@@ -19650,16 +19630,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.elsabah.net/about-us/',
     checkedAt: '2026-12-17',
     note: 'Catalogue token «El Sabah» is El Sabah\'s banana nectar. Egyptian, so not boycotted.',
-    tierSource: 'verdict pass 17 Dec 2026 (BX722)'
-  },
-  {
-    id: 'BX722-003',
-    brand: 'El Shamadan',
-    company: 'Shamadan for Food Industries S.A.E. (Dekheila, Alexandria, Egypt) — biscuits, wafers and crackers',
-    tier: 'egypt-local-verified',
-    source: 'https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae',
-    checkedAt: '2026-12-17',
-    note: 'Catalogue token «Shamadan red» is El Shamadan\'s red biscuit pack. Egyptian, so not boycotted.',
     tierSource: 'verdict pass 17 Dec 2026 (BX722)'
   },
   {
@@ -25055,7 +25025,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: merged the duplicate row MIG462-020; its sources moved here.',
     tierSource: 'transcript'
   },
   {
@@ -25621,16 +25591,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/',
     checkedAt: '2026-12-19',
     note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site. 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
-    tierSource: 'transcript'
-  },
-  {
-    id: 'MIG462-020',
-    brand: 'Dairy Milk',
-    company: 'شركة مونديليز',
-    tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/',
-    checkedAt: '2026-12-19',
-    note: ' 19 December 2026: basis re-researched from the live source; the migrated line was replaced with what the source actually says.',
     tierSource: 'transcript'
   },
   {

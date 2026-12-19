@@ -41303,19 +41303,21 @@
     "كادبوري",
     "كادبوري ديري ميلك",
     "Cadbury",
-    "كادبري"
+    "كادبري",
+    "Dairy Milk"
    ],
    "bo": "yes",
    "owner": "Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)",
    "action": "correct",
    "sources": [
-    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+    "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "YES. Cadbury Dairy Milk is a Mondelez International brand, and Mondelez is American: the cover of its 10-K for the year ended 31 December 2025 gives the state of incorporation as Virginia and IRS employer number 52-2284372. American nationality is a sufficient reason on its own. This corrects the earlier BX67 framing, which had called this basis unsupported: the 10-K cover states it directly.",
    "checkedAt": "2026-12-05",
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: merged the duplicate row MIG462-020; its sources moved here.",
    "type": "brand",
    "tierSource": "transcript",
    "display": "Cadbury Dairy Milk",
@@ -46506,11 +46508,11 @@
    "name": "Dairy Milk",
    "bo": "yes",
    "owner": "شركة مونديليز",
-   "action": "add",
+   "action": "retire",
    "sources": [
     "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/"
    ],
-   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says.",
+   "note": " 2026-12-19: basis re-researched from the live source; the migrated line was replaced with what the source actually says. 2026-12-19: Cadbury Dairy Milk: two rows for one product line, both boycotted. The survivor keeps the American-parent filing; the albadeel reason page moves onto it as a second source. Retired into BX77-002.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "YES. Factor that decided it: the boycott list - albadeel's Cadbury Dairy Milk page, read on 19 December 2026, marks the product boycotted and gives its reason: it is one of Mondelez's products, and Mondelez invests in Israeli food startups. The owner field names Mondelez.",
    "checkedAt": "2026-12-19",
@@ -46528,7 +46530,9 @@
    "tierSource": "transcript",
    "display": "Dairy Milk",
    "sourceGrade": "boycott-list",
-   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Cadbury Dairy Milk."
+   "sourceGradeBasis": "Read 19 December 2026: the albadeel reason page for Cadbury Dairy Milk.",
+   "retired_into": "BX77-002",
+   "superseded_by": "BX77-002"
   },
   {
    "id": "MIG462-021",
@@ -53559,13 +53563,15 @@
    "owner": "Florentine Foods (Egypt)",
    "action": "add",
    "sources": [
-    "https://florentinefoods.com/pages/من-نحن"
+    "https://florentinefoods.com/pages/من-نحن",
+    "https://florentinefoods.com/products/%D8%AD%D9%84%D8%A7%D9%88%D8%A9-%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9-%D9%81%D9%84%D9%88%D8%B1%D9%86%D8%AA%D9%8A%D9%86-400-%D8%AC%D8%B1%D8%A7%D9%85-%D8%B2%D9%8A%D8%B1%D9%88-%D8%B3%D9%83%D8%B1-1",
+    "https://florentinefoods.com/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. جنسية الشركة: مصرية — أسستها شيرين حنا في مصر 2020. Own about page: founded in Egypt in 2020.",
    "checkedAt": "2026-12-17",
-   "note": "Own about page: founded in Egypt in 2020.",
+   "note": "Own about page: founded in Egypt in 2020. 2026-12-19: merged the duplicate row BX701-015; its sources moved here.",
    "tierSource": "transcript",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "evidence_class recorded by the 17 December 2026 verdict pass; confidence high"
@@ -56287,7 +56293,7 @@
    "aliases": [],
    "bo": "yes",
    "owner": "Hunter Foods, Dubai, United Arab Emirates",
-   "action": "add",
+   "action": "retire",
    "sources": [
     "https://www.jafza.ae/community/stories/hunter-foods/",
     "https://www.hunterfoods.com/brand/hunters-gourmet/"
@@ -56296,10 +56302,12 @@
    "tier": "owner-ruling",
    "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Hunter's Gourmet — Hunter Foods, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: UAE manufacturer; independent source: free-zone authority record of the UAE company",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 2026-12-19: Hunter's Gourmet: the same brand under two spellings, both owner-ruling yes. The survivor is the row sourced to Hunter Foods' own site. Retired into BX701-012.",
    "tierSource": "transcript",
    "sourceGrade": "registry-or-filing",
-   "sourceGradeBasis": "source_grade recorded by the previous pass"
+   "sourceGradeBasis": "source_grade recorded by the previous pass",
+   "retired_into": "BX701-012",
+   "superseded_by": "BX701-012"
   },
   {
    "id": "BX541-034",
@@ -57490,13 +57498,15 @@
    "owner": "شركة الشمعدان الصناعية الغذائية - شركة مساهمة مصرية (Egypt)",
    "action": "add",
    "sources": [
-    "https://www.tmdn.org/tmdsview-cdc/trademark/data/EG500000000476337"
+    "https://www.tmdn.org/tmdsview-cdc/trademark/data/EG500000000476337",
+    "https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae",
+    "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D9%88-%D9%88%D9%8A%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%85%D8%B9%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1-%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%88%D9%82%D9%8A%D9%85%D8%A9-%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87-%D9%88%D8%AA%D9%88%D8%B3%D8%B9%D8%A7%D8%AA-%D8%B9%D8%A7%D8%A8%D8%B1%D8%A9-%D9%84%D9%84%D8%AD%D8%AF%D9%88%D8%AF-29521"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. nationality: Egyptian registered owner on the Egyptian trademark register (ITDA/TMview)",
    "checkedAt": "2026-12-16",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-19: merged the duplicate row BX722-003; its sources moved here.",
    "tierSource": "transcript",
    "sourceGrade": "government-trademark-register",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -59521,20 +59531,23 @@
    "aliases": [
     "Hunters",
     "Hunter's Gourmet",
-    "هنترز جورميه"
+    "هنترز جورميه",
+    "هنترز"
    ],
    "bo": "yes",
    "owner": "Hunter Foods LLC (Dubai, UAE) — Hunter's Gourmet",
    "action": "add",
    "sources": [
     "https://www.hunterfoods.com/overview/",
-    "https://www.amazon.eg/-/en/Hunters-Gourmet-Cooked-Potato-Chips/dp/B07PJ7RB5K"
+    "https://www.amazon.eg/-/en/Hunters-Gourmet-Cooked-Potato-Chips/dp/B07PJ7RB5K",
+    "https://www.jafza.ae/community/stories/hunter-foods/",
+    "https://www.hunterfoods.com/brand/hunters-gourmet/"
    ],
    "price_source": null,
    "tier": "owner-ruling",
    "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (هنترز — Hunter Foods LLC, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: Emirati — Hunter Foods' own profile says it is based in Dubai, U.A.E., since 1985; Hunter's Gourmet hand-cooked chips are sold in Egypt through Amazon.eg.",
    "checkedAt": "2026-12-17",
-   "note": "Catalogue token «هنترز» is Hunter's Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "note": "Catalogue token «هنترز» is Hunter's Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 2026-12-19: merged the duplicate row BX541-031; its sources moved here.",
    "tierSource": "transcript",
    "sourceGrade": "company-own-page + retail listing",
    "sourceGradeBasis": "Hunter Foods' own overview page plus the Egyptian retail listing; confidence high"
@@ -59571,7 +59584,7 @@
    ],
    "bo": "no",
    "owner": "Florentine Foods (Egypt)",
-   "action": "add",
+   "action": "retire",
    "sources": [
     "https://florentinefoods.com/products/%D8%AD%D9%84%D8%A7%D9%88%D8%A9-%D8%B7%D8%AD%D9%8A%D9%86%D9%8A%D8%A9-%D9%81%D9%84%D9%88%D8%B1%D9%86%D8%AA%D9%8A%D9%86-400-%D8%AC%D8%B1%D8%A7%D9%85-%D8%B2%D9%8A%D8%B1%D9%88-%D8%B3%D9%83%D8%B1-1",
     "https://florentinefoods.com/"
@@ -59580,10 +59593,12 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. nationality: Egyptian — Florentine Foods' own store sells the sugar-free halva in the catalogue (حلاوة طحينية زيرو سكر من فلورنتين) and prices its range in EGP inside Egypt.",
    "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Florentine» is Florentine Foods' sugar-free halva. Egyptian brand, so not boycotted.",
+   "note": "Catalogue token «Florentine» is Florentine Foods' sugar-free halva. Egyptian brand, so not boycotted. 2026-12-19: Florentine: the same brand on two pages of its own site, both Egyptian-ownership no. The survivor is the row sourced to the company page. Retired into BX601-056.",
    "tierSource": "verdict pass 17 Dec 2026 (BX701)",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Florentine's own store page for the exact product; confidence medium"
+   "sourceGradeBasis": "Florentine's own store page for the exact product; confidence medium",
+   "retired_into": "BX601-056",
+   "superseded_by": "BX601-056"
   },
   {
    "id": "BX702-001",
@@ -60759,7 +60774,7 @@
     "Shamadan red"
    ],
    "bo": "no",
-   "action": "add",
+   "action": "retire",
    "owner": "Shamadan for Food Industries S.A.E. (Dekheila, Alexandria, Egypt) — biscuits, wafers and crackers",
    "sources": [
     "https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae",
@@ -60769,10 +60784,12 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Shamadan for Food Industries S.A.E. is a biscuit, wafer and cracker factory in Dekheila, Alexandria, Egypt (atlasdatabase.com company record), and Egyptian food-industry press describes El Shamadan biscuits and wafers as the most widespread in Egypt with EGP 1bn of sales (foodtodayeg.com). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
    "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Shamadan red» is El Shamadan's red biscuit pack. Egyptian, so not boycotted.",
+   "note": "Catalogue token «Shamadan red» is El Shamadan's red biscuit pack. Egyptian, so not boycotted. 2026-12-19: El Shamadan: the same company under two spellings, both Egyptian-ownership no. The survivor is the row sourced to the Egyptian trademark register. Retired into BX541-243.",
    "tierSource": "verdict pass 17 Dec 2026 (BX722)",
    "sourceGrade": "business directory + press",
-   "sourceGradeBasis": "An Egyptian business directory record of the Alexandria factory plus Egyptian industry press on the brand; confidence high"
+   "sourceGradeBasis": "An Egyptian business directory record of the Alexandria factory plus Egyptian industry press on the brand; confidence high",
+   "retired_into": "BX541-243",
+   "superseded_by": "BX541-243"
   },
   {
    "id": "BX722-004",

@@ -1475,7 +1475,6 @@ export const BRAND_ALIASES = {
   'notfried': ['Not Fried Foods'],
   'هنترز': ['Hunters', 'Hunter\'s Gourmet', 'هنترز جورميه', 'هنترز'],
   'skinclinic': ['Eva skin Clinic'],
-  'florentine': ['Florentine Foods'],
   'danisa': ['Danisa'],
   'lasvegan': ['LAS VEGAB'],
   'nile': ['Nile Egyptian', 'نيل المصرية'],
@@ -1493,7 +1492,6 @@ export const BRAND_ALIASES = {
   'shana': ['Shana Apiaries group'],
   'unismart': ['Uni Smart Group'],
   'agrofoody': ['Foody'],
-  'elshamadan': ['Shamadan red'],
   'sanex': ['سانيكس', 'Sanex'],
   'speedstick': ['سبيد ستيك', 'Speed Stick'],
   'canesten': ['Canesten', 'كانستين'],
@@ -1588,7 +1586,7 @@ export const BRAND_ALIASES = {
   'atyab': ['أطياب', 'اطياب'],
   'arma': ['Arma', 'أرما', 'ارما'],
   'oreo': ['Oreo', 'أوريو', 'اوريو'],
-  'cadburydairymilk': ['Cadbury Dairy Milk', 'كادبوري', 'كادبوري ديري ميلك', 'Cadbury', 'كادبري', 'cadbyry'],
+  'cadburydairymilk': ['Cadbury Dairy Milk', 'كادبوري', 'كادبوري ديري ميلك', 'Cadbury', 'كادبري', 'Dairy Milk', 'ديري ميلك', 'dairy milk', 'cadbyry'],
   'trident': ['Trident', 'ترايدنت'],
   'halls': ['Halls', 'هولز'],
   'tuc': ['TUC', 'توك'],
@@ -1637,7 +1635,6 @@ export const BRAND_ALIASES = {
   'ariston': ['أريستون', 'اريستون'],
   'bubbly': ['بابلي'],
   'colgatepalmolive': ['كولجيت بالموليف', 'colgate-palmolive'],
-  'dairymilk': ['ديري ميلك', 'dairy milk'],
   'danoneoikos': ['Danone oiko'],
   'etoile': ['إيتوال', 'ايتوال', 'اتوال'],
   'ferrero': ['فيريرو'],
@@ -1693,7 +1690,9 @@ export const BRAND_ALIASES = {
   'كيندرkinderchocolate': ['كيندر Kinder Chocolate'],
   'ليجوريliguori': ['Liguori', 'ليجوري Liguori'],
   'kimocono': ['Froneri'],
+  'florentinefoods': ['Florentine Foods', 'Florentine'],
   'dacobello': ['Daco Bello', 'Dacco bello'],
+  'elshamadan': ['Shamadan red'],
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey
