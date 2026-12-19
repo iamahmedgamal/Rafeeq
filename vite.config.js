@@ -34,7 +34,12 @@ const dashboardOnly=process.env.VITE_DASHBOARD_ONLY==='1'||(process.env.CF_PAGES
 // A preview build opens the real console against the real database, so it is built read-only: the alias below swaps
 // every `firebase/firestore` import for a wrapper whose write functions refuse, and adminApi refuses server actions.
 const previewReadonly=process.env.PREVIEW_READONLY==='1'||process.env.VITE_PREVIEW_READONLY==='1'
-const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','product-logos','brand-logos','audio','profile-starter','rank-insignia','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
+// `audio` was on this list until 19 Dec 2026 and that is why the adhan never played: the manifest's start_url is `/`
+// and its scope is `/`, so the installed app runs on this very host, and src/utils/notificationPrefs.js asks it for
+// /audio/adhan/*.ogg and /audio/prayer_*.mp3 at the moment the adhan should sound. A pruned folder answered 404 with
+// the 404 page (4.7 MB of audio). What the app fetches at runtime does not get pruned, however small the landing wants
+// to be.
+const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','product-logos','brand-logos','profile-starter','rank-insignia','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
 // Every generated section (services, schools, transit) is part of the landing now, so their pages, their
 // sitemap entries and the links between them ship exactly as generated. Nothing here deletes or redirects
 // a section: a page that is not in the build answers with the homepage, which tells the visitor nothing.
