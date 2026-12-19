@@ -52,7 +52,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const abroadActive=sectionActive('abroad')
   const prayerCardBg=activePrayerCardBackground(usePublishedConfig('prayerCard',prayerCardBackgrounds))
   const [weather,setWeather]=useState(null)
-  const {snapshot:fx}=useExchangeRates(abroadActive)
+  const {snapshot:fx,loading:fxLoading}=useExchangeRates(abroadActive)
   const [,setTick]=useState(0)
   const [resume,setResume]=useState(0)
   // 9 Dec: coming back to the app is not the same as opening it. A person returns to it twenty times a day, and every
@@ -301,6 +301,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // another's name, so it shows only when the two places are the same one.
   const stripTemp=weather?.temp!=null&&Number.isFinite(Number(weather.temp))&&(pt?.locationIsGps?weather.coordTag===pt.coordTag:weather.city===stripPlace)?weather:null
   const homeRate=abroadActive&&fx?.rates?.USD?exchangeRateLabel(fx.rates.USD):''
+  // A rate the API marks stale is the last one the central bank published, not today's: the row says which day it
+  // came from, because a number without its date is exactly what a reader would take for today's price. With no
+  // rate at all (older than four days) the row still appears and says so, instead of leaving the line blank.
+  const fxPublishedAt=fx?.providerUpdatedAt||fx?.updatedAt||''
+  const fxAgeMs=fxPublishedAt?Date.now()-Date.parse(fxPublishedAt):NaN
+  const homeRateDay=Number.isFinite(fxAgeMs)&&fxAgeMs>48*60*60*1000?arDate(fxPublishedAt,lang):''
+  const homeRateMissing=abroadActive&&!fxLoading&&!homeRate
   const align=lang==='en'?'text-left':'text-right'
   // Every control on this screen answers a press with the same named answer: 120ms on
   // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
@@ -340,18 +347,19 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           thin line under the card holds both ends of it now - the place and its temperature at one end, the dollar
           at the other - and each end is its own tap, so nothing on this line is decoration. The ward line («وردك»)
           is not on this card any more: it lives in the worship tab, where the reading happens. */}
-      {(stripPlace||homeRate)&&<div data-testid="home-thin-line" className="rf-thin-line">
+      {(stripPlace||homeRate||homeRateMissing)&&<div data-testid="home-thin-line" className="rf-thin-line">
         {stripPlace&&<button type="button" data-testid="home-place-line" onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-thin-line-end rf-tap '+TAP}>
           <MapPin size={12} className="shrink-0" aria-hidden="true"/>
           <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">{stripPlace}</span>
           {stripTemp&&<span className="rf-num shrink-0 text-[12.5px] font-normal leading-4" style={{color:'rgb(var(--c-brand-ink))'}}>{LRI}{stripTemp.temp}°{PDI}{stripTemp.stale?homeProfileText(lang, " · آخر قراءة"):''}</span>}
         </button>}
-        {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-thin-line-end rf-thin-line-rate rf-tap '+TAP}>
+        {(homeRate||homeRateMissing)&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-thin-line-end rf-thin-line-rate rf-tap '+TAP}>
           {/* The row read «دولار = 54.09 ج.م» with nothing saying what the number was. The label names it, and it is
               «الدولار النهارده» rather than «سعر الدولار النهارده» because this end now shares the line with the
               place: at 320 the longer label left the two ends 2dp of air between them. */}
-          <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">{homeProfileText(lang, "الدولار النهارده")}</span>
-          <span className="shrink-0 text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>
+          <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">{homeRateMissing?homeProfileText(lang, "سعر الدولار مش منشور"):homeRateDay?homeProfileText(lang, "آخر سعر منشور"):homeProfileText(lang, "الدولار النهارده")}</span>
+          {homeRate&&<span className="shrink-0 text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>}
+          {homeRateDay&&<span className="shrink-0 text-[12.5px] font-normal leading-4" style={{color:'rgb(var(--c-brand-2nd-ink))'}}>· {homeRateDay}</span>}
         </button>}
       </div>}
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>nextTrip.svc?openService(nextTrip.svc):openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>

@@ -77,7 +77,10 @@ test('the two runs are isolated and the currency label cannot separate from its 
 
 test('a known rate never creates an empty prayer card when worship is off', () => {
   assert.ok(/\{worshipActive&&<PrayerCardFace/.test(home), 'the prayer card is gated on the worship section')
-  assert.ok(home.includes('{(stripPlace||homeRate)&&<div data-testid="home-thin-line"'), 'the line renders with or without the prayer card')
+  // 19 Dec 2026: the rate end gained a third state — no published rate at all (older than four days) — and the
+  // card has to say «سعر الدولار مش منشور» instead of leaving the line blank, so the gate names it too. The
+  // question this line asks has not changed: the thin line renders with or without the prayer card.
+  assert.ok(/\{\(stripPlace\|\|homeRate\|\|homeRateMissing\)&&<div data-testid="home-thin-line"/.test(home), 'the line renders with or without the prayer card, and still renders when there is no rate so the card can say so')
   assert.ok(/\.rf-thin-line-rate\s*\{[^}]*margin-inline-start:\s*auto/.test(css), 'a rate on its own stays at the far end of the line')
   assert.equal(/\{\(worshipActive\|\|homeRate\)&&<PrayerCardFace/.test(home), false, 'a rate alone never renders the prayer card')
 })

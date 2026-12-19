@@ -13,5 +13,22 @@ test('shared FX does not claim refresh success when durable snapshot write fails
 
 test('shared FX rejects corrupted stored snapshots and bounds explicit closed-market carry',async()=>{const s=store();const value=(await refreshSharedFx({...s,now})).snapshot;assert.equal(validStoredFx({...value,effectiveAt:{}},now),false);assert.equal(validStoredFx(value,now+86400000),true);assert.equal(validStoredFx(value,now+2*86400000+60000),false);assert.equal(validStoredFx({...value,source:'exchangerate.dev'},now),false)})
 test('shared FX does not hide a failed attempt behind an hour of waiting',async()=>{const s=store();const ok=await refreshSharedFx({...s,now});assert.equal(ok.reason,'refreshed');const failed=await refreshSharedFx({...s,upstream:async()=>({ok:false,status:500}),now:now+FX_REFRESH_MS});assert.equal(failed.reason,'unavailable');assert.equal(failed.detail,'upstream_500');const again=await refreshSharedFx({...s,now:now+FX_REFRESH_MS+60000});assert.equal(again.reason,'refreshed');assert.equal(s.calls(),2)})
+test('the last published rate is served on a weekend, marked stale and dated, and dropped after four days',async()=>{
+  const {normalizeGenehFx}=await import('../src/utils/genehFx.js')
+  const at=(ms)=>['USD','EUR','SAR','AED','GBP','KWD'].map(currency=>({currency,unit:1,cbe:{buy:50,sell:51,updated_at:new Date(ms).toISOString()},banks:[]}))
+  const thursday=now-60*3600*1000
+  const snapshot=normalizeGenehFx(at(thursday),thursday)
+  const s=store({state:{snapshot,month:'2026-11',attempts:1,lastAttemptMs:thursday,lastSuccessMs:thursday},version:'1'})
+  const served=await refreshSharedFx({...s,upstream:async()=>({ok:true,status:200,body:at(thursday)}),now})
+  assert.equal(served.snapshot?.rates?.USD,51,'a Thursday rate is still shown on Saturday')
+  assert.equal(served.stale,true,'and it is marked stale')
+  assert.equal(served.providerUpdatedAt,new Date(thursday).toISOString(),'with the day it was published')
+  const old=now-120*3600*1000
+  const oldSnapshot=normalizeGenehFx(at(old),old)
+  const s2=store({state:{snapshot:oldSnapshot,month:'2026-11',attempts:1,lastAttemptMs:old,lastSuccessMs:old},version:'1'})
+  const gone=await refreshSharedFx({...s2,upstream:async()=>({ok:true,status:200,body:at(old)}),now})
+  assert.equal(gone.snapshot,null,'past four days it is an archive, not a price')
+})
+
 test('a failed refresh records when it happened, so the answer dates the outage',async()=>{const s=store();await refreshSharedFx({...s,upstream:async()=>{throw Error('invalid')},now});const waiting=await refreshSharedFx({...s,now:now+1000});assert.equal(waiting.reason,'waiting');assert.equal(waiting.detail,'invalid');assert.equal(waiting.lastFailureAt,now);assert.equal(waiting.snapshot,null)})
 test('shared FX says why it is waiting instead of a bare waiting',async()=>{const s=store();await refreshSharedFx({...s,upstream:async()=>({ok:false,status:503}),now});const w=await refreshSharedFx({...s,now:now+1000});assert.equal(w.reason,'waiting');assert.equal(w.detail,'upstream_503')})

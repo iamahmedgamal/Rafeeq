@@ -16,6 +16,19 @@ test('FX preserves validated app snapshot source time and precision', () => {
   assert.equal(result.sourceUrl,'https://geneh.app')
 })
 
+test('a rate the central bank published on Thursday is still shown on Saturday, and dropped after four days', () => {
+  // The CBE publishes Sunday to Thursday, so on a Saturday the newest published rate is Thursday's. The card
+  // shows it with its date; past four days it is an archive and the snapshot is refused.
+  const threeDays = now - 60 * 3600 * 1000
+  const old = { ...fixture().snapshot, updatedAt: new Date(threeDays).toISOString(), fetchedAt: new Date(threeDays).toISOString(), effectiveAt: Object.fromEntries(['USD','EUR','SAR','AED','GBP','KWD'].map(code => [code, new Date(threeDays).toISOString()])) }
+  const served = normalizeExchangeResponse({ snapshot: old, stale: true }, now)
+  assert.equal(served.stale, true)
+  assert.equal(served.updatedAt, old.updatedAt)
+  const fiveDays = now - 120 * 3600 * 1000
+  const stale = { ...old, updatedAt: new Date(fiveDays).toISOString(), fetchedAt: new Date(fiveDays).toISOString(), effectiveAt: Object.fromEntries(['USD','EUR','SAR','AED','GBP','KWD'].map(code => [code, new Date(fiveDays).toISOString()])) }
+  assert.equal(normalizeExchangeResponse({ snapshot: stale, stale: true }, now), null)
+})
+
 test('FX calculator rounds only at display, with correct reciprocal direction', () => {
   assert.equal(convertExchangeAmount(100, 53.813894).toFixed(2), '5381.39')
   assert.equal(convertExchangeAmount(5381.3894, 53.813894, true).toFixed(2), '100.00')

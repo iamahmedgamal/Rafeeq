@@ -1,5 +1,5 @@
 import { validStoredFxSnapshot } from '../src/utils/fxSnapshot.js'
-import { normalizeGenehFx, GENEH_CODES } from '../src/utils/genehFx.js'
+import { normalizeGenehFx, GENEH_CODES, GENEH_DISPLAY_MAX_AGE } from '../src/utils/genehFx.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
 
 export const FX_REFRESH_MS = 60 * 60 * 1000
@@ -10,6 +10,10 @@ let memory = null
 let pending = null
 
 export const validStoredFx = (value, now) => value?.source === 'geneh.app' && validStoredFxSnapshot(value, now)
+// What may be shown, as opposed to what counts as today's rate: four days, so the last rate the central bank
+// published survives a weekend. The response marks it stale and carries providerUpdatedAt, and the card prints
+// that date beside the number.
+export const displayableStoredFx = (value, now) => value?.source === 'geneh.app' && validStoredFxSnapshot(value, now, GENEH_DISPLAY_MAX_AGE)
 
 export function fxRefreshDecision(state, now) {
   if (!Number.isFinite(now) || now <= 0) return { allow: false, reason: 'clock' }
@@ -30,12 +34,15 @@ export function fxRefreshDecision(state, now) {
 }
 
 function response(snapshot, stale, reason, retryAtMs, now, detail, lastFailureAt) {
-  const safe = validStoredFx(snapshot, now) ? snapshot : null
+  const safe = displayableStoredFx(snapshot, now) ? snapshot : null
+  // A rate past the fresh window is the last published one, not today's. It is served with stale:true and its
+  // date rather than dropped: a Thursday number labelled Thursday is information, a blank card is not.
+  const beyondFresh = safe ? !validStoredFx(safe, now) : false
   // providerUpdatedAt is the provider's own timestamp (CBE rates can sit unchanged for days);
   // fetchedAt is when OUR last successful refresh ran. UIs must key staleness off fetchedAt only.
   // lastFailureAt answers "since when" from outside the deployment: without it the only way to date an
   // outage was to read the stored row, so a caller saw a 503 and could not tell an hour from a week.
-  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, providerUpdatedAt: safe?.updatedAt || null, fetchedAt: safe?.fetchedAt || null, ...(Number.isFinite(lastFailureAt) ? { lastFailureAt } : {}), ...(detail ? { detail } : {}) }
+  return { snapshot: safe, stale: Boolean(stale) || beyondFresh, reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, providerUpdatedAt: safe?.updatedAt || null, fetchedAt: safe?.fetchedAt || null, ...(Number.isFinite(lastFailureAt) ? { lastFailureAt } : {}), ...(detail ? { detail } : {}) }
 }
 
 // Storage CAS reserves an attempt before any provider call. Failed calls/crashes consume the slot.
