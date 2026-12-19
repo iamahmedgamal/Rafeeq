@@ -210,8 +210,11 @@ export default function AdminCustomerExport({lang='ar'}={}) {
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{at('الفترة بتوقيت UTC. احفظ الملف في مكان خاص.')}</p>
         {!authAt&&<p role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-2 py-1 text-xs font-bold text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">{at('أكّد الدخول بجوجل الأول — التصدير مقفول لحد ما تأكّد.')}</p>}
         <div className="flex flex-wrap gap-2">
-          <Button onClick={recheck} disabled={busy}>{at('تأكيد الدخول بجوجل')}</Button>
-          <Button type="submit" variant="primary" disabled={busy||!authAt}>{at(busy?'جاري التحضير…':'بدء التصدير')}</Button>
+          {/* Muse's Export note: the locked button was the prominent one and the action the screen was asking for was
+              muted. The primary follows the step the person is on — confirm the sign-in until it is confirmed, then
+              start the export. Nothing about what the buttons say changes, only which one leads. */}
+          <Button variant={authAt ? undefined : 'primary'} onClick={recheck} disabled={busy}>{at('تأكيد الدخول بجوجل')}</Button>
+          <Button type="submit" variant={authAt ? 'primary' : undefined} disabled={busy||!authAt}>{at(busy?'جاري التحضير…':'بدء التصدير')}</Button>
           {resume&&<Button onClick={()=>exportData(true)} disabled={busy||!authAt}>{at('استكمال التصدير')}</Button>}
           {download&&<a href={download.url} download={download.name} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 py-2 text-sm font-bold">{at('تحميل الجزء الجاهز')}</a>}
         </div>
