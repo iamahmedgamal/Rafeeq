@@ -2370,7 +2370,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.alahrambeverages.com/brands/birell/',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 6 December 2026: Basis rewritten (BX358, 5 December 2026) to what is actually true: Albadeel lists it, Al Ahram Beverages produces it, Pepsi-Cola Egypt sells and distributes it. The entry\'s production clause is wrong and is recorded as wrong; the listing is the ground the app\'s verdict rests on. Verdict unchanged (NO). Distribution does not become a corpus-wide boycott reason: a distributor is not a subsidiary. FLIPPED to YES 6 December 2026 (BX488): parent-produces-alcohol rule. The earlier NO rested on the product or the brand\'s own category; that is no longer the test. Reason page withdrawn 6 December 2026 (BX-PIN-05) and the owner being re-checked: Heineken has owned Al Ahram Beverages since 2002, so albadeel’s PepsiCo reason is out of date, but Heineken’s own page could not be read today (the site served an age gate to plain fetching and the browser read came back empty). No verdict change on a guess. The row carries no sourceUrl for the reason until a Heineken-side page is read.',
+    note: 'Owner ruling 6 December 2026: Basis rewritten (BX358, 5 December 2026) to what is actually true: Albadeel lists it, Al Ahram Beverages produces it, Pepsi-Cola Egypt sells and distributes it. The entry\'s production clause is wrong and is recorded as wrong; the listing is the ground the app\'s verdict rests on. Verdict unchanged (NO). Distribution does not become a corpus-wide boycott reason: a distributor is not a subsidiary. FLIPPED to YES 6 December 2026 (BX488): parent-produces-alcohol rule. The earlier NO rested on the product or the brand\'s own category; that is no longer the test. Reason page withdrawn 6 December 2026 (BX-PIN-05) and the owner being re-checked: Heineken has owned Al Ahram Beverages since 2002, so albadeel’s PepsiCo reason is out of date, but Heineken’s own page could not be read today (the site served an age gate to plain fetching and the browser read came back empty). No verdict change on a guess. The row carries no sourceUrl for the reason until a Heineken-side page is read.Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -4338,7 +4338,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://froneri.com.ar/marcas/mega/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Ownership basis only: the cited brand page sits on the owner\'s global site (Froneri) and is the Argentina page, so it supports brand ownership by Froneri, not the Egyptian market. nestle.com/brands/allbrands/mega answers 404; the new page was opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Ownership basis only: the cited brand page sits on the owner\'s global site (Froneri) and is the Argentina page, so it supports brand ownership by Froneri, not the Egyptian market. nestle.com/brands/allbrands/mega answers 404; the new page was opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -8647,8 +8647,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Mattel, Inc. (US, Delaware)',
     tier: 'us-parent-rule',
     source: 'https://corporate.mattel.com/brand-portfolio/mega-bloks',
-    checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel building-toy brand not previously in the file. The Jumia Egypt listing names Mattel MEGA BLOKS directly; Mattel is a US company, so boycotted under the US-nationality rule (same basis as the existi ... (basis continues in the row\'s own note) Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://corporate.mattel.com/brand-portfolio/mega-bloks, read live, names Mega Bloks, so the row no longer rests on a marketplace listing alone.',
+    checkedAt: '2026-12-19',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel building-toy brand not previously in the file. The Jumia Egypt listing names Mattel MEGA BLOKS directly; Mattel is a US company, so boycotted under the US-nationality rule (same basis as this row\'s own basis above) Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://corporate.mattel.com/brand-portfolio/mega-bloks, read live, names Mega Bloks, so the row no longer rests on a marketplace listing alone.Truncated reference repaired 19 December 2026: the note carried a half-cut pointer left over from the import; the row\'s own basis above is complete, so the note points there.',
     tierSource: 'transcript'
   },
   {
@@ -10950,7 +10950,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.unilever.com/investors/the-magnum-ice-cream-company-demerger/tmicc-frequently-asked-questions/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -14360,8 +14360,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Mars, Incorporated (US), which acquired Kellanova on 11 December 2025 - Kellogg\'s cereals are Mars brands',
     tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/kellogg-company-completes-acquisition-of-majority-stake-in-bisco-misr-300021126.html',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -14393,8 +14393,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'The Clorox Company (US), Egypt via Clorox-HCPC JV',
     tier: 'us-parent-rule',
     source: 'https://cloroxegypt.com/en/',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
+    checkedAt: '2026-12-19',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -17466,8 +17466,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Bavaria / Royal Swinkels Family Brewers (Lieshout, Netherlands)',
     tier: 'owner-ruling',
     source: 'https://en.wikipedia.org/wiki/Royal_Swinkels',
-    checkedAt: '2026-12-17',
-    note: 'Owner ruling 17 December 2026: Ahmed\'s alcohol-parent rule (6 Dec). The malt sold in Egypt is non-alcoholic, but the parent is a brewer — same basis as Fayrouz and Birell.',
+    checkedAt: '2026-12-19',
+    note: 'Owner ruling 19 December 2026: Ahmed\'s alcohol-parent rule (6 Dec). The malt sold in Egypt is non-alcoholic, but the parent is a brewer — same basis as BX158-001 (Fayrouz) and BX158-002 (Birell).Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -17566,8 +17566,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Breadfast (Egypt)',
     tier: 'egypt-local-verified',
     source: 'https://www.linkedin.com/posts/breadfast_breadfast-nourelsherbini-oppo',
-    checkedAt: '2026-12-17',
-    note: 'Breadfast\'s own post calls BYLD its private-label protein bars; Egyptian company (see the Breadfast row).',
+    checkedAt: '2026-12-19',
+    note: 'Breadfast\'s own post calls BYLD its private-label protein bars; Egyptian company (see BX127-006, Breadfast).Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -17946,8 +17946,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Froneri (Nestlé / R&R joint venture) — Kimo Cono is its Egyptian brand',
     tier: 'owner-ruling',
     source: 'https://www.linkedin.com/posts/fronerii_the-new-kimo-cono-ad-from',
-    checkedAt: '2026-12-17',
-    note: 'Owner ruling 17 December 2026: Froneri\'s own post names Kimo Cono as its Egyptian brand; Nestlé holds a stake in Froneri, so Ahmed\'s any-stake rule applies (same basis as the Mega ice-cream row).',
+    checkedAt: '2026-12-19',
+    note: 'Owner ruling 19 December 2026: Froneri\'s own post names Kimo Cono as its Egyptian brand; Nestlé holds a stake in Froneri, so Ahmed\'s any-stake rule applies (same basis as BX185-001 (Mega ice cream)).Reference pinned 19 December 2026: the basis named another row without its number, so a change there would leave this verdict resting on a row a reader cannot find. The row number is written into the text.',
     tierSource: 'transcript'
   },
   {
@@ -22979,7 +22979,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «ابن الاصول» (1 record: ارز ابيض رتبة ثانية). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «ابن الاصول» (1 record: ارز ابيض رتبة ثانية). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22989,7 +22989,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «البيت الشامي» (1 record: مخلل مشكل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «البيت الشامي» (1 record: مخلل مشكل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -22999,7 +22999,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «الريف المصري» (1 record: بيض). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «الريف المصري» (1 record: بيض). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23009,7 +23009,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «الله اعلم» (1 record: الله اعلم peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «الله اعلم» (1 record: الله اعلم peanut butter). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23019,7 +23019,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «المطبخ المصري» (1 record: Vermicelli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «المطبخ المصري» (1 record: Vermicelli). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23029,7 +23029,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «اوليفار شانه» (1 record: زيت الزيتون البكر اكسترا اول). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «اوليفار شانه» (1 record: زيت الزيتون البكر اكسترا اول). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23039,7 +23039,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «ست البيت» (1 record: زيت ست البيت). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «ست البيت» (1 record: زيت ست البيت). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23049,7 +23049,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «سي خالد» (1 record: بطارخ رنجه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «سي خالد» (1 record: بطارخ رنجه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23059,7 +23059,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «صافولا مصر الادبية السويس» (1 record: حلوة للقلى والطبخ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «صافولا مصر الادبية السويس» (1 record: حلوة للقلى والطبخ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23069,7 +23069,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «قروسه 9» (1 record: كبريت 1ج). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «قروسه 9» (1 record: كبريت 1ج). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23079,7 +23079,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «كامل اسواق» (1 record: مطهر). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «كامل اسواق» (1 record: مطهر). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23089,7 +23089,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «كنور نارميتل» (1 record: مرقه دجاج كنور). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «كنور نارميتل» (1 record: مرقه دجاج كنور). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23099,7 +23099,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «ماركة مسجلة» (1 record: مولتو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «ماركة مسجلة» (1 record: مولتو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23109,7 +23109,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «مايت سينما» (1 record: كريم تفتيح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «مايت سينما» (1 record: كريم تفتيح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23119,7 +23119,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «محمد جمعه» (1 record: محمد جمعه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «محمد جمعه» (1 record: محمد جمعه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23129,7 +23129,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «مربى التين» (1 record: مربى التين). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «مربى التين» (1 record: مربى التين). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23139,7 +23139,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «مسسة العساف» (1 record: معسل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «مسسة العساف» (1 record: معسل). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23149,7 +23149,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «أحمر» (1 record: شاي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «أحمر» (1 record: شاي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23159,7 +23159,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «أقرفس» (1 record: تونيك). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «أقرفس» (1 record: تونيك). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23169,7 +23169,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «افندي» (1 record: ذرة فشار افندي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «افندي» (1 record: ذرة فشار افندي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23179,7 +23179,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «الأصدقاء» (1 record: Cottage Cheese with Chili). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «الأصدقاء» (1 record: Cottage Cheese with Chili). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23189,7 +23189,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «الصقر» (1 record: ارز بسمتي هندي من). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «الصقر» (1 record: ارز بسمتي هندي من). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23199,7 +23199,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «العين» (1 record: صلصه طماطم). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «العين» (1 record: صلصه طماطم). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23209,7 +23209,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «الو» (1 record: ألو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «الو» (1 record: ألو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23219,7 +23219,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «بطاطا» (1 record: حداق الامرات). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «بطاطا» (1 record: حداق الامرات). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23229,7 +23229,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «بونو» (1 record: ملح بونو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 9 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «بونو» (1 record: ملح بونو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 9 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23239,7 +23239,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «تلةنم» (1 record: ماء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «تلةنم» (1 record: ماء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23249,7 +23249,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «جلانس» (1 record: Match). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «جلانس» (1 record: Match). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23259,7 +23259,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «جنيه» (1 record: تونه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «جنيه» (1 record: تونه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23269,7 +23269,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «رنا» (1 record: تمريكو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «رنا» (1 record: تمريكو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23279,7 +23279,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «زبادى» (1 record: كولا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «زبادى» (1 record: كولا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23289,7 +23289,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «سجائر» (1 record: سيجارة كيلوباترا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «سجائر» (1 record: سيجارة كيلوباترا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23299,7 +23299,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «شبيب» (1 record: شيبسي جبنة متبلة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «شبيب» (1 record: شيبسي جبنة متبلة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23309,7 +23309,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «صابعين» (1 record: Twix choco hazelnut 20 days). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «صابعين» (1 record: Twix choco hazelnut 20 days). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23319,7 +23319,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «صغير» (1 record: twix choco huz). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «صغير» (1 record: twix choco huz). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23329,7 +23329,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «عادي» (1 record: عادي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «عادي» (1 record: عادي). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23339,7 +23339,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «فرست» (1 record: عسل كلوكوز). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «فرست» (1 record: عسل كلوكوز). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23349,7 +23349,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «فريدا» (1 record: معطر فريدا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «فريدا» (1 record: معطر فريدا). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23359,7 +23359,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «فودي» (1 record: ذرة حلو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «فودي» (1 record: ذرة حلو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23369,7 +23369,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «كابتن» (1 record: زيت كابتن ( اكليل)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «كابتن» (1 record: زيت كابتن ( اكليل)). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23379,7 +23379,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «كاتشب» (1 record: شيف سيكرت كاتشب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «كاتشب» (1 record: شيف سيكرت كاتشب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23389,7 +23389,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «كنزي» (1 record: طماطم صلصه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «كنزي» (1 record: طماطم صلصه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23399,7 +23399,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «لبن» (1 record: نايس ميلك حليب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «لبن» (1 record: نايس ميلك حليب). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX730)'
   },
   {
@@ -23409,7 +23409,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «مارينا» (1 record: ذرة حلوه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «مارينا» (1 record: ذرة حلوه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23419,7 +23419,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «مصريه» (1 record: Premium French Fries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «مصريه» (1 record: Premium French Fries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23429,7 +23429,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «مكڤتيز» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «مكڤتيز» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23439,7 +23439,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «ميرسين» (1 record: فاصوليا خضراء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «ميرسين» (1 record: فاصوليا خضراء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23449,7 +23449,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «نور» (1 record: ملح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «نور» (1 record: ملح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23459,7 +23459,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «هيلثي» (1 record: لبن رايب بالفراولة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «هيلثي» (1 record: لبن رايب بالفراولة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 4 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23469,7 +23469,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «ويوء» (1 record: تؤو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «ويوء» (1 record: تؤو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX731)'
   },
   {
@@ -23889,7 +23889,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك» (1 record: مسحوق سيسان 2كيلو عادي وفوق اوتوماتك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «sisan, سيسان, مسحوق سيسان, مسحوق سيسان 2كيلو عادي وفوق اوتوماتك» (1 record: مسحوق سيسان 2كيلو عادي وفوق اوتوماتك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -23989,7 +23989,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «النيل الابيض white nile» (1 record: خبز دقيق كامل بالردة). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «النيل الابيض white nile» (1 record: خبز دقيق كامل بالردة). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24639,7 +24639,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «أبو عمر» (1 record: سودانية). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «أبو عمر» (1 record: سودانية). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24649,7 +24649,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «الصقر للصناعات الغذائيو» (1 record: بشاير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «الصقر للصناعات الغذائيو» (1 record: بشاير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24659,7 +24659,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «العراب بيور» (1 record: rose water). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «العراب بيور» (1 record: rose water). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24669,7 +24669,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «بيت جدي» (1 record: Barley Bread خبز الشعير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «بيت جدي» (1 record: Barley Bread خبز الشعير). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 2 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24679,7 +24679,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «دواجن الوفاء» (1 record: Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «دواجن الوفاء» (1 record: Chicken Breasts). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24689,7 +24689,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «سلاح التلميذ» (1 record: سلاح التلميذ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «سلاح التلميذ» (1 record: سلاح التلميذ). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24699,7 +24699,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «شركة ‏ارض ‏الواحة» (1 record: LA Vista sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «شركة ‏ارض ‏الواحة» (1 record: LA Vista sauce). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24709,7 +24709,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «غسول للفم» (1 record: AGRAD-o). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «غسول للفم» (1 record: AGRAD-o). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24719,7 +24719,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «من تركيا» (1 record: تركيا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «من تركيا» (1 record: تركيا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24729,7 +24729,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «الكبوس» (1 record: شهاب الكبوس). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «الكبوس» (1 record: شهاب الكبوس). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 6 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24739,7 +24739,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «المتحدة» (1 record: Rice Cake). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «المتحدة» (1 record: Rice Cake). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 10 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24749,7 +24749,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «تتبتبن» (1 record: ممبم). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «تتبتبن» (1 record: ممبم). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24759,7 +24759,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «رويال» (1 record: شاي كركديه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «رويال» (1 record: شاي كركديه). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 5 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24769,7 +24769,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «كيتكو» (1 record: كيتكو ستيكس بطاطس بابريكا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 8 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.',
+    note: 'Catalogue token «كيتكو» (1 record: كيتكو ستيكس بطاطس بابريكا). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row was read on 19 December 2026 and returned 8 page(s), none of whose titles carries this brand name; the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24779,7 +24779,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «منضفات» (1 record: كيك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «منضفات» (1 record: كيك). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
@@ -24789,7 +24789,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-19',
-    note: 'Catalogue token «نعناع» (1 record: سكوتش). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.',
+    note: 'Catalogue token «نعناع» (1 record: سكوتش). On no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand\'s ownership, so the row\'s sources are the two boycott lists it was checked against, dated 17 December 2026.Citation rewritten 19 December 2026: the row cited the two list home pages, and a home page cannot show that a brand is absent from a list. The albadeel search endpoint on the row returns an empty result for the exact brand name (read 19 December 2026), and the BDS guide is the list document itself.Arabic-only search, 19 December 2026: the list search on this row uses the brand\'s Arabic name. If the list carries the brand in Latin letters, that page will not be found by this search.',
     tierSource: 'verdict pass 17 Dec 2026 (BX732)'
   },
   {
