@@ -2,7 +2,7 @@
 // Do not edit by hand. Run `npm run audit:data` after changing either file; `npm run build` runs it too.
 export const DATA_AUDIT_REPORT = {
   "version": 1,
-  "dataFingerprint": "sha256:29e6f61a13efd471744fc35d985d35958477d051a0ac051122eda327957ffaaa",
+  "dataFingerprint": "sha256:a7ff6cd15d0dc2ea85322095a1c79194fb32aa9b2e36205a3d60028840da1c47",
   "totals": {
     "places": 1100,
     "placeCategories": 23,

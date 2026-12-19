@@ -34,10 +34,12 @@ test('a state the map does not know renders as no state rather than a wrong badg
   assert.equal(html, TODAY)
 })
 
-test('all nine states exist and each renders its badge and its sentence', async () => {
+test('all ten states exist and each renders its badge and its sentence', async () => {
   // 13 Dec: six states became nine. archived, stale_read and unreadable are the three a reader could not tell apart
   // before: a figure from a saved copy, a figure we read once and cannot re-check, and a page we could not open.
-  assert.deepEqual(Object.keys(FEE_STATES).sort(), ['archived', 'conflict', 'current', 'not_published', 'reported', 'stale_read', 'unconfirmed', 'undated', 'unreadable'])
+  // 19 Dec: nine became ten. no_fee_by_nature is a service with no fee by what it is (a donation), and it used to
+  // print the same «الجهة مش ناشرة» label as a fee that exists and is unpublished, which reads as the opposite.
+  assert.deepEqual(Object.keys(FEE_STATES).sort(), ['archived', 'conflict', 'current', 'no_fee_by_nature', 'not_published', 'reported', 'stale_read', 'unconfirmed', 'undated', 'unreadable'])
   const rows = Object.keys(FEE_STATES).map(state => ({ label: 'رسم البطاقة', fee: '25 جنيه', state }))
   const htmls = await renderRows(rows)
   Object.keys(FEE_STATES).forEach((state, i) => {

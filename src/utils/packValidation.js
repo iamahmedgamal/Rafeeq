@@ -28,7 +28,7 @@ export const OPTIONAL_BLANK = Object.freeze(['link', 'sourceUrl', 'sourceDate', 
 // منشورة») carries state and verdictText and no figure, and an empty price is how the whole app spells that row. Any
 // other blank price is a service the reader meets with no number at all, so it stays required and the row is dropped.
 // The condition is on the row, not on the field: 'price' is not in OPTIONAL_BLANK.
-export const VERDICT_STATES = Object.freeze(['not_published'])
+export const VERDICT_STATES = Object.freeze(['not_published', 'no_fee_by_nature'])
 const filled = value => typeof value === 'string' && value.trim().length > 0
 const blankPrice = value => typeof value === 'string' && value.trim().length === 0
 export function rowHasVerdict(row) {

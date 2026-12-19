@@ -91,7 +91,11 @@ test('a fee row with no figure states why, and no row is left blank on the scree
     for(const f of s.fees||[]){
       const price=String(f.price||'').trim()
       if(!price){
-        assert.equal(f.state,'not_published',s.id+': a row with no figure is not marked as having none published')
+        // 19 Dec 2026: a price-less row now has two honest verdicts. not_published is a fee that exists and nobody
+        // publishes; no_fee_by_nature is a service with no fee by what it is (a direct donation). The rule this test
+        // guards is unchanged: a row without a figure still has to be a verdict, not silence.
+        assert.ok(f.state==='not_published'||f.state==='no_fee_by_nature',s.id+': a row with no figure is not marked as a verdict: '+f.state)
+        if(f.state==='no_fee_by_nature')assert(/بطبيعته|تبرع مباشر/.test(String(f.verdictText||'')),s.id+': no_fee_by_nature without saying what makes it free')
         assert(/\S/.test(String(f.verdictText||'')),s.id+': a row with no figure must still say something a person can read')
         continue
       }

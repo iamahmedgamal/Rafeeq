@@ -40,6 +40,13 @@ export const FEE_STATES = {
     badge: 'الجهة مش ناشرة',
     line: 'فتحنا صفحة الجهة، ومفيش عليها رسم للبند ده.'
   },
+  // «مفيش رسم بطبيعته» is not «الجهة مش ناشرة»: a donation or a free registration has no fee by what it is, and a
+  // fee that exists but is unpublished is the opposite problem. Printing one label for both told a reader that a free
+  // service was hiding its price (19 Dec 2026, after reading the two donation pages).
+  no_fee_by_nature: {
+    badge: 'مفيش رسم بطبيعته',
+    line: 'الخدمة دي مالهاش رسم بطبيعتها، مش إن الجهة مش ناشرة الرسم.'
+  },
   unreadable: {
     badge: 'الصفحة مش بتفتح',
     line: 'مش قادرين نقرا صفحة الجهة دلوقتي، فمفيش رقم نعرضه.'
