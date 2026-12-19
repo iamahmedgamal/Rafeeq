@@ -14,8 +14,8 @@
 - PENDING with the next app build (2026-12-01 security merge f18ddf5): deploy the tightened Firestore rules (guest quota-write caps, settings allowlist, signed-in profile lists) together with that build and make the update mandatory. Old clients (Play build 376, GitHub APK) break guest ticket creation under the new rules, so rules must not go live before the build.
 - Not device-tested: live radio on Android (diagnostic code added in 349), prayer widget exact countdown.
 - Removed from the app: the Qibla card (no live compass proven on a device).
-- Pro is bought only through Google Play Billing. No payment UI is shown to an active Pro user. Donation links (InstaPay, PayPal) are hidden in the Play flavour.
-- The Play flavour ships without the family hub, medicines, vaccines and growth features.
+- In the store build Pro is bought only through Google Play Billing; the manual methods (InstaPay, PayPal, proof review) stay in the direct APK. No payment UI is shown to an active Pro user. The Pro upsell, the donation links and the voice expense button are in every build again since 19 Dec 2026 (the store bundle carries RECORD_AUDIO + MODIFY_AUDIO_SETTINGS for dictation).
+- Neither build ships the family hub, medicines, vaccines and growth features: they were removed from both on 11 Dec 2026, and the store build is not the only one without them.
 - Older status text in other files (2.10.8 / build 300, 2.10.7 / build 299) is historical.
 
 Regenerate this file when a build is handed out.

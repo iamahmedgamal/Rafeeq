@@ -117,7 +117,7 @@ import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inbox
 import {nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
 import {mergeTicketPages,olderPageExhausted} from './utils/ticketPages'
 import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
-import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
+import {APP_BUILD,APP_VERSION,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
 import { STORE_BUILD } from './utils/buildFlavours'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 const BillCalculator=lazy(()=>import('./components/BillCalculator'))
@@ -1045,19 +1045,17 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
 
     <div className="mb-5 rounded-2xl bg-paper p-3 dark:bg-night-2"><SocialLinks lang={lang}/></div>
     {accountTools&&<div className="mb-5 space-y-3" id="pf-plan">{accountTools}</div>}
-    {(!IS_PLAY_BUILD||!!socials.length)&&<section id="pf-support" className="mb-5 scroll-mt-20">
-      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-600 dark:text-slate-400">{IS_PLAY_BUILD?(en?'Follow Rafeeq':homeProfileText(lang, "تابع رفيق")):(en?'Support Rafeeq':homeProfileText(lang, "ادعم رفيق"))}</h2>
+    <section id="pf-support" className="mb-5 scroll-mt-20">
+      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-600 dark:text-slate-400">{en?'Support Rafeeq':homeProfileText(lang, "ادعم رفيق")}</h2>
       <div className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-        {!IS_PLAY_BUILD&&<>
         <p className="mb-3 flex items-start gap-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300"><Heart size={16} className="mt-1 shrink-0 text-rose-500"/>{homeProfileText(lang, "رفيق مجاني ومن غير إعلانات مزعجة. لو فادك، أي دعم بسيط بيفرق، ولو مش قادر فمشاركته مع صحابك كفاية. الدعم هنا تبرع اختياري تمامًا ومبيديش أي مزايا أو شارات أو اشتراك Pro.")}</p>
         <div className="flex gap-2">
           <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-xs font-bold text-white" href={INSTAPAY} target="_blank" rel="noreferrer"><InstaPayLogo/>{homeProfileText(lang, "إنستا باي")}</a>
           <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-paper py-2.5 text-xs font-bold text-nile dark:bg-night dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
         </div>
-        </>}
         {!!socials.length&&<div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3 dark:border-night-line">{socials.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-slate-200">{l}</a>)}</div>}
       </div>
-    </section>}
+    </section>
 
     {showPush&&au?.email&&<PfGroup title={en?'Account':homeProfileText(lang, "الحساب")}>
       <PfRow icon={LogOut} label={en?'Sign out':homeProfileText(lang, "تسجيل خروج")} onClick={()=>signOutEverywhere()} end={null}/>
@@ -1091,12 +1089,12 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
     </PfSheet>
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':homeProfileText(lang, "تعديل البروفايل")}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
-        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-xs font-bold text-gold">{IS_PLAY_BUILD?homeProfileText(lang, "معاينة بس. متاحة للمشتركين."):homeProfileText(lang, "معاينة بس. محتاج رفيق Pro عشان تستخدمه.")} <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">{homeProfileText(lang, "إلغاء المعاينة")}</button>{!IS_PLAY_BUILD&&<> <button type="button" onClick={openProUpsell} className="underline">{homeProfileText(lang, "اشترك في Pro")}</button></>}</p>}</div>
+        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-xs font-bold text-gold">{homeProfileText(lang, "معاينة بس. محتاج رفيق Pro عشان تستخدمه.")} <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">{homeProfileText(lang, "إلغاء المعاينة")}</button> <button type="button" onClick={openProUpsell} className="underline">{homeProfileText(lang, "اشترك في Pro")}</button></p>}</div>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "الاسم الظاهر للناس")}</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "اسم المستخدم")}</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">{homeProfileText(lang, "الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.")}</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "النوع")}</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "الصورة الرمزية")}</p>
-          <div ref={gridRef} className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} data-avatar-card={a.id} data-avatar-anim={a.proOnly&&!a.vipOnly?'1':'0'} className={'relative flex flex-col items-center rounded-xl p-1 '+(lk?' opacity-40':'')}><span className="relative inline-flex"><AvatarSvg still={!liveIds.includes(a.id)} entrance avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{cAv===a.id&&<span data-avatar-selected="1" className="absolute -start-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-brand text-white shadow ring-2 ring-white dark:ring-night-2"><svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden="true"><path d="M2.5 6.4l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}</span>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 whitespace-nowrap rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+          <div ref={gridRef} className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} data-avatar-card={a.id} data-avatar-anim={a.proOnly&&!a.vipOnly?'1':'0'} className={'relative flex flex-col items-center rounded-xl p-1 '+(lk?' opacity-40':'')}><span className="relative inline-flex"><AvatarSvg still={!liveIds.includes(a.id)} entrance avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{cAv===a.id&&<span data-avatar-selected="1" className="absolute -start-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-brand text-white shadow ring-2 ring-white dark:ring-night-2"><svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden="true"><path d="M2.5 6.4l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}</span>{a.proOnly&&<span className="mt-0.5 inline-flex items-center gap-0.5 whitespace-nowrap rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "الإطار")}</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">
@@ -1110,13 +1108,13 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
               <div className="flex flex-wrap gap-2">
                 {kind==='background'&&<button type="button" className="rounded-lg border border-line px-2 text-xs" onClick={()=>setBackgroundId('')}>{lang==='en'?'Default':homeProfileText(lang, "الافتراضية")}</button>}
                 {rows.map(asset=><button type="button" key={asset.id} aria-pressed={selected===asset.id} aria-disabled={asset.access==='pro'&&!profIsPro} onClick={()=>{if(asset.access==='pro'&&!profIsPro){openProUpsell();return}choose(asset.id)}} className="flex max-w-32 flex-col items-center gap-1 rounded-lg border border-line p-1 text-xs disabled:opacity-50">
-                  <img src={asset.image} alt="" className={'h-10 object-cover rounded '+(kind==='background'?'w-24':'w-10')}/><span className="break-words">{asset.name}{asset.access==='pro'?(IS_PLAY_BUILD?homeProfileText(lang, " · للمشتركين"):homeProfileText(lang, " · رفيق Pro")):''}</span>
+                  <img src={asset.image} alt="" className={'h-10 object-cover rounded '+(kind==='background'?'w-24':'w-10')}/><span className="break-words">{asset.name}{asset.access==='pro'?homeProfileText(lang, " · رفيق Pro"):''}</span>
                 </button>)}
               </div>
             </fieldset>
           })}
         </div>}
-        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "لون الاسم المتوهج")+(IS_PLAY_BUILD?'':homeProfileText(lang, " (رفيق Pro)"))}</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
+        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "لون الاسم المتوهج")+homeProfileText(lang, " (رفيق Pro)")}</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
         {cMsg&&<p className="text-[12px] font-bold text-brand">{cMsg}</p>}
         <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{cBusy?homeProfileText(lang, "جاري الحفظ..."):homeProfileText(lang, "حفظ")}</button>
       </form>
@@ -1214,12 +1212,12 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
     </PfSheet>
 
     <PfSheet open={sheet==='themes'} onClose={closeSheet} title={en?'Color themes':homeProfileText(lang, "ثيمات الألوان")}>
-      <p className="mb-3 text-[12px] text-slate-500">{profIsPro?homeProfileText(lang, "كل الثيمات مفتوحة لك."):(IS_PLAY_BUILD?homeProfileText(lang, "بعض الثيمات حصرية للمشتركين."):homeProfileText(lang, "بعض الثيمات حصرية لمشتركي رفيق Pro."))}</p>
+      <p className="mb-3 text-[12px] text-slate-500">{profIsPro?homeProfileText(lang, "كل الثيمات مفتوحة لك."):homeProfileText(lang, "بعض الثيمات حصرية لمشتركي رفيق Pro.")}</p>
       <div className="grid grid-cols-2 gap-2">
-        {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg(IS_PLAY_BUILD?homeProfileText(lang, "هذه السمة متاحة للمشتركين فقط."):homeProfileText(lang, "هذه السمة متاحة لمشتركي رفيق Pro فقط."));openProUpsell();return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
+        {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg(homeProfileText(lang, "هذه السمة متاحة لمشتركي رفيق Pro فقط."));openProUpsell();return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
           <span className="h-7 w-7 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5"><span className="max-w-full leading-5">{th.label}</span>
-          {lk&&!IS_PLAY_BUILD&&<span className="inline-flex items-center gap-0.5 rounded bg-nile px-1.5 text-xs text-brass"><ProLockIcon size={10}/>PRO</span>}</span>
+          {lk&&<span className="inline-flex items-center gap-0.5 rounded bg-nile px-1.5 text-xs text-brass"><ProLockIcon size={10}/>PRO</span>}</span>
           {appTheme===th.id&&<CheckCircle2 size={16} className="text-brand"/>}
         </button>})}
       </div>
@@ -2356,7 +2354,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
         <div className="grid grid-cols-1 gap-2">
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);if(remoteCfg?.playStoreUrl)window.open(remoteCfg.playStoreUrl,'_blank','noreferrer');else openPortal('suggest')}} className="rf-press w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{t('fbRate')}</button>
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);openPortal('suggest')}} className="rf-press w-full rounded-2xl border border-softgray bg-cream py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint">{t('fbContact')}</button>
-          {!IS_PLAY_BUILD&&<button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(true)}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>}
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(true)}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>
         </div>
         <SocialLinks lang={lang}/>
         <div className="flex items-center justify-between pt-1 text-xs font-semibold text-slate-500">
@@ -2365,7 +2363,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
       </div>
     </div>}
 
-    {!IS_PLAY_BUILD&&<SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>}
+    <SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>
     </div>
     <PfSheet open={themeIntro} onClose={closeThemeIntro} title="مظهر التطبيق">
       <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">رفيق فاتح أو غامق أو AMOLED أو تلقائي. التلقائي بيمشي على إعداد موبايلك، يعني غامق لو موبايلك غامق. تقدر تغيّره في أي وقت من «حسابي».</p>

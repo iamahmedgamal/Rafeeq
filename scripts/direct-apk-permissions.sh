@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Direct APK flavour only: adds self-update (REQUEST_INSTALL_PACKAGES), exact prayer alarms
-# (USE_EXACT_ALARM) and voice dictation mic access (RECORD_AUDIO + MODIFY_AUDIO_SETTINGS,
-# the pair Capacitor's BridgeWebChromeClient asks for on AUDIO_CAPTURE) to the generated
-# manifest. Idempotent. Run it AFTER any Play strip/restore,
+# Direct APK flavour: adds self-update (REQUEST_INSTALL_PACKAGES) and exact prayer alarms
+# (USE_EXACT_ALARM) to the generated manifest, plus voice dictation mic access (RECORD_AUDIO +
+# MODIFY_AUDIO_SETTINGS, the pair Capacitor's BridgeWebChromeClient asks for on AUDIO_CAPTURE) —
+# the mic pair is in both flavours since 19 Dec 2026, and stays here so the direct APK never
+# depends on which Play step ran before it. Idempotent. Run it AFTER any Play strip/restore,
 # right before assembleRelease, so the direct APK never depends on what the tree looked like earlier.
 # Usage: direct-apk-permissions.sh [path/to/AndroidManifest.xml]
 set -euo pipefail

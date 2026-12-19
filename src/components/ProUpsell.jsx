@@ -2,12 +2,14 @@ import { pt } from '../utils/proTravelI18n.js'
 import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
 import { Crown, Lock, X } from 'lucide-react'
-import { IS_PLAY_BUILD } from '../utils/updater'
 import { useSubscription } from '../utils/pro'
 import { proBenefits } from '../utils/proCopy'
 
-// Pro upsell is for the direct APK only. The Play build keeps Google Play Billing and shows none of it.
-export const PRO_UPSELL_ENABLED = !IS_PLAY_BUILD
+// Pro upsell is on in every build. The store build buys through Google Play Billing and the direct APK through the
+// manual methods; the upsell only names the feature and hands the person to the plans card, which knows which of the
+// two payment paths this build carries. (Ahmed, 19 Dec 2026: the store build showed a bare price list with no reason
+// to buy it.)
+export const PRO_UPSELL_ENABLED = true
 const UPSELL_EVENT = 'rafeeq:pro-upsell'
 const OPEN_SUB_EVENT = 'rafeeq:open-subscription'
 let pendingOpen = false
