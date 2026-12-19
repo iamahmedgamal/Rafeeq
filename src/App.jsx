@@ -89,9 +89,11 @@ import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
 import PaperGuide from './components/PaperGuide'
-import {PAPER_ISSUERS,paperIssuer,paperOf} from './utils/paperGuide'
+import {paperIssuer,paperIssuerId,paperOf,paperAuthority,classifyPaper,paperLooked} from './utils/paperGuide'
+import {paperIssuer,paperIssuerId,paperOf,paperAuthority,classifyPaper} from './utils/paperGuide'
 import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides,prayerMethodOverrideMap} from './utils/appContent'
 import {setPrayerMethodOverrides} from './data/prayerMethodParams'
+import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from './utils/appContent'
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
 import HomeHub from './components/HomeHub'
@@ -186,7 +188,8 @@ const SVC_CATS={
 }
 // Which paper is issued by which service: one table in utils/paperGuide.js, read by the estimate, the
 // «محتاج ورق تاني الأول؟» fold and the paper page alike.
-const DOC_DEPS=PAPER_ISSUERS
+// «محتاج ورق تاني الأول؟» and the estimate read the same rule table the paper page reads, so a paper cannot
+// be linked to one service on the page and a different one in the fold.
 
 const lsJ=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}}
 const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
@@ -250,7 +253,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const rowSearchWords=s=>searchWords([s.name,pickLang(s,'name',lang),...(VARIANTS[s.id]||[]).map(v=>v.name)].filter(Boolean).join(' '))
   const rowHit=s=>wordsHit(rowSearchWords(s),qWords)
   const filtered=sorted.filter(s=>(nq||!SVC_GROUPED.has(s.id))&&(cat==='الكل'||SVC_CATS[cat]?.includes(s.id)||(SVC_GROUPS[s.id]||[]).some(id=>SVC_CATS[cat]?.includes(id)))&&(!qWords.length||rowHit(s)))
-  const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
+  const findDep=(t,cur)=>{const id=paperIssuerId(t,cur);return id?byId(id):null}
   const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
   // The paper page (19 Dec): a paper row used to be a tick box and a dead end — where the paper comes from, how it
@@ -317,8 +320,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const askService=paper.svcId?byId(paper.svcId):null
     // The issuing record is the paper's own service in this catalogue; without one the page says which of the
     // three answers the authority does not publish rather than inventing any of them.
-    const issuer=paperIssuer(paper.text,paper.svcId,byId)
-    return <PaperGuide paper={paper} service={askService} issuer={issuer} onBack={()=>setView(paper.from==='trips'?'trips':'list')} onOpenService={id=>{setView('list');goSvc(id)}}/>
+    // The kind comes first: a photocopy, a form, a field and a sentence about the service are not documents, and
+    // only a document has an issuing authority. The authority table then answers the ones the catalogue has no page
+    // for, and the page says which of the three answers is still not published.
+    const cls=classifyPaper(paper.text,paper.svcId)
+    const looked=cls.looked||paperLooked(paper.text)
+    const issuer=cls.kind==='issued'&&cls.serviceId?paperIssuer(paper.text,paper.svcId,byId):null
+    const authority=issuer?null:(cls.authority||(cls.kind==='copy'?paperAuthority(paper.text):null))
+    return <PaperGuide paper={paper} service={askService} issuer={issuer} authority={authority} kind={cls.kind} looked={looked} onBack={()=>setView(paper.from==='trips'?'trips':'list')} onOpenService={id=>{setView('list');goSvc(id)}} onOpenAuthority={url=>{try{window.open(url,'_blank','noreferrer')}catch{}}}/>
   }
   const cur=openId?byId(openId):null
   if(cur){

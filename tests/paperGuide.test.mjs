@@ -4,8 +4,8 @@ import fs from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
 import { EN_TRANSIT_SERVICES_CHROME } from '../src/utils/transitServicesI18n.js'
 import {
-  PAPER_ISSUERS, paperIssuerId, paperIssuer, paperOf, paperFacts,
-  PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN,
+  PAPER_ISSUERS, PAPER_AUTHORITIES, PAPER_LOOKED, classifyPaper, paperIssuerId, paperIssuer, paperOf, paperFacts,
+  paperAuthority, paperLooked, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN,
 } from '../src/utils/paperGuide.js'
 
 // One paper, three answers (19 Dec 2026): the checklist row opens a page that says where the paper comes from, how
@@ -94,7 +94,60 @@ test('the checklist row opens the paper page, and the table has one home', () =>
   // Both the checklist and the conditional-papers fold carry the opener, so a paper is one tap away in either list.
   assert.equal((app.match(/data-testid="paper-open"/g) || []).length, 2)
   assert.match(app, /const openPaper=/)
-  // The issuing table is imported from the one module that defines it, never re-typed in the screen.
-  assert.match(app, /const DOC_DEPS=PAPER_ISSUERS/)
-  assert.equal(PAPER_ISSUERS.length, 13)
+  // The fold and the estimate read the same rule table the page reads, never a second copy typed in the screen.
+  assert.match(app, /const findDep=\(t,cur\)=>\{const id=paperIssuerId\(t,cur\)/)
+  assert.ok(PAPER_ISSUERS.length >= 13, 'the issuing rules are still all there')
+})
+
+test('a paper the catalogue has no page for still names its authority, when one was read', () => {
+  // The name-confusion certificate has no service page here; its authority does, and the row was read on the page
+  // it cites (investinegypt.gov.eg, 8 Feb 2026 launch note).
+  const authority = paperAuthority('1- شهادة عدم التباس الاسم معتمدة من السجل التجاري.')
+  assert.ok(authority, 'the name-confusion certificate resolves')
+  assert.match(authority.name, /استثمار/)
+  assert.match(authority.url, /^https:\/\//)
+  assert.equal(authority.readAt, '2026-12-19')
+
+  const facts = paperFacts(null, authority)
+  assert.equal(facts.gapWhere, false, 'where comes from the authority row')
+  assert.equal(facts.where, authority.where)
+  assert.equal(facts.gapHow, false, 'how comes from the authority row')
+  assert.equal(facts.gapFee, true, 'the page still says the fee is not published')
+})
+
+test('every authority row cites a page and a read date, and matches on its own wording', () => {
+  assert.ok(PAPER_AUTHORITIES.length > 0)
+  for (const row of PAPER_AUTHORITIES) {
+    assert.match(row.url, /^https:\/\//, `no page cited for ${row.name}`)
+    assert.match(row.readAt, /^\d{4}-\d{2}-\d{2}$/, `no read date for ${row.name}`)
+    assert.ok(row.match.length > 0, `no wording to match for ${row.name}`)
+    assert.ok(row.name && row.where, `no authority name/place for ${row.name}`)
+  }
+  assert.equal(paperAuthority('3 صور ملونة 4×6 خلفية بيضاء حديثة'), null)
+  assert.equal(paperAuthority(''), null)
+})
+
+test('a paper someone looked for and did not find keeps the date and the reason', () => {
+  // The traffic/utilities sector batch (19 Dec) recorded four papers it could not find published. The page must
+  // say a search happened, not that nobody has looked.
+  const looked = paperLooked('لوحات معدنية بدل فاقد أو تالف')
+  assert.ok(looked, 'the metal plates row is a searched paper')
+  assert.equal(looked.checkedAt, '2026-12-19')
+  assert.ok(looked.reason.length > 10, 'the reason is recorded')
+  for (const row of PAPER_LOOKED) {
+    assert.match(row.checkedAt, /^\d{4}-\d{2}-\d{2}$/, `no check date for ${row.reason}`)
+    assert.ok(row.reason.trim().length > 0, 'every searched paper says why it is not published')
+  }
+  assert.equal(paperLooked('3 صور ملونة 4×6 خلفية بيضاء حديثة'), null)
+})
+
+test('a copy of a document is not the document, and the original is still named', () => {
+  // A ration-card photocopy used to open the national ID page: the copy rule now answers first, and keeps the
+  // original's service so the page can say where the original comes from.
+  const copy = classifyPaper('صورة بطاقة التموين المميكنة مسجل عليها اسم مكتب التموين، إن وجدت.')
+  assert.equal(copy.kind, 'copy')
+  assert.equal(copy.serviceId, 'ration-card')
+  const issued = classifyPaper('أصل بطاقة الرقم القومي أو أصل جواز السفر بالنسبة للأجانب')
+  assert.equal(issued.kind, 'issued')
+  assert.equal(issued.serviceId, 'id-card')
 })

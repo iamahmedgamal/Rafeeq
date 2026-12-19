@@ -2,8 +2,12 @@ import { getSavedLang } from '../utils/i18nData'
 import { trEn } from '../utils/i18nContent'
 import { ChevronLeft } from 'lucide-react'
 import { feeStateOf } from '../utils/feeState'
+import { arDate } from '../utils/dateFormat.js'
 import { feeCaveat } from '../utils/submissionChannel'
-import { paperFacts, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN } from '../utils/paperGuide'
+import {
+  paperFacts, PAPER_WHERE_UNKNOWN, PAPER_HOW_UNKNOWN, PAPER_FEE_UNKNOWN, PAPER_LOOKED_LINE,
+  PAPER_COPY_LINE, PAPER_SELF_LINE, PAPER_DATA_LINE, PAPER_NOTE_LINE, PAPER_ORIGINAL_LINE,
+} from '../utils/paperGuide'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 const cardCls = 'rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
@@ -11,15 +15,24 @@ const cardCls = 'rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 // One paper, on its own page: where it comes from, how it is issued, and what it costs.
 //
 // The three sections are the three questions a reader has when the checklist names a paper he does not hold. The
-// page answers them from the issuing service's own record when the catalogue has one, and says which answer the
-// authority does not publish when it does not — the same honesty the service page already applies to a service
-// with no published papers. It adds no design of its own: the header, the cards, the numbered steps and the fee
-// rows are the shapes the service page already draws.
-export default function PaperGuide({ paper, service, issuer, onBack, onOpenService }) {
-  const facts = paperFacts(issuer)
+// page answers them from the issuing service's own record when the catalogue has one, from the authority row when
+// one was read on the authority's own page, and says which answer the authority does not publish when neither
+// exists — the same honesty the service page already applies to a service with no published papers.
+//
+// A row that is not an issued document says so instead: a photocopy points at the original, a form or a photo is
+// the applicant's own, a field is not a paper, and a sentence about the service is not something to bring. It adds
+// no design of its own: the header, the cards, the numbered steps and the fee rows are the shapes the service page
+// already draws.
+export default function PaperGuide({ paper, service, issuer, authority = null, kind = 'unknown', looked = null, onBack, onOpenService, onOpenAuthority }) {
+  const facts = paperFacts(issuer, authority)
   const caseLine = [service && service.name, paper && paper.caseName].filter(Boolean).join(' — ')
-  const openLabel = issuer ? ts('افتح خدمة {name} كاملة', { name: issuer.name }) : ts('افتح صفحة الخدمة اللي بتطلبها')
+  const notADocument = kind === 'self' || kind === 'data' || kind === 'note'
+  const lineFor = { self: PAPER_SELF_LINE, data: PAPER_DATA_LINE, note: PAPER_NOTE_LINE }[kind] || ''
+  const openLabel = issuer ? ts('افتح خدمة {name} كاملة', { name: issuer.name })
+    : authority ? ts('افتح صفحة الجهة')
+      : ts('افتح صفحة الخدمة اللي بتطلبها')
   const openId = issuer ? issuer.id : service && service.id
+  const openHref = !issuer && authority && authority.url ? authority.url : ''
 
   return <div className="space-y-2.5" data-testid="paper-guide">
     <div className={cardCls + ' flex items-center justify-between gap-2'}>
@@ -34,19 +47,27 @@ export default function PaperGuide({ paper, service, issuer, onBack, onOpenServi
       {!!caseLine && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('مطلوبة في: ')}<b className="text-nile dark:text-slate-200">{caseLine}</b></p>}
     </div>
 
-    <section aria-label={ts('تطلعها منين')} className={cardCls + ' space-y-1.5'}>
-      <h3 className="text-[13px] font-extrabold text-nile dark:text-white">{ts('تطلعها منين')}</h3>
-      <p data-testid="paper-where" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{facts.gapWhere ? ts(PAPER_WHERE_UNKNOWN) : facts.where}</p>
-    </section>
+    {notADocument && <section aria-label={ts('نوع الورقة')} className={cardCls + ' space-y-1.5'}>
+      <p data-testid="paper-kind" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(lineFor)}</p>
+    </section>}
 
-    <section aria-label={ts('إزاي تطلعها')} className={cardCls + ' space-y-1.5'}>
+    {!notADocument && <section aria-label={ts('تطلعها منين')} className={cardCls + ' space-y-1.5'}>
+      <h3 className="text-[13px] font-extrabold text-nile dark:text-white">{ts('تطلعها منين')}</h3>
+      <p data-testid="paper-where" className="text-xs leading-6 text-slate-600 dark:text-slate-300">
+        {kind === 'copy'
+          ? ts(PAPER_COPY_LINE) + (facts.where ? ' ' + ts(PAPER_ORIGINAL_LINE) + facts.where : '')
+          : facts.gapWhere ? (looked ? ts(PAPER_LOOKED_LINE, { date: arDate(looked.checkedAt), reason: looked.reason }) : ts(PAPER_WHERE_UNKNOWN)) : facts.where}
+      </p>
+    </section>}
+
+    {!notADocument && (!!facts.online || facts.steps.length > 0 || (facts.gapHow && kind !== 'copy')) && <section aria-label={ts('إزاي تطلعها')} className={cardCls + ' space-y-1.5'}>
       <h3 className="text-[13px] font-extrabold text-nile dark:text-white">{ts('إزاي تطلعها')}</h3>
       {!!facts.online && <p data-testid="paper-online" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{facts.online}</p>}
       {facts.steps.length > 0 && <ol className="space-y-1">{facts.steps.map((step, i) => <li key={i} className="flex items-start gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-xs font-extrabold text-brand rf-num dark:bg-night dark:text-mint">{i + 1}</span><span className="min-w-0">{step}</span></li>)}</ol>}
-      {facts.gapHow && <p data-testid="paper-how-unknown" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(PAPER_HOW_UNKNOWN)}</p>}
-    </section>
+      {facts.gapHow && kind !== 'copy' && <p data-testid="paper-how-unknown" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(PAPER_HOW_UNKNOWN)}</p>}
+    </section>}
 
-    <section aria-label={ts('بكام')} className={cardCls + ' space-y-1.5'}>
+    {!notADocument && <section aria-label={ts('بكام')} className={cardCls + ' space-y-1.5'}>
       <h3 className="text-[13px] font-extrabold text-nile dark:text-white">{ts('بكام')}</h3>
       {facts.fees.map((row, i) => {
         const state = feeStateOf(row)
@@ -59,8 +80,9 @@ export default function PaperGuide({ paper, service, issuer, onBack, onOpenServi
       })}
       {facts.gapFee && <p data-testid="paper-fee-unknown" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{ts(PAPER_FEE_UNKNOWN)}</p>}
       {!facts.gapFee && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{feeCaveat(!!facts.online)}</p>}
-    </section>
+    </section>}
 
-    {!!openId && <button type="button" data-testid="paper-open-service" onClick={() => onOpenService(openId)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white"><ChevronLeft size={14} />{openLabel}</button>}
+    {!!openHref && <button type="button" data-testid="paper-open-authority" onClick={() => onOpenAuthority && onOpenAuthority(openHref)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white"><ChevronLeft size={14} />{openLabel}</button>}
+    {!openHref && !!openId && <button type="button" data-testid="paper-open-service" onClick={() => onOpenService(openId)} className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white"><ChevronLeft size={14} />{openLabel}</button>}
   </div>
 }
