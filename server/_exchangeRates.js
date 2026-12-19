@@ -1,5 +1,5 @@
 import { validStoredFxSnapshot } from '../src/utils/fxSnapshot.js'
-import { normalizeGenehFx, GENEH_CODES, GENEH_DISPLAY_MAX_AGE } from '../src/utils/genehFx.js'
+import { normalizeGenehFx, payloadDiagnosis, GENEH_CODES, GENEH_DISPLAY_MAX_AGE } from '../src/utils/genehFx.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
 
 export const FX_REFRESH_MS = 60 * 60 * 1000
@@ -82,7 +82,12 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
       }
     }
     if (!result.ok) throw Error('upstream_' + result.status)
-    const snapshot = normalizeGenehFx(result.body, now)
+    // A payload whose central-bank date is older than the fresh window is still the last published rate, and it is
+    // exactly what the card is supposed to show on a weekend with its date on it. Refusing it here would leave
+    // nothing stored to display at all, which is how a Thursday rate became a blank card.
+    const snapshot = normalizeGenehFx(result.body, now, GENEH_DISPLAY_MAX_AGE)
+    // Logged before the throw, so the next person can tell our age rule from their broken body without the key.
+    if (!snapshot) console.error('fx_payload_rejected ' + JSON.stringify({ status: result.status, ...payloadDiagnosis(result.body, now) }))
     if (!snapshot) throw Error('invalid')
     const saved = await finish(reserved, { snapshot, retryAtMs, lastSuccessMs: now })
     // Do not claim durable success if the state write failed. The reserved slot still holds.
