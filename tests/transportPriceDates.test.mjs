@@ -69,7 +69,10 @@ test('the read range matches the read dates actually in each set\'s own chunks',
     const rr = readRange(dates)
     // A read stamped on or after the day it is for was not recorded: the stored value is the travel date standing in
     // for it, and the range says so instead of printing a day that has not happened.
-    const impossible = read.length > 0 && read[0].slice(0, 10) >= dates.travelDate
+    // Only impossible when there is no recorded clock to correct it: a set read on its own travel day is a partial
+    // day, not a lie, and its read window is now recorded. Without a clock, a fetch date on or after the travel date
+    // means the read time was never recorded.
+    const impossible = !dates.readFinishedAt && read.length > 0 && read[0].slice(0, 10) >= dates.travelDate
     if (impossible) {
       assert.equal(rr.unknown, true, mode + ' ' + dates.travelDate + ' prints a read date it cannot know')
       continue
