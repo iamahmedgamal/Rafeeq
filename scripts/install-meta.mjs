@@ -56,6 +56,7 @@ export async function latestRelease(fetchImpl = fetch) {
     if (!asset || !asset.size) return null
     let sha256 = ''
     let signer = ''
+    let build = 0
     const infoAsset = (data.assets || []).find(item => item.name === 'android-release.json')
     if (infoAsset && infoAsset.browser_download_url) {
       try {
@@ -64,10 +65,14 @@ export async function latestRelease(fetchImpl = fetch) {
           const info = await infoRes.json()
           if (/^[0-9a-f]{64}$/.test(String(info.apkSha256 || ''))) sha256 = String(info.apkSha256)
           if (/^[0-9a-f]{64}$/.test(String(info.signer || ''))) signer = String(info.signer)
+          // The build number is what a person needs to tell two releases of the same version apart, and it is
+          // already in the manifest the page reads for the hash. Dropping it left the page naming «2.11.1» with no
+          // way to say which 2.11.1 (19 Dec 2026).
+          if (Number.isInteger(info.build) && info.build > 0) build = info.build
         }
       } catch {}
     }
-    return { version: tag, size: asset.size, publishedAt: data.published_at || '', sha256, signer }
+    return { version: tag, size: asset.size, publishedAt: data.published_at || '', sha256, signer, build }
   } catch {
     return null
   }
@@ -97,12 +102,13 @@ export async function releaseApk(version, fetchImpl = fetch) {
             const info = await infoRes.json()
             if (/^[0-9a-f]{64}$/.test(String(info.apkSha256 || ''))) sha256 = String(info.apkSha256)
             if (/^[0-9a-f]{64}$/.test(String(info.signer || ''))) signer = String(info.signer)
+            if (Number.isInteger(info.build) && info.build > 0) build = info.build
           }
         } catch {
           // A missing digest only costs the verification section; size and date still render.
         }
       }
-      return { size: asset.size, publishedAt: data.published_at || '', sha256, signer }
+      return { size: asset.size, publishedAt: data.published_at || '', sha256, signer, build }
     } catch {
       continue
     }
@@ -120,8 +126,9 @@ export function installMeta({ version, apkUrl, release } = {}, lang = 'ar') {
     ? { prefix: 'Latest published release: ', published: 'published', missing: 'The latest published release cannot be read right now, so this page does not name a number.', download: 'Download Rafeeq', file: 'the file is about', check: 'Check the file', digest: 'The SHA-256 of the file you downloaded from the link above should be:', copyButton: 'Copy', signer: "The app's signing digest shows the file you have was signed with the same Rafeeq key we publish with, and is not a copy changed on the way. Any tool that reads APK files on a phone or a computer can show it:", mismatch: 'If the digest is not the one above, this is not the file we published: delete it and download it again from the link above.' }
     : { prefix: 'آخر إصدار منشور للتحميل: ', published: 'نُشر في', missing: 'آخر إصدار منشور للتحميل مش متاح دلوقتي، فالصفحة مش بتقول رقم.', download: 'حمّل رفيق', file: 'الملف حوالي', check: 'التأكد من الملف', digest: 'بصمة الملف اللي نزّلته من الرابط اللي فوق (<bdi dir="ltr" style="white-space:nowrap">SHA-256</bdi>) المفروض تكون:', copyButton: 'نسخ', signer: 'وبصمة توقيع التطبيق بتثبت إن الملف اللي معاك متوقّع بنفس مفتاح رفيق اللي بننشر بيه، ومش نسخة اتعدّلت في الطريق. تقدر تشوفها بأي أداة بتقرا ملفات APK على الموبايل أو الكمبيوتر:', mismatch: 'لو البصمة مش زي اللي فوق، الملف مش هو اللي نزّلناه من صفحة الإصدارات — امسحه ونزّله تاني من الرابط اللي فوق.' }
   // The download block says what the button hands over, and only the published release can say that.
+  const buildText = Number.isInteger(release?.build) && release.build > 0 ? `${en ? 'build' : 'بناء'} ${release.build}` : ''
   const releaseLine = releaseVersion
-    ? [`${copy.prefix}${releaseVersion}`, size, date && `${copy.published} ${date}`].filter(Boolean).join(' · ')
+    ? [`${copy.prefix}${releaseVersion}`, buildText, size, date && `${copy.published} ${date}`].filter(Boolean).join(' · ')
     : copy.missing
   const label = releaseVersion ? (size ? `${copy.download} ${releaseVersion} · ${size}` : `${copy.download} ${releaseVersion}`) : copy.download
   const hash = /^[0-9a-f]{64}$/.test(String(release?.sha256 || ''))
