@@ -131,6 +131,9 @@ const wanted = String(args.operators || "superjet,gobus,highjet,bluebus")
   .filter((s) => s !== "enr");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// How often a long source hands what it has to the writer. A single operator can be 2,700 pairs (Super Jet), so a
+// checkpoint that only fires when it finishes is a checkpoint that never fires for the operator that needs it most.
+const FLUSH_EVERY = 300;
 
 /** One HTTP GET. Returns {ok, status, json}. A refusal is reported, never retried. */
 async function getJson(url, tokenEnv) {
@@ -157,7 +160,7 @@ async function getJsonOrStop(url, tokenEnv, label) {
 
 // ---------------------------------------------------------------- Super Jet (the company's own API)
 
-async function fetchSuperJet(date, budget) {
+async function fetchSuperJet(date, budget, onProgress = null) {
   const src = SOURCES.superjet;
   const cities = await getJsonOrStop(src.cities, src.tokenEnv, "superjet cities");
   if (!cities.ok || !cities.json || !Array.isArray(cities.json.data)) {
@@ -184,6 +187,7 @@ async function fetchSuperJet(date, budget) {
     const r = await getJsonOrStop(src.trips(from, to, date), src.tokenEnv, "superjet trips");
     done += 1;
     await sleep(PACE_MS);
+    if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
     if (!r.ok || !r.json || !Array.isArray(r.json.data)) continue;
     const trips = r.json.data.filter((t) => t && t.tripTime && String(t.tripTime).startsWith(date));
     if (trips.length === 0) continue;
@@ -234,7 +238,7 @@ function canonicalClass(raw) {
 
 // ---------------------------------------------------------------- GoBus
 
-async function fetchGoBus(date, budget) {
+async function fetchGoBus(date, budget, onProgress = null) {
   const src = SOURCES.gobus;
   const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
   if (!net.ok || !net.json) throw new Error(`gobus network: no usable answer (HTTP ${net.status})`);
@@ -261,6 +265,7 @@ async function fetchGoBus(date, budget) {
       const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips");
       done += 1;
       await sleep(PACE_MS);
+      if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
       const trips = extractGoBusTrips(r.json);
       if (!trips.length) continue;
       for (const t of trips) {
@@ -405,7 +410,7 @@ async function fetchBlueBus(date) {
 
 // ---------------------------------------------------------------- ENR trains
 
-async function fetchEnr(date, budget) {
+async function fetchEnr(date, budget, onProgress = null) {
   const src = SOURCES.enr;
   const origins = await getJsonOrStop(src.origins, src.tokenEnv, "enr origins");
   if (!origins.ok || !Array.isArray(origins.json)) throw new Error("enr origins: no usable answer");
@@ -433,6 +438,7 @@ async function fetchEnr(date, budget) {
       const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "enr trips");
       done += 1;
       await sleep(PACE_MS);
+      if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
       if (!r.ok || !r.json) continue;
       const trips = Array.isArray(r.json) ? r.json : r.json.data || r.json.trips || [];
       if (!trips.length) continue;
@@ -787,13 +793,22 @@ async function main() {
       continue;
     }
     try {
+      // The entry exists before the first request, so a source that reports progress can be written while it is still
+      // reading: Super Jet alone is 2,712 pairs, and a checkpoint that waits for it to finish is no checkpoint at all.
+      const entry = { key, operator: src.operator, rows: [] };
+      collected.push(entry);
+      const onProgress = async (rows) => {
+        entry.rows = Array.isArray(rows) ? rows.slice() : [];
+        report.sources[key] = { rows: entry.rows.length, refused: false, partial: true };
+        await flush(key);
+      };
       let out;
-      if (key === "superjet") out = await fetchSuperJet(args.date, LIMIT);
-      else if (key === "gobus") out = await fetchGoBus(args.date, LIMIT);
-      else if (key === "highjet") out = await fetchHighJet(args.date);
-      else if (key === "bluebus") out = await fetchBlueBus(args.date);
+      if (key === "superjet") out = await fetchSuperJet(args.date, LIMIT, onProgress);
+      else if (key === "gobus") out = await fetchGoBus(args.date, LIMIT, onProgress);
+      else if (key === "highjet") out = await fetchHighJet(args.date, onProgress);
+      else if (key === "bluebus") out = await fetchBlueBus(args.date, onProgress);
       else out = { rows: [], coverage: null };
-      collected.push({ key, operator: src.operator, rows: out.rows });
+      entry.rows = out.rows;
       report.sources[key] = { rows: out.rows.length, refused: false };
       if (out.coverage) {
         // A failed coverage write must never cost the rows: it is a side file, not the snapshot.
@@ -810,15 +825,25 @@ async function main() {
       }
       await flush(key);
     } catch (err) {
-      report.sources[key] = { rows: 0, refused: err instanceof Refused, error: String(err.message || err) };
+      // What this source read before it stopped is kept: those rows really were read, and the day's row count shows
+      // the shortfall rather than pretending the source had nothing.
+      const read = collected.find((c) => c.key === key)
+      report.sources[key] = { rows: read ? read.rows.length : 0, refused: err instanceof Refused, error: String(err.message || err) };
+      if (read && read.rows.length) await flush(key);
       if (err instanceof Refused) break; // a refusal ends the run: no retry, no hammering
     }
   }
 
   if (wantTrains && !already.enr) {
     try {
-      const out = await fetchEnr(args.date, LIMIT);
-      collected.push({ key: "enr", operator: SOURCES.enr.operator, rows: out.rows, train: true });
+      const trainEntry = { key: "enr", operator: SOURCES.enr.operator, rows: [], train: true };
+      collected.push(trainEntry);
+      const out = await fetchEnr(args.date, LIMIT, async (rows) => {
+        trainEntry.rows = Array.isArray(rows) ? rows.slice() : [];
+        report.sources.enr = { rows: trainEntry.rows.length, refused: false, partial: true };
+        await flush("enr");
+      });
+      trainEntry.rows = out.rows;
       report.sources.enr = { rows: out.rows.length, refused: false };
       await flush("enr");
     } catch (err) {
