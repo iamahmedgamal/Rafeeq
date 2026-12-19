@@ -6,10 +6,14 @@ import { adminText } from './adminI18n'
 
 export const cx = (...a) => a.filter(Boolean).join(' ')
 
+// The screen's name is printed once, in the shell's own bar above every page (which carries it as the page's h1).
+// Muse's dashboard review: that bar and this banner both said the name, so the page said it twice. The banner keeps
+// what the bar cannot carry — the sentence that explains the screen and the actions that belong to it. `title` is
+// still accepted so no call site has to change, and it is deliberately not drawn.
 export function PageHeader({ title, subtitle, actions, equalActions = false }) {
+  void title
   return (
     <div className={cx('rf-admin-page-header mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2', !subtitle && 'rf-page-header--bare')}>
-      <h1 className="min-w-0 text-[20px] font-semibold leading-tight text-nile dark:text-white">{title}</h1>
       {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
       {subtitle && <p className="order-last w-full max-w-3xl text-[13px] leading-6 text-slate-600 dark:text-slate-300">{subtitle}</p>}
     </div>
