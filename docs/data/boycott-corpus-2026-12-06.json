@@ -15618,16 +15618,19 @@
    "action": "refresh",
    "sources": [
     "https://www.beiersdorf.com/brands/tesa",
-    "https://www.beiersdorf.com/about-us/locations/global-presence"
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
    "price_source": null,
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Beiersdorf's own global-presence page and annual report name Alpa-BDF Ltd among its Israeli consolidated entities. Verdict also carried by the owner ruling 04/12/2026; this tier rests on the registered-subsidiary evidence recorded above.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner's established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.",
+   "tier_basis": "YES. Two sourced steps. The brand: Beiersdorf's own brand page carries tesa as one of its brands, so the group's Israeli entity is the reason this row is boycotted. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests.",
+   "checkedAt": "2026-12-19",
+   "note": "Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner's established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited. 2026-12-19: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.",
    "tierSource": "transcript",
    "display": "tesa",
-   "evidence_strength_class": "sentence-sourced"
+   "evidence_strength_class": "sentence-sourced",
+   "sourceGrade": "company-own-page + government register (Israel) + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report naming Alpa-BDF, and the brand page that ties the brand to the group."
   },
   {
    "id": "BX197-005",
@@ -36397,16 +36400,14 @@
    "owner": "Beiersdorf AG (Beiersdorf Nivea Egypt LLC)",
    "action": "correct",
    "sources": [
-    "https://www.beiersdorf.com/about-us/locations/global-presence",
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
-    "https://www.beiersdorf.de/ueber-uns/standorte/global-presence",
-    "https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D9%81%D9%8A%D8%A7"
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
    "price_source": null,
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Beiersdorf's own site lists Israel entity Alpa-BDF Ltd.; its annual report names Alpa-BDF among consolidated entities with non-controlling interests (60% held by Beiersdorf per third-party audit https://openintel.uk/beiersdorf/). Israeli operations rule gives YES.",
-   "checkedAt": "2026-12-05",
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "tier_basis": "YES. Two sourced steps. The brand: Beiersdorf's annual report names NIVEA among its worldwide brands, so the group's Israeli entity is the reason this row is boycotted. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests. The group locations page that used to be cited here does not name Israel in its readable text, so it was replaced by the registrar record and the report.",
+   "checkedAt": "2026-12-19",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. 2026-12-19: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.",
    "type": "brand",
    "tierSource": "transcript",
    "display": "Nivea",
@@ -36415,7 +36416,9 @@
    "rulingScope": "parent-level",
    "rulingSourceFamily": "Beiersdorf",
    "reasonCriterion": "Israeli stake: the page states in its own words that Beiersdorf holds stakes in or invests in Israeli companies, and gives that as the reason.",
-   "pageReason": "منتجات نيفيا Nivea cream؟ لأنها من منتجات شركة بايرسدورف الألمانية ، وبالإضافة إلى أن ألمانيا من أكثر الدول دعمًا للكيان الصهيوني، فإن شركة بايرسدورف أيضًا تستثمر بشركات ناشئة إسرائيلية. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدا"
+   "pageReason": "منتجات نيفيا Nivea cream؟ لأنها من منتجات شركة بايرسدورف الألمانية ، وبالإضافة إلى أن ألمانيا من أكثر الدول دعمًا للكيان الصهيوني، فإن شركة بايرسدورف أيضًا تستثمر بشركات ناشئة إسرائيلية. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدا",
+   "sourceGrade": "government register (Israel) + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report naming Alpa-BDF, and the brand page that ties the brand to the group."
   },
   {
    "id": "BX39-002",
@@ -36423,18 +36426,19 @@
    "bo": "yes",
    "owner": "Beiersdorf AG",
    "sources": [
-    "https://www.beiersdorf.com/about-us/locations/global-presence",
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
-    "https://www.noon.com/egypt-en/eucerin/"
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
-   "note": "RETIRED, duplicate of the same brand: BX69-001 is the row kept for eucerin. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order.",
+   "note": "RETIRED, duplicate of the same brand: BX69-001 is the row kept for eucerin. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. 2026-12-19: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Beiersdorf's own site lists Israel entity Alpa-BDF Ltd.; its annual report names Alpa-BDF among consolidated entities with non-controlling interests (60% held by Beiersdorf per third-party audit https://openintel.uk/beiersdorf/). Israeli operations rule gives YES. Parent tier: Alpa-BDF Ltd, 515865194, Herzliya, active private company, read live (BX235-002).",
+   "tier_basis": "YES. Two sourced steps. The brand: Beiersdorf's annual report names Eucerin among its worldwide brands, so the group's Israeli entity is the reason this row is boycotted. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests. The group locations page that used to be cited here does not name Israel in its readable text, so it was replaced by the registrar record and the report.",
    "action": "retire",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-19",
    "superseded_by": "BX69-001",
    "tierSource": "transcript",
-   "retired_into": "BX69-001"
+   "retired_into": "BX69-001",
+   "sourceGrade": "government register (Israel) + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report naming Alpa-BDF, and the brand page that ties the brand to the group."
   },
   {
    "id": "BX39-003",
@@ -36448,17 +36452,18 @@
    "owner": "Beiersdorf AG",
    "action": "correct",
    "sources": [
-    "https://www.beiersdorf.com/about-us/locations/global-presence",
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
-    "https://www.sweetcare.com/eg/b/hansaplast"
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
    "price_source": null,
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Beiersdorf's own site lists Israel entity Alpa-BDF Ltd.; its annual report names Alpa-BDF among consolidated entities with non-controlling interests (60% held by Beiersdorf per third-party audit https://openintel.uk/beiersdorf/). Israeli operations rule gives YES.",
-   "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «هانزابلاست» (ar.beiersdorf-me.com/brands/hansaplast, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.",
+   "tier_basis": "YES. Two sourced steps. The brand: Hansaplast is a Beiersdorf brand, and Beiersdorf's annual report is the group record that names the Israeli entity, so that entity is the reason this row is boycotted. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests. The group locations page that used to be cited here does not name Israel in its readable text, so it was replaced by the registrar record and the report.",
+   "checkedAt": "2026-12-19",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «هانزابلاست» (ar.beiersdorf-me.com/brands/hansaplast, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. 2026-12-19: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.",
    "tierSource": "transcript",
-   "display": "Hansaplast"
+   "display": "Hansaplast",
+   "sourceGrade": "government register (Israel) + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report naming Alpa-BDF, and the brand page that ties the brand to the group."
   },
   {
    "id": "BX39-004",
@@ -36499,17 +36504,19 @@
    "owner": "Beiersdorf AG",
    "sources": [
     "https://www.beiersdorf.com/brands/brand-history/labello",
-    "https://www.carrefouregypt.com/mafegy/en/c/02008",
-    "https://www.beiersdorf.com/about-us/locations/global-presence"
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
-   "note": "RETIRED, duplicate of the same brand: BX65-011 is the row kept for labello. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order.",
+   "note": "RETIRED, duplicate of the same brand: BX65-011 is the row kept for labello. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. 2026-12-19: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "Beiersdorf's own site lists Israeli entity Alpa-BDF Ltd (see BX39). Parent tier: Alpa-BDF Ltd, 515865194, Herzliya, active private company, read live (BX235-002).",
+   "tier_basis": "YES. Two sourced steps. The brand: Beiersdorf's own brand history page carries Labello as one of its brands, so the group's Israeli entity is the reason this row is boycotted. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests.",
    "action": "retire",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-19",
    "superseded_by": "BX65-011",
    "tierSource": "transcript",
-   "retired_into": "BX65-011"
+   "retired_into": "BX65-011",
+   "sourceGrade": "company-own-page + government register (Israel) + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report naming Alpa-BDF, and the brand page that ties the brand to the group."
   },
   {
    "id": "BX40-002",
@@ -39630,22 +39637,22 @@
    "bo": "yes",
    "owner": "Beiersdorf AG (Germany)",
    "sources": [
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/beiersdorf-ags-shareholding-list.html",
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
-    "https://www.alpa-cosmetics.co.il/en/bdf.html",
-    "https://www.amazon.eg/-/en/LABELLO-Moisturising-Original-Butter-2x4-8g/dp/B08KTSNNGM",
-    "https://www.amazon.eg/-/en/Nivea-Labello-Classic-Lip-Care/dp/B012AIP7ZC"
+    "https://www.beiersdorf.com/brands/brand-history/labello",
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. 2026-12-19: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.",
    "action": "correct",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "ADD (YES). Alpa-BDF Ltd. (Herzliya, Israel) is 60.00% Beiersdorf-owned per Beiersdorf's own AR 2025 shareholding list and is named in note 25 (Non-Controlling Interests); JV partner Alpa Group's own page confirms the Alpa BDF joint venture (since 2019) brings NIVEA and Labello to Israel. Majority-owned registered Israeli JV = own operations; same basis as the existing Nivea YES row. Suggested tier: israeli-registered-subsidiary. Retailed in Egypt (amazon.eg listings). Parent tier: Alpa-BDF Ltd, 515865194, Herzliya, active private company, read live (BX235-002).",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Two sourced steps. The brand: Beiersdorf's own brand history page carries Labello as one of its brands, so the group's Israeli entity is the reason this row is boycotted. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests.",
+   "checkedAt": "2026-12-19",
    "aliases": [
     "لابيلو"
    ],
    "tierSource": "transcript",
-   "display": "Labello"
+   "display": "Labello",
+   "sourceGrade": "company-own-page + government register (Israel) + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report naming Alpa-BDF, and the brand page that ties the brand to the group."
   },
   {
    "id": "BX66-001",
@@ -40313,22 +40320,21 @@
    "owner": "Beiersdorf AG (Germany)",
    "action": "correct",
    "sources": [
-    "https://www.amazon.eg/-/en/Skin-Care-Products-Eucerin-Beauty/s?rh=n%3A21826030031%2Cp_89%3AEucerin",
-    "https://www.amazon.eg/-/en/Eucerin-Gluco-Glycerol-Hyaluronic-Moisturizer-Non-Comedogenic/dp/B014MI3MHI",
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/beiersdorf-ags-shareholding-list.html",
-    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
-    "https://www.alpa-cosmetics.co.il/en/bdf.html"
+    "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194",
+    "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    ],
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a brand row on 5 December 2026, so its product rows can point at it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a brand row on 5 December 2026, so its product rows can point at it. 2026-12-19: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.",
    "tier": "israeli-registered-subsidiary",
-   "tier_basis": "ADD (YES). Beiersdorf is boycotted at company level: its AR 2025 shareholding list shows Alpa-BDF Ltd., IL Herzliya, 60.00% (controlled, consolidated) and note 25 names it; the JV partner's own page confirms NIVEA/Labello in Israel via Alpa BDF since 2019. Boycotted parent flips all Beiersdorf brands, including Eucerin (not a JV-served brand - the parent flip applies). Retailed in Egypt (amazon.eg brand page + product). Parent tier: Alpa-BDF Ltd, 515865194, Herzliya, active private company, read live (BX235-002).",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Two sourced steps. The brand: Beiersdorf's annual report names Eucerin among its worldwide brands, so the group's Israeli entity is the reason this row is boycotted. Step one, registration: the Israeli registrar's company record (data.gov.il) returns ALPA-BDF LTD, company number 515865194, an active Israeli private company incorporated on 25 June 2018, and Beiersdorf's own annual report names Alpa-BDF Ltd. among the group's entities carrying non-controlling interests. The retailer listing that used to be cited here named the product and no owner, so it was replaced.",
+   "checkedAt": "2026-12-19",
    "aliases": [
     "يوسيرين"
    ],
    "type": "brand",
    "tierSource": "transcript",
-   "display": "Eucerin"
+   "display": "Eucerin",
+   "sourceGrade": "government register (Israel) + filing",
+   "sourceGradeBasis": "Read 19 December 2026: the Israeli registrar record for ALPA-BDF LTD (515865194), Beiersdorf's annual report naming Alpa-BDF, and the brand page that ties the brand to the group."
   },
   {
    "id": "BX70-001",

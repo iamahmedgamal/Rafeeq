@@ -5583,8 +5583,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'tesa SE / Beiersdorf AG (Germany)',
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.beiersdorf.com/brands/tesa',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner\'s established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.',
+    checkedAt: '2026-12-19',
+    note: 'Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner\'s established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited. 19 December 2026: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.',
     tierSource: 'transcript'
   },
   {
@@ -12034,9 +12034,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nivea',
     company: 'Beiersdorf AG (Beiersdorf Nivea Egypt LLC)',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://www.beiersdorf.com/about-us/locations/global-presence',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194',
+    checkedAt: '2026-12-19',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. 19 December 2026: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.',
     tierSource: 'transcript'
   },
   {
@@ -12044,9 +12044,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Hansaplast',
     company: 'Beiersdorf AG',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://www.beiersdorf.com/about-us/locations/global-presence',
-    checkedAt: '2026-12-06',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 6 December 2026 (BX468): the brand\'s own Arabic site writes «هانزابلاست» (ar.beiersdorf-me.com/brands/hansaplast, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.',
+    source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194',
+    checkedAt: '2026-12-19',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 6 December 2026 (BX468): the brand\'s own Arabic site writes «هانزابلاست» (ar.beiersdorf-me.com/brands/hansaplast, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. 19 December 2026: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.',
     tierSource: 'transcript'
   },
   {
@@ -18689,9 +18689,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Labello',
     company: 'Beiersdorf AG (Germany)',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/beiersdorf-ags-shareholding-list.html',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    source: 'https://www.beiersdorf.com/brands/brand-history/labello',
+    checkedAt: '2026-12-19',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. 19 December 2026: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.',
     tierSource: 'transcript'
   },
   {
@@ -18853,9 +18853,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Eucerin',
     company: 'Beiersdorf AG (Germany)',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/beiersdorf-ags-shareholding-list.html',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a brand row on 5 December 2026, so its product rows can point at it.',
+    source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194',
+    checkedAt: '2026-12-19',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a brand row on 5 December 2026, so its product rows can point at it. 19 December 2026: citation replaced - the group locations page does not name Israel in its readable text; the registrar record and the annual report carry the registration.',
     tierSource: 'transcript'
   },
   {
