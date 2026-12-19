@@ -48,6 +48,11 @@ test('id-lost: no in-person-only claim for the damaged card survives in the serv
 })
 
 test('id-lost: the center documents line is kept and attributed to the Egypt Services Center list', () => {
-  const l = by('id-lost').docs.map(docText).find(d => d.startsWith('للتالف بمركز خدمات مصر'))
-  assert.ok(l && l.includes('بحسب قائمته المنشورة'))
+  // The attribution moved above the list (docsSource, printed as «مصدر القايمة»), and the papers themselves stay
+  // one per line: the damaged card and the spouse's marriage certificate are still there, named by their condition.
+  const r = by('id-lost')
+  assert.ok(String(r.docsSource || '').includes('مركز خدمات مصر'), 'the centre list is named above the papers')
+  const texts = r.docs.map(docText)
+  assert.ok(texts.some(t => t.includes('البطاقة التالفة')), 'the damaged card is a paper of its own')
+  assert.ok(r.docs.some(d => d && typeof d === 'object' && String(d.if || '').includes('الزوج أو الزوجة') && docText(d).includes('شهادة الزواج')), 'the spouse certificate keeps the condition that makes it apply')
 })
