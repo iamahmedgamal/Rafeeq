@@ -15,7 +15,7 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   " — من صفحة الخدمة": " — from the service page",
   " — من مسار الطلب": " — from the request path",
   " · {lastRead} {readAt}": " · {lastRead} {readAt}",
-  " · {unknown} غير مؤكد": " · {unknown} unconfirmed",
+  " · {unknown} — راجع الجهة": " · {unknown} — check with the operator",
   " · آخر مراجعة ": " · Last reviewed ",
   " · المكان: ": " · Place: ",
   " · قيام {departure} حسب الموقع": " · Departs {departure} according to the website",
