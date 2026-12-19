@@ -37,7 +37,8 @@
     "licences:check": "node licences/build.mjs --check",
     "check:generated": "node scripts/check-generated.mjs",
     "build:check": "node scripts/check-apk-assets.mjs dist",
-    "build:check:if-present": "node scripts/check-apk-assets.mjs dist --skip-missing"
+    "build:check:if-present": "node scripts/check-apk-assets.mjs dist --skip-missing",
+    "deploy:check": "node scripts/check-deploy.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^7.0.0",

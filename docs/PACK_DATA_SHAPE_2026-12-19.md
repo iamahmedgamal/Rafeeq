@@ -62,3 +62,10 @@ gtfs_stop_count, gtfs_first_stop, gtfs_last_stop, gtfs_match, id, line_label`.
 `transitData` مش موجود في سجل الباكدجات في التطبيق (`DataPacks.REGISTRY` فيه `bus-data` →
 `data/bus-data.json`)، و`DataPacks.DOCUMENT_PACK_IDS` = `prayerCard, cardTemplates` بس.
 يعني حتى لو الجسم بقى صح، مفيش جهاز بيطلب class اسمه `transitData`.
+
+## ما ينتظر النشر
+
+**الرسوم اللي اتصلحت في `389f935b` (ثلاث كروت بقت بتقول رسم الورقة بدل «مفيش رسم منشور»)
+موجودة في المصدر وفي بناء الويب، ولسه مش حيّة عند المستخدم المنزّل.** الطريق الوحيد للـAPK
+هو باكدج الداتا، والباكدج موقوف بقرار (19 ديسمبر). **لما ينشر، الرسوم تبقى حيّة — ودي أول
+حاجة تتأكد بعد النشر.**
