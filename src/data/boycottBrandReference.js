@@ -25892,21 +25892,21 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-057',
     brand: 'Milky Way',
-    company: 'Mars, Incorporated (US)',
+    company: 'Mars, Incorporated (McLean, VA, USA) - Milky Way is a Mars brand',
     tier: 'us-parent-rule',
-    source: 'https://www.mars.com/our-brands',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): Mars Incorporated\'s own brand index lists Milky Way, the same page the corpus already relies on for M&M\'s (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product\'s page and is not reused.',
+    source: 'https://www.mars.com/about',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 17 December 2026 (BX702): Mars Incorporated\'s own brand index lists Milky Way, the same page the corpus already relies on for M&M\'s (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product\'s page and is not reused.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
     id: 'MIG462-058',
     brand: 'Mondelez',
-    company: 'Mondelez International (US)',
+    company: 'Mondelēz International, Inc. (Chicago, IL, USA)',
     tier: 'us-parent-rule',
-    source: 'https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.',
+    source: 'https://www.mondelezinternational.com/',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
@@ -25952,11 +25952,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-065',
     brand: 'Nestlé',
-    company: 'Nestlé',
+    company: 'Nestlé S.A. (Vevey, Switzerland)',
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The San Pellegrino page was a page for a different product. The Nido page names Nestle and states in its own words that Nestle owns Osem, the Israeli food company.',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The San Pellegrino page was a page for a different product. The Nido page names Nestle and states in its own words that Nestle owns Osem, the Israeli food company.Basis written 19 December 2026: the row said its basis was migrated from the old table with no re-research. The albadeel page was read live and the reason it gives is written above. Verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
@@ -25972,11 +25972,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-067',
     brand: 'PICO',
-    company: 'PICO Modern Agriculture Company (Egyptian family-owned group)',
+    company: 'PICO Modern Agriculture Company - a family-owned shareholding company, Infinity Tower, Mohandessin, Giza, Egypt',
     tier: 'egypt-local-verified',
     source: 'https://www.picoagriculture.com/about/whoAreWe',
-    checkedAt: '2026-12-03',
-    note: 'BX56-005: PICO juice. Own site: family-owned Egyptian shareholding company, founded 1974 by Dr. Kamel Tawfik Diab, Giza. Group profile: egyptianeconomy.com/groups/pico-modern-agriculture. Distinct from Beko (appliances).',
+    checkedAt: '2026-12-19',
+    note: 'BX56-005: PICO juice. Own site: family-owned Egyptian shareholding company, founded 1974 by Dr. Kamel Tawfik Diab, Giza. Group profile: egyptianeconomy.com/groups/pico-modern-agriculture. Distinct from Beko (appliances).Basis written 19 December 2026: the ownership sentence already sat on the owner line but the basis said migrated with no re-research, which is not a basis for a clearance. Both pages were read live. Verdict unchanged at NO.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -26166,11 +26166,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-091',
     brand: 'Unilever',
-    company: 'Unilever',
+    company: 'Unilever PLC (London, United Kingdom)',
     tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d8%af%d9%88%d9%81-dove/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.',
+    source: 'https://albadeel.org/%d8%aa%d8%b1%d9%8a%d8%b3%d9%8a%d9%85%d9%8a-tresemme/',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.Basis written 19 December 2026: the row said its basis was migrated with no re-research. The albadeel page was read live and the reason it gives is written above. Verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
@@ -26235,11 +26235,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-101',
     brand: 'Wrigley',
-    company: 'Mars, Incorporated (Wrigley) (US)',
+    company: 'Mars, Incorporated (McLean, VA, USA) - Wrigley is a Mars subsidiary',
     tier: 'us-parent-rule',
-    source: 'https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.',
+    source: 'https://www.mars.com/about',
+    checkedAt: '2026-12-19',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.',
     tierSource: 'inferred-from-note'
   },
   {

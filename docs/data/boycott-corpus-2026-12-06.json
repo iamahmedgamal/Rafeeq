@@ -47500,15 +47500,16 @@
    "id": "MIG462-057",
    "name": "Milky Way",
    "bo": "yes",
-   "owner": "Mars, Incorporated (US)",
+   "owner": "Mars, Incorporated (McLean, VA, USA) - Milky Way is a Mars brand",
    "action": "add",
    "sources": [
-    "https://www.mars.com/our-brands"
+    "https://www.mars.com/about",
+    "https://www.mars.com/made-by-mars"
    ],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): Mars Incorporated's own brand index lists Milky Way, the same page the corpus already relies on for M&M's (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product's page and is not reused.",
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision. Source restored 2026-12-17 (BX702): Mars Incorporated's own brand index lists Milky Way, the same page the corpus already relies on for M&M's (BX199-004) and Orbit (BX172-002). The page removed in BX-CITE-01 was a different product's page and is not reused.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: Milky Way is a Mars brand, and Mars describes itself on its own site as a global, family-owned company headquartered in McLean, Virginia, USA. An American company is boycotted under the adopted classification rule.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47528,15 +47529,15 @@
    "id": "MIG462-058",
    "name": "Mondelez",
    "bo": "yes",
-   "owner": "Mondelez International (US)",
+   "owner": "Mondelēz International, Inc. (Chicago, IL, USA)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/"
+    "https://www.mondelezinternational.com/"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: Mondelēz International is a US company incorporated in Virginia and headquartered in Chicago, per its own corporate site. An American company is boycotted under the adopted classification rule.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47733,15 +47734,16 @@
    "id": "MIG462-065",
    "name": "Nestlé",
    "bo": "yes",
-   "owner": "Nestlé",
+   "owner": "Nestlé S.A. (Vevey, Switzerland)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/"
+    "https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/",
+    "https://www.nestle.com/brands"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The San Pellegrino page was a page for a different product. The Nido page names Nestle and states in its own words that Nestle owns Osem, the Israeli food company.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The San Pellegrino page was a page for a different product. The Nido page names Nestle and states in its own words that Nestle owns Osem, the Israeli food company.Basis written 19 December 2026: the row said its basis was migrated from the old table with no re-research. The albadeel page was read live and the reason it gives is written above. Verdict unchanged at YES.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: the albadeel page for Nido states that Nestlé is boycotted because it owns Osem, an Israeli food company, and invests in the Israeli technology sector. Nestlé is the parent of the products on this row, and 67 catalogue products resolve to it.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -47811,15 +47813,16 @@
    "id": "MIG462-067",
    "name": "PICO",
    "bo": "no",
-   "owner": "PICO Modern Agriculture Company (Egyptian family-owned group)",
+   "owner": "PICO Modern Agriculture Company - a family-owned shareholding company, Infinity Tower, Mohandessin, Giza, Egypt",
    "action": "add",
    "sources": [
-    "https://www.picoagriculture.com/about/whoAreWe"
+    "https://www.picoagriculture.com/about/whoAreWe",
+    "https://www.picoagriculture.com/"
    ],
-   "note": "BX56-005: PICO juice. Own site: family-owned Egyptian shareholding company, founded 1974 by Dr. Kamel Tawfik Diab, Giza. Group profile: egyptianeconomy.com/groups/pico-modern-agriculture. Distinct from Beko (appliances).",
+   "note": "BX56-005: PICO juice. Own site: family-owned Egyptian shareholding company, founded 1974 by Dr. Kamel Tawfik Diab, Giza. Group profile: egyptianeconomy.com/groups/pico-modern-agriculture. Distinct from Beko (appliances).Basis written 19 December 2026: the ownership sentence already sat on the owner line but the basis said migrated with no re-research, which is not a basis for a clearance. Both pages were read live. Verdict unchanged at NO.",
    "tier": "egypt-local-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-03",
+   "tier_basis": "NO. Verified 19 December 2026, not carried over: the company's own Who Are We page describes PICO as a family-owned shareholding company, and its own site gives the address as Infinity Tower, Mohandessin, Giza, Egypt. Egyptian ownership and operations are not a boycott condition, and no American, Israeli or Emirati owner or stake was found. A not-boycotted row is the one that must name its owner with a source, and this one does.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "egypt-local-verified",
@@ -48539,15 +48542,16 @@
    "id": "MIG462-091",
    "name": "Unilever",
    "bo": "yes",
-   "owner": "Unilever",
+   "owner": "Unilever PLC (London, United Kingdom)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%af%d9%88%d9%81-dove/"
+    "https://albadeel.org/%d8%aa%d8%b1%d9%8a%d8%b3%d9%8a%d9%85%d9%8a-tresemme/",
+    "https://www.unilever.com/"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.Basis written 19 December 2026: the row said its basis was migrated with no re-research. The albadeel page was read live and the reason it gives is written above. Verdict unchanged at YES.",
    "tier": "albadeel-boycott-list",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: the albadeel page for Tresemme states that the brand is boycotted because it is one of Unilever products and Unilever holds major stakes in several Israeli companies, including Strauss. Unilever is the parent of the products on this row.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -48846,15 +48850,16 @@
    "id": "MIG462-101",
    "name": "Wrigley",
    "bo": "yes",
-   "owner": "Mars, Incorporated (Wrigley) (US)",
+   "owner": "Mars, Incorporated (McLean, VA, USA) - Wrigley is a Mars subsidiary",
    "action": "add",
    "sources": [
-    "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/"
+    "https://www.mars.com/about",
+    "https://www.mars.com/made-by-mars"
    ],
-   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.Basis written 19 December 2026: the row said its basis was migrated with no re-research. Owner and rule are now named. Verdict unchanged at YES.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "YES. Verified 19 December 2026, not carried over: Wrigley is a Mars subsidiary, and Mars describes itself on its own site as a global, family-owned company headquartered in McLean, Virginia, USA. An American company is boycotted under the adopted classification rule.",
+   "checkedAt": "2026-12-19",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
