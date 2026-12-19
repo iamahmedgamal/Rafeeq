@@ -16,10 +16,11 @@ import { missReportState, reportBarcodeMiss, silentAutoReportState, validMissCod
 import { watchBarcode, readWatched } from '../utils/barcodeWatch'
 import { nextScanHold } from '../utils/scanHold'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
+import { blockedBrandToken } from '../utils/brandNameGuard'
 import { productSearchText as normalizeBrandText } from '../utils/products'
 const brandGroupKey = canonicalBrandKey
 // A source can list one brand as "Almarai, المراعي". Use the part we have a reviewed reference for, so one brand is one entry.
-const resolveListedBrand = name => { if (!/[,،]/.test(name)) return name; const hit = name.split(/[,،]/).map(x => x.trim()).filter(Boolean).find(x => findBrandReference(x)); return hit || name }
+const resolveListedBrand = name => { if (!/[,،]/.test(name)) return name; const hit = name.split(/[,،]/).map(x => x.trim()).filter(Boolean).find(x => !blockedBrandToken(x) && findBrandReference(x)); return hit || name }
 // Display name in one language: when a source gives "Almarai, المراعي", show the Arabic part.
 const oneLanguageBrand = name => {
   const parts = String(name || '').split(/\s*[,،/]\s*/).filter(Boolean)
@@ -29,7 +30,9 @@ const oneLanguageBrand = name => {
 // A product with no brand field but a known brand as its first word joins that brand's group.
 const inferBrandFromName = name => {
   const first = String(name || '').trim().split(/\s+/)[0]
-  return first && brandAliasesFor(first).length ? first : ''
+  // A flavour or a product type never names a brand: «Mango juice» is a drink, not the Mango label.
+  if (!first || blockedBrandToken(first)) return ''
+  return brandAliasesFor(first).length ? first : ''
 }
 
 import { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
