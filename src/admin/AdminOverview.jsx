@@ -402,8 +402,8 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
               {visibleQueue.map(item => {
                 const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
                 return <li key={item.tab}>
-                  <button type="button" onClick={() => { markQueueIntent({ tab: item.tab, label: item.label, count: count?.value ?? null }); setTab(item.tab) }} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
-                    <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{at(item.label)}</span><span className="block text-xs text-slate-500 dark:text-slate-400">{at('بيستنى {waits} · العدّ من السيرفر', { waits: at(item.waits) })}</span></span>
+                  <button type="button" onClick={() => { markQueueIntent({ tab: item.tab, label: item.label, count: count?.value ?? null }); setTab(item.tab) }} className="flex min-h-12 w-full items-center justify-between gap-x-3 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
+                    <span className="min-w-0 flex-1"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{at(item.label)}</span><span className="block text-xs text-slate-500 dark:text-slate-400">{at('بيستنى {waits} · العدّ من السيرفر', { waits: at(item.waits) })}</span></span>
                     <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-slate-700 rf-num dark:text-slate-200'}>{count?.value == null ? (queueAllPending ? at('لسه ما اتقرأش') : at(sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state)))) : fmtNum(count.value)}</span>
                   </button>
                 </li>
