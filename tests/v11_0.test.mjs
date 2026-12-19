@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {ADHKAR,ADHKAR_CATS,WORSHIP_META} from '../src/data/worship.js'
-import {calcQiblaAngle,getFastingReminder,getMonthPrayerCalendar,getNextPrayer} from '../src/utils/worshipHelpers.js'
+import {calcQiblaAngle,fastingForDay,getFastingReminder,getMonthPrayerCalendar,getNextPrayer} from '../src/utils/worshipHelpers.js'
 
 test('ADHKAR encyclopedia has 40+ categorized items across 6 categories',()=>{
   assert.ok(ADHKAR_CATS.length>=6)
@@ -24,7 +24,10 @@ test('getFastingReminder detects Ramadan, Arafah, Ashura, White Days, and Sunnah
   assert.equal(getFastingReminder('09-12-1447',new Date('2026-11-15T12:00:00'))?.kind,'arafah')
   assert.equal(getFastingReminder('10-01-1448',new Date('2026-11-15T12:00:00'))?.kind,'ashura')
   assert.equal(getFastingReminder('13-05-1448',new Date('2026-11-15T12:00:00'))?.kind,'white')
-  assert.equal(getFastingReminder('05-05-1448',new Date('2026-11-16T12:00:00'))?.kind,'sunnah') // Monday
+  // Monday 16 Nov 2026 is a fast day, and the card says so: this asks «is the day a fast?», which is the
+  // card's question and fastingForDay's job since 19 Dec. getFastingReminder answers the other question —
+  // whether a message goes out that day — and that answer stays null (homeCritique8Dec, prayerGpsTimezone).
+  assert.equal(fastingForDay('05-05-1448',new Date('2026-11-16T12:00:00'))?.kind,'sunnah') // Monday
 })
 
 test('getNextPrayer and getMonthPrayerCalendar work as expected',()=>{
