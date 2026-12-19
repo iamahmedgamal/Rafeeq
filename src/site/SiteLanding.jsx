@@ -20,7 +20,7 @@ import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import { siteTextForLang } from '../utils/siteMarketingGuard'
 import './site.css'
 import { apiUrl } from '../utils/apiBase.js'
-import { getSavedLang, setSavedLang } from '../utils/i18nData.js'
+import { applyLangDoc, getSavedLang, setSavedLang } from '../utils/i18nData.js'
 
 // One hour of landing settings on the device: the two documents behind the download card and the support
 // buttons change by hand, rarely, and a visitor does not need them to the second.
@@ -136,12 +136,33 @@ export function logDownloadClick(version) {
   } catch {}
 }
 
+// Which language the address asks for. /en and anything under it is English; everything else is the Arabic landing.
+function pathLang() {
+  try { return /^\/en(\/|$)/i.test(location.pathname) ? 'en' : 'ar' } catch { return 'ar' }
+}
+
 export default function SiteLanding() {
   // WebView 91 (Chrome 91) has no :has(), so the fallback rules in index.css and site.css name this surface by a
   // class on <html>. The :has() rules stay and take over wherever the browser understands them.
   useEffect(()=>{const root=document.documentElement;root.classList.add('rs-site-root');return()=>root.classList.remove('rs-site-root')},[])
-  const [lang, setLang] = useState(getSavedLang)
-  const switchLang = () => setLang(setSavedLang(lang === 'en' ? 'ar' : 'en'))
+  // The address decides the language here: /en is the English landing and / is the Arabic one. The saved preference
+  // still decides inside the app, but on this page the URL wins, so a shared link and the page it opens always agree.
+  // The toggle moves the address instead of only swapping words (19 Dec 2026, the owner's acceptance list).
+  const [lang, setLang] = useState(pathLang)
+  useEffect(() => {
+    const sync = () => setLang(pathLang())
+    addEventListener('popstate', sync)
+    return () => removeEventListener('popstate', sync)
+  }, [])
+  useEffect(() => { applyLangDoc(lang) }, [lang])
+  const switchLang = () => {
+    const next = lang === 'en' ? 'ar' : 'en'
+    setLang(setSavedLang(next))
+    try {
+      const url = next === 'en' ? '/en/' : '/'
+      if (location.pathname !== url) history.pushState({ lang: next }, '', url)
+    } catch {}
+  }
   const en = lang === 'en'
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)

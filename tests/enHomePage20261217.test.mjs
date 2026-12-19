@@ -1,56 +1,37 @@
-// 17 Dec (Muse's call, passed through Ahmed): /en is a small English home page, not a redirect to /en/about/.
-// Measured before this: /en answered 404 with the Arabic 404 page, so a shared English link landed on Arabic
-// chrome. This test pins the page's own head, the doors it must offer, and the middleware gate that serves it.
+// 17 Dec (Muse's call, passed through Ahmed): /en must answer with English chrome, never the Arabic 404.
+// 19 Dec (the owner's acceptance list): it must be the English version of the SAME landing, not a separate small page,
+// and the language button must change the address. So /en serves the app's own shell, withEnglishShell() rewrites its
+// language and head, and the React landing takes its language from the path. This test pins that arrangement and the
+// absence of the old generated page.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const html = fs.existsSync('public/en/index.html') ? fs.readFileSync('public/en/index.html', 'utf8') : ''
 const mw = fs.readFileSync('functions/_middleware.js', 'utf8')
+const landing = fs.readFileSync('src/site/SiteLanding.jsx', 'utf8')
+const shell = fs.readFileSync('index.html', 'utf8')
 
-test('/en is a real English page with an English head', () => {
-  assert.ok(html, 'public/en/index.html is missing: /en has nothing to serve')
-  assert.match(html, /<html lang="en" dir="ltr">/)
-  const head = html.slice(0, html.indexOf('</head>'))
-  // The head a crawler or a share card reads must carry no Arabic: that was the whole complaint.
-  const arabic = /[\u0600-\u06FF]/
-  for (const tag of ['<title>', '<meta name="description"', '<meta property="og:title"', '<meta property="og:description"']) {
-    const at = head.indexOf(tag)
-    assert.ok(at > -1, 'missing in head: ' + tag)
-    const chunk = head.slice(at, head.indexOf('>', at) + 1)
-    assert.ok(!arabic.test(chunk), 'Arabic inside ' + tag + ': ' + chunk)
+test('/en is answered by the app shell, and no separate page can answer it instead', () => {
+  assert.ok(!fs.existsSync('public/en/index.html'), 'public/en/index.html is back: /en would serve a different page from /')
+  assert.match(mw, /if \(path === "\/en"\) \{\s*const shell = await context\.env\.ASSETS\.fetch\(new URL\("\/index\.html", url\)\)/, '/en must fetch the app shell')
+  assert.match(mw, /path === "\/en" \? await withEnglishShell\(handled\)/, 'the shell is rewritten to English for /en')
+  const generator = fs.readFileSync('scripts/gen-seo.mjs', 'utf8')
+  assert.ok(!generator.includes("['/en/',"), 'the generator must stop writing a page for /en')
+  assert.ok(generator.includes("urls.push('/en/')"), '/en is still a real address and stays in the sitemap')
+})
+
+test('the shell carries the pair, so a crawler reads both languages from either address', () => {
+  for (const [lang, href] of [['ar', '%SITE_ORIGIN%/'], ['en', '%SITE_ORIGIN%/en/'], ['x-default', '%SITE_ORIGIN%/']]) {
+    assert.ok(shell.includes(`hreflang="${lang}" href="${href}"`), 'missing hreflang ' + lang)
   }
-  assert.match(head, /<meta property="og:locale" content="en_US">/)
-  assert.match(head, /<meta name="twitter:card" content="summary_large_image">/)
-  assert.match(head, /<link rel="canonical" href="https:\/\/[^"]+\/en\/">/)
+  assert.ok(shell.includes('<link rel="canonical" href="%SITE_ORIGIN%/"/>'), 'the Arabic canonical stays')
 })
 
-test('/en offers the three doors that exist in English', () => {
-  const body = html.slice(html.indexOf('<body'))
-  // 18 Dec: the English home's doors are the pages that exist in English. /en/schools is a
-  // redirect to the install page (Muse's decision), so linking it would offer a door that
-  // bounces the reader, and the install link is written without the trailing slash.
-  for (const href of ['/en/about/', '/en/help/', '/en/support/', '/en/install']) {
-    assert.ok(body.includes('href="' + href + '"'), 'no link to ' + href + ' on /en')
-  }
-  assert.match(body, /<h1>Rafeeq<\/h1>/)
-})
-
-test('/en and /en/ both pass the Pages gate instead of falling to the 404 page', () => {
-  const listed = new Set([...mw.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
-  assert.ok(listed.has('/en'), '/en is not in PAGE_ROUTES, so the middleware answers it with the 404 page')
-  // /en/ only works because the handler strips the trailing slash before the gate; if that line goes, /en/ 404s.
-  assert.match(mw, /p\.endsWith\("\/"\)\s*\?\s*p\.slice\(0, -1\)\s*:\s*p/)
-})
-
-// 18 Dec: the English landing carried ar/en/x-default alternates only because Muse wrote them in by
-// hand, and every `npm run seo` wiped them — check:generated then failed on CI with "stale en/index.html".
-// The pair belongs in the generator. This test holds both halves: the file carries them, and the
-// generator still declares the pair, so a regeneration cannot silently drop them again.
-test('/en and the Arabic home declare each other as alternates, from the generator', () => {
-  assert.match(html, /hreflang="ar" href="https:\/\/rafeeq-eg\.pages\.dev\/"/, 'the Arabic home alternate is missing on /en')
-  assert.match(html, /hreflang="en" href="https:\/\/rafeeq-eg\.pages\.dev\/en\/"/, 'the English alternate is missing on /en')
-  assert.match(html, /hreflang="x-default" href="https:\/\/rafeeq-eg\.pages\.dev\/"/, 'x-default is missing on /en')
-  const gen = fs.readFileSync('scripts/gen-seo.mjs', 'utf8')
-  assert.match(gen, /'\/': '\/en\/'/, 'the home pair is not declared in LANG_PAIRS, so regeneration wipes the alternates')
+test('the landing reads its language from the address and the button moves the address', () => {
+  assert.match(landing, /function pathLang\(\)/, 'the landing decides from the path')
+  assert.match(landing, /useState\(pathLang\)/, 'the initial language comes from the path, not the saved preference alone')
+  assert.match(landing, /history\.pushState\(\{ lang: next \}, '', url\)/, 'the toggle moves the URL')
+  assert.match(landing, /const url = next === 'en' \? '\/en\/' : '\/'/, 'the two addresses are / and /en/')
+  assert.match(landing, /addEventListener\('popstate'/, 'the back button re-reads the path')
+  assert.match(landing, /setSavedLang\(next\)/, 'the choice is still remembered for the app')
 })

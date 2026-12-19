@@ -147,16 +147,14 @@ test('the English site publishes exactly three pages and redirects the two guide
 })
 
 // 18 Dec: /en used to be rewritten to the Arabic root because the middleware believed SiteLanding read
-// the path. It reads localStorage only, so a first-time visitor at /en got the Arabic page and the
-// generated English landing was never served. The English landing is now served as written.
-test('/en serves the English landing instead of being rewritten to the Arabic root', () => {
+// the path. 19 Dec (the owner's acceptance list): /en is the English version of the same landing, so it is answered
+// by the app shell - not by a page of its own - and withEnglishShell() rewrites that shell to English.
+test('/en is answered by the app shell and rewritten to English', () => {
   const handleAt = src.indexOf('async function handle(context)')
   const handleBlock = src.slice(handleAt)
-  assert.ok(!/path === "\/en"/.test(handleBlock), '/en is still rewritten to the Arabic root inside handle()')
-  const html = fs.readFileSync('public/en/index.html', 'utf8')
-  assert.match(html, /<html lang="en" dir="ltr">/, 'the English landing must declare English')
-  assert.match(html, /<h1>Rafeeq<\/h1>/, 'the English landing must carry its own heading')
-  assert.match(html, /href="\/en\/install"/, 'the English landing must offer the install page')
+  assert.match(handleBlock, /if \(path === "\/en"\) \{\s*const shell = await context\.env\.ASSETS\.fetch\(new URL\("\/index\.html", url\)\)/, '/en must be answered with the app shell')
+  assert.match(src, /path === "\/en" \? await withEnglishShell\(handled\)/, 'the shell is rewritten to English for /en')
+  assert.ok(!fs.existsSync('public/en/index.html'), 'a separate /en page would answer the address instead of the landing')
 })
 
 test('every published English page pairs with its Arabic page in both directions', () => {

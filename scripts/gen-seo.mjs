@@ -450,11 +450,9 @@ urls.push('/support/')
 // The English home carries the same three legal doors the Arabic landing puts in its footer, in the same order and
 // the same words the other English pages use. Without them a reader who lands on /en has no route to the privacy
 // policy, the deletion page or the terms from the page they arrived on.
-const EN_FOOTER = '<footer><nav aria-label="Rafeeq pages"><a href="/en/privacy">Privacy policy</a><a href="/en/delete-account">Delete account</a><a href="/en/terms">Terms of use</a></nav></footer>'
 const simpleEn = [
   // Ahmed 17 Dec (Muse's call): /en is a small English home, not a redirect. It was answering the Arabic 404 page, so
   // a crawler or a shared link saw Arabic on the English address. One line about Rafeeq and the doors that exist.
-  ['/en/', 'Rafeeq - with you at every step', 'Rafeeq is an independent Egyptian app for government services, transit and worship. Core parts of it work without internet after download.', '<h1>Rafeeq</h1><p>One app for government papers, transit and worship in Egypt. Core parts of it work without internet after download.</p><p><a class="cta" href="/en/install">Download the app</a></p><h2>Where to go next</h2><ul><li><a href="/en/about/">About Rafeeq</a></li><li><a href="/en/install">Install on Android</a></li></ul>'],
   ['/en/transit/', 'Transit guide inside Rafeeq', 'Cairo Metro, the electric train, the monorail, BRT, trains and SuperJet.', '<h1>Transit guide inside Rafeeq</h1><p>Browse the metro, electric train, monorail and BRT guides, and dated train readings, inside Rafeeq. Coverage, times and fares are not all verified or live; check the operator before travelling.</p>'
     + '<h2>What it covers</h2><ul><li>Cairo Metro: the lines, each line\'s route and stations.</li><li>The light rail transit (LRT) and the monorail.</li><li>BRT, trains and SuperJet.</li></ul>'
     + '<h2>What you can do</h2><p>Open the line you ride and see its route and stations in order, read dated train readings, and find the official operator link in place where a line has one.</p>'
@@ -477,7 +475,10 @@ const simpleEn = [
     + '<h2>Where the data comes from</h2><p>Every field has a source and a review date where evidence is available, and anything still needing confirmation says so. Sources and review dates are shown in place in the app, and licences and attribution are on the <a href="' + licencesAbout.page + '/" lang="ar">licences page (in Arabic)</a>. Product data comes from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> — ODbL.</p>'
     + '<h2>If you find something wrong</h2><p>From inside the app through Contact us, or from the <a href="/en/help/">help page</a>.</p>']
 ]
-for (const [path, title, desc, body] of simpleEn) { write(path, page({ path, title, desc, body, lang: 'en', footer: path === '/en/' ? EN_FOOTER : '' })); urls.push(path) }
+for (const [path, title, desc, body] of simpleEn) { write(path, page({ path, title, desc, body, lang: 'en', footer: '' })); urls.push(path) }
+// /en is the English landing itself, served by the app shell and rewritten to English by the middleware. It has
+// no generated file any more, but it is a real address and belongs in the sitemap.
+urls.push('/en/')
 write('/en/support/', page({
   path: '/en/support/', lang: 'en',
   title: 'Support Rafeeq',

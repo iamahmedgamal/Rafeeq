@@ -12,7 +12,10 @@ const ARABIC = /[\u0600-\u06FF]/
 
 test('landing reads the saved language and offers a switcher', () => {
   const src = read('src/site/SiteLanding.jsx')
-  assert.ok(src.includes('useState(getSavedLang)'), 'language comes from the saved choice')
+  // 19 Dec: on the public site the address decides the language (/ is Arabic, /en is English) and the saved choice is
+  // what the switcher writes back, so the landing keeps both halves of the preference.
+  assert.ok(src.includes('useState(pathLang)'), 'language comes from the address')
+  assert.ok(src.includes('setSavedLang(next)'), 'the switcher still remembers the choice')
   assert.ok(!src.includes("const lang='ar'"), 'language is no longer pinned to Arabic')
   assert.ok(src.includes('rs-lang-btn'), 'switcher button renders in the nav')
   assert.ok(src.includes("dir={en ? 'ltr' : 'rtl'}"), 'direction flips with the language')
@@ -94,10 +97,12 @@ test('English static pages link within the English site and declare canonical al
     assert.ok(html.includes(`hreflang="en" href="https://rafeeq-eg.pages.dev/en/${slug}"`), `${f}: English alternate`)
     assert.ok(html.includes(`hreflang="x-default" href="https://rafeeq-eg.pages.dev/${slug}"`), `${f}: x-default alternate`)
   }
-  const enHome = read('public/en/index.html')
-  assert.ok(enHome.includes('hreflang="ar" href="https://rafeeq-eg.pages.dev/"'), 'en home: Arabic alternate')
-  assert.ok(enHome.includes('hreflang="en" href="https://rafeeq-eg.pages.dev/en/"'), 'en home: English alternate')
-  assert.ok(enHome.includes('hreflang="x-default" href="https://rafeeq-eg.pages.dev/"'), 'en home: x-default alternate')
+  // 19 Dec: /en is the English version of the same landing, served by the app shell, so the pair is declared on that
+  // shell (index.html, with %SITE_ORIGIN% substituted at build time) instead of on a generated English home page.
+  const shell = read('index.html')
+  assert.ok(shell.includes('hreflang="ar" href="%SITE_ORIGIN%/"'), 'home: Arabic alternate')
+  assert.ok(shell.includes('hreflang="en" href="%SITE_ORIGIN%/en/"'), 'home: English alternate')
+  assert.ok(shell.includes('hreflang="x-default" href="%SITE_ORIGIN%/"'), 'home: x-default alternate')
   assert.ok(read('public/privacy-style.css').includes(
     '.site-footer nav a{display:inline-flex;align-items:center;min-height:44px}'),
     'footer links keep a 44px touch target')

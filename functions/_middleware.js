@@ -462,6 +462,15 @@ async function handle(context) {
 
   // Ahmed 17 Dec: the panel is a route inside the app (#admin), so a hand-typed /admin lands there instead of
   // the 404 the PAGE_ROUTES gate below would answer it with.
+  // 19 Dec 2026 (the owner's acceptance list): /en is the English version of the same landing, not a page of its
+  // own. The shell is the app's own index.html - withEnglishShell() in onRequest rewrites its language, title,
+  // canonical and share card - and the React landing takes its language from the path. public/en/index.html is no
+  // longer generated, so nothing else can answer this address with a different page.
+  if (path === "/en") {
+    const shell = await context.env.ASSETS.fetch(new URL("/index.html", url));
+    if (shell.ok) return shell;
+  }
+
   if (/^\/admin(\/|$)/i.test(path)) {
     const target = new URL('/', url);
     target.hash = '#admin';
