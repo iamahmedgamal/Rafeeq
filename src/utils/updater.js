@@ -118,3 +118,13 @@ export function openUpdateInBrowser(url) {
   if (!target) return false
   try { window.open(target, '_blank', 'noopener,noreferrer'); return true } catch { return false }
 }
+
+// The build a support or suggestion ticket names. A ticket is read on the desk and in the exports, so it carries the
+// same rule as a user record: the installed app's own version when it can be read, and nothing when it cannot. The web
+// constant is the site's build, and on an installed app it is a version the device never ran.
+export async function ticketAppVersion() {
+  const info = await installedAppVersion()
+  const native = !!globalThis.window?.Capacitor?.isNativePlatform?.()
+  if (native && info.source !== 'native') return ''
+  return info.version ? `v${info.version} (Build ${info.build})` : ''
+}

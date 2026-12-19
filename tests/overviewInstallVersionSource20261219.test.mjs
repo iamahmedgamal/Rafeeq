@@ -58,3 +58,44 @@ test('the native read still answers when Capacitor is absent', async () => {
     globalThis.window = was
   }
 })
+
+// The card must not present a version no release published as a release name, and «the previous release» must be a
+// release. Both are the owner's calls of 19 Dec 2026, relayed by main.
+import { versionSplit, UNKNOWN_VERSION_LABEL } from '../src/admin/versionSplit.js'
+import { ticketAppVersion } from '../src/utils/updater.js'
+
+test('a version no release published is counted under one unknown row, not printed as a release', () => {
+  const out = versionSplit(
+    { withVer: 1000, versions: [{ v: '2.10.58', n: 513 }, { v: '2.10.56', n: 100 }, { v: '2.11.1', n: 7 }] },
+    6,
+    ['2.11.1', '2.10.56', '2.10.55', '2.10.54', '2.4.0']
+  )
+  assert.deepEqual(out.items[0], { label: UNKNOWN_VERSION_LABEL, value: 513 }, 'the biggest group is the unknown one')
+  assert.ok(out.items.some(r => r.label === 'v2.10.56' && r.value === 100), 'a published version keeps its number')
+  assert.ok(!out.items.some(r => r.label === 'v2.10.58'), 'the unpublished number never reaches the card')
+  assert.equal(out.items.reduce((a, r) => a + r.value, 0), 1000, 'the parts still add up to the denominator')
+})
+
+test('a version older than the release list reaches keeps its own label', () => {
+  const out = versionSplit({ withVer: 10, versions: [{ v: '2.0.1', n: 10 }] }, 6, ['2.4.0', '2.10.56', '2.11.1'])
+  assert.deepEqual(out.items, [{ label: 'v2.0.1', value: 10 }])
+})
+
+test('the previous-release tile reads the release list, not the highest version in the data', () => {
+  assert.match(overview, /publishedTags\.map\(String\)\.filter\(v => isVersionLabel\(v\) && latestV && cmp\(v, latestV\) < 0\)/, 'the previous release comes from the published tags')
+  assert.match(overview, /n: \(rows\.find\(r => r\.v === publishedBelow\) \|\| \{\}\)\.n \?\? 0/, 'its count is the rows that carry it, zero when none do')
+})
+
+test('a ticket names the installed build, and nothing when it cannot be read', async () => {
+  const was = globalThis.window
+  globalThis.window = { Capacitor: { isNativePlatform: () => true, Plugins: { App: { getInfo: async () => ({ version: '2.11.1', build: '458' }) } } } }
+  try {
+    assert.equal(await ticketAppVersion(), 'v2.11.1 (Build 458)')
+    globalThis.window.Capacitor.Plugins.App.getInfo = async () => { throw new Error('no bridge') }
+    assert.equal(await ticketAppVersion(), '', 'a native ticket with no readable build says nothing rather than the web constant')
+    globalThis.window.Capacitor.isNativePlatform = () => false
+    assert.match(await ticketAppVersion(), /^v\d+\.\d+\.\d+ \(Build \d+\)$/, 'a browser ticket still names the site build it ran')
+  } finally {
+    globalThis.window = was
+  }
+})

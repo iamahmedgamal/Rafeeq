@@ -30,8 +30,13 @@ test('web sessions are a separate number, never part of the install count', () =
 test('a reported version that no release published stays visible on the card', () => {
   const card = overview()
   assert.ok(card.includes('data-testid="unpublished-version"'))
-  assert.ok(card.includes('مش إصدار منشور على GitHub'))
+  // 19 Dec 2026, the owner's call: the rows stay visible and counted, but the sentence no longer prints the number
+  // itself - nothing on this screen states a version that was never published - and the bars show those rows under
+  // «إصدار غير معروف» instead of as a release.
+  assert.ok(card.includes('إصدار مش منشور على GitHub'))
+  assert.ok(!card.includes('<bdi dir="ltr">v{unpublishedVersion.v}</bdi>'), 'the unpublished number is not printed')
   assert.ok(card.includes('publishedTags.includes(String(r.v))'))
+  assert.ok(fs.readFileSync('src/admin/versionSplit.js', 'utf8').includes('UNKNOWN_VERSION_LABEL'))
 })
 
 test('a missing published release or a missing count reads as unrecorded, never as zero', () => {

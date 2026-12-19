@@ -6,7 +6,7 @@ import RateReport from './RateReport'
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { writeTicket } from '../utils/ticketWrite'
 import { db, ensureAuth } from '../firebase'
-import { APP_VERSION, APP_BUILD } from '../utils/updater'
+import { ticketAppVersion } from '../utils/updater'
 import { orderedRates } from '../utils/fxLabels'
 import { fxWindowWords } from '../utils/genehFx'
 import { rateSourceNote } from '../utils/rateSourceNote'
@@ -44,6 +44,10 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   const en = lang === 'en'
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
+  // What a rate report names as the build it came from. Empty when an installed app cannot read its own version:
+  // the web constant there would name a build the device never ran (19 Dec 2026).
+  const [reportBuild, setReportBuild] = useState('')
+  useEffect(() => { ticketAppVersion().then(setReportBuild).catch(() => setReportBuild('')) }, [])
   const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'currency')
   // The footer names the sources the visible section actually uses. AlAdhan only feeds the prayer times, and those
   // name it with its host on their own line, so the embassy footer does not claim it. The visa section reads neither
@@ -154,7 +158,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
 
       {(rates || goldData?.snapshot) && <ShareCardButton label={trEn('شارك الأسعار', lang)} filename="rafeeq-prices.png" title={trEn('أسعار الدولار واليورو والدهب من رفيق', lang)} spec={() => appPricesCardSpec({ rates, gold: goldData?.snapshot, goldStale: !!goldData?.stale, fxStale: !!rates?.stale })} />}
       <LocalGold active={section==='currency'} onData={setGoldData} lang={lang}/>
-      <RateReport rateUrl='' lang={lang} onRateFallback={onOpenSupport} onSubmitReport={submitReport} appVersion={`v${APP_VERSION} (Build ${APP_BUILD})`}/>
+      <RateReport rateUrl='' lang={lang} onRateFallback={onOpenSupport} onSubmitReport={submitReport} appVersion={reportBuild}/>
       </div>
       <div id="travel-panel-embassies" role="tabpanel" aria-labelledby="travel-tab-embassies" hidden={section!=='embassies'} className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
