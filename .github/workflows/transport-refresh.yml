@@ -12,7 +12,8 @@ name: Transport prices refresh
 
 on:
   schedule:
-    # 03:20 Cairo (UTC+2 in winter), so the run lands before the day starts and after the previous day's sets exist.
+    # 03:20 Cairo (UTC+2 in winter). The job reads TODAY in Cairo: a traveller looks for today's trip first, so each
+    # run adds its own day, and a day already read as wide as the widest one is skipped rather than read again.
     - cron: '20 1 * * *'
   workflow_dispatch:
 

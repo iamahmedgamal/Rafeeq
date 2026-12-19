@@ -8,7 +8,7 @@
 // (scripts/check-transport-snapshot.mjs) then decides whether what came back is publishable.
 //
 // Usage: node scripts/refresh-transport-prices.mjs [--date YYYY-MM-DD] [--dry-run] [--limit N] [--pace MS]
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
@@ -22,16 +22,38 @@ const arg = (name, fallback) => {
 }
 const flag = name => process.argv.includes(`--${name}`)
 
-// The travel day the fares are for: tomorrow in Cairo, because an operator publishing today's departures early in the
-// morning is still publishing. The read is dated by the fetcher itself.
-const cairoTomorrow = () => new Date(Date.now() + 86400000).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
-const date = arg('date', cairoTomorrow())
+// The day the read is for: today in Cairo. A traveller looks for today's trip first, so a job that always reads
+// tomorrow fills a day nobody is on yet and leaves today empty. Each run adds its own day, and the days accumulate.
+const cairoToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+const date = arg('date', cairoToday())
 const appOut = path.join(os.tmpdir(), 'rafeeq-app-transport-assets')
 
 if (!existsSync(fetcher)) {
   console.error('::error::scripts/transport-fetch.mjs is missing, so there is no read to make.')
   console.error('A refresh with no fetcher would either publish yesterday again or publish a guess.')
   process.exit(2)
+}
+
+// A day already read is not read again: the set the index holds for that date is compared with the widest set it
+// holds, and only a day as wide as the best day counts as done. --force reads it anyway.
+const indexPath = path.join(root, 'public', 'data', 'transport-prices.index.json')
+if (!flag('force') && existsSync(indexPath)) {
+  try {
+    const index = JSON.parse(readFileSync(indexPath, 'utf8'))
+    const sets = index?.buses?.sets
+    const today = !Array.isArray(sets) && sets && typeof sets === 'object' ? sets[date] : null
+    if (today) {
+      const widest = Math.max(...Object.values(sets).map(set => Number(set?.origins?.length ?? set?.total) || 0))
+      const mine = Number(today?.origins?.length ?? today?.total) || 0
+      if (mine >= widest) {
+        console.log(`::notice::${date} is already read (${mine} origins, the widest day in the index); nothing to fetch.`)
+        process.exit(0)
+      }
+      console.log(`${date} is in the index with ${mine} origins against ${widest} on the widest day; reading it again.`)
+    }
+  } catch (error) {
+    console.error(`::warning::could not read ${indexPath}: ${error.message}`)
+  }
 }
 
 const args = [fetcher, '--date', date, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250')]
