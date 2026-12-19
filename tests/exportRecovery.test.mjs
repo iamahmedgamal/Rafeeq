@@ -11,5 +11,5 @@ test('interrupted confirmed pages form a valid partial file and retry part has n
  }
 })
 test('export recovery finalizes confirmed output only, never masks session change or first-page failure',()=>{
- const s=fs.readFileSync(new URL('../src/admin/AdminCustomerExport.jsx',import.meta.url),'utf8');assert.match(s,/if\(!writer\)throw reason/);assert.match(s,/check\(\)\s+if\(!writer\)/);assert.ok(s.includes('writer.finish(Boolean(next))'));assert.ok(s.includes('cursor: next, part: partNumber'));assert.ok(s.includes('داخل الصفحة والجلسة الحالية فقط'));assert.ok(s.includes('output?.abort()'))
+ const s=fs.readFileSync(new URL('../src/admin/AdminCustomerExport.jsx',import.meta.url),'utf8');assert.match(s,/if\(!writer\)throw reason/);assert.match(s,/check\(\)\s+if\(!writer\)/);assert.ok(s.includes('writer.finish(Boolean(next))'));assert.ok(s.includes('cursor: next, part: partNumber'));assert.ok(s.includes('الاستكمال من نفس الصفحة والجلسة بس'));assert.ok(s.includes('output?.abort()'))
 })

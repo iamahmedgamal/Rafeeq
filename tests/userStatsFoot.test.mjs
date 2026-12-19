@@ -18,10 +18,11 @@ test('an unread total says it is unavailable instead of printing zero', () => {
 })
 
 test('a share is computed only over loaded rows', () => {
-  assert.equal(loadedShareFoot(100, 5, fmt), '5% من المحمّل')
+  // 19 Dec 2026: the share is wrapped in LTR isolates so the percent sign stays on the number's side in an RTL line.
+  assert.equal(loadedShareFoot(100, 5, fmt), '\u20665%\u2069 من المحمّل')
   assert.equal(loadedShareFoot(0, 0, fmt), 'مفيش سجلات محمّلة')
 })
 
 test('no loaded rows never reads as zero percent', () => {
-  assert.notEqual(loadedShareFoot(0, 0, fmt), '0% من المحمّل')
+  assert.notEqual(loadedShareFoot(0, 0, fmt), '\u20660%\u2069 من المحمّل')
 })
