@@ -44,7 +44,7 @@ async function ensureFamilyChannels(p) {
       const sfx = vib ? '' : '_novib'
       const lbl = vib ? '' : ' (بدون هزاز)'
       await p.createChannel({ id: 'rafeeq_family_v1' + sfx, name: 'تذكيرات رفيق (نغمة الجهاز)' + lbl, description: 'تنبيهات عالية الأهمية بنغمة الجهاز', importance: 5, visibility: 1, vibration: vib })
-      await p.createChannel({ id: 'rafeeq_family_default_v2' + sfx, name: 'إشعارات رفيق (افتراضي)' + lbl, description: 'يستخدم نغمة النظام الافتراضية', importance: 4, visibility: 1, vibration: vib })
+      await p.createChannel({ id: 'rafeeq_family_default_v2' + sfx, name: 'تذكيرات رفيق (الافتراضية)' + lbl, description: 'يستخدم نغمة النظام الافتراضية', importance: 4, visibility: 1, vibration: vib })
       // Only the tones the picker still offers get a channel: creating one for a pruned tone would
       // point at an audio file that no longer ships and would re-create a channel we just deleted.
       for (const tone of APP_TONES) {

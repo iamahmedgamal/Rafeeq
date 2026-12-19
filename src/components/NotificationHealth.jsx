@@ -64,10 +64,10 @@ export default function NotificationHealth() {
       const r = await fn()
       // Ahmed, 8 Dec: the verdict is the call's own result. Reading success out of the words in a message made the
       // card guess, and this card is what a person uses to decide whether the adhan will arrive.
-      setResult(r && typeof r === 'object' && typeof r.ok === 'boolean' ? { key, ...r } : { key, ok: false, msg: 'الاختبار مترجعش نتيجة. جرّب تاني، ولو فضل كده شوف إعدادات الإشعارات.' })
+      setResult(r && typeof r === 'object' && typeof r.ok === 'boolean' ? { key, ...r } : { key, ok: false, msg: 'الاختبار مرجّعش نتيجة. جرّب تاني، ولو فضل كده شوف إعدادات الإشعارات.' })
     } catch (e) {
       try { console.warn('notification test failed', e) } catch {}
-      setResult({ key, ok: false, msg: 'الاختبار مترجعش نتيجة. جرّب تاني، ولو فضل كده شوف إعدادات الإشعارات.' })
+      setResult({ key, ok: false, msg: 'الاختبار مرجّعش نتيجة. جرّب تاني، ولو فضل كده شوف إعدادات الإشعارات.' })
     }
     setBusy(''); refresh()
   }
@@ -88,7 +88,7 @@ export default function NotificationHealth() {
       // its own screen. Asking here, the moment notifications were just granted, is the same request
       // the first-run screen makes - the profile row stays for whoever backs out of it.
       if (!r.ok && native && r.state === 'denied') await openNotificationSettings()
-      if (r.ok && native && verdict?.hasDeviceInfo && !verdict?.exactAlarms) { await openExactAlarmSettings(); return { ok: true, msg: 'الإشعارات اتفعّلت. فاضل المنبهات الدقيقة عشان الأذان يجي في معاده بالثانية.' } }
+      if (r.ok && native && verdict?.hasDeviceInfo && !verdict?.exactAlarms) { await openExactAlarmSettings(); return { ok: true, msg: 'الإشعارات اتفعّلت. فاضل المنبهات الدقيقة عشان الأذان يجي في معاده.' } }
       return r
     })
   }
@@ -100,7 +100,7 @@ export default function NotificationHealth() {
   const batteryOk = !v || v.batteryUnrestricted
   const blocked = v?.blockedChannels || 0
   const label = v ? v.label : 'بنتأكد…'
-  const summary = v ? notificationSummary(v, { blockedChannels: blocked, fixNote: 'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.' }) : ''
+  const summary = v ? notificationSummary(v, { blockedChannels: blocked, fixNote: 'عشان توصلك أوقات الصلاة وتذكيرات تجديد أوراقك، راجع البنود اللي تحت.' }) : ''
   const tone = granted ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
 
   return (
@@ -123,7 +123,7 @@ export default function NotificationHealth() {
       {v?.status !== 'unsupported' && native && v?.hasDeviceInfo && (v.blockedChannels > 0 || !exactOk || !batteryOk || v.aggressiveOem) && (
         <ul className="mt-2 divide-y divide-line dark:divide-night-line">
           {native && v?.hasDeviceInfo && v.blockedChannels > 0 && (
-            <Row ok={false} icon={Settings2} title={`${blocked} نوع إشعارات مقفول`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو العيلة)." action="افتح" onAction={openNotificationSettings} />
+            <Row ok={false} icon={Settings2} title={`قنوات إشعارات مقفولة (${blocked})`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو التذكيرات)." action="افتح" onAction={openNotificationSettings} />
           )}
           {native && v?.hasDeviceInfo && (
             <Row ok={exactOk} warn icon={AlarmClock} title="المنبهات والتذكيرات"

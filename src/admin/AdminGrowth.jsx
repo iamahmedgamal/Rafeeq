@@ -368,7 +368,7 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
   const announce = async () => {
     if (settingsState !== 'ready' || sending || formError) return
     if(releaseReview||saving)return
-    const body = (r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 2).join(' · ') || 'نسخة جديدة فيها تحسينات وإصلاحات.'
+    const body = (r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 2).join(' · ') || 'نسخة جديدة من رفيق متاحة للتحديث.'
     if (!confirm(at('هيتبعت إشعار لكل الرموز المفعّلة. قبول خدمة الإرسال مش تأكيد الوصول. متأكد؟')+'\n'+`تحديث رفيق ${r.latestVersion || ''}`.trim()+'\n'+body+(releaseDirty?'\n'+at('عندك مسودة غير محفوظة. تسيبها؟'):''))) return
     setSending(true)
     try {

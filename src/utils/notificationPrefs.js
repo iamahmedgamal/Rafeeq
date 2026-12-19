@@ -207,7 +207,7 @@ export const DEFAULT_SMART_TEMPLATES=[
   // salawat and du'a). With no intent the press opens the worship section itself. The wording is Muse's final
   // text of 16 Dec, which supersedes the earlier chat wording.
   {id:'friday_salawat',cat:'smartGeneral',enabled:true,hour:15,minute:30,weekday:6,title:'ساعة استجابة يوم الجمعة',body:'أكثروا من الصلاة على النبي ﷺ والدعاء.',targetTab:'worship'},
-  {id:'services_tip',cat:'smartServices',enabled:false,hour:18,minute:0,weekday:0,title:'📋 خدماتك وفواتيرك بدون طوابير',body:'راجع خطوات وأوراق المصالح الحكومية أو احسب فاتورة الكهرباء والمياه من رفيق.',targetTab:'services'}
+  {id:'services_tip',cat:'smartServices',enabled:false,hour:18,minute:0,weekday:0,title:'ورقك وفواتيرك',body:'راجع خطوات وأوراق المصالح الحكومية أو احسب فاتورة الكهرباء والمياه من رفيق.',targetTab:'services'}
 ]
 
 export const DEFAULT_NOTIF_PREFS={
@@ -451,9 +451,9 @@ async function ensureAdhanChannel(ln){
       }
       for(const t of APP_TONES){
         if(!t.raw){
-          await ln.createChannel({id:withVibSuffix(t.channelId,vib),name:`إشعارات رفيق (افتراضي)${sfx}`,description:'يستخدم نغمة النظام الافتراضية',importance:4,visibility:1,vibration:vib}).catch(()=>{})
+          await ln.createChannel({id:withVibSuffix(t.channelId,vib),name:`تذكيرات رفيق (الافتراضية)${sfx}`,description:'يستخدم نغمة النظام الافتراضية',importance:4,visibility:1,vibration:vib}).catch(()=>{})
         }else{
-          await ln.createChannel({id:withVibSuffix(t.channelId,vib),name:`نغمة رفيق — ${t.label}${sfx}`,description:'نغمة إشعارات التطبيق والعائلة',importance:4,visibility:1,sound:String(t.raw||'').replace(/\.mp3$/i,''),vibration:vib}).catch(()=>{})
+          await ln.createChannel({id:withVibSuffix(t.channelId,vib),name:`نغمة رفيق — ${t.label}${sfx}`,description:'نغمة إشعارات التطبيق',importance:4,visibility:1,sound:String(t.raw||'').replace(/\.mp3$/i,''),vibration:vib}).catch(()=>{})
         }
       }
     }

@@ -111,5 +111,5 @@ export function notificationSummary(verdict, { blockedChannels = 0, fixNote = ''
   const allGood = verdict.granted && chainOk && !(blockedChannels || verdict.blockedChannels)
   if (allGood) return 'كل حاجة جاهزة، والتنبيهات هتوصلك زي ما هي مضبوطة.'
   if (!verdict.granted) return verdict.note
-  return fixNote || 'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.'
+  return fixNote || 'عشان توصلك أوقات الصلاة وتذكيرات تجديد أوراقك، راجع البنود اللي تحت.'
 }

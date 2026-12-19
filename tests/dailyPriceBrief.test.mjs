@@ -5,7 +5,9 @@ import {dailyGoldBrief} from '../src/utils/dailyPriceBrief.js'
 import {dispatchDailyGold} from '../server/_dailyPriceBrief.js'
 const now=Date.parse('2026-11-25T09:00:00Z'),t=new Date(now).toISOString(),snapshot=prepareLocalGold({schemaVersion:1,generatedAt:t,assets:[{slug:'gold-21k',category:'metals',kind:'metal',market:'competitive',unit:'EGP/g',observedAt:t,freshness:{state:'fresh',stale:false},sellers:[{seller:'iSagha',buy:100,sell:105}]}]},now)
 test('daily price carries current Cairo source date/basis/deeplink and refuses previousday or older3h',()=>{
- assert.equal(dailyGoldBrief(snapshot,now).data.targetTab,'abroad');assert.match(dailyGoldBrief(snapshot,now).body,/آي صاغة/)
+ assert.equal(dailyGoldBrief(snapshot,now).data.targetTab,'abroad');// 19 Dec 2026: Muse's reviewed copy names the source as «(iSagha)» instead of «آي صاغة», so the test asks the
+  // question that still matters - the body names where the number came from - rather than the old spelling.
+  assert.match(dailyGoldBrief(snapshot,now).body,/iSagha/)
  assert.equal(dailyGoldBrief(snapshot,now+10800001),null);assert.equal(dailyGoldBrief(snapshot,now+86400000),null)
 })
 test('daily sending defaults disabled, needs fresh data, opt-in, claim and current token',async()=>{
