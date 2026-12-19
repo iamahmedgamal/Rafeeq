@@ -139,7 +139,9 @@ test('a night with no announcement ends in the hedge, not a blank, whatever the 
       const resolved = hijriForPlace(day, provider, true, onlyJumada)
       assert.equal(resolved.resolved, false, `${day} is unsettled while no writer has Rajab`)
       const reminder = getFastingReminder(resolved.date, new Date(`${day}T12:00:00Z`), 'Africa/Cairo', { unresolved: true })
-      assert.equal(reminder.title, HIJRI_EDGE_LINE, `${day} ${provider} must show the hedge`)
+      // Muse 19 Dec: the hedge became a short title plus a body saying what to check, instead of one long title.
+      assert.equal(reminder.title, 'راجع إعلان دار الإفتاء', `${day} ${provider} must show the hedge`)
+      assert.equal(reminder.detail, 'بداية الشهر لم تُحسم بعد؛ تأكد من الإعلان قبل ما تقرر الصيام.', `${day} ${provider} must say what to check`)
       assert.equal(reminder.kind, 'boundary')
     }
   }

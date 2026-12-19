@@ -32,7 +32,7 @@ test('the reminder reads Egypt\'s day, not the provider\'s, when the two disagre
   assert.equal(day.resolved, true)
   const fromEgypt = getFastingReminder(day.date, new Date(at), 'Africa/Cairo', { unresolved: !day.resolved })
   const fromProvider = getFastingReminder('12-07-1448', new Date(at), 'Africa/Cairo')
-  assert.match(fromEgypt.title, /الأيام البيض \(13/, `Egypt's day: ${fromEgypt.title}`)
+  assert.match(fromEgypt.title, /الأيام البيض \(يوم 13 من الشهر الهجري\)/, `Egypt's day: ${fromEgypt.title}`)
   assert.match(fromProvider.title, /غدًا بداية الأيام البيض/, `provider's day: ${fromProvider.title}`)
 })
 

@@ -32,19 +32,18 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
   // Unresolved days that matter are the ones near a month edge: the last day or two, the first two, and
   // the Ramadan and Dhul-Hijjah windows. A day in the middle of an unannounced month says nothing special.
   if(unresolved&&(isUnsettledBoundary(hijriDateStr)||hDay<=2||hDay>=28))
-    return{title:wt(HIJRI_EDGE_LINE),detail:'',kind:'boundary'}
-  if(hMonth===9)return{title:wt("شهر رمضان المبارك"),detail:wt("نسأل الله أن يتقبل صيامكم وقيامكم."),kind:'ramadan'}
+    return{title:wt("راجع إعلان دار الإفتاء"),detail:wt("بداية الشهر لم تُحسم بعد؛ تأكد من الإعلان قبل ما تقرر الصيام."),kind:'boundary'}
+  if(hMonth===9)return{title:wt("بكرة أول يوم رمضان"),detail:wt("جهّز سحورك، وتقبل الله صيامكم وقيامكم."),kind:'ramadan'}
   // Arafah only on a day Egypt's own announcement resolves: a fast on the wrong day is harmless, a fast on
   // Eid is a sin, and an unresolved Dhul-Hijjah day could be either.
-  if(hMonth===12&&hDay===9&&!unresolved)return{title:wt("صيام يوم عرفة"),detail:wt("يكفّر السنة الماضية والباقية بإذن الله."),kind:'arafah'}
+  if(hMonth===12&&hDay===9&&!unresolved)return{title:wt("صيام يوم عرفة"),detail:wt("يكفّر سنة قبله وسنة بعده بإذن الله."),kind:'arafah'}
   // Eid days never carry a fasting suggestion: the first two of Shawwal (three while unresolved, since two
   // days of disagreement would otherwise leave a could-be-Eid day uncovered), and 10-13 of Dhul-Hijjah.
   if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay>=1&&(hDay<=2||(unresolved&&hDay<=3))))return null
-  if(hMonth===1&&hDay===10)return{title:wt("صيام يوم عاشوراء"),detail:wt("يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه."),kind:'ashura'}
+  if(hMonth===1&&hDay===10)return{title:wt("صيام يوم عاشوراء"),detail:wt("يكفّر السنة الماضية، ويُستحب صيام الحادي عشر معه."),kind:'ashura'}
   if(hMonth===1&&hDay===9)return{title:wt("تاسوعاء (وغدًا عاشوراء)"),detail:wt("فرصة لصيام يومي تاسوعاء وعاشوراء."),kind:'ashura'}
-  if([13,14,15].includes(hDay))return{title:wt("الأيام البيض ({day} هجرياً)", {day: (hDay)}),detail:wt("من صيام ثلاثة أيام من كل شهر، كصيام الدهر."),kind:'white'}
-  if(hDay===12)return{title:wt("غدًا بداية الأيام البيض (13 هجرياً)"),detail:wt("ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري."),kind:'white'}
-  if(wd===1||wd===4)return{title:wd===1?wt("صيام الاثنين"):wt("صيام الخميس"),detail:wt("تُعرض الأعمال يومي الاثنين والخميس."),kind:'sunnah'}
+  if([13,14,15].includes(hDay))return{title:wt("الأيام البيض (يوم {day} من الشهر الهجري)", {day: (hDay)}),detail:wt("صيام ثلاثة أيام من كل شهر كصيام الدهر."),kind:'white'}
+  if(hDay===12)return{title:wt("غدًا بداية الأيام البيض (يوم 13 من الشهر الهجري)"),detail:wt("ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري."),kind:'white'}
   if(wd===0||wd===3)return{title:wd===0?wt("صيام غدًا الاثنين"):wt("صيام غدًا الخميس"),detail:wt("سُنة مستحبة — انوِ الصيام قبل الفجر."),kind:'sunnah',tomorrow:true}
   return null
 }

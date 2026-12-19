@@ -91,12 +91,10 @@ test('the fasting indicator covers Monday and Thursday, and the card shows it', 
   const sunday = new Date('2026-12-06T09:00:00Z')
   assert.equal(monday.getUTCDay(), 1)
   assert.equal(thursday.getUTCDay(), 4)
-  const m = getFastingReminder('1448-06-20', monday, 'Africa/Cairo')
-  const t = getFastingReminder('1448-06-20', thursday, 'Africa/Cairo')
-  assert.equal(m.kind, 'sunnah')
-  assert.ok(m.title.includes('الاثنين'))
-  assert.equal(t.kind, 'sunnah')
-  assert.ok(t.title.includes('الخميس'))
+  // Muse 19 Dec: the same-day Monday/Thursday notice is deleted, because one fast could produce three messages in
+  // the same evening. The evening-before copy is the one that stays, and it is asserted below.
+  assert.equal(getFastingReminder('1448-06-20', monday, 'Africa/Cairo'), null)
+  assert.equal(getFastingReminder('1448-06-20', thursday, 'Africa/Cairo'), null)
   // Decision, 9 Dec: the bare weekday alone did not say what the card was about, so the title now names the
 // fast and follows the spelling rule for غدًا. The test holds the new title rather than being dropped.
   assert.ok(getFastingReminder('1448-06-20', sunday, 'Africa/Cairo').title.includes('صيام غدًا الاثنين'), 'the day before says so too')
