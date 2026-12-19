@@ -31,9 +31,10 @@ export async function handleSuggestions(req, res) {
     try {
       const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
       const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
-      const { id, decision, source = '', reasonCode = '', note = '', expected = '' } = req.body || {}
+      const { id, decision, source = '', reasonCode = '', note = '', expected = '', lat = '', lng = '' } = req.body || {}
       const result = await reviewSuggestion({
-        base, path, headers, suggestionId: String(id || ''), decision, source, reasonCode, note, staff, expected
+        base, path, headers, suggestionId: String(id || ''), decision, source, reasonCode, note, staff, expected,
+        coords: { lat, lng }
       })
       if (result.error) return res.status(result.status).json({ error: result.error })
       return res.status(200).json({ ok: true, points: result.points })

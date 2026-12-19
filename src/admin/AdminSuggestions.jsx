@@ -6,8 +6,8 @@ import { Button, Card, Empty, inputCls } from './ui'
 import { adminDir, adminText } from './adminI18n.js'
 import { BarcodeMissRow } from './BarcodeMissesPanel'
 import {
-  REJECT_REASONS, SUGGESTION_STATUSES, SUGGESTION_TYPES, TARGET_KIND_LABELS,
-  suggestionPoints, suggestionSubject
+  REJECT_REASONS, STATION_STATES, SUGGESTION_STATUSES, SUGGESTION_TYPES, TARGET_KIND_LABELS,
+  stationCoordinateProblem, suggestionPoints, suggestionSubject
 } from '../utils/suggestions.js'
 
 // Everything people send us about Rafeeq's own data, in one queue: a missing product, a barcode the app could not
@@ -109,11 +109,21 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     const reasonCode = String(draft.reason || 'no_source')
     const note = String(draft.note || '').trim()
     if (decision === 'accepted' && source.length < 10) { setMsg(at('اكتب مصدر القبول (رابط أو وثيقة) قبل ما تقبل.')); return }
+    // A missing station is accepted with the point a person puts on it. The screen never fills these in, and the
+    // server refuses an acceptance without them, so a name can never turn into a location by arithmetic.
+    // `row` here is the queue item; the suggestion itself is on `.row` for the ones loaded from a source.
+    const suggestion = row.row || row
+    const stationRow = decision === 'accepted' && suggestion.target?.kind === 'station'
+    const coords = { lat: String(draft.lat || '').trim(), lng: String(draft.lng || '').trim() }
+    if (stationRow) {
+      const problem = stationCoordinateProblem(coords)
+      if (problem) { setMsg(at(problem)); return }
+    }
     if (decision === 'rejected' && reasonCode === 'other' && !note) { setMsg(at('اكتب سبب الرفض.')); return }
     // Acceptance writes points and messages the person; it is not undone from this screen.
     if (decision === 'accepted' && !window.confirm(award !== null ? at('قبول الاقتراح وتسجيل {n} نقطة لصاحبه وإرسال رسالة له؟',{n:award}) : at('قبول الاقتراح وتسجيل نقاطه من إعدادات الخادم وإرسال رسالة له؟'))) return
     setBusy(row.id); setMsg('')
-    const result = await adminApi('/api/suggestions', { action: 'review', id: row.id, decision, source, reasonCode, note })
+    const result = await adminApi('/api/suggestions', { action: 'review', id: row.id, decision, source, reasonCode, note, ...(stationRow ? coords : {}) })
     if (!result.ok) { setMsg(result.error || at('القرار ما اتحفظش.')); setBusy(''); return }
     // The server's answer is the record: the row leaves the pending queue with the decision it actually took, and an
     // acceptance says how many points the ledger now holds.
@@ -170,6 +180,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
             <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{KIND_LABELS[row.type] ? at(KIND_LABELS[row.type]) : at('اقتراح')}</span>
             {row.target?.label && <b className="min-w-0 break-words">{row.target.label}</b>}
             <span className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (statusTone[row.status || 'pending'])}>{at(SUGGESTION_STATUSES[row.status || 'pending'])}</span>
+            {row.station?.state && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">{at(STATION_STATES[row.station.state] || row.station.state)}</span>}
             {row.target?.kind && <span className="text-xs text-slate-500">{TARGET_KIND_LABELS[row.target.kind] ? at(TARGET_KIND_LABELS[row.target.kind]) : row.target.kind}{row.target.id ? ` · ${row.target.id}` : ''}</span>}
             <span className="text-xs text-slate-500">{when(row.createdAt, lang)}</span>
             {row.uid && <span className="text-xs text-slate-400">{at('من {name}',{name:row.name ? row.name : String(row.uid).slice(0, 8)})}</span>}
@@ -181,14 +192,27 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
           </div>
           <p className="mt-2 whitespace-pre-wrap break-words leading-6">{row.text}</p>
           {row.payload?.gtin && <p className="mt-1 text-xs text-slate-500" dir="ltr">GTIN {row.payload.gtin}</p>}
+          {/* A row the assistant filed says where it looked: a «missing» with no search behind it is a complaint. */}
+          {row.payload?.searched && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{at('اللي اتدار فيه: {searched}', { searched: row.payload.searched })}</p>}
+          {row.payload?.answer && <p className="mt-1 whitespace-pre-wrap text-xs text-slate-500 dark:text-slate-400">{at('رد المساعد: {answer}', { answer: row.payload.answer })}</p>}
           {!isPending && row.review && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
             {row.review.decision === 'accepted' ? at('اتقبل') : at('اترفض{reason}',{reason:row.review.reasonCode && REJECT_REASONS[row.review.reasonCode] ? ' · ' + at(REJECT_REASONS[row.review.reasonCode]) : ''})}
             {row.review.source ? at(' · المصدر: {source}',{source:row.review.source}) : ''}
+            {row.station?.lat && <span className="block" dir="ltr">{`${row.station.lat}, ${row.station.lng}`}{row.station.enteredBy ? at(' · الإحداثيات من {who} · {when}', { who: row.station.enteredBy, when: when(row.station.enteredAt, lang) }) : ''}</span>}
             {row.points?.awarded ? at(' · {n} نقطة في دفتر النقاط',{n:row.points.awarded}) : ''}
           </p>}
           {isPending && <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <div className="space-y-1">
               <input aria-label={at('مصدر القبول (رابط أو وثيقة)')} className={inputCls} placeholder={at('مصدر القبول (رابط أو وثيقة)')} value={draft.source || ''} onChange={e => setDraft(row.id, { source: e.target.value })} />
+              {row.target?.kind === 'station' && !row.station?.lat && (
+                <span className="flex items-center gap-1">
+                  {/* Two numbers a person reads off a map. Empty by default: the screen does not propose a point. */}
+                  <input dir="ltr" inputMode="decimal" placeholder="lat" aria-label={at('خط العرض')} className={inputCls}
+                    value={draft.lat || ''} onChange={e => setDraft(row.id, { lat: e.target.value })} />
+                  <input dir="ltr" inputMode="decimal" placeholder="lng" aria-label={at('خط الطول')} className={inputCls}
+                    value={draft.lng || ''} onChange={e => setDraft(row.id, { lng: e.target.value })} />
+                </span>
+              )}
               <Button size="sm" variant="primary" onClick={() => decide(item, 'accepted')} disabled={!!busy}>{busy === row.id ? at('بيتحفظ…') : at('قبول{award}',{award:award!==null?` (+${award})`:''})}</Button>
             </div>
             <div className="space-y-1">

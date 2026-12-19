@@ -10,14 +10,68 @@ export const SUGGESTION_TYPES = Object.freeze({
   product: 'منتج ناقص',
   edit: 'تعديل على بيانات موجودة',
   error: 'معلومة غلط',
-  general: 'اقتراح عام'
+  general: 'اقتراح عام',
+  // «اسأل رفيق» answered a question the data could not answer. The question itself is the value: the assistant does
+  // not invent one, it records what the person asked and what it looked in (Ahmed, 20 Dec 2026).
+  missing: 'ناقص في الداتا'
 })
-export const SUGGESTION_TYPE_KEYS = Object.freeze(Object.keys(SUGGESTION_TYPES))
+// The kinds a person may pick in the app. «ناقص في الداتا» is not one of them: that row is written by the server when
+// «اسأل رفيق» looked and found nothing, and a person choosing it by hand would be a complaint, not a missing fact.
+export const APP_SUGGESTION_TYPE_KEYS = Object.freeze(['product', 'edit', 'error', 'general'])
+export const SUGGESTION_TYPE_KEYS = APP_SUGGESTION_TYPE_KEYS
 
-export const TARGET_KINDS = Object.freeze(['product', 'route', 'service', 'school', 'app'])
+export const TARGET_KINDS = Object.freeze(['product', 'route', 'station', 'fare', 'company', 'service', 'school', 'app'])
 export const TARGET_KIND_LABELS = Object.freeze({
-  product: 'منتج', route: 'خط مواصلات', service: 'خدمة', school: 'مدرسة', app: 'التطبيق'
+  product: 'منتج', route: 'خط مواصلات', station: 'محطة', fare: 'أجرة', company: 'شركة', service: 'خدمة', school: 'مدرسة', app: 'التطبيق'
 })
+
+// ---- what «اسأل رفيق» files when the data has no answer ---------------------------------------------------------
+//
+// The model ends its answer with one machine line, and only when it actually looked and did not find: the value the
+// question asked about, and which kind of data it belongs to. The line never reaches the person reading the answer;
+// the endpoint strips it and files the suggestion instead.
+export const MISSING_KINDS = Object.freeze(['route', 'station', 'fare', 'company', 'service'])
+const MISSING_LINE = /\[\[missing:(route|station|fare|company|service)\]\]([\s\S]{2,160}?)\[\[\/missing\]\]/i
+
+// The answer the person sees, and the suggestion the queue gets, from one model answer.
+export function splitMissingMarker(answer) {
+  const text = String(answer || '')
+  const match = text.match(MISSING_LINE)
+  if (!match) return { answer: text.trim(), missing: null }
+  const value = match[2].replace(/\s+/g, ' ').trim()
+  return {
+    answer: text.replace(MISSING_LINE, '').replace(/\n{3,}/g, '\n\n').trim(),
+    missing: value ? { kind: match[1].toLowerCase(), value: value.slice(0, SUGGESTION_LIMITS.targetLabelMax) } : null,
+  }
+}
+
+// The document the queue receives. `searched` is what the assistant actually consulted, because a row that says
+// «missing» without saying where it looked is a complaint, not a lead.
+export function missingSuggestion({ uid = '', question = '', answer = '', searched = '', missing = null, conversationId = '', source = '', now = Date.now() } = {}) {
+  if (!missing?.value || !MISSING_KINDS.includes(missing.kind)) return null
+  const asked = String(question || '').trim().slice(0, SUGGESTION_LIMITS.textMax)
+  if (asked.length < SUGGESTION_LIMITS.textMin) return null
+  const payload = { question: asked, answer: String(answer || '').trim().slice(0, 600), searched: String(searched || '').trim().slice(0, SUGGESTION_LIMITS.noteMax) }
+  const target = { kind: missing.kind, label: missing.value }
+  return {
+    id: suggestionDocId({ uid, type: 'missing', target, payload, text: asked, now }),
+    doc: {
+      uid: String(uid || ''),
+      type: 'missing',
+      status: 'pending',
+      via: 'ai',
+      target,
+      payload,
+      text: asked,
+      source: String(source || '').slice(0, SUGGESTION_LIMITS.sourceMax),
+      conversationId: String(conversationId || ''),
+      createdAt: new Date(now).toISOString(),
+      // A station is filed as a name with no point on the map. It becomes a place only when a reviewer types the
+      // coordinates at acceptance; until then it says «مرشّح» and nothing downstream may treat it as located.
+      ...(missing.kind === 'station' ? { station: { state: 'مرشّح' } } : {}),
+    },
+  }
+}
 
 export const SUGGESTION_STATUSES = Object.freeze({ pending: 'مستني المراجعة', accepted: 'مقبول', rejected: 'مرفوض', discarded: 'مشطوب' })
 
@@ -95,7 +149,7 @@ export function suggestionDocId({ uid, type, target = {}, payload = {}, text = '
 // bound the same fields, so a client that skips this function still cannot widen the document.
 export function suggestionProblem(input = {}) {
   const type = String(input.type || '')
-  if (!SUGGESTION_TYPES[type]) return 'اختار نوع الاقتراح الأول'
+  if (!APP_SUGGESTION_TYPE_KEYS.includes(type)) return 'اختار نوع الاقتراح الأول'
   const text = String(input.text || '').replace(/\s+/g, ' ').trim()
   if (text.length < SUGGESTION_LIMITS.textMin) return 'اكتب الاقتراح في سطر واضح'
   if (text.length > SUGGESTION_LIMITS.textMax) return `الاقتراح أطول من ${SUGGESTION_LIMITS.textMax} حرف`
@@ -117,9 +171,31 @@ export function suggestionProblem(input = {}) {
   return ''
 }
 
+// A station the data is missing enters the queue as a candidate and stays one until a reviewer enters its
+// coordinates at acceptance. Nothing computes a coordinate and nothing guesses one: a station without a point on the
+// map is a name, and a name placed by arithmetic is a wrong place on a map.
+export const STATION_STATES = Object.freeze({ candidate: 'مرشّح', established: 'مثبت' })
+
+// Coordinates a reviewer typed, or the reason they are not usable yet. Accepts the numbers a person types; refuses a
+// string that is not a number, an empty field, and anything outside the range of a real point on earth.
+export function stationCoordinateProblem({ lat, lng } = {}) {
+  const read = value => {
+    if (value === null || value === undefined || String(value).trim() === '') return null
+    const n = Number(value)
+    return Number.isFinite(n) ? n : NaN
+  }
+  const la = read(lat)
+  const ln = read(lng)
+  if (la === null || ln === null) return 'المحطة بتفضل «مرشّح» لحد ما تدخل إحداثياتها'
+  if (Number.isNaN(la) || Number.isNaN(ln)) return 'الإحداثيات لازم تكون أرقام'
+  if (la < -90 || la > 90) return 'خط العرض لازم يكون بين -90 و90'
+  if (ln < -180 || ln > 180) return 'خط الطول لازم يكون بين -180 و180'
+  return ''
+}
+
 // What a reviewer may decide. Accepting is what awards points, so it carries the source that justified the change;
 // a rejection carries a reason code from the closed set and no source is required to say no.
-export function reviewProblem({ decision, source = '', reasonCode = '', note = '' } = {}) {
+export function reviewProblem({ decision, source = '', reasonCode = '', note = '', targetKind = '', coords = null } = {}) {
   const value = String(decision || '')
   if (value !== 'accepted' && value !== 'rejected') return 'القرار لازم يكون قبول أو رفض'
   const text = String(source || '').trim()
@@ -127,6 +203,11 @@ export function reviewProblem({ decision, source = '', reasonCode = '', note = '
   if (String(note || '').length > SUGGESTION_LIMITS.noteMax) return `الملاحظة أطول من ${SUGGESTION_LIMITS.noteMax} حرف`
   if (value === 'accepted') {
     if (text.length < SUGGESTION_LIMITS.sourceMin) return 'اكتب مصدر القبول (رابط أو وثيقة) قبل ما تقبل'
+    // A station is accepted with the point a person put on it, not with a point derived from its neighbours.
+    if (String(targetKind || '') === 'station') {
+      const problem = stationCoordinateProblem(coords || {})
+      if (problem) return problem
+    }
     return ''
   }
   if (!Object.prototype.hasOwnProperty.call(REJECT_REASONS, String(reasonCode || ''))) return 'اختار سبب الرفض'

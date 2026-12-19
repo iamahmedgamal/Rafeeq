@@ -4,7 +4,7 @@ import { memberPointsLedgerId, memberPointsLedgerWrite } from './_pointsLedger.j
 import { cairoPeriod } from './_rewards.js'
 import { storedNotification } from './_notificationTemplatesStore.js'
 import { reportName, validMissCode } from '../src/utils/barcodeMiss.js'
-import { SUGGESTION_TYPES, reviewProblem, suggestionPoints } from '../src/utils/suggestions.js'
+import { STATION_STATES, SUGGESTION_TYPES, reviewProblem, suggestionPoints, stationCoordinateProblem } from '../src/utils/suggestions.js'
 
 // One commit per decision: the row that was reviewed, the audit line that says who decided, and — when the
 // decision is an acceptance — the ledger row, the balance that moved, the inbox message and the month counter
@@ -77,7 +77,7 @@ export async function countBarcodeMiss({ base, path, headers, gtin, name, appVer
 // Accepting or rejecting one suggestion. `expected` is the updateTime the dashboard last read, so two reviewers
 // working on the same row cannot both win: the second is told the row changed instead of overwriting the first.
 export async function reviewSuggestion({
-  base, path, headers, suggestionId, decision, source = '', reasonCode = '', note = '', staff, expected, now = new Date().toISOString()
+  base, path, headers, suggestionId, decision, source = '', reasonCode = '', note = '', staff, expected, coords = null, now = new Date().toISOString()
 }) {
   if (!isSafeId(suggestionId)) return { status: 400, error: 'معرّف الاقتراح غير صالح' }
   const problem = reviewProblem({ decision, source, reasonCode, note })
@@ -91,6 +91,12 @@ export async function reviewSuggestion({
   const row = fromFsDoc(loaded.raw)
   if ((row.status || 'pending') !== 'pending') return { status: 409, error: 'الاقتراح اتراجع قبل كده' }
 
+  // The kind decides whether acceptance needs a point on the map, and the kind is only known once the row is read.
+  const targetKind = String(row?.target?.kind || '')
+  if (decision === 'accepted' && targetKind === 'station') {
+    const problem = reviewProblem({ decision, source, reasonCode, note, targetKind, coords })
+    if (problem) return { status: 400, error: problem }
+  }
   const uid = String(row.uid || '')
   const accept = decision === 'accepted'
   const alreadyAwarded = row?.points?.awarded === true
@@ -115,6 +121,17 @@ export async function reviewSuggestion({
   }
   const ledgerId = points > 0 ? memberPointsLedgerId({ uid, category: 'suggestion', refId: suggestionId }) : ''
   const patch = { status: decision, review, updatedAt: now }
+  // Who put the station on the map, and when. The row keeps both so the point can be questioned later by the person
+  // who is answerable for it, not by whoever reads it next.
+  if (accept && targetKind === 'station') {
+    patch.station = {
+      state: STATION_STATES.established,
+      lat: Number(coords.lat),
+      lng: Number(coords.lng),
+      enteredBy: review.by,
+      enteredAt: now
+    }
+  }
   if (points > 0) patch.points = { awarded: points, ledgerId, at: now }
   const writes = [partialUpdateWrite(`${path}/suggestions/${suggestionId}`, patch, { updateTime: loaded.raw.updateTime })]
 

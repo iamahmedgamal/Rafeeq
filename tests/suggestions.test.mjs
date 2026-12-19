@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  SUGGESTION_TYPES, suggestionDocId, suggestionProblem, reviewProblem, suggestionPoints, barcodeReportCountLabel, shortHash
+  APP_SUGGESTION_TYPE_KEYS, SUGGESTION_TYPES, suggestionDocId, suggestionProblem, reviewProblem, suggestionPoints, barcodeReportCountLabel, shortHash
 } from '../src/utils/suggestions.js'
 import { memberPointsLedgerId } from '../server/_pointsLedger.js'
 import { toFsDoc } from '../server/_firebaseAdmin.js'
@@ -30,7 +30,11 @@ test('one suggestion, one id — the words can change, the subject cannot', () =
 })
 
 test('what the app may send is bounded, and the four kinds are the only kinds', () => {
-  assert.deepEqual(Object.keys(SUGGESTION_TYPES), ['product', 'edit', 'error', 'general'])
+  // The four kinds a person picks in the app. «ناقص في الداتا» is filed by the server, so it has a label but is never
+  // in this set - and a client that sends it by hand is refused.
+  assert.deepEqual([...APP_SUGGESTION_TYPE_KEYS], ['product', 'edit', 'error', 'general'])
+  assert.ok(SUGGESTION_TYPES.missing, 'the missing kind has no label')
+  assert.equal(suggestionProblem({ type: 'missing', text: 'سطر واضح عن الحاجة الناقصة', target: { kind: 'route', id: 'r1' } }), 'اختار نوع الاقتراح الأول')
   const ok = { type: 'general', text: 'اقتراح كويس جدا', target: { kind: 'app' } }
   assert.equal(suggestionProblem(ok), '')
   assert.match(suggestionProblem({ ...ok, type: 'other' }), /نوع الاقتراح/)
