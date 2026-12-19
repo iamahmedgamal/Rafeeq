@@ -1729,7 +1729,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               {prayerProg && (
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span className="min-w-0 truncate">الصلاة الجاية: {prayerProg.nextLabel}</span>
+                    <span className="min-w-0 truncate">الصلاة القادمة: {prayerProg.nextLabel}</span>
                     <span className={'shrink-0 whitespace-nowrap tabular-nums '+(prayerProg.minsLeft <= 15 ? 'font-bold text-amber-700 dark:text-amber-300' : '')} style={prayerProg.minsLeft <= 15 ? undefined : { color: 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
                   </div>
                   {/* #f1f5f9 on a white card is 1.1:1, so the unfilled part read as a broken white notch instead of a

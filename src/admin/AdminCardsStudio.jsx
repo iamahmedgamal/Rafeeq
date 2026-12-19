@@ -20,7 +20,7 @@ const empty = {id:'',title:'',body:'',source:'',kind:'information',palette:'nile
 
 // معاينة كارت الصلاة بنفس أرقام التصميم الحالي في التطبيق: ارتفاع 150، أركان 24،
 // اسم 28، مؤقت رقمي 32 بأرقام غربية، كبسولة دهبية بنص غامق، شريط 4 دهبي،
-// سطر حي مناسبة دهبي ووصف أبيض، ومن غير «الصلاة الجاية».
+// سطر حي مناسبة دهبي ووصف أبيض، ومن غير «الصلاة القادمة».
 function PrayerCardPreview({lang='ar'}){
   const at=(ar,vars)=>adminText(lang,ar,vars)
   return <div dir={adminDir(lang)} className="relative h-[150px] max-w-[390px] overflow-hidden rounded-[24px] text-white" style={{background:'linear-gradient(180deg,rgba(18,63,70,.20),rgba(18,63,70,.55)),#123F46'}}>

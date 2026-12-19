@@ -58,7 +58,7 @@ export const EN_WORSHIP_CHROME = {
   "العصر": "Asr",
   "المغرب": "Maghrib",
   "العشاء": "Isha",
-  "الصلاة الجاية: {label}": "Next prayer: {label}",
+  "الصلاة القادمة: {label}": "Next prayer: {label}",
   "الوقت المتبقي حتى صلاة {label}": "Time left until {label}",
   "متبقي {m} د": "{m} min left",
   "متبقي {h} س": "{h} h left",

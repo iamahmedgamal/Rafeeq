@@ -313,7 +313,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
   // curve are readable in the code and not only inside a stylesheet class name.
   const TAP='transition-[transform,background-color,border-color,color] duration-[120ms] ease-[cubic-bezier(.2,.7,.3,1)] active:scale-[.97]'
-  // The screen is not still: the dot beside «الصلاة الجاية» pulses on its own, and the countdown and the bar
+  // The screen is not still: the dot beside «الصلاة القادمة» pulses on its own, and the countdown and the bar
   // under it move with the minute tick this component already runs. Nothing new is scheduled here; the only
   // thing added is the pulse, and it is an animation, so the reduced-motion rules in index.css switch it off.
 
