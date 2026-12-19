@@ -219,8 +219,10 @@ export const PAPER_RULES = [
   { kind: 'issued', serviceId: 'tax-card', match: /البطاق[ةه] الضريبي[ةه]/ },
   { kind: 'issued', serviceId: 'notary', match: /^\s*(?:توكيل|التوكيلات|سند الصفة في التوكيل)/ },
   { kind: 'issued', serviceId: 'work-stub', match: /^\s*كعب العمل/ },
-  // The craft-practice licence is a service in this catalogue; the work stub asks for it by its short name.
-  { kind: 'issued', serviceId: 'practice-license', match: /^\s*(?:رخصة مزاولة المهنة|ترخيص بمزاولة الحرفة)/ },
+  // «رخصة مزاولة المهنة» is the catalogue's practice-licence service. «ترخيص بمزاولة الحرفة» is NOT the same
+  // thing: it is the craft licence under decree 196/2003, published on labour.gov.eg, and it has its own row in
+  // the authority table (reviewer, 20 Dec 2026 — a ruling read for one tool must not be applied to another).
+  { kind: 'issued', serviceId: 'practice-license', match: /^\s*رخصة مزاولة المهنة/ },
   // Sector batch (19 Dec 2026, traffic and utilities, read on psm.gov.eg, traffic.moi.gov.eg, eehc and hcww):
   // the vehicle and licence papers are the catalogue's own services, so the row opens the page that issues it.
   { kind: 'issued', serviceId: 'car-license-renewal', match: /^\s*(?:أصل |صورة )?(?:رخصة تسيير|تجديد رخصة (?:المركبة|السيارة)|رخصة السيارة)/, not: /لأول مرة/ },
@@ -262,12 +264,15 @@ export const PAPER_RULES = [
   { kind: 'note', match: /^\s*(?:لقيد الأفراد: قسم المستندات|الاستعلام والاستدلال عن سجل تجاري|صفحة المستخرج بتغطي|للإيصال الإلكتروني:|التوكيل لأكتر من طرف:|لو الشهادة للشهر العقاري)/ },
   { kind: 'data', match: /^\s*(?:التليفون الأرضي والمحمول|الختم أو التوقيع الإلكتروني|تكويد السلع والخدمات|صفة طالب الترخيص)/ },
   { kind: 'self', match: /^\s*(?:سند الدعوى|إقرار يوقع بالمحكمة)/ },
+  // «(الأصل للإطلاع)» does not make a line a photocopy: it says the original is shown at the counter. The fifteen
+  // lines that carry it were each read — the ones that also ask for «صورة» stay copies (a copy plus the original
+  // for viewing), and the one that asks for the original alone, «المؤهل (الأصل للإطلاع)», stays unknown rather
+  // than telling a person to photograph the document he is meant to hand over (reviewer, 20 Dec 2026).
   // Photocopies of documents the person already holds, written as the requirement rather than the copy.
   { kind: 'copy', match: /^\s*(?:عن نفسه|للتوكيل العام الرسمي عن نفسه):/ },
   { kind: 'copy', match: /^\s*ما يثبت شخصيتك ومحل إقامتك/, not: /وسنك|الغرامات/ },
   { kind: 'copy', match: /^\s*إثبات الشخصية ومحل الإقامة \(بطاقة الرقم القومي\)/ },
   { kind: 'copy', match: /^\s*بطاقة المواطن \(المذكورة وحدها/ },
-  { kind: 'copy', match: /^\s*المؤهل \(الأصل للإطلاع\)/ },
   { kind: 'note', match: /^\s*(?:لم نثبت|دي قائمة|الصفحة|لا يوجد|قائمة المستندات|الاتنين|بصفة|مسار|المستخرج|في الحالتين|أن يكون|للفاقد|حدد|مش محتاج|الاستمارة|مرفقات|البيانات|الطلب|قيد الأفراد|التظلم|سداد|البيع|لو مقدم|القيد والتجديد|ما يفيد|المستندات|لا نعمم|أي مستند|الرسوم|الخدمة|بيتطلب|بيتحدد|الشروط|خطوات|إجراء|بعد|قبل|المدخلات المطلوبة|صفحة المصلحة|قسم المستندات في صفحة|الصفحات لا تعرض|مفيش مستندات|لا تعني عبارة|الكتالوج المنشور|خبر الماكينات|للصفحات الثلاث|استعلام رخص)/ },
   // The request asks the person to type or confirm a value.
   { kind: 'data', match: /^\s*(?:اسم|رقم|الاسم|تاريخ|موقف|كود)\s/ },
@@ -1762,6 +1767,16 @@ export const PAPER_AUTHORITIES = [
     url: "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
     readAt: "2026-12-19",
   },
+  {
+    // ترخيص بمزاولة الحرفة لإحدى الحرف الواردة بجدول المهن
+    match: [/^\s*ترخيص بمزاولة الحرفة/],
+    name: "وزارة القوى العاملة — مكاتب التشغيل ومديرية القوى العاملة",
+    where: "مكاتب تشغيل العمل وديوان عام مديرية القوى العاملة في محافظة السكن",
+    how: "طلب باسم مدير مكتب التشغيل المختص، ومعه صورة بطاقة تحقيق الشخصية (الأصل للإطلاع)، وإثبات الإقامة بدائرة المكتب لو العنوان مختلف، وحوالة بريدية بالرسوم، وصورة شهادة التأهيل المهني لذوي الاحتياجات الخاصة، وما يثبت أنه من أبناء الشهداء لهذه الفئة، وصورتان شخصيتان، وصورة المؤهل أو شهادة محو الأمية. ويتم الاختبار العملي والنظري خلال أسبوع من تقديم الطلب.",
+    fee: "٤٠ جنيهًا بحوالة بريدية لأول مرة وعند التجديد؛ ومجانًا لأبناء الشهداء وذوي الاحتياجات الخاصة والأقزام",
+    url: "https://www.labour.gov.eg/ar/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86/%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A/",
+    readAt: "2026-12-20",
+  },
 
 ]
 
@@ -2063,6 +2078,18 @@ export const PAPER_LOOKED = [
     match: [/^\s*الكتالوج\s+المنشور\s+لخدمات\s+الشركة\s+القابضة\s+لكهرباء\s+مصر(?=[\s\S]*مش\s+بينشر\s+نموذج)/],
     checkedAt: "2026-12-19",
     reason: "كتالوج خدمات الشركة القابضة لكهرباء مصر مش بينشر نموذج شكوى الفاتورة ولا حقوله ولا شرط تجميع فواتير؛ وصفحة «المستندات المطلوبة» على الموقع بتخص توصيل التغذية فقط.",
+  },
+  {
+    // شهادة الوفاء بالغرامات المحكوم بها في المخالفات
+    match: [/^\s*شهادة الوفاء بالغرامات/],
+    checkedAt: "2026-12-20",
+    reason: "المنشور على مركز خدمات مصر شهادة براءة الذمة من المخالفات المرورية (node/92)، ودي شهادة تانية غير إثبات سداد الغرامات المحكوم بها. مفيش صفحة رسمية بتنشر إمتى تطلبها ومستنداتها، فمش هنستعير صفحة شهادة تانية.",
+  },
+  {
+    // شهادة صحية سارية أو إيصال الاستلام
+    match: [/^\s*شهادة صحية سارية/],
+    checkedAt: "2026-12-20",
+    reason: "بحثنا في صفحات وزارة الصحة ومديريات الشئون الصحية: الشهادة الصحية للعاملين في تداول الأغذية معروفة إجراءً، لكن مفيش صفحة خدمة رسمية بتنشر المستندات والرسوم النهاردة؛ اللي لقيناه أخبار مش صفحات جهة.",
   },
 
 ]
