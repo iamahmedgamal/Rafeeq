@@ -100,7 +100,10 @@ function auditServices(services) {
         feesWithoutSource.push({ id: service.id, name: service.name, price: String(fee.price) })
       }
     }
-    if (service.verifiedAt) dated.push({ id: service.id, verifiedAt: service.verifiedAt })
+    // The catalogue records the day the source was read as checkedAt; nothing ever wrote verifiedAt, so the audit
+    // counted all 103 services as undated while every one of them carried a date the app already shows.
+    const readAt = service.verifiedAt || service.checkedAt
+    if (readAt) dated.push({ id: service.id, verifiedAt: readAt })
   }
   return { missingLinks, feesWithoutSource, dated, undatedCount: services.length - dated.length }
 }

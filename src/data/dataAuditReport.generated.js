@@ -2,9 +2,9 @@
 // Do not edit by hand. Run `npm run audit:data` after changing either file; `npm run build` runs it too.
 export const DATA_AUDIT_REPORT = {
   "version": 1,
-  "dataFingerprint": "sha256:7fda7426d57004b82d48364b0f353af42ec333653fd23dd983401329020f2676",
+  "dataFingerprint": "sha256:4507d3a05a4338a7d6e0299bd086929e5905ae70857587d476e4aa7067474325",
   "totals": {
-    "places": 1104,
+    "places": 1102,
     "placeCategories": 23,
     "services": 103,
     "verifiedSources": 8
@@ -14,41 +14,13 @@ export const DATA_AUDIT_REPORT = {
     "sample": []
   },
   "warnings": {
-    "count": 22,
+    "count": 4,
     "sample": [
       {
         "kind": "duplicate_candidate",
         "primaryId": "office-1553",
         "duplicateId": "office-058",
         "distanceKm": 3.602264431161299,
-        "reason": "name_match"
-      },
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1558",
-        "duplicateId": "office-049",
-        "distanceKm": 27.951520820704914,
-        "reason": "name_match"
-      },
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1558",
-        "duplicateId": "office-050",
-        "distanceKm": 36.336874979455715,
-        "reason": "name_match"
-      },
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1559",
-        "duplicateId": "office-059",
-        "distanceKm": 0.37738042636247315,
-        "reason": "name_match"
-      },
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1604",
-        "duplicateId": "office-061",
-        "distanceKm": 3.3435077621169915,
         "reason": "name_match"
       },
       {
@@ -60,13 +32,6 @@ export const DATA_AUDIT_REPORT = {
       },
       {
         "kind": "duplicate_candidate",
-        "primaryId": "office-1621",
-        "duplicateId": "office-057",
-        "distanceKm": 13.887204161819403,
-        "reason": "name_match"
-      },
-      {
-        "kind": "duplicate_candidate",
         "primaryId": "office-1553",
         "duplicateId": "office-058",
         "distanceKm": 3.602264431161299,
@@ -74,17 +39,10 @@ export const DATA_AUDIT_REPORT = {
       },
       {
         "kind": "duplicate_candidate",
-        "primaryId": "office-1558",
-        "duplicateId": "office-049",
-        "distanceKm": 27.951520820704914,
-        "reason": "name_match"
-      },
-      {
-        "kind": "duplicate_candidate",
-        "primaryId": "office-1558",
-        "duplicateId": "office-050",
-        "distanceKm": 36.336874979455715,
-        "reason": "name_match"
+        "primaryId": "office-1620",
+        "duplicateId": "office-1632",
+        "distanceKm": 0.10760591114489199,
+        "reason": "proximity"
       }
     ]
   },
@@ -94,36 +52,12 @@ export const DATA_AUDIT_REPORT = {
       "sample": []
     },
     "duplicateCandidates": {
-      "count": 21,
+      "count": 4,
       "sample": [
         {
           "primaryId": "office-1553",
           "duplicateId": "office-058",
           "distanceKm": 3.602264431161299,
-          "reason": "name_match"
-        },
-        {
-          "primaryId": "office-1558",
-          "duplicateId": "office-049",
-          "distanceKm": 27.951520820704914,
-          "reason": "name_match"
-        },
-        {
-          "primaryId": "office-1558",
-          "duplicateId": "office-050",
-          "distanceKm": 36.336874979455715,
-          "reason": "name_match"
-        },
-        {
-          "primaryId": "office-1559",
-          "duplicateId": "office-059",
-          "distanceKm": 0.37738042636247315,
-          "reason": "name_match"
-        },
-        {
-          "primaryId": "office-1604",
-          "duplicateId": "office-061",
-          "distanceKm": 3.3435077621169915,
           "reason": "name_match"
         },
         {
@@ -133,28 +67,16 @@ export const DATA_AUDIT_REPORT = {
           "reason": "proximity"
         },
         {
-          "primaryId": "office-1621",
-          "duplicateId": "office-057",
-          "distanceKm": 13.887204161819403,
-          "reason": "name_match"
-        },
-        {
           "primaryId": "office-1553",
           "duplicateId": "office-058",
           "distanceKm": 3.602264431161299,
           "reason": "name_match"
         },
         {
-          "primaryId": "office-1558",
-          "duplicateId": "office-049",
-          "distanceKm": 27.951520820704914,
-          "reason": "name_match"
-        },
-        {
-          "primaryId": "office-1558",
-          "duplicateId": "office-050",
-          "distanceKm": 36.336874979455715,
-          "reason": "name_match"
+          "primaryId": "office-1620",
+          "duplicateId": "office-1632",
+          "distanceKm": 0.10760591114489199,
+          "reason": "proximity"
         }
       ]
     },
@@ -172,7 +94,420 @@ export const DATA_AUDIT_REPORT = {
       "count": 0,
       "sample": []
     },
-    "undatedCount": 103,
-    "dated": []
+    "undatedCount": 0,
+    "dated": [
+      {
+        "id": "travel-movements-cert",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "lost-driving-license",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "legal-aid-notary",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "post-services",
+        "verifiedAt": "2026-11-28"
+      },
+      {
+        "id": "notary",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "id-card",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "passport",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "driving",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "insurance",
+        "verifiedAt": "2026-11-28"
+      },
+      {
+        "id": "birth-cert",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "criminal-record",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "driving-renew",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "passport-renew",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "marriage-doc",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "death-cert",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "family-record",
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "id-lost",
+        "verifiedAt": "2026-12-08"
+      },
+      {
+        "id": "military-cert",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "address-change",
+        "verifiedAt": "2026-11-28"
+      },
+      {
+        "id": "travel-permit",
+        "verifiedAt": "2026-12-08"
+      },
+      {
+        "id": "work-stub",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "ration-card",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "integrated-card",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "tax-card",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "commercial-reg",
+        "verifiedAt": "2026-11-27"
+      },
+      {
+        "id": "work-permit",
+        "verifiedAt": "2026-11-29"
+      },
+      {
+        "id": "takaful",
+        "verifiedAt": "2026-12-05"
+      },
+      {
+        "id": "gafi-company",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "traffic-fines",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "smart-electricity-meter",
+        "verifiedAt": "2026-11-29"
+      },
+      {
+        "id": "marriage-cert",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "car-poa",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "real-estate-tax",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "income-tax",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "power-bill-installment",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "electricity-tariff",
+        "verifiedAt": "2026-12-05"
+      },
+      {
+        "id": "water-tariff",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "fuel-prices",
+        "verifiedAt": "2026-12-10"
+      },
+      {
+        "id": "car-license-renewal",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "ration-card-service",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "tax-card-extract",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "social-insurance-print",
+        "verifiedAt": "2026-11-30"
+      },
+      {
+        "id": "social-insurance-limits",
+        "verifiedAt": "2026-12-04"
+      },
+      {
+        "id": "vehicle-inspection-renew",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "water-meter-install",
+        "verifiedAt": "2026-11-30"
+      },
+      {
+        "id": "cairo-giza-civil-malls",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "cairo-giza-traffic-units",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "cairo-giza-passport-offices",
+        "verifiedAt": "2026-11-25"
+      },
+      {
+        "id": "e-invoice-receipt",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "vehicle-ownership-transfer",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "vehicle-license-lost",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "divorce-doc-mechanized",
+        "verifiedAt": "2026-11-30"
+      },
+      {
+        "id": "marital-affairs-poa",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "mfa-attestation",
+        "verifiedAt": "2026-11-27"
+      },
+      {
+        "id": "vehicle-first-license",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "vehicle-data-certificate",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "iscore-bounced-cheques",
+        "verifiedAt": "2026-11-27"
+      },
+      {
+        "id": "iscore-credit-report",
+        "verifiedAt": "2026-11-27"
+      },
+      {
+        "id": "skill-measure-cert",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "practice-license",
+        "verifiedAt": "2026-12-09"
+      },
+      {
+        "id": "work-stub-profession-change",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "work-stub-verify",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "case-data-inquiry",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "property-dispositions-cert",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "notary-appointment-booking",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "marriage-doc-copy",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "divorce-doc-copy",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "travel-declaration-family",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "civil-case-filing-lawyer",
+        "verifiedAt": "2026-11-30"
+      },
+      {
+        "id": "case-inquiries-lawyer",
+        "verifiedAt": "2026-11-26"
+      },
+      {
+        "id": "dg-7551f8c9",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-e315192c",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-3dc64d7b",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-446c7c53",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-f606e914",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-f9f3cca5",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-36cd89bc",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-0aa92537",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-7ef66d52",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-a734fc93",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-d46626d1",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-1e92e9c0",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-c9b1480e",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-b797442b",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-3116c4f8",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-9d06dd0b",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-d3c6f0b4",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-a328c462",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-3aef3ecc",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-1fcfbe2e",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-8287338a",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-67a10574",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-8f82fce0",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-1bd80d68",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-9c79a761",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-df0bbf4f",
+        "verifiedAt": "2026-12-07"
+      },
+      {
+        "id": "dg-55a7e264",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-d586f7cd",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-9d777963",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-426679d0",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "dg-33434c39",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "gafi-dsid3",
+        "verifiedAt": "2026-12-01"
+      },
+      {
+        "id": "gafi-dsid6",
+        "verifiedAt": "2026-12-01"
+      }
+    ]
   }
 }

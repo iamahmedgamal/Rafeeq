@@ -112,9 +112,26 @@ const CONTAINMENT_WINDOW = 7
 // touching one, and three-by-three neighbours cover the whole threshold.
 const PROXIMITY_CELL_DEGREES = 0.002
 
+// Two rows are the same entity only when the entity's own name matches, word for word, once the words every
+// office name shares are set aside. A containment test was matching on any word the longer name happened to hold:
+// «6 اكتوبر» sat inside «وحدة تراخيص مرور الدقي (مجمع مرور الجيزة - طريق الواحات، 6 أكتوبر)» and the audit called a
+// Doki licensing unit and a 6 October office the same place 28 km apart. Everything the name says stays in the
+// comparison, including the parenthesis, because «جوازات الإسكندرية (العطارين)» and «إدارة جوازات الإسكندرية
+// (محطة الرمل)» are two offices and only that parenthesis tells them apart.
+const GENERIC_NAME_WORDS = new Set(['وحدة', 'وحدات', 'مرور', 'تراخيص', 'ادارة', 'إدارة', 'اداره', 'مكتب', 'مجمع', 'فرع', 'قسم', 'نيابة'])
+
+export function entityNameKey(name) {
+  const words = normalizePlaceName(name).split(/\s+/).filter(Boolean)
+  const entityWords = words
+    .filter(word => !GENERIC_NAME_WORDS.has(word))
+    .filter(word => !(word.startsWith('و') && GENERIC_NAME_WORDS.has(word.slice(1))))
+  return entityWords.sort().join(' ')
+}
+
 export function detectDuplicatePlaces(places = [], distanceThresholdKm = 0.12) {
   const normalized = places.map(p => normalizePlace(p))
   const names = normalized.map(p => normalizePlaceName(p.name))
+  const entityKeys = normalized.map(p => entityNameKey(p.name))
   const firstWords = names.map(name => name.split(' ')[0] || '')
 
   // Candidate pairs come from three indexes instead of every row against every row. The 1,104-place corpus
@@ -177,7 +194,9 @@ export function detectDuplicatePlaces(places = [], distanceThresholdKm = 0.12) {
     if (!a.name || !b.name || a.category !== b.category) continue
     const nameA = names[i]
     const nameB = names[j]
-    const nameOverlap = nameA === nameB || (nameA.length > 6 && nameB.length > 6 && (nameA.includes(nameB) || nameB.includes(nameA)))
+    const keyA = entityKeys[i]
+    const keyB = entityKeys[j]
+    const nameOverlap = nameA === nameB || (keyA !== '' && keyA === keyB)
     // The distance is only read when a pair is reported, so a pair that cannot match on either rule is dropped
     // before the trigonometry: on the insurance list that is most of the candidates.
     if (!nameOverlap && firstWords[i] !== firstWords[j]) continue
