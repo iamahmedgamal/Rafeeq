@@ -1,0 +1,39 @@
+// The install page reads the published release when the page opens, from the same endpoint the download button and
+// the app's own update check use (/api/account?action=android_release). The version, the build and the size written
+// into the page at build time are only what was published when the site was last built, so a release that lands after
+// that build used to leave the page naming an older version than the file the button hands over (19 Dec 2026: the page
+// said 2.10.56 while releases/latest served 2.11.1). The built text stays as the fallback, and when the read fails the
+// page says so in words instead of pretending the number is the latest.
+(function () {
+  var en = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0
+  var line = document.querySelector('.apk-release')
+  var button = document.querySelector('a.apk-dl')
+  var valid = function (d) {
+    return !!d && d.packageName === 'eg.rafeeq.app' && /^\d+\.\d+\.\d+$/.test(String(d.version || '')) &&
+      Number.isSafeInteger(d.build) && d.build > 0 && typeof d.apkUrl === 'string' && /^https:\/\//.test(d.apkUrl)
+  }
+  var mb = function (bytes) { var v = Number(bytes) / 1e6; return isFinite(v) && v > 0 ? v.toFixed(1) : '' }
+  var markFallback = function () {
+    if (!line) return
+    var note = en ? ' (the last version known when this page was built)' : ' (آخر نسخة معروفة وقت بناء الصفحة)'
+    if (line.textContent.indexOf(note) === -1) line.textContent += note
+  }
+  if (!window.fetch) return markFallback()
+  fetch('/api/account?action=android_release', { headers: { accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null })
+    .then(function (d) {
+      if (!valid(d)) return markFallback()
+      var size = mb(d.size)
+      var build = en ? 'build ' + d.build : 'بناء ' + d.build
+      var sizeText = size ? (en ? size + ' MB' : size + ' ميجابايت') : ''
+      if (line) {
+        line.textContent = (en ? 'Latest published release: ' : 'آخر إصدار منشور للتحميل: ') + d.version +
+          ' · ' + build + (sizeText ? ' · ' + sizeText : '')
+      }
+      if (button) {
+        button.textContent = (en ? 'Download Rafeeq ' : 'حمّل رفيق ') + d.version + (sizeText ? ' · ' + sizeText : '')
+        button.setAttribute('href', d.apkUrl)
+      }
+    })
+    .catch(markFallback)
+})()
