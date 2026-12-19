@@ -826,7 +826,6 @@ export const ADMIN_EN = {
   'مش قادرين نقرا نسخ {name}، فمش عارفين إذا كانت اتنشرت قبل كده ولا لأ.': 'We cannot read the {name} versions, so we do not know whether any were ever published.',
   'بيان {month} {year}': 'Statement for {month} {year}',
   'الأرقام الأربعة من ملفات التطبيق المدمجة، مش قراءة من السيرفر.': 'All four counts come from files bundled with the app, not a server read.',
-  'التاريخ': 'Date',
   'طريقة التحديد': 'How it was set',
   'حالة الفحص مش مقروءة': 'Check state not loaded',
   'مفيش أخطاء · {n} مكان مواعيده مش منشورة رسميًا': 'No errors · {n} places with no officially published hours',
