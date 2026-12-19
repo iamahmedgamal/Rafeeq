@@ -78,7 +78,7 @@ const langAlternates = (path, en) => {
   return `<link rel="alternate" hreflang="ar" href="${ORIGIN}${ar}"><link rel="alternate" hreflang="en" href="${ORIGIN}${enPath}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${ar}">`
 }
 
-function page({ path, title, desc, body, push, lang = 'ar', extraHead = '' }) {
+function page({ path, title, desc, body, push, lang = 'ar', extraHead = '', footer = '' }) {
   const en = lang === 'en'
   const url = `${ORIGIN}${path}`
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: toLatinDigits(title), description: toLatinDigits(desc), url, inLanguage: lang, isPartOf: { '@type': 'WebSite', name: en ? 'Rafeeq' : 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
@@ -91,7 +91,7 @@ ${en
     : `<nav><a class="brand" href="/"><img src="/icon.svg" alt="">رفيق</a><a href="/support/">الدعم</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a><a class="nav-cta" href="/install">حمّل التطبيق</a><a href="${counterpartOf(path, false)}" lang="en" onclick="try{localStorage.setItem('rfq_lang','en')}catch(e){}">English</a></nav>`}
 ${body}
 <p class="note">${en ? 'Rafeeq is an independent, unofficial Egyptian app and does not represent any government body. Always check the official source before acting.' : 'رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.'}</p>
-${push === null ? '' : (push || (en ? installPushEn : installPush(PUSH_SERVICE)))}
+${push === null ? '' : (push || (en ? installPushEn : installPush(PUSH_SERVICE)))}${footer ? '\n' + footer : ''}
 </main><script src="/site-motion.js" defer></script>${extraHead}</body></html>`
 }
 
@@ -413,6 +413,10 @@ write('/support/', page({
 urls.push('/support/')
 // English site (Ahmed 2026-12-17): the same introduction pages in English, LTR, no prices and no paid tier
 // anywhere. Guide data pages (services/schools rows) stay Arabic proper names; these are the site pages.
+// The English home carries the same three legal doors the Arabic landing puts in its footer, in the same order and
+// the same words the other English pages use. Without them a reader who lands on /en has no route to the privacy
+// policy, the deletion page or the terms from the page they arrived on.
+const EN_FOOTER = '<footer><nav aria-label="Rafeeq pages"><a href="/en/privacy">Privacy policy</a><a href="/en/delete-account">Delete account</a><a href="/en/terms">Terms of use</a></nav></footer>'
 const simpleEn = [
   // Ahmed 17 Dec (Muse's call): /en is a small English home, not a redirect. It was answering the Arabic 404 page, so
   // a crawler or a shared link saw Arabic on the English address. One line about Rafeeq and the doors that exist.
@@ -439,7 +443,7 @@ const simpleEn = [
     + '<h2>Where the data comes from</h2><p>Every field has a source and a review date where evidence is available, and anything still needing confirmation says so. Sources and review dates are shown in place in the app, and licences and attribution are on the <a href="' + licencesAbout.page + '/" lang="ar">licences page (in Arabic)</a>. Product data comes from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> — ODbL.</p>'
     + '<h2>If you find something wrong</h2><p>From inside the app through Contact us, or from the <a href="/en/help/">help page</a>.</p>']
 ]
-for (const [path, title, desc, body] of simpleEn) { write(path, page({ path, title, desc, body, lang: 'en' })); urls.push(path) }
+for (const [path, title, desc, body] of simpleEn) { write(path, page({ path, title, desc, body, lang: 'en', footer: path === '/en/' ? EN_FOOTER : '' })); urls.push(path) }
 write('/en/support/', page({
   path: '/en/support/', lang: 'en',
   title: 'Support Rafeeq',
