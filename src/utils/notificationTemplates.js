@@ -102,7 +102,22 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     params: { name: 'سارة', text: 'أنا جربتها امبارح' },
     paramHelp: { name: 'اسم اللي عمل إعجاب', text: 'نص التعليق' },
     required: ['name', 'text']
-  }
+  },
+  // 20 Dec 2026: the four reminder categories and the eight reminder messages move into this document. The categories
+  // were code strings and the messages lived in advicePolicy read into localStorage, so a reviewer changing a reminder
+  // had to know which of three places it lived in. The code string stays the floor, the same rule as the eight above.
+  { key: 'cat_smartAdhkar', label: 'فئة: أذكار الصباح والمساء والنوم والجمعة', where: 'شاشة الإشعارات، عنوان الفئة ووصفها', title: 'أذكار الصباح والمساء والنوم والجمعة', body: 'تذكير يومي بأذكار الصباح والمساء والنوم وسورة الكهف', params: {}, paramHelp: {}, required: [] },
+  { key: 'cat_smartFasting', label: 'فئة: صيام الاثنين والخميس والأيام البيض', where: 'شاشة الإشعارات، عنوان الفئة ووصفها', title: 'صيام الاثنين والخميس والأيام البيض', body: 'تذكير ليلة الصيام بفضل صيام التطوع', params: {}, paramHelp: {}, required: [] },
+  { key: 'cat_smartServices', label: 'فئة: تذكيرات المصالح والفواتير', where: 'شاشة الإشعارات، عنوان الفئة ووصفها', title: 'تذكيرات المصالح والفواتير والخدمات', body: 'قراءة العداد وتجديد الأوراق الرسمية', params: {}, paramHelp: {}, required: [] },
+  { key: 'cat_smartGeneral', label: 'فئة: إشعارات عامة وتربوية ودينية', where: 'شاشة الإشعارات، عنوان الفئة ووصفها', title: 'إشعارات عامة وتربوية ودينية', body: 'رسائل تحفيزية وأدعية مختارة من رفيق', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_adhkar_morning', label: 'تذكير: أذكار الصباح', where: 'إشعار مجدول على الجهاز', title: '🌅 أذكار الصباح', body: 'ابدأ يومك بذكر الله.', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_adhkar_evening', label: 'تذكير: أذكار المساء', where: 'إشعار مجدول على الجهاز', title: '🌇 أذكار المساء', body: 'حصنك في مسائك بذكر الله.', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_adhkar_sleep', label: 'تذكير: أذكار قبل النوم', where: 'إشعار مجدول على الجهاز', title: '🌙 أذكار قبل النوم', body: 'اختم يومك بأذكار النوم وسورة الملك.', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_fasting_mon', label: 'تذكير: صيام الاثنين', where: 'إشعار مجدول على الجهاز', title: '🌿 بكرة الاثنين', body: 'يوم تُعرض فيه الأعمال. ناوي تصوم؟', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_fasting_thu', label: 'تذكير: صيام الخميس', where: 'إشعار مجدول على الجهاز', title: '🌿 بكرة الخميس', body: 'سنة نبوية في الصيام. جهّز نيتك وسحورك.', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_friday_kahf', label: 'تذكير: سورة الكهف يوم الجمعة', where: 'إشعار مجدول على الجهاز', title: '📖 جمعة مباركة', body: 'سورة الكهف نور ما بين الجمعتين.', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_friday_salawat', label: 'تذكير: الصلاة على النبي يوم الجمعة', where: 'إشعار مجدول على الجهاز', title: 'ساعة استجابة يوم الجمعة', body: 'أكثروا من الصلاة على النبي ﷺ والدعاء.', params: {}, paramHelp: {}, required: [] },
+  { key: 'smart_services_tip', label: 'تذكير: المصالح والفواتير', where: 'إشعار مجدول على الجهاز', title: 'ورقك وفواتيرك', body: 'راجع خطوات وأوراق المصالح الحكومية أو احسب فاتورة الكهرباء والمياه من رفيق.', params: {}, paramHelp: {}, required: [] }
 ])
 
 export function notificationTemplate(key) {
@@ -204,5 +219,28 @@ export function notificationEditorState(key, stored = {}, drafts = {}) {
     outgoingFrom,
     isCustom: !!stored[key],
     preview: renderNotification(key, tpl.params, override)
+  }
+}
+
+/** The stored rows, as {key: {title, body}}. Anything that is not a usable row is dropped, not trusted. */
+export function copyOverridesFromDoc(value) {
+  const rows = value && typeof value === 'object' ? value.templates : null
+  const out = {}
+  if (!rows || typeof rows !== 'object') return out
+  for (const [key, row] of Object.entries(rows)) {
+    if (!row || typeof row !== 'object') continue
+    const title = typeof row.title === 'string' ? row.title.trim() : ''
+    const body = typeof row.body === 'string' ? row.body.trim() : ''
+    if (title || body) out[key] = { title, body }
+  }
+  return out
+}
+
+/** The copy for one key: the stored row where it has a value, the code string everywhere else. */
+export function copyFor(key, fallbackTitle, fallbackBody, overrides = {}) {
+  const row = overrides && overrides[key]
+  return {
+    title: (row && row.title) || fallbackTitle,
+    body: (row && row.body) || fallbackBody
   }
 }

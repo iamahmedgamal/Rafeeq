@@ -134,6 +134,8 @@ import GoogleSignInButton from './components/GoogleSignInButton'
 import { announceNotificationPermission, onNotificationPermission, readNotificationPermission, shouldAskForNotifications } from './utils/permissionTruth'
 import {useAppLang,getSavedLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import { copyFor } from './utils/notificationTemplates.js'
+import { loadNotificationCopyOverrides } from './utils/notificationCopy.js'
 import AdhanPicker from './components/AdhanPicker'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
 import {pendingReferral,rememberReferral,claimPendingReferral} from './utils/pendingReferral'
@@ -1772,6 +1774,8 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
   // that has just come in, the adhkar window, tonight's fast. Each notice carries a key, so it is shown
   // once and never repeated.
   const [liveNotice,setLiveNotice]=useState(null)
+  const notifCopyRef=useRef({})
+  useEffect(()=>{let alive=true;loadNotificationCopyOverrides().then(rows=>{if(alive)notifCopyRef.current=rows||{}}).catch(()=>{});return()=>{alive=false}},[])
   useEffect(()=>{
     let alive=true
     const tick=()=>{
@@ -1780,6 +1784,10 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
         if(!snapshot?.timings)return
         let templates=DEFAULT_SMART_TEMPLATES
         try{const cached=JSON.parse(localStorage.getItem('rfq_smart_templates')||'null');if(Array.isArray(cached)&&cached.length)templates=cached}catch{}
+        // The panel's copy wins where it has a value, and the code string stays the floor: a reminder a reviewer edited
+        // reaches the device without a build, and a failed read leaves the message exactly as it was.
+        const copy=notifCopyRef.current||{}
+        templates=templates.map(tpl=>{const c=copyFor('smart_'+tpl.id,tpl.title,tpl.body,copy);return c.title===tpl.title&&c.body===tpl.body?tpl:{...tpl,title:c.title,body:c.body}})
         const notice=dueLiveNotice({now:new Date(),snapshot,calendar,templates,prefs:getNotifPrefs(),seenKey:ls.get('rfq_live_notice_seen')||''})
         if(alive&&notice){setLiveNotice(notice);ls.set('rfq_live_notice_seen',notice.key)}
       }catch{}
