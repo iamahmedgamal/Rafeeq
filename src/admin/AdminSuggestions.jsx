@@ -179,6 +179,11 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{KIND_LABELS[row.type] ? at(KIND_LABELS[row.type]) : at('اقتراح')}</span>
             {row.target?.label && <b className="min-w-0 break-words">{row.target.label}</b>}
+            {/* Who raised it changes how much a reviewer can trust the row, so both cases say so: a row the assistant
+                filed from its own search is not the same evidence as a person who was there (Ahmed, 20 Dec 2026). */}
+            {row.via === 'ai'
+              ? <span data-testid="raised-by-ai" className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-bold text-violet-800 dark:bg-violet-950/50 dark:text-violet-200">{at('من الـAI')}</span>
+              : <span data-testid="raised-by-user" className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">{at('من مستخدم')}</span>}
             <span className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (statusTone[row.status || 'pending'])}>{at(SUGGESTION_STATUSES[row.status || 'pending'])}</span>
             {row.station?.state && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">{at(STATION_STATES[row.station.state] || row.station.state)}</span>}
             {row.target?.kind && <span className="text-xs text-slate-500">{TARGET_KIND_LABELS[row.target.kind] ? at(TARGET_KIND_LABELS[row.target.kind]) : row.target.kind}{row.target.id ? ` · ${row.target.id}` : ''}</span>}

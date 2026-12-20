@@ -1,5 +1,7 @@
 // English for Cairo bus fares + suggestions queue.
 export const ADMIN_EN_FARES_SUGGESTIONS = {
+  'من الـAI': 'From the AI',
+  'من مستخدم': 'From a user',
   'بيحمّل الطابور…': 'Loading the queue…',
   'مفيش اقتراحات مستنية': 'No suggestions waiting',
   '{n} مستني': '{n} waiting',
