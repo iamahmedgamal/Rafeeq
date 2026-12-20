@@ -72,3 +72,13 @@ test('the removed privacy lines are gone from the dictionaries, and the trimmed 
   assert.match(vault, /vt\('مكان آمن لحفظ صور مستنداتك المهمة'\)/, 'the vault intro uses the trimmed subtitle')
   assert.match(read('src/utils/vaultI18n.js'), /"مكان آمن لحفظ صور مستنداتك المهمة": "[^"]+"/, 'and it has an English line, so an English screen is not left in Arabic')
 })
+
+// The printed expenses report carried the same false claim in its footer, worse because the file is exported and
+// forwarded. The owner's word on 20 December: keep «التقرير اتجهز على جهازك» (true), remove the rest.
+test('the printed report footer keeps only the sentence that is true', () => {
+  const report = read('src/utils/expensesReport.js')
+  assert.doesNotMatch(report, /موبايلك بس/, 'the report no longer says the data is on the phone only')
+  assert.doesNotMatch(report, /مفيش حاجة اترفعت/, 'and no longer promises nothing was uploaded')
+  assert.match(report, /et\('التقرير اتجهز على جهازك\.'\)/, 'the true half stays, in the footer')
+  assert.match(read('src/utils/expensesI18n.js'), /"التقرير اتجهز على جهازك\.": "[^"]+"/, 'and it has its English line')
+})

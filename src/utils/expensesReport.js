@@ -39,6 +39,6 @@ export function expensesReportHtml(rows, period) {
 <p>${escapeHtml(et('عدد المصروفات: {count} · الإجمالي: {total} جنيه', { count: d.count, total: money(d.total) }))}</p><p>${escapeHtml(diff)}</p>
 <h3>${escapeHtml(et('حسب الفئة'))}</h3><table><tr><th>${escapeHtml(et('الفئة'))}</th><th>${escapeHtml(et('الإجمالي (جنيه)'))}</th></tr>${d.cats.map(c => th(et(c.label), money(c.total))).join('')}</table>
 <h3>${escapeHtml(et('أكبر المصروفات'))}</h3><table><tr><th>${escapeHtml(et('التاريخ والفئة'))}</th><th>${escapeHtml(et('المبلغ (جنيه)'))}</th></tr>${d.top.map(r => th(`${r.date} · ${et(catOf(r.category).label)}${r.note ? ' · ' + r.note : ''}`, money(r.amount))).join('')}</table>
-<p style="color:#5e787d;font-size:12px">${escapeHtml(et('البيانات من موبايلك بس. التقرير اتجهز على جهازك ومفيش حاجة اترفعت.'))}</p>
+<p style="color:#5e787d;font-size:12px">${escapeHtml(et('التقرير اتجهز على جهازك.'))}</p>
 <button onclick="window.print()" style="padding:10px 24px;font-size:16px">${escapeHtml(et('طباعة / حفظ كـ PDF'))}</button></body></html>`
 }

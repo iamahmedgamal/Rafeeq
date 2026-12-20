@@ -223,7 +223,7 @@ export const EN_EXPENSES = {
   "أكبر المصروفات": "Largest expenses",
   "التاريخ والفئة": "Date and category",
   "المبلغ (جنيه)": "Amount (EGP)",
-  "البيانات من موبايلك بس. التقرير اتجهز على جهازك ومفيش حاجة اترفعت.": "The data is from your phone only. The report was prepared on your device and nothing was uploaded.",
+  "التقرير اتجهز على جهازك.": "The report was prepared on your device.",
   "طباعة / حفظ كـ PDF": "Print / save as PDF",
   "{label}: {total} ج.م": "{label}: {total} EGP",
   "النهارده: {amount} ج.م": "Today: {amount} EGP",
