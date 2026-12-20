@@ -786,7 +786,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     {!meta&&!!cloudUidFor(scope)&&<button type="button" disabled={cloudBusy||busy} onClick={restoreLockFromCloud} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-line py-3 text-sm font-bold text-nile dark:border-night-line dark:text-slate-200"><Cloud size={16}/>{cloudBusy?(vt('بجرّب السحابة…')):(vt('استعيد القفل من السحابة'))}</button>}
     <details className="text-start text-xs leading-6">
       <summary className="cursor-pointer font-semibold">{vt('نسيت الرقم السري؟')}</summary>
-      <p>{vt('جرّب البصمة لو كنت فعّلتها. النسخة الاحتياطية المشفّرة بتحتاج الرقم السري الأصلي. الملفات هتفضل على جهازك، والدعم ما يقدرش يفتحها.')}</p>
+      <p>{vt('جرّب البصمة لو كنت فعّلتها. استرجاع الرقم بحساب Google متاح في التطبيق لو كنت فعّلت الاسترجاع فيه. هنا على الويب النسخة الاحتياطية بتحتاج الرقم السري الأصلي، والدعم ما يقدرش يفك تشفيرها.')}</p>
     </details>
   </div>
 
