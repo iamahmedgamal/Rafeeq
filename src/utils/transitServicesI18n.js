@@ -1131,6 +1131,13 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   // and the web renders the same sentence at Transit.jsx:666, so the two dictionaries carry one set.
   "{stations} تبادلية مع المونوريل، وتعريفة المونوريل مش معلنة على صفحة رسمية — السعر فوق تذكرة {operator} لوحده، ولو كملت بالمونوريل دي تذكرة تانية.": "{stations} is an interchange with the monorail, and the monorail fare is not published on an official page — the price above is the {operator} ticket only, and continuing by monorail is a second ticket.",
   "القطار الكهربائي": "electric train",
+  // 20 December 2026: five strings the transport screens print on an English phone with no entry, so they stayed
+  // Arabic on it. Found by transitServicesEnglishChrome20261217.
+  'وقت القراءة مش مسجل': 'The read time is not recorded',
+  'وقت الوصول مش معروف': 'Arrival time unknown',
+  '{date} (ناقصة)': '{date} (incomplete)',
+  'داتا يوم {date} مش متاحة دلوقتي — جرّب يوم تاني من «يوم السفر».': 'The data for {date} is not available right now - try another day from Travel day.',
+  'داتا يوم {date} لسه ناقصة — اتقرت في يوم السفر نفسه، فمش كل الرحلات كانت معروضة. اختار يوم تاني من «يوم السفر» لو عايز يوم كامل.': 'The data for {date} is still incomplete - it was read on the travel day itself, so not every trip was listed. Pick another day from Travel day if you want a full day.',
 }
 
 export function transitServicesText(lang, ar, values = {}) {
