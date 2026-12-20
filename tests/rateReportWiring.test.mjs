@@ -16,7 +16,11 @@ test('Abroad wires RateReport to the tickets collection with rule-compliant fiel
   // التعاقد اتغير: نفس الحقول بالظبط، بس الكتابة بقت من ticketWrite.js اللي بيأكد من السيرفر
   // بعد الكتابة، عشان RateReport ما تقولش «تم» على write اتطابور محلياً.
   assert.match(s, /await writeTicket\(\{ db, payload: \{ \.\.\.payload, uid: u\.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp\(\), ts: serverTimestamp\(\) \} \}\)/)
-  assert.match(s, /appVersion=\{`v\$\{APP_VERSION\} \(Build \$\{APP_BUILD\}\)`\}/)
+  // Re-pinned 2026-12-20. The report used to be handed the web build constant. On 19 Dec 2026 it was changed to the
+  // version the device actually reports, because the web constant names a build the installed app never ran. The
+  // promise this line protects is that a report names the build it came from, so it pins that source instead.
+  assert.match(s, /appVersion=\{reportBuild\}/)
+  assert.match(s, /ticketAppVersion\(\)/)
 })
 
 test('the exact ticket keys the report writes are all allowed by the create rule', () => {
