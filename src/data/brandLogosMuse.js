@@ -277,16 +277,16 @@ export const MUSE_BRAND_LOGOS = {
     guidelines: null
   },
   "farmfrites": {
-    src: "/brand-logos/muse-farmfrites.png",
+    src: "/brand-logos/search-farmfrites.png",
     title: "Farm Frites",
-    source: "https://www.farmfrites.com/en-eg/about-us/our-story/",
+    source: "https://cdn.freebiesupply.com/logos/large/2x/farm-frites-logo-png-transparent.png",
     identitySource: "https://www.farmfrites.com/en-eg/about-us/our-story/",
     provenance: 'first-party',
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
-    retrievedAt: '2026-12-15',
-    originalSha256: "3d1d4c93635d89c06cc4b88ef2ae330601228c307b1c013a4d83bd0a950b1c0c",
-    displaySha256: "3d1d4c93635d89c06cc4b88ef2ae330601228c307b1c013a4d83bd0a950b1c0c",
-    transformation: 'none — stored in its original format and size',
+    retrievedAt: "2026-12-20",
+    originalSha256: "08d4357badb3b06b45222614f78cf1098fbddf47691539e96dac385e37a873c6",
+    displaySha256: "a7714320c030f0085b4fa80f5487a5afc43ce03545932279b49bba45c1f0d837",
+    transformation: "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved",
     guidelines: null
   },
   "imtenan": {

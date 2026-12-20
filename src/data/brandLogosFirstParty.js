@@ -222,19 +222,19 @@ export const FIRST_PARTY_BRAND_LOGOS = {
     "guidelines": null
   },
   "larocheposay": {
-    "src": "/brand-logos/firstparty-larocheposay.png",
+    "src": "/brand-logos/search-larocheposay.png",
     "title": "La Roche-Posay",
-    "source": "https://www.laroche-posay.com/-/media/Project/Loreal/Brand-Sites/LRP/EMEA/INTER/Social-icons/v_logo-lrp.png",
+    "source": "https://1000logos.net/wp-content/uploads/2020/09/La-Roche-Posay-Logo.png",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
-    "retrievedAt": "2026-11-22",
+    "retrievedAt": "2026-12-20",
     "background": "#ffffff",
-    "originalSha256": "4f818fb464d559ed9f50eaef3d05a0ec6e2068609db2c7bf726234f9e756d2a4",
-    "displaySha256": "4f818fb464d559ed9f50eaef3d05a0ec6e2068609db2c7bf726234f9e756d2a4",
-    "transformation": "none",
+    "originalSha256": "10681ab71be740d3c3723f71a7ac87f11962ef1b13082a1fb03c2f21b7befefd",
+    "displaySha256": "0cb5782e276ce8a9b79a4c4837baa7e34e0b6e7541e299314b499da1a49aefaf",
+    "transformation": "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved",
     "guidelines": null
   },
   "johnsonjohnson": {
