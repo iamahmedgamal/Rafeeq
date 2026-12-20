@@ -127,6 +127,10 @@ export const ADMIN_EN_AUDIENCE = {
   "اختار عملاء من القائمة فوق بزرار \"ضيفه لمجموعة الإرسال\".": "Pick people from the list above with the \"Add them to the send group\" button.",
   "مسح الكل": "Clear all",
   "الجمهور: {audience}": "Audience: {audience}",
+  "كل المستخدمين ({count})": "All users ({count})",
+  // The screen now reads the total from the server, so the sentence carries the number instead of saying it does not
+  // know it. Without this entry the Arabic phrase rendered inside the English sentence and the number landed on the
+  // wrong side of it: "Audience: (1,260) كل المستخدمين" (Ahmed, 20 Dec 2026). One line, one language, one direction.
   "كل المستخدمين (الشاشة مش عارفة إجمالي المستخدمين)": "All users (this screen does not know the total number of users)",
   "{count} من العينة": "{count} from the sample",
   "العينة لسه ما اتقرأتش": "The sample has not been read yet",
