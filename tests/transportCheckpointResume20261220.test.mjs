@@ -7,6 +7,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { mergeWebSet, sourcesAlreadyRead, webChunkName } from '../scripts/transport-fetch.mjs'
+import { cleanNameFor } from '../scripts/clean-chunk-file-names.mjs'
 
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 const origin = (operator, name, rows) => ({ operator, origin: name, file: `${operator}.json`, rows })
@@ -16,6 +17,20 @@ test('a chunk file is named for its operator, so two operators never write the s
   const b = webChunkName('bus', '2026-12-20', 'superjet', 1)
   assert.notEqual(a, b)
   assert.match(a, /^bus-1220-gobus-01\.json$/)
+})
+
+test('a chunk file name is one the app gate accepts: letters, digits and hyphens', () => {
+  // 21 December shipped `bus-1221-Super Jet (Arab Union for Land Transport)-01.json`, the gate refused the name, and
+  // the whole day never reached the app (Ahmed, 20 Dec 2026). The display name stays in the index; the file is slugged.
+  const name = webChunkName('bus', '2026-12-21', 'Super Jet (Arab Union for Land Transport)', 1)
+  assert.equal(name, 'bus-1221-super-jet-arab-union-for-land-transport-01.json')
+  assert.match(name, /^[A-Za-z0-9][A-Za-z0-9.-]*\.json$/)
+  for (const op of ['Go Bus', 'Blue Bus', 'Super Jet (Arab Union for Land Transport)', 'ENR']) {
+    assert.match(webChunkName('bus', '2026-12-21', op, 7), /^[A-Za-z0-9][A-Za-z0-9.-]*\.json$/, op)
+  }
+  // The rename keeps the number it had, so a day's files stay in the order the writer wrote them.
+  assert.equal(cleanNameFor('bus-1221-Go Bus-07.json', 'bus', '2026-12-21', 'Go Bus'), 'bus-1221-go-bus-07.json')
+  assert.equal(cleanNameFor('bus-1219-01.json', 'bus', '2026-12-19', 'whatever'), 'bus-1219-whatever-01.json')
 })
 
 test('the day is merged, not replaced: the last operator does not erase the ones before it', () => {

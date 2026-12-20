@@ -608,9 +608,27 @@ async function writeChunks(outDir, mode, operator, date, rows) {
  * operators both numbering their first origin 01 would otherwise write the same file and the second would erase the
  * first, which the snapshot check reads as a day that shrank.
  */
+/**
+ * A file name the app's batch gate accepts: Latin letters, digits and hyphens only.
+ *
+ * The operator's own name used to go in as it is, so 21 December shipped
+ * `bus-1221-Super Jet (Arab Union for Land Transport)-01.json` - spaces and parentheses - and the gate refused the
+ * name, which meant the whole day never reached the app (Ahmed, 20 Dec 2026). The operator's display name stays in the
+ * index; only the file name is slugged.
+ */
+export function fileSlug(text) {
+  return String(text || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60) || "operator";
+}
+
 export function webChunkName(mode, date, operator, index) {
   const stamp = date.slice(5).replace("-", "");
-  return `${mode}-${stamp}-${operator}-${String(index).padStart(2, "0")}.json`;
+  return `${mode}-${stamp}-${fileSlug(operator)}-${String(index).padStart(2, "0")}.json`;
 }
 
 /**
@@ -753,7 +771,7 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   try {
     const existing = await readdir(dir);
     for (const name of existing) {
-      if (name.startsWith(`${mode}-${stamp}-${operator}-`) && name.endsWith(".json")) {
+      if (name.startsWith(`${mode}-${stamp}-${fileSlug(operator)}-`) && name.endsWith(".json")) {
         await unlink(join(dir, name)).catch(() => {});
       }
     }
