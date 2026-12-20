@@ -78,7 +78,10 @@ export default function OfficeCorrectionEditor({canEdit,lang='ar'}){
       setPicked(null);setForm(null);setReview(false)
       setRows(old=>(old||[]).map(row=>row.id===draft.targetId?{...row,...patch}:row))
     }catch(e){
-      setError(e?.message==='missing'?at('المكتب مش موجود في المجموعة. زامن الدليل الأول.'):failureText(e,lang,at('الحفظ ما نجحش. المسودة موجودة.')))
+      // The caught message is compared, never shown: a raw server string on a screen is untranslated text, so both
+      // branches read from the dictionary or from failureText.
+      const targetMissing = e?.message === 'missing'
+      setError(targetMissing?at('المكتب مش موجود في المجموعة. زامن الدليل الأول.'):failureText(e,lang,at('الحفظ ما نجحش. المسودة موجودة.')))
     }finally{setBusy(false)}
   }
 
