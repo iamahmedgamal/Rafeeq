@@ -67,3 +67,13 @@ test('a hidden tab keeps its row, so hiding is not a one-way door', () => {
   const editor = read('src/admin/AdminAppNavigation.jsx')
   assert.match(editor, /setOrder\(\[\.\.\.shownOrder, \.\.\.NAVIGATION_TABS\.filter/)
 })
+
+test('a published navigation order lands in minutes, and an absent document is not remembered as absent', async () => {
+  const src = read('src/utils/publishedConfig.js')
+  assert.match(src, /export const SHORT_TTL_KINDS = Object\.freeze\(\['navigation'\]\)/, 'navigation is the kind the dashboard is watched for')
+  assert.match(src, /export const SHORT_TTL_MS = 5 \* 60e3/)
+  assert.match(src, /now - at < oneShotTtlMs\(kind\)/, 'the window is per kind, not one six-hour window for everything')
+  assert.match(src, /if\(result\) localStorage\.setItem\(key,JSON\.stringify\(result\)\); else localStorage\.removeItem\(key\)/, 'an absent document must not be stored and stamped fresh')
+  assert.match(src, /return Boolean\(result\)/, 'only a document that validated marks the copy fresh')
+  assert.match(src, /SHORT_TTL_KINDS\.includes\(kind\)&&!oneShotFresh\(kind\)|!SHORT_TTL_KINDS\.includes\(kind\)\|\|oneShotFresh\(kind\)/, 'coming back to the app asks the document again once the five minutes are up')
+})

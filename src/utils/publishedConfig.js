@@ -15,6 +15,15 @@ const subscribeConfig=createPublishedConfigSubscriptions({
 // Content documents that change rarely: read once per ONE_SHOT_TTL_MS instead of holding a live listener (free-tier reads).
 export const ONE_SHOT_KINDS = Object.freeze(['appContent', 'siteContent', 'productCriteria', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'profileAssets', 'prayerCard', 'navigation'])
 export const ONE_SHOT_TTL_MS = 6 * 3600e3
+// The documents a dashboard edit is watched for on the phone itself. Six hours between the edit and the screen is the
+// same as no control at all - the person edits, opens the app, sees the old thing and concludes the dashboard is dead
+// (navigation, 20 December 2026: a published order sat unseen on the device that had cached the empty document). Five
+// minutes is one read per five minutes of foreground use, and the first open after an edit lands inside that window.
+export const SHORT_TTL_KINDS = Object.freeze(['navigation'])
+export const SHORT_TTL_MS = 5 * 60e3
+export function oneShotTtlMs(kind) {
+  return SHORT_TTL_KINDS.includes(kind) ? SHORT_TTL_MS : ONE_SHOT_TTL_MS
+}
 // A foreground check is a real request when the manifest cache has expired, so it gets a floor as well as a trigger:
 // however many focus, pageshow, online and visibility events a device fires, a packed document is asked for at most
 // once in this window. The check that matters - the first one after the app comes back - is never lost to it.
@@ -22,7 +31,7 @@ export const PACK_RECHECK_FLOOR_MS = 5 * 60e3
 const lastPackCheck = new Map()
 export function oneShotFresh(kind, now = Date.now()) {
   if (!ONE_SHOT_KINDS.includes(kind)) return false
-  try { const at = Number(localStorage.getItem('rfq_config_at_' + kind)); return at > 0 && at <= now + 60000 && now - at < ONE_SHOT_TTL_MS && localStorage.getItem('rfq_config_' + kind) !== null } catch { return false }
+  try { const at = Number(localStorage.getItem('rfq_config_at_' + kind)); return at > 0 && at <= now + 60000 && now - at < oneShotTtlMs(kind) && localStorage.getItem('rfq_config_' + kind) !== null } catch { return false }
 }
 export function usePublishedConfig(kind, normalize, withStatus=false) {
   const key='rfq_config_'+kind
@@ -43,9 +52,12 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
       const result=normalize(raw)
       setValue(result)
       if(withStatus){clearTimeout(deadline);setStatus(result?'ready':'invalid')}
-      try{localStorage.setItem(key,JSON.stringify(result))}catch{}
+      // Only a document that validated is worth keeping. An absent one used to be stored as `null` and stamped fresh
+      // for the whole window, so the device that opened the app before the first publish kept answering "there is
+      // nothing" from its own storage - the exact silence that made the navigation editor look broken.
+      try{ if(result) localStorage.setItem(key,JSON.stringify(result)); else localStorage.removeItem(key) }catch{}
       clearRefused(kind)
-      return true
+      return Boolean(result)
     }
     const fail=error=>{
       if(!active||!withStatus)return
@@ -118,7 +130,12 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
         readPackDocument(kind).then(packed=>{
           if(!active||!packed)return
           if(apply(snapshotOf(packed.document)))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}
-        }).catch(()=>{})
+        }).catch(()=>{}).then(()=>{
+          // A short-TTL document has no pack to revalidate it, so coming back to the app is when it asks the document
+          // itself. The window above is the floor: a return inside the five minutes costs nothing.
+          if(!active||!SHORT_TTL_KINDS.includes(kind)||oneShotFresh(kind))return
+          return getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(()=>{})
+        })
       }
       const detachPackTriggers=watchLiveControlTriggers({doc:typeof document==='undefined'?null:document,win:typeof window==='undefined'?null:window,onChange:recheckPack})
       return()=>{active=false;clearTimeout(deadline);detachPackTriggers()}
