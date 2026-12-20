@@ -257,8 +257,8 @@ export async function handlePack(req, res, { readDoc } = {}) {
   return res.status(200).send(data.body)
 }
 
-// How the app presents an available update, published by the dashboard into settings/app. Only these two fields
-// leave the server: the rest of that document is the owner's settings and has no business on a public route.
+// How the app presents an available update, published by the dashboard into settings/app. Only the explicit
+// public presentation fields below leave the server; release identity is checked independently by the device.
 // 60 seconds, because the point of the setting is that a decision made in the dashboard reaches phones without a
 // release; a day of cache would turn that promise into "tomorrow", and a per-device read is a few dozen bytes.
 export const APP_UPDATE_CACHE_SECONDS = 60
