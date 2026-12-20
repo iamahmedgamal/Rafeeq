@@ -1,0 +1,45 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { BUNDLED_TRANSIT_KINDS, bundledTransitRows, bundledTransitCounts, filterBundledTransit, foldBundledQuery } from '../src/admin/bundledTransitRows.js'
+
+test('every bundled kind returns rows with a stable id and a title', () => {
+  for (const kind of BUNDLED_TRANSIT_KINDS) {
+    const rows = bundledTransitRows(kind)
+    assert.ok(rows.length > 0, `${kind} is empty`)
+    for (const row of rows.slice(0, 50)) {
+      assert.equal(row.kind, kind)
+      assert.ok(row.id, `${kind} row without an id`)
+      assert.ok(row.title || row.id, `${kind} row without a title`)
+    }
+    const ids = new Set(rows.map(r => r.id))
+    assert.equal(ids.size, rows.length, `${kind} repeats an id`)
+  }
+})
+
+test('counts match the tables the screen draws', () => {
+  const counts = bundledTransitCounts()
+  for (const kind of BUNDLED_TRANSIT_KINDS) assert.equal(counts[kind], bundledTransitRows(kind).length)
+})
+
+test('an empty query keeps every row and a query narrows it', () => {
+  const rows = bundledTransitRows('microbus')
+  assert.equal(filterBundledTransit(rows, '').length, rows.length)
+  assert.equal(filterBundledTransit(rows, '   ').length, rows.length)
+  const sample = rows.find(r => r.title.length > 6)
+  const needle = sample.title.split(' ')[0]
+  const narrowed = filterBundledTransit(rows, needle)
+  assert.ok(narrowed.length > 0 && narrowed.length <= rows.length)
+  assert.ok(narrowed.some(r => r.id === sample.id))
+})
+
+test('the search folds alef, yaa, taa marbuta and diacritics', () => {
+  assert.equal(foldBundledQuery('أحمد'), foldBundledQuery('احمد'))
+  assert.equal(foldBundledQuery('الطوايلة'), foldBundledQuery('الطوايله'))
+  assert.equal(foldBundledQuery('مُصطفى'), foldBundledQuery('مصطفي'))
+})
+
+test('a microbus fare that is only a suggestion says so', () => {
+  const rows = bundledTransitRows('microbus')
+  const suggested = rows.filter(r => r.fare.includes('مقترحة'))
+  assert.ok(suggested.length > 0)
+})
