@@ -47,11 +47,16 @@ export function splitMissingMarker(answer) {
 
 // The document the queue receives. `searched` is what the assistant actually consulted, because a row that says
 // «missing» without saying where it looked is a complaint, not a lead.
-export function missingSuggestion({ uid = '', question = '', answer = '', searched = '', missing = null, conversationId = '', source = '', now = Date.now() } = {}) {
+export const SEARCHED_KINDS = Object.freeze(['no-match', 'matched-no-answer'])
+
+export function missingSuggestion({ uid = '', question = '', answer = '', searched = '', searchedKind = '', missing = null, conversationId = '', source = '', now = Date.now() } = {}) {
   if (!missing?.value || !MISSING_KINDS.includes(missing.kind)) return null
   const asked = String(question || '').trim().slice(0, SUGGESTION_LIMITS.textMax)
   if (asked.length < SUGGESTION_LIMITS.textMin) return null
   const payload = { question: asked, answer: String(answer || '').trim().slice(0, 600), searched: String(searched || '').trim().slice(0, SUGGESTION_LIMITS.noteMax) }
+  // The sentence above is written in one language; the kind is what a screen can translate. Rows filed before this
+  // existed carry only the sentence, so the screen keeps falling back to it.
+  if (SEARCHED_KINDS.includes(searchedKind)) payload.searchedKind = searchedKind
   const target = { kind: missing.kind, label: missing.value }
   return {
     id: suggestionDocId({ uid, type: 'missing', target, payload, text: asked, now }),

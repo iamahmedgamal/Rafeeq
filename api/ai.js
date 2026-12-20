@@ -419,6 +419,7 @@ export default async function handler(req, res) {
         searched: ctx
           ? `بيانات الخدمات الموثقة المطابقة للسؤال (${ctx.length} حرف) — مفيش فيها الإجابة`
           : 'بيانات الخدمات الموثقة: مفيش أي مطابقة للسؤال',
+        searchedKind: ctx ? 'matched-no-answer' : 'no-match',
         missing: split.missing,
         conversationId: convId || '',
         source: '',

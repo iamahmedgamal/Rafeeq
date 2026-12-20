@@ -193,7 +193,11 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
           <p className="mt-2 whitespace-pre-wrap break-words leading-6">{row.text}</p>
           {row.payload?.gtin && <p className="mt-1 text-xs text-slate-500" dir="ltr">GTIN {row.payload.gtin}</p>}
           {/* A row the assistant filed says where it looked: a «missing» with no search behind it is a complaint. */}
-          {row.payload?.searched && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{at('اللي اتدار فيه: {searched}', { searched: row.payload.searched })}</p>}
+          {row.payload?.searched && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{row.payload.searchedKind === 'no-match'
+            ? at('اللي اتدار فيه: بيانات الخدمات الموثقة — مفيش أي مطابقة للسؤال')
+            : row.payload.searchedKind === 'matched-no-answer'
+              ? at('اللي اتدار فيه: بيانات الخدمات الموثقة المطابقة للسؤال — مفيش فيها الإجابة')
+              : at('اللي اتدار فيه: {searched}', { searched: row.payload.searched })}</p>}
           {row.payload?.answer && <p className="mt-1 whitespace-pre-wrap text-xs text-slate-500 dark:text-slate-400">{at('رد المساعد: {answer}', { answer: row.payload.answer })}</p>}
           {!isPending && row.review && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
             {row.review.decision === 'accepted' ? at('اتقبل') : at('اترفض{reason}',{reason:row.review.reasonCode && REJECT_REASONS[row.review.reasonCode] ? ' · ' + at(REJECT_REASONS[row.review.reasonCode]) : ''})}

@@ -885,6 +885,10 @@ export const ADMIN_EN = {
   'أجرة الميكروباص مش بتتعرض دلوقتي. البيانات دي جوّه التطبيق، وتعديلها محتاج مجموعة سحابية، ودي الخطوة الجاية.': 'Microbus fares are not shown right now. That data lives inside the app, and editing it needs a cloud collection, which is the next step.',
   'إدخال يدوي غير مؤكد': 'Manual entry, unconfirmed',
   'تشطب الاقتراح؟ هيتشال من الطابور، ومش هيترفض ولا هيتقبل. مش هتقدر ترجّعه من هنا.': 'Discard the suggestion? It leaves the queue, and it is neither rejected nor accepted. You cannot bring it back from here.',
+  // The suggestion row's «what it searched» line, rendered from the kind the server files rather than from the Arabic
+  // sentence it also stores (20 Dec 2026).
+  'اللي اتدار فيه: بيانات الخدمات الموثقة — مفيش أي مطابقة للسؤال': 'What it searched: the verified services data, nothing matched the question',
+  'اللي اتدار فيه: بيانات الخدمات الموثقة المطابقة للسؤال — مفيش فيها الإجابة': 'What it searched: the verified services data that matched the question, the answer was not in it',
 }
 export function adminText(lang, ar, vars) {
   const text = lang === 'en' ? (ADMIN_EN[ar] || ar) : ar
