@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   SYNC_DOCS, SYNC_ORDER, SYNC_KEYS, MAX_CHATS, docIdForKey, buildPayload, applyPayload, makeEnvelope, readEnvelope,
+  readMetaDoc,
 } from '../src/utils/syncShape.js'
 import { syncOnce, fingerprint, LOCAL_META_KEY, LOCAL_OWNER_KEY } from '../src/utils/syncEngine.js'
 
@@ -83,12 +84,25 @@ describe('the web writes the phone\'s document set', () => {
     expect(storage.getItem('rfq_metro_saved')).toBeNull()
   })
 
-  it('round-trips through the envelope with payload as a string', () => {
+  it('round-trips through the envelope the deployed rule accepts: v, updatedAt, payload', () => {
     const envelope = makeEnvelope('{"keys":{}}', 1797000000000)
+    expect(Object.keys(envelope).sort()).toEqual(['payload', 'updatedAt', 'v'])
+    expect(envelope.v).toBe(1)
     expect(typeof envelope.payload).toBe('string')
-    expect(readEnvelope({ ...envelope, schemaVersion: 99 })).toBeNull()
+    // The rule checks `keys().hasAll(['v','updatedAt','payload'])`, so `schemaVersion` would be refused outright.
+    expect(envelope).not.toHaveProperty('schemaVersion')
+    expect(readEnvelope({ ...envelope, v: 99 })).toBeNull()
     expect(readEnvelope({ ...envelope, payload: { keys: {} } })).toBeNull()
     expect(readEnvelope(envelope).updatedAt).toBe(1797000000000)
+  })
+
+  it('reads the meta index as the phone writes it: a flat map of id to millis, no envelope', () => {
+    expect(readMetaDoc({ expenses: 1797000000000, worship: 1797000009000 })).toEqual({
+      expenses: 1797000000000, worship: 1797000009000,
+    })
+    // An envelope written by a build that guessed would be unreadable to the phone, and is refused here too.
+    expect(readMetaDoc(makeEnvelope(JSON.stringify({ docs: {} }), 1797000000000))).toEqual({})
+    expect(readMetaDoc(null)).toBeNull()
   })
 })
 
@@ -130,7 +144,7 @@ describe('one pass costs one read when nothing moved', () => {
     const { remote, readDoc, writeDoc } = wire()
     // The phone wrote worship at a later time.
     remote.set('worship', makeEnvelope(JSON.stringify({ keys: { rfq_prayer_log: '{"2026-12-21":true}' } }), 1797000009000))
-    remote.set('meta', makeEnvelope(JSON.stringify({ docs: { worship: { updatedAt: 1797000009000 } } }), 1797000009000))
+    remote.set('meta', { worship: 1797000009000 })
 
     const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000010000 })
     expect(pass.pulled).toEqual(['worship'])
@@ -157,9 +171,8 @@ describe('one pass costs one read when nothing moved', () => {
     await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000000000 })
     const before = storage.getItem('rfq_expenses_v1')
     remote.set('expenses', makeEnvelope(JSON.stringify({ wrong: 'shape' }), 1797000009000))
-    const meta = JSON.parse(remote.get('meta').payload)
-    meta.docs.expenses = { updatedAt: 1797000009000 }
-    remote.set('meta', makeEnvelope(JSON.stringify(meta), 1797000009000))
+    const meta = { ...remote.get('meta'), expenses: 1797000009000 }
+    remote.set('meta', meta)
     const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000010000 })
     expect(pass.failed).toEqual([{ docId: 'expenses', step: 'apply' }])
     expect(storage.getItem('rfq_expenses_v1')).toBe(before)

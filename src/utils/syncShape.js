@@ -10,6 +10,10 @@
 // Nothing here talks to Firestore: it decides what a document's payload looks like and how a downloaded payload is
 // written back, so the shape is testable without a network and the same rules run on every device.
 //
+// The envelope field is `v`, not `schemaVersion`: SyncBackend.kt uploads `"v" to envelope.schemaVersion`, and the
+// deployed Firestore rule for this lane requires exactly the keys `v`, `updatedAt`, `payload` with `v == 1`. A document
+// written with `schemaVersion` is refused by the rules, so the field name is part of the contract, not a preference.
+//
 // The payload shapes, copied from SyncPayloads.kt:
 //   key/value groups  {"keys": {"<local key>": "<stored string>"}, "keyTimes": {...}, "deletedKeys": {...}}
 //   homeOrder         {"order": ["<section id>", ...]}
@@ -191,16 +195,36 @@ export function applyPayload(docId, payload, storage = globalThis.localStorage) 
 
 /** The envelope a document carries. `payload` is a string, never a nested map: the stores round-trip their raw values. */
 export function makeEnvelope(payload, updatedAt = Date.now()) {
-  return { schemaVersion: SYNC_SCHEMA_VERSION, updatedAt, payload }
+  return { v: SYNC_SCHEMA_VERSION, updatedAt, payload }
 }
 
 /** Reads an envelope, or null when the document is not one this build understands. */
 export function readEnvelope(data) {
   if (!isObject(data)) return null
-  if (Number(data.schemaVersion) !== SYNC_SCHEMA_VERSION) return null
+  if (Number(data.v) !== SYNC_SCHEMA_VERSION) return null
   if (typeof data.payload !== 'string') return null
   const updatedAt = Number(data.updatedAt)
   if (!Number.isFinite(updatedAt)) return null
   if (data.payload.length > MAX_PAYLOAD_CHARS) return null
-  return { schemaVersion: SYNC_SCHEMA_VERSION, updatedAt, payload: data.payload }
+  return { v: SYNC_SCHEMA_VERSION, updatedAt, payload: data.payload }
+}
+
+/**
+ * The `meta` document is not an envelope. SyncBackend.kt writes it as a flat map of document id to epoch millis, merged
+ * one id at a time, and reads it back with `getLong(id)`. Building it any other way would make the two builds read past
+ * each other's index and re-download everything.
+ */
+export function readMetaDoc(data) {
+  if (!isObject(data)) return null
+  const times = {}
+  for (const docId of SYNC_ORDER) {
+    const value = Number(data[docId])
+    if (Number.isFinite(value) && value > 0) times[docId] = value
+  }
+  return times
+}
+
+/** What to merge into `meta` after a document lands. One id per write, exactly like the phone. */
+export function metaEntry(docId, updatedAt) {
+  return { [docId]: updatedAt }
 }

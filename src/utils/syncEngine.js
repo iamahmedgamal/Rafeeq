@@ -8,7 +8,7 @@
 // below are testable offline and the adapter is the only place that knows about the SDK.
 
 import {
-  SYNC_DOCS, SYNC_ORDER, MAX_PAYLOAD_CHARS, buildPayload, applyPayload, makeEnvelope, readEnvelope,
+  SYNC_DOCS, SYNC_ORDER, MAX_PAYLOAD_CHARS, buildPayload, applyPayload, makeEnvelope, readEnvelope, readMetaDoc,
 } from './syncShape.js'
 
 export const LOCAL_META_KEY = 'rfq_sync_meta_v1'
@@ -62,14 +62,13 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
   storage.setItem(LOCAL_OWNER_KEY, uid)
 
   const meta = readLocalMeta(storage)
-  let remoteMeta = null
+  let remoteTimes = {}
   try {
-    remoteMeta = readEnvelope(await readDoc(SYNC_DOCS.META))
+    remoteTimes = readMetaDoc(await readDoc(SYNC_DOCS.META)) || {}
   } catch {
-    remoteMeta = null
+    // No index yet, or no permission to read it: the pass still works, it just cannot skip a group by time.
+    remoteTimes = {}
   }
-  const remoteDocs = remoteMeta && typeof remoteMeta.payload === 'string' ? safeJson(remoteMeta.payload) : null
-  const remoteTimes = remoteDocs && typeof remoteDocs.docs === 'object' && remoteDocs.docs ? remoteDocs.docs : {}
 
   const result = { ok: true, pulled: [], pushed: [], skipped: [], failed: [], reads: 1, writes: 0 }
   const metaNext = { docs: { ...meta.docs } }
@@ -79,7 +78,7 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
     const localPayload = buildPayload(docId, storage)
     const localSha = localPayload === null ? '' : fingerprint(localPayload)
     const last = meta.docs[docId] || { updatedAt: 0, sha: '' }
-    const remoteAt = Number((remoteTimes[docId] || {}).updatedAt) || 0
+    const remoteAt = Number(remoteTimes[docId]) || 0
 
     if (remoteAt > last.updatedAt) {
       let envelope = null
@@ -129,9 +128,11 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
   }
 
   if (metaDirty) {
-    const payload = JSON.stringify({ docs: metaNext.docs })
+    const merged = {}
+    for (const docId of Object.keys(metaNext.docs)) merged[docId] = metaNext.docs[docId].updatedAt
     try {
-      await writeDoc(SYNC_DOCS.META, makeEnvelope(payload, now))
+      // Merged, one id per document that landed: the phone does the same, so neither build can drop the other's entry.
+      await writeDoc(SYNC_DOCS.META, merged)
       result.writes += 1
       writeLocalMeta(storage, metaNext)
     } catch {
@@ -144,6 +145,3 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
   return result
 }
 
-function safeJson(text) {
-  try { return JSON.parse(text) } catch { return null }
-}
