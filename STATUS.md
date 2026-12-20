@@ -16,3 +16,5 @@ Base `f24a17ba` (main); incremental review branch only. No deployment, productio
 | Main | Untouched; owner reviews and merges. |
 
 Companion: `iamahmedgamal/Rafeeq-native:finish-2026-12-21`. Run all tests and record screenshots on both branches before merge. Do not publish unsigned APK or write real user data for a test.
+
+- English follow-up: restored missing public UI dictionary and ported reviewed English surface translations on current branch, preserving later edits. Full scanner/runtime parity pending verification.

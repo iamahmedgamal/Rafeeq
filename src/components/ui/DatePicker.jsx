@@ -1,3 +1,4 @@
+import { englishUiText } from '../../utils/englishUiText.js'
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -13,7 +14,7 @@ const WEEKDAYS = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج']
 // 17 Dec: the picker already took lang for its placeholder, but the month and weekday headers were Arabic-only
 // and the chosen value was formatted without lang, so an English form showed «ديسمبر» over an English field.
 const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const EN_WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+const EN_WEEKDAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'] // monthCells starts on Saturday in both locales.
 
 export default function DatePicker({ value = '', onChange, min = '', max = '', lang = 'ar', label = 'التاريخ', className = '', disabled = false, id, title, required = false }) {
   const months = lang === 'en' ? EN_MONTHS : MONTHS
@@ -37,9 +38,9 @@ export default function DatePicker({ value = '', onChange, min = '', max = '', l
     {open && createPortal(<div onClick={() => setOpen(false)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div role="dialog" aria-modal="true" aria-label={label} data-testid="date-picker" onClick={event => event.stopPropagation()} className="w-full max-w-sm rounded-t-3xl bg-white p-4 dark:bg-night-2 sm:rounded-3xl">
         <div className="mb-3 flex items-center justify-between">
-          <button type="button" onClick={() => setView(shiftMonth(view, -1))} aria-label="الشهر اللي فات" className="min-h-11 min-w-11 rounded-xl border border-line text-sm font-bold dark:border-night-line">‹</button>
+          <button type="button" onClick={() => setView(shiftMonth(view, -1))} aria-label={englishUiText("الشهر اللي فات", lang)} className="min-h-11 min-w-11 rounded-xl border border-line text-sm font-bold dark:border-night-line">‹</button>
           <p className="text-sm font-extrabold text-nile dark:text-white">{months[month - 1]} <bdi dir="ltr">{year}</bdi></p>
-          <button type="button" onClick={() => setView(shiftMonth(view, 1))} aria-label="الشهر الجاي" className="min-h-11 min-w-11 rounded-xl border border-line text-sm font-bold dark:border-night-line">›</button>
+          <button type="button" onClick={() => setView(shiftMonth(view, 1))} aria-label={englishUiText("الشهر الجاي", lang)} className="min-h-11 min-w-11 rounded-xl border border-line text-sm font-bold dark:border-night-line">›</button>
         </div>
         <div className="grid grid-cols-7 gap-1 text-center">
           {weekdays.map((day, i) => <span key={i} className="pb-1 text-xs font-bold text-slate-400">{day}</span>)}
@@ -48,8 +49,8 @@ export default function DatePicker({ value = '', onChange, min = '', max = '', l
             : <button key={cell.iso} type="button" onClick={() => pick(cell.iso)} disabled={outOfRange(cell.iso)} aria-pressed={cell.iso === value} className={`min-h-11 min-w-11 rounded-xl text-xs font-bold ${cell.iso === value ? 'bg-brand text-white' : outOfRange(cell.iso) ? 'text-slate-300 dark:text-slate-600' : 'text-nile hover:bg-paper dark:text-slate-100 dark:hover:bg-night'}`}>{cell.day}</button>)}
         </div>
         <div className="mt-3 flex items-center gap-2">
-          {min && <button type="button" onClick={() => pick(min)} className="min-h-11 flex-1 rounded-xl border border-line text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">النهارده</button>}
-          <button type="button" onClick={() => setOpen(false)} className="min-h-11 flex-1 rounded-xl bg-nile text-sm font-bold text-white dark:bg-brand">إغلاق</button>
+          {min && <button type="button" onClick={() => pick(min)} className="min-h-11 flex-1 rounded-xl border border-line text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">{englishUiText("النهارده", lang)}</button>}
+          <button type="button" onClick={() => setOpen(false)} className="min-h-11 flex-1 rounded-xl bg-nile text-sm font-bold text-white dark:bg-brand">{englishUiText("إغلاق", lang)}</button>
         </div>
       </div>
     </div>, document.body)}

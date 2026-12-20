@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { pt } from '../utils/proTravelI18n.js'
 import LocalGold from './LocalGold'
 import ShareCardButton from './ShareCardButton'
@@ -119,7 +120,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             <button type="button" onClick={refreshRates} disabled={ratesLoading} className="inline-flex min-h-11 items-center rounded-lg border border-softgray px-3 text-xs font-bold text-brand disabled:opacity-50">{ratesLoading ? trEn('جارٍ التحقق…', lang) : trEn('تحديث', lang)}</button>
           </div>
                     {rateNote&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn(rateNote.template, lang).replace('{delay}', String(rateNote.delayMinutes)).replace('{time}', exchangeUpdatedLabel(rates.updatedAt || rates.fetchedAt))}</p>}
-          <p className="text-xs leading-5 text-slate-500">{trEn('آخر تغيير في السعر:', lang)} {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)}<br />{trEn('آخر فحص:', lang)} {exchangeUpdatedLabel(rates.fetchedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-brand underline">{trEn('جنيه', lang)}{sourceHost(rates.sourceUrl)?<> · <bdi dir="ltr">{sourceHost(rates.sourceUrl)}</bdi></>:null}</a> {trEn('· مراجعة كل ساعة', lang)}</p>
+          <p className="text-xs leading-5 text-slate-500">{trEn('آخر تغيير في السعر:', lang)} {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)}<br />{trEn('آخر فحص:', lang)} {exchangeUpdatedLabel(rates.fetchedAt)}{" "}{englishUiText("· المصدر:", lang)}{" "}<a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-brand underline">{trEn('جنيه', lang)}{sourceHost(rates.sourceUrl)?<> · <bdi dir="ltr">{sourceHost(rates.sourceUrl)}</bdi></>:null}</a> {trEn('· مراجعة كل ساعة', lang)}</p>
           {fxDayOld && !fxExpired && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{trEn('آخر تحديث لهذه الأسعار يوم ', lang)}{arDate(rates.fetchedAt)}{trEn(' — مش النهاردة. اتأكد من البنك قبل ما تعتمد على الرقم.', lang)}</p>}
           {!fxDayOld && rates.fetchedAt && fxAgeMs > 2 * 3600000 && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{trEn('الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر سعر محفوظ.', lang)}</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">

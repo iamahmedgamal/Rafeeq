@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { apiUrl } from '../utils/apiBase'
 import { getSavedLang } from '../utils/i18nData'
 import { trEn } from '../utils/i18nContent'
@@ -527,10 +528,10 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               </div>
               <StatusBadge label={st.label} tone={st.tone} />
             </div>
-            {!!r.stops?.length && <p className="text-xs text-slate-600 dark:text-slate-300">المحطات: {r.stops.join(' · ')}</p>}
+            {!!r.stops?.length && <p className="text-xs text-slate-600 dark:text-slate-300">{englishUiText("المحطات:", lang)}{" "}{r.stops.join(' · ')}</p>}
             {r.description && <p className="text-xs text-slate-500 dark:text-slate-400">{r.description}</p>}
             <div className="flex flex-wrap gap-3 text-xs text-slate-500">
-              {r.fare && (fareReviewed(r) ? <span>{ts('الأجرة:')} <strong>{r.fare}</strong> · اتراجعت {arDate(String(r.fareReview.verifiedAt).slice(0,10))} ({r.fareReview.evidence})</span> : <span>{ts('الأجرة: مش معروضة لحد ما تتراجع وتتوثق من مصدر')}</span>)}
+              {r.fare && (fareReviewed(r) ? <span>{ts('الأجرة:')} <strong>{r.fare}</strong>{" "}{englishUiText("· اتراجعت", lang)}{" "}{arDate(String(r.fareReview.verifiedAt).slice(0,10))} ({r.fareReview.evidence})</span> : <span>{ts('الأجرة: مش معروضة لحد ما تتراجع وتتوثق من مصدر')}</span>)}
               {r.schedule && <span>{ts('المواعيد:')} <strong>{r.schedule}</strong></span>}
               <span>{ts('تأكيدات:')} <strong>{r.confirmCount || 0}</strong></span>
               <span>{ts('إبلاغات:')} <strong>{r.reportCount || 0}</strong></span>
