@@ -24,13 +24,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      # Only the files the check reads: the route list and the generated service page names.
+      # Only the files the check reads: the route list, the generated service page names, and both scripts — the check
+      # imports check-panel-shell.mjs, and a sparse checkout that leaves it out kills the step with ERR_MODULE_NOT_FOUND
+      # before it asks the site anything. That was red on every push from b3be14cf to 94054374 (20 Dec 2026).
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             functions/_middleware.js
             public/services
             scripts/check-deploy.mjs
+            scripts/check-panel-shell.mjs
           sparse-checkout-cone-mode: false
       - name: ask the live site
         run: node scripts/check-deploy.mjs "$GITHUB_SHA" --if-live --wait 240
