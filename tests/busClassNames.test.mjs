@@ -12,9 +12,9 @@ import { resolveBusClassName } from '../src/utils/busClassNames.js'
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 
 const table = [
-  { operator: 'Go Bus', raw: 'GoMini', ar: 'جو ميني', status: 'published', source: 'go-bus.com' },
-  { operator: 'Go Bus', raw: 'Super Go D', ar: 'سوبر جو', status: 'published', source: 'go-bus.com' },
-  { operator: 'Go Bus', raw: 'Aero First Class', ar: '', status: 'latin', source: 'go-bus.com' },
+  { operator: 'Go Bus', raw: 'GoMini', arabic: 'جو ميني', status: 'published', source: 'go-bus.com' },
+  { operator: 'Go Bus', raw: 'Super Go D', arabic: 'سوبر جو', status: 'published', source: 'go-bus.com' },
+  { operator: 'Go Bus', raw: 'Aero First Class', arabic: null, status: 'latin', source: 'go-bus.com' },
 ]
 
 test('a class the operator publishes in Arabic is shown in Arabic', () => {
@@ -31,8 +31,8 @@ test('a class with no published Arabic name keeps the published name, never a tr
 
 test('an operator entry wins over another operator publishing the same raw name', () => {
   const shared = [
-    { operator: 'Blue Bus', raw: 'VIP', ar: 'في آي بي', status: 'published' },
-    { operator: 'Super Jet', raw: 'VIP', ar: 'في أي بي', status: 'published' },
+    { operator: 'Blue Bus', raw: 'VIP', arabic: 'في آي بي', status: 'published' },
+    { operator: 'Super Jet', raw: 'VIP', arabic: 'في أي بي', status: 'published' },
   ]
   assert.equal(resolveBusClassName(shared, 'vip', 'Super Jet'), 'في أي بي')
   assert.equal(resolveBusClassName(shared, 'vip', 'Blue Bus'), 'في آي بي')
@@ -52,6 +52,24 @@ test('the shipped table is the data owner\'s rule: every Arabic entry names wher
   for (const row of shipped.classes) {
     assert.ok(row.raw, 'an entry with no raw name')
     // An entry that carries Arabic must say where the Arabic came from: the operator's own page, never us.
-    if (row.ar) assert.ok(row.source, `no source on the Arabic name for ${row.raw}`)
+    if (row.arabic) assert.ok(row.source, `no source on the Arabic name for ${row.raw}`)
   }
+})
+
+test('the shipped table is the data owner\'s 22 classes, and the 4 published names land on the real rows', () => {
+  const shipped = JSON.parse(read('src/data/busClassNames.json')).classes
+  assert.equal(shipped.length, 22)
+  assert.equal(shipped.filter(c => c.arabic).length, 4)
+  // The classes Go Bus actually answered with on 21 Dec 2026, as the rows carry them.
+  assert.equal(resolveBusClassName(shipped, 'supergod', 'Go Bus'), 'سوبر جو')
+  assert.equal(resolveBusClassName(shipped, 'gomini', 'Go Bus'), 'جو ميني')
+  assert.equal(resolveBusClassName(shipped, 'elitebusinessclassm', 'Go Bus'), 'إيليت بيزنس')
+  assert.equal(resolveBusClassName(shipped, 'aerofirstclass', 'Go Bus'), 'إيرو')
+  // No published Arabic name: the operator's own spelling, untouched.
+  for (const raw of ['royal', 'businessclassdd', 'gomini-tawfeer', 'elitebusinessclassv', 'gominiplus']) {
+    assert.equal(resolveBusClassName(shipped, raw, 'Go Bus'), raw)
+  }
+  // A class a row carries as null prints nothing at all, and an operator whose data is already Arabic is left alone.
+  assert.equal(resolveBusClassName(shipped, null, 'On Time Bus'), '')
+  assert.equal(resolveBusClassName(shipped, 'فرست كلاس', 'Egypt Bus'), 'فرست كلاس')
 })

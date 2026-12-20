@@ -7,6 +7,8 @@
 //
 // The rows carry the class normalized (lowercase, no spaces: "supergod", "5stars"), and the table carries the
 // operator's own spelling ("Super Go D"), so both sides are compared through the same normalization.
+// The table keeps the data owner's own keys (operator/raw/arabic/status/source/note) so it can be diffed against
+// their file without a translation step in between.
 // The table itself is imported where it is used (src/components/TransportPrices.jsx), the way transportOperators.json
 // already is: this file stays pure so a Node test can pin the rule without a bundler.
 const norm = v => String(v == null ? '' : v).replace(/[\s\-_/]+/g, '').toLowerCase()
@@ -19,8 +21,8 @@ export function resolveBusClassName(classes, serviceClass, operator) {
   const op = norm(operator)
   const list = Array.isArray(classes) ? classes : []
   // The operator's own entry first: two operators can publish different Arabic for a name that looks the same.
-  const own = list.find(row => row && row.ar && norm(row.raw) === key && norm(row.operator) === op)
-  if (own) return own.ar
-  const any = list.find(row => row && row.ar && norm(row.raw) === key)
-  return any ? any.ar : raw
+  const own = list.find(row => row && row.arabic && norm(row.raw) === key && norm(row.operator) === op)
+  if (own) return own.arabic
+  const any = list.find(row => row && row.arabic && norm(row.raw) === key)
+  return any ? any.arabic : raw
 }
