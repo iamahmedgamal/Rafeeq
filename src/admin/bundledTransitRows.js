@@ -1,0 +1,95 @@
+// The three bundled transport tables the app ships with (microbus lines, the Giza governorate documents, and the
+// CTA printed route table) are read-only here on purpose. They are source documents, not catalogue rows: the
+// dashboard's job for now is to let the owner see what the app is actually showing and search it, before any write
+// path exists. Every row keeps the id its own source file gives it, so a later correction can point at it without a
+// second identity.
+//
+// No network, no Firestore, no React: the screen and the tests both read this module.
+import { MICROBUS_LINES } from '../data/microbusLines.js'
+import { CTA_PRINTED_ROUTES } from '../data/ctaPrintedRoutes.js'
+import { gizaRows } from '../utils/gizaLines.js'
+
+export const BUNDLED_TRANSIT_KINDS = Object.freeze(['microbus', 'giza', 'cta'])
+
+const clean = value => (value == null ? '' : String(value)).trim()
+
+// Arabic search folds what a reader would type by hand: the alef forms, the final yaa, the taa marbuta and the
+// diacritics a copied line carries. Without this, «الطوايله» finds nothing.
+export function foldBundledQuery(value) {
+  return clean(value)
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+}
+
+function microbusRows() {
+  return (MICROBUS_LINES || []).map((row, index) => ({
+    id: `microbus/${index + 1}`,
+    kind: 'microbus',
+    title: [clean(row.stand), clean(row.destination)].filter(Boolean).join(' ← '),
+    detail: clean(row.via) || clean(row.standArea),
+    place: [clean(row.city), clean(row.standArea)].filter(Boolean).join(' · '),
+    // The fare in this table is the source's suggestion, never a price the screen may print as official.
+    fare: row.fareBasis === 'suggested' ? (row.suggestedFareEGP == null ? '' : `${row.suggestedFareEGP} (مقترحة)`) : clean(row.suggestedFareEGP),
+    source: Array.isArray(row.sources) && row.sources.length ? clean(row.sources[0]) : '',
+    sourceCount: Array.isArray(row.sources) ? row.sources.length : 0,
+    checkedAt: clean(row.verifiedAt) || clean(row.fareDate),
+    badge: clean(row.badge),
+    stops: 0,
+  }))
+}
+
+function gizaBundledRows() {
+  return gizaRows().map(row => ({
+    id: clean(row.id),
+    kind: 'giza',
+    title: clean(row.company) || clean(row.documentTitle),
+    detail: clean(row.route) || [clean(row.from), clean(row.to)].filter(Boolean).join(' ← '),
+    place: [clean(row.from), clean(row.to)].filter(Boolean).join(' ← '),
+    fare: clean(row.fare),
+    source: clean(row.source),
+    sourceCount: 1,
+    checkedAt: clean(row.checkedAt),
+    badge: row.currentOperationConfirmed ? 'تشغيل مؤكد' : 'غير مؤكد',
+    stops: Array.isArray(row.stops) ? row.stops.length : 0,
+  }))
+}
+
+function ctaRows() {
+  return (CTA_PRINTED_ROUTES || []).map(row => ({
+    id: clean(row.id),
+    kind: 'cta',
+    title: clean(row.no) ? `خط ${clean(row.no)}` : clean(row.id),
+    detail: clean(row.path),
+    place: '',
+    fare: '',
+    source: '',
+    sourceCount: 0,
+    checkedAt: '',
+    badge: '',
+    stops: 0,
+    page: row.page == null ? null : row.page,
+  }))
+}
+
+export function bundledTransitRows(kind) {
+  if (kind === 'microbus') return microbusRows()
+  if (kind === 'giza') return gizaBundledRows()
+  if (kind === 'cta') return ctaRows()
+  return []
+}
+
+export function bundledTransitCounts() {
+  return BUNDLED_TRANSIT_KINDS.reduce((out, kind) => ({ ...out, [kind]: bundledTransitRows(kind).length }), {})
+}
+
+// One row matches when the folded query is inside its folded title, detail, place or id. An empty query matches
+// everything, so the screen can open on the whole table.
+export function filterBundledTransit(rows, query) {
+  const needle = foldBundledQuery(query)
+  if (!needle) return rows
+  return rows.filter(row => foldBundledQuery([row.title, row.detail, row.place, row.id, row.fare].filter(Boolean).join(' ')).includes(needle))
+}
