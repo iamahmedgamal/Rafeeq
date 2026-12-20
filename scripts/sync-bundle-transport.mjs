@@ -55,29 +55,40 @@ export function mergedBundleIndex(bundle, published) {
   return next
 }
 
-// --keep N keeps only the newest N days of each kind. The published site can hold a week; the bundle travels inside an
-// APK, where a train day is about 14 MB (measured 20 Dec 2026: 39 files x 348 KB), so how many days ride along is a
-// size decision, not a data one.
-const keepArg = (() => {
-  const at = process.argv.indexOf('--keep')
-  const n = at > -1 ? Number(process.argv[at + 1]) : 0
-  return Number.isFinite(n) && n > 0 ? n : 0
-})()
+// How many days ride along is a size decision, and the two kinds are not the same size: a bus day is under a megabyte,
+// a train day is about 14 MB (measured 20 Dec 2026: 39 files x 348 KB). Ahmed, 20 Dec 2026: buses keep all three days,
+// trains keep today only and the rest is fetched from the site.
+const argNum = (name, fallback) => {
+  const at = process.argv.indexOf(`--${name}`)
+  const n = at > -1 ? Number(process.argv[at + 1]) : NaN
+  return Number.isFinite(n) && n >= 0 ? n : fallback
+}
+const keepBuses = argNum('keep-buses', argNum('keep', 0))
+const keepTrains = argNum('keep-trains', argNum('keep', 0))
 
-/** The published index narrowed to the newest N days of each kind, when --keep is given. */
-export function keepNewest(index, keep) {
-  if (!keep) return index
+/**
+ * The published index narrowed to the newest N days of each kind.
+ *
+ * The INDEX is narrowed with the files, never only the files: an index that names a day whose files are not on disk is
+ * exactly the defect this whole script exists for - the bundle claimed 20 and 21 December while 78 train files were
+ * missing. What the bundle declares and what it carries are the same set, by construction.
+ */
+export function keepNewest(index, { buses = 0, trains = 0 } = {}) {
   const out = JSON.parse(JSON.stringify(index))
-  const newest = dates => [...dates].sort().slice(-keep)
-  const busDates = newest(out?.buses?.dates || [])
+  const newest = (dates, n) => (n > 0 ? [...dates].sort().slice(-n) : [...dates])
+  const busDates = newest(out?.buses?.dates || [], buses)
   const busSet = {}
   for (const d of busDates) busSet[d] = out.buses.sets[d]
   out.buses = { ...out.buses, dates: busDates, sets: busSet }
   out.buses.total = Object.values(busSet).reduce((n, s) => n + (Number(s?.total) || 0), 0)
-  const trainDates = newest(Object.keys(out?.meta?.sets?.trainsByDate || {}))
-  const trains = {}
-  for (const d of trainDates) trains[d] = out.meta.sets.trainsByDate[d]
-  out.meta.sets.trainsByDate = trains
+  const byDate = out?.meta?.sets?.busesByDate || {}
+  const keptByDate = {}
+  for (const d of busDates) if (byDate[d]) keptByDate[d] = byDate[d]
+  if (out?.meta?.sets) out.meta.sets.busesByDate = keptByDate
+  const trainDates = newest(Object.keys(out?.meta?.sets?.trainsByDate || {}), trains)
+  const trainsSet = {}
+  for (const d of trainDates) trainsSet[d] = out.meta.sets.trainsByDate[d]
+  out.meta.sets.trainsByDate = trainsSet
   return out
 }
 
@@ -87,7 +98,8 @@ if (RUNNING) {
     console.log('::notice::no published transport index in this tree; the bundle is left as it is')
     process.exit(0)
   }
-  const published = keepNewest(JSON.parse(readFileSync(SRC_INDEX, 'utf8')), keepArg)
+  const full = JSON.parse(readFileSync(SRC_INDEX, 'utf8'))
+  const published = keepNewest(full, { buses: keepBuses, trains: keepTrains })
   const bundle = existsSync(DST_INDEX) ? JSON.parse(readFileSync(DST_INDEX, 'utf8')) : {}
   const files = publishedFiles(published)
 
@@ -165,6 +177,32 @@ if (RUNNING) {
     return total
   })()
 
+  // The final gate, and the thing a person reads: for every day the bundle will carry, the rows the index claims, the
+  // rows the files hold, and whether the day is complete - beside the same day as published. Any difference fails.
+  const table = []
+  let mismatch = 0
+  const dayRows = (mode, date) => {
+    if (mode === 'bus') {
+      const set = published?.buses?.sets?.[date]
+      return { index: Number(set?.total) || 0, complete: set?.complete === true, files: (set?.origins || []).length }
+    }
+    const set = published?.meta?.sets?.trainsByDate?.[date]
+    return { index: Number(set?.rows) || 0, complete: set?.complete === true, files: (set?.files || []).length }
+  }
+  for (const [mode, dates] of [['bus', published?.buses?.dates || []], ['train', Object.keys(published?.meta?.sets?.trainsByDate || {})]]) {
+    for (const date of dates) {
+      const claim = dayRows(mode, date)
+      const mine = files.filter(f => f.mode === mode && f.date === date)
+      const missing = mine.filter(f => !existsSync(path.join(DST_DIR, mode, f.name))).length
+      const onDisk = mine.reduce((n, f) => n + Math.max(rowsIn(path.join(DST_DIR, mode, f.name)), 0), 0)
+      const asPublished = mode === 'bus'
+        ? Number(full?.buses?.sets?.[date]?.total) || 0
+        : Number(full?.meta?.sets?.trainsByDate?.[date]?.rows) || 0
+      const ok = missing === 0 && claim.index === onDisk && claim.index === asPublished
+      if (!ok) mismatch += 1
+      table.push({ kind: mode, date, indexRows: claim.index, fileRows: onDisk, filesMissing: missing, publishedRows: asPublished, complete: claim.complete, ok })
+    }
+  }
   console.log(JSON.stringify({
     days: { buses: published?.buses?.dates || [], trains: Object.keys(published?.meta?.sets?.trainsByDate || {}) },
     files: files.length,
@@ -173,7 +211,13 @@ if (RUNNING) {
     indexChanged,
     bundleBytes: size,
     wrote: process.argv.includes('--write'),
+    table,
+    mismatch,
   }, null, 2))
+  if (mismatch) {
+    console.error(`::error::${mismatch} days do not agree between the bundle's index, its files and the published data`)
+    process.exitCode = 1
+  }
   if (!process.argv.includes('--write') && (copied || indexChanged)) {
     console.error(`::error::the bundle is behind the published data: ${copied} files to copy, index ${indexChanged ? 'stale' : 'current'}`)
     process.exitCode = 1
