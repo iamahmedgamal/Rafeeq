@@ -2,7 +2,8 @@
 
 20 ديسمبر 2026. كل صف مبني على مسار مقروء في الكود: شاشة في `src/admin/`، ومكان بيتكتب فيه، ومكان التطبيق بيقرا منه.
 
-**الرقم: ٨ من ١٦ مجموعة بيانات بتتعدل من الداشبورد ومن غير تحديث، ٤ محتاجة تأكيد، و٤ مقفولة بملف مبني.**
+**الرقم بعد التأكيد بالكود: ١٢ من ١٦ مجموعة بتتعدل من الداشبورد ومن غير تحديث، و٤ مقفولة بملف مبني.**
+(النسخة الأولى من الجرد قالت ٨ و٤ «محتاجة تأكيد»؛ الأربعة اتأكدوا كلهم في ٢٠ ديسمبر، والدليل في القسم اللي تحت.)
 
 ## بتتعدل من الداشبورد (٨)
 
@@ -17,14 +18,14 @@
 | المكاتب والعناوين | `OfficeCatalogSync` · `OfficeCorrectionEditor` | `officesDirectory` | `collection(db,'officesDirectory')` + عدّاد |
 | المدارس والحضانات | `AdminSchools` · `SchoolDirectoryForm` | `schoolsCatalog` | `packClient` / `catalogImport` |
 
-## محتاجة تأكيد (٤) — الشاشة بتكتب، بس مسار القراءة مش متأكد
+## الأربعة اللي كانت «محتاجة تأكيد» — اتأكدوا كلهم (٤)
 
-| المجموعة | الشاشة | اللي اتأكد | الناقص |
-| --- | --- | --- | --- |
-| بطاقة الصلاة | `AdminPrayerCard` | بتكتب عبر `adminApi('/api/account')` | مش متأكد إن التطبيق بيقرا اللي اتكتب من غير تحديث |
-| التقويم الهجري | `AdminHijri` | نفس المسار | نفس الشيء |
-| النقاط والمكافآت | `AdminRewards` | بتكتب عبر `adminApi('/api/community')` | نفس الشيء |
-| قوالب الكروت | `AdminCardsStudio` | بتكتب `settings/cardTemplates` | التطبيق مش بيقرا المستند ده في أي مكان لقيته |
+| المجموعة | السطر اللي بيثبت إن التطبيق بيقرا | الحكم |
+| --- | --- | --- |
+| بطاقة الصلاة | `HomeHub.jsx:53` → `usePublishedConfig('prayerCard', prayerCardBackgrounds)` | ✅ بتتقرا |
+| التقويم الهجري | `main.jsx:55` → `syncEgyptMonths()` → `server/_hijriMonthsStore.js` | ✅ بيتقرا |
+| النقاط والمكافآت | `App.jsx:989` → `remoteCfg?.communityPointsRules` | ✅ بتتقرا |
+| قوالب الكروت | `CardsGallery.jsx:51` → `usePublishedConfig('cardTemplates', publicCardsStudio)` | ✅ بتتقرا |
 
 ## مقفولة بملف مبني (٤)
 
