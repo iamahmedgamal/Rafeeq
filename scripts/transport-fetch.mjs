@@ -131,6 +131,12 @@ if (RUNNING && (!args.date || !/^\d{4}-\d{2}-\d{2}$/.test(args.date))) {
   console.error("--date YYYY-MM-DD is required (the travel date the fares are for)");
   process.exit(2);
 }
+// The index carries today and tomorrow. A past day is refused here rather than read and thrown away, so a wrong
+// --date cannot publish a thin day that no screen marks as thin (Ahmed, 20 Dec 2026).
+if (RUNNING && args.date < new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())) {
+  console.error(`--date ${args.date} has passed: the index carries today and tomorrow only, and a past day cannot be read whole`);
+  process.exit(2);
+}
 const OUT = args.out ? args.out : join(REPO, "app/src/main/assets/data");
 const PACE_MS = Number(args.pace ?? 250);
 const LIMIT = Number(args.limit ?? 0);
@@ -150,6 +156,83 @@ const asReadDay = (value) => {
   return text.slice(0, 10) || READ_AT.slice(0, 10);
 };
 const asReadMoment = (value) => (/T/.test(String(value || "")) ? String(value) : null);
+
+// The index carries today and tomorrow, never a day that has passed (Ahmed, 20 Dec 2026). A past day cannot be read
+// whole - Blue Bus refuses past dates and High Jet answers 422 - so publishing one would put a thin day on the screen
+// with no mark saying it is thin. Today is marked as running where it is shown; yesterday carries no such mark.
+const todayCairo = () => CAIRO_DAY.format(new Date());
+
+/** Drop every day older than today from an index, and keep the header pointing at a day the index still carries. */
+export function prunePastDays(index, today = todayCairo()) {
+  if (!index || typeof index !== "object") return index;
+  const keep = days => (Array.isArray(days) ? days : []).filter(day => String(day) >= today);
+  const buses = index.buses;
+  if (buses && buses.sets && typeof buses.sets === "object") {
+    const dates = keep(buses.dates && buses.dates.length ? buses.dates : Object.keys(buses.sets));
+    const sets = {};
+    for (const day of dates) if (buses.sets[day]) sets[day] = buses.sets[day];
+    buses.dates = dates.filter(day => sets[day]);
+    buses.sets = sets;
+    buses.total = Object.values(sets).reduce((n, set) => n + (Number(set?.total) || 0), 0);
+  }
+  const meta = index.meta || {};
+  if (meta.sets?.busesByDate) {
+    const kept = {};
+    for (const [day, entry] of Object.entries(meta.sets.busesByDate)) if (day >= today) kept[day] = entry;
+    meta.sets.busesByDate = kept;
+  }
+  if (meta.sources) {
+    const kept = {};
+    for (const [day, marks] of Object.entries(meta.sources)) if (day >= today) kept[day] = marks;
+    meta.sources = kept;
+  }
+  if (meta.sets?.trainsByDate) {
+    const kept = {};
+    for (const [day, entry] of Object.entries(meta.sets.trainsByDate)) if (day >= today) kept[day] = entry;
+    meta.sets.trainsByDate = kept;
+  }
+  if (index.trains && typeof index.trains === "object") {
+    const dates = keep(index.trains.dates || []);
+    if (Array.isArray(index.trains.dates)) index.trains.dates = dates;
+    if (index.trains.sets && typeof index.trains.sets === "object") {
+      const kept = {};
+      for (const [day, entry] of Object.entries(index.trains.sets)) if (day >= today) kept[day] = entry;
+      index.trains.sets = kept;
+    }
+    // The header names one day's files, so it has to name a day the index still carries. Left pointing at a pruned day
+    // it would name files that are no longer published, which is the defect the bundle sync exists for.
+    const kept = Object.keys(meta.sets?.trainsByDate || {}).sort();
+    if (!kept.length) {
+      index.trains.origins = [];
+      index.trains.total = 0;
+      if (meta.sets?.trains) meta.sets.trains = { travelDate: "", fetchedAt: "", fetchedFrom: "", fetchedTo: "" };
+    } else {
+      const day = kept[kept.length - 1];
+      const set = meta.sets.trainsByDate[day] || {};
+      // Built from the dated set's own files, never from trains.sets[day].origins: those entries carry the sha256 of the
+      // read that first wrote them, and the header must describe the bytes the index ships now (checked against the file
+      // by check-transport-snapshot).
+      const header = (set.files || []).map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }));
+      index.trains.origins = header.filter(o => o && o.file);
+      index.trains.total = Number(set.rows) || index.trains.origins.reduce((n, o) => n + (Number(o.rows) || 0), 0);
+      if (meta.sets.trains) {
+        meta.sets.trains = { travelDate: day, fetchedAt: set.fetchedAt || "", fetchedFrom: set.fetchedFrom || "", fetchedTo: set.fetchedTo || "", ...(set.fetchedAtIso ? { fetchedAtIso: set.fetchedAtIso } : {}) };
+      }
+      if (index.trains.note) index.trains.note = `قطارات ${day}: ${index.trains.total} صفًّا على ${index.trains.origins.length} نقطة قيام، قراءة ${set.fetchedAt || ''} من obs.enr.gov.eg.`;
+    }
+  }
+  // The bus header describes the widest day it carries, the same rule mergeWebSet uses.
+  if (buses?.dates?.length && meta.sets) {
+    const widest = Object.entries(buses.sets)
+      .map(([day, set]) => [day, Number(set?.total) || 0])
+      .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
+    if (widest) {
+      const own = buses.sets[widest[0]] || {};
+      meta.sets.buses = { travelDate: widest[0], fetchedAt: own.fetchedAt || "", fetchedFrom: own.fetchedFrom || "", fetchedTo: own.fetchedTo || "" };
+    }
+  }
+  return index;
+}
 // When this run started reading. A set carries both ends of its read, because "when did we see this" is a moment and
 // a date cannot answer it: the 21 December rows shipped with the travel date as their fetch time, which was a day
 // that had not happened yet (Ahmed, 20 Dec 2026).
@@ -878,6 +961,7 @@ export async function recordSourceMark(webOut, date, key, mark) {
   index.meta.sources[date] = index.meta.sources[date] || {};
   index.meta.sources[date][key] = { rows: 0, at: mark.at || READ_AT, done: true, ...(mark.absent ? { absent: mark.absent } : {}) };
   applyBusCompleteness(index, date);
+  prunePastDays(index);
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return { written: true };
 }
@@ -968,6 +1052,7 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
       ...(mark.absent ? { absent: mark.absent } : {}),
     };
   }
+  prunePastDays(index);
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return { chunks: origins.length, skipped: "" };
 }

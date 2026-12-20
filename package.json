@@ -7,7 +7,7 @@
     "dev": "vite",
     "build:site": "node scripts/build-web-target.mjs site",
     "build:dashboard": "node scripts/build-web-target.mjs dashboard",
-    "sync:bundle": "node scripts/sync-bundle-transport.mjs --keep-buses 3 --keep-trains 1 --write",
+    "sync:bundle": "node scripts/sync-bundle-transport.mjs --keep-buses 2 --keep-trains 1 --write",
     "build": "npm run sync:bundle && npm run generate:pages && npm run licences && vite build",
     "build:apk": "npm run build && npm run build:check",
     "preview": "vite preview",

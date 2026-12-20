@@ -82,12 +82,17 @@ test('the trains are left alone while the index carries the per-date shape', asy
   assert.deepEqual(Object.keys(after.meta.sets.trainsByDate), ['2026-12-19'], 'the dated sets were rewritten')
 })
 
-test('the patched snapshot carries three dated train sets, and every row is a train', () => {
+test('the patched snapshot carries the dated train sets the index keeps, and every row is a train', () => {
   const index = JSON.parse(read('public/data/transport-prices.index.json'))
   const byDate = index?.meta?.sets?.trainsByDate || {}
-  assert.deepEqual(Object.keys(byDate).sort(), ['2026-12-19', '2026-12-20', '2026-12-21'])
+  // 20 Dec 2026: the index carries today and tomorrow only, so a past day is not here to be pinned. The days are read
+  // from the index and checked to be today's or later, rather than pinned to a list that moves every night.
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+  const days = Object.keys(byDate).sort()
+  assert.ok(days.length >= 1, 'no dated train sets')
+  for (const day of days) assert.ok(day >= today, `${day} has passed and is still in the index`)
   assert.equal(byDate['2026-12-21'].rows, 19924)
-  assert.equal(index.trains.total, 19876, 'the header no longer describes the 19 December set')
+  assert.equal(index.trains.total, byDate[days[days.length - 1]].rows, 'the header describes the newest set it carries')
   const rows = JSON.parse(read('public/data/transportPrices/train/train-1221-01.json'))
   for (const key of ['trainNumber', 'departAr', 'arriveAr', 'durationMinutes', 'trainTypeAr', 'seatsAvailable', 'stopsAr']) {
     assert.ok(key in rows[0], `a train row has no ${key}`)

@@ -3,10 +3,13 @@ import {readFile} from 'node:fs/promises'
 import test from 'node:test'
 import {railKey, railStations, searchRailJourneys} from '../src/utils/railJourneySearch.js'
 
-// 20 Dec 2026: the bundle carries one day of trains and its file names carry the day (train-1221-01.json), so reading
-// the bundle pinned this test to whichever day the build shipped - it broke the day the bundle moved to 21 December.
-// The published set holds every day, and 19 December's file is where these rows were always read from.
-const rows = JSON.parse(await readFile(new URL('../public/data/transportPrices/train/train-01.json', import.meta.url), 'utf8'))
+// 20 Dec 2026: the index carries today and tomorrow and a file name carries its own day, so a fixed name is a name that
+// disappears - this read train-01.json until 19 December left the index. It now takes the first file of the newest dated
+// train set the index carries, so it follows the data instead of pinning one day of it.
+const index = JSON.parse(await readFile(new URL('../public/data/transport-prices.index.json', import.meta.url), 'utf8'))
+const trainDays = Object.keys(index.meta.sets.trainsByDate).sort()
+const newestTrain = index.meta.sets.trainsByDate[trainDays[trainDays.length - 1]]
+const rows = JSON.parse(await readFile(new URL(`../public/data/transportPrices/train/${newestTrain.files[0].name}`, import.meta.url), 'utf8'))
 // The row that carries both stations on its own stop list, which is the case the finder has to answer without a
 // printed fare for the shorter hop.
 const sample = rows.find(row => {

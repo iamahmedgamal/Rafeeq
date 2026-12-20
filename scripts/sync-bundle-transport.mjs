@@ -11,6 +11,7 @@
 //
 // Usage: node scripts/sync-bundle-transport.mjs [--write]
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -108,9 +109,9 @@ export function keepNewest(index, { buses = 0, trains = 0 } = {}) {
   if (out.trains && trainDates.length) {
     const day = trainDates[trainDates.length - 1]
     const set = trainsSet[day] || {}
-    const header = out.trains.sets && out.trains.sets[day] && Array.isArray(out.trains.sets[day].origins)
-      ? out.trains.sets[day].origins
-      : (set.files || []).map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }))
+    // From the dated set's own files, never from trains.sets[day].origins: those entries carry the sha256 of the read that
+    // first wrote them, and the header has to describe the bytes the index ships.
+    const header = (set.files || []).map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }))
     const origins = header.filter(o => o && o.file)
     const rows = Number(set.rows) || origins.reduce((n, o) => n + (Number(o.rows) || 0), 0)
     const sets = {}
@@ -167,6 +168,16 @@ if (RUNNING) {
   }
 
   const next = mergedBundleIndex(bundle, published)
+  // The bundled chunks are minified copies, so a sha256 taken from the published file describes bytes that are not in
+  // the bundle. Every train entry the bundle ships is stamped with the hash of the bytes actually next to it.
+  const stamp = name => {
+    const file = path.join(DST_DIR, 'train', name)
+    return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
+  }
+  for (const origin of next.trains?.origins || []) if (origin?.file) origin.sha256 = stamp(origin.file)
+  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) {
+    for (const f of set?.files || []) if (f?.name) f.sha256 = stamp(f.name)
+  }
   const indexChanged = JSON.stringify(next) !== JSON.stringify(bundle)
   if (process.argv.includes('--write')) {
     writeFileSync(DST_INDEX, JSON.stringify(next, null, 1) + '\n', 'utf8')
