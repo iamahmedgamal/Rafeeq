@@ -560,7 +560,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         </div>}
       </div>})()}
           <div className="flex items-center justify-between gap-3 text-xs">
-            <Report s={cur}/>
+            <Report s={cur} lang={lang}/>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),ts('خلاصة ')+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink">{ts('شارك المصلحة على واتساب')}</button>
@@ -1252,16 +1252,16 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
   </div>
 }
 
-function Report({s}){
+function Report({s,lang='ar'}){
   const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
   // The button is disabled while the field is empty. Before, pressing it with nothing typed returned early and
   // said nothing at all - no request, no write, no status line - so a reader pressed again and could not tell
   // whether a blank report had been filed. The guard stays as the last line of defence.
   const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}const ua=navigator.userAgent||'';const appType=isNative()?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)';const androidMatch=ua.match(/Android\s+([0-9.]+)(?:;\s*([^;)]+))?/i);const deviceModel=androidMatch?`Android ${androidMatch[1]}${androidMatch[2]?' · '+androidMatch[2].replace(/Build\/.*/i,'').trim():''}`:/iPhone|iPad/i.test(ua)?'آيفون iOS':/Windows/i.test(ua)?'كمبيوتر Windows':'متصفح ويب';const payload={text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,country,countryName,city,appType,appVersion:await ticketAppVersion(),deviceModel,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()}
     if(u.isAnonymous){await writeTicket({db,payload,anonUid:u.uid+'_'+Math.floor(Date.now()/864e5)})}else{await writeTicket({db,payload})}
-    setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch(e){setSt(e?.code==='permission-denied'?'وصلت لحد البلاغات المتاح النهارده. تقدر تبعت بلاغ تاني بكرة، أو سجّل دخولك بحساب Google.':(failureText(e, 'ar', 'مقدرناش نوصّل البلاغ دلوقتي. حاول تاني بعد شوية.')))}}
-  return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
-    {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400" onClick={send} disabled={!t.trim()}>إرسال</button></div>}
+    setSt(homeProfileText(lang, "تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا."));setT('');setO(false)}catch(e){setSt(e?.code==='permission-denied'?homeProfileText(lang, "وصلت لحد البلاغات المتاح النهارده. تقدر تبعت بلاغ تاني بكرة، أو سجّل دخولك بحساب Google."):(failureText(e, lang, homeProfileText(lang, "مقدرناش نوصّل البلاغ دلوقتي. حاول تاني بعد شوية."))))}}
+  return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>{homeProfileText(lang, "بلّغ عن غلطة في المعلومة")}</button>}
+    {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder={homeProfileText(lang, "إيه الغلطة اللي لاحظتها؟")} value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400" onClick={send} disabled={!t.trim()}>{homeProfileText(lang, "إرسال")}</button></div>}
     {st&&<p className="text-xs">{st}</p>}</div>
 }
 
@@ -1454,9 +1454,9 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
   },[receiptKey,receiptTicketId])
   const create=async()=>{
     if(pending.current)return
-    if(!f.name.trim()||!f.email.includes('@')||!f.text.trim()){setSt('اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
+    if(!f.name.trim()||!f.email.includes('@')||!f.text.trim()){setSt(homeProfileText(lang, "اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك"));return}
     pending.current=true;setBusy(true);setSt('')
-    try{const c=await ensureAuth();if(c.isAnonymous){setSt('سجّل دخولك بحساب Google الأول عشان تقدر تواصل مع فريق رفيق.');pending.current=false;setBusy(false);return}let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}
+    try{const c=await ensureAuth();if(c.isAnonymous){setSt(homeProfileText(lang, "سجّل دخولك بحساب Google الأول عشان تقدر تواصل مع فريق رفيق."));pending.current=false;setBusy(false);return}let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}
       const ua=navigator.userAgent||''
       const isApk=isNative()
       const appType=isApk?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)'
@@ -1467,31 +1467,31 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
       const screenRes=typeof window!=='undefined'&&window.screen?`${window.screen.width}x${window.screen.height}`:''
       const r=await writeTicket({db,payload:{text:f.text.trim(),kind:f.kind,serviceId:'suggestion',serviceName:f.kind,uid:c.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),ip,country,countryName,city,timezone:tz,appType,appVersion:await ticketAppVersion(),deviceModel,screenRes,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()}})
       setF({...f,text:''});setNw(false);setSt('');setSel(r.id)
-    }catch{setSt('مقدرناش نوصّل الرسالة دلوقتي. حاول تاني بعد شوية.')}finally{pending.current=false;setBusy(false)}}
+    }catch{setSt(homeProfileText(lang, "مقدرناش نوصّل الرسالة دلوقتي. حاول تاني بعد شوية."))}finally{pending.current=false;setBusy(false)}}
   const reply=async()=>{const text=draft.trim();if(pending.current||!text||!canReplyToTicket(cur))return
     pending.current=true;setBusy(true);setSt('')
     try{
       await writeTicketReply({db,ticketId:cur.id,text});setDraft('')
-    }catch{setSt('الرسالة ما اتحفظتش. النص لسه موجود، اتأكد من الاتصال وحاول تاني.')}finally{pending.current=false;setBusy(false)}}
+    }catch{setSt(homeProfileText(lang, "الرسالة ما اتحفظتش. النص لسه موجود، اتأكد من الاتصال وحاول تاني."))}finally{pending.current=false;setBusy(false)}}
   const box='rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700 w-full'
   if(cur)return <div className="space-y-3">
-    <div className={cardCls+' flex items-center gap-2'}><button disabled={busy} onClick={()=>{setSel(null);setSt('')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?'بلاغ: '+cur.serviceName:(cur.kind?ticketKindLabel(cur.kind):'رسالة')}</h2><StatusBadge {...getTicketStatusMeta(cur.status)}/></div>
+    <div className={cardCls+' flex items-center gap-2'}><button disabled={busy} onClick={()=>{setSel(null);setSt('')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">{homeProfileText(lang, "رجوع")}</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?homeProfileText(lang, "بلاغ: {name}", {name:cur.serviceName}):homeProfileText(lang, cur.kind?ticketKindLabel(cur.kind):'رسالة')}</h2><StatusBadge {...getTicketStatusMeta(cur.status)} label={homeProfileText(lang, getTicketStatusMeta(cur.status).label)}/></div>
     <div className={cardCls+' flex flex-col gap-2'}>
-      {receiptKey&&receiptErrors.has(receiptKey)&&<p role="status" className="text-xs text-red-600">علامة القراءة ما اتحفظتش، من غير تغيير حالة التذكرة.<button onClick={()=>setReceiptRevision(value=>value+1)} className="ms-2 font-bold underline">إعادة حفظ علامة القراءة</button></p>}
-      {threadState==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل الردود…</p>}
-      {threadState==='cached'&&<p role="status" className="text-xs text-slate-500">الردود من النسخة المحفوظة، ولسه ما اتأكدتش من السيرفر.</p>}
-      {threadState==='error'&&<p role="status" className="text-xs text-red-600">الردود ما اتحمّلتش بالكامل.<button onClick={()=>setThreadRevision(value=>value+1)} className="ms-2 font-bold underline">حاول تاني</button></p>}
-      {thread.length>=MESSAGES_PAGE&&<p role="status" className="text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {MESSAGES_PAGE} رد بس، والردود الأقدم من كده مش ظاهرة هنا.</p>}
+      {receiptKey&&receiptErrors.has(receiptKey)&&<p role="status" className="text-xs text-red-600">{homeProfileText(lang, "علامة القراءة ما اتحفظتش، من غير تغيير حالة التذكرة.")}<button onClick={()=>setReceiptRevision(value=>value+1)} className="ms-2 font-bold underline">{homeProfileText(lang, "إعادة حفظ علامة القراءة")}</button></p>}
+      {threadState==='loading'&&<p role="status" className="text-xs text-slate-500">{homeProfileText(lang, "جاري تحميل الردود…")}</p>}
+      {threadState==='cached'&&<p role="status" className="text-xs text-slate-500">{homeProfileText(lang, "الردود من النسخة المحفوظة، ولسه ما اتأكدتش من السيرفر.")}</p>}
+      {threadState==='error'&&<p role="status" className="text-xs text-red-600">{homeProfileText(lang, "الردود ما اتحمّلتش بالكامل.")}<button onClick={()=>setThreadRevision(value=>value+1)} className="ms-2 font-bold underline">{homeProfileText(lang, "حاول تاني")}</button></p>}
+      {thread.length>=MESSAGES_PAGE&&<p role="status" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{lang==='en' ? homeProfileText(lang, "بينعرض آخر {count} رد بس، والردود الأقدم من كده مش ظاهرة هنا.", {count:MESSAGES_PAGE}) : <>بينعرض آخر {MESSAGES_PAGE} رد بس، والردود الأقدم من كده مش ظاهرة هنا.</>}</p>}
       {[{by:'user',text:cur.text,ts:cur.ts},...(cur.reply?[{by:'staff',text:cur.reply}]:[]),...thread].map((x,i)=><div key={x.id||i} className={'flex max-w-[85%] flex-col gap-0.5 '+(x.by==='staff'?'self-start':'self-end')}>
         <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(x.by==='staff'?'bg-slate-100 dark:bg-slate-700':'bg-brand text-white')}>{x.text}</div>
-        <span className="px-1 text-xs text-slate-500">{x.by==='staff'?'فريق رفيق':'أنت'} {tAgo(x.ts)}</span></div>)}
+        <span className="px-1 text-xs text-slate-500">{x.by==='staff'?homeProfileText(lang, "فريق رفيق"):homeProfileText(lang, "أنت")} {tAgo(x.ts)}</span></div>)}
       {!canReplyToTicket(cur)&&<div className="mt-2 rounded-2xl border border-softgray bg-cream p-3 text-center text-xs dark:border-night-line dark:bg-night">
-        <p className="font-semibold text-ink dark:text-softgray">تم إغلاق هذه التذكرة مع حفظ سجل المحادثة بالكامل.</p>
-        <button onClick={()=>{setSel(null);setNw(true)}} className="mt-2 rounded-xl bg-brand px-4 py-1.5 text-xs font-bold text-white">فتح تذكرة جديدة</button>
+        <p className="font-semibold text-ink dark:text-softgray">{homeProfileText(lang, "تم إغلاق هذه التذكرة مع حفظ سجل المحادثة بالكامل.")}</p>
+        <button onClick={()=>{setSel(null);setNw(true)}} className="mt-2 rounded-xl bg-brand px-4 py-1.5 text-xs font-bold text-white">{homeProfileText(lang, "فتح تذكرة جديدة")}</button>
       </div>}
     </div>
     {st&&<p role="status" className="text-xs text-red-600">{st}</p>}
-    {canReplyToTicket(cur)&&<div className="flex gap-2"><input disabled={busy} maxLength={900} className={box} placeholder="اكتب رسالتك..." value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button disabled={busy||!draft.trim()} onClick={reply} className="shrink-0 rounded-xl bg-brand px-5 text-sm font-bold text-white">{busy?'جاري الإرسال…':'إرسال'}</button></div>}
+    {canReplyToTicket(cur)&&<div className="flex gap-2"><input disabled={busy} maxLength={900} className={box} placeholder={homeProfileText(lang, "اكتب رسالتك...")} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button disabled={busy||!draft.trim()} onClick={reply} className="shrink-0 rounded-xl bg-brand px-5 text-sm font-bold text-white">{busy?homeProfileText(lang, "جاري الإرسال…"):homeProfileText(lang, "إرسال")}</button></div>}
   </div>
   return <div className="space-y-3">
     <div className={cardCls+' flex items-center justify-between gap-2'}>
@@ -1501,29 +1501,29 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
     {sug&&<SuggestionSheet open onClose={()=>setSug(false)} onSent={()=>setSugSent(n=>n+1)} initialType="general" lang={lang}/>}
     <MySuggestions uid={u?.uid} lang={lang} refreshKey={sugSent}/>
     <div className={cardCls+' flex items-center justify-between gap-2'}>
-      <div><h2 className="flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>تواصل معانا</h2><p className="text-xs text-slate-500 dark:text-slate-400">اقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.</p></div>
-      <button disabled={busy} onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>
+      <div><h2 className="flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>{homeProfileText(lang, "تواصل معانا")}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{homeProfileText(lang, "اقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.")}</p></div>
+      <button disabled={busy} onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{nw?homeProfileText(lang, "إلغاء"):'رسالة جديدة'}</button>
     </div>
     {nw&&<div className={cardCls+' space-y-2.5'}>
-      <select disabled={busy} className={box} value={f.kind} onChange={e=>setF({...f,kind:e.target.value})}>{['اقتراح خدمة','مشكلة في التطبيق','معلومة غلط','استفسار','أخرى'].map(k=><option key={k}>{k}</option>)}</select>
-      <input disabled={busy} className={box} placeholder="اسمك" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>
-      <input disabled={busy} className={box} dir="ltr" placeholder="البريد الإلكتروني" value={f.email} onChange={e=>setF({...f,email:e.target.value})}/>
-      <textarea disabled={busy} className={box} rows={4} maxLength={900} placeholder="اكتب رسالتك..." value={f.text} onChange={e=>setF({...f,text:e.target.value})}/>
-      <button disabled={busy} onClick={create} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{busy?'جاري الإرسال…':'إرسال'}</button>
+      <select disabled={busy} className={box} value={f.kind} onChange={e=>setF({...f,kind:e.target.value})}>{['اقتراح خدمة','مشكلة في التطبيق','معلومة غلط','استفسار','أخرى'].map(k=><option key={k} value={k}>{homeProfileText(lang, k)}</option>)}</select>
+      <input disabled={busy} className={box} placeholder={homeProfileText(lang, "اسمك")} value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>
+      <input disabled={busy} className={box} dir="ltr" placeholder={homeProfileText(lang, "البريد الإلكتروني")} value={f.email} onChange={e=>setF({...f,email:e.target.value})}/>
+      <textarea disabled={busy} className={box} rows={4} maxLength={900} placeholder={homeProfileText(lang, "اكتب رسالتك...")} value={f.text} onChange={e=>setF({...f,text:e.target.value})}/>
+      <button disabled={busy} onClick={create} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{busy?homeProfileText(lang, "جاري الإرسال…"):homeProfileText(lang, "إرسال")}</button>
       {st&&<p className="text-xs font-semibold text-red-600">{st}</p>}
     </div>}
     {tickets.map(x=><button key={x.id} disabled={busy} onClick={()=>{setSel(x.id);setSt('')}} className={cardCls+' flex w-full items-start justify-between gap-2 text-right'}>
-      <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind?ticketKindLabel(x.kind):'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
-      <div className="shrink-0 text-left text-xs text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
+      <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?homeProfileText(lang, "بلاغ: {name}", {name:x.serviceName}):homeProfileText(lang, x.kind?ticketKindLabel(x.kind):'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
+      <div className="shrink-0 text-left text-xs text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?homeProfileText(lang, "تم الرد"):x.status==='closed'?homeProfileText(lang, "مقفولة"):homeProfileText(lang, "قيد المراجعة")}</div>
     </button>)}
-    {capped&&hasOlder&&<p role="status" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {MESSAGES_PAGE} تذاكر بس، والأقدم من كده مش ظاهر هنا.</p>}
-    {hasOlder&&<button type="button" disabled={olderBusy} onClick={loadOlder} className={cardCls+' w-full text-center text-xs font-bold text-nile disabled:opacity-60 dark:text-white'}>{olderBusy?'بيتحمّل…':'اعرض التذاكر الأقدم'}</button>}
+    {capped&&hasOlder&&<p role="status" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{lang==='en' ? homeProfileText(lang, "بينعرض آخر {count} تذاكر بس، والأقدم من كده مش ظاهر هنا.", {count:MESSAGES_PAGE}) : <>بينعرض آخر {MESSAGES_PAGE} تذاكر بس، والأقدم من كده مش ظاهر هنا.</>}</p>}
+    {hasOlder&&<button type="button" disabled={olderBusy} onClick={loadOlder} className={cardCls+' w-full text-center text-xs font-bold text-nile disabled:opacity-60 dark:text-white'}>{olderBusy?homeProfileText(lang, "بيتحمّل…"):homeProfileText(lang, "اعرض التذاكر الأقدم")}</button>}
     {olderError&&<p role="alert" className="px-1 text-xs font-semibold text-red-600">{olderError}</p>}
-    {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}
-    {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
-    {listState==='error'&&<ErrorState title="سجل المحادثات ما اتحمّلش من السيرفر." description="مفيش تأكيد إن القائمة كاملة. جرّب تحميلها تاني." onRetry={retryTickets} lang={lang}/>}
-    {listState==='signed-out'&&<p role="status" className={cardCls+' text-sm'}>سجل المحادثات مش متاح قبل تسجيل الدخول.</p>}
-    {!tickets.length&&!nw&&listState==='ready'&&<EmptyState title="لسه مفيش محادثات." description="ابعتلنا أي حاجة على بالك، ورد رفيق بيوصلك هنا." action={<button type="button" onClick={()=>{setSel(null);setNw(true)}} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">رسالة جديدة</button>}/>}
+    {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>{homeProfileText(lang, "جاري تحميل سجل المحادثات…")}</p>}
+    {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>{homeProfileText(lang, "المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.")}</p>}
+    {listState==='error'&&<ErrorState title={homeProfileText(lang, "سجل المحادثات ما اتحمّلش من السيرفر.")} description={homeProfileText(lang, "مفيش تأكيد إن القائمة كاملة. جرّب تحميلها تاني.")} onRetry={retryTickets} lang={lang}/>}
+    {listState==='signed-out'&&<p role="status" className={cardCls+' text-sm'}>{homeProfileText(lang, "سجل المحادثات مش متاح قبل تسجيل الدخول.")}</p>}
+    {!tickets.length&&!nw&&listState==='ready'&&<EmptyState title={homeProfileText(lang, "لسه مفيش محادثات.")} description={homeProfileText(lang, "ابعتلنا أي حاجة على بالك، ورد رفيق بيوصلك هنا.")} action={<button type="button" onClick={()=>{setSel(null);setNw(true)}} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">{homeProfileText(lang, "رسالة جديدة")}</button>}/>}
   </div>
 }
 
@@ -1548,9 +1548,9 @@ function useKeyboardOpen(){
   return open
 }
 
-function Inbox({msgs,onOpenMsg,onLoadOlder,hasOlder}){
+function Inbox({msgs,onOpenMsg,onLoadOlder,hasOlder,lang='ar'}){
   return <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-    <h2 className="mb-3 text-sm font-extrabold text-nile dark:text-white">رسائل وإشعارات من رفيق</h2>
+    <h2 className="mb-3 text-sm font-extrabold text-nile dark:text-white">{homeProfileText(lang, "رسائل وإشعارات من رفيق")}</h2>
     {msgs.length?<div className="divide-y divide-slate-200/80 dark:divide-night-line">{msgs.map((x,i)=>{
       const isActionable=!!(x.postId||x.targetTab||String(x.from||'').startsWith('community'))
       return <button type="button" key={x.id||i} onClick={()=>onOpenMsg?.(x)} className={'flex w-full items-start justify-between gap-3 py-3 text-right transition '+(isActionable?'cursor-pointer hover:bg-paper/70 active:scale-[0.99] dark:hover:bg-night/60 rounded-xl px-2':'px-1')}>
@@ -1563,10 +1563,10 @@ function Inbox({msgs,onOpenMsg,onLoadOlder,hasOlder}){
       </button>
     })}</div>:<div className="flex flex-col items-center gap-2 px-2 py-8 text-center">
       <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><Bell size={20}/></span>
-      <p className="text-xs font-bold text-nile dark:text-white">مفيش رسائل أو إشعارات دلوقتي.</p>
-      <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">هتلاقي هنا تنبيهات المواقيت والتحديثات وردود رفيق على رسائلك.</p>
+      <p className="text-xs font-bold text-nile dark:text-white">{homeProfileText(lang, "مفيش رسائل أو إشعارات دلوقتي.")}</p>
+      <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">{homeProfileText(lang, "هتلاقي هنا تنبيهات المواقيت والتحديثات وردود رفيق على رسائلك.")}</p>
     </div>}
-    {onLoadOlder&&hasOlder&&<button type="button" onClick={onLoadOlder} className="mt-3 w-full rounded-xl border border-line py-2 text-xs font-bold text-nile transition hover:bg-paper dark:border-night-line dark:text-white dark:hover:bg-night">تحميل الرسائل الأقدم</button>}
+    {onLoadOlder&&hasOlder&&<button type="button" onClick={onLoadOlder} className="mt-3 w-full rounded-xl border border-line py-2 text-xs font-bold text-nile transition hover:bg-paper dark:border-night-line dark:text-white dark:hover:bg-night">{homeProfileText(lang, "تحميل الرسائل الأقدم")}</button>}
   </div>
 }
 
@@ -2409,7 +2409,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
       {['services','transit','schools','abroad'].includes(tab)&&<IndependenceBanner lang={lang} className="mt-6"/>}
       {tab==='goals'&&<Goals lang={lang}/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
-      {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}} onLoadOlder={inbox.loadOlder} hasOlder={inbox.hasOlder}/></div>}
+      {tab==='inbox'&&<div className="space-y-3"><Inbox lang={lang} msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}} onLoadOlder={inbox.loadOlder} hasOlder={inbox.hasOlder}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry} capped={ticketSource.capped} hasOlder={ticketSource.hasOlder} loadOlder={ticketSource.loadOlder} olderBusy={ticketSource.olderBusy} olderError={ticketSource.olderError} lang={lang}/>}
       {/* Ahmed, 9 Dec (17:11 video): «الصفحة البيضاء «اسأل رفيق» تتشال». The ask tab drew a white card under the
           sheet for no reason; openPortal('ask') already opens the sheet through autoOpen, and the sheet covers the

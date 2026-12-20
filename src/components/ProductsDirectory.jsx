@@ -514,7 +514,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         <div className="grid grid-cols-2 gap-2">
       <button className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-2 py-2 text-center text-xs font-bold leading-tight text-white" type="button" onClick={()=>{setScanChoices(null);setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><span className="min-w-0"><Camera className="me-1 inline align-[-2px]" size={15} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</span></button>
       <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
-      <button className="rf-tap min-h-11 w-full rounded-xl border border-line px-2 py-2 text-center text-xs font-bold leading-tight text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
+      <button className="rf-tap min-h-11 w-full rounded-xl border border-line px-2 py-2 text-center text-xs font-bold leading-tight text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>{psa(lang, "اختار صورة باركود")}</button>
     </div>
     {scanChoices&&<div className="space-y-2 rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 dark:border-amber-900/50 dark:bg-amber-950/30">
       <p className="text-xs font-bold text-amber-900 dark:text-amber-100">{tr(tx('products-scan-ambiguous-title'),'More than one product in the frame')}</p>
