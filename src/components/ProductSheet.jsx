@@ -78,9 +78,9 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
             {(brandRuled || badgeAr || badgeEn) && <span className={'rounded-full px-2.5 py-0.5 font-bold ' + tone}>{brandRuled ? tr('الحكم على العلامة', 'Brand verdict') : (en ? badgeEn : badgeAr)}</span>}
           </div>
-          {/* Two states, two sentences. «This does not mean it is not boycotted» read as the verdict cancelling itself:
-              a person left the sheet knowing nothing, and a sentence that undoes a verdict is worse than no sentence.
-              What is true in each case is said plainly, and the product stays visible either way (Ahmed, 20 Dec 2026). */}
+          {/* Two states, two sentences. The line that used to sit here undid the verdict beside it: a person left the
+              sheet knowing nothing, and a sentence that cancels a verdict is worse than no sentence. What is true in
+              each case is said plainly, and the product stays visible either way (Ahmed, 20 Dec 2026). */}
           {classification === 'unknown' && !brandRuled && <p className="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{
             row.brand
               ? tr('العلامة دي مش في مرجع المقاطعة اللي بنتبعه.', 'This brand is not in the boycott reference we follow.')
