@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { brandDataHash, canonicalJson, normalizeBrandAliasesDocument, normalizeBrandLogosDocument, normalizeBrandDataVersion, brandDataWanted } from '../src/utils/brandDataDocuments.js'
+import { BRAND_ALIASES } from '../src/data/brandAliases.js'
+
+test('the hash is the same for the same data, whatever the key order', () => {
+  assert.equal(brandDataHash({ a: 1, b: [1, 2] }), brandDataHash({ b: [1, 2], a: 1 }))
+  assert.notEqual(brandDataHash({ a: 1 }), brandDataHash({ a: 2 }))
+  assert.match(brandDataHash({ a: 1 }), /^[0-9a-f]{16}$/)
+  assert.equal(canonicalJson({ b: 1, a: 2 }), '{"a":2,"b":1}')
+})
+
+test('the alias document is the shape the app already has, row by row', () => {
+  const rows = Object.keys(BRAND_ALIASES).slice(0, 5).map(brand => ({ brand, aliases: BRAND_ALIASES[brand] }))
+  const doc = normalizeBrandAliasesDocument({ rows })
+  assert.equal(doc.rows.length, 5)
+  assert.equal(doc.rows[0].brand, rows[0].brand)
+  assert.deepEqual(doc.rows[0].aliases, rows[0].aliases)
+})
+
+test('a doubtful alias document is refused whole', () => {
+  assert.equal(normalizeBrandAliasesDocument(null), null)
+  assert.equal(normalizeBrandAliasesDocument({ rows: [] }), null)
+  assert.equal(normalizeBrandAliasesDocument({ rows: [{ brand: 'a', aliases: [] }] }), null)
+  assert.equal(normalizeBrandAliasesDocument({ rows: [{ brand: 'a', aliases: ['<b>x</b>'] }] }), null)
+  assert.equal(normalizeBrandAliasesDocument({ rows: [{ brand: 'a', aliases: ['x'] }, { brand: 'a', aliases: ['y'] }] }), null)
+})
+
+test('the logo document carries one picture per brand and refuses a row without one', () => {
+  assert.equal(normalizeBrandLogosDocument({ rows: [{ brand: 'pepsi', logo: '/brands/pepsi.png' }] }).rows.length, 1)
+  assert.equal(normalizeBrandLogosDocument({ rows: [{ brand: 'pepsi', logo: '' }] }), null)
+})
+
+test('the version document names both hashes, and a body is wanted only when its hash is there', () => {
+  const version = { aliases: '0123456789abcdef', logos: 'fedcba9876543210', version: 'v1', publishedAt: '2026-12-20T20:00:00Z' }
+  assert.equal(brandDataWanted(version, 'brandAliases'), '0123456789abcdef')
+  assert.equal(brandDataWanted(version, 'brandLogos'), 'fedcba9876543210')
+  assert.equal(brandDataWanted(version, 'brandTiers'), null)
+  assert.equal(brandDataWanted({ aliases: 'not-a-hash' }, 'brandAliases'), null)
+})

@@ -73,3 +73,12 @@ test('the editor is the same shape as the navigation one: preview, then publish 
   const screen = fs.readFileSync(new URL('../src/admin/AdminBrandReference.jsx', import.meta.url), 'utf8')
   assert.match(screen, /<AdminBrandTiers lang=\{lang\} \/>/, 'the brand reference screen carries it')
 })
+
+test('the tier document is a one-shot read on a five-minute window, not a live listener', async () => {
+  const fs = await import('node:fs')
+  const src = fs.readFileSync(new URL('../src/utils/publishedConfig.js', import.meta.url), 'utf8')
+  const oneShot = (src.match(/export const ONE_SHOT_KINDS = Object\.freeze\(\[([^\]]*)\]\)/) || [])[1] || ''
+  assert.match(oneShot, /'brandTiers'/, 'a live listener costs a read every time the screen opens and keeps no offline copy')
+  const shortTtl = (src.match(/export const SHORT_TTL_KINDS = Object\.freeze\(\[([^\]]*)\]\)/) || [])[1] || ''
+  assert.match(shortTtl, /'brandTiers'/, 'a reworded tier should land in minutes, like the tab bar')
+})
