@@ -1250,7 +1250,6 @@ export const BUILTIN=[
     "link": "https://cso.moi.gov.eg/about",
     "sourceUrl": "https://cso.moi.gov.eg/about",
     "sourceTitle": "قطاع الأحوال المدنية: التعريف بالقطاع",
-    "checkedAt": "2026-12-19",
     "docs": [
       "صور بطاقات الزوجين",
       "قسيمة الزواج أو الطلاق",
