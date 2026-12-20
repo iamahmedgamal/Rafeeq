@@ -18,6 +18,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { busOperatorsInWindow, markBusDayComplete } from './transport-fetch.mjs'
 import { expectedBusOperators } from './busOperators.mjs'
+import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
@@ -60,6 +61,7 @@ if (!write) {
   process.exit(0)
 }
 if (changed) {
+  syncDayCopies(index)
   writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n', 'utf8')
   console.log(`wrote ${path.relative(root, INDEX)}`)
 } else {

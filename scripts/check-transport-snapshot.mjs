@@ -16,6 +16,8 @@ import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { compareDayCopies } from './dayRecords.mjs'
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEX = 'public/data/transport-prices.index.json'
 const DIR = 'public/data/transportPrices'
@@ -31,6 +33,11 @@ if (!existsSync(path.join(root, INDEX))) {
 }
 const index = readJson(INDEX)
 const sets = index?.meta?.sets || {}
+// A day is described twice in this file - sets[day] for the web and meta.sets.*ByDate[day] for the native
+// parser - and the two drifted until one of them was read as the truth and reported a defect that was not
+// there (20 Dec 2026). The copies are one record: a differing key, a missing key or a day that only one copy
+// holds is a failure, and the fix is scripts/sync-day-copies.mjs.
+for (const problem of compareDayCopies(index)) fail(`MISMATCH ${problem}`)
 for (const section of ['buses', 'trains']) {
   const set = sets[section]
   if (!set?.travelDate) fail(`meta.sets.${section}.travelDate is missing`)

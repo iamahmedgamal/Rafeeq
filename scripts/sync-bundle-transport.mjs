@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
@@ -177,9 +178,14 @@ if (RUNNING) {
     return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
   }
   for (const origin of next.trains?.origins || []) if (origin?.file) origin.sha256 = stamp(origin.file)
+  // Both descriptions of every day travel with the bundle, and they are one record: trimming one copy and leaving the
+  // other would ship a bundle whose day says two different things depending on who reads it. After the stamping, not
+  // before it: the bundled chunks are different bytes from the published ones, so a sha256 written into the dated copy
+  // alone leaves the two copies of the same day carrying different hashes for the same file.
   for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) {
     for (const f of set?.files || []) if (f?.name) f.sha256 = stamp(f.name)
   }
+  syncDayCopies(next)
   const indexChanged = JSON.stringify(next) !== JSON.stringify(bundle)
   if (process.argv.includes('--write')) {
     writeFileSync(DST_INDEX, JSON.stringify(next, null, 1) + '\n', 'utf8')

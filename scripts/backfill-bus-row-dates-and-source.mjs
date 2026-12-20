@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { carriesRetailerId, stripRetailerId } from '../src/utils/sourceQuery.js'
+import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIR = path.join(root, 'public', 'data', 'transportPrices', 'bus')
@@ -99,7 +100,10 @@ for (const [day, set] of Object.entries(index.buses?.sets || {})) {
   fixSetDates(index.meta?.sets?.busesByDate?.[day])
 }
 fixSetDates(index.meta?.sets?.buses)
-if (setDatesFixed && write) writeFileSync(INDEX_FILE, JSON.stringify(index, null, 1) + '\n', 'utf8')
+if (setDatesFixed && write) {
+  syncDayCopies(index)
+  writeFileSync(INDEX_FILE, JSON.stringify(index, null, 1) + '\n', 'utf8')
+}
 
 for (const [day, stat] of [...byDay.entries()].sort()) {
   console.log(`${day}  files=${stat.files}  rows=${stat.rows}  priceFetchedAt fixed=${stat.dayFixed}  retailer removed=${stat.sourceFixed}`)

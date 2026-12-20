@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { prunePastDays } from './transport-fetch.mjs'
+import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
@@ -51,6 +52,7 @@ if (!write) {
   console.log('dry run: nothing written or deleted (pass --write)')
   process.exit(0)
 }
+syncDayCopies(index)
 writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n', 'utf8')
 for (const rel of orphans) unlinkSync(path.join(DIR, rel))
 console.log(`wrote the index and removed ${orphans.length} unreferenced chunk file(s)`)

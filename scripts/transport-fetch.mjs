@@ -29,6 +29,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
 import { expectedBusOperators } from './busOperators.mjs'
+import { syncDayCopies } from './dayRecords.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(HERE);
@@ -1033,6 +1034,8 @@ export async function recordSourceMark(webOut, date, key, mark) {
   index.meta.sources[date][key] = { rows: 0, at: mark.at || READ_AT, done: true, ...(mark.absent ? { absent: mark.absent } : {}) };
   applyBusCompleteness(index, date);
   prunePastDays(index);
+  // One day, one record: the dated copy and the set are written from the same builder, never independently.
+  syncDayCopies(index);
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return { written: true };
 }
@@ -1124,6 +1127,8 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     };
   }
   prunePastDays(index);
+  // One day, one record: the dated copy and the set are written from the same builder, never independently.
+  syncDayCopies(index);
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return { chunks: origins.length, skipped: "" };
 }
@@ -1197,6 +1202,7 @@ async function main() {
         index.meta.sets.trains = { travelDate: args.date, fetchedAt: READ_AT };
       }
       await mkdir(OUT, { recursive: true });
+      syncDayCopies(index);
       await writeFile(join(OUT, "transportPrices.index.json"), JSON.stringify(index, null, 1) + "\n", "utf8");
     } catch (err) {
       // The rows are still in memory and the next checkpoint tries again; losing a checkpoint is not losing the read.

@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
@@ -53,6 +54,7 @@ if (RUNNING) {
   const days = Object.keys(index.buses?.sets || {})
   console.log(JSON.stringify({ days, missing, changed }, null, 2))
   if (process.argv.includes('--write')) {
+    syncDayCopies(index)
     writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n', 'utf8')
     console.log('written')
   } else if (missing.length) {

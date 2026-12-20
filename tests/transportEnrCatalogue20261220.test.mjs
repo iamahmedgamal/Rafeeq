@@ -137,7 +137,11 @@ test('a written set records when its read started and when it finished', async (
   const midway = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
   const set = midway.buses.sets['2026-12-21']
   assert.match(set.readStartedAt, /^\d{4}-\d{2}-\d{2}T/, 'the set does not say when the read started')
-  assert.equal(set.readFinishedAt, undefined, 'a checkpoint in the middle of a read claims the read finished')
+  // The assertion used to demand `undefined`. It changed on 20 Dec 2026, when a day's two descriptions became one
+  // record with a fixed key set: a key that is not known yet is carried empty, not left out, because a missing key
+  // is what let trains.sets[day] be read as a day with no `complete`. The question is unchanged - a checkpoint in
+  // the middle of a read must not claim the read finished - so it is asked of the value, which is what readers use.
+  assert.ok(!set.readFinishedAt, 'a checkpoint in the middle of a read claims the read finished')
   await writeWebShape(dir, 'bus', '2026-12-21', [row], '2026-12-20T01:39:14+02:00', { key: 'gobus', rows: 1, finished: true })
   const done = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
   assert.match(done.buses.sets['2026-12-21'].readFinishedAt, /^\d{4}-\d{2}-\d{2}T/)

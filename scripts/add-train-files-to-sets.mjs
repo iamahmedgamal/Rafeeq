@@ -12,6 +12,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { markBusDayComplete } from './transport-fetch.mjs'
+import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEXES = ['public/data/transport-prices.index.json', 'src/data/transportPrices.index.json']
@@ -87,6 +88,8 @@ for (const rel of INDEXES) {
   const busSets = index?.buses?.sets && typeof index.buses.sets === 'object' ? index.buses.sets : {}
   markBusDayComplete(busSets)
   if (checkOnly) continue
+  // Both copies of every day are written from one record, never one at a time (scripts/dayRecords.mjs).
+  syncDayCopies(index)
   writeFileSync(full, JSON.stringify(index, null, 1) + '\n', 'utf8')
   wrote = true
   console.log(`${rel}: files listed for ${Object.keys(byDate).join(', ')}`)

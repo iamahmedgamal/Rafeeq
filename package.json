@@ -40,7 +40,9 @@
     "build:check": "node scripts/check-apk-assets.mjs dist",
     "build:check:if-present": "node scripts/check-apk-assets.mjs dist --skip-missing",
     "deploy:check": "node scripts/check-deploy.mjs",
-    "check:audit": "node scripts/audit-data.mjs --check"
+    "check:audit": "node scripts/audit-data.mjs --check",
+    "sync:days": "node scripts/sync-day-copies.mjs",
+    "check:days": "node scripts/sync-day-copies.mjs --check"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^7.0.0",
