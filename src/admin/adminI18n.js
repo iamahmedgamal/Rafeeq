@@ -3,6 +3,7 @@
 // coverage count instead of silently pretending. Arabic remains the default; English is an explicit choice
 // persisted per browser. Screens migrate by passing lang and wrapping their strings with adminText().
 import { ADMIN_EN_APP_CONTENT } from './adminI18nAppContent.js'
+import { ADMIN_EN_APP_NAVIGATION } from './adminI18nAppNavigation.js'
 import { ADMIN_EN_COMMUNITY } from './adminI18nCommunity.js'
 import { ADMIN_EN_RADAR } from './adminI18nRadar.js'
 import { ADMIN_EN_CATALOG_IMPORT } from './adminI18nCatalogImport.js'
@@ -60,6 +61,8 @@ export const ADMIN_EN = {
   'حذف بلاغ الباركود {gtin} نهائي؟ الصف هيتشال من السجل ومفيش تراجع. لو عايز تحتفظ بيه، استخدم «شطبه».': 'Delete the barcode report {gtin} for good? The row leaves the log and nothing brings it back. To keep it, use Discard.',
   // App content screen (AdminAppContent.jsx) and Community screen (AdminCommunity.jsx)
   ...ADMIN_EN_APP_CONTENT,
+  // Navigation editor (AdminAppNavigation.jsx), 20 December 2026
+  ...ADMIN_EN_APP_NAVIGATION,
   ...ADMIN_EN_COMMUNITY,
   // Radar screen (AdminRadar.jsx) and Catalog import screen (AdminCatalogImport.jsx)
   ...ADMIN_EN_RADAR,

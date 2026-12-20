@@ -12,8 +12,15 @@ test('the review says what unlocks the confirm button', () => {
   assert.equal(/المحمّلة \(\{confirmation\.loaded\|\|0\}\) تحت\./.test(src), false, 'it no longer points at a field with the vague word "below"')
 })
 
-test('the confirmation field shows the shape of the answer', () => {
-  assert.match(src, /placeholder=\{String\(confirmation\.loaded\|\|0\)\}/, 'the field carries the expected number as its placeholder')
+// 20 Dec 2026: the placeholder stopped repeating the number. It printed the same figure a second time, in the Latin
+// numeral style, right beside the sentence that already names it in Arabic - two numeral styles for one number on one
+// screen. The question is unchanged and it is not about the placeholder: the field says what it wants, it is still the
+// one the confirm button reads, and the number to type is named where the person reads it.
+test('the confirmation field says what it wants, and the number is named where the person reads it', () => {
+  assert.match(src, /aria-label=\{at\('اكتب عدد سجلات الجمهور للتأكيد'\)\}/, 'the field names itself')
+  assert.match(src, /value=\{typedCount\}/, 'the typed value is what the confirm button compares')
+  assert.equal(/placeholder=\{String\(confirmation\.loaded\|\|0\)\}/.test(src), false, 'the number is not printed a second time in a second numeral style')
+  assert.match(src, /اكتب عدد سجلات الجمهور المحمّلة \(\{loaded\}\) في الخانة الجاية/, 'the instruction still names the number to type')
 })
 
 test('a wrong number says it is wrong instead of leaving the button dead in silence', () => {
