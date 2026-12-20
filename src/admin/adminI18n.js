@@ -638,6 +638,7 @@ export const ADMIN_EN = {
   "إجباري": "Mandatory",
   "بدون إشعار": "Silent",
   "بناء المستخدم الحالي (للمعاينة)": "Current user build (for preview)",
+  "البناء اللي المعاينة بتفترض إن المستخدم عليه. سيبه فاضي يعني بناء واحد قبل المنشور (يعني {build}).": "The build the preview assumes the user is on. Leave it empty for one build before the published one (that is {build}).",
   "البناء اللي المعاينة بتفترض إن المستخدم عليه. سيبه فاضي يعني بناء واحد قبل المنشور.": "The build the preview assumes the user is on. Leave empty for one build before the published one.",
   "أقل بناء مدعوم": "Minimum supported build",
   "أي نسخة أقدم بيظهر لها تحديث إجباري حتى لو الوضع اختياري": "Any older version gets a mandatory update even in optional mode",
