@@ -32,8 +32,9 @@ function microbusRows() {
     title: [clean(row.stand), clean(row.destination)].filter(Boolean).join(' ← '),
     detail: clean(row.via) || clean(row.standArea),
     place: [clean(row.city), clean(row.standArea)].filter(Boolean).join(' · '),
-    // The fare in this table is the source's suggestion, never a price the screen may print as official.
-    fare: row.fareBasis === 'suggested' ? (row.suggestedFareEGP == null ? '' : `${row.suggestedFareEGP} (مقترحة)`) : clean(row.suggestedFareEGP),
+    // A microbus line carries no fare at all now: the official tariff is not what drivers charge, and printing it next to
+    // a line puts a number in front of the customer that they will not pay (Ahmed, 20 Dec 2026).
+    fare: '',
     source: Array.isArray(row.sources) && row.sources.length ? clean(row.sources[0]) : '',
     sourceCount: Array.isArray(row.sources) ? row.sources.length : 0,
     // fareDate is the newspaper's own day, not a day this screen reads: the row carries the day it was verified.
