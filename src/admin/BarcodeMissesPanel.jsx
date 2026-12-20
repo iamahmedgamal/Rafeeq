@@ -88,7 +88,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     {row.name && <bdi dir="auto" className="min-w-0 break-words text-xs font-semibold">{row.name}</bdi>}
     {!row.name && <span className="text-xs text-slate-500 dark:text-slate-400">{at('بلاغ من غير اسم منتج — السجل فيه الباركود والتاريخ بس')}</span>}
     {Number(row.count) > 1 && <span data-testid="miss-count" className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{at('{n} بلاغ',{n:Number(row.count)})}</span>}
-    <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed, lang).inBundle ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700')}>{missLabel(row.gtin, seed, lang).text}</span>
+    <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed, lang).inBundle ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200' : 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200')}>{missLabel(row.gtin, seed, lang).text}</span>
     <span className="text-xs text-slate-500">{row.ts?.toDate ? arDate(row.ts.toDate(),{lang}) : ''}</span>
     <Button size="sm" onClick={loadWatchers} disabled={!!busy}>{at('مستنيين الباركود')}{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
     {!!(watchers[row.gtin] || []).length && canClearWatchers && <>
