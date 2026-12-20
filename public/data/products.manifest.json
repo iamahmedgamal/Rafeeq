@@ -4,7 +4,7 @@
     {
       "source": "src/data/productsSeed.js",
       "rows": 375,
-      "sha256": "318a95112e2ba07c1b8040fc88600cff98a8ced2c60705810a572bdce4c59a5e"
+      "sha256": "f55035ccf65be963efc31bdd8352d946fd78cda9b91efdf17ee94106ff54eef6"
     },
     {
       "source": "src/data/productsOffEgypt.json",
@@ -33,11 +33,11 @@
     }
   ],
   "rawRows": 14273,
-  "uniqueBarcodes": 6670,
-  "rows": 6670,
+  "uniqueBarcodes": 6669,
+  "rows": 6669,
   "counts": {
     "listed": 1377,
-    "reviewed": 3690,
+    "reviewed": 3689,
     "unlisted": 1603
   },
   "verdictBasis": {
@@ -45,9 +45,9 @@
     "decision": 307
   },
   "noVerdictDropped": 0,
-  "brandRecords": 12,
+  "brandRecords": 11,
   "demotedWithoutSource": 0,
-  "noBarcode": 12,
+  "noBarcode": 11,
   "noBarcodeRows": [
     {
       "name": "سبيرو سباتس (مشروب غازي مصري)",
@@ -98,12 +98,6 @@
       "key": "name:spiro-spathis-cola-diet-330ml"
     },
     {
-      "name": "في كولا سوبر صودا (V Cola)",
-      "brand": "V7",
-      "source": "src/data/productsSeed.js",
-      "key": "name:v-super-soda-cola-300ml"
-    },
-    {
       "name": "شوكولاتة كورونا دارك 45 جم",
       "brand": "Corona Chocolate",
       "source": "src/data/productsSeed.js",
@@ -122,7 +116,7 @@
       "key": "name:juhayna-zabado-peach-220g"
     }
   ],
-  "bytes": 1467495,
+  "bytes": 1467324,
   "largestRowBytes": 796,
-  "sha256": "827e1f966f1be7577b9e79dcad1fa62621ef105747aa00e2e8100a72d1816222"
+  "sha256": "f75d646ba46d1082b547decc08a0dfe89e54a66b21d6be9c6cecdc458b97823e"
 }

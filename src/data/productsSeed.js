@@ -205,6 +205,9 @@ export const EGYPT_PRODUCTS_SEED = [
   {
     "name": "في كولا سوبر صودا (V Cola)",
     "nameEn": "V Super Soda Cola 300ml",
+    // The EAN read from the product page itself (Carrefour Egypt, 20 Dec 2026): the page's own product JSON carries
+    // "barcode":"6224011241366". It was the one row the catalogue could only answer by name.
+    "gtin": "6224011241366",
     "source": "https://gourmetegypt.com/beverages/carbonated/v7-sparkling",
     "verifiedAt": "2026-11-20",
     "classification": "reviewed",
