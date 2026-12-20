@@ -132,3 +132,8 @@ test('a transfer already approved on another request is refused by name, before 
   assert.match(result.error, /اتعمد قبل كده/)
   assert.equal(commits, 0)
 })
+
+test('dashboard totals accumulate each currency in cents', () => {
+  const rows = [0.1, 0.2, 34.99].map((amount, i) => ({ currency: i === 2 ? 'EGP' : 'USD', amount, status: 'activated' }))
+  assert.deepEqual(summarizePayments(rows), { EGP: 34.99, USD: 0.3, pendingCount: 0 })
+})

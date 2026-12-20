@@ -6,9 +6,11 @@ export function summarizePayments(requests) {
     if (REVIEW_STATES.includes(status)) totals.pendingCount++
     if (!isTest && (status === 'activated' || status === 'code_sent') && ['EGP', 'USD'].includes(currency)) {
       const value = Number(amount)
-      if (Number.isFinite(value) && value > 0) totals[currency] += value
+      if (Number.isFinite(value) && value > 0) totals[currency] += Math.round(value * 100)
     }
   }
+  totals.EGP /= 100
+  totals.USD /= 100
   return totals
 }
 

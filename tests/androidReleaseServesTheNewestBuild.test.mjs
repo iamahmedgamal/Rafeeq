@@ -48,7 +48,7 @@ test('a newer native build wins even when the verified release carries no publis
   const routes = {
     'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json': { version: '2.11.1', build: 458, packageName: 'eg.rafeeq.app', apkSha256: 'e'.repeat(64), signer: '8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73' },
     'https://api.github.com/repos/iamahmedgamal/Rafeeq-native/releases?per_page=10': [
-      { tag_name: 'r', draft: false, prerelease: false, published_at: '2026-12-19T15:05:48Z', assets: [{ name: 'rafeeq-native-2.11.1-build459.apk', state: 'uploaded', size: 11676858, digest: 'sha256:' + 'f'.repeat(64), browser_download_url: 'https://github.com/iamahmedgamal/Rafeeq-native/releases/download/r/x.apk' }] }
+      { tag_name: 'r', draft: false, prerelease: false, published_at: '2026-12-19T15:05:48Z', assets: [{ name: 'rafeeq-native-2.11.1-build459.apk', state: 'uploaded', size: 11676858, digest: 'sha256:' + 'f'.repeat(64), browser_download_url: 'https://github.com/iamahmedgamal/Rafeeq-native/releases/download/r/rafeeq-native-2.11.1-build459.apk' }] }
     ]
   }
   const fetcher = async url => {
@@ -58,4 +58,12 @@ test('a newer native build wins even when the verified release carries no publis
   const out = await publishedAndroidRelease(fetcher)
   assert.equal(out.build, 459)
   assert.equal(out.sourceRepo, 'Rafeeq-native')
+})
+
+test('a native digest must belong to the exact release and asset', async () => {
+  const row = release('r', '2026-12-19T15:05:48Z', {
+    name: 'rafeeq-native-2.11.1-build459.apk', size: 123, digest: 'sha256:' + 'f'.repeat(64)
+  })
+  row.assets[0].browser_download_url = 'https://github.com/iamahmedgamal/Rafeeq-native/releases/download/r/x.apk'
+  assert.equal(await nativeAndroidRelease(ok([row])), null)
 })

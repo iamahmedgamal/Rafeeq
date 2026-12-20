@@ -94,7 +94,9 @@ export async function nativeAndroidRelease(fetcher = fetch, options = {}) {
     const digest = String(apk.digest || '')
     if (!/^sha256:[a-f0-9]{64}$/.test(digest)) continue
     if (!Number.isInteger(build) || build <= baseline.build) continue
-    if (!/^https:\/\/github\.com\//.test(String(apk.browser_download_url || ''))) continue
+    const tag = String(release.tag_name || '')
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(tag) ||
+        apk.browser_download_url !== 'https://github.com/iamahmedgamal/Rafeeq-native/releases/download/' + tag + '/' + apk.name) continue
     return {
       version, build, packageName: baseline.packageName, apkSha256: digest.slice(7), apkUrl: apk.browser_download_url,
       ...(Number.isInteger(apk.size) && apk.size > 0 ? { size: apk.size } : {}),

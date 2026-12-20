@@ -383,8 +383,9 @@ export default async function handler(req, res) {
 
     // The service the client already matched to the question beats a word-overlap read of the catalog.
     const clientCtx = serviceContextFromClient(service)
-    const fsCtx = clientCtx ? '' : await loadVerifiedServicesContext(base, fsHeaders, cleanQ)
-    const combinedCtx = clientCtx || fsCtx
+    const transit = clientCtx ? null : (await import('../server/_routeIndex.js')).routeContext(cleanQ)
+    const fsCtx = clientCtx || transit ? '' : await loadVerifiedServicesContext(base, fsHeaders, cleanQ)
+    const combinedCtx = clientCtx || transit?.text || fsCtx
 
     const cleanHistory = sanitizeHistory(history)
     const cacheKey = crypto.createHash('sha256').update(sanitizeAiQuestion(cleanQ).toLowerCase() + '|' + combinedCtx + '|' + JSON.stringify(cleanHistory)).digest('hex')
@@ -416,13 +417,13 @@ export default async function handler(req, res) {
         uid: ownerId || uid || '',
         question: cleanQ,
         answer,
-        searched: ctx
+        searched: transit ? "دليل خطوط المواصلات" : ctx
           ? `بيانات الخدمات الموثقة المطابقة للسؤال (${ctx.length} حرف) — مفيش فيها الإجابة`
           : 'بيانات الخدمات الموثقة: مفيش أي مطابقة للسؤال',
-        searchedKind: ctx ? 'matched-no-answer' : 'no-match',
+        ...(transit ? { searchedKind: '' } : { searchedKind: ctx ? 'matched-no-answer' : 'no-match' }),
         missing: split.missing,
         conversationId: convId || '',
-        source: '',
+        source: transit ? 'Rafeeq · transit.js' : '',
       })
       if (filed) await patchFields(base, `suggestions/${encodeURIComponent(filed.id)}`, { ...filed.doc, id: filed.id }, fsHeaders, { mustExist: false }).catch(() => null)
     }

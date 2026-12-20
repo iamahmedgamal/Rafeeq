@@ -28,7 +28,7 @@ export function cleanPricingPatch(input = {}) {
   const patch = {}
   for (const key of PRICING_AMOUNT_KEYS) {
     const value = Number(input[key])
-    if (!Number.isFinite(value) || value <= 0 || value > 100000) return { error: 'كل الأسعار لازم تكون أرقام موجبة.' }
+    if (!Number.isFinite(value) || value < 0.01 || value > 100000) return { error: 'كل الأسعار لازم تكون أرقام موجبة.' }
     patch[key] = Math.round(value * 100) / 100
   }
   patch.showPlans = input.showPlans === true
