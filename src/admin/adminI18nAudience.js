@@ -6,6 +6,11 @@
 // title 'رفيق', the audit action 'إرسال رسالة' and its detail) and are not keys here; the stored
 // kind/category/targetTab codes are translated only at display in the review modal.
 export const ADMIN_EN_AUDIENCE = {
+  "وقت الظهور (اختياري)": "Show at (optional)",
+  "وقت ظهور الإشعار": "When the announcement appears",
+  "المجدول بيظهر في صندوق الوارد داخل التطبيق في وقته، من غير Push: خدمة الإشعارات مالهاش طابور، فالصف بيتكتب دلوقتي والتطبيق بيعرضه لما الوقت يوصل.": "A scheduled row appears in the in-app inbox at its time, with no push: the notification service has no queue, so the row is written now and the app shows it when the time arrives.",
+  "مجدولة لـ {when} — الصف بيتكتب دلوقتي والتطبيق بيعرضه في وقته، من غير بناء أو نشر.": "Scheduled for {when} - the row is written now and the app shows it at its time, with no build or deploy.",
+  "وقت الجدولة مش مقروء. اكتب تاريخ ووقت صحيحين.": "The schedule time is not readable. Enter a valid date and time.",
   "عرض المزيد من النتائج المحمّلة ({left})": "Show more loaded results ({left} remaining)",
   "محمّل {loaded} من {total} — بترتيب المعرّف": "Loaded {loaded} of {total} — ordered by ID",
   "تاريخ لاحق لوقت الشاشة": "Date later than the screen clock",
