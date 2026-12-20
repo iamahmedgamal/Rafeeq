@@ -48,21 +48,21 @@ export const FIRST_PARTY_BRAND_LOGOS = {
     "guidelines": null
   },
   "papajohns": {
-    "src": "/brand-logos/firstparty-papajohns.png",
+    "src": "/brand-logos/search-papajohns.png",
     "srcLight": "/brand-logos/ink-papajohns.png",
     "srcDark": "/brand-logos/white-papajohns.png",
     "title": "Papa John's",
-    "source": "https://www.papajohnsegypt.com/images/papalogo.png",
+    "source": "https://cdn.freebiesupply.com/logos/large/2x/papa-johns-pizza-1-logo-png-transparent.png",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
-    "retrievedAt": "2026-11-22",
+    "retrievedAt": "2026-12-20",
     "background": "#123F46",
-    "originalSha256": "c277187f7dc0eda5784fcfbe9810dcd6a562236253aabc2fd066748d7990fe96",
-    "displaySha256": "42b8febac64727c7637d205f4f446d0bab1e46e3e79d7f94f5863a6e7953bcfb",
-    "transformation": "Cropped only transparent or white outer padding; original colors preserved",
+    "originalSha256": "0daf947013472e0b28f44f84283e443c0a80b63922bb0422988b908a97260326",
+    "displaySha256": "2a25f4c50761c87147a83cdba1bbd0a45a047db5c1295319a91ae22be2b4ecdd",
+    "transformation": "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved",
     "guidelines": null
   },
   "dominos": {

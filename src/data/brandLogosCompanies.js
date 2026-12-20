@@ -30,27 +30,24 @@ export const COMPANY_BRAND_LOGOS = {
     "intermediateRenderSha256": "6668ccc955be0c76218485ae169d2c8287060eeedce70408f87c6717089f4096"
   },
   "domty": {
-    "src": "/brand-logos/company-domty.webp",
+    "src": "/brand-logos/search-domty.png",
     "srcLight": "/brand-logos/ink-domty.png",
     "srcDark": "/brand-logos/white-domty.png",
     "title": "Domty",
-    "source": "https://domty.org/wp-content/uploads/2026/05/Domty-Logo-White.png",
+    "source": "https://s3-symbol-logo.tradingview.com/arabian-food-industries-domty--600.png",
     "identitySource": "https://domty.org/about-us/",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
-    "retrievedAt": "2026-11-22",
+    "retrievedAt": "2026-12-20",
     "background": "#083da0",
-    "originalSha256": "53e4231bed4eea8a9c0ea951a332872a88059b0292bb402296db959c4985e588",
-    "displaySha256": "c71c49200800726b997bdbd8d89950a31183335d563d49acd269cd6c02fa78c4",
-    "transformation": "Resized proportionally to a maximum 320px using Lanczos, without recoloring; Lossless WebP encoding; decoded visible pixels checked against the prepared image on white and black",
+    "originalSha256": "e034c60734e44c90e8f1782de9159e19968787d417593aead6f249c774cc1dda",
+    "displaySha256": "f4a866f5e5b612d70b7960f80b2e9301d8d00ba1571e9c77deeed1cb4842dbc7",
+    "transformation": "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved",
     "displayNotes": [],
-    "originalDimensions": [
-      500,
-      154
-    ],
+    "originalDimensions": [600, 600],
     "displayDimensions": [
       320,
       99

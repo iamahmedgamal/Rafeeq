@@ -125,20 +125,20 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "papia": {
-    "src": "/brand-logos/batch2-papia-trim.png",
+    "src": "/brand-logos/search-papia.png",
     "background": "#ffffff",
     "title": "Papia",
-    "source": "https://www.papia.com.tr/dist/media/img/layout/header/papia-logo.png",
+    "source": "https://images.seeklogo.com/logo-png/45/1/papia-logo-png_seeklogo-453759.png",
     "identitySource": "https://www.papia.com.tr/",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
-    "retrievedAt": "2026-11-26",
-    "originalSha256": "af64598322dc1dfc28fba9fbe84fe87c0c6eaaafba5dcaa59f4662178966ea3c",
-    "displaySha256": "af64598322dc1dfc28fba9fbe84fe87c0c6eaaafba5dcaa59f4662178966ea3c",
-    "transformation": "resized to 256x256 PNG on white background",
+    "retrievedAt": "2026-12-20",
+    "originalSha256": "25cc0617086ee0a56eefc4347f35e219ebe7ca8160f6662a5bca8ec3b33068b3",
+    "displaySha256": "f992a561ac2ed2eb43420eb13cc5b13029008b585436ca460035549aecbea218",
+    "transformation": "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved",
     "guidelines": null
   },
   "dettol": {

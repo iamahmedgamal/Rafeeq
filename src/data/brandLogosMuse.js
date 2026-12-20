@@ -290,18 +290,18 @@ export const MUSE_BRAND_LOGOS = {
     guidelines: null
   },
   "imtenan": {
-    src: "/brand-logos/muse-imtenan.png",
+    src: "/brand-logos/search-imtenan.png",
     srcLight: "/brand-logos/ink-imtenan.png",
     srcDark: "/brand-logos/white-imtenan.png",
     title: "Imtenan",
-    source: "https://www.imtenan.com/vision-mission",
+    source: "https://www.imtenan.com/Content/images/logoWithCircle_NewEn.png",
     identitySource: "https://www.imtenan.com/vision-mission",
     provenance: 'first-party',
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
-    retrievedAt: '2026-12-15',
-    originalSha256: "da0e5bc4ea037029750981e1b3b71628d3002a8f3a640ac209c0991af3719dfc",
-    displaySha256: "da0e5bc4ea037029750981e1b3b71628d3002a8f3a640ac209c0991af3719dfc",
-    transformation: 'none — stored in its original format and size',
+    retrievedAt: "2026-12-20",
+    originalSha256: "2ab1fa3fb5c776f02fc39f94da8a101ce9e8b2fbb444ab57ffccbf5eabd82617",
+    displaySha256: "96aeae48495858fb2fd70a505b4ccd6f8e3dbdf2154f85877dda6e137610ac59",
+    transformation: "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved",
     guidelines: null
   },
   "atyab": {
