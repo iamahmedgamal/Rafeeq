@@ -38,7 +38,7 @@ export const EN_VAULT = {
   "تشيل القفل المستورد وترجع لشاشة الإعداد؟": "Remove the imported lock and go back to setup?",
   "توقف الرفع للسحابة؟ النسخة اللي هناك هتفضل لحد ما تتمسح.": "Stop uploading to the cloud? The copy already there stays until it is deleted.",
   "أهلاً بيك في الخزنة المحلية": "Welcome to Local Vault",
-  "مكان آمن لحفظ صور مستنداتك المهمة على جهازك فقط": "A private encrypted space for your documents on this device only",
+  "مكان آمن لحفظ صور مستنداتك المهمة": "A safe place for your important document photos",
   "ابدأ إعداد الخزنة": "Set up Vault",
   "بجرّب السحابة…": "Checking the cloud…",
   "استعيد القفل من السحابة": "Restore the lock from the cloud",

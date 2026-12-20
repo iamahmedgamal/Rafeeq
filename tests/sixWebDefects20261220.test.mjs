@@ -58,3 +58,17 @@ test('arrange mode arranges the cards the screen shows', () => {
   assert.match(hub, /moveCard=\(id,dir,visibleIds\)/, 'the swap happens inside the list on screen')
   assert.match(hub, /onPointerDown=\{e=>onCardPointerDown\(c,arrangeItems,e\)\}/)
 })
+
+// 20 December 2026, second pass on the same review: the first commit took the lines off the screens but left the
+// dictionary entries that fed them, so an English screen could still print the promise; and trimming the vault
+// subtitle's Arabic left its key with no English line at all. Both are pinned here.
+test('the removed privacy lines are gone from the dictionaries, and the trimmed vault subtitle still has English', () => {
+  const dead = [/البيانات دي محفوظة على جهازك فقط/, /بتتزامن مع حسابك لو دخلت/, /مكان آمن لحفظ صور مستنداتك المهمة على جهازك فقط/, /stored on your device only/, /on this device only/, /does not appear in the admin panel/, /doesn't appear in the admin dashboard/, /Nothing is uploaded/, /stored on your phone only/]
+  for (const file of ['src/utils/expensesI18n.js', 'src/utils/i18nContent.js', 'src/utils/vaultI18n.js']) {
+    const src = read(file)
+    for (const claim of dead) assert.doesNotMatch(src, claim, `${file} still carries a removed claim`)
+  }
+  const vault = read('src/components/Vault.jsx')
+  assert.match(vault, /vt\('مكان آمن لحفظ صور مستنداتك المهمة'\)/, 'the vault intro uses the trimmed subtitle')
+  assert.match(read('src/utils/vaultI18n.js'), /"مكان آمن لحفظ صور مستنداتك المهمة": "[^"]+"/, 'and it has an English line, so an English screen is not left in Arabic')
+})
