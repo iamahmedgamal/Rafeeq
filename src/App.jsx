@@ -135,6 +135,7 @@ import { announceNotificationPermission, onNotificationPermission, readNotificat
 import {useAppLang,getSavedLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import { copyFor, runtimeCopyFor, setRuntimeCopy } from './utils/notificationTemplates.js'
+import { appTabIds, normalizeNavigationDocument } from './utils/navigationDocument.js'
 import { loadNotificationCopyOverrides } from './utils/notificationCopy.js'
 import AdhanPicker from './components/AdhanPicker'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
@@ -2109,7 +2110,11 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
   }
 
   const lbl=(k,fb)=>liveSection(live,k,lang).title||(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
-  const tabs=[['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],['profile',lbl('profile',t('profile')),IcProfile]].filter(([id])=>visible(id))
+  // The tab bar reads settings/navigation, and the code list is the floor: no document, a failed read or a document
+  // that would break navigation all end at the five tabs the app ships with.
+  const navDocument=usePublishedConfig('navigation',normalizeNavigationDocument)
+  const TAB_FACES={home:IcHome,services:IcPapers,transit:IcTransit,worship:IcWorship,profile:IcProfile}
+  const tabs=appTabIds(navDocument,visible).map(id=>[id,lbl(id,t(id)),TAB_FACES[id]]).filter(([id,,Ic])=>!!Ic)
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
   const seenToastIdsRef=useRef(null)
