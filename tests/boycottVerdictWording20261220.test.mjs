@@ -12,6 +12,7 @@ const read = rel => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8
 const readCode = rel => read(rel).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
 const sheet = read('src/components/ProductSheet.jsx')
 const directory = read('src/components/ProductsDirectory.jsx')
+const dictionary = read('src/utils/productsSearchAssistantI18n.js')
 
 test('the sentence that cancelled the verdict is gone from the source', () => {
   const files = ['src/components/ProductSheet.jsx', 'src/components/ProductsDirectory.jsx', 'src/utils/productsSearchAssistantI18n.js']
@@ -22,11 +23,15 @@ test('the sentence that cancelled the verdict is gone from the source', () => {
   }
 })
 
-test('a known brand outside the reference says so, in the sheet and in the list', () => {
-  for (const [name, src] of [['ProductSheet', sheet], ['ProductsDirectory', directory]]) {
-    assert.match(src, /العلامة دي مش في مرجع المقاطعة اللي بنتبعه\./, `${name}: the brand sentence`)
-    assert.match(src, /This brand is not in the boycott reference we follow\./, `${name}: its English`)
+// Re-pinned 2026-12-20 (owner ruling): a brand outside the reference shows no verdict badge and no sentence at all, in
+// the sheet and in the list. Any line about the reference puts a verdict back where there is none, so this now asserts
+// the sentence is gone from both, and from the shared dictionary that fed it.
+test('a known brand outside the reference says nothing, in the sheet and in the list', () => {
+  for (const [name, src] of [['ProductSheet', readCode('src/components/ProductSheet.jsx')], ['ProductsDirectory', readCode('src/components/ProductsDirectory.jsx')]]) {
+    assert.ok(!src.includes('العلامة دي مش في مرجع المقاطعة اللي بنتبعه.'), `${name}: the brand sentence is back`)
+    assert.ok(!src.includes('This brand is not in the boycott reference we follow.'), `${name}: its English is back`)
   }
+  assert.ok(!dictionary.includes('العلامة دي مش في مرجع المقاطعة اللي بنتبعه.'), 'the dictionary carries the sentence again')
 })
 
 test('a product with no verified brand says that instead, and not the same thing', () => {
@@ -37,9 +42,11 @@ test('a product with no verified brand says that instead, and not the same thing
 })
 
 test('the sheet picks the sentence from the brand, not from a single shared string', () => {
-  assert.match(sheet, /row\.brand\s*\n?\s*\? tr\('العلامة دي مش في مرجع المقاطعة اللي بنتبعه\.'/)
-  // The list keeps the two cases apart as well, and the row is never hidden: no early return, no filter on brand.
-  assert.match(directory, /!scanView&&row\.brand&&classification==='unknown'/)
+  // The brand case prints nothing now; the no-brand case still prints its own sentence, so the two stay apart.
+  assert.match(sheet, /!brandRuled && !row\.brand && <p/)
+  // The list keeps the no-brand case and says nothing for the brand case, and the row is never hidden: no early return,
+  // no filter on brand.
+  assert.ok(!readCode('src/components/ProductsDirectory.jsx').includes('العلامة دي مش في مرجع المقاطعة اللي بنتبعه.'))
   assert.match(directory, /!scanView&&!row\.brand&&<p/)
 })
 

@@ -74,7 +74,6 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "{n} رسالة": "{n} messages",
   "القارئ": "Reciter",
   "معندناش براند متحقق للمنتج ده، فمقدرناش نقيّمه.": "We have no verified brand for this product, so we could not assess it.",
-  "العلامة دي مش في مرجع المقاطعة اللي بنتبعه.": "This brand is not in the boycott reference we follow.",
   " (ومعاه مشروعيه الشقيقين: ": " (and its sister projects: ",
   " · {seconds} ث": " · {seconds} s",
   " الإرشاد ده من دليل رفيق المحفوظ.": " This guidance is from Rafeeq’s saved guide.",
