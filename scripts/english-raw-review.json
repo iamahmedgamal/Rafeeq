@@ -1,0 +1,1521 @@
+[
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "رسائل وإشعارات من رفيق",
+    "bucket": "confirmed",
+    "reason": "Direct user-facing label or status in a language-enabled screen."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "مفيش رسائل أو إشعارات دلوقتي.",
+    "bucket": "confirmed",
+    "reason": "Direct user-facing label or status in a language-enabled screen."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "هتلاقي هنا تنبيهات المواقيت والتحديثات وردود رفيق على رسائلك.",
+    "bucket": "confirmed",
+    "reason": "Direct user-facing label or status in a language-enabled screen."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "تحميل الرسائل الأقدم",
+    "bucket": "confirmed",
+    "reason": "Direct user-facing label or status in a language-enabled screen."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "رحلة يوم",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "اتقرأ من موقع الشركة",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "ومحطة «",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "» الشركة بتعرضها في قايمتها بس مش بتعرض البيع منها أونلاين، فممكن تفضل فاضية على طول. جرّب محطة تانية في نفس المدينة.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "أسعار",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "المتوثقة عندنا بتغطي",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "خط من",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "خط ممكن على شبكتهم (",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "محطة بتتبيع أونلاين من",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "، قايمة المشغل المقروءة يوم",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": ")، اتقرت من موقعهم يوم",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "لرحلات",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/BusLiveTrips.jsx",
+    "kind": "text",
+    "text": "، وهو يوم السفر الوحيد اللي جوباص ظاهر فيه عندنا. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "قطار",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "قيام",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "يوم",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "وصول",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "· المدة",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "محطات القطار في القراءة دي",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "أسعار قطارات من موقع الحجز",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "رحلات مسجلة من موقع حجز السكة الحديد، اتقرت",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "مفيش قراءة مسجلة للمسار ده. القراءة اللي عندنا مسجلة لمسارات تانية، ومش بنعرض أرقام مسار تاني مكانه. جرّب مسار من القراءة أو راجع الحجز الرسمي.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "المسار في القراءة دي:",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": ". الدرجات المتاحة بتختلف من يوم ليوم، والسعر هنا هو اللي كان معروض في اليوم اللي جنبه، وبدون الخدمات الإضافية.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "aria-label",
+    "text": "رقم القطار أو كود الدرجة",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "placeholder",
+    "text": "رقم القطار أو كود الدرجة، مثل 965 أو تكييف درجة تانية",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "في القراءة دي",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "رحلة عدّى ميعادها، وشيلناها من القايمة ومقفولة تحت في آخر القسم. القايمة اللي فوق للرحلات اللي لسه جاية بس.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "عرض",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "من",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "رحلة مسجلة لهذا الاتجاه. الدرجات مكتوبة بالعربي زي ما الراكب بيشوفها في الحجز.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "مفيش رحلات مطابقة للفلاتر دي في القراءة. جرّب فلتر تاني أو محطة تانية، أو راجع الحجز لتاريخ سفرك.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "عرض رحلات أكتر (",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "مفيش رحلات لسه جاية في القراءة دي، كل اللي فيها أيامه عدّت. الحجز اللي تحت بيوديك على الموقع نفسه تحجز منه لتاريخ سفرك.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "رحلات فاتت في القراءة دي (",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "دي مواعيد أيام عدّت، مكتوبة زي ما القراءة سجلتها. مش رحلات تقدر تحجزها، وبنعرضها للمراجعة بس.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "مفيش جدول حالي هنا.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/EnrDatedSamples.jsx",
+    "kind": "text",
+    "text": "افتح حجز السكة الحديد",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/ProductsDirectory.jsx",
+    "kind": "text",
+    "text": "اختار صورة باركود",
+    "bucket": "confirmed",
+    "reason": "Direct user-facing label or status in a language-enabled screen."
+  },
+  {
+    "file": "src/components/TransportPrices.jsx",
+    "kind": "text",
+    "text": "المصدر:",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/TransportPrices.jsx",
+    "kind": "text",
+    "text": "فقط،",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/TransportPrices.jsx",
+    "kind": "text",
+    "text": ". مش سعر ثابت، وأيام تانية ممكن تفرق.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/TransportPrices.jsx",
+    "kind": "text",
+    "text": "التغطية عينة:",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/TransportPrices.jsx",
+    "kind": "text",
+    "text": ") على",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/TransportPrices.jsx",
+    "kind": "text",
+    "text": "سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية زي ما كل مشغل بينشرها في مصدره.",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/components/TransportPrices.jsx",
+    "kind": "text",
+    "text": "اعرض أكتر (",
+    "bucket": "confirmed",
+    "reason": "Displayed directly in the transit pane without a language guard; route IDs, station names and source data were not assessed here."
+  },
+  {
+    "file": "src/admin/ProductReview.jsx",
+    "kind": "alt",
+    "text": "الصورة المختارة للمنتج",
+    "bucket": "confirmed",
+    "reason": "Selected-image alternative text in the language-enabled admin preview."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "الأوراق:",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "الرسوم:",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "الفئة:",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "إجمالي الرسوم المتوقعة:",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "ج.م",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "الرسم",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "+ أوراق ناقصة",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "من",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "أوراق زيادة لحالتك (",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "محتاج ورق تاني الأول؟ (",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "محتاج",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "؟ اعملها الأول",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "ملاحظة لسه ما اتأكدتش من مصدر رسمي:",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش:",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "(تاريخ",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "التصنيفات (",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "aria-label",
+    "text": "إغلاق",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "الشارة الجاية:",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً.",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "جولة سريعة (الخطوة",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "تخطّي",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "التالي",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "موافق، يلا بينا",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "خليك على علم — من غير ما تفتح رفيق",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "مش دلوقتي",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "الإشعارات مقفولة على موبايلك",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "من غير إذن الإشعارات، الصلاة والأذكار وتذكير صيام بكرة مش هيوصلوك وانت مش فاتح التطبيق. باقي رفيق شغال عادي زي ما هو. لو عايز تفعّلها: إعدادات الموبايل > التطبيقات > رفيق > الإشعارات (أو إعدادات الموقع في المتصفح)، أو من هنا في أي وقت.",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "افتح إعدادات الإشعارات",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "تمام",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "aria-label",
+    "text": "إلغاء",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "title",
+    "text": "مظهر التطبيق",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "رفيق فاتح أو غامق أو AMOLED أو تلقائي. التلقائي بيمشي على إعداد موبايلك، يعني غامق لو موبايلك غامق. تقدر تغيّره في أي وقت من «حسابي».",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/App.jsx",
+    "kind": "text",
+    "text": "اضغط رجوع مرة تانية لإغلاق التطبيق",
+    "bucket": "confirmed",
+    "reason": "Visible in the React app’s service, account, onboarding, notification or navigation markup; not under an Arabic language condition."
+  },
+  {
+    "file": "src/components/Abroad.jsx",
+    "kind": "text",
+    "text": "· المصدر:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/BusRowParts.jsx",
+    "kind": "text",
+    "text": "المواقف:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/Community.jsx",
+    "kind": "text",
+    "text": "أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟",
+    "bucket": "intentional",
+    "reason": "Quoted Arabic examples of posts, deliberately set as quotations, not buttons or chrome."
+  },
+  {
+    "file": "src/components/Community.jsx",
+    "kind": "text",
+    "text": "أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟",
+    "bucket": "intentional",
+    "reason": "Quoted Arabic examples of posts, deliberately set as quotations, not buttons or chrome."
+  },
+  {
+    "file": "src/components/Community.jsx",
+    "kind": "text",
+    "text": "حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟",
+    "bucket": "intentional",
+    "reason": "Quoted Arabic examples of posts, deliberately set as quotations, not buttons or chrome."
+  },
+  {
+    "file": "src/components/CommunityTransit.jsx",
+    "kind": "text",
+    "text": "المحطات:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/CommunityTransit.jsx",
+    "kind": "text",
+    "text": "· اتراجعت",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/DataBackupCard.jsx",
+    "kind": "text",
+    "text": "احفظ نسخة",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/DataBackupCard.jsx",
+    "kind": "text",
+    "text": "استرجع من ملف",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/FirstRunPermissions.jsx",
+    "kind": "text",
+    "text": "من",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/HomeHub.jsx",
+    "kind": "text",
+    "text": "ج.م",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "aria-label",
+    "text": "إجراءات سريعة",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "title",
+    "text": "إجراءات سريعة (اسحب للتحريك)",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "إجراءات سريعة",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "اختصاراتك اليومية في ضغطة واحدة",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "aria-label",
+    "text": "إغلاق",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "ورد المصحف",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "ص",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "مصروف بالصوت",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "سجّل مصاريفك",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "حفظ مستند",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "الخزنة المشفّرة",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/LifeTimeline.jsx",
+    "kind": "text",
+    "text": "تنبيهاتك القادمة",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/MetroRouteSummary.jsx",
+    "kind": "text",
+    "text": ": امشِ للمنصة التانية، استنى القطر الجاي، والتذكرة اللي فوق سعرها للمشوار كله مش لكل خط.",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NileBusCard.jsx",
+    "kind": "text",
+    "text": "المراسي:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NileBusCard.jsx",
+    "kind": "text",
+    "text": "الانطلاق:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NileBusCard.jsx",
+    "kind": "text",
+    "text": "العودة:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NileBusCard.jsx",
+    "kind": "text",
+    "text": "المدة:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NileBusCard.jsx",
+    "kind": "text",
+    "text": "مصدر",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NotificationHealth.jsx",
+    "kind": "aria-label",
+    "text": "حالة أذونات الإشعارات",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NotificationHealth.jsx",
+    "kind": "text",
+    "text": "أذونات الإشعارات",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NotificationHealth.jsx",
+    "kind": "title",
+    "text": "المنبهات والتذكيرات",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NotificationHealth.jsx",
+    "kind": "title",
+    "text": "توفير البطارية",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/NotificationHealth.jsx",
+    "kind": "text",
+    "text": "فعّل المنبهات والتذكيرات",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/RouteAnswerCard.jsx",
+    "kind": "aria-label",
+    "text": "مسار من مكان لمكان",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/RouteAnswerCard.jsx",
+    "kind": "text",
+    "text": "· اقتراح مش ميعاد",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/RouteAnswerCard.jsx",
+    "kind": "text",
+    "text": "المجموع",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/RouteAnswerCard.jsx",
+    "kind": "text",
+    "text": "بديل ·",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/RouteAnswerCard.jsx",
+    "kind": "text",
+    "text": "افترضنا",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/RouteAnswerCard.jsx",
+    "kind": "text",
+    "text": "مش عارف",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/Schools.jsx",
+    "kind": "text",
+    "text": ". الإضافات الإدارية:",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/Schools.jsx",
+    "kind": "text",
+    "text": "سجل محمّل بالاسم.",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/Schools.jsx",
+    "kind": "text",
+    "text": ": مراجعة من",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/Schools.jsx",
+    "kind": "text",
+    "text": ". باقي النصوص والأوراق مش مراجَعة تلقائيًا.",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/SectionTutorial.jsx",
+    "kind": "aria-label",
+    "text": "إغلاق",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/SectionTutorial.jsx",
+    "kind": "text",
+    "text": "فهمت",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/TariffRow.jsx",
+    "kind": "text",
+    "text": "صفحة المصدر",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "أقرب مكان مناسب لموقعك:",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "كم)",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "حاسبة تكلفة التذاكر (",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "ج)",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "الإجمالي:",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "جنيه",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "ج ·",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "سجل مصاريف مشاويري (",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "ج.م",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "آخر",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "رحلة محفوظة بالتفصيل؛",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "أقدم محسوبة في الإجمالي.",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "ج",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "في بياناتنا · طول المسار",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "كم · 24 ساعة على 3 دوريات (صفحة بوابة محافظة القاهرة، آخر تحديث على الصفحة: يونيو 2026، اتقرأت 09/12/2026)",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "من:",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "إلى:",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "التذكرة:",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "دقيقة",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "تعريفة",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "مش معلنة على صفحة رسمية",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "تذكرة",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "دليل المواقف الكبرى والميكروباصات (",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "كل المراكز (",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "موقف",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "الخطوط:",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "تعديل يدوي ·",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": ". راجع المحطة قبل التحرك.",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "أتوبيسات النقل العام ومواصلات مصر (",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "بيانات ناقصة:",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "— الباقي على موقع الشركة.",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "· اتقرأت",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/Transit.jsx",
+    "kind": "text",
+    "text": "الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.",
+    "bucket": "confirmed",
+    "reason": "Visible transit panel chrome, not the source name of a station or operator."
+  },
+  {
+    "file": "src/components/TransitMap.jsx",
+    "kind": "text",
+    "text": "(حرّك وزوّم بصباعك)",
+    "bucket": "intentional",
+    "reason": "No import or render reference in the shipping src tree at this revision; not English UI today."
+  },
+  {
+    "file": "src/components/ui/DatePicker.jsx",
+    "kind": "aria-label",
+    "text": "الشهر اللي فات",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/ui/DatePicker.jsx",
+    "kind": "aria-label",
+    "text": "الشهر الجاي",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/ui/DatePicker.jsx",
+    "kind": "text",
+    "text": "النهارده",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/ui/DatePicker.jsx",
+    "kind": "text",
+    "text": "إغلاق",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/VisaGuide.jsx",
+    "kind": "text",
+    "text": "فقط.",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/VisaGuide.jsx",
+    "kind": "text",
+    "text": "فقط، مش مراجعة جديدة لباقي الدليل. المبالغ ملخص مصدر بتاريخ قراءته، مش عرض سعر لطلبك ولا حساب إجمالي، ونص الفحص مش تشخيص أو قرار لياقة.",
+    "bucket": "confirmed",
+    "reason": "Raw visible or accessible copy of a reachable component; not a country, station, brand or person name."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "تفسير آيات صفحة",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "ص",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "جاري تحميل تفسير الصفحة",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "· آية",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "· ص",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "جاري تحميل صفحة",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "من مصحف المدينة...",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "(اضغط مطولاً على أي آية لتشغيل تلاوتها)",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "/ 604 صفحة محفوظة",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "الجزء",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "تم تحميل",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "من",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "صفحة",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "(ص",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "الصلاة القادمة:",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "قاعدة خطوط العرض العالية —",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "بتوصي بيها",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "وقت العصر —",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "مش هيتعرض وقت ولا هيتبعت تنبيه ولا أذان على اليوم ده.",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "صلاحية الموقع مقفولة، فبنعرض مواقيت",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": ". تقدر تغيّرها في أي وقت.",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "المواقيت على",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": ". تحب تخلّيها حسب موقعك؟",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "المواقيت دي محسوبة على:",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "صفحة يومياً",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "(حوالي",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "صفحات بعد كل صلاة).",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "تقدمك الحالي: صفحة",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "من 604 (",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "ورا بعض",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "/ 5 فروض",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "أتممت «",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "» اليوم —",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "ذكراً، جعلها الله في ميزان حسناتك وحفظك بحفظه.",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "% من",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "الهدف الحالي:",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/components/Worship.jsx",
+    "kind": "text",
+    "text": "تسبيحة",
+    "bucket": "confirmed",
+    "reason": "User-facing Mushaf, prayer, khatma or dhikr chrome; not the source text of a verse or dhikr."
+  },
+  {
+    "file": "src/RafeeqRoot.jsx",
+    "kind": "text",
+    "text": "لوحة التحكم مش من هنا",
+    "bucket": "confirmed",
+    "reason": "Fallback shown when opening the admin route on the wrong host; current markup has neither English translation nor an Arabic-only guard."
+  },
+  {
+    "file": "src/RafeeqRoot.jsx",
+    "kind": "text",
+    "text": "افتحها من دومين اللوحة، والكتابة فيه شغالة.",
+    "bucket": "confirmed",
+    "reason": "Fallback shown when opening the admin route on the wrong host; current markup has neither English translation nor an Arabic-only guard."
+  },
+  {
+    "file": "src/RafeeqRoot.jsx",
+    "kind": "text",
+    "text": "افتح لوحة التحكم من ijimmy.pages.dev",
+    "bucket": "confirmed",
+    "reason": "Fallback shown when opening the admin route on the wrong host; current markup has neither English translation nor an Arabic-only guard."
+  },
+  {
+    "file": "src/components/AvatarSvg.jsx",
+    "kind": "alt",
+    "text": "رفيق الرسمي",
+    "bucket": "confirmed",
+    "reason": "Accessible name for an official badge image in the language-enabled community feed; the brand name may remain Rafeeq, but the accessible descriptor needs English."
+  },
+  {
+    "file": "src/components/Places.jsx",
+    "kind": "text",
+    "text": "كم خط مستقيم تقريبًا)",
+    "bucket": "confirmed",
+    "reason": "The straight-line distance unit and qualifier are visible when the nearest location is shown in the service places pane; the place name stays as published."
+  }
+]
