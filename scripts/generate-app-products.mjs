@@ -95,7 +95,10 @@ const KIND = tier => BOYCOTT_TIERS[tier]?.kind || 'unknown'
 const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))
 const https = value => (/^https:\/\//.test(String(value || '')) ? String(value) : '')
 // A verdict that rests on the owner's own recorded decision rather than a published page. Named here, once.
-const DECISION_TIERS = new Set(['owner-ruling', 'rafeeq-verified-family-policy'])
+// The basis is fixed by definition (Ahmed, 20 Dec 2026): a row resting on the owner's own recorded ruling is
+// `decision`, and every other tier rests on a published https page, so it is `source`. Nothing else counts as a
+// decision, and a listed row with no page never enters.
+const DECISION_TIERS = new Set(['owner-ruling'])
 
 const items = []
 const counts = { listed: 0, reviewed: 0, unlisted: 0 }

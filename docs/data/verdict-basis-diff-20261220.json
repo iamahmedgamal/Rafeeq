@@ -1,0 +1,1247 @@
+{
+  "generatedAt": "2026-12-20",
+  "rule": "decision = tier owner-ruling only; every other tier is source and must carry an https page (Ahmed, 20 Dec 2026)",
+  "rows": 155,
+  "items": [
+    {
+      "gtin": "18178715",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031000645",
+      "brand": "Chepsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031001284",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031002113",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031002120",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031002137",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031003943",
+      "brand": "شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031003950",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031003974",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031005152",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031005398",
+      "brand": "Forno Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031006180",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031006388",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031006395",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031006463",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031006470",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031006487",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031006609",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031169748",
+      "brand": "lays",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490125",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490132",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490149",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490156",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490309",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490330",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490354",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490453",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490668",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490675",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490682",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490699",
+      "brand": "Chipsy شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490804",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490842",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031490903",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031491375",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031491474",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031491498",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031491702",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031491726",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031491740",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492051",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492075",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492099",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492105",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492143",
+      "brand": "شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492211",
+      "brand": "شيبسى",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492440",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492457",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492464",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031492495",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031493645",
+      "brand": "شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494031",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494192",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494208",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494215",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494222",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494390",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494420",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494758",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494871",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031494888",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031496400",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031496530",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031496929",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031496943",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031496967",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031496974",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497407",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497469",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497834",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497872",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497889",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497896",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497919",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497926",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497933",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497957",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031497995",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031498008",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031498091",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031498107",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031498114",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221031499197",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221178116728",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333000183",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333001203",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333001784",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333001920",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333001937",
+      "brand": "دوريتوس",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002095",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002743",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002811",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002828",
+      "brand": "شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002835",
+      "brand": "شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002842",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002910",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002934",
+      "brand": "شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333002996",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003016",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003023",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003474",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003498",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003511",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003726",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003801",
+      "brand": "Chipsy",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333003849",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333005737",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333005966",
+      "brand": "Lays",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333006376",
+      "brand": "Chipsy شيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6221333006550",
+      "brand": "Doritos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360049",
+      "brand": "Aquafina",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360056",
+      "brand": "Aquafina",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360063",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360100",
+      "brand": "Pepsi - Cola",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360186",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360339",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360506",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360568",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360766",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001360773",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001361046",
+      "brand": "Mountain Dew",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001361725",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001361770",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362074",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362258",
+      "brand": "Mountain dew",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362364",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362494",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362524",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362548",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362807",
+      "brand": "PepsiCo Inc.",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362951",
+      "brand": "بيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001362975",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001363002",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001363026",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001363033",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001363637",
+      "brand": "بيبسي",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001363668",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001363675",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001365167",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001365754",
+      "brand": "Aquafina",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001366041",
+      "brand": "Pepsi - Cola",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001366065",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001366256",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001366300",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001366355",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001366379",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001366638",
+      "brand": "Pepsi-Cola",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001367062",
+      "brand": "Mirinda",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6223001367710",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "6290400030095",
+      "brand": "Quaker",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "70031006487",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "8710398527691",
+      "brand": "Cheetos",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "8850718802524",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "8850718804573",
+      "brand": "Lay's",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    },
+    {
+      "gtin": "9313820004044",
+      "brand": "Pepsi",
+      "tier": "rafeeq-verified-family-policy",
+      "was": "decision",
+      "now": "source",
+      "source": "https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D"
+    }
+  ]
+}
