@@ -18,16 +18,27 @@ const unread = TRAINS.filter((t) => isWord(t.price))
 const priced = TRAINS.filter((t) => !isWord(t.price))
 const empty = TRAINS.filter((t) => !String(t.price || '').trim())
 
-test('the price line is guarded by the unconfirmed-price check, and the badge still carries the message', () => {
+// 20 December 2026: the badge's wording moved from «غير مؤكد» to «السعر: راجع الشركة», and this test pinned the old
+// sentence. The question that matters is not which words the badge uses but whether an unconfirmed row shows a price:
+// it must not, or the price reads as confirmed to whoever is looking at it. So the badge is asked for a marker, and the
+// data is asked whether any unconfirmed row would reach the price paragraph at all (Ahmed, 20 Dec 2026).
+test('an unconfirmed row shows no price, and its badge says where to check', () => {
   assert.ok(src.includes('const PRICE_IS_UNCONFIRMED'), 'the guard constant is declared')
   assert.ok(
     src.includes('{t.price && !PRICE_IS_UNCONFIRMED.test(String(t.price)) && <p'),
     'the price paragraph skips the unconfirmed word',
   )
-  assert.ok(
-    src.includes("{t.unconfirmed && <span") && src.includes("{ts('غير مؤكد')}"),
-    'the badge still prints «غير مؤكد» for an unconfirmed row',
-  )
+  assert.ok(src.includes('{t.unconfirmed && <span'), 'the badge is still rendered for an unconfirmed row')
+  assert.match(src, /ts\('السعر: راجع الشركة'\)/, 'the badge says where the price has to be checked')
+  // The data side of the same question: every unconfirmed row carries the word, so none of them reaches the price
+  // paragraph, and every row that does carry a price is a row the card treats as confirmed.
+  const UNCONFIRMED_WORD = /^\s*غير مؤكد\s*$/
+  for (const t of TRAINS.filter((row) => row.unconfirmed)) {
+    assert.match(String(t.price), UNCONFIRMED_WORD, `unconfirmed row ${t.no} would print a price: ${t.price}`)
+  }
+  for (const t of TRAINS.filter((row) => !UNCONFIRMED_WORD.test(String(row.price)))) {
+    assert.ok(!t.unconfirmed, `priced row ${t.no} is flagged unconfirmed, so the badge and the price disagree`)
+  }
 })
 
 test('every train row carries either a real price or the word, never nothing', () => {

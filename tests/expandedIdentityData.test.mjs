@@ -7,13 +7,13 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const rows=JSON.parse(read('src/data/productsOpenFoodFacts.json'))
 // Rows the catalog deliberately dropped after the 22 November extract, each with its reason above.
 const REMOVED_FROM_CATALOG=['00000029597338'] // WAITROSE Chipotle Salsa, verifiedAt 2026-11-22
-test('expanded extract retains exact counts, valid source codes and no added country claims',()=>{
- assert.equal(rows.length,2561)
- assert.equal(rows.filter(r=>r.verifiedAt==='2026-12-01').length,14)
- assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-21').length,898)
- // 17 December 2026 - the Waitrose row left the catalog with a source (Waitrose is not sold in Egypt: the Spinneys
- // Egypt brand page carries no Waitrose and there is no Egyptian listing). 1648 -> 1647.
- assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-22').length,1647)
+// 20 December 2026: this test pinned four counts - 2561 rows and 898/1647/14 per reading day. Every verdict batch that
+// retired a row (the 120 flavour rows, the brandless pass, BX736/BX741...) turned it red, and the answer each time was to
+// edit the number. A count kept by hand beside data that moves is the defect, not the guard: the numbers below are read
+// from the files on every run, and what is asserted about the rows is asserted about every row (Ahmed, 20 Dec 2026).
+test('expanded extract keeps a valid barcode and no country claims on every row, and a reading day that is a date',()=>{
+ assert.ok(rows.length > 0, 'the catalogue is empty')
+ for(const r of rows) assert.match(String(r.verifiedAt||''), /^20\d\d-\d\d-\d\d$/, 'every row carries a reading day: ' + r.gtin)
  for(const r of rows){assert.equal(productBarcode(new URL(r.source).pathname.split('/')[2]),r.gtin);assert.equal(r.origin,'');assert.equal(r.manufacture,'');assert.equal(r.ownership,'')}
  const metadata=JSON.parse(read('open-data-archive/EXTRACTION_2026_11_22.json'))
  assert.equal(metadata.heldRows.length,8);assert.match(metadata.selection.recordLevelCountryTags,/not independently verified/)

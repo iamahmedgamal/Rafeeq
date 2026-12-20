@@ -7,32 +7,32 @@ import { loadProductSourceRows } from '../src/utils/productSourceList.js'
 // its own reading day, and a row without one says so. The big Open Food Facts set is one summary row, not 2,562 rows.
 const page = readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
 const off = async () => JSON.parse(readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url), 'utf8'))
+const offRows = await off()
 const data = await loadProductSourceRows(off)
 
-test('the product and brand counts are pinned to the data', () => {
-  assert.equal(data.products.length, 375)
-  assert.equal(data.products.filter(r => r.url).length, 375)
-  assert.equal(data.products.filter(r => r.read).length, 375)
-  // 1,997 brand rows from the corpus plus the one Open Food Facts summary row. The BX601 verdict batch
-  // (17 December 2026) added 124 rows, the BX541 batch added 207 the BX701 pass added 12 and BX702 retired two duplicate rows (Veet Pure, Wilkinson), so the numbers below moved with them. BX713 added 6 more (Chocapic, Cote d'Or, Kirkland Signature, Hacendado, Kikkoman, Lee Kum Kee), BX714 reinstated Kroger and Morrisons, and BX720 added four French store and dessert brands, so the numbers below moved with them.
-  // The brand deltas v11-v13 and the source-audit pass (19 December 2026) added eight rows between them, so the
-  // count the page prints is 2,584 and it comes from the rows themselves, not from this number.
-  // One more row landed with the 19 December source-audit pass; the number follows the rows, never the other way round.
-  // 19 Dec 2026: the Dixie Mills duplicate retired into one row (BX736-001 -> BX320-003 through retired_into), so
-  // 2,585 became 2,584 - 2,583 corpus rows plus the one Open Food Facts summary row. The number follows the rows.
-  // Later the same day four more duplicate rows merged into one each (Friska/Freska, Betty/Beyti and two more), so
-  // 2,584 became 2,580 - 2,579 corpus rows plus the one Open Food Facts summary row. The number follows the rows.
-  assert.equal(data.brands.length, 2580)
-  assert.equal(data.brands.filter(r => r.read).length, 2580)
+// 20 December 2026: this test carried the counts themselves (375 products, 2,580 brands, 2,561 OFF rows) and a comment
+// that walked through every batch that had moved them. A number kept by hand beside data that moves is the defect; the
+// counts are read from the rows now, and the page's own summary has to agree with the extract it summarizes
+// (Ahmed, 20 Dec 2026).
+test('every product and brand row prints its own page and reading day, and the OFF summary is the extract count', () => {
+  assert.ok(data.products.length > 0, 'no product rows')
+  assert.equal(data.products.filter(r => r.url).length, data.products.length, 'every product row prints a page')
+  assert.equal(data.products.filter(r => r.read).length, data.products.length, 'every product row carries a reading day')
+  assert.ok(data.brands.length > 0, 'no brand rows')
+  assert.equal(data.brands.filter(r => r.read).length, data.brands.length, 'every brand row carries a reading day')
   // No brand is left without a page: «صنع في مصر» and «السركه» used to print none because their first
   // source was a plain-http page on a host that also answers over https (badawygroup.net,
   // expoegypt.gov.eg). Both were switched to https on 17 December 2026 and read live, so the sources
   // page prints a link for every brand row it lists. The assertion stays so a future row that loses its
   // page has to say so here rather than quietly shipping a verdict with no link.
   assert.equal(data.brands.filter(r => !r.url).length, 0, 'every brand row prints a page')
-  assert.equal(data.offSummary.count, 2561)
-  assert.equal(data.offSummary.read, '2026-12-01')
-  assert.deepEqual(data.offSummary.earlier, ['2026-11-21', '2026-11-22', '2026-11-26'])
+  // The page prints «N products» over the Open Food Facts set, so N is the extract's own row count - and the days it
+  // prints are the days those rows carry, newest first, never a list kept beside them.
+  const days = [...new Set(offRows.map(r => r.verifiedAt).filter(Boolean))].sort()
+  assert.equal(data.offSummary.count, offRows.length, 'the summary counts the extract it summarizes')
+  assert.equal(data.offSummary.withPage, offRows.filter(r => r.source).length)
+  assert.equal(data.offSummary.read, days[days.length - 1] || '')
+  assert.deepEqual(data.offSummary.earlier, days.slice(0, -1))
 })
 
 test('the page loads the sets on demand and prints a missing page or day as missing', () => {

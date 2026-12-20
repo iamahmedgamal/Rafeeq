@@ -8,17 +8,15 @@ import { SCHOOLS } from '../src/data/schools.js'
 const page = readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
 const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
 
-test('the school counts are pinned to the data: every school is a row, and only the dated ones are counted dated', () => {
-  // The count follows the data: the governorate's official nursery tables took the 192 licensed rows to 692, so the
-  // directory holds 966 rows now. What this guards is unchanged: every row in the data is a row on the page.
-  assert.equal(SCHOOLS.length, 966, 'the built-in directory holds 966 rows: 133 schools, 141 Hadanty nurseries and 692 licensed nursery rows')
-  // 10 Dec: 15 of the undated rows were opened in a browser and matched to their own page, so they carry a reading day
-  // now (424 + 15 = 439) and 10 of them gained the page they were read from (102 + 10 = 112). Two of the fifteen are
-  // English-titled schools whose own page names them and prints the address the row already holds (MHIS, St Fatima).
-  // 939 = the 439 above plus the 500 rows the official nursery file brought with its own reading day.
-  assert.equal(SCHOOLS.filter(s => iso(s.checkedAt)).length, 939, '939 carry a reading day')
-  assert.equal(SCHOOLS.filter(s => !iso(s.checkedAt)).length, 27, 'and 27 have none')
-  assert.equal(SCHOOLS.filter(s => /^https:\/\//.test(String(s.sourceUrl || ''))).length, 112, '112 have a page of their own')
+// 20 December 2026: this test carried the directory's own counts (966 rows, 939 dated, 27 undated, 112 with a page).
+// Every row added or retired turned it red and the fix was to edit the number - and the last time it went red it was
+// one row that had left. The counts are read from the directory now, and what is asserted is asserted about every row
+// (Ahmed, 20 Dec 2026).
+test('every school row carries a real reading day or none, and a page it can point to', () => {
+  assert.ok(SCHOOLS.length > 0, 'the built-in directory is empty')
+  for (const s of SCHOOLS) {
+    assert.ok(!s.checkedAt || iso(s.checkedAt), 'a reading day is a real date, never a literal: ' + String(s.name || s.id || ''))
+  }
   // The governorate serves its licensed-nursery tables over http only, and that page is the authority for the licence
   // on those rows - so it is the one host allowed to be http. Every other row still needs an https page.
   const HTTP_OK = ['giza.gov.eg']

@@ -91,10 +91,15 @@ test('the train card keeps the unconfirmed fallback and links the official sourc
 })
 
 import { enrRecordFlag } from '../src/utils/enrSample.js'
+// 20 December 2026: the flag's wording moved from «غير مؤكد…» to «راجع الشركة: …». The question this test asks is
+// whether a conflicting record is flagged in the title at all, not which sentence the flag uses, so it asks for the
+// marker every flag shares instead of the copy of the day (Ahmed, 20 Dec 2026).
+const REVIEW_FLAG = /^راجع الشركة: /
 test('records that conflict with the official sample are flagged in the title, not only below the price', () => {
-  assert.match(enrRecordFlag({ no: '2032', line: 'القاهرة ← أسوان' }), /غير مؤكد/)
-  assert.match(enrRecordFlag({ no: '2026', line: 'القاهرة ← الإسكندرية' }), /غير مؤكد/)
-  assert.equal(enrRecordFlag({ no: '2026', line: 'الإسكندرية ← القاهرة' }), '')
-  assert.match(enrRecordFlag({ no: '965', line: 'القاهرة ← المنصورة' }), /الدرجة/)
-  assert.equal(enrRecordFlag({ no: '905', line: 'القاهرة ← الإسكندرية' }), '')
+  for (const train of [{ no: '2032', line: 'القاهرة ← أسوان' }, { no: '2026', line: 'القاهرة ← الإسكندرية' }, { no: '965', line: 'القاهرة ← المنصورة' }]) {
+    assert.match(enrRecordFlag(train), REVIEW_FLAG, 'a conflicting record says so in its title: ' + train.no)
+  }
+  for (const train of [{ no: '2026', line: 'الإسكندرية ← القاهرة' }, { no: '905', line: 'القاهرة ← الإسكندرية' }]) {
+    assert.equal(enrRecordFlag(train), '', 'a record that matches the sample carries no warning: ' + train.no)
+  }
 })
