@@ -1,5 +1,6 @@
 import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships.js'
 import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandReference.js'
+import { brandTierVocabulary } from './brandTierDocument.js'
 import { mergeBrandReference } from './brandOverlay.js'
 import { brandAliasesFor, canonicalBrandKey, normalizeBrandAlias } from '../data/brandAliases.js'
 import { BRAND_NON_TOKENS } from '../data/brandNonTokens.js'
@@ -16,7 +17,12 @@ const NOT_BOYCOTTED_TAIL_AR = 'مصدر الشركة بيوضح مين الما�
 // The card face is always the label, wherever the vocabulary puts its sentence. The corpus tier carries the
 // whole sentence in its ar/en, so that text becomes the detail and the label stays the two words a shopper
 // reads on the badge; a vocabulary that ever carries only a label falls back to the settled sentence.
-function notRuledDetail(checkedAt, vocab = BOYCOTT_TIERS['not-ruled']) {
+// The words on a tier come from settings/brandTiers when a document is published, and from the code otherwise. The
+// classification itself (kind, tone) never moves: brandTierDocument refuses a document that would change it.
+let tierWords = brandTierVocabulary(null)
+export function setBrandTierDocument(value) { tierWords = brandTierVocabulary(value) }
+
+function notRuledDetail(checkedAt, vocab = tierWords['not-ruled']) {
   const tierAr = String(vocab?.ar || '').trim()
   const tierEn = String(vocab?.en || '').trim()
   return {
@@ -156,7 +162,7 @@ export function brandPresentation(row) {
   // wording is the basis the row was ruled on. It still says needs review, so the card face can never fall
   // through to the "not on boycott lists" line, which a shopper reads as a no-boycott verdict.
   if (!row.tier?.startsWith('egypt-press-')) {
-    const vocab = BOYCOTT_TIERS[row.tier]
+    const vocab = tierWords[row.tier]
     if (vocab?.ar && vocab.kind === 'unknown') return notRuledDetail(checkedAt, vocab)
     // A row that exists but carries no tier the app can read is unfinished, not cleared. It must never
     // borrow the "not on boycott lists" wording, and it must not print its own English sentence on an

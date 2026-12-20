@@ -15,11 +15,13 @@ import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements
 import { normalizeBrandOverlay, brandOverlayRow, brandPrefixConflicts, mergeBrandReference, cleanPrefixes, BRAND_OVERLAY_MAX_ROWS, CLEAR_TIERS } from '../src/utils/brandOverlay.js'
 import { liveConfiguration } from '../src/utils/liveControl.js'
 import { NAVIGATION_TABS, normalizeNavigationDocument } from '../src/utils/navigationDocument.js'
+import { normalizeBrandTierDocument, BRAND_TIER_IDS } from '../src/utils/brandTierDocument.js'
 import { prayerCardBackgrounds, presetReady, PRAYER_CARD_HEIGHT, PRAYER_CARD_MAX_BYTES, PRAYER_CARD_PRESETS, PRAYER_CARD_SCHEDULED_LIMIT, PRAYER_CARD_WIDTH } from '../src/utils/prayerCardBackground.js'
 
 export function validatePublication(kind, input) {
   if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
   if (kind==='brandReference') return normalizeBrandOverlay(input)
+  if (kind==='brandTiers') return normalizeBrandTierDocument(input)
   // The dashboard publishes the transport authority's fares under its own kind, and they are the same shape as
   // transitFares, so they go through the same validator. The transitFares line below stays byte for byte as it was:
   // another test pins it.
@@ -217,8 +219,29 @@ function navigationProblem(input) {
   return refuse('التنقل مش صالح.')
 }
 
+// The tier wording may be reworded and may not be reclassified: brandTierDocument refuses a kind or tone that differs
+// from the code's for that id, and this names which line was wrong so the editor can show it instead of a shrug.
+function brandTiersProblem(input) {
+  const refuse = error => ({ error })
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return refuse('صيغة أوصاف التصنيف غير صالحة.')
+  const rows = input.tiers
+  const entries = Array.isArray(rows) ? rows.map(row => [row && row.id, row]) : rows && typeof rows === 'object' ? Object.entries(rows) : null
+  if (!entries || !entries.length) return refuse('مفيش أي وصف تصنيف في المستند.')
+  for (const [id, row] of entries) {
+    if (!BRAND_TIER_IDS.includes(id)) return refuse(`وصف تصنيف مش موجود في التطبيق (${String(id)}).`)
+    if (!row || typeof row !== 'object') return refuse(`وصف التصنيف ${id} مش صالح.`)
+    const ar = typeof row.ar === 'string' ? row.ar.trim() : '', en = typeof row.en === 'string' ? row.en.trim() : ''
+    if (!ar || !en) return refuse(`وصف التصنيف ${id} محتاج نص عربي وإنجليزي.`)
+    if (ar.length > 240 || en.length > 240) return refuse(`وصف التصنيف ${id} أطول من الحد.`)
+    if (/[<>\u0000-\u001f]/.test(ar) || /[<>\u0000-\u001f]/.test(en)) return refuse(`وصف التصنيف ${id} فيه رموز ممنوعة.`)
+    if (row.kind !== undefined || row.tone !== undefined) return refuse(`وصف التصنيف ${id} بيحاول يغيّر التصنيف نفسه، والنص بس هو اللي بيتغيّر.`)
+  }
+  return refuse('أوصاف التصنيف مش صالحة.')
+}
+
 export function publicationProblem(kind, input) {
   if (kind === 'brandReference') return brandReferenceProblem(input)
+  if (kind === 'brandTiers') return brandTiersProblem(input)
   if (kind === 'entitlements') return entitlementsProblem(input)
   if (kind === 'productCriteria') return productCriteriaProblem(input)
   if (kind === 'profileAssets') return profileAssetsProblem(input)
@@ -236,7 +259,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!(['entitlements','liveControl','cardTemplates','productCriteria','prayerCard','profileAssets','brandReference','navigation'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!(['entitlements','liveControl','cardTemplates','productCriteria','prayerCard','profileAssets','brandReference','brandTiers','navigation'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()

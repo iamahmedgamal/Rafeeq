@@ -34,3 +34,30 @@ test('the list form is accepted and the code kind and tone always win', () => {
   assert.equal(v['owner-ruling'].kind, BOYCOTT_TIERS['owner-ruling'].kind)
   assert.equal(v['owner-ruling'].tone, BOYCOTT_TIERS['owner-ruling'].tone)
 })
+
+test('the tier document is readable by the app, writable only by the API, and the server refuses a reclassification', async () => {
+  const fs = await import('node:fs')
+  const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
+  const readLine = rules.split('\n').find(line => line.includes("allow read: if can('settings')"))
+  assert.match(readLine, /'brandTiers'/, 'without this the app cannot read the document and the words never move')
+  const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))
+  assert.match(writeLine, /'brandTiers'/, 'a direct client write would skip the server refusal')
+  const versionsLine = rules.split('\n').find(line => line.includes('match /settings/{id}/versions/{version}'))
+  assert.match(versionsLine, /'brandTiers'/, 'the editor reads the version history through this line')
+
+  const { validatePublication, publicationProblem } = await import('../server/_publishedSettings.js')
+  const ok = { tiers: { 'owner-ruling': { ar: 'مقاطعة', en: 'Boycotted' } } }
+  // publicationProblem is only asked after a refusal, to name the line that was wrong: a valid document never reaches it.
+  assert.ok(validatePublication('brandTiers', ok), 'a reword is publishable')
+  const relabel = { tiers: { 'owner-ruling': { ar: 'x', en: 'y', kind: 'clear' } } }
+  assert.equal(validatePublication('brandTiers', relabel), null, 'a document that reclassifies is refused')
+  assert.match(publicationProblem('brandTiers', relabel).error, /بيحاول يغيّر التصنيف/)
+  assert.match(publicationProblem('brandTiers', { tiers: { 'no-such-tier': { ar: 'x', en: 'y' } } }).error, /مش موجود في التطبيق/)
+})
+
+test('the screens that show the reference read the wording document', async () => {
+  const fs = await import('node:fs')
+  const hook = fs.readFileSync(new URL('../src/utils/useBrandReference.js', import.meta.url), 'utf8')
+  assert.match(hook, /usePublishedConfig\('brandTiers', normalizeBrandTierDocument\)/)
+  assert.match(hook, /setBrandTierDocument\(tiers\)/)
+})
