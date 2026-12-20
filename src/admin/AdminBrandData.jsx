@@ -14,7 +14,7 @@ import { brandDataHash, normalizeBrandAliasesDocument, normalizeBrandLogosDocume
 
 const built = kind => kind === 'brandAliases'
   ? Object.keys(BRAND_ALIASES).map(brand => ({ brand, aliases: [...BRAND_ALIASES[brand]] }))
-  : Object.keys(BRAND_LOGOS).map(brand => ({ brand, logo: BRAND_LOGOS[brand]?.src || '' })).filter(row => row.logo)
+  : Object.keys(BRAND_LOGOS).map(brand => ({ brand, ...BRAND_LOGOS[brand] }))
 
 export default function AdminBrandData({ kind, lang = 'ar' }) {
   const at = (ar, values) => adminText(lang, ar, values)
@@ -54,12 +54,21 @@ export default function AdminBrandData({ kind, lang = 'ar' }) {
     return rows.filter(hit).slice(0, 20)
   }, [rows, term, isAliases])
 
-  const startEdit = row => { setEditing(row.brand); setDraft(isAliases ? row.aliases.join(' · ') : row.logo); setMessage('') }
+  const startEdit = row => {
+    setEditing(row.brand)
+    // A logo row is edited by its file paths and its source; the licence and checksum record travels untouched.
+    setDraft(isAliases ? row.aliases.join(' · ') : [row.src || '', row.srcLight || '', row.srcDark || '', row.source || ''].join(' · '))
+    setMessage('')
+  }
   const saveRow = () => {
     const brand = editing
     const next = isAliases
       ? rows.map(row => row.brand === brand ? { ...row, aliases: draft.split('·').map(part => part.trim()).filter(Boolean) } : row)
-      : rows.map(row => row.brand === brand ? { ...row, logo: draft.trim() } : row)
+      : rows.map(row => {
+        if (row.brand !== brand) return row
+        const [src, srcLight, srcDark, source] = draft.split('·').map(part => part.trim())
+        return { ...row, src: src || undefined, srcLight: srcLight || undefined, srcDark: srcDark || undefined, source: source || undefined }
+      })
     setRows(next)
     setEditing(null)
     setDraft('')
@@ -103,7 +112,7 @@ export default function AdminBrandData({ kind, lang = 'ar' }) {
               </div>
               {editing === row.brand ? (
                 <div className="mt-1">
-                  <Field label={isAliases ? at('المرادفات، بينهم ·') : at('مسار اللوجو')}>
+                  <Field label={isAliases ? at('المرادفات، بينهم ·') : at('الملفات والمصدر، بينهم · (فاتح · غامق · المصدر)')}>
                     <input className={inputCls} dir={isAliases ? 'auto' : 'ltr'} value={draft} onChange={e => setDraft(e.target.value)} />
                   </Field>
                   <div className="mt-1 flex gap-2">
@@ -111,7 +120,7 @@ export default function AdminBrandData({ kind, lang = 'ar' }) {
                     <Button size="sm" onClick={() => { setEditing(null); setDraft('') }}>{at('إلغاء')}</Button>
                   </div>
                 </div>
-              ) : <p className="mt-1 text-slate-600 dark:text-slate-400">{isAliases ? row.aliases.join(' · ') : row.logo}</p>}
+              ) : <p className="mt-1 text-slate-600 dark:text-slate-400">{isAliases ? row.aliases.join(' · ') : [row.src, row.srcLight && row.srcDark ? at('نسختين فاتح وغامق') : '', row.source ? at('له مصدر') : at('من غير مصدر')].filter(Boolean).join(' · ')}</p>}
             </li>
           ))}
         </ul>

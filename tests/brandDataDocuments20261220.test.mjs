@@ -26,9 +26,24 @@ test('a doubtful alias document is refused whole', () => {
   assert.equal(normalizeBrandAliasesDocument({ rows: [{ brand: 'a', aliases: ['x'] }, { brand: 'a', aliases: ['y'] }] }), null)
 })
 
-test('the logo document carries one picture per brand and refuses a row without one', () => {
-  assert.equal(normalizeBrandLogosDocument({ rows: [{ brand: 'pepsi', logo: '/brands/pepsi.png' }] }).rows.length, 1)
-  assert.equal(normalizeBrandLogosDocument({ rows: [{ brand: 'pepsi', logo: '' }] }), null)
+test('the logo document carries every field the screens read, and refuses an empty row', () => {
+  const row = { brand: 'pepsi', src: '/brands/pepsi.png', source: 'https://pepsi.com/brand', provenance: 'first-party', plate: 'dark', title: 'Pepsi' }
+  const doc = normalizeBrandLogosDocument({ rows: [row] })
+  assert.equal(doc.rows.length, 1)
+  for (const field of ['src', 'source', 'provenance', 'plate', 'title']) assert.equal(doc.rows[0][field], row[field], field + ' travels')
+  assert.equal(normalizeBrandLogosDocument({ rows: [{ brand: 'pepsi' }] }), null, 'a row with no file, no source and no page is empty')
+  assert.equal(normalizeBrandLogosDocument({ rows: [{ brand: 'pepsi', source: 'not a url' }] }), null)
+})
+
+test('every field the screens read off a logo exists in the document shape', async () => {
+  const fs = await import('node:fs')
+  const { BRAND_LOGO_FIELDS } = await import('../src/utils/brandDataDocuments.js')
+  const read = file => fs.readFileSync(new URL(file, import.meta.url), 'utf8')
+  const sources = [read('../src/components/BrandMark.jsx'), read('../src/components/BrandReference.jsx')]
+  const fields = new Set()
+  for (const src of sources) for (const m of src.matchAll(/logo\??\.([a-zA-Z][a-zA-Z0-9]*)/g)) fields.add(m[1])
+  assert.ok(fields.size >= 6, 'the screens read the logo fields through these files')
+  for (const field of fields) assert.ok(BRAND_LOGO_FIELDS.includes(field), field + ' is read by a screen but is not in the document shape')
 })
 
 test('the version document names both hashes, and a body is wanted only when its hash is there', () => {
@@ -66,7 +81,7 @@ test('a bad row is named, not refused with a shrug', async () => {
   const ok = { rows: [{ brand: 'pepsi', aliases: ['بيبسي'] }] }
   assert.ok(validatePublication('brandAliases', ok))
   assert.match(publicationProblem('brandAliases', { rows: [{ brand: 'pepsi', aliases: [] }] }).error, /الصف 1 \(pepsi\) من غير مرادفات/)
-  assert.match(publicationProblem('brandLogos', { rows: [{ brand: 'pepsi', logo: '' }] }).error, /من غير لوجو صالح/)
+  assert.match(publicationProblem('brandLogos', { rows: [{ brand: 'pepsi' }] }).error, /من غير ملف ولا مصدر/)
 })
 
 test('the device checks a body against the version before it replaces the shipped files', async () => {
@@ -93,8 +108,9 @@ test('the shipped alias index and logo map can be replaced and come back', async
   assert.equal(canonicalBrandKey('اسم تجريبي'), canonicalBrandKey('testbrand'))
   setBrandAliasEntries(null)
   assert.equal(canonicalBrandKey('بيبسي'), before, 'the shipped table comes back when the document is gone')
-  setBrandLogoRows([{ brand: 'testbrand', logo: '/brands/test.png' }])
+  setBrandLogoRows([{ brand: 'testbrand', src: '/brands/test.png', source: 'https://example.com/brand' }])
   assert.equal(brandLogoFor('testbrand').src, '/brands/test.png')
+  assert.equal(brandLogoFor('testbrand').source, 'https://example.com/brand', 'the source travels with the file')
   setBrandLogoRows(null)
   assert.equal(brandLogoFor('testbrand'), undefined, 'no entry means the letter square, never a guess')
 })

@@ -66,7 +66,76 @@ export function normalizeBrandAliasesDocument(value) {
   return { rows: out }
 }
 
-/** {rows:[{brand, logo}]} when usable, null when not. */
+// Every field the screens read off a logo, plus the record that says where the artwork came from. The shape follows the
+// presentation: BrandMark reads src, srcLight, srcDark, plate and background; BrandReference reads source and provenance.
+// A document that carried only the file path printed «no official page published» on brands that have one, and put one
+// picture on a plate for the brands drawn in two colours - the Abu Auf and Domty defect, from the data side.
+export const BRAND_LOGO_FIELDS = Object.freeze([
+  'src', 'srcLight', 'srcDark', 'plate', 'background', 'title', 'source', 'provenance', 'pageOnly',
+  'license', 'retrievedAt', 'transformation', 'guidelines', 'identitySource', 'identityNote',
+  'packageVersion', 'downloadSource', 'format', 'sha256', 'originalSha256', 'displaySha256',
+  'intermediateRenderSha256', 'originalDimensions', 'displayDimensions', 'contrastOnWhite', 'variant', 'verifiedBy', 'displayNotes'
+])
+const BRAND_LOGO_READ_FIELDS = ['src', 'srcLight', 'srcDark', 'plate', 'background', 'source', 'provenance', 'title']
+const BRAND_LOGO_META_FIELDS = BRAND_LOGO_FIELDS.filter(field => !BRAND_LOGO_READ_FIELDS.includes(field))
+const META_MAX = 600
+const safeMeta = value => {
+  const text = canonicalJson(value)
+  if (text.length > META_MAX) return undefined
+  if (/[<>\u0000-\u001f]/.test(text)) return undefined
+  return value
+}
+const COLOUR = /^(#[0-9a-fA-F]{3,8}|rgba?\([^)]{3,40}\))$/
+const SOURCE_URL = /^https?:\/\/[^\s<>]+$/
+
+const logoRow = (brand, row) => {
+  const out = { brand }
+  const file = value => typeof value === 'string' && value.trim() && value.trim().length <= BRAND_LOGO_MAX_LENGTH && !/[<>\u0000-\u001f]/.test(value) ? value.trim() : ''
+  for (const field of ['src', 'srcLight', 'srcDark']) {
+    // A row that names a page and no file carries an empty src: that is an absence, not a broken value.
+    if (row[field] === undefined || row[field] === null || row[field] === '') continue
+    const value = file(row[field])
+    if (!value) return null
+    out[field] = value
+  }
+  // A brand the registry only has a page for carries no artwork at all: the card draws its letter square. That is a real
+  // state, not a broken row - but a row with neither artwork nor a page nor a source is empty and is refused.
+  if (!out.src && !(out.srcLight && out.srcDark) && !row.source && row.pageOnly === undefined) return null
+  if (row.plate !== undefined) {
+    if (row.plate !== 'light' && row.plate !== 'dark') return null
+    out.plate = row.plate
+  }
+  if (row.background !== undefined) {
+    if (typeof row.background !== 'string' || !COLOUR.test(row.background.trim())) return null
+    out.background = row.background.trim()
+  }
+  if (row.source !== undefined) {
+    if (typeof row.source !== 'string' || !SOURCE_URL.test(row.source.trim())) return null
+    out.source = row.source.trim()
+  }
+  if (row.provenance !== undefined) {
+    const value = clean(row.provenance, 40)
+    if (!value) return null
+    out.provenance = value
+  }
+  if (row.title !== undefined) {
+    const value = clean(row.title, BRAND_LOGO_MAX_LENGTH)
+    if (!value) return null
+    out.title = value
+  }
+  // The audit fields (licence record, checksums, dimensions, notes) travel as they are: they are the record of where the
+  // artwork came from, and a published row that dropped them would lose the trail. They are bounded and checked for markup
+  // rather than reshaped, because their shapes differ row to row.
+  for (const field of BRAND_LOGO_META_FIELDS) {
+    if (row[field] === undefined) continue
+    const value = safeMeta(row[field])
+    if (value === undefined) return null
+    out[field] = value
+  }
+  return out
+}
+
+/** {rows:[{brand, ...every field the screens read}]} when usable, null when not. */
 export function normalizeBrandLogosDocument(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   const rows = Array.isArray(value.rows) ? value.rows : null
@@ -75,12 +144,12 @@ export function normalizeBrandLogosDocument(value) {
   for (const row of rows) {
     if (!row || typeof row !== 'object') return null
     const brand = brandKey(row.brand)
-    if (!brand || brand.length > BRAND_ALIAS_MAX_LENGTH) return null
-    if (seen.has(brand)) return null
+    if (!brand || brand.length > BRAND_ALIAS_MAX_LENGTH || seen.has(brand)) return null
+    for (const key of Object.keys(row)) if (key !== 'brand' && !BRAND_LOGO_FIELDS.includes(key)) return null
     seen.add(brand)
-    const logo = clean(row.logo, BRAND_LOGO_MAX_LENGTH)
-    if (!logo) return null
-    out.push({ brand, logo })
+    const entry = logoRow(brand, row)
+    if (!entry) return null
+    out.push(entry)
   }
   return { rows: out }
 }

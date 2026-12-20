@@ -257,8 +257,10 @@ function brandDataProblem(kind, input) {
       if (!Array.isArray(row.aliases) || !row.aliases.length) return refuse(`${what}: الصف ${n} (${row.brand}) من غير مرادفات.`)
       const bad = row.aliases.find(alias => typeof alias !== 'string' || !alias.trim() || /[<>\u0000-\u001f]/.test(alias))
       if (bad !== undefined) return refuse(`${what}: الصف ${n} (${row.brand}) فيه مرادف مش صالح.`)
-    } else if (typeof row.logo !== 'string' || !row.logo.trim() || /[<>\u0000-\u001f]/.test(row.logo)) {
-      return refuse(`${what}: الصف ${n} (${row.brand}) من غير لوجو صالح.`)
+    } else if (!row.src && !(row.srcLight && row.srcDark) && !row.source && row.pageOnly === undefined) {
+      return refuse(`${what}: الصف ${n} (${row.brand}) من غير ملف ولا مصدر.`)
+    } else if (row.source !== undefined && !/^https?:\/\/[^\s<>]+$/.test(String(row.source).trim())) {
+      return refuse(`${what}: الصف ${n} (${row.brand}) فيه رابط مصدر مش صالح.`)
     }
   }
   return refuse(`${what} مش صالحة.`)

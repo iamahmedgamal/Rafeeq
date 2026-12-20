@@ -298,7 +298,9 @@ export const BRAND_LOGOS = {
 let publishedLogos = null
 export function setBrandLogoRows(rows) {
   if (!Array.isArray(rows) || !rows.length) { publishedLogos = null; return false }
-  publishedLogos = Object.fromEntries(rows.map(row => [row.brand, { src: row.logo }]))
+  // The whole row, not just the file: the screens read the source, the provenance, the paired light/dark files and the
+  // plate off it, and a row stripped to its path printed «no official page published» on brands that have one.
+  publishedLogos = Object.fromEntries(rows.map(row => { const { brand, ...entry } = row; return [brand, entry] }))
   return true
 }
 export function brandLogoFor(key) {
