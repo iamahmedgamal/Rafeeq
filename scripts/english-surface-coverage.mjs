@@ -24,7 +24,7 @@ const nativeRoot = args.find(arg => !arg.startsWith('--')) || '../native-widgets
 const webOnly = args.includes('--web-only')
 const arabic = /[\p{Script=Arabic}&&\p{Letter}]/v
 const walk = (dir, ext) => fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap(entry => {
-  const file = path.join(dir, entry.name)
+  const file = path.join(dir, entry.name).split(path.sep).join('/')
   if (entry.isDirectory()) return walk(file, ext)
   return entry.isFile() && ext.test(file) ? [file] : []
 })
