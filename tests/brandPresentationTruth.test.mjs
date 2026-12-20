@@ -53,7 +53,10 @@ test('old press and no source never become a current boycott or no-boycott verdi
 })
 test('logos exist locally, retain provenance and do not imply all artwork is CC0', () => {
   // 168 keys after the 2026-12-15 Muse import: 166 + the two brands that had no artwork at all.
-  assert.equal(Object.keys(BRAND_LOGOS).length,168)
+  // Re-pinned 2026-12-20: the batch-2 and batch-3 imports took the registry to 396 keys, so an exact count would only
+  // record today's number. What the line guards is that an import cannot silently drop what came before, so it stays a
+  // floor at the Muse import's 168 and the provenance loop below still has to pass for every entry.
+  assert.ok(Object.keys(BRAND_LOGOS).length >= 168, `registry shrank to ${Object.keys(BRAND_LOGOS).length} keys`)
   // Panda now carries first-party artwork from the Muse package; the key is still the canonical one.
   assert.ok(BRAND_LOGOS.panda?.src)
   assert.equal(canonicalBrandKey('جبنة باندا'),'panda')
@@ -73,8 +76,10 @@ test('new company artwork uses distinct verified source records', () => {
     assert.match(BRAND_LOGOS[key].license.type,/Public domain/)
     assert.equal(BRAND_LOGOS[key].license.restrictions,'trademarked')
   }
-  // Chipsy has an official page in the Muse package but no artwork, so the entry exists with no src.
-  assert.ok(!BRAND_LOGOS.chipsy?.src)
+  // Re-pinned 2026-12-20: Chipsy used to be an official page with no artwork. It now carries chipsy.png, fetched
+  // 2026-12-20 from Wikimedia Commons and verified by pixel, so the entry has a src and the file has to be on disk.
+  assert.ok(BRAND_LOGOS.chipsy?.src)
+  assert.ok(fs.existsSync(new URL('../public'+BRAND_LOGOS.chipsy.src,import.meta.url)))
 })
 
 test('card faces are short, red only for supported boycott, and preserve conditional and unknown distinctions', () => {
