@@ -29,11 +29,15 @@ jobs:
       # before it asks the site anything. That was red on every push from b3be14cf to 94054374 (20 Dec 2026).
       - uses: actions/checkout@v4
         with:
+          # The whole history: the check decides whether this push was supposed to produce a build by reading the
+          # commits between the sha the site serves and the sha this run is for.
+          fetch-depth: 0
           sparse-checkout: |
             functions/_middleware.js
             public/services
             scripts/check-deploy.mjs
             scripts/check-panel-shell.mjs
+            scripts/build-gate.mjs
           sparse-checkout-cone-mode: false
       - name: ask the live site
         run: node scripts/check-deploy.mjs "$GITHUB_SHA" --if-live --wait 240

@@ -1,5 +1,7 @@
 import fs from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import {compareShell} from './check-panel-shell.mjs'
+import {IGNORED_FILES, IGNORED_PREFIXES} from './build-gate.mjs'
 
 // After a deploy: does the live site answer what the build says it should?
 //
@@ -62,14 +64,42 @@ while (ifLive && info.sha !== expectedSha && Date.now() < deadline) {
   await new Promise(r => setTimeout(r, 5000))
   try { info = await (await get('/build-info.json')).json() } catch { /* keep the last answer */ }
 }
+// A push that changed nothing the build reads produces no new deploy: the build gate skips it on purpose (a docs,
+// test or workflow commit should not spend three Cloudflare builds). Expecting the site to serve that commit's sha
+// would leave this check red on every such push - a red that measures nothing, which is what taught people to ignore
+// it in the first place. So the served sha is accepted when every file between it and this push is one the build
+// ignores, and the route, page and shell checks below still run against the build the site is actually serving.
+// Anything the build reads keeps the strict rule: the site must serve this push.
+const skippedBuild = (served, expected) => {
+  const out = {ok: false, why: ''}
+  if (!/^[a-f0-9]{40}$/.test(String(served || ''))) return {...out, why: 'the site served no sha'}
+  try { execFileSync('git', ['merge-base', '--is-ancestor', served, expected], {stdio: 'ignore'}) }
+  catch { return {...out, why: `${served} is not an ancestor of ${expected}`} }
+  let changed = []
+  try { changed = execFileSync('git', ['diff', '--name-only', served, expected], {encoding: 'utf8'}).split('\n').filter(Boolean) }
+  catch (error) { return {...out, why: `could not read the diff: ${error.message}`} }
+  if (!changed.length) return {...out, why: 'no commits between the served sha and this push'}
+  const built = changed.filter(file => !IGNORED_PREFIXES.some(prefix => file.startsWith(prefix)) && !IGNORED_FILES.includes(file))
+  if (built.length) return {...out, why: `this push changed ${built.length} file(s) the build reads, starting with ${built[0]}`}
+  return {ok: true, why: `${changed.length} file(s) changed, all ignored by the build gate`, changed}
+}
+
+let acceptedSkippedBuild = false
 if (ifLive && info.sha !== expectedSha) {
+  const skipped = skippedBuild(info.sha, expectedSha)
+  if (skipped.ok) {
+    acceptedSkippedBuild = true
+    console.log(`serving ${info.sha}: ${skipped.why}, so no new build was expected`)
+  } else {
   // Could not verify: the build this push produced is not the one the site is serving. Fail loudly instead of
   // reporting a pass nobody earned - a green check is read as proof, and proof of nothing is worse than no check.
-  console.log(`could not verify: serving ${info.sha || '(no sha)'}, expected ${expectedSha} after ${waitSeconds}s`)
-  console.log('the deploy has not landed yet; run this again once it has, or raise --wait')
-  process.exit(1)
+    console.log(`could not verify: serving ${info.sha || '(no sha)'}, expected ${expectedSha} after ${waitSeconds}s`)
+    console.log(`  ${skipped.why}`)
+    console.log('the deploy has not landed yet; run this again once it has, or raise --wait')
+    process.exit(1)
+  }
 }
-check('build-info.sha', info.sha === expectedSha, `deployed ${info.sha} · expected ${expectedSha}`)
+if (!acceptedSkippedBuild) check('build-info.sha', info.sha === expectedSha, `deployed ${info.sha} · expected ${expectedSha}`)
 if (info.assetsHash?.main) {
   const asset = await get('/' + String(info.assetsHash.main).replace(/^\//, ''))
   check('main asset', asset.ok, `${info.assetsHash.main}: HTTP ${asset.status}`)
