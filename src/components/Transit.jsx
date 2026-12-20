@@ -20,6 +20,8 @@ import { intercityFarePasses } from '../utils/intercityFareRule'
 import { tripPricesFor } from '../utils/intercityTripPrice'
 import intercityTripPrices from '../data/intercityTripPrices.json'
 import { gizaBusRows } from '../utils/gizaLines'
+import { ctaRouteCorrectionFor, mergeGizaLineCorrections } from '../utils/bundledTransitCorrections'
+import { printedRouteForBusRow } from '../utils/cairoPrinted'
 import { groupBusRuns } from '../utils/provenance.js'
 import { BusFare, BusRouteDetail, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, BusSourceTierLine, CompactBusRow } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
@@ -290,7 +292,11 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
   // picker here, and the dashboard's published fares replace the printed one line by line; a refused publication
   // leaves the bundled fare standing.
   const publishedCtaFares=usePublishedConfig('cairoBusTariff',normalizeTransitFares)
-  const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows(),...cairoTariffBusRows(publishedCtaFares)].filter(b=>!b.hidden),[remoteTransit,publishedCtaFares])
+  // A dashboard correction for a bundled table is a layer over the row, never an edit to it: the Giza lines get their
+  // correction merged here, and a CTA printed route correction travels on the bus row that joins to it so the card
+  // reads it without every component learning about the collection. A row that carries a correction and no source
+  // never reaches this point: ROW_RULES.transitData refuses it before it is cached.
+  const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...mergeGizaLineCorrections(gizaBusRows(),remoteTransit),...cairoTariffBusRows(publishedCtaFares)].map(row=>{const printed=printedRouteForBusRow(row);const correction=printed?ctaRouteCorrectionFor(remoteTransit,printed.id):null;return correction?{...row,printedRouteCorrection:correction}:row}).filter(b=>!b.hidden),[remoteTransit,publishedCtaFares])
   const busQn=busQ.trim().toLowerCase()
   const busMatches=useMemo(()=>allBuses.filter(b=>!busQn||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQn)),[allBuses,busQn])
   // The grid opens on the lines whose fare was read most recently, so the first cards on screen carry a price

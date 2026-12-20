@@ -3,6 +3,8 @@
 // the server (before a pack is rendered), so a row the app would refuse is refused at the source rather than stored
 // and refused later.
 //
+import { BUNDLED_CORRECTION_TYPES, correctionRowProblem } from './bundledTransitCorrections.js'
+
 // The generic check answers "would this row render as a hole?" - a null, a blank string, markup, a value too long to
 // be a label. The per-class rules answer "would this row mean something the screen cannot handle?" - an unknown
 // transit type, a train with no number, half a coordinate, a guide row that is neither question nor answer.
@@ -87,7 +89,11 @@ export const TRANSIT_TYPES = Object.freeze([
   'خطوط محافظة الجيزة (حي الوراق)',
   'خطوط محافظة الجيزة (حي العجوزة)',
   'خطوط محافظة الجيزة (حي بولاق الدكرور)',
-  'خطوط محافظة الجيزة (حي العمرانية)'
+  'خطوط محافظة الجيزة (حي العمرانية)',
+  // Not operator names: the two row types that carry a correction for a bundled table. They travel in transitData so
+  // the dashboard's existing write path (commitTransportChange) can store them with a version and an audit entry, but
+  // they are a layer over a bundled row and never render as a row of their own.
+  ...BUNDLED_CORRECTION_TYPES
 ])
 const coordinate = value => typeof value === 'number' && Number.isFinite(value) && value !== 0
 
@@ -112,6 +118,11 @@ export const ROW_RULES = Object.freeze({
     const noDocumentDate = row.sourceDocumentDate === undefined || row.sourceDocumentDate === null || !String(row.sourceDocumentDate).trim()
     if (noDocumentDate && claimsDocument && row.sourceDateUnrecorded !== true && row.sourceTier !== 'community' && row.hidden !== true) return false
     if (row.type === 'train' && !(typeof row.no === 'string' && row.no.trim())) return false
+    // A correction row has to name the bundled row it corrects and bring its own evidence, and it may not carry a
+    // fare: the bundled transit screen shows none, and a price arriving through this path would print beside a line
+    // the document never priced. One implementation, in utils/bundledTransitCorrections.js, used by the editor, the
+    // merge and this rule.
+    if (BUNDLED_CORRECTION_TYPES.includes(row.type) && Object.keys(correctionRowProblem(row)).length) return false
     const hasLat = row.lat !== undefined && row.lat !== null
     const hasLng = row.lng !== undefined && row.lng !== null
     if (hasLat !== hasLng) return false

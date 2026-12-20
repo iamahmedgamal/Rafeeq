@@ -1,10 +1,12 @@
-// Read-only first. The three bundled transport tables (microbus, the Giza documents, the CTA printed routes) have no
-// cloud collection and no write path today, so this screen shows exactly what the app ships with and lets the owner
-// search it. Nothing here writes: every control is a filter. The note under the title says so in words, because a
-// screen that looks editable and refuses is worse than a screen that says it is read-only.
+// The three bundled transport tables (microbus, the Giza documents, the CTA printed routes) have no cloud collection of
+// their own: they ship inside the app. This screen shows exactly what the app carries and lets the owner search it.
+// Two of the three can now be corrected from here (BundledTransitEditor): a correction is a transitData row layered
+// over the bundled row, so the document's own text stays what the document said. The microbus table is still read
+// only, and the screen says which is which in words instead of looking editable and refusing.
 import { useMemo, useState } from 'react'
 import { BUNDLED_TRANSIT_KINDS, bundledTransitRows, bundledTransitCounts, filterBundledTransit, sourceLabel } from './bundledTransitRows.js'
 import { Card, DataTable } from './ui.jsx'
+import BundledTransitEditor from './bundledTransitEditor.jsx'
 import { adminDir, adminText } from './adminI18n'
 
 const inputCls = 'w-full rounded-xl border border-line bg-white px-3 py-2 text-sm dark:border-night-line dark:bg-night dark:text-slate-100'
@@ -38,8 +40,8 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
   ]
 
   return <Card
-    title={at('الجداول المدمجة مع التطبيق (قراءة فقط)')}
-    subtitle={at('الميكروباص وخطوط الجيزة وخطوط CTA بتوصل مع نسخة التطبيق نفسها، مفيش لهم مجموعة سحابية ولا مسار حفظ. الشاشة دي بتعرض اللي التطبيق شايله فعلًا وبتدوّر فيه، ومفيش فيها أي زرار بيكتب.')}
+    title={at('الجداول المدمجة مع التطبيق')}
+    subtitle={at('الميكروباص وخطوط الجيزة وخطوط CTA بتوصل مع نسخة التطبيق نفسها، مفيش لهم مجموعة سحابية خاصة. الجدول هنا بيعرض اللي التطبيق شايله فعلًا؛ تصحيح خط جيزة أو خط CTA بيتحفظ كطبقة فوق الصف المدمج من غير بناء نسخة، والميكروباص لسه قراءة بس.')}
   >
     <div className="mb-3 flex flex-wrap gap-2" role="tablist" aria-label={at('الجداول المدمجة')}>
       {BUNDLED_TRANSIT_KINDS.map(name => <button
@@ -70,7 +72,10 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
       </div>}
     />
     <p className="mt-3 rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-6 dark:border-night-line dark:bg-night" dir={adminDir(lang)}>
-      {at('أجرة الميكروباص مش بتتعرض دلوقتي. البيانات دي جوّه التطبيق، وتعديلها محتاج مجموعة سحابية، ودي الخطوة الجاية.')}
+      {at('أجرة الميكروباص مش بتتعرض دلوقتي، والتصحيح في المسار مش بيشيل ولا بيضيف أجرة في أي جدول من التلاتة.')}
     </p>
+    {kind === 'microbus'
+      ? <p role="status" className="mt-3 text-xs leading-6">{at('خطوط الميكروباص لسه قراءة بس: مالهاش مسار تصحيح بعد.')}</p>
+      : <div className="mt-4"><BundledTransitEditor lang={lang} kind={kind} /></div>}
   </Card>
 }

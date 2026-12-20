@@ -8,6 +8,7 @@
 import { MICROBUS_LINES } from '../data/microbusLines.js'
 import { CTA_PRINTED_ROUTES } from '../data/ctaPrintedRoutes.js'
 import { gizaRows } from '../utils/gizaLines.js'
+import { gizaTargetId } from '../utils/bundledTransitCorrections.js'
 
 export const BUNDLED_TRANSIT_KINDS = Object.freeze(['microbus', 'giza', 'cta'])
 
@@ -28,6 +29,7 @@ export function foldBundledQuery(value) {
 function microbusRows() {
   return (MICROBUS_LINES || []).map((row, index) => ({
     id: `microbus/${index + 1}`,
+    targetId: `microbus/${index + 1}`,
     kind: 'microbus',
     title: [clean(row.stand), clean(row.destination)].filter(Boolean).join(' ← '),
     detail: clean(row.via) || clean(row.standArea),
@@ -47,6 +49,9 @@ function microbusRows() {
 function gizaBundledRows() {
   return gizaRows().map(row => ({
     id: clean(row.id),
+    // The identity the app shows for this line. A correction points at this value, so the dashboard and the reader
+    // are talking about the same row (gizaBusRows() prefixes the document's own row id).
+    targetId: gizaTargetId(row.id),
     kind: 'giza',
     title: clean(row.company) || clean(row.documentTitle),
     detail: clean(row.route) || [clean(row.from), clean(row.to)].filter(Boolean).join(' ← '),
@@ -63,6 +68,7 @@ function gizaBundledRows() {
 function ctaRows() {
   return (CTA_PRINTED_ROUTES || []).map(row => ({
     id: clean(row.id),
+    targetId: clean(row.id),
     kind: 'cta',
     title: clean(row.no) ? `خط ${clean(row.no)}` : clean(row.id),
     detail: clean(row.path),

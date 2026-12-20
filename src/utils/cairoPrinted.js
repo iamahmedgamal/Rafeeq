@@ -49,17 +49,25 @@ export function printedRouteForBusRow(row) {
   if (!candidates.length) return null
   const exact = candidates.filter((candidate) => cleanNo(candidate.no) === cleanNo(row.no))
   const pick = (exact.length ? exact : candidates)[0]
+  // A corrected path comes from the dashboard (a ctaRoute row in transitData) and is layered here, not written into
+  // the document's own table: the printed page still says what it says, and the correction says who read what and
+  // when. A correction with no path of its own leaves the document's text alone.
+  const correction = row?.printedRouteCorrection || null
+  const correctedPath = correction?.path ? String(correction.path).trim() : ''
+  const path = correctedPath || pick.path
   return {
     id: pick.id,
     page: pick.page,
     printedNumber: pick.no,
-    path: pick.path,
-    segments: pick.segments,
+    path,
+    segments: correctedPath ? correctedPath.split(/\s*[-–—]\s*/).filter(Boolean) : pick.segments,
+    corrected: Boolean(correctedPath),
+    correction: correction?.correction || null,
     // Compared against the number the badge shows, not against the raw `no` field, which sometimes
     // carries the operator's name in front of the number. Today every joined row matches; the flag is
     // here so a future import that numbers a line differently prints the document's number instead of
     // letting two different numbers pass as one.
     printedNumberDiffers: digits(pick.no) !== digits(busBadgeNumber(row)),
-    pathDiffersFromCatalog: fold(pick.path) !== fold(row.route),
+    pathDiffersFromCatalog: fold(path) !== fold(row.route),
   }
 }
