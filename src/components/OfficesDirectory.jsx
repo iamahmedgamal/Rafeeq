@@ -10,6 +10,7 @@ import { fixHamza } from '../utils/arabicHamza'
 import {collection,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
 import {db} from '../firebase'
 import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFilters,officeSliceText} from '../utils/officeCatalogSource'
+import {officeRowVisible} from '../utils/officeCorrections'
 import {publishedPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import PlaceLocationQuality from './PlaceLocationQuality'
@@ -54,13 +55,15 @@ export default function OfficesDirectory({id,lang='ar'}){
       const filters=officeSliceFilters({cat,group})
       const snap=await withTimeout(()=>getDocsFromServer(query(collection(db,'officesDirectory'),...filters.map(f=>where(f.field,'==',f.value)),orderBy('name'),limit(OFFICE_PAGE_LIMIT+1),...(after?[startAfter(after)]:[]))))
       if(request!==epoch.current)return
-      const page=snap.docs.slice(0,OFFICE_PAGE_LIMIT).map(d=>latinDigitsDeep({...d.data(),id:d.id}))
+      // A row deleted from the dashboard is a document marked `deleted`, kept so the next catalog sync does not put it
+      // back. The reader is where that rule is applied, for the server page and the bundled fallback alike.
+      const page=snap.docs.slice(0,OFFICE_PAGE_LIMIT).map(d=>latinDigitsDeep({...d.data(),id:d.id})).filter(officeRowVisible)
       // A successful read that returns nothing means the server holds no offices yet, which is not a failure. The
       // screen shows the bundled directory and says that is what it is showing, instead of claiming a read failed.
       if(!page.length&&!append){
         const all=await loadBundle()
         if(request!==epoch.current)return
-        setRows((all||[]).filter(r=>r.cat===cat&&!r.hidden))
+        setRows((all||[]).filter(r=>r.cat===cat&&!r.hidden&&officeRowVisible(r)))
         setBundle(true);setState('empty');setMore(false);cursor.current=null
         return
       }

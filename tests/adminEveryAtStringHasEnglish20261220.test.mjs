@@ -18,6 +18,10 @@ function adminFiles() {
       // A dashboard panel whose file name does not start with Admin is held to the same rule: the bundled transit
       // editor is where a correction to a bundled row is written, and it renders in English mode too.
       if (name === 'bundledTransitEditor.jsx') files.push(`${dir}/${name}`)
+      // The offices editor is the same case: it writes a correction to a bundled-directory row and renders in English.
+      if (name === 'OfficeCorrectionEditor.jsx') files.push(`${dir}/${name}`)
+      // The offices sync panel is a dashboard screen by name only; it renders in English too.
+      if (name === 'OfficeCatalogSync.jsx') files.push(`${dir}/${name}`)
     }
   }
   return files

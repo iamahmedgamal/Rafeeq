@@ -11,6 +11,7 @@ import { csvCell } from '../utils/csvCell'
 import { adminApi } from './api'
 import { Button,Card,inputCls,PageHeader } from './ui'
 import OfficeCatalogSync from './OfficeCatalogSync'
+import OfficeCorrectionEditor from './OfficeCorrectionEditor'
 import { arDate, arDateTime } from '../utils/dateFormat.js'
 import { failureText } from '../utils/failureText'
 import {adminText,adminDir,adminErrorText} from './adminI18n'
@@ -110,6 +111,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
     </span>}/>
     <PageHeader title={at('إدارة الدليل')} subtitle={at('JSON وCSV. البيانات بتوصل لمسودة مراجعة، وبعدها تقدر تعتمد أو ترفض الصفوف.')}/>
     <OfficeCatalogSync canEdit={!!(services||settings)} lang={lang}/>
+    <OfficeCorrectionEditor canEdit={!!(services||settings)} lang={lang}/>
     <Card title={at('ملف الاستيراد')}>
       <div className="flex flex-wrap gap-2">
         <select aria-label={at('نوع البيانات')} className={inputCls} value={kind} disabled={busy} onChange={e=>{if(abandon()){setKind(e.target.value);setDrafts([]);setPasted('');setMessage('')}}}>

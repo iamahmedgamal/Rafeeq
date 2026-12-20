@@ -35,33 +35,42 @@ export function officeContentHash(row) {
 
 // What is missing, what differs, and what the cloud holds that the bundle no longer lists. The last group is
 // reported and never deleted: a row a person added from the dashboard must survive a bundle that stopped carrying it.
-export function planOfficeSeed({ existingHashes = new Map(), rows = [] } = {}) {
+// A document a person corrected or deleted from the dashboard is pinned: the sync leaves it alone. Without this the
+// next press of the sync would write the bundled text back over a correction and re-create a row that was deleted,
+// which is the same as having no edit path at all.
+export function planOfficeSeed({ existingHashes = new Map(), rows = [], pinnedIds = new Set() } = {}) {
   const writes = []
   let unchanged = 0
+  let pinned = 0
   const seen = new Set()
   for (const row of rows) {
     if (!row || typeof row.id !== 'string' || !DOC_ID.test(row.id)) continue
     if (seen.has(row.id)) continue
     seen.add(row.id)
+    if (pinnedIds.has(row.id)) { pinned++; continue }
     const hash = officeContentHash(row)
     const before = existingHashes.get(row.id)
     if (before === hash) { unchanged++; continue }
     writes.push({ id: row.id, action: before ? 'update' : 'create', hash, data: { ...row, contentHash: hash } })
   }
-  const stale = [...existingHashes.keys()].filter(id => !seen.has(id))
-  return { writes, unchanged, stale, total: seen.size }
+  const stale = [...existingHashes.keys()].filter(id => !seen.has(id) && !pinnedIds.has(id))
+  return { writes, unchanged, pinned, stale, total: seen.size }
 }
 
 function firestoreBase(sa) {
   return `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
 }
 
+// Reads what the cloud holds for every office: its hash, and whether a person has pinned it (a correction or a delete).
+// A pinned document is reported by id so the sync can skip it, and a deleted one also comes off the count.
 async function listHashes(base, headers) {
   const out = new Map()
+  const pinned = new Set()
+  const deleted = new Set()
   const metaId = COUNT_DOC.split('/').pop()
   let token = ''
   for (let page = 0; page < 30; page++) {
-    const url = `${base}/${COLLECTION}?pageSize=300&mask.fieldPaths=contentHash${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`
+    const url = `${base}/${COLLECTION}?pageSize=300&mask.fieldPaths=contentHash&mask.fieldPaths=correction&mask.fieldPaths=deleted${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`
     const response = await fetch(url, { headers })
     if (response.status === 404) return out
     if (!response.ok) throw new Error('firestore_read_failed')
@@ -71,11 +80,14 @@ async function listHashes(base, headers) {
       // The count document lives in this collection and is not an office.
       if (!id || id === metaId) continue
       out.set(id, String(document.fields?.contentHash ? fromFsValue(document.fields.contentHash) : ''))
+      const corrected = document.fields?.correction
+      if (corrected && (corrected.mapValue || corrected.stringValue)) pinned.add(id)
+      if (document.fields?.deleted && fromFsValue(document.fields.deleted) === true) { pinned.add(id); deleted.add(id) }
     }
     token = body.nextPageToken || ''
     if (!token) break
   }
-  return out
+  return { hashes: out, pinned, deleted }
 }
 
 // Same shape as the school count, and the same mistake is fixed here: `aggregations` belongs beside `structuredQuery`,
@@ -203,16 +215,23 @@ export async function handleOfficeCatalog(req, res) {
 
   try {
     let existing = new Map()
+    let pinnedIds = new Set()
+    let deletedIds = new Set()
     let meta = null
     try {
-      existing = await listHashes(base, headers)
+      const state = await listHashes(base, headers)
+      existing = state.hashes
+      pinnedIds = state.pinned
+      deletedIds = state.deleted
       meta = await readDocument(base, headers, COUNT_DOC)
     } catch {
       return res.status(503).json({ error: 'مش قادر أقرا الحالة الحالية، فمش هكتب عليها من غير ما أعرفها. مفيش تغيير حصل.' })
     }
 
     const rows = OFFICES_DIRECTORY
-    const plan = planOfficeSeed({ existingHashes: existing, rows })
+    const plan = planOfficeSeed({ existingHashes: existing, rows, pinnedIds })
+    // A deleted office is still in the bundle but no longer in the directory, so it comes off the number the app shows.
+    const visibleCount = Math.max(0, rows.length - deletedIds.size)
     const beforeCount = Number(meta?.count) || existing.size
     const created = plan.writes.filter(row => row.action === 'create').length
     const updated = plan.writes.length - created
@@ -226,11 +245,12 @@ export async function handleOfficeCatalog(req, res) {
         by: triggeredBy,
         at: nowIso,
         beforeCount,
-        afterCount: rows.length,
+        afterCount: visibleCount,
         added: created,
         removed: 0,
         changed: updated,
         unchanged: plan.unchanged,
+        pinnedByDashboard: plan.pinned,
         staleNotDeleted: plan.stale.length
       })
     } catch {
@@ -255,7 +275,7 @@ export async function handleOfficeCatalog(req, res) {
         fields: {
           schemaVersion: toFsValue(1),
           mode: toFsValue('per-office'),
-          count: toFsValue(rows.length),
+          count: toFsValue(visibleCount),
           staleNotDeleted: toFsValue(plan.stale.length),
           syncedAt: toFsValue(nowIso),
           syncedBy: toFsValue(triggeredBy)
@@ -277,11 +297,12 @@ export async function handleOfficeCatalog(req, res) {
         by: triggeredBy,
         ts: nowIso,
         beforeCount,
-        afterCount: rows.length,
+        afterCount: visibleCount,
         added: created,
         removed: 0,
         changed: updated,
         unchanged: plan.unchanged,
+        pinnedByDashboard: plan.pinned,
         staleNotDeleted: plan.stale.length
       })
     } catch {
@@ -292,11 +313,12 @@ export async function handleOfficeCatalog(req, res) {
 
     return res.status(200).json({
       ok: true,
-      count: rows.length,
+      count: visibleCount,
       docsInCollection,
       created,
       updated,
       unchanged: plan.unchanged,
+      pinnedByDashboard: plan.pinned,
       staleNotDeleted: plan.stale.length,
       syncedAt: nowIso,
       historyId

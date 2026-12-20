@@ -9,7 +9,8 @@ import { fmtNum } from './ui'
 
 // One button that moves the bundled offices directory (OFFICE_TOTAL rows) out of the app bundle and into the database. The same shape
 // as the school catalog sync: it writes and updates rows and never removes one, so it is safe to press twice - the
-// second press writes nothing and says so.
+// second press writes nothing and says so. An office a person corrected or deleted from the dashboard is pinned and
+// skipped: the sync cannot overwrite a correction or bring back a row that was taken out on purpose.
 export default function OfficeCatalogSync({canEdit,lang='ar'}){
   const at=(s,v)=>adminText(lang,s,v)
   const [state,setState]=useState('idle'),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('')
@@ -32,7 +33,7 @@ export default function OfficeCatalogSync({canEdit,lang='ar'}){
       const result=await adminApi('/api/account',{action:'offices_catalog_sync'},120000)
       if(!result.ok)throw new Error(result.error||at('المزامنة ما اتأكدتش.'))
       setReview(null)
-      setMessage(at('دليل المكاتب: {count} مكتب. جديد {created} · اتحدّث {updated} · من غير تغيير {unchanged} · في السحابة ومش في النسخة {stale} (مش هيتشالوا).',{count:result.count,created:result.created||0,updated:result.updated||0,unchanged:result.unchanged||0,stale:result.staleNotDeleted||0}))
+      setMessage(at('دليل المكاتب: {count} مكتب. جديد {created} · اتحدّث {updated} · من غير تغيير {unchanged} · اتعدّل أو اتشال من الداشبورد {pinned} (مش هيتلمسوا) · في السحابة ومش في النسخة {stale} (مش هيتشالوا).',{count:result.count,created:result.created||0,updated:result.updated||0,unchanged:result.unchanged||0,pinned:result.pinnedByDashboard||0,stale:result.staleNotDeleted||0}))
     }catch(e){setConfirmError(failureText(e, lang, at('المزامنة ما اتأكدتش.')))}
     finally{setBusy(false)}
   }
