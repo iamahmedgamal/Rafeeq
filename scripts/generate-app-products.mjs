@@ -116,10 +116,9 @@ for (const row of byKey.values()) {
     item.verdictBasis = decision || !source ? 'decision' : 'source'
     if (item.verdictBasis === 'source') item.source = source
     basis[item.verdictBasis]++
-  } else if (classification === 'reviewed') {
-    const source = https(reference?.source)
-    if (source) { item.verdictBasis = 'source'; item.source = source; basis.source++ }
   }
+  // A reviewed row carries no basis and no source: the spec asks for both on a listed row only, and a clearing row
+  // that is not in any list needs no page to say so. Keeping the page here only made rows longer.
   const day = isDate(reference?.checkedAt) ? reference.checkedAt : isDate(row.verifiedAt) ? row.verifiedAt : ''
   if (day) item.verifiedAt = day
   if (row.category) item.category = String(row.category)
