@@ -14,9 +14,9 @@
 //   - Idempotent. Running it again finds the old documents no newer than local data and writes nothing.
 
 import { LOCAL_SOURCES, DOCUMENT_FIELDS, SINGLE_DOCUMENT_KINDS } from './userSync.js'
-import { SYNC_KEYS, SYNC_DOCS, docIdForKey } from './syncShape.js'
+import { SYNC_KEYS, SYNC_DOCS, docIdForKey, FOLD_MARKER_KEY, markerOwner } from './syncShape.js'
 
-export const FOLD_MARKER_KEY = 'rfq_sync_fold_v1'
+export { FOLD_MARKER_KEY, markerOwner }
 
 /** The old collections this fold reads. */
 export const LEGACY_COLLECTIONS = Object.freeze(['expenses', 'budgets', 'khatma'])
@@ -141,20 +141,6 @@ export async function foldLegacyIntoLocal({ uid, readLegacy, storage, marker = F
     read: LEGACY_COLLECTIONS.length,
     at: now,
   }
-}
-
-/** The account the marker names, so a second account on the same browser is not treated as folded. */
-export function markerOwner(storage, marker = FOLD_MARKER_KEY) {
-  const raw = storage.getItem(marker)
-  if (!raw) return null
-  try {
-    const parsed = JSON.parse(raw)
-    if (parsed && typeof parsed === 'object') return typeof parsed.uid === 'string' ? parsed.uid : null
-  } catch {
-    // Written by the first cut of this file, which stored the uid bare. Read it as that, never as "folded".
-    return raw
-  }
-  return raw
 }
 
 /** Which old collections still hold data the phone's groups cannot carry, so the caller can say so out loud. */

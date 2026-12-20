@@ -9,7 +9,7 @@
 
 import {
   SYNC_DOCS, SYNC_ORDER, MAX_PAYLOAD_CHARS, buildPayload, applyPayload, makeEnvelope, readEnvelope, readMetaDoc,
-  makeMetaEnvelope,
+  makeMetaEnvelope, mergePayload,
 } from './syncShape.js'
 
 export const LOCAL_META_KEY = 'rfq_sync_meta_v1'
@@ -17,6 +17,8 @@ export const LOCAL_OWNER_KEY = 'rfq_sync_owner_uid_v1'
 
 // Change detection only, never integrity: the index compares this to decide whether a group moved. A collision would
 // cost one skipped upload of identical bytes, and the next real edit moves the hash again.
+export const isNotFound = error => Boolean(error && (error.code === 'not-found' || error.notFound === true))
+
 export function fingerprint(text) {
   let hash = 0x811c9dc5
   const source = String(text ?? '')
@@ -115,15 +117,35 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
       result.skipped.push(docId)
       continue
     }
+    // Read-modify-write, always. The payload is one string and the phone writes the same document: uploading ours
+    // as-is would delete every key the phone wrote and never told this browser about. A failed read means no write -
+    // a write we cannot merge into is the same deletion, just quieter.
+    let remotePayload = null
+    try {
+      const current = readEnvelope(await readDoc(docId))
+      result.reads += 1
+      remotePayload = current ? current.payload : null
+    } catch (error) {
+      if (!isNotFound(error)) {
+        result.failed.push({ docId, step: 'read-before-write' })
+        continue
+      }
+      remotePayload = null
+    }
+    const merged = mergePayload(docId, localPayload, remotePayload)
+    if (merged.length > MAX_PAYLOAD_CHARS) {
+      result.failed.push({ docId, step: 'too-large' })
+      continue
+    }
     const updatedAt = Math.max(now, last.updatedAt + 1)
     try {
-      await writeDoc(docId, makeEnvelope(localPayload, updatedAt))
+      await writeDoc(docId, makeEnvelope(merged, updatedAt))
       result.writes += 1
     } catch {
       result.failed.push({ docId, step: 'write' })
       continue
     }
-    metaNext.docs[docId] = { updatedAt, sha: localSha }
+    metaNext.docs[docId] = { updatedAt, sha: fingerprint(merged) }
     metaDirty = true
     result.pushed.push(docId)
   }

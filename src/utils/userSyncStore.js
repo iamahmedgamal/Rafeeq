@@ -154,7 +154,7 @@ export async function syncDeviceData({ db, storage, user, deviceId, now, api }) 
     const remote = await readUserCollection({ db, uid: user.uid, collection, api: fs })
     remoteByCollection[collection] = remote.entries
   }
-  const plan = planMigration(storage, remoteByCollection)
+  const plan = planMigration(storage, remoteByCollection, { uid: user?.uid })
   let written = 0
   const trimmed = []
   const tooLarge = []
@@ -211,7 +211,7 @@ export async function restoreFromAccount({ db, storage, user, api }) {
   }
   const fs = api || (await loadFirestore())
   const remoteByCollection = await readAllCollections({ db, uid: user.uid, api: fs })
-  return { ok: true, ...restoreLocalFromAccount({ remoteByCollection, storage }) }
+  return { ok: true, ...restoreLocalFromAccount({ remoteByCollection, storage, uid: user?.uid }) }
 }
 
 // The one-time basket cleanup, and the only place that decides it has to happen: every basket row on

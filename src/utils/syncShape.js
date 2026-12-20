@@ -24,6 +24,22 @@ export const SYNC_COLLECTION = 'sync'
 export const MAX_PAYLOAD_CHARS = 900000
 export const MAX_CHATS = 15
 
+/** The marker that says this browser's old per-row documents have been folded into the groups, and for which account. */
+export const FOLD_MARKER_KEY = 'rfq_sync_fold_v1'
+
+export function markerOwner(storage, marker = FOLD_MARKER_KEY) {
+  const raw = storage?.getItem?.(marker)
+  if (!raw) return null
+  try {
+    const parsed = JSON.parse(raw)
+    if (parsed && typeof parsed === 'object') return typeof parsed.uid === 'string' ? parsed.uid : null
+  } catch {
+    // Written by the first cut of the fold, which stored the uid bare.
+    return raw
+  }
+  return raw
+}
+
 export const SYNC_DOCS = Object.freeze({
   EXPENSES: 'expenses',
   GOALS: 'goals',
@@ -180,7 +196,10 @@ export function applyPayload(docId, payload, storage = globalThis.localStorage) 
   const entries = []
   for (const [key, value] of Object.entries(root.keys)) {
     if (typeof value !== 'string') return false
-    if (docIdForKey(key) !== docId) return false
+    const owner = docIdForKey(key)
+    // settings carries keys no build lists by name yet - `papers` and `inbox` arrived that way on 20 Dec. A key that
+    // belongs to a *different* group is still refused: that is a payload filed under the wrong document.
+    if (owner !== docId && !(docId === SYNC_DOCS.SETTINGS && owner === null)) return false
     entries.push([key, value])
   }
   const deleted = isObject(root.deletedKeys) ? Object.keys(root.deletedKeys) : []
@@ -191,6 +210,46 @@ export function applyPayload(docId, payload, storage = globalThis.localStorage) 
   for (const [key, value] of entries) storage.setItem(key, value)
   for (const key of deleted) storage.removeItem(key)
   return true
+}
+
+/**
+ * Merging what this device would write into what the account already holds.
+ *
+ * `payload` is one string in one document, and the phone and the web both write that document. A build that uploads its
+ * own payload as-is deletes every key the other side wrote and never told it about, silently. So every write is a
+ * read-modify-write: keys only the account has are kept, keys this device changed win, and a write is never attempted
+ * when the read failed (main, 20 Dec 2026).
+ */
+export function mergePayload(docId, localPayload, remotePayload) {
+  if (remotePayload === null || remotePayload === undefined) return localPayload
+  if (docId === SYNC_DOCS.HOME_ORDER) {
+    // One ordered list is one value: the device that is writing is the device whose order the person just changed.
+    return localPayload
+  }
+  if (docId === SYNC_DOCS.CHATS) {
+    let mine, theirs
+    try { mine = JSON.parse(localPayload) } catch { return localPayload }
+    try { theirs = JSON.parse(remotePayload) } catch { return localPayload }
+    if (!Array.isArray(mine) || !Array.isArray(theirs)) return localPayload
+    const byId = new Map()
+    for (const chat of theirs) if (chat && typeof chat === 'object') byId.set(String(chat.id ?? ''), chat)
+    for (const chat of mine) if (chat && typeof chat === 'object') byId.set(String(chat.id ?? ''), chat)
+    return newestChats(JSON.stringify([...byId.values()]))
+  }
+  let mine, theirs
+  try { mine = JSON.parse(localPayload) } catch { return localPayload }
+  try { theirs = JSON.parse(remotePayload) } catch { return localPayload }
+  if (!isObject(mine) || !isObject(mine.keys)) return localPayload
+  const merged = isObject(theirs) && isObject(theirs.keys) ? { ...theirs.keys } : {}
+  for (const [key, value] of Object.entries(mine.keys)) merged[key] = value
+  const out = { keys: merged }
+  // Sidecars travel with the keys they describe: the phone merges item by item from these, and dropping them would
+  // turn every merge on the other side into last-write-wins for the whole list.
+  const keyTimes = { ...(isObject(theirs?.keyTimes) ? theirs.keyTimes : {}), ...(isObject(mine.keyTimes) ? mine.keyTimes : {}) }
+  const deletedKeys = { ...(isObject(theirs?.deletedKeys) ? theirs.deletedKeys : {}), ...(isObject(mine.deletedKeys) ? mine.deletedKeys : {}) }
+  if (Object.keys(keyTimes).length) out.keyTimes = keyTimes
+  if (Object.keys(deletedKeys).length) out.deletedKeys = deletedKeys
+  return JSON.stringify(out)
 }
 
 /** The envelope a document carries. `payload` is a string, never a nested map: the stores round-trip their raw values. */

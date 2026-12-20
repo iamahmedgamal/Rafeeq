@@ -115,7 +115,12 @@ describe('one pass costs one read when nothing moved', () => {
     return {
       remote,
       counts,
-      readDoc: async id => { counts.reads++; const doc = remote.get(id); if (!doc) throw new Error('not-found'); return doc },
+      readDoc: async id => {
+        counts.reads += 1
+        const doc = remote.get(id)
+        if (!doc) throw Object.assign(new Error('not-found'), { code: 'not-found' })
+        return doc
+      },
       writeDoc: async (id, data) => { counts.writes++; remote.set(id, data) },
     }
   }
@@ -128,7 +133,8 @@ describe('one pass costs one read when nothing moved', () => {
 
     const first = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000000000 })
     expect(first.pushed.sort()).toEqual(['expenses', 'worship'])
-    expect(counts.reads).toBe(1)
+    // One read for the index, then one read per document before writing it: a write is always a read-modify-write.
+    expect(counts.reads).toBe(3)
     expect(JSON.parse(JSON.parse(remote.get('expenses').payload).keys.rfq_expenses_v1)).toEqual([{ id: 'a', amount: 50 }])
 
     counts.reads = 0
@@ -152,6 +158,47 @@ describe('one pass costs one read when nothing moved', () => {
     expect(pass.pulled).toEqual(['worship'])
     expect(pass.pushed).toEqual([])
     expect(storage.getItem('rfq_prayer_log')).toBe('{"2026-12-21":true}')
+  })
+
+  it('never deletes the other side\'s keys: a write merges into what the account holds', async () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_haptic_level', '2')
+    // This browser already synced settings at that time, and has changed one key since.
+    storage.setItem(LOCAL_META_KEY, JSON.stringify({ docs: { settings: { updatedAt: 1797000000000, sha: 'old' } } }))
+    const { remote, readDoc, writeDoc } = wire()
+    // The phone wrote `papers` into settings; this browser has never heard of that key.
+    remote.set('settings', makeEnvelope(JSON.stringify({ keys: { papers: '{"list":[]}' } }), 1797000000000))
+    remote.set('meta', makeMetaEnvelope({ settings: 1797000000000 }))
+
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000001000 })
+    expect(pass.pushed).toEqual(['settings'])
+    const written = JSON.parse(remote.get('settings').payload).keys
+    expect(written.papers).toBe('{"list":[]}')
+    expect(written.rfq_haptic_level).toBe('2')
+  })
+
+  it('writes nothing when the document cannot be read first, because an unmergeable write is a silent delete', async () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_haptic_level', '2')
+    const { remote, counts } = wire()
+    const readDoc = async id => {
+      counts.reads += 1
+      if (id === 'settings') throw Object.assign(new Error('denied'), { code: 'permission-denied' })
+      const doc = remote.get(id)
+      if (!doc) throw Object.assign(new Error('not-found'), { code: 'not-found' })
+      return doc
+    }
+    const writeDoc = async (id, data) => { counts.writes += 1; remote.set(id, data) }
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000000000 })
+    expect(pass.failed).toEqual([{ docId: 'settings', step: 'read-before-write' }])
+    expect(remote.has('settings')).toBe(false)
+  })
+
+  it('keeps a settings key this build does not know, and still refuses a key from another group', () => {
+    const storage = memoryStorage()
+    expect(applyPayload('settings', JSON.stringify({ keys: { papers: '[]', inbox: '[]' } }), storage)).toBe(true)
+    expect(storage.getItem('papers')).toBe('[]')
+    expect(applyPayload('settings', JSON.stringify({ keys: { rfq_prayer_log: '{}' } }), storage)).toBe(false)
   })
 
   it('refuses to upload when another account\'s data is in the browser', async () => {

@@ -8,6 +8,8 @@
 // last place to start making exceptions to it.
 
 
+import { docIdForKey, markerOwner } from './syncShape.js'
+
 export const SYNC_SCHEMA_VERSION = 1
 
 // Collections under users/{uid}. Each is a list of documents, never one blob: two devices adding
@@ -112,16 +114,27 @@ export function sourcesForCollection(collection) {
   return LOCAL_SOURCES.filter((source) => source.collection === collection)
 }
 
-export function sourceForDocument(collection, entry) {
+// A key that has a group in the phone's lane belongs to exactly one place. Once this browser has folded its old
+// documents for this account, the key is written and restored only through users/{uid}/sync - never again through
+// users/{uid}/expenses|budgets|khatma, which keep only the keys with no group (main, 20 Dec 2026).
+export function movedToGroup(key, uid, storage = globalThis.localStorage) {
+  if (!key || docIdForKey(key) === null) return false
+  if (!uid) return false
+  try { return markerOwner(storage) === uid } catch { return false }
+}
+
+export function sourceForDocument(collection, entry, { uid = null, storage = globalThis.localStorage } = {}) {
   const sources = sourcesForCollection(collection)
   const named = sources.find((source) => source.key === entry?.sourceKey)
-  if (named) return named
+  if (named) return movedToGroup(named.key, uid, storage) ? null : named
   // A document that names a key this build does not carry is not the same thing as a document that
   // names nothing. Folding it into the collection's first key would restore it into a list it never
   // belonged to (a basket row arriving as an expense nobody typed). It gets no source, so the
   // restore counts it as skipped and leaves it on the account.
   if (entry?.sourceKey) return null
-  return sources[0] || null
+  const fallback = sources[0] || null
+  if (fallback && movedToGroup(fallback.key, uid, storage)) return null
+  return fallback
 }
 
 // A stable text for whatever an entry holds, whatever shape it is: keys sorted, strings trimmed and
@@ -343,10 +356,11 @@ function entriesFor(source, value) {
 // What would be uploaded if this device signed in right now. Nothing is written here: this is the
 // plan the caller acts on, and the count of what stays on the device is part of the answer so the
 // boundary is visible rather than implied.
-export function collectLocalEntries(storage) {
+export function collectLocalEntries(storage, { uid = null } = {}) {
   const byCollection = {}
   const uploadedKeys = []
   for (const source of LOCAL_SOURCES) {
+    if (movedToGroup(source.key, uid, storage)) continue
     const raw = storage?.getItem ? storage.getItem(source.key) : undefined
     if (raw == null) continue
     const entries = entriesFor(source, parse(raw))
@@ -359,8 +373,8 @@ export function collectLocalEntries(storage) {
 }
 
 // The whole first-sign-in plan: what goes up per collection, and what is deliberately left behind.
-export function planMigration(storage, remoteByCollection = {}) {
-  const { byCollection, uploadedKeys } = collectLocalEntries(storage)
+export function planMigration(storage, remoteByCollection = {}, { uid = null } = {}) {
+  const { byCollection, uploadedKeys } = collectLocalEntries(storage, { uid })
   const plans = {}
   let toWriteCount = 0
   let skippedCount = 0

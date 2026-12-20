@@ -133,7 +133,7 @@ export function valueForSource(source, documents) {
 
 // What a restore would write, and what it deliberately would not. Pure: storage is only read here,
 // so a caller can show the plan, a test can check it, and nothing lands until applyRestore() runs.
-export function planRestore(remoteByCollection = {}, storage) {
+export function planRestore(remoteByCollection = {}, storage, { uid = null } = {}) {
   const writes = []
   const restoredByCollection = {}
   const createdKeys = []
@@ -149,7 +149,7 @@ export function planRestore(remoteByCollection = {}, storage) {
     const byKey = new Map()
     for (const document of documents || []) {
       if (document?.deleted === true) continue
-      const source = sourceForDocument(collection, document)
+      const source = sourceForDocument(collection, document, { uid, storage })
       if (!source) { skippedCount += 1; continue }
       const group = byKey.get(source.key) || []
       group.push(document)
@@ -368,8 +368,8 @@ export function syncUnreachableLine(lang = 'ar') {
 // Plan and apply in one call, shaped for the sync result: what came back, per collection, plus the
 // one line a screen may show. The counts are records, not writes, so "12 دوا" means twelve
 // medications and not twelve storage keys.
-export function restoreLocalFromAccount({ remoteByCollection, storage } = {}) {
-  const plan = planRestore(remoteByCollection, storage)
+export function restoreLocalFromAccount({ remoteByCollection, storage, uid = null } = {}) {
+  const plan = planRestore(remoteByCollection, storage, { uid })
   const applied = applyRestore(plan, storage)
   return {
     writes: plan.writes,
