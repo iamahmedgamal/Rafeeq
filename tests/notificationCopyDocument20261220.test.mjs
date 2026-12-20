@@ -45,3 +45,19 @@ test('the device reads the document and applies it where it has a value', () => 
   assert.match(app, /loadNotificationCopyOverrides\(\)/)
   assert.match(app, /copyFor\('smart_'\+tpl\.id,tpl\.title,tpl\.body,copy\)/)
 })
+
+test('the four category labels on the notifications screen come from the document too', () => {
+  const app = read('src/App.jsx')
+  assert.match(app, /runtimeCopyFor\('cat_'\+cat\.key,cat\.label,cat\.sub\)/)
+  assert.match(app, /setRuntimeCopy\(/)
+})
+
+test('a scheduled row is revealed at its time and not before', async () => {
+  const { nextScheduledAt } = await import('../src/utils/inboxAnnouncements.js')
+  const now = Date.parse('2026-12-20T18:00:00Z')
+  const rows = [{ scheduledForMs: 0 }, { scheduledForMs: Date.parse('2026-12-20T18:30:00Z') }, { scheduledForMs: Date.parse('2026-12-20T19:00:00Z') }]
+  assert.equal(nextScheduledAt(rows, now), Date.parse('2026-12-20T18:30:00Z'), 'the next one still ahead')
+  assert.equal(nextScheduledAt(rows, Date.parse('2026-12-20T18:45:00Z')), Date.parse('2026-12-20T19:00:00Z'), 'the first has passed, so the next')
+  assert.equal(nextScheduledAt(rows, Date.parse('2026-12-20T20:00:00Z')), 0, 'nothing left ahead')
+  assert.equal(nextScheduledAt([], now), 0)
+})

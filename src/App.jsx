@@ -134,7 +134,7 @@ import GoogleSignInButton from './components/GoogleSignInButton'
 import { announceNotificationPermission, onNotificationPermission, readNotificationPermission, shouldAskForNotifications } from './utils/permissionTruth'
 import {useAppLang,getSavedLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
-import { copyFor } from './utils/notificationTemplates.js'
+import { copyFor, runtimeCopyFor, setRuntimeCopy } from './utils/notificationTemplates.js'
 import { loadNotificationCopyOverrides } from './utils/notificationCopy.js'
 import AdhanPicker from './components/AdhanPicker'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
@@ -1169,11 +1169,13 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
           <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
             {SMART_NOTIF_CATEGORIES.map(cat=>{
               const cur=nprefs[cat.key]||DEFAULT_NOTIF_PREFS[cat.key]||'off'
+              // The panel's copy for this category; the code string is the floor.
+              const catCopy=runtimeCopyFor('cat_'+cat.key,cat.label,cat.sub)
               return (
                 <div key={cat.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5 last:border-0 dark:border-night-line">
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[12px] font-bold text-nile dark:text-white">{cat.label}</span>
-                    {cat.sub&&<span className="block text-xs text-slate-500 dark:text-slate-400">{cat.sub}</span>}
+                    <span className="block text-[12px] font-bold text-nile dark:text-white">{catCopy.title}</span>
+                    {catCopy.body&&<span className="block text-xs text-slate-500 dark:text-slate-400">{catCopy.body}</span>}
                   </div>
                   <div className="flex shrink-0 gap-1 rounded-xl bg-paper p-0.5 dark:bg-night">
                     {[['sound',homeProfileText(lang, "بصوت"),Volume2],['silent',homeProfileText(lang, "صامت"),BellOff],['off',homeProfileText(lang, "إيقاف"),Ban]].map(([m,ml,Ic])=>(
@@ -1775,7 +1777,8 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
   // once and never repeated.
   const [liveNotice,setLiveNotice]=useState(null)
   const notifCopyRef=useRef({})
-  useEffect(()=>{let alive=true;loadNotificationCopyOverrides().then(rows=>{if(alive)notifCopyRef.current=rows||{}}).catch(()=>{});return()=>{alive=false}},[])
+  const [,setNotifCopyVersion]=useState(0)
+  useEffect(()=>{let alive=true;loadNotificationCopyOverrides().then(rows=>{if(alive){notifCopyRef.current=rows||{};setRuntimeCopy(rows||{});setNotifCopyVersion(v=>v+1)}}).catch(()=>{});return()=>{alive=false}},[])
   useEffect(()=>{
     let alive=true
     const tick=()=>{

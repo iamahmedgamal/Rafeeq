@@ -244,3 +244,14 @@ export function copyFor(key, fallbackTitle, fallbackBody, overrides = {}) {
     body: (row && row.body) || fallbackBody
   }
 }
+
+// The panel's copy as the app read it this session, kept at module level so a screen deep in the tree can use it
+// without threading a prop through every level. The App sets it once after the read; the render that follows a state
+// change on App shows the new copy.
+let runtimeCopy = {}
+
+export function setRuntimeCopy(rows) { runtimeCopy = rows && typeof rows === 'object' ? rows : {} }
+
+export function runtimeCopyFor(key, fallbackTitle, fallbackBody) {
+  return copyFor(key, fallbackTitle, fallbackBody, runtimeCopy)
+}
