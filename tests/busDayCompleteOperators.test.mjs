@@ -2,6 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { busOperatorsInWindow, markBusDayComplete } from '../scripts/transport-fetch.mjs'
+import { expectedBusOperators } from '../scripts/busOperators.mjs'
+
+// The expected list is passed in these tests so each one is about the rule and not about who the tree happens to read.
+const SJ = 'Super Jet (Arab Union for Land Transport)'
+const THREE = ['Go Bus', SJ, 'Blue Bus']
 
 // 19 December 2026 was published as complete with two companies on it. Blue Bus reports three origins, so its absence
 // cost the day 3 rows out of 1,272 and the 90% row-share test waved it through. Ahmed, 20 Dec 2026: a day is complete
@@ -15,46 +20,65 @@ const set = (total, operators) => ({
 
 test('an operator missing from one day makes that day incomplete, however few rows it brings', () => {
   const sets = {
-    '2026-12-19': set(1272, ['Go Bus', 'Super Jet']),
-    '2026-12-20': set(1169, ['Go Bus', 'Super Jet', 'Blue Bus']),
-    '2026-12-21': set(1401, ['Go Bus', 'Super Jet', 'Blue Bus']),
+    '2026-12-19': set(1272, ['Go Bus', SJ]),
+    '2026-12-20': set(1169, ['Go Bus', SJ, 'Blue Bus']),
+    '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
   }
-  markBusDayComplete(sets)
+  markBusDayComplete(sets, THREE)
   assert.equal(sets['2026-12-19'].complete, false, 'Blue Bus is missing, so 19 December is not a whole day')
   assert.equal(sets['2026-12-21'].complete, true)
 })
 
 test('the row share still has to hold: a covered day that is a sample is not complete', () => {
   const sets = {
-    '2026-12-20': set(1169, ['Go Bus', 'Super Jet', 'Blue Bus']),
-    '2026-12-21': set(1401, ['Go Bus', 'Super Jet', 'Blue Bus']),
+    '2026-12-20': set(1169, ['Go Bus', SJ, 'Blue Bus']),
+    '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
   }
-  markBusDayComplete(sets)
+  markBusDayComplete(sets, THREE)
   assert.equal(sets['2026-12-20'].complete, false, '83% of the widest day is a running day, not a complete one')
   assert.equal(sets['2026-12-21'].complete, true)
 })
 
 test('every day carrying every operator and the share is complete, so the rule does not just say no', () => {
   const sets = {
-    '2026-12-20': set(1400, ['Go Bus', 'Super Jet', 'Blue Bus']),
-    '2026-12-21': set(1401, ['Go Bus', 'Super Jet', 'Blue Bus']),
+    '2026-12-20': set(1400, ['Go Bus', SJ, 'Blue Bus']),
+    '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
   }
-  markBusDayComplete(sets)
+  markBusDayComplete(sets, THREE)
   assert.equal(sets['2026-12-20'].complete, true)
   assert.equal(sets['2026-12-21'].complete, true)
+})
+
+test('a company known to the tree but absent from every day makes every day incomplete', () => {
+  // The list cannot come from the days being judged: a company missing from all of them is invisible to a list taken
+  // from them, and the window would call itself whole (Ahmed, 20 Dec 2026). This is the case that rule exists for.
+  const sets = {
+    '2026-12-20': set(1400, ['Go Bus', SJ, 'Blue Bus']),
+    '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
+  }
+  markBusDayComplete(sets, ['Go Bus', SJ, 'Blue Bus', 'High Jet'])
+  assert.equal(sets['2026-12-20'].complete, false)
+  assert.equal(sets['2026-12-21'].complete, false)
+})
+
+test('the expected list is written outside the days it judges, and names every operator the fetcher reads', () => {
+  const known = expectedBusOperators()
+  assert.ok(known.includes('Go Bus') && known.includes('Blue Bus') && known.includes('High Jet'), known.join(', '))
+  const script = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
+  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\)\)/)
 })
 
 test('the window is every operator on any day, sorted, and nothing else', () => {
   const sets = {
     '2026-12-19': set(10, ['Go Bus']),
-    '2026-12-20': set(10, ['Super Jet', 'Blue Bus']),
+    '2026-12-20': set(10, [SJ, 'Blue Bus']),
   }
-  assert.deepEqual(busOperatorsInWindow(sets), ['Blue Bus', 'Go Bus', 'Super Jet'])
+  assert.deepEqual(busOperatorsInWindow(sets), ['Blue Bus', 'Go Bus', SJ])
 })
 
 test('a set with no operator at all is not complete', () => {
   const sets = { '2026-12-21': { total: 50, origins: [{ origin: 'x', rows: 50 }] } }
-  markBusDayComplete(sets)
+  markBusDayComplete(sets, THREE)
   assert.equal(sets['2026-12-21'].complete, false)
 })
 

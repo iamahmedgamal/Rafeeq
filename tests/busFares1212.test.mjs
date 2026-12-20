@@ -20,8 +20,11 @@ test('the coverage line states what is covered and what is not, from the numbers
   // Recomputed 16 Dec 2026 from the Go Bus read of the 2026-12-16 travel date, the one travel day that operator appears
   // on. The denominators stay the operator's own station list, dated separately, so a stale list cannot masquerade as a
   // count of our rows.
-  assert.equal(c.readAt, setDates.bus.readTo)
-  assert.equal(c.travelDate, setDates.bus.travelDate)
+  // The study is dated to the set it was built from - 19 December, read 18 December - not to whichever day the section
+  // opens on now: the fixture follows the default day, and on 20 Dec 2026 that moved to today.
+  assert.equal(c.readAt, idx.buses.sets[c.travelDate].fetchedAt)
+  assert.equal(c.readAt, idx.buses.sets[c.travelDate].fetchedFrom)
+  // The study's own travel day, not the day the section opens on: the fixture follows the default, which moved to today.
   assert.equal(c.stationsListedReadAt, '2026-12-08')
   assert.ok(idx.buses.dates.includes(c.travelDate), 'the coverage line dates itself to a travel day the index holds')
   // the covered count is the priced pairs of that day's own rows, so it cannot drift from the data

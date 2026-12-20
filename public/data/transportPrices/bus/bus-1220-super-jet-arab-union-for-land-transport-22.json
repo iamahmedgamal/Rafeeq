@@ -13,11 +13,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "13:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=3&date=2026-12-20",
   "startFrom": 425,
   "departureCount": 5,
-  "seatsAvailable": 43
+  "seatsAvailable": 43,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-145-6-5stars-2026-12-20",
@@ -33,11 +34,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "13:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=6&date=2026-12-20",
   "startFrom": 425,
   "departureCount": 5,
-  "seatsAvailable": 43
+  "seatsAvailable": 43,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-145-144-5stars-2026-12-20",
@@ -53,11 +55,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "13:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=144&date=2026-12-20",
   "startFrom": 425,
   "departureCount": 5,
-  "seatsAvailable": 43
+  "seatsAvailable": 43,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-145-188-5stars-2026-12-20",
@@ -73,10 +76,11 @@
   "serviceClass": "5stars",
   "earliestDeparture": "13:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=188&date=2026-12-20",
   "startFrom": 425,
   "departureCount": 5,
-  "seatsAvailable": 43
+  "seatsAvailable": 43,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  }
 ]

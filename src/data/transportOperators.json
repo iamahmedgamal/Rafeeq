@@ -1,7 +1,13 @@
 {
   "meta": {
     "generatedFrom": "src/data/transportPrices.index.json",
-    "sampleExcluded": ""
+    "sampleExcluded": "",
+    "known": [
+      "Go Bus",
+      "Super Jet (Arab Union for Land Transport)",
+      "High Jet",
+      "Blue Bus"
+    ]
   },
   "sets": {
     "2026-12-19": [
@@ -17,7 +23,7 @@
     "2026-12-20": [
       {
         "operator": "Blue Bus",
-        "nameAr": ""
+        "nameAr": "بلو باص"
       },
       {
         "operator": "Go Bus",
@@ -31,7 +37,7 @@
     "2026-12-21": [
       {
         "operator": "Blue Bus",
-        "nameAr": ""
+        "nameAr": "بلو باص"
       },
       {
         "operator": "Go Bus",

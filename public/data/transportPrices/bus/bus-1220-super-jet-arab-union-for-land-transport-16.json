@@ -13,11 +13,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "14:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=5&date=2026-12-20",
   "startFrom": 440,
   "departureCount": 2,
-  "seatsAvailable": 45
+  "seatsAvailable": 45,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-18-6-5stars-2026-12-20",
@@ -33,11 +34,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "23:55",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=6&date=2026-12-20",
   "startFrom": 440,
   "departureCount": 1,
-  "seatsAvailable": 45
+  "seatsAvailable": 45,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-18-144-5stars-2026-12-20",
@@ -53,11 +55,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "14:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=144&date=2026-12-20",
   "startFrom": 440,
   "departureCount": 2,
-  "seatsAvailable": 45
+  "seatsAvailable": 45,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-18-188-5stars-2026-12-20",
@@ -73,11 +76,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "23:55",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=188&date=2026-12-20",
   "startFrom": 440,
   "departureCount": 1,
-  "seatsAvailable": 45
+  "seatsAvailable": 45,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-18-7-5stars-2026-12-20",
@@ -93,11 +97,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "14:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=7&date=2026-12-20",
   "startFrom": 640,
   "departureCount": 2,
-  "seatsAvailable": 30
+  "seatsAvailable": 30,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-18-29-5stars-2026-12-20",
@@ -113,11 +118,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "17:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=29&date=2026-12-20",
   "startFrom": 360,
   "departureCount": 1,
-  "seatsAvailable": 48
+  "seatsAvailable": 48,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-18-111-5stars-2026-12-20",
@@ -133,11 +139,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "14:00",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=111&date=2026-12-20",
   "startFrom": 310,
   "departureCount": 1,
-  "seatsAvailable": 39
+  "seatsAvailable": 39,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-18-125-5stars-2026-12-20",
@@ -153,10 +160,11 @@
   "serviceClass": "5stars",
   "earliestDeparture": "17:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=18&station_to_id=125&date=2026-12-20",
   "startFrom": 325,
   "departureCount": 1,
-  "seatsAvailable": 48
+  "seatsAvailable": 48,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  }
 ]

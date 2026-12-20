@@ -8,17 +8,18 @@
 // The Arabic names are the operators' own, written the way the app writes them elsewhere; a new operator with
 // no name here fails the test rather than reaching the screen in English.
 import { readFileSync, writeFileSync } from 'node:fs'
+import { KNOWN_BUS_OPERATORS, expectedBusOperators } from './busOperators.mjs'
 
 export const NAME_AR = {
-  'Go Bus': 'جو باص',
+  // The operators the tree reads are named once, in scripts/busOperators.mjs, so the completeness rule and the screen
+  // cannot disagree about who is expected. The rest are names for operators that appeared in older sets.
+  ...Object.fromEntries(KNOWN_BUS_OPERATORS.map(o => [o.operator, o.nameAr])),
   'Egypt Bus': 'إيجيبت باص',
   'White Bus': 'وايت باص',
   'HighBus': 'هاي باص',
   'Horus': 'حورس',
   'On Time Bus': 'أون تايم',
   'Express El Wadi': 'إكسبريس الوادي',
-  'High Jet': 'هاي جيت',
-  'Super Jet (Arab Union for Land Transport)': 'سوبر جيت',
 }
 
 // No operator is left out of the sample sentence now. Super Jet used to be excluded because its rows carried English
@@ -35,7 +36,9 @@ export function buildOperators (idx, readChunk) {
     }
     sets[date] = [...seen.keys()].sort().map(operator => ({ operator, nameAr: NAME_AR[operator] || '' }))
   }
-  return { meta: { generatedFrom: 'src/data/transportPrices.index.json', sampleExcluded: SAMPLE_EXCLUDED }, sets }
+  // `known` is the list a day is judged complete against, written from scripts/busOperators.mjs and not from the rows:
+  // a company missing from every set would otherwise never appear here at all.
+  return { meta: { generatedFrom: 'src/data/transportPrices.index.json', sampleExcluded: SAMPLE_EXCLUDED, known: expectedBusOperators() }, sets }
 }
 
 export const fileReader = file => JSON.parse(readFileSync('src/data/transportPrices/bus/' + file, 'utf8'))

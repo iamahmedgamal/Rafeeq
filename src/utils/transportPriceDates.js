@@ -96,7 +96,7 @@ export function priceSets (index, today = todayCairo()) {
   const todayBus = dated.find(day => day.date === today)
   const newest = todayBus || (pool.length ? pool.reduce((a, b) => (a.date >= b.date ? a : b)) : null)
   const buses = newest
-    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, complete: newest.complete, state: newest.state, date: newest.date }
+    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, readStartedAt: newest.readStartedAt, readFinishedAt: newest.readFinishedAt, complete: newest.complete, state: newest.state, date: newest.date }
     : pair(sets.buses).travelDate
       ? pair(sets.buses)
       : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }
@@ -107,7 +107,7 @@ export function priceSets (index, today = todayCairo()) {
   // Trains never fall back to the scalar pair. An empty pair means "not dated", and the
   // component then makes no date claim rather than an untrue one.
   const trains = trainPick
-    ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, complete: trainPick.complete, state: trainPick.state, files: trainPick.files, date: trainPick.date }
+    ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, readStartedAt: trainPick.readStartedAt, readFinishedAt: trainPick.readFinishedAt, complete: trainPick.complete, state: trainPick.state, files: trainPick.files, date: trainPick.date }
     : pair(sets.trains).travelDate
       ? pair(sets.trains)
       : { travelDate: str(meta.travelDateTrains), fetchedAt: str(meta.fetchedAtTrains), fetchedFrom: '', fetchedTo: '' }

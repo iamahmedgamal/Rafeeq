@@ -13,11 +13,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:00",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=8&tripDate=20/12/2026",
   "startFrom": 310,
   "departureCount": 2,
-  "seatsAvailable": 37
+  "seatsAvailable": 37,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-8-2026-12-20-SuperGoD",
@@ -33,11 +34,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "15:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=8&tripDate=20/12/2026",
   "startFrom": 260,
   "departureCount": 2,
-  "seatsAvailable": 40
+  "seatsAvailable": 40,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-15-2026-12-20-SuperGoD",
@@ -53,11 +55,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "15:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=15&tripDate=20/12/2026",
   "startFrom": 260,
   "departureCount": 2,
-  "seatsAvailable": 40
+  "seatsAvailable": 40,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-87-2026-12-20-SuperGoD",
@@ -73,11 +76,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:00",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=87&tripDate=20/12/2026",
   "startFrom": 310,
   "departureCount": 2,
-  "seatsAvailable": 37
+  "seatsAvailable": 37,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-27-2026-12-20-SuperGoD",
@@ -93,11 +97,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:00",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=27&tripDate=20/12/2026",
   "startFrom": 310,
   "departureCount": 2,
-  "seatsAvailable": 37
+  "seatsAvailable": 37,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-27-2026-12-20-SuperGoD",
@@ -113,11 +118,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "15:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=27&tripDate=20/12/2026",
   "startFrom": 260,
   "departureCount": 2,
-  "seatsAvailable": 40
+  "seatsAvailable": 40,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-98-2026-12-20-SuperGoD",
@@ -133,11 +139,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:05",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=98&tripDate=20/12/2026",
   "startFrom": 310,
   "departureCount": 1,
-  "seatsAvailable": 33
+  "seatsAvailable": 33,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-36-2026-12-20-SuperGoD",
@@ -153,11 +160,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:05",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=36&tripDate=20/12/2026",
   "startFrom": 720,
   "departureCount": 1,
-  "seatsAvailable": 24
+  "seatsAvailable": 24,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-635-104-2026-12-20-SuperGoD",
@@ -173,10 +181,11 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:05",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=104&tripDate=20/12/2026",
   "startFrom": 605,
   "departureCount": 1,
-  "seatsAvailable": 24
+  "seatsAvailable": 24,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  }
 ]

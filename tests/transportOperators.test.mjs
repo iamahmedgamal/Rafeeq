@@ -25,6 +25,8 @@ test('the sample sentence names the operators the data carries, minus the one it
   // High Jet left with the 2026-12-12 set on 13 Dec 2026 (its rows were all in that set). Go Bus came back with the
   // 2026-12-14 read on 14 Dec 2026, so the live set carries the two of them again. A set that gains or loses an operator
   // still moves this: the list is compared exactly, not just checked for a name.
-  assert.deepEqual(sample, ['Go Bus', 'Super Jet (Arab Union for Land Transport)'], 'the sentence names exactly the operators the data carries')
+  // Blue Bus joined with the 20 December read (its three city codes, read through Distribusion), so the sentence names
+  // three operators now. A set that gains or loses one still moves this list.
+  assert.deepEqual(sample, ['Go Bus', 'Super Jet (Arab Union for Land Transport)', 'Blue Bus'], 'the sentence names exactly the operators the data carries')
   assert.equal(committed.meta.sampleExcluded, SAMPLE_EXCLUDED)
 })

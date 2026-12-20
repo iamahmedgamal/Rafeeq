@@ -18,8 +18,11 @@ test('buses are one dated set per travel date, each carrying its own origins', (
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
     assert.equal(originsOf(s).reduce((a, o) => a + o.rows, 0), s.total, s.date)
-    // one origin, one file: the picker keys options by origin, so a repeat is a broken option
-    assert.equal(new Set(originsOf(s).map(o => o.origin)).size, originsOf(s).length, s.date)
+    // one operator's origin, one file. Two operators may serve the same city under the same Arabic name (Go Bus and
+    // Super Jet both run from الجيزة on 20 and 21 December 2026) and each has its own rows and its own fare, so the
+    // index keeps both and the picker names the company - what must never repeat is the same operator's own origin.
+    const keys = originsOf(s).map(o => `${o.operator}|${o.origin}`)
+    assert.equal(new Set(keys).size, keys.length, s.date)
   }
 })
 
@@ -43,7 +46,9 @@ test('every imported row carries the Arabic names its own operator published', (
   for (const r of imported) {
     assert.ok(r.originAr && r.destinationAr, r.id)
     assert.ok(r.operator, r.id)
-    assert.match(r.sourceUrl, /^https:\/\/(go-bus\.com|(www\.)?eg-bus\.com|whitebusegypt\.com|highbus-eg\.com|horustrans\.com|(www\.)?ontime-bus\.com|expresselwadi\.com|(www\.)?new\.highjet-eg\.com|superjet-eg\.com)\//, r.id)
+    // The source link is a page a person can open: the operator's own, and for Blue Bus its own timetable page (it is
+    // read through a distributor, whose query is recorded in dataSource instead of being presented as the source).
+    assert.match(r.sourceUrl, /^https:\/\/(go-bus\.com|(www\.)?eg-bus\.com|whitebusegypt\.com|highbus-eg\.com|horustrans\.com|(www\.)?ontime-bus\.com|expresselwadi\.com|(www\.)?new\.highjet-eg\.com|superjet-eg\.com|booking\.bluebus\.com\.eg)\//, r.id)
     assert.ok(r.departureCount >= 1, r.id)
     assert.ok(Number(r.startFrom) > 0, r.id)
   }
@@ -67,7 +72,9 @@ test('a class the operator never published is absent, not an empty or made-up la
   assert.ok(noClass.length >= 0, 'the empty-class count is whatever the live sets carry')
   const ui = readFileSync('src/components/TransportPrices.jsx', 'utf8')
   // the row prints the class only when there is one; no dash, no "غير محدد", no placeholder
-  assert.ok(/r\.serviceClass\?<> · <bdi>\{r\.serviceClass\}<\/bdi><\/>:null/.test(ui))
+  // 20 Dec 2026: the class now goes through the class-name table (the live bus panel change), so the pinned literal had
+  // to follow it. The rule is the same one: the class prints only when the row carries one - no dash, no placeholder.
+  assert.ok(/r\.serviceClass\?<> · <bdi>\{resolveBusClassName\(busClassNames\.classes,r\.serviceClass,r\.operator\)\}<\/bdi><\/>:null/.test(ui))
 })
 
 test('the index says which operators and dates the sample covers, and the section names them', () => {

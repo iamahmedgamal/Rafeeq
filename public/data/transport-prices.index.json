@@ -21,9 +21,10 @@
   "sets": {
    "buses": {
     "travelDate": "2026-12-21",
-    "fetchedAt": "2026-12-20T00:13:15.449Z",
-    "fetchedFrom": "2026-12-20T00:13:15.449Z",
-    "fetchedTo": "2026-12-20T00:13:15.449Z"
+    "fetchedAt": "2026-12-20",
+    "fetchedFrom": "2026-12-20",
+    "fetchedTo": "2026-12-20",
+    "fetchedAtIso": "2026-12-20T00:13:15.449Z"
    },
    "trains": {
     "travelDate": "2026-12-19",
@@ -42,22 +43,24 @@
     },
     "2026-12-21": {
      "travelDate": "2026-12-21",
-     "fetchedAt": "2026-12-20T00:13:15.449Z",
-     "fetchedFrom": "2026-12-20T00:13:15.449Z",
-     "fetchedTo": "2026-12-20T00:13:15.449Z",
+     "fetchedAt": "2026-12-20",
+     "fetchedFrom": "2026-12-20",
+     "fetchedTo": "2026-12-20",
      "rows": 1401,
-     "complete": true,
-     "readStartedAt": "2026-12-20T00:13:15.449Z"
+     "complete": false,
+     "readStartedAt": "2026-12-20T00:13:15.449Z",
+     "fetchedAtIso": "2026-12-20T00:13:15.449Z"
     },
     "2026-12-20": {
      "travelDate": "2026-12-20",
-     "fetchedAt": "2026-12-20T03:03:39.399Z",
-     "fetchedFrom": "2026-12-20T03:03:39.399Z",
-     "fetchedTo": "2026-12-20T03:03:39.399Z",
+     "fetchedAt": "2026-12-20",
+     "fetchedFrom": "2026-12-20",
+     "fetchedTo": "2026-12-20",
      "rows": 1169,
      "complete": false,
      "readStartedAt": "2026-12-20T03:03:39.400Z",
-     "readFinishedAt": "2026-12-20T03:03:39.399Z"
+     "readFinishedAt": "2026-12-20T03:03:39.399Z",
+     "fetchedAtIso": "2026-12-20T03:03:39.399Z"
     }
    },
    "trainsByDate": {
@@ -2578,9 +2581,9 @@
    },
    "2026-12-21": {
     "travelDate": "2026-12-21",
-    "fetchedAt": "2026-12-20T00:13:15.449Z",
-    "fetchedFrom": "2026-12-20T00:13:15.449Z",
-    "fetchedTo": "2026-12-20T00:13:15.449Z",
+    "fetchedAt": "2026-12-20",
+    "fetchedFrom": "2026-12-20",
+    "fetchedTo": "2026-12-20",
     "readStartedAt": "2026-12-20T00:13:15.449Z",
     "total": 1401,
     "origins": [
@@ -3161,13 +3164,14 @@
       "operator": "Blue Bus"
      }
     ],
-    "complete": true
+    "complete": false,
+    "fetchedAtIso": "2026-12-20T00:13:15.449Z"
    },
    "2026-12-20": {
     "travelDate": "2026-12-20",
-    "fetchedAt": "2026-12-20T03:03:39.399Z",
-    "fetchedFrom": "2026-12-20T03:03:39.399Z",
-    "fetchedTo": "2026-12-20T03:03:39.399Z",
+    "fetchedAt": "2026-12-20",
+    "fetchedFrom": "2026-12-20",
+    "fetchedTo": "2026-12-20",
     "readStartedAt": "2026-12-20T03:03:39.400Z",
     "readFinishedAt": "2026-12-20T03:03:39.399Z",
     "total": 1169,
@@ -3749,7 +3753,8 @@
       "operator": "Blue Bus"
      }
     ],
-    "complete": false
+    "complete": false,
+    "fetchedAtIso": "2026-12-20T03:03:39.399Z"
    }
   },
   "note": "one bus set, one travel date (2026-12-19, read 2026-12-18). The set is built for the travel day it is published on, from a read taken at or after 10:00: a same-day read before 10:00 is partial (measured on 2026-12-16, when a 07:15 read returned no trips and a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them). The set carries its own origins and files; a row never appears under a date it was not read for. The scalar pair names the newest set, so the screen opens on the newest day we hold."

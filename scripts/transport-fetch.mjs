@@ -28,6 +28,7 @@ import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
+import { expectedBusOperators } from './busOperators.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(HERE);
@@ -68,6 +69,16 @@ const SOURCES = {
       `&departureDate=${date}&pax=1&locale=en&currency=EGP&retailerPartnerNumber=928648`,
     /** Blue Bus has no list endpoint; these are the city codes its own site resolves. */
     cities: ["EGCAI", "EGALE", "EGHRG"],
+    /**
+     * The codes are identifiers, not names: writing EGCAI into originAr put a distributor's code where the screen
+     * prints a station. The Arabic names are the app's own words for those three cities.
+     */
+    citiesAr: { EGCAI: "القاهرة", EGALE: "الإسكندرية", EGHRG: "الغردقة" },
+    /**
+     * The link a person can open and check. The query that produced the price is recorded beside it in `dataSource`:
+     * Distribusion is a distributor, not the operator, so its API is the read and the timetable page is the source.
+     */
+    timetable: "https://booking.bluebus.com.eg/guides/blue-bus-timetable",
     tokenEnv: null,
   },
   enr: {
@@ -459,16 +470,17 @@ async function fetchBlueBus(date) {
           id: `bluebus-${a}-${b}-${date}-${cls}`,
           operator: src.name,
           origin: a,
-          originAr: a,
+          originAr: src.citiesAr[a] || a,
           destination: b,
-          destinationAr: b,
+          destinationAr: src.citiesAr[b] || b,
           serviceClass: cls,
           startFrom: agg.fare,
           departureCount: agg.count,
           earliestDeparture: `${date}T${agg.earliest}`,
           priceTravelDate: date,
           priceFetchedAt: READ_AT,
-          sourceUrl: src.trips(a, b, date),
+          sourceUrl: src.timetable,
+          dataSource: stripRetailerId(src.trips(a, b, date)),
         });
       }
     }
@@ -672,14 +684,20 @@ export function busOperatorsInWindow(sets) {
   return [...seen].sort();
 }
 
-/** The completeness flag for every bus day: 90% of the widest day AND every operator in the window present. */
-export function markBusDayComplete(sets) {
+/**
+ * The completeness flag for every bus day: 90% of the widest day AND every known operator present.
+ *
+ * The expected list comes from OUTSIDE the days being judged (scripts/busOperators.mjs), never from those days: a list
+ * taken from the window cannot see a company that is missing from all of it, and would call the window complete without
+ * it (Ahmed, 20 Dec 2026).
+ */
+export function markBusDayComplete(sets, expected = expectedBusOperators()) {
   const widest = Math.max(...Object.values(sets || {}).map((set) => Number(set?.total) || 0), 0);
-  const expected = busOperatorsInWindow(sets);
+  const wanted = [...new Set([...expected, ...busOperatorsInWindow(sets)])];
   for (const set of Object.values(sets || {})) {
     const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
     const shareOk = widest > 0 && (Number(set?.total) || 0) >= widest * COMPLETE_SHARE;
-    const covered = expected.length > 0 && expected.every((operator) => have.has(operator));
+    const covered = wanted.length > 0 && wanted.every((operator) => have.has(operator));
     set.complete = shareOk && covered;
   }
   return sets;
@@ -716,9 +734,13 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   const previousStart = previous && previous.readStartedAt ? previous.readStartedAt : ""
   block.sets[date] = {
     travelDate: date,
-    fetchedAt: readAt,
-    fetchedFrom: readAt,
-    fetchedTo: readAt,
+    // The DAY of the read, with the moment beside it: every date field in the index is a date, because the screen
+    // prints it and readRange refuses a read stamped on or after the day it is for (which is what an instant in this
+    // field looks like once it is sliced). The 20 December run wrote moments here and the section lost its read date.
+    fetchedAt: asReadDay(readAt),
+    fetchedFrom: asReadDay(readAt),
+    fetchedTo: asReadDay(readAt),
+    ...(asReadMoment(readAt) ? { fetchedAtIso: asReadMoment(readAt) } : {}),
     // The earliest start this day was read at, and the finish only once the run has actually finished writing it.
     readStartedAt: previousStart || readStartedAt,
     ...(readFinishedAt ? { readFinishedAt } : (previous && previous.readFinishedAt ? { readFinishedAt: previous.readFinishedAt } : {})),
@@ -731,7 +753,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   // the trains: 420 rows against 1,272 is a sample, not a day, and the screen must not open on it.
   markBusDayComplete(block.sets);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
-  index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
+  index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(asReadMoment(readAt) ? { fetchedAtIso: asReadMoment(readAt) } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
   // whole day or a sample. A reader of meta.sets.busesByDate (the native parser reads this map, not buses.sets) could
   // otherwise not tell a partial day from a thin one, and the default landed on the newest date whatever it held.
@@ -802,6 +824,9 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     // has to apply it before the row is written, not after a test finds it. Blue Bus rows were written with it on
     // 20 and 21 December 2026 because this line passed the URL through untouched.
     sourceUrl: r.sourceUrl ? stripRetailerId(r.sourceUrl) : null,
+    // The exact query behind the row, when the source link a person sees is not that query (Blue Bus is read through a
+    // distributor, so its API is the read and the operator's timetable page is the link).
+    ...(r.dataSource ? { dataSource: stripRetailerId(r.dataSource) } : {}),
     startFrom: r.startFrom ?? null,
     departureCount: r.departureCount ?? null,
     seatsAvailable: r.seatsAvailable ?? null,

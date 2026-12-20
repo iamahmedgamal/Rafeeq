@@ -127,7 +127,17 @@ export default function TransportPrices({kind}){
     const set=(index.buses.sets||{})[dates.travelDate]
     return set?set.origins:[]
   },[index,mode,dates])
-  const entry=useMemo(()=>origins.find(o=>o.origin===from)||null,[origins,from])
+  // Two operators can serve the same city under the same Arabic name: Go Bus and Super Jet both run from الجيزة on 20
+  // and 21 December 2026, and the fare differs by company. The option names the company when the name repeats, and the
+  // selection is keyed by operator+origin - never one merged row, which would print one company's fare under another's
+  // name (Ahmed, 20 Dec 2026: "الاسم لوحده مش كفاية، والشركة هي اللي بتفرّق").
+  const originKey=o=>`${o.operator||''}|${o.origin}`
+  const originLabel=o=>{
+    if(origins.filter(x=>x.origin===o.origin).length<2)return o.origin
+    const named=(busOperators.sets?.[dates?.travelDate]||[]).find(x=>x.operator===o.operator)?.nameAr||o.operator||''
+    return named?`${o.origin} · ${named}`:o.origin
+  }
+  const entry=useMemo(()=>origins.find(o=>originKey(o)===from)||null,[origins,from])
   // Destinations come from the loaded rows, not from the index: one copy of the list cannot drift
   // from the rows it describes, and the index stays small enough to load when the section opens.
   const tos=useMemo(()=>{
@@ -176,7 +186,7 @@ export default function TransportPrices({kind}){
       {dates.state==='running'&&<p data-testid="transport-running-day" role="status" className="leading-6 text-slate-600 dark:text-slate-300">{ts('رحلات النهاردة اللي قامت خلاص مش معروضة للبيع، فالأرقام بتقل مع ساعات اليوم.')}</p>}
       {dates.state==='partial'&&<p data-testid="transport-partial-day" role="status" className="leading-6 text-rose-700 dark:text-rose-300">{ts('داتا يوم {date} لسه ناقصة — اتقرت في يوم السفر نفسه، فمش كل الرحلات كانت معروضة. اختار يوم تاني من «يوم السفر» لو عايز يوم كامل.',{date:arDate(dates.travelDate)})}</p>}
       <div className="grid grid-cols-2 gap-2">
-        <select aria-label={ts("من")} value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">{ts('من')}</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
+        <select aria-label={ts("من")} value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">{ts('من')}</option>{origins.map(x=><option key={originKey(x)} value={originKey(x)}>{originLabel(x)}</option>)}</select>
         <select aria-label={ts("إلى")} value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from||!rows}><option value="">{from&&!rows?ts('جاري تحميل الوجهات…'):ts('إلى')}</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
       </div>
       {shown.length>1&&<label className="flex items-center gap-2">

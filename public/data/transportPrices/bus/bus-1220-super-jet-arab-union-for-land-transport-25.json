@@ -13,11 +13,12 @@
   "serviceClass": "royalstars",
   "earliestDeparture": "14:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=3&date=2026-12-20",
   "startFrom": 505,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-3-5stars-2026-12-20",
@@ -33,11 +34,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "16:15",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=3&date=2026-12-20",
   "startFrom": 395,
   "departureCount": 3,
-  "seatsAvailable": 41
+  "seatsAvailable": 41,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-6-RoyalStars-2026-12-20",
@@ -53,11 +55,12 @@
   "serviceClass": "royalstars",
   "earliestDeparture": "14:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=6&date=2026-12-20",
   "startFrom": 505,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-6-5stars-2026-12-20",
@@ -73,11 +76,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "16:15",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=6&date=2026-12-20",
   "startFrom": 395,
   "departureCount": 3,
-  "seatsAvailable": 41
+  "seatsAvailable": 41,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-144-RoyalStars-2026-12-20",
@@ -93,11 +97,12 @@
   "serviceClass": "royalstars",
   "earliestDeparture": "14:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=144&date=2026-12-20",
   "startFrom": 505,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-144-5stars-2026-12-20",
@@ -113,11 +118,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "16:15",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=144&date=2026-12-20",
   "startFrom": 395,
   "departureCount": 3,
-  "seatsAvailable": 41
+  "seatsAvailable": 41,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-188-RoyalStars-2026-12-20",
@@ -133,11 +139,12 @@
   "serviceClass": "royalstars",
   "earliestDeparture": "14:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=188&date=2026-12-20",
   "startFrom": 505,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-188-5stars-2026-12-20",
@@ -153,11 +160,12 @@
   "serviceClass": "5stars",
   "earliestDeparture": "16:15",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=188&date=2026-12-20",
   "startFrom": 395,
   "departureCount": 3,
-  "seatsAvailable": 41
+  "seatsAvailable": 41,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "superjet-own-155-7-5stars-2026-12-20",
@@ -173,10 +181,11 @@
   "serviceClass": "5stars",
   "earliestDeparture": "20:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=7&date=2026-12-20",
   "startFrom": 520,
   "departureCount": 1,
-  "seatsAvailable": 32
+  "seatsAvailable": 32,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  }
 ]

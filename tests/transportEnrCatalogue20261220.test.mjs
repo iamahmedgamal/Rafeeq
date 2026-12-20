@@ -154,7 +154,7 @@ test('the daily job reads the buses, leaves the trains to their own path, and a 
   assert.match(script, /t\.base_price \?\? t\.price/, 'High Jet fares are read from a field its answer no longer sends')
 })
 
-test('a bus day is complete or it is not, by the same rule as the trains', () => {
+test('a bus day is complete or it is not, by the same rule as the trains', async () => {
   const index = JSON.parse(read('public/data/transport-prices.index.json'))
   const sets = Object.entries(index.buses.sets || {})
   assert.ok(sets.length, 'the index carries no bus sets')
@@ -163,7 +163,10 @@ test('a bus day is complete or it is not, by the same rule as the trains', () =>
   // clears 90% of the widest day and was published as a whole day (19 December). A day is complete when it holds the
   // share AND carries every operator that appears on any day of the window - Ahmed's ruling that day, and the reason
   // 19 December now reads incomplete.
-  const expected = new Set(sets.flatMap(([, s]) => (s.origins || []).map(o => o.operator)).filter(Boolean))
+  // The expected list is written in scripts/busOperators.mjs, outside the days it judges: a company absent from every
+  // day would never appear in a list taken from those days (Ahmed, 20 Dec 2026).
+  const { expectedBusOperators } = await import('../scripts/busOperators.mjs')
+  const expected = new Set([...expectedBusOperators(), ...sets.flatMap(([, s]) => (s.origins || []).map(o => o.operator)).filter(Boolean)])
   for (const [date, set] of sets) {
     assert.equal(typeof set.complete, 'boolean', `the bus set for ${date} does not say whether it is complete`)
     const have = new Set((set.origins || []).map(o => o.operator).filter(Boolean))

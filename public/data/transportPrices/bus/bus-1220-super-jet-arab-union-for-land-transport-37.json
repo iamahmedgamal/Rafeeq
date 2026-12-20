@@ -13,10 +13,11 @@
   "serviceClass": "5stars",
   "earliestDeparture": "21:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=174&station_to_id=7&date=2026-12-20",
   "startFrom": 680,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  }
 ]

@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { busOperatorsInWindow, markBusDayComplete } from './transport-fetch.mjs'
+import { expectedBusOperators } from './busOperators.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
@@ -30,7 +31,9 @@ if (!sets || typeof sets !== 'object') {
 }
 
 const before = Object.fromEntries(Object.entries(sets).map(([day, set]) => [day, set?.complete === true]))
-const expected = busOperatorsInWindow(sets)
+// The list a day is judged against comes from scripts/busOperators.mjs, not from the days being judged: a company
+// missing from every day of the window would otherwise never appear here at all.
+const expected = [...new Set([...expectedBusOperators(), ...busOperatorsInWindow(sets)])]
 markBusDayComplete(sets)
 
 const rows = []

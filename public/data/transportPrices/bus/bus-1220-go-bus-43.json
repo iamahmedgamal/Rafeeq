@@ -13,11 +13,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=8&tripDate=20/12/2026",
   "startFrom": 300,
   "departureCount": 2,
-  "seatsAvailable": 47
+  "seatsAvailable": 47,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-104-8-2026-12-20-EliteBusinessClassM",
@@ -33,11 +34,12 @@
   "serviceClass": "elitebusinessclassm",
   "earliestDeparture": "15:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=8&tripDate=20/12/2026",
   "startFrom": 350,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-104-27-2026-12-20-SuperGoD",
@@ -53,11 +55,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=27&tripDate=20/12/2026",
   "startFrom": 300,
   "departureCount": 2,
-  "seatsAvailable": 47
+  "seatsAvailable": 47,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-104-27-2026-12-20-EliteBusinessClassM",
@@ -73,11 +76,12 @@
   "serviceClass": "elitebusinessclassm",
   "earliestDeparture": "15:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=27&tripDate=20/12/2026",
   "startFrom": 350,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-104-98-2026-12-20-SuperGoD",
@@ -93,11 +97,12 @@
   "serviceClass": "supergod",
   "earliestDeparture": "11:45",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=98&tripDate=20/12/2026",
   "startFrom": 300,
   "departureCount": 2,
-  "seatsAvailable": 47
+  "seatsAvailable": 47,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  },
  {
   "id": "gobus-104-98-2026-12-20-EliteBusinessClassM",
@@ -113,10 +118,11 @@
   "serviceClass": "elitebusinessclassm",
   "earliestDeparture": "15:30",
   "priceTravelDate": "2026-12-20",
-  "priceFetchedAt": "2026-12-20T03:03:39.399Z",
+  "priceFetchedAt": "2026-12-20",
   "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=98&tripDate=20/12/2026",
   "startFrom": 350,
   "departureCount": 1,
-  "seatsAvailable": 21
+  "seatsAvailable": 21,
+  "priceFetchedAtIso": "2026-12-20T03:03:39.399Z"
  }
 ]
