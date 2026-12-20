@@ -66,16 +66,25 @@ if (RUNNING) {
   }
   console.log(JSON.stringify({ renames: plan.length, staleFiles: stale.length, sample: plan.slice(0, 3).map(p => [p.from, p.to]) }, null, 2))
   if (process.argv.includes('--write')) {
+    const failed = []
     for (const p of plan) {
       const dir = path.join(DIR, p.mode)
       const from = path.join(dir, p.from)
       const to = path.join(dir, p.to)
-      if (existsSync(from)) {
-        if (existsSync(to)) unlinkSync(to)
-        renameSync(from, to)
+      // Two index entries can name the same file, and a rename that already happened is not an error: the name in the
+      // index is what matters, and it is written below either way.
+      if (existsSync(from) && from !== to) {
+        try {
+          if (existsSync(to)) unlinkSync(to)
+          renameSync(from, to)
+        } catch (error) {
+          failed.push(`${p.from}: ${error?.code || error?.message || error}`)
+          continue
+        }
       }
       p.holder[p.key] = p.to
     }
+    if (failed.length) console.error('::warning::' + failed.length + ' renames failed: ' + failed.slice(0, 5).join(' | '))
     // A file the index does not name is a file nothing can load; the old names go once their content is renamed.
     const named = new Set(fileEntries(index).map(e => `${e.mode}/${e.holder[e.key]}`))
     for (const rel of stale) {
