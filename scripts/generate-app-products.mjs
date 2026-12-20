@@ -110,7 +110,16 @@ const items = []
 const counts = { listed: 0, reviewed: 0, unlisted: 0 }
 const basis = { source: 0, decision: 0 }
 let demoted = 0
-const dropped = { noVerdict: 0 }
+const dropped = { noVerdict: 0, shortBarcodeNoVerdict: 0 }
+let repairedBarcodes = 0
+// A UPC-A is the same number as an EAN-13 with a leading zero, so a 12-digit code with a valid check digit is repaired
+// rather than thrown away: the digits a scanner reads do not change.
+const upcValid = code => {
+  if (code.length !== 12) return false
+  let sum = 0
+  for (let i = 0; i < 11; i++) sum += Number(code[i]) * (i % 2 ? 3 : 1)
+  return (10 - (sum % 10)) % 10 === Number(code[11])
+}
 for (const row of byKey.values()) {
   const reference = findBrandReference(row.brand)
   let classification = 'unlisted'
@@ -122,7 +131,8 @@ for (const row of byKey.values()) {
     else if (kind === 'identity') classification = 'unlisted'
     else dropped.noVerdict++
   }
-  const barcode = clean(row.gtin).replace(/^0+/, '')
+  let barcode = clean(row.gtin).replace(/^0+/, '')
+  if (upcValid(barcode)) { barcode = '0' + barcode; repairedBarcodes++ }
   const item = {
     gtin: barcode || 'name:' + slug(row.nameEn || row.name || ''),
     identity: barcode ? 'barcode' : 'brand',
@@ -166,6 +176,10 @@ for (const row of byKey.values()) {
   else imageCounts.none++
   if (row.category) item.category = String(row.category)
   if (Array.isArray(row.alternatives) && row.alternatives.length) item.alternatives = row.alternatives
+  // A code shorter than 13 digits is not a barcode a scanner reads. A short row that carries no verdict counts in the
+  // catalogue and helps nobody, so it goes; a short row that carries a verdict stays, because deleting a verdict to
+  // tidy a number is the wrong trade (Ahmed, 20 Dec 2026).
+  if (item.identity === 'barcode' && String(item.gtin).length < 13 && classification === 'unlisted') { dropped.shortBarcodeNoVerdict++; continue }
   counts[classification]++
   items.push(item)
 }
@@ -183,6 +197,8 @@ const manifest = {
   counts,
   verdictBasis: basis,
   noVerdictDropped: dropped.noVerdict,
+  shortBarcodeNoVerdictDropped: dropped.shortBarcodeNoVerdict,
+  barcodesRepaired: repairedBarcodes,
   brandRecords,
   demotedWithoutSource: demoted,
   noBarcode: noBarcode.length,
