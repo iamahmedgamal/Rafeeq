@@ -149,7 +149,12 @@ else {
     if (!trainFilesSeen.has(file)) fail(`${file} is in the train directory and no set points at it, so its rows can never be picked`)
   }
 }
-if (Number.isFinite(index?.trains?.total) && trainRows !== index.trains.total) fail(`trains.total says ${index.trains.total} rows and the header set's files hold ${trainRows}`)
+// trains.total means every row the file carries, summed over its dated sets - the same meaning buses.total has. A day's
+// own count is sets[day].rows (unified 20 Dec 2026: it used to be the header day alone).
+if (Number.isFinite(index?.trains?.total)) {
+  const allTrainRows = Object.values(index?.meta?.sets?.trainsByDate || {}).reduce((n, set) => n + (Number(set?.rows) || 0), 0)
+  if (allTrainRows !== index.trains.total) fail(`trains.total says ${index.trains.total} rows and the dated sets add up to ${allTrainRows}`)
+}
 if (Array.isArray(index?.trains?.dates) && sets?.trains?.travelDate && !index.trains.dates.includes(sets.trains.travelDate)) fail(`trains.dates does not include the travel date ${sets.trains.travelDate}`)
 
 // ---- the scalar pair must name a day the index carries, and when the index says how big each day is, it must name

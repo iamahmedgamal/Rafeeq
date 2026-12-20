@@ -50,9 +50,10 @@ must print it with the day it was read ("آخر قراءة" + the date). Never �
 being missing rather than checking for null: `journey.trainTypeAr && …` and `.filter(Boolean)` are the pattern in
 `src/components/RailJourneyFinder.jsx`.
 
-The trains are dated sets under `meta.sets.trainsByDate`, one per travel day, and the header `trains.total` /
-`trains.origins` describes the newest day the file actually carries - its files, its row count, its read stamps, built
-from that day's own `files[]`. It used to describe one fixed day while the sets moved on, which meant the header named
+The trains are dated sets under `meta.sets.trainsByDate`, one per travel day. `trains.total` is every row the file
+carries, summed over those sets - the same meaning `buses.total` has; a single day's count is `sets[day].rows`. The
+header `trains.origins` describes the newest day the file actually carries - its files, its read stamps, built from that
+day's own `files[]`. It used to describe one fixed day while the sets moved on, which meant the header named
 files that were not there (fixed 20 December 2026). The index carries today and tomorrow only: a past day is removed
 with its chunk files, because a past day cannot be read whole.
 

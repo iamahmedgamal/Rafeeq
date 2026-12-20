@@ -198,9 +198,30 @@ export function refreshIndexNotes(index) {
       "A same-day read before 10:00 is partial (measured on 2026-12-16: a 07:15 read returned no trips, a 09:43 re-read " +
       "of the same 75 origin-destination pairs returned trips on 38 of them).";
   }
-  if (index.trains && index.trains.note) {
-    index.trains.note = `قطارات ${meta.travelDateTrains}: ${Number(index.trains.total) || 0} صفًّا على ${(index.trains.origins || []).length} نقطة قيام، قراءة ${newestTrain?.fetchedAt || ""} من obs.enr.gov.eg.`;
+  // One meaning for `total` in both kinds: every row the file carries, summed over its days. `trains.total` used to be
+  // the header day alone while `buses.total` was the sum, so the same field meant two things in one document and any
+  // screen printing it as "all the rows" was 9,919 short (Ahmed, 20 Dec 2026). A day's own count is sets[day].total.
+  const trainSum = trainDays.reduce((n, day) => n + (Number(index.meta.sets.trainsByDate[day]?.rows) || 0), 0);
+  if (index.trains) {
+    index.trains.total = trainSum;
+    if (index.trains.note) {
+      index.trains.note =
+        `قطارات: ${trainText} — ${trainSum} صفًّا في الملف. أحدث يوم ${meta.travelDateTrains}: ` +
+        `${Number(newestTrain?.rows) || 0} صفًّا على ${(index.trains.origins || []).length} نقطة قيام، قراءة ${newestTrain?.fetchedAt || ""}.`;
+    }
   }
+  // Notes that described the content of the file as it was on the day someone wrote them. Each is now derived from the
+  // sets, so it cannot describe a day, a count or a set that has left (Ahmed, 20 Dec 2026: one number lives, the rest
+  // are generated from it).
+  meta.busSetsNote =
+    `الأتوبيسات: مجموعة لكل يوم سفر (${busText}). كل مجموعة بنقاط قيامها وملفاتها وصفوفها، وtotal في الفهرس مجموع الأيام. ` +
+    "بنقرا يوم بكرة مش النهاردة بس: قراية تاريخ اليوم نفسه الصبح بتمسك الجدول قبل ما المشغّل يكمّل نشره.";
+  meta.goBusNote =
+    "Go Bus: الأجرة بالجنيه كما تُعرض للراكب، وأسماء المحطات من قائمة المشغّل نفسه. الأعداد في المجموعة نفسها مش في السطر ده.";
+  meta.collapseNote =
+    "صف واحد لكل زوج ودرجة: الانطلاقات محفوظة في departureCount، وأول انطلاق في earliestDeparture، وأقل سعر في startFrom. الأعداد بتتقرا من المجموعة.";
+  meta.destinationsNote =
+    "قوائم الوجهات مش في الفهرس: بتتقرا من صفوف الملف نفسه بعد ما يتحمل، فمفيش نسختين ممكن يختلفوا. الفهرس فيه المشغل ونقاط القيام وملفاتها بس.";
   // Super Jet's note opened with a row count for one travel date, and that date is no longer in the file. The method
   // behind it is worth keeping; the numbers belong to the set, not to a sentence that nobody regenerates.
   meta.superjetNote =

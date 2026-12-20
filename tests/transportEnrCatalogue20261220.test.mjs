@@ -92,7 +92,8 @@ test('the patched snapshot carries the dated train sets the index keeps, and eve
   assert.ok(days.length >= 1, 'no dated train sets')
   for (const day of days) assert.ok(day >= today, `${day} has passed and is still in the index`)
   assert.equal(byDate['2026-12-21'].rows, 19924)
-  assert.equal(index.trains.total, byDate[days[days.length - 1]].rows, 'the header describes the newest set it carries')
+  // total means every row the file carries, summed over its dated sets (unified with buses.total on 20 Dec 2026).
+  assert.equal(index.trains.total, Object.values(byDate).reduce((n, set) => n + (Number(set.rows) || 0), 0))
   const rows = JSON.parse(read('public/data/transportPrices/train/train-1221-01.json'))
   for (const key of ['trainNumber', 'departAr', 'arriveAr', 'durationMinutes', 'trainTypeAr', 'seatsAvailable', 'stopsAr']) {
     assert.ok(key in rows[0], `a train row has no ${key}`)

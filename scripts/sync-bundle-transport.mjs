@@ -116,7 +116,9 @@ export function keepNewest(index, { buses = 0, trains = 0 } = {}) {
     const rows = Number(set.rows) || origins.reduce((n, o) => n + (Number(o.rows) || 0), 0)
     const sets = {}
     for (const d of trainDates) sets[d] = (out.trains.sets && out.trains.sets[d]) || trainsSet[d]
-    out.trains = { ...out.trains, dates: trainDates, sets, origins, total: rows }
+    // total means every row the bundle carries, summed over its dated sets - the same meaning buses.total has.
+    const sum = trainDates.reduce((n, d) => n + (Number(trainsSet[d]?.rows) || 0), 0)
+    out.trains = { ...out.trains, dates: trainDates, sets, origins, total: sum }
     if (out.trains.note) out.trains.note = `قطارات ${day}: ${rows} صفًّا على ${origins.length} نقطة قيام، قراءة ${set.fetchedAt || ''} من obs.enr.gov.eg.`
     if (out.meta?.sets?.trains) out.meta.sets.trains = { ...out.meta.sets.trains, travelDate: day, fetchedAt: set.fetchedAt, fetchedFrom: set.fetchedFrom, fetchedTo: set.fetchedTo, ...(set.fetchedAtIso ? { fetchedAtIso: set.fetchedAtIso } : {}) }
   }
