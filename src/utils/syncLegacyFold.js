@@ -13,7 +13,7 @@
 //     carries a usable time, the copy on the account wins, because that is the copy more than one device already shows.
 //   - Idempotent. Running it again finds the old documents no newer than local data and writes nothing.
 
-import { LOCAL_SOURCES, DOCUMENT_FIELDS, SINGLE_DOCUMENT_KINDS } from './userSync.js'
+import { LOCAL_SOURCES, DOCUMENT_FIELDS, SINGLE_DOCUMENT_KINDS, fingerprintFor } from './userSync.js'
 import { SYNC_KEYS, SYNC_DOCS, docIdForKey, FOLD_MARKER_KEY, markerOwner } from './syncShape.js'
 
 export { FOLD_MARKER_KEY, markerOwner }
@@ -96,19 +96,46 @@ export function planFold(rowsByCollection, storage) {
   for (const source of sources) {
     const rows = (rowsByCollection[source.collection] || []).filter(row => row?.sourceKey === source.key)
     if (!rows.length) continue
-    const value = valueForRows(source, rows)
-    if (value === null) continue
-    const remoteAt = newestRowAt(rows)
+    const remoteValue = valueForRows(source, rows)
+    if (remoteValue === null) continue
     let local
     try { local = JSON.parse(storage.getItem(source.key) ?? 'null') } catch { local = null }
+    const remoteAt = newestRowAt(rows)
     const localAt = localNewestAt(local)
-    const localHasSomething = local !== null && local !== undefined
-    // The account wins a tie, and wins when neither side has a usable time: it is the copy more than one device shows.
-    const takeAccount = !localHasSomething || remoteAt >= localAt
-    if (takeAccount) planned.push({ key: source.key, collection: source.collection, value, remoteAt, localAt })
-    else left.push({ key: source.key, reason: 'local-newer', remoteAt, localAt })
+    const merged = mergeValues(source, local, remoteValue, remoteAt, localAt)
+    if (merged === undefined) continue
+    const unchanged = JSON.stringify(merged) === JSON.stringify(local ?? null)
+    if (unchanged) { left.push({ key: source.key, reason: 'already-there', remoteAt, localAt }); continue }
+    planned.push({ key: source.key, collection: source.collection, value: merged, remoteAt, localAt })
   }
   return { planned, left }
+}
+
+/**
+ * What local storage should hold after the fold. Nothing that is already on the device is ever dropped: the account's
+ * rows join the local ones, the same row typed on two devices stays one row, and only a single value - a budget limit,
+ * a bill, the khatma plan - is decided by time, because one value cannot hold two answers.
+ */
+export function mergeValues(source, local, remoteValue, remoteAt, localAt) {
+  if (local === null || local === undefined) return remoteValue
+  if (source.kind === 'day-map') {
+    if (!isObject(local) || !isObject(remoteValue)) return remoteValue
+    return { ...remoteValue, ...local }
+  }
+  if (SINGLE_DOCUMENT_KINDS.includes(source.kind)) {
+    // One value, so one answer: the newer wins, and the account wins a tie or an unknown time.
+    return remoteAt >= localAt ? remoteValue : local
+  }
+  if (!Array.isArray(local) || !Array.isArray(remoteValue)) return remoteValue
+  const out = [...local]
+  const seen = new Set(local.map(entry => fingerprintFor(source.collection, entry)))
+  for (const entry of remoteValue) {
+    const fingerprint = fingerprintFor(source.collection, entry)
+    if (seen.has(fingerprint)) continue
+    seen.add(fingerprint)
+    out.push(entry)
+  }
+  return out
 }
 
 /**

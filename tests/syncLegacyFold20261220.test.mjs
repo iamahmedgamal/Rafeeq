@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it } from 'node:test'
+import { expect } from './support/expect.mjs'
 import {
   planFold, foldLegacyIntoLocal, keysWithoutGroup, valueForRows, FOLD_MARKER_KEY,
 } from '../src/utils/syncLegacyFold.js'
@@ -57,19 +58,32 @@ describe('folding the old per-row documents into the phone\'s groups', () => {
     expect(valueForRows({ key: 'rfq_monthly_budget_limit', kind: 'monthly-limit' }, rows)).toBe(3000)
   })
 
-  it('lets local data win when it is newer than the account', () => {
+  it('never drops a row that is already on the device: the account\'s rows join the local ones', () => {
     const storage = memoryStorage({
       rfq_expenses_v1: JSON.stringify([{ id: 'x', date: '2026-12-10', amount: 500, updatedAt: '2026-12-10T10:00:00Z' }]),
     })
-    const { planned, left } = planFold({ expenses: [expenseRow('a', 50, '2026-12-01T10:00:00Z')] }, storage)
-    expect(planned).toHaveLength(0)
-    expect(left).toEqual([{ key: 'rfq_expenses_v1', reason: 'local-newer', remoteAt: Date.parse('2026-12-01T10:00:00Z'), localAt: Date.parse('2026-12-10T10:00:00Z') }])
+    const { planned } = planFold({ expenses: [expenseRow('a', 50, '2026-12-01T10:00:00Z')] }, storage)
+    expect(planned).toHaveLength(1)
+    const amounts = planned[0].value.map(entry => entry.amount).sort((a, b) => a - b)
+    expect(amounts).toEqual([50, 500])
   })
 
-  it('lets the account win when neither side carries a time, because more than one device already shows it', () => {
-    const storage = memoryStorage({ rfq_expenses_v1: JSON.stringify([{ id: 'x', date: '2026-12-10', amount: 500 }]) })
-    const { planned } = planFold({ expenses: [{ ...expenseRow('a', 50, undefined), updatedAt: undefined }] }, storage)
-    expect(planned.map(item => item.key)).toEqual(['rfq_expenses_v1'])
+  it('keeps one row when the same expense is on the device and on the account', () => {
+    const storage = memoryStorage({
+      rfq_expenses_v1: JSON.stringify([{ id: 'x', date: '2026-12-01', amount: 50, category: 'طعام', note: '' }]),
+    })
+    const { planned, left } = planFold({ expenses: [expenseRow('a', 50, '2026-12-01T10:00:00Z')] }, storage)
+    // Same day, same amount, same category and note: one expense, so nothing to write.
+    expect(planned).toHaveLength(0)
+    expect(left[0].reason).toBe('already-there')
+  })
+
+  it('lets the account win a single value when neither side carries a time, because more than one device shows it', () => {
+    const storage = memoryStorage({ rfq_monthly_budget_limit: JSON.stringify(2000) })
+    const { planned } = planFold({
+      budgets: [{ value: 3000, sourceKey: 'rfq_monthly_budget_limit', collection: 'budgets' }],
+    }, storage)
+    expect(planned.map(item => item.value)).toEqual([3000])
   })
 
   it('applies every collection or none: one failed read leaves storage untouched and writes no marker', async () => {

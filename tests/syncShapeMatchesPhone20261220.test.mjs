@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it } from 'node:test'
+import { expect } from './support/expect.mjs'
 import {
   SYNC_DOCS, SYNC_ORDER, SYNC_KEYS, MAX_CHATS, docIdForKey, buildPayload, applyPayload, makeEnvelope, readEnvelope,
   readMetaDoc, makeMetaEnvelope,

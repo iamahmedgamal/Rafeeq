@@ -10,6 +10,7 @@ import { flushPendingDeletions, pendingDeletions } from './syncDeletion.js'
 import { sizeLimitLine } from './userSync.js'
 import { syncFailedLine, syncUnreachableLine } from './userRestore.js'
 import { watchVisibility, isVisible } from './pageVisibility.js'
+import { runGroupSync } from './syncGroups.js'
 
 export const SYNC_RUN_KEY = 'rfq_user_sync_last'
 export const SYNC_DEVICE_KEY = 'rfq_device_id'
@@ -68,6 +69,7 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
   let adopted = { ok: true, firstRun: false, written: 0 }
   let queued = { ok: true, flushed: 0, remaining: 0 }
   let result = { ok: false, written: 0, trimmed: [], failed: [], failedCount: 0, failedByCollection: {} }
+  let groups = { ok: false, reason: 'not-run' }
   // One whole pass, in the order the comments below explain. It is a closure so a throw anywhere in
   // it can be retried once as a unit, rather than each step guessing about the others. Each step
   // writes its own result as it lands, so a pass that throws late still reports what the earlier
@@ -88,6 +90,12 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
     // it as already on the account and does not send the same record back as a new one.
     restored = await restoreFromAccount({ db, storage, user, api })
     result = await syncDeviceData({ db, storage, user, deviceId, now: new Date(now).toISOString(), api })
+    // The phone's per-group lane runs last, and nothing above depends on it: it folds this browser's old per-row
+    // documents into the groups once, then writes the groups the phone reads. A failure here is reported and changes
+    // nothing about the pass above, so a browser whose groups cannot be written still syncs what it always synced.
+    groups = await runGroupSync({ storage, db, user, api, now }).catch(error => ({
+      ok: false, reason: 'threw', error: String(error?.message || error),
+    }))
   }
   let ran = false
   let attemptError = null
@@ -138,6 +146,14 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
     keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
     failed: result.failed || [],
     failedCount: result.failedCount || 0,
+    groups: {
+      ok: Boolean(groups?.ok),
+      reason: groups?.reason || null,
+      folded: groups?.fold?.ok ? (groups.fold.applied || []).length : null,
+      pushed: groups?.pass?.pushed || [],
+      pulled: groups?.pass?.pulled || [],
+      failed: groups?.pass?.failed || [],
+    },
     failedByCollection,
     failedLine,
     unreachable,
