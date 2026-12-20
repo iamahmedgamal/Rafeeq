@@ -1,0 +1,19 @@
+#!/bin/sh
+# The deploy builds from what is pushed, and its first step is the same gate `npm run prebuild` runs: the audit report,
+# the brand tables, the generated pages, the release version. A commit that fails one of them fails the whole build, and
+# on 20 December 2026 seven commits sat undeployed for twenty minutes because a generated audit report had not been
+# regenerated and nobody was watching the build (Ahmed, 20 Dec 2026). The gate runs here instead, before the push.
+#
+# Install it once per clone: npm run hooks:install
+set -e
+if [ -n "$SKIP_PREPUSH" ]; then
+  echo "pre-push: skipped (SKIP_PREPUSH set)"
+  exit 0
+fi
+echo "pre-push: npm run prebuild"
+npm run --silent prebuild || {
+  echo ""
+  echo "pre-push: prebuild failed - this push would have failed the deploy build."
+  echo "pre-push: fix it, or push with SKIP_PREPUSH=1 if you know why it fails."
+  exit 1
+}

@@ -129,6 +129,19 @@ function buildReport() {
     ...(serviceAudit.undatedCount ? [{ kind: 'services_without_verification_date', count: serviceAudit.undatedCount }] : [])
   ]
 
+  // A warning that is allowed to grow is a warning nobody reads. `services_without_verification_date` is one row today
+  // - family-record, whose reading day was removed on 20 December 2026 because it had no field list to go with it - and
+  // one is the ceiling: a second undated service is a regression, not a known state (Ahmed, 20 Dec 2026).
+  const CEILINGS = { services_without_verification_date: 1 }
+  for (const warning of warnings) {
+    const ceiling = CEILINGS[warning.kind]
+    if (ceiling === undefined) continue
+    if (warning.count > ceiling) {
+      console.error(`audit: ${warning.kind} is ${warning.count}, above its recorded ceiling of ${ceiling}`)
+      process.exitCode = 1
+    }
+  }
+
   return {
     version: 1,
     // The report is a function of these two files. The fingerprint is how a reader checks that the numbers belong
