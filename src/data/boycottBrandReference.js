@@ -9333,7 +9333,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands/mars-wrigley',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Catalogue token «Jewels»: three of its five packs print «Galaxy jewels» / «Galaxy JEWELS», and Galaxy Jewels is a Mars Galaxy product (galaxychocolate.com). Alias added 20 Dec 2026 (BX740-COVERAGE). The bare word is the weakest of the three and is recorded here as a resolution aid, not as a sourced spelling.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -12197,7 +12197,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://sakrgroup.net/brands/bashayer/',
     checkedAt: '2026-12-05',
-    note: 'New row. The price seen on the Carrefour search listing was not tied to a product page when read on 5 December 2026, so no price is recorded.',
+    note: 'New row. The price seen on the Carrefour search listing was not tied to a product page when read on 5 December 2026, so no price is recorded. Catalogue token «Bahayer» with packs reading Bashayer/بشاير: Sakr Group\'s Bashayer juice. Alias added 20 Dec 2026 (BX740-COVERAGE).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -15155,7 +15155,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.almasryalyoum.com/news/details/2296556',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Catalogue token «Tik Tak» with packs reading تيك تاك / Tiktik koshary: GK Food Industries\' Tik tik. Alias added 20 Dec 2026 (BX740-COVERAGE).',
     tierSource: 'transcript'
   },
   {
@@ -15725,7 +15725,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://ised-isde.canada.ca/cipo/trademark-search/2273922',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Catalogue token «Tan Tan» with packs reading Taw Taw/تاو تاو: Happy Sweet Company\'s Taw Taw cakes. Alias added 20 Dec 2026 (BX740-COVERAGE).',
     tierSource: 'transcript'
   },
   {
@@ -16435,7 +16435,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.madeinegyptgate.com/factories/%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D9%88%D9%86%D8%AC%D9%8A%D9%86%D9%8A-%D9%84%D9%84%D8%A3%D8%BA%D8%B0%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. Catalogue token «Ginis» with packs reading مونجيني كيك: Monginis Egypt cakes. Alias added 20 Dec 2026 (BX740-COVERAGE).',
     tierSource: 'transcript'
   },
   {
@@ -24927,6 +24927,76 @@ export const BOYCOTT_BRAND_REFERENCE = [
     cardLineAr: 'لها فرع مسجل في إسرائيل'
   },
   {
+    id: 'BX740-001',
+    brand: 'Paradise',
+    company: 'EGYTCO (Egypt) — «Paradise» is the export name of EGYTCO\'s Everyday fruit juice',
+    tier: 'egypt-local-verified',
+    source: 'https://www.paradiseeveryday.com/about.html',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Paradise» had no row, so twelve packs showed no badge. The juice packs are EGYTCO/Everyday\'s Paradise; the ice-cream packs under the same token are not proven to be the same brand.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-002',
+    brand: 'Blendy',
+    company: 'Mom\'s Food (Egypt) — Blendy is one of its product lines',
+    tier: 'egypt-local-verified',
+    source: 'https://moms-food.com/product-lines/blendy-fruit-juices/',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Blendy» had no row, so seven packs showed no badge.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-003',
+    brand: 'Adio',
+    company: 'Coolest Bottle Egypt (Egypt) — owns the adio and Oasis trademarks',
+    tier: 'egypt-local-verified',
+    source: 'https://www.tagedha.com/show_company/kolyst-botl',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Adio» had no row, so five packs (three of them Oasis, same owner) showed no badge. A December 2026 Cairo24 interview with the owner is additional context, not the source of the verdict.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-004',
+    brand: 'SLVRSKN',
+    company: 'SLVRSKN Coffee Roasters (Egypt, Cairo)',
+    tier: 'egypt-local-verified',
+    source: 'https://slvrskn.com/pages/about-us',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «SLVR SKN» had no row, so five packs showed no badge.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-005',
+    brand: 'Al Ameed',
+    company: 'Al Ameed Coffee (Jordan, family-run, roasting since 1973)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.alameedcoffee.com/en/story',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Al Ameed» had no row, so four packs showed no badge. Two of the four packs are Abdel Maaboud products (Egyptian coffee) under the same token, so the brand field on those rows is mixed and should be corrected at the catalogue.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-006',
+    brand: 'Easy Mouzuo',
+    company: 'Faragalla (Egyptian Food Industries, Egypt) — Easy Mouzuo is a Faragalla juice line',
+    tier: 'egypt-local-verified',
+    source: 'https://thetasteofegypt.com/products/easy-mouzuo-by-faragalla',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Easy Mouzou» had no row, so seven packs showed no badge.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-007',
+    brand: 'Dili',
+    company: 'Dili Foods Egypt (Cairo) — natural juice company since 2005',
+    tier: 'egypt-local-verified',
+    source: 'https://theorg.com/org/dili-foods-egypt',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Dili» had no row, so eight packs showed no badge. The company also appeared in a Food Industries Chamber post as «شركة ديلى للاغذية الطبيعية»; that post is context, not the source.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
     id: 'BX75-001',
     brand: 'Edita Food Industries',
     company: 'Edita Food Industries S.A.E. (Egypt, EGX-listed)',
@@ -24953,7 +25023,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://edita.com.eg/our-brands/hohos/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. | Ruling recorded explicitly (BX459): Ahmed ruled the HoHos/Twinkies precedent on 5 December 2026 - Egyptian manufacture under an American licence does not make the product boycotted. Verdict unchanged.',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. | Ruling recorded explicitly (BX459): Ahmed ruled the HoHos/Twinkies precedent on 5 December 2026 - Egyptian manufacture under an American licence does not make the product boycotted. Verdict unchanged. Catalogue token «Hoho» with packs reading HOHOS/هوهوز: Edita\'s HoHos. Alias added 20 Dec 2026 (BX740-COVERAGE).',
     tierSource: 'transcript'
   },
   {
@@ -24983,7 +25053,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://edita.com.eg/ar/edita-food-industries-launches-new-wafer-product-freska-sticks/',
     checkedAt: '2026-12-19',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. 19 December 2026: the Friska spelling added as an alias and the Edita ownership written into the basis.',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. 19 December 2026: the Friska spelling added as an alias and the Edita ownership written into the basis. Catalogue token «Freskal» with packs reading فريسكا/فرسكا and 6223000 barcodes: Edita\'s Freska wafers. Alias added 20 Dec 2026 (BX740-COVERAGE).',
     tierSource: 'transcript'
   },
   {

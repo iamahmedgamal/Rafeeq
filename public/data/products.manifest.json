@@ -36,12 +36,12 @@
   "uniqueBarcodes": 6670,
   "rows": 6670,
   "counts": {
-    "listed": 1375,
-    "reviewed": 3555,
-    "unlisted": 1740
+    "listed": 1380,
+    "reviewed": 3654,
+    "unlisted": 1636
   },
   "verdictBasis": {
-    "source": 1068,
+    "source": 1073,
     "decision": 307
   },
   "noVerdictDropped": 0,
@@ -121,7 +121,7 @@
       "key": "name:juhayna-zabado-peach-220g"
     }
   ],
-  "bytes": 1370640,
+  "bytes": 1371030,
   "largestRowBytes": 780,
-  "sha256": "f127c8858c252df548deef502820a4aecec948b60a5fba9a715f1184faa6fead"
+  "sha256": "2cea7992a0e7fceff8e11383fca8f16c2e57bed046dcb2a1454434914adb9245"
 }
