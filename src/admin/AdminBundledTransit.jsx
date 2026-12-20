@@ -23,12 +23,14 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
   const all = useMemo(() => bundledTransitRows(kind), [kind])
   const shown = useMemo(() => filterBundledTransit(all, query), [all, query])
 
+  // The microbus fare is deliberately absent: that table's fare is a newspaper's suggestion, not a published tariff,
+  // and a number on this screen is read as a price. The row keeps it; the screen does not print it.
   const columns = [
     { key: 'title', label: at('الخط'), render: r => r.title || r.id, sort: r => r.title || r.id },
     { key: 'detail', label: at('المسار'), render: r => r.detail || '—', sort: r => r.detail || '' },
     { key: 'place', label: at('الموقف أو الأطراف'), render: r => r.place || '—', sort: r => r.place || '' },
     { key: 'stops', label: at('عدد المواقف'), render: r => (r.stops ? String(r.stops) : '—'), sort: r => r.stops || 0 },
-    { key: 'fare', label: at('الأجرة'), render: r => r.fare || '—', sort: r => r.fare || '' },
+    ...(kind === 'microbus' ? [] : [{ key: 'fare', label: at('الأجرة'), render: r => r.fare || '—', sort: r => r.fare || '' }]),
     { key: 'source', label: at('المصدر'), render: r => (r.source ? <span dir="ltr" className="block max-w-[18rem] truncate text-xs">{r.source}</span> : '—'), sortable: false },
     { key: 'id', label: at('الهوية'), render: r => <span dir="ltr" className="block max-w-[12rem] truncate text-xs">{r.id}</span> },
   ]
@@ -66,7 +68,7 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
       </div>}
     />
     <p className="mt-3 rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-6 dark:border-night-line dark:bg-night" dir={adminDir(lang)}>
-      {at('الأجور في جدول الميكروباص مقترحة من المصدر ومكتوب جنبها «مقترحة»؛ ممنوع تتعرض كسعر رسمي. لو محتاج تعديل على أي صف هنا، التعديل محتاج مجموعة سحابية الأول — البند مسجّل.')}
+      {at('أجرة الميكروباص مش منشورة رسميًا، فمش بتتعرض هنا ولا في التطبيق — الرقم اللي في المصدر الصحفي مقترح، مش تعريفة. البيانات دي جوّه التطبيق، وتعديلها محتاج مجموعة سحابية، ودي الخطوة الجاية.')}
     </p>
   </Card>
 }
