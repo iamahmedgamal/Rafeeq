@@ -1,5 +1,6 @@
 import { BRAND_LOGOS } from '../data/brandLogos'
 import { canonicalBrandKey } from '../data/brandAliases'
+import { brandInitials } from '../utils/brandInitials.js'
 
 export default function BrandMark({ brand, size = 'h-16 w-28' }) {
   const logo = BRAND_LOGOS[canonicalBrandKey(brand)]
@@ -14,6 +15,6 @@ export default function BrandMark({ brand, size = 'h-16 w-28' }) {
       ? paired
         ? <><img src={logo.srcLight} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain dark:hidden" loading="lazy" decoding="async"/><img src={logo.srcDark} alt={`شعار ${brand}`} className="hidden max-h-full max-w-full object-contain dark:block" loading="lazy" decoding="async"/></>
         : <img src={logo.src} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async"/>
-      : <span className="break-words text-center text-xs font-extrabold text-slate-600" dir="auto">{brand}</span>}
+      : <span className="text-center text-base font-extrabold text-slate-600" dir="auto" data-testid="brand-letter-mark">{brandInitials(brand)}</span>}
   </span>
 }

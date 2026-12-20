@@ -35,17 +35,10 @@ const OUT = arg('out', 'public/data/products.json')
 const CHECK = process.argv.includes('--check')
 const APP_DATA = process.env.RAFEEQ_APP_DATA || '/tmp/Rafeeq-native/app/src/main/assets/data'
 
-// The product photos accepted by eye on 20 Dec 2026, one file per barcode under public/data/product-images. The
-// manifest that produced them lives on Drive and is not read here: the barcode is the identity, so a file named after
-// its barcode needs no second table to be matched. A file whose name is not a barcode is ignored, never guessed at.
-const IMAGE_DIR = path.join(root, 'public/data/product-images')
+// The product photos that used to sit under public/data/product-images are gone: Ahmed rejected them on 20 Dec 2026
+// («جهينة تبقى لوجو جهينة، مش واحد ماسك علبة عصير»). The mark beside a product is the brand's logo from
+// src/data/brandLogos.js, and a brand with no verified logo gets a letter square - never a substitute photo.
 const ownImages = new Map()
-if (fs.existsSync(IMAGE_DIR)) {
-  for (const name of fs.readdirSync(IMAGE_DIR)) {
-    const match = name.match(/^([0-9]{8,14})\.webp$/)
-    if (match) ownImages.set(match[1].padStart(14, '0'), `/data/product-images/${name}`)
-  }
-}
 const imageCounts = { own: 0, off: 0, none: 0 }
 
 const sha = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex')

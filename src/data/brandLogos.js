@@ -2,6 +2,7 @@ import { COMPANY_BRAND_LOGOS } from './brandLogosCompanies.js'
 import { MUSE_BRAND_LOGOS } from './brandLogosMuse.js'
 import { FIRST_PARTY_BRAND_LOGOS } from './brandLogosFirstParty.js'
 import { BATCH2_BRAND_LOGOS } from './brandLogosBatch2.js'
+import { BRAND_LOGOS_BATCH3 } from './brandLogosBatch3.js'
 import { COMMONS_BRAND_LOGOS } from './brandLogosCommons.js'
 // Identification artwork from Simple Icons 16.38.1. Its package is CC0; individual artwork rights and trademark rules may differ. See each entry and the included disclaimer.
 const SIMPLE_ICONS_BRAND_LOGOS = {
@@ -281,4 +282,13 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
 // fill a gap and never replace a brand that already has artwork (pageOnly must not blank an existing logo).
 const MUSE_LOGOS_WITH_IMAGE = Object.fromEntries(Object.entries(MUSE_BRAND_LOGOS).filter(([, logo]) => logo.src && !logo.background))
 const MUSE_PAGE_ONLY = Object.fromEntries(Object.entries(MUSE_BRAND_LOGOS).filter(([, logo]) => !logo.src || logo.background))
-export const BRAND_LOGOS = { ...MUSE_PAGE_ONLY, ...SIMPLE_ICONS_BRAND_LOGOS, ...COMMONS_BRAND_LOGOS, ...FIRST_PARTY_BRAND_LOGOS, ...BATCH2_BRAND_LOGOS, ...COMPANY_BRAND_LOGOS, ...MUSE_LOGOS_WITH_IMAGE }
+// The 20 Dec 2026 batch fills the gaps: a brand that already carries artwork keeps it (and its licensing record), and
+// a brand that was only a page reference — 17 of them say pageOnly with no file — gets the verified logo instead of
+// nothing. A brand in neither stays without artwork, and the app draws its letter square.
+const REGISTERED_BRAND_LOGOS = { ...MUSE_PAGE_ONLY, ...SIMPLE_ICONS_BRAND_LOGOS, ...COMMONS_BRAND_LOGOS, ...FIRST_PARTY_BRAND_LOGOS, ...BATCH2_BRAND_LOGOS, ...COMPANY_BRAND_LOGOS, ...MUSE_LOGOS_WITH_IMAGE }
+const hasArtwork = entry => Boolean(entry && (entry.src || (entry.srcLight && entry.srcDark)))
+const FILLED_BY_BATCH3 = Object.fromEntries(Object.entries(BRAND_LOGOS_BATCH3).filter(([key]) => !hasArtwork(REGISTERED_BRAND_LOGOS[key])))
+export const BRAND_LOGOS = {
+  ...Object.fromEntries(Object.entries(REGISTERED_BRAND_LOGOS).filter(([key]) => !FILLED_BY_BATCH3[key])),
+  ...FILLED_BY_BATCH3,
+}
