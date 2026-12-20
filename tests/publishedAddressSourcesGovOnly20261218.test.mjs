@@ -14,6 +14,8 @@ const ALLOWED_HOSTS = new Set([
   'www.giza.gov.eg',       // Giza governorate directorates (and the justice booklet PDF it hosts)
   'www.qaliobia.gov.eg',   // Qaliobia governorate directorates
   'ncedc.gov.eg',          // electricity distribution companies
+  'egyptgas.com.eg',       // Egypt Gas: the state gas distributor publishing its own customer-service centres
+  'bedc.gov.eg',           // Beheira Electricity Distribution: its own sector offices
 ])
 const GOV_HOST = /(^|\.)gov\.eg$/
 // The news sources Ahmed named on 18 Dec 2026. A press row is allowed only from one of these, and only
