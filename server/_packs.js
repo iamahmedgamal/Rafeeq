@@ -268,7 +268,19 @@ export function buildAppUpdate(raw, publishedAt) {
   const mode = ['optional', 'mandatory', 'silent'].includes(src.updateMode) ? src.updateMode : 'optional'
   const rawMin = Number(src.minSupportedBuild)
   const minSupportedBuild = Number.isFinite(rawMin) && rawMin > 0 ? Math.trunc(rawMin) : 0
-  return { schemaVersion: 1, publishedAt, updateMode: mode, minSupportedBuild }
+  const version = typeof src.latestVersion === 'string' ? src.latestVersion.trim().replace(/^v/, '') : ''
+  const build = Number(src.latestBuild)
+  const apkSha256 = typeof src.apkSha256 === 'string' ? src.apkSha256.trim().toLowerCase() : ''
+  const apkUrl = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v' + version + '/rafeeq.apk'
+  const release = /^\d+\.\d+\.\d+$/.test(version) && Number.isSafeInteger(build) && build > 0 &&
+    /^[a-f0-9]{64}$/.test(apkSha256) && src.apkUrl === apkUrl ? {
+      version, build, apkUrl, apkSha256,
+      showWhatsNew: src.showWhatsNew === true,
+      notesAr: typeof src.releaseNotesAr === 'string' ? src.releaseNotesAr.slice(0, 4000) : '',
+      notesEn: typeof src.releaseNotesEn === 'string' ? src.releaseNotesEn.slice(0, 4000) : ''
+    } : null
+  // Presentation metadata only. The device must match every identifying field against android_release.
+  return { schemaVersion: 1, publishedAt, updateMode: mode, minSupportedBuild, ...(release ? { release } : {}) }
 }
 
 export async function handleAppUpdate(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
