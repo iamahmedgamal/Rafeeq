@@ -29,10 +29,11 @@ test('each kind is dated by its own set, never by the scalar pair', () => {
   assert.ok(days.length, 'index must carry meta.sets.trainsByDate')
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
   const complete = days.filter(d => d.complete)
-  const newest = days.find(d => d.date === today && d.complete) || (complete.length ? complete : days).slice(-1)[0]
+  const newest = days.find(d => d.date === today) || (complete.length ? complete : days).slice(-1)[0]
   const d = priceDatesFor(idx, 'train')
   assert.equal(d.travelDate, newest.travelDate, 'train travel date')
   assert.equal(d.complete, newest.complete, 'train completeness')
+  assert.equal(d.state, newest.state, 'train state')
 })
 
 test('the two sets really do disagree, so the rule has teeth', () => {
@@ -44,9 +45,12 @@ test('the two sets really do disagree, so the rule has teeth', () => {
   assert.equal(priceSets(split).trains.travelDate, '2026-12-13')
   assert.equal(priceSets(split).buses.travelDate, '2026-12-12')
   assert.equal(priceSets(idx).buses.travelDate, idx.meta.sets.buses.travelDate)
-  // The trains no longer come from the header set: they come from the newest complete dated set.
-  const days = priceSets(idx).trainsDates.filter(d => d.complete)
-  assert.equal(priceSets(idx).trains.travelDate, (days.length ? days : priceSets(idx).trainsDates).slice(-1)[0].travelDate)
+  // The trains no longer come from the header set: they come from today when the index holds today, otherwise from
+  // the newest complete dated set.
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+  const all = priceSets(idx).trainsDates
+  const expected = all.find(d => d.date === today) || (all.filter(d => d.complete).length ? all.filter(d => d.complete) : all).slice(-1)[0]
+  assert.equal(priceSets(idx).trains.travelDate, expected.travelDate)
 })
 
 test('every set the index carries is covered by priceSets', () => {
@@ -172,9 +176,9 @@ test('the section opens on today when today is a whole read, and on the newest c
     { date: '2026-12-20', complete: false },
     { date: '2026-12-21', complete: true },
   ]
-  const pick = today => (sets.find(s => s.date === today && s.complete) || sets.filter(s => s.complete).slice(-1)[0]).date
-  assert.equal(pick('2026-12-19'), '2026-12-19', 'today is complete, so today is the answer')
-  assert.equal(pick('2026-12-20'), '2026-12-21', 'today is a partial read, so the newest complete day is')
+  const pick = today => (sets.find(s => s.date === today) || sets.filter(s => s.complete).slice(-1)[0]).date
+  assert.equal(pick('2026-12-19'), '2026-12-19', 'the index holds today, so today is the answer')
+  assert.equal(pick('2026-12-20'), '2026-12-20', 'today is a running day, and it still opens')
   assert.equal(pick('2026-12-22'), '2026-12-21', 'a day the index does not hold falls back to the newest complete')
   // And through the real function, with the day injected: on 20 Dec 2026 the picker must not open on 21 Dec just
   // because 21 Dec had already been read.
@@ -184,8 +188,30 @@ test('the section opens on today when today is a whole read, and on the newest c
   }
   assert.equal(priceSets(index, '2026-12-19').buses.date, '2026-12-19')
   assert.equal(priceSets(index, '2026-12-20').buses.date, '2026-12-21', 'no 20 Dec bus set: newest complete')
-  assert.equal(priceSets(index, '2026-12-20').trains.date, '2026-12-21', '20 Dec trains are a partial read')
+  assert.equal(priceSets(index, '2026-12-20').trains.date, '2026-12-20', '20 Dec is today, so it opens')
+  assert.equal(priceSets(index, '2026-12-20').trains.state, 'running')
   index.buses.sets['2026-12-20'] = { travelDate: '2026-12-20', total: 1300, complete: true }
   index.buses.dates.push('2026-12-20')
   assert.equal(priceSets(index, '2026-12-20').buses.date, '2026-12-20', 'today complete, so today')
+})
+
+test('today is "running", not "partial": its numbers fall by themselves', () => {
+  // Measured on ENR, 20 Dec 2026: 37 trips today against 128 tomorrow on the same four pairs, and 0 for the day that
+  // had passed. A departure that has left stops being sold, so today read at 00:53 holds fewer rows than the same day
+  // read the evening before - re-reading it later makes it smaller. Today is the day people are standing in, so it
+  // opens by default and says the numbers move; a day that has passed and is still short is the one called partial.
+  const index = {
+    buses: { dates: ['2026-12-19', '2026-12-20'], sets: { '2026-12-19': { travelDate: '2026-12-19', total: 1272, complete: true }, '2026-12-20': { travelDate: '2026-12-20', total: 700, complete: false } } },
+    meta: { sets: { trainsByDate: { '2026-12-19': { travelDate: '2026-12-19', rows: 19876, complete: true }, '2026-12-20': { travelDate: '2026-12-20', rows: 9919, complete: false } } } },
+  }
+  const today = priceSets(index, '2026-12-20')
+  assert.equal(today.buses.date, '2026-12-20', 'today does not open on yesterday')
+  assert.equal(today.buses.state, 'running')
+  assert.equal(today.trains.date, '2026-12-20')
+  assert.equal(today.trains.state, 'running')
+  assert.deepEqual(today.busesDates.map(d => [d.date, d.state]), [['2026-12-19', 'complete'], ['2026-12-20', 'running']])
+  // The same day once it has passed and is still short is the partial one.
+  const later = priceSets(index, '2026-12-21')
+  assert.equal(later.busesDates.find(d => d.date === '2026-12-20').state, 'partial')
+  assert.equal(later.buses.date, '2026-12-19', 'a passed, short day is not chosen over a whole one')
 })

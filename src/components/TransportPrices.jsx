@@ -169,11 +169,12 @@ export default function TransportPrices({kind}){
       {(dates.days||[]).length>1&&<label className="flex items-center gap-2">
         <span className="font-bold text-nile dark:text-white">{ts('يوم السفر')}</span>
       {index&&indexSource&&indexSource!=='network'&&<p data-testid="transport-index-source" className="mt-1 text-slate-500 dark:text-slate-400">{ts('الأسعار دي من نسخة محفوظة على الجهاز، مش قراءة جديدة — تاريخ القراءة فوق.')}</p>}
-        <select aria-label={ts("يوم السفر")} value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{dates.days.map(d=><option key={d.date} value={d.date}>{d.complete===false?ts('{date} (ناقصة)',{date:arDate(d.date)}):arDate(d.date)}</option>)}</select>
+        <select aria-label={ts("يوم السفر")} value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{dates.days.map(d=><option key={d.date} value={d.date}>{d.state==='partial'?ts('{date} (ناقصة)',{date:arDate(d.date)}):d.state==='running'?ts('{date} (جارية)',{date:arDate(d.date)}):arDate(d.date)}</option>)}</select>
       </label>}
       {/* A partial day is readable and it says so. A day read on its own day comes back with about half the rows,
           and a screen that prints it like the others is telling the user the network is thinner than it is. */}
-      {dates.complete===false&&<p data-testid="transport-partial-day" role="status" className="leading-6 text-rose-700 dark:text-rose-300">{ts('داتا يوم {date} لسه ناقصة — اتقرت في يوم السفر نفسه، فمش كل الرحلات كانت معروضة. اختار يوم تاني من «يوم السفر» لو عايز يوم كامل.',{date:arDate(dates.travelDate)})}</p>}
+      {dates.state==='running'&&<p data-testid="transport-running-day" role="status" className="leading-6 text-slate-600 dark:text-slate-300">{ts('يوم {date} شغّال دلوقتي: الرحلات اللي قامت خلاص مش معروضة، فالأرقام بتقل مع ساعات اليوم.',{date:arDate(dates.travelDate)})}</p>}
+      {dates.state==='partial'&&<p data-testid="transport-partial-day" role="status" className="leading-6 text-rose-700 dark:text-rose-300">{ts('داتا يوم {date} لسه ناقصة — اتقرت في يوم السفر نفسه، فمش كل الرحلات كانت معروضة. اختار يوم تاني من «يوم السفر» لو عايز يوم كامل.',{date:arDate(dates.travelDate)})}</p>}
       <div className="grid grid-cols-2 gap-2">
         <select aria-label={ts("من")} value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">{ts('من')}</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
         <select aria-label={ts("إلى")} value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from||!rows}><option value="">{from&&!rows?ts('جاري تحميل الوجهات…'):ts('إلى')}</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>

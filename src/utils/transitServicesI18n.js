@@ -1071,6 +1071,8 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "ي": "y",
   "يُملأ تلقائياً من اختياراتك لو تركته فارغاً": "Filled in automatically from your choices if you leave it empty",
   "يوم السفر": "Travel date",
+  "{date} (جارية)": "{date} (running)",
+  "يوم {date} شغّال دلوقتي: الرحلات اللي قامت خلاص مش معروضة، فالأرقام بتقل مع ساعات اليوم.": "Today, {date}, is still running: departures that have already left are no longer on sale, so the numbers fall as the day goes on.",
   "يومين": "two days",
   "A stop or موقف we do not carry. Say where it actually stands; a reviewer checks it before anything changes on the screen.": "A stop we do not carry. Say where it actually stands; a reviewer checks it before anything changes on the screen.",
   "r.v?.removedVariant)?'إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة':": "r.v?.removedVariant)?'Estimated total fees: unavailable because there is a deleted case':",

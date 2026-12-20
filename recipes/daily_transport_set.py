@@ -275,7 +275,7 @@ def write_index(repo, idx_path, idx, rows, origins, travel_date, read_date, note
         fh.write("\n")
 
 
-def write_test_set_dates(repo, idx, travel_date, read_date):
+def write_test_set_dates(repo, idx, travel_date, read_date, today=None):
     """Write the dates the tests are allowed to pin, from the index the build just wrote.
 
     Two tests pinned the set's dates in their own source and broke on every rebuild; the builder that
@@ -283,20 +283,36 @@ def write_test_set_dates(repo, idx, travel_date, read_date):
     live in tests/fixtures/transportSetDates.json, written here, and tests/transportSetDates.test.mjs
     fails the moment the fixture and the index disagree.
     """
+    if today is None:
+        today = read_date
+    def pick_default(by_date, today):
+        """Today first, then the newest COMPLETE day, then the newest day there is.
+
+        The web reads by the same rule (src/utils/transportPriceDates.js): a traveller opening the app is standing in
+        today, and "newest complete" alone opened on tomorrow whenever tomorrow had already been read.
+        """
+        if today in by_date:
+            return today
+        complete = [d for d, s in by_date.items() if s.get("complete") is True]
+        pool = complete or list(by_date)
+        return max(pool) if pool else None
+
     def dates_for(kind):
         if kind == "bus":
-            set_ = idx["buses"]["sets"][travel_date]
+            by_date = idx.get("buses", {}).get("sets") or {}
         else:
-            # The trains open on the newest COMPLETE day, the same rule the web reads by: a day read on its own day
-            # comes back with about half the rows, so it is never the day a section opens on.
             by_date = (idx.get("meta", {}).get("sets", {}) or {}).get("trainsByDate") or {}
-            complete = [d for d, s in by_date.items() if s.get("complete") is True]
-            pool = complete or list(by_date)
-            pick = max(pool) if pool else travel_date
-            set_ = by_date.get(pick) or (idx["trains"].get("sets") or {}).get(travel_date) or {}
+        pick = pick_default(by_date, today) or travel_date
+        set_ = by_date.get(pick) or (idx.get("trains", {}).get("sets") or {}).get(travel_date) or {}
         travel = set_.get("travelDate") or travel_date
         frm = set_.get("fetchedFrom") or set_.get("fetchedAt") or read_date
         to = set_.get("fetchedTo") or set_.get("fetchedAt") or read_date
+        # The reader refuses a read time that is on or after the day it is for: that value is the travel date standing
+        # in for a missing read time, and printing it would date the read tomorrow. The key follows the reader, or the
+        # fixture and snapshotKey disagree for every set read on its own day.
+        if str(frm)[:10] >= str(travel):
+            frm = ""
+            to = ""
         return {"travelDate": travel, "readFrom": frm, "readTo": to, "key": "%s|%s|%s" % (travel, frm, to)}
 
     body = {
@@ -429,7 +445,13 @@ def main():
     origins = write_chunks(args.repo, rows, args.travel_date, prev_date)
     set_iso = earliest_iso([read_iso_of(gb_doc, "go-bus"), read_iso_of(sj_doc, "super jet")])
     write_index(args.repo, idx_path, idx, rows, origins, args.travel_date, args.read_date, note, set_iso)
-    dates_path = write_test_set_dates(args.repo, idx, args.travel_date, args.read_date)
+    # "Today" is the day the build runs in Cairo, not the read date: a rebuild a day later must not put the fixture
+    # back on a day that has passed.
+    try:
+        today_cairo = dt.datetime.now(dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=2))).date().isoformat()
+    except Exception:
+        today_cairo = args.read_date
+    dates_path = write_test_set_dates(args.repo, idx, args.travel_date, args.read_date, today_cairo)
     write_fare_coverage(args.repo, rows, args.travel_date, args.read_date)
     write_operators(args.repo, rows, args.travel_date)
 

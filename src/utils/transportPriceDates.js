@@ -25,6 +25,17 @@ const same = (a, b) => a.travelDate === b.travelDate && a.fetchedAt === b.fetche
 // traveller opening the app today is looking for today first.
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 
+// What a day's numbers are, in three states rather than two.
+//   complete - a whole day, read as wide as the widest day held.
+//   running  - TODAY. Its numbers fall all day on their own: every departure that leaves stops being sold, so a day
+//              read at 00:53 holds fewer trains than the same day read the evening before, and re-reading it later
+//              makes it smaller, not bigger (measured on ENR, 20 Dec 2026: 37 trips today against 128 tomorrow on the
+//              same four pairs, and 0 for the day that had passed). Today is not a broken read, so it is not called
+//              partial; it is the day people are standing in, and it opens by default with one line saying why the
+//              numbers move.
+//   partial  - a day that has passed and still is not a whole day: that one is a read that came back short.
+const dayState = (day, today) => (day.complete ? 'complete' : day.date === today ? 'running' : 'partial')
+
 // The bus side is not one set any more: it is one set per travel date, and the picker chooses the
 // date before the origin. This reads them in the index's own order and never invents a set.
 export function busSets (index) {
@@ -60,7 +71,7 @@ export function trainSets (index) {
 // 20 Dec 2026 the picker opened on 21 Dec, so the person standing in the 20th saw a day they were not in and the
 // 20th showed nothing (Ahmed, 20 Dec 2026).
 export function defaultTrainSet (sets, today = todayCairo()) {
-  const todaySet = sets.find(set => set.date === today && set.complete)
+  const todaySet = sets.find(set => set.date === today)
   if (todaySet) return todaySet
   const complete = sets.filter(set => set.complete)
   const pool = complete.length ? complete : sets
@@ -70,7 +81,7 @@ export function defaultTrainSet (sets, today = todayCairo()) {
 export function priceSets (index, today = todayCairo()) {
   const meta = (index && index.meta) || {}
   const sets = meta.sets || {}
-  const dated = busSets(index)
+  const dated = busSets(index).map(day => ({ ...day, state: dayState(day, today) }))
   // The default bus set is the newest travel date the index holds, not the first in the list:
   // a screen that opens on the oldest day we still keep shows the stalest price it has.
   // The scalar pair IS the newest bus set's pair.
@@ -80,21 +91,23 @@ export function priceSets (index, today = todayCairo()) {
   // Today first, for the same reason as the trains: the newest complete day is tomorrow when tomorrow has been read.
   const completeBuses = dated.filter(day => day.complete)
   const pool = completeBuses.length ? completeBuses : dated
-  const todayBus = dated.find(day => day.date === today && day.complete)
+  // Today opens the section whether it is whole or not: it is the day the person is standing in, and the line under
+  // the picker says the numbers move. A day that has passed still has to be whole to be chosen over it.
+  const todayBus = dated.find(day => day.date === today)
   const newest = todayBus || (pool.length ? pool.reduce((a, b) => (a.date >= b.date ? a : b)) : null)
   const buses = newest
-    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, complete: newest.complete, date: newest.date }
+    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, complete: newest.complete, state: newest.state, date: newest.date }
     : pair(sets.buses).travelDate
       ? pair(sets.buses)
       : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }
   // Trains are one set per travel day too. The default is the newest complete set: a day read on the day itself holds
   // about half the rows, and opening on it would show a partial day as if it were the whole one.
-  const trainDated = trainSets(index)
+  const trainDated = trainSets(index).map(day => ({ ...day, state: dayState(day, today) }))
   const trainPick = defaultTrainSet(trainDated, today)
   // Trains never fall back to the scalar pair. An empty pair means "not dated", and the
   // component then makes no date claim rather than an untrue one.
   const trains = trainPick
-    ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, complete: trainPick.complete, files: trainPick.files, date: trainPick.date }
+    ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, complete: trainPick.complete, state: trainPick.state, files: trainPick.files, date: trainPick.date }
     : pair(sets.trains).travelDate
       ? pair(sets.trains)
       : { travelDate: str(meta.travelDateTrains), fetchedAt: str(meta.fetchedAtTrains), fetchedFrom: '', fetchedTo: '' }
