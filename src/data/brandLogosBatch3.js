@@ -884,22 +884,6 @@ export const BRAND_LOGOS_BATCH3 = {
       "grant": false
     }
   },
-  "elbawadi": {
-    "src": "/brand-logos/bawadi.png",
-    "title": "El Bawadi",
-    "source": "https://erp.sabagroup.net/files/bawadi-logo.png",
-    "format": "png",
-    "sha256": "af828b7aa355f3fa8d547e60bd33e5d1d33859aac8a0d5bdb7b3b86ae79667bb",
-    "verifiedBy": "pixel",
-    "fetchedAt": "2026-12-20",
-    "variant": "color-on-light",
-    "plate": "light",
-    "contrastOnWhite": "9.49",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "grant": false
-    }
-  },
   "electrolux": {
     "src": "/brand-logos/electrolux.png",
     "title": "Electrolux",
