@@ -35,6 +35,19 @@ const OUT = arg('out', 'public/data/products.json')
 const CHECK = process.argv.includes('--check')
 const APP_DATA = process.env.RAFEEQ_APP_DATA || '/tmp/Rafeeq-native/app/src/main/assets/data'
 
+// The product photos accepted by eye on 20 Dec 2026, one file per barcode under public/data/product-images. The
+// manifest that produced them lives on Drive and is not read here: the barcode is the identity, so a file named after
+// its barcode needs no second table to be matched. A file whose name is not a barcode is ignored, never guessed at.
+const IMAGE_DIR = path.join(root, 'public/data/product-images')
+const ownImages = new Map()
+if (fs.existsSync(IMAGE_DIR)) {
+  for (const name of fs.readdirSync(IMAGE_DIR)) {
+    const match = name.match(/^([0-9]{8,14})\.webp$/)
+    if (match) ownImages.set(match[1].padStart(14, '0'), `/data/product-images/${name}`)
+  }
+}
+const imageCounts = { own: 0, off: 0, none: 0 }
+
 const sha = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 
@@ -150,6 +163,14 @@ for (const row of byKey.values()) {
   // that promises «not on the list» and can never show it (Ahmed, 20 Dec 2026).
   if (classification === 'listed') item.verdict = 'yes'
   else if (classification === 'reviewed') item.verdict = 'no'
+  // A photo, in the order that was asked for: ours when we accepted one, otherwise the Open Food Facts photo the row
+  // already carries, otherwise nothing at all. Ours never replaces an OFF photo the row already has.
+  const key14 = barcode ? barcode.padStart(14, '0') : ''
+  const ownImage = key14 ? ownImages.get(key14) : null
+  const offImage = typeof row.imageUrl === 'string' && /^https:\/\//.test(row.imageUrl) ? row.imageUrl : null
+  if (ownImage) { item.image = ownImage; imageCounts.own++ }
+  else if (offImage) { item.image = offImage; imageCounts.off++ }
+  else imageCounts.none++
   if (row.category) item.category = String(row.category)
   if (Array.isArray(row.alternatives) && row.alternatives.length) item.alternatives = row.alternatives
   counts[classification]++
@@ -206,6 +227,7 @@ console.log(`  listed/reviewed : ${counts.listed} / ${counts.reviewed} / unliste
 console.log(`  verdict basis   : source ${basis.source} · decision ${basis.decision}`)
 console.log(`  bytes           : ${manifest.bytes} · largest row ${manifest.largestRowBytes}`)
 console.log(`  brand records   : ${brandRecords} rows keyed by name, identity 'brand'`)
+console.log(`  images          : ours ${imageCounts.own} · open food facts ${imageCounts.off} · none ${imageCounts.none} (${ownImages.size} files on disk)`)
 console.log(`  demoted         : ${demoted} listed rows had no https page and became unlisted`)
 console.log(`  sha256          : ${manifest.sha256}`)
 for (const line of over) console.log(`  OVER THE APP LIMIT: ${line}`)
