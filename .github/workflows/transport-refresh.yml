@@ -10,11 +10,11 @@
 # job fails instead of committing it. See scripts/check-transport-snapshot.mjs.
 name: Transport prices refresh
 
+# No schedule. Ahmed's ruling of 6 December 2026 stands and is written down in stats-snapshot.yml: nothing builds or
+# runs on GitHub on a trigger - the Actions allowance is his, and scheduled and event triggers were spending it. The
+# cron that used to sit here never fired once in the 26 hours it existed, and the data it was supposed to refresh was
+# read by hand instead. Do not re-add a trigger here without his explicit word (Ahmed, 20 Dec 2026).
 on:
-  schedule:
-    # 03:20 Cairo (UTC+2 in winter). The job reads TODAY in Cairo: a traveller looks for today's trip first, so each
-    # run adds its own day, and a day already read as wide as the widest one is skipped rather than read again.
-    - cron: '20 1 * * *'
   workflow_dispatch:
     inputs:
       # 400 ms between two reads, not 250: the pairs are someone else's server, and the point of the run is data,

@@ -9,11 +9,15 @@ import { readFileSync, existsSync } from 'node:fs'
 
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 
-test('the transport refresh is scheduled daily and can be run by hand', () => {
+test('the transport refresh is run by hand, never on a trigger', () => {
+  // This assertion used to ask for a daily cron. It changed on 20 Dec 2026: Ahmed's 6 December ruling (recorded in
+  // stats-snapshot.yml) is that nothing builds or runs on GitHub on a trigger, because the Actions allowance is his.
+  // The cron added on 19 Dec never fired once, and re-adding a trigger here is exactly what he forbade.
   const workflow = read('.github/workflows/transport-refresh.yml')
-  assert.match(workflow, /^\s{2}schedule:/m, 'no schedule: block, so nothing refreshes it')
-  assert.match(workflow, /cron: '[^']+'/, 'no cron expression')
+  assert.doesNotMatch(workflow, /^\s{2}schedule:/m, 'a schedule is back on a job he ruled out')
+  assert.doesNotMatch(workflow, /cron:/, 'a cron expression is back')
   assert.match(workflow, /workflow_dispatch:/, 'it cannot be run by hand')
+  assert.match(workflow, /Do not re-add a trigger here without his explicit word/, 'the reason is not written down')
   assert.match(workflow, /contents: write/, 'it cannot commit without contents: write')
 })
 
