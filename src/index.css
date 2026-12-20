@@ -631,6 +631,29 @@ html:not(.dark) .text-slate-400 { color: #546C70; }
     radial-gradient(ellipse at 100% 0%, rgb(var(--c-brand) / .08), transparent 38%),
     rgb(var(--c-paper));
 }
+
+/* 20 Dec 2026 - Muse's ruling, relayed by Ahmed: the dashboard's light mode takes Ahmed's palette, and only the
+   dashboard. The app and the site keep the identity colours they already ship, so this override lives on
+   .rf-admin-shell:not(.dark) instead of :root. Measured on the new paper #F6F8F5: #123F46 body 11.0:1,
+   #526A68 secondary 5.4:1, #08756A action 5.2:1 as text and 5.6:1 for white on it - all clear AA for normal text. */
+.rf-admin-shell:not(.dark) {
+  --c-paper: 246 248 245;    /* #F6F8F5 page */
+  --c-ink: 18 63 70;         /* #123F46 body text */
+  --c-nile: 18 63 70;        /* #123F46 headings */
+  --c-brand: 8 117 106;      /* #08756A actions */
+  --c-brand-ink: 8 117 106;  /* action used as text */
+  --c-line: 223 231 227;     /* hairline stepped from the new paper */
+  --c-mint: 205 232 226;
+  --c-mint-wash: 234 243 240;
+  --rf-bg: #F6F8F5;
+  --rf-surface: #FFFFFF;
+  --rf-ink: #123F46;
+  /* --rf-grad is substituted where it is declared (:root), so it has to be restated here or the gradient
+     buttons would keep the old brand colour next to the new flat ones. */
+  --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
+}
+/* The secondary text role: Tailwind's slate-500 is a literal colour, so the palette's #526A68 needs its own rule. */
+.rf-admin-shell:not(.dark) .text-slate-500 { color: #526A68; }
 .dark .rf-admin-shell {
   background:
     radial-gradient(ellipse at 100% 0%, rgb(var(--c-brand) / .12), transparent 38%),

@@ -460,7 +460,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
           ))}
         </div>
         <div className="ms-auto flex flex-wrap items-center gap-2">
-          <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('عن الأرقام وحدودها')}</summary><p className="mt-1 leading-6">{at('العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره. والبلاغات: 80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر يبدأ بأحدث 40 ومعاه 50 معلّق، أو كل الحالات بترتيب الهوية عند اختيارها، 50 في الدفعة. تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.')}</p></details>
+          <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="inline-flex min-h-11 cursor-pointer items-center py-3.5 -my-3.5 font-bold sm:min-h-0">{at('عن الأرقام وحدودها')}</summary><p className="mt-1 leading-6">{at('العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره. والبلاغات: 80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر يبدأ بأحدث 40 ومعاه 50 معلّق، أو كل الحالات بترتيب الهوية عند اختيارها، 50 في الدفعة. تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.')}</p></details>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?at('جاري تأكيد بيانات المجتمع...'):at('تحديث بيانات المجتمع')}</button>
         </div>
       </div>
@@ -570,7 +570,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
               </div>
             </div>
           ))}
-          <details className={card+' space-y-2 text-xs'}><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">{at('نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30')}{loadedAt.reports?` (${legacyReports.length})`:''}</summary><p>{at('سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.')}</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||at('بلاغ بدون سبب مسجل')}{r.postId?at(' · منشور: {id}',{id:r.postId}):''}{r.commentId?at(' · تعليق: {id}',{id:r.commentId}):''}</p>)}</details>
+          <details className={card+' space-y-2 text-xs'}><summary className="inline-flex min-h-11 cursor-pointer items-center py-3.5 -my-3.5 font-bold sm:min-h-0">{at('نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30')}{loadedAt.reports?` (${legacyReports.length})`:''}</summary><p>{at('سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.')}</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||at('بلاغ بدون سبب مسجل')}{r.postId?at(' · منشور: {id}',{id:r.postId}):''}{r.commentId?at(' · تعليق: {id}',{id:r.commentId}):''}</p>)}</details>
           {loadedAt.reports&&!reports.length && <p className={card + ' text-xs text-slate-500'}>{at('مفيش بلاغات محتوى في القراءة المؤكدة دي.')}</p>}
         </div>
       )}
