@@ -1,0 +1,167 @@
+import { describe, it, expect } from 'vitest'
+import {
+  SYNC_DOCS, SYNC_ORDER, SYNC_KEYS, MAX_CHATS, docIdForKey, buildPayload, applyPayload, makeEnvelope, readEnvelope,
+} from '../src/utils/syncShape.js'
+import { syncOnce, fingerprint, LOCAL_META_KEY, LOCAL_OWNER_KEY } from '../src/utils/syncEngine.js'
+
+// The phone's side of this contract is SyncDocs.kt / SyncPayloads.kt / SyncEngine.kt (20 Dec 2026). These assertions
+// name the document ids and key names by hand on purpose: if the phone's list changes, this file should fail and be
+// re-read against it, not silently follow a shared constant.
+
+function memoryStorage() {
+  const map = new Map()
+  return {
+    getItem: key => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => map.set(key, String(value)),
+    removeItem: key => map.delete(key),
+    key: i => [...map.keys()][i] ?? null,
+    get length() { return map.size },
+  }
+}
+
+describe('the web writes the phone\'s document set', () => {
+  it('uses the phone\'s seven user documents and no others', () => {
+    expect(SYNC_ORDER).toEqual(['expenses', 'goals', 'settings', 'homeOrder', 'worship', 'trips', 'chats'])
+    expect(SYNC_DOCS.META).toBe('meta')
+    expect(SYNC_ORDER).not.toContain('meta')
+  })
+
+  it('routes every local key to the group the phone files it under', () => {
+    expect(docIdForKey('rfq_expenses_v1')).toBe('expenses')
+    expect(docIdForKey('rfq_expenses_settings_v1')).toBe('expenses')
+    expect(docIdForKey('rfq_expenses_deleted_v1')).toBe('expenses')
+    expect(docIdForKey('rfq_monthly_budget_limit')).toBe('expenses')
+    expect(docIdForKey('rfq_budget_categories')).toBe('expenses')
+    expect(docIdForKey('rafeeq_life_goals_v1')).toBe('goals')
+    expect(docIdForKey('rfq_goals_deleted_v1')).toBe('goals')
+    expect(docIdForKey('theme')).toBe('settings')
+    expect(docIdForKey('rfq_app_theme')).toBe('settings')
+    expect(docIdForKey('rfq_haptic_level')).toBe('settings')
+    expect(docIdForKey('rfq_notif_prefs')).toBe('settings')
+    expect(docIdForKey('rfq_adhan_sound_v1')).toBe('settings')
+    expect(docIdForKey('rfq_prayer_log')).toBe('worship')
+    expect(docIdForKey('rfq_khatmah_done')).toBe('worship')
+    expect(docIdForKey('rfq_khatmah_days')).toBe('worship')
+    expect(docIdForKey('rfq_metro_saved')).toBe('trips')
+    expect(docIdForKey('rfq_home_order')).toBe('homeOrder')
+    expect(docIdForKey('rfq_ai_chats_v1')).toBe('chats')
+    // Nothing else travels: notification times, search history and the vault stay on the device.
+    expect(docIdForKey('rfq_notif_times')).toBeNull()
+    expect(docIdForKey('rfq_search_history')).toBeNull()
+  })
+
+  it('writes key/value groups as {"keys":{...}} with the stored string untouched', () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_prayer_log', '{"2026-12-20":true}')
+    expect(JSON.parse(buildPayload('worship', storage))).toEqual({ keys: { rfq_prayer_log: '{"2026-12-20":true}' } })
+  })
+
+  it('writes homeOrder as {"order":[...]} and chats as an array of the newest fifteen', () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_home_order', JSON.stringify(['prayer', 'expenses']))
+    expect(JSON.parse(buildPayload('homeOrder', storage))).toEqual({ order: ['prayer', 'expenses'] })
+    const chats = Array.from({ length: 20 }, (_, i) => ({ id: `c${i}`, updatedAt: i }))
+    storage.setItem('rfq_ai_chats_v1', JSON.stringify(chats))
+    const kept = JSON.parse(buildPayload('chats', storage))
+    expect(kept).toHaveLength(MAX_CHATS)
+    expect(kept[0].id).toBe('c19')
+  })
+
+  it('refuses a payload that files another group\'s key, and changes nothing', () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_monthly_budget_limit', '3000')
+    const crossed = JSON.stringify({ keys: { rfq_prayer_log: '{}' } })
+    expect(applyPayload('expenses', crossed, storage)).toBe(false)
+    expect(storage.getItem('rfq_monthly_budget_limit')).toBe('3000')
+  })
+
+  it('applies deletedKeys by removing the key', () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_metro_saved', '["a"]')
+    const payload = JSON.stringify({ keys: {}, deletedKeys: { rfq_metro_saved: 1797000000000 } })
+    expect(applyPayload('trips', payload, storage)).toBe(true)
+    expect(storage.getItem('rfq_metro_saved')).toBeNull()
+  })
+
+  it('round-trips through the envelope with payload as a string', () => {
+    const envelope = makeEnvelope('{"keys":{}}', 1797000000000)
+    expect(typeof envelope.payload).toBe('string')
+    expect(readEnvelope({ ...envelope, schemaVersion: 99 })).toBeNull()
+    expect(readEnvelope({ ...envelope, payload: { keys: {} } })).toBeNull()
+    expect(readEnvelope(envelope).updatedAt).toBe(1797000000000)
+  })
+})
+
+describe('one pass costs one read when nothing moved', () => {
+  function wire() {
+    const remote = new Map()
+    const counts = { reads: 0, writes: 0 }
+    return {
+      remote,
+      counts,
+      readDoc: async id => { counts.reads++; const doc = remote.get(id); if (!doc) throw new Error('not-found'); return doc },
+      writeDoc: async (id, data) => { counts.writes++; remote.set(id, data) },
+    }
+  }
+
+  it('uploads the browser\'s existing data on the first pass, then reads the index and stops', async () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_expenses_v1', '[{"id":"a","amount":50}]')
+    storage.setItem('rfq_prayer_log', '{"2026-12-20":true}')
+    const { remote, counts, readDoc, writeDoc } = wire()
+
+    const first = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000000000 })
+    expect(first.pushed.sort()).toEqual(['expenses', 'worship'])
+    expect(counts.reads).toBe(1)
+    expect(JSON.parse(JSON.parse(remote.get('expenses').payload).keys.rfq_expenses_v1)).toEqual([{ id: 'a', amount: 50 }])
+
+    counts.reads = 0
+    counts.writes = 0
+    const second = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000001000 })
+    expect(second.pushed).toEqual([])
+    expect(second.pulled).toEqual([])
+    expect(counts.reads).toBe(1)
+    expect(counts.writes).toBe(0)
+  })
+
+  it('downloads a document the index says moved, and does not re-upload it', async () => {
+    const storage = memoryStorage()
+    storage.setItem(LOCAL_META_KEY, JSON.stringify({ docs: { worship: { updatedAt: 1797000000000, sha: '1:0' } } }))
+    const { remote, readDoc, writeDoc } = wire()
+    // The phone wrote worship at a later time.
+    remote.set('worship', makeEnvelope(JSON.stringify({ keys: { rfq_prayer_log: '{"2026-12-21":true}' } }), 1797000009000))
+    remote.set('meta', makeEnvelope(JSON.stringify({ docs: { worship: { updatedAt: 1797000009000 } } }), 1797000009000))
+
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000010000 })
+    expect(pass.pulled).toEqual(['worship'])
+    expect(pass.pushed).toEqual([])
+    expect(storage.getItem('rfq_prayer_log')).toBe('{"2026-12-21":true}')
+  })
+
+  it('refuses to upload when another account\'s data is in the browser', async () => {
+    const storage = memoryStorage()
+    storage.setItem(LOCAL_OWNER_KEY, 'someone-else')
+    storage.setItem('rfq_expenses_v1', '[{"id":"a"}]')
+    const { counts, readDoc, writeDoc } = wire()
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage })
+    expect(pass.ok).toBe(false)
+    expect(pass.reason).toBe('other-owner')
+    expect(counts.writes).toBe(0)
+    expect(storage.getItem(LOCAL_META_KEY)).toBeNull()
+  })
+
+  it('leaves an unreadable payload alone instead of overwriting it with the local copy', async () => {
+    const storage = memoryStorage()
+    storage.setItem('rfq_expenses_v1', '[{"id":"local"}]')
+    const { remote, readDoc, writeDoc } = wire()
+    await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000000000 })
+    const before = storage.getItem('rfq_expenses_v1')
+    remote.set('expenses', makeEnvelope(JSON.stringify({ wrong: 'shape' }), 1797000009000))
+    const meta = JSON.parse(remote.get('meta').payload)
+    meta.docs.expenses = { updatedAt: 1797000009000 }
+    remote.set('meta', makeEnvelope(JSON.stringify(meta), 1797000009000))
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000010000 })
+    expect(pass.failed).toEqual([{ docId: 'expenses', step: 'apply' }])
+    expect(storage.getItem('rfq_expenses_v1')).toBe(before)
+  })
+})

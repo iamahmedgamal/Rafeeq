@@ -1,0 +1,206 @@
+// The web side of the account sync, in the shape the phone already writes.
+//
+// The phone has synced these groups since 20 December 2026: one document per group under
+// `users/{uid}/sync/{docId}`, each carrying `{schemaVersion, updatedAt, payload}` where `payload` is a JSON *string*.
+// The web has had its own sync (userSync.js) that writes one document per row into `users/{uid}/expenses`,
+// `budgets` and `khatma` - a different shape for the same facts, which is how two devices end up showing different
+// data for one person. This file is the web's half of the phone's shape, key for key, so a row written here is the row
+// the phone reads (Ahmed, 20 Dec 2026).
+//
+// Nothing here talks to Firestore: it decides what a document's payload looks like and how a downloaded payload is
+// written back, so the shape is testable without a network and the same rules run on every device.
+//
+// The payload shapes, copied from SyncPayloads.kt:
+//   key/value groups  {"keys": {"<local key>": "<stored string>"}, "keyTimes": {...}, "deletedKeys": {...}}
+//   homeOrder         {"order": ["<section id>", ...]}
+//   chats             a JSON array of saved conversations, newest fifteen
+
+export const SYNC_SCHEMA_VERSION = 1
+export const SYNC_COLLECTION = 'sync'
+export const MAX_PAYLOAD_CHARS = 900000
+export const MAX_CHATS = 15
+
+export const SYNC_DOCS = Object.freeze({
+  EXPENSES: 'expenses',
+  GOALS: 'goals',
+  SETTINGS: 'settings',
+  HOME_ORDER: 'homeOrder',
+  WORSHIP: 'worship',
+  TRIPS: 'trips',
+  CHATS: 'chats',
+  // Not user data: the index the engine reads once instead of reading every document.
+  META: 'meta',
+})
+
+/** The user-data documents, in the order the phone syncs them. META is not one of them. */
+export const SYNC_ORDER = Object.freeze([
+  SYNC_DOCS.EXPENSES,
+  SYNC_DOCS.GOALS,
+  SYNC_DOCS.SETTINGS,
+  SYNC_DOCS.HOME_ORDER,
+  SYNC_DOCS.WORSHIP,
+  SYNC_DOCS.TRIPS,
+  SYNC_DOCS.CHATS,
+])
+
+// Keys per group. The names are the local storage keys both builds already use, so a value written by the web is the
+// value the phone reads without a translation table in between.
+export const SYNC_KEYS = Object.freeze({
+  [SYNC_DOCS.EXPENSES]: Object.freeze([
+    'rfq_expenses_v1',
+    'rfq_expenses_settings_v1',
+    'rfq_expenses_deleted_v1',
+    'rfq_monthly_budget_limit',
+    'rfq_budget_categories',
+  ]),
+  [SYNC_DOCS.SETTINGS]: Object.freeze([
+    'theme',
+    'rfq_app_theme',
+    'rfq_haptic_level',
+    'rfq_notif_prefs',
+    'rfq_adhan_sound_v1',
+  ]),
+  [SYNC_DOCS.WORSHIP]: Object.freeze(['rfq_prayer_log', 'rfq_khatmah_done', 'rfq_khatmah_days']),
+  [SYNC_DOCS.TRIPS]: Object.freeze(['rfq_metro_saved']),
+})
+
+/** Goals is a prefix group, not a list: the store writes rafeeq_life_goals_v1 plus its tombstones. */
+const GOALS_PREFIX = 'rfq_goals'
+const GOALS_KEY = 'rafeeq_life_goals_v1'
+const GOALS_DELETED_KEY = 'rfq_goals_deleted_v1'
+
+const CHATS_KEY = 'rfq_ai_chats_v1'
+const HOME_ORDER_KEY = 'rfq_home_order'
+
+/** Which document a local key belongs to, or null when the key is not synced. */
+export function docIdForKey(key) {
+  const name = String(key || '')
+  for (const docId of SYNC_ORDER) {
+    const keys = SYNC_KEYS[docId]
+    if (keys && keys.includes(name)) return docId
+  }
+  if (name === GOALS_KEY || name === GOALS_DELETED_KEY || name.startsWith(GOALS_PREFIX)) return SYNC_DOCS.GOALS
+  if (name === CHATS_KEY) return SYNC_DOCS.CHATS
+  if (name === HOME_ORDER_KEY) return SYNC_DOCS.HOME_ORDER
+  return null
+}
+
+const isObject = value => !!value && typeof value === 'object' && !Array.isArray(value)
+
+function goalsKeys(storage) {
+  const keys = [GOALS_KEY, GOALS_DELETED_KEY]
+  for (let i = 0; i < storage.length; i++) {
+    const key = storage.key(i)
+    if (key && key.startsWith(GOALS_PREFIX) && !keys.includes(key)) keys.push(key)
+  }
+  return keys
+}
+
+function keysPayload(storage, keys) {
+  const present = {}
+  for (const key of keys) {
+    const value = storage.getItem(key)
+    if (value === null || value === undefined) continue
+    present[key] = String(value)
+  }
+  if (!Object.keys(present).length) return null
+  return JSON.stringify({ keys: present })
+}
+
+/** The newest conversations, in the stored shape. Both directions go through this. */
+function newestChats(text) {
+  let rows
+  try { rows = JSON.parse(String(text || '')) } catch { return null }
+  if (!Array.isArray(rows)) return null
+  const at = row => {
+    const n = Number(isObject(row) ? row.updatedAt : 0)
+    return Number.isFinite(n) ? n : 0
+  }
+  return JSON.stringify([...rows].sort((a, b) => at(b) - at(a)).slice(0, MAX_CHATS))
+}
+
+/**
+ * The payload for a document from local storage, or null when the group is empty (nothing to upload, and nothing for a
+ * download to overwrite).
+ */
+export function buildPayload(docId, storage = globalThis.localStorage) {
+  if (!storage) return null
+  switch (docId) {
+    case SYNC_DOCS.HOME_ORDER: {
+      let order = null
+      try { order = JSON.parse(storage.getItem(HOME_ORDER_KEY) || 'null') } catch { order = null }
+      if (!Array.isArray(order)) return null
+      const clean = order.filter(id => typeof id === 'string')
+      if (clean.length !== order.length) return null
+      return JSON.stringify({ order: clean })
+    }
+    case SYNC_DOCS.CHATS: {
+      const text = storage.getItem(CHATS_KEY)
+      return text === null ? null : newestChats(text)
+    }
+    case SYNC_DOCS.GOALS:
+      return keysPayload(storage, goalsKeys(storage))
+    case SYNC_DOCS.EXPENSES:
+    case SYNC_DOCS.SETTINGS:
+    case SYNC_DOCS.WORSHIP:
+    case SYNC_DOCS.TRIPS:
+      return keysPayload(storage, SYNC_KEYS[docId])
+    default:
+      return null
+  }
+}
+
+/**
+ * Writes a downloaded payload into local storage. Returns false when the payload is not the shape `buildPayload` writes,
+ * in which case nothing was changed: a half-applied download would leave the group newer in shape and older in content.
+ */
+export function applyPayload(docId, payload, storage = globalThis.localStorage) {
+  if (!storage || typeof payload !== 'string') return false
+  let root
+  try { root = JSON.parse(payload) } catch { return false }
+  if (docId === SYNC_DOCS.HOME_ORDER) {
+    if (!isObject(root) || !Array.isArray(root.order)) return false
+    const order = root.order.map(id => (typeof id === 'string' ? id : null))
+    if (order.some(id => id === null)) return false
+    storage.setItem(HOME_ORDER_KEY, JSON.stringify(order))
+    return true
+  }
+  if (docId === SYNC_DOCS.CHATS) {
+    const trimmed = newestChats(payload)
+    if (trimmed === null) return false
+    storage.setItem(CHATS_KEY, trimmed)
+    return true
+  }
+  if (!SYNC_ORDER.includes(docId)) return false
+  if (!isObject(root) || !isObject(root.keys)) return false
+  const entries = []
+  for (const [key, value] of Object.entries(root.keys)) {
+    if (typeof value !== 'string') return false
+    if (docIdForKey(key) !== docId) return false
+    entries.push([key, value])
+  }
+  const deleted = isObject(root.deletedKeys) ? Object.keys(root.deletedKeys) : []
+  for (const key of deleted) {
+    if (docIdForKey(key) !== docId) return false
+    if (entries.some(([k]) => k === key)) return false
+  }
+  for (const [key, value] of entries) storage.setItem(key, value)
+  for (const key of deleted) storage.removeItem(key)
+  return true
+}
+
+/** The envelope a document carries. `payload` is a string, never a nested map: the stores round-trip their raw values. */
+export function makeEnvelope(payload, updatedAt = Date.now()) {
+  return { schemaVersion: SYNC_SCHEMA_VERSION, updatedAt, payload }
+}
+
+/** Reads an envelope, or null when the document is not one this build understands. */
+export function readEnvelope(data) {
+  if (!isObject(data)) return null
+  if (Number(data.schemaVersion) !== SYNC_SCHEMA_VERSION) return null
+  if (typeof data.payload !== 'string') return null
+  const updatedAt = Number(data.updatedAt)
+  if (!Number.isFinite(updatedAt)) return null
+  if (data.payload.length > MAX_PAYLOAD_CHARS) return null
+  return { schemaVersion: SYNC_SCHEMA_VERSION, updatedAt, payload: data.payload }
+}
