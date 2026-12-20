@@ -2,7 +2,7 @@
 // Do not edit by hand. Run `npm run audit:data` after changing either file; `npm run build` runs it too.
 export const DATA_AUDIT_REPORT = {
   "version": 1,
-  "dataFingerprint": "sha256:2bd18985f843f74a7e0cee721155a939af98c5d6befa6c843b199e0abedae63e",
+  "dataFingerprint": "sha256:f85069ae9aaf942d228cb0a501f366bdf9900bd27315f876bcedfdfe802b5b07",
   "totals": {
     "places": 1100,
     "placeCategories": 23,
@@ -14,7 +14,7 @@ export const DATA_AUDIT_REPORT = {
     "sample": []
   },
   "warnings": {
-    "count": 1,
+    "count": 2,
     "sample": [
       {
         "kind": "duplicate_candidate",
@@ -22,6 +22,10 @@ export const DATA_AUDIT_REPORT = {
         "duplicateId": "office-1632",
         "distanceKm": 0.10760591114489199,
         "reason": "proximity"
+      },
+      {
+        "kind": "services_without_verification_date",
+        "count": 1
       }
     ]
   },
@@ -55,7 +59,7 @@ export const DATA_AUDIT_REPORT = {
       "count": 0,
       "sample": []
     },
-    "undatedCount": 0,
+    "undatedCount": 1,
     "dated": [
       {
         "id": "travel-movements-cert",
@@ -115,10 +119,6 @@ export const DATA_AUDIT_REPORT = {
       },
       {
         "id": "death-cert",
-        "verifiedAt": "2026-12-19"
-      },
-      {
-        "id": "family-record",
         "verifiedAt": "2026-12-19"
       },
       {
