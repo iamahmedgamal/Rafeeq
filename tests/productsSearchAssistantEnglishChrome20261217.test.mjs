@@ -118,7 +118,25 @@ const ALLOW = new Set([
   "ميكروباص موقف ",
   "ترددي brt $name محطة",
   "مقاطعة منتجات",
-  "${prefix} (${count}${en?(count===1?' product':' products'):(count>=3&&count<=10?' منتجات':' منتج')})"
+  "${prefix} (${count}${en?(count===1?' product':' products'):(count>=3&&count<=10?' منتجات':' منتج')})",
+  // Native search keyword lists: the strings a query is matched against, never rendered. Translating them would break
+  // Arabic search in the app.
+  'metro station محطة مترو ${SearchAliases.latinName(name)}',
+  'train station محطة قطار ${enrLatinFor(name)}',
+  'train station محطة قطار ${station.en.lowercase()}',
+  'surah chapter quran سورة ${surah.number}',
+  'reciter reader quran recitation tilawa قارئ تلاوة ',
+  'وقت الاذان اذان صلاة اليوم prayer times adhan salah',
+  'قبلة بوصلة الكعبة مكة qibla compass kaaba mecca',
+  'اذكار أذكار الصباح المساء adhkar morning evening',
+  'راديو اذاعة استماع تلاوة قران radio quran recitation listen',
+  'اتوبيس نقل عام خطوط bus public transport routes',
+  'ميكروباص موقف مواقف microbus stand terminal',
+  'قطار العاصمة lrt كهربائي خفيف light rail capital train',
+  'ترددي brt دائري bus rapid transit ring road',
+  'microbus stand terminal ميكروباص موقف ${SearchAliases.latinName(hub)} ',
+  '$label $name محطة station ${SearchAliases.latinName(name)}',
+  'ترددي brt $name محطة station ${SearchAliases.latinName(name)}',
 ])
 
 function literals(text) {
@@ -141,20 +159,33 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every products/search/assistant chrome string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
+// The web half runs everywhere, including CI where the native checkout is absent. The native half runs only when that
+// checkout is next to this repo: skipping the whole test when it is missing meant CI never checked the web strings at
+// all, which is the green-badge-that-means-nothing this file exists to avoid.
+function chromeStringsMissing(files, base) {
   const dictNorm = new Set(Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).map(norm))
   const missing = []
   let checked = 0
-  const scan = (label, text) => {
+  for (const f of files) {
+    const text = fs.readFileSync(new URL(`${base}/${f}`, import.meta.url), 'utf8')
     for (const s of new Set(literals(text))) {
       if (isFragment(s) || ALLOW.has(s)) continue
       checked += 1
-      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
+      if (!dictNorm.has(norm(s))) missing.push(`${f}: ${s}`)
     }
   }
-  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
-  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
-  assert.ok(checked >= 280, `only ${checked} chrome strings scanned — extractor broke`)
+  return { missing, checked }
+}
+
+test('every web products/search/assistant chrome string has an English entry', () => {
+  const { missing, checked } = chromeStringsMissing(WEB_FILES, '..')
+  assert.ok(checked >= 40, `only ${checked} web chrome strings scanned — extractor broke`)
+  assert.deepEqual(missing, [])
+})
+
+test('every native products/search/assistant chrome string has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
+  const { missing, checked } = chromeStringsMissing(NATIVE_FILES, NATIVE_ROOT)
+  assert.ok(checked >= 100, `only ${checked} native chrome strings scanned — extractor broke`)
   assert.deepEqual(missing, [])
 })
 
