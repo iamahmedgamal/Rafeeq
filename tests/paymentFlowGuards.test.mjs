@@ -49,7 +49,11 @@ test('receipt-only Pro form sends no transaction-number field and keeps a requir
 
 test('the user is told review is manual and that they will be told when it is done', () => {
   const src = read('src/components/SubscriptionCard.jsx')
-  assert.match(src, /المراجعة يدوية، وهنبعتلك أول ما تخلص/)
+  // Re-pinned 2026-12-20: the sentence now tells the user where the outcome appears instead of promising a message:
+  // «المراجعة يدوية، وحالة الطلب بتظهر في «باقات Pro» أول ما تفتح التطبيق». The promise this line protects is that the
+  // user is told the review is manual and is told how they will learn the result, so it pins that sentence, and the
+  // line below still forbids a promised turnaround.
+  assert.match(src, /المراجعة يدوية، وحالة الطلب بتظهر في «باقات Pro» أول ما تفتح التطبيق/)
   assert.ok(!/خلال \d+ (ساعة|يوم)/.test(src), 'no promised turnaround time')
 })
 
