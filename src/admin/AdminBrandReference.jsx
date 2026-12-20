@@ -12,6 +12,7 @@ import { canonicalBrandKey } from '../data/brandAliases'
 import { BRAND_OVERLAY_MAX_ROWS, brandOverlayDiff, normalizeBrandOverlay, parseBrandRows } from '../utils/brandOverlay'
 import { PRIMARY_VERDICTS, WIDER_VERDICTS, draftRowsJson, emptyBrandDraftRow, formatDisplayDay, isPrimaryTier, missingFields, tierLabel, validateBrandDraftRows } from './brandDraftRows'
 import AdminBrandTiers from './AdminBrandTiers'
+import AdminBrandData from './AdminBrandData'
 
 const statusLabel = { new: 'جديد', replace: 'بيستبدل صف موجود', same: 'من غير تغيير' }
 // The reviewer's word for a row, including the rows whose card face is deliberately blank. The shopper's card face
@@ -116,5 +117,7 @@ export default function AdminBrandReference({lang='ar'}={}) {
     <ConfirmModal dir={adminDir(lang)} lang={lang} open={!!review} title={at('مراجعة نشر قائمة المقاطعة')} confirmText={at('تأكيد النشر')} confirmDisabled={busy || !!reviewError} cancelDisabled={busy} error={reviewError} onCancel={() => { if (!busy) setReview(null) }} onConfirm={publish}
       message={<span className="block max-h-[50dvh] space-y-1 overflow-y-auto break-words"><span className="block">{at('عدد الصفوف بعد النشر:')} {review?.value.rows.length}</span>{(review?.value.rows || []).map(row => <span key={row.brand} className="block text-xs">{row.brand} · {verdictWord(row,lang)}</span>)}</span>} />
     <AdminBrandTiers lang={lang} />
+    <AdminBrandData kind="brandAliases" lang={lang} />
+    <AdminBrandData kind="brandLogos" lang={lang} />
   </div>
 }

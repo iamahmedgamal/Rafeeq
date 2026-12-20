@@ -98,3 +98,15 @@ test('the shipped alias index and logo map can be replaced and come back', async
   setBrandLogoRows(null)
   assert.equal(brandLogoFor('testbrand'), undefined, 'no entry means the letter square, never a guess')
 })
+
+test('the editor finds one row and publishes the whole document with it changed', async () => {
+  const fs = await import('node:fs')
+  const src = fs.readFileSync(new URL('../src/admin/AdminBrandData.jsx', import.meta.url), 'utf8')
+  assert.match(src, /rows\.filter\(hit\)\.slice\(0, 20\)/, 'the screen shows the matches, never the whole list')
+  assert.match(src, /setRows\(normalized \? normalized\.rows : built\(kind\)\)/, 'with no document it starts from the shipped files, which is what the app is using')
+  assert.match(src, /kind, baseVersion: review\.baseVersion, value: review\.value/, 'it publishes through the same server path with the version it reviewed')
+  assert.match(src, /brandDataHash\(\{ rows: normalized\.rows \}\)/, 'the preview shows the fingerprint that will be published')
+  const screen = fs.readFileSync(new URL('../src/admin/AdminBrandReference.jsx', import.meta.url), 'utf8')
+  assert.match(screen, /<AdminBrandData kind="brandAliases"/)
+  assert.match(screen, /<AdminBrandData kind="brandLogos"/)
+})
