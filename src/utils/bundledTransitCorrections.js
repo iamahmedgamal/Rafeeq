@@ -17,13 +17,16 @@
 // No React, no Firestore: the app, the dashboard and the tests all read this module.
 import { isValidHttpsUrl } from './dataValidation.js'
 
-export const BUNDLED_CORRECTION_TYPES = Object.freeze(['gizaLine', 'ctaRoute'])
+export const BUNDLED_CORRECTION_TYPES = Object.freeze(['gizaLine', 'ctaRoute', 'microbusLine'])
 
 // The fields a correction may carry, per type. A field outside this list is ignored by the merge, so a correction
 // cannot rename a row's identity or smuggle a fare in beside the path.
 export const CORRECTION_FIELDS = Object.freeze({
   gizaLine: Object.freeze(['route', 'from', 'to', 'note']),
   ctaRoute: Object.freeze(['path', 'note']),
+  // A microbus line is a stand, a destination and the way between them. The fare is not a field here: it was taken out
+  // of the data itself on 20 Dec 2026, because the official tariff is not what a driver charges.
+  microbusLine: Object.freeze(['stand', 'standArea', 'destination', 'via', 'note']),
 })
 
 const clean = value => (value == null ? '' : String(value)).trim()
@@ -92,6 +95,14 @@ function usableByTarget(remote = []) {
 // the reader sees is `gizadoc_<id>`; a correction keyed on anything else would point at a row nobody can see.
 export const gizaTargetId = id => `gizadoc_${clean(id)}`
 
+// A microbus line has no id of its own: the source files carry a city, a stand and a destination and nothing else. The
+// identity is those three, folded to a key, so a correction survives the list being reordered - and stops applying, by
+// itself, the day the source row it corrects is no longer there.
+export const microbusTargetId = row => {
+  const key = value => clean(value).replace(/\s+/g, ' ').toLowerCase()
+  return `microbus/${key(row?.city)}|${key(row?.stand)}|${key(row?.destination)}`
+}
+
 // The Firestore document id a correction is stored under. A document id cannot contain a slash, and a bundled row id
 // does (gizadoc_khotoot_jadida/menib_dawahi/1), so the id is flattened to a readable key. `targetId` keeps the real
 // identity: the merge reads that field, never the document id, so the two can never disagree about which row is meant.
@@ -113,6 +124,12 @@ export function mergeGizaLineCorrections(bundled = [], remote = []) {
   const byTarget = usableByTarget(remote.filter(row => row?.type === 'gizaLine'))
   if (!byTarget.size) return bundled
   return apply(bundled, byTarget, row => clean(row.id))
+}
+
+export function mergeMicrobusLineCorrections(bundled = [], remote = []) {
+  const byTarget = usableByTarget(remote.filter(row => row?.type === 'microbusLine'))
+  if (!byTarget.size) return bundled
+  return apply(bundled, byTarget, row => microbusTargetId(row))
 }
 
 export function mergeCtaRouteCorrections(bundled = [], remote = []) {

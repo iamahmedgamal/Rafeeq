@@ -8,7 +8,7 @@
 import { MICROBUS_LINES } from '../data/microbusLines.js'
 import { CTA_PRINTED_ROUTES } from '../data/ctaPrintedRoutes.js'
 import { gizaRows } from '../utils/gizaLines.js'
-import { gizaTargetId } from '../utils/bundledTransitCorrections.js'
+import { gizaTargetId, microbusTargetId } from '../utils/bundledTransitCorrections.js'
 
 export const BUNDLED_TRANSIT_KINDS = Object.freeze(['microbus', 'giza', 'cta'])
 
@@ -29,7 +29,7 @@ export function foldBundledQuery(value) {
 function microbusRows() {
   return (MICROBUS_LINES || []).map((row, index) => ({
     id: `microbus/${index + 1}`,
-    targetId: `microbus/${index + 1}`,
+    targetId: microbusTargetId(row),
     kind: 'microbus',
     title: [clean(row.stand), clean(row.destination)].filter(Boolean).join(' ← '),
     detail: clean(row.via) || clean(row.standArea),

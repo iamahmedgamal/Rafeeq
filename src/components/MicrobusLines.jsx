@@ -1,5 +1,7 @@
-import {useMemo,useState} from 'react'
+import {useEffect,useMemo,useState} from 'react'
 import {MICROBUS_LINES} from '../data/microbusLines'
+import {loadRefCollection} from '../utils/refCache'
+import {mergeMicrobusLineCorrections} from '../utils/bundledTransitCorrections'
 import {trEn} from '../utils/i18nContent'
 import SourcesLink from './SourcesLink'
 
@@ -10,11 +12,16 @@ import SourcesLink from './SourcesLink'
 export default function MicrobusLines({lang='ar'}){
   const [q,setQ]=useState('')
   const [city,setCity]=useState('')
-  const cities=useMemo(()=>[...new Set(MICROBUS_LINES.map(r=>r.city))].sort((a,b)=>a.localeCompare(b,'ar')),[ ])
+  // A correction written in the dashboard is a transitData row of type microbusLine; it is layered over the bundled line
+  // here, at read time. The bundled file is never edited, and a line with no correction is the line the source printed.
+  const [remoteTransit,setRemoteTransit]=useState([])
+  useEffect(()=>{loadRefCollection('transitData').then(r=>{if(r&&r.length)setRemoteTransit(r)})},[])
+  const lines=useMemo(()=>mergeMicrobusLineCorrections(MICROBUS_LINES,remoteTransit),[remoteTransit])
+  const cities=useMemo(()=>[...new Set(lines.map(r=>r.city))].sort((a,b)=>a.localeCompare(b,'ar')),[lines])
   const rows=useMemo(()=>{
     const t=q.trim()
-    return MICROBUS_LINES.filter(r=>(!city||r.city===city)&&(!t||(r.city+' '+r.stand+' '+r.standArea+' '+r.destination+' '+(r.via||'')).includes(t)))
-  },[q,city])
+    return lines.filter(r=>(!city||r.city===city)&&(!t||(r.city+' '+r.stand+' '+r.standArea+' '+r.destination+' '+(r.via||'')).includes(t)))
+  },[q,city,lines])
   return <div data-testid="microbus-section" className="w-full min-w-0 space-y-3">
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div>
@@ -31,7 +38,7 @@ export default function MicrobusLines({lang='ar'}){
           {cities.map(c=><option key={c} value={c}>{c}</option>)}
         </select>
       </div>
-      <p role="status" data-testid="microbus-count" className="text-xs text-slate-500 dark:text-slate-400"><bdi className="rf-num">{rows.length}</bdi> {trEn('من',lang)} <bdi className="rf-num">{MICROBUS_LINES.length}</bdi> {trEn('خط',lang)}</p>
+      <p role="status" data-testid="microbus-count" className="text-xs text-slate-500 dark:text-slate-400"><bdi className="rf-num">{rows.length}</bdi> {trEn('من',lang)} <bdi className="rf-num">{lines.length}</bdi> {trEn('خط',lang)}</p>
       <ul className="space-y-2">
         {rows.map((r,i)=><li key={`${r.city}|${r.stand}|${r.destination}|${i}`} data-testid="microbus-row" className="rounded-2xl border border-softgray bg-paper p-3 text-xs dark:border-night-line dark:bg-night">
           <p className="text-sm font-extrabold text-nile dark:text-white">{r.city} <span aria-hidden="true">←</span> {r.destination}</p>

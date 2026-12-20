@@ -41,7 +41,7 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
 
   return <Card
     title={at('الجداول المدمجة مع التطبيق')}
-    subtitle={at('الميكروباص وخطوط الجيزة وخطوط CTA بتوصل مع نسخة التطبيق نفسها، مفيش لهم مجموعة سحابية خاصة. الجدول هنا بيعرض اللي التطبيق شايله فعلًا؛ تصحيح خط جيزة أو خط CTA بيتحفظ كطبقة فوق الصف المدمج من غير بناء نسخة، والميكروباص لسه قراءة بس.')}
+    subtitle={at('الميكروباص وخطوط الجيزة وخطوط CTA بتوصل مع نسخة التطبيق نفسها، مفيش لهم مجموعة سحابية خاصة. الجدول هنا بيعرض اللي التطبيق شايله فعلًا؛ تصحيح أي خط من التلاتة بيتحفظ كطبقة فوق الصف المدمج من غير بناء نسخة، والصف الأصلي ما بيتغيّرش.')}
   >
     <div className="mb-3 flex flex-wrap gap-2" role="tablist" aria-label={at('الجداول المدمجة')}>
       {BUNDLED_TRANSIT_KINDS.map(name => <button
@@ -74,8 +74,6 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
     <p className="mt-3 rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-6 dark:border-night-line dark:bg-night" dir={adminDir(lang)}>
       {at('أجرة الميكروباص مش بتتعرض دلوقتي، والتصحيح في المسار مش بيشيل ولا بيضيف أجرة في أي جدول من التلاتة.')}
     </p>
-    {kind === 'microbus'
-      ? <p role="status" className="mt-3 text-xs leading-6">{at('خطوط الميكروباص لسه قراءة بس: مالهاش مسار تصحيح بعد.')}</p>
-      : <div className="mt-4"><BundledTransitEditor lang={lang} kind={kind} /></div>}
+    <div className="mt-4"><BundledTransitEditor lang={lang} kind={kind} /></div>
   </Card>
 }

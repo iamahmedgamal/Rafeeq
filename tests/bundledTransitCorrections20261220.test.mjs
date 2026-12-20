@@ -13,7 +13,10 @@ import {
   gizaTargetId,
   mergeCtaRouteCorrections,
   mergeGizaLineCorrections,
+  mergeMicrobusLineCorrections,
+  microbusTargetId,
 } from '../src/utils/bundledTransitCorrections.js'
+import { MICROBUS_LINES } from '../src/data/microbusLines.js'
 
 // 20 Dec 2026: the Giza documents (497 lines) and the CTA printed routes (239) shipped inside the app with no way to
 // be corrected, so a wrong path stayed wrong until a new build. The write path is a `transitData` row of type
@@ -127,4 +130,64 @@ test('a correction row is never rendered as a transport row of its own', () => {
   assert.ok(TRANSIT_TYPES.includes('gizaLine'))
   assert.ok(TRANSIT_TYPES.includes('ctaRoute'))
   assert.equal(typeof ROW_RULES.transitData, 'function')
+})
+
+// 20 Dec 2026, after the Giza and CTA path: the 93 microbus lines were the last bundled transport table with no way to
+// be corrected. Same three properties, because it is the same mechanism and a second mechanism would be a second set of
+// bugs: the correction is a layer, a correction with no source is refused, and the identity is shared with the dashboard.
+
+const microbusCorrection = (over = {}) => ({
+  type: 'microbusLine',
+  targetId: microbusTargetId(MICROBUS_LINES[0]),
+  source: 'https://akhbarelyom.com/news/newdetails/4921011/1/',
+  sourceDocumentDate: '2026-12-15',
+  stand: 'موقف السلام الجديد',
+  ...over,
+})
+
+test('a microbus correction is a layer over the bundled line, and the line is not touched', () => {
+  const bundled = MICROBUS_LINES.slice(0, 3)
+  const snapshot = JSON.parse(JSON.stringify(bundled))
+  const merged = mergeMicrobusLineCorrections(bundled, [microbusCorrection({ via: 'طريق بلبيس ← الزقازيق' })])
+
+  assert.equal(merged.length, bundled.length, 'a correction never adds a line')
+  assert.equal(merged[0].via, 'طريق بلبيس ← الزقازيق')
+  assert.equal(merged[0].corrected, true)
+  assert.equal(merged[0].correction.sourceDocumentDate, '2026-12-15')
+  assert.equal(JSON.stringify(bundled), JSON.stringify(snapshot), 'the bundled array is exactly what it was')
+  assert.equal(JSON.stringify(merged.slice(1)), JSON.stringify(bundled.slice(1)), 'lines with no correction pass through unchanged')
+})
+
+test('a microbus correction with no source is refused, and the line keeps the published text', () => {
+  const bundled = MICROBUS_LINES.slice(0, 1)
+  const target = bundled[0]
+  const draft = microbusCorrection({ source: '' })
+  assert.ok(correctionRowProblem(draft).source, 'the draft names the missing source')
+  const merged = mergeMicrobusLineCorrections(bundled, [draft])
+  assert.equal(merged[0].stand, target.stand)
+  assert.equal(merged[0].corrected, undefined)
+})
+
+test('a microbus correction with no fare field is accepted, and one carrying a fare is refused', () => {
+  // The fare was removed from the microbus data itself on 20 Dec 2026, so a correction must not bring one back.
+  const bundled = MICROBUS_LINES.slice(0, 1)
+  const withFare = microbusCorrection({ fare: 15 })
+  assert.ok(correctionRowProblem(withFare).fare, 'a fare is refused by name')
+  const merged = mergeMicrobusLineCorrections(bundled, [withFare])
+  assert.equal(merged[0].corrected, undefined)
+  assert.equal('fare' in merged[0], false, 'no fare reaches the reader')
+})
+
+test('the microbus identity the dashboard names is the identity the reader merges on', () => {
+  const adminRows = bundledTransitRows('microbus')
+  assert.equal(adminRows.length, MICROBUS_LINES.length, 'every bundled line is listed in the dashboard')
+  const adminTargets = new Set(adminRows.map(row => row.targetId))
+  for (const line of MICROBUS_LINES) {
+    assert.ok(adminTargets.has(microbusTargetId(line)), `the dashboard cannot name ${line.city} ← ${line.destination}`)
+  }
+  // A correction written from the dashboard lands on the line the app renders.
+  const merged = mergeMicrobusLineCorrections(MICROBUS_LINES, [microbusCorrection({ destination: 'الزقازيق الجديدة' })])
+  assert.equal(merged[0].destination, 'الزقازيق الجديدة')
+  assert.equal(merged[0].corrected, true)
+  assert.equal(correctionDocId('microbusLine', microbusTargetId(MICROBUS_LINES[0])).includes('/'), false)
 })
