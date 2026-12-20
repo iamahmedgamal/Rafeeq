@@ -458,7 +458,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
             event.currentTarget.querySelector('summary')?.focus()
           }
         }}>
-          <summary className="inline-flex min-h-11 cursor-pointer select-none items-center rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line sm:min-h-0">{at('أدوات')}</summary>
+          <summary className="inline-flex min-h-11 cursor-pointer select-none items-center rounded-xl border border-line px-3 py-3.5 -my-3.5 font-bold dark:border-night-line sm:min-h-0">{at('أدوات')}</summary>
           <div className="mt-2 grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night-2 sm:grid-cols-2 xl:grid-cols-3 [&_button]:min-h-11 [&_button]:whitespace-normal">
         <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{at('عينة أحداث أكبر ({n})', { n: fmtNum(EVENTS_SAMPLE_LARGE) })}</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>{at('طرق الدخول من Auth')}</Button>}
