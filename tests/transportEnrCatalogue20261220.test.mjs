@@ -139,10 +139,13 @@ test('a written set records when its read started and when it finished', async (
   assert.equal(done.buses.sets['2026-12-21'].readStartedAt, set.readStartedAt)
 })
 
-test('the daily job asks for the trains, and a source that answers is not read as empty', () => {
+test('the daily job reads the buses, leaves the trains to their own path, and a source that answers is not read as empty', () => {
   const wrapper = read('scripts/refresh-transport-prices.mjs')
-  // A run that says success while never touching the trains reports health for work it did not do.
-  assert.match(wrapper, /'--pace', arg\('pace', '250'\), '--trains'/, 'the wrapper does not ask the fetcher for the trains')
+  // This assertion used to ask the opposite. It changed on 20 Dec 2026, when run 50558026410 spent 70+ minutes reading
+  // ENR while meta.sets.trainsByDate existed: writeWebShape refuses this script's train rows in that case, so the read
+  // was work thrown away and nearly hit the job's ceiling. The trains have their own path; the daily job is the buses.
+  assert.match(wrapper, /if \(flag\('trains'\)\) args\.push\('--trains'\)/, 'the trains cannot be asked for at all')
+  assert.match(wrapper, /القطارات بتتقرأ من مسار منفصل/, 'the log does not say where the trains come from')
   const script = read('scripts/transport-fetch.mjs')
   // The operators renamed their fields: reading the old names produced zero rows from endpoints that were answering.
   assert.match(script, /node\.Code \?\? node\.Station_Id/, 'the Go Bus regions walker still looks for the old station names')

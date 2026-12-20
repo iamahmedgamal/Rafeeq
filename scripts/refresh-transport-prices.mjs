@@ -57,15 +57,22 @@ if (!flag('force') && existsSync(indexPath)) {
   }
 }
 
-// --trains is not optional: without it the daily job reads the bus operators and stops, and a run that says success
-// while never touching the trains is worse than a run that fails - it reports health for work it did not do.
-const args = [fetcher, '--date', date, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250'), '--trains']
+// The trains are NOT read here. They have their own path: meta.sets.trainsByDate is built by the transport agent's
+// per-train shape, and this script's per-pair train rows are refused by writeWebShape while that shape exists. Run
+// 50558026410 spent 70+ minutes reading ENR for a write that was skipped, and would have hit the job's ceiling doing
+// it (Ahmed, 20 Dec 2026: a run that sits for 70 minutes reading something it throws away is worse than one that
+// does not read it). --trains is still accepted by the fetcher for a manual run; the daily job is the buses.
+const args = [fetcher, '--date', date, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250')]
+if (flag('trains')) args.push('--trains')
 if (arg('limit', '')) args.push('--limit', arg('limit', ''))
 // --force re-reads a day the index already holds, including the operators it holds a mark for.
 if (flag('force')) args.push('--force')
 if (flag('dry-run')) args.push('--dry-run')
 // The read writes a checkpoint after every operator. The job's own commit step runs at the end, so without this a job
 // killed at the ceiling loses everything it read - the checkpoints only existed in the runner's working tree.
+if (!flag('trains')) {
+  console.log('::notice::القطارات بتتقرأ من مسار منفصل — الرن ده مسؤول عن الباصات بس')
+}
 const checkpointFile = path.join(os.tmpdir(), `rafeeq-transport-checkpoint-${process.pid}.json`)
 const commitCheckpoint = () => {
   try {

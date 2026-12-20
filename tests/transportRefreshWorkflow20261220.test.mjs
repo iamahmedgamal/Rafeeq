@@ -62,3 +62,13 @@ test('a blocked read stops the run instead of carrying on', () => {
   // A real zero from the source is a fact about the seat, not a missing number.
   assert.match(script, /A real 0 from the source stays 0/, 'the zero rule is not written down beside the code')
 })
+
+test('the daily job reads the buses only, and says so in the log', () => {
+  // Ahmed, 20 Dec 2026: run 50558026410 spent 70+ minutes reading ENR while meta.sets.trainsByDate existed, so
+  // writeWebShape refused every train row it produced - a run that sits reading something it throws away is worse
+  // than one that does not read it. The trains have their own path; the daily job is the buses.
+  const script = read('scripts/refresh-transport-prices.mjs')
+  assert.match(script, /if \(flag\('trains'\)\) args\.push\('--trains'\)/, 'the daily job still reads the trains by default')
+  assert.doesNotMatch(script, /'--pace', arg\('pace', '250'\), '--trains'\]/, 'the trains are still in the default read')
+  assert.match(script, /القطارات بتتقرأ من مسار منفصل/, 'the log does not say where the trains come from')
+})
