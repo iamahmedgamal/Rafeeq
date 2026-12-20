@@ -108,7 +108,7 @@ async function egAndroidRelease(fetcher=fetch) {
   lastFailure=''
   const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
   const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
-  const fromAsset=await readAssetRelease(fetcher,options)
+  const fromAsset=await readAssetRelease(fetcher,options).catch(() => null)
   if(fromAsset)return fromAsset
   const response=await fetcher(latest,options)
   if(!response.ok)return failLookup('github',response)
@@ -131,21 +131,8 @@ async function egAndroidRelease(fetcher=fetch) {
 // The site serves the newest of the two: the verified Rafeeq-eg release, or a Rafeeq-native build that is newer by
 // publish date. A native build only wins on date - it never overrides a verified release that is equally new.
 export async function publishedAndroidRelease(fetcher=fetch) {
-  const verified = await egAndroidRelease(fetcher)
-  const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
-  const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
-  const native = await nativeAndroidRelease(fetcher, options)
-  if (!native) return verified
-  if (!verified) return native
-  const verifiedAt = Date.parse(verified.publishedAt || '')
-  const nativeAt = Date.parse(native.publishedAt || '')
-  // Both dates known: the later publish wins. The verified release often carries no date at all (it comes from the
-  // asset manifest, which does not record one), and comparing NaN silently kept the older file - so when a date is
-  // missing the build number decides instead of the comparison quietly failing.
-  const newer = Number.isFinite(verifiedAt) && Number.isFinite(nativeAt)
-    ? nativeAt > verifiedAt
-    : native.build > Number(verified.build || 0)
-  return newer ? native : verified
+  // Only the public repository's signed website receipt is eligible for the public download channel.
+  return egAndroidRelease(fetcher)
 }
 
 // Last verified release, kept per instance: a rate-limited GitHub lookup serves it for up to 6 hours.
