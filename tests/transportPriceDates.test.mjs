@@ -20,13 +20,16 @@ test('each kind is dated by its own set, never by the scalar pair', () => {
   const buses = idx.meta.sets.buses
   assert.ok(buses && buses.travelDate, 'index must carry meta.sets.buses')
   assert.equal(priceDatesFor(idx, 'bus').travelDate, buses.travelDate, 'bus travel date')
-  // The trains are one set per travel day now, and the section opens on the newest COMPLETE day - a day read on its
-  // own day holds about half the rows and must never be the default. The header (meta.sets.trains) describes the
-  // 19 December set for readers that have not moved, so it is not the answer any more.
+  // The trains are one set per travel day now, and the section opens on TODAY when today's own set is complete,
+  // otherwise on the newest COMPLETE day - a day read on its own day holds about half the rows and must never be the
+  // default. (The rule used to be "newest complete" alone, which opened on tomorrow whenever tomorrow had been read;
+  // Ahmed, 20 Dec 2026.) The header (meta.sets.trains) describes one set for readers that have not moved, so it is
+  // not the answer any more.
   const days = priceSets(idx).trainsDates
   assert.ok(days.length, 'index must carry meta.sets.trainsByDate')
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
   const complete = days.filter(d => d.complete)
-  const newest = (complete.length ? complete : days).slice(-1)[0]
+  const newest = days.find(d => d.date === today && d.complete) || (complete.length ? complete : days).slice(-1)[0]
   const d = priceDatesFor(idx, 'train')
   assert.equal(d.travelDate, newest.travelDate, 'train travel date')
   assert.equal(d.complete, newest.complete, 'train completeness')
@@ -161,4 +164,28 @@ test('the read clock decides the day, and a missing start says so instead of inv
   assert.equal(readRange({ travelDate: '2026-12-19', fetchedAt: '2026-12-18' }).from, '2026-12-18')
   // And the pair carries the two fields through, or they would never reach readRange.
   assert.equal(priceDatesFor({ meta: { sets: { trains: clock } } }, 'train').readFinishedAt, '2026-12-20T01:39:14+02:00')
+})
+
+test('the section opens on today when today is a whole read, and on the newest complete day otherwise', () => {
+  const sets = [
+    { date: '2026-12-19', complete: true },
+    { date: '2026-12-20', complete: false },
+    { date: '2026-12-21', complete: true },
+  ]
+  const pick = today => (sets.find(s => s.date === today && s.complete) || sets.filter(s => s.complete).slice(-1)[0]).date
+  assert.equal(pick('2026-12-19'), '2026-12-19', 'today is complete, so today is the answer')
+  assert.equal(pick('2026-12-20'), '2026-12-21', 'today is a partial read, so the newest complete day is')
+  assert.equal(pick('2026-12-22'), '2026-12-21', 'a day the index does not hold falls back to the newest complete')
+  // And through the real function, with the day injected: on 20 Dec 2026 the picker must not open on 21 Dec just
+  // because 21 Dec had already been read.
+  const index = {
+    buses: { dates: ['2026-12-19', '2026-12-21'], sets: { '2026-12-19': { travelDate: '2026-12-19', total: 1272, complete: true }, '2026-12-21': { travelDate: '2026-12-21', total: 1401, complete: true } } },
+    meta: { sets: { trainsByDate: { '2026-12-19': { travelDate: '2026-12-19', rows: 19876, complete: true }, '2026-12-20': { travelDate: '2026-12-20', rows: 9919, complete: false }, '2026-12-21': { travelDate: '2026-12-21', rows: 19924, complete: true } } } },
+  }
+  assert.equal(priceSets(index, '2026-12-19').buses.date, '2026-12-19')
+  assert.equal(priceSets(index, '2026-12-20').buses.date, '2026-12-21', 'no 20 Dec bus set: newest complete')
+  assert.equal(priceSets(index, '2026-12-20').trains.date, '2026-12-21', '20 Dec trains are a partial read')
+  index.buses.sets['2026-12-20'] = { travelDate: '2026-12-20', total: 1300, complete: true }
+  index.buses.dates.push('2026-12-20')
+  assert.equal(priceSets(index, '2026-12-20').buses.date, '2026-12-20', 'today complete, so today')
 })

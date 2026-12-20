@@ -21,6 +21,10 @@ const pair = s => ({
 })
 const same = (a, b) => a.travelDate === b.travelDate && a.fetchedAt === b.fetchedAt
 
+// Today in Cairo: the day the person opening the app is standing in. The default day is chosen against it, because a
+// traveller opening the app today is looking for today first.
+const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+
 // The bus side is not one set any more: it is one set per travel date, and the picker chooses the
 // date before the origin. This reads them in the index's own order and never invents a set.
 export function busSets (index) {
@@ -48,15 +52,22 @@ export function trainSets (index) {
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
 }
 
-// The day a section opens on: the newest COMPLETE set, never a partial one and never "yesterday" by habit. A partial
-// day is still readable, but it has to be picked on purpose and it says so on the screen.
-export function defaultTrainSet (sets) {
+// The day a section opens on: TODAY when today's own set is complete, otherwise the newest COMPLETE set. Never a
+// partial one, and never "yesterday" by habit - a partial day is still readable, but it has to be picked on purpose
+// and it says so on the screen.
+//
+// Today comes first because "newest complete" alone opened on tomorrow whenever tomorrow had already been read: on
+// 20 Dec 2026 the picker opened on 21 Dec, so the person standing in the 20th saw a day they were not in and the
+// 20th showed nothing (Ahmed, 20 Dec 2026).
+export function defaultTrainSet (sets, today = todayCairo()) {
+  const todaySet = sets.find(set => set.date === today && set.complete)
+  if (todaySet) return todaySet
   const complete = sets.filter(set => set.complete)
   const pool = complete.length ? complete : sets
   return pool.length ? pool[pool.length - 1] : null
 }
 
-export function priceSets (index) {
+export function priceSets (index, today = todayCairo()) {
   const meta = (index && index.meta) || {}
   const sets = meta.sets || {}
   const dated = busSets(index)
@@ -66,9 +77,11 @@ export function priceSets (index) {
   // The default bus day is the newest COMPLETE one: a day read in its own day comes back as a sample, and opening on
   // it would show a thin network as if it were the whole one. With no complete day at all, the newest is the answer and
   // the screen says it is partial.
+  // Today first, for the same reason as the trains: the newest complete day is tomorrow when tomorrow has been read.
   const completeBuses = dated.filter(day => day.complete)
   const pool = completeBuses.length ? completeBuses : dated
-  const newest = pool.length ? pool.reduce((a, b) => (a.date >= b.date ? a : b)) : null
+  const todayBus = dated.find(day => day.date === today && day.complete)
+  const newest = todayBus || (pool.length ? pool.reduce((a, b) => (a.date >= b.date ? a : b)) : null)
   const buses = newest
     ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, complete: newest.complete, date: newest.date }
     : pair(sets.buses).travelDate
@@ -77,7 +90,7 @@ export function priceSets (index) {
   // Trains are one set per travel day too. The default is the newest complete set: a day read on the day itself holds
   // about half the rows, and opening on it would show a partial day as if it were the whole one.
   const trainDated = trainSets(index)
-  const trainPick = defaultTrainSet(trainDated)
+  const trainPick = defaultTrainSet(trainDated, today)
   // Trains never fall back to the scalar pair. An empty pair means "not dated", and the
   // component then makes no date claim rather than an untrue one.
   const trains = trainPick
