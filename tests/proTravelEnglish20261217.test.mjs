@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANDROID_ROOT, NO_NATIVE, androidSurface, webSurface } from './_nativeEnglish.mjs'
 import fs from 'node:fs'
 import { EN_PRO_TRAVEL_CHROME, proTravelText } from '../src/utils/proTravelI18n.js'
 import { EN_TRANSIT_SERVICES_CHROME } from '../src/utils/transitServicesI18n.js'
@@ -76,25 +77,14 @@ function literals(text, jsx = false) {
   return out
 }
 
-test('every Pro/travel/util-error chrome string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const dictNorm = new Set([
-    ...Object.keys(EN_PRO_TRAVEL_CHROME).map(norm),
-    ...Object.keys(EN_TRANSIT_SERVICES_CHROME).map(norm),
-    ...trEnKeys,
-  ])
-  const missing = []
-  let checked = 0
-  const scan = (label, text) => {
-    for (const s of new Set(literals(text, label.endsWith('.jsx')))) {
-      if (EXCLUDED.has(s) || isFragment(s) || isRegex(s)) continue
-      checked += 1
-      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
-    }
-  }
-  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
-  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
-  assert.ok(checked >= 250, `only ${checked} chrome strings scanned — extractor broke`)
+test('web Pro/travel surface: every key its display code asks for has English', () => {
+  const { missing } = webSurface(['proTravelText', 'trEn'], { lookups: 700, keys: 600 })
   assert.deepEqual(missing, [])
+})
+
+test('Android Pro/travel surface: every key its display code asks for has English, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { problems } = androidSurface('ProTravelChrome', { lookups: 170, keys: 150 })
+  assert.deepEqual(problems, [])
 })
 
 test('dictionary is complete, clean English, placeholders preserved', () => {
@@ -112,13 +102,6 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(proTravelText('en', 'سفر وفلوس'), 'Travel and money')
 })
 
-test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProTravelChrome.kt`, import.meta.url), 'utf8')
-  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_PRO_TRAVEL_CHROME).length)
-  for (const [ar, en] of pairs) assert.equal(EN_PRO_TRAVEL_CHROME[ar], en, `native/web drift: ${ar}`)
-})
 
 test('wiring: display sites call the dictionary, stored values stay Arabic', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const read = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')

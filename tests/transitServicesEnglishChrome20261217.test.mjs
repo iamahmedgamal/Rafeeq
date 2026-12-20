@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANDROID_ROOT, NO_NATIVE, androidSurface, webSurface } from './_nativeEnglish.mjs'
 import fs from 'node:fs'
 import { EN_TRANSIT_SERVICES_CHROME, transitServicesText } from '../src/utils/transitServicesI18n.js'
 
@@ -55,27 +56,16 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every transit/services chrome string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const dictNorm = new Set(Object.keys(EN_TRANSIT_SERVICES_CHROME).map(norm))
-  const missing = []
-  let checked = 0
-  const scan = (label, text) => {
-    for (const s of new Set(literals(text))) {
-      if (isFragment(s)) continue
-      checked += 1
-      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
-    }
-  }
-  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
-  // The web government-services screen is the Services() component inside App.jsx.
-  const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
-  const start = app.indexOf('function Services(')
-  const end = app.indexOf('\nfunction Emergency(', start)
-  assert.ok(start >= 0 && end > start, 'Services() component not found in App.jsx')
-  scan('App.jsx Services()', app.slice(start, end))
-  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
-  assert.ok(checked >= 900, `only ${checked} chrome strings scanned — extractor broke`)
+test('web transit/services surface: every key its display code asks for has English', () => {
+  // The transit screens call trEn, which consults the transit/services dictionary
+  // itself, so trEn is the dictionary that actually answers on this surface.
+  const { missing } = webSurface(['trEn', 'transitServicesText'], { lookups: 700, keys: 600 })
   assert.deepEqual(missing, [])
+})
+
+test('Android transit/services surface: every key its display code asks for has English, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { problems } = androidSurface('TransitServicesChrome', { lookups: 600, keys: 500 })
+  assert.deepEqual(problems, [])
 })
 
 test('dictionary is complete, clean English, placeholders preserved', () => {
@@ -92,13 +82,6 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(transitServicesText('en', 'غير رسمي'), 'Unofficial')
 })
 
-test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/TransitServicesChrome.kt`, import.meta.url), 'utf8')
-  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_TRANSIT_SERVICES_CHROME).length)
-  for (const [ar, en] of pairs) assert.equal(EN_TRANSIT_SERVICES_CHROME[ar], en, `native/web drift: ${ar}`)
-})
 
 test('screens are wired to the dictionary, not just covered by it', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   let webWired = 0

@@ -1,82 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import fs from 'node:fs'
-import { EN_WORSHIP_CHROME, worshipText, wt } from '../src/utils/worshipI18n.js'
+import { worshipText, wt } from '../src/utils/worshipI18n.js'
+import { ANDROID_ROOT, NO_NATIVE, androidRawDisplay } from './_nativeEnglish.mjs'
 
-// Wiring coverage (Ahmed, 17 Dec 2026): the dictionary existing is not the screens
-// speaking English. Every dictionary-key literal in the worship surfaces must reach
-// the screen through wt()/WorshipChrome.tr(), except the canonical key lists below,
-// which stay Arabic because they are matched against data and are translated at the
-// display site instead (adhkar categories, month/weekday/cardinal name tables).
-const WEB_FILES = [
-  'src/components/Worship.jsx', 'src/components/QiblaCard.jsx',
-  'src/components/MushafOfflineBar.jsx', 'src/components/MushafLinkNote.jsx',
-  'src/components/PrayerCardFace.jsx', 'src/utils/qiblaCard.js',
-  'src/utils/worshipHelpers.js', 'src/utils/prayerCalendar.js',
-  'src/utils/highLatitude.js', 'src/utils/asrSchool.js',
-  'src/utils/dateFormat.js', 'src/utils/dailyEvents.js',
-  'src/utils/wirdResume.js', 'src/utils/listenControls.js',
-]
-const NATIVE_ROOT = '../../native-widgets/app/src/main/java/eg/rafeeq/app'
-const NATIVE_MISSING = !fs.existsSync(new URL(NATIVE_ROOT, import.meta.url))
-// The native half lives in a sibling checkout that is not always present next to this repo. When it is absent the
-// test says so and skips, instead of passing on the web half alone or crashing the whole file.
-const SKIP_NATIVE = 'the native-widgets checkout is not next to this repo, so the native half is not checked'
-const NATIVE_FILES = [
-  ...(fs.existsSync(new URL(`${NATIVE_ROOT}/worship/ui/`, import.meta.url)) ? fs.readdirSync(new URL(`${NATIVE_ROOT}/worship/ui/`, import.meta.url)) : [])
-    .filter(f => f.endsWith('.kt')).map(f => `worship/ui/${f}`),
-  'worship/qibla/QiblaScreen.kt', 'worship/qibla/Qibla.kt', 'mushaf/MushafReaderScreen.kt',
-  'worship/WorshipHelpers.kt', 'worship/PrayerCalendar.kt', 'worship/WorshipDateFormat.kt',
-  'worship/AsrSchool.kt', 'worship/HighLatitude.kt', 'worship/PrayerPicker.kt',
-  'worship/KhatmaReminder.kt', 'worship/DhikrCardImage.kt', 'worship/Khatma.kt',
-  'mushaf/MushafTafsir.kt', 'mushaf/MushafSettings.kt',
-  'widget/PrayerWidgetProvider.kt', 'widget/PrayerWidgetLogic.kt', 'widget/PrayerCountdown.kt',
-]
-// Canonical Arabic tables: keys matched against data, translated where displayed.
-const CANONICAL = new Map([
-  ['src/components/QiblaCard.jsx', ['شمال', 'شرق', 'جنوب', 'غرب']],
-  ['src/utils/worshipHelpers.js', ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء',
-    'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت',
-    'قد يكون اليوم أول الشهر أو آخره، راجع إعلان دار الإفتاء المصرية.']],
-  ['src/utils/prayerCalendar.js', null], // method-name map, wrapped in prayerMethodLabel
-  ['src/utils/asrSchool.js', ['شافعي (الجمهور)', 'العصر لما ظل الحاجة يبقى قدّ طولها',
-    'حنفي', 'العصر لما ظل الحاجة يبقى ضعف طولها']],
-  ['src/utils/dateFormat.js', null], // month tables, wrapped where a date is printed
-  ['widget/PrayerWidgetLogic.kt', ['مصر']], // isEgyptPlace match key, never displayed
-  // 17 Dec 2026: place comparison on the branch built from 6350056d — matched against the stored place, never shown.
-  ['worship/WorshipHelpers.kt', ['مصر', 'القاهرة']],
-])
-
-function unwrapped(label, text) {
-  const clean = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
-  const allowed = CANONICAL.get(label)
-  const out = []
-  for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)) {
-    const s = (m[1] ?? m[2]).replace(/\\(.)/g, '$1')
-    if (!(s in EN_WORSHIP_CHROME)) continue
-    const before = clean.slice(Math.max(0, m.index - 80), m.index)
-    if (/(wt\(|WorshipChrome\.tr\(|worshipText\([^)]*,\s*)\s*$/.test(before)) continue
-    if (allowed === null || allowed?.includes(s)) continue
-    out.push(`${label}: ${s}`)
-  }
-  return out
-}
-
-test('every worship dictionary literal is wired through wt/tr', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const missing = []
-  let wired = 0
-  for (const f of WEB_FILES) {
-    const text = fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
-    wired += (text.match(/\bwt\("/g) || []).length
-    missing.push(...unwrapped(f, text))
-  }
-  for (const f of NATIVE_FILES) {
-    const text = fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8')
-    wired += (text.match(/WorshipChrome\.tr\("/g) || []).length
-    missing.push(...unwrapped(f, text))
-  }
-  assert.ok(wired >= 700, `only ${wired} wired call sites — wiring regressed`)
-  assert.deepEqual(missing, [])
+// Wiring coverage, replaced 20 Dec 2026 (Ahmed, through main): the earlier version
+// looked for worship dictionary literals that no wt()/WorshipChrome.tr() call sat in
+// front of. Its Android half was a literal scrape, and its web half did not recognise
+// englishUiText() as a translator, so it reported strings that were already translated
+// and said nothing about the Android screens it could not read. The measure is now the
+// Android repo's own extraction: it reads every Arabic UI literal in Kotlin and which
+// key each display call asks for, so a literal drawn without the dictionary is exactly
+// what it reports. The web surface is measured by scripts/english-surface-coverage.mjs
+// in its own test, against the dictionary each web call resolves at runtime.
+test('Android surface: no Arabic UI text is drawn without the dictionary, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { sites, raw } = androidRawDisplay()
+  assert.ok(sites >= 2000, `the extractor measured only ${sites} lookup sites — extraction broke`)
+  assert.deepEqual(raw, [])
 })
 
 test('Arabic is unchanged and English actually switches', () => {

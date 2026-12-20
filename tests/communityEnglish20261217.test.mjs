@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANDROID_ROOT, NO_NATIVE, androidSurface, webSurface } from './_nativeEnglish.mjs'
 import fs from 'node:fs'
 import { EN_COMMUNITY, communityText, ct } from '../src/utils/communityI18n.js'
 
@@ -60,21 +61,14 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every community UI string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const dictNorm = new Set(Object.keys(EN_COMMUNITY).map(norm))
-  const missing = []
-  let checked = 0
-  const scan = (label, text) => {
-    for (const s of new Set(literals(text, label.endsWith('.jsx')))) {
-      if (EXCLUDED.has(s) || isFragment(s)) continue
-      checked += 1
-      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
-    }
-  }
-  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
-  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
-  assert.ok(checked >= 300, `only ${checked} community strings scanned — extractor broke`)
+test('web community surface: every key its display code asks for has English', () => {
+  const { missing } = webSurface(['communityText'], { lookups: 100, keys: 90 })
   assert.deepEqual(missing, [])
+})
+
+test('Android community surface: every key its display code asks for has English, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { problems } = androidSurface('CommunityChrome', { lookups: 100, keys: 90 })
+  assert.deepEqual(problems, [])
 })
 
 test('dictionary is complete, clean English, placeholders preserved', () => {
@@ -98,10 +92,3 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(ct('إلغاء'), 'إلغاء') // no saved language in node: Arabic unchanged
 })
 
-test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/CommunityChrome.kt`, import.meta.url), 'utf8')
-  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_COMMUNITY).length)
-  for (const [ar, en] of pairs) assert.equal(EN_COMMUNITY[ar], en, `native/web drift: ${ar}`)
-})

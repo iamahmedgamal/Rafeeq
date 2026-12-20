@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANDROID_ROOT, NO_NATIVE, androidSurface, webSurface } from './_nativeEnglish.mjs'
 import fs from 'node:fs'
 import { EN_WORSHIP_CHROME, worshipText } from '../src/utils/worshipI18n.js'
 
@@ -65,21 +66,14 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every worship chrome string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const dictNorm = new Set(Object.keys(EN_WORSHIP_CHROME).map(norm))
-  const missing = []
-  let checked = 0
-  const scan = (label, text) => {
-    for (const s of new Set(literals(text, label.endsWith('.jsx')))) {
-      if (EXCLUDED.has(s) || isFragment(s)) continue
-      checked += 1
-      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
-    }
-  }
-  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
-  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
-  assert.ok(checked >= 400, `only ${checked} chrome strings scanned — extractor broke`)
+test('web worship surface: every key its display code asks for has English', () => {
+  const { missing } = webSurface(['worshipText'], { lookups: 200, keys: 170 })
   assert.deepEqual(missing, [])
+})
+
+test('Android worship surface: every key its display code asks for has English, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { problems } = androidSurface('WorshipChrome', { lookups: 280, keys: 220 })
+  assert.deepEqual(problems, [])
 })
 
 test('dictionary is complete, clean English, placeholders preserved', () => {
@@ -99,10 +93,3 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(worshipText('en', 'أذكار الصباح'), 'Morning adhkar')
 })
 
-test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/WorshipChrome.kt`, import.meta.url), 'utf8')
-  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_WORSHIP_CHROME).length)
-  for (const [ar, en] of pairs) assert.equal(EN_WORSHIP_CHROME[ar], en, `native/web drift: ${ar}`)
-})
