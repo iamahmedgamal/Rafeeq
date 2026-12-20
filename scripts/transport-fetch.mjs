@@ -159,6 +159,8 @@ class Refused extends Error {}
 /**
  * A seat count from an answer, or null when the answer did not send one. `Number(null)` is 0 and `Number("")` is 0,
  * so a plain `Number.isFinite(Number(x))` turns "no number" into "zero seats left" - a zero read as fact.
+ * A real 0 from the source stays 0: it means the operator reports no chair left on that departure, which is a fact
+ * about the seat and not a missing number. Do not "fix" this the other way round.
  */
 function seatsOrNull(v) {
   if (v === null || v === undefined || v === "") return null;
@@ -776,6 +778,9 @@ async function main() {
   const already = args.force ? {} : sourcesAlreadyRead(webIndex, args.date);
 
   const report = { date: args.date, readAt: READ_AT, dryRun: args.dryRun === true, resumed: Object.keys(already), sources: {}, checkpoints: [] };
+  // The first refusal ends the whole run: no retry, no next operator, no trains. Losing one source is bad; getting the
+  // reader blocked for the rest of the day is worse, and a day read as a sample is still a day we can read again.
+  let stopped = null;
   const collected = [];
 
   /** Write everything read so far, in both shapes. Called after every operator: a run killed at the sixth hour keeps
@@ -896,11 +901,16 @@ async function main() {
       const read = collected.find((c) => c.key === key)
       report.sources[key] = { rows: read ? read.rows.length : 0, refused: err instanceof Refused, error: String(err.message || err) };
       if (read && read.rows.length) await flush(key);
-      if (err instanceof Refused) break; // a refusal ends the run: no retry, no hammering
+      if (err instanceof Refused) {
+        stopped = { source: key, error: String(err.message || err) };
+        break;
+      }
     }
   }
 
-  if (wantTrains && !already.enr) {
+  if (wantTrains && stopped) {
+    report.sources.enr = { skipped: `the run stopped on a refusal at ${stopped.source}; the trains were not read` };
+  } else if (wantTrains && !already.enr) {
     try {
       const trainEntry = { key: "enr", operator: SOURCES.enr.operator, rows: [], train: true };
       collected.push(trainEntry);
@@ -927,7 +937,14 @@ async function main() {
   }
 
   await flush("end", { finished: true });
+  if (stopped) {
+    report.stopped = stopped;
+    console.error(`::error::stopped on a refusal from ${stopped.source}: ${stopped.error}`);
+    console.error("What was read before it is written and committed as a partial set; nothing is retried in this run.");
+  }
   console.log(JSON.stringify(report, null, 2));
+  // A stopped run is a failed run: the job must not report success for a day it read half of.
+  if (stopped) process.exitCode = 1;
 }
 
 // Run only when executed, so a test can import the pure parts above without starting a network read.

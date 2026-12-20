@@ -16,6 +16,20 @@ on:
     # run adds its own day, and a day already read as wide as the widest one is skipped rather than read again.
     - cron: '20 1 * * *'
   workflow_dispatch:
+    inputs:
+      # 400 ms between two reads, not 250: the pairs are someone else's server, and the point of the run is data,
+      # not a blocked reader. ~5,900 pairs at this pace still fits inside the 180-minute cap.
+      pace:
+        description: 'Milliseconds between two reads'
+        default: '400'
+        required: false
+      date:
+        description: 'Travel date to read (YYYY-MM-DD); empty means tomorrow in Cairo'
+        required: false
+      force:
+        description: 'Read a day the index already holds'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,7 +53,19 @@ jobs:
           node-version: 20
 
       - name: Read the snapshot
-        run: node scripts/refresh-transport-prices.mjs
+        # A refusal (429/403/401) stops the read on the spot: the fetcher writes what it already read as a partial set
+        # and exits non-zero, so this step fails instead of reporting a day it only half read. The checkpoints it
+        # committed to transport-data stay, so nothing that was read is lost.
+        env:
+          RUN_PACE: ${{ inputs.pace }}
+          RUN_DATE: ${{ inputs.date }}
+          RUN_FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          args=(--pace "${RUN_PACE:-400}")
+          if [ -n "${RUN_DATE:-}" ]; then args+=(--date "$RUN_DATE"); fi
+          if [ "${RUN_FORCE:-false}" = "true" ]; then args+=(--force); fi
+          node scripts/refresh-transport-prices.mjs "${args[@]}"
 
       - name: Check the snapshot before it is committed
         run: node scripts/check-transport-snapshot.mjs --against HEAD

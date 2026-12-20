@@ -47,3 +47,18 @@ test('the refresh script refuses to invent a read when there is no fetcher', () 
   assert.match(script, /process\.exit\(2\)/, 'a missing fetcher does not fail the run')
   assert.ok(existsSync(new URL('../scripts/check-transport-snapshot.mjs', import.meta.url)))
 })
+
+test('a blocked read stops the run instead of carrying on', () => {
+  // Ahmed, 20 Dec 2026: the first 429/403 stops the run on the spot, what was read is kept as a partial set, and the
+  // job fails rather than reporting a day it read half of. Losing a source is bad; getting the reader blocked is worse.
+  const workflow = read('.github/workflows/transport-refresh.yml')
+  const script = read('scripts/transport-fetch.mjs')
+  // The pace is a knob with a floor, not a hardcoded 250: the pairs are another company's server.
+  assert.match(workflow, /pace:/, 'the workflow cannot set the pace')
+  assert.match(workflow, /--pace "\$\{RUN_PACE:-400\}"/, 'the run does not pass the pace it was given')
+  assert.match(script, /let stopped = null/, 'a refusal has nowhere to be recorded')
+  assert.match(script, /the trains were not read/, 'a refused run still reads the trains')
+  assert.match(script, /if \(stopped\) process\.exitCode = 1/, 'a stopped run reports success')
+  // A real zero from the source is a fact about the seat, not a missing number.
+  assert.match(script, /A real 0 from the source stays 0/, 'the zero rule is not written down beside the code')
+})
