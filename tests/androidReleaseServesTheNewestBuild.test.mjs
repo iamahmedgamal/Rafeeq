@@ -43,7 +43,7 @@ test('a build at or below the baseline is not served', async () => {
   assert.equal(out, null)
 })
 
-test('a newer native build wins even when the verified release carries no publish date', async () => {
+test('unverified native build cannot override the signed public release', async () => {
   const { publishedAndroidRelease } = await import('../server/_androidRelease.js')
   const routes = {
     'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json': { version: '2.11.1', build: 458, packageName: 'eg.rafeeq.app', apkSha256: 'e'.repeat(64), signer: '8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73' },
@@ -56,6 +56,6 @@ test('a newer native build wins even when the verified release carries no publis
     return body ? { ok: true, json: async () => body } : { ok: false, status: 404 }
   }
   const out = await publishedAndroidRelease(fetcher)
-  assert.equal(out.build, 459)
-  assert.equal(out.sourceRepo, 'Rafeeq-native')
+  assert.equal(out.build, 458)
+  assert.equal(out.apkUrl, 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.11.1/rafeeq.apk')
 })
