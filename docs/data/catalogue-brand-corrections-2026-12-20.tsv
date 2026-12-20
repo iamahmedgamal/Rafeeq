@@ -1,0 +1,51 @@
+# catalogue brand-token corrections found during boycott coverage batch 1 (20 Dec 2026).
+# Catalogue edits for the web agent, not corpus rows. Columns: barcode, brand today, corrected brand, file, pack name, why.
+barcode	brand_today	brand_corrected	file	pack_name	why
+06223000110096	Al Ameed	(no change)	productsOffEgypt.json	قهوة تركية فاخرة بن محوج سوبر غامق	NOT corrected: the pack name does not read عبدالمعبود, so it stays under Al Ameed
+06223000111130	Al Ameed	(no change)	productsOffEgypt.json	قهوة تركية فاخرة بن محوج مخصوص وسط	NOT corrected: the pack name does not read عبدالمعبود, so it stays under Al Ameed
+00745760017706	Owo	OWN	productsOffEgypt.json	Coconut vanilla crisb	packs read «Own cookies and cream protein bites» / «Own cranberry bar»; OWN Snacks is the brand
+06294001814177	Jewels	(no change)	productsOffEgypt.json	Jewels big one	NOT corrected: the pack name carries no «Galaxy», so it is not proven to be Galaxy Jewels; it stays without a verdict
+01743796017898	Owo	OWN	productsOffEgypt.json	Own Cookies and cream protein bites	packs read «Own cookies and cream protein bites» / «Own cranberry bar»; OWN Snacks is the brand
+00745760017010	Owo	OWN	productsOffEgypt.json	Own canberry bar	packs read «Own cookies and cream protein bites» / «Own cranberry bar»; OWN Snacks is the brand
+00745060003706	Owo	OWN	productsOffEgypt.json	Owo coconut vanilla	packs read «Own cookies and cream protein bites» / «Own cranberry bar»; OWN Snacks is the brand
+05283003403664	Traawey	Taanayel	productsOffEgypt.json	laban	packs read laban/labneh and one is named «taanayel»; Taanayel Les Fermes is the Lebanese dairy (taanayel-lesfermes.com)
+05973003403640	Traawey	Taanayel	productsOffEgypt.json	labneh	packs read laban/labneh and one is named «taanayel»; Taanayel Les Fermes is the Lebanese dairy (taanayel-lesfermes.com)
+00659567048385	Mastino	Massimo Nuts	productsOffEgypt.json	mqssimo nuts almond	packs read ماسيمو ناتس (Massimo Nuts); «Mastino» appears nowhere
+05283003403657	Traawey	Taanayel	productsOffEgypt.json	taanayel	packs read laban/labneh and one is named «taanayel»; Taanayel Les Fermes is the Lebanese dairy (taanayel-lesfermes.com)
+06221134031188	Jewels	(no change)	productsOffEgypt.json	جواهر	NOT corrected: the pack name carries no «Galaxy», so it is not proven to be Galaxy Jewels; it stays without a verdict
+05283003400120	Traawey	Taanayel	productsOffEgypt.json	للل	packs read laban/labneh and one is named «taanayel»; Taanayel Les Fermes is the Lebanese dairy (taanayel-lesfermes.com)
+06223000412763	Frisk	Freska	productsOffEgypt.json	ليون فريسكا بروتين بافس جبنه	packs read ليون فريسكا بروتين بافس and the barcodes sit in the 6223000 Egyptian range Edita uses
+06223000412787	Frisk	Freska	productsOffEgypt.json	ليون فريسكا بروتين بافس سيرتشا	packs read ليون فريسكا بروتين بافس and the barcodes sit in the 6223000 Egyptian range Edita uses
+06223000412770	Frisk	Freska	productsOffEgypt.json	ليون فريسكا. زيتون	packs read ليون فريسكا بروتين بافس and the barcodes sit in the 6223000 Egyptian range Edita uses
+06763997093472	Mastino	Massimo Nuts	productsOffEgypt.json	ماسيمو ناتس الموند	packs read ماسيمو ناتس (Massimo Nuts); «Mastino» appears nowhere
+00795697093458	Mastino	Massimo Nuts	productsOffEgypt.json	ماسيمو ناتس بستاشيو	packs read ماسيمو ناتس (Massimo Nuts); «Mastino» appears nowhere
+06222035238577	Creations	Jaguar	productsOffEgypt622.json	creations tortilla	Carrefour/Spinneys list the pack as «Jaguar Creations tortilla»; Creations is a Jaguar line, not a company
+06224008082064	Double Dutch	DoubleDare	productsOffEgypt622.json	double dare	every pack prints «double dare»; the Egyptian brand is DoubleDare by MixTender Beverages (mt-bev.com/doubledare)
+06221134013849	Jewels	Galaxy chocolate	productsOffEgypt622.json	Galaxy jewels	name contains Galaxy -> Mars Galaxy Jewels (galaxychocolate.com)
+06221134031249	Jewels	(no change)	productsOffEgypt622.json	Jewels	NOT corrected: the pack name carries no «Galaxy», so it is not proven to be Galaxy Jewels; it stays without a verdict
+06223000111024	Al Ameed	(no change)	productsOffEgypt622.json	Café	NOT corrected: the pack name does not read عبدالمعبود, so it stays under Al Ameed
+06224008082569	Double Dutch	DoubleDare	productsOffEgypt622.json	Double dare	every pack prints «double dare»; the Egyptian brand is DoubleDare by MixTender Beverages (mt-bev.com/doubledare)
+06224008082132	Double Dutch	DoubleDare	productsOffEgypt622.json	Double dare grapes	every pack prints «double dare»; the Egyptian brand is DoubleDare by MixTender Beverages (mt-bev.com/doubledare)
+06224008082552	Double Dutch	DoubleDare	productsOffEgypt622.json	Double dare pomegranate	every pack prints «double dare»; the Egyptian brand is DoubleDare by MixTender Beverages (mt-bev.com/doubledare)
+06224008082118	Double Dutch	DoubleDare	productsOffEgypt622.json	Double dare tangerine	every pack prints «double dare»; the Egyptian brand is DoubleDare by MixTender Beverages (mt-bev.com/doubledare)
+06222035204855	Creations	Jaguar	productsOffEgypt622.json	creation	Carrefour/Spinneys list the pack as «Jaguar Creations tortilla»; Creations is a Jaguar line, not a company
+06222035204848	Creations	Jaguar	productsOffEgypt622.json	creations	Carrefour/Spinneys list the pack as «Jaguar Creations tortilla»; Creations is a Jaguar line, not a company
+06223013120167	Bomby	Moussy	productsOffEgypt622.json	موسي	every pack under this token reads موسي (Moussy); no page names a brand «Bomby»
+06223013120044	Bomby	Moussy	productsOffEgypt622.json	موسي تفاح اخضر	every pack under this token reads موسي (Moussy); no page names a brand «Bomby»
+06223013120105	Bomby	Moussy	productsOffEgypt622.json	موسي توت مثلج	every pack under this token reads موسي (Moussy); no page names a brand «Bomby»
+06223013120136	Bomby	Moussy	productsOffEgypt622.json	موسي رمان	every pack under this token reads موسي (Moussy); no page names a brand «Bomby»
+06224008082057	Double Dutch	DoubleDare	productsOffEgypt622.json	منتج غير مسمّى	every pack prints «double dare»; the Egyptian brand is DoubleDare by MixTender Beverages (mt-bev.com/doubledare)
+06223006721029	Farmfood	Foodway	productsOffEgypt622.json	Foodway Green Beans Frozen 400g	the pack name is «Foodway Green Beans Frozen 400g»; Farmfood is not on any pack
+06221134009415	Jewels	Galaxy chocolate	productsOffEgypt622.json	Galaxy JEWELS	name contains Galaxy -> Mars Galaxy Jewels (galaxychocolate.com)
+06222035235538	Creations	Jaguar	productsOffEgypt622.json	creations	Carrefour/Spinneys list the pack as «Jaguar Creations tortilla»; Creations is a Jaguar line, not a company
+06222035238553	Creations	Jaguar	productsOffEgypt622.json	creations puffs	Carrefour/Spinneys list the pack as «Jaguar Creations tortilla»; Creations is a Jaguar line, not a company
+06223000111123	Al Ameed	عبدالمعبود	productsOffEgypt622.json	عبدالمعبود بن محوج مخصوص ٢٠٠ جم	the pack itself reads عبدالمعبود (Egyptian coffee); Al Ameed is the Jordanian row
+06223013120198	Bomby	Moussy	productsOffEgypt622.json	موسي ليمون نعناع	every pack under this token reads موسي (Moussy); no page names a brand «Bomby»
+06223000110096	Al Ameed	(no change)	productsOpenFoodFacts.json	قهوة تركية فاخرة بن محوج سوبر غامق	NOT corrected: the pack name does not read عبدالمعبود, so it stays under Al Ameed
+06223000111130	Al Ameed	(no change)	productsOpenFoodFacts.json	قهوة تركية فاخرة بن محوج مخصوص وسط	NOT corrected: the pack name does not read عبدالمعبود, so it stays under Al Ameed
+05283003403657	Traawey	Taanayel	productsOpenFoodFacts.json	taanayel	packs read laban/labneh and one is named «taanayel»; Taanayel Les Fermes is the Lebanese dairy (taanayel-lesfermes.com)
+05973003403640	Traawey	Taanayel	productsOpenFoodFacts.json	labneh	packs read laban/labneh and one is named «taanayel»; Taanayel Les Fermes is the Lebanese dairy (taanayel-lesfermes.com)
+06223007523950	Danup	(decide)	productsOffEgypt.json	Beyti bee	token mixes two brands: «دانجو» packs and «Beyti bee» packs. DanUp is a Danone brand (corporate.danone.co.za/brands/danup.html) and Danone is boycotted under Ahmed's recorded decision; Beyti is Egyptian. Needs a per-pack decision, not one correction
+06223002380664	Danup	(decide)	productsOffEgypt622.json	دانجو شوكولاتة	token mixes two brands: «دانجو» packs and «Beyti bee» packs. DanUp is a Danone brand (corporate.danone.co.za/brands/danup.html) and Danone is boycotted under Ahmed's recorded decision; Beyti is Egyptian. Needs a per-pack decision, not one correction
+06223007523943	Danup	(decide)	productsOffEgypt622.json	Beyti bee	token mixes two brands: «دانجو» packs and «Beyti bee» packs. DanUp is a Danone brand (corporate.danone.co.za/brands/danup.html) and Danone is boycotted under Ahmed's recorded decision; Beyti is Egyptian. Needs a per-pack decision, not one correction
+06223002380671	Danup	(decide)	productsOffEgypt622.json	دانجو فراوله	token mixes two brands: «دانجو» packs and «Beyti bee» packs. DanUp is a Danone brand (corporate.danone.co.za/brands/danup.html) and Danone is boycotted under Ahmed's recorded decision; Beyti is Egyptian. Needs a per-pack decision, not one correction

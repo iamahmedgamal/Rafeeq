@@ -9,17 +9,17 @@
     {
       "source": "src/data/productsOffEgypt.json",
       "rows": 3257,
-      "sha256": "75b58f44df317df87308ada9d0d04be0b0067a4ecf127d1d7d3d5e065f19dba5"
+      "sha256": "fb684e1049d58f06474aef12ea1cc696cd90f38eacc36768926f32948b41162b"
     },
     {
       "source": "src/data/productsOffEgypt622.json",
       "rows": 2056,
-      "sha256": "d2ed68e63ff0645e40a1a629f8ad63b066157d00ea288dd913faa9dc7be02e86"
+      "sha256": "8268c10ceb6cb6ed96bebff7417626cd9381663fe70f9ffbfaedccca8b570f63"
     },
     {
       "source": "src/data/productsOpenFoodFacts.json",
       "rows": 2178,
-      "sha256": "6002da3be93ca2a4931a0904596a83b3dae6127220ae74d87434b1d04a9f5973"
+      "sha256": "710668abddbbb43867ff58f8fd16329145bee233e1b8150c83e0dae46aacccae"
     },
     {
       "source": "app assets productsOffEgypt.json",
@@ -36,12 +36,12 @@
   "uniqueBarcodes": 6670,
   "rows": 6670,
   "counts": {
-    "listed": 1380,
-    "reviewed": 3654,
-    "unlisted": 1636
+    "listed": 1377,
+    "reviewed": 3683,
+    "unlisted": 1610
   },
   "verdictBasis": {
-    "source": 1073,
+    "source": 1070,
     "decision": 307
   },
   "noVerdictDropped": 0,
@@ -121,7 +121,7 @@
       "key": "name:juhayna-zabado-peach-220g"
     }
   ],
-  "bytes": 1371030,
+  "bytes": 1370827,
   "largestRowBytes": 780,
-  "sha256": "2cea7992a0e7fceff8e11383fca8f16c2e57bed046dcb2a1454434914adb9245"
+  "sha256": "41c99d87019ecb2b6be0aef8493fe8ef35dfd2c77889965ab8e02b943c4ebbd5"
 }

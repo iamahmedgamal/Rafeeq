@@ -9333,7 +9333,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands/mars-wrigley',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Catalogue token «Jewels»: three of its five packs print «Galaxy jewels» / «Galaxy JEWELS», and Galaxy Jewels is a Mars Galaxy product (galaxychocolate.com). Alias added 20 Dec 2026 (BX740-COVERAGE). The bare word is the weakest of the three and is recorded here as a resolution aid, not as a sourced spelling.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -24997,6 +24997,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
   },
   {
+    id: 'BX740-008',
+    brand: 'Molly\'s Pizza',
+    company: 'Fancy Foods Co. (Egypt) — Molly\'s is its frozen-pizza brand',
+    tier: 'egypt-local-verified',
+    source: 'https://buymassry.com/mollys-super-supreme-by-fancy-foods/',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Molly» had no row, so three packs showed no badge.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
     id: 'BX75-001',
     brand: 'Edita Food Industries',
     company: 'Edita Food Industries S.A.E. (Egypt, EGX-listed)',
@@ -25043,7 +25053,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://edita.com.eg/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Edita\'s brand, distinct from Bake Rolls (BX327-001), which is Mondelez\'s and carries YES. (BX524-D)',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Edita\'s brand, distinct from Bake Rolls (BX327-001), which is Mondelez\'s and carries YES. (BX524-D) Catalogue token «Bake Roz» with packs reading Bake Rolz / بيك رولز: Edita\'s Bake Rolz. Alias added 20 Dec 2026 (BX740-COVERAGE).',
     tierSource: 'transcript'
   },
   {

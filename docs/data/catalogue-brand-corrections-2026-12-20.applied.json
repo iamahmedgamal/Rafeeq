@@ -1,0 +1,75 @@
+{
+  "list": "docs/data/catalogue-brand-corrections-2026-12-20.tsv",
+  "listSha256": "361d97d85d497b1411f8666135e2db01beabbf1806cb859ced877262db3f1ac6",
+  "rows": 48,
+  "applied": 36,
+  "skipped": 12,
+  "skippedRows": [
+    {
+      "barcode": "06223000110096",
+      "today": "Al Ameed",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06223000111130",
+      "today": "Al Ameed",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06294001814177",
+      "today": "Jewels",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06221134031188",
+      "today": "Jewels",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06221134031249",
+      "today": "Jewels",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06223000111024",
+      "today": "Al Ameed",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06223000110096",
+      "today": "Al Ameed",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06223000111130",
+      "today": "Al Ameed",
+      "why": "(no change)"
+    },
+    {
+      "barcode": "06223007523950",
+      "today": "Danup",
+      "why": "(decide)"
+    },
+    {
+      "barcode": "06223002380664",
+      "today": "Danup",
+      "why": "(decide)"
+    },
+    {
+      "barcode": "06223007523943",
+      "today": "Danup",
+      "why": "(decide)"
+    },
+    {
+      "barcode": "06223002380671",
+      "today": "Danup",
+      "why": "(decide)"
+    }
+  ],
+  "mismatched": [],
+  "byFile": {
+    "productsOffEgypt.json": 14,
+    "productsOffEgypt622.json": 20,
+    "productsOpenFoodFacts.json": 2
+  }
+}

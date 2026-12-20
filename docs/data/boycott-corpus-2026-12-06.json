@@ -28151,10 +28151,7 @@
     "جالاكسي",
     "شوكولاتة جالاكسي",
     "Galaxy",
-    "Galaxy Fusions",
-    "Galaxy Jewels",
-    "Jewels",
-    "جواهر"
+    "Galaxy Fusions"
    ],
    "bo": "yes",
    "owner": "Mars, Incorporated (US) - Mars Wrigley Israel Ltd, reg. 512478041 (read live today)",
@@ -28169,7 +28166,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "UPGRADE (verdict unchanged: YES). Adds a Carrefour Egypt price to BX67-005: Galaxy Smooth Milk Chocolate 56g at EGP 43.45, marked down from EGP 66.25, read live. Parent basis unchanged: Mars Wrigley Israel Ltd, 512478041, read live in the registry, a sufficient reason on its own.",
    "checkedAt": "2026-12-05",
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged. Catalogue token «Jewels»: three of its five packs print «Galaxy jewels» / «Galaxy JEWELS», and Galaxy Jewels is a Mars Galaxy product (galaxychocolate.com). Alias added 20 Dec 2026 (BX740-COVERAGE). The bare word is the weakest of the three and is recorded here as a resolution aid, not as a sourced spelling.",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
    "card_line": "branch",
    "card_line_ar": "لها فرع مسجل في إسرائيل",
    "tierSource": "transcript",
@@ -41104,7 +41101,8 @@
    "name": "Bake Rolz (Egypt)",
    "aliases": [
     "Bake Rolz",
-    "بيك رولز"
+    "بيك رولز",
+    "Bake Roz"
    ],
    "bo": "no",
    "owner": "Edita Food Industries S.A.E. (Egypt, EGX-listed)",
@@ -41119,7 +41117,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Edita Food Industries S.A.E. is Egyptian and listed on the Egyptian Exchange. Its controlling shareholder is Quantum Investment B.V., the vehicle through which Egyptian businessman Hani Berzi holds his interest - 48.75% after the December 2025 block trade that lifted it from 45.07% (Edita's own announcement; the IR shareholding page still shows 48%), with 42% free float. Berzi is Edita's chief executive and managing director and founded the company. Egyptian ownership is not boycotted under the criteria, and no Israeli or boycotted-company link was found. Bake Rolz is an Edita brand carried on edita.com.eg/our-brands/.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Edita's brand, distinct from Bake Rolls (BX327-001), which is Mondelez's and carries YES. (BX524-D)",
+   "note": "Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Edita's brand, distinct from Bake Rolls (BX327-001), which is Mondelez's and carries YES. (BX524-D) Catalogue token «Bake Roz» with packs reading Bake Rolz / بيك رولز: Edita's Bake Rolz. Alias added 20 Dec 2026 (BX740-COVERAGE).",
    "tierSource": "transcript",
    "display": "Bake Rolz"
   },
@@ -71944,6 +71942,30 @@
    "tierSource": "catalogue coverage pass 20 Dec 2026 (BX740)",
    "sourceGrade": "directory",
    "sourceGradeBasis": "A company directory entry names the company and the country; confidence medium-high, own site not reachable"
+  },
+  {
+   "id": "BX740-008",
+   "name": "Molly's Pizza (frozen pizza, Egypt)",
+   "aliases": [
+    "Molly",
+    "Molly's",
+    "موليز"
+   ],
+   "bo": "no",
+   "action": "add",
+   "owner": "Fancy Foods Co. (Egypt) — Molly's is its frozen-pizza brand",
+   "sources": [
+    "https://buymassry.com/mollys-super-supreme-by-fancy-foods/",
+    "https://linkedin.com/company/fancy-foods-co"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. A published B2B marketplace page sells the pack as «Mollys Pizza Super Supreme by Fancy Foods», marked Made in Egypt, and Fancy Foods Co. is the Egyptian frozen-food manufacturer behind the brand. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "checkedAt": "2026-12-20",
+   "note": "Catalogue token «Molly» had no row, so three packs showed no badge.",
+   "tierSource": "catalogue coverage pass 20 Dec 2026 (BX740)",
+   "sourceGrade": "distributor-page",
+   "sourceGradeBasis": "A published marketplace page names the product and the company; confidence medium-high"
   }
  ],
  "batch": "BX522",
