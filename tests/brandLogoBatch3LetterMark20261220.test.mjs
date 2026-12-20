@@ -21,8 +21,14 @@ const rows = lines.map(line => {
   return { brand: cells[columns.indexOf('brand')], file: cells[columns.indexOf('file')], sha256: cells[columns.indexOf('sha256')] }
 })
 
+// The delivered count is not pinned to a number: the batch grows as logos are found, and a fixed number would fail on
+// every addition without measuring anything. What is pinned is the relation - every delivered file is either in the
+// registry or dropped by measurement, and none is silently lost.
+const measuredRows = fs.readFileSync(new URL('docs/data/brand-logos-2026-12-20.measured.tsv', root), 'utf8').trim().split('\n').slice(1)
+const droppedByMeasurement = measuredRows.filter(line => line.split('\t')[5] === 'drop').length
+
 test('every logo the manifest claims is on disk, hashed as the manifest says', () => {
-  assert.equal(rows.length, 227)
+  assert.equal(rows.length, Object.keys(BRAND_LOGOS_BATCH3).length + droppedByMeasurement)
   const problems = []
   for (const row of rows) {
     const file = new URL(`public/brand-logos/${row.file}`, root)
@@ -34,9 +40,9 @@ test('every logo the manifest claims is on disk, hashed as the manifest says', (
 })
 
 test('the registry carries the batch, one entry per brand, each pointing at a file on disk', () => {
-  // Six of the 227 delivered files are below the 120px floor the manifest claims (one is a 1x1 transparent pixel), so
-  // they are dropped by measurement and those brands fall back to their letter square.
-  assert.equal(Object.keys(BRAND_LOGOS_BATCH3).length, 221)
+  // A delivered file below the 120px floor the manifest claims (one was a 1x1 transparent pixel) is dropped by
+  // measurement, and that brand falls back to its letter square.
+  assert.ok(droppedByMeasurement > 0, 'the measurement drops something, or it is not measuring')
   for (const [key, entry] of Object.entries(BRAND_LOGOS_BATCH3)) {
     assert.equal(key, canonicalBrandKey(entry.title), `${key} is not the canonical key of ${entry.title}`)
     assert.match(entry.src, /^\/brand-logos\/[A-Za-z0-9._-]+\.(png|jpe?g|webp|svg)$/)
