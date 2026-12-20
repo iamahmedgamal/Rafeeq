@@ -15,7 +15,6 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "موقف ميكروباص": "Microbus stand",
   "الفجر والظهر والعصر والمغرب والعشاء": "Fajr, Dhuhr, Asr, Maghrib and Isha",
   "راديو القرآن": "Quran radio",
-  "ده مش معناه إنه مش مقاطعة.": "This does not mean it is not boycotted.",
   "مش في قائمة المقاطعة": "Not boycotted",
   "معندناش معلومات كفاية عن المنتج ده": "We don't have enough information about this product",
   "الباركود ده مش موجود في الدليل لسه. عدم الظهور مش معناه إن المنتج مش مقاطعة، ومش معناه إنه مقاطعة — معناه إن مفيش سجل موثق عندنا عنه.": "This barcode is not in the directory yet. Not appearing does not mean the product is not boycotted, and does not mean it is — it means we have no documented record of it.",
