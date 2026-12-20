@@ -33,11 +33,11 @@
     }
   ],
   "rawRows": 14273,
-  "uniqueBarcodes": 6659,
-  "rows": 6659,
+  "uniqueBarcodes": 6658,
+  "rows": 6658,
   "counts": {
     "listed": 1374,
-    "reviewed": 3545,
+    "reviewed": 3544,
     "unlisted": 1740
   },
   "verdictBasis": {
@@ -45,7 +45,70 @@
     "decision": 461
   },
   "noVerdictDropped": 0,
-  "bytes": 1213882,
+  "noBarcode": 12,
+  "noBarcodeRows": [
+    {
+      "name": "سبيرو سباتس (مشروب غازي مصري)",
+      "brand": "Spiro Spathis",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "كورونا (شوكولاتة وبسكويت)",
+      "brand": "Corona Chocolate",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "بسكو مصر (بسكويت وويفر)",
+      "brand": "Bisco Misr",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "مياه صافي سيوة الطبيعية",
+      "brand": "Safi",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "مياه بركة الطبيعية (مصر)",
+      "brand": "Baraka",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "مياه إيلانو الطبيعية (مصر)",
+      "brand": "Elano",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "سبيرو سباتس تفاح",
+      "brand": "Spiro Spathis",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "سبيرو سباتس كولا دايت 330 مل",
+      "brand": "Spiro Spathis",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "في كولا سوبر صودا (V Cola)",
+      "brand": "V7",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "شوكولاتة كورونا دارك 45 جم",
+      "brand": "Corona Chocolate",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "بسكويت بسكو مصر لوكس بالكاكاو",
+      "brand": "Bisco Misr",
+      "source": "src/data/productsSeed.js"
+    },
+    {
+      "name": "جهينة زبادو خوخ 220 جم",
+      "brand": "Juhayna",
+      "source": "src/data/productsSeed.js"
+    }
+  ],
+  "bytes": 1213649,
   "largestRowBytes": 759,
-  "sha256": "5dc6af883321c91c6c8835a1ff93377f47347ea6bd496b7ce6b52d5371ae8da8"
+  "sha256": "5ef7f93dfadd386f65841c222d0d96ccad20b6f7396d89f6964ce1cd06cbee82"
 }

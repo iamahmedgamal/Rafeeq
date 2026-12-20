@@ -64,12 +64,16 @@ for (const name of appFiles) {
 
 // Seed first: it wins every field it already carries, exactly as the site's merge does. A later row only fills blanks.
 const byKey = new Map()
+const noBarcode = []
 let raw = 0
 for (const source of sources) {
   raw += source.rows.length
   for (const row of source.rows) {
-    const key = canonical(row.gtin)
-    if (!key) continue
+    // No barcode, no key: a row the app cannot identify is a row two sources cannot be merged on. Counted, not dropped
+    // quietly - `noBarcode` in the manifest names every one.
+    const digits = clean(row.gtin)
+    if (!digits) { noBarcode.push({ name: row.name || '', brand: row.brand || '', source: source.label }); continue }
+    const key = digits.padStart(14, '0')
     const existing = byKey.get(key)
     if (!existing) { byKey.set(key, { ...row }); continue }
     for (const [field, value] of Object.entries(row)) {
@@ -139,6 +143,8 @@ const manifest = {
   counts,
   verdictBasis: basis,
   noVerdictDropped: dropped.noVerdict,
+  noBarcode: noBarcode.length,
+  noBarcodeRows: noBarcode,
   bytes: Buffer.byteLength(body),
   largestRowBytes: Math.max(...rowBytes),
   sha256: createHash('sha256').update(body).digest('hex'),
@@ -168,6 +174,7 @@ console.log(`  rows            : ${items.length} (from ${raw} raw rows, ${byKey.
 console.log(`  listed/reviewed : ${counts.listed} / ${counts.reviewed} / unlisted ${counts.unlisted}`)
 console.log(`  verdict basis   : source ${basis.source} · decision ${basis.decision}`)
 console.log(`  bytes           : ${manifest.bytes} · largest row ${manifest.largestRowBytes}`)
+console.log(`  no barcode      : ${noBarcode.length} (named in the manifest, not in the file)`)
 console.log(`  sha256          : ${manifest.sha256}`)
 for (const line of over) console.log(`  OVER THE APP LIMIT: ${line}`)
 for (const s of manifest.generatedFrom) console.log(`  from ${s.source}: ${s.rows} rows, sha256 ${s.sha256}`)
