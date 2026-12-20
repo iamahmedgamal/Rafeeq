@@ -61,3 +61,15 @@ test('the screens that show the reference read the wording document', async () =
   assert.match(hook, /usePublishedConfig\('brandTiers', normalizeBrandTierDocument\)/)
   assert.match(hook, /setBrandTierDocument\(tiers\)/)
 })
+
+test('the editor is the same shape as the navigation one: preview, then publish through the API', async () => {
+  const fs = await import('node:fs')
+  const src = fs.readFileSync(new URL('../src/admin/AdminBrandTiers.jsx', import.meta.url), 'utf8')
+  assert.match(src, /getDocFromServer\(doc\(db, 'settings', 'brandTiers'\)\)/, 'it reads the published document, not a cached copy')
+  assert.match(src, /kind: 'brandTiers'/, 'it publishes through the same server path')
+  assert.match(src, /baseVersion: version/, 'a publish carries the version it was reviewed against')
+  assert.match(src, /setReview\(\{ value: normalized, baseVersion: version \}\)/, 'the preview shows the document that will be published')
+  assert.match(src, /disabled=\{busy \|\| state !== 'ready'\}/, 'publishing is closed while the document could not be read')
+  const screen = fs.readFileSync(new URL('../src/admin/AdminBrandReference.jsx', import.meta.url), 'utf8')
+  assert.match(screen, /<AdminBrandTiers lang=\{lang\} \/>/, 'the brand reference screen carries it')
+})

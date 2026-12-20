@@ -4,6 +4,7 @@
 // persisted per browser. Screens migrate by passing lang and wrapping their strings with adminText().
 import { ADMIN_EN_APP_CONTENT } from './adminI18nAppContent.js'
 import { ADMIN_EN_APP_NAVIGATION } from './adminI18nAppNavigation.js'
+import { ADMIN_EN_BRAND_TIERS } from './adminI18nBrandTiers.js'
 import { ADMIN_EN_COMMUNITY } from './adminI18nCommunity.js'
 import { ADMIN_EN_RADAR } from './adminI18nRadar.js'
 import { ADMIN_EN_CATALOG_IMPORT } from './adminI18nCatalogImport.js'
@@ -63,6 +64,8 @@ export const ADMIN_EN = {
   ...ADMIN_EN_APP_CONTENT,
   // Navigation editor (AdminAppNavigation.jsx), 20 December 2026
   ...ADMIN_EN_APP_NAVIGATION,
+  // Tier-wording editor (AdminBrandTiers.jsx), 20 December 2026
+  ...ADMIN_EN_BRAND_TIERS,
   ...ADMIN_EN_COMMUNITY,
   // Radar screen (AdminRadar.jsx) and Catalog import screen (AdminCatalogImport.jsx)
   ...ADMIN_EN_RADAR,
