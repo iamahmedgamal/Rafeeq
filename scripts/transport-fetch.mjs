@@ -672,6 +672,18 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   for (const set of Object.values(block.sets)) set.complete = widestBus > 0 ? (Number(set?.total) || 0) >= widestBus * COMPLETE_SHARE : false;
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
+  // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
+  // whole day or a sample. A reader of meta.sets.busesByDate (the native parser reads this map, not buses.sets) could
+  // otherwise not tell a partial day from a thin one, and the default landed on the newest date whatever it held.
+  // Complete is recomputed for every day here, not only the one being written: a new wider day can make an older day
+  // a sample, and a flag that only moves when its own day is re-read would keep lying.
+  for (const [day, set] of Object.entries(block.sets)) {
+    const entry = (index.meta.sets.busesByDate[day] = index.meta.sets.busesByDate[day] || { travelDate: day });
+    entry.rows = Number(set?.total) || 0;
+    entry.complete = set?.complete === true;
+    if (set?.readStartedAt) entry.readStartedAt = set.readStartedAt;
+    if (set?.readFinishedAt) entry.readFinishedAt = set.readFinishedAt;
+  }
   const widest = Object.entries(block.sets)
     .map(([day, set]) => [day, Number(set?.total) || 0])
     .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];

@@ -114,3 +114,23 @@ test('a long operator checkpoints while it is still reading, not only when it fi
   assert.match(script, /collected\.push\(entry\)/)
   assert.match(script, /report\.sources\[key\] = \{ rows: entry\.rows\.length, refused: false, partial: true \}/)
 })
+
+test('every bus day carries its rows and whether it is complete, in the map the parser reads', () => {
+  const index = { meta: {} }
+  // A lone day is complete by the rule, because there is nothing wider to compare it with: the flag answers "is this
+  // day a sample of the widest day we hold", not "was it read on its own day".
+  mergeWebSet(index, 'bus', '2026-12-21', [origin('gobus', 'الجيزة', 420)], '2026-12-21')
+  assert.equal(index.meta.sets.busesByDate['2026-12-21'].rows, 420)
+  assert.equal(index.meta.sets.busesByDate['2026-12-21'].complete, true)
+  // With a wide day beside it, the 420-row day is a sample - and it flips without being read again, because the flag
+  // is recomputed for every day whenever the widest day changes. A flag that only moved when its own day was re-read
+  // would keep saying complete.
+  mergeWebSet(index, 'bus', '2026-12-19', [origin('gobus', 'الجيزة', 1272)], '2026-12-19')
+  assert.equal(index.meta.sets.busesByDate['2026-12-19'].complete, true)
+  assert.equal(index.meta.sets.busesByDate['2026-12-19'].rows, 1272)
+  assert.equal(index.meta.sets.busesByDate['2026-12-21'].complete, false)
+  // A newer, wider day takes the widest slot, and every narrower day is a sample under it.
+  mergeWebSet(index, 'bus', '2026-12-22', [origin('gobus', 'الجيزة', 1500)], '2026-12-22')
+  assert.equal(index.meta.sets.busesByDate['2026-12-22'].complete, true)
+  assert.equal(index.meta.sets.busesByDate['2026-12-19'].complete, false)
+})
