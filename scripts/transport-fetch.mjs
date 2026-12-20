@@ -162,6 +162,55 @@ const asReadMoment = (value) => (/T/.test(String(value || "")) ? String(value) :
 // with no mark saying it is thin. Today is marked as running where it is shown; yesterday carries no such mark.
 const todayCairo = () => CAIRO_DAY.format(new Date());
 
+/**
+ * Rewrite the index's own prose and scalar dates from the sets it actually carries.
+ *
+ * These fields used to be written once by hand and left: meta.dateScope said "the only bus day held, 2026-12-19",
+ * meta.travelDateBuses said the same, and the buses and trains were 20 and 21 December. A claim about the file, kept
+ * beside a file that has moved, is the same defect as a sha256 taken from another copy - so it is generated from the
+ * sets on every write instead of being remembered (Ahmed, 20 Dec 2026).
+ */
+export function refreshIndexNotes(index) {
+  const busDays = [...(index?.buses?.dates || [])].sort();
+  const trainDays = Object.keys(index?.meta?.sets?.trainsByDate || {}).sort();
+  const busText = busDays.length ? busDays.join(", ") : "none";
+  const trainText = trainDays.length ? trainDays.join(", ") : "none";
+  const newestBus = busDays.length ? index.buses.sets[busDays[busDays.length - 1]] : null;
+  const newestTrain = trainDays.length ? index.meta.sets.trainsByDate[trainDays[trainDays.length - 1]] : null;
+  const meta = (index.meta = index.meta || {});
+  meta.travelDateBuses = newestBus?.travelDate || "";
+  meta.fetchedAtBuses = newestBus?.fetchedAt || "";
+  meta.travelDateTrains = newestTrain?.travelDate || "";
+  meta.fetchedAtTrains = newestTrain?.fetchedAt || "";
+  meta.dateScope =
+    `This file holds one bus set per travel date (${busText}) and one train set per travel date (${trainText}). ` +
+    "A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. " +
+    "The picker selects the day and the default is today when the index holds today.";
+  meta.dateNote =
+    `مجموعة أتوبيسات لكل يوم سفر (${busText}) ومجموعة قطارات لكل يوم سفر (${trainText}). ` +
+    "أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.";
+  meta.trainsNote =
+    `قطارات: ${trainText}. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيوصف أحدث يوم محمول (${meta.travelDateTrains}).`;
+  if (index.buses && index.buses.note) {
+    index.buses.note =
+      `one bus set per travel date (${busText}), each carrying its own origins and files; a row never appears under a ` +
+      "date it was not read for. The scalar pair names the newest set, so the screen opens on a day the file carries. " +
+      "A same-day read before 10:00 is partial (measured on 2026-12-16: a 07:15 read returned no trips, a 09:43 re-read " +
+      "of the same 75 origin-destination pairs returned trips on 38 of them).";
+  }
+  if (index.trains && index.trains.note) {
+    index.trains.note = `قطارات ${meta.travelDateTrains}: ${Number(index.trains.total) || 0} صفًّا على ${(index.trains.origins || []).length} نقطة قيام، قراءة ${newestTrain?.fetchedAt || ""} من obs.enr.gov.eg.`;
+  }
+  // Super Jet's note opened with a row count for one travel date, and that date is no longer in the file. The method
+  // behind it is worth keeping; the numbers belong to the set, not to a sentence that nobody regenerates.
+  meta.superjetNote =
+    "Super Jet: صف واحد لكل زوج محطات × درجة، من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح). " +
+    "الانطلاقات محفوظة في departureCount، والدرجات زي ما المصدر بيسميها، وVIP مش مستبعد لأن المصدر بينشر سعره. " +
+    "مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع. " +
+    "الأعداد في المجموعة نفسها، مش في السطر ده.";
+  return index;
+}
+
 /** Drop every day older than today from an index, and keep the header pointing at a day the index still carries. */
 export function prunePastDays(index, today = todayCairo()) {
   if (!index || typeof index !== "object") return index;
@@ -221,6 +270,7 @@ export function prunePastDays(index, today = todayCairo()) {
       if (index.trains.note) index.trains.note = `قطارات ${day}: ${index.trains.total} صفًّا على ${index.trains.origins.length} نقطة قيام، قراءة ${set.fetchedAt || ''} من obs.enr.gov.eg.`;
     }
   }
+  refreshIndexNotes(index);
   // The bus header describes the widest day it carries, the same rule mergeWebSet uses.
   if (buses?.dates?.length && meta.sets) {
     const widest = Object.entries(buses.sets)

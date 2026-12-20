@@ -46,13 +46,15 @@ When a screen prints a date, check the row label and the section header against 
 the 2026-12-21 rows carry 0 simply because the read happened before those seats went on sale. A screen that shows it
 must print it with the day it was read ("آخر قراءة" + the date). Never «متاح الآن», never a bare number.
 
-`trainTypeAr` is absent, not null, in the 2026-12-19 set. A reader must tolerate the key being missing rather than
-checking for null: `journey.trainTypeAr && …` and `.filter(Boolean)` are the pattern in
+`trainTypeAr` is the operator's own class label and is absent on some rows, never null. A reader must tolerate the key
+being missing rather than checking for null: `journey.trainTypeAr && …` and `.filter(Boolean)` are the pattern in
 `src/components/RailJourneyFinder.jsx`.
 
 The trains are dated sets under `meta.sets.trainsByDate`, one per travel day, and the header `trains.total` /
-`trains.origins` still describe the 2026-12-19 set for readers that have not moved. `TransportPrices.jsx` and
-`RailJourneyFinder.jsx` read the header today, so a newer day is in the data and not yet on the screen.
+`trains.origins` describes the newest day the file actually carries - its files, its row count, its read stamps, built
+from that day's own `files[]`. It used to describe one fixed day while the sets moved on, which meant the header named
+files that were not there (fixed 20 December 2026). The index carries today and tomorrow only: a past day is removed
+with its chunk files, because a past day cannot be read whole.
 
 Every dated train set names its own files: `meta.sets.trainsByDate["YYYY-MM-DD"].files` is a list of
 `{name, rows, sha256}`, the same facts the header carries in `trains.origins[]`. A reader takes the file names from

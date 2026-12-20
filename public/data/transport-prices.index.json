@@ -1,9 +1,9 @@
 {
  "meta": {
-  "dateScope": "This file holds one bus set and one train set. Buses: travel date 2026-12-19 (read 2026-12-18), the only bus day held, and the next day rather than today because the operator is still publishing today's departures early in the morning; the picker selects the date and the default is the newest. Trains: one snapshot, 2026-12-19 (read 2026-12-18). Earlier bus sets were removed with their chunk files on the day their travel date passed.",
+  "dateScope": "This file holds one bus set per travel date (2026-12-20, 2026-12-21) and one train set per travel date (2026-12-20, 2026-12-21). A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. The picker selects the day and the default is today when the index holds today.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
-  "trainsNote": "قطارات 2026-12-19: 19876 صفًّا على 39 نقطة قيام، قراءة 2026-12-18 من obs.enr.gov.eg. مجموعة واحدة في الملف، مش مجموعة لكل يوم زي الأتوبيسات: الشجرة بتحمل قراءة قطارات واحدة، والقراءة الجديدة بتحل مكانها.",
-  "superjetNote": "Super Jet: 408 صفًّا لتاريخ 2026-12-19، قراءة 2026-12-18 من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح)، 41 نقطة قيام، صفر أخطاء. صف واحد لكل زوج محطات × درجة، والانطلاقاات محفوظة في departureCount. الدرجات زي ما المصدر بيسميها: 5stars 321 صفًّا، RoyalStars 35، VIP 52 — VIP مش مستبعد لأن التطبيق ماعندهوش قاموس درجات (TransportPrices.jsx بيطبع serviceClass كنص حر) والمصدر بينشر سعره. مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع؛ ومفيش durationMinutes لأن timeInMinutes بيتغيّر حسب نقطة القيام المسؤول عنها. آخر صفوف سوبر جيت قبل كده كانت 225 صفًّا لتاريخ 2026-12-07 واتشالت مع المجموعة في 12 ديسمبر لأن محرّك Distribusion كان بيرفض أي طلب من غير رقم التاجر بتاعهم؛ المصدر ده مالوش الشرط ده، والقراءة اتحققت بملفات الـsha256 في MERGE.md (41 ملف، 409 صفوف).",
+  "trainsNote": "قطارات: 2026-12-20, 2026-12-21. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيوصف أحدث يوم محمول (2026-12-21).",
+  "superjetNote": "Super Jet: صف واحد لكل زوج محطات × درجة، من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح). الانطلاقات محفوظة في departureCount، والدرجات زي ما المصدر بيسميها، وVIP مش مستبعد لأن المصدر بينشر سعره. مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع. الأعداد في المجموعة نفسها، مش في السطر ده.",
   "noCoordinates": true,
   "noGovernorate": true,
   "priceUnitNote": "Super Jet: أرقام Distribusion تصل بمقياس الوحدة الصغرى (قرش) وقُسمت على 100؛ الطابقة: 80890 -> 808.90 (المنشور 808.90)، 53927 -> 539.27 (المنشور 539.27)، 48534 -> 485.34. Go Bus: الرقم هو EGP كما يُسأل عنه الراكب، طابقته الفرقة على صفحة الحجز نفسها لأربع رحلات القاهرة–الغردقة 07/12 (850، 550، 1000، 700-735)؛ لا تحويل. صفوف سوبر جيت الجديدة (2026-12-19) جاية من محرّك المشغّل نفسه بالسعر بالجنيه كما يُعرض للراكب، فمافيش قسمة على 100 عليها: المدى 25 جنيهًا (قنا → الأقصر) إلى 695 جنيهًا، والصف 209→6 خمس نجوم 250 جنيهًا. قاعدة القرش تنطبق على صفوف Distribusion القديمة بس.",
@@ -630,12 +630,12 @@
     }
    }
   },
-  "dateNote": "مجموعة أتوبيسات واحدة في الملف: يوم 2026-12-19 (قراءة 2026-12-18)، والقائمة تختار اليوم. بنقرا يوم بكرة مش النهاردة لأن المشغّل لسه بينشر رحلات النهاردة الساعة 7 الصبح.",
+  "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-20, 2026-12-21) ومجموعة قطارات لكل يوم سفر (2026-12-20, 2026-12-21). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
-  "travelDateBuses": "2026-12-19",
-  "fetchedAtBuses": "2026-12-18",
-  "travelDateTrains": "2026-12-19",
-  "fetchedAtTrains": "2026-12-18",
+  "travelDateBuses": "2026-12-21",
+  "fetchedAtBuses": "2026-12-20",
+  "travelDateTrains": "2026-12-21",
+  "fetchedAtTrains": "2026-12-20",
   "primumNote": "PRIMUM VIP: class 1087711519230591973, operator string «PRI VIP» (localization ar PRI VIP / en PRIMUM), created 2025-08-19, 461 rows on trains 2011, 996, 2010, 997, 1091, 1092, 905, 916, fares 150-700 EGP. The label is the operator's own and is not translated. HYPOTHESIS (unproven): the 454 rows dropped from the 2026-12-02 export as an unnamed ENR class are these same rows, which would make this a filter we got wrong rather than a class we never saw. Evidence: 454 dropped then against 461 now, same 8 trains, and the class carries a name in today's payload. What would settle it: the raw 2026-12-02 API payloads. Source panel line: «فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19».",
   "busSetsNote": "الأتوبيسات مجموعة واحدة ليوم سفر واحد: 19/12، 1,272 صفًّا على 103 نقطة قيام (جو باص وسوبر جيت)، قراءة 18/12. بنقرا يوم بكرة مش يوم النهاردة: قراية تاريخ اليوم نفسه الساعة 7 الصبح بتمسك الجدول قبل ما المشغّل يكمّل نشره — ثبت ده في 16/12 لما 38 زوج من 75 رجّعوا رحلات بعد ساعتين. كل المجموعات الأقدم اتشالت بملفاتها يوم ما يوم سفرها عدّى.",
   "intercityImportNote": "قراءة 2026-12-06 لملف أسعار الأتوبيسات المجمّع (4,388 صفًّا لعشرة مشغلين على ثلاثة أيام سفر). 3,435 صفًّا من سبعة مشغلين لقيت لها اسم محطة عربي على صفحة المشغل نفسه، وبقت 1,542 صفًّا بعد التجميع. 953 صفًّا ما دخلتش: سوبر جيت (400) موجود أصلًا بصفوف Distribusion، وBlue Bus (295) وOtobeesy (258) ما ظهرش عندهم اسم محطة عربي على صفحاتهم، فالصفوف دي اتسابت برة وما اتقدّرش لها اسم. 70 مجموعة كان فيها أكتر من سعر، وstartFrom هو أقل سعر فيها وdepartureCount عدد الانطلاقاات. 117 صفًّا المشغل ما نشرش لهم درجة، فالدرجة مش موجودة في الصف خالص ومش مكتوب مكانها أي حاجة. seats_left مش منقول في أي صف.",
@@ -2653,6 +2653,6 @@
     "complete": true
    }
   },
-  "note": "one bus set, one travel date (2026-12-19, read 2026-12-18). The set is built for the travel day it is published on, from a read taken at or after 10:00: a same-day read before 10:00 is partial (measured on 2026-12-16, when a 07:15 read returned no trips and a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them). The set carries its own origins and files; a row never appears under a date it was not read for. The scalar pair names the newest set, so the screen opens on the newest day we hold."
+  "note": "one bus set per travel date (2026-12-20, 2026-12-21), each carrying its own origins and files; a row never appears under a date it was not read for. The scalar pair names the newest set, so the screen opens on a day the file carries. A same-day read before 10:00 is partial (measured on 2026-12-16: a 07:15 read returned no trips, a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them)."
  }
 }
