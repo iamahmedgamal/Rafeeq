@@ -1650,8 +1650,12 @@ export const METRO_SUBSCRIPTIONS = [
     { label: 'حتى 7 محطات', price: '1080 ج' },
     { label: 'أكثر من 7 محطات', price: '1440 ج' }
   ]},
-  { group: 'كارت المحفظة', source: 'https://www.mobilitycairo.com/en/tickets/choose-your-ticket', checkedAt: '2026-12-08', items: [
-    { label: 'كارت المحفظة (للدخول والخروج برصيد نقدي)', price: '65 ج' }
+  // The source is mobilitycairo.com, which is the Light Rail Transit operator: this is the LRT wallet card, not the metro
+  // card. It sits in a panel titled «اشتراكات المترو وقطار العاصمة» and every other LRT group there says (LRT); this one
+  // did not, so someone looking for the metro card price took 65 instead of the metro's 80. The price is what the source
+  // says and stays as it is - the name is what was missing.
+  { group: 'كارت المحفظة (قطار العاصمة LRT)', source: 'https://www.mobilitycairo.com/en/tickets/choose-your-ticket', checkedAt: '2026-12-08', items: [
+    { label: 'كارت المحفظة (قطار العاصمة LRT) — للدخول والخروج برصيد نقدي', price: '65 ج' }
   ]},
   { group: 'قطار العاصمة (LRT — اشتراك شهري)', items: [
     { label: 'حتى 3 محطات', price: '300 ج' },

@@ -73,6 +73,7 @@ import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Sma
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync,startUserDataSync,RESTORED_EVENT} from './utils/userDataSyncRunner'
+import {startSaveOnChange} from './utils/saveOnChange'
 import {subscribeAppData} from './utils/appDataTick'
 import {clearBasketNow} from './utils/basketClear'
 import {writeTicket,writeTicketReply} from './utils/ticketWrite'
@@ -815,6 +816,9 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
   // screen that is: the vault tab, the timeline or the delete-account guard.
   useEffect(()=>{ensureVaultScope(vaultScopeFor(au?.uid)).catch(()=>{})},[au?.uid])
   useEffect(()=>{if(!au?.uid||au.isAnonymous)return;return startUserDataSync({user:au,storage:localStorage,db,doc:typeof document==='undefined'?null:document,win:typeof window==='undefined'?null:window})},[au?.uid])
+  // The daily pass reconciles; this is what saves. A finished action is uploaded at once, because the person may close the
+  // phone in the next second - the owner's own example: add an expense, then wipe the phone.
+  useEffect(()=>{if(!au?.uid||au.isAnonymous)return;return startSaveOnChange({user:au,storage:localStorage,db,win:typeof window==='undefined'?null:window})},[au?.uid])
   const claimWaitingReferral=async () => {
     const token = await auth.currentUser?.getIdToken().catch(() => '')
     if (!token) return

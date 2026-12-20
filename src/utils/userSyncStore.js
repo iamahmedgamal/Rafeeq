@@ -144,13 +144,17 @@ export async function tombstoneEntry({ db, uid, collection, entry, deviceId, now
 // then write only what is missing. It returns the plan as well as the count actually written so the
 // caller can say "5 expenses uploaded, 3 already there" instead of guessing, and so the keys that
 // deliberately stay on the device are named rather than implied.
-export async function syncDeviceData({ db, storage, user, deviceId, now, api }) {
+// `only` is the save-now path: one collection, read and written, so a row the person just added is on the account before
+// they can close the phone. Without it the pass reads every collection to plan a full upload, which is the right shape for
+// a daily reconcile and the wrong one for a single tap.
+export async function syncDeviceData({ db, storage, user, deviceId, now, api, only = '' }) {
   if (!isSyncAccount(user)) {
     return { ok: false, reason: 'not-signed-in', plans: {}, toWriteCount: 0, skippedCount: 0, written: 0, uploadedKeys: [], deviceOnlyKeys: [] }
   }
   const fs = api || (await loadFirestore())
+  const collections = only ? [only] : Object.values(SYNC_COLLECTIONS)
   const remoteByCollection = {}
-  for (const collection of Object.values(SYNC_COLLECTIONS)) {
+  for (const collection of collections) {
     const remote = await readUserCollection({ db, uid: user.uid, collection, api: fs })
     remoteByCollection[collection] = remote.entries
   }

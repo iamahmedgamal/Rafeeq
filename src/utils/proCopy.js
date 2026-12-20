@@ -29,7 +29,7 @@ export function proBenefits(policy = {}, lang = 'ar') {
   proTravelText(lang, 'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق Pro».'),
   proTravelText(lang, 'أشكال إضافية لبطاقات رفيق (ذهبي، زمردي، ليلي).'),
   proTravelText(lang, 'تعديل منشوراتك في المجتمع في أي وقت (المجاني: أول 15 دقيقة بعد النشر).'),
-  proTravelText(lang, 'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للخزنة والمصروفات.')
+  proTravelText(lang, 'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للمصروفات.')
 ])
 }
 export const PRO_BENEFITS_AR = proBenefits()

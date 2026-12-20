@@ -265,6 +265,7 @@ export const EN_PRO_TRAVEL_CHROME = {
   "اختار من القائمة.": "Choose from the list.",
   "أشكال إضافية لبطاقات رفيق (ذهبي، زمردي، ليلي).": "Extra Rafeeq card styles (gold, emerald, night).",
   "تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للخزنة والمصروفات.": "Export your expenses as a CSV file and a monthly PDF report, with an encrypted backup for the vault and expenses.",
+  "تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للمصروفات.": "Export your expenses as a CSV file and a monthly PDF report, with an encrypted backup for your expenses.",
   "الطلب ({requestId}) متسجل بالفعل. تابع حالته من طلباتي.": "Request ({requestId}) is already on file. Follow its status from My requests.",
   "الإيصال ده اتقدّم قبل كده والطلب اترفض — ارفع إيصال جديد أو كلّم الدعم.": "This receipt was submitted before and the request was rejected — upload a new receipt or contact support.",
   "الإيصال ده اتقدّم قبل كده والطلب اتلغى — ارفع إيصال جديد أو كلّم الدعم.": "This receipt was submitted before and the request was cancelled — upload a new receipt or contact support.",

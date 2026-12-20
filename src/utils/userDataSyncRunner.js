@@ -51,8 +51,14 @@ export function shouldRunSync(user, storage, now = Date.now()) {
 
 // Runs the first-sign-in upload and the daily catch-up. Returns the plan so a caller can show it;
 // an anonymous or signed-out device gets ok:false and no writes.
-export async function runUserDataSync({ user, storage, db, api, win = null, now = Date.now(), session = syncSession }) {
+export async function runUserDataSync({ user, storage, db, api, win = null, now = Date.now(), session = syncSession, only = '' }) {
   if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', written: 0 }
+  // Save now: one collection, no restore, no adoption, no daily gate. The person just changed something and the row has to
+  // be on the account before they can close the phone; the full pass keeps its own schedule for everything else.
+  if (only) {
+    const targeted = await syncDeviceData({ db, storage, user, deviceId: deviceIdFor(storage), now: new Date(now).toISOString(), api, only })
+    return { ok: Boolean(targeted?.ok), only, written: targeted?.written || 0, failed: targeted?.failed || [], reason: targeted?.reason }
+  }
   // A skipped run still answers in the shape a caller expects, including the deletes still waiting on the device:
   // the screen reads this result, and a partial object would make an untouched queue look like a missing one.
   if (!shouldRunSync(user, storage, now)) {
