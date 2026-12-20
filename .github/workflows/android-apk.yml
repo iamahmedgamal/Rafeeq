@@ -46,6 +46,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      # The widget tests read ../../native-widgets from tests/ and skip themselves when that directory is absent, so
+      # without this clone they were silently unrun in the one workflow that builds the APK. Cloned at the repo's
+      # parent at main, read-only: the tests only read files.
+      - name: Check out the native repo beside this one
+        run: git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
       - name: Install dependencies and verify project
         run: |
           npm ci --no-audit --no-fund
