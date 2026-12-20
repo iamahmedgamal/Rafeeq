@@ -55,7 +55,7 @@ const SCHOOLS_BASE_ROWS = [
     "url": "https://egyptschools.info/",
     "generalMinistryHotline": "19126",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-48ea93f69796d1a4",
@@ -71,7 +71,7 @@ const SCHOOLS_BASE_ROWS = [
     "phone": "+201221342732",
     "unconfirmed": ["phone"],
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-c982c296dcc419e3",
@@ -247,14 +247,14 @@ const SCHOOLS_BASE_ROWS = [
     "name": "المدرسة المصرية اليابانية — حدائق أكتوبر",
     "type": "المدارس اليابانية",
     "area": "الجيزة · حدائق أكتوبر",
-    "address": "شارع بابا عز، حدائق أكتوبر، الجيزة",
+    "address": "مساكن دهشور امام المركز الطبي - السادس من اكتوبر",
     "phone": "+201155233731",
     "unconfirmed": ["phone"],
     "lat": 29.88581,
     "lng": 31.06744,
     "url": "https://ejs4students.moe.gov.eg/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
 
   {
@@ -269,7 +269,7 @@ const SCHOOLS_BASE_ROWS = [
     "url": "https://ejs4students.moe.gov.eg/",
     "unconfirmed": ["area"],
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-bb184151aee93b91",
@@ -281,7 +281,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.981961,
     "lng": 30.8825492,
     "url": "https://ejs4students.moe.gov.eg/",
-    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) اتفتحت في المتصفح 10 ديسمبر 2026، لكنها صفحة تعريف بالنظام (الرئيسية وصفحة «عن المدارس») ومفيش عليها أسماء فروع ولا عناوين، فالاسم مش مطابق ومفيش قراءة للصف.",
+    "sourceNote": "اتفحصت 20 ديسمبر 2026 على ejs4students.moe.gov.eg/programs/: الصفحة فيها جدول رسمي (محافظة · المدرسة · العنوان) بـ78 مدرسة، والصف ده موجود فيه بعنوانه. الملاحظة القديمة (10 ديسمبر) كانت عن الصفحة الرئيسية وصفحة «عن المدارس» مش عن /programs/، فاستنتاجها إن مفيش أسماء فروع مابقاش صحيح.",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من بوابة المدارس المصرية اليابانية الرسمية (الحي 11 - الشماليات - المنطقة الصناعية). الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL) وكانت القديمة أبعد جنوبًا بحوالي 5.5 كم.",
     "fieldSources": {
       "phone": {
@@ -289,7 +289,8 @@ const SCHOOLS_BASE_ROWS = [
         "checkedAt": "2026-12-09"
       }
     },
-    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/"
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-148d449a2317216f",
@@ -323,13 +324,13 @@ const SCHOOLS_BASE_ROWS = [
     "id": "rfq-school-3e38844810a42bc0",
     "name": "المدرسة المصرية اليابانية ببنها",
     "type": "المدارس اليابانية",
-    "area": "القليوبية · بنها (الرملة)",
-    "address": "قرية الرملة، بنها، القليوبية",
+    "area": "القليوبية · بنها",
+    "address": "قسم اول الجزء الجنوبي بنها",
     "lat": 30.44151,
     "lng": 31.16758,
     "url": "https://ejs4students.moe.gov.eg/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-690d644fd92a6420",
@@ -789,7 +790,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 30.9412,
     "url": "https://ejs4students.moe.gov.eg/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-43a3241f643fb1ee",
@@ -877,7 +878,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 30.9852,
     "url": "https://ejs4students.moe.gov.eg/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "stem-maadi",
@@ -1106,9 +1107,10 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.4798889,
     "address": "القاهرة الجديدة، جاردينيا هايتس (أبو الهول سابقًا)، جنينة المستثمرين الجنوبية، التجمع الخامس، خلف سور الغابة المتحجرة",
     "url": "https://ejs4students.moe.gov.eg/",
-    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) اتفتحت في المتصفح 10 ديسمبر 2026، لكنها صفحة تعريف بالنظام (الرئيسية وصفحة «عن المدارس») ومفيش عليها أسماء فروع ولا عناوين، فالاسم مش مطابق ومفيش قراءة للصف.",
+    "sourceNote": "اتفحصت 20 ديسمبر 2026 على ejs4students.moe.gov.eg/programs/: الصفحة فيها جدول رسمي (محافظة · المدرسة · العنوان) بـ78 مدرسة، والصف ده موجود فيه بعنوانه. الملاحظة القديمة (10 ديسمبر) كانت عن الصفحة الرئيسية وصفحة «عن المدارس» مش عن /programs/، فاستنتاجها إن مفيش أسماء فروع مابقاش صحيح.",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من بوابة المدارس المصرية اليابانية الرسمية (جاردينيا هايتس، خلف سور الغابة المتحجرة) بدل 'حي النرجس'. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL) وكانت القديمة أبعد بحوالي 4 كم. تقريبية على مستوى المبنى.",
-    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/"
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-413325b9199fd290",
@@ -1179,7 +1181,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.27295,
     "url": "https://ejs4students.moe.gov.eg/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-eb9f53b588fa8cad",
@@ -1245,7 +1247,7 @@ const SCHOOLS_BASE_ROWS = [
     "coordinatesUnavailable": true,
     "url": "https://ejs4students.moe.gov.eg/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-20"
   },
   {
     "id": "rfq-school-72376ead691cdb37",
@@ -1554,7 +1556,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1566,7 +1568,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1578,7 +1580,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1590,7 +1592,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1602,7 +1604,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1614,7 +1616,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1626,7 +1628,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1638,7 +1640,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true,
     "catchment": "النطاق الجغرافى للمدرسة: العباسية - الويلى - باب الشعرية - باب الفتح - الدراسة - أحمد سعيد - شرق مدينة نصر - صلاح سالم (باتجاه نفق الزهر)"
   },
@@ -1651,7 +1653,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true,
     "catchment": "النطاق الجغرافى للمدرسة: السيدة زينب - الفسطاط - السيدة عائشة - المنيل - مصر القديمة - البساتين - القلعة - عابدين - الحلمية"
   },
@@ -1664,7 +1666,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true,
     "catchment": "النطاق الجغرافى للمدرسة: القصر العينى - جاردن سيتى - المنيل بحر - وسط البلد (التحرير) - ماسبيرو - الجزيرة - الاوبرا - البحر الاعظم - ميدان الجيزة - الدقى"
   },
@@ -1677,7 +1679,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true,
     "catchment": "النطاق الجغرافى للمدرسة: روض الفرج - الترعة البولاقية - بولاق أبو العلا - السبتيه - الساحل - المسرة - شبرا - الشربية - الوراق بحر - مساكن امبابة"
   },
@@ -1690,7 +1692,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true,
     "catchment": "النطاق الجغرافى للمدرسة: غمرة - السكاكينى - الازبكية - الظاهر بيبرس - رمسيس - امتداد شارع بورسعيد - ترعة الجبل - الخليفة المأمون - مصر الجديدة - الميرالند"
   },
@@ -1703,7 +1705,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1715,7 +1717,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1727,7 +1729,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1739,7 +1741,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1751,7 +1753,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1763,7 +1765,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1775,7 +1777,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1787,7 +1789,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1799,7 +1801,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1811,7 +1813,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1823,7 +1825,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1835,7 +1837,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1847,7 +1849,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1859,7 +1861,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1871,7 +1873,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1883,7 +1885,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1895,7 +1897,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1907,7 +1909,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1919,7 +1921,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1931,7 +1933,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1943,7 +1945,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1955,7 +1957,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1967,7 +1969,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1979,7 +1981,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -1991,7 +1993,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2003,7 +2005,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2015,7 +2017,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2027,7 +2029,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2039,7 +2041,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2051,7 +2053,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2063,7 +2065,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2075,7 +2077,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2087,19 +2089,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
-    "coordinatesUnavailable": true
-  },
-  {
-    "id": "ejs-1d787c223fa4",
-    "name": "المدرسة المصرية اليابانية بالإسماعيلية 2",
-    "type": "المدارس اليابانية",
-    "area": "الإسماعيلية",
-    "address": "الإسماعلية - حى ثانى",
-    "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
-    "url": "https://ejs4students.moe.gov.eg/programs/",
-    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2111,7 +2101,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2123,7 +2113,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2135,7 +2125,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2147,7 +2137,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2159,7 +2149,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2171,7 +2161,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2183,7 +2173,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2195,7 +2185,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2207,7 +2197,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2219,7 +2209,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2231,7 +2221,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2243,7 +2233,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2255,7 +2245,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2267,7 +2257,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2279,7 +2269,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2291,7 +2281,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2303,7 +2293,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   },
   {
@@ -2315,7 +2305,7 @@ const SCHOOLS_BASE_ROWS = [
     "fees": "غير مؤكد؛ راجع المدرسة أو بوابة المدارس المصرية اليابانية",
     "url": "https://ejs4students.moe.gov.eg/programs/",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-20",
     "coordinatesUnavailable": true
   }
 ]
