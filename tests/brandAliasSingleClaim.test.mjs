@@ -16,6 +16,17 @@ const REVIEWED_SHARED = new Set([
   // so the name resolves to nothing rather than picking a row for him. Latin "Hero" stays unique to
   // Delicia, and Hero Baby keeps its own Latin name.
   'هيرو',
+  // Three names measured on 20 Dec 2026. In each one the two rows are two different companies, so the one-row-per-brand
+  // rule already holds and there is nothing to merge: the collision is the typed name itself, which resolves to nothing
+  // the way هيرو does, rather than picking a verdict for the shopper.
+  //   تيكتاك - Tic Tac is Ferrero's; Tik Tak is the Egyptian pack the catalogue carries as Tiktik/TikTik.
+  //   ديلي   - Deli is deliworld.com (BX447-001); Dili is Dili Foods Egypt (BX740-007).
+  //   تاوتاو / tawtaw - taw taw is Happy Sweet Company, Shebin El-Kom (BX541-100); Kamara is شركة المجموعة الاقتصادية -
+  //                      كمارا هابي سويت (BX735-007). Kamara's row listed the other company's name as its own alias.
+  'تيكتاك',
+  'ديلي',
+  'تاوتاو',
+  'tawtaw',
   // Any further entry must say why the name is shared on purpose. The last shared name before this
   // one (شوارزكوف, Schwarzkopf) stopped colliding once a retired row stopped migrating a name that
   // another live row already claimed.
