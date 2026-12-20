@@ -1243,6 +1243,9 @@ export const BUILTIN=[
   },
   {
     "id": "family-record",
+    // The row's own line says the requirements were not checked here, so it records that instead of carrying a
+    // verification date nobody has. The validator reads unverified:true as the recorded absence.
+    "unverified": true,
     "source": "مركز خدمات مصر: قيد عائلي مطبوع مسبقًا؛ قطاع الأحوال المدنية: الأسئلة الشائعة",
     "name": "القيد العائلي",
     "online": "صفحة القطاع تذكر قيدًا عائليًا مميكنًا ثاني مرة ضمن المتاح عبر الإنترنت. أول استخراج والقيد الفردي لهما متطلبات لم تتحقق هنا.",
