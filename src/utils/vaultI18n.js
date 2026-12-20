@@ -55,6 +55,7 @@ export const EN_VAULT = {
   "امسح القفل المستورد وابدأ من جديد": "Remove the imported lock",
   "نسيت الرقم السري؟": "Forgot the PIN?",
   "جرّب البصمة لو كنت فعّلتها. النسخة الاحتياطية المشفّرة بتحتاج الرقم السري الأصلي. الملفات هتفضل على جهازك، والدعم ما يقدرش يفتحها.": "Try device biometrics if you enabled them. An encrypted backup still needs its original PIN. The files stay on this device, and support cannot unlock them.",
+  "جرّب البصمة لو كنت فعّلتها. استرجاع الرقم بحساب Google متاح في التطبيق لو كنت فعّلت الاسترجاع فيه. هنا على الويب النسخة الاحتياطية بتحتاج الرقم السري الأصلي، والدعم ما يقدرش يفك تشفيرها.": "Try device biometrics if you enabled them. Google-account PIN recovery is available in the Android app if you enabled recovery there. On the web, an encrypted backup still needs its original PIN; support cannot decrypt it.",
   "اعمل نسخة احتياطية تحتفظ بيها": "Make a backup you keep",
   "لو مسحت التطبيق، اللي على التليفون بتضيع. النسخة السحابية (لو مفعّلة) بترجع بالرقم السري، والملف المشفّر ده بيفتح بالرقم السري الأصلي.": "Uninstalling the app loses what is on this phone. The cloud copy, when it is on, comes back with your PIN; this encrypted file opens with the original PIN.",
   "نزّل نسخة احتياطية الآن": "Download a backup now",
