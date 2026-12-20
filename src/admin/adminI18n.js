@@ -870,6 +870,21 @@ export const ADMIN_EN = {
   'مقارنة محلية بين لقطتين من مصدر الأماكن المفتوحة، من غير رفع أو نشر.': 'A local comparison of two open-places source snapshots, with no upload or publishing.',
   'حدود الأداة والترخيص': 'Tool limits and licence',
   'اختار لقطة حالية الأول عشان المقارنة تتفتح.': 'Choose a current snapshot first to enable the comparison.',
+  // The last thirteen strings an at() call rendered with no English entry (measured 20 Dec 2026, 4,271 at() strings
+  // across the admin files). They are the bundled-transit screen, one import label and one discard confirmation.
+  'الموقف / الطرفان': 'Stop / both ends',
+  'المواقف': 'Stops',
+  'الجداول المدمجة مع التطبيق (قراءة فقط)': 'Tables bundled with the app (read only)',
+  'الميكروباص وخطوط الجيزة وخطوط CTA بتوصل مع نسخة التطبيق نفسها، مفيش لهم مجموعة سحابية ولا مسار حفظ. الشاشة دي بتعرض اللي التطبيق شايله فعلًا وبتدوّر فيه، ومفيش فيها أي زرار بيكتب.': 'The microbus, Giza and CTA lines ship inside the app itself: no cloud collection, no save path. This screen shows what the app actually carries and searches it, and nothing here writes.',
+  'الجداول المدمجة': 'Bundled tables',
+  'ابحث في {label}': 'Search {label}',
+  'ابحث في الجداول المدمجة': 'Search the bundled tables',
+  'اسم الموقف أو الوجهة أو رقم الخط': 'Stop name, destination or line number',
+  '{total} خط · {shown} صف مطابق': '{total} lines · {shown} matching rows',
+  'جدول {label}': '{label} table',
+  'أجرة الميكروباص مش بتتعرض دلوقتي. البيانات دي جوّه التطبيق، وتعديلها محتاج مجموعة سحابية، ودي الخطوة الجاية.': 'Microbus fares are not shown right now. That data lives inside the app, and editing it needs a cloud collection, which is the next step.',
+  'إدخال يدوي غير مؤكد': 'Manual entry, unconfirmed',
+  'تشطب الاقتراح؟ هيتشال من الطابور، ومش هيترفض ولا هيتقبل. مش هتقدر ترجّعه من هنا.': 'Discard the suggestion? It leaves the queue, and it is neither rejected nor accepted. You cannot bring it back from here.',
 }
 export function adminText(lang, ar, vars) {
   const text = lang === 'en' ? (ADMIN_EN[ar] || ar) : ar

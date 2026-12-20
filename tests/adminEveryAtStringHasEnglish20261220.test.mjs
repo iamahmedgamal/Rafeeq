@@ -1,0 +1,44 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { ADMIN_EN } from '../src/admin/adminI18n.js'
+
+// The dashboard in English mode renders `at('...')` through ADMIN_EN and falls back to the Arabic when there is no
+// entry, so a missing entry is Arabic on an English screen and nothing else reports it: the string is wrapped, the
+// screen compiles, and only a person reading English sees it. This test is that person.
+
+const ARABIC = /[\u0600-\u06FF]/
+const stripComments = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/[^\n]*/g, '$1')
+
+function adminFiles() {
+  const files = []
+  for (const dir of ['src', 'src/admin']) {
+    for (const name of fs.readdirSync(new URL(`../${dir}/`, import.meta.url))) {
+      if (/\.jsx$/.test(name) && /Admin/i.test(name)) files.push(`${dir}/${name}`)
+    }
+  }
+  return files
+}
+
+test('every Arabic string handed to at() has an English entry', () => {
+  const missing = new Map()
+  let total = 0
+  for (const file of adminFiles()) {
+    const src = stripComments(fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'))
+    for (const m of src.matchAll(/\bat\(\s*'((?:[^'\\\n]|\\.)*)'|\bat\(\s*"((?:[^"\\\n]|\\.)*)"/g)) {
+      const text = (m[1] ?? m[2] ?? '').replace(/\\n/g, '\n')
+      if (!ARABIC.test(text)) continue
+      total += 1
+      if (!(text in ADMIN_EN) && !missing.has(text)) missing.set(text, file)
+    }
+  }
+  assert.ok(total > 4000, `at() strings scanned: ${total}`)
+  const list = [...missing.entries()].map(([text, file]) => `${file}: ${text}`).join('\n')
+  assert.equal(missing.size, 0, `at() strings with no English entry:\n${list}`)
+})
+
+test('no English entry contains Arabic', () => {
+  for (const [key, value] of Object.entries(ADMIN_EN)) {
+    assert.doesNotMatch(value, ARABIC, `the English for «${key}» carries Arabic`)
+  }
+})
