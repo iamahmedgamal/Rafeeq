@@ -15,7 +15,15 @@ test('V12.3 uses 5-tab bottom bar (home, services, worship, family, profile) and
   const app = readFileSync('src/App.jsx', 'utf8')
   // The bar icons come from the home icon family (src/components/homeIcons.jsx) since 7 Dec 2026, when the
   // owner approved the icon set for the home screen and the bar together. Same five tabs, same order.
-  assert.ok(app.includes("['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],['profile',lbl('profile',t('profile')),IcProfile]"))
+  // 20 Dec 2026: the bar's order comes from settings/navigation now, so the five-element literal that pinned the
+  // order inside App.jsx is gone. The question the test asks has not changed: the bar is still these five tabs, in
+  // this order, with these faces - the order moved to the code list the document falls back to.
+  const nav = readFileSync('src/utils/navigationDocument.js', 'utf8')
+  assert.match(nav, /NAVIGATION_TABS = Object\.freeze\(\['home', 'services', 'transit', 'worship', 'profile'\]\)/)
+  assert.match(app, /const tabs=appTabIds\(navDocument,visible\)/)
+  for (const face of ['home:IcHome', 'services:IcPapers', 'transit:IcTransit', 'worship:IcWorship', 'profile:IcProfile']) {
+    assert.ok(app.includes(face), 'the bar keeps the ' + face.split(':')[0] + ' face')
+  }
   assert.ok(app.includes('تواصل معانا والرسائل'))
 })
 

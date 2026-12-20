@@ -49,7 +49,11 @@ test('wiring: app reads settings/appContent, admin tab exists, app content write
   // 18 Dec 2026: same reason as brandOverlay — the rule now carries a pricing clause between
   // `can('settings')` and the public id list. The question stays: the public ids are readable.
   assert.match(rules, /allow read: if can\('settings'\).*\(id in \[/)
-  assert.match(rules, /match \/settings\/\{id\}\/versions\/\{version\} \{[^\n]*'profileAssets'(,'brandReference')?(,'prayerCard')?\] && can\('settings'\)/)
+  // 20 Dec 2026: the versions rule also lists navigation now, so the optional-tail regex stopped matching. The
+  // question is whether a staff reader may read the version history of the published documents.
+  const versionsLine = (rules.match(/match \/settings\/\{id\}\/versions\/\{version\} \{ allow read: if id in \[([^\]]*)\]/) || [])[1] || ''
+  const readable = versionsLine.split(',').map(id => id.trim().replace(/^'|'$/g, '')).filter(Boolean)
+  for (const id of ['profileAssets', 'brandReference', 'prayerCard', 'navigation']) assert.ok(readable.includes(id), id + ' version history must be readable by staff')
 })
 
 test('admin content editors enable the verified server route while preserving readiness and direct-write denial', () => {

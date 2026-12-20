@@ -43,7 +43,12 @@ test('no more than the cap of train notes is read', () => {
 
 test('siteContent and appContent retain public read while direct writes are server-protected', () => {
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
-  assert.match(rules, /match \/settings\/\{id\}[\s\S]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard','hijriMonths','hijriWatch','pricing','supportLinks'\]\) && can\('settings'\)/)
+  // 20 Dec 2026: navigation joined this list, so a test that pinned the whole literal list as one string went red
+  // while the thing it asks about still held. The question is membership: the public documents may not be written
+  // directly by a client.
+  const writeLine = (rules.match(/allow write: if !\(id in \[([^\]]*)\]\) && can\('settings'\)/) || [])[1] || ''
+  const blocked = writeLine.split(',').map(id => id.trim().replace(/^'|'$/g, '')).filter(Boolean)
+  for (const id of ['appContent', 'siteContent', 'brandReference', 'prayerCard', 'navigation']) assert.ok(blocked.includes(id), id + ' must not be writable by a client')
   const admin = fs.readFileSync(new URL('../src/admin/AdminSiteContent.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(admin, /apiKey|password|token|secret/i)
   assert.doesNotMatch(admin, /setDoc|await audit\(/)

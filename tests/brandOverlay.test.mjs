@@ -73,7 +73,13 @@ test('server publication path knows the kind, and rules keep it staff-write-only
   assert.equal(validatePublication('brandReference', { schemaVersion: 1, rows: [good] }).rows.length, 1)
   assert.equal(validatePublication('brandReference', { schemaVersion: 1, rows: [{ ...good, source: 'http://x.com' }] }), null)
   const src = fs.readFileSync(new URL('../server/_publishedSettings.js', import.meta.url), 'utf8')
-  assert.match(src, /'profileAssets','brandReference'\]\.includes\(kind\)/)
+  // 20 Dec 2026: navigation joined the same list, so the literal adjacency `'profileAssets','brandReference']`
+  // stopped matching while the thing the test asks about is still true. The question is unchanged and it is about
+  // membership, not about who sits next to whom: the server accepts a publication of this kind.
+  const kinds = (src.match(/if\(!\(\[([^\]]*)\]\.includes\(kind\)/) || [])[1] || ''
+    .split(',').map(id => id.trim().replace(/^'|'$/g, '')).filter(Boolean)
+  assert.ok(kinds.length, 'the server list of publishable kinds is there')
+  assert.ok(kinds.includes('brandReference'), 'brandReference is a kind the server accepts')
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
   // 18 Dec 2026: the settings read rule gained a pricing clause before the public id list
   // (`|| (id == 'pricing' && signedIn()) ||`), so the old adjacency regex stopped matching while the
