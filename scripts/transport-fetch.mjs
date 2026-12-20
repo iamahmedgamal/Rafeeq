@@ -156,6 +156,17 @@ async function getJson(url, tokenEnv) {
 
 class Refused extends Error {}
 
+/**
+ * A seat count from an answer, or null when the answer did not send one. `Number(null)` is 0 and `Number("")` is 0,
+ * so a plain `Number.isFinite(Number(x))` turns "no number" into "zero seats left" - a zero read as fact.
+ */
+function seatsOrNull(v) {
+  if (v === null || v === undefined || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+
 async function getJsonOrStop(url, tokenEnv, label) {
   const r = await getJson(url, tokenEnv);
   if (!r.ok && (r.status === 401 || r.status === 403 || r.status === 429)) {
@@ -211,7 +222,7 @@ async function fetchSuperJet(date, budget, onProgress = null) {
       const fares = ts.map((t) => Number(t.price)).filter((n) => Number.isFinite(n) && n > 0);
       if (fares.length === 0) continue; // no published fare: no row, never a zero
       const times = ts.map((t) => String(t.tripTime).slice(11, 16)).sort();
-      const seats = ts.map((t) => Number(t.available_seats)).filter((n) => Number.isFinite(n));
+      const seats = ts.map((t) => seatsOrNull(t.available_seats)).filter((n) => n != null);
       rows.push({
         id: `superjet-own-${from}-${to}-${(cls || "class").replace(/\s+/g, "")}-${date}`,
         operator: src.name,
@@ -244,30 +255,53 @@ function canonicalClass(raw) {
 
 // ---------------------------------------------------------------- GoBus
 
-async function fetchGoBus(date, budget, onProgress = null) {
-  const src = SOURCES.gobus;
-  const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
-  if (!net.ok || !net.json) throw new Error(`gobus network: no usable answer (HTTP ${net.status})`);
+/**
+ * The regions endpoint's stations, as {id, nameAr, nameEn, from, to}. Pure, so a test can pin the field names:
+ * the endpoint answers Code/NameA/NameE plus IsShowFromWeb_Cust_From/To, and reading the older Station_Id/
+ * Station_Name names found zero stations and then zero trips - a silent zero that looked like "no trips that day".
+ */
+export function gobusStations(net) {
   const stations = [];
   const walk = (node) => {
     if (!node) return;
     if (Array.isArray(node)) return node.forEach(walk);
     if (typeof node === "object") {
-      // The regions endpoint answers {TripRegion_Code, Stations:[{Code, NameA, IsShowFromWeb_Cust_From}]}: the old
-      // Station_Id/Station_Name names are gone, and walking for them found zero stations and then zero trips.
+      // The regions endpoint answers {TripRegion_Code, Stations:[{Code, NameA, NameE, IsShowFromWeb_Cust_From/To}]}:
+      // the old Station_Id/Station_Name names are gone, and walking for them found zero stations and then zero trips.
+      // The Arabic and English names are different fields - putting the same string in both made every English name
+      // an Arabic one - and the two sellable flags decide which stations a trip can start at and end at.
       const id = node.Code ?? node.Station_Id ?? node.station_id ?? node.id;
-      const name = node.NameA ?? node.Station_Name ?? node.station_name ?? node.name;
-      if (id != null && name) stations.push({ id: String(id), name: String(name) });
+      const nameAr = node.NameA ?? node.Station_Name ?? node.station_name ?? node.name;
+      const nameEn = node.NameE ?? node.Station_NameE ?? node.nameEn ?? nameAr;
+      if (id != null && nameAr) {
+        stations.push({
+          id: String(id),
+          nameAr: String(nameAr).trim(),
+          nameEn: String(nameEn || nameAr).trim(),
+          from: node.IsShowFromWeb_Cust_From !== false,
+          to: node.IsShowFromWeb_Cust_To !== false,
+        });
+      }
       for (const v of Object.values(node)) if (v && typeof v === "object") walk(v);
     }
   };
-  walk(net.json);
-  const uniq = [...new Map(stations.map((s) => [s.id, s])).values()];
+  walk(net);
+  return [...new Map(stations.map((s) => [s.id, s])).values()];
+}
 
+async function fetchGoBus(date, budget, onProgress = null) {
+  const src = SOURCES.gobus;
+  const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
+  if (!net.ok || !net.json) throw new Error(`gobus network: no usable answer (HTTP ${net.status})`);
+  const uniq = gobusStations(net.json);
+
+  // Only the stations the operator sells from and to: the rest are listed in its network and answer nothing.
+  const fromStations = uniq.filter((s) => s.from);
+  const toStations = uniq.filter((s) => s.to);
   const rows = [];
   let done = 0;
-  for (const a of uniq) {
-    for (const b of uniq) {
+  for (const a of fromStations) {
+    for (const b of toStations) {
       if (a.id === b.id) continue;
       if (budget && done >= budget) break;
       const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips");
@@ -280,11 +314,12 @@ async function fetchGoBus(date, budget, onProgress = null) {
         rows.push({
           id: `gobus-${a.id}-${b.id}-${date}-${t.className || "class"}`.replace(/\s+/g, ""),
           operator: src.name,
-          origin: a.name,
-          originAr: a.name,
-          destination: b.name,
-          destinationAr: b.name,
+          origin: a.nameEn,
+          originAr: a.nameAr,
+          destination: b.nameEn,
+          destinationAr: b.nameAr,
           serviceClass: t.className,
+          seatsAvailable: t.seats ?? null,
           startFrom: t.fare,
           departureCount: t.count,
           earliestDeparture: t.earliest ? `${date}T${t.earliest}` : null,
@@ -299,19 +334,26 @@ async function fetchGoBus(date, budget, onProgress = null) {
 }
 
 /** GoBus answers a list of trips; class + fare + departure are read from the fields the app's normalizer reads. */
-function extractGoBusTrips(json) {
+export function extractGoBusTrips(json) {
   const out = [];
   const list = Array.isArray(json) ? json : json && (json.Trips || json.trips || json.Data || json.data);
   if (!Array.isArray(list)) return out;
   const byClass = new Map();
   for (const t of list) {
     if (!t || typeof t !== "object") continue;
-    const cls = String(t.Trip_Class_Name ?? t.Class_Name ?? t.className ?? "").trim();
-    const fare = Number(t.Price ?? t.Ticket_Price ?? t.price ?? 0);
-    const time = String(t.Departure_Time ?? t.Trip_Time ?? t.departure ?? "");
+    // The answer's own names: TripServKind_NameE for the class, TripPrice for the fare, TripDateTime for the
+    // departure, RemainChairs for the seats. The older names answer null on every row.
+    const cls = String(t.TripServKind_NameE ?? t.Trip_Class_Name ?? t.Class_Name ?? t.className ?? "").trim();
+    const fare = Number(t.TripPrice ?? t.Price ?? t.Ticket_Price ?? t.price ?? 0);
+    const time = String(t.TripDateTime ?? t.Departure_Time ?? t.Trip_Time ?? t.departure ?? "");
+    const seats = seatsOrNull(t.RemainChairs);
     const hhmm = /^\d{2}:\d{2}/.test(time) ? time.slice(0, 5) : (/T\d{2}:\d{2}/.test(time) ? time.slice(11, 16) : "");
     const key = `${cls}|${fare}`;
-    if (!byClass.has(key)) byClass.set(key, { className: cls || null, fare: fare > 0 ? fare : null, count: 0, earliest: "" });
+    if (!byClass.has(key)) byClass.set(key, { className: cls || null, fare: fare > 0 ? fare : null, count: 0, earliest: "", seats: null });
+    if (seats != null) {
+      const aggSeats = byClass.get(key)
+      aggSeats.seats = aggSeats.seats == null ? seats : Math.min(aggSeats.seats, seats)
+    }
     const agg = byClass.get(key);
     agg.count += 1;
     if (hhmm && (!agg.earliest || hhmm < agg.earliest)) agg.earliest = hhmm;
@@ -357,7 +399,7 @@ async function fetchHighJet(date) {
       originAr: stopName.get(from) || from,
       destination: stopName.get(to) || to,
       destinationAr: stopName.get(to) || to,
-      seatsAvailable: Number.isFinite(Number(t.available_seats)) ? Number(t.available_seats) : null,
+      seatsAvailable: seatsOrNull(t.available_seats),
       serviceClass: null,
       startFrom: fare,
       departureCount: 1,
