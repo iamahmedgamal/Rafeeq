@@ -57,12 +57,15 @@ const missing = []
 // Every place the index names a chunk and carries a digest of it.
 function entries(kind) {
   const found = []
-  for (const [day, set] of Object.entries(index?.[kind]?.sets || {})) {
-    for (const file of set.files || []) found.push({ where: `${kind}.sets.${day}`, file })
+  // A train set lists its chunks in `files`; a bus set lists them in `origins`, one entry per pick-up point. Both are
+  // the same claim — this file is the bytes this digest was taken from — so both are read here. A bus file had no
+  // digest at all until 20 Dec 2026: a bus chunk that changed or went missing was accepted in silence.
+  const collect = (set, where) => {
+    for (const file of set.files || []) found.push({ where, file })
+    for (const file of set.origins || []) found.push({ where, file })
   }
-  for (const [day, set] of Object.entries(index?.meta?.sets?.[`${kind}ByDate`] || {})) {
-    for (const file of set.files || []) found.push({ where: `meta.sets.${kind}ByDate.${day}`, file })
-  }
+  for (const [day, set] of Object.entries(index?.[kind]?.sets || {})) collect(set, `${kind}.sets.${day}`)
+  for (const [day, set] of Object.entries(index?.meta?.sets?.[`${kind}ByDate`] || {})) collect(set, `meta.sets.${kind}ByDate.${day}`)
   for (const file of index?.[kind]?.origins || []) found.push({ where: `${kind}.origins`, file })
   return found
 }

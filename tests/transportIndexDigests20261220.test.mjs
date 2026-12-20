@@ -115,3 +115,40 @@ test('a row count that moved with the bytes is refreshed beside the digest', () 
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('a bus origin is held to the same digest a train chunk is', () => {
+  // A bus set lists its chunks in origins[] rather than files[], and until 20 Dec 2026 none of those entries carried a
+  // digest at all: a bus file that changed or went missing was accepted in silence. The check reads both lists.
+  const dir = mkdtempSync(path.join(tmpdir(), 'transport-digests-bus-'))
+  try {
+    const chunks = path.join(dir, 'public', 'data', 'transportPrices', 'bus')
+    mkdirSync(chunks, { recursive: true })
+    const rows = [{ id: 'a', from: 'المطار', to: 'العتبة' }]
+    const chunk = JSON.stringify(rows)
+    writeFileSync(path.join(chunks, 'bus-1220-test-01.json'), chunk)
+    const origin = { origin: 'المطار', file: 'bus-1220-test-01.json', rows: rows.length, operator: 'Test', sha256: '0'.repeat(64) }
+    const day = { travelDate: '2026-12-20', complete: true, rows: rows.length, origins: [{ ...origin }] }
+    const index = { meta: { sets: { busesByDate: { '2026-12-20': { ...day, origins: [{ ...origin }] } } } }, trains: {}, buses: { total: rows.length, sets: { '2026-12-20': day } } }
+    const indexPath = path.join(dir, 'public', 'data', 'transport-prices.index.json')
+    writeFileSync(indexPath, JSON.stringify(index, null, 1) + '\n')
+
+    const stale = run(['--check', '--root', dir])
+    assert.equal(stale.code, 1)
+    assert.match(stale.out, /STALE buses\.sets\.2026-12-20 bus-1220-test-01\.json: sha256 0{64} -> [0-9a-f]{64}/)
+    assert.match(stale.out, /STALE meta\.sets\.busesByDate\.2026-12-20 bus-1220-test-01\.json/)
+    assert.equal(run(['--root', dir]).code, 0)
+    assert.equal(run(['--check', '--root', dir]).code, 0)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('every bus origin the published index names carries a digest', () => {
+  const index = JSON.parse(readFileSync(path.join(root, 'public', 'data', 'transport-prices.index.json'), 'utf8'))
+  const places = []
+  for (const [day, set] of Object.entries(index?.buses?.sets || {})) for (const entry of set.origins || []) places.push([`buses.sets.${day}`, entry])
+  for (const [day, set] of Object.entries(index?.meta?.sets?.busesByDate || {})) for (const entry of set.origins || []) places.push([`meta.sets.busesByDate.${day}`, entry])
+  assert.ok(places.length > 0, 'the index carries bus origins')
+  const missing = places.filter(([, entry]) => !/^[0-9a-f]{64}$/.test(String(entry.sha256 || '')))
+  assert.deepEqual(missing.map(([where, entry]) => `${where} ${entry.file}`), [])
+})
