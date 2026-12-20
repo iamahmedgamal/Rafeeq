@@ -7,6 +7,8 @@ import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportP
 import {loadTransportIndex,TRANSPORT_FETCH_TIMEOUT_MS,TRANSPORT_MAX_BYTES} from '../utils/transportIndexSource'
 import {arDate} from '../utils/dateFormat.js'
 import busOperators from '../data/transportOperators.json'
+import {resolveBusClassName} from '../utils/busClassNames'
+import busClassNames from '../data/busClassNames.json'
 import {latinDigitsDeep} from '../utils/digits.js'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {mergeTransportPriceRows,normalizeAppContent} from '../utils/appContent'
@@ -188,7 +190,7 @@ export default function TransportPrices({kind}){
       {entry&&!rows&&!rowsErr&&<p role="status" className="text-slate-500">{ts('جاري تحميل أسعار الخط…')}</p>}
       {from&&to&&rows&&!shown.length&&<p className="text-slate-500">{ts('الخط ده مفيش له رحلات مقروءة يوم')} <bdi>{arDate(dates.travelDate)}</bdi>{ts('. جرّب يوم تاني من «يوم السفر» فوق، أو شوف أجرة الخط من غير مواعيد.')}</p>}
       {shown.slice(0,limit).map(r=><div key={r.id} data-testid="transport-price-row" className="rounded-xl border border-slate-200 p-2 dark:border-night-line">
-        <p className="font-bold text-nile dark:text-white">{mode==='train'?<>{ts('قطار')} <bdi>{r.trainNumber}</bdi>{r.trainTypeAr?' · '+r.trainTypeAr:''}{r.serviceClassAr?' · '+r.serviceClassAr:''}</>:<>{r.operator}{r.serviceClass?<> · <bdi>{r.serviceClass}</bdi></>:null}</>}</p>
+        <p className="font-bold text-nile dark:text-white">{mode==='train'?<>{ts('قطار')} <bdi>{r.trainNumber}</bdi>{r.trainTypeAr?' · '+r.trainTypeAr:''}{r.serviceClassAr?' · '+r.serviceClassAr:''}</>:<>{r.operator}{r.serviceClass?<> · <bdi>{resolveBusClassName(busClassNames.classes,r.serviceClass,r.operator)}</bdi></>:null}</>}</p>
         <p className="text-slate-600 dark:text-slate-300">{(r.originAr||r.origin)}{r.originStationAr?` (${r.originStationAr})`:''} ← {(r.destinationAr||r.destination)}{r.destinationStationAr?` (${r.destinationStationAr})`:''}{mode==='train'&&r.departAr&&r.arriveAr?<> · <bdi>{r.departAr}</bdi> ← <bdi>{r.arriveAr}</bdi></>:null}{mode==='bus'?<> · {ts('الانطلاق')} <bdi>{r.earliestDeparture||ts('غير مذكور')}</bdi></>:null}{r.durationMinutes?<> · <bdi>{r.durationMinutes}</bdi> {ts('دقيقة')}</>:null}</p>
         {mode==='bus'&&r.origin&&(r.originAr||r.destinationAr)&&<p data-testid="superjet-station-en" dir="ltr" className="text-right text-xs text-slate-400 dark:text-slate-500">{r.origin} ← {r.destination}</p>}
         <p data-testid="route-start-price" className="font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(r)}</p>
