@@ -93,7 +93,9 @@ const MACHINE = new Map([
   // 19 Dec 2026: five rows claimed a pack photo the record page does not carry: 639 -> 634.
   ['src/data/productBrandFromSource.js', 660],
   ['src/data/productsSeed.js', 375],
-  ['src/data/schools.js', 194],
+  // 20 Dec 2026: the Japanese-schools check re-dated the rows sourced from the EJS page to 2026-12-20, and rows that
+  // carried no checkedAt at all gained one: 194 -> 195. One duplicate row was removed in the same pass.
+  ['src/data/schools.js', 195],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
   ['src/data/serviceRequestCases.js', 58],
   ['src/data/serviceResearch.js', 219],
