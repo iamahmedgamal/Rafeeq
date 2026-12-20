@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+// The product catalogue the app reads, generated in one place.
+//
+// Until 20 December 2026 there were two catalogues and two rules. The site merged four files with `String(gtin)` as the
+// identity; the app merged three different files with `BarcodeLogic.canonical` (`clean` then `padStart(14,'0')`). Same
+// product, two answers: 5,698 rows on the site and 6,564 in the app, and a verdict stored on 375 seed rows that
+// disagreed with the verdict the site actually shows on 5,323 of them. That is the defect this file removes: one
+// generator, one identity, one verdict, written into the file the app reads (Ahmed, 20 Dec 2026).
+//
+// Identity is the barcode, zero-padded to 14 - the rule the app already used and the one that is right, because a
+// barcode is the product. Inputs are the site's four sources plus the app's two Open Food Facts files, which carry
+// 1,094 rows the site's copies do not; the union is the catalogue, so nothing a source has is dropped.
+//
+// The verdict is computed here, never read from the stored `classification` field: a brand with a row in the brand
+// reference is `listed` (the row says it is boycotted) or `reviewed` (the row says it was checked and is clear), and a
+// brand with no row is `unlisted` - not `reviewed`, because "we looked and it is fine" is a claim nobody made.
+//
+// Usage: node scripts/generate-app-products.mjs [--out public/data/products.json] [--check]
+//   --check  compare against the file on disk and exit 1 on any difference, without writing
+import fs from 'node:fs'
+import path from 'node:path'
+import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+import { EGYPT_PRODUCTS_SEED } from '../src/data/productsSeed.js'
+import { BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
+import { findBrandReference, brandCardPresentation } from '../src/utils/brandPresentation.js'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const root = path.join(here, '..')
+const arg = (name, fallback = '') => {
+  const at = process.argv.indexOf(`--${name}`)
+  return at > -1 && process.argv[at + 1] ? process.argv[at + 1] : fallback
+}
+const OUT = arg('out', 'public/data/products.json')
+const CHECK = process.argv.includes('--check')
+const APP_DATA = process.env.RAFEEQ_APP_DATA || '/tmp/Rafeeq-native/app/src/main/assets/data'
+
+const sha = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'))
+
+// A barcode is the same barcode in Arabic-Indic digits, with spaces, or without its padding.
+const clean = value =>
+  String(value || '')
+    .replace(/[^0-9\u0660-\u0669\u06f0-\u06f9]/g, '')
+    .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x660))
+    .replace(/[\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) - 0x6f0))
+const canonical = value => clean(value).padStart(14, '0')
+
+// Every input, named, so the manifest can carry its hash. The app's seed is the site's seed (same 375 barcodes), so it
+// is read once.
+const inputs = []
+const webFiles = ['productsOffEgypt.json', 'productsOffEgypt622.json', 'productsOpenFoodFacts.json']
+const appFiles = ['productsOffEgypt.json', 'productsOffEgypt622.json']
+const sources = [{ label: 'src/data/productsSeed.js', rows: EGYPT_PRODUCTS_SEED, hash: sha(path.join(root, 'src/data/productsSeed.js')) }]
+for (const name of webFiles) {
+  const file = path.join(root, 'src/data', name)
+  sources.push({ label: `src/data/${name}`, rows: readJson(file), hash: sha(file) })
+}
+for (const name of appFiles) {
+  const file = path.join(APP_DATA, name)
+  if (!fs.existsSync(file)) continue
+  sources.push({ label: `app assets ${name}`, rows: readJson(file), hash: sha(file) })
+}
+
+// Seed first: it wins every field it already carries, exactly as the site's merge does. A later row only fills blanks.
+const byKey = new Map()
+let raw = 0
+for (const source of sources) {
+  raw += source.rows.length
+  for (const row of source.rows) {
+    const key = canonical(row.gtin)
+    if (!key) continue
+    const existing = byKey.get(key)
+    if (!existing) { byKey.set(key, { ...row }); continue }
+    for (const [field, value] of Object.entries(row)) {
+      if (field === 'gtin') continue
+      if (existing[field] === undefined || existing[field] === null || existing[field] === '') existing[field] = value
+    }
+  }
+}
+
+const KIND = tier => BOYCOTT_TIERS[tier]?.kind || 'unknown'
+const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))
+const https = value => (/^https:\/\//.test(String(value || '')) ? String(value) : '')
+// A verdict that rests on the owner's own recorded decision rather than a published page. Named here, once.
+const DECISION_TIERS = new Set(['owner-ruling', 'rafeeq-verified-family-policy'])
+
+const items = []
+const counts = { listed: 0, reviewed: 0, unlisted: 0 }
+const basis = { source: 0, decision: 0 }
+const dropped = { noVerdict: 0 }
+for (const row of byKey.values()) {
+  const reference = findBrandReference(row.brand)
+  let classification = 'unlisted'
+  if (reference) {
+    const tone = brandCardPresentation(reference).tone
+    const kind = KIND(reference.tier)
+    if (tone === 'boycott' || kind === 'boycott' || kind === 'primary' || kind === 'press') classification = 'listed'
+    else if (tone === 'clear' || kind === 'clear') classification = 'reviewed'
+    else if (kind === 'identity') classification = 'unlisted'
+    else dropped.noVerdict++
+  }
+  const item = {
+    gtin: clean(row.gtin).replace(/^0+/, ''),
+    name: String(row.name || ''),
+    nameEn: String(row.nameEn || row.name || ''),
+    brand: String(row.brand || ''),
+    classification,
+  }
+  if (row.parent) item.parent = String(row.parent)
+  if (classification === 'listed') {
+    const decision = DECISION_TIERS.has(reference?.tier)
+    const source = https(reference?.source)
+    // A listed row has to say what it stands on. A decision with no page is still a decision; a source with no page
+    // is a claim with nothing behind it, so it falls back to the decision basis and says so.
+    item.verdictBasis = decision || !source ? 'decision' : 'source'
+    if (item.verdictBasis === 'source') item.source = source
+    basis[item.verdictBasis]++
+  } else if (classification === 'reviewed') {
+    const source = https(reference?.source)
+    if (source) { item.verdictBasis = 'source'; item.source = source; basis.source++ }
+  }
+  const day = isDate(reference?.checkedAt) ? reference.checkedAt : isDate(row.verifiedAt) ? row.verifiedAt : ''
+  if (day) item.verifiedAt = day
+  if (row.category) item.category = String(row.category)
+  if (Array.isArray(row.alternatives) && row.alternatives.length) item.alternatives = row.alternatives
+  counts[classification]++
+  items.push(item)
+}
+
+items.sort((a, b) => (a.gtin < b.gtin ? -1 : a.gtin > b.gtin ? 1 : 0))
+const body = JSON.stringify({ items })
+const rowBytes = items.map(item => Buffer.byteLength(JSON.stringify(item)))
+const manifest = {
+  file: OUT,
+  generatedFrom: sources.map(s => ({ source: s.label, rows: s.rows.length, sha256: s.hash })),
+  rawRows: raw,
+  uniqueBarcodes: byKey.size,
+  rows: items.length,
+  counts,
+  verdictBasis: basis,
+  noVerdictDropped: dropped.noVerdict,
+  bytes: Buffer.byteLength(body),
+  largestRowBytes: Math.max(...rowBytes),
+  sha256: createHash('sha256').update(body).digest('hex'),
+}
+const manifestPath = OUT.replace(/\.json$/, '.manifest.json')
+
+const LIMITS = { rows: 6000, bytes: 2 * 1024 * 1024, rowBytes: 400 }
+const over = []
+if (items.length > LIMITS.rows) over.push(`rows ${items.length} > ${LIMITS.rows}`)
+if (manifest.bytes > LIMITS.bytes) over.push(`bytes ${manifest.bytes} > ${LIMITS.bytes}`)
+if (manifest.largestRowBytes > LIMITS.rowBytes) over.push(`largest row ${manifest.largestRowBytes} > ${LIMITS.rowBytes}`)
+
+if (CHECK) {
+  const current = fs.existsSync(path.join(root, OUT)) ? fs.readFileSync(path.join(root, OUT), 'utf8') : ''
+  const same = current === body
+  console.log(`${same ? 'app products ok' : 'APP PRODUCTS STALE'}: ${items.length} rows · ${manifest.bytes} bytes · ${manifest.sha256.slice(0, 12)}`)
+  for (const line of over) console.log('  over the app limit: ' + line)
+  process.exit(same && !over.length ? 0 : 1)
+}
+
+fs.mkdirSync(path.dirname(path.join(root, OUT)), { recursive: true })
+fs.writeFileSync(path.join(root, OUT), body)
+fs.writeFileSync(path.join(root, manifestPath), JSON.stringify(manifest, null, 2) + '\n')
+
+console.log(`wrote ${OUT}`)
+console.log(`  rows            : ${items.length} (from ${raw} raw rows, ${byKey.size} distinct barcodes)`)
+console.log(`  listed/reviewed : ${counts.listed} / ${counts.reviewed} / unlisted ${counts.unlisted}`)
+console.log(`  verdict basis   : source ${basis.source} · decision ${basis.decision}`)
+console.log(`  bytes           : ${manifest.bytes} · largest row ${manifest.largestRowBytes}`)
+console.log(`  sha256          : ${manifest.sha256}`)
+for (const line of over) console.log(`  OVER THE APP LIMIT: ${line}`)
+for (const s of manifest.generatedFrom) console.log(`  from ${s.source}: ${s.rows} rows, sha256 ${s.sha256}`)

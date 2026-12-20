@@ -1,0 +1,51 @@
+{
+  "file": "public/data/products.json",
+  "generatedFrom": [
+    {
+      "source": "src/data/productsSeed.js",
+      "rows": 375,
+      "sha256": "318a95112e2ba07c1b8040fc88600cff98a8ced2c60705810a572bdce4c59a5e"
+    },
+    {
+      "source": "src/data/productsOffEgypt.json",
+      "rows": 3257,
+      "sha256": "75b58f44df317df87308ada9d0d04be0b0067a4ecf127d1d7d3d5e065f19dba5"
+    },
+    {
+      "source": "src/data/productsOffEgypt622.json",
+      "rows": 2056,
+      "sha256": "d2ed68e63ff0645e40a1a629f8ad63b066157d00ea288dd913faa9dc7be02e86"
+    },
+    {
+      "source": "src/data/productsOpenFoodFacts.json",
+      "rows": 2178,
+      "sha256": "6002da3be93ca2a4931a0904596a83b3dae6127220ae74d87434b1d04a9f5973"
+    },
+    {
+      "source": "app assets productsOffEgypt.json",
+      "rows": 3902,
+      "sha256": "3526276c62e2734f7063827c299b634281af8a6e76aac82c6ad73caad0708bae"
+    },
+    {
+      "source": "app assets productsOffEgypt622.json",
+      "rows": 2505,
+      "sha256": "4fb36ae73564f2e57349e37dae4f8d7f39aaf59919c8f7eb7e82d00a3c16355b"
+    }
+  ],
+  "rawRows": 14273,
+  "uniqueBarcodes": 6659,
+  "rows": 6659,
+  "counts": {
+    "listed": 1374,
+    "reviewed": 3545,
+    "unlisted": 1740
+  },
+  "verdictBasis": {
+    "source": 4458,
+    "decision": 461
+  },
+  "noVerdictDropped": 0,
+  "bytes": 1536379,
+  "largestRowBytes": 759,
+  "sha256": "6792dbed6a437fef76ff783635ac73c789ac9a68f8daaf2833d8e5f3f96afa5a"
+}
