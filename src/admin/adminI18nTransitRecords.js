@@ -213,4 +213,9 @@ export const ADMIN_EN_TRANSIT_RECORDS = {
   "السجل:": "Record:",
   "النص قبل: {before} · بعد: {after}": "Text before: {before} · after: {after}",
   "الحفظ بيسجّل إدخال يدوي غير مؤكد، ومش معناه إن التغيير وصل للمستخدمين.": "Saving records an unconfirmed manual entry; it does not mean the change reached users.",
+  "اكتب ميعاد القيام أو الوصول أو السعر: التصحيح لازم يقول الصح إيه.": "Write the departure time, the arrival time or the fare: the correction has to say what is right.",
+  "جدول القطارات": "Train timetable",
+  "ميعاد القيام المصحّح": "Corrected departure time",
+  "ميعاد الوصول (اختياري)": "Arrival time (optional)",
+  "السعر (اختياري)": "Fare (optional)",
 }

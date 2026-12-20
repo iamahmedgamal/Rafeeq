@@ -23,7 +23,7 @@ import { adminDir, adminText } from './adminI18n'
 import { bundledTransitRows, filterBundledTransit, sourceLabel } from './bundledTransitRows.js'
 import { correctionDocId, correctionRowProblem } from '../utils/bundledTransitCorrections.js'
 
-const EDITABLE_KINDS = ['microbus', 'giza', 'cta']
+const EDITABLE_KINDS = ['microbus', 'giza', 'cta', 'train']
 const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim()
 const isDay = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || '').trim())
 const isHttps = value => /^https:\/\/\S+$/i.test(String(value || '').trim())
@@ -61,7 +61,7 @@ export default function BundledTransitEditor({ disabled, lang = 'ar', kind: init
     const common = {
       id: picked.targetId,
       targetId: picked.targetId,
-      type: kind === 'giza' ? 'gizaLine' : kind === 'cta' ? 'ctaRoute' : 'microbusLine',
+      type: kind === 'giza' ? 'gizaLine' : kind === 'cta' ? 'ctaRoute' : kind === 'train' ? 'trainService' : 'microbusLine',
       source: String(form.sourceUrl).trim(),
       sourceDocumentDate: String(form.sourceDocumentDate).trim(),
       note: String(form.note || '').trim(),
@@ -69,12 +69,13 @@ export default function BundledTransitEditor({ disabled, lang = 'ar', kind: init
       contentEdit: {
         sourceUrl: String(form.sourceUrl).trim(),
         sourceDate: String(form.sourceDocumentDate).trim(),
-        fields: kind === 'giza' ? ['route'] : kind === 'cta' ? ['path'] : ['via', 'stand', 'destination'],
+        fields: kind === 'giza' ? ['route'] : kind === 'cta' ? ['path'] : kind === 'train' ? ['dep', 'arr', 'price'] : ['via', 'stand', 'destination'],
         verification: 'unconfirmed',
       },
     }
     if (kind === 'giza') return { ...common, route: String(form.route).trim(), ...(clean(form.from) ? { from: clean(form.from) } : {}), ...(clean(form.to) ? { to: clean(form.to) } : {}) }
     if (kind === 'cta') return { ...common, path: String(form.route).trim() }
+    if (kind === 'train') return { ...common, dep: clean(form.route), ...(clean(form.from) ? { arr: clean(form.from) } : {}), ...(clean(form.to) ? { price: clean(form.to) } : {}) }
     return {
       ...common,
       ...(clean(form.route) ? { via: clean(form.route) } : {}),
@@ -89,6 +90,7 @@ export default function BundledTransitEditor({ disabled, lang = 'ar', kind: init
   const problem = { ...draftProblems }
   // A microbus correction may be a stand, a destination or the way between them: it needs one of them, not the route box.
   if (form && kind !== 'microbus' && !clean(form.route)) problem.route = at('اكتب النص المصحّح: التصحيح لازم يقول الصح إيه.')
+  if (form && kind === 'train' && !clean(form.route) && !clean(form.from) && !clean(form.to)) problem.route = at('اكتب ميعاد القيام أو الوصول أو السعر: التصحيح لازم يقول الصح إيه.')
   if (form && kind === 'microbus' && !clean(form.route) && !clean(form.from) && !clean(form.to)) problem.route = at('اكتب الموقف أو الوجهة أو الطريق: التصحيح لازم يقول الصح إيه.')
   const blocked = Object.keys(problem).length > 0
 
@@ -146,7 +148,7 @@ export default function BundledTransitEditor({ disabled, lang = 'ar', kind: init
         aria-selected={kind === name}
         className={'inline-flex min-h-11 items-center rounded-xl border px-3 text-sm font-bold ' + (kind === name ? 'border-brand bg-brand/10 text-brand dark:border-brand dark:text-brand-light' : 'border-line dark:border-night-line')}
         onClick={() => { setKind(name); setPicked(null); setForm(null); setSaved(null) }}
-      >{at(name === 'giza' ? 'خطوط الجيزة' : name === 'cta' ? 'خطوط CTA' : 'خطوط الميكروباص')} · {bundledTransitRows(name).length}</button>)}
+      >{at(name === 'giza' ? 'خطوط الجيزة' : name === 'cta' ? 'خطوط CTA' : name === 'train' ? 'جدول القطارات' : 'خطوط الميكروباص')} · {bundledTransitRows(name).length}</button>)}
     </div>
 
     <label className="grid gap-1 text-sm">{at('ابحث بالمسار أو رقم الخط أو الهوية')}
@@ -169,15 +171,15 @@ export default function BundledTransitEditor({ disabled, lang = 'ar', kind: init
     {picked && form && <fieldset disabled={disabled || busy} className="my-3 min-w-0 space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
       <legend className="text-sm font-bold">{at('تصحيح: {title}', { title: picked.title || picked.id })}</legend>
       <p dir="ltr" className="break-all text-xs text-slate-500">{picked.targetId}</p>
-      <label className="grid gap-1 text-sm">{at(kind === 'giza' ? 'المسار المصحّح' : kind === 'cta' ? 'المسار المطبوع المصحّح' : 'الطريق بين الموقف والوجهة (اختياري)')}
+      <label className="grid gap-1 text-sm">{at(kind === 'giza' ? 'المسار المصحّح' : kind === 'cta' ? 'المسار المطبوع المصحّح' : kind === 'train' ? 'ميعاد القيام المصحّح' : 'الطريق بين الموقف والوجهة (اختياري)')}
         <textarea aria-label={at('النص المصحّح')} rows={3} className={inputCls} value={form.route} onChange={e => setForm(old => ({ ...old, route: e.target.value }))} />
         {problem.route && <span role="alert" className="text-xs font-bold text-amber-800 dark:text-amber-200">{at(problem.route)}</span>}
       </label>
       {kind !== 'cta' && <>
-        <label className="grid gap-1 text-sm">{at(kind === 'microbus' ? 'الموقف (اختياري)' : 'من (اختياري)')}
+        <label className="grid gap-1 text-sm">{at(kind === 'microbus' ? 'الموقف (اختياري)' : kind === 'train' ? 'ميعاد الوصول (اختياري)' : 'من (اختياري)')}
           <input aria-label={at('من')} className={inputCls} value={form.from} onChange={e => setForm(old => ({ ...old, from: e.target.value }))} />
         </label>
-        <label className="grid gap-1 text-sm">{at(kind === 'microbus' ? 'الوجهة (اختياري)' : 'إلى (اختياري)')}
+        <label className="grid gap-1 text-sm">{at(kind === 'microbus' ? 'الوجهة (اختياري)' : kind === 'train' ? 'السعر (اختياري)' : 'إلى (اختياري)')}
           <input aria-label={at('إلى')} className={inputCls} value={form.to} onChange={e => setForm(old => ({ ...old, to: e.target.value }))} />
         </label>
       </>}

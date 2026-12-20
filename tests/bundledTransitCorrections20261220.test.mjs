@@ -14,8 +14,11 @@ import {
   mergeCtaRouteCorrections,
   mergeGizaLineCorrections,
   mergeMicrobusLineCorrections,
+  mergeTrainCorrections,
   microbusTargetId,
+  trainTargetId,
 } from '../src/utils/bundledTransitCorrections.js'
+import { TRAINS } from '../src/data/transit.js'
 import { MICROBUS_LINES } from '../src/data/microbusLines.js'
 
 // 20 Dec 2026: the Giza documents (497 lines) and the CTA printed routes (239) shipped inside the app with no way to
@@ -190,4 +193,49 @@ test('the microbus identity the dashboard names is the identity the reader merge
   assert.equal(merged[0].destination, 'الزقازيق الجديدة')
   assert.equal(merged[0].corrected, true)
   assert.equal(correctionDocId('microbusLine', microbusTargetId(MICROBUS_LINES[0])).includes('/'), false)
+})
+
+// 20 Dec 2026: the train timetable was the next bundled table with no write path - 801 services that only a new build
+// could correct. Same layer, same evidence rules, identity from the row a person reads.
+
+const trainCorrection = (over = {}) => ({
+  type: 'trainService',
+  targetId: trainTargetId(TRAINS[0]),
+  source: 'https://www.enr.gov.eg/',
+  sourceDocumentDate: '2026-12-15',
+  dep: '08:15 ص',
+  ...over,
+})
+
+test('a train correction is a layer over the bundled timetable, and the table is not touched', () => {
+  const bundled = TRAINS.slice(0, 3)
+  const snapshot = JSON.parse(JSON.stringify(bundled))
+  const merged = mergeTrainCorrections(bundled, [trainCorrection({ price: 'ثانية 240 ج' })])
+
+  assert.equal(merged.length, bundled.length, 'a correction never adds a service')
+  assert.equal(merged[0].dep, '08:15 ص')
+  assert.equal(merged[0].price, 'ثانية 240 ج')
+  assert.equal(merged[0].corrected, true)
+  assert.equal(JSON.stringify(bundled), JSON.stringify(snapshot), 'the bundled table is exactly what it was')
+  assert.equal(JSON.stringify(merged.slice(1)), JSON.stringify(bundled.slice(1)))
+})
+
+test('a train correction with no source is refused, and the timetable keeps the published time', () => {
+  const bundled = TRAINS.slice(0, 1)
+  const draft = trainCorrection({ source: '' })
+  assert.ok(correctionRowProblem(draft).source)
+  const merged = mergeTrainCorrections(bundled, [draft])
+  assert.equal(merged[0].dep, bundled[0].dep)
+  assert.equal(merged[0].corrected, undefined)
+})
+
+test('the train identity the dashboard names is the identity the planner merges on', () => {
+  const adminRows = bundledTransitRows('train')
+  assert.equal(adminRows.length, TRAINS.length, 'every bundled service is listed in the dashboard')
+  const adminTargets = new Set(adminRows.map(row => row.targetId))
+  for (const train of TRAINS.slice(0, 50)) {
+    assert.ok(adminTargets.has(trainTargetId(train)), `the dashboard cannot name train ${train.no}`)
+  }
+  const merged = mergeTrainCorrections(TRAINS, [trainCorrection()])
+  assert.equal(merged[0].corrected, true)
 })

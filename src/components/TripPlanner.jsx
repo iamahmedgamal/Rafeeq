@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpDown, Bus, Clock, ExternalLink, MapPin, Route, Train } from 'lucide-react'
 import { INTERCITY_BUSES, METRO_STATIONS, MICROBUS_HUBS, TRAINS, solveMetroRoute } from '../data/transit'
 import { planTrip, plannerPlaces } from '../utils/tripPlanner'
@@ -6,6 +6,8 @@ import { trEn } from '../utils/i18nContent'
 import { getSavedLang } from '../utils/i18nData'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { haptic } from '../utils/haptics'
+import { loadRefCollection } from '../utils/refCache'
+import { mergeTrainCorrections } from '../utils/bundledTransitCorrections'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
@@ -20,7 +22,12 @@ const PRICE_IS_UNCONFIRMED = /^\s*غير مؤكد\s*$/
 // data recorded them, with the day they were read; a mode with nothing
 // recorded for the route says so instead of disappearing.
 export default function TripPlanner() {
-  const data = useMemo(() => ({ trains: TRAINS, coaches: INTERCITY_BUSES, hubs: MICROBUS_HUBS, metroStations: METRO_STATIONS }), [])
+  // A train correction written in the dashboard is a transitData row of type trainService; it is layered over the
+  // bundled timetable here, at read time, so a corrected departure or fare reaches the planner with no new build.
+  const [remoteTransit, setRemoteTransit] = useState([])
+  useEffect(() => { loadRefCollection('transitData').then(rows => { if (rows && rows.length) setRemoteTransit(rows) }) }, [])
+  const trains = useMemo(() => mergeTrainCorrections(TRAINS, remoteTransit), [remoteTransit])
+  const data = useMemo(() => ({ trains, coaches: INTERCITY_BUSES, hubs: MICROBUS_HUBS, metroStations: METRO_STATIONS }), [trains])
   const places = useMemo(() => plannerPlaces(data), [data])
   const [from, setFrom] = useState('القاهرة')
   const [to, setTo] = useState('سوهاج')

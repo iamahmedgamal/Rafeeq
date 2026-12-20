@@ -17,7 +17,7 @@
 // No React, no Firestore: the app, the dashboard and the tests all read this module.
 import { isValidHttpsUrl } from './dataValidation.js'
 
-export const BUNDLED_CORRECTION_TYPES = Object.freeze(['gizaLine', 'ctaRoute', 'microbusLine'])
+export const BUNDLED_CORRECTION_TYPES = Object.freeze(['gizaLine', 'ctaRoute', 'microbusLine', 'trainService'])
 
 // The fields a correction may carry, per type. A field outside this list is ignored by the merge, so a correction
 // cannot rename a row's identity or smuggle a fare in beside the path.
@@ -27,6 +27,9 @@ export const CORRECTION_FIELDS = Object.freeze({
   // A microbus line is a stand, a destination and the way between them. The fare is not a field here: it was taken out
   // of the data itself on 20 Dec 2026, because the official tariff is not what a driver charges.
   microbusLine: Object.freeze(['stand', 'standArea', 'destination', 'via', 'note']),
+  // A train row is a service: the hour it leaves, the hour it arrives, what it costs and where it stops. The number and
+  // the line are its identity, not something a correction edits.
+  trainService: Object.freeze(['dep', 'arr', 'price', 'stops', 'note']),
 })
 
 const clean = value => (value == null ? '' : String(value)).trim()
@@ -124,6 +127,19 @@ export function mergeGizaLineCorrections(bundled = [], remote = []) {
   const byTarget = usableByTarget(remote.filter(row => row?.type === 'gizaLine'))
   if (!byTarget.size) return bundled
   return apply(bundled, byTarget, row => clean(row.id))
+}
+
+// A train row has no id either: the number, the line and the departure are what a person reads off the timetable, so
+// those three are the identity. A correction to the time or the fare lands on that service and nothing else.
+export const trainTargetId = row => {
+  const key = value => clean(value).replace(/\s+/g, ' ').toLowerCase()
+  return `train/${key(row?.no)}|${key(row?.line)}|${key(row?.dep)}`
+}
+
+export function mergeTrainCorrections(bundled = [], remote = []) {
+  const byTarget = usableByTarget(remote.filter(row => row?.type === 'trainService'))
+  if (!byTarget.size) return bundled
+  return apply(bundled, byTarget, row => trainTargetId(row))
 }
 
 export function mergeMicrobusLineCorrections(bundled = [], remote = []) {
