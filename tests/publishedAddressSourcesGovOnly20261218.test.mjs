@@ -48,6 +48,10 @@ const entries = [...source.matchAll(/"([^"]+)":\s*\{([^}]*)\}/g)]
     address: (m[2].match(/address:"((?:[^"\\]|\\.)*)"/) || [])[1] || '',
     src: (m[2].match(/src:"([^"]*)"/) || [])[1] || '',
     unofficial: /official:false/.test(m[2]),
+    // 20 Dec 2026 (owner ruling): a row whose address is not published keeps the row, leaves the address empty and
+    // records the absence in its own field - the same shape as coordinatesUnavailable and HOURS_UNPUBLISHED. A word
+    // standing in for the address is a promise of information; the field says the true thing.
+    addressUnavailable: /addressUnavailable:\s*true/.test(m[2]),
   }))
 
 test('the file is read, so a broken pattern cannot pass silently', () => {
@@ -75,9 +79,11 @@ test('an address is official, or a named news source that says it is unofficial'
   assert.deepEqual(offenders, [], 'an address is sourced from something that is neither official nor a named news source')
 })
 
-test('every entry carries an address and a source link', () => {
+test('every entry carries an address or records that none is published, and a source link', () => {
   for (const e of entries) {
-    assert.ok(e.address.trim().length > 3, `${e.id}: no address`)
+    assert.ok(e.address.trim().length > 3 || e.addressUnavailable, `${e.id}: no address and no recorded absence`)
+    // A row may not claim both: an address and a recorded absence contradict each other.
+    assert.ok(!(e.address.trim().length > 3 && e.addressUnavailable), `${e.id}: has an address and says it has none`)
     // http is allowed for a gov host: the Ministry of Justice booklet PDF on giza.gov.eg is only served
     // over http. The host rule above is what decides whether a source is official.
     assert.match(e.src, /^https?:\/\//, `${e.id}: the source is not a link`)
