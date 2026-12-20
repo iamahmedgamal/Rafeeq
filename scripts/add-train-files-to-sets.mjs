@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { markBusDayComplete } from './transport-fetch.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEXES = ['public/data/transport-prices.index.json', 'src/data/transportPrices.index.json']
@@ -80,11 +81,11 @@ for (const rel of INDEXES) {
   }
   // The buses carry the same flag for the same reason: a day read in its own day comes back as a sample, and the
   // screen must not open on it. Computed here too so an index that was built before the rule existed gets it.
+  // The bus flag uses the fetcher's own rule, from the fetcher itself: 90% of the widest day AND every operator in the
+  // window present on the day. Two copies of that rule would drift, and this script runs rarely enough that a drift
+  // would be found by a user rather than by us.
   const busSets = index?.buses?.sets && typeof index.buses.sets === 'object' ? index.buses.sets : {}
-  const widestBus = Math.max(...Object.values(busSets).map(set => Number(set?.total) || 0), 0)
-  for (const set of Object.values(busSets)) {
-    set.complete = widestBus > 0 ? (Number(set?.total) || 0) >= widestBus * COMPLETE_SHARE : false
-  }
+  markBusDayComplete(busSets)
   if (checkOnly) continue
   writeFileSync(full, JSON.stringify(index, null, 1) + '\n', 'utf8')
   wrote = true

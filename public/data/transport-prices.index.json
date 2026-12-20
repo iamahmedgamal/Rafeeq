@@ -38,7 +38,7 @@
      "fetchedFrom": "2026-12-18",
      "fetchedTo": "2026-12-18",
      "rows": 1272,
-     "complete": true
+     "complete": false
     },
     "2026-12-21": {
      "travelDate": "2026-12-21",
@@ -2574,7 +2574,7 @@
       "operator": "Go Bus"
      }
     ],
-    "complete": true
+    "complete": false
    },
    "2026-12-21": {
     "travelDate": "2026-12-21",

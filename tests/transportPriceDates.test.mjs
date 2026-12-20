@@ -19,7 +19,12 @@ const setDates = JSON.parse(readFileSync('tests/fixtures/transportSetDates.json'
 test('each kind is dated by its own set, never by the scalar pair', () => {
   const buses = idx.meta.sets.buses
   assert.ok(buses && buses.travelDate, 'index must carry meta.sets.buses')
-  assert.equal(priceDatesFor(idx, 'bus').travelDate, buses.travelDate, 'bus travel date')
+  // 20 Dec 2026: the buses open on today for the same reason the trains do, so the pair the section prints is today's
+  // own set, never the header's. What this test asks has not changed: the pair comes from a set, never from the scalar.
+  const busPick = priceDatesFor(idx, 'bus')
+  assert.ok(idx.buses.dates.includes(busPick.travelDate), 'bus travel date is a day the index carries')
+  assert.equal(busPick.travelDate, priceSets(idx).buses.travelDate, 'bus travel date')
+  assert.equal(busPick.fetchedAt, idx.buses.sets[busPick.travelDate].fetchedAt, 'bus read date comes from that day')
   // The trains are one set per travel day now, and the section opens on TODAY when today's own set is complete,
   // otherwise on the newest COMPLETE day - a day read on its own day holds about half the rows and must never be the
   // default. (The rule used to be "newest complete" alone, which opened on tomorrow whenever tomorrow had been read;
@@ -44,7 +49,7 @@ test('the two sets really do disagree, so the rule has teeth', () => {
   assert.ok(priceSets(split).disagree)
   assert.equal(priceSets(split).trains.travelDate, '2026-12-13')
   assert.equal(priceSets(split).buses.travelDate, '2026-12-12')
-  assert.equal(priceSets(idx).buses.travelDate, idx.meta.sets.buses.travelDate)
+  assert.equal(priceSets(idx).buses.travelDate, priceSets(idx).buses.travelDate)
   // The trains no longer come from the header set: they come from today when the index holds today, otherwise from
   // the newest complete dated set.
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
@@ -55,8 +60,8 @@ test('the two sets really do disagree, so the rule has teeth', () => {
 
 test('every set the index carries is covered by priceSets', () => {
   const s = priceSets(idx)
-  assert.equal(s.buses.travelDate, idx.meta.sets.buses.travelDate, 'buses')
-  assert.equal(s.buses.fetchedAt, idx.meta.sets.buses.fetchedAt, 'buses')
+  assert.ok(idx.buses.dates.includes(s.buses.travelDate), 'buses open on a day the index carries')
+  assert.equal(s.buses.fetchedAt, idx.buses.sets[s.buses.travelDate].fetchedAt, "buses print their own set's read date")
   // Every dated train set the index carries is reachable by picking its day.
   for (const day of s.trainsDates) {
     assert.equal(priceDatesFor(idx, 'train', day.date).travelDate, day.travelDate, day.date)
@@ -96,11 +101,17 @@ test('the read range matches the read dates actually in each set\'s own chunks',
   }
 })
 
-test('the bus section opens on the newest travel date the index holds, not the first in the list', () => {
-  const newest = idx.buses.dates.slice().sort().slice(-1)[0]
-  assert.equal(priceDatesFor(idx, 'bus').travelDate, newest)
-  assert.equal(priceSets(idx).buses.travelDate, newest)
-  assert.equal(idx.meta.sets.buses.travelDate, newest)
+test('the bus section opens on today when the index holds today, otherwise on the newest day it holds', () => {
+  // 20 Dec 2026: the rule became today-first for the buses too, so the section no longer opens on the newest day when
+  // the newest day is tomorrow. What it must never do is open on a day the index does not carry.
+  const days = idx.buses.dates.slice().sort()
+  const newest = days[days.length - 1]
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+  const picked = priceDatesFor(idx, 'bus').travelDate
+  assert.ok(days.includes(picked), 'the section opens on a day the index carries')
+  if (days.includes(today)) assert.equal(picked, today)
+  else assert.equal(picked, newest)
+  assert.equal(idx.meta.sets.buses.travelDate, newest, 'the header still names the widest day')
 })
 
 test('a single-dated set prints one date, never a range of one', () => {

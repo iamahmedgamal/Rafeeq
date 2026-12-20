@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+/**
+ * recompute-bus-day-complete.mjs — rewrites each bus day's `complete` with the operator rule, on the published index.
+ *
+ * The rule lives in one place (markBusDayComplete in transport-fetch.mjs): a day is complete when it holds at least
+ * 90% of the widest day the index carries AND every operator that appears on any day of the window appears on it too.
+ * The 90% half alone said 19 December 2026 was complete with two companies on it, because Blue Bus reports three
+ * origins and its absence cost the day almost nothing in rows.
+ *
+ * This script exists because the flag is written by the fetcher, and the index already published was written by the
+ * older rule. It changes the flag and nothing else: no row, no file, no date, no total. meta.sets.busesByDate follows
+ * the set, because the native parser reads that map and not buses.sets.
+ *
+ * Usage: node scripts/recompute-bus-day-complete.mjs [--write]
+ */
+import { readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { busOperatorsInWindow, markBusDayComplete } from './transport-fetch.mjs'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
+const write = process.argv.includes('--write')
+
+const index = JSON.parse(readFileSync(INDEX, 'utf8'))
+const sets = index?.buses?.sets
+if (!sets || typeof sets !== 'object') {
+  console.error('::error::the published index carries no bus sets')
+  process.exit(1)
+}
+
+const before = Object.fromEntries(Object.entries(sets).map(([day, set]) => [day, set?.complete === true]))
+const expected = busOperatorsInWindow(sets)
+markBusDayComplete(sets)
+
+const rows = []
+let changed = 0
+for (const day of Object.keys(sets).sort()) {
+  const set = sets[day]
+  const have = [...new Set((set?.origins || []).map(o => o?.operator).filter(Boolean))].sort()
+  const missing = expected.filter(op => !have.includes(op))
+  const after = set?.complete === true
+  if (before[day] !== after) changed += 1
+  const entry = index.meta?.sets?.busesByDate?.[day]
+  if (entry) entry.complete = after
+  rows.push({ day, rows: Number(set?.total) || 0, operators: have.length, missing, before: before[day], after })
+}
+
+for (const r of rows) {
+  console.log(`${r.day}  rows=${r.rows}  operators=${r.operators}  complete ${r.before} -> ${r.after}${r.missing.length ? `  missing: ${r.missing.join(', ')}` : ''}`)
+}
+console.log(`operators in the window: ${expected.join(', ')}`)
+console.log(`${changed} day(s) changed, ${Object.keys(sets).length} bus day(s) checked`)
+
+if (!write) {
+  console.log('dry run: nothing written (pass --write)')
+  process.exit(0)
+}
+if (changed) {
+  writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n', 'utf8')
+  console.log(`wrote ${path.relative(root, INDEX)}`)
+} else {
+  console.log('nothing to write: every flag already agrees with the rule')
+}

@@ -32,16 +32,28 @@ const rowsIn = file => {
 /** Every file the published index names, with the day and row count it claims. */
 export function publishedFiles(index) {
   const out = []
+  const seen = new Set()
+  const add = file => {
+    const key = `${file.mode}/${file.name}`
+    if (seen.has(key)) return
+    seen.add(key)
+    out.push(file)
+  }
   for (const [date, set] of Object.entries(index?.buses?.sets || {})) {
     for (const origin of set?.origins || []) {
-      if (origin?.file) out.push({ mode: 'bus', date, name: origin.file, rows: Number(origin.rows) || 0 })
+      if (origin?.file) add({ mode: 'bus', date, name: origin.file, rows: Number(origin.rows) || 0 })
     }
   }
   for (const [date, set] of Object.entries(index?.meta?.sets?.trainsByDate || {})) {
     for (const f of set?.files || []) {
       const name = f?.name || f?.file
-      if (name) out.push({ mode: 'train', date, name, rows: Number(f.rows) || 0 })
+      if (name) add({ mode: 'train', date, name, rows: Number(f.rows) || 0 })
     }
+  }
+  // The header block names the same files as its own dated set; it is added last so a file is listed once, under the
+  // day its set gives it. A header naming a file no dated set names is still listed, and the gate will catch it.
+  for (const origin of index?.trains?.origins || []) {
+    if (origin?.file) add({ mode: 'train', date: index?.meta?.sets?.trains?.travelDate || '', name: origin.file, rows: Number(origin.rows) || 0 })
   }
   return out
 }
@@ -89,6 +101,24 @@ export function keepNewest(index, { buses = 0, trains = 0 } = {}) {
   const trainsSet = {}
   for (const d of trainDates) trainsSet[d] = out.meta.sets.trainsByDate[d]
   out.meta.sets.trainsByDate = trainsSet
+  // The header block (trains.origins, trains.dates, trains.sets, meta.sets.trains) describes one day and names its
+  // files. Left alone while the dated sets were trimmed, it named 19 December's files while the bundle carried 21
+  // December's, so the app asked for files that were not there and the train screen came back empty. The header now
+  // describes the newest day the bundle actually carries, with that day's own read stamps.
+  if (out.trains && trainDates.length) {
+    const day = trainDates[trainDates.length - 1]
+    const set = trainsSet[day] || {}
+    const header = out.trains.sets && out.trains.sets[day] && Array.isArray(out.trains.sets[day].origins)
+      ? out.trains.sets[day].origins
+      : (set.files || []).map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }))
+    const origins = header.filter(o => o && o.file)
+    const rows = Number(set.rows) || origins.reduce((n, o) => n + (Number(o.rows) || 0), 0)
+    const sets = {}
+    for (const d of trainDates) sets[d] = (out.trains.sets && out.trains.sets[d]) || trainsSet[d]
+    out.trains = { ...out.trains, dates: trainDates, sets, origins, total: rows }
+    if (out.trains.note) out.trains.note = `قطارات ${day}: ${rows} صفًّا على ${origins.length} نقطة قيام، قراءة ${set.fetchedAt || ''} من obs.enr.gov.eg.`
+    if (out.meta?.sets?.trains) out.meta.sets.trains = { ...out.meta.sets.trains, travelDate: day, fetchedAt: set.fetchedAt, fetchedFrom: set.fetchedFrom, fetchedTo: set.fetchedTo, ...(set.fetchedAtIso ? { fetchedAtIso: set.fetchedAtIso } : {}) }
+  }
   return out
 }
 

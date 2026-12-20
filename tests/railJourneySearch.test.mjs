@@ -3,7 +3,10 @@ import {readFile} from 'node:fs/promises'
 import test from 'node:test'
 import {railKey, railStations, searchRailJourneys} from '../src/utils/railJourneySearch.js'
 
-const rows = JSON.parse(await readFile(new URL('../src/data/transportPrices/train/train-01.json', import.meta.url), 'utf8'))
+// 20 Dec 2026: the bundle carries one day of trains and its file names carry the day (train-1221-01.json), so reading
+// the bundle pinned this test to whichever day the build shipped - it broke the day the bundle moved to 21 December.
+// The published set holds every day, and 19 December's file is where these rows were always read from.
+const rows = JSON.parse(await readFile(new URL('../public/data/transportPrices/train/train-01.json', import.meta.url), 'utf8'))
 // The row that carries both stations on its own stop list, which is the case the finder has to answer without a
 // printed fare for the shorter hop.
 const sample = rows.find(row => {

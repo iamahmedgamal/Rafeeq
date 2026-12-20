@@ -3,6 +3,7 @@ import { getSavedLang } from '../utils/i18nData'
 import {trEn} from '../utils/i18nContent'
 import { arDate } from '../utils/dateFormat'
 import {railKey, searchRailJourneys} from '../utils/railJourneySearch'
+import {loadTransportIndex, TRANSPORT_FETCH_TIMEOUT_MS, TRANSPORT_MAX_BYTES} from '../utils/transportIndexSource'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
@@ -13,17 +14,50 @@ const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 const chunks = import.meta.glob('../data/transportPrices/train/*.json')
 const BOOKING_URL = 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 const CAIRO_DAY = new Intl.DateTimeFormat('en-CA', {timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit'})
+// The bundle carries one day of trains, and a file name carries its own day (train-1221-11.json), so on any other day
+// every lookup missed and the panel answered "no matching results" - not because no train ran, but because the build
+// shipped one day and never asked the site for another (Ahmed, 20 Dec 2026). The index and the rows now come from the
+// site first, in the same order and with the same two limits the price screen uses, and the bundle is the offline answer.
 let indexJob
-const loadIndex = () => indexJob || (indexJob = import('../data/transportPrices.index.json')
-  .then(module => module.default || module)
-  .catch(error => { indexJob = undefined; throw error }))
+const loadIndex = () => indexJob || (indexJob = (async () => {
+  const storage = (() => { try { return window.localStorage } catch { return null } })()
+  const out = await loadTransportIndex({ fetchImpl: typeof fetch === 'function' ? fetch : null, storage,
+    bundled: () => import('../data/transportPrices.index.json').then(module => module.default || module) })
+  if (!out.index) throw new Error('no train index')
+  return out.index
+})().catch(error => { indexJob = undefined; throw error }))
 // One chunk per recorded origin. The boarding station's chunk answers first, the rest follow in the background,
 // because a train that passes through both stations is filed under the origin it was recorded from, not ours.
+//
+// A search reads every origin's file, and a day the bundle does not carry has none of them: 39 files, 18.7 MB measured
+// on the day of 21 December, which is not a download to start without saying so on a phone in Egypt. So one search
+// spends at most TRAIN_FETCH_BUDGET_BYTES of network, boarding origin first; whatever does not fit comes from the
+// bundle, and files already read stay in memory so the next search carries on from there instead of starting over.
+const TRAIN_FETCH_BUDGET_BYTES = 4 * 1024 * 1024
 const fileJobs = new Map()
-const loadFile = file => {
+const trainChunkUrl = file => `/data/transportPrices/train/${encodeURIComponent(file)}`
+const fetchChunk = async file => {
+  if (typeof fetch !== 'function') throw new Error('no fetch')
+  const controller = typeof AbortController === 'function' ? new AbortController() : null
+  const timer = controller ? setTimeout(() => controller.abort(), TRANSPORT_FETCH_TIMEOUT_MS) : null
+  try {
+    const response = await fetch(trainChunkUrl(file), { cache: 'no-store', signal: controller ? controller.signal : undefined })
+    if (!response || !response.ok) throw new Error('chunk ' + response?.status)
+    const text = await response.text()
+    if (typeof text !== 'string' || text.length > TRANSPORT_MAX_BYTES) throw new Error('chunk too large')
+    const rows = JSON.parse(text)
+    if (!Array.isArray(rows)) throw new Error('chunk is not a row list')
+    return { rows, bytes: text.length }
+  } finally { if (timer) clearTimeout(timer) }
+}
+const loadFile = (file, budget) => {
   if (fileJobs.has(file)) return fileJobs.get(file)
   const load = chunks[`../data/transportPrices/train/${file}`]
-  const job = load ? load().then(module => module.default || module) : Promise.resolve([])
+  const fromBundle = () => (load ? load().then(module => module.default || module) : Promise.resolve([]))
+  const job = (!budget || budget.left > 0
+    ? fetchChunk(file).then(({ rows, bytes }) => { if (budget) budget.left -= bytes; return rows })
+    : Promise.reject(new Error('no budget left'))
+  ).catch(fromBundle)
   job.catch(() => fileJobs.delete(file))
   fileJobs.set(file, job)
   return job
@@ -73,13 +107,14 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     setSearch({from: railKey(wanted.from), to: railKey(wanted.to), number: railKey(wanted.number), date: wanted.date || travelDay})
     setRows([]); setPending(true)
     const origins = index?.trains?.origins || []
+    const budget = { left: TRAIN_FETCH_BUDGET_BYTES }
     const boarding = origins.find(origin => railKey(origin.origin) === railKey(wanted.from))
-    const first = boarding ? await loadFile(boarding.file).catch(() => []) : []
+    const first = boarding ? await loadFile(boarding.file, budget).catch(() => []) : []
     if (mine !== run.current || !alive.current) return
     if (first.length) setRows(first)
     for (const origin of origins) {
       if (origin === boarding) continue
-      const part = await loadFile(origin.file).catch(() => [])
+      const part = await loadFile(origin.file, budget).catch(() => [])
       if (mine !== run.current || !alive.current) return
       if (part.length) setRows(current => current.concat(part))
     }

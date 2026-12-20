@@ -159,12 +159,23 @@ test('a bus day is complete or it is not, by the same rule as the trains', () =>
   const sets = Object.entries(index.buses.sets || {})
   assert.ok(sets.length, 'the index carries no bus sets')
   const widest = Math.max(...sets.map(([, s]) => Number(s.total) || 0))
+  // 20 Dec 2026: the share alone is not the rule. Blue Bus reports three origins, so the day it is absent from still
+  // clears 90% of the widest day and was published as a whole day (19 December). A day is complete when it holds the
+  // share AND carries every operator that appears on any day of the window - Ahmed's ruling that day, and the reason
+  // 19 December now reads incomplete.
+  const expected = new Set(sets.flatMap(([, s]) => (s.origins || []).map(o => o.operator)).filter(Boolean))
   for (const [date, set] of sets) {
     assert.equal(typeof set.complete, 'boolean', `the bus set for ${date} does not say whether it is complete`)
-    assert.equal(set.complete, (Number(set.total) || 0) >= widest * 0.9, `the bus set for ${date} is flagged wrongly`)
+    const have = new Set((set.origins || []).map(o => o.operator).filter(Boolean))
+    const covered = expected.size > 0 && [...expected].every(operator => have.has(operator))
+    assert.equal(set.complete, (Number(set.total) || 0) >= widest * 0.9 && covered, `the bus set for ${date} is flagged wrongly`)
   }
+  // The section opens on today whether today is whole or not: it is the day the person is standing in, and the line
+  // under the picker says the numbers move. It must never open on a day that is not in the index.
   const picked = priceSets(index)
-  assert.equal(picked.buses.complete, true, 'the bus section opens on a partial day')
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+  assert.ok(index.buses.dates.includes(picked.buses.date), 'the bus section opens on a day the index carries')
+  if (index.buses.dates.includes(today)) assert.equal(picked.buses.date, today, 'the bus section opens on today')
 })
 
 test('a source that answers with no rows keeps the rows the index already has', () => {

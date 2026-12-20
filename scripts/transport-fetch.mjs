@@ -27,6 +27,7 @@
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripRetailerId } from '../src/utils/sourceQuery.js'
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(HERE);
@@ -120,9 +121,21 @@ const OUT = args.out ? args.out : join(REPO, "app/src/main/assets/data");
 const PACE_MS = Number(args.pace ?? 250);
 const LIMIT = Number(args.limit ?? 0);
 // The moment of the read, with its time and offset - not a date and not the travel date. `priceFetchedAt` answers
-// "when did we see this", `priceTravelDate` answers "which day is it for", and a single field cannot do both: the
+// "which day did we see this", `priceTravelDate` answers "which day is it for", and a single field cannot do both: the
 // 21 December rows carried 2026-12-21 as their fetch time, which is a day that had not happened yet.
 const READ_AT = args.readAt || new Date().toISOString();
+// The DAY of that moment, in the reader's zone. A row's `priceFetchedAt` is a bare date because the price label prints
+// "read on <day>" and routePriceValid refuses anything longer, while the moment itself rides in `priceFetchedAtIso`.
+// The 20 December run wrote the moment into the date field, so every row it wrote showed no price line at all.
+const CAIRO_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" });
+const asReadDay = (value) => {
+  const text = String(value || "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  const when = new Date(text);
+  if (!Number.isNaN(when.getTime())) return CAIRO_DAY.format(when);
+  return text.slice(0, 10) || READ_AT.slice(0, 10);
+};
+const asReadMoment = (value) => (/T/.test(String(value || "")) ? String(value) : null);
 // When this run started reading. A set carries both ends of its read, because "when did we see this" is a moment and
 // a date cannot answer it: the 21 December rows shipped with the travel date as their fetch time, which was a day
 // that had not happened yet (Ahmed, 20 Dec 2026).
@@ -642,6 +655,36 @@ export function webChunkName(mode, date, operator, index) {
  * The header (meta.sets.buses) names the widest day, newest first on a tie: the screen opens on it, and a newer but
  * narrower day is the failure the 20 Dec native index showed - twelve-day-old rows under a fresh date.
  */
+/**
+ * Every operator that appears on any day the index carries.
+ *
+ * This is the window the completeness rule is measured against. Blue Bus reports three origins; on a day it is absent
+ * the day still clears a 90% row-share test against the widest day, so the flag said "complete" for a day that was
+ * missing a company (19 December 2026: Go Bus and Super Jet only). Ahmed, 20 Dec 2026: a day is complete only when
+ * every operator that appears anywhere in the window appears on it too, and a day where a company genuinely did not
+ * run is allowed to read incomplete - the honest answer is worth more than a tidy flag.
+ */
+export function busOperatorsInWindow(sets) {
+  const seen = new Set();
+  for (const set of Object.values(sets || {})) {
+    for (const origin of set?.origins || []) if (origin?.operator) seen.add(origin.operator);
+  }
+  return [...seen].sort();
+}
+
+/** The completeness flag for every bus day: 90% of the widest day AND every operator in the window present. */
+export function markBusDayComplete(sets) {
+  const widest = Math.max(...Object.values(sets || {}).map((set) => Number(set?.total) || 0), 0);
+  const expected = busOperatorsInWindow(sets);
+  for (const set of Object.values(sets || {})) {
+    const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
+    const shareOk = widest > 0 && (Number(set?.total) || 0) >= widest * COMPLETE_SHARE;
+    const covered = expected.length > 0 && expected.every((operator) => have.has(operator));
+    set.complete = shareOk && covered;
+  }
+  return sets;
+}
+
 export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperator = "", readStartedAt = "", readFinishedAt = "" } = {}) {
   index.meta = index.meta || {};
   index.meta.sets = index.meta.sets || {};
@@ -686,8 +729,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   block.total = Object.values(block.sets).reduce((sum, set) => sum + (set.total || 0), 0);
   // A day is complete when it holds at least 90% of the widest day the index carries, for the buses exactly as for
   // the trains: 420 rows against 1,272 is a sample, not a day, and the screen must not open on it.
-  const widestBus = Math.max(...Object.values(block.sets).map((set) => Number(set?.total) || 0), 0);
-  for (const set of Object.values(block.sets)) set.complete = widestBus > 0 ? (Number(set?.total) || 0) >= widestBus * COMPLETE_SHARE : false;
+  markBusDayComplete(block.sets);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
@@ -753,8 +795,13 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     serviceClass: (r.serviceClass || "").replace(/\s+/g, "").toLowerCase() || null,
     earliestDeparture: r.earliestDeparture ? String(r.earliestDeparture).slice(-5) : null,
     priceTravelDate: r.priceTravelDate || date,
-    priceFetchedAt: r.priceFetchedAt || readAt,
-    sourceUrl: r.sourceUrl || null,
+    priceFetchedAt: asReadDay(r.priceFetchedAt || readAt),
+    // The moment is kept beside the day, never instead of it, and only when the run actually recorded one.
+    ...(asReadMoment(r.priceFetchedAtIso || r.priceFetchedAt) ? { priceFetchedAtIso: asReadMoment(r.priceFetchedAtIso || r.priceFetchedAt) } : {}),
+    // The carrier's own booking partner number must not enter the tree: sourceQuery owns that rule and the import
+    // has to apply it before the row is written, not after a test finds it. Blue Bus rows were written with it on
+    // 20 and 21 December 2026 because this line passed the URL through untouched.
+    sourceUrl: r.sourceUrl ? stripRetailerId(r.sourceUrl) : null,
     startFrom: r.startFrom ?? null,
     departureCount: r.departureCount ?? null,
     seatsAvailable: r.seatsAvailable ?? null,
