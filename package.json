@@ -43,7 +43,8 @@
     "check:audit": "node scripts/audit-data.mjs --check",
     "sync:days": "node scripts/sync-day-copies.mjs",
     "check:days": "node scripts/sync-day-copies.mjs --check",
-    "check:apk-hash": "node scripts/check-apk-hash.mjs"
+    "check:apk-hash": "node scripts/check-apk-hash.mjs",
+    "check:panel-shell": "node scripts/check-panel-shell.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^7.0.0",

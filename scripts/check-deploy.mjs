@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {compareShell} from './check-panel-shell.mjs'
 
 // After a deploy: does the live site answer what the build says it should?
 //
@@ -72,6 +73,16 @@ check('build-info.sha', info.sha === expectedSha, `deployed ${info.sha} · expec
 if (info.assetsHash?.main) {
   const asset = await get('/' + String(info.assetsHash.main).replace(/^\//, ''))
   check('main asset', asset.ok, `${info.assetsHash.main}: HTTP ${asset.status}`)
+  // A bundle that exists is not the same as a bundle the browser will load: the shell has to name it. On 20 Dec 2026
+  // a shipped fix looked missing for exactly this reason, so the two names are compared here (see check-panel-shell).
+  const shell = await get('/')
+  const html = shell.ok ? await shell.text() : ''
+  const compared = compareShell(html, info.assetsHash.main)
+  check(
+    'shell main asset',
+    compared.ok,
+    `index.html names ${compared.named.join(', ') || '(none)'} · build-info.json names ${compared.wanted}`
+  )
 }
 
 // 2. every listed route ends on a real page
