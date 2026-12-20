@@ -36,7 +36,8 @@ function microbusRows() {
     fare: row.fareBasis === 'suggested' ? (row.suggestedFareEGP == null ? '' : `${row.suggestedFareEGP} (مقترحة)`) : clean(row.suggestedFareEGP),
     source: Array.isArray(row.sources) && row.sources.length ? clean(row.sources[0]) : '',
     sourceCount: Array.isArray(row.sources) ? row.sources.length : 0,
-    checkedAt: clean(row.verifiedAt) || clean(row.fareDate),
+    // fareDate is the newspaper's own day, not a day this screen reads: the row carries the day it was verified.
+    checkedAt: clean(row.verifiedAt),
     badge: clean(row.badge),
     stops: 0,
   }))
