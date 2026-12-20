@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { homeProfileText } from '../src/utils/homeProfileI18n.js'
+import { englishUiText } from '../src/utils/englishUiText.js'
 
 // ESLint already depends on this parser; use the version from the locked ESLint install.
 const { parse } = createRequire(import.meta.resolve('eslint'))('espree')
@@ -30,7 +31,7 @@ const decode = s => s.replace(/\\u([\da-f]{4})|\\([\s\S])/gi, (_, hex, c) => hex
 const strip = src => src.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, m => m.startsWith('//') || m.startsWith('/*') ? m.replace(/[^\n]/g, ' ') : m)
 const lit = String.raw`(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|\x60((?:[^\x60\\\n]|\\.)*)\x60)`
 const calls = new Map([
-  ['trEn', [1, s => trEn(s, 'en')]], ['et', [1, s => expensesText('en', s)]],
+  ['trEn', [1, s => trEn(s, 'en')]], ['englishUiText', [1, s => englishUiText(s, 'en')]], ['et', [1, s => expensesText('en', s)]],
   ['wt', [1, s => worshipText('en', s)]], ['pt', [1, s => proTravelText('en', s)]],
   ...Object.entries({ expensesText, proTravelText, productsSearchAssistantText, transitServicesText, worshipText, homeProfileText }).map(([name, fn]) => [name, [2, s => fn('en', s)]]),
 ])
@@ -54,7 +55,7 @@ for (const file of walk('src', /\.(?:jsx?|tsx?)$/)) {
   const src = strip(fs.readFileSync(file, 'utf8'))
   const local = new Map()
   for (const imp of src.matchAll(/\bimport\s+\{([^}]+)\}\s+from\s+['"]([^'"]+)['"]/g)) {
-    if (!/\/(?:i18nContent|expensesI18n|proTravelI18n|productsSearchAssistantI18n|transitServicesI18n|worshipI18n|homeProfileI18n)(?:\.js)?$/.test(imp[2])) continue
+    if (!/\/(?:i18nContent|expensesI18n|proTravelI18n|productsSearchAssistantI18n|transitServicesI18n|worshipI18n|homeProfileI18n|englishUiText)(?:\.js)?$/.test(imp[2])) continue
     for (const part of imp[1].split(',')) {
       const [name, alias] = part.trim().split(/\s+as\s+/)
       if (calls.has(name)) local.set(alias || name, calls.get(name))

@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { useId } from 'react'
 import { validAvatarImage } from '../utils/cosmetics'
 import { AnimatedGlyph, ANIMATED_SHAPES, OBJECT_MOTION } from './AnimatedGlyphs'
@@ -432,7 +433,7 @@ function FrameArt({ id, uid }) {
 export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', still = false, entrance = false, bareFrame = false, studioAvatar, studioFrame }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
-    return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
+    return <img src="/icon-512.png" alt={englishUiText("رفيق الرسمي")} className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
   }
   const dim = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11'
   if (isOfficial || avatarId === 'rafeeq_official') {

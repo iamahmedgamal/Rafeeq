@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import { getSavedLang } from '../utils/i18nData'
 import { TRIP_LOG_LIMIT, appendTripLog, tripLogTotal } from '../utils/tripLog'
@@ -426,7 +427,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
 
     {nearest&&nearest.error&&<div className="rf-page-enter rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
     {nearest&&nearest.item&&<div data-m-done="" className="rf-page-enter rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
-      <span className="font-bold">أقرب مكان مناسب لموقعك: {nearest.item.name} ({nearest.km} كم)</span>
+      <span className="font-bold">{englishUiText("أقرب مكان مناسب لموقعك:", lang)}{" "}{nearest.item.name} ({nearest.km}{" "}{englishUiText("كم)", lang)}</span>
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>{ts('ودّيني للمحطة')}</a>
     </div>}
 
@@ -497,11 +498,11 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
       </div>}
       {metroPanel === 'calc' && route && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
-          <p className="font-extrabold text-nile dark:text-mint">حاسبة تكلفة التذاكر ({fromSt} ← {toSt})</p>
+          <p className="font-extrabold text-nile dark:text-mint">{englishUiText("حاسبة تكلفة التذاكر (", lang)}{fromSt} ← {toSt})</p>
           <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
             {[['الجمهور', paxReg, setPaxReg, route.fare], ['كبار السن (60–70 سنة)', paxSen, setPaxSen, Math.max(4, Math.round(route.fare * 0.5))], ['أصحاب الهمم', paxDis, setPaxDis, 5]].map(([lbl, val, fn, unit]) => (
               <div key={lbl} className="rounded-2xl bg-paper p-2 text-center dark:bg-night space-y-1">
-                <p className="font-bold text-xs">{lbl} ({unit} ج)</p>
+                <p className="font-bold text-xs">{lbl} ({unit}{" "}{englishUiText("ج)", lang)}</p>
                 <div className="flex items-center justify-center gap-2">
                   <button type="button" onClick={() => fn(Math.max(0, val - 1))} className="h-11 w-11 rounded-full bg-white text-base font-bold shadow-sm dark:bg-night-2">-</button>
                   <span className="font-extrabold tabular-nums">{val}</span>
@@ -511,7 +512,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-mint-wash px-3 py-2 font-extrabold text-brand-ink dark:bg-brand/15 dark:text-mint">
-            <span>الإجمالي: {(paxReg * route.fare) + (paxSen * Math.max(4, Math.round(route.fare * 0.5))) + (paxDis * 5)} جنيه</span>
+            <span>{englishUiText("الإجمالي:", lang)}{" "}{(paxReg * route.fare) + (paxSen * Math.max(4, Math.round(route.fare * 0.5))) + (paxDis * 5)}{" "}{englishUiText("جنيه", lang)}</span>
             <button
               type="button"
               onClick={() => logTripExpense(ts('مترو: {from} ← {to}', {from: fromSt, to: toSt}), (paxReg * route.fare) + (paxSen * Math.max(4, Math.round(route.fare * 0.5))) + (paxDis * 5))}
@@ -557,23 +558,23 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
       {!!saved.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <p className="text-xs font-bold">{ts('مشاويرك المحفوظة:')}</p>
         {saved.map(t=><div key={t.id} onClick={()=>{haptic(8);setFromSt(t.from);setToSt(t.to)}} className="flex justify-between items-center rounded-2xl bg-paper p-3 text-xs cursor-pointer dark:bg-night active:scale-[0.99] transition-transform">
-          <span className="font-semibold">{t.from} ← {t.to} ({t.fare} ج · {arabicCount(t.count,STATION_COUNT)})</span>
+          <span className="font-semibold">{t.from} ← {t.to} ({t.fare}{" "}{englishUiText("ج ·", lang)}{" "}{arabicCount(t.count,STATION_COUNT)})</span>
           <button onClick={e=>{e.stopPropagation();const nx=saved.filter(x=>x.id!==t.id);setSaved(nx);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(nx))}catch{}}} aria-label={ts("حذف المشوار المحفوظ")} className="grid min-h-11 min-w-11 shrink-0 place-items-center text-slate-400 hover:text-red-600"><Trash2 size={14} aria-hidden="true"/></button>
         </div>)}
       </div>}
 
       {!!tripLogs.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2 text-xs">
         <div className="flex items-center justify-between">
-          <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> سجل مصاريف مشاويري ({arabicCount(tripLogs.length,TRIP_COUNT)})</span>
-          <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-extrabold text-brand-ink">الإجمالي: {totalLoggedSpend} ج.م</span>
+          <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/>{" "}{lang==='en' ? <>My trip expenses ({tripLogs.length})</> : <>سجل مصاريف مشاويري ({arabicCount(tripLogs.length,TRIP_COUNT)})</>}</span>
+          <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-extrabold text-brand-ink">{englishUiText("الإجمالي:", lang)}{" "}{totalLoggedSpend}{" "}{englishUiText("ج.م", lang)}</span>
         </div>
-        {tripLogArchive.count>0&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر {TRIP_LOG_LIMIT} رحلة محفوظة بالتفصيل؛ {arabicCount(tripLogArchive.count,TRIP_COUNT)} أقدم محسوبة في الإجمالي.</p>}
+        {tripLogArchive.count>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{englishUiText("آخر", lang)}{" "}{TRIP_LOG_LIMIT}{" "}{englishUiText("رحلة محفوظة بالتفصيل؛", lang)}{" "}{arabicCount(tripLogArchive.count,TRIP_COUNT)}{" "}{englishUiText("أقدم محسوبة في الإجمالي.", lang)}</p>}
         <div className="max-h-36 overflow-y-auto space-y-1">
           {tripLogs.map(lg=>(
             <div key={lg.id} className="flex items-center justify-between rounded-xl bg-paper px-3 py-1.5 dark:bg-night">
               <span className="font-semibold">{lg.label}</span>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-brand">{lg.cost} ج</span>
+                <span className="font-bold text-brand">{lg.cost}{" "}{englishUiText("ج", lang)}</span>
                 <button type="button" onClick={()=>{const nx=tripLogs.filter(x=>x.id!==lg.id);setTripLogs(nx);try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(nx))}catch{}
                   // Same reason as the basket: a row that only stops being here is a row the restore
                   // brings back. The delete has to reach the account as a tombstone, not as a gap.
@@ -593,7 +594,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             {/* The route name sat inside a 40px circle meant for an icon, so a long name spilled over the line
                 under it. It is a heading now, with the meta line under it. */}
             <h3 className="text-base font-extrabold text-nile dark:text-white">{BRT_ROUTE.name}</h3>
-            <p className="text-xs text-slate-500">{arabicCount(BRT_ROUTE.stations.length,STATION_COUNT)} في بياناتنا · طول المسار {BRT_ROUTE.lengthKm} كم · 24 ساعة على 3 دوريات (صفحة بوابة محافظة القاهرة، آخر تحديث على الصفحة: يونيو 2026، اتقرأت 09/12/2026)</p>
+            <p className="text-xs text-slate-500">{arabicCount(BRT_ROUTE.stations.length,STATION_COUNT)}{" "}{englishUiText("في بياناتنا · طول المسار", lang)}{" "}{BRT_ROUTE.lengthKm}{" "}{englishUiText("كم · 24 ساعة على 3 دوريات (صفحة بوابة محافظة القاهرة، آخر تحديث على الصفحة: يونيو 2026، اتقرأت 09/12/2026)", lang)}</p>
           </div>
           <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{brtFareRange}</span>
         </div>
@@ -601,10 +602,10 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
           <p className="font-extrabold text-nile dark:text-mint"><Calculator size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> {ts('حاسبة مسار وتذكرة الأتوبيس الترددي')}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select value={brtFrom} onChange={e=>setBrtFrom(e.target.value)} className="min-h-11 rounded-xl border border-softgray bg-white p-2 text-xs font-bold dark:border-night-line dark:bg-night-2">
-              {BRT_ROUTE.stations.map(s=><option key={s} value={s}>من: {s}</option>)}
+              {BRT_ROUTE.stations.map(s=><option key={s} value={s}>{englishUiText("من:", lang)}{" "}{s}</option>)}
             </select>
             <select value={brtTo} onChange={e=>setBrtTo(e.target.value)} className="min-h-11 rounded-xl border border-softgray bg-white p-2 text-xs font-bold dark:border-night-line dark:bg-night-2">
-              {BRT_ROUTE.stations.map(s=><option key={s} value={s}>إلى: {s}</option>)}
+              {BRT_ROUTE.stations.map(s=><option key={s} value={s}>{englishUiText("إلى:", lang)}{" "}{s}</option>)}
             </select>
           </div>
           {(BRT_ROUTE.stationHints?.[brtFrom]||BRT_ROUTE.stationHints?.[brtTo])&&<p className="text-xs text-slate-500">{[BRT_ROUTE.stationHints?.[brtFrom]&&ts('من {station}: {hint}', {station: brtFrom, hint: BRT_ROUTE.stationHints[brtFrom]}),BRT_ROUTE.stationHints?.[brtTo]&&ts('إلى {station}: {hint}', {station: brtTo, hint: BRT_ROUTE.stationHints[brtTo]})].filter(Boolean).join(' · ')}</p>}
@@ -612,9 +613,9 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-2.5 dark:bg-night-2">
               <div className="flex flex-wrap items-center gap-2">
                 {brtSolved.fare!=null
-                  ?<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">التذكرة: {brtSolved.fare} ج.م</span>
+                  ?<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{englishUiText("التذكرة:", lang)}{" "}{brtSolved.fare}{" "}{englishUiText("ج.م", lang)}</span>
                   :<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">{ts('التذكرة: راجع المحطة')}</span>}
-                <span className="font-bold">{arabicCount(brtSolved.count,STATION_COUNT)} · ~{brtSolved.minutes} دقيقة</span>
+                <span className="font-bold">{arabicCount(brtSolved.count,STATION_COUNT)} · ~{brtSolved.minutes}{" "}{englishUiText("دقيقة", lang)}</span>
               </div>
               {brtSolved.fare!=null&&<button type="button" onClick={()=>logTripExpense(ts('ترددي BRT: {from} ← {to}', {from: brtFrom, to: brtTo}),brtSolved.fare)} className="min-h-11 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{ts('+ سجل التكلفة')}</button>}
             </div>
@@ -651,10 +652,10 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
           const curNet=LRT_AND_MONORAIL.find(n=>n.id===lrtNet)||LRT_AND_MONORAIL[0]
           return <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select value={lrtFrom} onChange={e=>setLrtFrom(e.target.value)} className="min-h-11 rounded-xl border border-softgray bg-paper p-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {curNet.stations.map(s=><option key={s.name} value={s.name}>من: {fixHamza(s.name)}</option>)}
+              {curNet.stations.map(s=><option key={s.name} value={s.name}>{englishUiText("من:", lang)}{" "}{fixHamza(s.name)}</option>)}
             </select>
             <select value={lrtTo} onChange={e=>setLrtTo(e.target.value)} className="min-h-11 rounded-xl border border-softgray bg-paper p-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {curNet.stations.map(s=><option key={s.name} value={s.name}>إلى: {fixHamza(s.name)}</option>)}
+              {curNet.stations.map(s=><option key={s.name} value={s.name}>{englishUiText("إلى:", lang)}{" "}{fixHamza(s.name)}</option>)}
             </select>
           </div>
         })()}
@@ -663,9 +664,9 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper p-2.5 dark:bg-night">
               <div className="flex flex-wrap items-center gap-2">
                 {lrtSolved.fare===null
-                  ?<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">تعريفة {lrtSolved.operatorLabel} مش معلنة على صفحة رسمية</span>
-                  :<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">تذكرة {lrtSolved.operatorLabel}: {lrtSolved.fare} ج.م</span>}
-                <span className="font-bold">{arabicCount(lrtSolved.count,STATION_COUNT)} · ~{lrtSolved.minutes} دقيقة</span>
+                  ?<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">{lang==='en' ? <>Fare for {lrtSolved.operatorLabel} is not published on an official page</> : <>تعريفة {lrtSolved.operatorLabel} مش معلنة على صفحة رسمية</>}</span>
+                  :<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{englishUiText("تذكرة", lang)}{" "}{lrtSolved.operatorLabel}: {lrtSolved.fare}{" "}{englishUiText("ج.م", lang)}</span>}
+                <span className="font-bold">{arabicCount(lrtSolved.count,STATION_COUNT)} · ~{lrtSolved.minutes}{" "}{englishUiText("دقيقة", lang)}</span>
               </div>
               {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="min-h-11 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{ts('+ سجل التكلفة')}</button>}
             </div>
@@ -707,7 +708,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
         <NileBusCard/>
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>دليل المواقف الكبرى والميكروباصات ({arabicCount(fHubs.length,RECORD_COUNT)})</h3>
+            <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>{englishUiText("دليل المواقف الكبرى والميكروباصات (", lang)}{arabicCount(fHubs.length,RECORD_COUNT)})</h3>
           </div>
           <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('سجلات مرجعية قد تتكرر فيها أسماء المواقف، ومش ضمان لتشغيل الخطوط حاليًا. راجع المكان والخط قبل التحرك.')}</p>
           <input value={hubQ} onChange={e=>setHubQ(e.target.value)} placeholder={ts("ابحث باسم الموقف أو الوجهة...")} className="min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
@@ -715,11 +716,11 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             {hubCities.map(c=><button key={c} type="button" onClick={()=>{setHubCity(c);setHubCentre(ALL)}} className={'inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs font-bold '+(hubCity===c?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{c===ALL?c:`${c} · ${citySourced[c]||0}`}</button>)}
           </div>
           {centreList.length>1&&<select aria-label={ts("اختار المركز")} value={hubCentre} onChange={e=>setHubCentre(e.target.value)} className="min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold outline-none focus:border-brand dark:border-night-line dark:bg-night">
-            <option value={ALL}>كل المراكز ({centreList.length})</option>
+            <option value={ALL}>{englishUiText("كل المراكز (", lang)}{centreList.length})</option>
             {centreList.map(c=><option key={c} value={c}>{c}</option>)}
           </select>}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {fHubs.map((h,i)=><Fragment key={h.uiKey}>{groupByCentre&&(i===0||fHubs[i-1].centre!==h.centre)&&<div className="sm:col-span-2 mt-2 text-xs font-extrabold text-nile dark:text-white">{(h.centre||ts('بدون مركز'))} · {centreCount[h.centre||'']||1} موقف</div>}<div key={h.uiKey} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
+            {fHubs.map((h,i)=><Fragment key={h.uiKey}>{groupByCentre&&(i===0||fHubs[i-1].centre!==h.centre)&&<div className="sm:col-span-2 mt-2 text-xs font-extrabold text-nile dark:text-white">{(h.centre||ts('بدون مركز'))} · {centreCount[h.centre||'']||1}{" "}{englishUiText("موقف", lang)}</div>}<div key={h.uiKey} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-extrabold text-nile dark:text-white">{h.hub}</span>
                 <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand-ink">{h.locationLabel}</span>
@@ -727,14 +728,14 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               {h.place&&!placeAddsNothing(h.place,h.hub)&&<p className="text-xs font-semibold text-nile dark:text-slate-200">{h.place}</p>}
               {hubLabelClash.has(hubLabelKey(h))&&h.centre&&<p data-testid="hub-centre" className="text-xs font-semibold text-slate-600 dark:text-slate-300">{h.centre}</p>}
               {h.verification&&h.verification.source
-                ? <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">الخطوط: {(h.routes||[]).join(' · ')}</p>
+                ? <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{englishUiText("الخطوط:", lang)}{" "}{(h.routes||[]).join(' · ')}</p>
                 : <p className="text-xs text-slate-500 dark:text-slate-400 leading-5">{ts('مفيش مصدر رسمي للموقف ده لحد الآن، فالخطوط والاتجاهات مش معروضة.')}</p>}
               <div className="flex items-start justify-between gap-2 text-xs text-slate-500 pt-0.5">
                 <span className="min-w-0">{h.fareVerifiedAt?<>{ts('الأجرة:')} <strong className="text-brand">{h.fare}</strong></>:ts('الأجرة غير موثقة حالياً')}</span>
                 {h.verification&&h.verification.source&&h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">{ts('الاتجاهات ↗')}</a>}
               </div>
               {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&!(sharedSource&&h.verification&&h.verification.source===sharedSource.source)&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">{ts('بيانات الموقف مش من جهة رسمية — راجع المحطة قبل ما تتحرك.')}</p>}
-              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي · {arDate(h.contentEdit.sourceDate)}. راجع المحطة قبل التحرك.</p>}
+              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">{englishUiText("تعديل يدوي ·", lang)}{" "}{arDate(h.contentEdit.sourceDate)}{englishUiText(". راجع المحطة قبل التحرك.", lang)}</p>}
               {h.note&&h.verification&&h.verification.source&&!(sharedSource&&h.verification.source===sharedSource.source)&&<p className="text-xs text-slate-400">{h.note}</p>}
             </div></Fragment>)}
           </div>
@@ -745,7 +746,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>أتوبيسات النقل العام ومواصلات مصر ({arabicCount(allBuses.length,LINE_COUNT)})</h3>
+            <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>{englishUiText("أتوبيسات النقل العام ومواصلات مصر (", lang)}{arabicCount(allBuses.length,LINE_COUNT)})</h3>
             <p className="text-xs text-slate-500">{ts('الخطوط مرجعية، واللي ليه أجرة موثقة حديثة فوق. اتأكد من تشغيل الخط قبل التحرك.')}</p>
           </div>
           <input value={busQ} onChange={e=>setBusQ(e.target.value)} placeholder={ts("ابحث برقم الأتوبيس أو المنطقة...")} className="min-h-11 w-full sm:w-56 rounded-xl border border-line bg-paper px-3 py-1.5 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
@@ -911,7 +912,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
-          {icMissingFields(item).length>0&&<p data-testid="intercity-incomplete" className="rounded-xl bg-amber-50 px-2 py-1 text-xs font-bold leading-5 text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">بيانات ناقصة: {icMissingFields(item).join(' · ')} — الباقي على موقع الشركة.</p>}
+          {icMissingFields(item).length>0&&<p data-testid="intercity-incomplete" className="rounded-xl bg-amber-50 px-2 py-1 text-xs font-bold leading-5 text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">{englishUiText("بيانات ناقصة:", lang)}{" "}{icMissingFields(item).join(' · ')}{" "}{englishUiText("— الباقي على موقع الشركة.", lang)}</p>}
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{ts('اتعدّلت يدويًا ولسه ما اتأكدتش ·')} <bdi>{arDate(item.contentEdit.sourceDate)}</bdi>{ts('. مش تأكيد سعر أو مقاعد أو جدول دائم.')}</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">{ts('نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.')}</p>}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             {/* The number leads and its provenance sits under it in grey: a person reads «كام» first, then
@@ -922,7 +923,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
                   {/* The note prints without its parentheses: a wrapped parenthetical in an RTL line puts the
                       opening bracket at one edge and the closing one at the other, which reads as broken text.
                       A short qualifier and the day it priced need no brackets. */}
-                  <p data-testid="intercity-fare-note" className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{fd.note.replace(/^\(|\)$/g,'')}{isValidHttpsUrl(item.sourceUrl)?null:<>{' '}· اتقرأت <bdi dir="auto">{arDate(item.fareVerifiedAt)}</bdi></>}</p>
+                  <p data-testid="intercity-fare-note" className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{fd.note.replace(/^\(|\)$/g,'')}{isValidHttpsUrl(item.sourceUrl)?null:<>{' '}{englishUiText("· اتقرأت", lang)}{" "}<bdi dir="auto">{arDate(item.fareVerifiedAt)}</bdi></>}</p>
                   {item.fareDetail?<details className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     <summary className="min-h-11 cursor-pointer font-bold">{ts('تفاصيل الدرجات')}</summary>
                     <p data-testid="intercity-fare-detail" className="mt-1 leading-5">{item.fareDetail}</p>
@@ -1024,7 +1025,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
       {mapRoute&&mapRoute.missing.length>0&&<p data-testid="metro-map-unmarked" className="text-center text-xs leading-5 text-amber-300">{ts('الرسمة مش بتحدد كل المحطات، فالمسار مرسوم على المحطات اللي عليها علامة بس.')}</p>}
       {mapRoute&&mapRoute.line4&&<p data-testid="metro-map-line4" className="text-center text-xs leading-5 text-amber-300">{ts('الرسمة دي مش فيها الخط الرابع.')}</p>}
     </div>,document.body)}
-    <p className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.{onOpenSources?<> <button type="button" onClick={onOpenSources} className="font-bold text-brand underline">{ts('المصادر')}</button></>:null}</p>
+    <p className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">{englishUiText("الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.", lang)}{onOpenSources?<> <button type="button" onClick={onOpenSources} className="font-bold text-brand underline">{ts('المصادر')}</button></>:null}</p>
   </div>
 }
 

@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { useId, useState } from 'react'
 import { getSavedLang } from '../utils/i18nData'
 import { trEn } from '../utils/i18nContent'
@@ -46,7 +47,7 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
         {legs.map((leg, index) => {
           const style = METRO_LINE_STYLE[leg.line] || METRO_LINE_STYLE.line1
           return <li key={`${leg.line}-${index}`} className="rf-route-step" style={{ animationDelay: `${Math.min(index,9)*70}ms` }}>
-            {index > 0 && <div className="mb-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"><ArrowDown size={15} className="mt-1 shrink-0"/><p>{ts('بدّل في')} <strong>{leg.stations[0]}</strong> {ts('إلى')} <strong>{style.label}</strong>: امشِ للمنصة التانية، استنى القطر الجاي، والتذكرة اللي فوق سعرها للمشوار كله مش لكل خط.</p></div>}
+            {index > 0 && <div className="mb-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"><ArrowDown size={15} className="mt-1 shrink-0"/><p>{ts('بدّل في')} <strong>{leg.stations[0]}</strong> {ts('إلى')} <strong>{style.label}</strong>{englishUiText(": امشِ للمنصة التانية، استنى القطر الجاي، والتذكرة اللي فوق سعرها للمشوار كله مش لكل خط.")}</p></div>}
             <div className="rounded-2xl border border-line p-3 dark:border-night-line">
               <div className="mb-3 flex items-center justify-between gap-2"><span className={'rounded-lg px-2.5 py-1 text-xs font-extrabold ' + style.badge}>{index + 1} · {style.label}</span><span className="text-xs text-slate-500">{index === 0 ? ts('ابدأ من هنا') : ts('بعد التبديل')}</span></div>
               <ol className="relative me-1 space-y-0 border-s-[3px] ps-4" style={{ borderColor: style.color }}>

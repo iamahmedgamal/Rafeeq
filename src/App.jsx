@@ -1,3 +1,4 @@
+import { englishUiText } from './utils/englishUiText.js'
 import {privacyIdentity,privacySections} from './privacyCopy.js'
 import {ticketKindLabel} from './utils/ticketLabels.js'
 import {arDate} from './utils/dateFormat.js'
@@ -301,14 +302,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
           <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
           {(()=>{const fr=tripFeeRows(f,t.feePicked===false&&feesOf(s,v).length>1);return <>
-            <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?ts('مش محسوبة للحالة المحذوفة'):ts('{done} من {total}', {done: done, total: uncond.length})}</p>
-            <p data-testid="trip-fee-amount" className="text-xs text-slate-500">الرسوم: {fr&&fr.amount?fr.amount:ts('غير معلنة')}{fr&&fr.tag?` · ${fr.tag}`:''}</p>
-            {fr&&fr.variant&&<p data-testid="trip-fee-category" className="text-xs text-slate-500">الفئة: {fr.variant}{fr.defaultVariant?ts(' (الافتراضية)'):''}</p>}
+            <p className="text-xs text-slate-500">{englishUiText("الأوراق:", lang)}{" "}{v?.removedVariant?ts('مش محسوبة للحالة المحذوفة'):ts('{done} من {total}', {done: done, total: uncond.length})}</p>
+            <p data-testid="trip-fee-amount" className="text-xs text-slate-500">{englishUiText("الرسوم:", lang)}{" "}{fr&&fr.amount?fr.amount:ts('غير معلنة')}{fr&&fr.tag?` · ${fr.tag}`:''}</p>
+            {fr&&fr.variant&&<p data-testid="trip-fee-category" className="text-xs text-slate-500">{englishUiText("الفئة:", lang)}{" "}{fr.variant}{fr.defaultVariant?ts(' (الافتراضية)'):''}</p>}
           </>})()}
           <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand-ink dark:text-mint">{ts('افتح')}</button><button onClick={()=>{setTrips(x=>x.filter(y=>y.k!==t.k));import('./utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[t],'rfq_trips')).catch(()=>{})}} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{ts('شيل')}</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
-        <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?ts('إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة'):<>إجمالي الرسوم المتوقعة: {total} ج.م{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIP_COUNT)}`:''}</>}</p>
+        <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?ts('إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة'):<>{englishUiText("إجمالي الرسوم المتوقعة:", lang)}{" "}{total}{" "}{englishUiText("ج.م", lang)}{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIP_COUNT)}`:''}</>}</p>
         <p className="text-slate-500">{rows.some(r=>r.feePicked)?ts('الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.'):ts('الرقم تقديري على الفئة الافتراضية، والأسعار بتتغير فراجعها قبل الدفع.')}</p>
         <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?ts('مش محسوب للحالة المحذوفة'):total+ts(' ج.م'))+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?ts('غير متاحة للحالة المحذوفة'):Object.keys(missing).length?Object.keys(missing).join(ts('، ')):ts('كل الأوراق جاهزة'))+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:ts('مشاويري من رفيق'),text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>{ts('مشاركة مشواري واتساب')}</button>
         <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?ts('الأوراق الناقصة: غير متاحة للحالة المحذوفة'):ts('الأوراق الناقصة ({count})', {count: Object.keys(missing).length})}</p>
@@ -450,7 +451,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
               {showTotal&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-nile dark:text-mint">{extraDocsFee>0?ts('إجمالي تقديري (الإجراء + أوراق ناقصة):'):ts('إجمالي تقديري:')}</span>
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}{extraDocsFee===0&&feeTagNow&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{feeTagNow}</span>}</span>
-                {extraDocsFee>0&&<p data-testid="service-total-breakdown" className="basis-full text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">الرسم {formatFeeRange(est.base)} + أوراق ناقصة {formatFeeRange(est.extra)}</p>}
+                {extraDocsFee>0&&<p data-testid="service-total-breakdown" className="basis-full text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">{englishUiText("الرسم", lang)}{" "}{formatFeeRange(est.base)}{" "}{englishUiText("+ أوراق ناقصة", lang)}{" "}{formatFeeRange(est.extra)}</p>}
               </div>}
             </>
           })()}
@@ -464,7 +465,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             return <section data-testid="service-docs" aria-label={ts("الورق المطلوب")} className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-nile dark:text-white">{ts('الورق المطلوب')}</h3>
-                <span className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {main.length}</span>
+                <span className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs}{" "}{englishUiText("من", lang)}{" "}{main.length}</span>
               </div>
               <ul className="divide-y divide-slate-100 dark:divide-night-line">
                 {main.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
@@ -485,7 +486,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
               </ul>
               {!!(cur.docsSource||'').trim()&&<p data-testid="service-docs-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('مصدر القايمة: ')}{cur.docsSource}</p>}
               {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':ts('المصدر: '))}{n.title}{lang==='en'?' on ':ts(' · آخر مراجعة ')}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
-              {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">أوراق زيادة لحالتك ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
+              {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">{englishUiText("أوراق زيادة لحالتك (", lang)}{extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
                   <button type="button" aria-pressed={r.checked} aria-label={ts('علّم على الورقة')} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-h-11 min-w-11 shrink-0 items-start justify-center pt-1">
                     {r.checked
                       ?<span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
@@ -499,7 +500,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                     <ChevronLeft size={14} className="mt-1 shrink-0 text-slate-400 dark:text-slate-500"/>
                   </button>
                 </li>)}</ul></details>}
-              {depRows.length>0&&<details data-testid="service-docs-deps" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">محتاج ورق تاني الأول؟ ({depRows.length})</summary><div className="mt-2 space-y-1">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('افتحها')}</button></div>)}</div></details>}
+              {depRows.length>0&&<details data-testid="service-docs-deps" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">{englishUiText("محتاج ورق تاني الأول؟ (", lang)}{depRows.length})</summary><div className="mt-2 space-y-1">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">{englishUiText("محتاج", lang)}{" "}{d.name}{englishUiText("؟ اعملها الأول", lang)}</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">{ts('افتحها')}</button></div>)}</div></details>}
             </section>})()}
 
           {!ds.length&&<p data-testid="docs-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{docsNotice(cur,v)}</p>}
@@ -538,9 +539,9 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   {sn.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
             {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}
-            {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة لسه ما اتأكدتش من مصدر رسمي: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{ts('مصدر الملاحظة')}</a>{ts('. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.')}</p>}
-            {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:ts('اسم الخدمة'),online:ts('طريقة التقديم'),docs:ts('الأوراق'),steps:ts('الخطوات'),fees:ts('الرسوم'),link:ts('الرابط'),note:ts('الملاحظة'),source:ts('المصدر')}[k]||k)).join(ts('، '))}.</p>}
-            {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر:')} <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
+            {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">{englishUiText("ملاحظة لسه ما اتأكدتش من مصدر رسمي:", lang)}{" "}{cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{ts('مصدر الملاحظة')}</a>{ts('. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.')}</p>}
+            {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">{englishUiText("فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش:", lang)}{" "}{(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:ts('اسم الخدمة'),online:ts('طريقة التقديم'),docs:ts('الأوراق'),steps:ts('الخطوات'),fees:ts('الرسوم'),link:ts('الرابط'),note:ts('الملاحظة'),source:ts('المصدر')}[k]||k)).join(ts('، '))}.</p>}
+            {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر:')} <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a>{" "}{englishUiText("(تاريخ", lang)}{" "}{v.logisticsSource.date}{englishUiText("). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.", lang)}</p>}
             {/* 10 Dec, Ahmed (item 13): no row carries the word «المصدر» beside it any more. The disclosure that the content
     was edited stays; where it came from lives on the sources page. */}
                   {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('محتوى معدّل من فريق رفيق.')}</p>}
@@ -592,7 +593,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
               dark band on a 360 screen, so the row read as a broken control. They now share the row like a two-up switch. */}
           <div className="sticky top-0 z-10 flex items-center gap-1.5 bg-paper/95 px-1 py-1 backdrop-blur dark:bg-night/95">
             <span data-testid="service-cat-current" className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center overflow-hidden whitespace-nowrap rounded-2xl bg-brand px-2 py-2 text-center text-xs font-bold leading-4 text-white">{cat}</span>
-            <button type="button" data-testid="service-cats-toggle" aria-expanded={catOpen} aria-controls="service-cats-panel" onClick={()=>setCatOpen(o=>!o)} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-2xl bg-slate-100 px-2 py-2 text-center text-xs font-bold leading-4 dark:bg-slate-700">التصنيفات ({cats.length})</button>
+            <button type="button" data-testid="service-cats-toggle" aria-expanded={catOpen} aria-controls="service-cats-panel" onClick={()=>setCatOpen(o=>!o)} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-2xl bg-slate-100 px-2 py-2 text-center text-xs font-bold leading-4 dark:bg-slate-700">{englishUiText("التصنيفات (", lang)}{cats.length})</button>
           </div>
           {catOpen&&<div id="service-cats-panel" data-testid="service-cats-panel" className="flex flex-wrap gap-1.5 px-1 pb-0.5">{cats.map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>{setCat(c);setCatOpen(false)}} className={'rf-tap min-h-11 rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>}
         </div>})()}
@@ -674,7 +675,7 @@ function PfSheet({open,onClose,title,children}){
   return createPortal(<div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/45 sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
     <div ref={panelRef} tabIndex={-1} onClick={e=>e.stopPropagation()} className="rf-sheet-up max-h-[88vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[26px] bg-white px-4 pb-8 pt-3 dark:bg-night-2 sm:rounded-[26px]">
       <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-slate-200 dark:bg-night-line sm:hidden"/>
-      <div className="sticky -top-3 z-10 -mx-4 mb-3 flex items-center justify-between bg-white px-4 py-2 dark:bg-night-2"><h2 className="text-base font-bold text-nile dark:text-white">{title}</h2><button type="button" onClick={onClose} aria-label="إغلاق" className="grid h-9 w-9 place-items-center rounded-full bg-paper text-slate-500 dark:bg-night dark:text-slate-300"><X size={17}/></button></div>
+      <div className="sticky -top-3 z-10 -mx-4 mb-3 flex items-center justify-between bg-white px-4 py-2 dark:bg-night-2"><h2 className="text-base font-bold text-nile dark:text-white">{title}</h2><button type="button" onClick={onClose} aria-label={englishUiText("إغلاق")} className="grid h-9 w-9 place-items-center rounded-full bg-paper text-slate-500 dark:bg-night dark:text-slate-300"><X size={17}/></button></div>
       {children}
     </div>
   </div>,document.body)
@@ -978,7 +979,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
           const proLabel=/تجريب|trial/i.test(String(profPackage||''))&&proUntil?homeProfileText(lang, "تجربة حتى {proUntil}", {proUntil: (proUntil)}):''
           return <div className="border-b border-line px-4 py-3 dark:border-night-line">
             <p className="mb-1.5 text-[12px] font-bold text-slate-500 dark:text-slate-400">{en?'Badges':homeProfileText(lang, "الشارات")}</p>
-            {!earned.length&&<p className="mb-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">الشارة الجاية: {BADGE_DEFS[nextUp].label} · <span dir="ltr">{progressOf(nextUp)}</span></p>}
+            {!earned.length&&<p className="mb-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">{homeProfileText(lang, "الشارة الجاية:")}{" "}{BADGE_DEFS[nextUp].label} · <span dir="ltr">{progressOf(nextUp)}</span></p>}
             <div className="flex flex-wrap gap-1.5">{earned.map(b=><span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}{!!earned.length&&locked.map(b=><span key={b} title={BADGE_DEFS[b].label+homeProfileText(lang, " — لسه")} className="rounded-full border border-dashed border-line px-2 py-0.5 text-xs font-bold text-slate-500 dark:border-night-line dark:text-slate-400">{BADGE_DEFS[b].label} · <span dir="ltr">{progressOf(b)}</span></span>)}{proLabel&&<span className="rounded-full bg-nile px-2 py-0.5 text-xs font-bold text-brass dark:bg-brass dark:text-nile">{proLabel}</span>}</div>
           </div>
         })()}
@@ -1192,7 +1193,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
             })}
           </div>
         </div>
-        <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400">مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً. {advicePolicy.enabled?homeProfileText(lang, "النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى {advicePolicy_maxPerDay} في اليوم.", {advicePolicy_maxPerDay: (advicePolicy.maxPerDay)}):homeProfileText(lang, "النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.")}</p>
+        <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400">{homeProfileText(lang, "مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً.")}{" "}{advicePolicy.enabled?homeProfileText(lang, "النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى {advicePolicy_maxPerDay} في اليوم.", {advicePolicy_maxPerDay: (advicePolicy.maxPerDay)}):homeProfileText(lang, "النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.")}</p>
         <div>
           <p className="mb-2 text-[12px] font-semibold text-slate-500">{homeProfileText(lang, "ساعات الهدوء للنصائح")}</p>
           <PfSegment value={nprefs.quietHours?.enabled===false?'off':'on'} onChange={v=>updPref({...nprefs,quietHours:{...(nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours),enabled:v==='on'}})} options={[['on',homeProfileText(lang, "مفعّلة")],['off',homeProfileText(lang, "مقفولة")]]}/>
@@ -1583,7 +1584,7 @@ function Tour({onClose}){
   const tx=uiTextMap(usePublishedConfig('appContent',normalizeAppContent))
   return <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5">
     <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-night-2">
-      <p className="mb-1 text-xs font-bold text-emerald">جولة سريعة (الخطوة {step+1} من {TOUR_STEPS.length})</p>
+      <p className="mb-1 text-xs font-bold text-emerald">{englishUiText("جولة سريعة (الخطوة")}{" "}{step+1}{" "}{englishUiText("من")}{" "}{TOUR_STEPS.length})</p>
       <h3 className="mb-2 text-lg font-bold">{cur.t}</h3>
       <p className="mb-5 text-sm leading-7 text-slate-600 dark:text-slate-300">{cur.d}</p>
       <div className="flex items-center justify-between gap-2">
@@ -2157,7 +2158,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
     // the middle of two large empty bands, and the one action is the app's green.
     return <div className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col justify-center bg-[#091D20] p-4 text-right" dir="rtl">
       <div className="flex justify-start">
-        <button type="button" onClick={handleDisclaimerAgree} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-bold text-slate-300">تخطّي</button>
+        <button type="button" onClick={handleDisclaimerAgree} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-bold text-slate-300">{englishUiText("تخطّي", lang)}</button>
       </div>
       <div className="mt-2 rounded-[28px] border border-white/10 bg-white/5 p-6">
         <div>
@@ -2169,13 +2170,13 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
           <div className="flex justify-center gap-1.5">{slides.map((_,i)=><span key={i} className={'h-2 rounded-full transition-all '+(onbStep===i?'w-6 bg-brand':'w-2 bg-white/20')}/>)}</div>
           <div className="mt-4 flex gap-2">
             {onbStep<2
-              ?<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={()=>setOnbStep(s=>s+1)}>التالي</button>
-              :<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={handleDisclaimerAgree}>موافق، يلا بينا</button>}
+              ?<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={()=>setOnbStep(s=>s+1)}>{englishUiText("التالي", lang)}</button>
+              :<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={handleDisclaimerAgree}>{englishUiText("موافق، يلا بينا", lang)}</button>}
           </div>
         </div>
       </div>
       {/* Ahmed, 8 Dec: the legal line sat inside the promise. It stands alone now, under the card. */}
-      <p className="mt-3 text-center text-xs leading-6 text-slate-400">رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.</p>
+      {lang==='en' ? <p className="mt-3 text-center text-xs leading-6 text-slate-400">{englishUiText("رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.", lang)}</p> : <p className="mt-3 text-center text-xs leading-6 text-slate-400">رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.</p>}
     </div>
   }
 
@@ -2268,7 +2269,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
     <SyncNotice lang={lang}/>
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
-      <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>
+      <button onClick={()=>setPushBanner(null)} aria-label={englishUiText("إغلاق", lang)}><X size={16}/></button>
     </div>}
 
     {appUpdate&&appUpdate.mode==='optional'&&<div className="mb-4 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
@@ -2307,36 +2308,36 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
         <p className="text-sm font-bold text-nile dark:text-white">{liveNotice.title}</p>
         {liveNotice.body?<p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-slate-300">{liveNotice.body}</p>:null}
       </button>
-      <button type="button" aria-label="إغلاق" onClick={()=>setLiveNotice(null)} className="rf-hit shrink-0 rounded-lg p-1 text-slate-400"><X size={15}/></button>
+      {lang==='en' ? <button type="button" aria-label={englishUiText("إغلاق", lang)} onClick={()=>setLiveNotice(null)} className="rf-hit shrink-0 rounded-lg p-1 text-slate-400"><X size={15}/></button> : <button type="button" aria-label="إغلاق" onClick={()=>setLiveNotice(null)} className="rf-hit shrink-0 rounded-lg p-1 text-slate-400"><X size={15}/></button>}
     </div>}
 
     {pushPrompt&&pushAllowed&&!themeIntro&&tab==='worship'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-      <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>خليك على علم — من غير ما تفتح رفيق</h3>
-      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'</p>
+      <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>{englishUiText("خليك على علم — من غير ما تفتح رفيق", lang)}</h3>
+      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{englishUiText("'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'", lang)}</p>
       <div className="flex gap-2">
         <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{pushBusy?'جاري التفعيل...':'اسمح بالإشعارات'}</button>
-        <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
+        <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">{englishUiText("مش دلوقتي", lang)}</button>
       </div>
       {pushStatus&&<p role="status" className="mt-2 text-xs font-semibold leading-5 text-brand dark:text-mint">{pushStatus}</p>}
     </div>}
 
     {pushDeniedHelp&&!themeIntro&&tab==='worship'&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
       <div className="flex items-start justify-between gap-2">
-        <p className="font-bold">الإشعارات مقفولة على موبايلك</p>
+        <p className="font-bold">{englishUiText("الإشعارات مقفولة على موبايلك", lang)}</p>
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
       </div>
-      <p className="mt-1">من غير إذن الإشعارات، الصلاة والأذكار وتذكير صيام بكرة مش هيوصلوك وانت مش فاتح التطبيق. باقي رفيق شغال عادي زي ما هو. لو عايز تفعّلها: إعدادات الموبايل &gt; التطبيقات &gt; رفيق &gt; الإشعارات (أو إعدادات الموقع في المتصفح)، أو من هنا في أي وقت.</p>
+      <p className="mt-1">{englishUiText("من غير إذن الإشعارات، الصلاة والأذكار وتذكير صيام بكرة مش هيوصلوك وانت مش فاتح التطبيق. باقي رفيق شغال عادي زي ما هو. لو عايز تفعّلها: إعدادات الموبايل > التطبيقات > رفيق > الإشعارات (أو إعدادات الموقع في المتصفح)، أو من هنا في أي وقت.", lang)}</p>
       <p className="mt-1">{isNative()?'التنبيهات جوّه التطبيق هتفضل شغالة وانت فاتحه.':'ولو المتصفح مش بيدعم إشعارات الخلفية، هتفضل التنبيهات جوّه التطبيق بس وانت فاتحه.'}</p>
-      {isNative()&&<button type="button" onClick={()=>{openNotificationSettings();setPushDeniedHelp(false);ls.set('push_denied_seen','1')}} className="mt-2 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-amber-200 dark:text-amber-950">افتح إعدادات الإشعارات</button>}
+      {isNative()&&<button type="button" onClick={()=>{openNotificationSettings();setPushDeniedHelp(false);ls.set('push_denied_seen','1')}} className="mt-2 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-amber-200 dark:text-amber-950">{englishUiText("افتح إعدادات الإشعارات", lang)}</button>}
     </div>}
 
-    {popup&&!themeIntro&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
+    {popup&&!themeIntro&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">{englishUiText("تمام", lang)}</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-[60] flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
       <form onSubmit={async e=>{e.preventDefault();if(unameBusy||unameCancelBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){rememberReferral(globalThis.localStorage,unameRef);claimPendingReferral({storage:globalThis.localStorage,claim:code=>claimReferralCode(code,tok)}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(failureText(er, 'ar'))}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
-          <button type="button" onClick={dismissNeedUname} disabled={unameCancelBusy} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-50 dark:hover:bg-night"><X size={16}/></button>
+          <button type="button" onClick={dismissNeedUname} disabled={unameCancelBusy} aria-label={englishUiText("إلغاء", lang)} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-50 dark:hover:bg-night"><X size={16}/></button>
         </div>
         <p className="text-xs leading-5 text-slate-500 dark:text-slate-300">{lang==='en'?`Choose an avatar and confirm your unique @username (min. ${Number(remoteCfg?.minUsernameLen)||5} characters) to finish signing in:`:`اختار شكل شخصيتك وأكّد اسم المستخدم الفريد (@username — ${Number(remoteCfg?.minUsernameLen)||5} حروف على الأقل) لإتمام تسجيل الدخول:`}</p>
         <div className="grid grid-cols-4 gap-2 max-h-36 overflow-y-auto rounded-2xl bg-paper p-2 dark:bg-night">
@@ -2381,10 +2382,10 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
 
     <SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>
     </div>
-    <PfSheet open={themeIntro} onClose={closeThemeIntro} title="مظهر التطبيق">
-      <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">رفيق فاتح أو غامق أو AMOLED أو تلقائي. التلقائي بيمشي على إعداد موبايلك، يعني غامق لو موبايلك غامق. تقدر تغيّره في أي وقت من «حسابي».</p>
+    <PfSheet open={themeIntro} onClose={closeThemeIntro} title={englishUiText("مظهر التطبيق", lang)}>
+      <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{englishUiText("رفيق فاتح أو غامق أو AMOLED أو تلقائي. التلقائي بيمشي على إعداد موبايلك، يعني غامق لو موبايلك غامق. تقدر تغيّره في أي وقت من «حسابي».", lang)}</p>
       <div className="mb-3"><PfSegment value={theme} onChange={setTheme} options={[['light','فاتح',Sun],['dark','غامق',Moon],['amoled','AMOLED',Moon],['system','تلقائي',SunMoon]]}/></div>
-      <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">تمام</button>
+      <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">{englishUiText("تمام", lang)}</button>
     </PfSheet>
     <main id="app-content" tabIndex={-1}>
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter" data-m-dir={pageDir}>{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&!themeIntro&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<LazySection lang={lang} text={lang==='en'?'Loading...':'جاري تحميل القسم...'}>
@@ -2421,7 +2422,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
     </main>
     </div>
 
-    {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
+    {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">{englishUiText("اضغط رجوع مرة تانية لإغلاق التطبيق", lang)}</div></div>}
     <ConfirmHost/>
     {/* The mark's shelf: an opaque strip the scroller ends above, so the mark has a place of its own instead of
         sitting on top of a card. Drawn only when the mark is, and it leaves with the mark while a keyboard is up. */}

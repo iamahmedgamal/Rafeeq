@@ -358,7 +358,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               «الدولار النهارده» rather than «سعر الدولار النهارده» because this end now shares the line with the
               place: at 320 the longer label left the two ends 2dp of air between them. */}
           <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">{homeRateMissing?homeProfileText(lang, "سعر الدولار مش منشور"):homeRateDay?homeProfileText(lang, "آخر سعر منشور"):homeProfileText(lang, "الدولار النهارده")}</span>
-          {homeRate&&<span className="shrink-0 text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>}
+          {homeRate&&<span className="shrink-0 text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>{lang==='en' ? <>= {LRI}{homeRate}{PDI} EGP</> : <>= {LRI}{homeRate}{PDI} ج.م</>}</span>}
           {homeRateDay&&<span className="shrink-0 text-[12.5px] font-normal leading-4" style={{color:'rgb(var(--c-brand-2nd-ink))'}}>· {homeRateDay}</span>}
         </button>}
       </div>}

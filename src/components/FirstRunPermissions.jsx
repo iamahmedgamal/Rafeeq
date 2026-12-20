@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 // First-open permissions screen: GPS + notifications + a Google account for sync, plus a
 // battery-exemption pointer. Shows once (rfq_perms_done flag) and can be skipped; every grant
 // stays changeable later from the profile. Battery uses a settings deep link only — Play policy
@@ -194,7 +195,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar', initialStep 
               the step on the right. Muse caught the reversed counter in the screenshot. */}
           {step > 0 && (en
             ? <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>of</span><bdi>2</bdi></span>
-            : <span dir="rtl" className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>من</span><bdi>2</bdi></span>)}
+            : <span dir="rtl" className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>{englishUiText("من", lang)}</span><bdi>2</bdi></span>)}
         </div>}
         <div className="px-6 pb-2 pt-2">
         {step === 0 ? <>

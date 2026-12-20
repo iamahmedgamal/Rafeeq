@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { useRef, useState } from 'react'
 import { createDataBackup, restoreDataBackup } from '../utils/dataBackup'
 import { askConfirm } from '../utils/askConfirm'
@@ -43,8 +44,8 @@ export default function DataBackupCard({ lang = 'ar' }) {
       <input type="password" aria-label={en ? "Backup password" : "كلمة سر النسخة"} autoComplete="off" value={pass} onChange={e => setPass(e.target.value)} placeholder={en ? 'Backup password' : 'كلمة سر النسخة'} className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-[13px] dark:border-night dark:bg-night" />
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en ? 'At least 6 letters or digits.' : '6 حروف أو أرقام على الأقل.'}</p>
       <div className="flex gap-2">
-        <button type="button" disabled={busy || !pass} onClick={save} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-brand text-[12px] font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">احفظ نسخة</button>
-        <button type="button" disabled={busy || !pass} onClick={() => fileRef.current?.click()} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-paper text-[12px] font-bold text-brand disabled:opacity-50 dark:bg-night">استرجع من ملف</button>
+        <button type="button" disabled={busy || !pass} onClick={save} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-brand text-[12px] font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{englishUiText("احفظ نسخة", lang)}</button>
+        <button type="button" disabled={busy || !pass} onClick={() => fileRef.current?.click()} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-paper text-[12px] font-bold text-brand disabled:opacity-50 dark:bg-night">{englishUiText("استرجع من ملف", lang)}</button>
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={restore} />
       </div>
       {msg && <p role="status" className="text-xs font-bold text-brand">{msg}</p>}

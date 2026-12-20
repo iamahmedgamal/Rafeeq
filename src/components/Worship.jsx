@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import SourcesLink from './SourcesLink'
 import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
 import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
@@ -1277,7 +1278,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       <div ref={tafsirDialog} role="dialog" aria-modal="true" aria-labelledby="tafsir-title" tabIndex={-1} onClick={e => e.stopPropagation()} className="rf-sheet-panel flex max-h-[84vh] w-full max-w-xl flex-col rounded-t-3xl bg-white p-4 shadow-2xl dark:bg-night-2 sm:rounded-3xl space-y-3">
         <div className="flex items-center justify-between gap-2 border-b border-softgray pb-2.5 dark:border-night-line">
           <div>
-            <h3 id="tafsir-title" className="text-sm font-extrabold text-nile dark:text-mint"><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تفسير آيات صفحة {page} ({curSurahName})</h3>
+            <h3 id="tafsir-title" className="text-sm font-extrabold text-nile dark:text-mint"><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/>{" "}{englishUiText("تفسير آيات صفحة", lang)}{" "}{page} ({curSurahName})</h3>
             <p className="text-xs text-slate-500">{wt("اضغط على أي آية للاستماع لتلاوتها مباشرة بصوت القارئ المختار")}</p>
           </div>
           <button onClick={() => setTafsirOpen(false)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night"><X size={16} /></button>
@@ -1295,18 +1296,18 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             ))}
           </div>
           <div className="flex items-center gap-1">
-            <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">ص {Math.max(1, page - 1)}</button>
-            <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">ص {Math.min(604, page + 1)}</button>
+            <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">{englishUiText("ص", lang)}{" "}{Math.max(1, page - 1)}</button>
+            <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">{englishUiText("ص", lang)}{" "}{Math.min(604, page + 1)}</button>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto space-y-2.5 pr-1">
           {loadingTafsir ? (
-            <p className="py-8 text-center text-xs text-slate-500">جاري تحميل تفسير الصفحة {page}...</p>
+            <p className="py-8 text-center text-xs text-slate-500">{englishUiText("جاري تحميل تفسير الصفحة", lang)}{" "}{page}...</p>
           ) : tafsirData.length ? (
             tafsirData.map((item, idx) => (
               <div key={`${item.sura}_${item.n}_${idx}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand-ink dark:text-mint">{item.surahName} · آية {item.n}</span>
+                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand-ink dark:text-mint">{item.surahName}{" "}{englishUiText("· آية", lang)}{" "}{item.n}</span>
                   <button
                     type="button"
                     onClick={() => playSpecificAyah({ sura: item.sura, n: item.n, surah: item.surahName }, idx, 'ayah')}
@@ -1383,7 +1384,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 because at 360px it was the part that pushed the page number into an ellipsis. */}
             <div className="min-w-0 flex-1 text-center truncate px-0" title={wt("{surah} · صفحة {page} · الجزء {juz}", {surah: (curSurahName), page: (page), juz: (curJuz)})}>
               <span className={'text-xs font-extrabold ' + (darkShell ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
-              <span className={'mx-1 text-xs ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>· ص {page}</span>
+              <span className={'mx-1 text-xs ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>{englishUiText("· ص", lang)}{" "}{page}</span>
             </div>
             <div className="flex shrink-0 items-center gap-0.5">
               {/* The label names the view that is showing, not the one a tap would give. Two buttons in this row both
@@ -1438,7 +1439,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           {loadingPage && !activeImgSrc ? (
             <div className="text-center space-y-2">
               <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
-              <p className={'text-xs font-bold ' + (darkShell ? 'text-white/70' : 'text-slate-500')}>جاري تحميل صفحة {page} من مصحف المدينة...</p>
+              <p className={'text-xs font-bold ' + (darkShell ? 'text-white/70' : 'text-slate-500')}>{englishUiText("جاري تحميل صفحة", lang)}{" "}{page}{" "}{englishUiText("من مصحف المدينة...", lang)}</p>
             </div>
           ) : !svgFailed && !showAyahOverlay && activeImgSrc ? (
             <div
@@ -1480,8 +1481,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           ) : pageMeta?.ayahs?.length ? (
             <div className={'mx-auto max-h-full overflow-y-auto max-w-xl rounded-2xl border-2 p-4 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : dim ? 'border-brass-deep/50 bg-[#E7DCC4]' : 'border-brass-deep/50 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
               <div className={'mb-2 flex items-center justify-between rounded-xl border px-3 py-1 text-xs font-bold ' + (night ? 'border-mint/20 bg-white/5 text-mint' : dim ? 'border-brass-deep/40 bg-[#EFE3C8] text-nile' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>
-                <span>{curSurahName} (اضغط مطولاً على أي آية لتشغيل تلاوتها)</span>
-                <span>ص {page}</span>
+                <span>{curSurahName}{" "}{englishUiText("(اضغط مطولاً على أي آية لتشغيل تلاوتها)", lang)}</span>
+                <span>{englishUiText("ص", lang)}{" "}{page}</span>
               </div>
               <p className={'text-lg leading-[2.3] ' + (night ? 'text-[#E8F0EE]' : 'text-[#1A1A1A]')}>
                 {pageMeta.ayahs.map((a, i) => (
@@ -1644,11 +1645,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           {showTools && <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-bold">{wt("التحميل مرة واحدة للقراءة بدون إنترنت — لو اتقطع يكمّل من حيث وقف")}</span>
-              <span className="text-xs font-bold text-emerald">{cachedCount} / 604 صفحة محفوظة</span>
+              <span className="text-xs font-bold text-emerald">{cachedCount}{" "}{englishUiText("/ 604 صفحة محفوظة", lang)}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <select value={juzPick} onChange={e => setJuzPick(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
-                {JUZ_START_PAGES.map((_, idx) => <option key={idx + 1} value={idx + 1}>الجزء {idx + 1}</option>)}
+                {JUZ_START_PAGES.map((_, idx) => <option key={idx + 1} value={idx + 1}>{englishUiText("الجزء", lang)}{" "}{idx + 1}</option>)}
               </select>
               <button
                 disabled={dlState.busy}
@@ -1676,7 +1677,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-night">
                   <div className="h-full bg-brand transition-all" style={{ width: `${Math.round((dlState.done / dlState.total) * 100)}%` }} />
                 </div>
-                <p className="text-xs text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? wt("(تعذر {n})", {n: (dlState.failed)}) : ''}</p>
+                <p className="text-xs text-slate-500">{englishUiText("تم تحميل", lang)}{" "}{dlState.done}{" "}{englishUiText("من", lang)}{" "}{dlState.total}{" "}{englishUiText("صفحة", lang)}{" "}{dlState.failed ? wt("(تعذر {n})", {n: (dlState.failed)}) : ''}</p>
               </div>
             )}
           </div>}
@@ -1685,7 +1686,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-3 shadow-sm dark:bg-night-2">
               <span className="text-xs font-bold text-gold">{wt("علامات مرجعية:")}</span>
               {bookmarks.map(p => (
-                <button key={p} onClick={() => openPageFullScreen(p)} className="rounded-lg bg-gold/15 px-2.5 py-1 text-xs font-bold text-gold">صفحة {p}</button>
+                <button key={p} onClick={() => openPageFullScreen(p)} className="rounded-lg bg-gold/15 px-2.5 py-1 text-xs font-bold text-gold">{englishUiText("صفحة", lang)}{" "}{p}</button>
               ))}
             </div>
           )}
@@ -1695,11 +1696,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <select onChange={e => { const p = Number(e.target.value); if (p) openPageFullScreen(p) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-night-line dark:bg-night">
                 <option value="" disabled>{wt("اختر السورة للفتح مباشرة...")}</option>
-                {SURAHS.map(s => <option key={s[0]} value={SURAH_START_PAGES[s[0] - 1] || 1}>{s[0]}. {s[1]} ({s[3]} · ص {SURAH_START_PAGES[s[0] - 1] || 1})</option>)}
+                {SURAHS.map(s => <option key={s[0]} value={SURAH_START_PAGES[s[0] - 1] || 1}>{s[0]}. {s[1]} ({s[3]}{" "}{englishUiText("· ص", lang)}{" "}{SURAH_START_PAGES[s[0] - 1] || 1})</option>)}
               </select>
               <select onChange={e => { const j = Number(e.target.value); if (j) openPageFullScreen(JUZ_START_PAGES[j - 1]) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-night-line dark:bg-night">
                 <option value="" disabled>{wt("اختر الجزء (1 – 30)...")}</option>
-                {JUZ_START_PAGES.map((p, idx) => <option key={idx} value={idx + 1}>الجزء {idx + 1} (ص {p})</option>)}
+                {JUZ_START_PAGES.map((p, idx) => <option key={idx} value={idx + 1}>{englishUiText("الجزء", lang)}{" "}{idx + 1}{" "}{englishUiText("(ص", lang)}{" "}{p})</option>)}
               </select>
             </div>
             <div className="rf-field flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
@@ -1711,7 +1712,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 {filteredSurahs.map(s => (
                   <button key={s[0]} onClick={() => openPageFullScreen(SURAH_START_PAGES[s[0] - 1] || 1)} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-night-line dark:bg-night">
                     <span>{s[0]}. {s[1]}</span>
-                    <span className="text-xs text-slate-500">ص {SURAH_START_PAGES[s[0] - 1] || 1}</span>
+                    <span className="text-xs text-slate-500">{englishUiText("ص", lang)}{" "}{SURAH_START_PAGES[s[0] - 1] || 1}</span>
                   </button>
                 ))}
               </div>
@@ -1729,7 +1730,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               {prayerProg && (
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span className="min-w-0 truncate">الصلاة القادمة: {prayerProg.nextLabel}</span>
+                    <span className="min-w-0 truncate">{englishUiText("الصلاة القادمة:", lang)}{" "}{prayerProg.nextLabel}</span>
                     <span className={'shrink-0 whitespace-nowrap tabular-nums '+(prayerProg.minsLeft <= 15 ? 'font-bold text-amber-700 dark:text-amber-300' : '')} style={prayerProg.minsLeft <= 15 ? undefined : { color: 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
                   </div>
                   {/* #f1f5f9 on a white card is 1.1:1, so the unfilled part read as a broken white notch instead of a
@@ -1817,19 +1818,19 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 answer either carries the warning below instead of a time, and nothing is notified for it. */}
             <div className="mb-2">
               <details data-testid="prayer-high-latitude" className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
-                <summary className="cursor-pointer font-bold text-brand dark:text-mint">قاعدة خطوط العرض العالية — {highLatitudeRuleById(hlRule).label}</summary>
+                <summary className="cursor-pointer font-bold text-brand dark:text-mint">{englishUiText("قاعدة خطوط العرض العالية —", lang)}{" "}{highLatitudeRuleById(hlRule).label}</summary>
                 <p className="mt-1 text-slate-600 dark:text-slate-300">{wt("في البلاد اللي الشمس فيها مش بتوصل لزاوية الفجر والعشاء (زي شمال أوروبا في الصيف)، الليل بيتقسم بقاعدة منشورة. القاعدة بتتطبق على الأيام اللي المزوّد مش قادر يحسبها بس.")}</p>
                 {HIGH_LATITUDE_RULES.map(rule=>(
                   <label key={rule.id} className="mt-2 flex items-start gap-2 rounded-lg px-1 py-1">
                     <input type="radio" name="rfq-high-latitude" className="mt-0.5" checked={hlRule===rule.id} onChange={()=>{saveHighLatitudeRule(rule.id);setHlRule(rule.id)}} />
-                    <span className="min-w-0"><b>{rule.label}</b> <span className="text-slate-600 dark:text-slate-300">{rule.note}</span><span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">بتوصي بيها {rule.source}</span></span>
+                    <span className="min-w-0"><b>{rule.label}</b> <span className="text-slate-600 dark:text-slate-300">{rule.note}</span><span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{lang==='en' ? <>Recommended by {rule.source}</> : <>بتوصي بيها {rule.source}</>}</span></span>
                   </label>
                 ))}
               </details>
             </div>
             <div className="mb-2">
               <details data-testid="prayer-asr-school" className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
-                <summary className="cursor-pointer font-bold text-brand dark:text-mint">وقت العصر — {wt(asrSchoolById(asrSchool).label)}</summary>
+                <summary className="cursor-pointer font-bold text-brand dark:text-mint">{englishUiText("وقت العصر —", lang)}{" "}{wt(asrSchoolById(asrSchool).label)}</summary>
                 <p className="mt-1 text-slate-600 dark:text-slate-300">{wt("الافتراضي شافعي زي جدول مصر. لو بتتبع المذهب الحنفي، العصر بيبدأ لما ظل الحاجة يبقى ضعف طولها، وبيتأخر عن الافتراضي.")}</p>
                 {ASR_SCHOOLS.map(school=>(
                   <label key={school.id} className="mt-2 flex min-h-11 items-center gap-2 rounded-lg px-1 py-1">
@@ -1839,7 +1840,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 ))}
               </details>
             </div>
-            {prayers?.timeWarning&&<p data-testid="prayer-time-warning" role="status" className="mb-2 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">{prayers.timeWarning} مش هيتعرض وقت ولا هيتبعت تنبيه ولا أذان على اليوم ده.</p>}
+            {prayers?.timeWarning&&<p data-testid="prayer-time-warning" role="status" className="mb-2 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">{prayers.timeWarning}{" "}{englishUiText("مش هيتعرض وقت ولا هيتبعت تنبيه ولا أذان على اليوم ده.", lang)}</p>}
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button" data-testid="prayer-method-change" aria-expanded={methodOpen} onClick={()=>setMethodOpen(v=>!v)} className="min-h-11 rounded-lg border border-softgray px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint">{wt("غيّر الطريقة")}</button>
             </div>
@@ -1855,12 +1856,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             )}
             {/* A refusal is the only case that is a warning: it says what we fall back to and how to change it. */}
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-start text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}. تقدر تغيّرها في أي وقت.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-11 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?wt("افتح الإعدادات وفعّل الموقع"):wt("اسمح من إعدادات المتصفح")}</button>{!isNativeApp()&&<p className="mt-2 text-start text-xs leading-5 text-amber-700 dark:text-amber-300">{wt("من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.")}</p>}</div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-start text-xs leading-5 text-amber-800 dark:text-amber-200">{lang==='en' ? <>Location access is off. We’re showing prayer times for {fallbackPlace}{zoneHint}</> : <>صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}</>}{englishUiText(". تقدر تغيّرها في أي وقت.", lang)}</p><button type="button" onClick={grantLocation} className="mt-2 min-h-11 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?wt("افتح الإعدادات وفعّل الموقع"):wt("اسمح من إعدادات المتصفح")}</button>{!isNativeApp()&&<p className="mt-2 text-start text-xs leading-5 text-amber-700 dark:text-amber-300">{wt("من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.")}</p>}</div>}
             {/* Before the app has asked there is no permission to report and nothing went wrong: a new user was shown
                 «صلاحية الموقع مش متاحة» in an amber box as the first thing on the screen, and the app had never asked.
                 The default city is stated plainly, with the one tap that would use the device's place. */}
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&locPerm!=='granted'&&<div data-testid="prayer-gps-fallback" className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night"><p className="min-w-0 flex-1 text-start text-xs leading-5 text-slate-600 dark:text-slate-300">المواقيت على {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="min-h-11 shrink-0 rounded-xl border border-brand/40 bg-brand/10 px-4 text-xs font-extrabold text-brand-ink dark:border-mint/30 dark:bg-mint/10 dark:text-mint">{wt("استخدم موقعي")}</button></div>}
-            {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-softgray bg-cream px-3 py-2.5 dark:border-night-line dark:bg-night"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-slate-600 dark:text-slate-300">المواقيت على {prayers.gov||prayerCityLabel(city)||countryCity}. تحب تخلّيها حسب موقعك؟</p><button type="button" aria-label={wt("إغلاق")} onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-slate-500 dark:text-slate-400"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?wt("افتح الإعدادات وفعّل الموقع"):wt("حسب موقعي")}</button></div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&locPerm!=='granted'&&<div data-testid="prayer-gps-fallback" className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night"><p className="min-w-0 flex-1 text-start text-xs leading-5 text-slate-600 dark:text-slate-300">{englishUiText("المواقيت على", lang)}{" "}{fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="min-h-11 shrink-0 rounded-xl border border-brand/40 bg-brand/10 px-4 text-xs font-extrabold text-brand-ink dark:border-mint/30 dark:bg-mint/10 dark:text-mint">{wt("استخدم موقعي")}</button></div>}
+            {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-softgray bg-cream px-3 py-2.5 dark:border-night-line dark:bg-night"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{englishUiText("المواقيت على", lang)}{" "}{prayers.gov||prayerCityLabel(city)||countryCity}{englishUiText(". تحب تخلّيها حسب موقعك؟", lang)}</p><button type="button" aria-label={wt("إغلاق")} onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-slate-500 dark:text-slate-400"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?wt("افتح الإعدادات وفعّل الموقع"):wt("حسب موقعي")}</button></div>}
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">{wt("الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.")}</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?wt("افتح الإعدادات وفعّل الإشعارات"):wt("اسمح من إعدادات المتصفح")}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">{wt("من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.")}</p>}</div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">{wt("تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.")}</p>}
@@ -1888,7 +1889,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
             <details data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
               <summary className="cursor-pointer font-bold text-nile dark:text-white">{wt("الصلاة في السفر")}</summary>
-              <p>المواقيت دي محسوبة على: {usingFallbackLocation(prayers,country,city)&&wt("{place} · ", {place: (prayers?.gov||prayerCityLabel(city)||wt("موقعك"))})}{prayers?.timezone?(prayers.timezone==='Africa/Cairo'?wt("توقيت مصر (Africa/Cairo)"):prayers.timezone):deviceTimeZone()}. {zoneCountry&&!country?wt("المدينة دي جاية من توقيت الموبايل مش من موقعك. لو مش مكانك، اسمح بصلاحية الموقع أو اختار مدينتك من القايمة فوق."):wt("لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.")}</p>
+              <p>{lang==='en' ? <>Prayer times are calculated using: {usingFallbackLocation(prayers,country,city)&&wt("{place} · ", {place: (prayers?.gov||prayerCityLabel(city)||wt("موقعك"))})}</> : <>المواقيت دي محسوبة على: {usingFallbackLocation(prayers,country,city)&&wt("{place} · ", {place: (prayers?.gov||prayerCityLabel(city)||wt("موقعك"))})}</>}{prayers?.timezone?(prayers.timezone==='Africa/Cairo'?wt("توقيت مصر (Africa/Cairo)"):prayers.timezone):deviceTimeZone()}. {zoneCountry&&!country?wt("المدينة دي جاية من توقيت الموبايل مش من موقعك. لو مش مكانك، اسمح بصلاحية الموقع أو اختار مدينتك من القايمة فوق."):wt("لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.")}</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">{wt("إرشادات دار الإفتاء للصلاة في السفر")}</a>
             </details>
             <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">{wt("مصدر المواقيت")}</summary><p className="mt-2">{countryTable
@@ -1918,11 +1919,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <option value={60}>{wt("ختمة 60 يوماً")}</option>
                 </select>
               </div>
-              <p className="text-slate-600 dark:text-slate-300">{wt("الورد اليومي:")} <strong className="text-brand">{Math.ceil(604/khatmahDays)} صفحة يومياً</strong> (حوالي {Math.ceil(Math.ceil(604/khatmahDays)/5)} صفحات بعد كل صلاة).</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">تقدمك الحالي: صفحة {lastPage} من 604 ({Math.round((lastPage/604)*100)}%).</p>
+              <p className="text-slate-600 dark:text-slate-300">{wt("الورد اليومي:")} <strong className="text-brand">{Math.ceil(604/khatmahDays)}{" "}{englishUiText("صفحة يومياً", lang)}</strong>{" "}{englishUiText("(حوالي", lang)}{" "}{Math.ceil(Math.ceil(604/khatmahDays)/5)}{" "}{englishUiText("صفحات بعد كل صلاة).", lang)}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{englishUiText("تقدمك الحالي: صفحة", lang)}{" "}{lastPage}{" "}{englishUiText("من 604 (", lang)}{Math.round((lastPage/604)*100)}%).</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <button type="button" aria-pressed={!!khatmahDone[khatmaDay]} onClick={toggleKhatmahToday} className="rf-tap rounded-xl border border-brand/30 px-3 py-2 text-xs font-extrabold text-brand aria-pressed:bg-brand aria-pressed:text-white dark:text-mint">{khatmahDone[khatmaDay] ? wt("✓ خلّصت ورد النهاردة") : wt("علّم إني خلّصت ورد النهاردة")}</button>
-                {khatmahStreak > 0 && <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{khatmahStreak} {khatmahStreak === 1 ? wt("يوم") : wt("أيام")} ورا بعض</span>}
+                {khatmahStreak > 0 && <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{khatmahStreak} {khatmahStreak === 1 ? wt("يوم") : wt("أيام")}{" "}{englishUiText("ورا بعض", lang)}</span>}
               </div>
               <label className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">{wt("تذكير يومي اختياري")}
                 <span className="relative inline-block min-w-[7rem]">
@@ -1943,8 +1944,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <h3 className="min-w-0 text-sm font-extrabold text-brand-ink dark:text-mint">{wt("متابعة صلوات اليوم")}</h3>
               </div>
               <span role="status" aria-live="polite" className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">
-                {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
-              </span>
+                {fardNames.filter(([k]) => !!todayPrayers[k]).length}{" "}{englishUiText("/ 5 فروض", lang)}{" "}</span>
             </div>
             <div className="grid grid-cols-3 gap-1 min-[400px]:grid-cols-5">
               {fardNames.map(([k, label]) => {
@@ -1998,7 +1998,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           {catCompleted && (
             <div className="rounded-3xl border border-emerald-300 bg-emerald-50/90 p-4 text-center shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40">
               <p className="text-sm font-extrabold text-emerald-800 dark:text-mint">{wt("تقبَّل الله منك")}</p>
-              <p className="mt-1 text-xs text-emerald-700 dark:text-mint">أتممت «{dhikrCat}» اليوم — {dhikrProgress.done} من {dhikrProgress.total} ذكراً، جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
+              <p className="mt-1 text-xs text-emerald-700 dark:text-mint">{englishUiText("أتممت «", lang)}{dhikrCat}{englishUiText("» اليوم —", lang)}{" "}{dhikrProgress.done}{" "}{englishUiText("من", lang)}{" "}{dhikrProgress.total}{" "}{englishUiText("ذكراً، جعلها الله في ميزان حسناتك وحفظك بحفظه.", lang)}</p>
               <button
                 type="button"
                 onClick={() => { haptic(6); setDhikrCounts(c => filteredAdhkar.reduce((acc, item) => resetDhikr(acc, item), c)) }}
@@ -2073,12 +2073,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <span className="grid h-full w-full place-items-center rounded-full bg-brand text-white">
                   <span>
                     <span className="block text-4xl font-extrabold leading-none tabular-nums">{tasbeeh}</span>
-                    <span className="mt-1 block text-xs font-bold text-mint">{pct}% من {tasbeehTarget}</span>
+                    <span className="mt-1 block text-xs font-bold text-mint">{pct}{englishUiText("% من", lang)}{" "}{tasbeehTarget}</span>
                     <span className="mt-1 block text-xs font-bold text-mint">{wt("اضغط للتسبيح")}</span>
                   </span>
                 </span>
               </button>})()}
-            <p className="text-xs text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
+            <p className="text-xs text-slate-500">{englishUiText("الهدف الحالي:", lang)}{" "}{tasbeehTarget}{" "}{englishUiText("تسبيحة", lang)}</p>
           </div>
         </div>
       )}

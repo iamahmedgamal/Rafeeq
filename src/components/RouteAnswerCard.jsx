@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 // كارت جواب «منين لفين» في البحث. بيعرض نفس اللي answerRouteQuery رجّعه:
 // جملة واحدة بالعامية، وتحتها الأضلاع، والمجموع، والبديل، والافتراض، واللي مش عارفينه.
 import { Bus, Footprints, MapPin, Train } from 'lucide-react'
@@ -34,7 +35,7 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
   // سطر المجموع بيظهر مع أي مسار: لو الزمن أو الأجرة مش في البيانات، بيتقال مش معروف
   // بدل ما السطر يختفي وتبقى الأرقام في الجملة بس.
   const hasTotal = legs.length > 0
-  return <section dir="rtl" aria-label="مسار من مكان لمكان"
+  return <section dir="rtl" aria-label={englishUiText("مسار من مكان لمكان")}
     className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
     <p className="text-sm font-semibold leading-7">{answer.sentence}</p>
 
@@ -51,22 +52,21 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
             <span className="font-bold">{name}</span>
             {' · '}{leg.from} ← {leg.to}
             {' · '}{minutesText(leg.minutes)}
-            {leg.certainty === 'suggestion' && <span className="text-slate-500 dark:text-slate-400"> · اقتراح مش ميعاد</span>}
+            {leg.certainty === 'suggestion' && <span className="text-slate-500 dark:text-slate-400">{" "}{englishUiText("· اقتراح مش ميعاد")}</span>}
           </span>
         </li>
       })}
     </ol>}
 
     {hasTotal && <div className="mt-2 flex items-center justify-between gap-2 border-t border-line pt-2 text-[13px] font-extrabold dark:border-night-line">
-      <span>المجموع</span>
+      <span>{englishUiText("المجموع")}</span>
       <span>{Number.isFinite(answer.totalMinutes) ? minutesText(answer.totalMinutes) : 'الزمن مش معروف'} · {Number.isFinite(answer.totalFare) ? moneyText(answer.totalFare) : 'الأجرة مش معروفة'}</span>
     </div>}
 
     {!!alternatives.length && <ul className="mt-2 space-y-1">
       {alternatives.map((alt, i) => <li key={i} className="flex items-start gap-2 text-[12px] leading-6 text-slate-600 dark:text-slate-300">
         <Bus size={14} aria-hidden="true" className="mt-1 shrink-0 text-slate-400" />
-        <span className="min-w-0 break-words">
-          بديل · <span className="font-bold">{alt.line}</span>{alt.from ? ` · ${alt.from} ← ${alt.to}` : ''}
+        <span className="min-w-0 break-words">{" "}{englishUiText("بديل ·")}{" "}<span className="font-bold">{alt.line}</span>{alt.from ? ` · ${alt.from} ← ${alt.to}` : ''}
           {Number.isFinite(alt.fare)
             ? <>{' · '}{moneyText(alt.fare)}{alt.scheduleKnown === false && ' · مفيش مواعيد منشورة'}</>
             : <>{' · '}{alt.scheduleKnown === false ? 'مفيش أجرة ولا مواعيد منشورة' : 'الأجرة مش منشورة'}</>}
@@ -75,7 +75,7 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
     </ul>}
 
     {answer.assumption && <p className="mt-2 text-[12px] leading-6 text-slate-600 dark:text-slate-300">
-      <span className="font-extrabold">افترضنا</span> · {answer.assumption}
+      <span className="font-extrabold">{englishUiText("افترضنا")}</span> · {answer.assumption}
     </p>}
 
     {!!candidates.length && <div className="mt-2 flex flex-wrap gap-1.5">
@@ -92,7 +92,7 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
     </p>}
 
     {!!unknowns.length && answer.status !== 'ambiguous' && <div className="mt-2 rounded-xl bg-amber-50 p-2 dark:bg-amber-950/40">
-      <p className="text-xs font-extrabold text-amber-900 dark:text-amber-200">مش عارف</p>
+      <p className="text-xs font-extrabold text-amber-900 dark:text-amber-200">{englishUiText("مش عارف")}</p>
       <ul className="mt-0.5 list-inside list-disc text-xs leading-5 text-amber-900 dark:text-amber-200">
         {unknowns.map(text => <li key={text}>{text}</li>)}
       </ul>

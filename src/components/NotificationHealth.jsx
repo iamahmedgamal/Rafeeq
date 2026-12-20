@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 // "Are notifications working?" card at the top of the profile. It checks every link in the chain on
 // Android (permission, exact alarms, battery restrictions, blocked channels) and offers a one-tap fix
 // for each broken link. Profile-card test buttons and the diagnostics dump were removed, not moved.
@@ -104,11 +105,11 @@ export default function NotificationHealth() {
   const tone = granted ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
 
   return (
-    <section className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label="حالة أذونات الإشعارات">
+    <section className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label={englishUiText("حالة أذونات الإشعارات")}>
       <div className="flex items-start gap-3">
         <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted && exactOk && batteryOk && !blocked ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعارات <span className={'ms-1 inline-block rounded-full px-2 py-0.5 align-middle text-xs font-semibold ' + tone}>{label}</span></p>
+          <p className="text-[15px] font-bold text-nile dark:text-white">{englishUiText("أذونات الإشعارات")}{" "}<span className={'ms-1 inline-block rounded-full px-2 py-0.5 align-middle text-xs font-semibold ' + tone}>{label}</span></p>
           {v && v.status !== 'unknown' && v.status !== 'ask' && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{summary}</p>}
         </div>
       </div>
@@ -126,11 +127,11 @@ export default function NotificationHealth() {
             <Row ok={false} icon={Settings2} title={`قنوات إشعارات مقفولة (${blocked})`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو التذكيرات)." action="افتح" onAction={openNotificationSettings} />
           )}
           {native && v?.hasDeviceInfo && (
-            <Row ok={exactOk} warn icon={AlarmClock} title="المنبهات والتذكيرات"
+            <Row ok={exactOk} warn icon={AlarmClock} title={englishUiText("المنبهات والتذكيرات")}
               note={exactOk ? null : 'من غيرها أندرويد ممكن يأخر الأذان والتذكيرات دقايق.'} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
           )}
           {native && v?.hasDeviceInfo && (!batteryOk || v.aggressiveOem) && (
-            <Row ok={batteryOk && !v.aggressiveOem} warn icon={BatteryCharging} title="توفير البطارية"
+            <Row ok={batteryOk && !v.aggressiveOem} warn icon={BatteryCharging} title={englishUiText("توفير البطارية")}
               note={batteryGuide(v.manufacturer)} action="افتح" onAction={openAppSettings} />
           )}
         </ul>
@@ -139,7 +140,7 @@ export default function NotificationHealth() {
       {result && (
         <div role="status" className={'mt-3 rounded-xl px-3 py-2.5 text-xs leading-5 ' + (result.ok ? 'bg-mint-wash text-nile dark:bg-brand/15 dark:text-white' : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200')}>
           <p className="flex items-start gap-2">{result.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brand" /> : <XCircle size={15} className="mt-0.5 shrink-0" />}{result.msg}</p>
-          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">فعّل المنبهات والتذكيرات</button>}
+          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">{englishUiText("فعّل المنبهات والتذكيرات")}</button>}
         </div>
       )}
 

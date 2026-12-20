@@ -742,6 +742,8 @@ export const EN_HOME_PROFILE = {
   "تحميل الرسائل الأقدم": "Load older messages",
   "سعر الدولار مش منشور": "The dollar rate is not published",
   "آخر سعر منشور": "Last published rate",
+  "مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً.": "Prayer times and the reminders you set still come through.",
+  "الشارة الجاية:": "Next badge:",
 }
 
 export function homeProfileText(lang, ar, values = {}) {

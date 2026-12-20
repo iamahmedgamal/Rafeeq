@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { HelpCircle, X } from 'lucide-react'
@@ -196,7 +197,7 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
             <h2 className="text-lg font-bold text-nile dark:text-white">{data.title}</h2>
             <p className="mt-1 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{data.subtitle}</p>
           </div>
-          <button type="button" onClick={dismiss} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-slate-600 dark:bg-night dark:text-slate-200" aria-label="إغلاق"><X size={18} /></button>
+          <button type="button" onClick={dismiss} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-slate-600 dark:bg-night dark:text-slate-200" aria-label={englishUiText("إغلاق")}><X size={18} /></button>
         </div>
         <ol className="space-y-3 text-[13px] leading-6 text-ink dark:text-slate-200">
           {data.steps.map((step, idx) => (
@@ -206,7 +207,7 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
             </li>
           ))}
         </ol>
-        <button type="button" onClick={dismiss} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">فهمت</button>
+        <button type="button" onClick={dismiss} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{englishUiText("فهمت")}</button>
       </div>
     </div>
   )

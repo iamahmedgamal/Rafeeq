@@ -1,3 +1,4 @@
+import { englishUiText } from './utils/englishUiText.js'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import RoleSourceError from './components/ui/RoleSourceError'
 import { useAuthRole } from './adminAuth'
@@ -124,9 +125,9 @@ function PublicDirectoryPage({kind, initialId = ''}) {
 function AdminWrongHost() {
   return (
     <main dir="rtl" className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-3 px-6 text-center">
-      <h1 className="text-lg font-extrabold">لوحة التحكم مش من هنا</h1>
-      <p className="text-sm text-slate-600 dark:text-slate-300">افتحها من دومين اللوحة، والكتابة فيه شغالة.</p>
-      <a href={PANEL_OFFICIAL_ORIGIN} className="rounded-md bg-brand px-4 py-2 text-sm font-bold text-white">افتح لوحة التحكم من ijimmy.pages.dev</a>
+      <h1 className="text-lg font-extrabold">{englishUiText("لوحة التحكم مش من هنا")}</h1>
+      <p className="text-sm text-slate-600 dark:text-slate-300">{englishUiText("افتحها من دومين اللوحة، والكتابة فيه شغالة.")}</p>
+      <a href={PANEL_OFFICIAL_ORIGIN} className="rounded-md bg-brand px-4 py-2 text-sm font-bold text-white">{englishUiText("افتح لوحة التحكم من ijimmy.pages.dev")}</a>
     </main>
   )
 }

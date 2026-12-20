@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import {adminDir,adminText} from './adminI18n.js'
 import {PRODUCT_CATEGORIES,PRODUCT_REVIEW_DIMENSIONS} from '../utils/products'
 const fields={name:'الاسم العربي',nameEn:'الاسم الإنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو الحملات المراجعة',campaignSource:'مصدر الحملة',reason:'سبب التصنيف ونطاق المراجعة',imageUrl:'صورة المنتج'}
@@ -7,7 +8,7 @@ export default function ProductReview({product,evidence={},lang='ar'}){
  const at=(ar,vars)=>adminText(lang,ar,vars)
  return <div dir={adminDir(lang)} aria-label={at('تفاصيل المنتج قبل النشر')} className="space-y-3 text-sm">
   <p className="leading-6">{at('دي القيم اللي هتتحفظ بعد التأكيد. راجع هوية المنتج ومصادره والتصنيف والبدائل.')}</p>
-  <dl className="grid gap-2 sm:grid-cols-2">{Object.entries(fields).map(([key,label])=><div key={key} className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="mb-1 font-bold">{at(label)}</dt><dd>{key==='imageUrl'&&product[key]?.startsWith('data:image/')?<><img src={product[key]} alt="الصورة المختارة للمنتج" className="mb-1 h-16 w-16 rounded-lg object-contain"/><span>{at('صورة مرفوعة من الجهاز')}</span></>:<Value value={product[key]} lang={lang}/>}</dd></div>)}
+  <dl className="grid gap-2 sm:grid-cols-2">{Object.entries(fields).map(([key,label])=><div key={key} className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="mb-1 font-bold">{at(label)}</dt><dd>{key==='imageUrl'&&product[key]?.startsWith('data:image/')?<><img src={product[key]} alt={englishUiText("الصورة المختارة للمنتج", lang)} className="mb-1 h-16 w-16 rounded-lg object-contain"/><span>{at('صورة مرفوعة من الجهاز')}</span></>:<Value value={product[key]} lang={lang}/>}</dd></div>)}
    <div className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="font-bold">{at('التصنيف')}</dt><dd><Value value={classifications[product.classification]?at(classifications[product.classification]):undefined} lang={lang}/></dd></div>
    <div className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="font-bold">{at('الفئة')}</dt><dd><Value value={PRODUCT_CATEGORIES[product.category]?.[0]?at(PRODUCT_CATEGORIES[product.category][0]):undefined} lang={lang}/></dd></div>
    <div className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="font-bold">{at('أسماء بديلة للبحث')}</dt><dd><Value value={(product.aliases||[]).join('، ')} lang={lang}/></dd></div>
