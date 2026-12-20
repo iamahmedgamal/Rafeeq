@@ -12,7 +12,7 @@ import { setPendingContentSearch } from './contentSearchHandoff'
 const OPEN_BY_DEFAULT = ['شغل اليوم', 'المستخدمون'] // Arabic source labels; compared through at() below
 
 export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], childKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, lang = 'ar', onSignOut }) {
-  const at = ar => adminText(lang, ar)
+  const at = (ar, values) => adminText(lang, ar, values)
   const [search, setSearch] = useState('')
   const [toggledGroups, setToggledGroups] = useState({})
   const activeGroup = (NAV.find(([key]) => key === tab) || [])[2]
@@ -91,7 +91,9 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
               </button>
             )}
           </div>
-          {needle && matches.length > 0 && <p aria-hidden="true" className="mt-1.5 text-xs text-white/70">{matches.length === 1 ? at('نتيجة واحدة · Enter للفتح') : at('{count} نتائج', { count: matches.length })}</p>}
+          <div id={searchId + '-count'} role="status" aria-atomic="true">
+          {needle && matches.length > 0 && <p className="mt-1.5 text-xs text-white/70">{matches.length === 1 ? at('نتيجة واحدة · Enter للفتح') : at('{count} نتائج', { count: matches.length })}</p>}
+        </div>
         </form>
       )}
       {/* The footer (account, sign-out, version) is the next flex child, and the list keeps its own padding at the
@@ -125,7 +127,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
           return (
             <div key={gl}>
               {!sidebarCollapsed && !selfNamed && (
-                <button type="button" aria-expanded={expanded} onClick={() => setToggledGroups(o => ({ ...o, [gl]: !expanded }))} className="rf-nav-group-head mb-1 flex min-h-11 w-full items-center justify-between gap-2 px-2.5 pt-1 text-start text-[12px] font-bold text-white/55">
+                <button type="button" aria-expanded={expanded} aria-disabled={!!needle || holdsActive} onClick={() => !needle && !holdsActive && setToggledGroups(o => ({ ...o, [gl]: !expanded }))} className="rf-nav-group-head mb-1 flex min-h-11 w-full items-center justify-between gap-2 px-2.5 pt-1 text-start text-[12px] font-bold text-white/55">
                   {gl}
                   <ChevronDown size={14} aria-hidden="true" className={'shrink-0 transition-transform ' + (expanded ? '' : '-rotate-90 rtl:rotate-90')} />
                 </button>

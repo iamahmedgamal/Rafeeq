@@ -6,6 +6,8 @@
 // title 'رفيق', the audit action 'إرسال رسالة' and its detail) and are not keys here; the stored
 // kind/category/targetTab codes are translated only at display in the review modal.
 export const ADMIN_EN_AUDIENCE = {
+  "عرض المزيد من النتائج المحمّلة ({left})": "Show more loaded results ({left} remaining)",
+  "محمّل {loaded} من {total} — بترتيب المعرّف": "Loaded {loaded} of {total} — ordered by ID",
   "تاريخ لاحق لوقت الشاشة": "Date later than the screen clock",
   "اليوم": "Today",
   "امبارح": "Yesterday",

@@ -504,7 +504,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <button type="button" onClick={() => onInspectUser?.(p.uid)} className="min-h-11 sm:min-h-9 font-bold text-brand hover:underline" dir="auto">{p.authorName}</button> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500" title={p.room}>{({services:at('خلّص ورقك'),transit:at('مواصلاتك')})[p.room]||p.room}</span> · <span title={p.status} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-night">{({published:at('منشور'),hidden:at('مخفي'),deleted:at('محذوف'),deleted_by_user:at('حذفه المستخدم'),pending:at('معلّق للمراجعة')})[p.status]||(p.status?<bdi dir="ltr">{p.status}</bdi>:at('غير مسجلة'))}</span>
-                  {p.pinned && <span className="ms-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">{at('مثبت')}</span>}
+                  {p.pinned && <span className="ms-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">{at('منشور مثبت')}</span>}
                   {p.locked && <span className="ms-1 rounded bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700">{at('مغلق')}</span>}
                   <button disabled={controlSaving} onClick={() => planControl(p,'pinned')} className="min-h-11 sm:min-h-9 rounded-lg bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">{p.pinned ? at('إلغاء التثبيت') : at('تثبيت')}</button>
                 </div>

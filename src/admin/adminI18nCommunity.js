@@ -282,7 +282,7 @@ export const ADMIN_EN_COMMUNITY = {
   "معلّق للمراجعة ({count})": "Held for review ({count})",
   "خلّص ورقك": "Your paperwork & errands",
   "مواصلاتك": "Your transport",
-  "مثبت": "Pinned",
+  "منشور مثبت": "Pinned post",
   "مغلق": "Locked",
   "تثبيت": "Pin",
   "ترشيح للرادار": "Nominate for radar",

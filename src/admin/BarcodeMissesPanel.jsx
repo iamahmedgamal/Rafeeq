@@ -95,7 +95,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
       <input aria-label={at('اسم المنتج للإشعار (اختياري)')} className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder={at('اسم المنتج للإشعار (اختياري)')} maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
       <Button size="sm" variant="primary" onClick={thank} disabled={!!busy}>{at('ابعت شكر')}</Button>
     </>}
-    {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب مستنيين الباركود محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}
+    {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}
     <Button size="sm" variant="ghost" onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>{at('اتضاف، اشطبه')}</Button>
     <Button size="sm" variant="ghost" onClick={discardRow} disabled={!!busy}>{at('شطبه')}</Button>
     {msg && <p role="status" className="w-full text-xs">{msg}</p>}

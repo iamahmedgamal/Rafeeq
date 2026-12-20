@@ -1570,3 +1570,24 @@ button.rf-a-card:hover { transform: none; box-shadow: none !important; }
 .rf-prayer-live-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
 /* The corrected v5 measurement: the Friday line is 242.3dp in the 326dp box (83.7dp spare) and the box holds at
    320dp, so the line never wraps and there is no width rule to add. */
+
+/* Preserve a visible navigation target on narrow screens and at high zoom. */
+.rf-admin-main { overflow-wrap: anywhere; }
+.rf-admin-main :where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  scroll-margin-block: 80px 24px;
+}
+.rf-admin-scroll .rf-nav-list button:focus-visible,
+.rf-admin-scroll .rf-nav-group-head:focus-visible {
+  outline: 2px solid #bde5d9;
+  outline-offset: -2px;
+}
+.rf-admin-scroll .rf-nav-group-head[aria-disabled="true"] { cursor: default; }
+.rf-admin-scroll .rf-nav-group-head[aria-disabled="true"] svg { visibility:hidden; }
+.rf-admin-scroll .rf-nav-list button { min-block-size: 44px; }
+.rf-admin-main .rf-num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .rf-admin-scroll, .rf-admin-main { scroll-behavior: auto; }
+  .rf-admin-scroll button, .rf-admin-main button { transition: none; }
+}

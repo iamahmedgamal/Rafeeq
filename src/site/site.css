@@ -500,3 +500,13 @@
 
 .rs-lang-btn { min-height: 44px; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--rs-line); background: transparent; color: inherit; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 [dir="ltr"] .rs-support-arrow { transform: scaleX(-1); }
+
+/* Keep anchors, keyboard focus and long localized labels visible. */
+.rs-site :where(section[id], .rs-faq-q) { scroll-margin-block-start: 88px; }
+.rs-site .rs-faq-q { min-block-size: 48px; gap: 12px; text-align: start; }
+.rs-site .rs-faq-q svg { flex-shrink: 0; }
+.rs-site .rs-faq-a { overflow-wrap: anywhere; }
+.rs-site .rs-phone-screen img { display: block; }
+@media (forced-colors: active) {
+  .rs-site :is(button, a):focus-visible { outline-color: Highlight; }
+}

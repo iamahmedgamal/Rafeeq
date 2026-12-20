@@ -73,7 +73,7 @@ export const ADMIN_EN_FARES_SUGGESTIONS = {
   'قبول{award}': 'Accept{award}',
   'ملاحظة (اختياري)': 'Note (optional)',
   'رفض': 'Reject',
-  'شطبه': 'Discard it',
+  'شطبه': 'Discard',
   'منتج ناقص': 'Missing product',
   'تعديل على بيانات موجودة': 'Edit to existing data',
   'معلومة غلط': 'Wrong information',

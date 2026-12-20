@@ -15,7 +15,7 @@ export default function LiveLimitRow({ label, hint, live, draftValue, min, max, 
     <th scope="row" className="px-2 py-1.5 text-start align-middle font-bold">{label}{changed&&<span className="ms-2 rounded-full bg-amber-100 px-1.5 py-0.5 text-[12px] font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-100">{at('مسودة — مش حيّة')}</span>}
       {/* A number on its own is not a limit: this line says what the number stops and what a person meets when they
           reach it, in the words the enforcing code answers with. Without it «12» is a value nobody can act on. */}
-      {hint&&<span className="mt-0.5 block text-[11px] font-normal leading-5 text-slate-500 dark:text-slate-400">{at(hint)}</span>}</th>
+      {hint&&<span className="mt-0.5 block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">{at(hint)}</span>}</th>
     <td className="px-2 py-1.5 text-start align-middle"><span className="block tabular-nums text-slate-600 dark:text-slate-300">{shownLive}</span></td>
     <td className="whitespace-nowrap px-2 py-1.5 text-start align-middle">
       {readState === 'ready'
