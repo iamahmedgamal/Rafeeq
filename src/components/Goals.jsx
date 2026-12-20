@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Award, CheckCircle2, Circle, Plus, Target, Trash2, Trophy } from 'lucide-react'
 import DateInput from './ui/DateInput.jsx'
 import { arDate } from '../utils/dateFormat'
@@ -27,7 +27,17 @@ export default function Goals({ lang = 'ar' }) {
   const [category, setCategory] = useState('شخصي')
   const [due, setDue] = useState('')
   const [filter, setFilter] = useState('all')
-  useEffect(() => { saveGoals(items) }, [items])
+  const latest = useRef(items)
+  const [saveFailed, setSaveFailed] = useState(false)
+  // A completed action is persisted before updating the rendered state; an effect
+  // after the render can be skipped when the user closes the page immediately.
+  const persist = next => {
+    if (!saveGoals(next)) { setSaveFailed(true); return false }
+    latest.current = next
+    setItems(next)
+    setSaveFailed(false)
+    return true
+  }
 
   const done = items.filter(x => x.done).length
   const active = items.length - done
@@ -38,12 +48,11 @@ export default function Goals({ lang = 'ar' }) {
   const add = e => {
     e.preventDefault()
     if (!title.trim()) return
-    setItems(prev => [{ id: `goal_${Date.now()}`, title: title.trim(), category, due, done: false, createdAt: Date.now() }, ...prev])
-    setTitle(''); setDue('')
+    if (persist([{ id: `goal_${Date.now()}`, title: title.trim(), category, due, done: false, createdAt: Date.now() }, ...latest.current])) { setTitle(''); setDue('') }
   }
-  const toggle = id => setItems(prev => prev.map(x => x.id === id ? { ...x, done: !x.done, completedAt: !x.done ? Date.now() : null } : x))
+  const toggle = id => persist(latest.current.map(x => x.id === id ? { ...x, done: !x.done, completedAt: !x.done ? Date.now() : null } : x))
   // Tombstone first, so a stale copy from another device cannot resurrect it.
-  const remove = id => setItems(prev => deleteGoal(prev, id))
+  const remove = id => persist(deleteGoal(latest.current, id))
 
   return <section className="space-y-4" dir={en?'ltr':'rtl'}>
     <header className="rounded-[28px] bg-nile p-5 text-white shadow-sm">
@@ -60,6 +69,7 @@ export default function Goals({ lang = 'ar' }) {
       </>}
     </header>
 
+    {saveFailed && <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{en ? 'Could not save. Try again.' : 'الحفظ ما تمش. جرّب تاني.'}</p>}
     <form onSubmit={add} className="space-y-3 rounded-3xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
       <h3 className="flex items-center gap-2 text-sm font-bold"><Plus size={17} className="text-brand"/>{t('goals-add-title')}</h3>
       {/* The form's own button is the one action here; the empty state below does not repeat it. */}
