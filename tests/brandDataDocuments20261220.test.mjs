@@ -38,3 +38,33 @@ test('the version document names both hashes, and a body is wanted only when its
   assert.equal(brandDataWanted(version, 'brandTiers'), null)
   assert.equal(brandDataWanted({ aliases: 'not-a-hash' }, 'brandAliases'), null)
 })
+
+test('the two bodies and their version are readable by the app and writable only by the API', async () => {
+  const fs = await import('node:fs')
+  const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
+  const readLine = rules.split('\n').find(line => line.includes("allow read: if can('settings')"))
+  const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))
+  const versionsLine = rules.split('\n').find(line => line.includes('match /settings/{id}/versions/{version}'))
+  for (const id of ['brandAliases', 'brandLogos', 'brandDataVersion']) {
+    assert.match(readLine, new RegExp(`'${id}'`), id + ' must be readable by the app')
+    assert.match(writeLine, new RegExp(`'${id}'`), id + ' must not be writable by a client')
+    assert.match(versionsLine, new RegExp(`'${id}'`), id + ' version history must be readable by staff')
+  }
+})
+
+test('the server publishes a body and its version in one commit, with the hash computed there', async () => {
+  const fs = await import('node:fs')
+  const src = fs.readFileSync(new URL('../server/_publishedSettings.js', import.meta.url), 'utf8')
+  assert.match(src, /const hash=brandDataHash\(\{rows:normalized\.rows\}\)/, 'the hash is computed from the document being published')
+  const commit = src.slice(src.indexOf("const result=await fetch(base+':commit'"))
+  assert.match(commit.slice(0, 600), /\.\.\.\(brandDataWrite\?\[brandDataWrite\]:\[\]\)/, 'the version write rides the same commit as the body')
+  assert.match(src, /updateTime:versionDocument\.updateTime/, 'a concurrent publish fails instead of overwriting the version silently')
+})
+
+test('a bad row is named, not refused with a shrug', async () => {
+  const { publicationProblem, validatePublication } = await import('../server/_publishedSettings.js')
+  const ok = { rows: [{ brand: 'pepsi', aliases: ['بيبسي'] }] }
+  assert.ok(validatePublication('brandAliases', ok))
+  assert.match(publicationProblem('brandAliases', { rows: [{ brand: 'pepsi', aliases: [] }] }).error, /الصف 1 \(pepsi\) من غير مرادفات/)
+  assert.match(publicationProblem('brandLogos', { rows: [{ brand: 'pepsi', logo: '' }] }).error, /من غير لوجو صالح/)
+})

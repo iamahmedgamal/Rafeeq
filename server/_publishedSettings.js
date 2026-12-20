@@ -16,12 +16,17 @@ import { normalizeBrandOverlay, brandOverlayRow, brandPrefixConflicts, mergeBran
 import { liveConfiguration } from '../src/utils/liveControl.js'
 import { NAVIGATION_TABS, normalizeNavigationDocument } from '../src/utils/navigationDocument.js'
 import { normalizeBrandTierDocument, BRAND_TIER_IDS } from '../src/utils/brandTierDocument.js'
+import { normalizeBrandAliasesDocument, normalizeBrandLogosDocument, brandDataHash } from '../src/utils/brandDataDocuments.js'
 import { prayerCardBackgrounds, presetReady, PRAYER_CARD_HEIGHT, PRAYER_CARD_MAX_BYTES, PRAYER_CARD_PRESETS, PRAYER_CARD_SCHEDULED_LIMIT, PRAYER_CARD_WIDTH } from '../src/utils/prayerCardBackground.js'
 
 export function validatePublication(kind, input) {
   if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
   if (kind==='brandReference') return normalizeBrandOverlay(input)
   if (kind==='brandTiers') return normalizeBrandTierDocument(input)
+  // The two big brand documents: the body is validated here and the hash is computed from the same canonical form the
+  // app uses, so a downloaded body can always be checked against the version that describes it.
+  if (kind==='brandAliases') return normalizeBrandAliasesDocument(input)
+  if (kind==='brandLogos') return normalizeBrandLogosDocument(input)
   // The dashboard publishes the transport authority's fares under its own kind, and they are the same shape as
   // transitFares, so they go through the same validator. The transitFares line below stays byte for byte as it was:
   // another test pins it.
@@ -239,9 +244,31 @@ function brandTiersProblem(input) {
   return refuse('أوصاف التصنيف مش صالحة.')
 }
 
+// Names the first row that made a brand document unusable, so the editor can point at it instead of refusing the whole
+// file with a shrug.
+function brandDataProblem(kind, input) {
+  const refuse = error => ({ error })
+  const what = kind === 'brandAliases' ? 'قائمة المرادفات' : 'قائمة اللوجوهات'
+  if (!input || typeof input !== 'object' || Array.isArray(input) || !Array.isArray(input.rows) || !input.rows.length) return refuse(`${what} مش صالحة: مفيش صفوف.`)
+  for (const [index, row] of input.rows.entries()) {
+    const n = index + 1
+    if (!row || typeof row !== 'object' || typeof row.brand !== 'string' || !row.brand.trim()) return refuse(`${what}: الصف ${n} من غير اسم علامة.`)
+    if (kind === 'brandAliases') {
+      if (!Array.isArray(row.aliases) || !row.aliases.length) return refuse(`${what}: الصف ${n} (${row.brand}) من غير مرادفات.`)
+      const bad = row.aliases.find(alias => typeof alias !== 'string' || !alias.trim() || /[<>\u0000-\u001f]/.test(alias))
+      if (bad !== undefined) return refuse(`${what}: الصف ${n} (${row.brand}) فيه مرادف مش صالح.`)
+    } else if (typeof row.logo !== 'string' || !row.logo.trim() || /[<>\u0000-\u001f]/.test(row.logo)) {
+      return refuse(`${what}: الصف ${n} (${row.brand}) من غير لوجو صالح.`)
+    }
+  }
+  return refuse(`${what} مش صالحة.`)
+}
+
 export function publicationProblem(kind, input) {
   if (kind === 'brandReference') return brandReferenceProblem(input)
   if (kind === 'brandTiers') return brandTiersProblem(input)
+  if (kind === 'brandAliases') return brandDataProblem(kind, input)
+  if (kind === 'brandLogos') return brandDataProblem(kind, input)
   if (kind === 'entitlements') return entitlementsProblem(input)
   if (kind === 'productCriteria') return productCriteriaProblem(input)
   if (kind === 'profileAssets') return profileAssetsProblem(input)
@@ -259,7 +286,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!(['entitlements','liveControl','cardTemplates','productCriteria','prayerCard','profileAssets','brandReference','brandTiers','navigation'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!(['entitlements','liveControl','cardTemplates','productCriteria','prayerCard','profileAssets','brandReference','brandTiers','brandAliases','brandLogos','navigation'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()
@@ -289,9 +316,24 @@ export async function handlePublishedSettings(req,res) {
     if((document?fromFsDoc(document).version||'':'')!==baseVersion)return res.status(409).json({error:'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل النشر.'})
     const id=randomUUID()
     const publishedAt=new Date().toISOString()
+    // A brand body and the version that describes it are written in the same commit: a version pointing at a body that
+    // was never written, or a body nobody can find a version for, cannot exist. The commit carries a precondition on the
+    // version document as it was read, so a second publish landing in between fails instead of overwriting silently.
+    let brandDataWrite=null
+    if(kind==='brandAliases'||kind==='brandLogos'){
+      stage='version'
+      const versionRead=await fetch(`${base}/settings/brandDataVersion`,{headers})
+      if(!versionRead.ok&&versionRead.status!==404)throw new Error('version read '+versionRead.status)
+      const versionDocument=versionRead.ok?await versionRead.json():null
+      const prior=versionDocument?(fromFsDoc(versionDocument).value||{}):{}
+      const hash=brandDataHash({rows:normalized.rows})
+      const next={aliases:kind==='brandAliases'?hash:(prior.aliases||''),logos:kind==='brandLogos'?hash:(prior.logos||''),version:id,publishedAt}
+      brandDataWrite=partialUpdateWrite(`${root}/settings/brandDataVersion`,next,versionDocument?{updateTime:versionDocument.updateTime}:{exists:false})
+    }
     const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:kind==='profileAssets'?{...normalized,assets:normalized.assets.filter(row=>row.enabled)}:normalized
     stage='commit'
     const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
+      ...(brandDataWrite?[brandDataWrite]:[]),
       ...(restoreDocument?[{verify:restoreDocument.name,currentDocument:{updateTime:restoreDocument.updateTime}}]:[]),
       partialUpdateWrite(`${root}/settings/${kind}`,{...publicValue,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
       partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:normalized,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),
