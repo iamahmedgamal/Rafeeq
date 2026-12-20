@@ -120,7 +120,7 @@ export const ADMIN_EN_RADAR = {
   "جاري": "Loading",
   "مش مقروء": "not read",
   "ناقص": "Incomplete",
-  "من": "from",
+  "من": "From",
   "سجل محمّل، مش إجمالي التاريخ": "loaded records, not the full history",
   "الأعداد لسه ما اتقريتش، مش أصفار": "The counts have not been read yet; they are not zeros",
   "السجلات ما اتقرتش، فالأعداد دي مش أصفار": "The records were not read, so these counts are not zeros",

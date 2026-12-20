@@ -28,7 +28,7 @@ export const ADMIN_EN_CARDS = {
   "بطاقة مثبّتة": "Pinned card",
   "دَوّر بين البطاقات المنشورة": "Rotate among published cards",
   "الساعة بتوقيت القاهرة": "Hour, Cairo time",
-  "من": "from",
+  "من": "From",
   "لحد": "To",
   "تكرار التذكير": "Reminder repeat",
   "كل {day} يوم": "Every {day} days",

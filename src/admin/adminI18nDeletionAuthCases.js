@@ -39,7 +39,8 @@ export const ADMIN_EN_DELETION_AUTH_CASES = {
   // The folded row carries the value in its summary line (Ahmed, 17 Dec 2026), so the label needs the placeholder.
   'معرّف الحساب (UID): {short}': 'Account id (UID): {short}',
   'مفيش طلبات حذف مسجلة': 'No recorded deletion requests',
-  'من': 'from',
+  'من': 'From',
+  'من المصدر': 'from',
   'من قراءة السيرفر الحالية': 'From current server read',
   'UID حساب دخول مطابق': 'Exact sign-in account UID',
   'اتحمّل {n} حساب دخول، المطابق للمصفاة {m}.': 'Loaded {n} sign-in accounts, matching filter {m}.',

@@ -71,7 +71,7 @@ export const ADMIN_EN_PRAYER_CARD = {
   'مفيش إصدارات محفوظة لسه.': 'No saved versions yet.',
   'مفيش خلفيات بمواعيد. مثال: خلفية رمضان من أول رمضان لحد آخر العيد، وبعدها ترجع الأساسية لوحدها.': 'No scheduled backgrounds. Example: a Ramadan background from the start of Ramadan to the end of Eid, then the standing one returns by itself.',
   'مفيش صورة': 'No image',
-  'من': 'from',
+  'من': 'From',
   'من غير بداية': 'no start',
   'من غير نهاية': 'no end',
   'نشر خلفية كارت الصلاة': 'Publish prayer card background',

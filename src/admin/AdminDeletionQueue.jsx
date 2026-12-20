@@ -125,7 +125,7 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.state === 'failed' ? 'bg-rose-100 text-rose-700' : 'bg-brand/10 text-brand'}`}>{STATE_AR[r.state] ? at(STATE_AR[r.state]) : at('حالة غير معروفة')}</span>
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            {at('اتطلب')} <bdi>{dayAr(r.requestedAt,lang)}</bdi> {at('من')} {r.source === 'website' ? at('الموقع') : r.source === 'app' ? at('التطبيق') : at('مش معروف')} · {at('التنفيذ')} <bdi>{dayAr(r.scheduledFor,lang)}</bdi>{remaining(r.scheduledFor) ? ` (${remaining(r.scheduledFor)})` : ''} · {at('الخزنة على درايف:')} {r.vaultDecision === 'delete' ? at('امسح المجلد') : r.vaultDecision === 'keep' ? at('سيبه') : at('مش معروف')}
+            {at('اتطلب')} <bdi>{dayAr(r.requestedAt,lang)}</bdi> {at('من المصدر')} {r.source === 'website' ? at('الموقع') : r.source === 'app' ? at('التطبيق') : at('مش معروف')} · {at('التنفيذ')} <bdi>{dayAr(r.scheduledFor,lang)}</bdi>{remaining(r.scheduledFor) ? ` (${remaining(r.scheduledFor)})` : ''} · {at('الخزنة على درايف:')} {r.vaultDecision === 'delete' ? at('امسح المجلد') : r.vaultDecision === 'keep' ? at('سيبه') : at('مش معروف')}
             {r.attempts > 0 && at(' · محاولات: {n}',{n:r.attempts})}
             {r.state === 'failed' && r.lastError && at(' · آخر خطأ: {error}',{error:r.lastError})}
           </p>

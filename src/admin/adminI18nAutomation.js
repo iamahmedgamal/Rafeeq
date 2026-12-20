@@ -155,7 +155,8 @@ export const ADMIN_EN_AUTOMATION = {
   'مراجعة لقطات مصدر الأماكن المفتوحة، محليًا فقط': 'Open places source snapshot review, local only',
   'مسح جلسة مراجعة المصدر': 'Clear source review session',
   'مقارنة لقطات المصدر محليًا': 'Compare source snapshots locally',
-  'من': 'from',
+  'من': 'From',
+  'بيانات من': 'Data from',
   '© OpenStreetMap contributors، ODbL1.0': '© OpenStreetMap contributors, ODbL 1.0',
   'هوية مصدر جديدة في النطاق': 'New source ID in scope',
 }
