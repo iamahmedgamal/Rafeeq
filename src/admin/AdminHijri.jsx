@@ -151,7 +151,7 @@ export default function AdminHijri({lang='ar'}={}) {
           {watch && <Button className="disabled:border-transparent disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line" disabled={busy} onClick={toggleWatch}>{watch.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>}
         </div>
       </Card>
-      {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:arDate(missed.night,lang)})}</div>}
+      {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:arDate(missed.night,lang)})}</div>}
       <Card title={at('الشهور المحفوظة')}>
         <CardState lang={lang}
           state={loadState}

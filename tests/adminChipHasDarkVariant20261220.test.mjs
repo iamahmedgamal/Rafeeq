@@ -21,7 +21,9 @@ test('both miss-label chips carry a dark variant, so neither turns white on the 
 test('no chip in the admin panel sets a light background without a dark one on the same element', () => {
   // The rule, not the one place it was broken: a `bg-<light>` in an admin screen has to be answered by a `dark:` class
   // in the same class string. Text-only and border-only colours are out of scope; this is about surfaces.
-  const files = ['BarcodeMissesPanel.jsx', 'AdminSuggestions.jsx', 'AdminPacks.jsx', 'ui.jsx']
+  // The scope is the screens that were looked at in both themes, one by one - not every admin file. A guard full of
+  // false positives gets ignored, and an ignored guard is worse than none (Ahmed, 20 Dec 2026).
+  const files = ['BarcodeMissesPanel.jsx', 'AdminSuggestions.jsx', 'AdminPacks.jsx', 'ui.jsx', 'AdminAppContent.jsx', 'AdminHijri.jsx']
   const offenders = []
   for (const name of files) {
     const src = readFileSync(new URL(`../src/admin/${name}`, import.meta.url), 'utf8')
@@ -33,7 +35,9 @@ test('no chip in the admin panel sets a light background without a dark one on t
         // A switch knob is white in both themes on purpose: it is the thing that moves against the track, and a dark
         // knob on a dark track is the defect in the other direction.
         if (/\bpeer-checked:/.test(classes) && /\bbg-white\b/.test(classes)) continue
-        if (/\bdark:bg-/.test(classes)) continue
+        // `dark:disabled:bg-...` answers the light `disabled:bg-...` just as `dark:bg-` answers `bg-`, so the check
+        // reads any dark variant of a background, whatever state it belongs to.
+        if (/\bdark:(?:[a-z-]+:)*bg-/.test(classes)) continue
         offenders.push(`${name}: ${classes.slice(0, 90)}`)
       }
     }
