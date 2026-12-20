@@ -3,6 +3,7 @@ import PlaceServicesEditor from './PlaceServicesEditor'
 import { versionPublishedAt } from './versionRowText'
 import PlaceCreateEditor from './PlaceCreateEditor'
 import ContentEditorPicker from './ContentEditorPicker'
+import AdminAppNavigation from './AdminAppNavigation'
 import SchoolDocumentEditor from './SchoolDocumentEditor'
 import {EDITABLE_PLACES} from '../data/places'
 import VisaCreateEditor from './VisaCreateEditor'
@@ -243,6 +244,9 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
       {!loading && !historyError && !history.length && <p className="text-sm">{at('مفيش نسخ محفوظة لسه.')}</p>}
       {history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{versionPublishedAt(row.publishedAt, lang)}</bdi> · {at('{count} تعديل', { count: row.itemCount })} {row.source === 'baseline' ? at('· نقطة البداية') : ''} {row.id === version ? at('· الحالية') : ''}</span><Button data-version={row.id} disabled={busy || !ready || row.id === version || historyError} onClick={() => previewVersion(row)}>{at('معاينة النسخة')}</Button></div>)}
     {(historyMore||historyError)&&<Button disabled={busy||historyBusy} onClick={appendHistory}>{historyBusy?at('جاري تحميل النسخ…'):historyError?at('إعادة محاولة سجل النسخ'):at('تحميل 20 نسخة أقدم')}</Button>}</Card>
-    <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} at={at} lang={lang} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
+    <div className="space-y-3">
+      <AdminAppNavigation lang={lang}/>
+      <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} at={at} lang={lang} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
+    </div>
   </fieldset>
 }

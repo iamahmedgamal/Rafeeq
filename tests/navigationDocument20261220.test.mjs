@@ -33,3 +33,21 @@ test('the app reads the document and keeps the code list as the floor', () => {
   assert.match(app, /appTabIds\(navDocument,visible\)/)
   assert.ok(read('src/utils/publishedConfig.js').includes("'navigation'"), 'navigation is a one-shot config kind')
 })
+
+test('the server refuses the same four things the app refuses', async () => {
+  const { validatePublication, publicationProblem } = await import('../server/_publishedSettings.js')
+  assert.deepEqual(validatePublication('navigation', { tabs: ['home', 'transit'] }), { tabs: ['home', 'transit'] })
+  assert.equal(validatePublication('navigation', { tabs: ['services', 'transit'] }), null, 'no home')
+  assert.equal(validatePublication('navigation', { tabs: ['home', 'nope'] }), null, 'unknown tab')
+  assert.equal(validatePublication('navigation', { tabs: ['home', 'home'] }), null, 'repeated tab')
+  assert.equal(validatePublication('navigation', { tabs: ['home'] }), null, 'one tab is not a bar')
+  assert.match(publicationProblem('navigation', { tabs: ['services', 'transit'] }), /الرئيسية/)
+})
+
+test('the editor previews before it publishes, and publishes through the shared settings path', () => {
+  const editor = read('src/admin/AdminAppNavigation.jsx')
+  assert.match(editor, /data-testid="navigation-preview"/, 'a preview the person can see before saving')
+  assert.match(editor, /action: 'publish_settings', kind: 'navigation'/, 'the same publish path as the other documents')
+  assert.match(editor, /normalizeNavigationDocument\(value\)/, 'the screen refuses an invalid bar before offering to publish')
+  assert.match(read('src/admin/AdminAppContent.jsx'), /<AdminAppNavigation lang=\{lang\}\/>/)
+})

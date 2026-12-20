@@ -14,6 +14,7 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUp
 import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements.js'
 import { normalizeBrandOverlay, brandOverlayRow, brandPrefixConflicts, mergeBrandReference, cleanPrefixes, BRAND_OVERLAY_MAX_ROWS, CLEAR_TIERS } from '../src/utils/brandOverlay.js'
 import { liveConfiguration } from '../src/utils/liveControl.js'
+import { NAVIGATION_TABS, normalizeNavigationDocument } from '../src/utils/navigationDocument.js'
 import { prayerCardBackgrounds, presetReady, PRAYER_CARD_HEIGHT, PRAYER_CARD_MAX_BYTES, PRAYER_CARD_PRESETS, PRAYER_CARD_SCHEDULED_LIMIT, PRAYER_CARD_WIDTH } from '../src/utils/prayerCardBackground.js'
 
 export function validatePublication(kind, input) {
@@ -27,6 +28,9 @@ export function validatePublication(kind, input) {
   if (kind==='profileAssets') return profileAssets(input)
   if (kind==='cardTemplates') return cardsStudio(input)
   if (kind==='prayerCard') return prayerCardBackgrounds(input)
+  // 20 Dec 2026: the tab bar may be edited from the dashboard, so the refusals that protect navigation live here too.
+  // The client cannot be the only gate: a document written by hand has to be refused by the app that reads it.
+  if (kind==='navigation') return normalizeNavigationDocument(input)
   if (kind==='liveControl') {
     const result = liveConfiguration(input)
     return result && { ...result, states:Object.fromEntries(result.cards.filter(row=>row.state).map(row=>[row.id,row.state])) }
@@ -200,6 +204,19 @@ function prayerCardProblem(input) {
   return refuse(`خلفية كارت الصلاة فيها حقل مش صالح من (${KIND_FIELDS.prayerCard}).`)
 }
 
+// The four rules, named. A refusal that only says «راجع الحقول» hides which one broke.
+function navigationProblem(input) {
+  if (!input || typeof input !== 'object' || !Array.isArray(input.tabs)) return refuse('التنقل محتاج مصفوفة tabs.')
+  const rows = input.tabs
+  if (rows.length < 2 || rows.length > NAVIGATION_TABS.length) return refuse(`التنقل لازم يكون من 2 لـ${NAVIGATION_TABS.length} تاب.`)
+  const ids = rows.map(row => typeof row === 'string' ? row : row && typeof row === 'object' ? row.id : '')
+  const unknown = ids.find(id => !NAVIGATION_TABS.includes(id))
+  if (unknown !== undefined) return refuse(`التنقل فيه تاب مش موجود في التطبيق (${String(unknown)}).`)
+  if (new Set(ids).size !== ids.length) return refuse('التنقل فيه تاب مكرر.')
+  if (!ids.includes('home')) return refuse('التنقل لازم يحتفظ بالرئيسية: تاب من غير طريق للرئيسية بيقفل التطبيق على المستخدم.')
+  return refuse('التنقل مش صالح.')
+}
+
 export function publicationProblem(kind, input) {
   if (kind === 'brandReference') return brandReferenceProblem(input)
   if (kind === 'entitlements') return entitlementsProblem(input)
@@ -208,6 +225,7 @@ export function publicationProblem(kind, input) {
   if (kind === 'cardTemplates') return cardTemplatesProblem(input)
   if (kind === 'liveControl') return liveControlProblem(input)
   if (kind === 'prayerCard') return prayerCardProblem(input)
+  if (kind === 'navigation') return navigationProblem(input)
   if (kind === 'transitFares') return refuse('جدول التعريفة محتاج (table, rows[].key, fare, source, checkedAt) وكل صف بمصدر https ويوم قراءة.')
   return refuse('نوع الإعدادات مش معروف.')
 }
@@ -218,7 +236,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!(['entitlements','liveControl','cardTemplates','productCriteria','prayerCard','profileAssets','brandReference'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!(['entitlements','liveControl','cardTemplates','productCriteria','prayerCard','profileAssets','brandReference','navigation'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()
