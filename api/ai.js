@@ -53,6 +53,13 @@ const MEM_RATE_LIMITS = new Map()
 // dynamic thinking at 'minimal' by default, gemini-3.6-flash at 'medium'.
 export const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite']
 
+// The one place that decides whether a conversation may be written down. A visitor is either a request with no token
+// at all (the uid is the hashed address, guest_...) or the app's anonymous sign-in; neither has an account to keep a
+// conversation for, so neither gets one stored. Only a real signed-in person does.
+export function keepsConversation(user) {
+  return Boolean(user && user.uid && isSafeId(user.uid) && !user.isAnonymous)
+}
+
 export function guestKeyFromReq(req) {
   const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown').split(',')[0].trim()
   return 'guest_' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16)
@@ -369,10 +376,14 @@ export default async function handler(req, res) {
     }
     MEM_RATE_LIMITS.set(rlId, used + 1)
     const convId = isSafeId(String(conversationId)) ? String(conversationId).slice(0, 40) : ''
-    // every conversation is kept (signed-in, anonymous and guest) so the dashboard sees all of them
-    const ownerId = user?.uid && isSafeId(user.uid) ? user.uid : (isSafeId(uid) ? uid : '')
+    // A signed-in person's conversation is kept so they can come back to it. A visitor's is not: there is no account to
+    // keep it for, and what a stranger typed is not ours to store. A visitor still gets a counter -
+    // rateLimits/{ai_uid_day}, the document the daily limit reads - so the limit works without a single word of their
+    // question being written down.
+    const signedIn = keepsConversation(user)
+    const ownerId = signedIn ? user.uid : ''
     const canStore = !!(ownerId && base && fsHeaders && convId)
-    const store = (answer, model) => (canStore ? appendConversation(base, fsHeaders, ownerId, convId, cleanQ, answer, model, { anonymous: !user?.uid || !!user?.isAnonymous }) : null)
+    const store = (answer, model) => (canStore ? appendConversation(base, fsHeaders, ownerId, convId, cleanQ, answer, model, { anonymous: !!user?.isAnonymous }) : null)
 
     const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY
     if (!apiKey) {

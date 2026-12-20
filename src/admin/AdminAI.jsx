@@ -255,7 +255,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                         <span className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold', c.anonymous ? 'bg-slate-100 text-slate-500 dark:bg-night dark:text-slate-400' : 'bg-mint-wash text-brand dark:bg-brand/15')}>{w.initial}</span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-xs text-slate-600">{openingId === c.docId ? '…' : ago(c.updatedAt, lang)}</span></span>
-                          <span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">{c.match || c.lastQuestion || c.title}</span>
+                          <span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">{c.match || c.lastQuestion || c.title || at('محادثة')}</span>
                           <span className="mt-1 flex items-center gap-1.5 text-xs text-slate-600"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? at('{n} رسالة مستخدم محفوظة', { n: fmtNum(c.questions, lang) }) : at('عدد رسائلها مش مسجل')}</span>{c.fallbacks > 0 && <Badge tone="warn">{at('احتياطي {n}', { n: c.fallbacks })}</Badge>}{c.anonymous && <span>{at('· زائر')}</span>}</span>
                         </span>
                       </button>
