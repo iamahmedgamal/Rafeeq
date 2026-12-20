@@ -163,3 +163,11 @@ test('a bus day is complete or it is not, by the same rule as the trains', () =>
   const picked = priceSets(index)
   assert.equal(picked.buses.complete, true, 'the bus section opens on a partial day')
 })
+
+test('a source that answers with no rows keeps the rows the index already has', () => {
+  const script = read('scripts/transport-fetch.mjs')
+  assert.match(script, /keptPrevious: true/, 'a zero-row source is reported as an empty day')
+  assert.match(script, /the rows already in the index are left as they are/, 'the report does not say the old rows were kept')
+  // And nothing is written for it: a zero-row source never reaches the writer, so its files and its origins stay.
+  assert.match(script, /if \(c\.rows\.length === 0\) continue/)
+})

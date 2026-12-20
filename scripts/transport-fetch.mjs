@@ -828,7 +828,12 @@ async function main() {
       else if (key === "bluebus") out = await fetchBlueBus(args.date, onProgress);
       else out = { rows: [], coverage: null };
       entry.rows = out.rows;
-      report.sources[key] = { rows: out.rows.length, refused: false };
+      // A source that answers with nothing writes nothing: the rows the index already holds for it stay, and the
+      // report says so. Zero written into the data is worse than zero left out - someone reads the zero and builds on
+      // it (Ahmed, 20 Dec 2026).
+      report.sources[key] = out.rows.length
+        ? { rows: out.rows.length, refused: false }
+        : { rows: 0, refused: false, keptPrevious: true, note: `${src.name}: the source answered with no rows; the rows already in the index are left as they are` };
       if (out.coverage) {
         // A failed coverage write must never cost the rows: it is a side file, not the snapshot.
         try {
@@ -863,7 +868,9 @@ async function main() {
         await flush("enr");
       });
       trainEntry.rows = out.rows;
-      report.sources.enr = { rows: out.rows.length, refused: false };
+      report.sources.enr = out.rows.length
+        ? { rows: out.rows.length, refused: false }
+        : { rows: 0, refused: false, keptPrevious: true, note: "ENR: the source answered with no rows; the train rows already in the index are left as they are" };
       await flush("enr");
     } catch (err) {
       report.sources.enr = { rows: 0, refused: err instanceof Refused, error: String(err.message || err) };
