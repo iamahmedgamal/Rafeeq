@@ -40,6 +40,10 @@ test('every field the screens read off a logo exists in the document shape', asy
   const { BRAND_LOGO_FIELDS } = await import('../src/utils/brandDataDocuments.js')
   const read = file => fs.readFileSync(new URL(file, import.meta.url), 'utf8')
   const sources = [read('../src/components/BrandMark.jsx'), read('../src/components/BrandReference.jsx')]
+  // Known gap, written down so the next person does not read this as complete coverage: it catches `logo.field` and
+  // `logo?.field`, and it does not catch a destructure (`const { src } = logo`). Nothing destructures a logo today, so the
+  // gap is not live - but a screen that starts to would slip past this test, and the way to close it is to add the pattern
+  // here at the same time as the destructure.
   const fields = new Set()
   for (const src of sources) for (const m of src.matchAll(/logo\??\.([a-zA-Z][a-zA-Z0-9]*)/g)) fields.add(m[1])
   assert.ok(fields.size >= 6, 'the screens read the logo fields through these files')
