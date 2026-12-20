@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useBrandReference } from '../utils/useBrandReference'
-import { BRAND_LOGOS } from '../data/brandLogos'
+import { brandLogoFor } from '../data/brandLogos'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { brandPresentation, brandCardPresentation, brandProminenceRank, brandReferenceMatches } from '../utils/brandPresentation'
 import BrandMark from './BrandMark'
@@ -19,7 +19,7 @@ export const BRAND_STATUS_TONES = {
 }
 export function BrandSourceDetails({ row, tr }) {
   const status = brandPresentation(row)
-  const logo = row ? BRAND_LOGOS[canonicalBrandKey(row.brand)] : null
+  const logo = row ? brandLogoFor(canonicalBrandKey(row.brand)) : null
   return <div className="space-y-2 text-xs leading-6">
     <p className="font-bold">{tr('ليه الحالة دي؟', 'Why this status?')}</p>{(status.ar || status.en) && <p className="font-semibold">{tr(status.ar,status.en)}</p>}
     <p>{tr(...status.reason)}</p>
@@ -34,7 +34,7 @@ export default function BrandReference({ tr }) {
   const BOYCOTT_BRAND_REFERENCE = useBrandReference()
   const [term, setTerm] = useState('')
   const [expanded, setExpanded] = useState(false)
-  const rows = BOYCOTT_BRAND_REFERENCE.filter(row => brandReferenceMatches(row, term)).sort((a, b) => (term.trim() ? 0 : brandProminenceRank(a.brand) - brandProminenceRank(b.brand)) || Number(Boolean(BRAND_LOGOS[canonicalBrandKey(b.brand)])) - Number(Boolean(BRAND_LOGOS[canonicalBrandKey(a.brand)])))
+  const rows = BOYCOTT_BRAND_REFERENCE.filter(row => brandReferenceMatches(row, term)).sort((a, b) => (term.trim() ? 0 : brandProminenceRank(a.brand) - brandProminenceRank(b.brand)) || Number(Boolean(brandLogoFor(canonicalBrandKey(b.brand)))) - Number(Boolean(brandLogoFor(canonicalBrandKey(a.brand)))))
   const shown = term.trim() || expanded ? rows : rows.slice(0, 8)
   return <section className="space-y-3 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label={tr('الشركات والعلامات ومصادر المقاطعة', 'Companies, brands and boycott sources')}>
     <div><h2 className="text-base font-extrabold text-nile dark:text-white">{tr('الشركات والعلامات', 'Companies and brands')}</h2><p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('اختار الشركة عشان تشوف السبب والمصدر وتاريخ المراجعة. اللي من غير حكم معلوماتنا عنه مش كفاية، وده مش حكم بعدم المقاطعة.', 'Open a company for its reason, source and review date. Unconfirmed means not enough evidence, not not-boycotted.')}</p></div>

@@ -13,7 +13,7 @@ const subscribeConfig=createPublishedConfigSubscriptions({
 })
 
 // Content documents that change rarely: read once per ONE_SHOT_TTL_MS instead of holding a live listener (free-tier reads).
-export const ONE_SHOT_KINDS = Object.freeze(['appContent', 'siteContent', 'productCriteria', 'brandReference', 'brandTiers', 'cairoBusTariff', 'cardTemplates', 'profileAssets', 'prayerCard', 'navigation'])
+export const ONE_SHOT_KINDS = Object.freeze(['appContent', 'siteContent', 'productCriteria', 'brandReference', 'brandTiers', 'brandDataVersion', 'cairoBusTariff', 'cardTemplates', 'profileAssets', 'prayerCard', 'navigation'])
 export const ONE_SHOT_TTL_MS = 6 * 3600e3
 // The documents a dashboard edit is watched for on the phone itself. Six hours between the edit and the screen is the
 // same as no control at all - the person edits, opens the app, sees the old thing and concludes the dashboard is dead
@@ -21,7 +21,7 @@ export const ONE_SHOT_TTL_MS = 6 * 3600e3
 // minutes is one read per five minutes of foreground use, and the first open after an edit lands inside that window.
 // Both are the small documents a dashboard edit is watched for on the phone: the tab bar and the tier wording. Five
 // minutes for either, because an edit that takes hours to appear reads as an edit that did nothing.
-export const SHORT_TTL_KINDS = Object.freeze(['navigation', 'brandTiers'])
+export const SHORT_TTL_KINDS = Object.freeze(['navigation', 'brandTiers', 'brandDataVersion'])
 export const SHORT_TTL_MS = 5 * 60e3
 export function oneShotTtlMs(kind) {
   return SHORT_TTL_KINDS.includes(kind) ? SHORT_TTL_MS : ONE_SHOT_TTL_MS

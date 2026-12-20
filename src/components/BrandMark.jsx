@@ -1,9 +1,9 @@
-import { BRAND_LOGOS } from '../data/brandLogos'
+import { brandLogoFor } from '../data/brandLogos'
 import { canonicalBrandKey } from '../data/brandAliases'
 import { brandInitials } from '../utils/brandInitials.js'
 
 export default function BrandMark({ brand, size = 'h-16 w-28' }) {
-  const logo = BRAND_LOGOS[canonicalBrandKey(brand)]
+  const logo = brandLogoFor(canonicalBrandKey(brand))
   // 16 Dec, Muse on the owner's word: a brand whose artwork comes in two colours carries both, and the screen picks
   // one with the mode - an ink mark on the light card, the white mark on the dark one. Those brands sit straight on
   // the card surface, with no plate of their own. A brand with a single file keeps the plate, because its artwork may

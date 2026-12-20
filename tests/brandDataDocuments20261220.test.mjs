@@ -68,3 +68,33 @@ test('a bad row is named, not refused with a shrug', async () => {
   assert.match(publicationProblem('brandAliases', { rows: [{ brand: 'pepsi', aliases: [] }] }).error, /الصف 1 \(pepsi\) من غير مرادفات/)
   assert.match(publicationProblem('brandLogos', { rows: [{ brand: 'pepsi', logo: '' }] }).error, /من غير لوجو صالح/)
 })
+
+test('the device checks a body against the version before it replaces the shipped files', async () => {
+  const fs = await import('node:fs')
+  const src = fs.readFileSync(new URL('../src/utils/useBrandData.js', import.meta.url), 'utf8')
+  assert.match(src, /if \(stored && stored\.hash === wanted/, 'a body already on the device costs no request')
+  assert.match(src, /brandDataHash\(\{ rows: normalized\.rows \}\) !== wanted/, 'the body is hashed on the device, not trusted')
+  assert.match(src, /settle\(rows\) \|\| read\(\)\.then\(again => settle\(again\)\)/, 'a mismatch is asked for exactly once more')
+  assert.match(src, /record\('mismatch'\)/, 'and then the app says so and falls back')
+  assert.match(src, /applyShipped\(kind\)/, 'the shipped files are what it falls back to')
+  const hook = fs.readFileSync(new URL('../src/utils/useBrandReference.js', import.meta.url), 'utf8')
+  assert.match(hook, /useBrandData\('brandAliases'\)/)
+  assert.match(hook, /useBrandData\('brandLogos'\)/)
+  const cfg = fs.readFileSync(new URL('../src/utils/publishedConfig.js', import.meta.url), 'utf8')
+  const oneShot = (cfg.match(/export const ONE_SHOT_KINDS = Object\.freeze\(\[([^\]]*)\]\)/) || [])[1] || ''
+  assert.match(oneShot, /'brandDataVersion'/, 'the small version document is read on the one-shot path')
+})
+
+test('the shipped alias index and logo map can be replaced and come back', async () => {
+  const { canonicalBrandKey, setBrandAliasEntries } = await import('../src/data/brandAliases.js')
+  const { brandLogoFor, setBrandLogoRows } = await import('../src/data/brandLogos.js')
+  const before = canonicalBrandKey('بيبسي')
+  setBrandAliasEntries({ 'testbrand': ['اسم تجريبي'] })
+  assert.equal(canonicalBrandKey('اسم تجريبي'), canonicalBrandKey('testbrand'))
+  setBrandAliasEntries(null)
+  assert.equal(canonicalBrandKey('بيبسي'), before, 'the shipped table comes back when the document is gone')
+  setBrandLogoRows([{ brand: 'testbrand', logo: '/brands/test.png' }])
+  assert.equal(brandLogoFor('testbrand').src, '/brands/test.png')
+  setBrandLogoRows(null)
+  assert.equal(brandLogoFor('testbrand'), undefined, 'no entry means the letter square, never a guess')
+})

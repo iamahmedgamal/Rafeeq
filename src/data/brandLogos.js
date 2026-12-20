@@ -292,3 +292,16 @@ export const BRAND_LOGOS = {
   ...Object.fromEntries(Object.entries(REGISTERED_BRAND_LOGOS).filter(([key]) => !FILLED_BY_BATCH3[key])),
   ...FILLED_BY_BATCH3,
 }
+
+// The picture for a brand. It starts from the shipped map and is replaced when a published document arrives; a brand with
+// no entry - in the document or in the shipped map - keeps the letter square.
+let publishedLogos = null
+export function setBrandLogoRows(rows) {
+  if (!Array.isArray(rows) || !rows.length) { publishedLogos = null; return false }
+  publishedLogos = Object.fromEntries(rows.map(row => [row.brand, { src: row.logo }]))
+  return true
+}
+export function brandLogoFor(key) {
+  if (publishedLogos && Object.hasOwn(publishedLogos, key)) return publishedLogos[key]
+  return BRAND_LOGOS[key]
+}
