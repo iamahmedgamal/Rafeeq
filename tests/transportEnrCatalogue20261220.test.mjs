@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { arabicName, journeyStops } from '../scripts/transport-fetch.mjs'
 import { cairoTomorrow } from '../scripts/transport-date.mjs'
+import { priceSets } from '../src/utils/transportPriceDates.js'
 
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 const nameOf = new Map([['1', 'القاهرة'], ['2', 'الجيزة'], ['3', 'أسيوط'], ['4', 'سوهاج']])
@@ -136,4 +137,29 @@ test('a written set records when its read started and when it finished', async (
   assert.match(done.buses.sets['2026-12-21'].readFinishedAt, /^\d{4}-\d{2}-\d{2}T/)
   // The start is the earliest one, not the last write's clock.
   assert.equal(done.buses.sets['2026-12-21'].readStartedAt, set.readStartedAt)
+})
+
+test('the daily job asks for the trains, and a source that answers is not read as empty', () => {
+  const wrapper = read('scripts/refresh-transport-prices.mjs')
+  // A run that says success while never touching the trains reports health for work it did not do.
+  assert.match(wrapper, /'--pace', arg\('pace', '250'\), '--trains'/, 'the wrapper does not ask the fetcher for the trains')
+  const script = read('scripts/transport-fetch.mjs')
+  // The operators renamed their fields: reading the old names produced zero rows from endpoints that were answering.
+  assert.match(script, /node\.Code \?\? node\.Station_Id/, 'the Go Bus regions walker still looks for the old station names')
+  assert.match(script, /node\.NameA \?\? node\.Station_Name/, 'the Go Bus regions walker still looks for the old station names')
+  assert.match(script, /t\.boarding_stop_name \?\? t\.boarding_stop_id/, 'High Jet rows are read from a field its answer no longer sends')
+  assert.match(script, /t\.base_price \?\? t\.price/, 'High Jet fares are read from a field its answer no longer sends')
+})
+
+test('a bus day is complete or it is not, by the same rule as the trains', () => {
+  const index = JSON.parse(read('public/data/transport-prices.index.json'))
+  const sets = Object.entries(index.buses.sets || {})
+  assert.ok(sets.length, 'the index carries no bus sets')
+  const widest = Math.max(...sets.map(([, s]) => Number(s.total) || 0))
+  for (const [date, set] of sets) {
+    assert.equal(typeof set.complete, 'boolean', `the bus set for ${date} does not say whether it is complete`)
+    assert.equal(set.complete, (Number(set.total) || 0) >= widest * 0.9, `the bus set for ${date} is flagged wrongly`)
+  }
+  const picked = priceSets(index)
+  assert.equal(picked.buses.complete, true, 'the bus section opens on a partial day')
 })

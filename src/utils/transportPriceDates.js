@@ -29,7 +29,7 @@ export function busSets (index) {
   const sets = b.sets || {}
   return dates
     .filter(d => sets[d] && sets[d].travelDate)
-    .map(d => ({ ...pair(sets[d]), date: d, total: Number(sets[d].total) || 0 }))
+    .map(d => ({ ...pair(sets[d]), date: d, total: Number(sets[d].total) || 0, complete: sets[d].complete === true }))
 }
 
 // The trains, one set per travel day. A set read on its own day comes back with about half the rows of one read a
@@ -63,9 +63,14 @@ export function priceSets (index) {
   // The default bus set is the newest travel date the index holds, not the first in the list:
   // a screen that opens on the oldest day we still keep shows the stalest price it has.
   // The scalar pair IS the newest bus set's pair.
-  const newest = dated.length ? dated.reduce((a, b) => (a.date >= b.date ? a : b)) : null
+  // The default bus day is the newest COMPLETE one: a day read in its own day comes back as a sample, and opening on
+  // it would show a thin network as if it were the whole one. With no complete day at all, the newest is the answer and
+  // the screen says it is partial.
+  const completeBuses = dated.filter(day => day.complete)
+  const pool = completeBuses.length ? completeBuses : dated
+  const newest = pool.length ? pool.reduce((a, b) => (a.date >= b.date ? a : b)) : null
   const buses = newest
-    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo }
+    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, complete: newest.complete, date: newest.date }
     : pair(sets.buses).travelDate
       ? pair(sets.buses)
       : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }

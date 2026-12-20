@@ -78,6 +78,13 @@ for (const rel of INDEXES) {
   for (const set of Object.values(byDate)) {
     set.complete = widest > 0 ? (Number(set?.rows) || 0) >= widest * COMPLETE_SHARE : false
   }
+  // The buses carry the same flag for the same reason: a day read in its own day comes back as a sample, and the
+  // screen must not open on it. Computed here too so an index that was built before the rule existed gets it.
+  const busSets = index?.buses?.sets && typeof index.buses.sets === 'object' ? index.buses.sets : {}
+  const widestBus = Math.max(...Object.values(busSets).map(set => Number(set?.total) || 0), 0)
+  for (const set of Object.values(busSets)) {
+    set.complete = widestBus > 0 ? (Number(set?.total) || 0) >= widestBus * COMPLETE_SHARE : false
+  }
   if (checkOnly) continue
   writeFileSync(full, JSON.stringify(index, null, 1) + '\n', 'utf8')
   wrote = true

@@ -138,6 +138,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // How often a long source hands what it has to the writer. A single operator can be 2,700 pairs (Super Jet), so a
 // checkpoint that only fires when it finishes is a checkpoint that never fires for the operator that needs it most.
 const FLUSH_EVERY = 300;
+// A set holding less than this share of the widest day is a partial read, and nothing opens on it by default.
+const COMPLETE_SHARE = 0.9;
 
 /** One HTTP GET. Returns {ok, status, json}. A refusal is reported, never retried. */
 async function getJson(url, tokenEnv) {
@@ -251,8 +253,10 @@ async function fetchGoBus(date, budget, onProgress = null) {
     if (!node) return;
     if (Array.isArray(node)) return node.forEach(walk);
     if (typeof node === "object") {
-      const id = node.Station_Id ?? node.station_id ?? node.id;
-      const name = node.Station_Name ?? node.station_name ?? node.name;
+      // The regions endpoint answers {TripRegion_Code, Stations:[{Code, NameA, IsShowFromWeb_Cust_From}]}: the old
+      // Station_Id/Station_Name names are gone, and walking for them found zero stations and then zero trips.
+      const id = node.Code ?? node.Station_Id ?? node.station_id ?? node.id;
+      const name = node.NameA ?? node.Station_Name ?? node.station_name ?? node.name;
       if (id != null && name) stations.push({ id: String(id), name: String(name) });
       for (const v of Object.values(node)) if (v && typeof v === "object") walk(v);
     }
@@ -339,10 +343,12 @@ async function fetchHighJet(date) {
   const rows = [];
   for (const t of list) {
     if (!t || typeof t !== "object") continue;
-    const from = String(t.boarding_stop_id ?? t.from ?? "");
-    const to = String(t.alighting_stop_id ?? t.to ?? "");
-    const fare = Number(t.price ?? t.fare ?? 0);
-    const time = String(t.time ?? t.departure_time ?? "");
+    // The answer names the stops by their own labels and the fare as base_price: the old field names are gone, and
+    // reading them silently produced zero rows from a source that was answering (20 Dec 2026).
+    const from = String(t.boarding_stop_name ?? t.boarding_stop_id ?? t.from ?? "");
+    const to = String(t.alighting_stop_name ?? t.alighting_stop_id ?? t.to ?? "");
+    const fare = Number(t.base_price ?? t.price ?? t.fare ?? 0);
+    const time = String(t.departure_time ?? t.time ?? "");
     if (!from || !to || !(fare > 0)) continue;
     rows.push({
       id: `highjet-${from}-${to}-${date}-${time.replace(/\D/g, "")}`,
@@ -351,6 +357,7 @@ async function fetchHighJet(date) {
       originAr: stopName.get(from) || from,
       destination: stopName.get(to) || to,
       destinationAr: stopName.get(to) || to,
+      seatsAvailable: Number.isFinite(Number(t.available_seats)) ? Number(t.available_seats) : null,
       serviceClass: null,
       startFrom: fare,
       departureCount: 1,
@@ -615,6 +622,10 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   };
   block.dates = [...new Set([...(block.dates || []), date])].sort();
   block.total = Object.values(block.sets).reduce((sum, set) => sum + (set.total || 0), 0);
+  // A day is complete when it holds at least 90% of the widest day the index carries, for the buses exactly as for
+  // the trains: 420 rows against 1,272 is a sample, not a day, and the screen must not open on it.
+  const widestBus = Math.max(...Object.values(block.sets).map((set) => Number(set?.total) || 0), 0);
+  for (const set of Object.values(block.sets)) set.complete = widestBus > 0 ? (Number(set?.total) || 0) >= widestBus * COMPLETE_SHARE : false;
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: readAt, fetchedFrom: readAt, fetchedTo: readAt };
   const widest = Object.entries(block.sets)

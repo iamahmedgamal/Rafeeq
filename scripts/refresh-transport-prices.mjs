@@ -57,7 +57,9 @@ if (!flag('force') && existsSync(indexPath)) {
   }
 }
 
-const args = [fetcher, '--date', date, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250')]
+// --trains is not optional: without it the daily job reads the bus operators and stops, and a run that says success
+// while never touching the trains is worse than a run that fails - it reports health for work it did not do.
+const args = [fetcher, '--date', date, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250'), '--trains']
 if (arg('limit', '')) args.push('--limit', arg('limit', ''))
 // --force re-reads a day the index already holds, including the operators it holds a mark for.
 if (flag('force')) args.push('--force')

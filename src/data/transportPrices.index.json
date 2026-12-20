@@ -2412,7 +2412,8 @@
       "file": "bus-1219-103.json",
       "rows": 5
      }
-    ]
+    ],
+    "complete": true
    }
   },
   "note": "one bus set, one travel date (2026-12-19, read 2026-12-18). The set is built for the travel day it is published on, from a read taken at or after 10:00: a same-day read before 10:00 is partial (measured on 2026-12-16, when a 07:15 read returned no trips and a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them). The set carries its own origins and files; a row never appears under a date it was not read for. The scalar pair names the newest set, so the screen opens on the newest day we hold."
