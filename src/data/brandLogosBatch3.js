@@ -1133,8 +1133,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "pixel",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-dark",
-    "plate": "dark",
-    "contrastOnWhite": "1.14",
+    "plate": "light",
+    "contrastOnWhite": "19.03",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
