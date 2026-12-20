@@ -17,7 +17,7 @@
 // No React, no Firestore: the app, the dashboard and the tests all read this module.
 import { isValidHttpsUrl } from './dataValidation.js'
 
-export const BUNDLED_CORRECTION_TYPES = Object.freeze(['gizaLine', 'ctaRoute', 'microbusLine', 'trainService'])
+export const BUNDLED_CORRECTION_TYPES = Object.freeze(['gizaLine', 'ctaRoute', 'microbusLine', 'trainService', 'cairoTerminal'])
 
 // The fields a correction may carry, per type. A field outside this list is ignored by the merge, so a correction
 // cannot rename a row's identity or smuggle a fare in beside the path.
@@ -30,6 +30,8 @@ export const CORRECTION_FIELDS = Object.freeze({
   // A train row is a service: the hour it leaves, the hour it arrives, what it costs and where it stops. The number and
   // the line are its identity, not something a correction edits.
   trainService: Object.freeze(['dep', 'arr', 'price', 'stops', 'note']),
+  // A Cairo terminal is a printed station a rider stands at: the name it is printed under and the order it is printed in.
+  cairoTerminal: Object.freeze(['name', 'seq', 'note']),
 })
 
 const clean = value => (value == null ? '' : String(value)).trim()
@@ -134,6 +136,16 @@ export function mergeGizaLineCorrections(bundled = [], remote = []) {
 export const trainTargetId = row => {
   const key = value => clean(value).replace(/\s+/g, ' ').toLowerCase()
   return `train/${key(row?.no)}|${key(row?.line)}|${key(row?.dep)}`
+}
+
+// Cairo's terminals already carry an id of their own, so the identity is that id - nothing is folded and nothing is
+// guessed from a name.
+export const cairoTerminalTargetId = row => `cairoterm/${clean(row?.id)}`
+
+export function mergeCairoTerminalCorrections(bundled = [], remote = []) {
+  const byTarget = usableByTarget(remote.filter(row => row?.type === 'cairoTerminal'))
+  if (!byTarget.size) return bundled
+  return apply(bundled, byTarget, row => cairoTerminalTargetId(row))
 }
 
 export function mergeTrainCorrections(bundled = [], remote = []) {

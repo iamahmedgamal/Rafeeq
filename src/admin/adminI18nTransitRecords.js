@@ -218,4 +218,6 @@ export const ADMIN_EN_TRANSIT_RECORDS = {
   "ميعاد القيام المصحّح": "Corrected departure time",
   "ميعاد الوصول (اختياري)": "Arrival time (optional)",
   "السعر (اختياري)": "Fare (optional)",
+  "مواقف القاهرة": "Cairo terminals",
+  "اسم الموقف المصحّح": "Corrected terminal name",
 }

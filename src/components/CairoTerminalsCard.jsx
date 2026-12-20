@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { MapPin } from 'lucide-react'
 import {
   CTA_TERMINALS_PRINTED,
@@ -15,6 +15,8 @@ import {
 import { trEn } from '../utils/i18nContent'
 import { arDate } from '../utils/dateFormat.js'
 import { fixHamza } from '../utils/arabicHamza'
+import { loadRefCollection } from '../utils/refCache'
+import { mergeCairoTerminalCorrections } from '../utils/bundledTransitCorrections'
 
 // The data carries machine dates; a reader gets words. A range keeps its «إلى» and each end is a day of its own.
 const wordsRange = text => String(text).split(' إلى ').map(arDate).join(' إلى ')
@@ -24,7 +26,11 @@ const wordsRange = text => String(text).split(' إلى ').map(arDate).join(' إ�
 // here is a seat, a departure time or a live state, and a station without a count simply has no count.
 export default function CairoTerminalsCard({ lang = 'ar' }) {
   const [expanded, setExpanded] = useState(false)
-  const rows = cairoTerminalsWithLines()
+  // A terminal corrected in the dashboard is a transitData row of type cairoTerminal, layered over the printed list here
+  // at read time. The printed document is never edited: the card keeps saying where the list came from.
+  const [remoteTransit, setRemoteTransit] = useState([])
+  useEffect(() => { loadRefCollection('transitData').then(rows => { if (rows && rows.length) setRemoteTransit(rows) }) }, [])
+  const rows = useMemo(() => mergeCairoTerminalCorrections(cairoTerminalsWithLines(), remoteTransit), [remoteTransit])
   const join = cairoSurveyJoin()
   const coverage = cairoPrintedCoverage()
   const shown = expanded ? rows : rows.slice(0, 8)

@@ -15,9 +15,13 @@ import {
   mergeGizaLineCorrections,
   mergeMicrobusLineCorrections,
   mergeTrainCorrections,
+  mergeCairoTerminalCorrections,
+  cairoTerminalTargetId,
   microbusTargetId,
   trainTargetId,
 } from '../src/utils/bundledTransitCorrections.js'
+import { CAIRO_TERMINAL_STATIONS } from '../src/data/cairoTerminalStations.js'
+import { cairoTerminalsWithLines } from '../src/data/cairoTerminals.js'
 import { TRAINS } from '../src/data/transit.js'
 import { MICROBUS_LINES } from '../src/data/microbusLines.js'
 
@@ -238,4 +242,41 @@ test('the train identity the dashboard names is the identity the planner merges 
   }
   const merged = mergeTrainCorrections(TRAINS, [trainCorrection()])
   assert.equal(merged[0].corrected, true)
+})
+
+// Cairo's 67 printed terminal stations: the third bundled table to get a write path. These rows carry their own id, so
+// the identity is that id and nothing is derived from a name.
+
+const terminalCorrection = (over = {}) => ({
+  type: 'cairoTerminal',
+  targetId: cairoTerminalTargetId(CAIRO_TERMINAL_STATIONS[0]),
+  source: 'https://www.cairo.gov.eg/',
+  sourceDocumentDate: '2026-12-15',
+  name: 'عبد المنعم رياض',
+  ...over,
+})
+
+test('a terminal correction is a layer, and the printed list is not touched', () => {
+  const bundled = cairoTerminalsWithLines().slice(0, 3)
+  const snapshot = JSON.parse(JSON.stringify(bundled))
+  const merged = mergeCairoTerminalCorrections(bundled, [terminalCorrection()])
+  assert.equal(merged.length, bundled.length)
+  assert.equal(merged[0].name, 'عبد المنعم رياض')
+  assert.equal(merged[0].corrected, true)
+  assert.equal(JSON.stringify(bundled), JSON.stringify(snapshot))
+})
+
+test('a terminal correction with no source is refused', () => {
+  const bundled = cairoTerminalsWithLines().slice(0, 1)
+  assert.ok(correctionRowProblem(terminalCorrection({ source: '' })).source)
+  const merged = mergeCairoTerminalCorrections(bundled, [terminalCorrection({ source: '' })])
+  assert.equal(merged[0].corrected, undefined)
+})
+
+test('the dashboard names every Cairo terminal the card renders', () => {
+  const adminRows = bundledTransitRows('cairoterm')
+  const cardRows = cairoTerminalsWithLines()
+  assert.equal(adminRows.length, cardRows.length)
+  const targets = new Set(adminRows.map(row => row.targetId))
+  for (const row of cardRows) assert.ok(targets.has(cairoTerminalTargetId(row)), `the dashboard cannot name ${row.id}`)
 })

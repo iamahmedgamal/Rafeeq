@@ -8,10 +8,11 @@
 import { MICROBUS_LINES } from '../data/microbusLines.js'
 import { CTA_PRINTED_ROUTES } from '../data/ctaPrintedRoutes.js'
 import { gizaRows } from '../utils/gizaLines.js'
-import { gizaTargetId, microbusTargetId, trainTargetId } from '../utils/bundledTransitCorrections.js'
+import { cairoTerminalTargetId, gizaTargetId, microbusTargetId, trainTargetId } from '../utils/bundledTransitCorrections.js'
 import { TRAINS } from '../data/transit.js'
+import { CAIRO_TERMINAL_STATIONS } from '../data/cairoTerminalStations.js'
 
-export const BUNDLED_TRANSIT_KINDS = Object.freeze(['microbus', 'giza', 'cta', 'train'])
+export const BUNDLED_TRANSIT_KINDS = Object.freeze(['microbus', 'giza', 'cta', 'train', 'cairoterm'])
 
 const clean = value => (value == null ? '' : String(value)).trim()
 
@@ -29,6 +30,20 @@ export function foldBundledQuery(value) {
 
 // The train timetable the app ships (801 services: the ENR table and the Tahya Misr table). The identity is what a
 // person reads off the row - number, line, departure - because the source rows carry no id of their own.
+// Cairo's printed terminal stations: 67 rows that carry an id of their own, so a correction points at that id.
+function cairoTerminalRows() {
+  return (CAIRO_TERMINAL_STATIONS || []).map(row => ({
+    id: cairoTerminalTargetId(row),
+    targetId: cairoTerminalTargetId(row),
+    kind: 'cairoterm',
+    title: clean(row.name),
+    detail: clean(row.seq) ? `#${clean(row.seq)}` : '',
+    place: '',
+    fare: '',
+    source: '',
+  }))
+}
+
 function trainRows() {
   return (TRAINS || []).map((row, index) => ({
     id: `train/${index + 1}`,
@@ -104,6 +119,7 @@ export function bundledTransitRows(kind) {
   if (kind === 'giza') return gizaBundledRows()
   if (kind === 'cta') return ctaRows()
   if (kind === 'train') return trainRows()
+  if (kind === 'cairoterm') return cairoTerminalRows()
   return []
 }
 
