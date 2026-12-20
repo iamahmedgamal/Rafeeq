@@ -13,6 +13,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -27,6 +29,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "9.76",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -41,6 +45,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "14.20",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -55,6 +61,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.01",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -69,6 +77,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "12.23",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -83,6 +93,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -97,6 +109,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -111,6 +125,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.64",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -125,6 +141,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.24",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -139,6 +157,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.88",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -153,6 +173,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "11.91",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -167,6 +189,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "10.14",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -181,6 +205,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.83",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -195,6 +221,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "11.54",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -209,6 +237,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "10.26",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -223,6 +253,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "9.42",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -237,6 +269,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "20.77",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -251,6 +285,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.58",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -265,6 +301,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -279,6 +317,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.27",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -293,6 +333,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.17",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -307,6 +349,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "12.33",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -321,6 +365,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -335,6 +381,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -349,6 +397,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.38",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -363,6 +413,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.38",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -377,6 +429,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.03",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -391,6 +445,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.17",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -405,6 +461,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.85",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -419,6 +477,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.30",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -433,6 +493,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -447,6 +509,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.88",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -461,6 +525,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.44",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -475,6 +541,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -489,6 +557,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.30",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -503,6 +573,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "10.64",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -517,6 +589,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.48",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -531,6 +605,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.99",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -545,6 +621,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.10",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -559,6 +637,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -573,6 +653,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.94",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -587,6 +669,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "9.82",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -601,6 +685,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "10.53",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -615,6 +701,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -629,6 +717,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "9.93",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -643,6 +733,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "18.67",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -657,6 +749,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "19.21",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -671,6 +765,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.43",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -685,6 +781,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -699,6 +797,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -713,6 +813,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.69",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -727,6 +829,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.56",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -741,6 +845,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "12.46",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -755,6 +861,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.41",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -769,6 +877,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -783,6 +893,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.13",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -797,6 +909,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.84",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -811,6 +925,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "14.94",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -825,6 +941,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.38",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -839,6 +957,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.03",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -853,6 +973,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -867,6 +989,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "12.21",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -881,6 +1005,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.54",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -895,6 +1021,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -909,6 +1037,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.05",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -923,6 +1053,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.86",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -937,6 +1069,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "20.87",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -951,6 +1085,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -965,6 +1101,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.83",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -979,6 +1117,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.64",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -993,6 +1133,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.85",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1007,6 +1149,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.55",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1021,6 +1165,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.49",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1035,20 +1181,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "grant": false
-    }
-  },
-  "hotpoint": {
-    "src": "/brand-logos/hotpoint.png",
-    "title": "Hotpoint",
-    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87elik%20Ticaret%20-%20Hotpoint%20Ariston%20-%20panoramio%20%28cropped%29.jpg",
-    "format": "png",
-    "sha256": "5ef2f26f9147ca03785879bb490f5066bf8d807fe549ea6bc5b2daa50dfe0cde",
-    "verifiedBy": "eye",
-    "fetchedAt": "2026-12-20",
-    "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1063,6 +1197,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.55",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1077,6 +1213,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.73",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1091,6 +1229,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1105,6 +1245,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.67",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1119,6 +1261,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1133,6 +1277,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "12.70",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1147,6 +1293,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "19.44",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1161,6 +1309,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1175,6 +1325,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.35",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1189,6 +1341,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1203,6 +1357,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "dark",
+    "contrastOnWhite": "2.91",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1217,6 +1373,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.40",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1231,6 +1389,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.30",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1245,6 +1405,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "20.77",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1259,6 +1421,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.27",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1273,6 +1437,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1287,6 +1453,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.30",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1301,6 +1469,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.23",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1315,20 +1485,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "grant": false
-    }
-  },
-  "koki": {
-    "src": "/brand-logos/koki.png",
-    "title": "Koki",
-    "source": "https://koki.com.eg/images/logoblue.png",
-    "format": "png",
-    "sha256": "e06c8f6345b449de4ada6f5306bc09e7a0b4d22f1c7aaa78065b14511efbc996",
-    "verifiedBy": "eye",
-    "fetchedAt": "2026-12-20",
-    "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "10.52",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1343,6 +1501,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.31",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1357,6 +1517,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "9.53",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1371,6 +1533,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.94",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1385,6 +1549,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "11.41",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1399,6 +1565,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1413,6 +1581,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.78",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1427,6 +1597,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.07",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1441,6 +1613,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.05",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1455,6 +1629,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.29",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1469,6 +1645,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1483,6 +1661,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1497,6 +1677,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.66",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1511,6 +1693,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.42",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1525,6 +1709,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1539,6 +1725,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1553,6 +1741,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1567,6 +1757,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.22",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1581,6 +1773,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.83",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1595,6 +1789,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1609,6 +1805,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1623,6 +1821,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.98",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1637,6 +1837,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.95",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1651,6 +1853,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "dark",
+    "contrastOnWhite": "2.50",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1665,6 +1869,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "dark",
+    "contrastOnWhite": "2.94",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1679,6 +1885,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1693,6 +1901,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.83",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1707,6 +1917,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1721,6 +1933,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "12.46",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1735,6 +1949,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1749,6 +1965,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1763,6 +1981,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.74",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1777,6 +1997,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.20",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1791,6 +2013,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1805,6 +2029,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1819,6 +2045,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.84",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1833,6 +2061,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1847,6 +2077,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "15.57",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1861,6 +2093,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1875,6 +2109,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "12.33",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1889,6 +2125,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.80",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1903,6 +2141,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "20.71",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1917,6 +2157,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.86",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1931,6 +2173,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.53",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1945,6 +2189,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1959,6 +2205,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.05",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1973,6 +2221,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.27",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -1987,6 +2237,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "14.70",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2001,6 +2253,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "dark",
+    "contrastOnWhite": "2.63",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2015,6 +2269,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.27",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2029,6 +2285,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2043,6 +2301,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.43",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2057,6 +2317,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "15.19",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2071,6 +2333,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.24",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2085,6 +2349,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "3.64",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2099,20 +2365,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "grant": false
-    }
-  },
-  "playdoh": {
-    "src": "/brand-logos/play-doh.png",
-    "title": "Play-Doh",
-    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Play%20doh%20craftbrand%20logo.svg",
-    "format": "png",
-    "sha256": "51799c399e1dc3bad1622bedb4bee413fff402f0266daefea13698536e1db5ff",
-    "verifiedBy": "eye",
-    "fetchedAt": "2026-12-20",
-    "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2127,6 +2381,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.91",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2141,6 +2397,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "20.51",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2155,6 +2413,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2169,6 +2429,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2183,6 +2445,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2197,6 +2461,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "dark",
+    "contrastOnWhite": "2.88",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2211,6 +2477,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "20.99",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2225,6 +2493,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.72",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2239,6 +2509,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2253,6 +2525,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.46",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2267,6 +2541,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.05",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2281,6 +2557,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.52",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2295,6 +2573,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.89",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2309,6 +2589,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.52",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2323,6 +2605,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.33",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2337,6 +2621,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "18.88",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2351,6 +2637,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2365,6 +2653,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2379,6 +2669,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "18.68",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2393,6 +2685,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.77",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2407,6 +2701,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2421,6 +2717,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.91",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2435,6 +2733,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.05",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2449,6 +2749,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.94",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2463,6 +2765,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2477,6 +2781,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "15.49",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2491,6 +2797,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "15.90",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2505,6 +2813,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2519,6 +2829,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "dark",
+    "contrastOnWhite": "2.06",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2533,20 +2845,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "grant": false
-    }
-  },
-  "seoudi": {
-    "src": "/brand-logos/seoudi.png",
-    "title": "Seoudi",
-    "source": "https://seoudisupermarket.com/en",
-    "format": "png",
-    "sha256": "dcecab1355b5c2b9ecef281322bf265ac5840b4688748586e9632b473a5fe56b",
-    "verifiedBy": "eye",
-    "fetchedAt": "2026-12-20",
-    "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2561,6 +2861,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2575,6 +2877,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "14.17",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2589,6 +2893,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "6.02",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2603,6 +2909,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.38",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2617,6 +2925,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "14.92",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2631,6 +2941,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2645,6 +2957,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2659,6 +2973,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2673,6 +2989,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.92",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2687,6 +3005,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "10.88",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2701,6 +3021,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.02",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2715,6 +3037,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2729,6 +3053,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2743,6 +3069,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2757,6 +3085,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.83",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2771,6 +3101,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "11.37",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2785,6 +3117,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.78",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2799,20 +3133,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "grant": false
-    }
-  },
-  "timberland": {
-    "src": "/brand-logos/timberland.png",
-    "title": "Timberland",
-    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Timberland-logo.png",
-    "format": "png",
-    "sha256": "1373ea1264a8761c8d0e67be2a0727e76df212f84c2a9ea9a5e18e31aa7e3962",
-    "verifiedBy": "eye",
-    "fetchedAt": "2026-12-20",
-    "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "17.21",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2827,6 +3149,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.89",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2841,6 +3165,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2855,6 +3181,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2869,6 +3197,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "13.57",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2883,6 +3213,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "14.16",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2897,6 +3229,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.60",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2911,6 +3245,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "11.81",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2925,6 +3261,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "14.55",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2939,6 +3277,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2953,6 +3293,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.37",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2967,6 +3309,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2981,6 +3325,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "21.00",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -2995,6 +3341,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.08",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3009,6 +3357,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "5.99",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3023,6 +3373,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.08",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3037,6 +3389,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.81",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3051,6 +3405,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.01",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3065,20 +3421,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "grant": false
-    }
-  },
-  "werthersoriginal": {
-    "src": "/brand-logos/werther-s-original.png",
-    "title": "Werther's Original",
-    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Werther%27s%20Original.png",
-    "format": "png",
-    "sha256": "414c29fc9cefa4890346bf4879f37238e995b8d14d2510162a1bde6fe3a9249e",
-    "verifiedBy": "eye",
-    "fetchedAt": "2026-12-20",
-    "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.34",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3093,6 +3437,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3107,6 +3453,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "4.40",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3121,6 +3469,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "20.87",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3135,6 +3485,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "dark",
+    "contrastOnWhite": "2.89",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3149,6 +3501,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "7.85",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3163,6 +3517,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "8.32",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
@@ -3177,6 +3533,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "verifiedBy": "eye",
     "fetchedAt": "2026-12-20",
     "variant": "color-on-light",
+    "plate": "light",
+    "contrastOnWhite": "16.09",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false

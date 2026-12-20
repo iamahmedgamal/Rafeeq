@@ -1,0 +1,228 @@
+brand	file	width	height	contrast_on_white	plate	why
+Nestlé	nestle.svg				light	svg: not measured
+Red Bull	red-bull.svg				light	svg: not measured
+Nespresso	nespresso.svg				light	svg: not measured
+Mars bar	mars-bar.svg				light	svg: not measured
+Milka	milka.svg				light	svg: not measured
+Mondelez	mondelez.svg				light	svg: not measured
+Wilkinson Sword	wilkinson-sword.svg				light	svg: not measured
+Galaxy chocolate	galaxy-chocolate.png	894	373	12.21	light	
+Koki	koki.png	118	98		drop	118x98 under 120px
+California Garden	california-garden.png	300	161	5.58	light	
+Americana	americana.svg				light	svg: not measured
+Johnson's Baby	johnsons-baby.svg				light	svg: not measured
+Milky Way	milky-way.jpg	1092	374	13.83	light	
+Rani	rani.png	500	374	7.89	light	
+Monster Energy	monster-energy.webp	881	400	21.00	light	
+Cold Stone Creamery Egypt	cold-stone-creamery.svg				light	svg: not measured
+Haribo	haribo.png	736	256	8.64	light	
+Almarai	almarai.svg				light	svg: not measured
+Seoudi	seoudi.png	1	1		drop	1x1 under 120px
+Prime	prime.png	180	180	20.99	light	
+Chupa Chups	chupa-chups.png	256	256	5.85	light	
+Mentos	mentos.png	960	201	7.95	light	
+Cerelac	cerelac.png	474	262	21.00	light	
+Nesquik	nesquik.png	960	355	15.57	light	
+TUC	tuc.png	512	461	11.81	light	
+Gillette	gillette.png	960	235	17.05	light	
+Mountain Dew	mountain-dew.png	320	251	21.00	light	
+Auchan	auchan.png	960	165	4.88	light	
+Bioderma	bioderma.png	1036	267	11.54	light	
+Novartis	novartis.png	960	145	6.53	light	
+Extra	extra.png	1003	301	4.41	light	
+3M	3m.png	1030	575	4.00	light	
+Lavazza	lavazza.png	960	381	13.78	light	
+Sadia	sadia.png	954	479	21.00	light	
+Maybelline	maybelline.png	952	203	21.00	light	
+Eucerin	eucerin.png	1026	460	12.46	light	
+Colgate	colgate.png	960	243	7.88	light	
+GNC	gnc.png	960	182	3.86	light	
+Checkers	checkers.png	1015	266	4.38	light	
+Migros	migros.png	976	239	2.94	dark	
+Quality Street	quality-street.png	479	273	7.05	light	
+Knoppers	knoppers.png	512	213	10.52	light	
+Kirkland Signature	kirkland-signature.png	960	296	16.30	light	
+Morrisons	morrisons.png	1036	569	8.74	light	
+Kikkoman	kikkoman.png	1030	314	2.91	dark	
+Sebamed	sebamed.png	512	337	21.00	light	
+Powerade	powerade.png	960	311	21.00	light	
+Ariston	ariston.png	960	258	6.64	light	
+Actimel	actimel.png	960	244	9.76	light	
+Aspirin	aspirin.png	988	278	3.24	light	
+Duracell	duracell.png	960	142	19.21	light	
+Capri-Sun	capri-sun.png	448	137	13.17	light	
+Duplo	duplo.png	960	340	18.67	light	
+Durex	durex.png	494	512	7.43	light	
+Einhell	einhell.png	986	257	21.00	light	
+Crest	crest.png	1016	243	10.64	light	
+Air Wick	air-wick.png	235	177	6.01	light	
+Aveeno	aveeno.png	1028	291	11.91	light	
+Craftsman	craftsman.png	960	244	16.30	light	
+Chicco	chicco.png	544	320	13.03	light	
+Canon	canon.png	960	201	6.27	light	
+Calvin Klein	calvin-klein.png	962	209	21.00	light	
+Converse	converse.png	960	645	21.00	light	
+DeWALT	dewalt.png	960	344	21.00	light	
+Dr. Martens	dr-martens.png	1036	200	21.00	light	
+ECCO	ecco.png	960	260	21.00	light	
+Chuck E. Cheese	chuck-e-cheese.png	1016	454	5.17	light	
+Blanco	blanco.png	1036	250	9.42	light	
+ALDO	aldo.png	1009	250	12.23	light	
+Ahava	ahava.png	477	208	14.20	light	
+Cuisinart	cuisinart.png	1034	239	16.48	light	
+Casper	casper.png	960	304	12.33	light	
+Beko	beko.png	1036	622	3.83	light	
+Birkenstock	birkenstock.png	960	156	10.26	light	
+Coach	coach.png	1032	341	17.30	light	
+Celine	celine.png	1030	269	21.00	light	
+Diesel	diesel.png	960	536	4.94	light	
+Constructa	constructa.png	1018	331	13.44	light	
+Electrolux	electrolux.png	960	221	16.69	light	
+Dr. Oetker	dr-oetker.png	514	348	9.93	light	
+C&A	c-a.png	982	546	20.77	light	
+De'Longhi	de-longhi.png	1036	373	16.10	light	
+Decathlon	decathlon.png	978	209	7.99	light	
+Gatorade	gatorade.png	417	512	21.00	light	
+Bahlsen	bahlsen.png	1016	308	10.14	light	
+Ferrero Rocher	ferrero-rocher.png	448	293	16.84	light	
+Kleenex	kleenex.png	960	316	3.23	light	
+Lancôme	lancome.png	1032	308	21.00	light	
+Labello	labello.png	320	134	9.53	light	
+Le Creuset	le-creuset.png	960	137	17.05	light	
+Kiko Milano	kiko-milano.png	1036	407	17.40	light	
+Febreze	febreze.png	400	376	13.13	light	
+Lee	lee.png	960	653	13.29	light	
+Kiehl's	kiehls.png	972	311	21.00	light	
+Kinder Bueno	kinder-bueno.png	348	180	20.77	light	
+Estathé	estathe.png	960	349	8.56	light	
+Kinder Joy	kinder-joy.png	309	320	21.00	light	
+Hasbro	hasbro.png	351	384	4.85	light	
+Prego	prego.png	479	203	21.00	light	
+Hitachi	hitachi.png	960	149	21.00	light	
+Jumia	jumia.png	960	161	19.44	light	
+Lacoste	lacoste.png	960	171	17.94	light	
+Kenzo	kenzo.png	960	429	5.35	light	
+Guess	guess.png	960	170	21.00	light	
+LC Waikiki	lc-waikiki.png	960	135	8.07	light	
+Koton	koton.png	960	200	16.31	light	
+Infinix	infinix.png	1021	280	21.00	light	
+Kappa	kappa.png	1036	295	21.00	light	
+Haier	haier.png	996	358	6.83	light	
+Fiskars	fiskars.png	960	249	14.94	light	
+Hisense	hisense.png	960	153	3.49	light	
+Lamb Weston	lamb-weston.png	1033	267	11.41	light	
+Hublot	hublot.png	1032	587	16.55	light	
+JBL	jbl.png	960	997	3.67	light	
+Hilti	hilti.png	960	227	5.55	light	
+Fissler	fissler.png	1034	445	4.38	light	
+Indesit	indesit.png	1030	335	4.73	light	
+Frette	frette.png	924	667	21.00	light	
+Gandour	gandour.png	960	504	4.54	light	
+Kinder	kinder.png	1018	370	16.30	light	
+Guerlain	guerlain.png	960	132	20.87	light	
+Nikon	nikon.png	320	320	20.71	light	
+Matchbox	matchbox.png	960	243	21.00	light	
+Pandora	pandora.png	960	200	21.00	light	
+Noon	noon.png	960	446	8.86	light	
+Post-it	post-it.png	960	605	21.00	light	
+Orange Egypt	orange-egypt.png	960	960	2.63	dark	
+Playmobil	playmobil.png	1036	457	4.91	light	
+Perrier	perrier.png	1013	611	7.24	light	
+Pop-Tarts	pop-tarts.png	192	126	20.51	light	
+Puma	puma.png	992	359	21.00	light	
+Motorola	motorola.png	1022	258	7.20	light	
+Makita	makita.png	992	370	4.42	light	
+Midea	midea.png	960	370	2.50	dark	
+Pigeon	pigeon.png	960	293	3.64	light	
+New Balance	new-balance.png	1030	599	4.80	light	
+Neutrogena	neutrogena.png	1002	269	12.33	light	
+Listerine	listerine.png	1036	252	21.00	light	
+Peet's Coffee	peet-s-coffee.png	960	212	16.43	light	
+Minute Maid	minute-maid.png	960	890	21.00	light	
+Moulinex	moulinex.png	960	166	21.00	light	
+Materna	materna.png	960	960	6.22	light	
+Maxell	maxell.png	960	236	4.83	light	
+Max Factor	max-factor.png	960	162	21.00	light	
+Pupa Milano	pupa-milano.png	960	261	5.46	light	
+OnePlus	oneplus.png	1020	291	4.27	light	
+NYX Professional Makeup	nyx-professional-makeup.png	545	185	21.00	light	
+Pitsos	pitsos.png	1026	242	21.00	light	
+Profilo	profilo.png	960	300	8.72	light	
+Mango	mango.png	960	160	21.00	light	
+Primark	primark.png	960	138	2.88	dark	
+Play-Doh	play-doh.png	166	99		drop	166x99 under 120px
+Lysol	lysol.png	192	180	7.66	light	
+Nerf	nerf.png	317	158	3.84	light	
+Oral-B	oral-b.png	1036	411	14.70	light	
+Pepsodent	pepsodent.png	960	291	15.19	light	
+Palmolive	palmolive.png	960	257	6.27	light	
+Melitta	melitta.png	506	294	4.98	light	
+Loctite	loctite.png	954	236	4.00	light	
+M&M's	m-m-s.png	1036	390	12.46	light	
+Old Spice	old-spice.png	960	278	8.05	light	
+Rolex	rolex.png	1032	607	7.91	light	
+Toshiba	toshiba.png	960	147	4.60	light	
+Uniqlo	uniqlo.png	1036	502	4.37	light	
+Secret	secret.png	960	479	2.06	dark	
+Tempo	tempo.png	960	653	8.78	light	
+Timberland	timberland.png	162	40		drop	162x40 under 120px
+Urban Decay	urban-decay.png	946	324	21.00	light	
+Ray-Ban	ray-ban.png	996	691	16.33	light	
+Ritter Sport	ritter-sport.png	512	510	8.77	light	
+Tupperware	tupperware.png	960	165	14.55	light	
+Seiko	seiko.png	1016	261	21.00	light	
+Toblerone	toblerone.png	960	156	21.00	light	
+Scotch tape	scotch-tape.png	960	302	15.90	light	
+Swatch	swatch.png	960	160	21.00	light	
+San Pellegrino	san-pellegrino.png	960	274	15.49	light	
+Sinalco	sinalco.png	960	248	4.38	light	
+Vichy	vichy.png	532	182	5.99	light	
+Tork	tork.png	236	126	14.16	light	
+Redken	redken.png	1020	324	21.00	light	
+Stayfree	stayfree.png	1012	349	7.02	light	
+Tim Hortons	tim-hortons.png	960	184	5.89	light	
+Shiseido	shiseido.png	1016	232	6.02	light	
+Toffifee	toffifee.png	542	194	13.57	light	
+Raffaello	raffaello.png	503	231	5.52	light	
+Sephora	sephora.png	960	125	21.00	light	
+Thorntons	thorntons.png	1028	329	17.21	light	
+Royal Canin	royal-canin.png	1035	411	4.94	light	
+Ravensburger	ravensburger.png	978	978	6.52	light	
+Vodafone Egypt	vodafone-egypt.png	960	238	4.81	light	
+Tchibo	tchibo.png	960	960	11.37	light	
+TAG Heuer	tag-heuer.png	960	831	21.00	light	
+Rowenta	rowenta.png	1022	302	5.05	light	
+Tissot	tissot.png	512	239	21.00	light	
+Vileda	vileda.png	960	276	4.08	light	
+Rimmel	rimmel.png	1020	229	18.68	light	
+Under Armour	under-armour.png	1030	633	21.00	light	
+Skechers	skechers.png	1036	438	14.92	light	
+Spin Master	spin-master.png	360	313	10.88	light	
+Vans	vans.png	972	439	21.00	light	
+Smeg	smeg.png	1029	258	21.00	light	
+Domestos	domestos.png	203	184	9.82	light	
+Dorco	dorco.png	750	132	10.53	light	
+Cheez-It	cheez-it.png	320	138	17.38	light	
+Fossil	fossil.png	414	144	5.03	light	
+Kinder Happy Hippo	kinder-happy-hippo.png	384	134	17.27	light	
+Hotpoint	hotpoint.png	320	72		drop	320x72 under 120px
+Faber-Castell	faber-castell.png	861	207	21.00	light	
+Jotun	jotun.png	448	130	12.70	light	
+Vestel	vestel.png	960	208	5.08	light	
+Serta	serta.png	512	506	14.17	light	
+Sony	sony.png	960	169	21.00	light	
+Steve Madden	steve-madden.png	1036	222	21.00	light	
+Realme	realme.png	960	288	18.88	light	
+Rituals	rituals.png	192	183	21.00	light	
+Special K	special-k.png	331	342	8.92	light	
+Tampax	tampax.png	960	280	5.83	light	
+Spalding	spalding.png	972	435	21.00	light	
+Yves Rocher	yves-rocher.png	1016	258	8.32	light	
+Xiaomi	xiaomi.png	960	960	2.89	dark	
+Wilson	wilson.png	1000	293	4.40	light	
+Wrangler	wrangler.png	1036	355	20.87	light	
+Yonex	yonex.png	1020	327	7.85	light	
+VTech	vtech.png	960	241	8.01	light	
+Wall's	wall-s.png	550	459	4.34	light	
+Zest	zest.png	512	435	16.09	light	
+Werther's Original	werther-s-original.png	160	75		drop	160x75 under 120px

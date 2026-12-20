@@ -34,12 +34,15 @@ test('every logo the manifest claims is on disk, hashed as the manifest says', (
 })
 
 test('the registry carries the batch, one entry per brand, each pointing at a file on disk', () => {
-  assert.equal(Object.keys(BRAND_LOGOS_BATCH3).length, 227)
+  // Six of the 227 delivered files are below the 120px floor the manifest claims (one is a 1x1 transparent pixel), so
+  // they are dropped by measurement and those brands fall back to their letter square.
+  assert.equal(Object.keys(BRAND_LOGOS_BATCH3).length, 221)
   for (const [key, entry] of Object.entries(BRAND_LOGOS_BATCH3)) {
     assert.equal(key, canonicalBrandKey(entry.title), `${key} is not the canonical key of ${entry.title}`)
     assert.match(entry.src, /^\/brand-logos\/[A-Za-z0-9._-]+\.(png|jpe?g|webp|svg)$/)
     assert.ok(fs.existsSync(new URL(`public${entry.src}`, root)), `${entry.src} is not on disk`)
     assert.ok(entry.source, `${entry.title} carries no source`)
+    assert.ok(['light', 'dark'].includes(entry.plate), `${entry.title} has no measured plate`)
   }
   // Every brand in the registry carries artwork one way or another: a single file, or the two-colour pair. A batch
   // entry only lands where the registry had none, so a brand that was a page reference (pageOnly, no file) now shows
