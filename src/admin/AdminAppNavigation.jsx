@@ -34,8 +34,12 @@ export default function AdminAppNavigation({ lang = 'ar' }) {
       const value = head.exists() ? head.data() : null
       const normalized = normalizeNavigationDocument(value)
       setVersion(head.exists() ? String(head.data()?.version || '') : '')
-      setOrder(normalized ? normalized.tabs : [...NAVIGATION_TABS])
-      setHidden(value && Array.isArray(value.hidden) ? value.hidden.filter(id => NAVIGATION_TABS.includes(id)) : [])
+      const hiddenIds = value && Array.isArray(value.hidden) ? value.hidden.filter(id => NAVIGATION_TABS.includes(id)) : []
+      // The rows are every tab the app has, shown and hidden: a hidden tab with no row would be a one-way door, with no
+      // way to bring it back from this screen.
+      const shownOrder = normalized ? normalized.tabs : NAVIGATION_TABS.filter(id => !hiddenIds.includes(id))
+      setOrder([...shownOrder, ...NAVIGATION_TABS.filter(id => !shownOrder.includes(id))])
+      setHidden(hiddenIds)
       setState('ready')
     } catch {
       // A read that fails is not an empty document: the screen says so and keeps the code order on the preview.

@@ -51,3 +51,19 @@ test('the editor previews before it publishes, and publishes through the shared 
   assert.match(editor, /normalizeNavigationDocument\(value\)/, 'the screen refuses an invalid bar before offering to publish')
   assert.match(read('src/admin/AdminAppContent.jsx'), /<AdminAppNavigation lang=\{lang\}\/>/)
 })
+
+test('the rules let the app read the document, and only the API write it', () => {
+  const rules = read('firestore.rules')
+  const readLine = rules.split('\n').find(line => line.includes("allow read: if can('settings')"))
+  assert.ok(readLine, 'the settings read rule is there')
+  assert.match(readLine, /'navigation'/, 'the app cannot read settings/navigation without this, and the whole feature is a silent no-op')
+  const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))
+  assert.match(writeLine, /'navigation'/, 'a direct client write would skip the server validation')
+  const versionLine = rules.split('\n').find(line => line.includes('match /settings/{id}/versions/{version}'))
+  assert.match(versionLine, /'navigation'/, 'the editor reads the version history through this line')
+})
+
+test('a hidden tab keeps its row, so hiding is not a one-way door', () => {
+  const editor = read('src/admin/AdminAppNavigation.jsx')
+  assert.match(editor, /setOrder\(\[\.\.\.shownOrder, \.\.\.NAVIGATION_TABS\.filter/)
+})
