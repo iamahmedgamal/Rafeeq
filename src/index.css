@@ -1591,3 +1591,9 @@ button.rf-a-card:hover { transform: none; box-shadow: none !important; }
   .rf-admin-scroll, .rf-admin-main { scroll-behavior: auto; }
   .rf-admin-scroll button, .rf-admin-main button { transition: none; }
 }
+
+/* A logo file carries the transparent margin its source page had. Left alone, the artwork takes half the plate and the
+   row reads as unbalanced beside a letter square that fills its own box. The art is scaled inside the plate instead of
+   rewriting 700 verified files: their sha256 is the record of what was accepted, and trimming them would change the
+   record rather than the picture. */
+.rf-brand-art { transform: none; }
