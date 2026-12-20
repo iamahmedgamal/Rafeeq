@@ -27,6 +27,8 @@ test('the sample sentence names the operators the data carries, minus the one it
   // still moves this: the list is compared exactly, not just checked for a name.
   // Blue Bus joined with the 20 December read (its three city codes, read through Distribusion), so the sentence names
   // three operators now. A set that gains or loses one still moves this list.
-  assert.deepEqual(sample, ['Go Bus', 'Super Jet (Arab Union for Land Transport)', 'Blue Bus'], 'the sentence names exactly the operators the data carries')
+  // High Jet joined on 20 Dec 2026, when its reader was fixed: the trips answer names no stops, and the route endpoint
+  // is what names them. The sentence names the four the tree reads.
+  assert.deepEqual(sample, ['Go Bus', 'Super Jet (Arab Union for Land Transport)', 'Blue Bus', 'High Jet'], 'the sentence names exactly the operators the data carries')
   assert.equal(committed.meta.sampleExcluded, SAMPLE_EXCLUDED)
 })

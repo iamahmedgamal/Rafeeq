@@ -58,7 +58,8 @@ test('every imported row carries the Arabic names its own operator published', (
   // set carries is Go Bus and Super Jet again, and the assertion still pins it exactly rather than letting any operator
   // through.
   // Blue Bus joined the index with the 20 December read, so the roster the three days carry is these three.
-  assert.deepEqual(operators, ['Blue Bus', 'Go Bus', 'Super Jet (Arab Union for Land Transport)'])
+  // High Jet joined on 20 Dec 2026, when its reader was fixed (its trips answer names no stops; the route endpoint does).
+  assert.deepEqual(operators, ['Blue Bus', 'Go Bus', 'High Jet', 'Super Jet (Arab Union for Land Transport)'])
 })
 
 test('a class the operator never published is absent, not an empty or made-up label', () => {

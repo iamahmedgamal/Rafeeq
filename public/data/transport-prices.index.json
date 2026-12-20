@@ -23,8 +23,7 @@
     "travelDate": "2026-12-21",
     "fetchedAt": "2026-12-20",
     "fetchedFrom": "2026-12-20",
-    "fetchedTo": "2026-12-20",
-    "fetchedAtIso": "2026-12-20T00:13:15.449Z"
+    "fetchedTo": "2026-12-20"
    },
    "trains": {
     "travelDate": "2026-12-19",
@@ -46,21 +45,22 @@
      "fetchedAt": "2026-12-20",
      "fetchedFrom": "2026-12-20",
      "fetchedTo": "2026-12-20",
-     "rows": 1401,
-     "complete": false,
+     "fetchedAtIso": "2026-12-20T06:03:00.406Z",
+     "rows": 1412,
+     "complete": true,
      "readStartedAt": "2026-12-20T00:13:15.449Z",
-     "fetchedAtIso": "2026-12-20T00:13:15.449Z"
+     "readFinishedAt": "2026-12-20T06:03:00.406Z"
     },
     "2026-12-20": {
      "travelDate": "2026-12-20",
      "fetchedAt": "2026-12-20",
      "fetchedFrom": "2026-12-20",
      "fetchedTo": "2026-12-20",
-     "rows": 1169,
+     "fetchedAtIso": "2026-12-20T06:02:59.929Z",
+     "rows": 1180,
      "complete": false,
      "readStartedAt": "2026-12-20T03:03:39.400Z",
-     "readFinishedAt": "2026-12-20T03:03:39.399Z",
-     "fetchedAtIso": "2026-12-20T03:03:39.399Z"
+     "readFinishedAt": "2026-12-20T06:02:59.929Z"
     }
    },
    "trainsByDate": {
@@ -946,6 +946,11 @@
     "bluebus": {
      "rows": 12,
      "at": "2026-12-20T00:13:15.449Z"
+    },
+    "highjet": {
+     "rows": 11,
+     "at": "2026-12-20T06:03:00.406Z",
+     "done": true
     }
    },
    "2026-12-20": {
@@ -962,6 +967,11 @@
     "bluebus": {
      "rows": 7,
      "at": "2026-12-20T03:03:39.399Z",
+     "done": true
+    },
+    "highjet": {
+     "rows": 11,
+     "at": "2026-12-20T06:02:59.929Z",
      "done": true
     }
    }
@@ -1949,7 +1959,7 @@
    "2026-12-20",
    "2026-12-21"
   ],
-  "total": 3842,
+  "total": 3864,
   "sets": {
    "2026-12-19": {
     "travelDate": "2026-12-19",
@@ -2584,8 +2594,10 @@
     "fetchedAt": "2026-12-20",
     "fetchedFrom": "2026-12-20",
     "fetchedTo": "2026-12-20",
+    "fetchedAtIso": "2026-12-20T06:03:00.406Z",
     "readStartedAt": "2026-12-20T00:13:15.449Z",
-    "total": 1401,
+    "readFinishedAt": "2026-12-20T06:03:00.406Z",
+    "total": 1412,
     "origins": [
      {
       "origin": "المطار",
@@ -3162,19 +3174,43 @@
       "file": "bus-1221-blue-bus-03.json",
       "rows": 4,
       "operator": "Blue Bus"
+     },
+     {
+      "origin": "qulalli",
+      "file": "bus-1221-high-jet-01.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "ahmed helmi",
+      "file": "bus-1221-high-jet-02.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "nasr city",
+      "file": "bus-1221-high-jet-03.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "ghareb",
+      "file": "bus-1221-high-jet-04.json",
+      "rows": 2,
+      "operator": "High Jet"
      }
     ],
-    "complete": false,
-    "fetchedAtIso": "2026-12-20T00:13:15.449Z"
+    "complete": true
    },
    "2026-12-20": {
     "travelDate": "2026-12-20",
     "fetchedAt": "2026-12-20",
     "fetchedFrom": "2026-12-20",
     "fetchedTo": "2026-12-20",
+    "fetchedAtIso": "2026-12-20T06:02:59.929Z",
     "readStartedAt": "2026-12-20T03:03:39.400Z",
-    "readFinishedAt": "2026-12-20T03:03:39.399Z",
-    "total": 1169,
+    "readFinishedAt": "2026-12-20T06:02:59.929Z",
+    "total": 1180,
     "origins": [
      {
       "origin": "المطار",
@@ -3751,10 +3787,33 @@
       "file": "bus-1220-blue-bus-03.json",
       "rows": 4,
       "operator": "Blue Bus"
+     },
+     {
+      "origin": "qulalli",
+      "file": "bus-1220-high-jet-01.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "ahmed helmi",
+      "file": "bus-1220-high-jet-02.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "nasr city",
+      "file": "bus-1220-high-jet-03.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "ghareb",
+      "file": "bus-1220-high-jet-04.json",
+      "rows": 2,
+      "operator": "High Jet"
      }
     ],
-    "complete": false,
-    "fetchedAtIso": "2026-12-20T03:03:39.399Z"
+    "complete": false
    }
   },
   "note": "one bus set, one travel date (2026-12-19, read 2026-12-18). The set is built for the travel day it is published on, from a read taken at or after 10:00: a same-day read before 10:00 is partial (measured on 2026-12-16, when a 07:15 read returned no trips and a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them). The set carries its own origins and files; a row never appears under a date it was not read for. The scalar pair names the newest set, so the screen opens on the newest day we hold."

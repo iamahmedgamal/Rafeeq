@@ -150,8 +150,13 @@ test('the daily job reads the buses, leaves the trains to their own path, and a 
   // The operators renamed their fields: reading the old names produced zero rows from endpoints that were answering.
   assert.match(script, /node\.Code \?\? node\.Station_Id/, 'the Go Bus regions walker still looks for the old station names')
   assert.match(script, /node\.NameA \?\? node\.Station_Name/, 'the Go Bus regions walker still looks for the old station names')
-  assert.match(script, /t\.boarding_stop_name \?\? t\.boarding_stop_id/, 'High Jet rows are read from a field its answer no longer sends')
-  assert.match(script, /t\.base_price \?\? t\.price/, 'High Jet fares are read from a field its answer no longer sends')
+  // 20 Dec 2026: every trip's boarding_stop_name and alighting_stop_name are null, and the per-trip names were what the
+  // reader asked for - so High Jet wrote nothing while its own API was answering. The names come from the route
+  // endpoint's stop list (route_stop_id -> stop_name) and the fares from the fare bands, with base_price as the
+  // whole-route fare. Measured live that day: trips.php answered 200 with scheduled trips on 20 and 21 December.
+  assert.match(script, /src\.routes/, 'High Jet stop names are read from the route endpoint')
+  assert.match(script, /boarding_route_stop_ids/, 'High Jet rows are built from the fare bands')
+  assert.match(script, /t\.base_price/, 'the whole-route fare is the base price')
 })
 
 test('a bus day is complete or it is not, by the same rule as the trains', async () => {

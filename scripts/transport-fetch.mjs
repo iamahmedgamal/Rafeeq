@@ -56,6 +56,9 @@ const SOURCES = {
   highjet: {
     name: "High Jet",
     operator: "highjet",
+    // The route endpoint is what names a trip's stops: each route lists its route_stop_ids with their names and their
+    // order, and the trips answer only sends those ids (boarding_stop_name is null on every trip - 20 Dec 2026).
+    routes: "https://www.new.highjet-eg.com/api/routes.php",
     stops: "https://www.new.highjet-eg.com/api/stops.php",
     trips: (_from, _to, date) => `https://www.new.highjet-eg.com/api/trips.php?date=${date}`,
     tokenEnv: null,
@@ -390,52 +393,96 @@ export function extractGoBusTrips(json) {
 
 // ---------------------------------------------------------------- High Jet
 
+// A fare band's price is a fare only if it is a real share of the trip's own base price. Route 3 published 3, 2 and 1
+// EGP for Cairo-Hurghada while its base_price said 425 (measured 20 Dec 2026): those are band ordinals, not money, and
+// writing them would put a 3 EGP fare on the screen. A band below this share is counted and left out, never guessed at.
+const HIGHJET_FARE_SHARE = 0.1;
+
+const highjetSlug = name => String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 async function fetchHighJet(date) {
   const src = SOURCES.highjet;
-  const stops = await getJsonOrStop(src.stops, src.tokenEnv, "highjet stops");
+  const routes = await getJsonOrStop(src.routes, src.tokenEnv, "highjet routes");
   const trips = await getJsonOrStop(src.trips(null, null, date), src.tokenEnv, "highjet trips");
   if (!trips.ok || !trips.json) return { rows: [], coverage: null };
-  const stopName = new Map();
-  const walk = (node) => {
-    if (!node) return;
-    if (Array.isArray(node)) return node.forEach(walk);
-    if (typeof node === "object") {
-      const id = node.id ?? node.Stop_Id ?? node.stop_id;
-      const name = node.name ?? node.Stop_Name ?? node.stop_name;
-      if (id != null && name) stopName.set(String(id), String(name));
-      for (const v of Object.values(node)) if (v && typeof v === "object") walk(v);
-    }
-  };
-  if (stops.ok) walk(stops.json);
+  // route_stop_id -> its name and place on the route, and each route's stops in order.
+  const stopOf = new Map();
+  const routeStops = new Map();
+  for (const route of (routes.ok && Array.isArray(routes.json?.data) ? routes.json.data : [])) {
+    const list = (route.stops || []).filter(s => s && s.route_stop_id != null && s.stop_name);
+    const ordered = list.slice().sort((a, b) => (Number(a.sequence_order) || 0) - (Number(b.sequence_order) || 0));
+    routeStops.set(String(route.id), ordered);
+    for (const s of list) stopOf.set(String(s.route_stop_id), String(s.stop_name));
+  }
   const list = Array.isArray(trips.json) ? trips.json : trips.json.data || trips.json.trips || [];
-  const rows = [];
+  // An answer with no trips for the day is the operator saying it runs nothing that day. That is a fact to record, not a
+  // read failure to hide behind the rows of an older day (Ahmed, 20 Dec 2026).
+  if (!list.length) {
+    return { rows: [], coverage: null, absent: { why: "the operator published no trips for this day", evidence: src.trips(null, null, date) } };
+  }
+  const byPair = new Map();
+  let bandsWithoutFare = 0;
+  let tripsWithNoBand = 0;
+  const add = (from, to, fare, time) => {
+    if (!from || !to || from === to || !(fare > 0)) return;
+    const key = `${from}|${to}`;
+    const agg = byPair.get(key) || { fare: Infinity, count: 0, earliest: "" };
+    agg.fare = Math.min(agg.fare, fare);
+    agg.count += 1;
+    if (/^\d{2}:\d{2}/.test(time) && (!agg.earliest || time.slice(0, 5) < agg.earliest)) agg.earliest = time.slice(0, 5);
+    byPair.set(key, agg);
+  };
   for (const t of list) {
     if (!t || typeof t !== "object") continue;
-    // The answer names the stops by their own labels and the fare as base_price: the old field names are gone, and
-    // reading them silently produced zero rows from a source that was answering (20 Dec 2026).
-    const from = String(t.boarding_stop_name ?? t.boarding_stop_id ?? t.from ?? "");
-    const to = String(t.alighting_stop_name ?? t.alighting_stop_id ?? t.to ?? "");
-    const fare = Number(t.base_price ?? t.price ?? t.fare ?? 0);
-    const time = String(t.departure_time ?? t.time ?? "");
-    if (!from || !to || !(fare > 0)) continue;
+    const time = String(t.departure_time ?? "");
+    const base = Number(t.base_price ?? 0);
+    const floor = base > 0 ? base * HIGHJET_FARE_SHARE : 0;
+    let used = 0;
+    for (const band of Array.isArray(t.fare_bands) ? t.fare_bands : []) {
+      const price = Number(band?.price);
+      if (!(price > 0) || (floor > 0 && price < floor)) {
+        if (price > 0) bandsWithoutFare += 1;
+        continue;
+      }
+      const boards = (band.boarding_route_stop_ids || []).map(id => stopOf.get(String(id))).filter(Boolean);
+      const alights = (band.alighting_route_stop_ids || []).map(id => stopOf.get(String(id))).filter(Boolean);
+      if (!boards.length || !alights.length) continue;
+      for (const b of boards) for (const a of alights) add(b, a, price, time);
+      used += 1;
+    }
+    // A trip whose bands carry no usable fare still has a published base_price for its whole route: first stop to last.
+    if (!used && base > 0) {
+      const ordered = routeStops.get(String(t.route_id)) || [];
+      if (ordered.length >= 2) {
+        add(String(ordered[0].stop_name), String(ordered[ordered.length - 1].stop_name), base, time);
+        tripsWithNoBand += 1;
+      }
+    }
+  }
+  const rows = [];
+  for (const [key, agg] of byPair) {
+    const [from, to] = key.split("|");
     rows.push({
-      id: `highjet-${from}-${to}-${date}-${time.replace(/\D/g, "")}`,
+      id: `highjet-${highjetSlug(from)}-${highjetSlug(to)}-${date}`,
       operator: src.name,
-      origin: stopName.get(from) || from,
-      originAr: stopName.get(from) || from,
-      destination: stopName.get(to) || to,
-      destinationAr: stopName.get(to) || to,
-      seatsAvailable: seatsOrNull(t.available_seats),
+      // High Jet publishes its stop names in Latin only (its API answers the same names with lang=ar). The row carries
+      // the operator's own name in both fields rather than an Arabic spelling nobody published.
+      origin: from,
+      originAr: from,
+      destination: to,
+      destinationAr: to,
+      stopsAr: [from, to],
+      seatsAvailable: null,
       serviceClass: null,
-      startFrom: fare,
-      departureCount: 1,
-      earliestDeparture: /^\d{2}:\d{2}/.test(time) ? `${date}T${time.slice(0, 5)}` : null,
+      startFrom: agg.fare,
+      departureCount: agg.count,
+      earliestDeparture: agg.earliest ? `${date}T${agg.earliest}` : null,
       priceTravelDate: date,
       priceFetchedAt: READ_AT,
       sourceUrl: src.trips(null, null, date),
     });
   }
-  return { rows, coverage: null };
+  return { rows, coverage: null, bandsWithoutFare, tripsWithNoBand };
 }
 
 // ---------------------------------------------------------------- Blue Bus (Distribusion)
@@ -751,7 +798,14 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   block.total = Object.values(block.sets).reduce((sum, set) => sum + (set.total || 0), 0);
   // A day is complete when it holds at least 90% of the widest day the index carries, for the buses exactly as for
   // the trains: 420 rows against 1,272 is a sample, not a day, and the screen must not open on it.
-  markBusDayComplete(block.sets);
+  // A company the operator's own answer says runs nothing that day is not "missing" from it: it is recorded absent for
+  // that day, with its evidence, and the day is judged against the rest of the list. Any other absence - a refusal, a
+  // read that came back empty without the operator saying why - keeps the day incomplete and is reported as a failure.
+  const absentHere = new Set(Object.entries(index.meta?.sources?.[date] || {})
+    .filter(([, mark]) => mark && mark.absent)
+    .map(([key]) => (SOURCES[key] || {}).name)
+    .filter(Boolean));
+  markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)));
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(asReadMoment(readAt) ? { fetchedAtIso: asReadMoment(readAt) } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
@@ -785,6 +839,47 @@ export function sourcesAlreadyRead(webIndex, date) {
   // Only an operator that finished is skipped. A mark without `done` is a checkpoint from the middle of a read, and
   // skipping it would keep a sample and report the day as read.
   return Object.fromEntries(Object.entries(marks).filter(([, mark]) => mark && mark.done === true));
+}
+
+/** Recompute every bus day's completeness in an index, honouring the absences recorded for that day. */
+export function applyBusCompleteness(index, date) {
+  const sets = index?.buses?.sets;
+  if (!sets) return index;
+  const absentHere = new Set(Object.entries(index.meta?.sources?.[date] || {})
+    .filter(([, mark]) => mark && mark.absent)
+    .map(([key]) => (SOURCES[key] || {}).name)
+    .filter(Boolean));
+  markBusDayComplete(sets, expectedBusOperators().filter(operator => !absentHere.has(operator)));
+  for (const [day, set] of Object.entries(sets)) {
+    const entry = index.meta?.sets?.busesByDate?.[day];
+    if (entry) entry.complete = set?.complete === true;
+  }
+  return index;
+}
+
+/**
+ * Record that an operator runs nothing on a date, without writing any rows.
+ *
+ * A source that answers "no trips today" used to be silent: nothing was written, the older rows stayed, and the day was
+ * judged as if the company had simply not been looked at. The mark says which company, on which day, on whose word.
+ */
+export async function recordSourceMark(webOut, date, key, mark) {
+  const indexPath = join(webOut, "transport-prices.index.json");
+  let index;
+  try {
+    index = JSON.parse(await readFile(indexPath, "utf8"));
+  } catch {
+    return { written: false, reason: "no index to mark" };
+  }
+  index.meta = index.meta || {};
+  index.meta.sets = index.meta.sets || {};
+  index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
+  index.meta.sources = index.meta.sources || {};
+  index.meta.sources[date] = index.meta.sources[date] || {};
+  index.meta.sources[date][key] = { rows: 0, at: mark.at || READ_AT, done: true, ...(mark.absent ? { absent: mark.absent } : {}) };
+  applyBusCompleteness(index, date);
+  await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
+  return { written: true };
 }
 
 export async function writeWebShape(webOut, mode, date, rows, readAt, mark = null) {
@@ -864,7 +959,14 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     // `done` is what a resumed run is allowed to trust: the operator returned normally. A checkpoint taken while it
     // was still reading has rows but no mark, so the next run reads that operator again instead of keeping half of it
     // and calling the day complete.
-    index.meta.sources[date][mark.key] = { rows: Number(mark.rows) || 0, at: readAt, done: mark.done === true };
+    index.meta.sources[date][mark.key] = {
+      rows: Number(mark.rows) || 0,
+      at: readAt,
+      done: mark.done === true,
+      // The operator's own answer said it runs nothing that day: recorded with its evidence, and the day is judged
+      // without it. Any other zero-row answer is a failure and leaves the day incomplete.
+      ...(mark.absent ? { absent: mark.absent } : {}),
+    };
   }
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return { chunks: origins.length, skipped: "" };
@@ -899,7 +1001,17 @@ async function main() {
       const busOrigins = [];
       const trainOrigins = [];
       for (const c of collected) {
-        if (c.rows.length === 0) continue;
+        if (c.rows.length === 0) {
+          if (c.absent && args.webOut) {
+            try {
+              const marked = await recordSourceMark(args.webOut, args.date, c.key, { absent: c.absent });
+              report.web[c.key] = marked.written ? { rows: 0, absent: true } : { rows: 0, absent: true, skipped: marked.reason };
+            } catch (err) {
+              report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
+            }
+          }
+          continue;
+        }
         const origins = await writeChunks(OUT, c.train ? "train" : "bus", c.operator, args.date, c.rows);
         (c.train ? trainOrigins : busOrigins).push(...origins);
       }
@@ -941,7 +1053,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(c.absent ? { absent: c.absent } : {}) });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
@@ -989,9 +1101,14 @@ async function main() {
       // A source that answers with nothing writes nothing: the rows the index already holds for it stay, and the
       // report says so. Zero written into the data is worse than zero left out - someone reads the zero and builds on
       // it (Ahmed, 20 Dec 2026).
+      // An absence the operator itself stated is a fact for that day, recorded and used when the day is judged. A zero
+      // answer with no such statement is a failure: it is reported loudly and the day stays incomplete.
+      if (out.absent) entry.absent = out.absent;
       report.sources[key] = out.rows.length
-        ? { rows: out.rows.length, refused: false }
-        : { rows: 0, refused: false, keptPrevious: true, note: `${src.name}: the source answered with no rows; the rows already in the index are left as they are` };
+        ? { rows: out.rows.length, refused: false, ...(out.bandsWithoutFare ? { bandsWithoutFare: out.bandsWithoutFare } : {}), ...(out.tripsWithNoBand ? { tripsWithNoBand: out.tripsWithNoBand } : {}) }
+        : out.absent
+          ? { rows: 0, refused: false, absent: true, why: out.absent.why, evidence: out.absent.evidence, note: `${src.name} published no trips for this day; the day is marked as missing it` }
+          : { rows: 0, refused: false, keptPrevious: true, note: `${src.name}: the source answered with no rows; the rows already in the index are left as they are` };
       if (out.coverage) {
         // A failed coverage write must never cost the rows: it is a side file, not the snapshot.
         try {

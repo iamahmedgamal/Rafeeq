@@ -84,7 +84,9 @@ test('a set with no operator at all is not complete', () => {
 
 test('the fetcher uses this rule and not a second copy of it', () => {
   const src = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
-  assert.match(src, /markBusDayComplete\(block\.sets\)/)
+  // The fetcher hands the rule the list for that date: the known operators minus any the operator itself says runs
+  // nothing that day.
+  assert.match(src, /markBusDayComplete\(block\.sets, expectedBusOperators\(\)\.filter/)
   assert.equal((src.match(/>= widestBus \* COMPLETE_SHARE/g) || []).length, 0, 'the old share-only flag is gone')
   const migration = readFileSync(new URL('../scripts/add-train-files-to-sets.mjs', import.meta.url), 'utf8')
   assert.match(migration, /markBusDayComplete\(busSets\)/)
