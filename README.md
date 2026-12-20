@@ -47,6 +47,9 @@ npm run test:rules    # اختبارات قواعد Firestore على المحا�
   - `POST /api/notify`, `GET /api/health`, `GET /api/ip`.
 - **متغيرات البيئة**: راجع `.env.example` (لا تضع أي مفاتيح سرية أو ملفات `service_account` داخل الكود أو المستودع).
 - **Firestore Rules**: انسخ محتوى `firestore.rules` إلى Firebase Console > Firestore Database > Rules واضغط Publish.
+- **التأكد إن النشر نزل (build-info.json)**: `build-info.json` بيتبعت من كاش الحافة على كلاودفلير، فالقراءة العادية ممكن ترجّع **النسخة اللي قبلها** لدقايق بعد ما الجديد يبقى لايف — ده بيخلّي بناء نزل يبان كأنه ما نزلش (٢٠ ديسمبر ٢٠٢٦). أي قياس للـsha لازم يكون بـcache-buster:
+  `curl -s "https://rafeeq-eg.pages.dev/build-info.json?_=$(date +%s)"`
+  و`scripts/check-deploy.mjs` بيقراه كده (`freshInfo`)، فشيك النشر بيقيس اللي مخدوم فعلًا مش نسخة مخزّنة.
 
 ## بناء تطبيق Android (APK)
 - يتم البناء عبر GitHub Actions (`.github/workflows/android-apk.yml`) باستخدام `npm install` و`npm run build` و`npx cap sync android` وGradle.

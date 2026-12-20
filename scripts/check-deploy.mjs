@@ -35,7 +35,16 @@ const serviceIds = fs
   .map(d => d.name)
 
 const BROWSABLE = /^\/(en\/)?(services|schools|transit)(\/|$)/
-const get = async (path) => fetch(new URL(path, base), { redirect: 'manual', signal: AbortSignal.timeout(15000) })
+const get = async (path) => fetch(new URL(path, base), { redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(15000) })
+
+// build-info.json is served from Cloudflare's edge cache, so a plain read can answer with the previous deploy minutes
+// after a new one is live - it is how a build that had landed looked like it had not (20 Dec 2026). Every build-info
+// read carries a unique query so the edge has nothing to match, and the answer is the deployed commit, not a copy of
+// an older one. The same rule applies to anyone checking a deploy by hand.
+const freshInfo = async () => {
+  const response = await fetch(new URL(`/build-info.json?_=${Date.now()}`, base), { redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(15000) })
+  return { ok: response.ok, status: response.status, json: () => response.json() }
+}
 
 // Follow at most two hops and report the last answer, so a trailing-slash redirect is not a failure.
 const follow = async (path) => {
@@ -52,7 +61,7 @@ const failures = []
 const check = (label, ok, detail) => { if (!ok) failures.push(`${label}: ${detail}`) }
 
 // 1. the deployed commit is the one we asked about
-const infoResponse = await get('/build-info.json')
+const infoResponse = await freshInfo()
 check('/build-info.json', infoResponse.ok, `HTTP ${infoResponse.status}`)
 let info = {}
 try { info = await infoResponse.json() } catch { failures.push('/build-info.json: not JSON') }
@@ -62,7 +71,7 @@ try { info = await infoResponse.json() } catch { failures.push('/build-info.json
 const deadline = Date.now() + waitSeconds * 1000
 while (ifLive && info.sha !== expectedSha && Date.now() < deadline) {
   await new Promise(r => setTimeout(r, 5000))
-  try { info = await (await get('/build-info.json')).json() } catch { /* keep the last answer */ }
+  try { info = await (await freshInfo()).json() } catch { /* keep the last answer */ }
 }
 // A push that changed nothing the build reads produces no new deploy: the build gate skips it on purpose (a docs,
 // test or workflow commit should not spend three Cloudflare builds). Expecting the site to serve that commit's sha
