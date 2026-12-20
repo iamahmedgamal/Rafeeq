@@ -17,6 +17,24 @@ Rule:
 4. The app's update check reads /api/account?action=android_release. Static /version.json is a pinned stale
    floor: leave it, and do not press the dashboard button that fills release settings from it.
 
+## The gate is in the build script, not in the project settings (20/12/2026)
+
+Rule 3 above still stands: the Cloudflare projects are not reconfigured to solve a queue problem. Instead `npm run build`
+runs `scripts/build-gate.mjs` first. The gate reads the sha of the last deployed build from that project's own
+`build-info.json`, asks GitHub which files changed between it and the commit being built, and finishes without a build
+when every one of them is outside what the site is built from - `docs/`, `tests/`, `.github/`, `app/`, `.claude/`, and
+markdown that is not served from `public/` or `src/`.
+
+Every uncertainty builds: not on Cloudflare, no commit sha, no previous build, no file list, a truncated file list, a
+failed request, or a single changed input. A build that was not needed costs minutes; a build that was skipped when it
+was needed leaves the site on an old bundle, which is the failure this file exists to prevent.
+
+The previous chain is kept as `npm run build:full`. `RFQ_BUILD_GATE=off` or `--force` runs it regardless.
+
+Measured on 20/12/2026, locally: `npm run prebuild` 5 s, the full build 24 s, and the gate's two requests 0.6 s
+(128 ms for `build-info.json`, 472 ms for the compare). On Cloudflare the dependency install still happens before the
+gate; what the gate removes is the build steps, not `npm ci`.
+
 ## The dashboard's API is the main site's, not its own origin (12/12/2026)
 
 `ijimmy` and `rafeeq-panel` serve the same build, but their own `/api` has no secrets: measured on 12/12/2026,

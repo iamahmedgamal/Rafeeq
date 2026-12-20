@@ -8,7 +8,7 @@
     "build:site": "node scripts/build-web-target.mjs site",
     "build:dashboard": "node scripts/build-web-target.mjs dashboard",
     "sync:bundle": "node scripts/sync-bundle-transport.mjs --keep-buses 2 --keep-trains 1 --write",
-    "build": "npm run sync:bundle && npm run generate:pages && npm run licences && vite build",
+    "build": "node scripts/build-gate.mjs",
     "build:apk": "npm run build && npm run build:check",
     "preview": "vite preview",
     "cap:sync": "npm run build && node scripts/check-apk-assets.mjs dist && npx cap sync android",
@@ -45,7 +45,8 @@
     "check:days": "node scripts/sync-day-copies.mjs --check",
     "check:apk-hash": "node scripts/check-apk-hash.mjs",
     "check:panel-shell": "node scripts/check-panel-shell.mjs",
-    "hooks:install": "git config core.hooksPath scripts/git-hooks"
+    "hooks:install": "git config core.hooksPath scripts/git-hooks",
+    "build:full": "npm run sync:bundle && npm run generate:pages && npm run licences && vite build"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^7.0.0",
