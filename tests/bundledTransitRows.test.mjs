@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { BUNDLED_TRANSIT_KINDS, bundledTransitRows, bundledTransitCounts, filterBundledTransit, foldBundledQuery } from '../src/admin/bundledTransitRows.js'
+import { BUNDLED_TRANSIT_KINDS, bundledTransitRows, bundledTransitCounts, filterBundledTransit, foldBundledQuery, sourceLabel } from '../src/admin/bundledTransitRows.js'
 
 test('every bundled kind returns rows with a stable id and a title', () => {
   for (const kind of BUNDLED_TRANSIT_KINDS) {
@@ -42,4 +42,11 @@ test('a microbus fare that is only a suggestion says so', () => {
   const rows = bundledTransitRows('microbus')
   const suggested = rows.filter(r => r.fare.includes('مقترحة'))
   assert.ok(suggested.length > 0)
+})
+
+test('the source column names the site, and an unknown host keeps its own name', () => {
+  assert.equal(sourceLabel('https://www.akhbarelyom.com/news/newdetails/4921011/1/x'), 'أخبار اليوم')
+  assert.equal(sourceLabel('https://www.giza.gov.eg/'), 'محافظة الجيزة')
+  assert.equal(sourceLabel('https://example.org/a'), 'example.org')
+  assert.equal(sourceLabel(''), '')
 })

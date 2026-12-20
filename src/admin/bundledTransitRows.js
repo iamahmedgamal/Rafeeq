@@ -93,3 +93,34 @@ export function filterBundledTransit(rows, query) {
   if (!needle) return rows
   return rows.filter(row => foldBundledQuery([row.title, row.detail, row.place, row.id, row.fare].filter(Boolean).join(' ')).includes(needle))
 }
+
+// The source column names the site, not a 90-character URL cut in the middle: the owner reads "أخبار اليوم" and the
+// link still opens the exact page. An unknown host keeps its hostname, so a new source never shows a wrong name.
+const SOURCE_NAMES = Object.freeze({
+  'akhbarelyom.com': 'أخبار اليوم',
+  'elwatannews.com': 'الوطن',
+  'almasryalyoum.com': 'المصري اليوم',
+  'masrawy.com': 'مصراوي',
+  'alwafd.news': 'الوفد',
+  'vetogate.com': 'فيتو',
+  'gamahir.com': 'الجماهير',
+  'shbabbek.com': 'شبابيك',
+  'ellewa.com': 'اللواء',
+  'iqraa24.com': 'إقرأ ٢٤',
+  'cairomubasher.com': 'القاهرة مباشر',
+  'honamisr.news': 'هنا مصر',
+  'prices2day.net': 'برايسز تو داي',
+  'nabd.com': 'نبض',
+  'nabdapp.com': 'نبض',
+  'facebook.com': 'فيسبوك',
+  'giza.gov.eg': 'محافظة الجيزة',
+  'cairo.gov.eg': 'محافظة القاهرة',
+})
+
+export function sourceLabel(url) {
+  const text = clean(url)
+  if (!text) return ''
+  let host = ''
+  try { host = new URL(text).hostname.replace(/^www\./i, '').toLowerCase() } catch { return text }
+  return SOURCE_NAMES[host] || host
+}
