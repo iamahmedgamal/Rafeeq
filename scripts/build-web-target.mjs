@@ -8,6 +8,7 @@ const env = {
   VITE_DASHBOARD_ONLY: target==='dashboard'?'1':'0'
 }
 for (const args of [
+  ['run','sync:bundle'],
   ['run','brand:check'], ['run','brand:agreement'], ['run','release:check'],
   ['run','check:generated'], ['run','licences:check'], ['run','generate:pages'], ['run','licences'],
   ['exec','--offline','--','vite','build','--outDir','dist-'+target]
