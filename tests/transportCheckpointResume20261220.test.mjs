@@ -46,10 +46,15 @@ test('the header names the widest day, and a newer narrower day does not take it
 })
 
 test('a run continues from the operators the index already holds for that day', () => {
-  const index = { meta: { sources: { '2026-12-20': { gobus: { rows: 40, at: '2026-12-20' } } } } }
+  const index = { meta: { sources: { '2026-12-20': { gobus: { rows: 40, at: '2026-12-20', done: true } } } } }
   assert.deepEqual(Object.keys(sourcesAlreadyRead(index, '2026-12-20')), ['gobus'])
   assert.deepEqual(sourcesAlreadyRead(index, '2026-12-21'), {})
   assert.deepEqual(sourcesAlreadyRead(null, '2026-12-20'), {})
+  // A checkpoint taken in the middle of an operator's read has rows but no `done`: the next run reads that operator
+  // again rather than keeping half of it and calling the day read. (The rule changed on 20 Dec 2026, when a 5-minute
+  // checkpoint on Super Jet would have marked 100 of its rows as the whole operator.)
+  const partial = { meta: { sources: { '2026-12-20': { gobus: { rows: 40, at: '2026-12-20', done: true }, superjet: { rows: 100, at: '2026-12-20', done: false } } } } }
+  assert.deepEqual(Object.keys(sourcesAlreadyRead(partial, '2026-12-20')), ['gobus'])
 })
 
 test('the read checkpoints after every operator and the job has its own ceiling', () => {
@@ -74,8 +79,8 @@ test('one operator at a time lands in the index, with a mark the next run can re
     priceFetchedAt: '2026-12-20', startFrom: 120,
   })
 
-  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة'), row('gobus', 'المنصورة')], '2026-12-20', { key: 'gobus', rows: 2 })
-  await writeWebShape(dir, 'bus', '2026-12-20', [row('superjet', 'الجيزة')], '2026-12-20', { key: 'superjet', rows: 1 })
+  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة'), row('gobus', 'المنصورة')], '2026-12-20', { key: 'gobus', rows: 2, done: true })
+  await writeWebShape(dir, 'bus', '2026-12-20', [row('superjet', 'الجيزة')], '2026-12-20', { key: 'superjet', rows: 1, done: true })
 
   const index = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
   const day = index.buses.sets['2026-12-20']
@@ -86,7 +91,7 @@ test('one operator at a time lands in the index, with a mark the next run can re
   // A re-read of one operator rewrites only its own files: a day's files must add up to the day's total.
   const before = await readdir(join(dir, 'transportPrices', 'bus'))
   assert.equal(before.filter(f => f.includes('-gobus-')).length, 2, 'one chunk file per origin, per operator')
-  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة')], '2026-12-20', { key: 'gobus', rows: 1 })
+  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة')], '2026-12-20', { key: 'gobus', rows: 1, done: true })
   const after = await readdir(join(dir, 'transportPrices', 'bus'))
   assert.equal(after.filter(f => f.includes('-gobus-')).length, 1, 'a stale chunk file was left behind')
   assert.equal(after.filter(f => f.includes('-superjet-')).length, 1, 'another operator’s chunk was touched')

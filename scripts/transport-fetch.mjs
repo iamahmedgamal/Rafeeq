@@ -687,7 +687,10 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
 /** Which sources this day already has in the index: a run that was cut off continues instead of starting over. */
 export function sourcesAlreadyRead(webIndex, date) {
   const marks = webIndex?.meta?.sources?.[date];
-  return marks && typeof marks === "object" ? marks : {};
+  if (!marks || typeof marks !== "object") return {};
+  // Only an operator that finished is skipped. A mark without `done` is a checkpoint from the middle of a read, and
+  // skipping it would keep a sample and report the day as read.
+  return Object.fromEntries(Object.entries(marks).filter(([, mark]) => mark && mark.done === true));
 }
 
 export async function writeWebShape(webOut, mode, date, rows, readAt, mark = null) {
@@ -756,7 +759,10 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   if (mark && mark.key) {
     index.meta.sources = index.meta.sources || {};
     index.meta.sources[date] = index.meta.sources[date] || {};
-    index.meta.sources[date][mark.key] = { rows: Number(mark.rows) || 0, at: readAt };
+    // `done` is what a resumed run is allowed to trust: the operator returned normally. A checkpoint taken while it
+    // was still reading has rows but no mark, so the next run reads that operator again instead of keeping half of it
+    // and calling the day complete.
+    index.meta.sources[date][mark.key] = { rows: Number(mark.rows) || 0, at: readAt, done: mark.done === true };
   }
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return { chunks: origins.length, skipped: "" };
@@ -833,7 +839,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
@@ -861,7 +867,7 @@ async function main() {
     try {
       // The entry exists before the first request, so a source that reports progress can be written while it is still
       // reading: Super Jet alone is 2,712 pairs, and a checkpoint that waits for it to finish is no checkpoint at all.
-      const entry = { key, operator: src.operator, rows: [] };
+      const entry = { key, operator: src.operator, rows: [], done: false };
       collected.push(entry);
       const onProgress = async (rows) => {
         entry.rows = Array.isArray(rows) ? rows.slice() : [];
@@ -875,6 +881,9 @@ async function main() {
       else if (key === "bluebus") out = await fetchBlueBus(args.date, onProgress);
       else out = { rows: [], coverage: null };
       entry.rows = out.rows;
+      // Only a source that returned normally is "done": a checkpoint written mid-read carries its rows but not the
+      // mark, because a resumed run must read that source again instead of trusting half of it.
+      entry.done = true;
       // A source that answers with nothing writes nothing: the rows the index already holds for it stay, and the
       // report says so. Zero written into the data is worse than zero left out - someone reads the zero and builds on
       // it (Ahmed, 20 Dec 2026).
@@ -912,7 +921,7 @@ async function main() {
     report.sources.enr = { skipped: `the run stopped on a refusal at ${stopped.source}; the trains were not read` };
   } else if (wantTrains && !already.enr) {
     try {
-      const trainEntry = { key: "enr", operator: SOURCES.enr.operator, rows: [], train: true };
+      const trainEntry = { key: "enr", operator: SOURCES.enr.operator, rows: [], train: true, done: false };
       collected.push(trainEntry);
       const out = await fetchEnr(args.date, LIMIT, async (rows) => {
         trainEntry.rows = Array.isArray(rows) ? rows.slice() : [];
@@ -920,6 +929,7 @@ async function main() {
         await flush("enr");
       });
       trainEntry.rows = out.rows;
+      trainEntry.done = true;
       report.sources.enr = out.rows.length
         ? { rows: out.rows.length, refused: false }
         : { rows: 0, refused: false, keptPrevious: true, note: "ENR: the source answered with no rows; the train rows already in the index are left as they are" };
