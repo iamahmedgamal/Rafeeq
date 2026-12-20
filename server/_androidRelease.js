@@ -128,8 +128,8 @@ async function egAndroidRelease(fetcher=fetch) {
   return null
 }
 
-// The site serves the newest of the two: the verified Rafeeq-eg release, or a Rafeeq-native build that is newer by
-// publish date. A native build only wins on date - it never overrides a verified release that is equally new.
+// Public downloads accept only the canonical signed website release. The native listing above is diagnostic-only:
+// a GitHub asset digest alone does not establish an APK's signing identity.
 export async function publishedAndroidRelease(fetcher=fetch) {
   // Only the public repository's signed website receipt is eligible for the public download channel.
   return egAndroidRelease(fetcher)
