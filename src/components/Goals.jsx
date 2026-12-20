@@ -84,7 +84,6 @@ export default function Goals({ lang = 'ar' }) {
     <div className="rounded-3xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
       <h3 className="mb-3 flex items-center gap-2 text-sm font-bold"><Trophy size={17} className="text-brass-deep"/>{t('goals-achievements')}</h3>
       <div className="grid grid-cols-2 gap-2">{milestones.map(m => { const unlocked = done >= m.count; return <div key={m.count} className={'rounded-2xl border p-3 '+(unlocked ? 'border-brass-deep/40 bg-brass-deep/10' : 'border-line bg-paper opacity-65 dark:border-night-line dark:bg-night')}><div className="flex items-center justify-between"><Award size={18} className={unlocked ? 'text-brass-deep' : 'text-slate-400'}/><span className="text-xs font-bold tabular-nums">{Math.min(done,m.count)}/{m.count}</span></div><p className="mt-2 text-xs font-bold">{et(m.title)}</p><p className="mt-1 text-xs leading-5 text-slate-500">{et(m.detail)}</p></div>})}</div>
-      <p className="mt-3 text-xs text-slate-500">{et('البيانات دي محفوظة على جهازك فقط، ومش بتظهر في لوحة الإدارة.')}</p>
     </div>
   </section>
 }

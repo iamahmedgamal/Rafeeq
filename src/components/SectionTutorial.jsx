@@ -93,7 +93,7 @@ export const SECTION_TUTORIALS = {
   vault: {
     about: T('tour-vault-about'),
     title: T('tour-vault-title'),
-    subtitle: 'مستنداتك على جهازك فقط',
+    subtitle: 'مستنداتك في مكان واحد',
     steps: [
       'احفظ صور البطاقة، الباسبور، أو عقودك محلياً برقم سري أو بصمة الموبايل.',
       p => `الخزنة بتاخد ${p.freeDocuments} مستند على الباقة المجانية. مع Pro لحد ${p.proDocuments} مستند، وتقدر تنزّل أو تحذف أي مستند محفوظ.`,
@@ -114,7 +114,6 @@ export const SECTION_TUTORIALS = {
     subtitle: T('tour-goals-subtitle'),
     steps: [
       'أضف أهدافك المالية أو الشخصية وحدد التقدم أولاً بأول.',
-      'كل بياناتك محفوظة محلياً على جهازك.'
     ]
   },
   emergency: {

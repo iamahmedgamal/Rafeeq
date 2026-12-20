@@ -112,6 +112,11 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const listRef = useRef(null)
   const inputRef = useRef(null)
   const abortRef = useRef(null)
+  // The chat a request belongs to, and a counter for the requests themselves. A reply that arrives after the person moved
+  // to a new conversation used to be written into the old one, error included, and shown on the new screen.
+  const chatIdRef = useRef(chatId)
+  const runRef = useRef(0)
+  useEffect(() => { chatIdRef.current = chatId }, [chatId])
 
   useEffect(() => { if (open && listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight }, [open, messages, busy, view])
 
@@ -169,6 +174,8 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     }
 
     // 2. Otherwise the smart assistant, with the local directory answer as the safety net.
+    const myChat = chatId
+    const myRun = ++runRef.current
     setBusy(true)
     const ctrl = new AbortController(); abortRef.current = ctrl
     const hard = setTimeout(() => ctrl.abort(), CLIENT_TIMEOUT_MS)
@@ -201,14 +208,17 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
         next = [...base, { role: 'assistant', error: true, retryText: query, text: aborted ? (isEn ? 'The answer took too long.' : tx('ai-slow')) : (isEn ? 'Could not reach the server. Check your connection.' : tx('ai-offline')) }]
       }
     } finally {
-      clearTimeout(hard); clearTimeout(soft); abortRef.current = null
-      setBusy(false)
+      clearTimeout(hard); clearTimeout(soft); if (abortRef.current === ctrl) abortRef.current = null
+      // Only the newest request owns the screen and the busy flag: an older one finishing late must not clear the spinner
+      // of the request that replaced it.
+      if (myRun === runRef.current) setBusy(false)
     }
+    if (myRun !== runRef.current || chatIdRef.current !== myChat) return
     setMessages(next)
-    persist(chatId, next)
+    persist(myChat, next)
   }
 
-  const startNew = () => { abortRef.current?.abort(); setChatId(newId()); setMessages([welcome]); setView('chat'); setTimeout(() => inputRef.current?.focus(), 50) }
+  const startNew = () => { runRef.current += 1; abortRef.current?.abort(); setChatId(newId()); setMessages([welcome]); setView('chat'); setTimeout(() => inputRef.current?.focus(), 50) }
   const openChat = c => { setChatId(c.id); setMessages([welcome, ...c.messages]); setView('chat') }
   const clearHistory = async () => {
     if (!confirm(isEn ? 'Delete all saved conversations?' : 'تمسح كل المحادثات المحفوظة؟')) return
@@ -273,7 +283,6 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                     <p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'No saved conversations yet.' : tx('ai-no-chats')}</p>
                     <p className="max-w-[34ch] text-xs leading-5 text-slate-500 dark:text-slate-400">{isEn ? 'Anything you ask here is kept so you can pick it up later.' : 'أي سؤال بتسأله هنا بيتحفظ عشان ترجعله بعدين.'}</p>
                   </div>}
-                <p className="px-4 pb-5 pt-2 text-xs leading-5 text-slate-400">{isEn ? 'Conversations are kept on this device. If you are signed in with Google they are also saved to your account so you can continue later; you can delete them anytime.' : 'المحادثات بتتحفظ على جهازك. لو داخل بحساب جوجل بتتحفظ كمان في حسابك عشان تكمّل بعدين، وتقدر تمسحها في أي وقت.'}</p>
               </div>
             ) : (
               <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper px-3.5 py-4 dark:bg-night" style={{ WebkitOverflowScrolling: 'touch' }}>
@@ -315,7 +324,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                   Both warnings stay (it can be wrong, and it is not a doctor or a lawyer). */}
               <p className="mb-1.5 px-1 text-xs leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'AI answers can be wrong. Not a substitute for a doctor or a lawyer.' : 'ردود الذكاء الاصطناعي ممكن تغلط ومش بديل عن طبيب أو محامي.'}</p>
               <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
-                <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
+                <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : tx('ai-input-placeholder')} maxLength={400}
                   className="max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-[21px] border border-line bg-paper px-4 py-2.5 text-[14px] leading-6 text-ink outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
                 <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : tx('ai-send')} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>

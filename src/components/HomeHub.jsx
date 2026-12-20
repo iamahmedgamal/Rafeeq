@@ -159,7 +159,16 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const saveOrder=next=>{setUserOrder(next);if(next)ls.setJson('rfq_home_order',next);else{try{localStorage.removeItem('rfq_home_order')}catch{}}}
   const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['expenses','products','community','bills','cards','services','transit','worship','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
   const userOrderedCards=userOrder?[...userOrder.map(id=>baseItems.find(c=>c.id===id)).filter(Boolean),...baseItems.filter(c=>!userOrder.includes(c.id))]:baseItems
-  const moveCard=(id,dir)=>{const ids=userOrderedCards.map(c=>c.id),i=ids.indexOf(id),j=i+dir;if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];saveOrder(ids)}
+  // The swap happens inside the list the grid shows. It used to swap inside the full list, which carries the pinned cards
+  // too: moving a card up by one swapped it with a pinned card that is drawn somewhere else entirely, so the person
+  // arranged, saved, and saw the same screen - the order had changed behind a card they were not looking at.
+  const moveCard=(id,dir,visibleIds)=>{
+    const ids=(visibleIds&&visibleIds.length?visibleIds:userOrderedCards.map(c=>c.id)).slice()
+    const i=ids.indexOf(id),j=i+dir
+    if(i<0||j<0||j>=ids.length)return
+    ;[ids[i],ids[j]]=[ids[j],ids[i]]
+    saveOrder(ids)
+  }
   // Long-press drag reordering (pointer events; no dependency). Arrows stay as the keyboard fallback.
   const cardRefs=useRef({})
   const pressRef=useRef(null)
@@ -380,6 +389,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       ]).map(grp=>{
         const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null
+        // The cards that are drawn in their own surface above the grid. Arrange mode used to render them in the grid as
+        // well, so moving a card up by one swapped it with a card that is drawn somewhere else and the screen did not
+        // change. The grid arranges what the screen shows.
+        const pinnedHere=(()=>{
+          const bill=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'null');if(!v)return null;const t=(Number(v.elec)||0)+(Number(v.water)||0)+(Number(v.gas)||0);return t>0?t:null}catch{return null}})()
+          return new Set(['community','vault',...(items.some(c=>c.id==='expenses')?['expenses']:[]),...(items.some(c=>c.id==='products')?['products']:[]),...(items.some(c=>c.id==='bills')&&bill?['bills']:[])])
+        })()
+        const arrangeItems=items.filter(c=>!pinnedHere.has(c.id))
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           {grp.title&&<p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
           {!editOrder?(
@@ -473,12 +490,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           <>
           <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)} onEnter={()=>{haptic(8);setEditOrder(true)}}/>
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
-            {items.map((c,cardIdx)=>{
+            {arrangeItems.map((c,cardIdx)=>{
               const Icon=c.I,big=cardIdx<5
               const tone='bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint'
               const isDragged=drag&&drag.id===c.id
               const isTarget=drag&&drag.to===cardIdx&&drag.id!==c.id
-              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(holdEntry.current){holdEntry.current=false;return}if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={'rf-service-card rf-tap flex min-w-0 rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(big?'min-h-[96px] flex-col gap-2.5 p-3 ':'min-h-[56px] flex-row items-center gap-2.5 p-2.5 ')+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
+              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,arrangeItems,e)} onClick={()=>{if(holdEntry.current){holdEntry.current=false;return}if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1,arrangeItems.map(x=>x.id))}}} className={'rf-service-card rf-tap flex min-w-0 rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(big?'min-h-[96px] flex-col gap-2.5 p-3 ':'min-h-[56px] flex-row items-center gap-2.5 p-2.5 ')+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
                 <span className={(big?'w-full ':'shrink-0 ')+'flex items-start justify-between'}>
                   <span className={(big?'h-11 w-11 ':'h-8 w-8 ')+'grid place-items-center rounded-xl '+tone}><Icon size={big?28:15}/></span>
                   {editOrder&&<span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white"><Check size={16}/></span>}

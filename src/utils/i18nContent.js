@@ -710,7 +710,7 @@ const EN_UI = {
   'اكتب المبلغ فوق واختار النوع، وخلّصها في ثواني.': 'Enter the amount above, pick a category, and you are done in seconds.',
   'سجّل أول مصروف': 'Log your first expense',
   'عرض أكتر': 'Show more',
-  'المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.': 'Expenses are saved on your phone only. Nothing is uploaded.',
+  'المصروفات محفوظة على جهازك، وبتتزامن مع حسابك لو دخلت عشان تلاقيها على أي جهاز.': 'Expenses are saved on your device, and sync to your account if you sign in, so you find them on any device.',
   'ملخص الشهر': 'Monthly summary',
   'إعدادات بداية الشهر': 'Month start settings',
   'المبلغ بالجنيه': 'Amount in pounds',

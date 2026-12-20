@@ -1,0 +1,60 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+
+// Six defects a review found on 20 December 2026, each one a screen telling the person something the code does not do.
+// These tests ask the question the defect answered wrongly; each would have failed before the fix.
+
+// 20 December 2026, the owner's word: a privacy promise the code does not keep is worse than no sentence at all, and it
+// is not replaced by a longer one. The claims are gone from the screens and from the dictionaries that fed them.
+test('no screen promises that the data never leaves the device', () => {
+  const files = ['src/components/Expenses.jsx', 'src/site/SiteLanding.jsx', 'src/components/AiAssistant.jsx', 'src/components/Goals.jsx', 'src/components/Vault.jsx', 'src/components/SectionTutorial.jsx', 'src/App.jsx']
+  const claims = [/على موبايلك بس/, /بياناتك على موبايلك/, /المحادثات بتتحفظ على جهازك/, /على جهازك فقط/, /محفوظة محلياً على جهازك/, /لخصوصيتك/]
+  for (const file of files) {
+    const src = read(file)
+    for (const claim of claims) assert.doesNotMatch(src, claim, `${file} still carries a privacy promise the code does not keep`)
+  }
+  for (const file of ['src/utils/expensesI18n.js', 'src/utils/i18nContent.js', 'src/utils/vaultI18n.js']) {
+    const src = read(file)
+    assert.doesNotMatch(src, /المصروفات محفوظة على موبايلك بس/, `${file} still carries the removed line`)
+  }
+})
+
+test('the assistant says its conversations are saved, on one screen with one answer', () => {
+  const ai = read('src/components/AiAssistant.jsx')
+  assert.doesNotMatch(ai, /المحادثات بتتحفظ على جهازك/, 'the screen said conversations stay on the device')
+  assert.match(ai, /المحادثات بتتحفظ لتحسين رفيق/, 'the one honest line stays')
+})
+
+test('a save that did not land never prints that it was saved', () => {
+  const expenses = read('src/components/Expenses.jsx')
+  assert.match(expenses, /const saved=saveExpenses\(next\)/, 'the write result is kept')
+  assert.match(expenses, /return saved/, 'and handed to the caller')
+  assert.match(expenses, /if\(!persist\(r\.rows\)\)return/, 'the edit path stops before claiming a save')
+  assert.match(expenses, /if\(!landed\)\{amountRef\.current\?\.focus\(\);return\}/, 'so does the add path')
+})
+
+test('Enter sends the question and shows the conversation it lands in', () => {
+  const ai = read('src/components/AiAssistant.jsx')
+  const enter = ai.match(/e\.key === 'Enter'[^}]*\}/)
+  assert.ok(enter, 'the Enter handler is there')
+  assert.match(enter[0], /setView\('chat'\)/, 'Enter switches to the conversation, like the send button')
+  assert.match(enter[0], /ask\(\)/)
+})
+
+test('a reply that arrives after the person started a new chat is dropped, not written into the old one', () => {
+  const ai = read('src/components/AiAssistant.jsx')
+  assert.match(ai, /const myRun = \+\+runRef\.current/)
+  assert.match(ai, /if \(myRun !== runRef\.current \|\| chatIdRef\.current !== myChat\) return/, 'the late reply owns neither the screen nor the old conversation')
+  assert.match(ai, /const startNew = \(\) => \{ runRef\.current \+= 1;/, 'a new chat supersedes the request in flight')
+})
+
+test('arrange mode arranges the cards the screen shows', () => {
+  const hub = read('src/components/HomeHub.jsx')
+  assert.match(hub, /const arrangeItems=items\.filter\(c=>!pinnedHere\.has\(c\.id\)\)/, 'the grid leaves out the cards drawn in their own surface')
+  assert.match(hub, /\{arrangeItems\.map\(\(c,cardIdx\)=>/, 'and renders that list')
+  assert.match(hub, /moveCard=\(id,dir,visibleIds\)/, 'the swap happens inside the list on screen')
+  assert.match(hub, /onPointerDown=\{e=>onCardPointerDown\(c,arrangeItems,e\)\}/)
+})

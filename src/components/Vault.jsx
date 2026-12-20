@@ -759,7 +759,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
 
   if(!introDone)return <div dir={lang==='en'?'ltr':'rtl'} className="mx-auto max-w-md rounded-3xl border border-softgray bg-white p-6 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-start">
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/15 text-brand-ink"><Lock size={26}/></div>
-    <div className="text-center"><h2 className="text-lg font-bold text-nile dark:text-white">{vt('أهلاً بيك في الخزنة المحلية')}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{vt('مكان آمن لحفظ صور مستنداتك المهمة على جهازك فقط')}</p></div>
+    <div className="text-center"><h2 className="text-lg font-bold text-nile dark:text-white">{vt('أهلاً بيك في الخزنة المحلية')}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{vt('مكان آمن لحفظ صور مستنداتك المهمة')}</p></div>
     <button onClick={()=>{try{localStorage.setItem(VK.intro,'1')}catch{};setIntroDone(true)}} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{vt('ابدأ إعداد الخزنة')}</button>
     {!!cloudUidFor(scope)&&<button type="button" disabled={cloudBusy||busy} onClick={restoreLockFromCloud} className="w-full rounded-2xl border border-line py-3 text-sm font-bold text-nile dark:border-night-line dark:text-slate-200">{cloudBusy?(vt('بجرّب السحابة…')):(vt('استعيد القفل من السحابة'))}</button>}
     {err&&<p role="alert" className="text-xs leading-6 text-red-600">{vt(err)}</p>}

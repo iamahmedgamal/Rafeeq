@@ -61,10 +61,14 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
   useEffect(()=>{if(focusAdd)amountRef.current?.focus()},[focusAdd])
   useEffect(()=>{const sync=()=>setRows(loadExpenses());window.addEventListener(EXPENSES_CHANGED_EVENT,sync);return()=>window.removeEventListener(EXPENSES_CHANGED_EVENT,sync)},[])
 
+  // Returns whether the write landed. The screen used to print «✓ اتحفظ» whether or not it did, because the caller could
+  // not see the answer: a full device showed a saved row that was gone on the next open.
   const persist=next=>{
     setRows(next)
-    if(!saveExpenses(next))setError(et('مقدرتش أحفظ على الجهاز. تأكد إن فيه مساحة فاضية.'))
+    const saved=saveExpenses(next)
+    if(!saved)setError(et('مقدرتش أحفظ على الجهاز. تأكد إن فيه مساحة فاضية.'))
     syncAllWidgets().catch(()=>{})
+    return saved
   }
 
   const exportCsv=async()=>{
@@ -106,8 +110,9 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
         return
       }
       setError('')
-      persist(r.rows)
       cancelEdit()
+      // A save that did not land keeps the error the write set, and the screen does not claim it was saved.
+      if(!persist(r.rows))return
       setSaved('edit');setTimeout(()=>setSaved(''),1600)
       haptic(10)
       motion.done(submitRef.current, { haptic:false })
@@ -121,8 +126,9 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
       return
     }
     setError('')
-    persist([r.entry,...rows])
+    const landed=persist([r.entry,...rows])
     setAmount('');setNote('')
+    if(!landed){amountRef.current?.focus();return}
     setSaved('add');setTimeout(()=>setSaved(''),1600)
     haptic(10)
     motion.done(submitRef.current, { haptic:false })
@@ -280,6 +286,5 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
     {rows.length>0&&<button type="button" data-pro-locked="expenses-pdf" aria-disabled={!isPro} onClick={()=>{if(!isPro){openProLocked(et('تقرير المصروفات الشهري'));return}printReport()}} className={'rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold shadow-sm dark:bg-night-2 '+(isPro?'text-brand':'text-slate-500 dark:text-slate-400')}>{et('تقرير المصروفات الشهري PDF')+' (Pro)'}</button>}
     {isPro&&<DataBackupCard/>}
     {!isPro&&rows.length>0&&<p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{et('تصدير CSV وتقرير PDF شهري متاحين للمشتركين.')}</p>}
-    <p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{et('المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.')}</p>
   </div>
 }
