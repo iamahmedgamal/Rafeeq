@@ -50,7 +50,10 @@ test('AdminReferrals includes searchable per-user referral codes table and Admin
   assert.ok(growth.includes('filteredCodeHolders'))
   assert.ok(overview.includes('حسابات مسجلة بـ Google'))
   assert.ok(overview.includes('زوار بدون حساب'))
-  assert.ok(overview.includes("at('تنزيلات APK {launch}', { launch: at(LAUNCH_LABEL) })"))
+  // Re-pinned 2026-12-20: the tile label no longer carries the launch placeholder; it reads «تنزيلات APK» and the
+  // source line under it says what the number counts. The separation this test protects - APK downloads counted on
+  // their own, apart from accounts, guests and active users - is unchanged.
+  assert.ok(overview.includes("at('تنزيلات APK')"))
 })
 
 test('Profanity filter blocks expanded Arabic, Franco-Arab, and letter-stretched abuse while allowing clean text', () => {

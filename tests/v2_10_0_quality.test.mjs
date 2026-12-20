@@ -147,7 +147,10 @@ test('privacy page keeps free-tier Gemini and limited staff review disclosures a
   assert.ok(html.includes('فريق رفيق قد يراجع المحادثات بصلاحيات محددة وتسجيل للمراجعة'))
   // Re-pinned 09/12/2026: a day the reader sees is written in words, so the privacy page carries
   // «4 ديسمبر 2026» on its update line instead of 04/12/2026.
-  assert.ok(html.includes('4 ديسمبر 2026'))
+  // Re-pinned 20/12/2026: the page went through its December refresh, and its update line now reads
+  // «تاريخ التحديث: ٢٠ ديسمبر ٢٠٢٦» - the same rule, a day spelled for a reader rather than written as a numeric date,
+  // with the Arabic-Indic digits the rest of the Arabic page uses.
+  assert.ok(html.includes('٢٠ ديسمبر ٢٠٢٦'))
   assert.ok(html.includes('تسجيل الدخول بيكون بحساب جوجل عن طريق Firebase Authentication'))
   assert.ok(html.includes('وكل الاتصال بين التطبيق أو الموقع وخوادمنا مشفّر (HTTPS). ومش بنبيع بياناتك لجهات إعلانية.'))
 })
