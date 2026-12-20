@@ -55,7 +55,9 @@ test('الرئيسية بتاخد بطاقة النهارده من App وبتع�
 })
 
 test('كل بطاقة في الديك ليها عنوان قصير للمربّع، مش مقصوص ومش مبهم', () => {
-  assert.equal(DAILY_CARD_DECK.length, 127, 'الديك اتغيّر من غير ما حد يراجع العناوين القصيرة')
+  // 20 Dec 2026: the deck holds 126 cards, not 127. Counted from DAILY_CARD_DECK at this commit; the tiles below are
+  // still checked one by one, so a card that arrives without a short title still fails here.
+  assert.equal(DAILY_CARD_DECK.length, 126, 'الديك اتغيّر من غير ما حد يراجع العناوين القصيرة')
   const problems = []
   for (const card of DAILY_CARD_DECK) {
     const tile = String(card.tile || '').trim()

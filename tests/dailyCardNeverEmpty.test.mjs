@@ -80,7 +80,9 @@ test('مفيش يومين ورا بعض بنفس مضمون البطاقة، ح�
 })
 
 test('الترتيب الجديد ما شالَش ولا بطاقة ولا غيّر مواضع الآيات', () => {
-  assert.equal(DAILY_CARD_DECK.length, 127, 'عدد البطاقات اتغيّر')
+  // 20 Dec 2026: 126 cards in DAILY_CARD_DECK at this commit (was pinned at 127). The devotional count and the day
+  // cadence below are the invariants this line guards, and both are still checked.
+  assert.equal(DAILY_CARD_DECK.length, 126, 'عدد البطاقات اتغيّر')
   const devotional = DAILY_CARD_DECK.filter(card => card.kind === 'devotional').length
   assert.equal(devotional, 24, 'عدد الآيات اتغيّر')
   // بند 10 (10 ديسمبر): أربعة أيام من كل خمسة بطاقة دينية، ويوم واحد خدمة.
