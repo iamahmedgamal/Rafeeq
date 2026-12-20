@@ -713,6 +713,8 @@ async function fetchEnr(date, budget, onProgress = null) {
   let done = 0;
   let withPath = 0;
   let pathStops = 0;
+  // Route ids the catalogue cannot name. Reported, never hidden and never replaced with an invented spelling.
+  const unnamedIds = new Set();
   for (const a of active) {
     for (const b of active) {
       if (a.id === b.id) continue;
@@ -729,7 +731,7 @@ async function fetchEnr(date, budget, onProgress = null) {
         .map((t) => String(t.departureTime ?? t.departure_time ?? "").slice(11, 16))
         .filter((t) => /^\d{2}:\d{2}$/.test(t))
         .sort();
-      const stops = journeyStops(trips[0], nameOf);
+      const stops = journeyStops(trips[0], nameOf, unnamedIds);
       if (stops.length > 2) { withPath += 1; pathStops += stops.length; }
       rows.push({
         id: `enr-${a.id}-${b.id}-${date}`,
@@ -749,7 +751,10 @@ async function fetchEnr(date, budget, onProgress = null) {
       });
     }
   }
-  return { rows, coverage: { pairs: done, rows: rows.length, withPath, pathStops, catalogue: nameOf.size } };
+  return {
+    rows,
+    coverage: { pairs: done, rows: rows.length, withPath, pathStops, catalogue: nameOf.size, unnamedStations: unnamedIds.size, unnamedIds: [...unnamedIds] },
+  };
 }
 
 /** The Arabic name a station carries, whichever field this endpoint put it in. */
@@ -764,8 +769,11 @@ export function arabicName(station) {
  * The answer carries the route as station ids under steps[].route[]; the names come from the catalogue. A station the
  * catalogue does not know keeps its id rather than disappearing: a gap you can see is better than a path that looks
  * complete and is not. The first trip is used because every trip on a pair shares the route.
+ *
+ * An unnamed id is counted, not swallowed: pass a Set as `unnamed` and every id the catalogue cannot name is added to
+ * it, so a run reports how many stops it could not name instead of leaving the reader to spot an id inside a list.
  */
-export function journeyStops(trip, nameOf) {
+export function journeyStops(trip, nameOf, unnamed = null) {
   const steps = Array.isArray(trip?.steps) ? [...trip.steps] : [];
   if (!steps.length) return [];
   steps.sort((x, y) => (Number(x.sequenceNumber) || 0) - (Number(y.sequenceNumber) || 0));
@@ -774,7 +782,9 @@ export function journeyStops(trip, nameOf) {
     for (const point of Array.isArray(step.route) ? step.route : []) {
       const id = String(point?.id || "");
       if (!id) continue;
-      const name = nameOf.get(id) || id;
+      const known = nameOf.get(id);
+      if (!known && unnamed) unnamed.add(id);
+      const name = known || id;
       if (out[out.length - 1] !== name) out.push(name);
     }
   }
