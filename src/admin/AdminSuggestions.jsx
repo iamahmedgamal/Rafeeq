@@ -162,7 +162,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     {!rows && !loadError && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{at('بيحمّل الطابور…')}</p>}
     {rows && <>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
-        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-white dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({rows.filter(item => item.status === key).length})</button>)}
+        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-brand dark:text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({rows.filter(item => item.status === key).length})</button>)}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? at('كل الأنواع') : at(KIND_LABELS[key])}</button>)}
@@ -221,7 +221,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
               </select>
               <input aria-label={at('ملاحظة (اختياري)')} className={inputCls} placeholder={at('ملاحظة (اختياري)')} value={draft.note || ''} onChange={e => setDraft(row.id, { note: e.target.value })} />
               <Button size="sm" onClick={() => decide(item, 'rejected')} disabled={!!busy}>{at('رفض')}</Button>
-              <Button size="sm" variant="ghost" onClick={() => discard(item, 'suggestions')} disabled={!!busy}>{at('شطبه')}</Button>
+              <Button size="sm" variant="ghost" onClick={() => { if (window.confirm(at('تشطب الاقتراح؟ هيتشال من الطابور، ومش هيترفض ولا هيتقبل. مش هتقدر ترجّعه من هنا.'))) discard(item, 'suggestions') }} disabled={!!busy}>{at('شطبه')}</Button>
             </div>
           </div>}
         </li>
