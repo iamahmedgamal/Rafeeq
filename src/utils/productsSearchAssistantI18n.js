@@ -189,7 +189,6 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "دليل المنتجات": "Products directory",
   "ده سجل على مستوى العلامة، مش منتج بعينه.": "This is a brand-level record, not one specific product.",
   "ده مش معناه إن مفيش منتجات. جرّب تفتح القسم تاني، ولو استمرت المشكلة حدّث التطبيق.": "This doesn’t mean there are no products. Try opening the section again, and if the problem continues, update the app.",
-  "ده مش معناه إنه مش مقاطعة.": "This does not mean it is not boycotted.",
   "دوّر في كل رفيق": "Search everything in Rafeeq",
   "رابط المصدر (HTTPS)": "Source link (HTTPS)",
   "رابط المصدر لازم يبدأ بـ https ويكون رابط صفحة المنتج.": "The source link must start with https and be the product page link.",

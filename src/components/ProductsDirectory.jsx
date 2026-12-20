@@ -632,7 +632,10 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
             {secondaryName&&secondaryName!==displayName&&<p dir="auto" className="text-xs font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
             {brandLevel&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
             {(repeatedName||scanView)&&barcodeDigits&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{barcodeDigits}</bdi></p>}
-            {!scanView&&!row.brand&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل منتج: هوية العلامة غير متحققة','Product record: brand identity unverified')}</p>}
+            {/* The same two states as the sheet, in the list: a product whose brand is known but not in the reference
+                used to print nothing at all, so the row said neither yes, no, nor why. */}
+            {!scanView&&!row.brand&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('معندناش براند متحقق للمنتج ده، فمقدرناش نقيّمه.','We have no verified brand for this product, so we could not assess it.')}</p>}
+            {!scanView&&row.brand&&classification==='unknown'&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('العلامة دي مش في مرجع المقاطعة اللي بنتبعه.','This brand is not in the boycott reference we follow.')}</p>}
             {!scanView&&PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
           </div>
         </button>
