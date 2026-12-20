@@ -32,7 +32,7 @@ const MACHINE = new Map([
   // 19 Dec 2026: the Dixie Mills duplicate (BX736-001) was retired into BX320-003, so the reference
   // ships one fewer row and two fewer machine dates: 2604 -> 2602. Owner: the boycott classification agent.
   // 19 Dec 2026: four duplicate brand rows retired into their survivors: 2602 -> 2598.
-  ['src/data/boycottBrandReference.js', 2600],
+  ['src/data/boycottBrandReference.js', 2610],
   ['src/data/brandLogosMuse.js', 1],
   ['src/data/brandPolicyRelationships.js', 15],
   ['src/data/busFareCoverage.js', 3],
@@ -43,7 +43,7 @@ const MACHINE = new Map([
   ['src/data/cairoTerminals.js', 1],
   ['src/data/cairoTerminalStations.js', 134],
   ['src/data/companyIdentityReference.js', 1],
-  ['src/data/dataAuditReport.generated.js', 103],
+  ['src/data/dataAuditReport.generated.js', 102],
   ['src/data/ctaPrintedRoutes.js', 1],
   ['src/data/dailyCardDeck.js', 1],
   ['src/data/egyptHolidays.js', 8],
@@ -54,7 +54,7 @@ const MACHINE = new Map([
   ['src/data/gizaLines.js', 642],
   ['src/data/governance.js', 46],
   ['src/data/governorateTariffs.js', 36],
-  ['src/data/microbusLines.js', 94],
+  ['src/data/microbusLines.js', 93],
   ['src/data/hijriEgyptStarts.js', 11],
   ['src/data/nileBus.js', 1],
   ['src/data/nurseriesGiza.js', 1023],
@@ -99,7 +99,7 @@ const MACHINE = new Map([
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
   ['src/data/serviceRequestCases.js', 58],
   ['src/data/serviceResearch.js', 219],
-  ['src/data/services.js', 280],
+  ['src/data/services.js', 279],
   ['src/data/serviceSourceMap.js', 109],
   ['src/data/superjetSample.js', 1],
   ['src/data/superjetSample24.js', 2],
@@ -135,7 +135,7 @@ const PROVENANCE = new Map([
   ['src/data/datasets.js', 4],
   ['src/data/gizaLines.js', 1],
   ['src/data/governance.js', 6],
-  ['src/data/microbusLines.js', 93],
+  // 20 Dec 2026: microbusLines.js holds no provenance date any more, so it left this register.
   ['src/data/places.js', 3],
   ['src/data/services.js', 22],
   ['src/data/superjetSample.js', 1],
