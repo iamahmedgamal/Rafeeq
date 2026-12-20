@@ -44,7 +44,12 @@ const clean = value =>
     .replace(/[^0-9\u0660-\u0669\u06f0-\u06f9]/g, '')
     .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x660))
     .replace(/[\u06f0-\u06f9]/g, c => String(c.charCodeAt(0) - 0x6f0))
-const canonical = value => clean(value).padStart(14, '0')
+const slug = value =>
+  String(value || '')
+    .normalize('NFKD')
+    .replace(/[^A-Za-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase() || 'unnamed'
 
 // Every input, named, so the manifest can carry its hash. The app's seed is the site's seed (same 375 barcodes), so it
 // is read once.
@@ -72,8 +77,11 @@ for (const source of sources) {
     // No barcode, no key: a row the app cannot identify is a row two sources cannot be merged on. Counted, not dropped
     // quietly - `noBarcode` in the manifest names every one.
     const digits = clean(row.gtin)
-    if (!digits) { noBarcode.push({ name: row.name || '', brand: row.brand || '', source: source.label }); continue }
-    const key = digits.padStart(14, '0')
+    // A seed row with no barcode is still a product the catalogue has to answer for - Spiro Spathis, Corona, Bisco
+    // Misr and eight more. It gets a name key and `identity: 'brand'`, so the screen can say it is a record about the
+    // brand rather than a pack anyone scanned (Ahmed, 20 Dec 2026).
+    const key = digits ? digits.padStart(14, '0') : 'name:' + slug(row.nameEn || row.name || '')
+    if (!digits) noBarcode.push({ name: row.name || '', brand: row.brand || '', source: source.label, key })
     const existing = byKey.get(key)
     if (!existing) { byKey.set(key, { ...row }); continue }
     for (const [field, value] of Object.entries(row)) {
@@ -104,8 +112,10 @@ for (const row of byKey.values()) {
     else if (kind === 'identity') classification = 'unlisted'
     else dropped.noVerdict++
   }
+  const barcode = clean(row.gtin).replace(/^0+/, '')
   const item = {
-    gtin: clean(row.gtin).replace(/^0+/, ''),
+    gtin: barcode || 'name:' + slug(row.nameEn || row.name || ''),
+    identity: barcode ? 'barcode' : 'brand',
     name: String(row.name || ''),
     nameEn: String(row.nameEn || row.name || ''),
     brand: String(row.brand || ''),
@@ -132,6 +142,7 @@ for (const row of byKey.values()) {
 }
 
 items.sort((a, b) => (a.gtin < b.gtin ? -1 : a.gtin > b.gtin ? 1 : 0))
+const brandRecords = items.filter(item => item.identity === 'brand').length
 const body = JSON.stringify({ items })
 const rowBytes = items.map(item => Buffer.byteLength(JSON.stringify(item)))
 const manifest = {
@@ -143,6 +154,7 @@ const manifest = {
   counts,
   verdictBasis: basis,
   noVerdictDropped: dropped.noVerdict,
+  brandRecords,
   noBarcode: noBarcode.length,
   noBarcodeRows: noBarcode,
   bytes: Buffer.byteLength(body),
@@ -151,7 +163,10 @@ const manifest = {
 }
 const manifestPath = OUT.replace(/\.json$/, '.manifest.json')
 
-const LIMITS = { rows: 6000, bytes: 2 * 1024 * 1024, rowBytes: 400 }
+// Raised 20 December 2026 from 6000 / 400: the row cap was an estimate, and the long rows are long because a
+// published source URL carries percent-encoded Arabic. A verdict without its source is the defect we are fixing, so
+// the reader moves, not the source (Ahmed, 20 Dec 2026).
+const LIMITS = { rows: 7500, bytes: 2 * 1024 * 1024, rowBytes: 1200 }
 const over = []
 if (items.length > LIMITS.rows) over.push(`rows ${items.length} > ${LIMITS.rows}`)
 if (manifest.bytes > LIMITS.bytes) over.push(`bytes ${manifest.bytes} > ${LIMITS.bytes}`)
@@ -174,7 +189,7 @@ console.log(`  rows            : ${items.length} (from ${raw} raw rows, ${byKey.
 console.log(`  listed/reviewed : ${counts.listed} / ${counts.reviewed} / unlisted ${counts.unlisted}`)
 console.log(`  verdict basis   : source ${basis.source} · decision ${basis.decision}`)
 console.log(`  bytes           : ${manifest.bytes} · largest row ${manifest.largestRowBytes}`)
-console.log(`  no barcode      : ${noBarcode.length} (named in the manifest, not in the file)`)
+console.log(`  brand records   : ${brandRecords} rows keyed by name, identity 'brand'`)
 console.log(`  sha256          : ${manifest.sha256}`)
 for (const line of over) console.log(`  OVER THE APP LIMIT: ${line}`)
 for (const s of manifest.generatedFrom) console.log(`  from ${s.source}: ${s.rows} rows, sha256 ${s.sha256}`)

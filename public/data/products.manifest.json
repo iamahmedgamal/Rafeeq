@@ -33,82 +33,95 @@
     }
   ],
   "rawRows": 14273,
-  "uniqueBarcodes": 6658,
-  "rows": 6658,
+  "uniqueBarcodes": 6670,
+  "rows": 6670,
   "counts": {
-    "listed": 1374,
-    "reviewed": 3544,
+    "listed": 1375,
+    "reviewed": 3555,
     "unlisted": 1740
   },
   "verdictBasis": {
     "source": 913,
-    "decision": 461
+    "decision": 462
   },
   "noVerdictDropped": 0,
+  "brandRecords": 12,
   "noBarcode": 12,
   "noBarcodeRows": [
     {
       "name": "سبيرو سباتس (مشروب غازي مصري)",
       "brand": "Spiro Spathis",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:spiro-spathis-soda"
     },
     {
       "name": "كورونا (شوكولاتة وبسكويت)",
       "brand": "Corona Chocolate",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:corona-chocolate-biscuits"
     },
     {
       "name": "بسكو مصر (بسكويت وويفر)",
       "brand": "Bisco Misr",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:bisco-misr-biscuits"
     },
     {
       "name": "مياه صافي سيوة الطبيعية",
       "brand": "Safi",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:safi-siwa-natural-water"
     },
     {
       "name": "مياه بركة الطبيعية (مصر)",
       "brand": "Baraka",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:baraka-natural-water"
     },
     {
       "name": "مياه إيلانو الطبيعية (مصر)",
       "brand": "Elano",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:elano-natural-drinking-water"
     },
     {
       "name": "سبيرو سباتس تفاح",
       "brand": "Spiro Spathis",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:spiro-spathis-apple"
     },
     {
       "name": "سبيرو سباتس كولا دايت 330 مل",
       "brand": "Spiro Spathis",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:spiro-spathis-cola-diet-330ml"
     },
     {
       "name": "في كولا سوبر صودا (V Cola)",
       "brand": "V7",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:v-super-soda-cola-300ml"
     },
     {
       "name": "شوكولاتة كورونا دارك 45 جم",
       "brand": "Corona Chocolate",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:corona-dark-chocolate-45g"
     },
     {
       "name": "بسكويت بسكو مصر لوكس بالكاكاو",
       "brand": "Bisco Misr",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:bisco-misr-luxe-cocoa-biscuits"
     },
     {
       "name": "جهينة زبادو خوخ 220 جم",
       "brand": "Juhayna",
-      "source": "src/data/productsSeed.js"
+      "source": "src/data/productsSeed.js",
+      "key": "name:juhayna-zabado-peach-220g"
     }
   ],
-  "bytes": 1213649,
-  "largestRowBytes": 759,
-  "sha256": "5ef7f93dfadd386f65841c222d0d96ccad20b6f7396d89f6964ce1cd06cbee82"
+  "bytes": 1356845,
+  "largestRowBytes": 780,
+  "sha256": "970f921bdc1debeef9ee86561d00b120888303adc1e92d323c34a1d5577e4b0d"
 }
