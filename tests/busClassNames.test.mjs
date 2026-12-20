@@ -73,3 +73,12 @@ test('the shipped table is the data owner\'s 22 classes, and the 4 published nam
   assert.equal(resolveBusClassName(shipped, null, 'On Time Bus'), '')
   assert.equal(resolveBusClassName(shipped, 'فرست كلاس', 'Egypt Bus'), 'فرست كلاس')
 })
+
+test('both screens that print a bus class go through the same table', () => {
+  // Two places show a bus class: the saved-price rows and the live read from the operator's own endpoint. One table,
+  // one rule, or the same class would read in Arabic on one screen and Latin on the other.
+  for (const file of ['src/components/TransportPrices.jsx', 'src/components/BusLiveTrips.jsx']) {
+    const code = read(file)
+    assert.match(code, /resolveBusClassName\(busClassNames\.classes/, `${file} prints the class without the table`)
+  }
+})

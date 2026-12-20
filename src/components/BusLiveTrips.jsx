@@ -10,8 +10,14 @@ import CairoTerminalsCard from './CairoTerminalsCard'
 import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
 import { fixHamza } from '../utils/arabicHamza'
 import SourcesLink from './SourcesLink'
+import { resolveBusClassName } from '../utils/busClassNames'
+import busClassNames from '../data/busClassNames.json'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
+// A class is shown under the operator's own published name: Arabic where it publishes one, the published Latin name
+// where it does not, and never a translation of ours. Filtering stays on the raw name the answer carried, so two
+// names that would read the same in Arabic still select different trips.
+const classLabel = (raw, operatorId) => resolveBusClassName(busClassNames.classes, raw, BUS_LIVE_OPERATORS.find(op => op.id === operatorId)?.name || operatorId)
 
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 const clockLabel = value => {
@@ -197,7 +203,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
         <div className="flex flex-wrap gap-2" data-testid="bus-live-classes">
           <button type="button" onClick={() => setClassName('')} aria-pressed={!className} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (!className ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{ts('كل الدرجات')}</button>
           {classes.map(name => (
-            <button key={name} type="button" onClick={() => setClassName(name)} aria-pressed={className === name} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (className === name ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{name}</button>
+            <button key={name} type="button" onClick={() => setClassName(name)} aria-pressed={className === name} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (className === name ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{classLabel(name, operator)}</button>
           ))}
         </div>
       )}
@@ -225,7 +231,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
               <div key={trip.id} data-testid="bus-live-trip" className="rounded-2xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-extrabold text-nile dark:text-white">{clockOf(trip.departAt)} ← {trip.arriveAt ? clockOf(trip.arriveAt) : ts('وقت الوصول مش معروف')}{nextDay ? ts(' (اليوم اللي بعده)') : ''}</span>
-                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{trip.className || ts('الدرجة مش معلنة على موقعهم')}</span>
+                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{trip.className ? classLabel(trip.className, operator) : ts('الدرجة مش معلنة على موقعهم')}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                   <span><Coins size={13} className="ml-1 inline-block align-[-2px]" aria-hidden="true" /> <strong className="text-brand">{fareLine(trip.fareEgp)}</strong></span>
