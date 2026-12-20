@@ -31,6 +31,10 @@ was needed leaves the site on an old bundle, which is the failure this file exis
 
 The previous chain is kept as `npm run build:full`. `RFQ_BUILD_GATE=off` or `--force` runs it regardless.
 
+The gate is in the build script, and exiting **1** when it skips is deliberate: a red deployment on a commit that
+changes no build input is the correct behaviour. A build that exits 0 without producing `dist/` either fails the
+deployment anyway or publishes an empty one, and the second outcome is the site going down for a docs commit.
+
 Measured on 20/12/2026, locally: `npm run prebuild` 5 s, the full build 24 s, and the gate's two requests 0.6 s
 (128 ms for `build-info.json`, 472 ms for the compare). On Cloudflare the dependency install still happens before the
 gate; what the gate removes is the build steps, not `npm ci`.

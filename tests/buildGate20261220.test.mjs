@@ -42,6 +42,13 @@ test('one input file among documentation builds, and names the file', () => {
   assert.equal(decision.reason, 'input-changed:src/App.jsx')
 })
 
+test('a skipped build is a failed build, so production can never be replaced by an empty output', async () => {
+  // The exit code is the contract: 0 means "build succeeded, publish this", and a skip has nothing to publish.
+  const source = await import('node:fs/promises').then(fs => fs.readFile(new URL('../scripts/build-gate.mjs', import.meta.url), 'utf8'))
+  const skipBlock = source.slice(source.indexOf('nothing the site is built from changed'))
+  assert.match(skipBlock.slice(0, 400), /return 1/, 'the skip path returns 1')
+})
+
 test('the project host comes from the deployment URL, and an unknown shape yields nothing', () => {
   assert.equal(projectHost('https://a1b2c3.rafeeq-eg.pages.dev'), 'rafeeq-eg')
   assert.equal(projectHost('https://rafeeq-panel.pages.dev'), 'rafeeq-panel')

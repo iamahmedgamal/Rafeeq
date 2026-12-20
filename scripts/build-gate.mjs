@@ -15,6 +15,8 @@
 //   - the file list is missing or truncated            -> build
 //   - the network is down, or GitHub answers with an error -> build
 //   - a single changed file is not on the ignore list  -> build
+//
+// When it does skip, it exits 1: see the note at the end of main().
 // A build that was not needed costs a few minutes. A build that was skipped when it was needed leaves the site on an
 // old bundle, which is the failure the whole deploy rule exists to prevent.
 
@@ -119,8 +121,12 @@ async function main() {
   })
   log(`decision: ${decision.build ? 'build' : 'skip'} (${decision.reason})`)
   if (decision.build) return runFullBuild()
-  log('nothing the site is built from changed: finishing without a build')
-  return 0
+  // Deliberately a failed build, not a successful empty one. A build that exits 0 without producing `dist/` either
+  // fails the deployment anyway or publishes nothing, and one of those outcomes is the site going down for a commit
+  // that changed no code. Failing here is unambiguous: the deployment is red, production keeps the build it has, and
+  // the queue is free in seconds (main, 20 Dec 2026).
+  log('nothing the site is built from changed: ending the build without one (exit 1, production unchanged)')
+  return 1
 }
 
 function runFullBuild() {
