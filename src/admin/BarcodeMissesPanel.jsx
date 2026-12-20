@@ -30,7 +30,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     try {
       const snap = await getDocsFromServer(query(collection(db, 'barcodeWatchers'), where('gtin', '==', row.gtin), limit(200)))
       setWatchers(w => ({ ...w, [row.gtin]: snap.docs.map(d => ({ id: d.id, uid: d.data().uid })) }))
-    } catch { setMsg(at('تعذّر تحميل المنتظرين.')) }
+    } catch { setMsg(at('تعذّر تحميل مستنيين الباركود.')) }
     setBusy('')
   }
 
@@ -90,12 +90,12 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     {Number(row.count) > 1 && <span data-testid="miss-count" className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{at('{n} بلاغ',{n:Number(row.count)})}</span>}
     <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed, lang).inBundle ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700')}>{missLabel(row.gtin, seed, lang).text}</span>
     <span className="text-xs text-slate-500">{row.ts?.toDate ? arDate(row.ts.toDate(),{lang}) : ''}</span>
-    <Button size="sm" onClick={loadWatchers} disabled={!!busy}>{at('المنتظرين')}{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
+    <Button size="sm" onClick={loadWatchers} disabled={!!busy}>{at('مستنيين الباركود')}{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
     {!!(watchers[row.gtin] || []).length && canClearWatchers && <>
       <input aria-label={at('اسم المنتج للإشعار (اختياري)')} className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder={at('اسم المنتج للإشعار (اختياري)')} maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
       <Button size="sm" variant="primary" onClick={thank} disabled={!!busy}>{at('ابعت شكر')}</Button>
     </>}
-    {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}
+    {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب مستنيين الباركود محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}
     <Button size="sm" variant="ghost" onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>{at('اتضاف، اشطبه')}</Button>
     <Button size="sm" variant="ghost" onClick={discardRow} disabled={!!busy}>{at('شطبه')}</Button>
     {msg && <p role="status" className="w-full text-xs">{msg}</p>}
