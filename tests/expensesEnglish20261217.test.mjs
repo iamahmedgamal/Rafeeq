@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANDROID_ROOT, NO_NATIVE, androidSurface, webSurface } from './_nativeEnglish.mjs'
 import fs from 'node:fs'
 import { EN_EXPENSES, expensesText } from '../src/utils/expensesI18n.js'
 import { UI_TEXT } from '../src/utils/uiText.js'
@@ -55,21 +56,14 @@ const isFragment = s =>
 const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
   .replace(/\{[^}]+\}/g, '{}').trim()
 
-test('every expenses chrome string in web + native has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const dictNorm = new Set(Object.keys(EN_EXPENSES).map(norm))
-  const missing = []
-  let checked = 0
-  const scan = (label, text) => {
-    for (const s of new Set(literals(text, label.endsWith('.jsx')))) {
-      if (EXCLUDED.has(s) || isFragment(s)) continue
-      checked += 1
-      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
-    }
-  }
-  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
-  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
-  assert.ok(checked >= 200, `only ${checked} chrome strings scanned — extractor broke`)
+test('web expenses surface: every key its display code asks for has English', () => {
+  const { missing } = webSurface(['expensesText'], { lookups: 140, keys: 120 })
   assert.deepEqual(missing, [])
+})
+
+test('Android expenses surface: every key its display code asks for has English, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { problems } = androidSurface('ExpensesChrome', { lookups: 160, keys: 140 })
+  assert.deepEqual(problems, [])
 })
 
 test('displayed strings whose source lives outside the scanned files are covered', () => {
@@ -102,10 +96,3 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(expensesText('ar', 'متبقي من الميزانية: {amount} ج.م', { amount: 250 }), 'متبقي من الميزانية: 250 ج.م')
 })
 
-test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ExpensesChrome.kt`, import.meta.url), 'utf8')
-  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_EXPENSES).length)
-  for (const [ar, en] of pairs) assert.equal(EN_EXPENSES[ar], en, `native/web drift: ${ar}`)
-})

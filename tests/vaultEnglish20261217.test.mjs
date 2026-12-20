@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANDROID_ROOT, NO_NATIVE, androidSurface, webSurface } from './_nativeEnglish.mjs'
 import fs from 'node:fs'
 import { EN_VAULT, vaultText } from '../src/utils/vaultI18n.js'
 
@@ -96,16 +97,14 @@ const scanAll = files => {
   return { checked, missing }
 }
 
-test('every vault string in the web has an English entry', () => {
-  const { checked, missing } = scanAll(WEB_FILES)
-  assert.ok(checked >= 200, `only ${checked} web vault strings scanned — extractor broke`)
+test('web vault surface: every key its display code asks for has English', () => {
+  const { missing } = webSurface(['vaultText'], { lookups: 170, keys: 150 })
   assert.deepEqual(missing, [])
 })
 
-test('every vault string in the native vault screens has an English entry', NATIVE_OPTS, () => {
-  const { checked, missing } = scanAll(NATIVE_FILES)
-  assert.ok(checked >= 20, `only ${checked} native vault strings scanned — extractor broke`)
-  assert.deepEqual(missing, [])
+test('Android vault surface: every key its display code asks for has English, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { problems } = androidSurface('VaultChrome', { lookups: 120, keys: 110 })
+  assert.deepEqual(problems, [])
 })
 
 test('dictionary is complete, clean English, placeholders preserved', () => {
@@ -135,10 +134,3 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
     'The backup has 9 documents, and your plan opens 1.')
 })
 
-test('native mirror carries the same entries as the web dictionary', NATIVE_OPTS, () => {
-  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/VaultChrome.kt`, import.meta.url), 'utf8')
-  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_VAULT).length)
-  for (const [ar, en] of pairs) assert.equal(EN_VAULT[ar], en, `native/web drift: ${ar}`)
-})

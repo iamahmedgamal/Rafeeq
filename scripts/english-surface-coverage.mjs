@@ -6,6 +6,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { communityText } from '../src/utils/communityI18n.js'
+import { vaultText } from '../src/utils/vaultI18n.js'
 import { homeProfileText } from '../src/utils/homeProfileI18n.js'
 import { englishUiText } from '../src/utils/englishUiText.js'
 
@@ -37,8 +38,8 @@ const lit = String.raw`(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|\x60((?:[^
 const calls = new Map([
   ['trEn', [1, s => trEn(s, 'en'), 'trEn']], ['englishUiText', [1, s => englishUiText(s, 'en'), 'englishUiText']],
   ['et', [1, s => expensesText('en', s), 'expensesText']], ['wt', [1, s => worshipText('en', s), 'worshipText']],
-  ['ct', [1, s => communityText('en', s), 'communityText']], ['pt', [1, s => proTravelText('en', s), 'proTravelText']],
-  ...Object.entries({ expensesText, proTravelText, productsSearchAssistantText, transitServicesText, worshipText, homeProfileText, communityText }).map(([name, fn]) => [name, [2, s => fn('en', s), name]]),
+  ['ct', [1, s => communityText('en', s), 'communityText']], ['pt', [1, s => proTravelText('en', s), 'proTravelText']], ['vt', [1, s => vaultText('en', s), 'vaultText']],
+  ...Object.entries({ expensesText, proTravelText, productsSearchAssistantText, transitServicesText, worshipText, homeProfileText, communityText, vaultText }).map(([name, fn]) => [name, [2, s => fn('en', s), name]]),
 ])
 const results = { web: { hits: 0, keys: new Set(), missing: new Map(), byCall: new Map() } }
 function check(surface, file, src, at, reader, raw, lookup) {
@@ -65,7 +66,7 @@ for (const file of walk('src', /\.(?:jsx?|tsx?)$/)) {
   const src = strip(fs.readFileSync(file, 'utf8'))
   const local = new Map()
   for (const imp of src.matchAll(/\bimport\s+\{([^}]+)\}\s+from\s+['"]([^'"]+)['"]/g)) {
-    if (!/\/(?:i18nContent|expensesI18n|proTravelI18n|productsSearchAssistantI18n|transitServicesI18n|worshipI18n|homeProfileI18n|englishUiText|communityI18n)(?:\.js)?$/.test(imp[2])) continue
+    if (!/\/(?:i18nContent|expensesI18n|proTravelI18n|productsSearchAssistantI18n|transitServicesI18n|worshipI18n|homeProfileI18n|englishUiText|communityI18n|vaultI18n)(?:\.js)?$/.test(imp[2])) continue
     for (const part of imp[1].split(',')) {
       const [name, alias] = part.trim().split(/\s+as\s+/)
       if (calls.has(name)) local.set(alias || name, calls.get(name))

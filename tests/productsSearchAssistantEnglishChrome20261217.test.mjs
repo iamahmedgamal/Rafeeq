@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { ANDROID_ROOT, NO_NATIVE, androidSurface, webSurface } from './_nativeEnglish.mjs'
 import fs from 'node:fs'
 import { EN_PRODUCTS_SEARCH_ASSISTANT_CHROME, productsSearchAssistantText } from '../src/utils/productsSearchAssistantI18n.js'
 
@@ -177,16 +178,14 @@ function chromeStringsMissing(files, base) {
   return { missing, checked }
 }
 
-test('every web products/search/assistant chrome string has an English entry', () => {
-  const { missing, checked } = chromeStringsMissing(WEB_FILES, '..')
-  assert.ok(checked >= 40, `only ${checked} web chrome strings scanned — extractor broke`)
+test('web products/search/assistant surface: every key its display code asks for has English', () => {
+  const { missing } = webSurface(['productsSearchAssistantText', 'trEn'], { lookups: 900, keys: 800 })
   assert.deepEqual(missing, [])
 })
 
-test('every native products/search/assistant chrome string has an English entry', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const { missing, checked } = chromeStringsMissing(NATIVE_FILES, NATIVE_ROOT)
-  assert.ok(checked >= 100, `only ${checked} native chrome strings scanned — extractor broke`)
-  assert.deepEqual(missing, [])
+test('Android products/search/assistant surface: every key its display code asks for has English, read from Kotlin', { skip: ANDROID_ROOT ? false : NO_NATIVE }, () => {
+  const { problems } = androidSurface('ProductsSearchAssistantChrome', { lookups: 120, keys: 110 })
+  assert.deepEqual(problems, [])
 })
 
 test('dictionary is complete, clean English, placeholders preserved', () => {
@@ -203,13 +202,6 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(productsSearchAssistantText('en', 'باركود: {code}', { code: '6223' }), 'Barcode: 6223')
 })
 
-test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
-  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProductsSearchAssistantChrome.kt`, import.meta.url), 'utf8')
-  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).length)
-  for (const [ar, en] of pairs) assert.equal(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME[ar], en, `native/web drift: ${ar}`)
-})
 
 test('wiring is in place and search chips keep Arabic queries', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const nat = NATIVE_FILES.map(f => fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8')).join('\n')
