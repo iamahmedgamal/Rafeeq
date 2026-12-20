@@ -114,7 +114,12 @@ test('the card names both sources, says plainly it is surveyed data, and offers 
   assert.match(data, /2019/)
   assert.match(data, /2025-10-20/)
   assert.doesNotMatch(src, /متاح دلوقتي|فاضي دلوقتي|التذاكر نفدت|مقعد متاح/)
-  assert.doesNotMatch(src, /setInterval|useEffect/)
+  // Re-pinned 2026-12-20. This line forbade useEffect as a proxy for "the card never fetches availability". The card now
+  // loads the transitData correction rows once on mount, which is not availability and not a poll. What the line
+  // protects is that the card holds no timer and asks no service for live data, so it names those instead.
+  assert.doesNotMatch(src, /setInterval/)
+  // The only network call the card makes is the correction rows it reads once on mount. Nothing else is fetched.
+  assert.deepEqual([...src.matchAll(/loadRefCollection\(|fetch\(|axios\./g)].map(m => m[0]), ['loadRefCollection('])
   const scopeLine = src.slice(src.indexOf('cairo-terminals-scope'), src.indexOf('cairo-terminals-coverage'))
   assert.doesNotMatch(scopeLine.replace(/className="[^"]*"/g, ''), /[0-9]{2,}/, 'the scope sentence prints only counts it read')
 })
