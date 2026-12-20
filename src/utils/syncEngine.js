@@ -1,7 +1,8 @@
 // One sync pass over the phone's documents, cheap enough for the free Firestore tier.
 //
 // The phone reads one index document (`users/{uid}/sync/meta`) and skips every group whose `updatedAt` has not moved,
-// instead of reading nine documents on every open. This is the same pass with the same document names, so the two
+// instead of reading every document in SYNC_ORDER on every open - the list's own size, not a number typed here.
+// This is the same pass with the same document names, so the two
 // builds cannot disagree about which copy is newer (Ahmed, 20 Dec 2026).
 //
 // Firestore is injected: `readDoc(docId)` and `writeDoc(docId, data)`. Nothing in here opens a connection, so the rules
