@@ -210,11 +210,20 @@ export function readEnvelope(data) {
 }
 
 /**
- * The `meta` document is not an envelope. SyncBackend.kt writes it as a flat map of document id to epoch millis, merged
- * one id at a time, and reads it back with `getLong(id)`. Building it any other way would make the two builds read past
- * each other's index and re-download everything.
+ * The `meta` index is an envelope like every other document: `{v, updatedAt, payload}`, where the payload string is the
+ * map of document id to epoch millis. The deployed rule for this lane requires those three keys, so an index written as
+ * a bare map is refused and the index never lands; keeping it an envelope needs no rule change and no special case in
+ * either build (main, 20 Dec 2026).
  */
-export function readMetaDoc(data) {
+export function readMetaDoc(envelope) {
+  const parsed = readEnvelope(envelope)
+  if (!parsed) return null
+  let map
+  try { map = JSON.parse(parsed.payload) } catch { return null }
+  return readMetaMap(map)
+}
+
+function readMetaMap(data) {
   if (!isObject(data)) return null
   const times = {}
   for (const docId of SYNC_ORDER) {
@@ -224,7 +233,12 @@ export function readMetaDoc(data) {
   return times
 }
 
-/** What to merge into `meta` after a document lands. One id per write, exactly like the phone. */
-export function metaEntry(docId, updatedAt) {
-  return { [docId]: updatedAt }
+/** The index document for a set of stamps: one envelope, one write per pass, exactly like the phone. */
+export function makeMetaEnvelope(stamps, now = Date.now()) {
+  const clean = {}
+  for (const docId of SYNC_ORDER) {
+    const value = Number(stamps?.[docId])
+    if (Number.isFinite(value) && value > 0) clean[docId] = value
+  }
+  return makeEnvelope(JSON.stringify(clean), now)
 }

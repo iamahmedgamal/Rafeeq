@@ -9,6 +9,7 @@
 
 import {
   SYNC_DOCS, SYNC_ORDER, MAX_PAYLOAD_CHARS, buildPayload, applyPayload, makeEnvelope, readEnvelope, readMetaDoc,
+  makeMetaEnvelope,
 } from './syncShape.js'
 
 export const LOCAL_META_KEY = 'rfq_sync_meta_v1'
@@ -131,8 +132,8 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
     const merged = {}
     for (const docId of Object.keys(metaNext.docs)) merged[docId] = metaNext.docs[docId].updatedAt
     try {
-      // Merged, one id per document that landed: the phone does the same, so neither build can drop the other's entry.
-      await writeDoc(SYNC_DOCS.META, merged)
+      // One write for the whole index, and only when a document moved: the phone writes it the same way.
+      await writeDoc(SYNC_DOCS.META, makeMetaEnvelope(merged, now))
       result.writes += 1
       writeLocalMeta(storage, metaNext)
     } catch {
