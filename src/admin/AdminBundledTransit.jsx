@@ -3,7 +3,7 @@
 // search it. Nothing here writes: every control is a filter. The note under the title says so in words, because a
 // screen that looks editable and refuses is worse than a screen that says it is read-only.
 import { useMemo, useState } from 'react'
-import { BUNDLED_TRANSIT_KINDS, bundledTransitRows, bundledTransitCounts, filterBundledTransit } from './bundledTransitRows.js'
+import { BUNDLED_TRANSIT_KINDS, bundledTransitRows, bundledTransitCounts, filterBundledTransit, sourceLabel } from './bundledTransitRows.js'
 import { Card, DataTable } from './ui.jsx'
 import { adminDir, adminText } from './adminI18n'
 
@@ -33,7 +33,7 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
     // A column that is a dash in every row is noise: the stops count appears only for a table that has one.
     ...(hasStops ? [{ key: 'stops', label: at('المواقف'), render: r => (r.stops ? String(r.stops) : '—'), sort: r => r.stops || 0 }] : []),
     ...(kind === 'microbus' ? [] : [{ key: 'fare', label: at('الأجرة'), render: r => r.fare || '—', sort: r => r.fare || '' }]),
-    { key: 'source', label: at('المصدر'), render: r => (r.source ? <span dir="ltr" className="block max-w-[18rem] truncate text-xs">{r.source}</span> : '—'), sortable: false },
+    { key: 'source', label: at('المصدر'), render: r => (r.source ? <a href={r.source} target="_blank" rel="noreferrer noopener" title={r.source} className="text-xs font-bold underline decoration-dotted underline-offset-4">{sourceLabel(r.source)}</a> : '—'), sort: r => sourceLabel(r.source) },
     { key: 'id', label: at('الهوية'), render: r => <span dir="ltr" className="block max-w-[12rem] truncate text-xs">{r.id}</span> },
   ]
 
