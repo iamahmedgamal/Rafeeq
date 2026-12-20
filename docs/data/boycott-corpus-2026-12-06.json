@@ -71966,6 +71966,50 @@
    "tierSource": "catalogue coverage pass 20 Dec 2026 (BX740)",
    "sourceGrade": "distributor-page",
    "sourceGradeBasis": "A published marketplace page names the product and the company; confidence medium-high"
+  },
+  {
+   "id": "BX740-009",
+   "name": "Queen (aloe vera drink, Romania)",
+   "aliases": [
+    "Queen",
+    "كوين"
+   ],
+   "bo": "no",
+   "action": "add",
+   "owner": "Calipso S.R.L. (Romania) — Queen is its aloe-vera drink line",
+   "sources": [
+    "https://calipso.ro/queen-aloe-vera-en/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The producer's own page is titled «Queen Aloe Vera – Calipso Romania» and describes the Queen aloe-vera recipes as its product line, and the packs' barcode prefix 594 is Romania. Romanian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "checkedAt": "2026-12-20",
+   "note": "Catalogue token «Queen» had no row, so three packs showed no badge.",
+   "tierSource": "catalogue coverage pass 20 Dec 2026 (BX740)",
+   "sourceGrade": "company-source",
+   "sourceGradeBasis": "The producer's own page names the brand and the country; confidence high"
+  },
+  {
+   "id": "BX740-010",
+   "name": "La Caravella (balsamic vinegar, Italy)",
+   "aliases": [
+    "La Caravella",
+    "لا كارافيلا"
+   ],
+   "bo": "no",
+   "action": "add",
+   "owner": "Acetificio Andrea Milano s.r.l. (Italy) — owner of the ACETAIA LA CARAVELLA trademark",
+   "sources": [
+    "https://www.trademarkelite.com/europe/trademark/trademark-detail/018306477/ACETAIA-LA-CARAVELLA"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The EUIPO trademark record for ACETAIA LA CARAVELLA names Acetificio Andrea Milano s.r.l. as the filing proprietor, and the packs carry Italian 800340 barcodes with «Balsamic Vinegar of Modena». Italian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "checkedAt": "2026-12-20",
+   "note": "Catalogue token «La Caravella» had no row, so four packs showed no badge. Source is a trademark register, not the producer's own site.",
+   "tierSource": "catalogue coverage pass 20 Dec 2026 (BX740)",
+   "sourceGrade": "register",
+   "sourceGradeBasis": "A trademark register names the proprietor and the mark; confidence medium-high, producer site not read"
   }
  ],
  "batch": "BX522",

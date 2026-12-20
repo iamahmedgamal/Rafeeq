@@ -103,6 +103,7 @@ const DECISION_TIERS = new Set(['owner-ruling'])
 const items = []
 const counts = { listed: 0, reviewed: 0, unlisted: 0 }
 const basis = { source: 0, decision: 0 }
+let demoted = 0
 const dropped = { noVerdict: 0 }
 for (const row of byKey.values()) {
   const reference = findBrandReference(row.brand)
@@ -126,18 +127,29 @@ for (const row of byKey.values()) {
   }
   if (row.parent) item.parent = String(row.parent)
   if (classification === 'listed') {
-    const decision = DECISION_TIERS.has(reference?.tier)
+    // Every listed row carries the page it stands on, whatever its basis: a red «مقاطعة» with an empty sources sheet is
+    // a verdict with nothing behind it, which is the thing this whole file exists to stop. A row whose brand has no
+    // https page cannot be listed - it falls back to unlisted rather than shipping a claim with no source
+    // (Ahmed, 20 Dec 2026).
     const source = https(reference?.source)
-    // A listed row has to say what it stands on. A decision with no page is still a decision; a source with no page
-    // is a claim with nothing behind it, so it falls back to the decision basis and says so.
-    item.verdictBasis = decision || !source ? 'decision' : 'source'
-    if (item.verdictBasis === 'source') item.source = source
-    basis[item.verdictBasis]++
+    if (!source) {
+      classification = 'unlisted'
+      demoted++
+      delete item.verdictBasis
+    } else {
+      item.verdictBasis = DECISION_TIERS.has(reference?.tier) ? 'decision' : 'source'
+      item.source = source
+      basis[item.verdictBasis]++
+    }
   }
   // A reviewed row carries no basis and no source: the spec asks for both on a listed row only, and a clearing row
   // that is not in any list needs no page to say so. Keeping the page here only made rows longer.
   const day = isDate(reference?.checkedAt) ? reference.checkedAt : isDate(row.verifiedAt) ? row.verifiedAt : ''
   if (day) item.verifiedAt = day
+  // The state lives in the file: the screen reads `verdict`, and a reviewed row that does not carry «no» is a screen
+  // that promises «not on the list» and can never show it (Ahmed, 20 Dec 2026).
+  if (classification === 'listed') item.verdict = 'yes'
+  else if (classification === 'reviewed') item.verdict = 'no'
   if (row.category) item.category = String(row.category)
   if (Array.isArray(row.alternatives) && row.alternatives.length) item.alternatives = row.alternatives
   counts[classification]++
@@ -158,6 +170,7 @@ const manifest = {
   verdictBasis: basis,
   noVerdictDropped: dropped.noVerdict,
   brandRecords,
+  demotedWithoutSource: demoted,
   noBarcode: noBarcode.length,
   noBarcodeRows: noBarcode,
   bytes: Buffer.byteLength(body),
@@ -193,6 +206,7 @@ console.log(`  listed/reviewed : ${counts.listed} / ${counts.reviewed} / unliste
 console.log(`  verdict basis   : source ${basis.source} · decision ${basis.decision}`)
 console.log(`  bytes           : ${manifest.bytes} · largest row ${manifest.largestRowBytes}`)
 console.log(`  brand records   : ${brandRecords} rows keyed by name, identity 'brand'`)
+console.log(`  demoted         : ${demoted} listed rows had no https page and became unlisted`)
 console.log(`  sha256          : ${manifest.sha256}`)
 for (const line of over) console.log(`  OVER THE APP LIMIT: ${line}`)
 for (const s of manifest.generatedFrom) console.log(`  from ${s.source}: ${s.rows} rows, sha256 ${s.sha256}`)

@@ -25007,6 +25007,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
   },
   {
+    id: 'BX740-009',
+    brand: 'Queen',
+    company: 'Calipso S.R.L. (Romania) — Queen is its aloe-vera drink line',
+    tier: 'not-boycotted-verified',
+    source: 'https://calipso.ro/queen-aloe-vera-en/',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «Queen» had no row, so three packs showed no badge.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-010',
+    brand: 'La Caravella',
+    company: 'Acetificio Andrea Milano s.r.l. (Italy) — owner of the ACETAIA LA CARAVELLA trademark',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.trademarkelite.com/europe/trademark/trademark-detail/018306477/ACETAIA-LA-CARAVELLA',
+    checkedAt: '2026-12-20',
+    note: 'Catalogue token «La Caravella» had no row, so four packs showed no badge. Source is a trademark register, not the producer\'s own site.',
+    tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
+  },
+  {
     id: 'BX75-001',
     brand: 'Edita Food Industries',
     company: 'Edita Food Industries S.A.E. (Egypt, EGX-listed)',
