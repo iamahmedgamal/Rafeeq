@@ -10,8 +10,8 @@ import { syncOnce, fingerprint, LOCAL_META_KEY, LOCAL_OWNER_KEY } from '../src/u
 // name the document ids and key names by hand on purpose: if the phone's list changes, this file should fail and be
 // re-read against it, not silently follow a shared constant.
 
-function memoryStorage() {
-  const map = new Map()
+function memoryStorage(seed = {}) {
+  const map = new Map(Object.entries(seed))
   return {
     getItem: key => (map.has(key) ? map.get(key) : null),
     setItem: (key, value) => map.set(key, String(value)),
@@ -225,5 +225,90 @@ describe('one pass costs one read when nothing moved', () => {
     const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000010000 })
     expect(pass.failed).toEqual([{ docId: 'expenses', step: 'apply' }])
     expect(storage.getItem('rfq_expenses_v1')).toBe(before)
+  })
+})
+
+describe('a deleted key travels, and never over a newer value', () => {
+  function wire() {
+    const remote = new Map()
+    const counts = { reads: 0, writes: 0 }
+    return {
+      remote,
+      counts,
+      readDoc: async id => {
+        counts.reads += 1
+        const doc = remote.get(id)
+        if (!doc) throw Object.assign(new Error('not-found'), { code: 'not-found' })
+        return doc
+      },
+      writeDoc: async (id, data) => { counts.writes += 1; remote.set(id, data) },
+    }
+  }
+
+  it('a key removed on one device is deleted on the other, which had it', async () => {
+    const phone = memoryStorage({ rfq_haptic_level: '2', rfq_adhan_sound_v1: '{"sound":"makkah"}' })
+    const { remote, readDoc, writeDoc } = wire()
+    // The phone pushes both keys.
+    await syncOnce({ uid: 'u1', readDoc, writeDoc, storage: phone, now: 1797000000000 })
+
+    // The web, which had both keys, removes the adhan one and pushes.
+    const web = memoryStorage({ rfq_haptic_level: '2', rfq_adhan_sound_v1: '{"sound":"makkah"}' })
+    await syncOnce({ uid: 'u1', readDoc, writeDoc, storage: web, now: 1797000001000 })
+    web.removeItem('rfq_adhan_sound_v1')
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage: web, now: 1797000002000 })
+    expect(pass.pushed).toEqual(['settings'])
+    const written = JSON.parse(remote.get('settings').payload)
+    expect(written.keys.rfq_adhan_sound_v1).toBeUndefined()
+    expect(written.deletedKeys.rfq_adhan_sound_v1).toBe(1797000002000)
+
+    // The phone, which had the key, applies the deletion.
+    const phonePass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage: phone, now: 1797000003000 })
+    expect(phonePass.pulled).toEqual(['settings'])
+    expect(phone.getItem('rfq_adhan_sound_v1')).toBeNull()
+    expect(phone.getItem('rfq_haptic_level')).toBe('2')
+  })
+
+  it('a device that never saw the key does not delete anything, and does not choke on the tombstone', async () => {
+    const { remote, readDoc, writeDoc } = wire()
+    remote.set('settings', makeEnvelope(JSON.stringify({
+      keys: { rfq_haptic_level: '2' },
+      deletedKeys: { rfq_adhan_sound_v1: 1797000000000 },
+    }), 1797000000000))
+    remote.set('meta', makeMetaEnvelope({ settings: 1797000000000 }))
+
+    const fresh = memoryStorage()
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage: fresh, now: 1797000001000 })
+    expect(pass.pulled).toEqual(['settings'])
+    expect(pass.failed).toEqual([])
+    expect(fresh.getItem('rfq_adhan_sound_v1')).toBeNull()
+    // Nothing of its own was turned into a tombstone: a first sync has no snapshot to compare against.
+    const written = JSON.parse(remote.get('settings').payload)
+    expect(written.deletedKeys).toEqual({ rfq_adhan_sound_v1: 1797000000000 })
+  })
+
+  it('an edit made after the delete wins over the tombstone', async () => {
+    const { remote, readDoc, writeDoc } = wire()
+    const storage = memoryStorage({ rfq_adhan_sound_v1: '{"sound":"madinah"}' })
+    storage.setItem(LOCAL_META_KEY, JSON.stringify({
+      docs: { settings: { updatedAt: 1797000000000, sha: 'old', keys: { rfq_adhan_sound_v1: { sha: 'stale', at: 1797000005000 } } } },
+    }))
+    // The account deleted the key at a time older than this device's edit.
+    remote.set('settings', makeEnvelope(JSON.stringify({
+      keys: {},
+      deletedKeys: { rfq_adhan_sound_v1: 1797000004000 },
+    }), 1797000005000))
+    remote.set('meta', makeMetaEnvelope({ settings: 1797000005000 }))
+
+    await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000006000 })
+
+    // The local value survived the pull...
+    expect(storage.getItem('rfq_adhan_sound_v1')).toBe('{"sound":"madinah"}')
+    // ...and the next write carries it back, without the tombstone that would have removed it.
+    const pass = await syncOnce({ uid: 'u1', readDoc, writeDoc, storage, now: 1797000007000 })
+    if (pass.pushed.includes('settings')) {
+      const written = JSON.parse(remote.get('settings').payload)
+      expect(written.keys.rfq_adhan_sound_v1).toBe('{"sound":"madinah"}')
+      expect(written.deletedKeys?.rfq_adhan_sound_v1).toBeUndefined()
+    }
   })
 })

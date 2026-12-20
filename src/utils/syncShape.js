@@ -107,6 +107,43 @@ export function docIdForKey(key) {
 
 const isObject = value => !!value && typeof value === 'object' && !Array.isArray(value)
 
+/** Change detection for one key's value: equal text, equal value. Never integrity, only "did this move". */
+export function fingerprint(text) {
+  const source = String(text ?? '')
+  let hash = 0x811c9dc5
+  for (let i = 0; i < source.length; i++) {
+    hash ^= source.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193) >>> 0
+  }
+  return `${source.length}:${hash.toString(16)}`
+}
+
+/**
+ * The identity of a key/value payload's content, ignoring the sidecars. `keyTimes` carries a fresh timestamp on every
+ * build, so a fingerprint over the whole payload would say "changed" on every pass and upload forever.
+ */
+export function payloadFingerprint(payload) {
+  let root
+  try { root = JSON.parse(String(payload || '')) } catch { return fingerprint(payload) }
+  if (!isObject(root) || !isObject(root.keys)) return fingerprint(payload)
+  const keys = Object.keys(root.keys).sort()
+  return fingerprint(keys.map(key => `${key}\u0000${root.keys[key]}`).join('\u0001'))
+}
+
+/** What a payload says each key holds, and when it changed: the snapshot a later write compares against. */
+export function snapshotOf(payload) {
+  let root
+  try { root = JSON.parse(String(payload || '')) } catch { return {} }
+  if (!isObject(root) || !isObject(root.keys)) return {}
+  const times = isObject(root.keyTimes) ? root.keyTimes : {}
+  const out = {}
+  for (const [key, value] of Object.entries(root.keys)) {
+    if (typeof value !== 'string') continue
+    out[key] = { sha: fingerprint(value), at: Number(times[key]) || 0 }
+  }
+  return out
+}
+
 function goalsKeys(storage) {
   const keys = [GOALS_KEY, GOALS_DELETED_KEY]
   for (let i = 0; i < storage.length; i++) {
@@ -116,7 +153,7 @@ function goalsKeys(storage) {
   return keys
 }
 
-function keysPayload(storage, keys) {
+function keysPayload(storage, keys, { snapshot = null, now = Date.now() } = {}) {
   const present = {}
   for (const key of keys) {
     const value = storage.getItem(key)
@@ -124,7 +161,26 @@ function keysPayload(storage, keys) {
     present[key] = String(value)
   }
   if (!Object.keys(present).length) return null
-  return JSON.stringify({ keys: present })
+  const payload = { keys: present }
+  if (!isObject(snapshot)) return JSON.stringify(payload)
+  // Two sidecars the phone already writes, so both builds say the same thing about the same document:
+  //   keyTimes    - when each key last changed, carried forward for keys that did not
+  //   deletedKeys - a key this device had at the last sync and does not have now. A device that has never seen a key
+  //                 cannot produce a tombstone for it, which is why a first sync never deletes anything.
+  const keyTimes = {}
+  const deletedKeys = {}
+  for (const [key, value] of Object.entries(present)) {
+    const before = snapshot[key]
+    keyTimes[key] = before && before.sha === fingerprint(value) ? Number(before.at) || 0 : now
+  }
+  for (const [key, before] of Object.entries(snapshot)) {
+    if (key in present) continue
+    deletedKeys[key] = now
+    if (Number(before?.at)) keyTimes[key] = Number(before.at)
+  }
+  payload.keyTimes = keyTimes
+  if (Object.keys(deletedKeys).length) payload.deletedKeys = deletedKeys
+  return JSON.stringify(payload)
 }
 
 /** The newest conversations, in the stored shape. Both directions go through this. */
@@ -143,7 +199,7 @@ function newestChats(text) {
  * The payload for a document from local storage, or null when the group is empty (nothing to upload, and nothing for a
  * download to overwrite).
  */
-export function buildPayload(docId, storage = globalThis.localStorage) {
+export function buildPayload(docId, storage = globalThis.localStorage, { snapshot = null, now = Date.now() } = {}) {
   if (!storage) return null
   switch (docId) {
     case SYNC_DOCS.HOME_ORDER: {
@@ -159,12 +215,12 @@ export function buildPayload(docId, storage = globalThis.localStorage) {
       return text === null ? null : newestChats(text)
     }
     case SYNC_DOCS.GOALS:
-      return keysPayload(storage, goalsKeys(storage))
+      return keysPayload(storage, goalsKeys(storage), { snapshot, now })
     case SYNC_DOCS.EXPENSES:
     case SYNC_DOCS.SETTINGS:
     case SYNC_DOCS.WORSHIP:
     case SYNC_DOCS.TRIPS:
-      return keysPayload(storage, SYNC_KEYS[docId])
+      return keysPayload(storage, SYNC_KEYS[docId], { snapshot, now })
     default:
       return null
   }
@@ -174,7 +230,7 @@ export function buildPayload(docId, storage = globalThis.localStorage) {
  * Writes a downloaded payload into local storage. Returns false when the payload is not the shape `buildPayload` writes,
  * in which case nothing was changed: a half-applied download would leave the group newer in shape and older in content.
  */
-export function applyPayload(docId, payload, storage = globalThis.localStorage) {
+export function applyPayload(docId, payload, storage = globalThis.localStorage, { times = null } = {}) {
   if (!storage || typeof payload !== 'string') return false
   let root
   try { root = JSON.parse(payload) } catch { return false }
@@ -208,7 +264,15 @@ export function applyPayload(docId, payload, storage = globalThis.localStorage) 
     if (entries.some(([k]) => k === key)) return false
   }
   for (const [key, value] of entries) storage.setItem(key, value)
-  for (const key of deleted) storage.removeItem(key)
+  const tombstoneTimes = isObject(root.deletedKeys) ? root.deletedKeys : {}
+  for (const key of deleted) {
+    // The account deleted the key, but this device changed it after that: the newer value stays, and the next write
+    // carries it back with a time later than the tombstone.
+    const localAt = Number(times?.[key]) || 0
+    const deletedAt = Number(tombstoneTimes[key]) || 0
+    if (localAt > deletedAt) continue
+    storage.removeItem(key)
+  }
   return true
 }
 
@@ -247,6 +311,18 @@ export function mergePayload(docId, localPayload, remotePayload) {
   // turn every merge on the other side into last-write-wins for the whole list.
   const keyTimes = { ...(isObject(theirs?.keyTimes) ? theirs.keyTimes : {}), ...(isObject(mine.keyTimes) ? mine.keyTimes : {}) }
   const deletedKeys = { ...(isObject(theirs?.deletedKeys) ? theirs.deletedKeys : {}), ...(isObject(mine.deletedKeys) ? mine.deletedKeys : {}) }
+  // A tombstone decides only against a value that is not newer than it. If the other side changed the key after the
+  // delete, the value wins and the tombstone is dropped; if the delete is the later event, the key goes.
+  for (const [key, at] of Object.entries(deletedKeys)) {
+    const time = Number(keyTimes[key]) || 0
+    if (time > Number(at)) {
+      delete deletedKeys[key]
+      continue
+    }
+    delete merged[key]
+    keyTimes[key] = Number(at)
+  }
+  out.keys = merged
   if (Object.keys(keyTimes).length) out.keyTimes = keyTimes
   if (Object.keys(deletedKeys).length) out.deletedKeys = deletedKeys
   return JSON.stringify(out)

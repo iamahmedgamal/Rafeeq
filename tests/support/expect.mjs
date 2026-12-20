@@ -16,6 +16,7 @@ function matchers(actual, negated = false) {
     },
     toBeNull: () => check(actual === null, `expected ${JSON.stringify(actual)} to be null`),
     toBeDefined: () => check(actual !== undefined, 'expected a value, got undefined'),
+    toBeUndefined: () => check(actual === undefined, `expected undefined, got ${JSON.stringify(actual)}`),
     toHaveLength: length => check(actual?.length === length, `expected length ${length}, got ${actual?.length}`),
     toContain: item => check(actual?.includes?.(item), `expected ${JSON.stringify(actual)} to contain ${JSON.stringify(item)}`),
     toHaveProperty: name => check(actual != null && name in Object(actual), `expected a property ${name}`),

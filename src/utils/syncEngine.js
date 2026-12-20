@@ -10,25 +10,17 @@
 
 import {
   SYNC_DOCS, SYNC_ORDER, MAX_PAYLOAD_CHARS, buildPayload, applyPayload, makeEnvelope, readEnvelope, readMetaDoc,
-  makeMetaEnvelope, mergePayload,
+  makeMetaEnvelope, mergePayload, fingerprint, snapshotOf, payloadFingerprint,
 } from './syncShape.js'
 
 export const LOCAL_META_KEY = 'rfq_sync_meta_v1'
 export const LOCAL_OWNER_KEY = 'rfq_sync_owner_uid_v1'
 
-// Change detection only, never integrity: the index compares this to decide whether a group moved. A collision would
-// cost one skipped upload of identical bytes, and the next real edit moves the hash again.
 export const isNotFound = error => Boolean(error && (error.code === 'not-found' || error.notFound === true))
 
-export function fingerprint(text) {
-  let hash = 0x811c9dc5
-  const source = String(text ?? '')
-  for (let i = 0; i < source.length; i++) {
-    hash ^= source.charCodeAt(i)
-    hash = Math.imul(hash, 0x01000193) >>> 0
-  }
-  return `${source.length}:${hash.toString(16)}`
-}
+// Change detection only, never integrity, and it lives in syncShape so the payload builder can compare one key to its
+// last synced value without importing this module. Re-exported because callers and tests import it from here.
+export { fingerprint }
 
 function readLocalMeta(storage) {
   try {
@@ -37,7 +29,14 @@ function readLocalMeta(storage) {
     const clean = {}
     for (const [docId, entry] of Object.entries(docs)) {
       if (!entry || typeof entry !== 'object') continue
-      clean[docId] = { updatedAt: Number(entry.updatedAt) || 0, sha: String(entry.sha || '') }
+      const keys = {}
+      if (entry.keys && typeof entry.keys === 'object') {
+        for (const [key, value] of Object.entries(entry.keys)) {
+          if (!value || typeof value !== 'object') continue
+          keys[key] = { sha: String(value.sha || ''), at: Number(value.at) || 0 }
+        }
+      }
+      clean[docId] = { updatedAt: Number(entry.updatedAt) || 0, sha: String(entry.sha || ''), keys }
     }
     return { docs: clean }
   } catch {
@@ -79,9 +78,11 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
   let metaDirty = false
 
   for (const docId of SYNC_ORDER) {
-    const localPayload = buildPayload(docId, storage)
-    const localSha = localPayload === null ? '' : fingerprint(localPayload)
-    const last = meta.docs[docId] || { updatedAt: 0, sha: '' }
+    const last = meta.docs[docId] || { updatedAt: 0, sha: '', keys: {} }
+    // The snapshot of what this device last agreed with the account about, per key: it is what lets a removed key become
+    // a tombstone instead of silence, and what stops a tombstone from deleting a value edited after the delete.
+    const localPayload = buildPayload(docId, storage, { snapshot: last.keys || null, now })
+    const localSha = localPayload === null ? '' : payloadFingerprint(localPayload)
     const remoteAt = Number(remoteTimes[docId]) || 0
 
     if (remoteAt > last.updatedAt) {
@@ -97,14 +98,20 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
         result.skipped.push(docId)
         continue
       }
-      const applied = applyPayload(docId, envelope.payload, storage)
+      const times = {}
+      for (const [key, value] of Object.entries(last.keys || {})) times[key] = Number(value?.at) || 0
+      const applied = applyPayload(docId, envelope.payload, storage, { times })
       if (!applied) {
         // A payload this build cannot read is left alone: overwriting it with the local copy would delete the other
         // device's newer data, and applying half of it would leave the group in neither shape.
         result.failed.push({ docId, step: 'apply' })
         continue
       }
-      metaNext.docs[docId] = { updatedAt: envelope.updatedAt, sha: fingerprint(envelope.payload) }
+      metaNext.docs[docId] = {
+        updatedAt: envelope.updatedAt,
+        sha: payloadFingerprint(envelope.payload),
+        keys: snapshotOf(envelope.payload),
+      }
       metaDirty = true
       result.pulled.push(docId)
       continue
@@ -146,7 +153,7 @@ export async function syncOnce({ uid, readDoc, writeDoc, storage, now = Date.now
       result.failed.push({ docId, step: 'write' })
       continue
     }
-    metaNext.docs[docId] = { updatedAt, sha: fingerprint(merged) }
+    metaNext.docs[docId] = { updatedAt, sha: payloadFingerprint(merged), keys: snapshotOf(merged) }
     metaDirty = true
     result.pushed.push(docId)
   }
