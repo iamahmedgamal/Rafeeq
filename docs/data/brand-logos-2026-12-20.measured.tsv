@@ -241,3 +241,153 @@ Rich Bake	richbake.png	600	315	2.99	dark	measured on the dark plate; the cream m
 Dreem	dreem.png	1362	498	4.06	light	measured on the light plate; smallest side 498px
 El Bawadi	bawadi.png	172	81	9.49	drop	172x81: the smallest side is under the 120px floor
 Egypt Foods	egyptfoods.png	381	203	7.51	light	measured on the light plate; smallest side 203px
+7 Up	commons-7up.svg				light	from src/data/brandLogos*.js; svg: not measured
+Abu Auf	brand-abuauf-light.png	524	134	19.03	light	from src/data/brandLogos*.js; dark-plate variant brand-abuauf-dark.png
+Activia	ink-activia.png	800	179	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-activia.png
+Adidas	ink-adidas.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-adidas.svg
+Airbnb	ink-airbnb.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-airbnb.svg
+Amazon	ink-amazon.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-amazon.svg
+Aquafina	ink-aquafina.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-aquafina.svg
+Ariel	ink-ariel.png	301	302	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-ariel.png
+Atyab	muse-atyab.png	400	194	7.09	light	from src/data/brandLogos*.js
+AXA	commons-axa.svg				light	from src/data/brandLogos*.js; svg: not measured
+Axe	ink-axe.png	256	256	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-axe.png
+Beyti	company-beyti.webp	320	117	8.16	light	from src/data/brandLogos*.js
+Bisco Misr	muse-biscomisr.png	995	893	4.39	light	from src/data/brandLogos*.js
+Booking.com	bookingdotcom.svg				light	from src/data/brandLogos*.js; svg: not measured
+Bounty	muse-bounty.png	340	340	3.55	light	from src/data/brandLogos*.js
+Braun	ink-braun.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-braun.svg
+Burger King	burgerking.svg				light	from src/data/brandLogos*.js; svg: not measured
+Cadbury	ink-cadbury.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-cadbury.svg
+Cadbury Dairy Milk	muse-cadburydairymilk.png	512	512	11.55	light	from src/data/brandLogos*.js
+Caltex	ink-caltex.png	500	499	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-caltex.png
+Carrefour	ink-carrefour.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-carrefour.svg
+Cheetos	commons-cheetos.svg				light	from src/data/brandLogos*.js; svg: not measured
+Chevron	ink-chevron.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-chevron.svg
+Clear	muse-clear.svg				light	from src/data/brandLogos*.js; svg: not measured
+Clorox	muse-clorox.svg				light	from src/data/brandLogos*.js; svg: not measured
+Close Up	brand-closeup-light.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant brand-closeup-dark.png
+Coca-Cola	ink-cocacola.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-cocacola.svg
+Comfort	ink-comfort.png	256	256	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-comfort.png
+Corona	brand-corona-light.png	600	318	5.58	light	from src/data/brandLogos*.js; dark-plate variant brand-corona-dark.png
+Corona (chocolate)	brand-corona-light.png	600	318	5.58	light	from src/data/brandLogos*.js; dark-plate variant brand-corona-dark.png
+Danone	firstparty-danone.png	177	180	7.51	light	from src/data/brandLogos*.js
+Dasani	ink-dasani.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-dasani.svg
+Dell	ink-dell.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-dell.svg
+Dettol	ink-dettol.png	256	256	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-dettol.png
+Dina Farms	muse-dinafarms.png	2250	1295	7.51	light	from src/data/brandLogos*.js
+Disney+	ink-disneyplus.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-disneyplus.svg
+Domino's	firstparty-dominos.svg				light	from src/data/brandLogos*.js; svg: not measured
+Domty	ink-domty.png	600	600	18.44	light	from src/data/brandLogos*.js; dark-plate variant white-domty.png
+Doritos	ink-doritos.png	800	565	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-doritos.png
+Dove	commons-dove.webp	400	464	1.87	light	from src/data/brandLogos*.js
+Edita	company-edita.webp	320	241	1.92	light	from src/data/brandLogos*.js
+Elano	brand-elano-light.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant brand-elano-dark.svg
+EVA Cosmetics	ink-eva.png	148	84	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-eva.png
+Evian	muse-evian.png	736	582	5.53	light	from src/data/brandLogos*.js
+Expedia	expedia.svg				light	from src/data/brandLogos*.js; svg: not measured
+Fanta	commons-fanta.svg				light	from src/data/brandLogos*.js; svg: not measured
+Faragalla	batch2-faragalla.png	256	256	7.09	light	from src/data/brandLogos*.js
+Farm Frites	search-farmfrites.png	1200	418	19.03	light	from src/data/brandLogos*.js
+Finish	ink-finish.png	256	256	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-finish.png
+Fresh	batch2-fresh.png	256	256	4.39	light	from src/data/brandLogos*.js
+Galaxy	ink-galaxy.png	800	301	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-galaxy.png
+Glad	firstparty-glad.png	630	644	4.36	light	from src/data/brandLogos*.js
+Google	ink-google.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-google.svg
+H&M	ink-hm.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-hm.svg
+Hardee's	ink-hardees.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-hardees.svg
+Harpic	batch2-harpic.png	256	256	10.76	light	from src/data/brandLogos*.js
+Hayat	muse-hayatwater.webp	1600	1066	5.39	light	from src/data/brandLogos*.js
+Head & Shoulders	ink-headshoulders.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-headshoulders.svg
+Heinz	ink-heinz.png	256	256	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-heinz.png
+Hero	ink-herodelicia.png	388	160	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-herodelicia.png
+Hewlett Packard Enterprise	ink-hewlettpackardenterprise.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-hewlettpackardenterprise.svg
+HP	hp.svg				light	from src/data/brandLogos*.js; svg: not measured
+Hugo Boss	ink-hugo.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-hugo.svg
+IKEA	ikea.svg				light	from src/data/brandLogos*.js; svg: not measured
+Imtenan	ink-imtenan.png	469	192	6.21	light	from src/data/brandLogos*.js; dark-plate variant white-imtenan.png
+Intel	ink-intel.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-intel.svg
+Isis	muse-isisorganic.png	168	60	4.16	light	from src/data/brandLogos*.js
+Johnson & Johnson	ink-johnsonjohnson.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-johnsonjohnson.svg
+Juhayna	ink-juhayna.png	320	274	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-juhayna.png
+Kellogg's	ink-kelloggs.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-kelloggs.svg
+KFC	ink-kfc.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-kfc.svg
+Kiriazi	batch2-kiriazi.png	256	256	9.49	light	from src/data/brandLogos*.js
+KitKat	batch2-kitkat.png	256	256	7.17	light	from src/data/brandLogos*.js
+Knorr	commons-knorr.svg				light	from src/data/brandLogos*.js; svg: not measured
+Kodak	kodak.svg				light	from src/data/brandLogos*.js; svg: not measured
+Kraft	commons-kraft.svg				light	from src/data/brandLogos*.js; svg: not measured
+Krispy Kreme	firstparty-krispykreme.svg				light	from src/data/brandLogos*.js; svg: not measured
+La Roche-Posay	search-larocheposay.png	1200	309	19.03	light	from src/data/brandLogos*.js
+Lamar	company-lamar.webp	250	147	2.64	light	from src/data/brandLogos*.js
+Lay's	muse-lays.png	1500	844	1.53	light	from src/data/brandLogos*.js
+Lifebuoy	batch2-lifebuoy.png	256	256	4.39	light	from src/data/brandLogos*.js
+Lipton	ink-lipton.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-lipton.svg
+Lux	commons-lux.webp	598	245	3.02	light	from src/data/brandLogos*.js
+L’Oréal	firstparty-loreal.svg				light	from src/data/brandLogos*.js; svg: not measured
+Maggi	commons-maggi.svg				light	from src/data/brandLogos*.js; svg: not measured
+Marlboro	commons-marlboro.svg				light	from src/data/brandLogos*.js; svg: not measured
+Mars	ink-mars.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-mars.svg
+Marvel	commons-marvel.svg				light	from src/data/brandLogos*.js; svg: not measured
+McDonald's	ink-mcdonalds.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-mcdonalds.svg
+Microsoft	ink-microsoft.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-microsoft.svg
+Mirinda	commons-mirinda.svg				light	from src/data/brandLogos*.js; svg: not measured
+Molfix	batch2-molfix.png	256	256	1.68	light	from src/data/brandLogos*.js
+Molped	batch2-molped-trim.png	112	70	4.07	light	from src/data/brandLogos*.js
+Molto	muse-molto.png	186	262	19.03	light	from src/data/brandLogos*.js
+Nescafe	ink-nescafe.png	200	68	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-nescafe.png
+Netflix	ink-netflix.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-netflix.svg
+Nike	ink-nike.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-nike.svg
+Nivea	muse-nivea.png	512	512	10.14	light	from src/data/brandLogos*.js
+Nutella	brand-nutella-light.png	814	240	4.39	light	from src/data/brandLogos*.js; dark-plate variant brand-nutella-dark.png
+Obour Land	muse-obourland.png	192	192	5.06	light	from src/data/brandLogos*.js
+Olay	ink-olay.png	256	256	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-olay.png
+Olympic Electric	batch2-olympic-electric-trim.png	178	65	4.09	light	from src/data/brandLogos*.js
+Omo	ink-omo.png	1459	657	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-omo.png
+Oreo	commons-oreo.svg				light	from src/data/brandLogos*.js; svg: not measured
+Oxi	batch2-oxi.png	256	256	7.51	light	from src/data/brandLogos*.js
+Pampers	batch2-pampers.png	256	256	2.67	light	from src/data/brandLogos*.js
+Panda	muse-panda.png	438	413	12.51	light	from src/data/brandLogos*.js
+Pantene	firstparty-pantene.svg				light	from src/data/brandLogos*.js; svg: not measured
+Papa John's	ink-papajohns.png	1200	500	4.25	light	from src/data/brandLogos*.js; dark-plate variant white-papajohns.png
+Papia	search-papia.png	600	600	13.46	light	from src/data/brandLogos*.js
+Pepsi	firstparty-pepsi.png	142	142	19.03	light	from src/data/brandLogos*.js
+PepsiCo	ink-pepsico.png	2000	608	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-pepsico.png
+Persil	ink-persil.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-persil.svg
+Philips	ink-philips.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-philips.svg
+Pizza Hut	ink-pizzahut.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-pizzahut.svg
+Pril	muse-pril.webp	1000	1000	4.09	light	from src/data/brandLogos*.js
+Pringles	ink-pringles.png	800	602	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-pringles.png
+RE/MAX	firstparty-remax.svg				light	from src/data/brandLogos*.js; svg: not measured
+Reebok	ink-reebok.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-reebok.svg
+Regina	muse-regina.png	577	512	4.06	light	from src/data/brandLogos*.js
+Rexona	ink-rexona.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-rexona.svg
+Ring	ring.svg				light	from src/data/brandLogos*.js; svg: not measured
+Scania	scania.svg				light	from src/data/brandLogos*.js; svg: not measured
+Schweppes	firstparty-schweppes.svg				light	from src/data/brandLogos*.js; svg: not measured
+Siemens	ink-siemens.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-siemens.svg
+Signal	batch2-signal.png	256	256	12.51	light	from src/data/brandLogos*.js
+Snickers	commons-snickers.svg				light	from src/data/brandLogos*.js; svg: not measured
+SodaStream	firstparty-sodastream.png	1112	200	13.46	light	from src/data/brandLogos*.js
+Spiro Spathis	ink-spirospathis.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-spirospathis.svg
+Spotify	spotify.svg				light	from src/data/brandLogos*.js; svg: not measured
+Sprite	ink-sprite.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-sprite.svg
+Starbucks	ink-starbucks.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-starbucks.svg
+Sunlight	brand-sunlight-light.png	288	126	13.1	light	from src/data/brandLogos*.js; dark-plate variant brand-sunlight-dark.png
+Sunsilk	commons-sunsilk.webp	528	468	8.84	light	from src/data/brandLogos*.js
+Teva	firstparty-teva.svg				light	from src/data/brandLogos*.js; svg: not measured
+Texaco	ink-texaco.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-texaco.svg
+Tic Tac	brand-tictac.png	456	344	9.49	light	from src/data/brandLogos*.js
+Tide	ink-tide.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-tide.svg
+Tiger	batch2-tiger-trim.png	222	137	19.03	light	from src/data/brandLogos*.js
+TORNADO	batch2-tornado.png	256	256	4.06	light	from src/data/brandLogos*.js
+Trident	ink-trident.png	513	344	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-trident.png
+Twix	ink-twix.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-twix.svg
+Unilever	ink-unilever.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-unilever.svg
+V7	ink-v7.png	101	90	19.03	light	from src/data/brandLogos*.js; dark-plate variant white-v7.png
+Vanish	batch2-vanish-trim.png	224	175	3.65	light	from src/data/brandLogos*.js
+Vaseline	commons-vaseline.svg				light	from src/data/brandLogos*.js; svg: not measured
+Vitrac	muse-vitrac.svg				light	from src/data/brandLogos*.js; svg: not measured
+Volvo	volvo.svg				light	from src/data/brandLogos*.js; svg: not measured
+Wix	ink-wix.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-wix.svg
+Zara	ink-zara.svg				light	from src/data/brandLogos*.js; svg: not measured; dark-plate variant white-zara.svg
