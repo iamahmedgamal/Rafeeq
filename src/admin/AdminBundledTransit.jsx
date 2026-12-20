@@ -23,8 +23,8 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
   const all = useMemo(() => bundledTransitRows(kind), [kind])
   const shown = useMemo(() => filterBundledTransit(all, query), [all, query])
 
-  // The microbus fare is deliberately absent: that table's fare is a newspaper's suggestion, not a published tariff,
-  // and a number on this screen is read as a price. The row keeps it; the screen does not print it.
+  // The microbus fare is deliberately absent from this screen. Whether the app shows it is not this screen's call,
+  // so the row keeps the value and the screen prints no number and no explanation.
   const columns = [
     { key: 'title', label: at('الخط'), render: r => r.title || r.id, sort: r => r.title || r.id },
     { key: 'detail', label: at('المسار'), render: r => r.detail || '—', sort: r => r.detail || '' },
@@ -68,7 +68,7 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
       </div>}
     />
     <p className="mt-3 rounded-xl border border-line bg-paper px-3 py-2 text-xs leading-6 dark:border-night-line dark:bg-night" dir={adminDir(lang)}>
-      {at('أجرة الميكروباص مش منشورة رسميًا، فمش بتتعرض هنا ولا في التطبيق — الرقم اللي في المصدر الصحفي مقترح، مش تعريفة. البيانات دي جوّه التطبيق، وتعديلها محتاج مجموعة سحابية، ودي الخطوة الجاية.')}
+      {at('أجرة الميكروباص مش بتتعرض دلوقتي. البيانات دي جوّه التطبيق، وتعديلها محتاج مجموعة سحابية، ودي الخطوة الجاية.')}
     </p>
   </Card>
 }
