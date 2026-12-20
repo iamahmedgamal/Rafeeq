@@ -22,14 +22,16 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
   const counts = useMemo(() => bundledTransitCounts(), [])
   const all = useMemo(() => bundledTransitRows(kind), [kind])
   const shown = useMemo(() => filterBundledTransit(all, query), [all, query])
+  const hasStops = useMemo(() => all.some(row => row.stops > 0), [all])
 
   // The microbus fare is deliberately absent from this screen. Whether the app shows it is not this screen's call,
   // so the row keeps the value and the screen prints no number and no explanation.
   const columns = [
     { key: 'title', label: at('الخط'), render: r => r.title || r.id, sort: r => r.title || r.id },
     { key: 'detail', label: at('المسار'), render: r => r.detail || '—', sort: r => r.detail || '' },
-    { key: 'place', label: at('الموقف أو الأطراف'), render: r => r.place || '—', sort: r => r.place || '' },
-    { key: 'stops', label: at('عدد المواقف'), render: r => (r.stops ? String(r.stops) : '—'), sort: r => r.stops || 0 },
+    { key: 'place', label: at('الموقف / الطرفان'), render: r => r.place || '—', sort: r => r.place || '' },
+    // A column that is a dash in every row is noise: the stops count appears only for a table that has one.
+    ...(hasStops ? [{ key: 'stops', label: at('المواقف'), render: r => (r.stops ? String(r.stops) : '—'), sort: r => r.stops || 0 }] : []),
     ...(kind === 'microbus' ? [] : [{ key: 'fare', label: at('الأجرة'), render: r => r.fare || '—', sort: r => r.fare || '' }]),
     { key: 'source', label: at('المصدر'), render: r => (r.source ? <span dir="ltr" className="block max-w-[18rem] truncate text-xs">{r.source}</span> : '—'), sortable: false },
     { key: 'id', label: at('الهوية'), render: r => <span dir="ltr" className="block max-w-[12rem] truncate text-xs">{r.id}</span> },
@@ -52,7 +54,7 @@ export default function AdminBundledTransit({ lang = 'ar' }) {
     <label className="grid gap-1 text-sm">{at('ابحث في {label}', { label: at(KIND_LABELS[kind]) })}
       <input aria-label={at('ابحث في الجداول المدمجة')} className={inputCls} type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={at('اسم الموقف أو الوجهة أو رقم الخط')} />
     </label>
-    <p role="status" className="my-2 text-xs">{at('محمّل {total} صف · مطابق {shown}', { total: all.length, shown: shown.length })}</p>
+    <p role="status" className="my-2 text-xs">{at('{total} خط · {shown} صف مطابق', { total: all.length, shown: shown.length })}</p>
     <DataTable
       lang={lang}
       label={at('جدول {label}', { label: at(KIND_LABELS[kind]) })}
