@@ -1,14 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { getSavedLang } from '../utils/i18nData'
 import SourcesLink from './SourcesLink'
 import { Bus, ChevronDown } from 'lucide-react'
 import { GOVERNORATE_TARIFFS, governorateTariff } from '../data/governorateTariffs'
 import { arDate } from '../utils/dateFormat.js'
 import { trEn } from '../utils/i18nContent.js'
+import { loadRefCollection } from '../utils/refCache'
+import { mergeGovernorateTariffCorrections } from '../utils/bundledTransitCorrections.js'
 
 const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 const GOVS = GOVERNORATE_TARIFFS.map(t => t.gov)
+// A tariff corrected in the dashboard is a transitData row of type governorateTariff, layered over the published
+// decision here; the document the row came from stays printed as it was.
 const STORE_KEY = 'rfq_gov_tariff'
 
 // تعريفة المحافظة قرار محافظ، مش سعر موقف: بتظهر جنب المحافظة في تاب المواصلات، مش جوّه كروت المواقف.
@@ -19,7 +23,10 @@ export default function GovTariffCard({ lang = 'ar' }) {
       return saved && GOVS.includes(saved) ? saved : ts('القاهرة')
     } catch { return ts('القاهرة') }
   })
-  const rec = governorateTariff(gov)
+  const [remoteTransit, setRemoteTransit] = useState([])
+  useEffect(() => { loadRefCollection('transitData').then(rows => { if (rows && rows.length) setRemoteTransit(rows) }) }, [])
+  const tariffs = useMemo(() => mergeGovernorateTariffCorrections(GOVERNORATE_TARIFFS, remoteTransit), [remoteTransit])
+  const rec = tariffs.find(row => row.gov === (governorateTariff(gov)?.gov || gov)) || null
   const pick = g => { setGov(g); try { localStorage.setItem(STORE_KEY, g) } catch {} }
 
   return <div data-testid="gov-tariff" className="space-y-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">

@@ -11,8 +11,10 @@ import { gizaRows } from '../utils/gizaLines.js'
 import { cairoTerminalTargetId, gizaTargetId, microbusTargetId, trainTargetId } from '../utils/bundledTransitCorrections.js'
 import { TRAINS } from '../data/transit.js'
 import { CAIRO_TERMINAL_STATIONS } from '../data/cairoTerminalStations.js'
+import { GOVERNORATE_TARIFFS } from '../data/governorateTariffs.js'
+import { governorateTariffTargetId } from '../utils/bundledTransitCorrections.js'
 
-export const BUNDLED_TRANSIT_KINDS = Object.freeze(['microbus', 'giza', 'cta', 'train', 'cairoterm'])
+export const BUNDLED_TRANSIT_KINDS = Object.freeze(['microbus', 'giza', 'cta', 'train', 'cairoterm', 'govtariff'])
 
 const clean = value => (value == null ? '' : String(value)).trim()
 
@@ -41,6 +43,20 @@ function cairoTerminalRows() {
     place: '',
     fare: '',
     source: '',
+  }))
+}
+
+// The governorate tariff decisions: one row per governorate, identified by the governorate itself.
+function governorateTariffRows() {
+  return (GOVERNORATE_TARIFFS || []).map(row => ({
+    id: governorateTariffTargetId(row),
+    targetId: governorateTariffTargetId(row),
+    kind: 'govtariff',
+    title: clean(row.gov),
+    detail: clean(row.state),
+    place: clean(row.pageLabel),
+    fare: Array.isArray(row.fares) ? row.fares.map(f => `${clean(f.label)}: ${clean(f.fare)}`).join(' · ') : '',
+    source: clean(row.pageUrl),
   }))
 }
 
@@ -120,6 +136,7 @@ export function bundledTransitRows(kind) {
   if (kind === 'cta') return ctaRows()
   if (kind === 'train') return trainRows()
   if (kind === 'cairoterm') return cairoTerminalRows()
+  if (kind === 'govtariff') return governorateTariffRows()
   return []
 }
 

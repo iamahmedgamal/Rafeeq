@@ -17,11 +17,14 @@ import {
   mergeTrainCorrections,
   mergeCairoTerminalCorrections,
   cairoTerminalTargetId,
+  governorateTariffTargetId,
+  mergeGovernorateTariffCorrections,
   microbusTargetId,
   trainTargetId,
 } from '../src/utils/bundledTransitCorrections.js'
 import { CAIRO_TERMINAL_STATIONS } from '../src/data/cairoTerminalStations.js'
 import { cairoTerminalsWithLines } from '../src/data/cairoTerminals.js'
+import { GOVERNORATE_TARIFFS } from '../src/data/governorateTariffs.js'
 import { TRAINS } from '../src/data/transit.js'
 import { MICROBUS_LINES } from '../src/data/microbusLines.js'
 
@@ -279,4 +282,38 @@ test('the dashboard names every Cairo terminal the card renders', () => {
   assert.equal(adminRows.length, cardRows.length)
   const targets = new Set(adminRows.map(row => row.targetId))
   for (const row of cardRows) assert.ok(targets.has(cairoTerminalTargetId(row)), `the dashboard cannot name ${row.id}`)
+})
+
+// The governorate tariff decisions: 22 rows, one per governorate, identified by the governorate.
+
+const tariffCorrection = (over = {}) => ({
+  type: 'governorateTariff',
+  targetId: governorateTariffTargetId(GOVERNORATE_TARIFFS[0]),
+  source: 'https://www.cairo.gov.eg/',
+  sourceDocumentDate: '2026-12-15',
+  detail: 'التعريفة الجديدة سارية من ١٠ ديسمبر ٢٠٢٦.',
+  ...over,
+})
+
+test('a tariff correction is a layer over the published decision', () => {
+  const bundled = GOVERNORATE_TARIFFS.slice(0, 3)
+  const snapshot = JSON.parse(JSON.stringify(bundled))
+  const merged = mergeGovernorateTariffCorrections(bundled, [tariffCorrection()])
+  assert.equal(merged.length, bundled.length)
+  assert.equal(merged[0].detail, 'التعريفة الجديدة سارية من ١٠ ديسمبر ٢٠٢٦.')
+  assert.equal(merged[0].corrected, true)
+  assert.equal(JSON.stringify(bundled), JSON.stringify(snapshot))
+})
+
+test('a tariff correction with no source is refused', () => {
+  const bundled = GOVERNORATE_TARIFFS.slice(0, 1)
+  assert.ok(correctionRowProblem(tariffCorrection({ source: '' })).source)
+  assert.equal(mergeGovernorateTariffCorrections(bundled, [tariffCorrection({ source: '' })])[0].corrected, undefined)
+})
+
+test('the dashboard names every governorate the card can show', () => {
+  const adminRows = bundledTransitRows('govtariff')
+  assert.equal(adminRows.length, GOVERNORATE_TARIFFS.length)
+  const targets = new Set(adminRows.map(row => row.targetId))
+  for (const row of GOVERNORATE_TARIFFS) assert.ok(targets.has(governorateTariffTargetId(row)), `the dashboard cannot name ${row.gov}`)
 })

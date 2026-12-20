@@ -220,4 +220,6 @@ export const ADMIN_EN_TRANSIT_RECORDS = {
   "السعر (اختياري)": "Fare (optional)",
   "مواقف القاهرة": "Cairo terminals",
   "اسم الموقف المصحّح": "Corrected terminal name",
+  "تعريفة المحافظات": "Governorate tariffs",
+  "النص المصحّح للتعريفة": "Corrected tariff text",
 }
