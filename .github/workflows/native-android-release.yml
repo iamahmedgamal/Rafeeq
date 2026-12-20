@@ -310,7 +310,8 @@ jobs:
                   digest.update(chunk)
           record = dict(version=os.environ["VERSION"], build=int(os.environ["BUILD"]),
                         packageName="eg.rafeeq.app", signer=os.environ["SIGNER"],
-                        apkSha256=digest.hexdigest(), size=apk.stat().st_size)
+                        apkSha256=digest.hexdigest(), size=apk.stat().st_size,
+                        apkUrl="https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v" + os.environ["VERSION"] + "/rafeeq.apk")
           (root / "android-release.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
           PY
 
