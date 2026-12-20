@@ -15,6 +15,7 @@ const ALLOWED_HOSTS = new Set([
   'www.qaliobia.gov.eg',   // Qaliobia governorate directorates
   'ncedc.gov.eg',          // electricity distribution companies
   'egyptgas.com.eg',       // Egypt Gas: the state gas distributor publishing its own customer-service centres
+  'nes.moe.gov.eg',         // Nile Egyptian International Schools: its own branch list
   'bedc.gov.eg',           // Beheira Electricity Distribution: its own sector offices
 ])
 const GOV_HOST = /(^|\.)gov\.eg$/

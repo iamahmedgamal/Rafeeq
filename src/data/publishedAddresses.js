@@ -1791,5 +1791,11 @@ export const PUBLISHED_ADDRESSES = {
   "office-5710": {address:"الطود - مساكن الاسر", src:"http://www.luxor.gov.eg/kayanat/modyrya/alqua/DispImpoInfo.aspx?ID=4", kind:'labour-directory'},
   "office-5711": {address:"القرنة – السيول بجوار مدرسة الشهيد سيد ذكريا", src:"http://www.luxor.gov.eg/kayanat/modyrya/alqua/DispImpoInfo.aspx?ID=4", kind:'labour-directory'},
   "office-5712": {address:"ارمنت الوابورات – شارع الجنين", src:"http://www.luxor.gov.eg/kayanat/modyrya/alqua/DispImpoInfo.aspx?ID=4", kind:'labour-directory'},
+  "rfq-school-c1418700919203c3": {address:"Shorouk City 1, 8th District, 2nd Neighborhood", src:"https://nes.moe.gov.eg/NIES/Home/Accredited", kind:'nile-schools'},
+  "nes-official-20261122-1": {address:"384 Jaafar ibn Abi Talib, First New Cairo, Jasmine 4", src:"https://nes.moe.gov.eg/NIES/Home/Accredited", kind:'nile-schools'},
+  "nes-official-20261122-2": {address:"Andalus Dist., 5th settlement, near Movida compound", src:"https://nes.moe.gov.eg/NIES/Home/Accredited", kind:'nile-schools'},
+  "nes-official-20261122-3": {address:"New Tiba, 620 acres, social housing, Zohour district", src:"https://nes.moe.gov.eg/NIES/Home/Accredited", kind:'nile-schools'},
+  "nes-official-20261122-4": {address:"New Aswan, 5th avenue near Islamic studies faculty for girls", src:"https://nes.moe.gov.eg/NIES/Home/Accredited", kind:'nile-schools'},
+  "nes-official-20261122-5": {address:"Elbahr street, El motamiez neighborhood, front of the south gate of Dar Masr compound", src:"https://nes.moe.gov.eg/NIES/Home/Accredited", kind:'nile-schools'},
 }
 export const PUBLISHED_ADDRESSES_META = {source:'وزارة العدل — كتيب الشهر العقاري والتوثيق', rows:49, readAt:'2026-12-15'}
