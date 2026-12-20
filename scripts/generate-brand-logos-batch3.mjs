@@ -84,6 +84,9 @@ for (const row of rows) {
     // The manifest records where the artwork was read from, not a reuse license. Trademark artwork stays the
     // trademark owner's; this says so rather than leaving the question open.
     license: { type: 'Trademark artwork; no separate reuse license supplied', grant: false },
+    // No published usage-guidelines page was recorded for this brand when the artwork was fetched. The field is here
+    // rather than absent so a reader can tell "not recorded" apart from "this record has no such field".
+    guidelines: row.guidelines || null,
   }
 }
 if (problems.length) {

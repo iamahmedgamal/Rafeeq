@@ -18,7 +18,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "actimel": {
     "src": "/brand-logos/actimel.png",
@@ -34,7 +35,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "ahava": {
     "src": "/brand-logos/ahava.png",
@@ -50,7 +52,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "airwick": {
     "src": "/brand-logos/air-wick.png",
@@ -66,7 +69,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "aldo": {
     "src": "/brand-logos/aldo.png",
@@ -82,7 +86,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "almarai": {
     "src": "/brand-logos/almarai.svg",
@@ -98,7 +103,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "americana": {
     "src": "/brand-logos/americana.svg",
@@ -114,7 +120,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "ariston": {
     "src": "/brand-logos/ariston.png",
@@ -130,7 +137,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "aspirin": {
     "src": "/brand-logos/aspirin.png",
@@ -146,7 +154,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "auchan": {
     "src": "/brand-logos/auchan.png",
@@ -162,7 +171,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "aveeno": {
     "src": "/brand-logos/aveeno.png",
@@ -178,7 +188,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "bahlsen": {
     "src": "/brand-logos/bahlsen.png",
@@ -194,7 +205,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "beko": {
     "src": "/brand-logos/beko.png",
@@ -210,7 +222,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "bioderma": {
     "src": "/brand-logos/bioderma.png",
@@ -226,7 +239,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "birkenstock": {
     "src": "/brand-logos/birkenstock.png",
@@ -242,7 +256,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "blanco": {
     "src": "/brand-logos/blanco.png",
@@ -258,7 +273,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "breadfast": {
     "src": "/brand-logos/breadfast.png",
@@ -274,7 +290,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "ca": {
     "src": "/brand-logos/c-a.png",
@@ -290,7 +307,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "californiagarden": {
     "src": "/brand-logos/california-garden.png",
@@ -306,7 +324,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "calvinklein": {
     "src": "/brand-logos/calvin-klein.png",
@@ -322,7 +341,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "canon": {
     "src": "/brand-logos/canon.png",
@@ -338,7 +358,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "caprisun": {
     "src": "/brand-logos/capri-sun.png",
@@ -354,7 +375,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "casper": {
     "src": "/brand-logos/casper.png",
@@ -370,7 +392,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "celine": {
     "src": "/brand-logos/celine.png",
@@ -386,7 +409,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "cerelac": {
     "src": "/brand-logos/cerelac.png",
@@ -402,7 +426,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "checkers": {
     "src": "/brand-logos/checkers.png",
@@ -418,7 +443,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "cheezit": {
     "src": "/brand-logos/cheez-it.png",
@@ -434,7 +460,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "chicco": {
     "src": "/brand-logos/chicco.png",
@@ -450,7 +477,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "chipsy": {
     "src": "/brand-logos/chipsy.png",
@@ -466,7 +494,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "chuckecheese": {
     "src": "/brand-logos/chuck-e-cheese.png",
@@ -482,7 +511,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "chupachups": {
     "src": "/brand-logos/chupa-chups.png",
@@ -498,7 +528,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "coach": {
     "src": "/brand-logos/coach.png",
@@ -514,7 +545,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "coldstonecreameryegypt": {
     "src": "/brand-logos/cold-stone-creamery.svg",
@@ -530,7 +562,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "colgate": {
     "src": "/brand-logos/colgate.png",
@@ -546,7 +579,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "constructa": {
     "src": "/brand-logos/constructa.png",
@@ -562,7 +596,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "converse": {
     "src": "/brand-logos/converse.png",
@@ -578,7 +613,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "craftsman": {
     "src": "/brand-logos/craftsman.png",
@@ -594,7 +630,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "crest": {
     "src": "/brand-logos/crest.png",
@@ -610,7 +647,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "cuisinart": {
     "src": "/brand-logos/cuisinart.png",
@@ -626,7 +664,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "decathlon": {
     "src": "/brand-logos/decathlon.png",
@@ -642,7 +681,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "delonghi": {
     "src": "/brand-logos/de-longhi.png",
@@ -658,7 +698,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "dewalt": {
     "src": "/brand-logos/dewalt.png",
@@ -674,7 +715,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "diesel": {
     "src": "/brand-logos/diesel.png",
@@ -690,7 +732,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "dixiemills": {
     "src": "/brand-logos/dixiemills.png",
@@ -706,7 +749,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "domestos": {
     "src": "/brand-logos/domestos.png",
@@ -722,7 +766,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "dorco": {
     "src": "/brand-logos/dorco.png",
@@ -738,7 +783,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "dreem": {
     "src": "/brand-logos/dreem.png",
@@ -754,7 +800,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "drmartens": {
     "src": "/brand-logos/dr-martens.png",
@@ -770,7 +817,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "droetker": {
     "src": "/brand-logos/dr-oetker.png",
@@ -786,7 +834,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "duplo": {
     "src": "/brand-logos/duplo.png",
@@ -802,7 +851,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "duracell": {
     "src": "/brand-logos/duracell.png",
@@ -818,7 +868,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "durex": {
     "src": "/brand-logos/durex.png",
@@ -834,7 +885,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "ecco": {
     "src": "/brand-logos/ecco.png",
@@ -850,7 +902,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "egyptfoods": {
     "src": "/brand-logos/egyptfoods.png",
@@ -866,7 +919,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "einhell": {
     "src": "/brand-logos/einhell.png",
@@ -882,7 +936,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "electrolux": {
     "src": "/brand-logos/electrolux.png",
@@ -898,7 +953,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "estathe": {
     "src": "/brand-logos/estathe.png",
@@ -914,7 +970,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "eucerin": {
     "src": "/brand-logos/eucerin.png",
@@ -930,7 +987,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "extra": {
     "src": "/brand-logos/extra.png",
@@ -946,7 +1004,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "fabercastell": {
     "src": "/brand-logos/faber-castell.png",
@@ -962,7 +1021,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "febreze": {
     "src": "/brand-logos/febreze.png",
@@ -978,7 +1038,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "ferrerorocher": {
     "src": "/brand-logos/ferrero-rocher.png",
@@ -994,7 +1055,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "fiskars": {
     "src": "/brand-logos/fiskars.png",
@@ -1010,7 +1072,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "fissler": {
     "src": "/brand-logos/fissler.png",
@@ -1026,7 +1089,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "fossil": {
     "src": "/brand-logos/fossil.png",
@@ -1042,7 +1106,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "frette": {
     "src": "/brand-logos/frette.png",
@@ -1058,7 +1123,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "galaxychocolate": {
     "src": "/brand-logos/galaxy-chocolate.png",
@@ -1074,7 +1140,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "gandour": {
     "src": "/brand-logos/gandour.png",
@@ -1090,7 +1157,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "gatorade": {
     "src": "/brand-logos/gatorade.png",
@@ -1106,7 +1174,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "gillette": {
     "src": "/brand-logos/gillette.png",
@@ -1122,7 +1191,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "glade": {
     "src": "/brand-logos/glade.png",
@@ -1138,7 +1208,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "gnc": {
     "src": "/brand-logos/gnc.png",
@@ -1154,7 +1225,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "gourmet": {
     "src": "/brand-logos/gourmet.png",
@@ -1170,7 +1242,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "guerlain": {
     "src": "/brand-logos/guerlain.png",
@@ -1186,7 +1259,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "guess": {
     "src": "/brand-logos/guess.png",
@@ -1202,7 +1276,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "haier": {
     "src": "/brand-logos/haier.png",
@@ -1218,7 +1293,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "halwanibros": {
     "src": "/brand-logos/halwani.png",
@@ -1234,7 +1310,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "haribo": {
     "src": "/brand-logos/haribo.png",
@@ -1250,7 +1327,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "hasbro": {
     "src": "/brand-logos/hasbro.png",
@@ -1266,7 +1344,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "hilti": {
     "src": "/brand-logos/hilti.png",
@@ -1282,7 +1361,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "hisense": {
     "src": "/brand-logos/hisense.png",
@@ -1298,7 +1378,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "hitachi": {
     "src": "/brand-logos/hitachi.png",
@@ -1314,7 +1395,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "hublot": {
     "src": "/brand-logos/hublot.png",
@@ -1330,7 +1412,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "indesit": {
     "src": "/brand-logos/indesit.png",
@@ -1346,7 +1429,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "infinix": {
     "src": "/brand-logos/infinix.png",
@@ -1362,7 +1446,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "jbl": {
     "src": "/brand-logos/jbl.png",
@@ -1378,7 +1463,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "johnsonsbaby": {
     "src": "/brand-logos/johnsons-baby.svg",
@@ -1394,7 +1480,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "jotun": {
     "src": "/brand-logos/jotun.png",
@@ -1410,7 +1497,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "jumia": {
     "src": "/brand-logos/jumia.png",
@@ -1426,7 +1514,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kappa": {
     "src": "/brand-logos/kappa.png",
@@ -1442,7 +1531,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kenzo": {
     "src": "/brand-logos/kenzo.png",
@@ -1458,7 +1548,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kiehls": {
     "src": "/brand-logos/kiehls.png",
@@ -1474,7 +1565,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kikkoman": {
     "src": "/brand-logos/kikkoman.png",
@@ -1490,7 +1582,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kikomilano": {
     "src": "/brand-logos/kiko-milano.png",
@@ -1506,7 +1599,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kinder": {
     "src": "/brand-logos/kinder.png",
@@ -1522,7 +1616,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kinderbueno": {
     "src": "/brand-logos/kinder-bueno.png",
@@ -1538,7 +1633,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kinderhappyhippo": {
     "src": "/brand-logos/kinder-happy-hippo.png",
@@ -1554,7 +1650,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kinderjoy": {
     "src": "/brand-logos/kinder-joy.png",
@@ -1570,7 +1667,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kirklandsignature": {
     "src": "/brand-logos/kirkland-signature.png",
@@ -1586,7 +1684,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "kleenex": {
     "src": "/brand-logos/kleenex.png",
@@ -1602,7 +1701,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "knoppers": {
     "src": "/brand-logos/knoppers.png",
@@ -1618,7 +1718,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "koton": {
     "src": "/brand-logos/koton.png",
@@ -1634,7 +1735,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "labello": {
     "src": "/brand-logos/labello.png",
@@ -1650,7 +1752,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lacoste": {
     "src": "/brand-logos/lacoste.png",
@@ -1666,7 +1769,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lambweston": {
     "src": "/brand-logos/lamb-weston.png",
@@ -1682,7 +1786,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lancome": {
     "src": "/brand-logos/lancome.png",
@@ -1698,7 +1803,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lavazza": {
     "src": "/brand-logos/lavazza.png",
@@ -1714,7 +1820,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lcwaikiki": {
     "src": "/brand-logos/lc-waikiki.png",
@@ -1730,7 +1837,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lecreuset": {
     "src": "/brand-logos/le-creuset.png",
@@ -1746,7 +1854,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lee": {
     "src": "/brand-logos/lee.png",
@@ -1762,7 +1871,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "listerine": {
     "src": "/brand-logos/listerine.png",
@@ -1778,7 +1888,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "loctite": {
     "src": "/brand-logos/loctite.png",
@@ -1794,7 +1905,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lychee": {
     "src": "/brand-logos/lychee.png",
@@ -1810,7 +1922,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "lysol": {
     "src": "/brand-logos/lysol.png",
@@ -1826,7 +1939,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "makita": {
     "src": "/brand-logos/makita.png",
@@ -1842,7 +1956,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "mango": {
     "src": "/brand-logos/mango.png",
@@ -1858,7 +1973,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "marsbar": {
     "src": "/brand-logos/mars-bar.svg",
@@ -1874,7 +1990,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "matchbox": {
     "src": "/brand-logos/matchbox.png",
@@ -1890,7 +2007,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "materna": {
     "src": "/brand-logos/materna.png",
@@ -1906,7 +2024,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "maxell": {
     "src": "/brand-logos/maxell.png",
@@ -1922,7 +2041,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "maxfactor": {
     "src": "/brand-logos/max-factor.png",
@@ -1938,7 +2058,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "maybelline": {
     "src": "/brand-logos/maybelline.png",
@@ -1954,12 +2075,13 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "mcvities": {
     "src": "/brand-logos/mcvities.png",
     "title": "McVitie's",
-    "source": "http://nordicexpatshop.com/cdn/shop/collections/mcvities-logo.png",
+    "source": "https://nordicexpatshop.com/cdn/shop/collections/mcvities-logo.png",
     "format": "png",
     "sha256": "4b271f91c24bffc292d0424ad622f01f71e0da89a30e8e633019ecffdbcf1bdc",
     "verifiedBy": "pixel",
@@ -1970,7 +2092,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "melitta": {
     "src": "/brand-logos/melitta.png",
@@ -1986,7 +2109,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "mentos": {
     "src": "/brand-logos/mentos.png",
@@ -2002,7 +2126,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "midea": {
     "src": "/brand-logos/midea.png",
@@ -2018,7 +2143,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "migros": {
     "src": "/brand-logos/migros.png",
@@ -2034,7 +2160,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "milka": {
     "src": "/brand-logos/milka.svg",
@@ -2050,7 +2177,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "milkyway": {
     "src": "/brand-logos/milky-way.jpg",
@@ -2066,7 +2194,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "minutemaid": {
     "src": "/brand-logos/minute-maid.png",
@@ -2082,7 +2211,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "mms": {
     "src": "/brand-logos/m-m-s.png",
@@ -2098,7 +2228,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "mondelez": {
     "src": "/brand-logos/mondelez.svg",
@@ -2114,7 +2245,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "monsterenergy": {
     "src": "/brand-logos/monster-energy.webp",
@@ -2130,7 +2262,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "morrisons": {
     "src": "/brand-logos/morrisons.png",
@@ -2146,7 +2279,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "motorola": {
     "src": "/brand-logos/motorola.png",
@@ -2162,7 +2296,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "moulinex": {
     "src": "/brand-logos/moulinex.png",
@@ -2178,7 +2313,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "mountaindew": {
     "src": "/brand-logos/mountain-dew.png",
@@ -2194,7 +2330,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "nerf": {
     "src": "/brand-logos/nerf.png",
@@ -2210,7 +2347,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "nespresso": {
     "src": "/brand-logos/nespresso.svg",
@@ -2226,7 +2364,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "nesquik": {
     "src": "/brand-logos/nesquik.png",
@@ -2242,7 +2381,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "nestle": {
     "src": "/brand-logos/nestle.svg",
@@ -2258,7 +2398,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "neutrogena": {
     "src": "/brand-logos/neutrogena.png",
@@ -2274,7 +2415,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "newbalance": {
     "src": "/brand-logos/new-balance.png",
@@ -2290,7 +2432,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "nikon": {
     "src": "/brand-logos/nikon.png",
@@ -2306,7 +2449,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "noon": {
     "src": "/brand-logos/noon.png",
@@ -2322,7 +2466,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "novartis": {
     "src": "/brand-logos/novartis.png",
@@ -2338,7 +2483,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "nyxprofessionalmakeup": {
     "src": "/brand-logos/nyx-professional-makeup.png",
@@ -2354,7 +2500,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "oldspice": {
     "src": "/brand-logos/old-spice.png",
@@ -2370,7 +2517,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "oneplus": {
     "src": "/brand-logos/oneplus.png",
@@ -2386,7 +2534,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "oralb": {
     "src": "/brand-logos/oral-b.png",
@@ -2402,7 +2551,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "orangeegypt": {
     "src": "/brand-logos/orange-egypt.png",
@@ -2418,7 +2568,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "palmolive": {
     "src": "/brand-logos/palmolive.png",
@@ -2434,7 +2585,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "pandora": {
     "src": "/brand-logos/pandora.png",
@@ -2450,7 +2602,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "peetscoffee": {
     "src": "/brand-logos/peet-s-coffee.png",
@@ -2466,7 +2619,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "pepsodent": {
     "src": "/brand-logos/pepsodent.png",
@@ -2482,7 +2636,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "perrier": {
     "src": "/brand-logos/perrier.png",
@@ -2498,7 +2653,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "pigeon": {
     "src": "/brand-logos/pigeon.png",
@@ -2514,7 +2670,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "pitsos": {
     "src": "/brand-logos/pitsos.png",
@@ -2530,7 +2687,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "playmobil": {
     "src": "/brand-logos/playmobil.png",
@@ -2546,7 +2704,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "poptarts": {
     "src": "/brand-logos/pop-tarts.png",
@@ -2562,7 +2721,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "postit": {
     "src": "/brand-logos/post-it.png",
@@ -2578,7 +2738,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "powerade": {
     "src": "/brand-logos/powerade.png",
@@ -2594,7 +2755,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "prego": {
     "src": "/brand-logos/prego.png",
@@ -2610,7 +2772,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "primark": {
     "src": "/brand-logos/primark.png",
@@ -2626,7 +2789,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "prime": {
     "src": "/brand-logos/prime.png",
@@ -2642,7 +2806,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "profilo": {
     "src": "/brand-logos/profilo.png",
@@ -2658,7 +2823,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "puma": {
     "src": "/brand-logos/puma.png",
@@ -2674,7 +2840,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "pupamilano": {
     "src": "/brand-logos/pupa-milano.png",
@@ -2690,7 +2857,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "qualitystreet": {
     "src": "/brand-logos/quality-street.png",
@@ -2706,7 +2874,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "raffaello": {
     "src": "/brand-logos/raffaello.png",
@@ -2722,7 +2891,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "rani": {
     "src": "/brand-logos/rani.png",
@@ -2738,7 +2908,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "ravensburger": {
     "src": "/brand-logos/ravensburger.png",
@@ -2754,7 +2925,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "rayban": {
     "src": "/brand-logos/ray-ban.png",
@@ -2770,7 +2942,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "realme": {
     "src": "/brand-logos/realme.png",
@@ -2786,7 +2959,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "redbull": {
     "src": "/brand-logos/red-bull.svg",
@@ -2802,7 +2976,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "redken": {
     "src": "/brand-logos/redken.png",
@@ -2818,7 +2993,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "richbake": {
     "src": "/brand-logos/richbake.png",
@@ -2834,7 +3010,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "rimmel": {
     "src": "/brand-logos/rimmel.png",
@@ -2850,7 +3027,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "rittersport": {
     "src": "/brand-logos/ritter-sport.png",
@@ -2866,7 +3044,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "rituals": {
     "src": "/brand-logos/rituals.png",
@@ -2882,7 +3061,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "rolex": {
     "src": "/brand-logos/rolex.png",
@@ -2898,7 +3078,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "rowenta": {
     "src": "/brand-logos/rowenta.png",
@@ -2914,7 +3095,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "royalcanin": {
     "src": "/brand-logos/royal-canin.png",
@@ -2930,7 +3112,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "sadia": {
     "src": "/brand-logos/sadia.png",
@@ -2946,7 +3129,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "sanpellegrino": {
     "src": "/brand-logos/san-pellegrino.png",
@@ -2962,7 +3146,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "scotchtape": {
     "src": "/brand-logos/scotch-tape.png",
@@ -2978,7 +3163,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "sebamed": {
     "src": "/brand-logos/sebamed.png",
@@ -2994,7 +3180,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "secret": {
     "src": "/brand-logos/secret.png",
@@ -3010,7 +3197,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "seiko": {
     "src": "/brand-logos/seiko.png",
@@ -3026,7 +3214,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "sekem": {
     "src": "/brand-logos/sekem.png",
@@ -3042,7 +3231,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "sephora": {
     "src": "/brand-logos/sephora.png",
@@ -3058,7 +3248,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "serta": {
     "src": "/brand-logos/serta.png",
@@ -3074,7 +3265,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "shiseido": {
     "src": "/brand-logos/shiseido.png",
@@ -3090,7 +3282,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "sinalco": {
     "src": "/brand-logos/sinalco.png",
@@ -3106,7 +3299,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "skechers": {
     "src": "/brand-logos/skechers.png",
@@ -3122,7 +3316,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "smeg": {
     "src": "/brand-logos/smeg.png",
@@ -3138,7 +3333,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "sony": {
     "src": "/brand-logos/sony.png",
@@ -3154,7 +3350,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "spalding": {
     "src": "/brand-logos/spalding.png",
@@ -3170,7 +3367,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "specialk": {
     "src": "/brand-logos/special-k.png",
@@ -3186,7 +3384,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "spinmaster": {
     "src": "/brand-logos/spin-master.png",
@@ -3202,7 +3401,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "stayfree": {
     "src": "/brand-logos/stayfree.png",
@@ -3218,7 +3418,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "stevemadden": {
     "src": "/brand-logos/steve-madden.png",
@@ -3234,7 +3435,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "swatch": {
     "src": "/brand-logos/swatch.png",
@@ -3250,7 +3452,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tagheuer": {
     "src": "/brand-logos/tag-heuer.png",
@@ -3266,7 +3469,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tampax": {
     "src": "/brand-logos/tampax.png",
@@ -3282,7 +3486,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tchibo": {
     "src": "/brand-logos/tchibo.png",
@@ -3298,7 +3503,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "temmys": {
     "src": "/brand-logos/temmys.png",
@@ -3314,7 +3520,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tempo": {
     "src": "/brand-logos/tempo.png",
@@ -3330,7 +3537,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "thorntons": {
     "src": "/brand-logos/thorntons.png",
@@ -3346,7 +3554,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "timhortons": {
     "src": "/brand-logos/tim-hortons.png",
@@ -3362,7 +3571,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tissot": {
     "src": "/brand-logos/tissot.png",
@@ -3378,7 +3588,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "toblerone": {
     "src": "/brand-logos/toblerone.png",
@@ -3394,7 +3605,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "toffifee": {
     "src": "/brand-logos/toffifee.png",
@@ -3410,7 +3622,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tork": {
     "src": "/brand-logos/tork.png",
@@ -3426,7 +3639,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "toshiba": {
     "src": "/brand-logos/toshiba.png",
@@ -3442,7 +3656,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tuc": {
     "src": "/brand-logos/tuc.png",
@@ -3458,7 +3673,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "tupperware": {
     "src": "/brand-logos/tupperware.png",
@@ -3474,7 +3690,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "ulker": {
     "src": "/brand-logos/ulker.png",
@@ -3490,7 +3707,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "underarmour": {
     "src": "/brand-logos/under-armour.png",
@@ -3506,7 +3724,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "uniqlo": {
     "src": "/brand-logos/uniqlo.png",
@@ -3522,7 +3741,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "urbandecay": {
     "src": "/brand-logos/urban-decay.png",
@@ -3538,7 +3758,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "vans": {
     "src": "/brand-logos/vans.png",
@@ -3554,7 +3775,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "vestel": {
     "src": "/brand-logos/vestel.png",
@@ -3570,7 +3792,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "vichy": {
     "src": "/brand-logos/vichy.png",
@@ -3586,7 +3809,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "vileda": {
     "src": "/brand-logos/vileda.png",
@@ -3602,7 +3826,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "vodafoneegypt": {
     "src": "/brand-logos/vodafone-egypt.png",
@@ -3618,7 +3843,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "vtech": {
     "src": "/brand-logos/vtech.png",
@@ -3634,7 +3860,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "walls": {
     "src": "/brand-logos/wall-s.png",
@@ -3650,7 +3877,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "wilkinsonsword": {
     "src": "/brand-logos/wilkinson-sword.svg",
@@ -3666,7 +3894,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "wilson": {
     "src": "/brand-logos/wilson.png",
@@ -3682,7 +3911,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "wrangler": {
     "src": "/brand-logos/wrangler.png",
@@ -3698,7 +3928,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "xiaomi": {
     "src": "/brand-logos/xiaomi.png",
@@ -3714,7 +3945,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "yonex": {
     "src": "/brand-logos/yonex.png",
@@ -3730,7 +3962,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "yvesrocher": {
     "src": "/brand-logos/yves-rocher.png",
@@ -3746,7 +3979,8 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   },
   "zest": {
     "src": "/brand-logos/zest.png",
@@ -3762,6 +3996,7 @@ export const BRAND_LOGOS_BATCH3 = {
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "grant": false
-    }
+    },
+    "guidelines": null
   }
 }
