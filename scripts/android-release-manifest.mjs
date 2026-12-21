@@ -22,6 +22,36 @@ export function apkUrlFor(repo, version) {
   return `https://github.com/${repo}/releases/download/v${version}/rafeeq.apk`
 }
 
+// The six fields `settings/app` must carry for the app to be told there is an update, derived from the same manifest the
+// release publishes (21 Dec 2026). They used to be typed into the dashboard by hand and had drifted to 2.10.56/398 while
+// the published release was 2.12.0/462 - a stale answer that looks authoritative. One manifest in, six fields out: the
+// numbers cannot disagree with the release because they are the release.
+//
+// `updateMode` is mandatory because that is what the owner asked for on the website channel: everyone who has the app is
+// told to update, not invited to.
+export const RELEASE_SETTING_KEYS = Object.freeze(['latestVersion', 'latestBuild', 'apkUrl', 'apkSha256', 'updateMode', 'minSupportedBuild'])
+
+export function releaseSettingsFields(manifest, { updateMode = 'mandatory', minSupportedBuild = 0 } = {}) {
+  if (!manifest || typeof manifest !== 'object') throw new Error('no release manifest')
+  if (!/^\d+\.\d+\.\d+$/.test(String(manifest.version || ''))) throw new Error('release version is not semver')
+  const build = Number(manifest.build)
+  if (!Number.isSafeInteger(build) || build <= 0) throw new Error('release build is not a positive integer')
+  if (!/^[a-f0-9]{64}$/.test(String(manifest.apkSha256 || ''))) throw new Error('release sha256 is not 64 lowercase hex')
+  const expected = apkUrlFor(manifest.repo || 'iamahmedgamal/Rafeeq-eg', manifest.version)
+  if (manifest.apkUrl !== expected) throw new Error('release apkUrl does not point at its own version')
+  if (!['mandatory', 'optional', 'silent'].includes(updateMode)) throw new Error('unknown update mode')
+  const floor = Number(minSupportedBuild)
+  if (!Number.isSafeInteger(floor) || floor < 0 || floor > build) throw new Error('minSupportedBuild is not a build at or below this one')
+  return {
+    latestVersion: manifest.version,
+    latestBuild: build,
+    apkUrl: manifest.apkUrl,
+    apkSha256: manifest.apkSha256,
+    updateMode,
+    minSupportedBuild: floor,
+  }
+}
+
 export function buildAndroidReleaseManifest({ version, build, notes, apkSha256, signer, size, commitSha, workflowRunId, repo }) {
   return {
     version,
