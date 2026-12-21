@@ -194,6 +194,12 @@ export function refreshIndexNotes(index) {
   meta.dateNote =
     `مجموعة أتوبيسات لكل يوم سفر (${busText}) ومجموعة قطارات لكل يوم سفر (${trainText}). ` +
     "أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.";
+  // 21 Dec 2026: a note written for one travel day described that day long after the file stopped holding it - the
+  // index claimed «one set, and not a replacement for the other days» about a day that is not there at all. A note
+  // belongs to a day; when the day leaves the file, the note leaves with it.
+  const heldDays = new Set([...busDays, ...trainDays]);
+  const DAY_SCOPED_NOTES = { bus1212Note: "2026-12-12", busCoverage1212Note: "2026-12-12" };
+  for (const [key, day] of Object.entries(DAY_SCOPED_NOTES)) if (!heldDays.has(day)) delete meta[key];
   meta.trainsNote =
     `قطارات: ${trainText}. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيوصف أحدث يوم محمول (${meta.travelDateTrains}).`;
   if (index.buses && index.buses.note) {
