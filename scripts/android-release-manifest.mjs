@@ -31,6 +31,18 @@ export function apkUrlFor(repo, version) {
 // told to update, not invited to.
 export const RELEASE_SETTING_KEYS = Object.freeze(['latestVersion', 'latestBuild', 'apkUrl', 'apkSha256', 'updateMode', 'minSupportedBuild'])
 
+// The floor is a promise that a build someone is on can still be replaced. A floor above the build the public channel
+// serves locks out everyone below it with nothing to move to, so the number is checked against the live channel at the
+// moment of writing (21 Dec 2026). Pure, so the rule can be tested without a network.
+export function floorProblem(floor, publicBuild) {
+  const f = Number(floor)
+  const pub = Number(publicBuild)
+  if (!Number.isSafeInteger(f) || f < 0) return 'floor-not-a-build'
+  if (!Number.isSafeInteger(pub) || pub <= 0) return 'public-build-unknown'
+  if (f > pub) return 'floor-above-public-build'
+  return null
+}
+
 export function releaseSettingsFields(manifest, { updateMode = 'mandatory', minSupportedBuild = 0 } = {}) {
   if (!manifest || typeof manifest !== 'object') throw new Error('no release manifest')
   if (!/^\d+\.\d+\.\d+$/.test(String(manifest.version || ''))) throw new Error('release version is not semver')

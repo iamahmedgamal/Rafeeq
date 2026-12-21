@@ -8,7 +8,7 @@
 // this script exists to prevent, so a missing credential is an error and not a skip.
 import { readFileSync } from 'node:fs'
 import { getServiceAccount, getGoogleAccessToken, toFsDoc } from '../server/_firebaseAdmin.js'
-import { releaseSettingsFields } from './android-release-manifest.mjs'
+import { releaseSettingsFields, floorProblem } from './android-release-manifest.mjs'
 
 const [manifestPath, repo] = process.argv.slice(2)
 if (!manifestPath) {
@@ -17,10 +17,29 @@ if (!manifestPath) {
 }
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-// 462 is the owner's decision (21 Dec 2026): he is on 462, and anyone at or below it is told to update rather than
-// invited. It is a floor, not a version - the release itself still comes from the manifest.
-const MIN_SUPPORTED_BUILD = Number(process.env.MIN_SUPPORTED_BUILD || 462)
-const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode: 'mandatory', minSupportedBuild: MIN_SUPPORTED_BUILD })
+// The floor is a promise that a build someone is on can still be replaced. Writing a floor above the build the public
+// channel actually serves locks out everyone below it with no version to move to, so the floor is checked against the
+// live release at the moment of writing and refused if it would sit above it (21 Dec 2026). What the owner is running
+// himself is not the number that matters here; what the website serves is.
+const requestedFloor = Number(process.env.MIN_SUPPORTED_BUILD || 462)
+const publicRelease = await (async () => {
+  try {
+    const r = await fetch('https://rafeeq-eg.pages.dev/api/account?action=android_release&v=' + Date.now())
+    if (!r.ok) return { ok: false, status: r.status }
+    const j = await r.json()
+    return { ok: true, build: Number(j.build) }
+  } catch (e) { return { ok: false, error: String((e && e.message) || e) } }
+})()
+if (!publicRelease.ok || !Number.isFinite(publicRelease.build)) {
+  console.error('::error::could not read the public release channel (' + JSON.stringify(publicRelease) + '), so the floor cannot be checked and settings/app was not written.')
+  process.exit(1)
+}
+const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode: 'mandatory', minSupportedBuild: requestedFloor })
+const floorIssue = floorProblem(fields.minSupportedBuild, publicRelease.build)
+if (floorIssue) {
+  console.error(`::error::${floorIssue}: minSupportedBuild ${fields.minSupportedBuild}, public channel serves ${publicRelease.build}. Every device below the floor would be told to update with nothing to move to. Lower the floor or publish the build first.`)
+  process.exit(1)
+}
 
 // The deploy environment carries the Firebase service account as FCM_SERVICE_ACCOUNT_JSON; FIREBASE_SERVICE_ACCOUNT is
 // what the server reads at runtime. Both are the same credential, so the step accepts either and invents no new secret

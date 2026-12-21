@@ -33,3 +33,14 @@ test('the floor cannot sit above the release it is a floor for', () => {
   assert.throws(() => releaseSettingsFields(manifest(), { minSupportedBuild: 999 }), /minSupportedBuild/)
   assert.equal(releaseSettingsFields(manifest(), { minSupportedBuild: 400 }).minSupportedBuild, 400)
 })
+
+// The floor is a promise, and a promise above the public channel is a lockout (21 Dec 2026): every device below it is
+// told to update with nothing to move to.
+test('a floor above the build the public channel serves is refused', async () => {
+  const { floorProblem } = await import('../scripts/android-release-manifest.mjs')
+  assert.equal(floorProblem(462, 458), 'floor-above-public-build', 'today the channel serves 458')
+  assert.equal(floorProblem(462, 464), null, 'after the build is public the floor passes')
+  assert.equal(floorProblem(464, 464), null, 'a floor equal to the published build is allowed')
+  assert.equal(floorProblem(-1, 464), 'floor-not-a-build')
+  assert.equal(floorProblem(462, 0), 'public-build-unknown')
+})
