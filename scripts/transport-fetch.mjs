@@ -179,8 +179,12 @@ export function refreshIndexNotes(index) {
   const newestBus = busDays.length ? index.buses.sets[busDays[busDays.length - 1]] : null;
   const newestTrain = trainDays.length ? index.meta.sets.trainsByDate[trainDays[trainDays.length - 1]] : null;
   const meta = (index.meta = index.meta || {});
-  meta.travelDateBuses = newestBus?.travelDate || "";
-  meta.fetchedAtBuses = newestBus?.fetchedAt || "";
+  // 21 Dec 2026: two fields described the same day and disagreed - meta.sets.buses.travelDate named the widest day
+  // while this older scalar still named the newest, and the app reads the older one (TransportPrices.kt). One day, one
+  // home: the scalar pair is copied from the set header, never computed a second time.
+  const busHeader = index?.meta?.sets?.buses || newestBus || {};
+  meta.travelDateBuses = busHeader.travelDate || "";
+  meta.fetchedAtBuses = busHeader.fetchedAt || "";
   meta.travelDateTrains = newestTrain?.travelDate || "";
   meta.fetchedAtTrains = newestTrain?.fetchedAt || "";
   meta.dateScope =
