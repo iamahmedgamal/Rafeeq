@@ -39,7 +39,11 @@ export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData']
 // off this channel, not off settings/*, so a document that never travels as a pack leaves the catalogue on the
 // device empty and the screen that shows it hidden. A name the device has not been taught yet is skipped by its
 // own id gate, so publishing these costs nothing until that reader lands.
-export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'prayerCard', 'profileAssets', 'customAvatars']
+// `productVerdicts` (21 Dec 2026, Ahmed): the boycott verdict on a product is the part of the catalogue that changes
+// every day, and until it travelled as a document pack every new verdict waited for an APK. The catalogue itself cannot
+// travel this way - it is 2,075,236 bytes against a 900,000 limit - so the verdicts travel alone, keyed by gtin, and the
+// bundled catalogue stays the floor under them.
+export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'prayerCard', 'profileAssets', 'customAvatars', 'productVerdicts']
 export const packDocPath = (name, version) => `packs/${name}_${version}`
 
 const VERSION = /^[a-f0-9]{16,64}$/i
@@ -212,6 +216,31 @@ export function buildPackDocument(name, document, publishedAt) {
   return { version, body: { schemaVersion: 1, class: name, version, publishedAt, document } }
 }
 
+// What a verdict pack must be before it may be published (Ahmed, 21 Dec 2026). Three rules, all of them refusals and
+// not warnings, because this document is what the app shows a shopper: a row that is dropped from it silently falls back
+// to the bundled catalogue, so a pack that lost rows would quietly undo verdicts instead of failing.
+//  - it must carry rows at all;
+//  - every row must name a gtin, a verdict and the page the verdict stands on, because a verdict with no source is an
+//    opinion and a row with no gtin can never be applied;
+//  - the publisher states the count it started from (`floor`), and a pack smaller than that floor is refused: a verdict
+//    is never removed by a publish that did not mean to remove it.
+const GTIN = /^[0-9]{8,14}$/
+export function verdictPackProblem(document) {
+  const rows = document && Array.isArray(document.rows) ? document.rows : null
+  if (!rows) return 'verdict-rows-missing'
+  if (!rows.length) return 'verdict-rows-empty'
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') return 'verdict-row-not-an-object'
+    if (!GTIN.test(String(row.gtin || ''))) return 'verdict-row-gtin'
+    if (typeof row.verdict !== 'string' || !row.verdict.trim()) return 'verdict-row-verdict'
+    if (typeof row.source !== 'string' || !/^https:\/\//.test(row.source)) return 'verdict-row-source'
+    if (typeof row.basis !== 'string' || !row.basis.trim()) return 'verdict-row-basis'
+  }
+  const floor = Number(document.floor)
+  if (Number.isFinite(floor) && rows.length < floor) return 'verdict-rows-below-floor'
+  return null
+}
+
 // An absent switch is not an error: it means nothing has been withdrawn, and every section keeps the state it has.
 export function buildLiveControl(raw, publishedAt) {
   const config = liveConfiguration(raw) || { schemaVersion: 1, cards: [], banner: {} }
@@ -340,6 +369,17 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
     if (scope && !scope.includes(name)) continue
     const document = documents[name]
     if (!document || typeof document !== 'object') continue
+    // A document pack had no size check while the collections had one, so an oversized document was stored and then
+    // failed the write instead of leaving the manifest alone and saying why (21 Dec 2026).
+    const documentText = JSON.stringify(document)
+    if (documentText.length > PACK_BODY_LIMIT) {
+      dropped.push({ class: name, id: '', name, reason: 'body-too-large', bytes: documentText.length })
+      continue
+    }
+    if (name === 'productVerdicts') {
+      const problem = verdictPackProblem(document)
+      if (problem) { dropped.push({ class: name, id: '', name, reason: problem }); continue }
+    }
     const { version, body } = buildPackDocument(name, document, publishedAt)
     packs[name] = version
     writes.push({ path: packDocPath(name, version), data: { class: name, version, publishedAt, body: JSON.stringify(body) } })
