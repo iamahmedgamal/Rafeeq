@@ -296,6 +296,14 @@ export const EN_VAULT = {
   "ابدأ بصورة بطاقتك أو أي ورقة مهمة: اضغط «إضافة مستند» واختار الصورة. المستند بيتحفظ على جهازك مشفّر بالرقم السري بتاع الخزنة.": "Start with a photo of your ID card or any important paper: tap “Add Document” and choose the photo. The document is saved on your device encrypted with the vault PIN.",
   "مستنداتك": "Your documents",
   "حذف المستند من الجهاز؟ اضغط تاني للحذف": "Delete this document from the device? Tap again to delete",
+  "لو نسيت الرقم السري، تقدر ترجّعه بحسابك من «نسيت الرقم السري؟» تحت وبتختار رقم جديد — وده محتاج تكون داخل بحساب جوجل.": "If you forget the passcode, you can restore it with your account from \"Forgot the passcode?\" below and pick a new one - that needs you to be signed in with your Google account.",
+  "تأكيد الرقم": "Confirm the passcode",
+  "الرقمين مش زي بعض": "The two passcodes do not match",
+  "الخزنة مش قابلة للفتح دلوقتي. مفيش حاجة اتمسحت.": "The vault cannot be opened right now. Nothing was deleted.",
+  "مسح الخزنة من الجهاز": "Delete the vault from this device",
+  "ضغط «مسح الخزنة من الجهاز» تاني لو لسه عايز تمسحها.": "Press \"Delete the vault from this device\" again if you still want it deleted.",
+  "ملف الخزنة مش قابل للمسح. جرّب تاني أو راجع التخزين على الجهاز.": "The vault file could not be deleted. Try again or check the storage on the device.",
+  "الخزنة على الجهاز مش مقروءة. النسخة اللي على درايف سليمة — امسح اللي على الجهاز واستعيد، وهترجع برقمك السري.": "The vault on this device is unreadable. The copy on Drive is intact - delete the one on the device and restore, and it comes back with your passcode.",
 }
 
 export function vaultText(lang, ar, values = {}) {

@@ -364,6 +364,8 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "وصلت للحد اليومي للأسئلة.": "You have reached the daily question limit.",
   "وصلنا الحد اليومي للبلاغات من الجهاز ده. جرّب تاني بكرة.": "The daily report limit for this device is reached. Try again tomorrow.",
   "يمكن تقصد": "Did you mean",
+  "باقي المنتجات {count}": "More products {count}",
+  "معندناش معلومات كفاية عن المنتج ده لسه. جرّب اسم تاني أو امسح الفلاتر.": "We do not have enough information about this product yet. Try another name or clear the filters.",
 }
 
 export function productsSearchAssistantText(lang, ar, values = {}) {
