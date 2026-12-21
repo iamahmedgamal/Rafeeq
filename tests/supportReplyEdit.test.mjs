@@ -47,7 +47,7 @@ test('Firestore HTTP400 stale-version preconditions are reported as a conflict',
  assert.equal((await editSupportReply({...initial,...f})).status,409)
 })
 test('support edit uses tickets permission inside the existing endpoint, without adding a client edit rule',()=>{
- const source=readFileSync('api/community.js','utf8');assert.match(source,/action === 'admin_edit_support_reply' \? 'tickets'/)
+ const source=readFileSync('api/community.js','utf8');assert.match(source,/admin_edit_support_reply: 'tickets'/)
  const rules=readFileSync('firestore.rules','utf8');const thread=rules.slice(rules.indexOf('match /thread/{mid}'),rules.indexOf('match /users/{uid}'))
  assert.doesNotMatch(thread,/allow update|allow write/)
 })

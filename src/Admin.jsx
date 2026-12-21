@@ -1120,7 +1120,7 @@ function AdminSession({s}){
           u360FormBaseline.current={displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagPatch(customTagText(cp.customTag),cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,manualBadges:cp.manualBadges||[]};setU360SaveStatus(at('اتقرت بيانات الملف من الخادم، وبدأت مسودة جديدة.'));return at('اتحدث ملف المستخدم من الخادم.')
         })}>{at('إعادة قراءة ملف المستخدم')}</Button>
         {u360SaveStatus&&<p role="status" className="rounded-xl border border-brand/30 p-3 text-xs leading-6">{u360SaveStatus}</p>}
-        {u360Edit&&<div data-user-section="profile" className="scroll-mt-36 space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
+        {u360Edit&&can(s,'users')&&<div data-user-section="profile" className="scroll-mt-36 space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">{at('تخصيص الحساب (اختيار مرئي مباشر)')}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div><label className="mb-1 block text-xs font-bold text-slate-500">{at('الاسم الظاهر')}</label><input aria-label={at('الاسم الظاهر')} className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder={at('الاسم الظاهر')}/></div>
@@ -1164,7 +1164,7 @@ function AdminSession({s}){
               <button type="button" disabled={saving} onClick={()=>changeUserSubscription('admin_revoke_sub')} className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'}>{at('سحب Pro')}</button>
             </div>
           </div>}
-          {(can(s,'tickets')||can(s,'settings'))&&<div className="grid grid-cols-2 gap-2">
+          {(can(s,'community')||can(s,'settings'))&&<div className="grid grid-cols-2 gap-2">
             <Button disabled={saving||user360.cp?.banned} onClick={()=>moderateUser('admin_ban',{mode:'mute_24h'},at('تم كتم المستخدم 24 ساعة في المجتمع.'))}>{at('كتم 24 ساعة')}</Button>
             <Button variant="danger" disabled={saving} onClick={()=>{
               const banned=!user360.cp?.banned

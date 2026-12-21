@@ -64,9 +64,12 @@ test('only the counters that actually change are written',()=>{
 
 test('the staff action needs the settings permission and writes its audit row in the same commit',()=>{
   const file=fs.readFileSync('api/community.js','utf8')
-  // 2026-12-09: the referral backfill joined the same settings branch; the guarantee is that granting Pro and
-  // correcting counters are both in it, so the check reads the branch instead of the whole literal.
-  assert.ok(/const staffPerm = [^\n]*action === 'admin_grant_pro'[^\n]*action === 'admin_correct_counters'[^\n]*\? 'settings'/.test(file))
+  // 2026-12-09: the referral backfill joined the same settings branch; 2026-12-21 moved every admin action onto its
+  // own permission in STAFF_PERM. The guarantee is unchanged: granting Pro and correcting counters both need
+  // settings, and neither is reached through a shared list that any one box opens.
+  assert.match(file, /admin_grant_pro: 'settings'/)
+  assert.match(file, /admin_correct_counters: 'settings'/)
+  assert.match(file, /admin_referral_backfill: 'settings'/)
   const block=file.split("if (action === 'admin_correct_counters')")[1].split("if (action === 'admin_grant_pro')")[0]
   assert.ok(block.includes('profileCounterPatch'))
   assert.ok(block.includes('expectedCounters'))
