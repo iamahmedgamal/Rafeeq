@@ -274,8 +274,11 @@ return async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   // The release endpoint gets the same document access the other read handlers have: it stores the last verified
-  // release and serves it when GitHub is slow, instead of answering 503 to every device (21 Dec 2026).
-  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, access)
+  // release and serves it when GitHub is slow, instead of answering 503 to every device (21 Dec 2026). The access is
+  // built here, above its first use - reading it from the block below threw a ReferenceError and the endpoint answered
+  // 500 to every device, which is worse than the 503 it replaced.
+  const releaseAccess = packAccess(serviceAccount, accessToken)
+  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, releaseAccess || {})
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
   if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update'].includes(req.query?.action)) {
     const access = packAccess(serviceAccount, accessToken)
