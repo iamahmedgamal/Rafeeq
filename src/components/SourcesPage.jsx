@@ -9,6 +9,7 @@ import PRICES from '../data/transportPrices.index.json'
 import TRIP_PRICES from '../data/intercityTripPrices.json'
 import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { LOCAL_GOLD_SOURCE } from '../utils/localGoldPreparation.js'
+import { FX_SOURCE_URLS } from '../utils/fxSnapshot.js'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { GOVERNORATE_TARIFFS } from '../data/governorateTariffs.js'
@@ -30,6 +31,28 @@ const GOLD_ROWS = [{
   read: 'بتتقرأ لحظة فتح الشاشة، مفيش تاريخ قراءة ثابت',
   readEn: 'read when the card opens, so it carries no fixed read day',
 }]
+
+// The exchange card prints a rate, its reading time and the host it came from; the link to that feed belongs here for
+// the same reason the gold one does. Two feeds can answer - a stored snapshot names which - so both are listed and the
+// row says which one the card is showing.
+const FX_ROWS = [
+  {
+    id: 'fx-exchangerate',
+    covers: 'أسعار الصرف مقابل الجنيه — الأسعار المعلنة المتأخرة، مش سعر تنفيذ',
+    coversEn: 'Exchange rates against the pound - delayed indicative quotes, not a dealing price',
+    url: FX_SOURCE_URLS.exchangerate,
+    read: 'بتتقرأ كل ساعة، والكارت بيكتب وقت آخر فحص',
+    readEn: 'read every hour, and the card prints the time of the last check',
+  },
+  {
+    id: 'fx-geneh',
+    covers: 'أسعار الصرف مقابل الجنيه — مصدر بديل بيتقرا لو الأول مش متاح',
+    coversEn: 'Exchange rates against the pound - the alternate feed the card reads when the first is unavailable',
+    url: FX_SOURCE_URLS.geneh,
+    read: 'بتتقرأ كل ساعة، والكارت بيكتب وقت آخر فحص',
+    readEn: 'read every hour, and the card prints the time of the last check',
+  },
+]
 
 // Every source the app holds, in one place. The service screens show the papers, the fees and one link to the
 // authority; where each number and each line came from lives here, so a citation is never printed twice and a
@@ -206,6 +229,7 @@ export default function SourcesPage({ lang = 'ar' }) {
   const abroadRows = useMemo(() => abroadSourceRows(), [])
   const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
   const goldShown = term ? GOLD_ROWS.filter(r => [r.covers, r.coversEn, hostOf(r.url)].join(' ').toLowerCase().includes(term)) : GOLD_ROWS
+  const fxShown = term ? FX_ROWS.filter(r => [r.covers, r.coversEn, hostOf(r.url)].join(' ').toLowerCase().includes(term)) : FX_ROWS
   const transitRows = useMemo(() => transitSourceRows(PRICES, TRIP_PRICES), [])
   const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
   // 14 Dec 2026: the page every governorate tariff record was read from. A governorate card prints no source line and
@@ -215,7 +239,7 @@ export default function SourcesPage({ lang = 'ar' }) {
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   // The empty sentence speaks for the whole page, so the products and brands are counted in it too: a search that
   // only matches a brand used to print «nothing matches» above the brand it had just found (Ahmed, 9 Dec).
-  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && goldShown.length === 0 && govTariffShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
+  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && goldShown.length === 0 && fxShown.length === 0 && govTariffShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
   return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
@@ -302,6 +326,23 @@ export default function SourcesPage({ lang = 'ar' }) {
               {r.check.supported ? (en ? 'covers: ' : 'بيغطي: ') + r.check.supported : ''}{r.check.supported && r.check.status ? ' · ' : ''}{r.check.status}
               {r.check.url && r.check.url !== r.url ? <>{' · '}<a href={r.check.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.check.url)}</bdi></a>{urlTail(r.check.url) && <bdi dir="ltr" className="break-all text-xs text-slate-400 dark:text-slate-500">{urlTail(r.check.url)}</bdi>}</> : null}
             </span>}
+          </li>)}
+        </ul>
+      </details>
+    </section>
+    <section data-testid="sources-fx">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Exchange rates' : 'أسعار العملات'}{' '}
+          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({fxShown.length} {en ? 'sources' : 'مصدر'})</span>
+        </summary>
+        <ul className="space-y-2 p-3">
+          {fxShown.map(r => <li key={r.id} data-testid="sources-fx-row">
+            <span className="block font-bold text-nile dark:text-white">{en ? r.coversEn : r.covers}</span>
+            <span className="block text-xs text-slate-500 dark:text-slate-400">
+              <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a>
+              {' · '}{en ? r.readEn : r.read}
+            </span>
           </li>)}
         </ul>
       </details>
