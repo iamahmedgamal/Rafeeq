@@ -36,6 +36,14 @@ const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Afr
 //   partial  - a day that has passed and still is not a whole day: that one is a read that came back short.
 const dayState = (day, today) => (day.complete ? 'complete' : day.date === today ? 'running' : 'partial')
 
+// A refresh that stops is the failure worth naming, for buses and trains alike. The index carries more than one day,
+// so an old day inside it is normal; what proves the refresh is alive is the NEWEST day it carries. True means the
+// newest day has passed, i.e. nothing has been read since, and that is the state the check exists to catch.
+export const refreshStopped = (dates, today) => {
+  const newest = (dates || []).map(str).filter(Boolean).sort().at(-1) || ''
+  return !newest || newest < today
+}
+
 // The bus side is not one set any more: it is one set per travel date, and the picker chooses the
 // date before the origin. This reads them in the index's own order and never invents a set.
 export function busSets (index) {

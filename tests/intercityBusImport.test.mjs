@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { busSets } from '../src/utils/transportPriceDates.js'
+import { busSets, refreshStopped } from '../src/utils/transportPriceDates.js'
 
 const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
 const sets = busSets(idx)
@@ -13,10 +13,12 @@ test('buses are one dated set per travel date, each carrying its own origins', (
   // 20 Dec 2026: the bundle carries the newest three bus days by Ahmed's decision that day (a bus day is under a
   // megabyte, a train day is nineteen), so this pins the three days it carries instead of the single day it carried
   // when the check was written. What the check asks has not changed: each day owns its origins, its files and its total.
-  // 20 Dec 2026: the index carries today and tomorrow only, so the days are checked to be those rather than pinned to
-  // a list that moves every night.
+  // 22 Dec 2026: the index carries more than one day, so a day inside it that has passed is normal and is not a
+  // failure. What is a failure is an index whose NEWEST day has passed: that means the refresh stopped. The check
+  // asks that one question instead of demanding every day be today or later.
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
-  for (const s of sets) assert.ok(s.date >= today, `${s.date} has passed and is still in the index`)
+  const days = sets.map(s => s.date)
+  assert.equal(refreshStopped(days, today), false, `the newest bus day is ${days.slice().sort().at(-1)}, before today ${today}: the refresh has stopped`)
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
@@ -91,4 +93,13 @@ test('the index says which operators and dates the sample covers, and the sectio
   }
   assert.ok(/يوم السفر/.test(ui), 'the date is picked before the origin')
   assert.ok(/index\.buses\.sets/.test(ui), 'origins come from the picked set')
+})
+
+// The guard is only worth having if it still fails a stopped refresh: an index where every day is old must fail, and
+// an index carrying today must pass. Fixtures, not the real file, so the rule is pinned whatever the data says today.
+test('the staleness check fails a wholly old index and passes one that carries today', () => {
+  assert.equal(refreshStopped(['2026-12-19', '2026-12-20'], '2026-12-21'), true, 'every day has passed')
+  assert.equal(refreshStopped(['2026-12-21'], '2026-12-21'), false, 'today is enough')
+  assert.equal(refreshStopped(['2026-12-20', '2026-12-22'], '2026-12-21'), false, 'the newest day decides')
+  assert.equal(refreshStopped([], '2026-12-21'), true, 'an empty index is a stopped refresh')
 })

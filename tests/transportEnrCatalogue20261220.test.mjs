@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { arabicName, journeyStops } from '../scripts/transport-fetch.mjs'
 import { cairoTomorrow } from '../scripts/transport-date.mjs'
-import { priceSets } from '../src/utils/transportPriceDates.js'
+import { priceSets, refreshStopped } from '../src/utils/transportPriceDates.js'
 
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 const nameOf = new Map([['1', 'القاهرة'], ['2', 'الجيزة'], ['3', 'أسيوط'], ['4', 'سوهاج']])
@@ -85,12 +85,12 @@ test('the trains are left alone while the index carries the per-date shape', asy
 test('the patched snapshot carries the dated train sets the index keeps, and every row is a train', () => {
   const index = JSON.parse(read('public/data/transport-prices.index.json'))
   const byDate = index?.meta?.sets?.trainsByDate || {}
-  // 20 Dec 2026: the index carries today and tomorrow only, so a past day is not here to be pinned. The days are read
-  // from the index and checked to be today's or later, rather than pinned to a list that moves every night.
+  // 22 Dec 2026: the index carries more than one day, so a day inside it that has passed is normal. What proves the
+  // refresh is alive is the NEWEST day it carries; that one in the past means nothing has been read since.
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
   const days = Object.keys(byDate).sort()
   assert.ok(days.length >= 1, 'no dated train sets')
-  for (const day of days) assert.ok(day >= today, `${day} has passed and is still in the index`)
+  assert.equal(refreshStopped(days, today), false, `the newest train day is ${days.at(-1)}, before today ${today}: the refresh has stopped`)
   assert.equal(byDate['2026-12-21'].rows, 19924)
   // total means every row the file carries, summed over its dated sets (unified with buses.total on 20 Dec 2026).
   assert.equal(index.trains.total, Object.values(byDate).reduce((n, set) => n + (Number(set.rows) || 0), 0))
