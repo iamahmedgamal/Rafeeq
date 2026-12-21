@@ -13,6 +13,7 @@ import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFi
 import {officeRowVisible} from '../utils/officeCorrections'
 import {publishedPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
+import {withPublishedAddress} from '../utils/publishedAddress'
 import PlaceLocationQuality from './PlaceLocationQuality'
 import {latinDigitsDeep} from '../utils/digits.js'
 
@@ -44,7 +45,7 @@ export default function OfficesDirectory({id,lang='ar'}){
   const cursor=useRef(null),epoch=useRef(0),lock=useRef(false)
   // The bundled directory is the fallback, not the source: it loads only when the server read fails.
   // عنوان منشور على نطاق جهة بياخد أولوية على العنوان الفاضي، ومصدره بيفضل معاه
-  const loadBundle=()=>import('../data/officesDirectory').then(m=>m.OFFICES_DIRECTORY.map(r=>{const a=PUBLISHED_ADDRESSES[r.id];return latinDigitsDeep(a&&!r.address?{...r,address:a.address,publishedAddress:{src:a.src,page:a.page}}:r)})).catch(()=>[])
+  const loadBundle=()=>import('../data/officesDirectory').then(m=>m.OFFICES_DIRECTORY.map(r=>latinDigitsDeep(withPublishedAddress(r,PUBLISHED_ADDRESSES[r.id])))).catch(()=>[])
   const loadSlice=async(append=false)=>{
     if(!cat||lock.current||(append&&!cursor.current))return
     lock.current=true
