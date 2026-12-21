@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { releaseSettingsFields, buildAndroidReleaseManifest, apkUrlFor, RELEASE_SETTING_KEYS } from '../scripts/android-release-manifest.mjs'
+import { releaseSettingsFields, buildAndroidReleaseManifest, apkUrlFor, apkLinkProblem, RELEASE_SETTING_KEYS } from '../scripts/android-release-manifest.mjs'
+import { createHash } from 'node:crypto'
 
 // 21 Dec 2026: settings/app carried 2.10.56/398 while the published release was 2.12.0/462, so app_update told devices
 // about a release that was two versions old. The six fields are now derived from the manifest the release publishes, so
@@ -43,4 +44,28 @@ test('a floor above the build the public channel serves is refused', async () =>
   assert.equal(floorProblem(464, 464), null, 'a floor equal to the published build is allowed')
   assert.equal(floorProblem(-1, 464), 'floor-not-a-build')
   assert.equal(floorProblem(462, 0), 'public-build-unknown')
+})
+
+// A mandatory screen is unskippable, so the URL it points at is proved with a real download before the switch is set
+// (owner, 21 Dec 2026). The bytes, not the asset's existence: a release whose asset exists but whose link 404s would
+// otherwise lock every device behind a download that never starts.
+const body = Buffer.from('signed apk bytes')
+const digestOf = b => createHash('sha256').update(b).digest('hex')
+const linked = () => ({ ...manifest(), size: body.length, apkSha256: digestOf(body) })
+const answers = (init) => async () => new Response(body, init)
+
+test('a link that serves the manifest bytes passes', async () => {
+  assert.equal(await apkLinkProblem(linked(), answers({ status: 200 })), null)
+})
+
+test('a link that does not serve them is named, never assumed', async () => {
+  assert.equal(await apkLinkProblem(linked(), answers({ status: 404 })), 'apk-url-status-404')
+  assert.equal(await apkLinkProblem({ ...linked(), apkUrl: '' }), 'apk-url-missing')
+  assert.equal(
+    await apkLinkProblem({ ...linked(), size: body.length + 1 }, answers({ status: 200 })),
+    `apk-url-bytes-${body.length}-not-${body.length + 1}`
+  )
+  assert.equal(await apkLinkProblem(linked(), async () => new Response(Buffer.from('signed apk bytez'), { status: 200 })), 'apk-url-digest-mismatch')
+  const unreachable = async () => { throw new Error('getaddrinfo ENOTFOUND') }
+  assert.match(await apkLinkProblem(linked(), unreachable), /^apk-url-unreachable/)
 })

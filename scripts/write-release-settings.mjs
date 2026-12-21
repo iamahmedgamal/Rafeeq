@@ -8,7 +8,7 @@
 // this script exists to prevent, so a missing credential is an error and not a skip.
 import { readFileSync } from 'node:fs'
 import { getServiceAccount, getGoogleAccessToken, toFsDoc } from '../server/_firebaseAdmin.js'
-import { releaseSettingsFields, floorProblem } from './android-release-manifest.mjs'
+import { releaseSettingsFields, floorProblem, apkLinkProblem } from './android-release-manifest.mjs'
 
 const [manifestPath, repo] = process.argv.slice(2)
 if (!manifestPath) {
@@ -38,10 +38,21 @@ if (!publicRelease.ok || !Number.isFinite(publicRelease.build)) {
   console.error('::error::could not read the public release channel (' + JSON.stringify(publicRelease) + '), so the floor cannot be checked and settings/app was not written.')
   process.exit(1)
 }
-// optional until the install-source fix is in a published build (owner, 21 Dec 2026): the devices that fix protects are
-// the ones already installed, and they will never have it. UPDATE_MODE is the switch to flip once it ships.
-const requestedMode = process.env.UPDATE_MODE || 'optional'
-const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode: requestedMode, minSupportedBuild: requestedFloor })
+// mandatory on this channel (owner, 21 Dec 2026): everyone who has the app is told to update, not invited to. It is safe
+// for store installs because a Play build never reaches the APK path at all - UpdateCard.kt returns the default policy and
+// a null manifest when BuildConfig.PLAY_BUILD is set - and the floor stays 0, so the only thing mandatory changes is
+// whether the update screen can be dismissed.
+// A forced screen behind a link that does not serve the build is a locked app, so the switch is set only after the
+// published URL answers with a real download of the manifest's own bytes. If it does not, the release still reaches
+// devices as optional and this step fails loudly rather than walling anyone.
+const requestedMode = process.env.UPDATE_MODE || 'mandatory'
+let updateMode = requestedMode
+let linkIssue = ''
+if (requestedMode === 'mandatory') {
+  linkIssue = await apkLinkProblem(manifest)
+  if (linkIssue) updateMode = 'optional'
+}
+const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode, minSupportedBuild: requestedFloor })
 const floorIssue = floorProblem(fields.minSupportedBuild, publicRelease.build)
 if (floorIssue) {
   console.error(`::error::${floorIssue}: minSupportedBuild ${fields.minSupportedBuild}, public channel serves ${publicRelease.build}. Every device below the floor would be told to update with nothing to move to. Lower the floor or publish the build first.`)
@@ -95,3 +106,19 @@ if (!res.ok) {
   process.exit(1)
 }
 console.log('settings/app updated: ' + JSON.stringify(fields))
+// What the app will actually read. The endpoint is stale-while-revalidate, so it may still serve the previous document
+// for up to its short TTL; this prints which answer the channel gave at this moment instead of assuming the write landed
+// in the cache too.
+const served = await (async () => {
+  try {
+    const r = await fetch('https://rafeeq-eg.pages.dev/api/account?action=app_update&v=' + Date.now())
+    if (!r.ok) return 'app_update answered ' + r.status
+    const j = await r.json()
+    return `app_update serves ${j.release && j.release.version}/${j.release && j.release.build} ${j.updateMode} floor ${j.minSupportedBuild}`
+  } catch (e) { return 'app_update could not be read: ' + String((e && e.message) || e).slice(0, 120) }
+})()
+console.log(served)
+if (linkIssue) {
+  console.error(`::error::${manifest.apkUrl} did not serve the build (${linkIssue}), so settings/app was written as optional, not mandatory. Devices are told about the release and can still skip it. Fix the link, then set UPDATE_MODE=mandatory.`)
+  process.exit(1)
+}

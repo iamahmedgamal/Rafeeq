@@ -11,6 +11,7 @@
 // published asset only worked because the API derived apkUrl on the way out. Anything
 // that served the asset itself handed the app a manifest it refuses. This module is
 // the single writer, and it validates the bytes it wrote before the release goes public.
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
@@ -40,6 +41,33 @@ export function floorProblem(floor, publicBuild) {
   if (!Number.isSafeInteger(f) || f < 0) return 'floor-not-a-build'
   if (!Number.isSafeInteger(pub) || pub <= 0) return 'public-build-unknown'
   if (f > pub) return 'floor-above-public-build'
+  return null
+}
+
+// The app opens manifest.apkUrl and nothing else, so the bytes at that exact URL are what a forced update downloads. A
+// mandatory screen behind a link that does not serve the build is a locked app with nothing to install, so the URL is
+// fetched for real before the switch is set (owner, 21 Dec 2026): a 200 carrying the manifest's own byte count and
+// digest, not the presence of an asset in the release. Returns the reason it fails, or null when the link serves it.
+export async function apkLinkProblem(manifest, doFetch = fetch) {
+  const url = String((manifest && manifest.apkUrl) || '')
+  if (!url) return 'apk-url-missing'
+  const expectedSize = Number(manifest && manifest.size)
+  const expectedSha = String((manifest && manifest.apkSha256) || '')
+  let res
+  try {
+    res = await doFetch(url, { redirect: 'follow', headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } })
+  } catch (e) {
+    return 'apk-url-unreachable: ' + String((e && e.message) || e).slice(0, 120)
+  }
+  if (!res || !res.ok) return 'apk-url-status-' + (res && res.status ? res.status : 'none')
+  let bytes
+  try { bytes = new Uint8Array(await res.arrayBuffer()) } catch { return 'apk-url-body-unreadable' }
+  if (Number.isSafeInteger(expectedSize) && expectedSize > 0 && bytes.length !== expectedSize) {
+    return `apk-url-bytes-${bytes.length}-not-${expectedSize}`
+  }
+  if (/^[a-f0-9]{64}$/.test(expectedSha)) {
+    if (createHash('sha256').update(bytes).digest('hex') !== expectedSha) return 'apk-url-digest-mismatch'
+  }
   return null
 }
 
