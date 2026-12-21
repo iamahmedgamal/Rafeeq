@@ -113,12 +113,18 @@ export function closestStateForNote(note) {
   return 'not_published'
 }
 
-// A state the map does not know is treated as no state at all: an unknown key must never render a wrong badge.
-// The row still shows its amount and label, exactly as it does today.
+// 21 Dec 2026 (Ahmed): a row whose state is missing or unknown used to render as no state at all - the amount with no
+// badge and no sentence, which reads exactly like a price someone verified. A number the app cannot vouch for must never
+// look vouched for, so the fallback is `unconfirmed`, the one state that says the least and claims the least. Nothing is
+// written to the data: this is how a stateless row is shown, not a rewrite of the row.
 export function feeStateOf(row, opts = {}) {
   const key = row && row.state
-  const entry = key && Object.hasOwn(FEE_STATES, key) ? FEE_STATES[key] : null
-  if (!entry) return null
+  const known = key && Object.hasOwn(FEE_STATES, key) ? key : null
+  const entry = FEE_STATES[known || 'unconfirmed']
+  if (!known) {
+    const verdict = typeof row?.verdictText === 'string' ? row.verdictText.trim() : ''
+    return { badge: entry.badge, line: verdict || entry.line }
+  }
   const verdict = typeof row.verdictText === 'string' ? row.verdictText.trim() : ''
   if (verdict) return { badge: entry.badge, line: verdict }
   if (key === 'current' || key === 'stale_read' || key === 'archived') {

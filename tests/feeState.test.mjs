@@ -24,14 +24,23 @@ export const htmls=rows.map((r,i)=>render(<R key={i} row={r}/>));`
   return require(out).htmls
 }
 
-test('a row with no state renders exactly the row the app draws today', async () => {
+// 21 Dec 2026 (Ahmed): this test used to hold that a row with no state renders as a bare amount, exactly as the app
+// drew it before states existed. He reversed that: an amount with no badge and no sentence reads exactly like a price
+// someone verified, and a number the app cannot vouch for must never look vouched for. A stateless row now renders as
+// `unconfirmed` - the state that claims the least - so the rule is kept, in the direction that protects the reader.
+test('a row with no state renders as unconfirmed, never as a bare amount', async () => {
   const [html] = await renderRows([{ label: 'رسم البطاقة', fee: '25 جنيه' }])
-  assert.equal(html, TODAY)
+  assert.notEqual(html, TODAY, 'a stateless row is not drawn as a verified-looking one')
+  assert.match(html, /مصدر واحد/, 'it carries the unconfirmed badge')
+  assert.match(html, /مصدر واحد ولسه ما اتأكدش/, 'and the sentence that says what it is')
 })
 
-test('a state the map does not know renders as no state rather than a wrong badge', async () => {
+// Same decision, same day: an unknown key must not print the wrong badge - it prints the weakest true one instead of
+// nothing at all, which is what it used to do.
+test('a state the map does not know renders as unconfirmed, not as a wrong badge and not as none', async () => {
   const [html] = await renderRows([{ label: 'رسم البطاقة', fee: '25 جنيه', state: 'invented_by_a_lane' }])
-  assert.equal(html, TODAY)
+  assert.match(html, /مصدر واحد/, 'the weakest true badge, not a guess at a stronger one')
+  assert.doesNotMatch(html, /سعر منشور/, 'it never claims the price is published')
 })
 
 test('all ten states exist and each renders its badge and its sentence', async () => {
