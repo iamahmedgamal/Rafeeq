@@ -182,33 +182,35 @@ if (RUNNING) {
     return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
   }
   // Both shapes the index uses: `file` in the header and in a bus day, `name` in a dated train set.
-  const stampList = (mode, list, key) => {
+  // The key is `file` in the header and in a bus day, `name` in a dated train set - and syncDayCopies may have
+  // rewritten one shape into the other, so the name is read from whichever key the entry actually carries.
+  const stampList = (mode, list) => {
     for (const entry of list || []) {
-      const name = entry?.[key]
+      const name = entry?.file || entry?.name
       if (name) entry.sha256 = bundleHash(mode, name)
     }
   }
-  stampList('train', next.trains?.origins, 'file')
-  for (const set of Object.values(next.trains?.sets || {})) stampList('train', set?.origins, 'file')
-  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) stampList('train', set?.files, 'name')
-  for (const set of Object.values(next.buses?.sets || {})) stampList('bus', set?.origins, 'file')
-  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) stampList('bus', set?.origins, 'file')
+  stampList('train', next.trains?.origins)
+  for (const set of Object.values(next.trains?.sets || {})) stampList('train', set?.files || set?.origins)
+  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) stampList('train', set?.files)
+  for (const set of Object.values(next.buses?.sets || {})) stampList('bus', set?.origins)
+  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) stampList('bus', set?.origins)
   // What the tool could not see before: whether the hash it wrote describes the file next to it. Counted here, printed
   // in the table, and fatal - a number nobody compares is not a check.
   const hashBad = []
-  const checkList = (mode, list, key) => {
+  const checkList = (mode, list) => {
     for (const entry of list || []) {
-      const name = entry?.[key]
+      const name = entry?.file || entry?.name
       if (!name) continue
       const want = bundleHash(mode, name)
       if (entry.sha256 !== want) hashBad.push(`${mode}/${name}: index says ${String(entry.sha256).slice(0, 12)}… and the bundle holds ${want.slice(0, 12)}…`)
     }
   }
-  checkList('train', next.trains?.origins, 'file')
-  for (const set of Object.values(next.trains?.sets || {})) checkList('train', set?.origins, 'file')
-  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) checkList('train', set?.files, 'name')
-  for (const set of Object.values(next.buses?.sets || {})) checkList('bus', set?.origins, 'file')
-  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) checkList('bus', set?.origins, 'file')
+  checkList('train', next.trains?.origins)
+  for (const set of Object.values(next.trains?.sets || {})) checkList('train', set?.files || set?.origins)
+  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) checkList('train', set?.files)
+  for (const set of Object.values(next.buses?.sets || {})) checkList('bus', set?.origins)
+  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) checkList('bus', set?.origins)
   if (hashBad.length) {
     console.error(`::error::${hashBad.length} hashes in the bundle index do not describe the bytes beside them`)
     for (const h of hashBad.slice(0, 10)) console.error(`  ${h}`)
