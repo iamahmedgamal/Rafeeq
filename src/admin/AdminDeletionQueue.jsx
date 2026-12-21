@@ -5,6 +5,7 @@ import { serverErrorText } from './serverErrorText'
 import { adminApi } from './api'
 import { BarList, Button, Card, Empty, PageHeader, Skeleton } from './ui'
 import { adminDir, adminText } from './adminI18n.js'
+import { arDate } from '../utils/dateFormat.js'
 
 // A name is a read, and the queue can hold hundreds of rows, so names are resolved here rather than on the server:
 // only for rows drawn on screen, once per account, and remembered for the session. Firestore bills per document, so
@@ -28,7 +29,9 @@ const STATE_AR = { requested: 'مستني التنفيذ', executing: 'بيتن�
 const dayAr = (value, lang='ar') => {
   const ms = Date.parse(value)
   if (!Number.isFinite(ms)) return adminText(lang,'تاريخ مش مسجل')
-  return new Intl.DateTimeFormat(lang==='en'?'en-GB':'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(ms)
+  // One date shape for the whole dashboard, from the one helper that writes it (21 Dec 2026: this screen had its own
+  // Intl formatter, which agreed with arDate today and could drift tomorrow).
+  return arDate(new Date(ms).toISOString().slice(0, 10), lang) || adminText(lang,'تاريخ مش مسجل')
 }
 // A request is a person, not an identifier. The name (or the email when that is all there is) is the heading; the
 // uid stays available for diagnosis, folded away, because it is the only thing that identifies an account with no

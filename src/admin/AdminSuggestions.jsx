@@ -4,6 +4,7 @@ import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, Empty, inputCls } from './ui'
 import { adminDir, adminText } from './adminI18n.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import { BarcodeMissRow } from './BarcodeMissesPanel'
 import {
   REJECT_REASONS, STATION_STATES, SUGGESTION_STATUSES, SUGGESTION_TYPES, TARGET_KIND_LABELS,
@@ -31,7 +32,8 @@ const timeOf = value => {
 const when = (value, lang='ar') => {
   const at = timeOf(value)
   if (!at) return ''
-  return new Date(at).toLocaleString(lang==='en'?'en-GB':'ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' })
+  // The same words and the same order as every other screen: «21 ديسمبر 2026، 9:35 ص».
+  return arDateTime(new Date(at), { timeZone: 'Africa/Cairo', lang })
 }
 const statusTone = { pending: 'bg-amber-100 text-amber-900', accepted: 'bg-emerald-100 text-emerald-900', rejected: 'bg-slate-200 text-slate-700', discarded: 'bg-slate-100 text-slate-500 line-through' }
 

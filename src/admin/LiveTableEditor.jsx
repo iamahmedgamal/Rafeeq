@@ -7,6 +7,7 @@
 // «محتوى التطبيق» uses, and the publication carries the audit entry and the version history.
 import { useEffect, useMemo, useState } from 'react'
 import { CONTENT_KINDS, upsertContentItem } from '../utils/appContent'
+import { todayIso } from '../utils/dateFormat.js'
 import { PRAYER_METHOD_PARAMS } from '../data/prayerMethodParams'
 import transportIndex from '../data/transportPrices.index.json'
 import { Button, Card, Field, inputCls, textareaCls } from './ui'
@@ -15,7 +16,8 @@ import { adminDir, adminText } from './adminI18n'
 
 const PRAYERS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
 const METHOD_IDS = Object.keys(PRAYER_METHOD_PARAMS).filter(id => PRAYER_METHOD_PARAMS[id].local !== false)
-const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+// A machine date for a data field, from the shared helper, so this file carries no date formatting of its own.
+const today = () => todayIso(new Date(), 'Africa/Cairo')
 const num = value => (value === '' || value === null || value === undefined ? undefined : Number(value))
 const hitFor = (items, kind, ids) => (items || []).find(item => item.kind === kind && CONTENT_KINDS[kind].key.every(key => item[key] === ids[key]))
 
