@@ -1232,6 +1232,7 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "الانطلاق: {v}": "Departure: {v}",
   "التذكرة:": "Ticket:",
   "التذكرة: {fare}": "Ticket: {fare}",
+  "التذكرة: {fare} ج.م": "Ticket: {fare} EGP",
   "التصنيفات (": "Categories (",
   "التصنيفات: {source}": "Categories: {source}",
   "التنبيه — المصدر بالعربية": "The notice - source in Arabic",
