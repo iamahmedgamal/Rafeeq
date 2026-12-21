@@ -112,6 +112,18 @@ if (!acceptedSkippedBuild) check('build-info.sha', info.sha === expectedSha, `de
 if (info.assetsHash?.main) {
   const asset = await get('/' + String(info.assetsHash.main).replace(/^\//, ''))
   check('main asset', asset.ok, `${info.assetsHash.main}: HTTP ${asset.status}`)
+  // A production bundle that points Firebase at localhost is not a slow site, it is a dead one: on 21 Dec 2026 a
+  // VITE_FIREBASE_EMULATORS=1 line in .env.production reached main, and every deploy for four hours sent sign-in and
+  // Firestore to 127.0.0.1 - the dashboard could not sign anyone in. The build gate cannot see an env file, so the
+  // bundle the site actually serves is read for the emulator hosts, on every push.
+  const emulatorHosts = ['127.0.0.1:9099', 'localhost:9099', '127.0.0.1:8085', 'localhost:8085']
+  const servedSource = asset.ok ? await asset.text() : ''
+  const emulatorHost = emulatorHosts.find(host => servedSource.includes(host))
+  check(
+    'main asset emulator wiring',
+    asset.ok && !emulatorHost,
+    emulatorHost ? `the served bundle points Firebase at ${emulatorHost}` : `HTTP ${asset.status}`
+  )
   // A bundle that exists is not the same as a bundle the browser will load: the shell has to name it. On 20 Dec 2026
   // a shipped fix looked missing for exactly this reason, so the two names are compared here (see check-panel-shell).
   // The two files can land a moment apart, though: on 21 Dec 2026 build-info.json answered the new commit while `/`
