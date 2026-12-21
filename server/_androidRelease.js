@@ -150,33 +150,68 @@ const STALE_MS=6*3600*1000
 // A stored copy is served for a day, and says so: a stale answer that names its own age is honest, a 503 on an update
 // day is not. Beyond a day the endpoint refuses again rather than telling devices about a release that may be gone.
 export const STORED_MAX_MS=24*3600*1000
+// A first request with nothing stored waits at most this long before it answers with what it has.
+export const FIRST_LOOK_MS=2500
 const RELEASE_DOC='settings/androidRelease'
 
 const serve=(res,release,extra)=>{res.setHeader('Cache-Control','public, s-maxage=60');return res.status(200).json({...release,...(extra||{})})}
 
-export async function handleAndroidRelease(res, store = {}) {
+// Stale-while-revalidate (21 Dec 2026): a stored release is answered immediately and the GitHub lookup happens behind the
+// response. Waiting for it made a screen that reads this take 18.5 seconds while GitHub was slow - the answer was already in
+// hand and the reader was paying for a refresh nobody asked for.
+//
+// The refresh is best effort: if the platform ends the request before it finishes, the stored copy simply stays and the next
+// request starts another. That is why the copy is never treated as fresh - it is served with stale:true and its own
+// verifiedAt, so a reader always knows how old the answer is.
+async function refreshInBackground(store, fetcher) {
+  const { writeDoc } = store || {}
+  if (!writeDoc) return
+  try {
+    let release = null
+    for (let attempt = 0; attempt < 2 && !release; attempt++) {
+      try { release = await publishedAndroidRelease(fetcher) } catch (e) { lastFailure = 'network ' + String((e && e.name) || e).slice(0, 40) }
+    }
+    if (!release) return
+    lastGood = { release, at: Date.now() }
+    await writeDoc(RELEASE_DOC, { ...release, verifiedAt: new Date().toISOString() })
+  } catch {}
+}
+
+export async function handleAndroidRelease(res, store = {}, { fetcher = fetch, waitUntil = null } = {}) {
   const { readDoc, writeDoc } = store
-  let release=null
-  for(let attempt=0;attempt<2&&!release;attempt++){
-    try{release=await publishedAndroidRelease()}catch(e){lastFailure='network '+String((e&&e.name)||e).slice(0,40)}
-  }
-  if(release){
-    lastGood={release,at:Date.now()}
-    if(writeDoc){try{await writeDoc(RELEASE_DOC,{...release,verifiedAt:new Date().toISOString()})}catch{}}
-    return serve(res,release)
-  }
-  if(lastGood&&Date.now()-lastGood.at<STALE_MS)return serve(res,lastGood.release)
-  if(readDoc){
-    try{
-      const doc=await readDoc(RELEASE_DOC)
-      const stored=doc&&doc.ok===true?doc.data:null
-      const at=stored&&Date.parse(stored.verifiedAt)
-      if(stored&&Number.isFinite(at)&&Date.now()-at<STORED_MAX_MS){
-        const {verifiedAt,...rest}=stored
-        return serve(res,rest,{stale:true,verifiedAt})
+  const background = task => { if (typeof waitUntil === 'function') { try { waitUntil(task) } catch {} } else { task.catch(() => {}) } }
+  // 1. A stored release answers the request. No network on this path.
+  if (readDoc) {
+    try {
+      const doc = await readDoc(RELEASE_DOC)
+      const stored = doc && doc.ok === true ? doc.data : null
+      const at = stored && Date.parse(stored.verifiedAt)
+      if (stored && Number.isFinite(at) && Date.now() - at < STORED_MAX_MS) {
+        background(refreshInBackground(store, fetcher))
+        const { verifiedAt, ...rest } = stored
+        return serve(res, rest, { stale: true, verifiedAt })
       }
-    }catch{}
+    } catch {}
   }
+  if (lastGood && Date.now() - lastGood.at < STALE_MS) {
+    background(refreshInBackground(store, fetcher))
+    return serve(res, lastGood.release, { stale: true, verifiedAt: new Date(lastGood.at).toISOString() })
+  }
+  // 2. Nothing stored: look, but not for long. Two seconds is the ceiling for a first request that has no answer to give.
+  let release = null
+  const deadline = Date.now() + FIRST_LOOK_MS
+  try {
+    release = await Promise.race([
+      publishedAndroidRelease(fetcher),
+      new Promise(resolve => setTimeout(() => resolve(null), FIRST_LOOK_MS)),
+    ])
+  } catch (e) { lastFailure = 'network ' + String((e && e.name) || e).slice(0, 40) }
+  if (release) {
+    lastGood = { release, at: Date.now() }
+    if (writeDoc) { try { await writeDoc(RELEASE_DOC, { ...release, verifiedAt: new Date().toISOString() }) } catch {} }
+    return serve(res, release)
+  }
+  void deadline
   res.setHeader('Cache-Control','no-store')
   return res.status(503).json({error:'Published Android release could not be verified',...(lastFailure?{reason:lastFailure}:{})})
 }
