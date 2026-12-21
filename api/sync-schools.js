@@ -5,6 +5,11 @@ import { SCHOOLS } from '../src/data/schools.js'
 
 const SOURCE_BASE = 'https://egyptschools.info'
 
+// One list for the guard and the dispatch below. 'sync' is the default and the writing path, so it is the one
+// entry with no branch of its own; every other entry must have an `action === '<name>'` branch further down,
+// and tests/edgeRequestGuards20261222.test.mjs fails if the two ever drift apart.
+export const SYNC_ACTIONS = Object.freeze(['sync', 'history', 'state', 'restore'])
+
 export const SCHOOL_CATEGORIES_10 = [
   'إنترناشونال أمريكي',
   'إنترناشونال بريطاني (IGCSE)',
@@ -367,7 +372,7 @@ export default async function handler(req, res) {
   }
   if (req.method === 'GET' && action !== 'sync') return res.status(405).json({ error: 'Method not allowed' })
   // An unknown action must never fall through to a full writing sync.
-  if (!['sync', 'history', 'state', 'restore'].includes(action)) return res.status(400).json({ error: 'Unknown action' })
+  if (!SYNC_ACTIONS.includes(action)) return res.status(400).json({ error: 'Unknown action' })
 
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })

@@ -7,7 +7,8 @@ import assert from 'node:assert/strict'
 process.env.FIREBASE_WEB_API_KEY = process.env.FIREBASE_WEB_API_KEY || 'test-key'
 
 const { onRequest } = await import('../functions/api/[[path]].js')
-const { default: syncSchools } = await import('../api/sync-schools.js')
+const { default: syncSchools, SYNC_ACTIONS } = await import('../api/sync-schools.js')
+import { readFileSync } from 'node:fs'
 
 function ctx (path, init = {}) {
   return {
@@ -105,4 +106,49 @@ test('an unauthenticated unknown action answers 401, not 400: the guard sits beh
   const res = fakeRes()
   await syncSchools({ method: 'POST', headers: {}, body: { action: 'whatever' } }, res)
   assert.equal(res.statusCode, 401)
+})
+
+// The declared length is the guard that actually protects memory: reading first and checking after would allocate
+// the body the cap exists to refuse. A body stream that fails when read is the discriminator: if the body were read,
+// buildReq would reject and the answer would be 500; a 413 means the length was refused without touching the body.
+test('a declared content-length over the cap is refused before the body is read', async () => {
+  const stream = new ReadableStream({ pull () { throw new Error('body must not be read') } })
+  const request = new Request('https://rafeeq-eg.pages.dev/api/account', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'content-length': '2000000' },
+    body: stream,
+    duplex: 'half'
+  })
+  const response = await onRequest({ request, env: {} })
+  assert.equal(response.status, 413, 'a 500 here means the body was read before its declared length was checked')
+  assert.equal((await response.json()).error, 'Payload too large')
+})
+
+// A broken body stream is our failure, not the client's: 500 with a generic body, never "Invalid JSON".
+test('a failure that is not a client mistake answers 500, not 400', async () => {
+  const stream = new ReadableStream({ pull () { throw new Error('connection reset') } })
+  const request = new Request('https://rafeeq-eg.pages.dev/api/account', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: stream,
+    duplex: 'half'
+  })
+  const response = await onRequest({ request, env: {} })
+  assert.equal(response.status, 500)
+  assert.equal((await response.json()).error, 'Internal error')
+})
+
+// One list, read by the guard and pinned to the dispatch: adding an action to the dispatch without the list (or the
+// other way round) fails here instead of answering 400 in production, silently.
+test('every action in SYNC_ACTIONS is dispatched, and the guard reads that same list', () => {
+  const src = readFileSync(new URL('../api/sync-schools.js', import.meta.url), 'utf8')
+  assert.match(src, /if \(!SYNC_ACTIONS\.includes\(action\)\)/, 'the guard reads SYNC_ACTIONS, not its own copy of the list')
+  assert.equal(SYNC_ACTIONS[0], 'sync', 'sync is the default and the writing path')
+  for (const action of SYNC_ACTIONS.slice(1)) {
+    assert.ok(src.includes(`if (action === '${action}')`), `${action} is in SYNC_ACTIONS but has no dispatch branch`)
+  }
+  const branchNames = [...src.matchAll(/if \(action === '([^']+)'\)/g)].map(m => m[1])
+  for (const name of branchNames) {
+    assert.ok(SYNC_ACTIONS.includes(name), `the dispatch branches on ${name} but the guard would refuse it`)
+  }
 })

@@ -72,16 +72,21 @@ function buildQuery(url) {
 }
 
 const MAX_BODY_CHARS = 1_000_000
+const payloadTooLarge = () => Object.assign(new Error('Payload too large'), { status: 413 })
 
 async function buildReq(request, url) {
   const headers = {}
   request.headers.forEach((value, key) => { headers[key.toLowerCase()] = value })
   let body
   if (!['GET', 'HEAD'].includes(request.method)) {
+    // A declared length is refused before the body is read. Reading first and checking after would allocate the
+    // very memory the cap exists to protect; the length check after the read stays as the backstop for a request
+    // that declares no content-length.
+    if (Number(headers['content-length'] || 0) > MAX_BODY_CHARS) throw payloadTooLarge()
     const text = await request.text()
     if (text) {
       const type = headers['content-type'] || ''
-      if (text.length > MAX_BODY_CHARS) throw Object.assign(new Error('Payload too large'), { status: 413 })
+      if (text.length > MAX_BODY_CHARS) throw payloadTooLarge()
       try { body = type.includes('application/json') ? JSON.parse(text) : text }
       catch { throw Object.assign(new Error('Invalid JSON'), { status: 400 }) }
     }
@@ -157,10 +162,21 @@ export async function onRequest(context) {
     })
   }
   let req
-  try { req = await buildReq(context.request, url) }
-  catch (error) {
+  try {
+    req = await buildReq(context.request, url)
+  } catch (error) {
+    // Only the two guards above speak for the client. Anything else is ours: it answers 500 with a generic body
+    // and is logged, because calling a broken request stream "Invalid JSON" tells the client a lie.
+    const status = error.status || 500
+    if (status >= 500) {
+      if (isWorkersRuntime()) console.error('api request build failed', name, error)
+      return new Response(JSON.stringify({ error: 'Internal error' }), {
+        status,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      })
+    }
     return new Response(JSON.stringify({ error: error.message }), {
-      status: error.status || 400,
+      status,
       headers: { 'Content-Type': 'application/json; charset=utf-8' }
     })
   }
