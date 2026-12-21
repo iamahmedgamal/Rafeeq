@@ -63,6 +63,10 @@ const STUB_HTTP = `
 export const getFunctions = () => ({})
 export const httpsCallable = () => async () => ({ data: {} })
 export const connectFunctionsEmulator = () => {}
+// 21 Dec 2026: src/admin/api.js ends the session with signOut when a token is gone (755eef36), and this stub answers
+// for firebase/auth as well as functions - a stub that cannot export what the module imports is a broken test, not a
+// broken screen.
+export const signOut = async () => {}
 export default {}
 `
 

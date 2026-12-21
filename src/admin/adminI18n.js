@@ -119,6 +119,7 @@ export const ADMIN_EN = {
   'نظرة عامة': 'Overview', 'الدعم الفني': 'Support', 'اقتراحات المستخدمين': 'User suggestions',
   'المجتمع': 'Community', 'الاشتراكات والمدفوعات': 'Subscriptions & payments', 'طلبات حذف الحساب': 'Account deletion requests',
   'الدعوات': 'Referrals', 'الإشعارات والحملات': 'Notifications & campaigns', 'قوالب الرسائل': 'Message templates',
+  'الحسابات': 'Accounts',
   'المشرفون والصلاحيات': 'Admins & permissions', 'الخدمات الحكومية': 'Government services', 'أسعار الخدمات': 'Service fees',
   // 21 Dec 2026: the attention card names what is left below its four queues, and the versions card stops claiming to
   // show the version in use - the app writes its version at sign-in only, so the card says which version that is.

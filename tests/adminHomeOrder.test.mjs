@@ -67,7 +67,7 @@ test('the usage strip is gone from the home tab, and the three numbers only it c
 test('each number is printed once: the downloads tile left the collapsed block it used to hide in', () => {
   // 2026-12-19: the label names the number and the launch date moved out of it (the foot says what the count covers).
   assert.equal(count("at('تنزيلات APK')"), 1)
-  assert.equal(count("title={at('إصدارات التطبيق المستخدمة')}"), 1)
+  assert.equal(count("title={at('إصدار التطبيق عند آخر تسجيل دخول')}"), 1)
 })
 
 test('the trend is one continuous line, and it sits above the page detail rather than under it', () => {
@@ -82,7 +82,7 @@ test('the trend is one continuous line, and it sits above the page detail rather
 
 test('the version split sits beside the chart instead of in the bottom row of cards', () => {
   const chart = at("title={chartView === 'first' ? (serverFirst ? at('أول فتح للتطبيق يومياً')")
-  const versions = at("title={at('إصدارات التطبيق المستخدمة')}")
+  const versions = at("title={at('إصدار التطبيق عند آخر تسجيل دخول')}")
   const deviceCard = at("title={at('نظام جهاز آخر دخول')}")
   assert.ok(chart < versions, 'the version split follows the chart')
   assert.ok(versions < deviceCard, 'and it is no longer in the bottom row of cards')
