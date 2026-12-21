@@ -201,10 +201,13 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
               {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-xs font-bold text-brand-ink dark:text-mint">{sv}</span>)}
             </div>
           )}
+          {/* 21 Dec 2026 (Ahmed): these three are tap targets, not text links - the map, the call and the embassy's own
+              site - and at `py-2 text-xs` they were about 32px tall. Each is min-h-11 now; the row wraps, so a taller
+              button pushes the next one to the following line instead of squeezing it. */}
           <div className="flex flex-wrap gap-2 pt-2">
-            {embassyMapAllowed(EMBASSY_CHECKS[cur.cityEn],detailsOverride)&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />{trEn('الموقع', lang)}</a>}
-            {(!EMBASSY_CHECKS[cur.cityEn]?.hideTel||detail.phone)&&telHref(detail.phone || cur.phone)&&<a href={telHref(detail.phone || cur.phone)} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{detail.phone || cur.phone}</span></a>}
-            <a href={detail.url || cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />{trEn('الموقع الرسمي', lang)}</a>
+            {embassyMapAllowed(EMBASSY_CHECKS[cur.cityEn],detailsOverride)&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />{trEn('الموقع', lang)}</a>}
+            {(!EMBASSY_CHECKS[cur.cityEn]?.hideTel||detail.phone)&&telHref(detail.phone || cur.phone)&&<a href={telHref(detail.phone || cur.phone)} className="inline-flex min-h-11 items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{detail.phone || cur.phone}</span></a>}
+            <a href={detail.url || cur.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />{trEn('الموقع الرسمي', lang)}</a>
           </div>
         </div>
       </div>
@@ -232,7 +235,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
         <h3 className="mb-2 text-sm font-bold">{trEn('روابط رسمية للمصريين بالخارج', lang)}</h3>
         <div className="space-y-2">
           {mergeAbroadServiceOverrides(ABROAD_SERVICES, appContent?.items).map((s, i) => (
-            <a key={i} href={s.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-paper px-3.5 py-2.5 text-xs font-bold dark:bg-night">
+            <a key={i} href={s.url} target="_blank" rel="noreferrer" className="flex min-h-11 items-center justify-between rounded-2xl bg-paper px-3.5 py-2.5 text-xs font-bold dark:bg-night">
               <span>{fixHamza(s.name)}</span>
               <ExternalLink size={14} className="text-emerald" />
             </a>
