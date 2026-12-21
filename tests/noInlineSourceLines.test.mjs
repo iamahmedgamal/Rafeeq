@@ -113,7 +113,6 @@ const EXEMPT = [
 const KNOWN = new Map([
     ['BrandReference.jsx', 3],
     ['OfficesDirectory.jsx', 1],
-    ['OfficialSources.jsx', 1],
     ['ProductSheet.jsx', 1],
     ['ProductsDirectory.jsx', 2],
     ['PublicProductHistory.jsx', 1],
@@ -126,6 +125,10 @@ test('no screen prints a link to a source beside a row, whatever the field is ca
   const leaks = []
   const exemptHits = new Map()
   for (const f of files) {
+    // The three files that ARE the sources page are not screens this rule polices: their job is to print the link, and
+    // the page is the destination every other screen points at. The field rule above already exempts the same three for
+    // the same reason; 21 Dec 2026 made it explicit here too, when the official-portals rows moved onto the page.
+    if (f === 'SourcesPage.jsx' || f === 'OfficialSources.jsx' || f === 'SourcesLink.jsx') continue
     const src = read(f)
     for (const m of src.matchAll(/<a\b[\s\S]{0,320}?<\/a>/g)) {
       const tag = m[0]

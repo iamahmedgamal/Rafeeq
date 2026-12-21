@@ -10,6 +10,7 @@ import TRIP_PRICES from '../data/intercityTripPrices.json'
 import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { LOCAL_GOLD_SOURCE } from '../utils/localGoldPreparation.js'
 import { FX_SOURCE_URLS } from '../utils/fxSnapshot.js'
+import { usePublishedSources } from '../utils/publishedAreas'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { GOVERNORATE_TARIFFS } from '../data/governorateTariffs.js'
@@ -226,6 +227,9 @@ export default function SourcesPage({ lang = 'ar' }) {
   const prodBrands = prod ? prod.brands.filter(matchRow) : []
   const cta = useMemo(() => ctaBusLines(), [])
   const ctaShown = term ? cta.lines.filter(l => [l.no, l.from, l.to].join(' ').toLowerCase().includes(term)) : cta.lines
+  // 21 Dec 2026 (Ahmed): the official-portals screen is a list of sources, and this page is the list of sources - two
+  // places for one thing is the defect we are removing. Its rows are drawn here, so the screen stops linking each row.
+  const officialPortals = usePublishedSources()
   const abroadRows = useMemo(() => abroadSourceRows(), [])
   const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
   const goldShown = term ? GOLD_ROWS.filter(r => [r.covers, r.coversEn, hostOf(r.url)].join(' ').toLowerCase().includes(term)) : GOLD_ROWS
@@ -326,6 +330,23 @@ export default function SourcesPage({ lang = 'ar' }) {
               {r.check.supported ? (en ? 'covers: ' : 'بيغطي: ') + r.check.supported : ''}{r.check.supported && r.check.status ? ' · ' : ''}{r.check.status}
               {r.check.url && r.check.url !== r.url ? <>{' · '}<a href={r.check.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.check.url)}</bdi></a>{urlTail(r.check.url) && <bdi dir="ltr" className="break-all text-xs text-slate-400 dark:text-slate-500">{urlTail(r.check.url)}</bdi>}</> : null}
             </span>}
+          </li>)}
+        </ul>
+      </details>
+    </section>
+    <section data-testid="sources-official">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Official portals' : 'البوابات الرسمية'}{' '}
+          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({officialPortals.length} {en ? 'sources' : 'مصدر'})</span>
+        </summary>
+        <ul className="space-y-1 p-3">
+          {officialPortals.map(([d, ar, english, source]) => <li key={d} data-testid="sources-official-row" className="flex flex-wrap items-center justify-between gap-x-2">
+            <span className="font-bold text-nile dark:text-white">{en ? english : ar}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              <a href={'https://' + d + '/'} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{d}</bdi></a>
+              {source && source.url ? <>{' · '}<a href={source.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(source.url)}</bdi></a>{' · '}<bdi dir="auto">{arDate(source.date)}</bdi></> : null}
+            </span>
           </li>)}
         </ul>
       </details>
