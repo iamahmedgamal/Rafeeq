@@ -27,7 +27,15 @@ export function buildAliasIndex(entries) {
   }
   return { canonicalByAlias, aliasesByCanonical, ambiguous, resolve }
 }
-const aliasIndex = buildAliasIndex(BRAND_ALIASES)
+// The index the app searches by. It starts from the shipped table and is replaced when a published document arrives, so a
+// new alias reaches the phone without a release; the shipped table comes back the moment a document is refused, removed or
+// cannot be verified.
+let aliasIndex = buildAliasIndex(BRAND_ALIASES)
+export function setBrandAliasEntries(entries) {
+  if (!entries || typeof entries !== 'object' || !Object.keys(entries).length) { aliasIndex = buildAliasIndex(BRAND_ALIASES); return false }
+  aliasIndex = buildAliasIndex(entries)
+  return true
+}
 export const ambiguousAliases = () => [...aliasIndex.ambiguous]
 export function canonicalBrandKey(value) {
   return aliasIndex.resolve(value)

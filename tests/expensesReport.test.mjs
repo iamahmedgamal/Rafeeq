@@ -22,6 +22,8 @@ test('report html escapes notes, uses Latin digits and keeps the data on the dev
   const html = expensesReportHtml(rows, period)
   assert.ok(!html.includes('<b>x</b>') && html.includes('&lt;b&gt;'))
   assert.ok(html.includes('350.00') && !/[٠-٩]/.test(html))
-  assert.ok(html.includes('مفيش حاجة اترفعت'))
+  // The claim is the same one the report has always made - the rows never left the device - in the words it
+  // actually prints (the sentence changed and this pin stayed on the old one).
+  assert.ok(html.includes('التقرير اتجهز على جهازك.'))
   assert.ok(expensesReportHtml([], period).includes('مفيش مصروفات مسجلة'))
 })
