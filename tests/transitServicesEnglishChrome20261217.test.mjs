@@ -30,12 +30,16 @@ const NATIVE_FILES = [
   'services/ui/ServicesScreen.kt',
 ]
 
+// A regex is not interface copy. A literal carrying (? or an escaped class (\\d \\s \\b \\w) is a pattern the
+// code matches with, never a sentence a screen prints - so it is not counted as a missing English entry. Narrow on
+// purpose: a plain |, a bracket or a word stays counted, because those can be real copy.
+const isRegexLiteral = s => s.includes('(?') || (s.match(/\\/g) || []).length >= 2
 function literals(text) {
   const clean = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
   const out = []
   for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
     const s = m[1] ?? m[2] ?? m[3]
-    if (ARABIC.test(s)) out.push(s)
+    if (ARABIC.test(s) && !isRegexLiteral(s)) out.push(s)
   }
   for (const m of clean.matchAll(/>([^<>{}]+)</g)) {
     const s = m[1].trim()
