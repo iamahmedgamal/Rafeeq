@@ -111,6 +111,10 @@ fi
 gh release upload "$tag" "$manifest" --repo "$repo"
 gh release download "$tag" --repo "$repo" --pattern android-release.json --dir "$work/staged"
 cmp "$manifest" "$work/staged/android-release.json"
+# The app learns about this release from settings/app, read by /api/account?action=app_update. The fields come from the
+# manifest that just became public - never from a form - so they cannot name a version the release is not. This runs
+# before the summary line because a release the app cannot see is not published, it is only uploaded.
+node scripts/write-release-settings.mjs "$manifest" "$repo"
 published=$(gh release view "$tag" --repo "$repo" --json publishedAt --jq .publishedAt)
 printf '## %s\n\nPublic APK verified · %s bytes · SHA-256 `%s` · %s · source `%s`\n\nhttps://github.com/%s/releases/latest/download/rafeeq.apk\n' "$title" "$size" "$digest" "$published" "$GITHUB_SHA" "$repo" >> "$GITHUB_STEP_SUMMARY"
 trap 'rm -rf "$work"' EXIT
