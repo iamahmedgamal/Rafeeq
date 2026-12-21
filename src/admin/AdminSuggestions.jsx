@@ -188,7 +188,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
             {row.station?.state && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">{at(STATION_STATES[row.station.state] || row.station.state)}</span>}
             {row.target?.kind && <span className="text-xs text-slate-500">{TARGET_KIND_LABELS[row.target.kind] ? at(TARGET_KIND_LABELS[row.target.kind]) : row.target.kind}{row.target.id ? ` · ${row.target.id}` : ''}</span>}
             <span className="text-xs text-slate-500">{when(row.createdAt, lang)}</span>
-            {row.uid && <span className="text-xs text-slate-400">{at('من {name}',{name:row.name ? row.name : String(row.uid).slice(0, 8)})}</span>}
+            {row.uid && <span className="text-xs text-slate-600 dark:text-slate-400">{at('من {name}',{name:row.name ? row.name : String(row.uid).slice(0, 8)})}</span>}
             {item.same > 1 && <span data-testid="same-request" className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
               {/* Two numbers, not one: how many people asked, and how many times. They are not the same fact, and a
                   reviewer who reads one as the other will think a single person's retry is demand. */}
