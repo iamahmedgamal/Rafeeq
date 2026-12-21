@@ -11,6 +11,7 @@
 // Usage: node scripts/check-transport-snapshot.mjs [--against <git-ref>]
 //   --against  compare the totals with the index at that ref and fail when the snapshot shrank.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
+import { sameInstant } from './transportWindows.mjs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
@@ -59,11 +60,14 @@ let busRows = 0
 const busOrigins = new Set()
 const busDates = new Set(Array.isArray(index?.buses?.dates) ? index.buses.dates : [])
 const busSets = index?.buses?.sets && !Array.isArray(index.buses.sets) ? index.buses.sets : {}
+
+
 const listedBusFiles = new Set()
 const rowsByDate = {}
 if (!existsSync(busDir)) fail(`${DIR}/bus is missing`)
 else {
   for (const [date, set] of Object.entries(busSets)) {
+    if (sameInstant(set)) fail(`the bus set for ${date} says it was read from ${set.readStartedAt} to the same instant, so the window is a copied timestamp and not a measured read`)
     let setRows = 0
     for (const entry of Array.isArray(set?.origins) ? set.origins : []) {
       const file = String(entry?.file || '')
@@ -128,6 +132,7 @@ else {
   // Every dated set names its own files: a reader never derives a file name from a date, and a day that came back
   // with one station fewer says so in its own list instead of quietly showing less.
   for (const [date, set] of Object.entries(trainsByDate)) {
+    if (sameInstant(set)) fail(`the train set for ${date} says it was read from ${set.readStartedAt} to the same instant, so the window is a copied timestamp and not a measured read`)
     const listedFiles = Array.isArray(set?.files) ? set.files : []
     if (!listedFiles.length) { fail(`the train set for ${date} names no files`); continue }
     let setRows = 0
