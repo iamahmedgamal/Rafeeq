@@ -42,7 +42,10 @@ export async function requireStaff(req, perm = null, { fetcher = globalThis.fetc
     // action that needs one permission names one permission.
     // communityMod mirrors the community screen's own audience (src/utils/communityAdminAccess.js): a community_mod
     // record reaches a community action without the box, and a stored box keeps its explicit restriction.
-    const communityRole = communityMod && perms.includes('community') && role === 'community_mod' && !Object.hasOwn(boxes, 'community')
+    // The screen's own rule (src/utils/communityAdminAccess.js): a community_mod record counts only with the tickets
+    // box and only while no community box is stored. The server asks the same two questions, so a record the screen
+    // hides cannot call the endpoint and a record the screen shows is not refused.
+    const communityRole = communityMod && perms.includes('community') && role === 'community_mod' && has('tickets') && !Object.hasOwn(boxes, 'community')
     const allowed = perms.some(has) || communityRole
     return allowed ? { ok: true, email, uid, role } : { ok: false, status: 403, error: 'Forbidden' }
   } catch {
