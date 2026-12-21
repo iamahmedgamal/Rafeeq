@@ -22,13 +22,34 @@ const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
 const MIN_SUPPORTED_BUILD = Number(process.env.MIN_SUPPORTED_BUILD || 462)
 const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode: 'mandatory', minSupportedBuild: MIN_SUPPORTED_BUILD })
 
-const sa = (() => { try { return getServiceAccount() } catch { return null } })()
-if (!sa || !sa.project_id) {
-  console.error('::error::FIREBASE_SERVICE_ACCOUNT is not set, so settings/app was not written and the app will not learn about this release. Set the credential and re-run this step.')
+// The deploy environment carries the Firebase service account as FCM_SERVICE_ACCOUNT_JSON; FIREBASE_SERVICE_ACCOUNT is
+// what the server reads at runtime. Both are the same credential, so the step accepts either and invents no new secret
+// (21 Dec 2026). If the account it finds cannot write Firestore, the write below fails and says so - that is a permission
+// fact, not something to paper over.
+const sa = (() => {
+  const fromEnv = (() => { try { return getServiceAccount() } catch { return null } })()
+  if (fromEnv && fromEnv.project_id) return fromEnv
+  for (const name of ['FCM_SERVICE_ACCOUNT_JSON', 'GOOGLE_SERVICE_ACCOUNT_JSON']) {
+    const raw = String(process.env[name] || '').trim()
+    if (!raw) continue
+    try { const parsed = JSON.parse(raw); if (parsed && parsed.project_id) return parsed } catch {}
+  }
+  return null
+})()
+if (!sa) {
+  console.error('::error::No Firebase service account in the environment (looked for FIREBASE_SERVICE_ACCOUNT and FCM_SERVICE_ACCOUNT_JSON), so settings/app was not written and the app will not learn about this release.')
   process.exit(1)
 }
 
-const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+let token = ''
+try {
+  token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+} catch (e) {
+  // A credential that cannot sign is a fact to report, not a stack trace to leave in the log: the release is public and
+  // the app does not know about it, and whoever reads this needs to know that in one line.
+  console.error('::error::the service account could not mint a Firestore token (' + String((e && e.message) || e).slice(0, 160) + '), so settings/app was not written.')
+  process.exit(1)
+}
 if (!token) {
   console.error('::error::could not obtain a Firestore access token, so settings/app was not written.')
   process.exit(1)
