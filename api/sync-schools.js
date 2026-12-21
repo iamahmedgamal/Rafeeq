@@ -366,6 +366,8 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorized cron request' })
   }
   if (req.method === 'GET' && action !== 'sync') return res.status(405).json({ error: 'Method not allowed' })
+  // An unknown action must never fall through to a full writing sync.
+  if (!['sync', 'history', 'state', 'restore'].includes(action)) return res.status(400).json({ error: 'Unknown action' })
 
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })

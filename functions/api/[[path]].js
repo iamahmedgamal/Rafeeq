@@ -71,6 +71,8 @@ function buildQuery(url) {
   return query
 }
 
+const MAX_BODY_CHARS = 1_000_000
+
 async function buildReq(request, url) {
   const headers = {}
   request.headers.forEach((value, key) => { headers[key.toLowerCase()] = value })
@@ -79,7 +81,9 @@ async function buildReq(request, url) {
     const text = await request.text()
     if (text) {
       const type = headers['content-type'] || ''
-      body = type.includes('application/json') ? JSON.parse(text) : text
+      if (text.length > MAX_BODY_CHARS) throw Object.assign(new Error('Payload too large'), { status: 413 })
+      try { body = type.includes('application/json') ? JSON.parse(text) : text }
+      catch { throw Object.assign(new Error('Invalid JSON'), { status: 400 }) }
     }
   }
   return {
@@ -152,7 +156,14 @@ export async function onRequest(context) {
       headers: { 'Content-Type': 'application/json; charset=utf-8' }
     })
   }
-  const req = await buildReq(context.request, url)
+  let req
+  try { req = await buildReq(context.request, url) }
+  catch (error) {
+    return new Response(JSON.stringify({ error: error.message }), {
+      status: error.status || 400,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    })
+  }
   const res = buildRes()
   try {
     await handler(req, res)
