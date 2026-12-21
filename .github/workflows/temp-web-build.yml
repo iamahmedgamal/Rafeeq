@@ -19,6 +19,21 @@ jobs:
         with:
           name: landing-dist
           path: dist
+  dashboard:
+    # 21 Dec 2026: the screenshot set Muse needs is of the dashboard, and the `full` job builds the site, so this job
+    # builds the dashboard target and uploads it on its own. Same branch-only emulator flag, same reason.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build:dashboard
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dashboard-dist
+          path: dist-dashboard
   full:
     runs-on: ubuntu-latest
     steps:
