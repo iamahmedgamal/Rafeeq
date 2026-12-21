@@ -3072,18 +3072,19 @@
    "aliases": [
     "ريد بول"
    ],
-   "bo": "yes",
+   "bo": "no",
    "owner": "Red Bull GmbH (Austria)",
    "action": "correct",
    "sources": [
+    "https://albadeel.org/ريد-بول-red-bull/",
     "https://www.amazon.eg/-/en/Red-Bull-Energy-Drink-250ml/dp/B0013G3I7W",
     "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513975508"
    ],
    "price_source": null,
-   "tier": "israeli-registered-subsidiary",
-   "tier_basis": "YES. Red Bull GmbH is Austrian, and it holds a registered Israeli subsidiary: Red Bull (Israel) Ltd, company 513975508, an active private company registered in Rishon LeZion and incorporated in 2007. An own Israeli registered entity is a sufficient reason on its own. Egyptian retail on amazon.eg. Tier confirmed as israeli-registered-subsidiary (BX392-TIER-LABELS, 2026-12-05): the registered Israeli company named in this basis line is the evidence the tier rests on, and the owner field now names the company instead of describing it.",
-   "checkedAt": "2026-12-05",
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Albadeel's Red Bull page states the brand is not among the boycotted companies and records no evidence that Red Bull supports the occupation (https://albadeel.org/ريد-بول-red-bull/, read 21 December 2026). This replaces the earlier YES, which rested on Red Bull GmbH holding a registered Israeli subsidiary (Red Bull (Israel) Ltd, company 513975508): the 21 December 2026 review weighed the reference's own ruling and it governs this row.",
+   "checkedAt": "2026-12-21",
+   "note": "Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company. Verdict corrected on 21 December 2026 against the albadeel reference (BX740 follow-up).",
    "card_line": "branch",
    "card_line_ar": "لها فرع مسجل في إسرائيل",
    "tierSource": "transcript",
@@ -5276,19 +5277,20 @@
    "aliases": [
     "لورباك"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Arla Foods (Denmark)",
    "action": "correct",
    "sources": [
+    "https://albadeel.org/لورباك-lurpak/",
     "https://www.arla.com/all-our-brands/",
     "https://cvrapi.dk/api?search=25313763&country=dk",
     "https://filings.xbrl.org/529900IJ6T4P1O10R377/2025-12-31/ESEF/DK/1/Arla-2025-12-31-en/reports/Arla-2025-12-31-en.xhtml"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Lurpak is Arla Foods' brand: Arla's own brand list carries Lurpak (arla.com/all-our-brands/, read 6 December 2026), and Arla Foods amba is a Danish dairy cooperative registered at Sønderhøj 14, 8260 Viby J, Denmark, CVR no. 25313763, company form 'andelsselskab med begrænset ansvar' (cooperative with limited liability), per the Danish CVR record and the annual report Arla files with the Danish Business Authority. Arla states it is owned by dairy farmers, so no company holds a stake in it. Danish parentage is neither American nor Israeli, and a search of the Israeli Registrar of Companies open data for ARLA and ארלה on 6 December 2026 returns no Arla entity, so no sufficient reason was found.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.\nWrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries a Lurpak page, but its reason section is empty: the page says nothing about why. A site-search URL can never be a reason page. No page states the reason for this row. The row carries no sourceUrl for the reason and this dated note instead.\nSources added 2026-12-06 (BX-PURGE-03): the row now rests on Arla's own brand list, the Danish CVR record for Arla Foods amba (CVR no. 25313763) and Arla's 2025 annual report filed with the Danish Business Authority. The Israeli register open data was searched the same day for ARLA and ארלה and returns no Arla entity. The verdict stays NO: no sufficient reason found.",
+   "tier": "albadeel-boycott-list",
+   "tier_basis": "YES. Albadeel's Lurpak page is titled «نعم وإليك بديل» — a yes, with alternatives listed (https://albadeel.org/لورباك-lurpak/, read 21 December 2026). Lurpak is Arla Foods' brand (arla.com/all-our-brands/), so the ruling lands on the owner row too. This replaces the earlier NO, which rested on Arla's Danish registration alone; the 21 December 2026 review weighed the reference's own ruling and it governs this row.",
+   "checkedAt": "2026-12-21",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.\nWrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries a Lurpak page, but its reason section is empty: the page says nothing about why. A site-search URL can never be a reason page. No page states the reason for this row. The row carries no sourceUrl for the reason and this dated note instead.\nSources added 2026-12-06 (BX-PURGE-03): the row now rests on Arla's own brand list, the Danish CVR record for Arla Foods amba (CVR no. 25313763) and Arla's 2025 annual report filed with the Danish Business Authority. The Israeli register open data was searched the same day for ARLA and ארלה and returns no Arla entity. The verdict stays NO: no sufficient reason found. Verdict corrected on 21 December 2026 against the albadeel reference (BX740 follow-up).",
    "tierSource": "transcript",
    "display": "Lurpak",
    "sources_before": [
@@ -29597,18 +29599,18 @@
     "باريلا مكرونة",
     "Barilla"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Barilla G. e R. Fratelli S.p.A. (Italy, Parma) - family-owned",
    "action": "correct",
    "sources": [
-    "https://albadeel.org/?s=Barilla",
+    "https://albadeel.org/باريلا-barilla/",
     "https://sherut-il.com/%d7%91%d7%a8%d7%99%d7%9c%d7%94/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "The app carries two rows: باريلاbarilla boycott albadeel-boycott-list and barilla clear egypt-local-verified. Albadeel’s own entry gives its reason: Barilla is an Italian company and Italy supports the occupation. Italian nationality is not one of the sufficient reasons under the criteria, and no Israeli entity, stake or boycotted parent is claimed. The clear row is right; the boycott row cites a source whose stated reason the criteria do not accept.",
-   "checkedAt": "2026-12-05",
-   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Tier corrected from egypt-local-verified to not-boycotted-verified: the owner is not Egyptian, and the Egyptian-shelves line in the note is where the product is sold, not who owns it.",
+   "tier": "albadeel-boycott-list",
+   "tier_basis": "YES. Albadeel's Barilla page answers «نعم», and the recorded reason is that Italy is one of the five countries (https://albadeel.org/باريلا-barilla/, read 21 December 2026). This replaces the earlier NO; the 21 December 2026 review weighed the reference's own ruling and it governs this row.",
+   "checkedAt": "2026-12-21",
+   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Tier corrected from egypt-local-verified to not-boycotted-verified: the owner is not Egyptian, and the Egyptian-shelves line in the note is where the product is sold, not who owns it. Verdict corrected on 21 December 2026 against the albadeel reference (BX740 follow-up).",
    "tierSource": "transcript",
    "display": "Barilla"
   },
@@ -45142,8 +45144,8 @@
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/cookies/tiffany-chunko-chocolate-cookies40g/p/444365",
    "tier": "owner-ruling",
-   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Tiffany — IFFCO Group, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Tiffany sits on IFFCO Group's own brands page, which presents the Tiffany biscuit and chocolate range as one of the group's brands, and Tiffany's own site describes itself as a UAE biscuit and snacks brand. IFFCO Group is a UAE company and the UAE is not on the boycott criteria; nothing read shows an American or Israeli parent.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Tiffany — IFFCO Group, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Tiffany sits on IFFCO Group's own brands page, which presents the Tiffany biscuit and chocolate range as one of the group's brands, and Tiffany's own site describes itself as a UAE biscuit and snacks brand. IFFCO Group is a UAE company and the UAE is not on the boycott criteria; nothing read shows an American or Israeli parent. Confirmed on 21 December 2026 under the rule that the United Arab Emirates is a boycott state and every Emirati company is boycotted with it; the albadeel page for this brand answers otherwise, and the state rule governs.",
+   "checkedAt": "2026-12-21",
    "note": "New brand from the Carrefour Egypt cookie shelf, diffed against the live corpus first: Tiffany Chunko's choco-chip cookies were on the shelf and no Tiffany row existed. Owner evidence is IFFCO's own brand page. Price EGP 19.99 for the 40 g pack from the Carrefour product page, read today. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "type": "brand",
    "tierSource": "transcript",
@@ -47363,8 +47365,8 @@
    ],
    "note": "London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 2026-12-19: the inherited ownership clause was replaced with the owner page it was standing on.",
    "tier": "owner-ruling",
-   "tier_basis": "YES. Factor that decided it: nationality - the company that owns the brand is Emirati. London Dairy's own brand page on IFFCO's site, read on 19 December 2026, carries the brand inside IFFCO's portfolio, and IFFCO is a UAE group. Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). The ownership rests on the company page, not on an inherited line.",
-   "checkedAt": "2026-12-19",
+   "tier_basis": "YES. Factor that decided it: nationality - the company that owns the brand is Emirati. London Dairy's own brand page on IFFCO's site, read on 19 December 2026, carries the brand inside IFFCO's portfolio, and IFFCO is a UAE group. Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). The ownership rests on the company page, not on an inherited line. Confirmed on 21 December 2026 under the rule that the United Arab Emirates is a boycott state and every Emirati company is boycotted with it; the albadeel page for this brand answers otherwise, and the state rule governs.",
+   "checkedAt": "2026-12-21",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "not-boycotted-verified",
@@ -49238,8 +49240,8 @@
    ],
    "note": "Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tier": "owner-ruling",
-   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Tiffany Break — IFFCO, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Checked against the cited albadeel page on 2026-12-05 (22:37 EET): the page's title answers «لا». Tiffany Break is made by IFFCO (UAE) and is not among the boycotted companies; the page separates it from the unrelated Turkish Break brand (page dated 2024-10-17). The old row said boycott, which the same page contradicts.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Tiffany Break — IFFCO, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Checked against the cited albadeel page on 2026-12-05 (22:37 EET): the page's title answers «لا». Tiffany Break is made by IFFCO (UAE) and is not among the boycotted companies; the page separates it from the unrelated Turkish Break brand (page dated 2024-10-17). The old row said boycott, which the same page contradicts. Confirmed on 21 December 2026 under the rule that the United Arab Emirates is a boycott state and every Emirati company is boycotted with it; the albadeel page for this brand answers otherwise, and the state rule governs.",
+   "checkedAt": "2026-12-21",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",

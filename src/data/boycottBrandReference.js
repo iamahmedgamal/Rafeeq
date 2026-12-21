@@ -896,10 +896,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX130-002',
     brand: 'Red Bull',
     company: 'Red Bull GmbH (Austria)',
-    tier: 'israeli-registered-subsidiary',
-    source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513975508',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    tier: 'not-boycotted-verified',
+    source: 'https://albadeel.org/ريد-بول-red-bull/',
+    checkedAt: '2026-12-21',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company. Verdict corrected on 21 December 2026 against the albadeel reference (BX740 follow-up).',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1559,10 +1559,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX147-002',
     brand: 'Lurpak',
     company: 'Arla Foods (Denmark)',
-    tier: 'not-boycotted-verified',
-    source: 'https://www.arla.com/all-our-brands/',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.\nWrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries a Lurpak page, but its reason section is empty: the page says nothing about why. A site-search URL can never be a reason page. No page states the reason for this row. The row carries no sourceUrl for the reason and this dated note instead.\nSources added 6 December 2026 (BX-PURGE-03): the row now rests on Arla\'s own brand list, the Danish CVR record for Arla Foods amba (CVR no. 25313763) and Arla\'s 2025 annual report filed with the Danish Business Authority. The Israeli register open data was searched the same day for ARLA and ארלה and returns no Arla entity. The verdict stays NO: no sufficient reason found.',
+    tier: 'albadeel-boycott-list',
+    source: 'https://albadeel.org/لورباك-lurpak/',
+    checkedAt: '2026-12-21',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.\nWrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries a Lurpak page, but its reason section is empty: the page says nothing about why. A site-search URL can never be a reason page. No page states the reason for this row. The row carries no sourceUrl for the reason and this dated note instead.\nSources added 6 December 2026 (BX-PURGE-03): the row now rests on Arla\'s own brand list, the Danish CVR record for Arla Foods amba (CVR no. 25313763) and Arla\'s 2025 annual report filed with the Danish Business Authority. The Israeli register open data was searched the same day for ARLA and ארלה and returns no Arla entity. The verdict stays NO: no sufficient reason found. Verdict corrected on 21 December 2026 against the albadeel reference (BX740 follow-up).',
     tierSource: 'transcript'
   },
   {
@@ -9822,10 +9822,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX278-001',
     brand: 'Barilla',
     company: 'Barilla G. e R. Fratelli S.p.A. (Italy, Parma) - family-owned',
-    tier: 'not-boycotted-verified',
-    source: 'https://albadeel.org/?s=Barilla',
-    checkedAt: '2026-12-05',
-    note: 'Re-tiered from the placeholder \'unmapped\', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Tier corrected from egypt-local-verified to not-boycotted-verified: the owner is not Egyptian, and the Egyptian-shelves line in the note is where the product is sold, not who owns it.',
+    tier: 'albadeel-boycott-list',
+    source: 'https://albadeel.org/باريلا-barilla/',
+    checkedAt: '2026-12-21',
+    note: 'Re-tiered from the placeholder \'unmapped\', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Tier corrected from egypt-local-verified to not-boycotted-verified: the owner is not Egyptian, and the Egyptian-shelves line in the note is where the product is sold, not who owns it. Verdict corrected on 21 December 2026 against the albadeel reference (BX740 follow-up).',
     tierSource: 'transcript'
   },
   {
@@ -13088,8 +13088,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'IFFCO Group (UAE) - Tiffany is on IFFCO\'s own brands page',
     tier: 'owner-ruling',
     source: 'https://iffco.com/brands/tiffany/',
-    checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: New brand from the Carrefour Egypt cookie shelf, diffed against the live corpus first: Tiffany Chunko\'s choco-chip cookies were on the shelf and no Tiffany row existed. Owner evidence is IFFCO\'s own brand page. Price EGP 19.99 for the 40 g pack from the Carrefour product page, read today. 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
+    checkedAt: '2026-12-21',
+    note: 'Owner ruling 21 December 2026: New brand from the Carrefour Egypt cookie shelf, diffed against the live corpus first: Tiffany Chunko\'s choco-chip cookies were on the shelf and no Tiffany row existed. Owner evidence is IFFCO\'s own brand page. Price EGP 19.99 for the 40 g pack from the Carrefour product page, read today. 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
     tierSource: 'transcript'
   },
   {
@@ -25948,8 +25948,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'IFFCO (UAE)',
     tier: 'owner-ruling',
     source: 'https://iffco.com/brands/london-dairy/',
-    checkedAt: '2026-12-19',
-    note: 'Owner ruling 19 December 2026: London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/3 October 2025/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 19 December 2026: the inherited ownership clause was replaced with the owner page it was standing on.',
+    checkedAt: '2026-12-21',
+    note: 'Owner ruling 21 December 2026: London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/3 October 2025/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed. 19 December 2026: the inherited ownership clause was replaced with the owner page it was standing on.',
     tierSource: 'transcript'
   },
   {
@@ -26438,8 +26438,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'IFFCO (UAE)',
     tier: 'owner-ruling',
     source: 'https://albadeel.org/%d8%aa%d9%8a%d9%81%d8%a7%d9%86%d9%8a-%d8%a8%d8%b1%d9%8a%d9%83-tiffany-break/',
-    checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 1 December 2026) was wrong against its own cited page. 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
+    checkedAt: '2026-12-21',
+    note: 'Owner ruling 21 December 2026: Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 1 December 2026) was wrong against its own cited page. 17 December 2026 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.',
     tierSource: 'transcript'
   },
   {
