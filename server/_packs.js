@@ -225,8 +225,11 @@ export function buildPackDocument(name, document, publishedAt) {
 //  - the publisher states the count it started from (`floor`), and a pack smaller than that floor is refused: a verdict
 //    is never removed by a publish that did not mean to remove it.
 const GTIN = /^[0-9]{8,14}$/
+// The rows travel under `items`, which is the name the device reader looks for (21 Dec 2026 contract); `rows` is accepted
+// as an alias so a publisher written against the first draft still produces a readable pack.
 export function verdictPackProblem(document) {
-  const rows = document && Array.isArray(document.rows) ? document.rows : null
+  const rows = document && Array.isArray(document.items) ? document.items
+    : document && Array.isArray(document.rows) ? document.rows : null
   if (!rows) return 'verdict-rows-missing'
   if (!rows.length) return 'verdict-rows-empty'
   for (const row of rows) {
@@ -234,7 +237,10 @@ export function verdictPackProblem(document) {
     if (!GTIN.test(String(row.gtin || ''))) return 'verdict-row-gtin'
     if (typeof row.verdict !== 'string' || !row.verdict.trim()) return 'verdict-row-verdict'
     if (typeof row.source !== 'string' || !/^https:\/\//.test(row.source)) return 'verdict-row-source'
-    if (typeof row.basis !== 'string' || !row.basis.trim()) return 'verdict-row-basis'
+    // The device reads `verdictBasis` and falls back to `basis`; the publisher may write either, but one of them has to
+    // be there - a verdict with nothing behind it is an opinion.
+    const basis = row.verdictBasis != null ? row.verdictBasis : row.basis
+    if (typeof basis !== 'string' || !basis.trim()) return 'verdict-row-basis'
   }
   const floor = Number(document.floor)
   if (Number.isFinite(floor) && rows.length < floor) return 'verdict-rows-below-floor'
