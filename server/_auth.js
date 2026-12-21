@@ -42,9 +42,12 @@ export async function requireStaff(req, perm = null, { fetcher = globalThis.fetc
     // action that needs one permission names one permission.
     // communityMod mirrors the community screen's own audience (src/utils/communityAdminAccess.js): a community_mod
     // record reaches a community action without the box, and a stored box keeps its explicit restriction.
-    // The screen's own rule (src/utils/communityAdminAccess.js): a community_mod record counts only with the tickets
-    // box and only while no community box is stored. The server asks the same two questions, so a record the screen
-    // hides cannot call the endpoint and a record the screen shows is not refused.
+    // The screen's rule for a community_mod record (src/utils/communityAdminAccess.js) is: the tickets box first, then
+    // the role, and a stored community box wins over both. The server asks the role the same two questions. It is not
+    // the identical audience, and this comment says so instead of claiming a match: a record holding the community box
+    // outright passes through `perms.some(has)` below whether or not it holds tickets, so the server reaches a record
+    // the screen hides for want of tickets. The box is an explicit grant written by an owner, which is why that case is
+    // left open rather than closed here (21 Dec 2026, tests/communityAdminPermissions20261221.test.mjs pins it).
     const communityRole = communityMod && perms.includes('community') && role === 'community_mod' && has('tickets') && !Object.hasOwn(boxes, 'community')
     const allowed = perms.some(has) || communityRole
     return allowed ? { ok: true, email, uid, role } : { ok: false, status: 403, error: 'Forbidden' }

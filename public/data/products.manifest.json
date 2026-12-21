@@ -24,12 +24,12 @@
     {
       "source": "app assets productsOffEgypt.json",
       "rows": 3902,
-      "sha256": "3526276c62e2734f7063827c299b634281af8a6e76aac82c6ad73caad0708bae"
+      "sha256": "4f9739c12ed8ce56e593fb590028d21bd05d3f4ca83634a6b1af9e62ea9335ea"
     },
     {
       "source": "app assets productsOffEgypt622.json",
       "rows": 2505,
-      "sha256": "4fb36ae73564f2e57349e37dae4f8d7f39aaf59919c8f7eb7e82d00a3c16355b"
+      "sha256": "eea6da3e389981bc842f59047b8a25f011b48ff462628b1dfe3af27a5d9fe373"
     }
   ],
   "rawRows": 14273,
@@ -118,7 +118,7 @@
       "key": "name:juhayna-zabado-peach-220g"
     }
   ],
-  "bytes": 1734168,
+  "bytes": 1734711,
   "largestRowBytes": 796,
-  "sha256": "ca3bac2806514646897b2bf67740e65321e918d5514806a45c7f8509dc2a266b"
+  "sha256": "3c22e5875ffc49a62eb8a6e74ff7a51deba5c84b2594abb5761afb2bcc6ab297"
 }

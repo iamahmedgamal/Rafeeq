@@ -34,6 +34,12 @@ const arg = (name, fallback = '') => {
 const OUT = arg('out', 'public/data/products.json')
 const CHECK = process.argv.includes('--check')
 const APP_DATA = process.env.RAFEEQ_APP_DATA || '/tmp/Rafeeq-native/app/src/main/assets/data'
+// Names the app already carries with a published source, keyed by gtin. The two repositories must show the same
+// product the same way: on 21 Dec 2026 the site said «منتج بدون اسم» for four products the app had named, because the
+// names lived only in the app's own catalogue. This overlay is that answer, and it never overwrites a name with nothing.
+const NAME_OVERLAY = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(root, 'src/data/productNameSources.json'), 'utf8')) } catch { return {} }
+})()
 
 // The product photos that used to sit under public/data/product-images are gone: Ahmed rejected them on 20 Dec 2026
 // («جهينة تبقى لوجو جهينة، مش واحد ماسك علبة عصير»). The mark beside a product is the brand's logo from
@@ -118,13 +124,18 @@ const dropped = { noVerdict: 0, shortBarcodeNoVerdict: 0, codedName: 0 }
 export function isCodeLike(value) {
   const text = String(value || '').trim()
   if (!text) return false
-  if (/^\d+$/.test(text)) return text.length >= 5
-  if (/^\S+@\S+$/.test(text)) return true
+  // One rule for both repositories (21 Dec 2026). A name is a code when it carries no Arabic letter AND is one of:
+  // all digits; an address with no space in it; or a single token of 5+ characters with 2+ digits and 2+ letters and
+  // no lowercase. The lowercase clause is what keeps 750ml a name, and the letter count keeps HYALO4 and B12 names.
+  if (/[\u0600-\u06FF]/.test(text)) return false
+  if (/^\d+$/.test(text)) return true
+  if (/^[^\s@]*@[^\s@]*$/.test(text)) return true
   if (/\s/.test(text)) return false
-  if (!/[A-Za-z]/.test(text) || !/\d/.test(text)) return false
-  if (text.length < 5) return false
   if (/[a-z]/.test(text)) return false
-  return /^[A-Z0-9]+$/.test(text) || /\d{3,}/.test(text)
+  if (text.length < 5) return false
+  const digits = (text.match(/\d/g) || []).length
+  const letters = (text.match(/[A-Za-z]/g) || []).length
+  return digits >= 2 && letters >= 2
 }
 // An empty name is the honest answer: the app draws «منتج بدون اسم» rather than a barcode in the name's place.
 const nameOf = value => {
@@ -153,14 +164,17 @@ for (const row of byKey.values()) {
   }
   let barcode = clean(row.gtin).replace(/^0+/, '')
   if (upcValid(barcode)) { barcode = '0' + barcode; repairedBarcodes++ }
+  const overlay = NAME_OVERLAY[barcode] || {}
   const item = {
     gtin: barcode || 'name:' + slug(row.nameEn || row.name || ''),
     identity: barcode ? 'barcode' : 'brand',
-    name: nameOf(row.name),
-    nameEn: nameOf(row.nameEn || row.name),
+    name: nameOf(overlay.name || row.name),
+    nameEn: nameOf(overlay.nameEn || overlay.name || row.nameEn || row.name),
     brand: String(row.brand || ''),
     classification,
   }
+  const nameSource = overlay.nameSource || row.nameSource
+  if (nameSource) item.nameSource = String(nameSource)
   if (row.parent) item.parent = String(row.parent)
   if (classification === 'listed') {
     // Every listed row carries the page it stands on, whatever its basis: a red «مقاطعة» with an empty sources sheet is
