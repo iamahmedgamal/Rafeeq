@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { entitlementPolicy, entitlementIssues, ENTITLEMENT_BOUNDS, UNWIRED_ENTITLEMENT_KEYS } from '../utils/entitlements'
-import { liveConfiguration, liveNeedsSource, liveSourceIssues, LIVE_SECTION_IDS, LIVE_STATES, stampLiveReview } from '../utils/liveControl'
+import { liveConfiguration, liveCardsWithoutDisabled, liveNeedsSource, liveSourceIssues, LIVE_SECTION_IDS, LIVE_STATES, stampLiveReview } from '../utils/liveControl'
 import { adminApi } from './api'
 import LiveLimitRow from './LiveLimitRow'
 import { liveReadText } from './liveReadState'
@@ -41,10 +41,12 @@ const LIMIT_EFFECTS={
   renewalGraceHours:'مهلة التجديد الموثّق: ساعات بتتضاف مرة واحدة بعد انتهاء Pro لما يتحقق تحويل. صفر بيقفل المهلة خالص.',
   proNoticeFinalDays:'التنبيه الأخير قبل انتهاء Pro، بالأيام. صفر بيشيل التنبيه الأخير ويسيب تنبيه السبعة أيام.'
 }
-const draftOf=(kind,raw)=>{
+// A section the owner cancelled is not offered here either: the screen and the published document must agree, or the
+// dashboard shows a control whose effect never reaches a phone (owner, 21 Dec 2026).
+const draftOf=(kind,raw,disabledTabs=[])=>{
   if(kind==='entitlements')return entitlementPolicy(raw)
   const value=liveConfiguration(raw)||{schemaVersion:1,cards:[],banner:{}}
-  return liveConfiguration({...value,cards:[...value.cards,...LIVE_SECTION_IDS.filter(id=>!value.cards.some(row=>row.id===id)).map(id=>({id}))]})
+  return liveConfiguration({...value,cards:liveCardsWithoutDisabled([...value.cards,...LIVE_SECTION_IDS.filter(id=>!value.cards.some(row=>row.id===id)).map(id=>({id}))],disabledTabs)})
 }
 
 // One remote-control screen, not two pages stacked: the entitlements half renders embedded under the
@@ -56,11 +58,11 @@ function Panel({ embedded, title, children }) {
     : <Card title={title}>{children}</Card>
 }
 
-export default function AdminLiveSettings({ kind, embedded = false, refreshSignal = 0, lang = 'ar' }) {
+export default function AdminLiveSettings({ kind, embedded = false, refreshSignal = 0, lang = 'ar', disabledTabs = [] }) {
   const at = (ar, vars) => adminText(lang, ar, vars)
   const [childRefresh, setChildRefresh] = useState(0)
   const draftKey='rfq_admin_draft_'+kind
-  const [draft,setDraft]=useState(()=>draftOf(kind,null))
+  const [draft,setDraft]=useState(()=>draftOf(kind,null,disabledTabs))
   const [history,setHistory]=useState([])
   const [version,setVersion]=useState(null)
   const [message,setMessage]=useState('')
@@ -68,7 +70,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
   const [busy,setBusy]=useState(false)
   const lock=useRef(false),epoch=useRef(0),historyLock=useRef(false)
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
-  const [loading,setLoading]=useState(true),[historyState,setHistoryState]=useState('loading'),[baseline,setBaseline]=useState(()=>draftOf(kind,null)),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
+  const [loading,setLoading]=useState(true),[historyState,setHistoryState]=useState('loading'),[baseline,setBaseline]=useState(()=>draftOf(kind,null,disabledTabs)),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
   // A read has three outcomes and the fields need all three: still reading, failed, or read. A boolean loading flag
   // cannot say which, so a failed read left the defaults on screen looking like the live values.
   const [readState,setReadState]=useState('loading')
@@ -86,8 +88,8 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
       let saved
       try{saved=JSON.parse(localStorage.getItem(draftKey))}catch{}
       if(request!==epoch.current)return
-      const published=draftOf(kind,result.data())
-      setBaseline(published);setDraft(saved?.version===head?draftOf(kind,saved.value):published);setVersion(head);setReadState('ready')
+      const published=draftOf(kind,result.data(),disabledTabs)
+      setBaseline(published);setDraft(saved?.version===head?draftOf(kind,saved.value,disabledTabs):published);setVersion(head);setReadState('ready')
     }catch{if(request===epoch.current){setMessage(at('تعذر تحميل الإعدادات المنشورة. الحفظ مقفول والمسودة لسه موجودة.'));setReadState('failed')}}finally{if(request===epoch.current)setLoading(false)}
     try {
       const page=await readSettingsVersionPage(kind)

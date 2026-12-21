@@ -6,6 +6,7 @@ import { productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/product
 import { cardsStudio, CARD_PALETTES, CARD_KINDS, CARD_TEMPLATE_LIMIT } from '../src/utils/cardsStudio.js'
 import { normalizeTransitFares } from '../src/utils/transitFarePublication.js'
 import { isValidHttpsUrl, isValidIsoDate } from '../src/utils/dataValidation.js'
+import { liveCardsWithoutDisabled } from '../src/utils/liveControl.js'
 import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
 import { canonicalBrandKey } from '../src/data/brandAliases.js'
 import { randomUUID } from 'node:crypto'
@@ -332,13 +333,26 @@ export async function handlePublishedSettings(req,res) {
       const next={aliases:kind==='brandAliases'?hash:(prior.aliases||''),logos:kind==='brandLogos'?hash:(prior.logos||''),version:id,publishedAt}
       brandDataWrite=partialUpdateWrite(`${root}/settings/brandDataVersion`,next,versionDocument?{updateTime:versionDocument.updateTime}:{exists:false})
     }
-    const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:kind==='profileAssets'?{...normalized,assets:normalized.assets.filter(row=>row.enabled)}:normalized
+    // A cancelled section leaves the published document, not just the dashboard (owner, 21 Dec 2026, from Muse's review
+    // of the live screen). The app reads settings/liveControl itself, so a card left here is a card on every phone no
+    // matter what the dashboard draws. settings/app holds the owner's own list of cancelled tabs and is read here, at the
+    // moment of publishing, rather than trusted from the client.
+    let publishSource=normalized
+    if(kind==='liveControl'&&Array.isArray(normalized?.cards)){
+      stage='read'
+      const appRead=await fetch(`${base}/settings/app`,{headers})
+      if(!appRead.ok&&appRead.status!==404)throw new Error('app settings read '+appRead.status)
+      const appValue=appRead.ok?(fromFsDoc(await appRead.json())||{}):{}
+      const cards=liveCardsWithoutDisabled(normalized.cards,appValue.disabledTabs)
+      publishSource={...normalized,cards,states:Object.fromEntries(cards.filter(row=>row.state).map(row=>[row.id,row.state]))}
+    }
+    const publicValue=kind==='cardTemplates'?{...publishSource,templates:publishSource.templates.filter(row=>row.published)}:kind==='profileAssets'?{...publishSource,assets:publishSource.assets.filter(row=>row.enabled)}:publishSource
     stage='commit'
     const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
       ...(brandDataWrite?[brandDataWrite]:[]),
       ...(restoreDocument?[{verify:restoreDocument.name,currentDocument:{updateTime:restoreDocument.updateTime}}]:[]),
       partialUpdateWrite(`${root}/settings/${kind}`,{...publicValue,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
-      partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:normalized,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),
+      partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:publishSource,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),
       partialUpdateWrite(`${root}/auditLog/${id}`,{action:version?'restore_settings':'publish_settings',detail:kind,ts:publishedAt,by:staff.email},{exists:false})
     ]})})
     if(!result.ok)return res.status(409).json({error:'النشر ما اتأكدش. حدّث الصفحة وحاول تاني.'})

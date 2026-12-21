@@ -1409,7 +1409,7 @@ function AdminSession({s}){
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent lang={lang}/>}
           {tab==='brands'&&can(s,'settings')&&<AdminBrandReference lang={lang}/>}
           {tab==='cairoBusFares'&&can(s,'settings')&&<AdminCairoBusFares lang={lang}/>}
-          {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl" lang={lang}/>}
+          {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl" lang={lang} disabledTabs={disabledTabs}/>}
           {tab==='packs'&&(can(s,'settings')||can(s,'catalog'))&&<AdminPacks publishedBuild={latestBuild} lang={lang}/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements" lang={lang}/>}
           {tab==='hijri'&&can(s,'settings')&&<AdminHijri lang={lang}/>}

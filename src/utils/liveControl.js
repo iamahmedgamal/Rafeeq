@@ -34,6 +34,15 @@ export function liveSourceIssues(draft, baseline) {
   const factualText = row => FIELDS.map(key => text(row?.[key], 400)).filter(value => LIVE_FACTUAL.test(value)).join(' · ')
   return rows.filter(row => liveNeedsSource(row) && !isValidHttpsUrl(row.source) && factualText(row) !== factualText(before.get(row.id))).map(row => row.id)
 }
+// A section the owner cancelled is not a card to hide, it is a card that must not travel (owner, 21 Dec 2026, from
+// Muse's review of the live screen: cancelled sections were still on it). The app reads the published document itself,
+// so anything left in it is on the phone whatever the dashboard draws. `disabledTabs` is the owner's own list of
+// cancelled tabs, and this is the one place that turns it into "not sent".
+export function liveCardsWithoutDisabled(cards, disabledTabs) {
+  const off = new Set(Array.isArray(disabledTabs) ? disabledTabs : [])
+  return (Array.isArray(cards) ? cards : []).filter(row => row && !off.has(row.id))
+}
+
 export function liveConfiguration(raw) {
   if (raw?.schemaVersion !== 1) return null
   const cards = []
