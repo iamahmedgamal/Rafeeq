@@ -20,7 +20,9 @@ test('the row tail carries the query and keeps the end of the address', () => {
 })
 
 test('the abroad row prints the tail beside the host, for the record and the cross-check', () => {
-  const section = page.slice(page.indexOf('data-testid="sources-abroad"'), page.indexOf('data-testid="sources-transit"'))
+  // 21 Dec 2026: the gold, exchange and official-portal sections were added between abroad and transport, so the slice
+  // ends at the next section rather than at transport - the rows this test is about did not change.
+  const section = page.slice(page.indexOf('data-testid="sources-abroad"'), page.indexOf('data-testid="sources-official"'))
   assert.equal((section.match(/urlTail\(r\.url\)/g) || []).length, 2, 'the record page prints its tail')
   assert.equal((section.match(/urlTail\(r\.check\.url\)/g) || []).length, 2, 'the cross-check page prints its tail too')
 })

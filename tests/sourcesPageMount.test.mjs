@@ -68,7 +68,11 @@ test('a service marked noPage never offers its URL as the service page, and neve
 // because the sentence counted the service rows and the other groups but not the products and the brands. It now
 // reads one answer, and that answer counts every section on the page.
 test('the empty sentence waits for the brands too', () => {
-  assert.match(page, /const nothingMatches = shown\.length === 0 && visaShown\.length === 0 && schoolShown\.length === 0 && transitShown\.length === 0 && abroadShown\.length === 0 && govTariffShown\.length === 0 && prodProducts\.length === 0 && prodBrands\.length === 0/, 'every section counts, brands included')
+  // 21 Dec 2026: the sentence gained the gold and exchange sections, so this asks the rule - every section on the page
+  // is named in it - instead of pinning the line that happened to be there.
+  const line = page.match(/const nothingMatches = [^\n]+/)[0]
+  for (const section of ['shown', 'visaShown', 'schoolShown', 'transitShown', 'abroadShown', 'goldShown', 'fxShown', 'govTariffShown', 'prodProducts', 'prodBrands'])
+    assert.ok(line.includes(section + '.length === 0'), section + ' is counted in the empty sentence')
   assert.ok(page.includes('{nothingMatches && <p data-testid="sources-empty">'), 'the sentence reads that one answer')
   assert.equal(page.split('shown.length === 0').length - 1, 1, 'and no second copy of the test is left to drift')
 })

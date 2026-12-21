@@ -7,20 +7,22 @@ import { readFileSync } from 'node:fs'
 const gold = readFileSync(new URL('../src/components/LocalGold.jsx', import.meta.url), 'utf8')
 const abroad = readFileSync(new URL('../src/components/Abroad.jsx', import.meta.url), 'utf8')
 
-test('the gold source link prints the host and is 44px tall', () => {
-  assert.match(gold, /className="inline-flex min-h-11 items-center text-xs text-slate-500 underline/)
-  assert.match(gold, /\{sourceHost\(LOCAL_GOLD_SOURCE\)\}/)
+// 21 Dec 2026 (Ahmed): the gold card's link left the screen for the sources page, so this test asks the rule that still
+// holds there - the card names the host as text, never a bare name, and the page carries the link.
+test('the gold card names its host as text and the page carries the link', () => {
+  assert.match(gold, /\{sourceHost\(LOCAL_GOLD_SOURCE\)\}/, 'the card prints the domain it read')
   assert.match(gold, /const sourceHost=url=>\{try\{return new URL\(url\)\.hostname/)
+  assert.doesNotMatch(gold, /href=\{LOCAL_GOLD_SOURCE\}/, 'and no longer links it beside the quote')
 })
 
 test('the bank comparison link prints the host it goes to', () => {
   assert.match(abroad, /href="https:\/\/geneh\.app\/en\/rates"[^>]*>\{trEn\('كل البنوك على جنيه', lang\)\} · <bdi dir="ltr">geneh\.app<\/bdi>/)
 })
 
-test('no source link in the two screens is a bare name only', () => {
-  // The exchange line builds its host from the URL it links to. The embassy line left the screen for the sources
-  // page (Ahmed, 9 Dec), so there is no bare-name link left to guard there.
-  assert.match(abroad, /\{sourceHost\(rates\.sourceUrl\)\?<> · <bdi dir="ltr">\{sourceHost\(rates\.sourceUrl\)\}<\/bdi><\/>\:null\}/)
+test('no source line in the two screens is a bare name only', () => {
+  // The exchange line still names the host it read from, now as text rather than as a link (21 Dec 2026: the link moved
+  // to the sources page). The embassy line left the screen entirely on 9 Dec.
+  assert.match(abroad, /\{sourceHost\(rates\.sourceUrl\) \|\| '—'\}/, 'the rate line prints the domain it read')
   assert.equal(abroad.includes('new URL(cur.url).hostname'), false, 'the embassy source line is gone, not shortened')
 })
 
