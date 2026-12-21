@@ -448,6 +448,7 @@ export default async function handler(req, res) {
           warn: (...parts) => console.error(...parts)
         })
       }
+    }
     if (AI_RESPONSE_CACHE.size > 150) { const first = AI_RESPONSE_CACHE.keys().next().value; if (first) AI_RESPONSE_CACHE.delete(first) }
     AI_RESPONSE_CACHE.set(cacheKey, { answer, ts: Date.now() })
     await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: false, cacheHit: false, reason: gOut.model || 'gemini', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
