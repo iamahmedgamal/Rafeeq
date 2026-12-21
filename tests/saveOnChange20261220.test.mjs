@@ -27,7 +27,7 @@ test('a change uploads its own collection at once, with no other collection touc
   assert.equal(calls[0].only, 'expenses', 'one collection, not the whole pass')
 })
 
-test('two changes in flight share one upload, and the next one starts after it lands', async () => {
+test('two changes in flight: the second is not folded into the upload in flight, it gets its own upload after it lands', async () => {
   let resolveFirst
   const calls = []
   const run = args => { calls.push(args); return calls.length === 1 ? new Promise(r => { resolveFirst = r }) : Promise.resolve({ ok: true }) }
@@ -35,11 +35,15 @@ test('two changes in flight share one upload, and the next one starts after it l
   const a = saveNow('expenses')
   await Promise.resolve()
   const b = saveNow('expenses')
-  assert.equal(calls.length, 1, 'the second change folds into the run already in flight')
+  assert.equal(calls.length, 1, 'no second upload starts while the first is still in flight')
   resolveFirst({ ok: true })
   await Promise.all([a, b])
   await saveNow('expenses')
-  assert.equal(calls.length, 2, 'and the next change runs again')
+  // Three, not two: the contract changed on purpose. A change that arrives during an upload is not folded into it,
+  // because folding it lost the edit when the run had already read the data. It marks the upload dirty and a second
+  // upload starts once the one in flight lands - the second change is not dropped, it is deferred.
+  // «التغيير اللي بيوصل أثناء رفع مش بيتطوى لأنه بيضيع؛ بيدخل رفعة تانية بعدها.»
+  assert.equal(calls.length, 3, 'the change made during the upload runs again after it lands, then the third change runs')
 })
 
 test('the expenses change event is what fires the save', async () => {
