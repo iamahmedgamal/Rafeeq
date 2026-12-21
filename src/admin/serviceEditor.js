@@ -112,12 +112,7 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  // would rewrite a sourced row. The price is the last segment, the label is everything before it.
  const fees=feeLines.map((line,index)=>{const split=line.lastIndexOf(':');if(split<1||!line.slice(split+1).trim())throw Error(T(lang,'كل رسم لازم يكون البند:السعر، من غير سطر ناقص.','Every fee must be item:price, no incomplete line.'))
  const label=line.slice(0,split).trim(),price=line.slice(split+1).trim(),old=pricedBaseline[index]
- // 21 Dec 2026 (Ahmed): a preserved row keeps its own state, but a row that has none must not come back stateless - an
- // amount with no badge and no sentence reads exactly like a verified price. Every state the screen knows is spelled
- // out here; anything else falls back to the one honest default.
- const KEPT_STATES=['current','stale_read','archived','not_published','no_fee_by_nature','unreadable','reported','undated','conflict','unconfirmed']
- const keptState=old=>KEPT_STATES.includes(old?.state)?old.state:'unconfirmed'
- return old&&old.label===label&&String(old.price)===price?{...old,state:keptState(old)}:{...(old?.label===label?old:{}),label,price,state:keptState(old)} })
+ return old&&old.label===label&&String(old.price)===price?{...old}:{...(old?.label===label?old:{}),label,price,state:'unconfirmed'} })
  // A verdict row is a claim, so it is authored here in its own fields: a label, the sentence a person will read, and a
  // source someone can open. Without all three it is not written at all - a verdict with no source is an opinion, and a
  // verdict with no sentence is a blank where the user expects an answer.
