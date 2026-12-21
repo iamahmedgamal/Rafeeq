@@ -37,6 +37,12 @@ const APP_DATA = process.env.RAFEEQ_APP_DATA || '/tmp/Rafeeq-native/app/src/main
 // Names the app already carries with a published source, keyed by gtin. The two repositories must show the same
 // product the same way: on 21 Dec 2026 the site said «منتج بدون اسم» for four products the app had named, because the
 // names lived only in the app's own catalogue. This overlay is that answer, and it never overwrites a name with nothing.
+// Brand corrections the catalog agent verified against a published page, keyed by gtin: the row carried the wrong
+// brand (دانجو is دانون, Beyti bee is بيتي, ريتاج is الريتاج), and a wrong brand is a wrong verdict. The correction is
+// applied before the brand reference is looked up, so the verdict follows the right brand instead of the wrong one.
+const BRAND_FIXES = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(root, 'src/data/productBrandFixes.json'), 'utf8')) } catch { return {} }
+})()
 const NAME_OVERLAY = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(root, 'src/data/productNameSources.json'), 'utf8')) } catch { return {} }
 })()
@@ -152,7 +158,9 @@ const upcValid = code => {
   return (10 - (sum % 10)) % 10 === Number(code[11])
 }
 for (const row of byKey.values()) {
-  const reference = findBrandReference(row.brand)
+  const fix = BRAND_FIXES[clean(row.gtin).replace(/^0+/, '')]
+  const brand = String((fix && fix.brand) || row.brand || '')
+  const reference = findBrandReference(brand)
   let classification = 'unlisted'
   if (reference) {
     const tone = brandCardPresentation(reference).tone
@@ -170,9 +178,10 @@ for (const row of byKey.values()) {
     identity: barcode ? 'barcode' : 'brand',
     name: nameOf(overlay.name || row.name),
     nameEn: nameOf(overlay.nameEn || overlay.name || row.nameEn || row.name),
-    brand: String(row.brand || ''),
+    brand,
     classification,
   }
+  if (fix && fix.source) item.brandFixSource = String(fix.source)
   const nameSource = overlay.nameSource || row.nameSource
   if (nameSource) item.nameSource = String(nameSource)
   if (row.parent) item.parent = String(row.parent)

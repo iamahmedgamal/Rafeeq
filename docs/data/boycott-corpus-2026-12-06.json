@@ -23981,6 +23981,7 @@
   {
    "id": "BX237-003",
    "name": "Huggies (Egypt)",
+   "aliases": ["هجيز"],
    "bo": "yes",
    "owner": "Kimberly-Clark (USA)",
    "action": "retire",
@@ -24289,6 +24290,7 @@
   {
    "id": "BX239-003",
    "name": "Durex (Egypt)",
+   "aliases": ["دوريكس"],
    "bo": "yes",
    "owner": "Reckitt Benckiser (UK)",
    "action": "retire",
@@ -24493,9 +24495,7 @@
   {
    "id": "BX240-002",
    "name": "Kellogg's (cereals, Egypt)",
-   "aliases": [
-    "Kellogg's"
-   ],
+   "aliases": ["Kellogg's", "كلوقز"],
    "bo": "yes",
    "owner": "Kellanova (Kellogg joint venture in Egypt)",
    "action": "retire",
@@ -24562,9 +24562,7 @@
   {
    "id": "BX240-005",
    "name": "Johnson's Baby (Egypt)",
-   "aliases": [
-    "Johnson's Baby"
-   ],
+   "aliases": ["Johnson's Baby", "جونسون"],
    "bo": "yes",
    "owner": "Kenvue (USA)",
    "action": "retire",
@@ -25493,10 +25491,8 @@
   {
    "id": "BX245-004",
    "name": "Centrum (Egypt)",
-   "aliases": [
-    "Centrum",
-    "سنتروم"
-   ],
+   "aliases": ["Centrum",
+    "سنتروم", "سينتروم"],
    "bo": "yes",
    "owner": "Haleon (UK)",
    "action": "retire",
@@ -25649,9 +25645,7 @@
   {
    "id": "BX245-009",
    "name": "Lenor (Egypt)",
-   "aliases": [
-    "Lenor"
-   ],
+   "aliases": ["Lenor", "لاينور"],
    "bo": "yes",
    "owner": "Procter & Gamble (USA)",
    "action": "retire",
@@ -48843,7 +48837,7 @@
     "old_checkedAt": "2026-11-30",
     "old_source": "https://en.wikipedia.org/wiki/White_Castle_(restaurant)"
    },
-   "aliases": [],
+   "aliases": ["وايت كاسل"],
    "tierSource": "transcript",
    "display": "White Castle",
    "sourceGrade": "company-own-page + encyclopedia entry",
@@ -53370,7 +53364,7 @@
    "id": "BX601-047",
    "name": "LAKANTO",
    "display": "LAKANTO",
-   "aliases": [],
+   "aliases": ["لاكانتو"],
    "bo": "yes",
    "owner": "Lakanto (USA)",
    "action": "add",
@@ -53937,7 +53931,7 @@
    "id": "BX601-074",
    "name": "LOS PINOS",
    "display": "LOS PINOS",
-   "aliases": [],
+   "aliases": ["لوس بينوس"],
    "bo": "yes",
    "owner": "Venus Group Food Stuff Trading (UAE)",
    "action": "add",
@@ -56280,7 +56274,7 @@
    "id": "BX541-029",
    "name": "Cantu",
    "display": "Cantu",
-   "aliases": [],
+   "aliases": ["كانتو"],
    "bo": "yes",
    "owner": "Arthēa (Parfums de Coeur, Ltd.), White Plains, New York, USA",
    "action": "add",
@@ -57526,7 +57520,7 @@
    "id": "BX541-039",
    "name": "Hipro",
    "display": "Hipro",
-   "aliases": [],
+   "aliases": ["هاي برو"],
    "bo": "yes",
    "owner": "Danone Egypt (Danone S.A., France)",
    "action": "add",
