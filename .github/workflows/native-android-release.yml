@@ -290,16 +290,15 @@ jobs:
       # The Play channel needs a bundle, not an APK: Play rejects an APK for a new upload and the AAB is what
       # carries the same code to the Alpha track. Built and signed here, with the same key and the same
       # certificate check as the APK - an AAB signed with anything else is refused before it can be uploaded.
-      - name: Assemble the release AAB for the chosen channel
+      - name: Assemble the Play bundle
         working-directory: native
-        env:
-          VARIANT: ${{ inputs.variant }}
         run: |
           set -euo pipefail
-          case "$VARIANT" in
-            play) gradle :app:bundlePlayRelease --stacktrace ;;
-            *) gradle :app:bundleWebsiteRelease --stacktrace ;;
-          esac
+          # Always the PLAY flavour, whatever the APK channel is. The two channels are different flavours of the
+          # same app (Play Billing and no self-update on play; the website build on the other side), so a
+          # website bundle is not a Play artifact and must never be uploaded to a Play track. One run therefore
+          # produces the channel's APK and the Play AAB together, which is what the Alpha upload needs.
+          gradle :app:bundlePlayRelease --stacktrace
 
       - name: Sign the AAB with the published key, then verify the certificate
         id: aab
@@ -310,19 +309,18 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASS }}
           STORE: ${{ steps.keystore.outputs.store }}
           EXPECTED: ${{ inputs.expect_signer_sha256 }}
-          VARIANT: ${{ inputs.variant }}
         run: |
           set -euo pipefail
-          case "${VARIANT:-website}" in
-            play) flavour=play ;;
-            *) flavour=website ;;
-          esac
-          built=$(ls app/build/outputs/bundle/${flavour}Release/*.aab | head -1)
+          built=$(ls app/build/outputs/bundle/playRelease/*.aab | head -1)
           test -s "$built"
           version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
-          suffix=""
-          if [ "${VARIANT:-website}" = "play" ]; then suffix="-play"; fi
-          out="$RUNNER_TEMP/rafeeq-native-${version}-${flavour}${suffix}.aab"
+          # The Play channel's versionCode is playVersionCode + 1 (the single source the app itself uses), and it
+          # must be ahead of the Play build already on the store: a repeated number is accepted by Play and then
+          # reaches nobody. Printed and refused here, before anything is signed.
+          play_base=$(sed -n 's/^val playVersionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)
+          code=$((play_base + 1))
+          echo "play bundle: versionName $version, versionCode $code (playVersionCode $play_base + 1)"
+          out="$RUNNER_TEMP/rafeeq-native-${version}-play-build${code}.aab"
           cp "$built" "$out"
           # The bundle is a jar: sign it with the same key apksigner uses for the APK, then read the certificate
           # back out of the signed file. Gradle produced it unsigned (the app declares no signingConfig).
@@ -344,10 +342,12 @@ jobs:
             echo "bytes=$bytes"
             echo "signer=$actual"
             echo "version=$version"
+            echo "build=$code"
+            echo "channel=play"
           } >> "$GITHUB_OUTPUT"
           {
             echo "### $(basename "$out")"
-            echo "- versionName \`$version\`, channel \`${flavour}\`"
+            echo "- versionName \`$version\`, channel \`play\`, versionCode \`$code\`"
             echo "- size $bytes bytes ($(( bytes / 1048576 )) MiB)"
             echo "- sha256 \`$(cut -d' ' -f1 "$out.sha256")\`"
             echo "- signer \`$actual\`"
