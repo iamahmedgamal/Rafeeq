@@ -18,7 +18,6 @@ const LEGACY_AR_ONLY = [
   'AvatarSvg.jsx',
   'BrandMark.jsx',
   'BrandReference.jsx',
-  'EnrDatedSamples.jsx',
   'NotificationHealth.jsx',
   'ProGate.jsx',
   'RankInsignia.jsx',

@@ -22,7 +22,9 @@ test('the silent early return is still there as the last line of defence', () =>
 
 test('no new copy was added: the same three outcomes still answer', () => {
   const src = read('src/App.jsx')
-  assert.ok(src.includes('إرسال</button>'), 'the button still says إرسال')
+  // The words are unchanged; on 21 Dec the button's copy moved through homeProfileText so the English build can
+  // read it, so the pin follows the call instead of the raw literal.
+  assert.ok(src.includes('homeProfileText(lang, "إرسال")}'), 'the button still says إرسال')
   assert.ok(src.includes('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.'), 'the success line is unchanged')
   assert.ok(src.includes('وصلت لحد البلاغات المتاح النهارده.'), 'the quota line is unchanged')
   assert.ok(src.includes('مقدرناش نوصّل البلاغ دلوقتي.'), 'the failure line is unchanged')
