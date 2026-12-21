@@ -48,7 +48,7 @@ export function Button({ variant = 'secondary', size = 'md', className = '', ...
     ghost: 'text-nile hover:bg-nile/5 disabled:bg-slate-100 disabled:text-slate-700 dark:text-slate-200 dark:hover:bg-white/5 dark:disabled:bg-night dark:disabled:text-slate-200',
     danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300 dark:disabled:border-night-line dark:disabled:bg-night dark:disabled:text-slate-200'
   }[variant]
-  const s = size === 'sm' ? 'min-h-11 px-3 py-2 text-xs sm:min-h-8 sm:py-1' : 'min-h-11 px-3.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5'
+  const s = size === 'sm' ? 'min-h-12 px-3 py-2 text-xs' : 'min-h-12 px-4 py-2 text-[13px]'
   return <button type="button" className={cx('inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-100', v, s, className)} {...p} />
 }
 
@@ -303,7 +303,7 @@ export function Segmented({ value, onChange, options }) {
   return (
     <div className="inline-flex rounded-xl border border-line bg-paper p-1 dark:border-night-line dark:bg-night" role="group">
       {options.map(([k, l]) => (
-        <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)} className={cx('min-h-11 rounded-md px-3 py-1.5 text-xs font-semibold transition sm:min-h-9', value === k ? 'bg-white text-nile shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
+        <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)} className={cx('min-h-12 rounded-md px-3 py-2 text-xs font-semibold transition', value === k ? 'bg-white text-nile shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
       ))}
     </div>
   )

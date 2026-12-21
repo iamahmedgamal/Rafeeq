@@ -88,7 +88,7 @@ html .rf-admin-shell.rf-admin-gate.rf-admin-gate {
 
 /* Group heads and rows: 44px targets, readable labels, one clear active state. */
 .rf-admin-shell .rf-admin-sidebar .rf-nav-group-head {
-  min-height: 44px;
+  min-height: 48px;
   border-radius: 9px;
   color: rgb(189 229 217 / .80) !important;
   letter-spacing: 0;
@@ -96,7 +96,7 @@ html .rf-admin-shell.rf-admin-gate.rf-admin-gate {
 .rf-admin-shell .rf-admin-sidebar .rf-nav-group-head:hover { color: #fff !important; background: rgb(255 255 255 / .06) !important; }
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list { gap: 3px; }
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button {
-  min-height: 44px;
+  min-height: 48px;
   padding: 9px 12px;
   gap: 10px;
   border-radius: 10px;
@@ -173,7 +173,7 @@ html.dark .rf-admin-shell.rf-admin-shell header.sticky {
   box-shadow: 0 14px 34px -28px rgb(0 0 0 / .8);
 }
 .rf-admin-shell header.sticky button {
-  min-height: 44px;
+  min-height: 48px;
   min-width: 44px;
   border-radius: 10px;
 }
@@ -189,7 +189,7 @@ html.dark .rf-admin-shell.rf-admin-shell header.sticky {
 .rf-admin-shell .rf-admin-page-header {
   position: relative;
   overflow: hidden;
-  padding: 22px 24px !important;
+  padding: 24px !important;
   border-radius: 18px !important;
   border: 1px solid rgb(var(--c-line)) !important;
   background: linear-gradient(120deg, rgb(189 229 217 / .55), #fff 64%) !important;
@@ -242,7 +242,7 @@ html.dark .rf-admin-shell.rf-admin-shell .rf-admin-page-header {
   border-color: rgb(var(--c-night-line));
   box-shadow: 0 16px 36px -30px rgb(0 0 0 / .85) !important;
 }
-.rf-admin-shell .rf-a-card > header { padding: 14px 18px !important; }
+.rf-admin-shell .rf-a-card > header { padding: 16px !important; }
 .rf-admin-shell h2.rf-card-title { font-size: 16px !important; font-weight: 700 !important; }
 .rf-admin-shell .rf-card-sub { font-size: 12px !important; line-height: 1.65; color: #546C70 !important; }
 .dark .rf-admin-shell .rf-card-sub,
@@ -257,7 +257,7 @@ html.dark .rf-admin-shell.rf-admin-shell .rf-admin-page-header {
   position: relative;
   overflow: hidden;
   min-height: 116px;
-  padding: 18px;
+  padding: 16px;
   border-radius: 16px;
 }
 .rf-admin-shell .rf-a-stat::before {
@@ -318,8 +318,8 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 .rf-admin-shell .rf-admin-main thead th button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
+  gap: 8px;
+  min-height: 48px;
   padding-inline: 6px;
   margin-inline: -6px;
   border-radius: 8px;
@@ -328,7 +328,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 
 /* ---------- forms & buttons ---------- */
 .rf-admin-shell input:not([type="checkbox"]):not([type="radio"]),
-.rf-admin-shell select { min-height: 44px; }
+.rf-admin-shell select { min-height: 48px; }
 .rf-admin-shell input,
 .rf-admin-shell select,
 .rf-admin-shell textarea {
@@ -369,7 +369,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   box-shadow: 0 10px 22px -14px rgb(15 118 110 / .8);
 }
 .rf-admin-shell .rf-admin-main button.bg-brand:hover:not(:disabled) { filter: brightness(1.06); }
-.rf-admin-shell .rf-admin-subtabs button { min-height: 44px; border-radius: 10px; }
+.rf-admin-shell .rf-admin-subtabs button { min-height: 48px; border-radius: 10px; }
 
 /* ---------- charts ---------- */
 .rf-admin-shell .rf-admin-main figure { margin: 0; }
@@ -394,12 +394,12 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 @media (pointer: coarse) {
   .rf-admin-shell button,
   .rf-admin-shell [role="button"],
-  .rf-admin-shell select { min-height: 44px; }
+  .rf-admin-shell select { min-height: 48px; }
   /* Width too: icon buttons that shrink to 36px from sm: up (sidebar sign-out)
      stayed 36 wide on a coarse-pointer tablet even with the height floor. */
   .rf-admin-shell button,
   .rf-admin-shell [role="button"] { min-width: 44px; }
-  .rf-admin-shell .rf-admin-main thead th button { min-height: 44px; }
+  .rf-admin-shell .rf-admin-main thead th button { min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rf-admin-shell *,
@@ -438,7 +438,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 .rf-admin-shell .rf-a-card, .rf-admin-shell .rf-admin-card { border-radius: 14px !important; box-shadow: none !important; }
 .rf-admin-shell .rf-a-card > header { padding: 12px 16px !important; }
 .rf-admin-shell .rf-a-stat { min-height: 96px; padding: 14px 16px; border-radius: 14px; }
-.rf-admin-shell .rf-admin-main button { min-height: 44px; border-radius: 10px; }
+.rf-admin-shell .rf-admin-main button { min-height: 48px; border-radius: 10px; }
 .rf-admin-shell .rf-admin-main th, .rf-admin-shell .rf-admin-main td { padding: 10px 14px !important; vertical-align: middle; }
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list { gap: 2px; }
 .rf-admin-shell .rf-admin-sidebar ul.rf-nav-list > li > button { padding: 8px 12px; }
@@ -449,7 +449,7 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 }
 .rf-admin-shell .rf-admin-main :focus-visible { scroll-margin-top: 76px; }
 @media (pointer: coarse) {
-  .rf-admin-shell .rf-admin-main a, .rf-admin-shell .rf-admin-main label { min-height: 44px; }
+  .rf-admin-shell .rf-admin-main a, .rf-admin-shell .rf-admin-main label { min-height: 48px; }
   .rf-admin-shell .rf-admin-main a { display: inline-flex; align-items: center; }
 }
 .rf-admin-shell .rf-admin-main .text-slate-500 { color: #4E666A !important; }
