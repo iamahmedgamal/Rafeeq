@@ -89,31 +89,34 @@ test('one operator at a time lands in the index, with a mark the next run can re
   const { join } = await import('node:path')
   const { writeWebShape } = await import('../scripts/transport-fetch.mjs')
   const dir = await mkdtemp(join(tmpdir(), 'rafeeq-web-'))
+  // The day is today, not a written one: the writer drops a day that has passed before it saves the index (the rule
+  // that keeps a stale travel day off the site), so a pinned 2026-12-20 made this test fail the morning after.
+  const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
   const row = (operator, origin) => ({
     id: `${operator}-${origin}`, operator, originAr: origin, destinationAr: 'المعادي',
-    serviceClass: 'Economy', earliestDeparture: '2026-12-20T07:30', priceTravelDate: '2026-12-20',
-    priceFetchedAt: '2026-12-20', startFrom: 120,
+    serviceClass: 'Economy', earliestDeparture: `${day}T07:30`, priceTravelDate: day,
+    priceFetchedAt: day, startFrom: 120,
   })
 
-  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة'), row('gobus', 'المنصورة')], '2026-12-20', { key: 'gobus', rows: 2, done: true })
-  await writeWebShape(dir, 'bus', '2026-12-20', [row('superjet', 'الجيزة')], '2026-12-20', { key: 'superjet', rows: 1, done: true })
+  await writeWebShape(dir, 'bus', day, [row('gobus', 'الجيزة'), row('gobus', 'المنصورة')], day, { key: 'gobus', rows: 2, done: true })
+  await writeWebShape(dir, 'bus', day, [row('superjet', 'الجيزة')], day, { key: 'superjet', rows: 1, done: true })
 
   const index = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
-  const day = index.buses.sets['2026-12-20']
-  assert.equal(day.origins.length, 3, 'the second operator replaced the first operator’s origins')
-  assert.equal(day.total, 3)
-  assert.deepEqual(Object.keys(sourcesAlreadyRead(index, '2026-12-20')).sort(), ['gobus', 'superjet'])
+  const written = index.buses.sets[day]
+  assert.equal(written.origins.length, 3, 'the second operator replaced the first operator’s origins')
+  assert.equal(written.total, 3)
+  assert.deepEqual(Object.keys(sourcesAlreadyRead(index, day)).sort(), ['gobus', 'superjet'])
 
   // A re-read of one operator rewrites only its own files: a day's files must add up to the day's total.
   const before = await readdir(join(dir, 'transportPrices', 'bus'))
   assert.equal(before.filter(f => f.includes('-gobus-')).length, 2, 'one chunk file per origin, per operator')
-  await writeWebShape(dir, 'bus', '2026-12-20', [row('gobus', 'الجيزة')], '2026-12-20', { key: 'gobus', rows: 1, done: true })
+  await writeWebShape(dir, 'bus', day, [row('gobus', 'الجيزة')], day, { key: 'gobus', rows: 1, done: true })
   const after = await readdir(join(dir, 'transportPrices', 'bus'))
   assert.equal(after.filter(f => f.includes('-gobus-')).length, 1, 'a stale chunk file was left behind')
   assert.equal(after.filter(f => f.includes('-superjet-')).length, 1, 'another operator’s chunk was touched')
   const reread = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
-  assert.equal(reread.buses.sets['2026-12-20'].origins.length, 2)
-  assert.equal(reread.buses.sets['2026-12-20'].total, 2)
+  assert.equal(reread.buses.sets[day].origins.length, 2)
+  assert.equal(reread.buses.sets[day].total, 2)
 })
 
 test('a long operator checkpoints while it is still reading, not only when it finishes', () => {
