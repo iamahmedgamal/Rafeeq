@@ -17,7 +17,10 @@ if (!manifestPath) {
 }
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' })
+// 462 is the owner's decision (21 Dec 2026): he is on 462, and anyone at or below it is told to update rather than
+// invited. It is a floor, not a version - the release itself still comes from the manifest.
+const MIN_SUPPORTED_BUILD = Number(process.env.MIN_SUPPORTED_BUILD || 462)
+const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode: 'mandatory', minSupportedBuild: MIN_SUPPORTED_BUILD })
 
 const sa = (() => { try { return getServiceAccount() } catch { return null } })()
 if (!sa || !sa.project_id) {
