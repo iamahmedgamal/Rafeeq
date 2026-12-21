@@ -178,6 +178,20 @@ if (RUNNING) {
     return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
   }
   for (const origin of next.trains?.origins || []) if (origin?.file) origin.sha256 = stamp(origin.file)
+  // Buses are minified the same way, so a bus day's hash has to come from the bundle's own bytes too. Copying the
+  // published hash across described a file that is not in the APK: 21 Dec 2026, every one of the 48 bus hashes in
+  // src/data pointed at the pretty-printed public file (465,909 bytes) while the bundle carried 409,655 bytes of the
+  // same rows, and nothing noticed until a reader compared them.
+  const stampBus = name => {
+    const file = path.join(DST_DIR, 'bus', name)
+    return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
+  }
+  for (const set of Object.values(next.buses?.sets || {})) {
+    for (const origin of set?.origins || []) if (origin?.file) origin.sha256 = stampBus(origin.file)
+  }
+  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) {
+    for (const origin of set?.origins || []) if (origin?.file) origin.sha256 = stampBus(origin.file)
+  }
   // Both descriptions of every day travel with the bundle, and they are one record: trimming one copy and leaving the
   // other would ship a bundle whose day says two different things depending on who reads it. After the stamping, not
   // before it: the bundled chunks are different bytes from the published ones, so a sha256 written into the dated copy
