@@ -366,6 +366,12 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "يمكن تقصد": "Did you mean",
   "باقي المنتجات {count}": "More products {count}",
   "معندناش معلومات كفاية عن المنتج ده لسه. جرّب اسم تاني أو امسح الفلاتر.": "We do not have enough information about this product yet. Try another name or clear the filters.",
+  "الباركود ده مش موجود في الدليل لسه — مفيش سجل موثق عندنا عنه.": "This barcode is not in the directory yet — we have no documented record of it.",
+  "منتجات معندناش معلومات كفاية لتحديد موقفها، فمش بنحط عليها أي حكم. (الاسم والباركود والعلامة) فيها معلومات من ": "Products we don't have enough information to classify carry no verdict at all. (Name, barcode, brand) contain information from ",
+  "التغطية جزئية، وغياب الحكم على منتج مش حكم بالمقاطعة أو عدمها.": "Coverage is partial, and having no verdict on a product is not a ruling for or against a boycott.",
+  "مش مقاطعة": "Not boycotted",
+  "{count} رسالة": "{count} messages",
+  "مالوش حكم = لسه ما قيّمناهوش.": "No verdict means we have not assessed it yet.",
 }
 
 export function productsSearchAssistantText(lang, ar, values = {}) {

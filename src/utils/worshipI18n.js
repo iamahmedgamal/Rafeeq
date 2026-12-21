@@ -641,6 +641,15 @@ export const EN_WORSHIP_CHROME = {
   "من 604 (": "of 604 (",
   "من مصحف المدينة...": "from the Madinah Mushaf...",
   "وقت العصر —": "Asr time -",
+  "الأذان": "Adhan",
+  "اقرأ أذكار النوم، وتوضأ قبل ما تنام.": "Read the sleep remembrances and make wudu before you sleep.",
+  "الصلاة على النبي ﷺ يوم الجمعة": "Blessings on the Prophet ﷺ on Friday",
+  "أكثِر من الصلاة على النبي ﷺ والدعاء.": "Send more blessings on the Prophet ﷺ and make du'a.",
+  "لو عندك مشوار مصلحة حكومية، راجع أوراقه وخطواته من رفيق.": "If you have a government errand, check its papers and steps in Rafeeq.",
+  "الصلاة الجاية: {label}": "Next prayer: {label}",
+  "الجدولة فشلت: {reason}": "Scheduling failed: {reason}",
+  "آخر جدولة: {time} — {count} منبه، {days} يوم، والأذان المسجّل على {adhan} منهم.": "Last scheduled: {time} - {count} alarms over {days} days, with the recorded adhan on {adhan} of them.",
+  "({n} منهم مش دقيقين لأن إذن المنبهات الدقيقة مرفوض.)": "({n} of them are not exact because the exact-alarm permission is denied.)",
 }
 
 export function worshipText(lang, ar, values = {}) {

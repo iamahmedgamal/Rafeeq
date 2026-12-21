@@ -304,6 +304,21 @@ export const EN_PRO_TRAVEL_CHROME = {
   "أمريكا": "United States",
   "عمان": "Oman",
   "الدول وعملاتها": "Countries and their currencies",
+  "تعذّر تأكيد السعر. راجع الاتصال وجرّب تاني.": "Could not confirm the price. Check your connection and retry.",
+  "الأسعار اتغيرت. راجع الباقة والإيصال قبل الإرسال.": "Prices changed. Review your plan and receipt before submitting.",
+  "اختار الباقة وحوّل المبلغ على إنستاباي أو باي بال. بنفعّل حسابك بعد ما نتأكد من التحويل.": "Choose a plan and transfer the amount via InstaPay or PayPal. We activate your account after we verify the transfer.",
+  "1 · اختر الباقة": "1 · Choose a plan",
+  "2 · ادفع بالطريقة اللي تناسبك": "2 · Pay the way that suits you",
+  "3 · ارفع صورة التحويل": "3 · Upload the transfer screenshot",
+  "الصورة جاهزة": "Image ready",
+  "من غير صورة": "No image yet",
+  "هتبعت: {summary}": "Sending: {summary}",
+  "اختار صورة": "Choose an image",
+  "اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية. حالة الطلب بتظهر في «باقات Pro» أول ما تفتح التطبيق.": "Payment request ({requestId}) was recorded for review. Review is manual; the request's status shows in the Pro packages screen as soon as you open the app.",
+  "طلب تفعيل Pro": "Pro activation request",
+  "صورة التحويل {v}": "Transfer screenshot {v}",
+  "{v} ك.ب": "{v} KB",
+  "يعادل ${amount} شهريًا": "≈ ${amount}/month",
 }
 
 export function proTravelText(lang, ar, values = {}) {
