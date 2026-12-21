@@ -268,7 +268,10 @@ def write_index(repo, idx_path, idx, rows, origins, travel_date, read_date, note
     if fetched_at_iso:
         meta["sets"]["buses"]["fetchedAtIso"] = fetched_at_iso
     meta["sets"]["busesByDate"] = {travel_date: meta["sets"]["buses"]}
-    meta["travelDateBuses"] = travel_date
+    # 21 Dec 2026: this line wrote the run day here while transport-fetch.mjs wrote the widest day, so the published
+    # file carried two answers and the app reads the older field. The scalar pair belongs to refreshIndexNotes, which
+    # copies it from meta.sets.buses - one day, one home.
+    # meta["travelDateBuses"] = travel_date
     meta["fetchedAtBuses"] = read_date
     with open(idx_path, "w", encoding="utf-8") as fh:
         fh.write(json.dumps(idx, ensure_ascii=False, indent=1))

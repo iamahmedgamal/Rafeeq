@@ -221,4 +221,13 @@ if (problems.length) {
   console.error(JSON.stringify(summary))
   process.exit(1)
 }
+// 21 Dec 2026: the scalar pair and the set header named two different days, and nothing compared them - a field with
+// no reader has no guard. The header is the truth; this fails if the scalar ever disagrees with it again.
+const indexFile = readJson('public/data/transport-prices.index.json')
+const busHeaderDay = indexFile?.meta?.sets?.buses?.travelDate
+if (busHeaderDay && indexFile?.meta?.travelDateBuses && indexFile.meta.travelDateBuses !== busHeaderDay) {
+  console.error(`travelDateBuses ${indexFile.meta.travelDateBuses} disagrees with sets.buses.travelDate ${busHeaderDay}`)
+  process.exit(1)
+}
+
 console.log('transport snapshot ok ' + JSON.stringify(summary))
