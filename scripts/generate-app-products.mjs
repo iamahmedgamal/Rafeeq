@@ -185,6 +185,13 @@ for (const row of byKey.values()) {
   const nameSource = overlay.nameSource || row.nameSource
   if (nameSource) item.nameSource = String(nameSource)
   if (row.parent) item.parent = String(row.parent)
+  // A verdict is a claim either way, so both directions carry the page it stands on: a «مقاطعة» with no source and a
+  // «مش مقاطعة» with no source are the same defect. Until 21 Dec 2026 only the listed rows carried one, so 78 products
+  // showed a verdict with nothing behind it.
+  if (classification !== 'unlisted') {
+    const anySource = https(reference?.source)
+    if (anySource) { item.source = anySource; item.verdictBasis = DECISION_TIERS.has(reference?.tier) ? 'decision' : 'source'; basis[item.verdictBasis]++ }
+  }
   if (classification === 'listed') {
     // Every listed row carries the page it stands on, whatever its basis: a red «مقاطعة» with an empty sources sheet is
     // a verdict with nothing behind it, which is the thing this whole file exists to stop. A row whose brand has no
