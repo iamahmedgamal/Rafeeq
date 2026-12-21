@@ -62,7 +62,12 @@ export function keepsConversation(user) {
 }
 
 export function guestKeyFromReq(req) {
-  const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown').split(',')[0].trim()
+  // Muse #20: x-forwarded-for is whatever the caller wrote. Cloudflare sets cf-connecting-ip itself, so it is the
+  // one header worth trusting - but only when the request really came through Cloudflare, which is what req.cf says
+  // (the runtime fills it, a client cannot). Reading the header without that check would hand the same spoofing back
+  // on any other host: a caller could send its own cf-connecting-ip and pick a fresh guest key per request.
+  const cf = req?.cf ? String(req.headers?.['cf-connecting-ip'] || '') : ''
+  const ip = String(cf || req?.socket?.remoteAddress || req?.headers?.['x-forwarded-for'] || 'unknown').split(',')[0].trim()
   return 'guest_' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16)
 }
 

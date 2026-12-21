@@ -112,6 +112,24 @@ export default async function handler(req, res) {
     const { sent, dead } = await sendBatch([...tokens.entries()].slice(0, MAX_BROADCAST_TOKENS), sa.project_id, accessToken, title, body, targetTab ? { targetTab } : {})
     // keep the device list clean: uninstalled apps and expired tokens are removed after a failed send
     await Promise.all(dead.filter(isSafeId).map(id => fetch(`${base}/fcmTokens/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${dsToken}` } }).catch(() => {})))
+    // Muse #6: the server records its own send, not only the dashboard. The client writes auditLog/{messageId} with
+    // ts: serverTimestamp(); this row has to look the same or AdminHealth, which orders the collection by ts, gets a
+    // mix of timestamps and integers. So ts is a timestamp here too, and the action is spelled like the others.
+    const actor = outbound.ok ? outbound : tickets
+    await fetch(`${base}/auditLog`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${dsToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: {
+          by: { stringValue: String(actor?.email || actor?.uid || 'staff') },
+          action: { stringValue: all ? 'إرسال إشعار لكل المستخدمين' : 'إرسال إشعار لمجموعة' },
+          detail: { stringValue: `sent=${sent}/${tokens.size}, dead=${dead.length}, tab=${targetTab || 'default'}` },
+          targetTab: { stringValue: String(targetTab || '') },
+          sent: { integerValue: String(sent) },
+          ts: { timestampValue: new Date().toISOString() }
+        }
+      })
+    }).catch(() => {})
     return res.status(200).json({ sent, total: tokens.size, removedDeadTokens: dead.length })
   } catch (e) {
     return serverError(res, e)

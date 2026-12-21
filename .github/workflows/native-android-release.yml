@@ -247,7 +247,12 @@ jobs:
           version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
           build=$(sed -n "s/.*playVersionCode *= *\([0-9]*\).*/\1/p" app/build.gradle.kts | head -1)
           suffix=""
-          if [ "${VARIANT:-website}" = "play" ]; then suffix="-play"; fi
+          if [ "${VARIANT:-website}" = "play" ]; then
+            # app/build.gradle.kts line 11: "The Play build is playVersionCode + 1". The file name has to say the
+            # number the APK really carries, or a Play upload is named one build behind its own versionCode.
+            build=$((build + 1))
+            suffix="-play"
+          fi
           out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}${suffix}.apk"
           # Signed here every time, whatever Gradle produced: trusting a signature the build made would be
           # trusting the wrong key. Align, sign, then read the certificate back.

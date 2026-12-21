@@ -349,7 +349,10 @@ service cloud.firestore {
     match /priceLog/{id} { allow read, write: if can('services'); }
     match /messages/{id} {
       allow create: if can('outbound');
-      allow read: if can('outbound') || resource.data.to == 'all' || (verified() && resource.data.to == email()) || (authed() && request.auth.uid in resource.data.toUids);
+      allow read: if can('outbound') || (
+        (!('scheduledForMs' in resource.data) || resource.data.scheduledForMs == 0 || resource.data.scheduledForMs <= request.time.toMillis())
+        && (resource.data.to == 'all' || (verified() && resource.data.to == email()) || (authed() && request.auth.uid in resource.data.toUids))
+      );
     }
     match /fcmTokens/{uid} {
       allow read, write: if authed() && request.auth.uid == uid;
