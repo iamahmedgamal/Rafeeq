@@ -273,7 +273,9 @@ const fetch=fetcher
 return async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
-  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res)
+  // The release endpoint gets the same document access the other read handlers have: it stores the last verified
+  // release and serves it when GitHub is slow, instead of answering 503 to every device (21 Dec 2026).
+  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, access)
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
   if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update'].includes(req.query?.action)) {
     const access = packAccess(serviceAccount, accessToken)
