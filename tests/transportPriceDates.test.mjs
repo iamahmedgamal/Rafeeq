@@ -111,7 +111,14 @@ test('the bus section opens on today when the index holds today, otherwise on th
   assert.ok(days.includes(picked), 'the section opens on a day the index carries')
   if (days.includes(today)) assert.equal(picked, today)
   else assert.equal(picked, newest)
-  assert.equal(idx.meta.sets.buses.travelDate, newest, 'the header still names the widest day')
+  // The header names the widest day, not the newest one. It is the coverage the whole index claims, and the banner is
+  // a fallback that only shows when the section cannot open on the day the reader asked for, so a newer day with fewer
+  // rows is the smaller claim. scripts/dayRecords.mjs derives the same pair on every write and
+  // scripts/check-transport-snapshot.mjs enforces it; a header set once and left behind by a later pass is how
+  // 22 December came to name 1,409 rows while the 21st held 1,412 (21 Dec 2026).
+  const widest = Object.entries(idx.meta.sets.busesByDate || {})
+    .sort((a, b) => (b[1].rows - a[1].rows) || String(b[0]).localeCompare(String(a[0])))[0]?.[0]
+  assert.equal(idx.meta.sets.buses.travelDate, widest ?? newest, 'the header names the widest day, not the newest')
 })
 
 test('a single-dated set prints one date, never a range of one', () => {

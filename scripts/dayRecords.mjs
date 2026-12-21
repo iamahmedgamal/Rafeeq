@@ -101,6 +101,23 @@ export function syncDayCopies(index) {
       block.dates = kept.sort()
     }
     block.total = Object.values(nextSets).reduce((sum, record) => sum + num(record.rows), 0)
+    // The scalar pair follows the widest day, newest first on a tie - the rule scripts/check-transport-snapshot.mjs
+    // enforces and transport-fetch.mjs writes. Recomputing a day's rows here without refreshing the header is how the
+    // 22 December index came to name a 1,409-row day while the 21st held 1,412: the header was set when the two days
+    // were level, and a later pass lowered one of them. A header written once and never re-derived is a claim about
+    // the file that the file has moved away from.
+    if (type === 'bus' && Object.keys(nextSets).length) {
+      const widest = Object.entries(nextSets)
+        .map(([day, record]) => [day, num(record.rows)])
+        .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0]
+      const own = nextSets[widest[0]] || {}
+      index.meta.sets.buses = {
+        travelDate: widest[0],
+        fetchedAt: own.fetchedAt || '',
+        fetchedFrom: own.fetchedFrom || '',
+        fetchedTo: own.fetchedTo || '',
+      }
+    }
   }
   return index
 }
