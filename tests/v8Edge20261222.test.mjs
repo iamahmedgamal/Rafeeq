@@ -38,14 +38,18 @@ test('notify records its own send in the audit log, after the send, with a times
   assert.doesNotMatch(block, /ts: \{ integerValue/)
 })
 
-// Muse #7: a scheduled message is not readable before its moment, and an immediate one is untouched.
-test('the messages rule gates a scheduled row on the server clock and leaves an immediate one alone', () => {
+// Muse #7 is NOT armed on purpose. The gate is right, but a rule that references resource.data.scheduledForMs
+// cannot be proven for a list query that does not filter on it, and the inbox reads messages with only `to`/`kind`
+// (src/utils/inboxAnnouncements.js), so deploying it would refuse the whole read - immediate messages included.
+// It goes back in one coordinated change: backfill scheduledForMs: 0, constrain both queries, then a real read test.
+test('the messages rule is not armed with the scheduled gate until the inbox queries carry it', () => {
   const rules = read('firestore.rules')
   const start = rules.indexOf('match /messages/{id}')
   const block = rules.slice(start, rules.indexOf('match /fcmTokens', start))
-  assert.match(block, /scheduledForMs <= request\.time\.toMillis\(\)/, 'the row waits for its moment')
-  assert.match(block, /!\('scheduledForMs' in resource\.data\) \|\| resource\.data\.scheduledForMs == 0/, 'a row written before the field, or sent now, is not gated')
-  assert.match(block, /allow create: if can\('outbound'\)/, 'creating a scheduled row is still the dashboard s job')
+  assert.doesNotMatch(block, /scheduledForMs/, 'the gate is armed again: check the inbox queries first')
+  assert.match(block, /allow create: if can\('outbound'\)/)
+  const inbox = read('src/utils/inboxAnnouncements.js')
+  assert.doesNotMatch(inbox, /where\('scheduledForMs'/, 'if the queries now carry the filter, the rule can go back in')
 })
 
 // Muse #39: the Play APK is named with the number it really carries. The block is run, not read: the workflow reads
