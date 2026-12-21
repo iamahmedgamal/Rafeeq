@@ -287,6 +287,81 @@ jobs:
             echo "- signer \`$actual\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # The Play channel needs a bundle, not an APK: Play rejects an APK for a new upload and the AAB is what
+      # carries the same code to the Alpha track. Built and signed here, with the same key and the same
+      # certificate check as the APK - an AAB signed with anything else is refused before it can be uploaded.
+      - name: Assemble the release AAB for the chosen channel
+        working-directory: native
+        env:
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          case "$VARIANT" in
+            play) gradle :app:bundlePlayRelease --stacktrace ;;
+            *) gradle :app:bundleWebsiteRelease --stacktrace ;;
+          esac
+
+      - name: Sign the AAB with the published key, then verify the certificate
+        id: aab
+        working-directory: native
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASS }}
+          STORE: ${{ steps.keystore.outputs.store }}
+          EXPECTED: ${{ inputs.expect_signer_sha256 }}
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          case "${VARIANT:-website}" in
+            play) flavour=play ;;
+            *) flavour=website ;;
+          esac
+          built=$(ls app/build/outputs/bundle/${flavour}Release/*.aab | head -1)
+          test -s "$built"
+          version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
+          suffix=""
+          if [ "${VARIANT:-website}" = "play" ]; then suffix="-play"; fi
+          out="$RUNNER_TEMP/rafeeq-native-${version}-${flavour}${suffix}.aab"
+          cp "$built" "$out"
+          # The bundle is a jar: sign it with the same key apksigner uses for the APK, then read the certificate
+          # back out of the signed file. Gradle produced it unsigned (the app declares no signingConfig).
+          jarsigner -keystore "$STORE" -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" "$out" "$KEY_ALIAS" > /dev/null
+          jarsigner -verify "$out" > /dev/null
+          keytool -printcert -jarfile "$out" > "$RUNNER_TEMP/aab-certs.txt"
+          cat "$RUNNER_TEMP/aab-certs.txt"
+          actual=$(grep -i 'SHA256:' "$RUNNER_TEMP/aab-certs.txt" | head -1 \
+            | sed 's/.*SHA256: *//' | tr -d ': ' | tr '[:upper:]' '[:lower:]')
+          if [ -z "$actual" ] || [ "$actual" != "$EXPECTED" ]; then
+            echo "::error::AAB signer is $actual, not the published $EXPECTED. Refusing to keep it."
+            exit 1
+          fi
+          sha256sum "$out" | tee "$out.sha256"
+          bytes=$(stat -c %s "$out")
+          {
+            echo "path=$out"
+            echo "bytes=$bytes"
+            echo "signer=$actual"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### $(basename "$out")"
+            echo "- versionName \`$version\`, channel \`${flavour}\`"
+            echo "- size $bytes bytes ($(( bytes / 1048576 )) MiB)"
+            echo "- sha256 \`$(cut -d' ' -f1 "$out.sha256")\`"
+            echo "- signer \`$actual\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the signed AAB
+        uses: actions/upload-artifact@v5
+        with:
+          name: rafeeq-native-${{ inputs.native_ref }}-signed-aab
+          path: |
+            ${{ steps.aab.outputs.path }}
+            ${{ steps.aab.outputs.path }}.sha256
+          if-no-files-found: error
+
       # Website publication handoff: the owner uploads these exact bytes and receipt to
       # Rafeeq-eg under tag v<version>. Never publish the Play artifact to the website.
       - name: Prepare verified website release receipt
