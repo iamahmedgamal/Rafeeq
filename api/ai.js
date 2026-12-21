@@ -435,7 +435,27 @@ export default async function handler(req, res) {
         conversationId: convId || '',
         source: '',
       })
-      if (filed) await patchFields(base, `suggestions/${encodeURIComponent(filed.id)}`, { ...filed.doc, id: filed.id }, fsHeaders, { mustExist: false }).catch(() => null)
+      if (filed) {
+        // Silence here was the defect (owner, 21 Dec 2026): a row Firestore refused vanished with no trace, and the
+        // queue looked healthy while it was losing questions. The person's answer still goes back untouched - the
+        // filing is not their problem - but the failure is named in the server log and recorded in the usage log with
+        // its own reason, so a queue that is quietly dropping rows can be counted instead of guessed at.
+        try {
+          await patchFields(base, `suggestions/${encodeURIComponent(filed.id)}`, { ...filed.doc, id: filed.id }, fsHeaders, { mustExist: false })
+        } catch (error) {
+          console.error('suggestion filing failed:', filed.id, String((error && (error.message || error)) || error).slice(0, 200))
+          await logAiUsage(base, fsHeaders, {
+            uid: ownerId || uid || '',
+            ok: false,
+            fallbackUsed: false,
+            reason: 'suggestion_write_failed',
+            suggestionId: filed.id,
+            missingKind: String((filed.doc && filed.doc.missing && filed.doc.missing.kind) || ''),
+            latencyMs: Date.now() - startedAt,
+            ts: new Date().toISOString()
+          })
+        }
+      }
     }
     if (AI_RESPONSE_CACHE.size > 150) { const first = AI_RESPONSE_CACHE.keys().next().value; if (first) AI_RESPONSE_CACHE.delete(first) }
     AI_RESPONSE_CACHE.set(cacheKey, { answer, ts: Date.now() })
