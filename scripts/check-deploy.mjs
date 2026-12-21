@@ -114,13 +114,25 @@ if (info.assetsHash?.main) {
   check('main asset', asset.ok, `${info.assetsHash.main}: HTTP ${asset.status}`)
   // A bundle that exists is not the same as a bundle the browser will load: the shell has to name it. On 20 Dec 2026
   // a shipped fix looked missing for exactly this reason, so the two names are compared here (see check-panel-shell).
-  const shell = await get('/')
-  const html = shell.ok ? await shell.text() : ''
-  const compared = compareShell(html, info.assetsHash.main)
+  // The two files can land a moment apart, though: on 21 Dec 2026 build-info.json answered the new commit while `/`
+  // still served the previous shell 76s into the run, and the check called a rollout window a defect. So the shell is
+  // re-read for a bounded settle window, and only a shell that never names the published bundle fails.
+  const settleMs = 90_000
+  const settleUntil = Date.now() + settleMs
+  let compared = { ok: false, named: [], wanted: String(info.assetsHash.main).replace(/^\//, '') }
+  let shellNote = ''
+  for (let attempt = 0; ; attempt++) {
+    const shell = await get('/')
+    const html = shell.ok ? await shell.text() : ''
+    if (!shell.ok) shellNote = `shell: HTTP ${shell.status}`
+    compared = compareShell(html, info.assetsHash.main)
+    if (compared.ok || Date.now() >= settleUntil) break
+    await new Promise(r => setTimeout(r, 5000))
+  }
   check(
     'shell main asset',
     compared.ok,
-    `index.html names ${compared.named.join(', ') || '(none)'} · build-info.json names ${compared.wanted}`
+    shellNote || `index.html names ${compared.named.join(', ') || '(none)'} · build-info.json names ${compared.wanted}`
   )
 }
 
