@@ -71962,10 +71962,8 @@
   {
    "id": "BX740-009",
    "name": "Queen (aloe vera drink, Romania)",
-   "aliases": [
-    "Queen",
-    "كوين"
-   ],
+   "aliases": ["Queen",
+    "كوين", "Queen's"],
    "bo": "no",
    "action": "add",
    "owner": "Calipso S.R.L. (Romania) — Queen is its aloe-vera drink line",
@@ -72002,6 +72000,146 @@
    "tierSource": "catalogue coverage pass 20 Dec 2026 (BX740)",
    "sourceGrade": "register",
    "sourceGradeBasis": "A trademark register names the proprietor and the mark; confidence medium-high, producer site not read"
+  },
+{
+    "id": "BX740-018",
+    "name": "OKF",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://okf.kr/okf"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The company's own site names OKF Corporation as a multi-beverage manufacturer exporting to 180 countries, on a .kr domain. Korean ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+    "tierSource": "https://okf.kr/okf",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-023",
+    "name": "Gourmet Bakery",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://gourmetegypt.com/company-overview"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The company's own About page says the business began in 2006 supplying Cairo hotels and describes its food operation in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+    "tierSource": "https://gourmetegypt.com/company-overview",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-028",
+    "name": "MoGu MoGu",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://www.sappe.com/en/mogu-mogu-en/"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The producer's own site carries Mogu Mogu as its nata-de-coco drink and its corporate page describes Sappe as the Thai manufacturer. Thai ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+    "tierSource": "https://www.sappe.com/en/mogu-mogu-en/",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-026",
+    "name": "Espresso Lab",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://espressolab-eg.com/"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The brand's own site is Espresso Lab Egypt, a specialty coffee house serving Cairo. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+    "tierSource": "https://espressolab-eg.com/",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-020",
+    "name": "Mr Bite",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The EUIPO trademark record for MR.BITE names TOREN GIDA SANAYI VE TICARET ANONIM SIRKETI as the proprietor, and an Egyptian retailer lists the pack as «Toren Mr Bite». Turkish ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this ch",
+    "tierSource": "https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-017",
+    "name": "Mae Ploy",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. A published trade-fair catalogue lists «MAEPLOY SWEET CHILI SAUCE» under Theppadungporn Coconut Co., Ltd. of Thailand. Thai ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+    "tierSource": "https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-019",
+    "name": "Fresco",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://advancedfoodeg.com/pages/brands.html"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The producer's own brands page carries Fresco as its meat brand (cold cuts, frozen meat, poultry) alongside Abu Ali, under AFI — Advanced Food Industries, established 1994 in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was f",
+    "tierSource": "https://advancedfoodeg.com/pages/brands.html",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-024",
+    "name": "Sila",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://silaoils.com/about-us/"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The company's own About page says Sila for Edible Oils was established in 1992 and describes it as one of the FMCG pioneers in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+    "tierSource": "https://silaoils.com/about-us/",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-016",
+    "name": "Ahmad",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://ahmedfood.com.pk/about-us/"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The company's own About page is the Pakistani food manufacturer Ahmed Foods, and the Egyptian retailer listing for the same pickle line carries the brand as Ahmed Foods. Pakistani ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in thi",
+    "tierSource": "https://ahmedfood.com.pk/about-us/",
+    "checkedAt": "2026-12-21"
+  },
+{
+    "id": "BX740-025",
+    "name": "Wiaak",
+    "aliases": [],
+    "bo": "no",
+    "action": "add",
+    "sources": [
+      "https://www.jonas.com.eg/en/brand/2?title=2"
+    ],
+    "tier": "not-boycotted-verified",
+    "tier_basis": "NO. The maker's own site carries Wiaak as its chocolate-coated biscuit brand under Jonas for Food Industries, on an Egyptian domain. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+    "tierSource": "https://www.jonas.com.eg/en/brand/2?title=2",
+    "checkedAt": "2026-12-21"
   }
  ],
  "batch": "BX522",

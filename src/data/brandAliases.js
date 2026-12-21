@@ -1596,7 +1596,7 @@ export const BRAND_ALIASES = {
   'easymouzuo': ['Easy Mouzou', 'Easy Mouzuo', 'ايزي موزو'],
   'dili': ['Dili', 'ديلي'],
   'mollyspizza': ['Molly', 'Molly\'s', 'موليز'],
-  'queen': ['Queen', 'كوين'],
+  'queen': ['Queen', 'كوين', 'Queen\'s'],
   'lacaravella': ['La Caravella', 'لا كارافيلا'],
   'editafoodindustries': ['Edita Food Industries', 'إيديتا', 'Edita'],
   'molto': ['Molto', 'مولتو'],

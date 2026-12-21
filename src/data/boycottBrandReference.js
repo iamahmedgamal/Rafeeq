@@ -25027,6 +25027,96 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
   },
   {
+    id: 'BX740-016',
+    brand: 'Ahmad',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://ahmedfood.com.pk/about-us/',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://ahmedfood.com.pk/about-us/'
+  },
+  {
+    id: 'BX740-017',
+    brand: 'Mae Ploy',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd'
+  },
+  {
+    id: 'BX740-018',
+    brand: 'OKF',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://okf.kr/okf',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://okf.kr/okf'
+  },
+  {
+    id: 'BX740-019',
+    brand: 'Fresco',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://advancedfoodeg.com/pages/brands.html',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://advancedfoodeg.com/pages/brands.html'
+  },
+  {
+    id: 'BX740-020',
+    brand: 'Mr Bite',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE'
+  },
+  {
+    id: 'BX740-023',
+    brand: 'Gourmet Bakery',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://gourmetegypt.com/company-overview',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://gourmetegypt.com/company-overview'
+  },
+  {
+    id: 'BX740-024',
+    brand: 'Sila',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://silaoils.com/about-us/',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://silaoils.com/about-us/'
+  },
+  {
+    id: 'BX740-025',
+    brand: 'Wiaak',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.jonas.com.eg/en/brand/2?title=2',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://www.jonas.com.eg/en/brand/2?title=2'
+  },
+  {
+    id: 'BX740-026',
+    brand: 'Espresso Lab',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://espressolab-eg.com/',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://espressolab-eg.com/'
+  },
+  {
+    id: 'BX740-028',
+    brand: 'MoGu MoGu',
+    company: '',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.sappe.com/en/mogu-mogu-en/',
+    checkedAt: '2026-12-21',
+    tierSource: 'https://www.sappe.com/en/mogu-mogu-en/'
+  },
+  {
     id: 'BX75-001',
     brand: 'Edita Food Industries',
     company: 'Edita Food Industries S.A.E. (Egypt, EGX-listed)',
