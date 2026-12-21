@@ -45,6 +45,22 @@ const CANONICAL = new Map([
   ['widget/PrayerWidgetLogic.kt', ['مصر']], // isEgyptPlace match key, never displayed
   // 17 Dec 2026: place comparison on the branch built from 6350056d — matched against the stored place, never shown.
   ['worship/WorshipHelpers.kt', ['مصر', 'القاهرة']],
+  // 21 Dec 2026: the label/description tables in the enums. Each entry keeps an Arabic key and reads it back
+  // through WorshipChrome.tr(labelKey)/tr(noteKey) at the display site, so the string is translated where it is
+  // shown and the table stays matched against the value the app stores - exactly the canonical case above.
+  ['worship/HighLatitude.kt', ['الأُسبع', 'منتصف الليل', 'أقرب خط عرض', 'زاوية مخفَّضة',
+    'رابطة العالم الإسلامي (طريقة MWL)', 'الجمعية الإسلامية لأمريكا الشمالية (ISNA)',
+    'الليل يتقسم سبع أجزاء: الفجر قبل الشروق بجزء، والعشاء بعد المغرب بجزء.',
+    'الفجر والعشاء عند منتصف الليل بين المغرب والشروق. لما الليل قصير جدًا بيرجعوا نفس اللحظة، وساعتها التطبيق بينبّه بدل ما يطبع وقت.',
+    'نفس زاوية الفجر والعشاء لكن بتتخفّض درجة درجة لحد ما الشمس توصلها فعلًا في اليوم ده.',
+    'ممارسة شائعة في الحساب الفلكي',
+    'لو الشمس مش بتغيب خالص، اليوم كله بيتحسب على أقرب خط عرض بتغيب فيه الشمس في نفس اليوم وبنفس خط الطول، والليل بيتقسم سبع أجزاء.',
+    'طريقة أقرب خط عرض في الحساب الفلكي']],
+  ['worship/AsrSchool.kt', ['شافعي (الجمهور)', 'العصر لما ظل الحاجة يبقى قدّ طولها',
+    'حنفي', 'العصر لما ظل الحاجة يبقى ضعف طولها']],
+  ['worship/ui/MushafReaderScreen.kt', ['نهاري', 'ورقي', 'ليلي']],
+  ['mushaf/MushafTafsir.kt', ['التفسير الميسر', 'مجمع الملك فهد لطباعة المصحف الشريف',
+    'تفسير الجلالين', 'تفسير الجلالين — المحلي والسيوطي']],
 ])
 
 function unwrapped(label, text) {

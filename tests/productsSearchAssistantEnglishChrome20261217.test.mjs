@@ -139,12 +139,16 @@ const ALLOW = new Set([
   'ترددي brt $name محطة station ${SearchAliases.latinName(name)}',
 ])
 
+// A regex is not interface copy: a literal carrying (? is a pattern the code matches with, never a sentence a screen
+// prints. The one that reached this list is `(?<!م)فيش|صحيفه الحاله|تشبيه|criminal record` in
+// assistant/AssistantGuidance.kt. Narrow on purpose: a plain | or a word stays counted, because those can be real copy.
+const isRegexLiteral = s => s.includes('(?')
 function literals(text) {
   const clean = text.split('\n').filter(l => !l.trimStart().startsWith('//')).join('\n')
   const out = []
   for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
     const s = m[1] ?? m[2] ?? m[3]
-    if (ARABIC.test(s)) out.push(s)
+    if (ARABIC.test(s) && !isRegexLiteral(s)) out.push(s)
   }
   for (const line of clean.split('\n')) for (const m of line.matchAll(/>([^<>{}]+)</g)) {
     const s = m[1].trim()
