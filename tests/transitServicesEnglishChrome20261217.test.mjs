@@ -33,10 +33,16 @@ const NATIVE_FILES = [
   'services/ui/ServicesScreen.kt',
 ]
 
-// A regex is not interface copy. A literal carrying (? or an escaped class (\\d \\s \\b \\w) is a pattern the
-// code matches with, never a sentence a screen prints - so it is not counted as a missing English entry. Narrow on
-// purpose: a plain |, a bracket or a word stays counted, because those can be real copy.
-const isRegexLiteral = s => s.includes('(?') || (s.match(/\\/g) || []).length >= 2
+// A regex is not interface copy, and (? is what makes a literal a pattern: a lookaround or a group the code matches
+// with, never a sentence a screen prints. Narrow on purpose, same as the products scanner: a plain |, a bracket, a
+// backslash or a word stays counted, because those can be real copy. Anything else that looks like a pattern is
+// excluded by name below, not by a rule wide enough to hide real copy.
+const isRegexLiteral = s => s.includes('(?') || PATTERNS_EXCLUDED_BY_NAME.has(s)
+// Patterns that carry no (? and would otherwise be counted as copy. Each one is named with where it lives, because
+// a list you can read is the only thing that keeps an exclusion honest.
+const PATTERNS_EXCLUDED_BY_NAME = new Set([
+  String.raw`^\\d{1,2}:\\d{2}\\s*(ص|م)?$`, // transit/ui/TripPlannerTab.kt - the clock-time shape the planner matches
+])
 function literals(text) {
   const clean = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
   const out = []
