@@ -50,12 +50,12 @@ function literals(text, jsx = false) {
   const out = []
   for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
     const s = m[1] ?? m[2] ?? m[3]
-    if (ARABIC.test(s)) out.push(s)
+    if (ARABIC.test(s)) out.push(unesc(s))
   }
   // JSX text nodes only in .jsx files: in Kotlin, `-> x < y` is not a text node.
   for (const m of jsx ? clean.matchAll(/>([^<>{}]+)</g) : []) {
     const s = m[1].trim()
-    if (ARABIC.test(s) && s.length > 1 && !/["'`()]/.test(s)) out.push(s) // code between > and < (Kotlin -> tr("…") <) is not JSX text
+    if (ARABIC.test(s) && s.length > 1 && !/["'`()]/.test(s)) out.push(unesc(s)) // code between > and < (Kotlin -> tr("…") <) is not JSX text
   }
   return out
 }

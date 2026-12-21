@@ -69,11 +69,11 @@ function literals(text, jsx = false) {
     if (/^\s*\w+: \['[^']*[\u0600-\u06FF][^']*', '[A-Za-z]/.test(line)) continue // paymentLabels pairs
     for (const m of line.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
       const s = m[1] ?? m[2] ?? m[3]
-      if (ARABIC.test(s)) out.push(s)
+      if (ARABIC.test(s)) out.push(unesc(s))
     }
     if (jsx) for (const m of line.matchAll(/>([^<>{}]+)</g)) {
       const s = m[1].trim()
-      if (ARABIC.test(s) && s.length > 1 && !/["'`()]/.test(s)) out.push(s)
+      if (ARABIC.test(s) && s.length > 1 && !/["'`()]/.test(s)) out.push(unesc(s))
     }
   }
   return out

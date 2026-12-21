@@ -151,11 +151,11 @@ function literals(text) {
   const out = []
   for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
     const s = m[1] ?? m[2] ?? m[3]
-    if (ARABIC.test(s) && !isRegexLiteral(s)) out.push(s)
+    if (ARABIC.test(s) && !isRegexLiteral(s)) out.push(unesc(s))
   }
   for (const line of clean.split('\n')) for (const m of line.matchAll(/>([^<>{}]+)</g)) {
     const s = m[1].trim()
-    if (ARABIC.test(s) && s.length > 1) out.push(s)
+    if (ARABIC.test(s) && s.length > 1) out.push(unesc(s))
   }
   return out
 }

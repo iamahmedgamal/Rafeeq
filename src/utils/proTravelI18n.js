@@ -294,7 +294,6 @@ export const EN_PRO_TRAVEL_CHROME = {
   "اضغط للاختيار": "Tap to choose",
   "2 · اختر الباقة": "2 · Choose the plan",
   "أوفر {percent}٪": "Save {percent}%",
-  "يعادل \\${amount} شهريًا": "Works out to \\${amount} a month",
   "يعادل {amount} ج.م شهريًا": "Works out to EGP {amount} a month",
   "3 · صورة التحويل": "3 · Transfer screenshot",
   "تعذر تحميل رصيدك والمكافآت. أعد التحميل قبل أي استبدال.": "Your balance and rewards could not be loaded. Reload before any redemption.",
@@ -318,7 +317,7 @@ export const EN_PRO_TRAVEL_CHROME = {
   "طلب تفعيل Pro": "Pro activation request",
   "صورة التحويل {v}": "Transfer screenshot {v}",
   "{v} ك.ب": "{v} KB",
-  "يعادل ${amount} شهريًا": "≈ ${amount}/month",
+  "يعادل ${amount} شهريًا": "Works out to ${amount} a month",
 }
 
 export function proTravelText(lang, ar, values = {}) {
