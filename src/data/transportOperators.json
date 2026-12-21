@@ -10,24 +10,6 @@
     ]
   },
   "sets": {
-    "2026-12-20": [
-      {
-        "operator": "Blue Bus",
-        "nameAr": "بلو باص"
-      },
-      {
-        "operator": "Go Bus",
-        "nameAr": "جو باص"
-      },
-      {
-        "operator": "High Jet",
-        "nameAr": "هاي جيت"
-      },
-      {
-        "operator": "Super Jet (Arab Union for Land Transport)",
-        "nameAr": "سوبر جيت"
-      }
-    ],
     "2026-12-21": [
       {
         "operator": "Blue Bus",
