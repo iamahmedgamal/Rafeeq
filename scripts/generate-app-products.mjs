@@ -110,7 +110,27 @@ const items = []
 const counts = { listed: 0, reviewed: 0, unlisted: 0 }
 const basis = { source: 0, decision: 0 }
 let demoted = 0
-const dropped = { noVerdict: 0, shortBarcodeNoVerdict: 0 }
+const dropped = { noVerdict: 0, shortBarcodeNoVerdict: 0, codedName: 0 }
+// A name that is a code is not a name. A bare barcode, a mixed digits-and-letters token like `3316993OH`, or an
+// address reached the app as a product name and showed under the Arabic one, because the row's name field held the
+// number the scanner reads. The native app reached the same rule (ProductLogic.isCodeLike) from the same report, and
+// the two sides must agree, so the shape lives here and a test pins the examples both ways: V8, 7up and u5 are names.
+export function isCodeLike(value) {
+  const text = String(value || '').trim()
+  if (!text) return false
+  if (/^\d+$/.test(text)) return text.length >= 5
+  if (/^\S+@\S+$/.test(text)) return true
+  if (/\s/.test(text)) return false
+  if (!/[A-Za-z]/.test(text) || !/\d/.test(text)) return false
+  if (text.length < 5) return false
+  if (/[a-z]/.test(text)) return false
+  return /^[A-Z0-9]+$/.test(text) || /\d{3,}/.test(text)
+}
+// An empty name is the honest answer: the app draws «منتج بدون اسم» rather than a barcode in the name's place.
+const nameOf = value => {
+  if (isCodeLike(value)) { dropped.codedName++; return '' }
+  return String(value || '')
+}
 let repairedBarcodes = 0
 // A UPC-A is the same number as an EAN-13 with a leading zero, so a 12-digit code with a valid check digit is repaired
 // rather than thrown away: the digits a scanner reads do not change.
@@ -136,8 +156,8 @@ for (const row of byKey.values()) {
   const item = {
     gtin: barcode || 'name:' + slug(row.nameEn || row.name || ''),
     identity: barcode ? 'barcode' : 'brand',
-    name: String(row.name || ''),
-    nameEn: String(row.nameEn || row.name || ''),
+    name: nameOf(row.name),
+    nameEn: nameOf(row.nameEn || row.name),
     brand: String(row.brand || ''),
     classification,
   }
