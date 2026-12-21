@@ -113,7 +113,6 @@ const EXEMPT = [
 const KNOWN = new Map([
     ['Abroad.jsx', 1],
     ['BrandReference.jsx', 3],
-    ['LocalGold.jsx', 1],
     ['OfficesDirectory.jsx', 1],
     ['OfficialSources.jsx', 1],
     ['ProductSheet.jsx', 1],

@@ -38,7 +38,8 @@ export default function LocalGold({active=true,onData,lang='ar'}){
    <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('لا تشمل المصنعية والدمغة. اتأكد من التاجر قبل التعامل، وليست نصيحة استثمارية.', lang)}</p>
    <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('آي صاغة عبر دليلك', lang)}{sourceHost(LOCAL_GOLD_SOURCE)?<> · <bdi dir="ltr">{sourceHost(LOCAL_GOLD_SOURCE)}</bdi></>:null}<br/>{trEn('آخر تحديث من المصدر', lang)}: {exchangeUpdatedLabel(snapshot.generatedAt)}{value.lastSuccessMs?<><br/>{trEn('آخر فحص', lang)}: {exchangeUpdatedLabel(value.lastSuccessMs)}</>:null}</p>
   </>}
-  <a href={LOCAL_GOLD_SOURCE} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-xs text-slate-500 underline dark:text-slate-400">{trEn('افتح المصدر على دليلك', lang)}</a>
+  {/* 21 Dec 2026 (Ahmed): the card names its source and no longer links it - the link and the reading live on the one
+      sources page inside «حسابي», which the «المصادر» control at the top of this screen opens. */}
   <DailyGoldAlerts lang={lang}/>
  </section>
 }
