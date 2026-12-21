@@ -27,7 +27,7 @@ import { UI_TEXT } from '../utils/uiText'
 // inventing one.
 const GOLD_ROWS = [{
   id: 'gold-daleelak',
-  covers: 'أسعار الذهب: عيار ٢٤ و٢١ و١٨ والجنيه الذهب — عروض تجار، مش سعر عالمي',
+  covers: 'أسعار الذهب: عيار 24 و21 و18 والجنيه الذهب — عروض تجار، مش سعر عالمي',
   coversEn: 'Gold: 24, 21 and 18 karat and the gold pound - dealer quotes, not a world price',
   url: LOCAL_GOLD_SOURCE,
   read: 'بتتقرأ لحظة فتح الشاشة، مفيش تاريخ قراءة ثابت',

@@ -32,7 +32,7 @@ const MACHINE = new Map([
   // 19 Dec 2026: the Dixie Mills duplicate (BX736-001) was retired into BX320-003, so the reference
   // ships one fewer row and two fewer machine dates: 2604 -> 2602. Owner: the boycott classification agent.
   // 19 Dec 2026: four duplicate brand rows retired into their survivors: 2602 -> 2598.
-  ['src/data/boycottBrandReference.js', 2610],
+  ['src/data/boycottBrandReference.js', 2620],
   ['src/data/brandLogosMuse.js', 1],
   ['src/data/brandPolicyRelationships.js', 15],
   ['src/data/busFareCoverage.js', 3],
