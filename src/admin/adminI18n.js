@@ -51,6 +51,12 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+  // 21 Dec 2026: a filing the assistant could not write is counted on screen, not left in a log nobody reads.
+  'كتابات اقتراحات فشلت (24 ساعة)': 'Suggestion writes that failed (24h)',
+  'السجلات لسه ما اتحمّلتش': 'The log has not loaded yet',
+  'آخر فشل: {when} · الصف مش اتكتب، والرد رجع لصاحبه عادي': 'Last failure: {when} · the row was not written and the answer still reached the person',
+  'مفيش فشل مسجّل في السجلات المحمّلة': 'No failure recorded in the loaded log',
+  'وقت غير معروف': 'unknown time',
   'الحقول الإنجليزية لازم تكون بالإنجليزي. شيل العربي من: {list}': 'English fields must be in English. Remove the Arabic from: {list}',
   // Strings added 2026-12-17 with the 44px/name sweep and the barcode delete confirmation.
   'حدد عدد الأيام': 'Set the number of days',

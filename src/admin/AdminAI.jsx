@@ -8,6 +8,7 @@ import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Se
 import { dailySeries, pct, providerOf, toDate } from './analytics'
 import { summarizeAiWindow, validAiUsageSummary } from './aiUsageMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
+import { filingFailures } from './aiFilingFailures'
 import { PAGE_SIZE, pageFootText } from './pagedSources'
 import FootLine from './FootLine'
 import { useMetricClock } from './useMetricClock'
@@ -202,6 +203,8 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
   const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: PAGE_SIZE, partial: logs.length >= PAGE_SIZE } : null), [stats, logs, metricNow])
   const perDay = useMemo(() => dailySeries(logs || [], row => row.ts, 14, metricNow), [logs, metricNow])
+  // A filing Firestore refused is counted here: a failure that is only in a log is a failure nobody sees.
+  const filing = useMemo(() => filingFailures(logs, metricNow), [logs, metricNow])
   // Three different states used to print the same dash: the stats never arrived, the window has no requests at all,
   // and a real percentage. Each one now says which it is.
   const usageRate = count => usage == null ? at('مش مقروء') : !(usage.total > 0) ? at('مفيش طلبات في الفترة') : `${pct(count, usage.total)}%`
@@ -282,6 +285,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat lang={lang} label={at('طلبات مسجلة خلال 7 أيام')} value={usage == null ? at('لسه ما اتقرأش') : fmtNum(usage.total, lang)} foot={usage == null ? at('العدد لسه ما اتقرأش') : at('في مصدر البيانات الموضح، مش كل تاريخ الأشخاص')} />
           <Stat lang={lang} label={at('ردود Gemini المؤكدة')} value={usageRate(usage?.geminiCount)} foot={usage == null ? at('العدد لسه ما اتقرأش') : at('{n} سجل، ويشمل ردود الكاش', { n: fmtNum(usage.geminiCount, lang) })} />
           <Stat lang={lang} label={at('ردود احتياطية مسجلة')} value={usageRate(usage?.fallback)} tone={pct(usage?.fallback, usage?.total) > 30 ? 'bad' : 'brand'} foot={at('الردود اللي رجعت للرد البديل في السجلات المحمّلة')} />
+          <Stat lang={lang} label={at('كتابات اقتراحات فشلت (24 ساعة)')} value={filing.count == null ? '\u2014' : fmtNum(filing.count, lang)} tone={filing.count > 0 ? 'bad' : 'brand'} foot={filing.count == null ? at('السجلات لسه ما اتحمّلتش') : filing.count > 0 ? at('آخر فشل: {when} · الصف مش اتكتب، والرد رجع لصاحبه عادي', { when: filing.lastAt ? new Date(filing.lastAt).toLocaleString('ar-EG') : at('وقت غير معروف') }) : at('مفيش فشل مسجّل في السجلات المحمّلة')} />
           <Stat lang={lang} label={at('وسيط زمن مسجّل صالح · آخر 7 أيام')} value={latencyValue} foot={usage == null ? at('القياس والكاش لسه ما اتقرأوش') : at('{samples} قياس صالح · {slow} · {cache} من الكاش', { samples: fmtNum(usage.latencySamples, lang), slow: usage.latencySamples > 0 ? at('{pct}% فوق 9 ثواني', { pct: pct(usage.slow, usage.latencySamples) }) : at('مفيش قياس فوق 9 ثواني'), cache: fmtNum(usage.cache, lang) })} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
