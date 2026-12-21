@@ -38,7 +38,10 @@ if (!publicRelease.ok || !Number.isFinite(publicRelease.build)) {
   console.error('::error::could not read the public release channel (' + JSON.stringify(publicRelease) + '), so the floor cannot be checked and settings/app was not written.')
   process.exit(1)
 }
-const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode: 'mandatory', minSupportedBuild: requestedFloor })
+// optional until the install-source fix is in a published build (owner, 21 Dec 2026): the devices that fix protects are
+// the ones already installed, and they will never have it. UPDATE_MODE is the switch to flip once it ships.
+const requestedMode = process.env.UPDATE_MODE || 'optional'
+const fields = releaseSettingsFields({ ...manifest, repo: repo || manifest.repo || 'iamahmedgamal/Rafeeq-eg' }, { updateMode: requestedMode, minSupportedBuild: requestedFloor })
 const floorIssue = floorProblem(fields.minSupportedBuild, publicRelease.build)
 if (floorIssue) {
   console.error(`::error::${floorIssue}: minSupportedBuild ${fields.minSupportedBuild}, public channel serves ${publicRelease.build}. Every device below the floor would be told to update with nothing to move to. Lower the floor or publish the build first.`)
