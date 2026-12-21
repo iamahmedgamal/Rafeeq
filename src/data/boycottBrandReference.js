@@ -25027,6 +25027,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'catalogue coverage pass 20 Dec 2026 (BX740)'
   },
   {
+    id: 'BX740-018',
+    brand: 'OKF',
+    company: 'OKF Corporation (South Korea) — beverage maker, exports to 180 countries',
+    tier: 'not-boycotted-verified',
+    source: 'https://okf.kr/okf',
+    checkedAt: '2026-12-21',
+    note: 'Catalogue token «OKF» had no row, so its packs showed no badge: barcodes 884394001597 and 884394001610. The catalogue carries no product name for these packs, so the row is brand-level and the badge answers on the brand.',
+    tierSource: 'catalogue coverage pass 21 Dec 2026 (BX740)'
+  },
+  {
+    id: 'BX740-019',
+    brand: 'Fresco',
+    company: 'AFI — Advanced Food Industries (Egypt, founded 1994) — Fresco is its meats brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://advancedfoodeg.com/pages/brands.html',
+    checkedAt: '2026-12-21',
+    note: 'Catalogue token «Fresco» had no row, so its packs showed no badge: barcodes 245522420428 and 531834848051. The catalogue carries no product name for these packs, so the row is brand-level.',
+    tierSource: 'catalogue coverage pass 21 Dec 2026 (BX740)'
+  },
+  {
     id: 'BX75-001',
     brand: 'Edita Food Industries',
     company: 'Edita Food Industries S.A.E. (Egypt, EGX-listed)',

@@ -72010,6 +72010,48 @@
    "tierSource": "catalogue coverage pass 20 Dec 2026 (BX740)",
    "sourceGrade": "register",
    "sourceGradeBasis": "A trademark register names the proprietor and the mark; confidence medium-high, producer site not read"
+  },
+  {
+   "id": "BX740-018",
+   "name": "OKF (beverages, South Korea)",
+   "aliases": [
+    "OKF"
+   ],
+   "bo": "no",
+   "action": "add",
+   "owner": "OKF Corporation (South Korea) — beverage maker, exports to 180 countries",
+   "sources": [
+    "https://okf.kr/okf"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. OKF Corporation (Korea, .kr) is a multi-line beverage maker exporting to 180 countries; no Israeli ownership and no stake in a boycotted company was found. Korean ownership is not boycotted under the criteria.",
+   "checkedAt": "2026-12-21",
+   "note": "Catalogue token «OKF» had no row, so its packs showed no badge: barcodes 884394001597 and 884394001610. The catalogue carries no product name for these packs, so the row is brand-level and the badge answers on the brand.",
+   "tierSource": "catalogue coverage pass 21 Dec 2026 (BX740)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The producer's own site names the company and its beverage lines; confidence medium-high, no independent ownership register read for this pass."
+  },
+  {
+   "id": "BX740-019",
+   "name": "Fresco (meats, Egypt)",
+   "aliases": [
+    "Fresco"
+   ],
+   "bo": "no",
+   "action": "add",
+   "owner": "AFI — Advanced Food Industries (Egypt, founded 1994) — Fresco is its meats brand",
+   "sources": [
+    "https://advancedfoodeg.com/pages/brands.html"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The producer's own brands page lists Fresco as its meats brand (luncheon meat, frozen meat, poultry) next to Abu Ali, under AFI — Advanced Food Industries, founded 1994 in Egypt. Egyptian ownership is not boycotted under the criteria.",
+   "checkedAt": "2026-12-21",
+   "note": "Catalogue token «Fresco» had no row, so its packs showed no badge: barcodes 245522420428 and 531834848051. The catalogue carries no product name for these packs, so the row is brand-level.",
+   "tierSource": "catalogue coverage pass 21 Dec 2026 (BX740)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The producer's own brands page lists the brand under the company; confidence medium-high, no independent ownership register read for this pass."
   }
  ],
  "batch": "BX522",

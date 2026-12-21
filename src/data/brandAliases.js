@@ -1590,6 +1590,8 @@ export const BRAND_ALIASES = {
   'mollyspizza': ['Molly', 'Molly\'s', 'موليز'],
   'queen': ['Queen', 'كوين'],
   'lacaravella': ['La Caravella', 'لا كارافيلا'],
+  'okf': ['OKF'],
+  'fresco': ['Fresco'],
   'editafoodindustries': ['Edita Food Industries', 'إيديتا', 'Edita'],
   'molto': ['Molto', 'مولتو'],
   'hohos': ['HoHos', 'هوهوز', 'Hoho'],
