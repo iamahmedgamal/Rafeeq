@@ -46412,7 +46412,7 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pepsico202510-kexhibit21.htm"
    },
-   "aliases": [],
+   "aliases": ["فورنو"],
    "tierSource": "transcript",
    "display": "Chipsy Forno",
    "sourceGrade": "filing",
@@ -47570,7 +47570,7 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/"
    },
-   "aliases": [],
+   "aliases": ["ميلكى واى", "ميلكي واي"],
    "tierSource": "transcript",
    "display": "Milky Way",
    "sources_before": [
@@ -48926,9 +48926,7 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/"
    },
-   "aliases": [
-    "Mars Wrigley"
-   ],
+   "aliases": ["Mars Wrigley", "ريجلز"],
    "tierSource": "inferred-from-note",
    "display": "Wrigley",
    "rulingSource": "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/",
@@ -52777,7 +52775,7 @@
    "id": "BX601-018",
    "name": "Bavaria Smalt",
    "display": "Bavaria Smalt",
-   "aliases": [],
+   "aliases": ["بافاريا"],
    "bo": "yes",
    "owner": "Bavaria / Royal Swinkels Family Brewers (Lieshout, Netherlands)",
    "action": "add",
@@ -53772,7 +53770,7 @@
    "id": "BX601-066",
    "name": "Kimo Cono",
    "display": "Kimo Cono",
-   "aliases": [],
+   "aliases": ["Froneri", "كيمو كونو"],
    "bo": "yes",
    "owner": "Froneri (Nestlé / R&R joint venture) — Kimo Cono is its Egyptian brand",
    "action": "add",
@@ -55898,7 +55896,7 @@
    "id": "BX541-175",
    "name": "Big Ramy",
    "display": "Big Ramy",
-   "aliases": [],
+   "aliases": ["بيج رامي", "بيغ رامي"],
    "bo": "yes",
    "owner": "Nature's Rule (Abu Dhabi, UAE) - Big Ramy Labs Egypt",
    "action": "add",
@@ -58698,7 +58696,7 @@
    "id": "BX541-107",
    "name": "Cr7",
    "display": "Cr7",
-   "aliases": [],
+   "aliases": ["سي ار سفن"],
    "bo": "yes",
    "owner": "Herbalife Ltd. (USA) - CR7 Drive with Cristiano Ronaldo",
    "action": "add",
