@@ -205,16 +205,28 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
     for (const m of en.matchAll(/\{(\w+)\}/g))
       assert.ok(arPh.has(m[1]), `invented placeholder ${m[1]}: ${ar}`)
   }
-  assert.equal(productsSearchAssistantText('en', 'مقاطعة'), 'Boycott')
+  // 'Boycotted', not 'Boycott': the count form «مقاطعة {count}» reads "Boycotted 211", and "Boycott 211" is
+  // not English. The widget's dictionary carried the adjectival form and this side follows it.
+  assert.equal(productsSearchAssistantText('en', 'مقاطعة'), 'Boycotted')
   assert.equal(productsSearchAssistantText('ar', 'مقاطعة'), 'مقاطعة')
   assert.equal(productsSearchAssistantText('en', 'باركود: {code}', { code: '6223' }), 'Barcode: 6223')
 })
 
+// Three entries the web keeps and the widget must not carry: Ahmed's ruling of 20 December («غير مؤكد دي ملهاش
+// لازمة») removed the hedge sentence that sat under the green verdict badge, and ProductSheetLogicTest fails if any
+// of the three reappears in the widget dictionary. The web still uses them outside that badge, so the mirror is the
+// widget's set, not the web's: native must hold exactly the web dictionary minus these.
+const WEB_ONLY_BY_RULING = new Set([
+  'تصنيف غير مؤكد',
+  'عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
+  'مش في قائمة المقاطعة — غير مؤكد {count}',
+])
 test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProductsSearchAssistantChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [unesc(m[1]), unesc(m[2])])
-  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).length)
+  for (const ar of WEB_ONLY_BY_RULING) assert.ok(!pairs.some(([k]) => k === ar), 'the widget must not carry the hedge entry: ' + ar)
+  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).length - WEB_ONLY_BY_RULING.size)
   for (const [ar, en] of pairs) assert.equal(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME[ar], en, `native/web drift: ${ar}`)
 })
 
