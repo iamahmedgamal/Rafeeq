@@ -220,13 +220,14 @@ const WEB_ONLY_BY_RULING = new Set([
   'تصنيف غير مؤكد',
   'عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
   'مش في قائمة المقاطعة — غير مؤكد {count}',
+  'الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
 ])
 test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProductsSearchAssistantChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [unesc(m[1]), unesc(m[2])])
   for (const ar of WEB_ONLY_BY_RULING) assert.ok(!pairs.some(([k]) => k === ar), 'the widget must not carry the hedge entry: ' + ar)
-  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).length - WEB_ONLY_BY_RULING.size)
+  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).filter(k => !WEB_ONLY_BY_RULING.has(k)).length)
   for (const [ar, en] of pairs) assert.equal(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME[ar], en, `native/web drift: ${ar}`)
 })
 
