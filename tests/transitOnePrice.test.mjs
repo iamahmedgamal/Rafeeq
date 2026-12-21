@@ -12,7 +12,12 @@ test('the trains tab shows one price presentation', () => {
 
 test('one booking link, in the recorded block', () => {
   const s = read('EnrDatedSamples.jsx')
-  assert.equal((s.match(/BOOKING_URL/g) || []).length, 2, 'the constant and the one button that uses it')
+  // 21 Dec: that one paragraph is written twice, once per language branch of the same line, so the link appears in
+  // both branches. The rule is about the reader seeing one link: it still lives in exactly one place on the screen.
+  const linkLines = s.split('\n').filter(l => l.includes('<a href={BOOKING_URL}'))
+  assert.equal(linkLines.length, 1, 'one paragraph carries the booking link')
+  assert.equal((s.match(/<a href=\{BOOKING_URL\}/g) || []).length, 2, 'once per language branch of that paragraph')
+  assert.equal((s.match(/const BOOKING_URL/g) || []).length, 1, 'one constant')
   assert.equal(s.includes('href={evidence.source}'), false, 'the second link out to the same site is gone')
 })
 

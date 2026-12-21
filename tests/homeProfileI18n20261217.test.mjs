@@ -6,7 +6,9 @@ import { EN_HOME_PROFILE, homeProfileText } from '../src/utils/homeProfileI18n.j
 const ARABIC = /[\u0600-\u06FF]/
 
 test('home+profile dictionary complete and clean', () => {
-  assert.equal(Object.keys(EN_HOME_PROFILE).length, 701)
+  // 701 -> 738: the 21 Dec English pass translated 37 more home/profile strings (App.jsx, Goals.jsx, the report
+  // card). The pin moves with the work, so a later silent shrink is still red.
+  assert.equal(Object.keys(EN_HOME_PROFILE).length, 738)
   for (const [ar, en] of Object.entries(EN_HOME_PROFILE)) {
     assert.ok(!ARABIC.test(en), `Arabic leaked into English value for: ${ar}`)
     assert.ok(en.trim(), `empty English for: ${ar}`)

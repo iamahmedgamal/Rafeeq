@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -139,8 +140,8 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
         onTouchStart={onPointerDown}
         onTouchMove={onPointerMove}
         onTouchEnd={onPointerUp}
-        aria-label="إجراءات سريعة"
-        title="إجراءات سريعة (اسحب للتحريك)"
+        aria-label={englishUiText("إجراءات سريعة")}
+        title={englishUiText("إجراءات سريعة (اسحب للتحريك)")}
         style={{ left: pos.x, bottom: pos.y, touchAction: 'none' }}
         className="fixed z-40 grid h-[52px] w-[52px] place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-xl transition-transform active:scale-95 dark:border-night-line"
       >
@@ -153,40 +154,40 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
       </button>
 
       {visible && typeof document !== 'undefined' && createPortal(
-        <div className="fixed inset-0 z-[75] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-3 sm:items-center" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label="إجراءات سريعة">
+        <div className="fixed inset-0 z-[75] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-3 sm:items-center" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={englishUiText("إجراءات سريعة")}>
           <div ref={panelRef} tabIndex={-1} dir="rtl" onClick={e => e.stopPropagation()} className="rf-sheet-up rf-dialog-panel w-full max-w-md space-y-3 rounded-[26px] border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2">
             <div className="mx-auto h-1 w-10 rounded-full bg-slate-200 dark:bg-night-line" />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="grid h-8 w-8 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/20"><Zap size={16} /></span>
                 <div>
-                  <h3 className="text-sm font-extrabold text-nile dark:text-white">إجراءات سريعة</h3>
-                  <p className="text-xs text-slate-500">اختصاراتك اليومية في ضغطة واحدة</p>
+                  <h3 className="text-sm font-extrabold text-nile dark:text-white">{englishUiText("إجراءات سريعة")}</h3>
+                  <p className="text-xs text-slate-500">{englishUiText("اختصاراتك اليومية في ضغطة واحدة")}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="rf-icon-btn" aria-label="إغلاق"><X size={17} /></button>
+              <button type="button" onClick={() => setOpen(false)} className="rf-icon-btn" aria-label={englishUiText("إغلاق")}><X size={17} /></button>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               {enabled('worship')&&<button type="button" onClick={() => go('worship')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <BookOpen size={17} className="shrink-0 text-brand" />
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">ورد المصحف</p>
-                  <p className="text-xs font-bold text-brand" dir="ltr">ص {mushafPage} / 604</p>
+                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">{englishUiText("ورد المصحف")}</p>
+                  <p className="text-xs font-bold text-brand" dir="ltr">{englishUiText("ص")}{" "}{mushafPage} / 604</p>
                 </div>
               </button>}
               {enabled('bills')&&<button type="button" onClick={() => go('bills')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <Mic size={18} aria-hidden="true"/>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">مصروف بالصوت</p>
-                  <p className="text-xs text-slate-500">سجّل مصاريفك</p>
+                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">{englishUiText("مصروف بالصوت")}</p>
+                  <p className="text-xs text-slate-500">{englishUiText("سجّل مصاريفك")}</p>
                 </div>
               </button>}
               {enabled('vault')&&<button type="button" onClick={() => go('vault')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <Lock size={18} aria-hidden="true"/>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">حفظ مستند</p>
-                  <p className="text-xs text-slate-500">الخزنة المشفّرة</p>
+                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">{englishUiText("حفظ مستند")}</p>
+                  <p className="text-xs text-slate-500">{englishUiText("الخزنة المشفّرة")}</p>
                 </div>
               </button>}
             </div>
@@ -207,7 +208,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
               <div className="space-y-1.5 border-t border-line pt-2.5 dark:border-night-line">
                 <p className="flex items-center gap-1 text-xs font-bold text-slate-500">
                   <CalendarClock size={13} className="text-brand" />
-                  <span>تنبيهاتك القادمة</span>
+                  <span>{englishUiText("تنبيهاتك القادمة")}</span>
                 </p>
                 {items.map(item => (
                   <button

@@ -59,7 +59,12 @@ function kotlinStrings(src) {
         // bidi marks, so a translated label was counted as untranslated.
         const hex = /^\\u([0-9a-fA-F]{4})/.exec(src.slice(i, i + 6))
         if (hex) { buf += String.fromCharCode(parseInt(hex[1], 16)); i += 6; continue }
-        buf += src.slice(i, i + 2); i += 2; continue
+        // Every other escape is the character it stands for. Keeping the backslash made a dictionary key that holds
+        // `\${hours}` a different string from the screen's `${hours}`, so a translated template counted as
+        // untranslated - the same class of bug the \uXXXX line above already fixed for the bidi marks.
+        const next = src[i + 1]
+        buf += next === 'n' ? '\n' : next === 't' ? '\t' : next === 'r' ? '\r' : next
+        i += 2; continue
       }
       if (ch === '$' && src[i + 1] === '{') { depth += 1; buf += '${'; i += 2; continue }
       if (ch === '}' && depth > 0) { depth -= 1; buf += '}'; i += 1; continue }

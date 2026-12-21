@@ -284,7 +284,7 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
     <BudgetPanel lang={lang}/>
     {rows.length>0&&<button type="button" data-pro-locked="expenses-csv" aria-disabled={!isPro} onClick={()=>{if(!isPro){openProLocked(et('تصدير المصروفات'));return}exportCsv()}} className={'rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold shadow-sm dark:bg-night-2 '+(isPro?'text-brand':'text-slate-500 dark:text-slate-400')}>{et('تصدير المصروفات كملف CSV')+' (Pro)'}</button>}
     {rows.length>0&&<button type="button" data-pro-locked="expenses-pdf" aria-disabled={!isPro} onClick={()=>{if(!isPro){openProLocked(et('تقرير المصروفات الشهري'));return}printReport()}} className={'rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold shadow-sm dark:bg-night-2 '+(isPro?'text-brand':'text-slate-500 dark:text-slate-400')}>{et('تقرير المصروفات الشهري PDF')+' (Pro)'}</button>}
-    {isPro&&<DataBackupCard/>}
+    {isPro&&<DataBackupCard lang={lang}/>}
     {!isPro&&rows.length>0&&<p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{et('تصدير CSV وتقرير PDF شهري متاحين للمشتركين.')}</p>}
   </div>
 }

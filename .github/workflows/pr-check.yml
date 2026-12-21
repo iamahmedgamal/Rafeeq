@@ -33,8 +33,16 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      # The native checkout is the mirror the dictionaries are compared against, so it must be the version this run
+      # is verifying: the branch of the same name on the native repo when it exists (a branch run compares against
+      # its own native branch, not against whatever main happens to hold), and main only as an explicit fallback so
+      # a run on main - or a web-only branch that has no native twin - still gets a mirror instead of skipping.
       - name: Check out the native repo beside this one
-        run: git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          echo "native mirror branch: $BRANCH (falls back to main when the branch is not there)"
+          git clone --depth 1 --branch "$BRANCH" https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets \
+            || git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -54,8 +62,16 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      # The native checkout is the mirror the dictionaries are compared against, so it must be the version this run
+      # is verifying: the branch of the same name on the native repo when it exists (a branch run compares against
+      # its own native branch, not against whatever main happens to hold), and main only as an explicit fallback so
+      # a run on main - or a web-only branch that has no native twin - still gets a mirror instead of skipping.
       - name: Check out the native repo beside this one
-        run: git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          echo "native mirror branch: $BRANCH (falls back to main when the branch is not there)"
+          git clone --depth 1 --branch "$BRANCH" https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets \
+            || git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -84,8 +100,16 @@ jobs:
       # Locally that directory exists because Rafeeq-native is checked out beside Rafeeq; on the runner it did not,
       # so they failed with ENOENT and the widget half of the app went unmeasured. Cloned at the repo's parent, at
       # main (a fixed ref, not a moving working branch), read-only: the tests only read files.
+      # The native checkout is the mirror the dictionaries are compared against, so it must be the version this run
+      # is verifying: the branch of the same name on the native repo when it exists (a branch run compares against
+      # its own native branch, not against whatever main happens to hold), and main only as an explicit fallback so
+      # a run on main - or a web-only branch that has no native twin - still gets a mirror instead of skipping.
       - name: Check out the native repo beside this one
-        run: git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
+        run: |
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          echo "native mirror branch: $BRANCH (falls back to main when the branch is not there)"
+          git clone --depth 1 --branch "$BRANCH" https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets \
+            || git clone --depth 1 --branch main https://github.com/iamahmedgamal/Rafeeq-native.git ../native-widgets
       - uses: actions/setup-node@v5
         with:
           node-version: 22

@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+// A Kotlin string literal escapes \n and \uXXXX; a JS string already holds the real character.
+// Decoding them the same way is what makes the mirror comparison a comparison of text, not of escapes.
+const unesc = s => s.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e) => e.length === 5 && e[0] === 'u' ? String.fromCharCode(parseInt(e.slice(1), 16)) : e === 'n' ? '\n' : e === 't' ? '\t' : e)
 import { EN_VAULT, vaultText } from '../src/utils/vaultI18n.js'
 
 // Vault English coverage (Ahmed, 17 Dec 2026): every Arabic UI string in the vault
@@ -54,12 +57,12 @@ function literals(text, jsx = false) {
   const out = []
   for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
     const s = m[1] ?? m[2] ?? m[3]
-    if (ARABIC.test(s)) out.push(s)
+    if (ARABIC.test(s)) out.push(unesc(s))
   }
   // JSX text nodes only in .jsx files: in Kotlin, `-> x < y` is not a text node.
   for (const m of jsx ? clean.matchAll(/>([^<>{}]+)</g) : []) {
     const s = m[1].trim()
-    if (ARABIC.test(s) && s.length > 1 && !/["'`=;]/.test(s)) out.push(s)
+    if (ARABIC.test(s) && s.length > 1 && !/["'`=;]/.test(s)) out.push(unesc(s))
   }
   return out
 }
@@ -138,7 +141,7 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
 test('native mirror carries the same entries as the web dictionary', NATIVE_OPTS, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/VaultChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
+    .map(m => [unesc(m[1]), unesc(m[2])])
   assert.equal(pairs.length, Object.keys(EN_VAULT).length)
   for (const [ar, en] of pairs) assert.equal(EN_VAULT[ar], en, `native/web drift: ${ar}`)
 })

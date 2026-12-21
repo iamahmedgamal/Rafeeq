@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+// A Kotlin string literal escapes \n and \uXXXX; a JS string already holds the real character.
+// Decoding them the same way is what makes the mirror comparison a comparison of text, not of escapes.
+const unesc = s => s.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e) => e.length === 5 && e[0] === 'u' ? String.fromCharCode(parseInt(e.slice(1), 16)) : e === 'n' ? '\n' : e === 't' ? '\t' : e)
 import { EN_TRANSIT_SERVICES_CHROME, transitServicesText } from '../src/utils/transitServicesI18n.js'
 
 // Transit & government-services chrome coverage (Ahmed, 17 Dec 2026): every Arabic UI
@@ -30,16 +33,26 @@ const NATIVE_FILES = [
   'services/ui/ServicesScreen.kt',
 ]
 
+// A regex is not interface copy, and (? is what makes a literal a pattern: a lookaround or a group the code matches
+// with, never a sentence a screen prints. Narrow on purpose, same as the products scanner: a plain |, a bracket, a
+// backslash or a word stays counted, because those can be real copy. Anything else that looks like a pattern is
+// excluded by name below, not by a rule wide enough to hide real copy.
+const isRegexLiteral = s => s.includes('(?') || PATTERNS_EXCLUDED_BY_NAME.has(s)
+// Patterns that carry no (? and would otherwise be counted as copy. Each one is named with where it lives, because
+// a list you can read is the only thing that keeps an exclusion honest.
+const PATTERNS_EXCLUDED_BY_NAME = new Set([
+  String.raw`^\\d{1,2}:\\d{2}\\s*(ص|م)?$`, // transit/ui/TripPlannerTab.kt - the clock-time shape the planner matches
+])
 function literals(text) {
   const clean = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
   const out = []
   for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
     const s = m[1] ?? m[2] ?? m[3]
-    if (ARABIC.test(s)) out.push(s)
+    if (ARABIC.test(s) && !isRegexLiteral(s)) out.push(unesc(s))
   }
   for (const m of clean.matchAll(/>([^<>{}]+)</g)) {
     const s = m[1].trim()
-    if (ARABIC.test(s) && s.length > 1) out.push(s)
+    if (ARABIC.test(s) && s.length > 1) out.push(unesc(s))
   }
   return out
 }
@@ -95,7 +108,7 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
 test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/TransitServicesChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
+    .map(m => [unesc(m[1]), unesc(m[2])])
   assert.equal(pairs.length, Object.keys(EN_TRANSIT_SERVICES_CHROME).length)
   for (const [ar, en] of pairs) assert.equal(EN_TRANSIT_SERVICES_CHROME[ar], en, `native/web drift: ${ar}`)
 })

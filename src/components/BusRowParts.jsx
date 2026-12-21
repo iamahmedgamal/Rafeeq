@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { fareDisplay, fareAmountChunks } from '../utils/fareDisplay'
 import { getSavedLang } from '../utils/i18nData'
 import { trEn } from '../utils/i18nContent'
@@ -118,7 +119,7 @@ export function BusSourceTierLine({ row }) {
 export function BusRouteDetail({ row }) {
   const stops = Array.isArray(row?.stops) ? row.stops.filter(Boolean) : []
   if (stops.length >= 2) {
-    return <p data-testid="bus-stops" className="text-xs text-slate-500 dark:text-slate-400">المواقف: {stops.join(' ← ')}</p>
+    return <p data-testid="bus-stops" className="text-xs text-slate-500 dark:text-slate-400">{englishUiText("المواقف:")}{" "}{stops.join(' ← ')}</p>
   }
   if (row?.endpointsOnly && row?.from && row?.to) {
     return <p data-testid="bus-endpoints" className="text-xs text-slate-500 dark:text-slate-400">{row.from} ← {row.to}</p>

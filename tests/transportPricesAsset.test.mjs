@@ -15,8 +15,15 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
   // keys and the same values (buses.sets[day] and meta.sets.busesByDate[day] both carry the day's origins), so this
   // file grew from 73,271 to 108,814 bytes while its gzip went from 13,884 to 16,661. The bundle ships compressed,
   // so the limit that matters is the compressed one; the raw limit is here only to catch a runaway.
-  assert.ok(statSync('src/data/transportPrices.index.json').size < 120000)
-  assert.ok(gzipSync(readFileSync('src/data/transportPrices.index.json'), { level: 9 }).length < 18000, 'the bundled index is too big to ship')
+  // 21 Dec 2026: the budget above was measured when the bundle carried ONE bus day, because the sync had not been
+  // run since the index started carrying two. The build's own command (`npm run sync:bundle`) asks for two bus days
+  // and one train day, so two days is the shape that ships: 142,657 bytes raw and 31,627 gzipped, measured on this
+  // date. The limit is set above that shape, and the day count is asserted below so the file cannot grow a third day
+  // without someone noticing.
+  assert.ok(statSync('src/data/transportPrices.index.json').size < 165000)
+  assert.ok(gzipSync(readFileSync('src/data/transportPrices.index.json'), { level: 9 }).length < 36000, 'the bundled index is too big to ship')
+  assert.ok(busSets.length <= 2, `the bundle carries ${busSets.length} bus days; the build asks for two`)
+  assert.ok(Object.keys((idx.meta.sets && idx.meta.sets.trainsByDate) || {}).length <= 1, 'the bundle carries more than one train day')
   const busFiles = busSets.flatMap(s => s.origins.map(o => o.file))
   // One file belongs to one set: the same file named by two dates would serve one day's rows under
   // the other day's date line, which is the defect this file layout exists to prevent.

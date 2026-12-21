@@ -6,7 +6,9 @@ const read = p => fs.readFileSync(new URL(`../src/components/${p}`, import.meta.
 
 test('the block leads with the trip, not with an explanation', () => {
   const s = read('EnrDatedSamples.jsx')
-  assert.match(s, /رحلات مسجلة من موقع حجز السكة الحديد، اتقرت <bdi>\{dmyAge\(evidence\.readOn\)\}<\/bdi>\./)
+  // The same sentence, now routed through ts() so the English build can read it: the words and the order are what
+  // this test is about, not the call around them.
+  assert.match(s, /ts\("رحلات مسجلة من موقع حجز السكة الحديد، اتقرت"\)\}\{" "\}<bdi>\{dmyAge\(evidence\.readOn\)\}<\/bdi>\./)
   assert.equal(s.includes('دي نتائج بحث مسجلة، مش جدول دائم'), false, 'the explanation moved off the top of the block')
   assert.equal(s.includes('rounded-2xl border border-amber-300/70'), false, 'the amber box is gone')
 })

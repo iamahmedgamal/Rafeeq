@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+// A Kotlin string literal escapes \n and \uXXXX; a JS string already holds the real character.
+// Decoding them the same way is what makes the mirror comparison a comparison of text, not of escapes.
+const unesc = s => s.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e) => e.length === 5 && e[0] === 'u' ? String.fromCharCode(parseInt(e.slice(1), 16)) : e === 'n' ? '\n' : e === 't' ? '\t' : e)
 import { EN_PRODUCTS_SEARCH_ASSISTANT_CHROME, productsSearchAssistantText } from '../src/utils/productsSearchAssistantI18n.js'
 
 // Products, search & assistant chrome coverage (Ahmed, 17 Dec 2026): every Arabic UI string on
@@ -139,16 +142,20 @@ const ALLOW = new Set([
   'ترددي brt $name محطة station ${SearchAliases.latinName(name)}',
 ])
 
+// A regex is not interface copy: a literal carrying (? is a pattern the code matches with, never a sentence a screen
+// prints. The one that reached this list is `(?<!م)فيش|صحيفه الحاله|تشبيه|criminal record` in
+// assistant/AssistantGuidance.kt. Narrow on purpose: a plain | or a word stays counted, because those can be real copy.
+const isRegexLiteral = s => s.includes('(?')
 function literals(text) {
   const clean = text.split('\n').filter(l => !l.trimStart().startsWith('//')).join('\n')
   const out = []
   for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
     const s = m[1] ?? m[2] ?? m[3]
-    if (ARABIC.test(s)) out.push(s)
+    if (ARABIC.test(s) && !isRegexLiteral(s)) out.push(unesc(s))
   }
   for (const line of clean.split('\n')) for (const m of line.matchAll(/>([^<>{}]+)</g)) {
     const s = m[1].trim()
-    if (ARABIC.test(s) && s.length > 1) out.push(s)
+    if (ARABIC.test(s) && s.length > 1) out.push(unesc(s))
   }
   return out
 }
@@ -198,16 +205,29 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
     for (const m of en.matchAll(/\{(\w+)\}/g))
       assert.ok(arPh.has(m[1]), `invented placeholder ${m[1]}: ${ar}`)
   }
-  assert.equal(productsSearchAssistantText('en', 'مقاطعة'), 'Boycott')
+  // 'Boycotted', not 'Boycott': the count form «مقاطعة {count}» reads "Boycotted 211", and "Boycott 211" is
+  // not English. The widget's dictionary carried the adjectival form and this side follows it.
+  assert.equal(productsSearchAssistantText('en', 'مقاطعة'), 'Boycotted')
   assert.equal(productsSearchAssistantText('ar', 'مقاطعة'), 'مقاطعة')
   assert.equal(productsSearchAssistantText('en', 'باركود: {code}', { code: '6223' }), 'Barcode: 6223')
 })
 
+// Three entries the web keeps and the widget must not carry: Ahmed's ruling of 20 December («غير مؤكد دي ملهاش
+// لازمة») removed the hedge sentence that sat under the green verdict badge, and ProductSheetLogicTest fails if any
+// of the three reappears in the widget dictionary. The web still uses them outside that badge, so the mirror is the
+// widget's set, not the web's: native must hold exactly the web dictionary minus these.
+const WEB_ONLY_BY_RULING = new Set([
+  'تصنيف غير مؤكد',
+  'عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
+  'مش في قائمة المقاطعة — غير مؤكد {count}',
+  'الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
+])
 test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/ProductsSearchAssistantChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
-  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).length)
+    .map(m => [unesc(m[1]), unesc(m[2])])
+  for (const ar of WEB_ONLY_BY_RULING) assert.ok(!pairs.some(([k]) => k === ar), 'the widget must not carry the hedge entry: ' + ar)
+  assert.equal(pairs.length, Object.keys(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME).filter(k => !WEB_ONLY_BY_RULING.has(k)).length)
   for (const [ar, en] of pairs) assert.equal(EN_PRODUCTS_SEARCH_ASSISTANT_CHROME[ar], en, `native/web drift: ${ar}`)
 })
 

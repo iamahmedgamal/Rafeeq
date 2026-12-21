@@ -218,12 +218,12 @@ export default function BusLiveTrips({ lang = 'ar' }) {
       {answer?.state === 'ok' && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{shown.length} رحلة يوم <bdi dir="auto">{arDate(date)}</bdi></p>
-            {readLine(answer.readAt) && <p className="text-xs text-slate-500 dark:text-slate-400">اتقرأ من موقع الشركة {readLine(answer.readAt)}</p>}
+            <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{shown.length}{" "}{ts("رحلة يوم")}{" "}<bdi dir="auto">{arDate(date)}</bdi></p>
+            {readLine(answer.readAt) && <p className="text-xs text-slate-500 dark:text-slate-400">{ts("اتقرأ من موقع الشركة")}{" "}{readLine(answer.readAt)}</p>}
           </div>
           {answer.windowClosed && <p role="status" data-testid="bus-live-window" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">{ts('الشركة بتفتح البيع لنافذة حوالي 30 يوم قدام. اليوم ده برّاها، فمفيش قراءة بنعملها — ده مش معناها إن الخط موقوف.')}</p>}
           {!shown.length && <p role="status" data-testid="bus-live-empty" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">{ts('مفيش رحلات ظاهرة بالشكل ده. ده مش دليل إن الخط موقوف — يمكن اليوم ده مفيش رحلة أو الحجز لسه مفتحش. راجع موقع الشركة للتأكيد.')}</p>}
-          {!shown.length && unsoldStations.length > 0 && <p data-testid="bus-live-unsold" className="rounded-2xl bg-amber-50 p-3 text-xs font-semibold leading-6 text-amber-900 dark:bg-night dark:text-amber-200">ومحطة «{unsoldStations.map(place => place.name).join(ts('» و«'))}» الشركة بتعرضها في قايمتها بس مش بتعرض البيع منها أونلاين، فممكن تفضل فاضية على طول. جرّب محطة تانية في نفس المدينة.</p>}
+          {!shown.length && unsoldStations.length > 0 && <p data-testid="bus-live-unsold" className="rounded-2xl bg-amber-50 p-3 text-xs font-semibold leading-6 text-amber-900 dark:bg-night dark:text-amber-200">{ts("ومحطة «")}{unsoldStations.map(place => place.name).join(ts('» و«'))}{ts("» الشركة بتعرضها في قايمتها بس مش بتعرض البيع منها أونلاين، فممكن تفضل فاضية على طول. جرّب محطة تانية في نفس المدينة.")}</p>}
           {shown.map(trip => {
             const stops = busRouteStops(routes, trip.routeId)
             const nextDay = trip.arriveAt && dayOf(trip.arriveAt) !== dayOf(trip.departAt)
@@ -281,9 +281,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
       {/* 18 Dec 2026 (Ahmed): the coverage numbers are counted at build time from the set that was bundled then.
           Once the index can arrive from the network, printing them beside a newer set would put a stale number on
           the screen — so the line only appears when the set the numbers describe is the set that was read. */}
-      {coverageIsCurrent && <p data-testid="bus-fare-coverage" className="rounded-3xl bg-white p-3 text-xs leading-6 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">
-        أسعار {BUS_FARE_COVERAGE.operatorAr} المتوثقة عندنا بتغطي {BUS_FARE_COVERAGE.pairsCovered} خط من {BUS_FARE_COVERAGE.pairsPossible} خط ممكن على شبكتهم ({BUS_FARE_COVERAGE.stationsSellable} محطة بتتبيع أونلاين من {BUS_FARE_COVERAGE.stationsListed}، قايمة المشغل المقروءة يوم {arDate(BUS_FARE_COVERAGE.stationsListedReadAt)})، اتقرت من موقعهم يوم {arDate(BUS_FARE_COVERAGE.readAt)} لرحلات {arDate(BUS_FARE_COVERAGE.travelDate)}، وهو يوم السفر الوحيد اللي جوباص ظاهر فيه عندنا. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.
-      </p>}
+      {coverageIsCurrent && <p data-testid="bus-fare-coverage" className="rounded-3xl bg-white p-3 text-xs leading-6 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">{" "}{ts("أسعار")}{" "}{BUS_FARE_COVERAGE.operatorAr}{" "}{ts("المتوثقة عندنا بتغطي")}{" "}{BUS_FARE_COVERAGE.pairsCovered}{" "}{ts("خط من")}{" "}{BUS_FARE_COVERAGE.pairsPossible}{" "}{ts("خط ممكن على شبكتهم (")}{BUS_FARE_COVERAGE.stationsSellable}{" "}{ts("محطة بتتبيع أونلاين من")}{" "}{BUS_FARE_COVERAGE.stationsListed}{ts("، قايمة المشغل المقروءة يوم")}{" "}{arDate(BUS_FARE_COVERAGE.stationsListedReadAt)}{ts(")، اتقرت من موقعهم يوم")}{" "}{arDate(BUS_FARE_COVERAGE.readAt)}{" "}{ts("لرحلات")}{" "}{arDate(BUS_FARE_COVERAGE.travelDate)}{ts("، وهو يوم السفر الوحيد اللي جوباص ظاهر فيه عندنا. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.")}{" "}</p>}
 
       <div data-testid="bus-handoffs" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <h4 className="text-xs font-extrabold text-nile dark:text-mint">{ts('شركات مفيش قراءة مباشرة لمصدرها')}</h4>

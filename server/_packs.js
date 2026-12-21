@@ -257,8 +257,8 @@ export async function handlePack(req, res, { readDoc } = {}) {
   return res.status(200).send(data.body)
 }
 
-// How the app presents an available update, published by the dashboard into settings/app. Only these two fields
-// leave the server: the rest of that document is the owner's settings and has no business on a public route.
+// How the app presents an available update, published by the dashboard into settings/app. Only the explicit
+// public presentation fields below leave the server; release identity is checked independently by the device.
 // 60 seconds, because the point of the setting is that a decision made in the dashboard reaches phones without a
 // release; a day of cache would turn that promise into "tomorrow", and a per-device read is a few dozen bytes.
 export const APP_UPDATE_CACHE_SECONDS = 60
@@ -268,7 +268,19 @@ export function buildAppUpdate(raw, publishedAt) {
   const mode = ['optional', 'mandatory', 'silent'].includes(src.updateMode) ? src.updateMode : 'optional'
   const rawMin = Number(src.minSupportedBuild)
   const minSupportedBuild = Number.isFinite(rawMin) && rawMin > 0 ? Math.trunc(rawMin) : 0
-  return { schemaVersion: 1, publishedAt, updateMode: mode, minSupportedBuild }
+  const version = typeof src.latestVersion === 'string' ? src.latestVersion.trim().replace(/^v/, '') : ''
+  const build = Number(src.latestBuild)
+  const apkSha256 = typeof src.apkSha256 === 'string' ? src.apkSha256.trim().toLowerCase() : ''
+  const apkUrl = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v' + version + '/rafeeq.apk'
+  const release = /^\d+\.\d+\.\d+$/.test(version) && Number.isSafeInteger(build) && build > 0 &&
+    /^[a-f0-9]{64}$/.test(apkSha256) && src.apkUrl === apkUrl ? {
+      version, build, apkUrl, apkSha256,
+      showWhatsNew: src.showWhatsNew === true,
+      notesAr: typeof src.releaseNotesAr === 'string' ? src.releaseNotesAr.slice(0, 4000) : '',
+      notesEn: typeof src.releaseNotesEn === 'string' ? src.releaseNotesEn.slice(0, 4000) : ''
+    } : null
+  // Presentation metadata only. The device must match every identifying field against android_release.
+  return { schemaVersion: 1, publishedAt, updateMode: mode, minSupportedBuild, ...(release ? { release } : {}) }
 }
 
 export async function handleAppUpdate(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {

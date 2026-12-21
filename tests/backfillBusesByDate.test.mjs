@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { backfillBusesByDate, daysMissingFacts } from '/tmp/rafeeq/scripts/backfill-buses-by-date.mjs'
+import { backfillBusesByDate, daysMissingFacts } from '../scripts/backfill-buses-by-date.mjs'
 
 test('the backfill copies the day facts that are already in the file and invents nothing', () => {
   const index = {

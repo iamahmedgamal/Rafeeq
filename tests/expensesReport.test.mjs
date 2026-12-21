@@ -22,6 +22,8 @@ test('report html escapes notes, uses Latin digits and keeps the data on the dev
   const html = expensesReportHtml(rows, period)
   assert.ok(!html.includes('<b>x</b>') && html.includes('&lt;b&gt;'))
   assert.ok(html.includes('350.00') && !/[٠-٩]/.test(html))
-  assert.ok(html.includes('مفيش حاجة اترفعت'))
+  // The sentence the report prints about itself: it was built on the device. It is not a claim that the rows
+  // never left it (they are synced to the account), so the pin names exactly what the words say.
+  assert.ok(html.includes('التقرير اتجهز على جهازك.'))
   assert.ok(expensesReportHtml([], period).includes('مفيش مصروفات مسجلة'))
 })

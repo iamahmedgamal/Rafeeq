@@ -1,3 +1,4 @@
+import { englishUiText } from '../utils/englishUiText.js'
 import { feeStateOf, feeSourceHref } from '../utils/feeState'
 
 // One row of a service's published tariff. With no state this is exactly the row the app has always drawn:
@@ -19,7 +20,7 @@ export default function TariffRow({ row, showState = true }) {
           {fee}
         </span>
       </div>
-      <p data-testid="fee-state-line" className="mt-1 leading-5 text-slate-500 dark:text-slate-400">{state.line}{href && <>{' '}<a data-testid="fee-state-source" href={href} target="_blank" rel="noreferrer" className="font-bold underline">صفحة المصدر</a></>}</p>
+      <p data-testid="fee-state-line" className="mt-1 leading-5 text-slate-500 dark:text-slate-400">{state.line}{href && <>{' '}<a data-testid="fee-state-source" href={href} target="_blank" rel="noreferrer" className="font-bold underline">{englishUiText("صفحة المصدر")}</a></>}</p>
     </li>
   )
 }
