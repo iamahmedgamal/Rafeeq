@@ -123,12 +123,12 @@ const KNOWN = new Map([
 test('no screen prints a link to a source beside a row, whatever the field is called', () => {
   const files = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isFile() && /\.jsx$/.test(e.name)).map(e => e.name)
   const leaks = []
+  // The three files that ARE the sources page print the link as their job - the page is the destination every other
+  // screen points at. They are counted, not skipped: the numbers below are what the page holds today, so a new source
+  // link added to it has to be recorded on purpose instead of walking in behind a file-level exemption (21 Dec 2026).
+  const pageFileAllowance = { 'SourcesPage.jsx': 1, 'OfficialSources.jsx': 0, 'SourcesLink.jsx': 0 }
   const exemptHits = new Map()
   for (const f of files) {
-    // The three files that ARE the sources page are not screens this rule polices: their job is to print the link, and
-    // the page is the destination every other screen points at. The field rule above already exempts the same three for
-    // the same reason; 21 Dec 2026 made it explicit here too, when the official-portals rows moved onto the page.
-    if (f === 'SourcesPage.jsx' || f === 'OfficialSources.jsx' || f === 'SourcesLink.jsx') continue
     const src = read(f)
     for (const m of src.matchAll(/<a\b[\s\S]{0,320}?<\/a>/g)) {
       const tag = m[0]
@@ -146,10 +146,11 @@ test('no screen prints a link to a source beside a row, whatever the field is ca
   for (const leak of leaks) {
     const file = leak.split(':')[0]
     seen.set(file, (seen.get(file) || 0) + 1)
-    if (!KNOWN.has(file)) unlisted.push(leak)
+    const allowance = pageFileAllowance[file] || 0
+    if (!KNOWN.has(file) && (seen.get(file) || 0) > allowance) unlisted.push(leak)
   }
   assert.deepEqual(unlisted, [], 'a screen that was clean now prints a link to a source beside a row')
-  const grew = [...seen].filter(([f, n]) => n > (KNOWN.get(f) || 0)).map(([f, n]) => `${f}: ${KNOWN.get(f)} -> ${n}`)
+  const grew = [...seen].filter(([f, n]) => n > (KNOWN.get(f) || pageFileAllowance[f] || 0)).map(([f, n]) => `${f}: ${KNOWN.get(f) || pageFileAllowance[f] || 0} -> ${n}`)
   assert.deepEqual(grew, [], 'these screens gained a source link beside a row')
   const stale = [...KNOWN.keys()].filter(f => !seen.has(f))
   assert.deepEqual(stale, [], 'these screens hold no source link any more, so drop them from the list')

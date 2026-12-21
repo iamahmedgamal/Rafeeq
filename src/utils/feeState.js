@@ -1,7 +1,9 @@
-// What a fee row is allowed to say about its own sourcing. A row may carry a state, and a state always means
-// two things on screen: a badge beside the amount and one sentence under the row saying where the number came
-// from. A row with no state is the old row: no badge, no sentence, nothing changed. That is what lets this ship
-// before the data that uses it, so the no-state path must stay byte-identical to the markup it replaces.
+// What a fee row is allowed to say about its own sourcing. A row may carry a state, and a state always means two
+// things on screen: a badge beside the amount and one sentence under the row saying where the number came from.
+// A row with no state, or with a state this map does not know, is shown as `unconfirmed` - «مصدر واحد» and its
+// sentence - and not as a bare amount (Ahmed, 21 Dec 2026: an amount with no badge and no sentence reads exactly like a
+// price someone verified, so a number the app cannot vouch for must never look vouched for). Nothing is written to the
+// data for this: it is how the row is shown, not a rewrite of the row.
 //
 // price is never prose: a figure, «بدون رسوم», or empty. A row with no published figure carries the sentence in
 // verdictText instead of inventing a number.
