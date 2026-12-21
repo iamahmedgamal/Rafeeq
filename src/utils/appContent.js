@@ -89,6 +89,11 @@ export function validateOverrideItem(item) {
     if (url.protocol !== 'https:') return null
     if (!isValidIsoDate(item.sourceDate)) return null
   }
+  // Credentials in a source are not a source: the row is refused for every kind, the same check the app makes
+  // (AppContent.kt reads uri.userInfo on every row), so the two surfaces drop the same row. Before this, only
+  // variantLogistics, schoolDocument, visaDocument and the sourced lists looked, and a plain `variants` row with
+  // user:pass@ in its sourceUrl passed here while the app refused the whole document.
+  if (url && (url.username || url.password)) return null
   if (item.kind === 'variantLogistics' && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   const patch = {}
   for (const [field, type] of Object.entries(spec.fields)) {
