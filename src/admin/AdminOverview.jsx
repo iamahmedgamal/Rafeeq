@@ -315,7 +315,12 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // pill, never a number, so it cannot be mistaken for a count. Queues read at zero drop out of the list.
   const queueCount = item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value
   // Biggest pile first: a list of what is waiting is only useful if the top row is the one to open now.
-  const visibleQueue = queue.filter(item => { const c = queueCount(item); return c == null || c > 0 }).sort((a, b) => { const x = queueCount(a), y = queueCount(b); return (Number.isFinite(y) ? y : -1) - (Number.isFinite(x) ? x : -1) })
+  const queueSorted = queue.filter(item => { const c = queueCount(item); return c == null || c > 0 }).sort((a, b) => { const x = queueCount(a), y = queueCount(b); return (Number.isFinite(y) ? y : -1) - (Number.isFinite(x) ? x : -1) })
+  // Muse, 21 Dec 2026: the attention card ran the height of the screen. It keeps the four loudest queues and says how
+  // many it left out, so the card stays a summary and the rest is one click away in the sidebar.
+  const QUEUE_SHOWN = 4
+  const visibleQueue = queueSorted.slice(0, QUEUE_SHOWN)
+  const queueLeftOut = Math.max(0, queueSorted.length - visibleQueue.length)
   // One sentence for the whole card: when every visible row is waiting on the same read, it is said once above the
   // list instead of five identical lines. Computed here, where the queue state is already resolved — the list
   // itself asks no source for anything.
@@ -432,6 +437,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
                   </button>
                 </li>
               })}
+            {queueLeftOut > 0 && <li className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400">{at('و{n} قسم كمان في السايدبار', { n: fmtNum(queueLeftOut) })}</li>}
             </ul>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"><p className="text-[13px] text-slate-500 dark:text-slate-400">{at('مفيش حاجة محتاجة انتباهك دلوقتي.')}</p>{allowedTabs.includes('tickets')&&<button type="button" onClick={()=>setTab('tickets')} className="min-h-11 sm:min-h-9 shrink-0 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">{at('افتح قائمة المراجعة')}</button>}</div>

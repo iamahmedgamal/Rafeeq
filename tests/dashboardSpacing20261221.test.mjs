@@ -15,3 +15,10 @@ test('a failed load sits in the middle of the space it is about', () => {
   assert.match(line, /role="alert"/, 'it is still an alert for a screen reader')
   assert.match(line, /حاول تاني/, 'with its retry beside it')
 })
+
+test('the attention card keeps the four loudest queues and says how many it left out', () => {
+  const src = read('src/admin/AdminOverview.jsx')
+  assert.match(src, /const QUEUE_SHOWN = 4/, 'the card has a bound')
+  assert.match(src, /const visibleQueue = queueSorted\.slice\(0, QUEUE_SHOWN\)/, 'and draws only that many')
+  assert.match(src, /queueLeftOut > 0 && <li[^>]*>\{at\('و\{n\} قسم كمان في السايدبار'/, 'the rest is named, not silently dropped')
+})
