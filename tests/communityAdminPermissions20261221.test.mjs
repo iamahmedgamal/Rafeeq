@@ -98,7 +98,8 @@ test('a community_mod record with no community box keeps the audience the screen
     'noperms@example.test': { role: 'community_mod', perms: null }
   })
   await allowed('admin_ban', fetcher, 'legacy@example.test')
-  await allowed('admin_ban', fetcher, 'noperms@example.test')
+  // The screen asks for tickets before it asks about the role, so a record with no boxes at all is not the audience.
+  await refused('admin_ban', fetcher, 'noperms@example.test')
   // A stored box, even a false one, is an explicit restriction and it wins over the role.
   await refused('admin_ban', fetcher, 'restricted@example.test')
   // The role opens community actions only; settings stay out of reach.
