@@ -21,7 +21,11 @@ const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
 // channel actually serves locks out everyone below it with no version to move to, so the floor is checked against the
 // live release at the moment of writing and refused if it would sit above it (21 Dec 2026). What the owner is running
 // himself is not the number that matters here; what the website serves is.
-const requestedFloor = Number(process.env.MIN_SUPPORTED_BUILD || 462)
+// The floor stays 0 until the Play build reaches the same version (owner, 21 Dec 2026). A floor above the Play build
+// locks out everyone who installed from the store: they cannot install the website APK over it (different signature), so
+// they would be told to update with nothing they can update to. `mandatory` is the switch that makes the screen
+// unskippable; the floor is the switch that refuses to run the app at all, and it stays down until the store catches up.
+const requestedFloor = Number(process.env.MIN_SUPPORTED_BUILD || 0)
 const publicRelease = await (async () => {
   try {
     const r = await fetch('https://rafeeq-eg.pages.dev/api/account?action=android_release&v=' + Date.now())
