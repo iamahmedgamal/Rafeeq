@@ -19,8 +19,17 @@ function permissionLiterals(dir) {
   return found
 }
 
+// The community endpoint names its permissions in one map instead of in the call, so the scan reads the map too;
+// otherwise the actions it guards would drop out of this check silently.
+function communityActionPermissions() {
+  const source = readFileSync(new URL('../api/community.js', import.meta.url), 'utf8')
+  const start = source.indexOf('export const STAFF_PERM')
+  const block = source.slice(start, source.indexOf('\n}', start))
+  return new Set([...block.matchAll(/'([a-z]+)'/g)].map(match => match[1]))
+}
+
 test('every permission the server asks for can be granted from the staff screen', () => {
-  const required = new Set([...permissionLiterals('api'), ...permissionLiterals('server')])
+  const required = new Set([...permissionLiterals('api'), ...permissionLiterals('server'), ...communityActionPermissions()])
   assert.ok(required.size > 5, 'the scan found the handlers')
   const missing = [...required].filter(permission => !(permission in STAFF_PERMS))
   assert.deepEqual(missing, [], `not grantable from the panel: ${missing.join(', ')}`)

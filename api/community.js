@@ -35,6 +35,34 @@ export const ALLOWED_REPORT_REASONS = new Set(['spam', 'abuse', 'misleading', 'p
 export const ALLOWED_MOD_STATUSES = new Set(['active', 'hold', 'hidden', 'deleted'])
 export const DEFAULT_RESERVED_USERNAMES = RESERVED_USERNAMES
 
+// The permission each admin action actually needs. requireStaff reads a list as "any one of these", so the old
+// shared list ['tickets','settings'] let a support account holding only tickets ban, rename, DM and purge members
+// from an endpoint whose dashboard never showed it the screen. An action missing from this map requires the owner,
+// so a new admin action has to name its box before anyone but the owner can call it.
+export const STAFF_PERM = {
+  // Support desk: the ticket thread and nothing around it.
+  admin_edit_support_reply: 'tickets',
+  // Community: moderation decisions and the rows they touch.
+  admin_ban: 'community',
+  admin_purge_community_row: 'community',
+  admin_edit: 'community',
+  admin_pin_lock: 'community',
+  admin_moderate: 'community',
+  admin_review_filtered: 'community',
+  // Member records: identity, profile fields, verification.
+  admin_update_user: 'users',
+  admin_verify: 'users',
+  // Reaching members directly is the outbound box, the same one the message screens use.
+  admin_dm_user: 'outbound',
+  // App-wide settings and the money/points ledgers behind them.
+  admin_grant_pro: 'settings',
+  admin_correct_counters: 'settings',
+  admin_referral_backfill: 'settings',
+  admin_cleanup_orphan_notifications: 'settings',
+  // The moderation word lists are app settings a community moderator may also need to edit.
+  admin_update_moderation: ['community', 'settings']
+}
+
 // Balanced anti-farming points
 
 export function referralCodeForUid(uid = '') {
@@ -1048,10 +1076,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       return res.status(200).json({ ok: true, autoHidden: nextStatus === 'hold' || nextStatus === 'hidden' })
     }
 
-    // Staff / Admin actions. The community admin tab is shown to staff with the "tickets"
-    // permission, so moderation uses it; granting Pro needs "settings".
-    const staffPerm = action === 'admin_grant_pro' || action === 'admin_correct_counters' || action === 'admin_referral_backfill' ? 'settings' : action === 'admin_edit_support_reply' ? 'tickets' : ['tickets', 'settings']
-    const staff = await requireStaff(req, staffPerm)
+    // Staff / Admin actions: each one names the box it needs (STAFF_PERM above). communityMod keeps the audience
+    // the community screen already has — a community_mod record with no community box stored reaches moderation.
+    const staff = await requireStaff(req, STAFF_PERM[action] ?? null, { communityMod: true })
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
     const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
 

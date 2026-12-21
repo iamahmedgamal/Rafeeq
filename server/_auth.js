@@ -8,7 +8,7 @@ const DOCS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/
 // perm = null → لازم يكون مالك أو superadmin.
 // بيرجّع كمان uid بتاع الحساب نفسه: قرار على حساب معيّن لازم يقدر يقارن الفاعل بالهدف،
 // والصلاحية لوحدها مش هوية.
-export async function requireStaff(req, perm = null, { fetcher = globalThis.fetch } = {}) {
+export async function requireStaff(req, perm = null, { fetcher = globalThis.fetch, communityMod = false } = {}) {
   const h = req.headers.authorization || ''
   const token = h.startsWith('Bearer ') ? h.slice(7) : ''
   if (!token) return { ok: false, status: 401, error: 'Unauthorized' }
@@ -35,9 +35,15 @@ export async function requireStaff(req, perm = null, { fetcher = globalThis.fetc
     const f = (await d.json()).fields || {}
     const role = f.role && f.role.stringValue
     if (role === 'superadmin') return { ok: true, email, uid, role }
-    const has = p => !!(f.perms && f.perms.mapValue && f.perms.mapValue.fields && f.perms.mapValue.fields[p] && f.perms.mapValue.fields[p].booleanValue)
+    const boxes = (f.perms && f.perms.mapValue && f.perms.mapValue.fields) || {}
+    const has = p => !!(boxes[p] && boxes[p].booleanValue)
     const perms = Array.isArray(perm) ? perm : perm ? [perm] : []
-    const allowed = perms.some(has)
+    // A list means "any one of these", so it belongs only to an action that truly accepts either box. An admin
+    // action that needs one permission names one permission.
+    // communityMod mirrors the community screen's own audience (src/utils/communityAdminAccess.js): a community_mod
+    // record reaches a community action without the box, and a stored box keeps its explicit restriction.
+    const communityRole = communityMod && perms.includes('community') && role === 'community_mod' && !Object.hasOwn(boxes, 'community')
+    const allowed = perms.some(has) || communityRole
     return allowed ? { ok: true, email, uid, role } : { ok: false, status: 403, error: 'Forbidden' }
   } catch {
     return { ok: false, status: 500, error: 'Auth check failed' }
