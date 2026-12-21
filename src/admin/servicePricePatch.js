@@ -12,7 +12,18 @@ export function servicePricePatch(current, nextFees, source, recordedAt) {
   const fees = current.fees.map((fee, index) => {
     const next = nextFees[index]
     if (!fee || !next || fee.label !== next.label || typeof next.price !== 'string' || !next.price.trim()) throw new Error('invalid-price-edit')
-    return String(fee.price) === next.price.trim() ? { ...fee } : { ...fee, price: next.price.trim(), state: 'unconfirmed' }
+    if (String(fee.price) === next.price.trim()) return { ...fee }
+    // Muse #42: a hand-typed amount is a new number, so it carries the page it was read from and it stops claiming
+    // the old verification. Keeping `verified: true` from the row that held the old amount published the typed number
+    // on the public site as an official figure (verifiedGuideFees keeps only verified rows).
+    return {
+      ...fee,
+      price: next.price.trim(),
+      state: 'unconfirmed',
+      verified: false,
+      sourceUrl: source.trim(),
+      sourceDate: String(recordedAt || '').slice(0, 10)
+    }
   })
   const changed = fees.some((fee, index) => String(current.fees[index].price) !== String(fee.price))
   if (!changed) return null

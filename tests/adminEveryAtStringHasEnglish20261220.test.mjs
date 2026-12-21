@@ -22,6 +22,9 @@ function adminFiles() {
       if (name === 'OfficeCorrectionEditor.jsx') files.push(`${dir}/${name}`)
       // The offices sync panel is a dashboard screen by name only; it renders in English too.
       if (name === 'OfficeCatalogSync.jsx') files.push(`${dir}/${name}`)
+      // Muse #43: the live table editor renders in English mode and uses adminText/at, and it was the one dashboard
+      // panel the scan did not read.
+      if (name === 'LiveTableEditor.jsx') files.push(`${dir}/${name}`)
     }
   }
   return files

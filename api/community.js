@@ -199,6 +199,21 @@ export function computeNextVoteState(prevVote = 0, requestedVote = 1) {
 
 // Staff = owner or an entry in /admins — and ONLY for a verified email (an unverified
 // email/password account using the owner's address must never pass).
+// Muse #48: speaking AS Rafeeq is not a moderation power. isStaffOrOwner answers "may this person act on the
+// community", and any staff permission answered yes - so a staffer hired to review school prices could post as
+// «رفيق» with the official badge. The official voice needs the community permission itself (or the owner).
+export async function canSpeakAsOfficial(base, fsHeaders, user) {
+  const email = user && user.emailVerified ? user.email : ''
+  if (!email) return false
+  if (await isOwnerEmail(email, e => readOwnerGrant(e, { base, headers: fsHeaders }))) return true
+  const r = await fetch(`${base}/admins/${encodeURIComponent(email.toLowerCase())}`, { headers: fsHeaders })
+  if (!r.ok) return false
+  const doc = fromFsDoc(await r.json().catch(() => null)) || {}
+  if (doc.role === 'superadmin') return true
+  const perms = doc.perms && typeof doc.perms === 'object' ? doc.perms : {}
+  return perms.community === true
+}
+
 async function isStaffOrOwner(base, fsHeaders, user) {
   const email = user && user.emailVerified ? user.email : ''
   if (!email) return false
@@ -647,7 +662,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const profCheck = checkProfanity(`${cleanTitle} ${cleanBody}`, modCfg)
 
       const staffPostOk = await isStaffOrOwner(base, fsHeaders, user)
-          const official = asOfficialRafeeq ? staffPostOk : false
+      const official = asOfficialRafeeq ? await canSpeakAsOfficial(base, fsHeaders, user) : false
       const postId = `post_${now}_${user.uid.slice(0, 6)}`
       const capP = calcDailyCappedPoints(curProf, ptsRules.post, ptsRules)
       const nextPoints = capP.nextPoints

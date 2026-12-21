@@ -23,6 +23,11 @@ const RECURRING_PRICE = /(?:\d[\d.,]*|[٠-٩][٠-٩.,]*)\s*(?:في\s+الشهر|
 // («تحميل رفيق واستخدامه الأساسي مجانًا» / "basic features are free") stay allowed.
 const ABSOLUTE_FREE = /(?:رفيق|التطبيق|تطبيق)(?:\s+\S+){0,2}?\s+(?:مجاني|مجانية)(?![\u0621-\u064A\u066E-\u06D3])|(?:بيفضل|يفضل|هيبقى|يبقى)\s+مجاني|(?:^|[.!؟\n،,]\s*)مجاني(?:\s|,|،|\.|$)|\b(?:rafeeq|the app|this app)\s+is\s+(?:a\s+|an\s+)?(?:completely\s+|totally\s+|fully\s+|\w+\s+)?free\b|\bfree\s+(?:\w+\s+)?app\b|(?:^|[.!?\n]\s*)free\s*(?:,|\.|and\b)/i
 
+// The absolute free claim on its own, for the surfaces the full guard does not read: the hand-written legal pages
+// name the paid tier on purpose (a Play subscription disclosure), so running the whole guard over them would flag
+// lawful copy. This one pattern is the claim Ahmed ruled out, and it is checked everywhere.
+export const hasAbsoluteFreeClaim = value => ABSOLUTE_FREE.test(String(value || ''))
+
 const FEE_CONTEXT = /(رسوم|رسم|تكلفة|تكاليف|مصاريف|غرامة|fees?\b|cost|charge)/i
 const GOV_FEE = text => FEE_CONTEXT.test(text) && !PLAN_PITCH.test(text) && !PAID_TIER.test(text)
 

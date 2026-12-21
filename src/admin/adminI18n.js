@@ -30,6 +30,7 @@ import { ADMIN_EN_STAFF_PRICES } from './adminI18nStaffPrices.js'
 import { ADMIN_EN_PACKS } from './adminI18nPacks.js'
 import { ADMIN_EN_ASSETS_SITE } from './adminI18nAssetsSite.js'
 import { ADMIN_EN_INTERNAL } from './adminI18nInternal.js'
+import { ADMIN_EN_LIVE_TABLE_EDITOR } from './adminI18nLiveTableEditor.js'
 import { ADMIN_EN_HIJRI_ORPHAN } from './adminI18nHijriOrphan.js'
 import { ADMIN_EN_USERS_COVERAGE } from './adminI18nUsersCoverage.js'
 import { ADMIN_EN_DELETION_AUTH_CASES } from './adminI18nDeletionAuthCases.js'
@@ -106,6 +107,7 @@ export const ADMIN_EN = {
   ...ADMIN_EN_PACKS,
   ...ADMIN_EN_ASSETS_SITE,
   ...ADMIN_EN_INTERNAL,
+  ...ADMIN_EN_LIVE_TABLE_EDITOR,
   ...ADMIN_EN_HIJRI_ORPHAN,
   ...ADMIN_EN_USERS_COVERAGE,
   ...ADMIN_EN_DELETION_AUTH_CASES,
