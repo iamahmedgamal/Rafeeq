@@ -63,7 +63,10 @@ test('the endpoint strips the marker before answering, and files only when it lo
   // An empty data section is filed too, and says so: the prompt always carries one, and a question that matched
   // nothing is the likeliest missing row, not a reason to drop it.
   assert.match(api, /بيانات الخدمات الموثقة: مفيش أي مطابقة للسؤال/)
-  assert.match(api, /suggestions\/\$\{encodeURIComponent\(filed\.id\)\}/, 'the row is not written to the suggestions collection')
+  // 21 Dec 2026: the write moved out of api/ai.js into server/_suggestionFiling.js, so the check follows it there.
+  // The question is unchanged: the row is written under its own id.
+  const filing = read('server/_suggestionFiling.js')
+  assert.match(filing, /suggestions\/\$\{encodeURIComponent\(filed\.id\)\}/, 'the row is not written to the suggestions collection')
 })
 
 test('the dashboard shows the search and the assistant answer beside the question', () => {
