@@ -21,8 +21,14 @@ export const ONE_SHOT_TTL_MS = 6 * 3600e3
 // minutes is one read per five minutes of foreground use, and the first open after an edit lands inside that window.
 // Both are the small documents a dashboard edit is watched for on the phone: the tab bar and the tier wording. Five
 // minutes for either, because an edit that takes hours to appear reads as an edit that did nothing.
+// 21 Dec 2026: the five-minute window was measured against the free-tier budget and does not fit - three documents read
+// every five minutes on a device left open is 36 reads an hour per person, 43,200 a day for fifty such devices, which is
+// most of a day's quota spent on three small documents. Thirty minutes is one read per half hour (six an hour), and the
+// cost is that a settings edit can take half an hour to show instead of five. Nothing in these three needs to appear
+// sooner: all of it is administrative content that changes rarely. The December incident above still says why the
+// six-hour default was wrong for them; it does not say the answer had to be five minutes.
 export const SHORT_TTL_KINDS = Object.freeze(['navigation', 'brandTiers', 'brandDataVersion'])
-export const SHORT_TTL_MS = 5 * 60e3
+export const SHORT_TTL_MS = 30 * 60e3
 export function oneShotTtlMs(kind) {
   return SHORT_TTL_KINDS.includes(kind) ? SHORT_TTL_MS : ONE_SHOT_TTL_MS
 }

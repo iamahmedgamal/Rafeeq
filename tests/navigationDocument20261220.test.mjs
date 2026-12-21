@@ -72,7 +72,9 @@ test('a published navigation order lands in minutes, and an absent document is n
   const src = read('src/utils/publishedConfig.js')
   const shortTtl = (src.match(/export const SHORT_TTL_KINDS = Object\.freeze\(\[([^\]]*)\]\)/) || [])[1] || ''
   assert.match(shortTtl, /'navigation'/, 'navigation is the kind the dashboard is watched for')
-  assert.match(src, /export const SHORT_TTL_MS = 5 \* 60e3/)
+  // 21 Dec 2026: five minutes cost 36 reads an hour per open device on three small documents, so the window is thirty.
+  // The incident this test was written for - a published order sat unseen - still holds at thirty minutes.
+  assert.match(src, /export const SHORT_TTL_MS = 30 \* 60e3/)
   assert.match(src, /now - at < oneShotTtlMs\(kind\)/, 'the window is per kind, not one six-hour window for everything')
   assert.match(src, /if\(result\) localStorage\.setItem\(key,JSON\.stringify\(result\)\); else localStorage\.removeItem\(key\)/, 'an absent document must not be stored and stamped fresh')
   assert.match(src, /return Boolean\(result\)/, 'only a document that validated marks the copy fresh')
