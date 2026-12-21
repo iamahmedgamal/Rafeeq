@@ -120,6 +120,11 @@ export const ADMIN_EN = {
   'المجتمع': 'Community', 'الاشتراكات والمدفوعات': 'Subscriptions & payments', 'طلبات حذف الحساب': 'Account deletion requests',
   'الدعوات': 'Referrals', 'الإشعارات والحملات': 'Notifications & campaigns', 'قوالب الرسائل': 'Message templates',
   'المشرفون والصلاحيات': 'Admins & permissions', 'الخدمات الحكومية': 'Government services', 'أسعار الخدمات': 'Service fees',
+  // 21 Dec 2026: the attention card names what is left below its four queues, and the versions card stops claiming to
+  // show the version in use - the app writes its version at sign-in only, so the card says which version that is.
+  'و{n} قسم كمان في السايدبار': '{n} more sections in the sidebar',
+  'إصدار التطبيق عند آخر تسجيل دخول': 'App version at the last sign-in',
+  'التطبيق بيكتب رقم إصداره على سجل المستخدم وقت تسجيل الدخول بس، فالإصدار هنا هو آخر إصدار دخل بيه الشخص — مش الإصدار المثبّت على تليفونه دلوقتي · «غير ذلك» = الباقي': 'The app writes its version to the user record at sign-in only, so this is the version the person last signed in with - not the one installed on their phone now · «other» = the rest',
   'أسعار أتوبيس النقل العام': 'Public bus fares', 'قائمة المقاطعة': 'Boycott list', 'المنتجات': 'Products',
   'متجر المكافآت': 'Rewards store', 'مراجعة البيانات': 'Data review', 'إدارة الدليل': 'Directory management',
   'المواصلات': 'Transit', 'المدارس': 'Schools', 'تنبيهات الخزنة': 'Vault alerts', 'محتوى التطبيق': 'App content',
