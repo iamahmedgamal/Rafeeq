@@ -943,7 +943,10 @@ function AdminSession({s}){
   const GATED_TABS=new Set(['users','ai','referrals','releases'])
   const tabs=NAV.map(([k,l,g])=>[k,l,(NAV_GROUPS.find(x=>x[0]===g)||[])[1]||''])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
-  const NAV_SECTIONS=[[at('شغل اليوم'),['today']],[at('المستخدمون'),['users']],[at('المحتوى'),['content']],[at('التحكم'),['control']]]
+  // The people group and the users screen inside it carried the same word, so the sidebar read «المستخدمون» twice with
+  // no way to tell the heading from the entry (21 Dec 2026, the dashboard review's item 2). The group is named for what
+  // it holds - accounts - and the screen keeps its own name.
+  const NAV_SECTIONS=[[at('شغل اليوم'),['today']],[at('الحسابات'),['users']],[at('المحتوى'),['content']],[at('التحكم'),['control']]]
   const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,suggestions:Lightbulb,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,prayerCard:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
 
 
