@@ -104,10 +104,17 @@ export async function nativeAndroidRelease(fetcher = fetch, options = {}) {
   return null
 }
 
+export const REQUEST_TIMEOUT_MS = 9000
+
+// One retry on the whole lookup: a slow first call is usually a slow edge, not a slow GitHub, and the second attempt is
+// cheap when the first failed on the clock.
 async function egAndroidRelease(fetcher=fetch) {
   lastFailure=''
   const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
-  const options={signal:AbortSignal.timeout(3500),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
+  // 21 Dec 2026: 3.5s was too short for a chain of up to four GitHub calls, and when it fired the endpoint answered 503
+  // to every device - which on an update day means nobody is told there is an update. Nine seconds, and the whole lookup
+  // is retried once below.
+  const options={signal:AbortSignal.timeout(REQUEST_TIMEOUT_MS),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
   const fromAsset=await readAssetRelease(fetcher,options).catch(() => null)
   if(fromAsset)return fromAsset
   const response=await fetcher(latest,options)
@@ -135,21 +142,40 @@ export async function publishedAndroidRelease(fetcher=fetch) {
   return egAndroidRelease(fetcher)
 }
 
-// Last verified release, kept per instance: a rate-limited GitHub lookup serves it for up to 6 hours.
+// Last verified release, kept per instance and now also stored: a serverless instance is cold far more often than the
+// six-hour window is long, so an in-process copy almost never helped the request that needed it (21 Dec 2026 - every
+// call answered 503 while GitHub was slow, and the app reads this to learn there is an update at all).
 let lastGood=null
 const STALE_MS=6*3600*1000
-export async function handleAndroidRelease(res) {
-  try {
-    let release=await publishedAndroidRelease()
-    if(release)lastGood={release,at:Date.now()}
-    else if(lastGood&&Date.now()-lastGood.at<STALE_MS)release=lastGood.release
-    if(release){
-      res.setHeader('Cache-Control','public, s-maxage=60')
-      return res.status(200).json(release)
-    }
-  }catch(e){
-    lastFailure='network '+String((e&&e.name)||e).slice(0,40)
-    if(lastGood&&Date.now()-lastGood.at<STALE_MS){res.setHeader('Cache-Control','public, s-maxage=60');return res.status(200).json(lastGood.release)}
+// A stored copy is served for a day, and says so: a stale answer that names its own age is honest, a 503 on an update
+// day is not. Beyond a day the endpoint refuses again rather than telling devices about a release that may be gone.
+export const STORED_MAX_MS=24*3600*1000
+const RELEASE_DOC='settings/androidRelease'
+
+const serve=(res,release,extra)=>{res.setHeader('Cache-Control','public, s-maxage=60');return res.status(200).json({...release,...(extra||{})})}
+
+export async function handleAndroidRelease(res, store = {}) {
+  const { readDoc, writeDoc } = store
+  let release=null
+  for(let attempt=0;attempt<2&&!release;attempt++){
+    try{release=await publishedAndroidRelease()}catch(e){lastFailure='network '+String((e&&e.name)||e).slice(0,40)}
+  }
+  if(release){
+    lastGood={release,at:Date.now()}
+    if(writeDoc){try{await writeDoc(RELEASE_DOC,{...release,verifiedAt:new Date().toISOString()})}catch{}}
+    return serve(res,release)
+  }
+  if(lastGood&&Date.now()-lastGood.at<STALE_MS)return serve(res,lastGood.release)
+  if(readDoc){
+    try{
+      const doc=await readDoc(RELEASE_DOC)
+      const stored=doc&&doc.ok===true?doc.data:null
+      const at=stored&&Date.parse(stored.verifiedAt)
+      if(stored&&Number.isFinite(at)&&Date.now()-at<STORED_MAX_MS){
+        const {verifiedAt,...rest}=stored
+        return serve(res,rest,{stale:true,verifiedAt})
+      }
+    }catch{}
   }
   res.setHeader('Cache-Control','no-store')
   return res.status(503).json({error:'Published Android release could not be verified',...(lastFailure?{reason:lastFailure}:{})})
