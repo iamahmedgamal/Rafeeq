@@ -171,35 +171,49 @@ if (RUNNING) {
   }
 
   const next = mergedBundleIndex(bundle, published)
-  // The bundled chunks are minified copies, so a sha256 taken from the published file describes bytes that are not in
-  // the bundle. Every train entry the bundle ships is stamped with the hash of the bytes actually next to it.
-  const stamp = name => {
-    const file = path.join(DST_DIR, 'train', name)
-    return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
-  }
-  for (const origin of next.trains?.origins || []) if (origin?.file) origin.sha256 = stamp(origin.file)
-  // Buses are minified the same way, so a bus day's hash has to come from the bundle's own bytes too. Copying the
-  // published hash across described a file that is not in the APK: 21 Dec 2026, every one of the 48 bus hashes in
-  // src/data pointed at the pretty-printed public file (465,909 bytes) while the bundle carried 409,655 bytes of the
-  // same rows, and nothing noticed until a reader compared them.
-  const stampBus = name => {
-    const file = path.join(DST_DIR, 'bus', name)
-    return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
-  }
-  for (const set of Object.values(next.buses?.sets || {})) {
-    for (const origin of set?.origins || []) if (origin?.file) origin.sha256 = stampBus(origin.file)
-  }
-  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) {
-    for (const origin of set?.origins || []) if (origin?.file) origin.sha256 = stampBus(origin.file)
-  }
-  // Both descriptions of every day travel with the bundle, and they are one record: trimming one copy and leaving the
-  // other would ship a bundle whose day says two different things depending on who reads it. After the stamping, not
-  // before it: the bundled chunks are different bytes from the published ones, so a sha256 written into the dated copy
-  // alone leaves the two copies of the same day carrying different hashes for the same file.
-  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) {
-    for (const f of set?.files || []) if (f?.name) f.sha256 = stamp(f.name)
-  }
+  // The copies of a day are reconciled first, then every hash is stamped from the bytes the bundle ships. In that
+  // order and not the other way round: syncDayCopies copies one description of a day over the other, so a hash stamped
+  // before it is overwritten by the published one - which is exactly how the dated train set kept 199f07ed (the
+  // 465,909-byte public file) while the bundle carried 409,655 bytes of the same rows, and the app reads the dated
+  // set, not the header (TransportPrices.kt takes f["sha256"] from the dated list).
   syncDayCopies(next)
+  const bundleHash = (mode, name) => {
+    const file = path.join(DST_DIR, mode, name)
+    return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : ''
+  }
+  // Both shapes the index uses: `file` in the header and in a bus day, `name` in a dated train set.
+  const stampList = (mode, list, key) => {
+    for (const entry of list || []) {
+      const name = entry?.[key]
+      if (name) entry.sha256 = bundleHash(mode, name)
+    }
+  }
+  stampList('train', next.trains?.origins, 'file')
+  for (const set of Object.values(next.trains?.sets || {})) stampList('train', set?.origins, 'file')
+  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) stampList('train', set?.files, 'name')
+  for (const set of Object.values(next.buses?.sets || {})) stampList('bus', set?.origins, 'file')
+  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) stampList('bus', set?.origins, 'file')
+  // What the tool could not see before: whether the hash it wrote describes the file next to it. Counted here, printed
+  // in the table, and fatal - a number nobody compares is not a check.
+  const hashBad = []
+  const checkList = (mode, list, key) => {
+    for (const entry of list || []) {
+      const name = entry?.[key]
+      if (!name) continue
+      const want = bundleHash(mode, name)
+      if (entry.sha256 !== want) hashBad.push(`${mode}/${name}: index says ${String(entry.sha256).slice(0, 12)}… and the bundle holds ${want.slice(0, 12)}…`)
+    }
+  }
+  checkList('train', next.trains?.origins, 'file')
+  for (const set of Object.values(next.trains?.sets || {})) checkList('train', set?.origins, 'file')
+  for (const set of Object.values(next.meta?.sets?.trainsByDate || {})) checkList('train', set?.files, 'name')
+  for (const set of Object.values(next.buses?.sets || {})) checkList('bus', set?.origins, 'file')
+  for (const set of Object.values(next.meta?.sets?.busesByDate || {})) checkList('bus', set?.origins, 'file')
+  if (hashBad.length) {
+    console.error(`::error::${hashBad.length} hashes in the bundle index do not describe the bytes beside them`)
+    for (const h of hashBad.slice(0, 10)) console.error(`  ${h}`)
+    if (!process.argv.includes('--write')) process.exit(1)
+  }
   const indexChanged = JSON.stringify(next) !== JSON.stringify(bundle)
   if (process.argv.includes('--write')) {
     writeFileSync(DST_INDEX, JSON.stringify(next, null, 1) + '\n', 'utf8')

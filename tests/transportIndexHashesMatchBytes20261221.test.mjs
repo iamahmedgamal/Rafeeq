@@ -7,11 +7,12 @@ import { fileURLToPath } from 'node:url'
 
 // 21 December 2026: the site's index and the app's bundled index describe the same days with different bytes - the
 // published chunks are pretty-printed for a reader to diff, the bundle ships the same rows minified (465,909 bytes
-// against 409,655 for one day). A hash copied from one index into the other describes a file that is not there, so
-// every entry is checked against the file that sits beside its own index, in both trees.
+// against 409,655 for one day). A hash copied from one index into the other describes a file that is not there.
 //
-// This is the guard, not the fix: the fix is that scripts/sync-bundle-transport.mjs stamps the bundle's hashes from
-// the bundle's own bytes. Without this test the two drift back apart the next time someone copies a day across.
+// The first version of this test looked at bus files only, and buses were the half that had been fixed. The trains
+// were the half that was wrong, and the dated copy - `meta.sets.trainsByDate[day].files[].sha256` - is the one the
+// widget reads (TransportPrices.kt takes f["sha256"] from the dated list, not from the header). So every list an
+// index can carry is checked here, in both trees, including the dated copies.
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const sha = file => createHash('sha256').update(readFileSync(file)).digest('hex')
@@ -21,30 +22,54 @@ const TREES = [
   { index: 'src/data/transportPrices.index.json', dir: 'src/data/transportPrices', label: 'the bundled index' },
 ]
 
+/** Every (mode, name, sha256, where) an index names, across both shapes it uses. */
+function namedFiles(index) {
+  const out = []
+  const add = (mode, list, key, where) => {
+    for (const entry of list || []) {
+      const name = entry?.[key]
+      if (name) out.push({ mode, name, sha256: entry.sha256, where })
+    }
+  }
+  add('train', index?.trains?.origins, 'file', 'trains.origins')
+  for (const [day, set] of Object.entries(index?.trains?.sets || {})) add('train', set?.origins, 'file', `trains.sets[${day}].origins`)
+  for (const [day, set] of Object.entries(index?.meta?.sets?.trainsByDate || {})) add('train', set?.files, 'name', `meta.sets.trainsByDate[${day}].files`)
+  for (const [day, set] of Object.entries(index?.buses?.sets || {})) add('bus', set?.origins, 'file', `buses.sets[${day}].origins`)
+  for (const [day, set] of Object.entries(index?.meta?.sets?.busesByDate || {})) add('bus', set?.origins, 'file', `meta.sets.busesByDate[${day}].origins`)
+  return out
+}
+
 for (const tree of TREES) {
-  test(`${tree.label} carries a hash of the bytes beside it, for every bus file`, () => {
+  test(`${tree.label} carries a hash of the bytes beside it, everywhere it names a file`, () => {
     const indexPath = path.join(root, tree.index)
     if (!existsSync(indexPath)) return
     const index = JSON.parse(readFileSync(indexPath, 'utf8'))
+    const entries = namedFiles(index)
+    assert.ok(entries.length > 0, `${tree.label} names no file at all — the reader broke`)
     const wrong = []
-    let checked = 0
-    const sets = [
-      ...Object.entries(index?.buses?.sets || {}),
-      ...Object.entries(index?.meta?.sets?.busesByDate || {}),
-    ]
-    for (const [day, set] of sets) {
-      for (const origin of set?.origins || []) {
-        if (!origin?.file) continue
-        const file = path.join(root, tree.dir, 'bus', origin.file)
-        if (!existsSync(file)) { wrong.push(`${day} ${origin.file}: no file`); continue }
-        checked += 1
-        const digest = sha(file)
-        if (origin.sha256 !== digest) {
-          wrong.push(`${day} ${origin.file}: index says ${String(origin.sha256).slice(0, 12)}… and the bytes are ${digest.slice(0, 12)}…`)
-        }
+    for (const entry of entries) {
+      const file = path.join(root, tree.dir, entry.mode, entry.name)
+      if (!existsSync(file)) { wrong.push(`${entry.where} ${entry.name}: no file`); continue }
+      const digest = sha(file)
+      if (entry.sha256 !== digest) {
+        wrong.push(`${entry.where} ${entry.name}: index says ${String(entry.sha256).slice(0, 12)}… and the bytes are ${digest.slice(0, 12)}…`)
       }
     }
-    assert.ok(checked > 0, `${tree.label} names no bus file at all — the reader broke`)
-    assert.deepEqual(wrong, [], `${tree.label}: ${wrong.length} hash(es) describe a file that is not beside them`)
+    assert.deepEqual(wrong, [], `${tree.label}: ${wrong.length} of ${entries.length} hash(es) describe a file that is not beside them`)
   })
 }
+
+test('the dated train copy is stamped, not just the header', () => {
+  const indexPath = path.join(root, 'src/data/transportPrices.index.json')
+  if (!existsSync(indexPath)) return
+  const index = JSON.parse(readFileSync(indexPath, 'utf8'))
+  const days = Object.entries(index?.meta?.sets?.trainsByDate || {})
+  assert.ok(days.length > 0, 'the bundle carries no dated train set')
+  for (const [day, set] of days) {
+    for (const f of set?.files || []) {
+      const file = path.join(root, 'src/data/transportPrices/train', f.name)
+      if (!existsSync(file)) continue
+      assert.equal(f.sha256, sha(file), `${day} ${f.name}: the dated copy the widget reads carries the wrong hash`)
+    }
+  }
+})
