@@ -11,6 +11,7 @@ import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { LOCAL_GOLD_SOURCE } from '../utils/localGoldPreparation.js'
 import { FX_SOURCE_URLS } from '../utils/fxSnapshot.js'
 import { usePublishedSources } from '../utils/publishedAreas'
+import { TRANSFER_TIPS } from '../data/transferTips'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { GOVERNORATE_TARIFFS } from '../data/governorateTariffs.js'
@@ -230,6 +231,15 @@ export default function SourcesPage({ lang = 'ar' }) {
   // 21 Dec 2026 (Ahmed): the official-portals screen is a list of sources, and this page is the list of sources - two
   // places for one thing is the defect we are removing. Its rows are drawn here, so the screen stops linking each row.
   const officialPortals = usePublishedSources()
+  // 21 Dec 2026 (Ahmed): the tips screen cited each tip's pages beside the tip. The citation belongs here with every
+  // other one - the transit screen keeps its one «المصادر» control - so the pages are listed per journey instead.
+  const tipRows = useMemo(() => TRANSFER_TIPS.map(t => ({
+    id: t.id,
+    covers: `${t.from} ← ${t.to}`,
+    pages: (t.evidence || []).filter(e => /^https:\/\//.test(e.url)),
+    read: t.checkedAt,
+  })), [])
+  const tipShown = term ? tipRows.filter(r => [r.covers, ...r.pages.map(p => hostOf(p.url))].join(' ').toLowerCase().includes(term)) : tipRows
   const abroadRows = useMemo(() => abroadSourceRows(), [])
   const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
   const goldShown = term ? GOLD_ROWS.filter(r => [r.covers, r.coversEn, hostOf(r.url)].join(' ').toLowerCase().includes(term)) : GOLD_ROWS
@@ -243,7 +253,7 @@ export default function SourcesPage({ lang = 'ar' }) {
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   // The empty sentence speaks for the whole page, so the products and brands are counted in it too: a search that
   // only matches a brand used to print «nothing matches» above the brand it had just found (Ahmed, 9 Dec).
-  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && goldShown.length === 0 && fxShown.length === 0 && govTariffShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
+  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && tipShown.length === 0 && goldShown.length === 0 && fxShown.length === 0 && govTariffShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
   return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
@@ -330,6 +340,25 @@ export default function SourcesPage({ lang = 'ar' }) {
               {r.check.supported ? (en ? 'covers: ' : 'بيغطي: ') + r.check.supported : ''}{r.check.supported && r.check.status ? ' · ' : ''}{r.check.status}
               {r.check.url && r.check.url !== r.url ? <>{' · '}<a href={r.check.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.check.url)}</bdi></a>{urlTail(r.check.url) && <bdi dir="ltr" className="break-all text-xs text-slate-400 dark:text-slate-500">{urlTail(r.check.url)}</bdi>}</> : null}
             </span>}
+          </li>)}
+        </ul>
+      </details>
+    </section>
+    <section data-testid="sources-tips">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Getting-there tips' : 'نصايح المشاوير'}{' '}
+          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({tipShown.length} {en ? 'journeys' : 'مشوار'})</span>
+        </summary>
+        <ul className="space-y-2 p-3">
+          {tipShown.map(r => <li key={r.id} data-testid="sources-tip-row">
+            <span className="block font-bold text-nile dark:text-white">{r.covers}</span>
+            <span className="block text-xs text-slate-500 dark:text-slate-400">
+              {r.pages.length
+                ? r.pages.map((e, i) => <span key={i}>{i ? ' · ' : ''}<a href={e.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(e.url)}</bdi></a></span>)
+                : (en ? 'no page' : 'مفيش صفحة')}
+              {r.read ? ' · ' + arDate(r.read) : ''}
+            </span>
           </li>)}
         </ul>
       </details>

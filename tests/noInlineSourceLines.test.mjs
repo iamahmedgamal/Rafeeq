@@ -118,7 +118,6 @@ const KNOWN = new Map([
     ['PublicProductHistory.jsx', 1],
     ['Schools.jsx', 1],
     ['TariffRow.jsx', 1],
-    ['TransferTips.jsx', 1],
 ])
 test('no screen prints a link to a source beside a row, whatever the field is called', () => {
   const files = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isFile() && /\.jsx$/.test(e.name)).map(e => e.name)

@@ -31,7 +31,9 @@ export default function TransferTips() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span>{CONF[t.confidence] || t.confidence}</span>
               <span>{ts('آخر مراجعة')} <bdi>{arDate(t.checkedAt)}</bdi></span>
-              {t.evidence.filter(e => /^https:\/\//.test(e.url)).map((e, i) => <a key={i} href={e.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{ts('المصدر')}</a>)}
+              {/* 21 Dec 2026 (Ahmed): the tip's pages are cited on the one sources page, under «نصايح المشاوير», and the
+                  transit screen keeps the single «المصادر» control that opens it. A count, not a link per tip. */}
+              {(() => { const n = t.evidence.filter(e => /^https:\/\//.test(e.url)).length; return n ? <span className="font-bold">{ts('صفحات المصدر')} <bdi className="rf-num">{n}</bdi></span> : null })()}
             </div>
           </div>
         ))}
