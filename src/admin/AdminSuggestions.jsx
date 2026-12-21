@@ -160,7 +160,9 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     actions={<Button size="sm" onClick={load} disabled={!!busy}>{at('تحديث')}</Button>}
   >
     {msg && <p role="status" className="mb-3 text-sm">{msg}</p>}
-    {loadError && <div className="flex flex-wrap items-center gap-2"><p role="alert" className="text-sm font-bold text-rose-600 dark:text-rose-300">{loadError}</p><Button size="sm" onClick={load} disabled={!!busy}>{at('حاول تاني')}</Button></div>}
+    {/* Muse, 21 Dec 2026: a failed load put one sentence in a corner of an otherwise empty screen, so the screen read as
+        blank rather than as failed. The answer sits in the middle of the space it is about, with its retry beside it. */}
+    {loadError && <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-12 text-center"><p role="alert" className="text-sm font-bold leading-6 text-rose-600 dark:text-rose-300">{loadError}</p><Button size="sm" onClick={load} disabled={!!busy}>{at('حاول تاني')}</Button></div>}
     {!rows && !loadError && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{at('بيحمّل الطابور…')}</p>}
     {rows && <>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
