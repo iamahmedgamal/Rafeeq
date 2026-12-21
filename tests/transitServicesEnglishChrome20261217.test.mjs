@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+// A Kotlin string literal escapes \n and \uXXXX; a JS string already holds the real character.
+// Decoding them the same way is what makes the mirror comparison a comparison of text, not of escapes.
+const unesc = s => s.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e) => e.length === 5 && e[0] === 'u' ? String.fromCharCode(parseInt(e.slice(1), 16)) : e === 'n' ? '\n' : e === 't' ? '\t' : e)
 import { EN_TRANSIT_SERVICES_CHROME, transitServicesText } from '../src/utils/transitServicesI18n.js'
 
 // Transit & government-services chrome coverage (Ahmed, 17 Dec 2026): every Arabic UI
@@ -99,7 +102,7 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
 test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/TransitServicesChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
-    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
+    .map(m => [unesc(m[1]), unesc(m[2])])
   assert.equal(pairs.length, Object.keys(EN_TRANSIT_SERVICES_CHROME).length)
   for (const [ar, en] of pairs) assert.equal(EN_TRANSIT_SERVICES_CHROME[ar], en, `native/web drift: ${ar}`)
 })

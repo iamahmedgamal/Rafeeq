@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+// A Kotlin string literal escapes \n and \uXXXX; a JS string already holds the real character.
+// Decoding them the same way is what makes the mirror comparison a comparison of text, not of escapes.
+const unesc = s => s.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e) => e.length === 5 && e[0] === 'u' ? String.fromCharCode(parseInt(e.slice(1), 16)) : e === 'n' ? '\n' : e === 't' ? '\t' : e)
 import { EN_WORSHIP_CHROME, worshipText, wt } from '../src/utils/worshipI18n.js'
 
 // Wiring coverage (Ahmed, 17 Dec 2026): the dictionary existing is not the screens
