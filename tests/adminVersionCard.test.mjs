@@ -99,9 +99,14 @@ test('the older-than sentence counts the split it sits above, and its parts clos
   // 199+62+31+30+29 visible, plus the 16 the cut hid inside «غير ذلك». The unknown 519 is not older, and neither
   // is anything on 2.11.1 or newer.
   assert.equal(split.older, 367)
-  const newer = split.denom - split.older - unknown
-  assert.equal(newer, 357, 'what is left over is on the published version or newer')
-  assert.equal(split.older + unknown + newer, split.denom, 'the sentence, the unknown row and the rest close the sum')
+  // The sentence counts against the records on a published release, not against every record with a version number:
+  // 367 of 724 is 50.7%, while 367 of 1,243 is 29.5% - one sentence cannot mean both.
+  const known = split.denom - unknown
+  assert.equal(known, 724, 'the denominator is the records on a published release')
+  const newer = known - split.older
+  assert.equal(newer, 357, 'what is left of the known records is on the published version or newer')
+  assert.equal(split.older + newer, known, 'the sentence and its arithmetic line close the known population')
+  assert.equal(known + unknown, split.denom, 'and the known records plus the unknown row are every record')
 
   const onLatest = versionSplit({ withVer: 5, versions: [{ v: '2.11.1', n: 5 }] }, 6, tags, '2.11.1')
   assert.equal(onLatest.older, 0, 'a record on the published version is not older')
