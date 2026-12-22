@@ -4,6 +4,10 @@ service cloud.firestore {
     function authed() { return request.auth != null; }
     // A real (Google-linked) account — anonymous sessions are free to mint, so they cannot write shared/community data.
     function signedIn() { return authed() && request.auth.token.get('firebase', {}).get('sign_in_provider', 'anonymous') != 'anonymous'; }
+    // A password account that never confirmed its address is as free to mint as an anonymous session, and it passes
+    // signedIn(). Shared-data writes ask for this instead: the queue, the reports and the public collections. The
+    // owner-only sync lanes keep signedIn(), where requiring verification would lock out accounts that already exist.
+    function realUser() { return signedIn() && (request.auth.token.get('firebase', {}).get('sign_in_provider', 'anonymous') != 'password' || request.auth.token.get('email_verified', false) == true); }
     function str(v, max) { return v is string && v.size() <= max; }
     function myEmail() { return request.auth.token.get('email', '').lower(); }
     function verified() { return authed() && request.auth.token.email_verified == true; }
@@ -205,12 +209,14 @@ service cloud.firestore {
         && timestamp.value(request.resource.data.firstSeen) <= request.time;
     }
     function firstSeenHeld() {
-      return !request.resource.data.keys().hasAny(['firstSeen'])
-        || (request.method == 'create'
-          ? firstSeenIsDate()
-          : (resource.data.keys().hasAny(['firstSeen'])
-            ? request.resource.data.firstSeen == resource.data.firstSeen
-            : firstSeenIsDate()));
+      // A write that simply left firstSeen out used to pass the first clause and delete the field, which reset the join
+      // date the dashboard counts by. On an update the stored value must come back unchanged: the app writes with
+      // merge and sends the stored value, so its own write still lands.
+      return request.method == 'create'
+        ? (!request.resource.data.keys().hasAny(['firstSeen']) || firstSeenIsDate())
+        : (resource.data.keys().hasAny(['firstSeen'])
+          ? request.resource.data.get('firstSeen', null) == resource.data.firstSeen
+          : (!request.resource.data.keys().hasAny(['firstSeen']) || firstSeenIsDate()));
     }
     // The activity stamp is either the server's clock or the value already stored, so an update that leaves it alone
     // still lands while a client-chosen value (ahead of the server, or one it picked itself) does not.
@@ -398,7 +404,7 @@ service cloud.firestore {
     // source behind it and the points it earned are written only by /api/suggestions, so a client cannot accept its
     // own suggestion, move a balance, or rewrite the text a reviewer already read.
     match /suggestions/{id} {
-      allow create: if signedIn()
+      allow create: if realUser()
         && request.resource.data.uid == request.auth.uid
         && id.size() <= 128
         && request.resource.data.keys().hasOnly(['type','target','payload','text','uid','name','appVersion','platform','lang','status','createdAt'])
@@ -658,7 +664,7 @@ service cloud.firestore {
     }
 
     match /userReports/{rid} {
-      allow create: if signedIn() && request.resource.data.reporterUid == request.auth.uid
+      allow create: if realUser() && request.resource.data.reporterUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['reporterUid','postId','commentId','reason','status','createdAt'])
         && request.resource.data.status == 'open'
         && str(request.resource.data.get('reason', ''), 100);
