@@ -101,11 +101,14 @@ export function syncDayCopies(index) {
       block.dates = kept.sort()
     }
     block.total = Object.values(nextSets).reduce((sum, record) => sum + num(record.rows), 0)
-    // The scalar pair follows the widest day, newest first on a tie - the rule scripts/check-transport-snapshot.mjs
-    // enforces and transport-fetch.mjs writes. Recomputing a day's rows here without refreshing the header is how the
-    // 22 December index came to name a 1,409-row day while the 21st held 1,412: the header was set when the two days
-    // were level, and a later pass lowered one of them. A header written once and never re-derived is a claim about
-    // the file that the file has moved away from.
+    // The HEADER follows the widest day, newest first on a tie. Recomputing a day's rows here without refreshing the
+    // header is how the 22 December index came to name a 1,409-row day while the 21st held 1,412: the header was set
+    // when the two days were level, and a later pass lowered one of them. A header written once and never re-derived is
+    // a claim about the file that the file has moved away from.
+    //
+    // The scalar `meta.travelDateBuses` is NOT this field and does not follow it: it names the day the section opens
+    // on, which is today when the index holds today, and refreshIndexNotes in transport-fetch.mjs is its one writer.
+    // Until 22 December the scalar was copied from this header, and that is what made the section open on tomorrow.
     if (type === 'bus' && Object.keys(nextSets).length) {
       const widest = Object.entries(nextSets)
         .map(([day, record]) => [day, num(record.rows)])

@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { prunePastDays } from './transport-fetch.mjs'
+import { prunePastDays, refreshIndexNotes } from './transport-fetch.mjs'
 import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -53,6 +53,9 @@ if (!write) {
   process.exit(0)
 }
 syncDayCopies(index)
+// The prose and the scalar dates describe the days this file carries, so they are re-derived after a prune: a
+// prune that leaves them naming the day it just removed is the same defect as a digest taken from another copy.
+refreshIndexNotes(index)
 writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n', 'utf8')
 for (const rel of orphans) unlinkSync(path.join(DIR, rel))
 console.log(`wrote the index and removed ${orphans.length} unreferenced chunk file(s)`)
