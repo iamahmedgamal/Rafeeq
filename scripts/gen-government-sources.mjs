@@ -86,7 +86,39 @@ export const PLAY_FEATURE_SOURCES=[
     note:'المساعد ممكن يخطئ، ورده مش مرجع رسمي.'},
   {title:'الخط',links:[['https://fonts.google.com/','خط Alexandria برخصة الخطوط المفتوحة SIL OFL 1.1']]}
 ]
-const playFeatureSections=PLAY_FEATURE_SOURCES.map(s=>`<article><h2>${s.title}</h2><ul>${s.links.map(l=>{const h=hostOf(l[0]);return `<li><a href="${esc(l[0])}" rel="noopener noreferrer" target="_blank">${esc(l[1])}</a>${l[1].includes(h)?'':` <bdi dir="ltr">(${esc(h)})</bdi>`}</li>`}).join('')}</ul>${s.note?`<p>${s.note}</p>`:''}</article>`).join('\n')
+// Links the sources page must not print at all, on either page (22 Dec 2026 link audit). Three of them answer with an
+// error from anywhere, one is an API rather than a page, two are not sources of information at all, and four answer
+// 200 with nothing a person or a reviewer can read - a «sources» page that lists an empty page is the defect the audit
+// found. The app's own rows keep their provenance: this removes the link from the published list, not from the data.
+const OMITTED_SOURCES = new Map([
+  ['https://mirrors.quranicaudio.com/', '404 from every network'],
+  ['https://router.project-osrm.org/', '400: an API endpoint, not a page to read'],
+  ['https://cdn.jsdelivr.net/', 'a CDN, not a source'],
+  ['https://fonts.google.com/', 'a font licence, not a source of information'],
+  ['https://ai.google.dev/', "the assistant model's vendor documentation, not a source of the app's data"],
+  ['https://services.rta.gov.eg/login', 'a sign-in wall, not an information page'],
+  ['https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=3', 'answers 200 with no readable text'],
+  ['https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=6', 'answers 200 with no readable text']
+])
+const OMITTED_HOSTS = new Map([
+  // The one nile.eg link this list cited answered 404; the host itself stays usable elsewhere in the app.
+  ['nile.eg', 'the cited page answered 404'],
+  // nosi.gov.eg answered 503 for both paths the audit tried.
+  ['nosi.gov.eg', 'answers 503 for the cited paths'],
+])
+const sourceOmitted = u => {
+  if (!u) return true
+  // The ministry press release renders client-side, so a reader without JavaScript sees an empty page; the ministry
+  // root renders without JavaScript and is the same source, so it replaces the article on both pages.
+  if (u.startsWith('https://moj.gov.eg/press-release/')) return false
+  if (OMITTED_SOURCES.has(u)) return true
+  const host = hostOf(u)
+  for (const [blocked, why] of OMITTED_HOSTS) if (host === blocked || host.endsWith('.' + blocked)) return true
+  return false
+}
+// A day the reader sees is written in words; a day a machine reads stays ISO. The two patterns refuse a match
+// inside a longer word or URL path, so links and sitemap entries keep their shape.
+const playFeatureSections=PLAY_FEATURE_SOURCES.map(s=>`<article><h2>${s.title}</h2><ul>${s.links.filter(l=>!sourceOmitted(l[0])).map(l=>{const h=hostOf(l[0]);return `<li><a href="${esc(l[0])}" rel="noopener noreferrer" target="_blank">${esc(l[1])}</a>${l[1].includes(h)?'':` <bdi dir="ltr">(${esc(h)})</bdi>`}</li>`}).join('')}</ul>${s.note?`<p>${s.note}</p>`:''}</article>`).join('\n')
 // The Play listing's sources page is read by reviewers outside Egypt, where some official hosts
 // refuse the connection. The note says the error comes from the site, not from a dead link.
 const playNote=`<p>بعض المواقع الرسمية المصرية لا تفتح إلا من داخل مصر، فقد تظهر لك رسالة عدم اتصال عند فتح بعض الروابط من الخارج. هذا من جهة الموقع الرسمي وليس عطلاً في الرابط.</p><p dir="ltr" lang="en" style="text-align:left">Some official Egyptian websites open only from inside Egypt. If a link below shows a connection error from abroad, that comes from the official site, not from a broken link.</p>`
@@ -94,8 +126,7 @@ const playNote=`<p>بعض المواقع الرسمية المصرية لا تف
 // 200 with the title "Request Rejected" outside Egypt, www.ewra.gov.eg root is 404, and the moj press release renders
 // client-side so it reads empty (replaced by the ministry root, which renders without JavaScript). The app's own rows and the full site page keep them; only this reviewer page drops them.
 const playPageOmits=u=>hostOf(u)==='tagned.mod.gov.eg'||u==='https://www.ewra.gov.eg/'
-// A day the reader sees is written in words; a day a machine reads stays ISO. The two patterns refuse a match
-// inside a longer word or URL path, so links and sitemap entries keep their shape.
+
 const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
 const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
 // A URL printed as visible text is a Latin run inside an Arabic sentence, and a dotted host reads right-to-left: the
@@ -130,7 +161,7 @@ function datesInWords(html) {
 }
 
 function render(play){
-  const rows=sourceRows(BUILTIN).map(row=>play?{...row,urls:[...new Set(row.urls.filter(u=>!playPageOmits(u)).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}:row)
+  const rows=sourceRows(BUILTIN).map(row=>({...row,urls:[...new Set(row.urls.filter(u=>!sourceOmitted(u)&&!(play&&playPageOmits(u))).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}))
   // One line per document: the parent's own sources stay as they are, then every merged document with the
   // source it belongs to. A URL already listed on the article is not linked twice - the document is named
   // and pointed at the reference above - so the same official source never appears as two lines.
