@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-22T06:40:45.095Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 408,
-     "total": 408,
+     "rows": 713,
+     "total": 713,
      "origins": [
       {
        "origin": "المطار",
@@ -1004,6 +1004,42 @@
        "file": "bus-1223-super-jet-arab-union-for-land-transport-41.json",
        "rows": 4,
        "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "عبد المنعم رياض",
+       "file": "bus-1223-go-bus-01.json",
+       "rows": 99,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "الجيزة",
+       "file": "bus-1223-go-bus-02.json",
+       "rows": 46,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "التجمع الخامس",
+       "file": "bus-1223-go-bus-03.json",
+       "rows": 56,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "محطة مدينه نصر",
+       "file": "bus-1223-go-bus-04.json",
+       "rows": 81,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "ستودا",
+       "file": "bus-1223-go-bus-05.json",
+       "rows": 22,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "رمسيس",
+       "file": "bus-1223-go-bus-06.json",
+       "rows": 1,
+       "operator": "Go Bus"
       }
      ]
     }
@@ -1337,6 +1373,11 @@
      "rows": 408,
      "at": "2026-12-22T06:40:45.095Z",
      "done": true
+    },
+    "gobus": {
+     "rows": 305,
+     "at": "2026-12-22T06:40:45.095Z",
+     "done": false
     }
    }
   }
@@ -1878,7 +1919,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 1817,
+  "total": 2122,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2603,8 +2644,8 @@
     "readStartedAt": "2026-12-22T06:40:45.095Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 408,
-    "total": 408,
+    "rows": 713,
+    "total": 713,
     "origins": [
      {
       "origin": "المطار",
@@ -2851,6 +2892,42 @@
       "file": "bus-1223-super-jet-arab-union-for-land-transport-41.json",
       "rows": 4,
       "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "عبد المنعم رياض",
+      "file": "bus-1223-go-bus-01.json",
+      "rows": 99,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-1223-go-bus-02.json",
+      "rows": 46,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "التجمع الخامس",
+      "file": "bus-1223-go-bus-03.json",
+      "rows": 56,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "محطة مدينه نصر",
+      "file": "bus-1223-go-bus-04.json",
+      "rows": 81,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "ستودا",
+      "file": "bus-1223-go-bus-05.json",
+      "rows": 22,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "رمسيس",
+      "file": "bus-1223-go-bus-06.json",
+      "rows": 1,
+      "operator": "Go Bus"
      }
     ]
    }
