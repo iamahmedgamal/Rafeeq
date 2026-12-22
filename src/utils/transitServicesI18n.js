@@ -99,6 +99,8 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "آخر قراءة": "Last read",
   "آخر قراءة الساعة": "Last read at",
   "آخر مراجعة": "Last reviewed",
+  // The count beside a transfer tip: how many source pages the tip cites, not a link.
+  "صفحات المصدر": "Source pages",
   "ابحث": "Search",
   "ابحث باسم المحطة": "Search by station name",
   "ابحث باسم المكان...": "Search by place name...",
