@@ -1461,6 +1461,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const moderationRaw=await readRewardDoc(targetPath)
       if(!moderationRaw)return res.status(404).json({error:'العنصر غير موجود'})
       const currentContent=fromFsDoc(moderationRaw)
+      // A member's own deletion stays theirs. Without this, moderation's status picker could set an item the author
+      // took down back to active - the author's decision undone by someone else (independent review). Moderation may
+      // still delete; it may not restore `deleted_by_user`.
+      if (nextStatus !== 'deleted' && (currentContent.deletedByUser === true || currentContent.status === 'deleted_by_user'))
+        return res.status(409).json({ error: 'العضو مسح المحتوى ده بنفسه. الإدارة مش بترجّعه.' })
       if(req.body.expectedContent&&['status','title','body','uid'].some(key=>JSON.stringify(currentContent[key]??null)!==JSON.stringify(req.body.expectedContent[key]??null)))return res.status(409).json({error:'بيانات المحتوى اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
       let reportRaw=null
       if(reportId){
