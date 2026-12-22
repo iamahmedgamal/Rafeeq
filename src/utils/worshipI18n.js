@@ -216,7 +216,7 @@ export const EN_WORSHIP_CHROME = {
   "الليل يتقسم سبع أجزاء: الفجر قبل الشروق بجزء، والعشاء بعد المغرب بجزء.": "The night is divided into seven parts: Fajr is one part before sunrise, and Isha is one part after Maghrib.",
   "رابطة العالم الإسلامي (طريقة MWL)": "Muslim World League (MWL method)",
   "منتصف الليل": "Middle of the night",
-  "الفجر والعشاء عند منتصف الليل بين المغرب والشروق. لما الليل قصير جدًا بيرجعوا نفس اللحظة، وساعتها التطبيق بينبّه بدل ما يطبع وقت.": "Fajr and Isha fall at the middle of the night between Maghrib and sunrise. When the night is very short they become the same moment, and then the app warns instead of printing a time.",
+  "الفجر عند منتصف الليل اللي انتهى بشروق النهارده، والعشاء عند منتصف الليل اللي بيبدأ بعد مغرب النهارده.": "Fajr at the middle of the night that ended at this morning sunrise, Isha at the middle of the night that starts after this evening Maghrib.",
   "زاوية مخفَّضة": "Reduced angle",
   "نفس زاوية الفجر والعشاء لكن بتتخفّض درجة درجة لحد ما الشمس توصلها فعلًا في اليوم ده.": "The same Fajr and Isha angle, reduced degree by degree until the sun actually reaches it that day.",
   "ممارسة شائعة في الحساب الفلكي": "Common practice in astronomical calculation",

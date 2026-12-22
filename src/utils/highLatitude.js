@@ -32,8 +32,8 @@ export const HIGH_LATITUDE_RULES = [
     id: 'middle',
     label: wt("منتصف الليل"),
     labelEn: 'Middle of the night',
-    note: wt("الفجر والعشاء عند منتصف الليل بين المغرب والشروق. لما الليل قصير جدًا بيرجعوا نفس اللحظة، وساعتها التطبيق بينبّه بدل ما يطبع وقت."),
-    noteEn: 'Fajr and Isha both fall at the middle of the night. On the shortest nights they collapse onto one instant, and the app says so instead of printing a time.',
+    note: wt("الفجر عند منتصف الليل اللي انتهى بشروق النهارده، والعشاء عند منتصف الليل اللي بيبدأ بعد مغرب النهارده."),
+    noteEn: 'Fajr at the middle of the night that ended at this morning sunrise, Isha at the middle of the night that starts after this evening Maghrib.',
     source: wt("الجمعية الإسلامية لأمريكا الشمالية (ISNA)"),
     sourceEn: 'ISNA',
   },
@@ -86,7 +86,14 @@ const minutesOf = value => {
 // Which times are out of order, if any. A day is usable only when every time is present, strictly
 // after the one before it, and on its own minute: two prayers on the same clock minute is the one
 // thing this app will not print, schedule or call to.
-export function prayerOrderProblems(timings) {
+//
+// `allowDayApart` lets two prayers share a clock minute when they are a day apart. The provider
+// repeating one minute for several prayers (Tromso in June: 00:46 for Fajr, sunrise and Isha) is a
+// day that cannot be stood behind, and stays a problem. A rule that divides the night is a different
+// case: at midsummer the middle of the night is the same clock minute every night, so its Fajr and
+// its Isha land on one clock minute twenty-four hours apart - two real, ordered times, and the
+// absolute order check still holds them in sequence.
+export function prayerOrderProblems(timings, { allowDayApart = false } = {}) {
   const problems = []
   const seen = []
   for (const key of ORDER) {
@@ -96,7 +103,7 @@ export function prayerOrderProblems(timings) {
       problems.push(`${key} ${timings[key]} not after ${seen[seen.length - 1].key} ${seen[seen.length - 1].value}`)
     }
     const clock = ((minutes % 1440) + 1440) % 1440
-    const clash = seen.find(entry => entry.clock === clock)
+    const clash = allowDayApart ? undefined : seen.find(entry => entry.clock === clock)
     if (clash) problems.push(`${key} and ${clash.key} both at ${timings[key]}`)
     seen.push({ key, minutes, clock, value: timings[key] })
   }
@@ -110,28 +117,42 @@ const nextDateKey = dateKey => {
   return `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, '0')}-${String(next.getUTCDate()).padStart(2, '0')}`
 }
 
-// Sunset today to sunrise tomorrow, in minutes. This is the night the rules divide.
+const prevDateKey = dateKey => {
+  const [y, m, d] = String(dateKey || '').split('-').map(Number)
+  if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return ''
+  const prev = new Date(Date.UTC(y, m - 1, d - 1))
+  return `${prev.getUTCFullYear()}-${String(prev.getUTCMonth() + 1).padStart(2, '0')}-${String(prev.getUTCDate()).padStart(2, '0')}`
+}
+
+// Tonight (sunset to sunrise tomorrow) and last night (yesterday's sunset to today's sunrise), in minutes.
+// Isha is a portion of tonight; Fajr is a portion of the night that ENDED at today's sunrise. Dividing
+// tonight's length and anchoring it to tomorrow's sunrise printed tomorrow's Fajr as today's, which at
+// 55-70 degrees in spring is 2-10 minutes early - praying before the time.
 export function nightSpan({ dateKey, latitude, longitude, timezone }) {
   const today = solarDay({ dateKey, latitude, longitude, timezone })
   const tomorrow = solarDay({ dateKey: nextDateKey(dateKey), latitude, longitude, timezone })
   if (!today || !tomorrow) return null
   const sunset = today.sunset
+  const sunriseToday = today.sunrise
   const sunriseNext = tomorrow.sunrise
-  if (!Number.isFinite(sunset) || !Number.isFinite(sunriseNext)) return null
+  if (!Number.isFinite(sunset) || !Number.isFinite(sunriseToday) || !Number.isFinite(sunriseNext)) return null
   const night = 1440 - sunset + sunriseNext
   if (!Number.isFinite(night) || night <= 0 || night >= 1440) return null
-  return { sunset, sunriseNext, night }
+  const yesterday = solarDay({ dateKey: prevDateKey(dateKey), latitude, longitude, timezone })
+  const prevNight = yesterday && Number.isFinite(yesterday.sunset) ? 1440 - yesterday.sunset + sunriseToday : NaN
+  const nightPrev = Number.isFinite(prevNight) && prevNight > 0 && prevNight < 1440 ? prevNight : night
+  return { sunset, sunriseNext, night, sunriseToday, nightPrev }
 }
 
 // Fajr and Isha from the chosen rule, in local clock minutes.
 function ruleTimes({ rule, span, latitude }) {
-  const { sunset, sunriseNext, night } = span
+  const { sunset, night, sunriseToday, nightPrev } = span
   if (rule === 'seventh') {
-    const share = night / 7
-    return { fajr: sunriseNext - share, isha: sunset + share }
+    return { fajr: sunriseToday - nightPrev / 7, isha: sunset + night / 7 }
   }
   if (rule === 'middle') {
-    return { fajr: sunriseNext - night / 2, isha: sunset + night / 2 }
+    // Each end is the middle of its OWN night: Fajr of the night that ended this morning, Isha of tonight.
+    return { fajr: sunriseToday - nightPrev / 2, isha: sunset + night / 2 }
   }
   // Reduced angle: lower the two angles a degree at a time until the sun reaches them today.
   const sun = span.sun
@@ -169,9 +190,14 @@ function nearestTimes({ dateKey, latitude, longitude, timezone, asrFactor = 1 })
   const night = 1440 - sun.sunset + next.sunrise
   if (!(night > 0 && night < 1440)) return null
   const share = night / 7
+  // Same anchoring as nightSpan: Fajr is a portion of the night that ended at this sunrise, at the
+  // latitude the rule settled on.
+  const prev = solarDay({ dateKey: prevDateKey(dateKey), latitude: found.latitude, longitude, timezone })
+  const prevNight = prev && Number.isFinite(prev.sunset) ? 1440 - prev.sunset + sun.sunrise : NaN
+  const prevShare = Number.isFinite(prevNight) && prevNight > 0 && prevNight < 1440 ? prevNight / 7 : share
   const asr = sun.timeAtAsr(asrFactor === 2 ? 2 : 1)
   return {
-    fajr: next.sunrise - share,
+    fajr: sun.sunrise - prevShare,
     sunrise: sun.sunrise,
     asr: Number.isFinite(asr) ? asr : null,
     maghrib: sun.sunset,
@@ -224,7 +250,7 @@ export function applyHighLatitude({ timings, dateKey, latitude, longitude, timez
     return `${String(hour).padStart(2, '0')}:${String(total - hour * 60).padStart(2, '0')}`
   }
   const finish = (next, applied) => {
-    const after = prayerOrderProblems(next)
+    const after = prayerOrderProblems(next, { allowDayApart: true })
     if (after.length) {
       // The rule ran and still did not give a sequence: say so, and let the caller withhold the times.
       return {
@@ -248,10 +274,10 @@ export function applyHighLatitude({ timings, dateKey, latitude, longitude, timez
     const next = {
       ...normalized,
       Fajr: keepDay(full.fajr, 'up') + suffix('Fajr'),
-      Sunrise: keepDay(full.sunrise, 'up') + suffix('Sunrise'),
+      Sunrise: keepDay(full.sunrise, 'down') + suffix('Sunrise'),
       ...(full.asr === null ? {} : { Asr: keepDay(full.asr, 'up') + suffix('Asr') }),
       Maghrib: keepDay(full.maghrib, 'up') + suffix('Maghrib'),
-      Isha: keepDay(full.isha, 'down') + suffix('Isha'),
+      Isha: keepDay(full.isha, 'up') + suffix('Isha'),
     }
     return { ...finish(next, chosen), latitudeUsed: full.latitude }
   }
@@ -267,7 +293,7 @@ export function applyHighLatitude({ timings, dateKey, latitude, longitude, timez
   const next = {
     ...normalized,
     Fajr: keepDay(produced.fajr, 'up') + suffix('Fajr'),
-    Isha: keepDay(produced.isha, 'down') + suffix('Isha'),
+    Isha: keepDay(produced.isha, 'up') + suffix('Isha'),
   }
   return { ...finish(next, chosen), angle: produced.angle }
 }
@@ -300,7 +326,7 @@ export function applyHighLatitudeToDays(days, { latitude, longitude, rule, asrFa
 // Whether a day's times may be shown as times and scheduled as alerts.
 export function dayTimesUsable(day) {
   if (!day || !day.timings || day.timeWarning) return false
-  return prayerOrderProblems(day.timings).length === 0
+  return prayerOrderProblems(day.timings, { allowDayApart: Boolean(day.highLatitude) }).length === 0
 }
 
 // The clock the person reads, or the reason there is none.
