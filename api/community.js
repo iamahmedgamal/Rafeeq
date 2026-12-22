@@ -1003,6 +1003,13 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         }
       }
       if (unselect !== true) addDelta(comment.uid, POINTS.bestAnswer, 1)
+      // Un-accepting has to take the bonus back. Without this, accept then un-accept then accept again mints
+      // POINTS.bestAnswer every round: un-accept never wrote a negative, so the profile kept every previous round
+      // (independent review). The comment document is already un-marked in `writes` above; this is the points half.
+      if (unselect === true && post.acceptedCommentId && isSafeId(post.acceptedCommentId)) {
+        const unRes = await fetch(`${base}/${targetPathOf('comment', postId, post.acceptedCommentId)}`, { headers: fsHeaders })
+        if (unRes.ok) addDelta(fromFsDoc(await unRes.json()).uid, -POINTS.bestAnswer, -1)
+      }
 
       for (const [uid, d] of rewardPlan.handled?[]:pointDeltas) {
         if (!d.pts && !d.cnt) continue
