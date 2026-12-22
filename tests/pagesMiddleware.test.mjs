@@ -105,12 +105,14 @@ test('a hand-typed /admin lands on the in-app panel route', async () => {
   const ctx = path => ({ request: new Request('https://rafeeq-eg.pages.dev' + path), next: async () => new Response('<html><body>ok</body></html>', { headers: { 'content-type': 'text/html' } }) })
   for (const path of ['/admin', '/admin/', '/Admin']) {
     const response = await onRequest(ctx(path))
-    assert.equal(response.status, 301, path)
+    // 302: a permanent redirect is cached by the browser for good, so a panel that later moves off #admin would
+    // leave returning visitors on an address that can no longer be corrected (independent review, 22 Dec 2026).
+    assert.equal(response.status, 302, path)
     assert.equal(response.headers.get('location'), 'https://rafeeq-eg.pages.dev/#admin', path)
   }
   // It is a redirect, not a new open route: the panel itself is still served by the app, not by this middleware.
   const gate = await onRequest(ctx('/adminx'))
-  assert.notEqual(gate.status, 301)
+  assert.notEqual(gate.status, 302)
 })
 
 // Muse 17 Dec: three English pages are published (about, help, support); the schools and transit guides are not —

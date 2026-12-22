@@ -128,7 +128,10 @@ service cloud.firestore {
       // the two-link public projection the pricing API writes in the same commit. Publish these rules only
       // after that projection exists (one owner pricing save backfills it) and updated clients are deployed;
       // older support dialogs then fall back to the configured links instead of reading prices.
-      allow read: if can('settings') || (id == 'pricing' && signedIn()) || (id in ['app','supportLinks','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard','navigation','brandTiers','brandAliases','brandLogos','brandDataVersion'] && (id != 'cardTemplates' || sectionActive('cards')));
+      // Order matters for the quota, not for access: rules answer left to right, so the public clause is asked
+      // first and a public read costs one document read instead of three (can() looks up ownerGrants and admins,
+      // and a missing document is billed too). Same expression, same readers.
+      allow read: if (id in ['app','supportLinks','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard','navigation','brandTiers','brandAliases','brandLogos','brandDataVersion'] && (id != 'cardTemplates' || sectionActive('cards'))) || (id == 'pricing' && signedIn()) || can('settings');
       // The hijri documents are written by the API only: it checks the revision and validates the row, and a direct
       // write here would skip both, which is how a wrong month becomes the watcher's baseline.
       // pricing is written by the API only too, and only for the owner (/api/promo admin_update_pricing): it is the
@@ -349,7 +352,8 @@ service cloud.firestore {
     match /priceLog/{id} { allow read, write: if can('services'); }
     match /messages/{id} {
       allow create: if can('outbound');
-      allow read: if can('outbound') || resource.data.to == 'all' || (verified() && resource.data.to == email()) || (authed() && request.auth.uid in resource.data.toUids);
+      // Same reason: the two clauses a normal reader can satisfy are asked before the staff one.
+      allow read: if resource.data.to == 'all' || (verified() && resource.data.to == email()) || (authed() && request.auth.uid in resource.data.toUids) || can('outbound');
     }
     match /fcmTokens/{uid} {
       allow read, write: if authed() && request.auth.uid == uid;

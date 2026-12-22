@@ -43,10 +43,6 @@ const ROUTES = {
   transit: transitHandler
 }
 
-function isWorkersRuntime() {
-  return typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
-}
-
 // Handlers read configuration from process.env (Node convention). Bridge the Pages
 // env bindings into process.env so the same code path works on both platforms.
 function bridgeEnv(env) {
@@ -71,19 +67,57 @@ function buildQuery(url) {
   return query
 }
 
-const MAX_BODY_CHARS = 1_000_000
+export const MAX_BODY_CHARS = 1_000_000
 const payloadTooLarge = () => Object.assign(new Error('Payload too large'), { status: 413 })
 
-async function buildReq(request, url) {
+async function readCappedText(request) {
+  if (!request.body || typeof request.body.getReader !== 'function') return await request.text()
+  const reader = request.body.getReader()
+  const chunks = []
+  let bytes = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    bytes += value.byteLength
+    if (bytes > MAX_BODY_CHARS) {
+      try { await reader.cancel() } catch {}
+      throw payloadTooLarge()
+    }
+    chunks.push(value)
+  }
+  const all = new Uint8Array(bytes)
+  let at = 0
+  for (const chunk of chunks) { all.set(chunk, at); at += chunk.byteLength }
+  return new TextDecoder().decode(all)
+}
+
+export async function buildReq(request, url) {
   const headers = {}
   request.headers.forEach((value, key) => { headers[key.toLowerCase()] = value })
+  // On Cloudflare the edge sets cf-connecting-ip and nothing else: every x-forwarded-for / x-real-ip /
+  // x-vercel-forwarded-for that arrives came from the caller, so a client could send a fresh value per request and
+  // step around any per-IP rate limit, or make /api/ip report an address it does not have. The edge's value is the
+  // only one forwarded. On Vercel those headers are written by the platform itself, so they are left as they are.
+  if (request.cf) {
+    const edgeIp = request.headers.get('cf-connecting-ip') || ''
+    delete headers['x-vercel-forwarded-for']
+    delete headers['x-real-ip']
+    if (edgeIp) {
+      headers['x-forwarded-for'] = edgeIp
+      headers['x-real-ip'] = edgeIp
+    } else {
+      delete headers['x-forwarded-for']
+    }
+  }
   let body
   if (!['GET', 'HEAD'].includes(request.method)) {
     // A declared length is refused before the body is read. Reading first and checking after would allocate the
     // very memory the cap exists to protect; the length check after the read stays as the backstop for a request
     // that declares no content-length.
     if (Number(headers['content-length'] || 0) > MAX_BODY_CHARS) throw payloadTooLarge()
-    const text = await request.text()
+    // A chunked upload declares no length, so the cap is enforced while reading: the stream stops at the limit
+    // instead of buffering a multi-megabyte body first and checking after it is already in the isolate.
+    const text = await readCappedText(request)
     if (text) {
       const type = headers['content-type'] || ''
       if (text.length > MAX_BODY_CHARS) throw payloadTooLarge()
@@ -115,7 +149,11 @@ function buildRes() {
     resume() {},
     destroy() {},
     setHeader(key, value) {
-      headers.set(key, String(value))
+      // A Set-Cookie array is several cookies; String(value) would join them into one broken header.
+      if (Array.isArray(value)) {
+        headers.delete(key)
+        for (const one of value) headers.append(key, String(one))
+      } else headers.set(key, String(value))
       res.headers[key.toLowerCase()] = value
       return res
     },
@@ -129,6 +167,7 @@ function buildRes() {
       return res
     },
     send(payload) {
+      if (typeof payload !== 'string' && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json; charset=utf-8')
       res._body = typeof payload === 'string' ? payload : JSON.stringify(payload)
       return res
     },
@@ -144,7 +183,15 @@ function buildRes() {
       return res
     },
     toResponse() {
-      return new Response(res._body ?? null, { status: res.statusCode, headers })
+      try {
+        return new Response(res._body ?? null, { status: res.statusCode, headers })
+      } catch (error) {
+        console.error('api response build failed', res.statusCode, error)
+        return new Response(JSON.stringify({ error: 'Internal error' }), {
+          status: 500,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' }
+        })
+      }
     }
   }
   return res
@@ -154,7 +201,9 @@ export async function onRequest(context) {
   bridgeEnv(context.env)
   const url = new URL(context.request.url)
   const name = url.pathname.replace(/^\/api\/?/, '').split('/').filter(Boolean)[0] || ''
-  const handler = ROUTES[name]
+  // A plain object lookup answers /api/constructor and /api/toString with Object's own methods, which run as a
+  // handler and return an empty 200 (or throw). Only a key this file declares is a route.
+  const handler = Object.hasOwn(ROUTES, name) ? ROUTES[name] : undefined
   if (!handler) {
     return new Response(JSON.stringify({ error: 'Not found' }), {
       status: 404,
@@ -169,7 +218,7 @@ export async function onRequest(context) {
     // and is logged, because calling a broken request stream "Invalid JSON" tells the client a lie.
     const status = error.status || 500
     if (status >= 500) {
-      if (isWorkersRuntime()) console.error('api request build failed', name, error)
+      console.error('api request build failed', name, error)
       return new Response(JSON.stringify({ error: 'Internal error' }), {
         status,
         headers: { 'Content-Type': 'application/json; charset=utf-8' }
@@ -187,7 +236,7 @@ export async function onRequest(context) {
     if (!res._body) {
       res.status(500).json({ error: 'Internal error' })
     }
-    if (isWorkersRuntime()) console.error('api handler failed', name, error)
+    console.error('api handler failed', name, error)
   }
   return res.toResponse()
 }

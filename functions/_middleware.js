@@ -474,7 +474,9 @@ async function handle(context) {
   if (/^\/admin(\/|$)/i.test(path)) {
     const target = new URL('/', url);
     target.hash = '#admin';
-    return Response.redirect(target.toString(), 301);
+    // 302, not 301: a browser keeps a permanent redirect forever, and a panel that later moves off #admin would
+    // leave every returning visitor on the old address with no way to correct it.
+    return Response.redirect(target.toString(), 302);
   }
 
   // Ahmed 2026-12-15: the site is a download-focused introduction, not a browsable copy of the app.
