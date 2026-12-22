@@ -43,6 +43,30 @@ test('a claim that cannot be recorded is unavailable, and the caller must not se
   assert.equal(thrown, 'unavailable')
 })
 
+test('a send with no key is refused before anything goes out', () => {
+  const source = readFileSync(new URL('../api/notify.js', import.meta.url), 'utf8')
+  assert.match(source, /if \(!idempotencyKey\) return res\.status\(400\)/, 'a missing key is not refused')
+  assert.match(source, /idempotency_key_required/)
+  const guardAt = source.indexOf('if (!idempotencyKey) return res.status(400)')
+  const sendAt = source.indexOf('await sendBatch(')
+  assert.ok(guardAt > 0 && sendAt > guardAt, 'the missing-key guard sits after the send')
+  assert.doesNotMatch(source, /if \(idempotencyKey\) \{/, 'the key is still optional')
+})
+
+test('every screen that sends a notification names a key', () => {
+  const callers = [
+    ['../src/Admin.jsx', 'dm-'],
+    ['../src/AdminDesk.jsx', 'reply-'],
+    ['../src/admin/AdminGrowth.jsx', 'release-'],
+    ['../src/admin/BarcodeMissesPanel.jsx', 'thanks-'],
+  ]
+  for (const [file, prefix] of callers) {
+    const src = readFileSync(new URL(file, import.meta.url), 'utf8')
+    assert.ok(src.includes("'/api/notify'"), `${file} no longer calls notify`)
+    assert.ok(src.includes(prefix), `${file} sends without an idempotency key`)
+  }
+})
+
 test('the handler claims the key before it sends, and refuses to send when the claim fails', () => {
   const source = readFileSync(new URL('../api/notify.js', import.meta.url), 'utf8')
   const claimAt = source.indexOf('const claim = await claimSendKey(')

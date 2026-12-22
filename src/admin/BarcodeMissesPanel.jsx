@@ -42,7 +42,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     try {
       const uids = [...new Set(list.map(w => w.uid))]
       const responses = []
-      for (let i = 0; i < uids.length; i += 100) responses.push(await adminApi('/api/notify', { uids: uids.slice(i, i + 100), title: THANKS_TITLE, body: thanksBody((names[row.gtin] || row.name || '').trim().slice(0, 60)), targetTab: 'home' }))
+      for (let i = 0; i < uids.length; i += 100) responses.push(await adminApi('/api/notify', { uids: uids.slice(i, i + 100), title: THANKS_TITLE, body: thanksBody((names[row.gtin] || row.name || '').trim().slice(0, 60)), targetTab: 'home', idempotencyKey: `thanks-${String(row.gtin || row.name || 'x').replace(/[^A-Za-z0-9_.:-]/g, '')}-${i}` }))
       // A refused batch keeps the watchers where they are: the person was not thanked, so the request to
       // thank them must still be on the screen to try again.
       const outcome = thanksOutcome(responses)

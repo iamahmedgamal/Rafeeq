@@ -372,7 +372,7 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
     if (!confirm(at('هيتبعت إشعار لكل الرموز المفعّلة. قبول خدمة الإرسال مش تأكيد الوصول. متأكد؟')+'\n'+`تحديث رفيق ${r.latestVersion || ''}`.trim()+'\n'+body+(releaseDirty?'\n'+at('عندك مسودة غير محفوظة. تسيبها؟'):''))) return
     setSending(true)
     try {
-      const res = await adminApi('/api/notify', { all: true, title: `تحديث رفيق ${r.latestVersion || ''}`.trim(), body })
+      const res = await adminApi('/api/notify', { all: true, title: `تحديث رفيق ${r.latestVersion || ''}`.trim(), body, idempotencyKey: `release-${String(r.latestVersion || 'x').replace(/[^A-Za-z0-9_.:-]/g, '')}-${Date.now()}` })
       setMsg?.(res.ok ? notificationAcceptance(res, lang) : at('تعذر الإرسال: ') + (res.error || at('استجابة غير صالحة.')))
       if (res.ok) audit('announce_release', `${r.latestVersion} → ${res.sent || 0}`)
       return
@@ -458,7 +458,7 @@ export function NotifyTools({ setMsg, lang = 'ar' }) {
     try {
       const { auth } = await import('../firebase')
       if (!auth.currentUser?.uid) { setMsg?.(at('مفيش حساب مسجّل دخوله هنا، فمفيش جهاز يتبعتله الإشعار التجريبي.')); return }
-      const res = await adminApi('/api/notify', { uids: [auth.currentUser.uid], title: at('إشعار تجريبي من لوحة التحكم'), body: at('لو وصلك ده، الإشعارات من السيرفر شغالة على جهازك.') })
+      const res = await adminApi('/api/notify', { uids: [auth.currentUser.uid], title: at('إشعار تجريبي من لوحة التحكم'), body: at('لو وصلك ده، الإشعارات من السيرفر شغالة على جهازك.'), idempotencyKey: `test-${auth.currentUser.uid}-${Date.now()}` })
       setMsg?.(res.ok ? notificationAcceptance(res, lang) : at('تعذر الإرسال: ') + (res.error || at('استجابة غير صالحة.')))
     } catch { setMsg?.(at('تعذر الإرسال: ') + at('استجابة غير صالحة.')) }
     finally { setBusy(false) }

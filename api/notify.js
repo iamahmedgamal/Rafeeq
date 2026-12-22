@@ -90,13 +90,14 @@ export default async function handler(req, res) {
     const dsToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
 
     // The key is claimed before a single message goes out, so a repeat answers "already sent" instead of sending again.
+    // The key is required, not invited (Ahmed, 22 Dec 2026): a guard that only works when the caller remembers to send it
+    // is not a guard. A request without one is refused before a single message goes out.
     const idempotencyKey = typeof req.body?.idempotencyKey === 'string' ? req.body.idempotencyKey.trim() : ''
-    if (idempotencyKey) {
-      if (!/^[A-Za-z0-9_.:-]{8,120}$/.test(idempotencyKey)) return res.status(400).json({ ok: false, sent: 0, error: 'idempotencyKey غير صالح' })
-      const claim = await claimSendKey(base, dsToken, idempotencyKey)
-      if (claim === 'duplicate') return res.status(200).json({ ok: true, sent: 0, duplicate: true, reason: 'already_sent' })
-      if (claim === 'unavailable') return res.status(503).json({ ok: false, sent: 0, reason: 'idempotency_unavailable', error: 'مش عرفنا نسجل هوية الإرسال، فمفيش إرسال.' })
-    }
+    if (!idempotencyKey) return res.status(400).json({ ok: false, sent: 0, reason: 'idempotency_key_required', error: 'كل إرسال لازم يكون معاه مفتاح يمنع التكرار.' })
+    if (!/^[A-Za-z0-9_.:-]{8,120}$/.test(idempotencyKey)) return res.status(400).json({ ok: false, sent: 0, reason: 'idempotency_key_invalid', error: 'idempotencyKey غير صالح' })
+    const claim = await claimSendKey(base, dsToken, idempotencyKey)
+    if (claim === 'duplicate') return res.status(200).json({ ok: true, sent: 0, duplicate: true, reason: 'already_sent' })
+    if (claim === 'unavailable') return res.status(503).json({ ok: false, sent: 0, reason: 'idempotency_unavailable', error: 'مش عرفنا نسجل هوية الإرسال، فمفيش إرسال.' })
     const tokens = new Map() // token -> fcmTokens doc id
 
     if (all) {
