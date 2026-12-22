@@ -79,6 +79,20 @@ export function cleanCode(c) {
   return String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '')
 }
 
+// May this Google Play purchase token be claimed by this account?
+//
+// A token bound to another live account cannot move: that is a stolen token, not a purchase. A token released by
+// account deletion is different - deletion blanks the uid and stamps accountDeletedAt, the person paid, and Google
+// keeps billing them. Refusing it left a paying subscriber with no way back to Pro except cancelling and buying twice
+// (independent review, W4-1). A fresh token is claimable unless the purchase itself names a different account.
+export function mayClaimPlayToken({ tokenOwner = null, accountId = '', uid = '' } = {}) {
+  const bound = tokenOwner && tokenOwner.uid ? String(tokenOwner.uid) : ''
+  if (bound) return bound === String(uid)
+  const released = !!tokenOwner && !!tokenOwner.accountDeletedAt
+  if (released) return true
+  return !accountId || String(accountId) === String(uid)
+}
+
 export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
   if (!record) {
     return { allowed: true, nextWindowStart: nowMs, nextCount: 1 }
@@ -269,14 +283,15 @@ export default async function handler(req, res) {
       const claimedProduct = String(req.body.productId || '').trim()
       if (claimedProduct && claimedProduct !== ent.productId) return res.status(400).json({ error: 'المنتج مش مطابق للشراء', reason: 'product_mismatch' })
       const nowIso = new Date().toISOString()
-      // The purchase can name the Rafeeq account it was made for. Google echoes it on every verify, so a token
-      // bought on one account is refused on another before it is ever bound here: binding on first claim alone
-      // let a token work for whoever presented it first rather than for whoever paid.
-      if (ent.accountId && ent.accountId !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       const tokId = playTokenId(purchaseToken)
       const tokRes = await fetch(`${base}/playPurchases/${tokId}`, { headers: fsHeaders })
       const tokDoc = tokRes.ok ? await tokRes.json() : null
-      if (tokDoc && fromFsDoc(tokDoc).uid !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
+      const tokenOwner = tokDoc ? fromFsDoc(tokDoc) : null
+      // One rule for both questions, in mayClaimPlayToken: a token bound to another live account cannot move (that is
+      // a stolen token), a token released by account deletion can be claimed again (the person paid and Google keeps
+      // billing them), and a fresh token cannot name someone else. The account id is asked after the token is read,
+      // because a released token still echoes the address that bought it (independent review, W4-1).
+      if (!mayClaimPlayToken({ tokenOwner, accountId: ent.accountId, uid: user.uid })) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       // An upgrade, downgrade or resubscribe issues a new token linked to the one it replaces. The link is the
       // same subscription, so it cannot move to a second account, and the replaced token is marked as replaced.
       const linkedToken = ent.linkedToken ? cleanPlayToken(ent.linkedToken) : ''
@@ -284,7 +299,9 @@ export default async function handler(req, res) {
       const linkedRes = linkedId ? await fetch(`${base}/playPurchases/${linkedId}`, { headers: fsHeaders }) : null
       if (linkedRes && !linkedRes.ok && linkedRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة سجل الشراء' })
       const linkedDoc = linkedRes && linkedRes.ok ? await linkedRes.json() : null
-      if (linkedDoc && fromFsDoc(linkedDoc).uid !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
+      const linkedOwner = linkedDoc ? fromFsDoc(linkedDoc) : null
+      // The same rule for the token this one replaced.
+      if (!mayClaimPlayToken({ tokenOwner: linkedOwner, uid: user.uid })) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
       if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
       const subDoc = subRes.ok ? await subRes.json() : null
