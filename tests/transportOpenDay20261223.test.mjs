@@ -1,0 +1,49 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+
+// The opening day moved at midnight, not at 02:30 with the daily read: the two scalars say which day each section opens
+// on, and the rule is "today when the index holds today" (Ahmed, 22 Dec 2026). The step that moves them runs at 00:01
+// Cairo, touches nothing but those fields, and must be safe to run twice.
+const root = new URL('../', import.meta.url)
+const read = p => fs.readFileSync(new URL(p, root), 'utf8')
+
+test('the midnight step moves only the two scalars, and says what it changed', () => {
+  const script = read('scripts/refresh-index-scalars.mjs')
+  assert.match(script, /refreshIndexNotes/)
+  assert.match(script, /const changed = Object\.keys\(before\)\.some/)
+  // No network, no fetch: the sets and their sha256 lines are never rewritten.
+  assert.doesNotMatch(script, /fetch\(|https?:\/\//)
+})
+
+test('it is idempotent: a second run on the same file writes nothing', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rafeeq-open-day-'))
+  const copy = path.join(dir, 'index.json')
+  fs.copyFileSync(new URL('public/data/transport-prices.index.json', root), copy)
+  const run = () => JSON.parse(execFileSync(process.execPath, [new URL('scripts/refresh-index-scalars.mjs', root).pathname, '--file', copy], { encoding: 'utf8' }))
+  const first = run()
+  const before = fs.readFileSync(copy, 'utf8')
+  const second = run()
+  assert.equal(second.changed, false, 'a second run must not write')
+  assert.equal(fs.readFileSync(copy, 'utf8'), before)
+  // Whatever the file held, each scalar now names a day the index actually carries: the opening day is chosen from the
+  // sets, never invented.
+  const idx = JSON.parse(fs.readFileSync(copy, 'utf8'))
+  assert.ok(idx.buses.dates.includes(first.after.buses), 'travelDateBuses must be a day the index holds')
+  assert.ok(Object.keys(idx.meta.sets.trainsByDate).includes(first.after.trains), 'travelDateTrains must be a day the index holds')
+  fs.rmSync(dir, { recursive: true, force: true })
+})
+
+test('the workflow runs at 00:01 Cairo, under the transport lock, and publishes only the index', () => {
+  const wf = read('.github/workflows/transport-open-day.yml')
+  // 00:01 in Cairo is 22:01 UTC, so the cron fires the evening before in UTC terms.
+  assert.match(wf, /cron: '1 22 \* \* \*'/)
+  assert.match(wf, /group: transport-refresh/)
+  assert.match(wf, /node scripts\/refresh-index-scalars\.mjs/)
+  assert.match(wf, /node scripts\/check-transport-snapshot\.mjs/)
+  assert.match(wf, /git add public\/data\/transport-prices\.index\.json\n/)
+  assert.doesNotMatch(wf, /git add -A|git add \./)
+})

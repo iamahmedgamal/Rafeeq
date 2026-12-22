@@ -1,0 +1,67 @@
+# The opening day moves at midnight, without waiting for the read.
+#
+# The two scalars `meta.travelDateBuses` and `meta.travelDateTrains` name the day each section OPENS on, and the rule is
+# "today when the index holds today" (Ahmed, 22 Dec 2026). The daily read starts at 02:30 Cairo and takes about ninety
+# minutes, so from midnight until it lands the file still opened on yesterday while today's sets were already inside it:
+# the section opened on a day the person was not standing in.
+#
+# This job runs at 00:01 Cairo (22:01 UTC) and rewrites only those scalars and the prose beside them, from the index it
+# already has. No network, no fetch, no set touched, so every sha256 in the file still matches and the snapshot gate
+# below is the proof. It shares the transport-refresh lock with the daily read and the manual refresh so the three can
+# never rewrite the index at the same time.
+name: transport open day
+
+on:
+  schedule:
+    - cron: '1 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transport-refresh
+  cancel-in-progress: false
+
+jobs:
+  open-day:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Move the opening day to today
+        id: scalars
+        run: |
+          set -euo pipefail
+          out=$(node scripts/refresh-index-scalars.mjs)
+          echo "$out"
+          changed=$(printf '%s' "$out" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).changed))")
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      - name: Check the snapshot before anything is published
+        # The gate: every named file against its sha256, every row count, the dates, the two copies of each day. A run
+        # that broke a fingerprint is never committed and never published.
+        run: node scripts/check-transport-snapshot.mjs
+
+      - name: Publish to main
+        if: steps.scalars.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "rafeeq-bot"
+          git config user.email "bot@rafeeq-eg.pages.dev"
+          git add public/data/transport-prices.index.json
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "transport: the section opens on $(date -u -d '+2 hours' +%Y-%m-%d) without waiting for the read"
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::warning::main moved during this run; leaving the scalars to the daily read."
+            exit 0
+          fi
+          git push origin HEAD:main
