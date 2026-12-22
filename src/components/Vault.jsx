@@ -69,8 +69,12 @@ async function saveManagedDocument(record,{edit,pro,selection,policy}){
   }finally{db.close()}
 }
 const dbDel=id=>vaultTransaction(STORE,'readwrite',s=>{s.delete(id)})
-const keyGet=()=>vaultTransaction(KEYS,'readonly',s=>s.get('bio')).then(r=>r?.key||null).catch(()=>null)
-const keyPut=key=>vaultTransaction(KEYS,'readwrite',s=>{s.put({id:'bio',key})})
+// 22 Dec 2026 (security review, P0): this store used to hold the vault key itself when the fingerprint was on
+// (`keyPut(key)` / `keyGet()`). The key is derived from the PIN and deliberately non-extractable, so it cannot be
+// wrapped with anything the authenticator holds - which made that record a usable key for any script on this origin,
+// and made «مشفّرة على التليفون» true only on paper. Nothing is stored here any more: the fingerprint confirms the
+// person, and the PIN that derived the key opens the vault. The old record is deleted on load.
+const keyPurge=()=>vaultTransaction(KEYS,'readwrite',s=>{s.delete('bio')}).catch(()=>{})
 const keyDel=()=>vaultTransaction(KEYS,'readwrite',s=>{s.delete('bio')}).catch(()=>{})
 
 const readJSON=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
@@ -229,6 +233,10 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const [bioId,setBioId]=useState(()=>{try{return localStorage.getItem(VK.bio)||''}catch{return ''}})
   const [introDone,setIntroDone]=useState(()=>{try{return !!localStorage.getItem(VK.intro)||!!localStorage.getItem(VK.meta)||!!localStorage.getItem(VK.pin)}catch{return true}})
   const [key,setKey]=useState(null)
+  // A build before 22 Dec 2026 wrote the vault key into IndexedDB when the fingerprint was on. Whatever is left of that
+  // record is deleted the first time this screen mounts; the PIN still opens the same documents, because the key was
+  // derived from it and nothing about the encryption changes.
+  useEffect(()=>{void keyPurge()},[])
   const [unlocked,setUnlocked]=useState(()=>!readJSON(VK.meta,null)&&!(()=>{try{return localStorage.getItem(VK.pin)}catch{return ''}})())
   const [pinIn,setPinIn]=useState(''),[pinSet,setPinSet]=useState(''),[err,setErr]=useState('')
   const [overwriteOpen,setOverwriteOpen]=useState(false)
@@ -243,6 +251,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const restoreLock=useRef(false)
   const fallbackBusy=useRef(false)
   const sessionEpoch=useRef(0)
+  const pinRef=useRef(null)
   useEffect(()=>{
     let live=true;
     // Switching accounts must not leave the previous account's decrypted documents on screen.
@@ -526,8 +535,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         const info=await BiometricAuth.checkBiometry()
         if(!info.isAvailable){setErr(vt('بصمة الجهاز غير مفعلة في إعدادات الهاتف'));return}
         await BiometricAuth.authenticate({reason:vt('تفعيل بصمة الأمان لخزنة رفيق'),allowDeviceCredential:true})
-        assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await keyPut(key)
-        if(epoch!==sessionEpoch.current){await keyDel();return}
+        assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error()
         assertVaultIdentity();localStorage.setItem(VK.bio,'native');setBioId('native');setErr(vt('تم ربط بصمة الهاتف بنجاح'))
         return
       }
@@ -539,9 +547,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         pubKeyCredParams:[{type:'public-key',alg:-7}],
         authenticatorSelection:{userVerification:'required'},timeout:30000
       }})
-      // The key is stored non-extractable on this device; biometric success releases it.
-      assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await keyPut(key)
-      if(epoch!==sessionEpoch.current){await keyDel();return}
+      assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error()
       assertVaultIdentity();const id=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))
       localStorage.setItem(VK.bio,id);setBioId(id);setErr(vt('تم ربط بصمة الجهاز بنجاح'))
     }catch{setErr(vt('لم يتم تفعيل البصمة'))}
@@ -557,9 +563,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         const raw=Uint8Array.from(atob(bioId),c=>c.charCodeAt(0))
         await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),allowCredentials:[{id:raw,type:'public-key'}],userVerification:'required',timeout:30000}})
       }
-      assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();const k=await keyGet()
-      if(k&&meta&&(await checkKey(k,meta))){assertVaultIdentity();if(epoch!==sessionEpoch.current)return;finishUnlock(k)}
-      else setErr(vt('البصمة محتاجة إعادة تفعيل. افتح بالرقم السري.'))
+      assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error()
+      // The fingerprint confirmed the person. It cannot hand over the key, because the key is non-extractable and only
+      // the PIN derives it - so the field is focused and the vault opens on the PIN, exactly as it would without a
+      // fingerprint. `err` holds the Arabic key; the alert below translates it once.
+      setErr('أدخل الرقم السري')
+      try{pinRef.current?.focus()}catch{}
     }catch{setErr(vt('فشل التحقق بالبصمة، استخدم الرقم السري'))}
   }
 
@@ -777,7 +786,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     <p className="text-xs text-slate-500">{vt('مستنداتك محفوظة ومشفّرة بخصوصية تامة.')}</p>
     <p className="rounded-xl bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:bg-night-2 dark:text-amber-200">{vt('الخزنة على التليفون ده. لو مسحت التطبيق، اللي على التليفون بتضيع. لو فعّلت النسخة السحابية، بترجّعها على أي تليفون بالقفل والرقم السري.')}</p>
     <form onSubmit={event=>{event.preventDefault();unlockPin()}} className="space-y-3">
-      <input type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={vt('الرقم السري للخزنة')} placeholder={vt("أدخل الرقم السري")} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
+      <input ref={pinRef} type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={vt('الرقم السري للخزنة')} placeholder={vt("أدخل الرقم السري")} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
       <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy?(vt('جاري التحقق…')):(vt('فتح الخزنة'))}</button>
     </form>
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>{vt('فتح ببصمة الجهاز')}</button>}

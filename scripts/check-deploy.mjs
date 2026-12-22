@@ -109,8 +109,20 @@ if (ifLive && info.sha !== expectedSha) {
   }
 }
 if (!acceptedSkippedBuild) check('build-info.sha', info.sha === expectedSha, `deployed ${info.sha} · expected ${expectedSha}`)
+// The bundle and build-info.json do not land together. On 22 Dec 2026 this check read the new sha from
+// build-info.json and got HTTP 404 for that same build's bundle: a rollout window, reported as a defect, on a deploy
+// that was healthy two minutes later. The bundle gets the same bounded wait the sha gets - one window, the one the
+// caller asked for - and only a bundle still missing when that window closes is a failure.
+async function getWhenReady(path) {
+  let response = await get(path)
+  while (!response.ok && ifLive && Date.now() < deadline) {
+    await new Promise(r => setTimeout(r, 5000))
+    response = await get(path)
+  }
+  return response
+}
 if (info.assetsHash?.main) {
-  const asset = await get('/' + String(info.assetsHash.main).replace(/^\//, ''))
+  const asset = await getWhenReady('/' + String(info.assetsHash.main).replace(/^\//, ''))
   check('main asset', asset.ok, `${info.assetsHash.main}: HTTP ${asset.status}`)
   // A production bundle that points Firebase at localhost is not a slow site, it is a dead one: on 21 Dec 2026 a
   // VITE_FIREBASE_EMULATORS=1 line in .env.production reached main, and every deploy for four hours sent sign-in and

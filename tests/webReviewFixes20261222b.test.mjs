@@ -85,3 +85,33 @@ test('re-sending a suggestion leaves an existing row, and its review, alone', ()
   assert.match(suggestions, /if \(!existing\.exists\(\)\) \{\s*\n\s*await setDoc\(ref, payload, \{ merge: true \}\)/)
   assert.doesNotMatch(suggestions, /await setDoc\(ref, payload\)\n/)
 })
+
+// P0 of the second review: the fingerprint stored the vault key itself in IndexedDB, which handed any script on the
+// origin a usable key. The key is non-extractable and PIN-derived, so it cannot be wrapped by anything the
+// authenticator holds; the fingerprint now confirms the person and the PIN opens the vault.
+const vault = read('../src/components/Vault.jsx')
+// The comments in Vault.jsx name the helpers that were removed; the assertions are about the code that runs.
+const vaultCode = vault.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/[^\n]*/g, '$1')
+test('the vault key is never stored on the device', () => {
+  assert.doesNotMatch(vaultCode, /keyPut\(/)
+  assert.doesNotMatch(vaultCode, /keyGet\(/)
+  assert.match(vault, /const keyPurge=\(\)=>vaultTransaction\(KEYS,'readwrite',s=>\{s\.delete\('bio'\)\}\)\.catch\(\(\)=>\{\}\)/)
+  assert.match(vault, /useEffect\(\(\)=>\{void keyPurge\(\)\},\[\]\)/)
+  // Biometric success hands over to the PIN field instead of unlocking.
+  const unlock = vault.slice(vault.indexOf('const unlockBioBody=async'), vault.indexOf('const openNextPage='))
+  assert.match(unlock, /setErr\('أدخل الرقم السري'\)/)
+  assert.match(unlock, /pinRef\.current\?\.focus\(\)/)
+  assert.doesNotMatch(unlock, /finishUnlock\(/)
+  assert.doesNotMatch(unlock, /keyPurge|keyDel/)
+  // Linking a fingerprint writes the credential id only.
+  const register = vault.slice(vault.indexOf('const registerBioBody=async'), vault.indexOf('const unlockBioBody=async'))
+  assert.doesNotMatch(register, /keyPut|keyGet/)
+  assert.match(register, /localStorage\.setItem\(VK\.bio,id\)/)
+})
+
+test('the deploy check waits for its own bundle instead of failing on the first 404', () => {
+  const script = read('../scripts/check-deploy.mjs')
+  assert.match(script, /async function getWhenReady\(path\)/)
+  assert.match(script, /while \(!response\.ok && ifLive && Date\.now\(\) < deadline\)/)
+  assert.match(script, /const asset = await getWhenReady\(/)
+})
