@@ -52,6 +52,9 @@ export const EN_VAULT = {
   "جاري التحقق…": "Checking…",
   "فتح الخزنة": "Unlock Vault",
   "فتح ببصمة الجهاز": "Unlock with Biometrics",
+  // 22 Dec 2026: the fingerprint stopped unlocking the vault (it confirms the person, the PIN opens it), so the button
+  // says what it does. The native screen still carries the old label until it is regenerated from this file.
+  "تأكيد ببصمة الجهاز": "Confirm with Biometrics",
   "امسح القفل المستورد وابدأ من جديد": "Remove the imported lock",
   "نسيت الرقم السري؟": "Forgot the PIN?",
   "جرّب البصمة لو كنت فعّلتها. النسخة الاحتياطية المشفّرة بتحتاج الرقم السري الأصلي. الملفات هتفضل على جهازك، والدعم ما يقدرش يفتحها.": "Try device biometrics if you enabled them. An encrypted backup still needs its original PIN. The files stay on this device, and support cannot unlock them.",

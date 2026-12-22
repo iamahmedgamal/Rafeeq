@@ -566,8 +566,9 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error()
       // The fingerprint confirmed the person. It cannot hand over the key, because the key is non-extractable and only
       // the PIN derives it - so the field is focused and the vault opens on the PIN, exactly as it would without a
-      // fingerprint. `err` holds the Arabic key; the alert below translates it once.
-      setErr('أدخل الرقم السري')
+      // fingerprint. Nothing is put in `err`: a red alert after a successful check reads as a failure, and the focused
+      // field with its «أدخل الرقم السري» placeholder is the instruction.
+      setErr('')
       try{pinRef.current?.focus()}catch{}
     }catch{setErr(vt('فشل التحقق بالبصمة، استخدم الرقم السري'))}
   }
@@ -789,7 +790,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <input ref={pinRef} type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={vt('الرقم السري للخزنة')} placeholder={vt("أدخل الرقم السري")} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
       <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy?(vt('جاري التحقق…')):(vt('فتح الخزنة'))}</button>
     </form>
-    {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>{vt('فتح ببصمة الجهاز')}</button>}
+    {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>{vt('تأكيد ببصمة الجهاز')}</button>}
     {err&&<p role="alert" className="text-xs text-red-600">{vt(err)}</p>}
     {importedLock&&<button type="button" onClick={undoImportedLock} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-line py-3 text-sm font-bold text-red-600 dark:border-night-line">{vt('امسح القفل المستورد وابدأ من جديد')}</button>}
     {!meta&&!!cloudUidFor(scope)&&<button type="button" disabled={cloudBusy||busy} onClick={restoreLockFromCloud} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-line py-3 text-sm font-bold text-nile dark:border-night-line dark:text-slate-200"><Cloud size={16}/>{cloudBusy?(vt('بجرّب السحابة…')):(vt('استعيد القفل من السحابة'))}</button>}

@@ -99,7 +99,9 @@ test('the vault key is never stored on the device', () => {
   assert.match(vault, /useEffect\(\(\)=>\{void keyPurge\(\)\},\[\]\)/)
   // Biometric success hands over to the PIN field instead of unlocking.
   const unlock = vault.slice(vault.indexOf('const unlockBioBody=async'), vault.indexOf('const openNextPage='))
-  assert.match(unlock, /setErr\('أدخل الرقم السري'\)/)
+  // No red alert after a successful check: the field is focused and nothing is put in the error line.
+  assert.match(unlock, /setErr\(''\)/)
+  assert.doesNotMatch(unlock, /setErr\('أدخل الرقم السري'\)/)
   assert.match(unlock, /pinRef\.current\?\.focus\(\)/)
   assert.doesNotMatch(unlock, /finishUnlock\(/)
   assert.doesNotMatch(unlock, /keyPurge|keyDel/)
@@ -160,4 +162,15 @@ test('the today button picks today, not the earliest allowed day', () => {
   assert.doesNotMatch(picker, /onClick=\{\(\) => pick\(min\)\}/)
   assert.match(picker, /const todayIso = \(\) => \{ const d = new Date\(\); return `\$\{d\.getFullYear\(\)\}-/)
   assert.match(picker, /onClick=\{\(\) => pick\(outOfRange\(todayIso\(\)\) \? min : todayIso\(\)\)\}/)
+})
+
+test('the fingerprint button says what it now does', () => {
+  const i18n = read('../src/utils/vaultI18n.js')
+  assert.match(vault, /\{vt\('تأكيد ببصمة الجهاز'\)\}/)
+  assert.doesNotMatch(vault, /\{vt\('فتح ببصمة الجهاز'\)\}/)
+  assert.match(i18n, /"تأكيد ببصمة الجهاز": "Confirm with Biometrics"/)
+  // The native mirror is generated from this dictionary and may carry native-only keys, so the gate asks coverage.
+  const mirrorTest = read('../tests/vaultEnglish20261217.test.mjs')
+  assert.doesNotMatch(mirrorTest, /assert\.equal\(pairs\.length, Object\.keys\(EN_VAULT\)\.length\)/)
+  assert.match(mirrorTest, /const missing = Object\.keys\(EN_VAULT\)\.filter\(ar => !native\.has\(ar\)\)/)
 })

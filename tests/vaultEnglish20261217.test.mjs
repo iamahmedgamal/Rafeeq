@@ -142,6 +142,11 @@ test('native mirror carries the same entries as the web dictionary', NATIVE_OPTS
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/VaultChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [unesc(m[1]), unesc(m[2])])
-  assert.equal(pairs.length, Object.keys(EN_VAULT).length)
-  for (const [ar, en] of pairs) assert.equal(EN_VAULT[ar], en, `native/web drift: ${ar}`)
+  // Coverage, not a count. The mirror is generated from this dictionary and then carries keys the native screen needs
+  // on its own, so equal totals is not the property worth asserting - a key the web uses and the mirror lacks is.
+  // (22 Dec 2026, the same rule the transit chrome gate was corrected to.)
+  const native = new Map(pairs)
+  const missing = Object.keys(EN_VAULT).filter(ar => !native.has(ar))
+  assert.deepEqual(missing, [], `the native mirror is missing ${missing.length} entries`)
+  for (const [ar, en] of pairs) if (EN_VAULT[ar] !== undefined) assert.equal(EN_VAULT[ar], en, `native/web drift: ${ar}`)
 })
