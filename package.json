@@ -15,7 +15,7 @@
     "pretest": "node scripts/clean-stale-dist.mjs && node scripts/gen-transport-set-dates.mjs",
     "test": "node --test tests/*.test.mjs",
     "lint": "eslint \"src/**/*.{js,jsx}\" \"api/**/*.js\" \"server/**/*.js\"",
-    "test:rules": "firebase emulators:exec --only firestore --project rafeeq-rules-test \"node --test tests/emulator/*.test.mjs\"",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-rafeeq \"node --test tests/rules/*.test.mjs\"",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "seo": "node scripts/gen-seo.mjs && node scripts/gen-source-map-module.mjs",
     "emulators": "firebase emulators:start --only auth,firestore --project rafeeq-22196",
