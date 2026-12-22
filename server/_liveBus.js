@@ -262,6 +262,11 @@ export function normalizeGoBusSeats(payload) {
       no: row.SeatNo,
       row: Number.isSafeInteger(row.row) ? row.row : null,
       col: Number.isSafeInteger(row.col) ? row.col : null,
+      // The operator draws its own bus from these two: PosX/PosY are the seat's pixel position in its layout, and they
+      // were dropped here until 22 Dec 2026, which is why the screen could only print a count. Kept as read, null when
+      // the answer does not carry them.
+      x: Number.isFinite(row?.PosX) ? row.PosX : null,
+      y: Number.isFinite(row?.PosY) ? row.PosY : null,
       priceEgp: positiveEgp(row?.SeatPrice),
       taken
     })

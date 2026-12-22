@@ -8,6 +8,7 @@ import { BUS_FARE_COVERAGE } from '../data/busFareCoverage'
 import { loadTransportIndex } from '../utils/transportIndexSource'
 import CairoTerminalsCard from './CairoTerminalsCard'
 import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
+import { SEAT_SIZE, seatMapLayout } from '../utils/seatMapLayout'
 import { fixHamza } from '../utils/arabicHamza'
 import SourcesLink from './SourcesLink'
 import { resolveBusClassName } from '../utils/busClassNames'
@@ -251,16 +252,34 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                     </button>
                   )}
                 </div>
-                {seatOpen === trip.id && seatAnswer?.tripId === trip.id && (
-                  <div data-testid="bus-seat-map" className="space-y-1 rounded-xl bg-white p-2 text-xs dark:bg-night-2">
-                    <p className="font-bold">{seatAnswer.state === 'ok' ? seatCountsLine(seatAnswer.counts) : ts('التوافر مش متأكد')}</p>
-                    <p className="text-slate-500 dark:text-slate-400">
-                      {seatAnswer.state === 'ok' && seatAnswer.readAt
-                        ? ts('اتقرأ {time} — المقاعد بتتغير، اسأل تاني قبل ما تنزل. ', {time: clockLabel(seatAnswer.readAt)})
-                        : ts('مقدرناش نقرا المقاعد دلوقتي، واللي فوق مش بديل عن السؤال. ')}
-                    </p>
+                {seatOpen === trip.id && seatAnswer?.tripId === trip.id && (() => {
+                  // The bus as the operator draws it: every seat at the position its own answer gave it. A failed read
+                  // draws no grid at all - an empty bus picture would be a map we made up (Ahmed, 22 Dec 2026).
+                  const layout = seatAnswer.state === 'ok' ? seatMapLayout(seatAnswer.seats) : null
+                  return <div data-testid="bus-seat-map" className="space-y-2 rounded-xl bg-white p-2 text-xs dark:bg-night-2">
+                    {seatAnswer.state === 'ok' && layout && layout.cells.length > 0 ? <>
+                      <div data-testid="bus-seat-grid" dir="ltr" className="relative mx-auto rounded-2xl border border-line bg-paper p-2 dark:border-night-line dark:bg-night" style={{ width: layout.width + 16, height: layout.height + 16 }}>
+                        {layout.cells.map(cell => (
+                          <span key={cell.no} data-testid="bus-seat" data-taken={cell.taken ? 'yes' : 'no'} title={cell.priceEgp ? `${cell.no} · ${cell.priceEgp} ج.م` : String(cell.no)}
+                            className={cell.taken
+                              ? 'absolute flex items-center justify-center rounded-lg bg-slate-200 text-slate-400 line-through dark:bg-night-2 dark:text-slate-500'
+                              : 'absolute flex items-center justify-center rounded-lg bg-mint-wash font-bold text-brand-ink dark:bg-mint/20 dark:text-mint'}
+                            style={{ left: cell.left, top: cell.top, width: SEAT_SIZE - 6, height: SEAT_SIZE - 6 }}>
+                            {String(cell.no).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])}
+                          </span>
+                        ))}
+                        <span className="absolute bottom-1 left-1/2 -translate-x-1/2 text-xs text-slate-400">{ts('مقدمة الأتوبيس')}</span>
+                      </div>
+                      <p className="font-bold">{seatCountsLine(seatAnswer.counts)}</p>
+                      <p className="text-slate-500 dark:text-slate-400">{ts('اتقرأ {time} — المقاعد بتتغير، حدّث قبل ما تنزل.', { time: clockLabel(seatAnswer.readAt) })}</p>
+                      <button type="button" onClick={() => askSeats(trip)} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-3 font-bold text-brand dark:border-night-line dark:text-mint">{ts('حدّث الخريطة')}</button>
+                    </> : <div className="space-y-1">
+                      <p className="font-bold">{ts('التوافر مش متأكد')}</p>
+                      <p className="text-slate-500 dark:text-slate-400">{ts('مقدرناش نقرا خريطة المقاعد دلوقتي، ومش هنرسم خريطة مش من عند الشركة.')}</p>
+                      <a href={trip.bookUrl || BUS_LIVE_OPERATORS.find(op => op.id === trip.operator)?.site} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">{ts('الحجز على موقع الشركة')}</a>
+                    </div>}
                   </div>
-                )}
+                })()}
                 {openStops === trip.id && stops.length > 0 && (
                   <ol data-testid="bus-live-stops" className="space-y-1 rounded-xl bg-white p-2 text-xs dark:bg-night-2">
                     {stops.map((stop, index) => (
