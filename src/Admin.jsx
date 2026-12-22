@@ -7,7 +7,7 @@ import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO} from './admin/launchCutoff.js'
 import { inviteCodeText, matchedInvitesText } from './admin/user360Copy.js'
 import {requireMetricCount} from './admin/metricCounts'
 import { readAdminApp } from './admin/adminApps'
-import { readQueueIntent, clearQueueIntent } from './admin/queueIntent'
+import { readQueueIntent, clearQueueIntent, consumeReadIntent } from './admin/queueIntent'
 import { arDateTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
@@ -1066,6 +1066,9 @@ function AdminSession({s}){
   const OPENED_KEY='admin_opened_tabs'
   const [openedTabs,setOpenedTabs]=useState(()=>{try{return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))}catch{return new Set()}})
   const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);try{sessionStorage.setItem(OPENED_KEY,JSON.stringify([...next]))}catch{};return next})
+  // A card that carries a read intent opens its section in one click: the click was the person opening it, and the gate
+  // exists so that ten tabs nobody looked at do not read ten pages. Consumed once, so a later visit asks as usual.
+  useEffect(()=>{ if(consumeReadIntent(tab)) openTab(tab) },[tab])
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
     if(k!==tab){

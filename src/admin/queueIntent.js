@@ -21,3 +21,15 @@ export function readQueueIntent(tab) {
 export function clearQueueIntent() {
   try { sessionStorage.removeItem(KEY) } catch {}
 }
+
+// A card on the overview names a number and then lands on a section that asks to be read first, which reads as an empty
+// section: the card already knew the answer, and the click was the person opening it. The card carries that intent and
+// the section reads once on arrival (P3 dashboard, 23 Dec 2026).
+export function markReadIntent(tab) { markQueueIntent({ tab, open: true }) }
+
+export function consumeReadIntent(tab) {
+  const value = readQueueIntent(tab)
+  if (!value?.open) return false
+  clearQueueIntent()
+  return true
+}

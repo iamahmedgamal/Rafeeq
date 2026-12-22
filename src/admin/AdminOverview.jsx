@@ -17,7 +17,7 @@ import { queueStateLabel, withDeadline } from './queueState'
 import { cachedSeriesInfo, seriesForRange, seriesPoints, daysWithData, canDrawLine } from './chartSeries'
 import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
 import { queueCardState } from './queueCardState'
-import { markQueueIntent } from './queueIntent'
+import { markQueueIntent, markReadIntent } from './queueIntent'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, breakdown, dailySeries, pct, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -462,7 +462,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         {/* Muse's Overview note: one card's sentence ran longer than its neighbours', lifted the row, and left 31px of empty card
             beside them. The label names the number; the sentence says what the number counts, in one line. */}
         <Stat lang={lang} label={at('تنزيلات APK')} value={headline.downloads == null ? at('لسه') : fmtNum(headline.downloads)} icon={Download} foot={at(sourceMessage(downloads.state)) || at(headline.downloadsFoot)} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat lang={lang} label={at('التطبيق على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : fmtNum(headline.latest)} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat lang={lang} label={at('التطبيق على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : fmtNum(headline.latest)} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => { markReadIntent('releases'); setTab('releases') } : undefined} />
         <Stat lang={lang} label={at('التطبيق على الإصدار اللي قبله')} value={headline.previous == null ? at('لسه') : fmtNum(headline.previous)} icon={History} foot={previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
       {/* Three denominators on one screen (all records / app installed / readable version) read as a
