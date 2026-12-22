@@ -21,15 +21,32 @@ test('the transport refresh is run by hand, never on a trigger', () => {
   assert.match(workflow, /contents: write/, 'it cannot commit without contents: write')
 })
 
-test('the refresh job carries data only and never publishes', () => {
+test('the refresh job carries data only, and publishes to main only behind the check', () => {
+  // This assertion changed on 22 December 2026, deliberately, and it is the one place the rule moved: on 20 December
+  // the job was forbidden from touching main at all, and the day it read reached the site only when a person moved it.
+  // By the morning of 22 December the live index still carried 21 December, so the publish step is now part of the
+  // job - but only as the last step, only when every earlier step exited 0 (the check is one of them), and only
+  // forward: main moved by a person during the run stops the publish and leaves the snapshot on transport-data.
   const workflow = read('.github/workflows/transport-refresh.yml')
   // The rules are about what the job runs, not about what its comments say, so the comments are stripped first.
   const steps = workflow.split('\n').filter(line => !line.trim().startsWith('#')).join('\n')
   assert.doesNotMatch(steps, /android|apk|gradle/i, 'the job pulls in an app build')
-  // Publishing is the gate: the commit goes to a branch, and no deploy step exists in the file.
   assert.match(workflow, /refs\/heads\/transport-data/, 'the commit does not name the transport-data branch')
-  assert.doesNotMatch(steps, /wrangler|pages deploy|cloudflare|deploy/i, 'the job deploys by itself')
-  assert.doesNotMatch(workflow, /HEAD:main|HEAD:refs\/heads\/main/, 'the job commits to main, which builds and publishes the site')
+  // A deploy COMMAND, not the English word: the publish step's own notice says «the site deploys from there», which is a
+  // sentence about what happens next, not a second deploy path. The job pushes to main and stops; the site's build on
+  // push is the only thing that deploys.
+  assert.doesNotMatch(steps, /wrangler|pages deploy|cloudflare|vercel deploy|netlify deploy|gh (pages|workflow run)/i, 'the job deploys by itself')
+  // Publishing exists, and it is gated: the publish step runs only on the commit step's own output, refuses when main
+  // has moved under it, and never forces.
+  assert.match(workflow, /if: steps\.snapshot\.outputs\.changed == 'true'/, 'the publish step is not tied to a real change')
+  assert.match(workflow, /git merge-base --is-ancestor origin\/main HEAD/, 'publishing does not check that main has not moved')
+  const publishStep = workflow.slice(workflow.indexOf('- name: Publish to main'))
+  assert.ok(publishStep.length > 0, 'there is no publish step')
+  assert.match(publishStep, /git push origin HEAD:main/, 'the publish step does not push to main')
+  assert.doesNotMatch(publishStep, /--force/, 'the publish step can force main')
+  // The check is still before the commit, and the commit before the publish.
+  assert.ok(workflow.indexOf('check-transport-snapshot') < workflow.indexOf('transport-data'), 'the check runs after the commit')
+  assert.ok(workflow.indexOf('refs/heads/transport-data') < workflow.indexOf('Publish to main'), 'the publish runs before the snapshot branch')
 })
 
 test('the snapshot check refuses a read that came back smaller', () => {

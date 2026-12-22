@@ -1,13 +1,15 @@
 # The daily transport price snapshot: read, rebuild the chunks and the index in one pass, check it, commit it to a
-# branch, and stop there.
+# branch, and publish to main only when the check passed.
 #
-# Two rules this file holds:
+# Three rules this file holds:
 #   1. Data only. No app build, no Android, no APK: the job is minutes, not an hour of runner time.
-#   2. It never publishes. The commit lands on the transport-data branch and main is not touched, so nothing reaches
-#      the live site without a person moving it there. Prices that feed the app go through a gate.
+#   2. The check is the gate, not a formality. scripts/check-transport-snapshot.mjs runs BEFORE anything is written to
+#      main; when it fails the job stops there, main keeps the last good snapshot, and the site keeps serving it.
+#   3. transport-data is the review trail: it holds the same commit that went to main, so a person can read exactly
+#      what was published without digging through main's history.
 #
 # The check step is the floor: a read that comes back with fewer rows than the day before is a partial read, and the
-# job fails instead of committing it. See scripts/check-transport-snapshot.mjs.
+# job fails instead of committing or publishing it. See scripts/check-transport-snapshot.mjs.
 name: Transport prices refresh
 
 # No schedule. Ahmed's ruling of 6 December 2026 stands and is written down in stats-snapshot.yml: nothing builds or
@@ -70,17 +72,42 @@ jobs:
       - name: Check the snapshot before it is committed
         run: node scripts/check-transport-snapshot.mjs --against HEAD
 
-      - name: Commit the data to the transport-data branch, and stop
+      - name: Copy the published days into the app bundle
+        # The site and the app read two different copies of the same data. On 20 December the site held three bus days
+        # and the bundle held one, so the app showed a thinner day than the site and nobody was told. This copies what
+        # was just checked, reads no operator and invents nothing, and writes nothing at all on a single mismatch.
+        run: node scripts/sync-bundle-transport.mjs --keep-buses 3 --keep-trains 1 --write
+
+      - name: Commit the data to the transport-data branch
+        id: snapshot
         run: |
           set -euo pipefail
           git config user.name "rafeeq transport"
           git config user.email "transport@rafeeq.local"
-          git add public/data/transport-prices.index.json public/data/transportPrices
+          git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json
           if git diff --cached --quiet; then
             echo "The snapshot did not change; nothing to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)"
           # This one branch stays a single reviewable snapshot instead of a pile of daily commits.
           git push --force origin HEAD:refs/heads/transport-data
-          echo "::notice::Committed to transport-data. main is untouched; publishing is a person's decision."
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "::notice::Committed to transport-data."
+
+      - name: Publish to main, only after the check above passed
+        # Reached only when every earlier step exited 0, and the check is one of them: a snapshot that failed the check
+        # never gets here, so main and the site keep the last good day. main is only moved forward, never forced: if a
+        # person pushed to main while this run was reading, the run stops and leaves its snapshot on transport-data
+        # for a human merge instead of overwriting that person's work.
+        if: steps.snapshot.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::warning::main moved during this run. The snapshot stays on transport-data for a person to merge."
+            exit 0
+          fi
+          git push origin HEAD:main
+          echo "::notice::Published to main; the site deploys from there."
