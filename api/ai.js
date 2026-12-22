@@ -290,8 +290,19 @@ export default async function handler(req, res) {
         if (!c) return res.status(404).json({ error: 'المحادثة غير موجودة' })
         return res.status(200).json({ ok: true, conversation: c })
       }
-      for (const c of mine) await fetch(`${base}/aiConversations/${encodeURIComponent(c.docId)}`, { method: 'DELETE', headers: fsHeaders }).catch(() => {})
-      return res.status(200).json({ ok: true, deleted: mine.length })
+      // A deletion that failed used to be swallowed and counted as done, so the answer said {ok:true, deleted: n}
+      // whatever happened. Count both outcomes, and treat a row that is already gone (404) as gone: the user asked
+      // for it not to exist, and it does not.
+      let deleted = 0
+      let failed = 0
+      for (const c of mine) {
+        const r = await fetch(`${base}/aiConversations/${encodeURIComponent(c.docId)}`, { method: 'DELETE', headers: fsHeaders }).catch(() => null)
+        if (r && (r.ok || r.status === 404)) deleted += 1
+        else failed += 1
+      }
+      const hasMore = mine.length >= 30
+      if (mine.length && deleted === 0) return res.status(503).json({ ok: false, deleted, failed, hasMore, error: 'ماقدرناش نمسح المحادثات من السيرفر دلوقتي. جرّب تاني.' })
+      return res.status(200).json({ ok: failed === 0, deleted, failed, hasMore })
     }
     if (action === 'admin_list_conversations' || action === 'admin_read_conversation' || action === 'admin_ai_stats') {
       if (!sa || !fsHeaders) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })

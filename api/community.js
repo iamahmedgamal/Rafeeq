@@ -439,7 +439,12 @@ export default async function handler(req, res) {
         return res.status(403).json({error:'المشاركة في المجتمع متوقفة حاليًا.'})
       }
     }
-    if(typeof action==='string'&&action.startsWith('points_'))return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now,secret:sa.private_key})
+    if(typeof action==='string'&&action.startsWith('points_')){
+      const bpRes=await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`,{headers:fsHeaders})
+      if(!bpRes.ok&&bpRes.status!==404)return res.status(503).json({error:'تعذر التحقق من حالة الحساب.'})
+      if(bpRes.ok&&fromFsDoc(await bpRes.json())?.banned)return res.status(403).json({error:'تم إيقاف هذا الحساب من المجتمع.'})
+      return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now,secret:sa.private_key})
+    }
     const ptsRules = await loadPointsRules(base, fsHeaders)
     const subscription = await readUserSubscription(base, fsHeaders, user.uid, now)
     const isPro=subscription.isPro
