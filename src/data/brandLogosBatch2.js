@@ -224,8 +224,8 @@ export const BATCH2_BRAND_LOGOS = {
     },
     "retrievedAt": "2026-11-26",
     "originalSha256": "57d13042ece12963c3cdfc7247ec932c1995da7a7474e686a3cb7588238a94a3",
-    "displaySha256": "57d13042ece12963c3cdfc7247ec932c1995da7a7474e686a3cb7588238a94a3",
-    "transformation": "resized to 256x256 PNG on white background",
+    "displaySha256": "756566ad9169a3c00f3ecfb4d110a44314e469e983dfcccbf7b1e27832f9dcce",
+    "transformation": "resized to 256x256 PNG on white background; display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     "guidelines": null
   },
   "finish": {
@@ -260,8 +260,8 @@ export const BATCH2_BRAND_LOGOS = {
     },
     "retrievedAt": "2026-11-26",
     "originalSha256": "1a69dbca8f4532a3c98f850c2cd9731bf48341da1253096cca22a5cba88eeb31",
-    "displaySha256": "1a69dbca8f4532a3c98f850c2cd9731bf48341da1253096cca22a5cba88eeb31",
-    "transformation": "resized to 256x256 PNG on white background",
+    "displaySha256": "cb430fc018ee0a831141b08992baae351ff97c2620a3e7247dd753fb450cab08",
+    "transformation": "resized to 256x256 PNG on white background; display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     "guidelines": null
   },
   "vanish": {
@@ -277,8 +277,8 @@ export const BATCH2_BRAND_LOGOS = {
     },
     "retrievedAt": "2026-11-26",
     "originalSha256": "29542e1f0996d3db97526320dd1e61f87344ad9d267deac8a7aa64d973f004d8",
-    "displaySha256": "29542e1f0996d3db97526320dd1e61f87344ad9d267deac8a7aa64d973f004d8",
-    "transformation": "resized to 256x256 PNG on white background",
+    "displaySha256": "b5339d7c573eff0b53161b19ca834413f95f1da75c162e6172cda6847548a2b3",
+    "transformation": "resized to 256x256 PNG on white background; display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     "guidelines": null
   },
   "kiriazi": {
@@ -385,8 +385,8 @@ export const BATCH2_BRAND_LOGOS = {
     },
     "retrievedAt": "2026-11-26",
     "originalSha256": "fc06b89bc0543568fa2349780f32e40e342a92a5f47354beef76a08f578e9e28",
-    "displaySha256": "fc06b89bc0543568fa2349780f32e40e342a92a5f47354beef76a08f578e9e28",
-    "transformation": "resized to 256x256 PNG on white background",
+    "displaySha256": "a9b547f84e71a5ce6c84ffef1f2346d8bfc2d54fa484c7d80a43c486963d340e",
+    "transformation": "resized to 256x256 PNG on white background; display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     "guidelines": null
   },
   "molfix": {

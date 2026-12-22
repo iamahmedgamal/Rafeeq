@@ -80,6 +80,8 @@ const nextManifest = [header, ...rows].join('\n') + '\n'
 // 2. the registries: displaySha256 and the transformation note, per entry that points at a file on disk
 const registryChanges = []
 const staleRecords = []
+const corrected = []
+const missingArtwork = []
 const nextRegistries = new Map()
 for (const rel of REGISTRIES) {
   const file = path.join(root, rel)
@@ -101,11 +103,49 @@ for (const rel of REGISTRIES) {
     if (!sha) continue
     const current = match[2]
     if (current === sha) continue
-    // Only a record that matched the file before this run is this run's to rewrite. A record that already disagreed
-    // with the file before the re-encode is a defect of its own, and blessing whatever is on disk would bury it.
+    // A record that already disagreed with the file before this run is a defect of its own, and the two kinds of it
+    // need opposite treatment (Ahmed, 22 Dec 2026):
+    //   - the file exists and is a real variant of its pair: the hash in the record is simply stale. Measure it again
+    //     from the file and say in the entry that the old value matched no file on disk.
+    //   - the pair file is byte-for-byte the same file: that is not a stale hash, that is missing artwork, and the
+    //     dark theme would show the light mark. Leave the hash alone and report the entry as missing artwork.
     const head = headDigest(name)
     if (!head || current !== head) {
-      staleRecords.push(`${path.basename(rel)} ${name}: records ${current.slice(0, 12)}, the file at HEAD is ${(head || 'missing').slice(0, 12)}`)
+      const entryStart = after.lastIndexOf('\n  ', match.index)
+      const entryEnd = after.indexOf('\n  },', match.index)
+      const entry = entryStart >= 0 && entryEnd > entryStart ? after.slice(entryStart, entryEnd) : ''
+      const pairPath = entry.match(/src(?:Light|Dark)?: "\/brand-logos\/([^"]+)"/g) || []
+      const siblings = [...entry.matchAll(/\/brand-logos\/([^"]+)/g)].map(m => m[1]).filter(n => n !== name)
+      const trimSibling = name.endsWith('-trim.png') ? name.replace(/-trim\.png$/, '.png') : null
+      if (trimSibling) siblings.push(trimSibling)
+      const identical = siblings.find(n => onDisk.get(n) && onDisk.get(n) === sha)
+      if (identical) {
+        missingArtwork.push(`${path.basename(rel)} ${name}: byte-identical to ${identical}`)
+        continue
+      }
+      if (!head) {
+        staleRecords.push(`${path.basename(rel)} ${name}: records ${current.slice(0, 12)}, the file is not on disk`)
+        continue
+      }
+      after = after.slice(0, match.index) + `${match[1]}: "${sha}"` + after.slice(match.index + match[0].length)
+      corrected.push(`${path.basename(rel)} ${name}: recorded ${current.slice(0, 12)} matched no file on disk, measured ${sha.slice(0, 12)}`)
+      const noteAt = after.indexOf('transformation', match.index)
+      const noteEnd = noteAt >= 0 ? after.indexOf('\n', noteAt) : -1
+      if (noteAt >= 0 && noteEnd > noteAt) {
+        const quoted = after[noteAt - 1] === '"'
+        const noteStart = quoted ? noteAt - 1 : noteAt
+        const line = after.slice(noteAt, noteEnd)
+        const valueStart = line.indexOf(quoted ? '"' : "'", line.indexOf(':') + 1)
+        const valueEnd = line.lastIndexOf(quoted ? '"' : "'")
+        const previous = valueStart >= 0 && valueEnd > valueStart ? line.slice(valueStart + 1, valueEnd) : ''
+        // "stored in its original format and size" cannot stand next to a hash that no longer matches the original, and
+        // a note that recorded a real crop or resize is still true, so it is kept.
+        const base = previous.includes('none') ? '' : previous
+        const note = `${base ? base + '; ' : ''}display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk`
+        const rendered = quoted ? `"transformation": ${JSON.stringify(note)},` : `transformation: ${JSON.stringify(note)},`
+        after = after.slice(0, noteStart) + rendered + after.slice(noteEnd)
+      }
+      hashPattern.lastIndex = match.index + 1
       continue
     }
     after = after.slice(0, match.index) + `${match[1]}: "${sha}"` + after.slice(match.index + match[0].length)
@@ -147,6 +187,14 @@ console.log(`manifest: ${rows.length} rows, ${manifestChanges.length} changed`)
 for (const line of manifestChanges) console.log('  ' + line)
 console.log(`registries: ${registryChanges.length} display hashes changed`)
 for (const line of registryChanges) console.log('  ' + line)
+if (corrected.length) {
+  console.log(`registries: ${corrected.length} stale records re-measured from the file`)
+  for (const line of corrected) console.log('  ' + line)
+}
+if (missingArtwork.length) {
+  console.log(`registries: ${missingArtwork.length} entries carry the same file twice, missing artwork`)
+  for (const line of missingArtwork) console.log('  ' + line)
+}
 if (staleRecords.length) {
   console.log(`registries: ${staleRecords.length} records already disagreed with the file before this run, left alone`)
   for (const line of staleRecords) console.log('  ' + line)

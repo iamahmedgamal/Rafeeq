@@ -13,8 +13,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "51f03d180835b834fc424344ebbf9c5a5579ae579616a738b5b5db9654f8555b",
-    displaySha256: "51f03d180835b834fc424344ebbf9c5a5579ae579616a738b5b5db9654f8555b",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "0636c6a4c3d82e493cab413d8bf7f7a4abdbcac84dba97e5779b887e52b4c9b6",
+    transformation: "display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     guidelines: null
   },
   "herodelicia": {
@@ -162,8 +162,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
-    displaySha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "83d1dda440c08efbd9b5ee73ca083b4e6892b445e74d5cf957743db77aebd605",
+    transformation: "display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     guidelines: null
   },
   "biscomisr": {
@@ -231,8 +231,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "ddd87dc26529d36f50bfc9e8f3ae37195149122dc825ef3d945a2a8122666d79",
-    displaySha256: "ddd87dc26529d36f50bfc9e8f3ae37195149122dc825ef3d945a2a8122666d79",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "3f873d1745508f151641f11609f4b6727f3b91b3b77c03d334a444cdeb8c34d4",
+    transformation: "display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     guidelines: null
   },
   "panda": {
@@ -259,8 +259,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
-    displaySha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "83d1dda440c08efbd9b5ee73ca083b4e6892b445e74d5cf957743db77aebd605",
+    transformation: "display hash re-measured from the file on 22 Dec 2026, the recorded value matched no file on disk",
     guidelines: null
   },
   "richbake": {
