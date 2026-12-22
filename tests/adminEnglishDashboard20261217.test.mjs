@@ -373,3 +373,17 @@ test('a failed published-release read says so instead of saying "not read yet"',
   assert.match(source, /تعذّرت قراءته دلوقتي/, 'the card has no words for a failed read')
   assert.doesNotMatch(source, /readPublishedRelease\(\)\.then\(r=>\{if\(live\)setPublishedRelease\(r\)\}\)\.catch\(\(\)=>\{\}\)/, 'the silent catch is back')
 })
+
+// Ahmed's plan, section 6 item 3: the campaign confirmation was ten paragraphs in a dialog whose buttons could sit off
+// the bottom of a phone screen. The five lines a reviewer decides on stay open, the rest folds away, and the dialog's
+// buttons stay put while the message scrolls.
+test('the campaign dialog keeps its decision lines open, folds the rest, and keeps its buttons in place', async () => {
+  const { readFileSync } = await import('node:fs')
+  const audience = readFileSync(new URL('../src/AdminAudience.jsx', import.meta.url), 'utf8')
+  const modal = readFileSync(new URL('../src/components/ui/ConfirmModal.jsx', import.meta.url), 'utf8')
+  assert.match(audience, /<details className="block"><summary[^>]*>\{at\('تفاصيل الإرسال'\)\}<\/summary>/, 'the long lines are not folded')
+  assert.match(audience, /<\/details>/, 'the folded block is never closed')
+  assert.match(modal, /sticky bottom-0/, 'the confirm buttons do not stay on screen')
+  assert.match(modal, /max-h-\[90dvh\]/, 'the dialog has no height ceiling, so a long message pushes the buttons away')
+  assert.match(modal, /min-h-0 flex-1 overflow-y-auto/, 'the message does not scroll inside the dialog')
+})
