@@ -159,3 +159,17 @@ test('empty classes say why they are empty, and family guides are out of the das
   const { CATALOG_TYPES } = await import('../src/utils/catalogImport.js')
   assert.equal(Object.hasOwn(CATALOG_TYPES, 'guides'), false)
 })
+
+// Ahmed's plan, section 6 item 2: the tab ran four independent reads one after another, so it waited for the sum of
+// four round trips before showing anything. Measured in the source, not in a browser: the four calls must be launched
+// together, and none of them may still be awaited on its own before the next one starts.
+test('the pack screen reads its four sources together, not in a queue', () => {
+  const source = readFileSync(new URL('../src/admin/AdminPacks.jsx', import.meta.url), 'utf8')
+  const read = source.slice(source.indexOf('const read = async () => {'), source.indexOf('useEffect(() => {\n    read()'))
+  assert.ok(read.length > 0, 'the read function was not found')
+  assert.match(read, /await Promise\.all\(\[/, 'the four reads are not launched together')
+  for (const call of ['getDocFromServer(', "fetch(apiUrl(MANIFEST_READ)", 'readPublishedRelease(fetch)', "action: 'pack_preview'"]) {
+    assert.ok(read.includes(call), `the read function no longer reads ${call}`)
+    assert.ok(!read.includes(`await ${call}`), `${call} is still awaited on its own`)
+  }
+})

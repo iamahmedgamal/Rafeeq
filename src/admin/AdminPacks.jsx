@@ -38,48 +38,37 @@ export default function AdminPacks({ publishedBuild = null, lang = 'ar' }) {
     setServedState('loading')
     setReleaseState('loading')
     setPreviewState('loading')
-    try {
-      const snapshot = await getDocFromServer(doc(db, 'settings', 'packIndex'))
-      if (request !== epoch.current) return
-      setIndex(snapshot.exists() ? snapshot.data() || {} : null)
-      setIndexState('ready')
-    } catch {
-      if (request !== epoch.current) return
-      setIndex(null)
-      setIndexState('error')
-    }
-    try {
-      const response = await fetch(apiUrl(MANIFEST_READ), { cache: 'no-store' })
-      if (request !== epoch.current) return
-      const body = await response.json().catch(() => null)
-      const manifest = response.ok ? validateManifest(body) : null
-      setServed(manifest)
-      setServedState(manifest ? 'ready' : 'error')
-    } catch {
-      if (request !== epoch.current) return
-      setServed(null)
-      setServedState('error')
-    }
-    try {
-      const published = await readPublishedRelease(fetch)
-      if (request !== epoch.current) return
-      setRelease(published)
-      setReleaseState(published ? 'ready' : 'error')
-    } catch {
-      if (request !== epoch.current) return
-      setRelease(null)
-      setReleaseState('error')
-    }
-    try {
-      const result = await adminApi('/api/account', { action: 'pack_preview' }, 30000)
-      if (request !== epoch.current) return
-      setPreview(result.ok && result.gate ? result : null)
-      setPreviewState(result.ok && result.gate ? 'ready' : 'error')
-    } catch {
-      if (request !== epoch.current) return
-      setPreview(null)
-      setPreviewState('error')
-    }
+    // Four independent reads. They used to run one after another, so the tab stayed empty for the sum of four round
+    // trips instead of the slowest one (Ahmed's plan, section 6 item 2). Each keeps its own outcome, because one
+    // failing read must not hide the other three.
+    const settled = await Promise.all([
+      getDocFromServer(doc(db, 'settings', 'packIndex'))
+        .then(snapshot => ({ ok: true, value: snapshot.exists() ? snapshot.data() || {} : null }))
+        .catch(() => ({ ok: false })),
+      fetch(apiUrl(MANIFEST_READ), { cache: 'no-store' })
+        .then(async response => {
+          const body = await response.json().catch(() => null)
+          const manifest = response.ok ? validateManifest(body) : null
+          return { ok: !!manifest, value: manifest }
+        })
+        .catch(() => ({ ok: false })),
+      readPublishedRelease(fetch)
+        .then(published => ({ ok: !!published, value: published }))
+        .catch(() => ({ ok: false })),
+      adminApi('/api/account', { action: 'pack_preview' }, 30000)
+        .then(result => ({ ok: !!(result.ok && result.gate), value: result }))
+        .catch(() => ({ ok: false }))
+    ])
+    if (request !== epoch.current) return
+    const [indexRead, servedRead, releaseRead, previewRead] = settled
+    setIndex(indexRead.ok ? indexRead.value : null)
+    setIndexState(indexRead.ok ? 'ready' : 'error')
+    setServed(servedRead.ok ? servedRead.value : null)
+    setServedState(servedRead.ok ? 'ready' : 'error')
+    setRelease(releaseRead.ok ? releaseRead.value : null)
+    setReleaseState(releaseRead.ok ? 'ready' : 'error')
+    setPreview(previewRead.ok ? previewRead.value : null)
+    setPreviewState(previewRead.ok ? 'ready' : 'error')
   }
 
   useEffect(() => {
