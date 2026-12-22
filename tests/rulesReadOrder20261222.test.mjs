@@ -36,3 +36,13 @@ test('a message read answers for its reader before the permission lookup', () =>
   assert.ok(ownAt > -1 && staffAt > -1, 'both clauses are present')
   assert.ok(ownAt < staffAt, 'the reader\'s own clauses must come before can(\'outbound\')')
 })
+
+test('the payment routes are not staff-writable from the browser', () => {
+  // settings/pro carries the routes the Pro screen sends a payer to. It sat outside the deny-list, so any account
+  // with the settings permission could repoint a payment from the browser (independent review, 22 Dec 2026).
+  const section = rules.slice(rules.indexOf('match /settings/{id}'))
+  const write = section.split('\n').find(l => l.trimStart().startsWith('allow write:'))
+  assert.ok(write, 'the settings write rule is still there')
+  assert.ok(/'pro'/.test(write), 'settings/pro must be protected from staff writes')
+  assert.ok(/'pricing'/.test(write), 'and pricing stays protected')
+})

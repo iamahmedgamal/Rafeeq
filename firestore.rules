@@ -137,7 +137,10 @@ service cloud.firestore {
       // pricing is written by the API only too, and only for the owner (/api/promo admin_update_pricing): it is the
       // number a receipt is checked against, and a document a staff member can rewrite from the browser cannot
       // decide a payment.
-      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard','navigation','brandTiers','brandAliases','brandLogos','brandDataVersion','hijriMonths','hijriWatch','pricing','supportLinks']) && can('settings');
+      // pro carries the payment routes the Android Pro screen sends a payer to (routes: instapay, paypal, each with
+      // its url). It was outside this list, so any account holding the settings permission could point a payer at
+      // another address from the browser - a money redirect, not a content edit. It is API/owner-written like pricing.
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','prayerCard','navigation','brandTiers','brandAliases','brandLogos','brandDataVersion','hijriMonths','hijriWatch','pricing','supportLinks','pro']) && can('settings');
     }
 
     match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference','prayerCard','navigation','brandTiers','brandAliases','brandLogos','brandDataVersion'] && can('settings'); allow write: if false; }
