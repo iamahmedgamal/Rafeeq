@@ -24,7 +24,7 @@ test('query and children reject malformed documents and cross-project resources'
 test('500 row reads accepted but independent 400 atomic write budget remains',async()=>{
  const base='https://firestore.googleapis.com/v1/'+root
  const docs=Array.from({length:500},(_,i)=>({name:root+'/tickets/t'+i}));const childDocs=Array.from({length:500},(_,i)=>({name:root+'/tickets/t/thread/m'+i}))
- assert.equal((await runQuery(base,{},'tickets','uid','EQUAL','u',false,'',async()=>response(docs.map(document=>({document}))))).length,500)
+ assert.equal((await runQuery(base,{},'tickets','uid','EQUAL','u',false,'',async(u,o)=>{const q=JSON.parse(o.body).structuredQuery;const off=Number(q.offset)||0;return response(docs.slice(off,off+(Number(q.limit)||0)).map(document=>({document})))})).length,500)
  assert.equal((await listChildren(base,{},'tickets/t','thread',async()=>response({documents:childDocs}))).length,500)
  assert.deepEqual(await runQuery(base,{},'tickets','uid','EQUAL','u',false,'',async()=>response([{readTime:'2026-11-25T00:00:00Z'}])),[])
  let calls=0;await commitAll(base,{},Array.from({length:400},(_,i)=>({delete:root+'/tickets/t'+i})),async()=>{calls++;return response({commitTime:'2026-11-25T00:00:00Z',writeResults:Array.from({length:400},()=>({}))})});assert.equal(calls,1)

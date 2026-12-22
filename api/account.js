@@ -63,24 +63,33 @@ function validDocument(document, base) {
 export async function runQuery(base, headers, collectionId, field, op, value, allDescendants = false, parent = '', fetcher=globalThis.fetch) {
   const fetch=fetcher
   const filterValue = typeof value === 'string' ? { stringValue: value } : value
-  const r = await fetch(`${base}${parent ? '/' + parent : ''}:runQuery`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      structuredQuery: {
-        from: [{ collectionId, allDescendants }],
-        where: { fieldFilter: { field: { fieldPath: field }, op, value: filterValue } },
-        limit: 501
-      }
+  // One query used to ask for 501 rows and then refuse anything above 500, so a member with 501 tickets, posts, votes
+  // or ledger lines could not delete their account at all: the request stayed `failed` and every daily retry failed the
+  // same way. The read is paged now; the safety cap sits on the total instead of on a single page.
+  const rows=[]
+  for (let offset = 0; ; offset += QUERY_PAGE) {
+    const r = await fetch(`${base}${parent ? '/' + parent : ''}:runQuery`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId, allDescendants }],
+          where: { fieldFilter: { field: { fieldPath: field }, op, value: filterValue } },
+          limit: QUERY_PAGE,
+          offset
+        }
+      })
     })
-  })
-  if (!r.ok) throw new Error('Deletion query unavailable')
-  const body=await r.json()
-  if(!Array.isArray(body)||!body.length||body.some(x=>!x || typeof x!=='object' || Array.isArray(x) || Object.keys(x).some(k=>!['document','readTime','done','skippedResults'].includes(k)) || x.error || (x.document ? !validDocument(x.document,base) : typeof x.readTime!=='string')))throw new Error('Deletion query invalid')
-  const rows=body.filter(x=>x.document).map(x=>x.document)
-  const scope=base.replace('https://firestore.googleapis.com/v1/','')+(parent?'/'+parent:'')+'/'
-  if(rows.some(d=>allDescendants ? d.name.split('/').at(-2)!==collectionId : !d.name.startsWith(scope+collectionId+'/') || d.name.slice((scope+collectionId+'/').length).includes('/')))throw new Error('Deletion query outside scope')
-  if(rows.length>500)throw new Error('Deletion scope exceeds safe limit')
+    if (!r.ok) throw new Error('Deletion query unavailable')
+    const body=await r.json()
+    if(!Array.isArray(body)||!body.length||body.some(x=>!x || typeof x!=='object' || Array.isArray(x) || Object.keys(x).some(k=>!['document','readTime','done','skippedResults'].includes(k)) || x.error || (x.document ? !validDocument(x.document,base) : typeof x.readTime!=='string')))throw new Error('Deletion query invalid')
+    const page=body.filter(x=>x.document).map(x=>x.document)
+    const scope=base.replace('https://firestore.googleapis.com/v1/','')+(parent?'/'+parent:'')+'/'
+    if(page.some(d=>allDescendants ? d.name.split('/').at(-2)!==collectionId : !d.name.startsWith(scope+collectionId+'/') || d.name.slice((scope+collectionId+'/').length).includes('/')))throw new Error('Deletion query outside scope')
+    rows.push(...page)
+    if(rows.length>MAX_DELETION_WRITES)throw new Error('Deletion scope exceeds safe limit')
+    if(page.length<QUERY_PAGE)break
+  }
   return rows
 }
 
@@ -98,7 +107,7 @@ export async function listChildren(base, headers, path, collectionId,fetcher=glo
   return documents
 }
 
-const COMMIT_CHUNK=400,MAX_DELETION_WRITES=5000
+const COMMIT_CHUNK=400,MAX_DELETION_WRITES=5000,QUERY_PAGE=300
 export async function commitAll(base, headers, writes,fetcher=globalThis.fetch) {
   const fetch=fetcher
   if(writes.length>MAX_DELETION_WRITES)throw new Error('Deletion scope requires separate processing')
