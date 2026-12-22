@@ -940,6 +940,12 @@ function AdminSession({s}){
     ['health','التكاملات والسجل','control',top],
     ['guide','دليل الاستخدام','control',true]
   ].filter(x=>x[3]).map(([k,l,g,...rest])=>[k,at(l),g,...rest])
+  // The list above is the only place a screen's permission is decided: an entry that fails its gate is dropped here,
+  // and `curNav` below clamps the selected section to the first survivor. A section can still arrive selected from
+  // history state alone - the back button, or a reload after a role change - so the state is clamped too, otherwise
+  // effects keyed on the raw selection keep reading a screen the role no longer holds (22 Dec 2026).
+  const navKeyList=NAV.map(([key])=>key).join('|')
+  useEffect(()=>{if(!NAV.some(([key])=>key===selectedTab))setTab('home')},[selectedTab,navKeyList]) // eslint-disable-line react-hooks/exhaustive-deps
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
   const NAV_GROUPS=[['today',at('شغل اليوم')],['users',at('المستخدمون')],['content',at('المحتوى')],['control',at('التحكم')]]
@@ -1306,7 +1312,7 @@ function AdminSession({s}){
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-3"><AdminAudience lang={lang} canReadTickets={can(s,'tickets')}/><NotifyTools setMsg={setMsg} lang={lang}/></div>}
           {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg} lang={lang}/>}
           {tab==='users'&&<AdminUsers lang={lang} d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
-          {tab==='ai'&&<AdminAI lang={lang} users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai ?? 'not_requested'} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag(at('جاري الفحص…'));const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?at('يعمل — {model}',{model:r.model||'Gemini'}):at('لا يعمل — {reason}{hint}',{reason:r.reason||r.error||at('سبب غير معروف'),hint:r.reason==='no_key'?at(' (أضف GEMINI_API_KEY في Vercel)'):''}))}}/>}
+          {tab==='ai'&&(can(s,'ai')||can(s,'settings'))&&<AdminAI lang={lang} users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai ?? 'not_requested'} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag(at('جاري الفحص…'));const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?at('يعمل — {model}',{model:r.model||'Gemini'}):at('لا يعمل — {reason}{hint}',{reason:r.reason||r.error||at('سبب غير معروف'),hint:r.reason==='no_key'?at(' (أضف GEMINI_API_KEY في Vercel)'):''}))}}/>}
           {tab==='referrals'&&<AdminReferrals lang={lang} d={d} openUser360={openUser360} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg} lang={lang}/>}
           {tab==='prices'&&can(s,'services')&&<AdminPrices lang={lang}/>}
