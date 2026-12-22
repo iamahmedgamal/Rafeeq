@@ -1060,6 +1060,44 @@ export async function recordSourceMark(webOut, date, key, mark) {
   return { written: true };
 }
 
+/**
+ * Delete the chunk files of a day the index no longer carries.
+ *
+ * prunePastDays drops a passed day from the index and its files stayed behind: the 22 December read of the 23rd left
+ * 139 files (`bus-1221-*`, `train-1221-*`) that no set pointed at, and the snapshot check refused the whole day for
+ * them - «so its rows can never be picked». The files belong to the index, so they are removed with it, by the script
+ * and not by a person, or the next run trips on the same 139.
+ *
+ * It refuses to prune against an index that carries no day at all: that index is the fallback object written when the
+ * file could not be read, and pruning against it would delete every chunk in the repository.
+ */
+export async function pruneChunkFiles(base, index) {
+  const days = new Set();
+  for (const day of Object.keys(index?.buses?.sets || {})) days.add(String(day));
+  for (const day of Object.keys(index?.meta?.sets?.busesByDate || {})) days.add(String(day));
+  for (const day of Object.keys(index?.meta?.sets?.trainsByDate || {})) days.add(String(day));
+  for (const day of Object.keys(index?.trains?.sets || {})) days.add(String(day));
+  if (!days.size) return { removed: 0, skipped: "the index carries no day; nothing to prune against" };
+  const stamps = new Set([...days].map(day => day.slice(5).replace("-", "")));
+  let removed = 0;
+  for (const mode of ["bus", "train"]) {
+    const dir = join(base, "transportPrices", mode);
+    let names = [];
+    try {
+      names = await readdir(dir);
+    } catch {
+      continue;
+    }
+    for (const name of names) {
+      const m = /^(bus|train)-(\d{4})-/.exec(name);
+      if (!m || m[1] !== mode || stamps.has(m[2])) continue;
+      await unlink(join(dir, name)).catch(() => {});
+      removed += 1;
+    }
+  }
+  return { removed };
+}
+
 export async function writeWebShape(webOut, mode, date, rows, readAt, mark = null) {
   const base = webOut;
   const dir = join(base, "transportPrices", mode);
@@ -1130,7 +1168,10 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     origins.push({ origin, file, rows: list.length, operator });
   }
 
-  mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator, readStartedAt: READ_STARTED_AT, readFinishedAt: mark && mark.finished ? readAt : "" });
+  // readAt is the moment this process STARTED (READ_AT), so using it as the finish wrote a window that begins and
+  // ends at the same instant - the 22 December run published a set stamped 05:08:54.572 at both ends while it was
+  // still reading at 06:30. The finish comes from the flush that actually finished.
+  mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator, readStartedAt: READ_STARTED_AT, readFinishedAt: mark && mark.finished ? (mark.finishedAt || new Date().toISOString()) : "" });
   if (mark && mark.key) {
     index.meta.sources = index.meta.sources || {};
     index.meta.sources[date] = index.meta.sources[date] || {};
@@ -1150,6 +1191,8 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
   syncDayCopies(index);
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
+  // After the index, never before: the day list the pruning trusts is the one just written.
+  await pruneChunkFiles(base, index);
   return { chunks: origins.length, skipped: "" };
 }
 
@@ -1178,6 +1221,9 @@ async function main() {
    *  the operators it finished instead of losing the whole day. A failed checkpoint is reported, never fatal. */
   const flush = async (label, { finished = false } = {}) => {
     if (report.dryRun) return;
+    // Measured here, once per flush: the moment the run reached this point. The finish written into the set is this,
+    // never READ_AT, which is the moment the process started.
+    const finishedAt = new Date().toISOString();
     try {
       const busOrigins = [];
       const trainOrigins = [];
@@ -1235,7 +1281,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(c.absent ? { absent: c.absent } : {}) });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}) });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
