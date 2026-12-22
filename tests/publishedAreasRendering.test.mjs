@@ -45,7 +45,9 @@ export const frames={n:render(<N/>),h:render(<H/>),i:render(<I compact/>),s:rend
   assert.match(frames.i,/TEST INDEPENDENCE/)
   assert.match(frames.s,/https:\/\/example.test\/profile-proof/)
   assert.match(frames.o,/TEST PORTAL/)
-  assert.match(frames.o,/مصدر التعديل/)
+  // 21 Dec 2026 (Ahmed): the row stopped printing its own «مصدر التعديل» line and keeps what the row is for - the
+  // portal and the day it was read. The line itself stays in the dashboard's transit records, not on this page.
+  assert.doesNotMatch(frames.o,/مصدر التعديل/)
   assert.match(frames.o,/1 ديسمبر 2026/)
   // The page that came off the rows is listed on the one screen that holds every source, so the link moved and did
   // not disappear. 10 Dec 2026 (Ahmed, item 13).

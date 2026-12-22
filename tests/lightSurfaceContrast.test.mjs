@@ -68,7 +68,11 @@ test('the banner and the official sources carry the ink, not the fill colour', (
   assert.match(banner, /font-bold text-brand-ink underline dark:text-mint/, 'the banner summary reads brand-ink on the page')
   const sources = read('src/components/OfficialSources.jsx')
   assert.match(sources, /p-3 font-bold text-brand-ink dark:text-mint/, 'each source link reads brand-ink on the page')
-  assert.match(sources, /font-bold text-brand-ink underline/, 'the edit-source link reads brand-ink on the page')
+  // 21 Dec 2026 (Ahmed): the edit-source control became the filled sources control - white on its own brand fill,
+  // which is a surface, not brand-coloured text on the light page. The guarantee stays: nothing here paints text
+  // with the fill colour.
+  assert.match(sources, /p-3 font-bold text-white dark:bg-brand/, 'the sources control reads white on its own fill')
+  assert.doesNotMatch(sources, /\btext-brand\b(?!-)/, 'no text on the sources list is painted with the fill colour')
   const app = read('src/App.jsx')
   assert.doesNotMatch(app, /text-xs font-extrabold text-slate-500 dark:text-slate-400">\{g\.name\}/,
     'the service family headings are not left at slate-500 on the light page')

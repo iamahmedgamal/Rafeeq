@@ -9,6 +9,7 @@ import { loadTransportIndex } from '../utils/transportIndexSource'
 import CairoTerminalsCard from './CairoTerminalsCard'
 import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
 import { SEAT_SIZE, seatMapLayout } from '../utils/seatMapLayout'
+import { latinDigits } from '../utils/digits'
 import { fixHamza } from '../utils/arabicHamza'
 import SourcesLink from './SourcesLink'
 import { resolveBusClassName } from '../utils/busClassNames'
@@ -265,7 +266,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                               ? 'absolute flex items-center justify-center rounded-lg bg-slate-200 text-slate-400 line-through dark:bg-night-2 dark:text-slate-500'
                               : 'absolute flex items-center justify-center rounded-lg bg-mint-wash font-bold text-brand-ink dark:bg-mint/20 dark:text-mint'}
                             style={{ left: cell.left, top: cell.top, width: SEAT_SIZE - 6, height: SEAT_SIZE - 6 }}>
-                            {String(cell.no).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])}
+                            {latinDigits(cell.no)}
                           </span>
                         ))}
                         <span className="absolute bottom-1 left-1/2 -translate-x-1/2 text-xs text-slate-400">{ts('مقدمة الأتوبيس')}</span>

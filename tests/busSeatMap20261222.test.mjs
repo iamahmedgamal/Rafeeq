@@ -50,8 +50,10 @@ test('the screen draws the map, and draws nothing when the read failed', () => {
   // The failure branch offers the operator's booking page and no grid.
   assert.match(src, /مقدرناش نقرا خريطة المقاعد دلوقتي/)
   assert.match(src, /الحجز على موقع الشركة/)
-  // The numbers are Arabic-Indic, not Latin, in the Arabic screen.
-  assert.match(src, /'٠١٢٣٤٥٦٧٨٩'\[d\]/)
+  // Digits go through the one place that decides digit shape (src/utils/digits.js): a component that converts them
+  // itself is the rule this test's sibling guards.
+  assert.match(src, /latinDigits\(cell\.no\)/)
+  assert.ok(!/replace\(\/\\d\/g/.test(src), 'the component converts digits by hand again')
 })
 
 test('the server keeps the position fields the operator sends', () => {

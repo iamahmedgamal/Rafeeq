@@ -14,7 +14,11 @@ assert.ok(/const homeRate=[^\n]*exchangeRateLabel\(fx\.rates\.USD\)/.test(home))
 assert.ok(home.includes('= {LRI}{homeRate}{PDI} ج.م'));
 assert.ok(home.includes('data-testid="home-rate-row"'));
 assert.ok(/home-rate-row[\s\S]{0,200}openPortal\('abroad',\{section:'currency'\}\)/.test(home));
-assert.ok(home.includes('data-testid="home-thin-line"'));assert.ok(!home.includes('Rates by'));assert.ok(!detail.includes('السوق مقفول'));assert.ok(detail.includes('rateSourceNote(rates)')&&fs.readFileSync(new URL('../src/utils/rateSourceNote.js',import.meta.url),'utf8').includes('سعر بيع البنك المركزي'));assert.ok(/<a[^>]*>\{trEn\('جنيه', lang\)\}\{sourceHost\(rates\.sourceUrl\)\?<> · <bdi dir="ltr">\{sourceHost\(rates\.sourceUrl\)\}<\/bdi>/.test(detail),'the Geneh source link must show its domain inside the link');assert.ok(detail.includes('orderedRates(rates.rates)')&&detail.includes('exchangeRateLabel(v)'),'exchange rates must be displayed');assert.ok(detail.includes("id={`travel-tab-${id}`}")&&detail.includes("onClick={()=>setSection(id)}")&&detail.includes("'currency'"),'the currency tab must open the rates panel')})
+assert.ok(home.includes('data-testid="home-thin-line"'));assert.ok(!home.includes('Rates by'));assert.ok(!detail.includes('السوق مقفول'));assert.ok(detail.includes('rateSourceNote(rates)')&&fs.readFileSync(new URL('../src/utils/rateSourceNote.js',import.meta.url),'utf8').includes('سعر بيع البنك المركزي'));// 21 Dec 2026 (Ahmed): the rate line names the feed it was read from and no longer links it - the link lives on
+// the one sources page. So the guarantee kept here is that the domain is still printed next to «المصدر», inside a
+// bdi so it keeps its LTR order, and that the line carries no anchor of its own.
+assert.ok(/المصدر:[\s\S]{0,120}<bdi dir="ltr">\{sourceHost\(rates\.sourceUrl\)/.test(detail),'the rate line must name the feed it was read from');
+assert.ok(!/<a[^>]*href=\{rates\.sourceUrl\}/.test(detail),'the rate line must not link the feed again - the sources page holds the link');assert.ok(detail.includes('orderedRates(rates.rates)')&&detail.includes('exchangeRateLabel(v)'),'exchange rates must be displayed');assert.ok(detail.includes("id={`travel-tab-${id}`}")&&detail.includes("onClick={()=>setSection(id)}")&&detail.includes("'currency'"),'the currency tab must open the rates panel')})
 
 test('a Thursday payload is still the last published rate on Saturday, and the fresh window says which',()=>{
   // The central bank publishes Sunday to Thursday. On a Saturday the newest rate is 50 hours old, and the 48-hour
