@@ -31,7 +31,7 @@ export async function claimSendKey(base, token, key) {
       body: JSON.stringify({
         fields: {
           by: { stringValue: 'server' },
-          action: { stringValue: 'تسجيل حملة قبل الإرسال' },
+          action: { stringValue: 'campaign_register_before_send' },
           detail: { stringValue: 'idempotencyKey=' + key },
           ts: { timestampValue: new Date().toISOString() }
         }
@@ -156,7 +156,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         fields: {
           by: { stringValue: String(actor?.email || actor?.uid || 'staff') },
-          action: { stringValue: all ? 'إرسال إشعار لكل المستخدمين' : 'إرسال إشعار لمجموعة' },
+          action: { stringValue: all ? 'admin_notify_all' : 'admin_notify_group' },
           detail: { stringValue: `sent=${sent}/${tokens.size}, dead=${dead.length}, tab=${targetTab || 'default'}` },
           targetTab: { stringValue: String(targetTab || '') },
           sent: { integerValue: String(sent) },

@@ -9,6 +9,10 @@ export const AUDIT_ACTION_LABELS = {
   admin_correct_counters: 'تصحيح عدّادات',
   admin_create: 'إنشاء حساب مشرف',
   admin_dm_user: 'رسالة مباشرة لمستخدم',
+  // The broadcast screen wrote the Arabic sentence as the action id until 22 Dec 2026, so the log showed
+  // «عملية غير معروفة: إرسال إشعار لكل المستخدمين» and English mode showed an Arabic sentence inside an English shell.
+  admin_notify_all: 'إرسال إشعار لكل المستخدمين',
+  admin_notify_group: 'إرسال إشعار لمجموعة',
   admin_edit: 'تعديل بيانات',
   admin_edit_support_reply: 'تعديل رد دعم',
   admin_extend: 'تمديد اشتراك',
@@ -123,8 +127,27 @@ export const AUDIT_ACTION_LABELS = {
   update_profile: 'تحديث الملف',
   user_direct_message: 'رسالة لمستخدم',
   vote: 'تصويت',
+  // 22 Dec 2026: the server writes audit rows too, and these ids had no label, so the log named them «عملية غير
+  // معروفة: deletion_executing» next to the admin's email. The guard now reads api/ as well as src/.
+  deletion_executing: 'تنفيذ حذف حساب',
+  deletion_executed: 'تم حذف الحساب',
+  deletion_failed: 'فشل حذف الحساب',
+  deletion_cancelled: 'إلغاء طلب حذف حساب',
+  deletion_requested: 'طلب حذف حساب',
+  edit_community_content: 'تعديل محتوى في المجتمع',
+  control_community_post: 'ضبط إعداد منشور',
+  purge_community_row: 'مسح صف من المجتمع',
+  update_community_moderation_lists: 'تحديث قوائم مراجعة المجتمع',
+  admin_username_assign: 'تعيين اسم مستخدم',
+  admin_profile_patch: 'تعديل ملف مستخدم',
+  community_member_direct_message: 'رسالة مباشرة لعضو في المجتمع',
+  moderate_community_content: 'مراجعة محتوى في المجتمع',
+  moderate_community_member: 'مراجعة عضو في المجتمع',
+  verify_community_member: 'توثيق عضو في المجتمع',
+  campaign_register_before_send: 'تسجيل حملة قبل الإرسال',
 }
 
 // An id nobody has labelled yet prints the id itself: «عملية غير معروفة» alone left the reader with nothing to look
 // up, and the raw token is exactly what the next person needs to add the label.
-export const auditActionLabel = action => AUDIT_ACTION_LABELS[action] || (action ? `عملية غير معروفة: ${action}` : 'عملية غير معروفة')
+export const auditActionLabel = action => AUDIT_ACTION_LABELS[action] || (action ? `عملية غير معروفة: ${action
+}` : 'عملية غير معروفة')

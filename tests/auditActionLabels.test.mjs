@@ -12,6 +12,20 @@ const walk = dir => readdirSync(dir).flatMap(name => {
   return /\.(js|jsx)$/.test(name) ? [path] : []
 })
 
+// The dashboard was not the only writer: api/notify.js posted an Arabic sentence as the action id of the broadcast
+// row, and this guard walked src/ only, so the log read «عملية غير معروفة: إرسال إشعار لكل المستخدمين». The server is
+// read too, but only where it writes an audit row: `{action:'preview'}` is a request parameter, not an action.
+function apiActions(file, text) {
+  const out = []
+  const isAuditFile = /\/auditLog|auditLog/.test(text)
+  for (const line of text.split('\n')) {
+    if (!isAuditFile && !/audit/i.test(line)) continue
+    for (const m of line.matchAll(/action:\s*\{\s*stringValue:\s*['"]([^'"]+)['"]/g)) out.push(m[1])
+    if (/audit/i.test(line)) for (const m of line.matchAll(/action:\s*['"]([^'"]+)['"]/g)) out.push(m[1])
+  }
+  return out
+}
+
 test('every action the code writes has an Arabic label', () => {
   const used = new Set()
   for (const file of walk('src')) {
@@ -24,6 +38,7 @@ test('every action the code writes has an Arabic label', () => {
     }
     for (const match of text.matchAll(/audit\(\s*['"]([a-z_]+)['"]/g)) used.add(match[1])
   }
+  for (const file of walk('api')) for (const action of apiActions(file, readFileSync(file, 'utf8'))) used.add(action)
   const missing = [...used].filter(action => !AUDIT_ACTION_LABELS[action])
   assert.deepEqual(missing, [], 'actions without an Arabic label: ' + missing.join(', '))
 })
