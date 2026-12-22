@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-22T06:40:45.095Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 713,
-     "total": 713,
+     "rows": 812,
+     "total": 812,
      "origins": [
       {
        "origin": "المطار",
@@ -1038,7 +1038,37 @@
       {
        "origin": "رمسيس",
        "file": "bus-1223-go-bus-06.json",
-       "rows": 1,
+       "rows": 6,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-1223-go-bus-07.json",
+       "rows": 14,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "مكتب نادي السكة",
+       "file": "bus-1223-go-bus-08.json",
+       "rows": 32,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "مدينة الرحاب",
+       "file": "bus-1223-go-bus-09.json",
+       "rows": 11,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-1223-go-bus-10.json",
+       "rows": 25,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "القللى",
+       "file": "bus-1223-go-bus-11.json",
+       "rows": 12,
        "operator": "Go Bus"
       }
      ]
@@ -1375,7 +1405,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 305,
+     "rows": 404,
      "at": "2026-12-22T06:40:45.095Z",
      "done": false
     }
@@ -1919,7 +1949,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 2122,
+  "total": 2221,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2644,8 +2674,8 @@
     "readStartedAt": "2026-12-22T06:40:45.095Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 713,
-    "total": 713,
+    "rows": 812,
+    "total": 812,
     "origins": [
      {
       "origin": "المطار",
@@ -2926,7 +2956,37 @@
      {
       "origin": "رمسيس",
       "file": "bus-1223-go-bus-06.json",
-      "rows": 1,
+      "rows": 6,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-1223-go-bus-07.json",
+      "rows": 14,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "مكتب نادي السكة",
+      "file": "bus-1223-go-bus-08.json",
+      "rows": 32,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "مدينة الرحاب",
+      "file": "bus-1223-go-bus-09.json",
+      "rows": 11,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-1223-go-bus-10.json",
+      "rows": 25,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "القللى",
+      "file": "bus-1223-go-bus-11.json",
+      "rows": 12,
       "operator": "Go Bus"
      }
     ]
