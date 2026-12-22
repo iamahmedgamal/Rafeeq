@@ -666,7 +666,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const modCfg = await getModerationConfig(base, fsHeaders)
       const profCheck = checkProfanity(`${cleanTitle} ${cleanBody}`, modCfg)
 
-      const staffPostOk = await isStaffOrOwner(base, fsHeaders, user)
+      // The «مشرف المجتمع» badge and the post are a community power, not a staff one (independent review, W6a-1).
+      const staffPostOk = await canSpeakAsOfficial(base, fsHeaders, user)
       const official = asOfficialRafeeq ? await canSpeakAsOfficial(base, fsHeaders, user) : false
       const postId = `post_${now}_${user.uid.slice(0, 6)}`
       const capP = calcDailyCappedPoints(curProf, ptsRules.post, ptsRules)
@@ -743,7 +744,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const postRes = await fetch(`${base}/communityPosts/${encodeURIComponent(postId)}`, { headers: fsHeaders })
       if (!postRes.ok) return res.status(postRes.status === 404 ? 404 : 503).json({ error: 'تعذر تأكيد المشاركة الحالية.' })
       const postRaw = await postRes.json(), post = fromFsDoc(postRaw)
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
+      // Editing someone else's post, and skipping the edit window, is the moderation action STAFF_PERM exists for:
+      // it needs the community permission, not any staff row (independent review, W6a-1).
+      const staffOk = await canSpeakAsOfficial(base, fsHeaders, user)
       if (post.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'غير مسموح بالتعديل' })
       if (!staffOk && !postEditAllowed(post.createdAt, isPro)) return res.status(403).json({ error: POST_EDIT_LOCKED_MESSAGE })
       if (post.status !== 'active') return res.status(409).json({ error: 'تعديل النص متاح للمنشور الظاهر فقط. السجل المحذوف أو المخفي مش هيتغير.' })
@@ -787,7 +790,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         const parentComment = fromFsDoc(await parentRes.json())
         if (parentComment.status !== 'active') return res.status(400).json({ error: 'التعليق الأصلي مش متاح للردود' })
       }
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
+      // Commenting on a locked thread and speaking as «رفيق» are the same permission: the community one.
+      const staffOk = await canSpeakAsOfficial(base, fsHeaders, user)
       if (post.locked && !staffOk) return res.status(403).json({ error: 'تم قفل التعليقات على هذه المشاركة من الإدارة' })
 
       const official = asOfficialRafeeq ? staffOk : false
@@ -948,7 +952,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!postRes.ok) return res.status(404).json({ error: 'المشاركة غير موجودة' })
       const postDoc = await postRes.json()
       const post = fromFsDoc(postDoc)
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
+      const staffOk = await canSpeakAsOfficial(base, fsHeaders, user)
       if (post.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'صاحب السؤال فقط يحدد أفضل إجابة' })
 
       const cRes = await fetch(`${base}/${commentPath}`, { headers: fsHeaders })
@@ -1018,7 +1022,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!tRes.ok) return res.status(404).json({ error: 'غير موجود' })
       const deletionRaw=await tRes.json()
       const target = fromFsDoc(deletionRaw)
-      const staffOk = await isStaffOrOwner(base, fsHeaders, user)
+      const staffOk = await canSpeakAsOfficial(base, fsHeaders, user)
       if (target.uid !== user.uid && !staffOk) return res.status(403).json({ error: 'غير مسموح بالحذف' })
 
       const isUserSelfDelete = target.uid === user.uid
