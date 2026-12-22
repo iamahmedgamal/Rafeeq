@@ -261,7 +261,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                     {seatAnswer.state === 'ok' && layout && layout.cells.length > 0 ? <>
                       <div data-testid="bus-seat-grid" dir="ltr" className="relative mx-auto rounded-2xl border border-line bg-paper p-2 dark:border-night-line dark:bg-night" style={{ width: layout.width + 16, height: layout.height + 16 }}>
                         {layout.cells.map(cell => (
-                          <span key={cell.no} data-testid="bus-seat" data-taken={cell.taken ? 'yes' : 'no'} title={cell.priceEgp ? `${cell.no} · ${cell.priceEgp} ج.م` : String(cell.no)}
+                          <span key={cell.no} data-testid="bus-seat" data-taken={cell.taken ? 'yes' : 'no'} title={cell.priceEgp ? ts('{no} · {price} ج.م', { no: cell.no, price: cell.priceEgp }) : String(cell.no)}
                             className={cell.taken
                               ? 'absolute flex items-center justify-center rounded-lg bg-slate-200 text-slate-400 line-through dark:bg-night-2 dark:text-slate-500'
                               : 'absolute flex items-center justify-center rounded-lg bg-mint-wash font-bold text-brand-ink dark:bg-mint/20 dark:text-mint'}
