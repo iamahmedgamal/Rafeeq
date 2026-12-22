@@ -24,6 +24,9 @@ export default function DatePicker({ value = '', onChange, min = '', max = '', l
   const cells = useMemo(() => monthCells(view), [view])
   const [year, month] = view.split('-').map(Number)
   const pick = iso => { onChange?.(iso); setOpen(false) }
+  // «النهارده» means today, so it picks today. It used to call pick(min), which is the earliest allowed day: on a form
+  // whose floor is the start of the month or thirty days back, the button labelled "today" chose a different day.
+  const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
   // A day outside what the caller allows is shown but cannot be chosen, so the grid never hides a day that exists.
   const outOfRange = iso => (Boolean(min) && iso < min) || (Boolean(max) && iso > max)
   return <>
@@ -49,7 +52,7 @@ export default function DatePicker({ value = '', onChange, min = '', max = '', l
             : <button key={cell.iso} type="button" onClick={() => pick(cell.iso)} disabled={outOfRange(cell.iso)} aria-pressed={cell.iso === value} className={`min-h-11 min-w-11 rounded-xl text-xs font-bold ${cell.iso === value ? 'bg-brand text-white' : outOfRange(cell.iso) ? 'text-slate-300 dark:text-slate-600' : 'text-nile hover:bg-paper dark:text-slate-100 dark:hover:bg-night'}`}>{cell.day}</button>)}
         </div>
         <div className="mt-3 flex items-center gap-2">
-          {min && <button type="button" onClick={() => pick(min)} className="min-h-11 flex-1 rounded-xl border border-line text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">{englishUiText("النهارده", lang)}</button>}
+          {min && <button type="button" onClick={() => pick(outOfRange(todayIso()) ? min : todayIso())} className="min-h-11 flex-1 rounded-xl border border-line text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">{englishUiText("النهارده", lang)}</button>}
           <button type="button" onClick={() => setOpen(false)} className="min-h-11 flex-1 rounded-xl bg-nile text-sm font-bold text-white dark:bg-brand">{englishUiText("إغلاق", lang)}</button>
         </div>
       </div>

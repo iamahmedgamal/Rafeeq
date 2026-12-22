@@ -147,3 +147,17 @@ test('the monthly budget limit and its alert travel with the account', () => {
   assert.match(shape, /`rfq_bill_calc_last` is the scratch input of the bill calculator on one device/)
   assert.match(sync, /'budget-alert'/)
 })
+
+test('the time field follows a value that arrives after the first render', () => {
+  const dti = read('../src/components/ui/DateTimeInput.jsx')
+  assert.match(dti, /const lastValue = useRef\(String\(value \|\| ''\)\)/)
+  assert.match(dti, /if \(next === lastValue\.current\) return/)
+  assert.match(dti, /setTime\(next\.split\('T'\)\[1\] \|\| ''\)/)
+})
+
+test('the today button picks today, not the earliest allowed day', () => {
+  const picker = read('../src/components/ui/DatePicker.jsx')
+  assert.doesNotMatch(picker, /onClick=\{\(\) => pick\(min\)\}/)
+  assert.match(picker, /const todayIso = \(\) => \{ const d = new Date\(\); return `\$\{d\.getFullYear\(\)\}-/)
+  assert.match(picker, /onClick=\{\(\) => pick\(outOfRange\(todayIso\(\)\) \? min : todayIso\(\)\)\}/)
+})
