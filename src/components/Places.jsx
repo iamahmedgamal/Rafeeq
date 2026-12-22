@@ -4,7 +4,7 @@ import {usePublishedConfig} from '../utils/publishedConfig'
 import {uiTextMap} from '../utils/uiText'
 import {normalizeAppContent} from '../utils/appContent'
 import {mergePlaceOverrides} from '../utils/placeContent'
-import {useEffect,useState,useMemo} from 'react'
+import {useEffect,useRef,useState,useMemo} from 'react'
 import {PLACES_BY_SERVICE} from '../data/places'
 import {getCurrentCoords} from '../utils/location'
 import {getPlaceStatus,placeGovernorate} from '../utils/placeStatus'
@@ -52,15 +52,19 @@ export default function Places({id,lang='ar',autoLocate=0}){
     setFavPlaces(previous=>{const next=[...new Set(previous.map(value=>{const place=list.find(p=>p.id&&(value===p.name||value===p.originalPlaceName));return place?'place:'+place.id:value}))];if(JSON.stringify(next)===JSON.stringify(previous))return previous;try{localStorage.setItem('rfq_fav_places',JSON.stringify(next))}catch{}return next})
   },[list])
 
+  // Opening a sheet adds one history entry so the phone's back gesture closes the sheet instead of leaving the screen.
+  // Closing with the X or the overlay has to take that entry back, otherwise every sheet opened leaves an empty press
+  // behind and the back button does nothing several times before it leaves the screen (22 Dec 2026).
+  const sheetPushed=useRef(false)
+  const closeSheet=()=>{if(sheetPushed.current){sheetPushed.current=false;try{window.history.back();return}catch{}}setSheet(null)}
   useEffect(()=>{
     if(!sheet)return
-    try{window.history.pushState({rfqSheet:true},'')}catch{}
-    const onPop=()=>setSheet(null)
+    try{window.history.pushState({rfqSheet:true},'');sheetPushed.current=true}catch{}
+    const onPop=()=>{sheetPushed.current=false;setSheet(null)}
     window.addEventListener('popstate',onPop)
     return()=>window.removeEventListener('popstate',onPop)
   },[sheetValue])
 
-  if(!list?.length)return null
   const locate=async()=>{
     haptic(10);setLocBusy(true);setLocErr('')
     const res=await getCurrentCoords()
@@ -72,6 +76,9 @@ export default function Places({id,lang='ar',autoLocate=0}){
   // «أقرب مكتب ليا» on the service page opens this fold and asks for the nearest office straight away:
   // the person asked for the nearest one, not for a list to choose from.
   useEffect(()=>{if(autoLocate)locate()},[autoLocate])
+  // The early return sits after every hook: an instance drawn once with an empty list and then with rows used to change
+  // its hook count and die on «Rendered fewer hooks than expected».
+  if(!list?.length)return null
 
   const govs=['الكل',...Array.from(new Set(list.map(p=>placeGovernorate(p))))]
   const filteredList=list.filter(p=>{
@@ -104,10 +111,10 @@ export default function Places({id,lang='ar',autoLocate=0}){
         <button onClick={()=>{haptic(6);setFavOnly(v=>!v);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>{trEn('المفضلة', lang)} ({favCount})</button>
       </div>}
       <div className="space-y-1.5">
-        {(showAll?filteredList:filteredList.slice(0,1)).map((p,i)=>{
+        {(showAll?filteredList:filteredList.slice(0,1)).map((p)=>{
           const st=getPlaceStatus(p.hours)
           const hasHours=placeHoursPublished(p)
-          return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-start justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
+          return <div key={p.id} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-start justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <p className="text-xs font-bold">{fixHamza(p.name)}</p>
@@ -126,7 +133,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
         sit alone under a list that showed none and read as a leftover. */}
     {nearest&&<p className="text-xs text-slate-500 dark:text-slate-400">{trEn('المسافة خط مستقيم تقريبي، اتصل بالمكتب قبل ما تتحرك.', lang)}</p>}
 
-    {sheet&&createPortal(<div onClick={()=>setSheet(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+    {sheet&&createPortal(<div onClick={closeSheet} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div onClick={e=>e.stopPropagation()} className="rf-sheet-panel max-h-[90dvh] overflow-y-auto w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
         <div className="mx-auto h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600 sm:hidden"/>
         <div className="flex items-start justify-between gap-2">
@@ -134,7 +141,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{placeGovernorate(sheet)}</span>
             <h4 className="mt-1.5 text-sm font-extrabold text-nile dark:text-white">{sheet.name}</h4>
           </div>
-          <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label={tx('places-close')}><X size={16}/></button>
+          <button onClick={closeSheet} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label={tx('places-close')}><X size={16}/></button>
         </div>
         {sheet.address&&<p className="text-xs">{trEn('العنوان:', lang)} {sheet.address}</p>}
         <p className="text-xs text-slate-600 dark:text-slate-300">{placeHoursDetailText(sheet)}</p>
@@ -150,7 +157,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
             ?<button type="button" data-testid="place-route-unofficial" onClick={()=>{haptic(6);if(routeWarnSeen(sheet.id)){window.open(placeMapUrl(sheet),'_blank','noopener')}else setWarnRoute(sheet.id)}} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{tx('places-route')}</button>
             :<a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{tx('places-route')}</a>)}
           {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>{tx('places-website')}</a>}
-          {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('الرقم مش من الجهة نفسها — اتصل وتأكد', lang, 'The number is not from the office itself — call and check')}</p>}
+          {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('الرقم مش من الجهة نفسها — اتصل وتأكد', lang)}</p>}
         </div>
         {warnRoute===sheet.id&&<div data-testid="unofficial-route-warning" role="alert" className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
           <p className="font-extrabold">{trEn('النقطة دي من بيانات المستخدمين، مش من جهة رسمية.', lang)}</p>
@@ -166,7 +173,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
           ?(placePinVerified(sheet)
             ?<div className="space-y-1.5">
               <p data-testid="place-coordinate-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('المصدر: ', lang)}{placePinSourceLabel(sheet)}{' · '}{arDate(sheet.coordinateVerifiedAt)}</p>
-              {(sheet.coordinateNote||true)&&<details data-testid="place-coordinate-why-verified" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote?sheet.coordinateNote+' · ':''}{trEn('باقي الحقول مش مؤكدة تلقائيًا.', lang)}</p></details>}
+              {sheet.coordinateNote&&<details data-testid="place-coordinate-why-verified" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote?sheet.coordinateNote+' · ':''}{trEn('باقي الحقول مش مؤكدة تلقائيًا.', lang)}</p></details>}
             </div>
             :<div className="space-y-1.5">
               <p data-testid="place-coordinate-unverified" className="text-xs font-semibold leading-5 text-amber-800 dark:text-amber-200">{trEn('النقطة مش من مصدر منشور للمكان — راجع المكتب أو اتصل قبل ما تروح', lang)}</p>

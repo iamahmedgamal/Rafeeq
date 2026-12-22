@@ -108,7 +108,9 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
       {!scan && classification !== 'unknown' && !!alternativesFor(row).items.length && <div className="mt-3 rounded-2xl bg-emerald-50/70 p-3 text-xs dark:bg-emerald-950/20">
         <p className="font-bold text-emerald-900 dark:text-emerald-200">{alternativesFor(row).categoryLevel ? tr('بدائل مصرية في نفس القسم:', 'Egyptian alternatives in the same category:') : tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):', 'Alternatives named in the review record (not a current assessment):')}</p>
         <ul className="mt-1.5 space-y-1.5">{alternativesFor(row).items.map(item => <li key={item.name + item.source}>
-
+          {/* The alternative's own name, then why it was named: a reason with no product next to it is a line the
+              person cannot act on. */}
+          <span className="font-semibold text-emerald-900 dark:text-emerald-200">{item.name}</span>
           {item.reason && <span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}
         </li>)}</ul>
       </div>}

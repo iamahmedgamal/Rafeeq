@@ -60,8 +60,15 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
         }
       }
       const ref = doc(db, 'suggestions', suggestionDocId({ uid: user.uid, type, target: targetFor, payload: payload.payload, text: body }))
-      await setDoc(ref, payload)
-      if (!(await confirmDocument({ getDocFromServer }, ref))) throw new Error('not-confirmed')
+      // The id is derived from the sender and the words, so the same suggestion can be sent twice. The row may already
+      // carry the admin's review: status, review fields and the points awarded for it. A second send reads the row first
+      // and leaves an existing one exactly as it is - the person still sees it as sent - instead of writing the whole
+      // document back to `pending` and erasing that review (22 Dec 2026).
+      const existing = await getDocFromServer(ref)
+      if (!existing.exists()) {
+        await setDoc(ref, payload, { merge: true })
+        if (!(await confirmDocument({ getDocFromServer }, ref))) throw new Error('not-confirmed')
+      }
       setDone(true)
       onSent()
     } catch (error) {

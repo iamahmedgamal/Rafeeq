@@ -46,29 +46,36 @@ export default function OfficesDirectory({id,lang='ar'}){
   // The bundled directory is the fallback, not the source: it loads only when the server read fails.
   // عنوان منشور على نطاق جهة بياخد أولوية على العنوان الفاضي، ومصدره بيفضل معاه
   const loadBundle=()=>import('../data/officesDirectory').then(m=>m.OFFICES_DIRECTORY.map(r=>latinDigitsDeep(withPublishedAddress(r,PUBLISHED_ADDRESSES[r.id])))).catch(()=>[])
-  const loadSlice=async(append=false)=>{
-    if(!cat||lock.current||(append&&!cursor.current))return
+  // A fresh read replaces whatever is running: the select that changes the governorate hands over its own value, and a
+  // read still in flight is invalidated by the epoch below rather than left to finish and paint the old governorate.
+  const loadSlice=async(append=false,nextGroup)=>{
+    if(!cat||(append&&(lock.current||!cursor.current)))return
     lock.current=true
     const request=++epoch.current
     const after=append?cursor.current:null
+    const wantedGroup=nextGroup===undefined?group:nextGroup
     if(!append){setState('loading');setRows([]);setBundle(false);setMore(false);cursor.current=null}
     try{
-      const filters=officeSliceFilters({cat,group})
+      const filters=officeSliceFilters({cat,group:wantedGroup})
       const snap=await withTimeout(()=>getDocsFromServer(query(collection(db,'officesDirectory'),...filters.map(f=>where(f.field,'==',f.value)),orderBy('name'),limit(OFFICE_PAGE_LIMIT+1),...(after?[startAfter(after)]:[]))))
       if(request!==epoch.current)return
       // A row deleted from the dashboard is a document marked `deleted`, kept so the next catalog sync does not put it
       // back. The reader is where that rule is applied, for the server page and the bundled fallback alike.
-      const page=snap.docs.slice(0,OFFICE_PAGE_LIMIT).map(d=>latinDigitsDeep({...d.data(),id:d.id})).filter(officeRowVisible)
+      // The cursor follows the documents read, not the rows left after the hidden ones are dropped: a page holding a
+      // deleted row used to step the cursor back one document, and a page that was hidden entirely left it undefined so
+      // «حمّل دفعة تانية» did nothing.
+      const docs=snap.docs.slice(0,OFFICE_PAGE_LIMIT)
+      const page=docs.map(d=>latinDigitsDeep({...d.data(),id:d.id})).filter(officeRowVisible)
       // A successful read that returns nothing means the server holds no offices yet, which is not a failure. The
       // screen shows the bundled directory and says that is what it is showing, instead of claiming a read failed.
-      if(!page.length&&!append){
+      if(!docs.length&&!append){
         const all=await loadBundle()
         if(request!==epoch.current)return
         setRows((all||[]).filter(r=>r.cat===cat&&!r.hidden&&officeRowVisible(r)))
         setBundle(true);setState('empty');setMore(false);cursor.current=null
         return
       }
-      cursor.current=snap.docs.length?snap.docs[Math.min(page.length,snap.docs.length)-1]:null
+      cursor.current=docs.length?docs[docs.length-1]:null
       setRows(old=>mergeOfficeRows(append?old:[],page))
       setMore(snap.docs.length>OFFICE_PAGE_LIMIT)
       setState('ready')
@@ -79,13 +86,13 @@ export default function OfficesDirectory({id,lang='ar'}){
       // A failed server read is stated, and the bundled directory fills the screen so the section is still usable.
       const all=await loadBundle()
       if(request!==epoch.current)return
-      setRows((all||[]).filter(r=>r.cat===cat&&!r.hidden))
+      setRows((all||[]).filter(r=>r.cat===cat&&!r.hidden&&officeRowVisible(r)))
       setBundle(true);setState('failed');setMore(false);cursor.current=null
     }finally{
       if(request===epoch.current)lock.current=false
     }
   }
-  const load=e=>{if(!e.target.open)return;if(state==='idle')loadSlice(false)}
+  const load=e=>{if(!e.target.open)return;if(state==='idle'||state==='failed')loadSlice(false)}
   const mine=useMemo(()=>rows.filter(r=>r.cat===cat&&!r.hidden),[rows,cat])
   // A row may carry no group at all: the health and electricity office lists are kept for a future fill, and their
   // rows have no governorate or region. A missing group prints nothing rather than a dash or a placeholder word.
@@ -102,7 +109,7 @@ export default function OfficesDirectory({id,lang='ar'}){
       <p className="leading-6 text-slate-500 dark:text-slate-400">{trEn('مكاتب مؤكدة من مصدر رسمي أو من مصدرين. مفيش لها موقع على الخريطة، وبعضها من غير مواعيد أو تليفون. راجع المكتب قبل ما تروح.', lang)}</p>
       <p data-testid="offices-no-coordinates" className="rounded-xl bg-slate-100 px-2.5 py-2 text-xs leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{trEn(hasAnyPoint?'بعض المكاتب في القايمة دي ليها نقطة منشورة (غير رسمية) والتاني لأ. النقطة اللي مالهاش مصدر رسمي متاخدش كدبوس مؤكد، والعنوان هو اللي تعتمد عليه.':'مفيش إحداثيات لأي مكتب في القايمة دي: مفيش دبوس ولا اتجاهات، والاسم والعنوان هما اللي تعتمد عليهم. لو محتاج أقرب مكتب بموقع، استخدم «أقرب مكتب ليا».', lang)}</p>
       <div className="grid grid-cols-2 gap-2">
-        <select aria-label={cat==='tax'?tx('offices-region-label'):tx('offices-governorate-label')} value={group} onChange={e=>{setGroup(e.target.value);loadSlice(false)}} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?tx('offices-all-regions'):tx('offices-all-governorates')}</option>{groupOptions.map(g=><option key={g} value={g}>{g}</option>)}</select>
+        <select aria-label={cat==='tax'?tx('offices-region-label'):tx('offices-governorate-label')} value={group} onChange={e=>{const next=e.target.value;setGroup(next);loadSlice(false,next)}} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?tx('offices-all-regions'):tx('offices-all-governorates')}</option>{groupOptions.map(g=><option key={g} value={g}>{g}</option>)}</select>
         <input aria-label={tx('offices-search-label')} placeholder={tx('offices-search-placeholder')} value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"/>
       </div>
       <p role="status" className="text-slate-500 dark:text-slate-400">{officeSliceText({state,loaded:mine.length,total:serverCount,searching:!!q.trim(),more,bundle})}</p>

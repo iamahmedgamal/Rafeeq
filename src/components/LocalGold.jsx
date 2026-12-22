@@ -15,7 +15,9 @@ export default function LocalGold({active=true,onData,lang='ar'}){
   if(!active)return
   let live=true,controller=null
   const load=async()=>{controller?.abort();controller=new AbortController();const current=controller,timer=setTimeout(()=>current.abort(),12000);setLoading(true)
-   try{const {ensureAuth}=await import('../firebase');const user=await ensureAuth();const token=await user.getIdToken();const r=await fetch(apiUrl('/api/ip?action=local_gold_v1'),{headers:{Authorization:'Bearer '+token},signal:current.signal});if(!r.ok)throw Error('unavailable');const data=await r.json();if(!validLocalGold(data.snapshot))throw Error('invalid');if(live&&controller===current)setValue(data)}catch{if(live&&controller===current)setValue(null)}finally{clearTimeout(timer);if(live&&controller===current)setLoading(false)}}
+   try{const {ensureAuth}=await import('../firebase');const user=await ensureAuth();const token=await user.getIdToken();const r=await fetch(apiUrl('/api/ip?action=local_gold_v1'),{headers:{Authorization:'Bearer '+token},signal:current.signal});if(!r.ok)throw Error('unavailable');const data=await r.json();if(!validLocalGold(data.snapshot))throw Error('invalid');if(live&&controller===current)setValue(data)}catch{/* A failed refresh keeps the prices already on screen: a reading from a few minutes ago is still what the card
+   shows, and wiping it turns one network blip into «مش قادرين نجيب أسعار الدهب». It is marked stale instead, so the
+   line above the grid and the share card both say the reading is old (22 Dec 2026). */if(live&&controller===current)setValue(previous=>previous?{...previous,stale:true}:null)}finally{clearTimeout(timer);if(live&&controller===current)setLoading(false)}}
   load();const interval=setInterval(load,3600000)
   return()=>{live=false;controller?.abort();clearInterval(interval)}
  },[active,attempt])

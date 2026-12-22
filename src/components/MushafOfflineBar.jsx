@@ -9,6 +9,9 @@ export default function MushafOfflineBar({ lang = 'ar' }) {
   const [run, setRun] = useState(getMushafRunState)
   const [dismissed, setDismissed] = useState(false)
   useEffect(() => subscribeMushafRun(setRun), [])
+  // A dismiss belongs to the run that was on screen, not to the session: the next download shows its progress and its
+  // stop button again instead of staying silent until the app is reopened (22 Dec 2026).
+  useEffect(() => { if (!run.busy) setDismissed(false) }, [run.busy])
   if (!run.busy || !run.total || dismissed) return null
   const en = lang === 'en'
   const pct = Math.max(0, Math.min(100, Math.round((run.done / run.total) * 100)))
