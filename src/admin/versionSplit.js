@@ -16,22 +16,21 @@ import { beyondReleaseList } from './versionOrder.js'
 export const UNKNOWN_VERSION_LABEL = 'إصدار غير معروف'
 
 // 22 Dec 2026: the «older than» sentence counted the raw server list while the bars under it were drawn from this
-// split, so the card read «886 من 1,243» above columns that add up to 1,243 with only 724 of them below the
-// published version. The numerator now comes from the items that are drawn: a label that is a real version and
-// older than the published one. The unknown row is not older - it is unknown, and the card says so in its own
-// sentence - and the «غير ذلك» bucket carries versions this list cannot place, so it is not counted either.
-export function outdatedCount(items, publishedVersion) {
-  const cur = String(publishedVersion || '').split('.').map(n => parseInt(n, 10))
+// split, so the card read «886 من 1,243» over columns that add up to 1,243. The count now comes from the same merged,
+// relabelled list this split draws from, before the top-N cut - so it covers the records inside «غير ذلك» too, which
+// the drawn items can no longer identify. It is computed here, not from `items`, because `items` has already thrown
+// those versions away. Records under «إصدار غير معروف» are not older - they are unknown, and the card says so in its
+// own sentence - and a record on the published version or a newer one is not older either.
+const versionParts = v => String(v ?? '').split('.').map(n => parseInt(n, 10))
+function isOlderThan(v, published) {
+  const cur = versionParts(published)
   if (cur.length < 2 || cur.some(Number.isNaN)) return null
-  const older = v => {
-    const p = String(v).split('.').map(n => parseInt(n, 10))
-    for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }
-    return false
-  }
-  return (Array.isArray(items) ? items : []).filter(r => /^v\d/.test(String(r.label)) && older(String(r.label).slice(1))).reduce((a, r) => a + (Number(r.value) || 0), 0)
+  const p = versionParts(v)
+  for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }
+  return false
 }
 
-export function versionSplit(userCounts, topN = 6, publishedTags = null) {
+export function versionSplit(userCounts, topN = 6, publishedTags = null, publishedVersion = '') {
   const rows = Array.isArray(userCounts?.versions) ? userCounts.versions : []
   const list = Array.isArray(publishedTags) && publishedTags.length ? publishedTags.map(String) : null
   const label = v => {
@@ -53,7 +52,16 @@ export function versionSplit(userCounts, topN = 6, publishedTags = null) {
   // The denominator can never be smaller than what the card lists above it.
   const denom = Math.max(withVer, named)
   const rest = denom - named
+  // The numerator for the «older than» sentence: every record in the merged list whose label is a real version below
+  // the published one. Unknown labels answer null to isOlderThan and are left out, so the sentence and the row that
+  // explains them cannot contradict each other.
+  const older = ordered.reduce((a, r) => {
+    if (!/^v\d/.test(r.label)) return a
+    return isOlderThan(r.label.slice(1), publishedVersion) === true ? a + r.value : a
+  }, 0)
+  const olderKnown = isOlderThan('0', publishedVersion) !== null
   return {
+    older: olderKnown ? older : null,
     items: rest > 0 ? [...top, { label: 'غير ذلك', value: rest }] : top,
     denom,
     named,

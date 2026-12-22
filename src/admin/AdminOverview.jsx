@@ -5,7 +5,7 @@ import { arDateTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince,latestPublishedRelease,newestBuildTag,isVersionLabel} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
-import { versionSplit, outdatedCount, UNKNOWN_VERSION_LABEL } from './versionSplit.js'
+import { versionSplit, UNKNOWN_VERSION_LABEL } from './versionSplit.js'
 import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,canRefresh,afterRefresh} from './refreshPolicy.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
@@ -235,7 +235,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const userScope = usersScope(users.length, d.st?.usersTotal)
   // Per-version split is counted on the server per version (see userCounts in Admin.jsx): top six, then "other" = records with a version minus those six.
   // One denominator for the whole card, decided in versionSplit.js so the arithmetic is tested without React.
-  const versionSplitData = useMemo(() => versionSplit(uc, 6, publishedTags), [uc, publishedTags])
+  const versionSplitData = useMemo(() => versionSplit(uc, 6, publishedTags, publishedRelease?.version || androidRelease?.version || ''), [uc, publishedTags, publishedRelease, androidRelease])
   const total = d.st?.usersTotal
   // One version for the whole card: the newest published release from GitHub, and only the stored release record when
   // that read has not landed. Every line that says "آخر إصدار منشور" reads this, so two lines cannot name two versions.
@@ -250,9 +250,11 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
     // 22 Dec 2026: this counted uc.versions, the raw server list, while the denominator and the bars below come
     // from versionSplit - so the sentence read «886 من 1,243» under columns that add up to 1,243 with only 724
     // of them below the published version. uc.versions also holds records the card excludes (web sessions), and
-    // an unreadable version was parsed as 0 and therefore counted as older. It now counts the split it draws,
-    // and the unknown row is not older - it is unknown, and it has its own sentence under this one.
-    const old = outdatedCount(versionSplitData?.items, publishedVersion)
+    // an unreadable version was parsed as 0 and therefore counted as older. versionSplit now returns the count
+    // itself, taken from the merged list before the top-N cut so the records inside «غير ذلك» are included: on
+    // the live card older (724) + the unknown row (519) = the denominator (1,243). The unknown row is not older,
+    // and it has its own sentence under this one.
+    const old = versionSplitData?.older
     return { old: old ?? 0, of: versionSplitData?.denom ?? uc.versions.reduce((a, r) => a + r.n, 0) }
   }, [uc, androidRelease, publishedRelease, versionSplitData])
   // Latest published version against the one before it. Installs only, from the same userCounts load the bars use,

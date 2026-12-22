@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { outdatedCount, UNKNOWN_VERSION_LABEL } from '../src/admin/versionSplit.js'
+import { versionSplit, UNKNOWN_VERSION_LABEL } from '../src/admin/versionSplit.js'
 
 const overview = () => fs.readFileSync('src/admin/AdminOverview.jsx', 'utf8')
 const admin = () => fs.readFileSync('src/Admin.jsx', 'utf8')
@@ -68,23 +68,38 @@ test('every read of versionCompare in the markup sits behind a guard', () => {
   }
 })
 
-// 22 Dec 2026, measured on the live card: the sentence read «886 من 1,243» above columns that add up to 1,243 with
-// only 724 of them below the published version. The numerator counted the raw server list (which also holds web
-// sessions the card excludes, and parsed an unreadable version as 0, i.e. as older). It now counts the drawn split.
-test('the older-than sentence counts the bars it sits above, not a wider population', () => {
-  const items = [
-    { label: UNKNOWN_VERSION_LABEL, value: 519 },
-    { label: 'غير ذلك', value: 373 },
-    { label: 'v2.10.55', value: 199 },
-    { label: 'v2.10.56', value: 62 },
-    { label: 'v2.10.49', value: 31 },
-    { label: 'v2.10.47', value: 30 },
-    { label: 'v2.10.16', value: 29 }
-  ]
-  // 373 is the «غير ذلك» bucket: versions this list cannot place, so it is not called older.
-  assert.equal(outdatedCount(items, '2.11.1'), 199 + 62 + 31 + 30 + 29)
-  const withLatest = [...items, { label: 'v2.11.1', value: 5 }]
-  assert.equal(outdatedCount(withLatest, '2.11.1'), 351, 'a record on the published version is not older')
-  assert.ok(outdatedCount(withLatest, '2.11.1') < withLatest.reduce((a, r) => a + r.value, 0), 'the numerator can never exceed the bars')
-  assert.equal(outdatedCount(items, ''), null, 'no readable published version means no sentence')
+// 22 Dec 2026, measured on the live card at 82de58f: the sentence read «886 من 1,243» while the bars under it add up
+// to 1,243 and only 724 of them are below the published version. The numerator walked the raw server list, which also
+// holds web sessions the card excludes, and parsed an unreadable version as 0, i.e. as older. The count now comes from
+// the same merged list the split draws from, before the top-N cut, so the records inside «غير ذلك» are included and the
+// unknown row is not.
+test('the older-than sentence counts the split it sits above, and adds up with the unknown row', () => {
+  const tags = ['2.11.1', '2.10.56', '2.10.55', '2.10.49', '2.10.47', '2.10.16']
+  const userCounts = {
+    withVer: 1243,
+    versions: [
+      { v: '2.10.58', n: 519 }, // never a published release: the card calls this «إصدار غير معروف»
+      { v: '2.10.55', n: 199 },
+      { v: '2.10.56', n: 62 },
+      { v: '2.10.49', n: 31 },
+      { v: '2.10.47', n: 30 },
+      { v: '2.10.16', n: 29 },
+      { v: '2.10.9', n: 373 } // seventh by count, so it lands inside «غير ذلك»
+    ]
+  }
+  const split = versionSplit(userCounts, 6, tags, '2.11.1')
+  assert.equal(split.denom, 1243)
+  assert.equal(split.items.reduce((a, r) => a + r.value, 0), 1243, 'the bars add up to the denominator')
+  const unknown = split.items.find(r => r.label === UNKNOWN_VERSION_LABEL)
+  assert.equal(unknown.value, 519)
+  // 199+62+31+30+29 named, plus the 373 the top-N cut hid inside «غير ذلك». The unknown 519 is not older.
+  assert.equal(split.older, 724)
+  assert.equal(split.older + unknown.value, split.denom, 'older plus unknown accounts for the whole population')
+  assert.ok(split.older < split.denom, 'the numerator can never exceed the bars')
+
+  const onLatest = versionSplit({ withVer: 5, versions: [{ v: '2.11.1', n: 5 }] }, 6, tags, '2.11.1')
+  assert.equal(onLatest.older, 0, 'a record on the published version is not older')
+
+  const noPublished = versionSplit(userCounts, 6, tags, '')
+  assert.equal(noPublished.older, null, 'no readable published version means no sentence')
 })
