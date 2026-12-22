@@ -361,3 +361,15 @@ test('the sidebar app name and subtitle are translated', () => {
   assert.ok(strings.length >= 2, `app strings found: ${strings.length}`)
   for (const s of strings) assert.ok(ADMIN_EN[s], `no English entry for the sidebar string: ${s}`)
 })
+
+// Ahmed's plan, section 6: an empty catch in Admin.jsx hid the reason a read failed. The published-release read is the
+// one the update card depends on, so a failure there must not look like a read still in flight.
+test('a failed published-release read says so instead of saying "not read yet"', async () => {
+  const { readFileSync } = await import('node:fs')
+  const source = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
+  const effect = source.slice(source.indexOf('readPublishedRelease()\n      .then(r=>'), source.indexOf('return()=>{live=false}\n  },[])'))
+  assert.ok(effect.length > 0, 'the published-release effect was not found')
+  assert.match(effect, /setPublishedReleaseState\('error'\)/, 'a failed read does not record that it failed')
+  assert.match(source, /تعذّرت قراءته دلوقتي/, 'the card has no words for a failed read')
+  assert.doesNotMatch(source, /readPublishedRelease\(\)\.then\(r=>\{if\(live\)setPublishedRelease\(r\)\}\)\.catch\(\(\)=>\{\}\)/, 'the silent catch is back')
+})

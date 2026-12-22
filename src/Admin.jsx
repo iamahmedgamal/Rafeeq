@@ -859,7 +859,17 @@ function AdminSession({s}){
   // The stored latestBuild only moves when someone saves this form, so it can sit behind the published release
   // for months. The build the app compares against is the release API's, so that one is read when the screen opens.
   const [publishedRelease,setPublishedRelease]=useState(null)
-  useEffect(()=>{let live=true;readPublishedRelease().then(r=>{if(live)setPublishedRelease(r)}).catch(()=>{});return()=>{live=false}},[])
+  // A failed read and a read still in flight both left the line saying "not read yet", so an admin could not tell a slow
+  // panel from a broken one. The state is kept, and the line says which it is (Ahmed's plan, section 6: a silent catch
+  // hides the reason).
+  const [publishedReleaseState,setPublishedReleaseState]=useState('loading')
+  useEffect(()=>{
+    let live=true
+    readPublishedRelease()
+      .then(r=>{if(!live)return;setPublishedRelease(r);setPublishedReleaseState(r?'ready':'error')})
+      .catch(()=>{if(live)setPublishedReleaseState('error')})
+    return()=>{live=false}
+  },[])
   // The tab is the dashboard, not the marketing site: a panel left open among ten tabs has to be findable by its own name.
   useEffect(()=>{const before=document.title;document.title=at('لوحة رفيق — الإدارة');return()=>{document.title=before}},[lang])
   useEffect(()=>{
@@ -1435,7 +1445,7 @@ function AdminSession({s}){
               <div><label className="mb-1 block text-xs font-bold">{at(at('رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)'))}</label><input aria-label={at(at('رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)'))} className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">{at(at('رسالة تنبيه عامة أعلى التطبيق (اختياري)'))}</label><input aria-label={at(at('رسالة تنبيه عامة أعلى التطبيق (اختياري)'))} className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder={at('اتركه فارغاً لإخفاء التنبيه')}/></div>
               <p className="text-xs font-bold text-brand">{at('بناء اللوحة اللي بتقرا منها:')} v{APP_VERSION} (Build {APP_BUILD})</p>
-              <p className="text-xs">{publishedRelease?<>{at('آخر بناء منشور (من release API):')} <bdi dir="ltr">{publishedRelease.version?`v${publishedRelease.version}`:at('رقم الإصدار لسه ما اتقرأش')} · Build {publishedRelease.build}</bdi>{latestBuild!==''&&Number(latestBuild)!==publishedRelease.build&&<>{at('· المخزّن')} <bdi dir="ltr">{latestBuild}</bdi> {at('متأخر عنه')}</>}</>:at('آخر بناء منشور: لسه ما اتقرأش')}</p>{/* src/utils/releases.js decides the update UI: remote.build comes from the release manifest the app reads, and
+              <p className="text-xs">{publishedRelease?<>{at('آخر بناء منشور (من release API):')} <bdi dir="ltr">{publishedRelease.version?`v${publishedRelease.version}`:at('رقم الإصدار لسه ما اتقرأش')} · Build {publishedRelease.build}</bdi>{latestBuild!==''&&Number(latestBuild)!==publishedRelease.build&&<>{at('· المخزّن')} <bdi dir="ltr">{latestBuild}</bdi> {at('متأخر عنه')}</>}</>:at(publishedReleaseState==='error'?'آخر بناء منشور: تعذّرت قراءته دلوقتي، فالرقم المخزّن هو اللي بيتحسب':'آخر بناء منشور: لسه ما اتقرأش')}</p>{/* src/utils/releases.js decides the update UI: remote.build comes from the release manifest the app reads, and
                 cfg.latestBuild is only the fallback for when that read fails. So the number below is not the gate, but it
                 must not fall behind the published build either: with the manifest unread, every install between the two
                 would be told it is current. The button targets the published build, never the newest test build - nobody
