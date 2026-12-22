@@ -280,6 +280,24 @@ export function upsertContentItem(items, rawItem) {
   return { items: [...(items || []).filter(i => !same(i)), item] }
 }
 
+// A reviewer who fixes two request types should publish them together, not save, publish, save, publish (Ahmed's plan,
+// section 6 item 1). The screen collects the changes, and this applies them in the order they were added: the last edit
+// to the same item wins, because that is the one the reviewer saw last. An entry that does not validate is dropped and
+// named, never silently skipped - a cart that quietly loses one of its items publishes less than it showed.
+export function applyContentCart(items, entries) {
+  let next = items || []
+  const dropped = []
+  let applied = 0
+  for (const entry of entries || []) {
+    const item = { kind: 'variants', serviceId: entry?.serviceId, variantId: entry?.variantId, patch: entry?.patch || {}, sourceUrl: entry?.sourceUrl || '', sourceDate: entry?.sourceDate || '' }
+    const result = upsertContentItem(next, item)
+    if (!result) { dropped.push(entry?.serviceId + '/' + entry?.variantId); continue }
+    next = result.items
+    applied += 1
+  }
+  return { items: next, applied, dropped }
+}
+
 // --- Live tables -----------------------------------------------------------------------------------------
 // The prayer rows the panel published, keyed by method id, for data/prayerMethodParams.js to merge over the
 // shipped table. Every row is re-validated here: a stored document is not trusted just because it was written,

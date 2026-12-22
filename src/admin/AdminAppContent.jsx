@@ -30,7 +30,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { VARIANTS } from '../data/variants'
 import { EMBASSIES, CONSULAR_SERVICES_GUIDE, ABROAD_SERVICES } from '../data/abroad'
 import { VISA_GUIDES } from '../data/visaGuides'
-import { CONTENT_KINDS, removeContentItem, embassyCityId, upsertContentItem, validateAppContentPublication, emergencyRowId, schoolPortalRowId, abroadServiceRowId, metroSubscriptionRowId, metroStationRowId } from '../utils/appContent'
+import { CONTENT_KINDS, applyContentCart, removeContentItem, embassyCityId, upsertContentItem, validateAppContentPublication, emergencyRowId, schoolPortalRowId, abroadServiceRowId, metroSubscriptionRowId, metroStationRowId } from '../utils/appContent'
 import { useModal } from '../utils/useModal'
 import { appContentApi } from './appContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
@@ -185,7 +185,12 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     const current = { ...target.base, ...(hit?.patch || {}) }
     setForm({ name: current.name || '', docs: (current.docs || []).join('\n'), steps: (current.steps || []).join('\n'), note: current.note || '', sourceUrl: hit?.sourceUrl || '', sourceDate: hit?.sourceDate || '' })
   }, [pick, items])
-  const allowDraftBoundary = () => !dirty || window.confirm(at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))
+  // The cart holds the changes a reviewer made but has not published yet, one entry per request type. Publishing once
+  // sends them together in one revision (Ahmed's plan, section 6 item 1).
+  const [cart, setCart] = useState([])
+  const allowDraftBoundary = () => (!dirty && !cart.length) || window.confirm(cart.length
+    ? at('في السلة {count} تغيير لسه ما اتنشرش. تسيبهم وتكمل؟', { count: cart.length })
+    : at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))
   const abandon = () => { if (!allowDraftBoundary()) return false; setDirty(false); return true }
   const set = (key, value) => { setDirty(true); setForm(old => ({ ...old, [key]: value })) }
   const propose = (value, label, restoreVersion = '') => {
@@ -193,23 +198,39 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     if (!valid) { setMessage(at('راجع كل الحقول. الإدخال غير الصالح مش بيتحذف تلقائيًا وقت الحفظ.')); return }
     setMessage(''); setProposal({ value: valid, label, restoreVersion })
   }
-  const save = () => {
+  const addToCart = () => {
     if (!target) return
     const patch = {}, base = target.base
     if (form.name.trim() && form.name.trim() !== base.name) patch.name = form.name.trim()
     if (form.docs.trim() && lines(form.docs).join('\n') !== (base.docs || []).join('\n')) patch.docs = lines(form.docs)
     if (form.steps.trim() && lines(form.steps).join('\n') !== (base.steps || []).join('\n')) patch.steps = lines(form.steps)
     if (form.note.trim() && form.note.trim() !== (base.note || '')) patch.note = form.note.trim()
-    const next = upsertContentItem(items, { kind: 'variants', serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
-    if (!next) { setMessage(at('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.')); return }
-    propose({ schemaVersion: 1, items: next.items }, itemTitle({ kind: 'variants', ...target }, at))
+    const entry = { serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() }
+    const checked = upsertContentItem(items, { kind: 'variants', ...entry })
+    if (!checked) { setMessage(at('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.')); return }
+    if (!Object.keys(patch).length) { setMessage(at('مفيش تغيير في الحقول، فمفيش حاجة تتضاف للسلة.')); return }
+    const key = `${target.serviceId}/${target.variantId}`
+    const title = itemTitle({ kind: 'variants', ...target }, at)
+    setCart(old => {
+      const rest = old.filter(row => `${row.serviceId}/${row.variantId}` !== key)
+      return [...rest, { ...entry, key, title }]
+    })
+    setDirty(false)
+    setMessage(at('التغيير اتضاف للسلة: {title}. في السلة {count} تغيير.', { title, count: cart.filter(row => `${row.serviceId}/${row.variantId}` !== key).length + 1 }))
+  }
+  const reviewCart = () => {
+    if (!cart.length) return
+    const applied = applyContentCart(items, cart)
+    if (!applied.applied) { setMessage(at('السلة فيها تغييرات مش صالحة: {list}', { list: applied.dropped.join(' · ') })); return }
+    if (applied.dropped.length) setMessage(at('اتشال من السلة لأنه مش صالح: {list}', { list: applied.dropped.join(' · ') }))
+    propose({ schemaVersion: 1, items: applied.items }, at('محتوى التطبيق: {count} تغيير', { count: applied.applied }))
   }
   const publish = async () => {
     if (lock.current || !ready || !proposal || !PUBLISH_ENABLED) return
     lock.current = true; setBusy(true)
     const result = await appContentApi(proposal.restoreVersion ? 'restore' : 'save', { baseRevision: revision, ...(proposal.restoreVersion ? { version: proposal.restoreVersion } : { value: proposal.value }) })
     if (mounted.current) {
-      if (result.ok) { afterRefChange('appContent'); setProposal(null); setDirty(false); setMessage(at('اتنشرت نسخة جديدة مع سجل مراجعة محفوظ.')); await load({ preserveMessage: true }) }
+      if (result.ok) { afterRefChange('appContent'); setProposal(null); setDirty(false); setCart([]); setMessage(at('اتنشرت نسخة جديدة مع سجل مراجعة محفوظ.')); await load({ preserveMessage: true }) }
       else { setMessage(result.error); if (result.status === 409) setReady(false) }
       setBusy(false)
     }
@@ -230,9 +251,16 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     <ContentEditorPicker lang={lang} value={mode} disabled={busy} onChange={next=>{if(abandon()){setMode(next);setPick('')}}}/>
 
     {mode==='orphanContent'?<OrphanContentEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/>:mode==='placeServices'?<PlaceServicesEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:mode==='placeCreate'?<PlaceCreateEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:mode==='schoolDocument'?<SchoolDocumentEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:mode==='visaCreate'?<VisaCreateEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:mode==='variantCreate'?<VariantCreateEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:['schoolFlow','schoolGuide'].includes(mode)?<SchoolTextEditor lang={lang} key={mode} kind={mode} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:mode==='uiText'?<UiTextEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={()=>setDirty(true)}/>:mode === 'variants' ? <Card title={at('اختار نوع الطلب')} subtitle={at('{count} نوع طلب. الرسوم مش بتتعدّل من هنا.', { count: editable.length })}>
+      {cart.length>0&&<div data-testid="appcontent-cart" className="mb-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+        <p className="font-bold">{at('السلة: {count} تغيير، هيتنشروا مرة واحدة في مراجعة واحدة.', { count: cart.length })}</p>
+        <ul className="space-y-1">
+          {cart.map(row => <li key={row.key} className="flex flex-wrap items-center justify-between gap-2"><span className="min-w-0 break-words">{row.title}</span><button type="button" className="min-h-9 rounded-lg bg-white px-2 py-1 font-bold text-amber-900 dark:bg-night dark:text-amber-100" onClick={()=>setCart(old=>old.filter(entry=>entry.key!==row.key))}>{at('شيل من السلة')}</button></li>)}
+        </ul>
+        <p>{at('مفيش حاجة اتنشرت لحد دلوقتي. النشر بيحصل من زرار المراجعة، وبيفتح مراجعة واحدة فيها كل التغييرات.', {})}</p>
+      </div>}
       {target&&<p data-testid="content-selected-identity" className="mb-2 break-words rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{target.base.name}</p>}
       <select aria-label={at('نوع الطلب')} className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }}><option value="">{at('اختار...')}</option>{editable.map(row => <option key={`${row.serviceId}/${row.variantId}`} value={`${row.serviceId}/${row.variantId}`} title={`${row.serviceId}/${row.variantId}`}>{serviceName(row.serviceId, at)} / {row.base.name || at('بدون اسم')}</option>)}</select>
-      {target && <div className="mt-3 grid gap-2"><Field label={at('الاسم')}><input className={inputCls} value={form.name} maxLength={600} onChange={event => set('name', event.target.value)}/></Field><Field label={at('الأوراق (سطر لكل ورقة)')}><textarea className={textareaCls} rows={4} value={form.docs} onChange={event => set('docs', event.target.value)}/></Field><Field label={at('الخطوات (سطر لكل خطوة)')}><textarea className={textareaCls} rows={4} value={form.steps} onChange={event => set('steps', event.target.value)}/></Field><Field label={at('ملاحظة')}><textarea className={textareaCls} rows={2} value={form.note} onChange={event => set('note', event.target.value)}/></Field><Field label={at('رابط المصدر (HTTPS)')}><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field><Field label={at('تاريخ قراءة المصدر')}><DateInput lang={lang}  className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field><div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={save}>{at('مراجعة التعديل قبل النشر')}</Button>{!PUBLISH_ENABLED && <p data-testid="appcontent-draft-only" role="status" className="mt-2 text-xs">{at('مسودة فقط: النشر على الإنتاج مقفول لحد التحقق من المسار الآمن.')}</p>}</div></div>}
+      {target && <div className="mt-3 grid gap-2"><Field label={at('الاسم')}><input className={inputCls} value={form.name} maxLength={600} onChange={event => set('name', event.target.value)}/></Field><Field label={at('الأوراق (سطر لكل ورقة)')}><textarea className={textareaCls} rows={4} value={form.docs} onChange={event => set('docs', event.target.value)}/></Field><Field label={at('الخطوات (سطر لكل خطوة)')}><textarea className={textareaCls} rows={4} value={form.steps} onChange={event => set('steps', event.target.value)}/></Field><Field label={at('ملاحظة')}><textarea className={textareaCls} rows={2} value={form.note} onChange={event => set('note', event.target.value)}/></Field><Field label={at('رابط المصدر (HTTPS)')}><input dir="ltr" className={inputCls} value={form.sourceUrl} onChange={event => set('sourceUrl', event.target.value)}/></Field><Field label={at('تاريخ قراءة المصدر')}><DateInput lang={lang}  className={inputCls} value={form.sourceDate} onChange={event => set('sourceDate', event.target.value)}/></Field><div className="flex flex-wrap gap-2"><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={addToCart}>{at('أضف التغيير للسلة')}</Button>{cart.length>0&&<Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={reviewCart}>{at('مراجعة ونشر {count} تغيير', { count: cart.length })}</Button>}</div>{!PUBLISH_ENABLED && <p data-testid="appcontent-draft-only" role="status" className="mt-2 text-xs">{at('مسودة فقط: النشر على الإنتاج مقفول لحد التحقق من المسار الآمن.')}</p>}</div>}
     </Card> : mode === 'variantLogistics' ? <VariantLogisticsEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaDocument' ? <VisaDocumentEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'consularGuide' ? <ConsularGuideEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : ['travelOverview','travelCenter','visaContact'].includes(mode) ? <TravelReferenceEditor lang={lang} key={mode} kind={mode} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaPractical' ? <VisaPracticalEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaEligibility' ? <VisaEligibilityEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaProcedure' ? <VisaProcedureEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : (mode === 'prayerMethod' || mode === 'transportPriceRow') ? <LiveTableEditor lang={lang} key={mode} kind={mode} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : <NoteEditor lang={lang} key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)} at={at}/>}
     <Card title={at('التعديلات المنشورة')} subtitle={ready ? at('{count} تعديل في النسخة المؤكدة', { count: items.length }) : at('آخر نسخة محمّلة، غير مؤكدة حاليًا')}>
       {!items.length && ready && <p className="text-sm">{at('مفيش تعديلات. التطبيق بيعرض النص الأصلي.')}</p>}
