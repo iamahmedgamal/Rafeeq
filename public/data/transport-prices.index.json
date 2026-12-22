@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-22T06:40:45.095Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 244,
-     "total": 244,
+     "rows": 285,
+     "total": 285,
      "origins": [
       {
        "origin": "المطار",
@@ -847,6 +847,36 @@
        "origin": "بورسعيد",
        "file": "bus-1223-super-jet-arab-union-for-land-transport-15.json",
        "rows": 7,
+       "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1223-super-jet-arab-union-for-land-transport-16.json",
+       "rows": 11,
+       "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "شرم - الرويسات",
+       "file": "bus-1223-super-jet-arab-union-for-land-transport-17.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "الاقــصر",
+       "file": "bus-1223-super-jet-arab-union-for-land-transport-18.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "سوهاج",
+       "file": "bus-1223-super-jet-arab-union-for-land-transport-19.json",
+       "rows": 12,
+       "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "جرجا",
+       "file": "bus-1223-super-jet-arab-union-for-land-transport-20.json",
+       "rows": 8,
        "operator": "Super Jet (Arab Union for Land Transport)"
       }
      ]
@@ -1178,7 +1208,7 @@
    },
    "2026-12-23": {
     "superjet": {
-     "rows": 244,
+     "rows": 285,
      "at": "2026-12-22T06:40:45.095Z",
      "done": false
     }
@@ -1722,7 +1752,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 1653,
+  "total": 1694,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2447,8 +2477,8 @@
     "readStartedAt": "2026-12-22T06:40:45.095Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 244,
-    "total": 244,
+    "rows": 285,
+    "total": 285,
     "origins": [
      {
       "origin": "المطار",
@@ -2538,6 +2568,36 @@
       "origin": "بورسعيد",
       "file": "bus-1223-super-jet-arab-union-for-land-transport-15.json",
       "rows": 7,
+      "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1223-super-jet-arab-union-for-land-transport-16.json",
+      "rows": 11,
+      "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "شرم - الرويسات",
+      "file": "bus-1223-super-jet-arab-union-for-land-transport-17.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "الاقــصر",
+      "file": "bus-1223-super-jet-arab-union-for-land-transport-18.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "سوهاج",
+      "file": "bus-1223-super-jet-arab-union-for-land-transport-19.json",
+      "rows": 12,
+      "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "جرجا",
+      "file": "bus-1223-super-jet-arab-union-for-land-transport-20.json",
+      "rows": 8,
       "operator": "Super Jet (Arab Union for Land Transport)"
      }
     ]
