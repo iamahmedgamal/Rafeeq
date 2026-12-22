@@ -68,13 +68,14 @@ test('every read of versionCompare in the markup sits behind a guard', () => {
   }
 })
 
-// 22 Dec 2026, measured on the live card at 82de58f: the sentence read «886 من 1,243» while the bars under it add up
-// to 1,243 and only 724 of them are below the published version. The numerator walked the raw server list, which also
-// holds web sessions the card excludes, and parsed an unreadable version as 0, i.e. as older. The count now comes from
-// the same merged list the split draws from, before the top-N cut, so the records inside «غير ذلك» are included and the
-// unknown row is not.
-test('the older-than sentence counts the split it sits above, and adds up with the unknown row', () => {
-  const tags = ['2.11.1', '2.10.56', '2.10.55', '2.10.49', '2.10.47', '2.10.16']
+// 22 Dec 2026, measured on the live card at fb4d065. The sentence went 886 -> 351 -> 367 tonight, and only the last
+// one adds up. 886 counted 519 records whose version was never a published release (2.10.58, the web bundle's number)
+// as being on an older release. 351 counted only the rows the top-N cut left visible, dropping the 16 older records
+// folded into «غير ذلك». 367 is every record on a published release older than the published one, taken from the
+// merged list before the cut, and it closes the sum: 367 older + 519 unknown + 357 on the published version or newer
+// = 1,243, which is what the bars add up to.
+test('the older-than sentence counts the split it sits above, and its parts close the sum', () => {
+  const tags = ['2.11.3', '2.11.2', '2.11.1', '2.10.56', '2.10.55', '2.10.49', '2.10.47', '2.10.16']
   const userCounts = {
     withVer: 1243,
     versions: [
@@ -84,18 +85,23 @@ test('the older-than sentence counts the split it sits above, and adds up with t
       { v: '2.10.49', n: 31 },
       { v: '2.10.47', n: 30 },
       { v: '2.10.16', n: 29 },
-      { v: '2.10.9', n: 373 } // seventh by count, so it lands inside «غير ذلك»
+      { v: '2.10.9', n: 16 }, // older, and small enough that the top-N cut folds it into «غير ذلك»
+      { v: '2.11.1', n: 120 },
+      { v: '2.11.2', n: 120 },
+      { v: '2.11.3', n: 117 }
     ]
   }
   const split = versionSplit(userCounts, 6, tags, '2.11.1')
   assert.equal(split.denom, 1243)
   assert.equal(split.items.reduce((a, r) => a + r.value, 0), 1243, 'the bars add up to the denominator')
-  const unknown = split.items.find(r => r.label === UNKNOWN_VERSION_LABEL)
-  assert.equal(unknown.value, 519)
-  // 199+62+31+30+29 named, plus the 373 the top-N cut hid inside «غير ذلك». The unknown 519 is not older.
-  assert.equal(split.older, 724)
-  assert.equal(split.older + unknown.value, split.denom, 'older plus unknown accounts for the whole population')
-  assert.ok(split.older < split.denom, 'the numerator can never exceed the bars')
+  const unknown = split.items.find(r => r.label === UNKNOWN_VERSION_LABEL).value
+  assert.equal(unknown, 519)
+  // 199+62+31+30+29 visible, plus the 16 the cut hid inside «غير ذلك». The unknown 519 is not older, and neither
+  // is anything on 2.11.1 or newer.
+  assert.equal(split.older, 367)
+  const newer = split.denom - split.older - unknown
+  assert.equal(newer, 357, 'what is left over is on the published version or newer')
+  assert.equal(split.older + unknown + newer, split.denom, 'the sentence, the unknown row and the rest close the sum')
 
   const onLatest = versionSplit({ withVer: 5, versions: [{ v: '2.11.1', n: 5 }] }, 6, tags, '2.11.1')
   assert.equal(onLatest.older, 0, 'a record on the published version is not older')
