@@ -154,12 +154,17 @@ export default function AdminAudience({ canReadTickets, lang='ar' }){
         const batches=campaignPushBatches(plan.all,plan.uids)
         let sent=0
         let incomplete=false
-        for(const batch of batches){
+        let repeated=false
+        for(const [index,batch] of batches.entries()){
           if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
-          const response=await adminApi('/api/notify',{...batch,title:d.title,body:d.body,targetTab:plan.targetTab})
+          // The campaign id names each batch, so the server refuses a second send of the same batch: a reload, a second
+          // admin, or a retry after a timeout cannot push the same campaign to every device twice.
+          const response=await adminApi('/api/notify',{...batch,title:d.title,body:d.body,targetTab:plan.targetTab,idempotencyKey:`${plan.id}-${index}`})
+          if(response.duplicate){repeated=true;continue}
           if(!response.ok||response.skipped){incomplete=true;continue}
           sent+=Number(response.sent)||0
         }
+        if(repeated)result+=at(' الدفعات اللي اتقفلت قبل كده ما اتبعتتش تاني.')
         result+=sent?at(' خدمة الإشعارات قبلت {count} طلب إرسال، مش تأكيد وصول أو عدد أجهزة فريدة.',{count:sent}):at(' إشعار الموبايل ما اتأكدش.')
         if(sent&&incomplete)result+=at(' بعض دفعات الإشعارات ما اتأكدتش.')
       }

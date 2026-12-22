@@ -18,6 +18,30 @@ export function canSend(staffPerms, all) {
   return staffPerms.outbound || staffPerms.tickets
 }
 
+// A campaign sent twice is a second push to every device, and nothing on the server stopped it: the dashboard's button
+// was the only guard, so a reload or a second admin replayed it (Ahmed's plan, section 6 item 3). The client names a key
+// per campaign batch, and the claim is a document create in the audit log the server already writes: Firestore answers
+// 409 for an id that exists, so the second attempt cannot also send. No new collection is introduced, and the row that
+// holds the claim looks like every other send row AdminHealth reads.
+export async function claimSendKey(base, token, key) {
+  try {
+    const r = await fetch(`${base}/auditLog?documentId=${encodeURIComponent('send_' + key)}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: {
+          by: { stringValue: 'server' },
+          action: { stringValue: 'تسجيل حملة قبل الإرسال' },
+          detail: { stringValue: 'idempotencyKey=' + key },
+          ts: { timestampValue: new Date().toISOString() }
+        }
+      })
+    })
+    if (r.status === 409) return 'duplicate'
+    return r.ok ? 'claimed' : 'unavailable'
+  } catch { return 'unavailable' }
+}
+
 // tokens: [[token, fcmTokens doc id], ...]. Returns how many were delivered and which doc ids hold dead tokens.
 async function sendBatch(tokens, projectId, accessToken, title, body, data = {}) {
   let sent = 0
@@ -64,6 +88,15 @@ export default async function handler(req, res) {
 
     const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
     const dsToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+
+    // The key is claimed before a single message goes out, so a repeat answers "already sent" instead of sending again.
+    const idempotencyKey = typeof req.body?.idempotencyKey === 'string' ? req.body.idempotencyKey.trim() : ''
+    if (idempotencyKey) {
+      if (!/^[A-Za-z0-9_.:-]{8,120}$/.test(idempotencyKey)) return res.status(400).json({ ok: false, sent: 0, error: 'idempotencyKey غير صالح' })
+      const claim = await claimSendKey(base, dsToken, idempotencyKey)
+      if (claim === 'duplicate') return res.status(200).json({ ok: true, sent: 0, duplicate: true, reason: 'already_sent' })
+      if (claim === 'unavailable') return res.status(503).json({ ok: false, sent: 0, reason: 'idempotency_unavailable', error: 'مش عرفنا نسجل هوية الإرسال، فمفيش إرسال.' })
+    }
     const tokens = new Map() // token -> fcmTokens doc id
 
     if (all) {
