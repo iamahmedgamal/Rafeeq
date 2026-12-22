@@ -20,3 +20,9 @@ Companion: `iamahmedgamal/Rafeeq-native:finish-2026-12-21`. Run all tests and re
 - English follow-up: restored missing public UI dictionary and ported reviewed English surface translations on current branch, preserving later edits. Full scanner/runtime parity pending verification.
 
 - English validation: executed the existing static lookup extraction against the 32 changed source files and exact branch dictionaries (1,670 recognized lookup sites, zero missing); normalized traversal paths so the raw review keys also match on Windows. Full AST scan and runtime outstanding.
+
+
+## 22 Dec release closure — review/release-closure-20261222
+- AppContent Add to cart: fixed temporal-dead-zone reference, invalid/no-op entries cannot enter the cart, partial publications cannot proceed, cart drafts are protected on navigation, switching variants preserves the queued cart. Explicitly confirming abandonment discards the draft and cart. Existing source/date checks preserved.
+- Added two regression tests to the existing cart suite. Seven isolated handler scenarios passed using actual function bodies with mocked dependencies; full Node suite, browser rendering and production/isolated publication-to-device roundtrip not run.
+- Companion native PR #3 now reads published school portal overrides. No other unsupported AppContent types are claimed complete. No production write, deployment, or release.
