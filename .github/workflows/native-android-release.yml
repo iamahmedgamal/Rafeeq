@@ -211,11 +211,21 @@ jobs:
             echo "::error::could not read the published android-release.json — refusing to guess a build number"
             exit 1
           }
+          # The tree may carry a literal or a reference to the one counter (22 Dec): both flavours now read
+          # `versionCode = playVersionCode`, and a guard that only understood a literal read an empty string and
+          # refused every release with "versionCode  is not ahead of the published build". Resolve the reference
+          # from the same file, so either shape answers a number.
+          literal="$(sed -n 's/^ *versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
+          counter="$(sed -n 's/^val playVersionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
           if [ "${VARIANT:-website}" = "play" ]; then
-            code="$(sed -n 's/^val playVersionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
-            code=$((code + 1))
+            code="${counter:-$literal}"
+            [ -n "$code" ] && code=$((code + 1))
           else
-            code="$(sed -n 's/^ *versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
+            if [ -n "$literal" ]; then
+              code="$literal"
+            else
+              code="$counter"
+            fi
           fi
           echo "build to publish: $code · already published: $published"
           if [ -z "$code" ] || [ "$code" -le "$published" ]; then
