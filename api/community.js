@@ -1296,7 +1296,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         && JSON.stringify((Array.isArray(manualBadges) ? manualBadges : []).map(String).sort())
           !== JSON.stringify((cur.manualBadges || []).map(String).sort())
       if ((pointsChanged || badgesChanged) && (!staff.uid || staff.uid === targetUid))
-        return res.status(403).json({ error: 'مينفعش تعدّل النقاط أو الشارات بتاعة حسابك من لوحة الإدارة. اختار حساب تاني.' })
+        return res.status(403).json({ error: 'مينفعش تعدّل النقاط أو الشارات بتاعة حسابك من لوحة الإدارة. اختار حساب تاني.', code: 'self_points' })
       if(req.body.expectedProfile!==undefined&&!profilePatchMatches(currentRaw?cur:{},req.body.expectedProfile))return res.status(409).json({error:'بيانات العضو اتغيرت من نسخة تانية. المسودة محفوظة، أعد قراءة الملف قبل الحفظ.'})
       if(req.body.expectedProfile!==undefined&&['displayName','username','avatarId','frameId','emoteId','points','manualBadges','customTag','nameColor'].some(key=>req.body[key]!==undefined&&!Object.hasOwn(req.body.expectedProfile,key)))return res.status(400).json({error:'كل حقل متغيّر محتاج قيمة مرجعية للمراجعة.'})
 
@@ -1530,7 +1530,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // A dismissed report on an author-deleted item resolves the report and writes no status at all, so the author's
       // deletion is neither restored nor rewritten as a moderation delete.
       if (restoreRefused && !reportRaw)
-        return res.status(409).json({ error: 'العضو مسح المحتوى ده بنفسه. الإدارة مش بترجّعه.' })
+        return res.status(409).json({ error: 'العضو مسح المحتوى ده بنفسه. الإدارة مش بترجّعه.', code: 'author_deleted' })
       const writes=restoreRefused?[]:[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]
       if(reportRaw)writes.push(partialUpdateWrite(reportRaw.name,{status:'resolved',resolvedBy:staff.email,resolvedAt:nowIso},{updateTime:reportRaw.updateTime}))
       writes.push({currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'moderate_community_content',targetPath,reportId:reportId||'',previousStatus:fromFsDoc(moderationRaw).status||'',nextStatus}),ts:{timestampValue:nowIso}}}})

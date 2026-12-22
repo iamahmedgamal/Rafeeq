@@ -117,6 +117,9 @@ export async function buildReq(request, url) {
       delete headers['x-forwarded-for']
     }
   }
+  // Off Cloudflare there is no edge address to trust, so a cf-connecting-ip the caller wrote is dropped here as well
+  // as ignored by the handlers: two places, one rule.
+  if (!request.cf) delete headers['cf-connecting-ip']
   let body
   if (!['GET', 'HEAD'].includes(request.method)) {
     // A declared length is refused before the body is read. Reading first and checking after would allocate the

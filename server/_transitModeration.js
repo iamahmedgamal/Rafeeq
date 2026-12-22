@@ -16,6 +16,9 @@ export async function moderateTransitRoute({ base, path, headers, routeId, statu
   const route = fromFsDoc(raw)
   if(!sameTransitReviewBinding(route,expected))return {status:409,error:'الخط أو الأجرة اتغيروا من آخر عرض. حدّث القائمة وراجع البيانات الجديدة قبل التأكيد.'}
   const author = route.createdBy || route.uid
+  // The same rule as a suggestion: a reviewer cannot approve a route they raised and take the reward for it
+  // (independent review, P1).
+  if (isSafeId(author) && staff?.uid && String(author) === String(staff.uid)) return { status: 403, error: 'مينفعش تعتمد خط رفعته بنفسك. حد تاني يراجعه.' }
   const award = !route.pointsAwarded && isSafeId(author) && (status === 'verified' || status === 'community_confirmed')
   if (status === route.status && !award) return { status: 200, rewardedPts: 0 }
 

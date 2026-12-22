@@ -98,6 +98,9 @@ export async function reviewSuggestion({
     if (problem) return { status: 400, error: problem }
   }
   const uid = String(row.uid || '')
+  // Nobody decides on their own submission: the points, the store balance and the badge would be self-awarded. The
+  // rewards engine has the same rule for the same reason (independent review, P1).
+  if (isSafeId(uid) && staff?.uid && uid === String(staff.uid)) return { status: 403, error: 'مينفعش تراجع اقتراح كتبته بنفسك. حد تاني يراجعه.' }
   const accept = decision === 'accepted'
   const alreadyAwarded = row?.points?.awarded === true
   const award = accept && !alreadyAwarded && isSafeId(uid)
