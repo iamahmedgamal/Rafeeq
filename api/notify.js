@@ -42,6 +42,16 @@ export async function claimSendKey(base, token, key) {
   } catch { return 'unavailable' }
 }
 
+// The claim is released when nothing went out. Without this, a failed access token, an empty device list or a thrown
+// error burned the key: the campaign was never sent, and a retry with the same key answered "already sent" (independent
+// review, W5-2).
+export async function releaseSendKey(base, token, key) {
+  try {
+    await fetch(`${base}/auditLog/${encodeURIComponent('send_' + key)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } })
+    return true
+  } catch { return false }
+}
+
 // tokens: [[token, fcmTokens doc id], ...]. Returns how many were delivered and which doc ids hold dead tokens.
 async function sendBatch(tokens, projectId, accessToken, title, body, data = {}) {
   let sent = 0
@@ -99,13 +109,23 @@ export default async function handler(req, res) {
     if (claim === 'duplicate') return res.status(200).json({ ok: true, sent: 0, duplicate: true, reason: 'already_sent' })
     if (claim === 'unavailable') return res.status(503).json({ ok: false, sent: 0, reason: 'idempotency_unavailable', code: 'idempotency_unavailable' })
     const tokens = new Map() // token -> fcmTokens doc id
+    const release = () => releaseSendKey(base, dsToken, idempotencyKey)
+    let truncated = false
 
     if (all) {
       // Page through every registered device (the old code stopped after the first 300).
       let pageToken = ''
       do {
         const r = await fetch(`${base}/fcmTokens?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`, { headers: { Authorization: `Bearer ${dsToken}` } })
-        if (!r.ok) break
+        if (!r.ok) {
+          // The first page failing means the audience is unknown, not partial: release the key and say so, instead of
+          // sending to whoever happened to be read and reporting success.
+          if (!tokens.size) {
+            await release()
+            return res.status(502).json({ ok: false, sent: 0, reason: 'tokens_unavailable' })
+          }
+          break
+        }
         const j = await r.json()
         for (const doc of j.documents || []) {
           const d = fromFsDoc(doc)
@@ -141,8 +161,16 @@ export default async function handler(req, res) {
       }))
     }
 
-    if (!tokens.size) return res.status(200).json({ ok: true, sent: 0, reason: 'no_devices' })
+    if (!tokens.size) {
+      // Nothing was sent, so the campaign was not sent: the key goes back and a retry is allowed.
+      await release()
+      return res.status(200).json({ ok: true, sent: 0, reason: 'no_devices' })
+    }
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/firebase.messaging'])
+    // A Workers invocation allows 50 subrequests, and each FCM send is one: a list longer than the cap is cut, and the
+    // answer now says so instead of looking like a complete send (independent review, W5-1). The durable fix is one
+    // topic send for the broadcast; until the app subscribes, the cut is at least visible.
+    truncated = tokens.size > MAX_BROADCAST_TOKENS
     const { sent, dead } = await sendBatch([...tokens.entries()].slice(0, MAX_BROADCAST_TOKENS), sa.project_id, accessToken, title, body, targetTab ? { targetTab } : {})
     // keep the device list clean: uninstalled apps and expired tokens are removed after a failed send
     await Promise.all(dead.filter(isSafeId).map(id => fetch(`${base}/fcmTokens/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${dsToken}` } }).catch(() => {})))
@@ -164,7 +192,7 @@ export default async function handler(req, res) {
         }
       })
     }).catch(() => {})
-    return res.status(200).json({ sent, total: tokens.size, removedDeadTokens: dead.length })
+    return res.status(200).json({ sent, total: tokens.size, removedDeadTokens: dead.length, ...(truncated ? { truncated: true, cappedAt: MAX_BROADCAST_TOKENS } : {}) })
   } catch (e) {
     return serverError(res, e)
   }
