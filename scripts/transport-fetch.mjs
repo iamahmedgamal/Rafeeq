@@ -962,6 +962,10 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   for (const o of origins) merged.set(`${o.operator || ""}|${o.origin}`, o);
   const kept = [...merged.values()];
   const previousStart = previous && previous.readStartedAt ? previous.readStartedAt : ""
+  // `fetchedAtIso` is "when this day was read", and the day is read when the read finishes. Day 22 carried the finish;
+  // day 23 carried the start (readAt is READ_AT, the moment the process started), so the same field meant two things
+  // on two days. The finish when there is one - at a checkpoint there is not, and the start is the best that is known.
+  const readMoment = asReadMoment(readFinishedAt || readAt)
   block.sets[date] = {
     travelDate: date,
     // The DAY of the read, with the moment beside it: every date field in the index is a date, because the screen
@@ -970,7 +974,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     fetchedAt: asReadDay(readAt),
     fetchedFrom: asReadDay(readAt),
     fetchedTo: asReadDay(readAt),
-    ...(asReadMoment(readAt) ? { fetchedAtIso: asReadMoment(readAt) } : {}),
+    ...(readMoment ? { fetchedAtIso: readMoment } : {}),
     // The earliest start this day was read at, and the finish only once the run has actually finished writing it.
     readStartedAt: previousStart || readStartedAt,
     ...(readFinishedAt ? { readFinishedAt } : (previous && previous.readFinishedAt ? { readFinishedAt: previous.readFinishedAt } : {})),
@@ -990,7 +994,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     .filter(Boolean));
   markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)));
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
-  index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(asReadMoment(readAt) ? { fetchedAtIso: asReadMoment(readAt) } : {}) };
+  index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(readMoment ? { fetchedAtIso: readMoment } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
   // whole day or a sample. A reader of meta.sets.busesByDate (the native parser reads this map, not buses.sets) could
   // otherwise not tell a partial day from a thin one, and the default landed on the newest date whatever it held.

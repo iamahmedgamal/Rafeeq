@@ -246,6 +246,16 @@ if (defaultBusDay && heldBusDays.length && !heldBusDays.includes(defaultBusDay))
   console.error(`travelDateBuses ${defaultBusDay} names a day the index does not hold (${heldBusDays.join(', ')}); the header day is ${busHeaderDay}`)
   process.exit(1)
 }
+// A bus day with no train day of its own. The trains are read by a separate path, so a day of buses arriving first is
+// normal - but it is not silent: the section then shows tomorrow's buses beside yesterday's trains, and on 22 December
+// that passed as a green check. The screen has its own line for it (priceDatesFor compares the two days on screen);
+// this is the same fact printed where the run is watched.
+const trainDaysHeld = Object.keys(indexFile?.meta?.sets?.trainsByDate || {}).sort()
+for (const day of heldBusDays) {
+  if (!trainDaysHeld.includes(day)) {
+    console.log(`::warning::buses are held for ${day} and no train set is (trains: ${trainDaysHeld.join(', ') || 'none'}); the buses section will show that day beside a train day that is older`)
+  }
+}
 const todayHere = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 if (defaultBusDay && heldBusDays.includes(todayHere) && defaultBusDay !== todayHere) {
   console.error(`the index holds today (${todayHere}) and travelDateBuses is ${defaultBusDay}, so the section opens on a day the person is not standing in`)

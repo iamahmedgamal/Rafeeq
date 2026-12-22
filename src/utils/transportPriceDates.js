@@ -130,10 +130,17 @@ export function priceDatesFor (index, kind, travelDate) {
     ? (sets.trainsDates || []).find(x => x.date === travelDate) || null
     : sets.busesDates.find(x => x.date === travelDate)
   const own = kind === 'train' ? (picked || sets.trains) : (picked || sets.buses)
+  // The warning is about the two days ON THE SCREEN, not about the two defaults. On 22 December the default pair was
+  // 22/22 (agreeing) while the picker offered the 23rd, so choosing the 23rd showed 23's buses beside 22's trains and
+  // the line said nothing: it was computed from the defaults. Compared here against the day actually shown.
+  const other = kind === 'train' ? sets.buses : sets.trains
+  const ownDay = str(own?.travelDate)
+  const otherDay = str(other?.travelDate)
+  const disagree = Boolean(ownDay && otherDay && ownDay !== otherDay)
   return {
     ...own,
     kind: kind === 'train' ? 'train' : 'bus',
-    disagree: sets.disagree,
+    disagree,
     buses: sets.buses,
     trains: sets.trains,
     dates: sets.busesDates,
