@@ -53,6 +53,8 @@ export const ADMIN_EN_OVERVIEW = {
   "التطبيق على آخر إصدار منشور": "App on the latest published release",
   "التطبيق على الإصدار اللي قبله": "App on the previous release",
   "محتاج انتباهك": "Needs your attention",
+  "اقتراحات مستنية المراجعة": "Suggestions waiting for review",
+  "قبول اقتراح أو رفضه": "Accept a suggestion or reject it",
   "بيستنى {waits} · العدّ من السيرفر": "Waiting for {waits} · counted on the server",
   "لسه ما اتقرأش": "Not read yet",
   "مفيش حاجة محتاجة انتباهك دلوقتي.": "Nothing needs your attention right now.",

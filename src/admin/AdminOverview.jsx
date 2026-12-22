@@ -38,6 +38,9 @@ const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة', waits: 'رد على عميل أو إغلاق' },
   { tab: 'promos', collection: 'paymentRequests', statuses: REVIEW_STATES, label: 'طلبات دفع مستنية المراجعة', waits: 'اعتماد أو رفض دفع' },
   { tab: 'community', collection: 'communityReports', status: 'open', label: 'بلاغات مجتمع مفتوحة', waits: 'حذف منشور أو كتم عضو' },
+  // The suggestions queue was the one pending queue missing from this card, so an idea waiting on a person never showed
+  // up on the screen that exists to say what is waiting (22 Dec 2026).
+  { tab: 'suggestions', collection: 'suggestions', status: 'pending', label: 'اقتراحات مستنية المراجعة', waits: 'قبول اقتراح أو رفضه' },
   { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة', waits: 'اعتماد تحديث أو رفضه' },
   { tab: 'products', collection: 'barcodeMisses', all: true, label: 'باركودات وبلاغات تغيير منتجات', waits: 'ربط منتج أو تصحيحه' },
   { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة', waits: 'مراجعة خط أو محطة' }

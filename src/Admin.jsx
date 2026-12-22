@@ -1046,6 +1046,9 @@ function AdminSession({s}){
     return()=>{live=false}
   },[tab,aiWindowReadable])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
+  // The line above the screen's own title is the sidebar section, not the group id: the group and the screen carried the
+  // same word, so «المستخدمون» printed twice, one above the other (22 Dec 2026).
+  const curSection=(NAV_SECTIONS.find(([,keys])=>keys.includes(curNav[2]))||[])[0]||curGroup
   // Which screens the reader has asked for. A tab that is not in here is not mounted, so it reads nothing.
   // The choice is remembered for the session: leaving a section and coming back must not ask again, or the
   // same button gets pressed ten times in a minute and the console feels like a wall of prompts.
@@ -1093,7 +1096,7 @@ function AdminSession({s}){
       <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white px-4 py-1.5 dark:border-night-line dark:bg-night lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night min-h-11 min-w-11" aria-label={at('القائمة')}><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-expanded={!sidebarCollapsed} aria-label={at(sidebarCollapsed?'توسيع القائمة':'طي القائمة')}>{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
-        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-[12px] font-semibold text-brand dark:text-brand-light lg:block">{curGroup}</p><h1 className="block text-base font-bold leading-snug text-nile dark:text-white">{curNav[1]}</h1></div>
+        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-[12px] font-semibold text-brand dark:text-brand-light lg:block">{curSection}</p><h1 className="block text-base font-bold leading-snug text-nile dark:text-white">{curNav[1]}</h1></div>
         <button type="button" onClick={()=>setCmdOpen(true)} className="hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-paper px-3 text-[13px] text-slate-500 hover:border-brand/40 md:flex dark:border-night-line dark:bg-night"><Search size={15}/><span className="flex-1 text-start">{at('بحث وأوامر')}</span><kbd className="rounded border border-line bg-white px-1.5 text-xs font-semibold dark:border-night-line dark:bg-night-2" dir="ltr">Ctrl K</kbd></button>
         <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night min-h-11 min-w-11" aria-label={at('بحث')}><Search size={18}/></button>
         <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'min-h-11 sm:min-h-9 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title={at('معاينة التطبيق')} aria-label={at('معاينة التطبيق')}><ChevronsUpDown size={16} className="rotate-90"/><span className="hidden sm:inline">{at('معاينة التطبيق')}</span></button>

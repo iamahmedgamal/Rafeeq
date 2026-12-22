@@ -308,3 +308,12 @@ test('a dropped pack row says how to find out why the app refuses it', () => {
   assert.match(text, /Open the screen each row belongs to and search for its id to see why the app refuses it\./)
   assert.match(text, /افتح شاشة كل صف وابحث بالمعرف اللي فوق عشان تشوف التطبيق بيرفضه ليه\./)
 })
+
+test('the dashboard header does not print the screen name twice, and the attention card counts suggestions', () => {
+  const admin = read('../src/Admin.jsx')
+  assert.match(admin, /const curSection=\(NAV_SECTIONS\.find\(\(\[,keys\]\)=>keys\.includes\(curNav\[2\]\)\)\|\|\[\]\)\[0\]\|\|curGroup/)
+  assert.match(admin, /lg:block">\{curSection\}<\/p>/)
+  const overview = read('../src/admin/AdminOverview.jsx')
+  assert.match(overview, /\{ tab: 'suggestions', collection: 'suggestions', status: 'pending', label: 'اقتراحات مستنية المراجعة'/)
+  assert.ok(read('../src/admin/adminI18nOverview.js').includes('"اقتراحات مستنية المراجعة": "Suggestions waiting for review"'))
+})
