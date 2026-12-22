@@ -33,8 +33,8 @@ test('501 rows are read to the end instead of refused', async () => {
   assert.ok(pages.every(p => p.limit <= 500), 'each page stays inside the read budget')
 })
 
-test('the safety cap still stops a scope that is too large', async () => {
-  const { fetcher } = pagedFetch(6000)
+test('the runaway brake still stops a scope far above any real account', async () => {
+  const { fetcher } = pagedFetch(26000)
   await assert.rejects(
     runQuery(base, {}, 'tickets', 'uid', 'EQUAL', 'u', false, '', fetcher),
     /Deletion scope exceeds safe limit/

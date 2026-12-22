@@ -87,7 +87,7 @@ export async function runQuery(base, headers, collectionId, field, op, value, al
     const scope=base.replace('https://firestore.googleapis.com/v1/','')+(parent?'/'+parent:'')+'/'
     if(page.some(d=>allDescendants ? d.name.split('/').at(-2)!==collectionId : !d.name.startsWith(scope+collectionId+'/') || d.name.slice((scope+collectionId+'/').length).includes('/')))throw new Error('Deletion query outside scope')
     rows.push(...page)
-    if(rows.length>MAX_DELETION_WRITES)throw new Error('Deletion scope exceeds safe limit')
+    if(rows.length>MAX_QUERY_ROWS)throw new Error('Deletion scope exceeds safe limit')
     if(page.length<QUERY_PAGE)break
   }
   return rows
@@ -108,6 +108,9 @@ export async function listChildren(base, headers, path, collectionId,fetcher=glo
 }
 
 const COMMIT_CHUNK=400,MAX_DELETION_WRITES=5000,QUERY_PAGE=300
+// One collection's read stops here. The write cap is what splits a large account into passes; this is only a brake on a
+// runaway scope, so it sits far above any real member's row count.
+const MAX_QUERY_ROWS=25000
 export async function commitAll(base, headers, writes,fetcher=globalThis.fetch) {
   const fetch=fetcher
   if(writes.length>MAX_DELETION_WRITES)throw new Error('Deletion scope requires separate processing')
@@ -260,7 +263,13 @@ async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) 
     // Anonymous deletion counter for the dashboard (no uid, email or name is kept)
     writes.push({ update: { name: `${root}/accountDeletions/${randomUUID()}`, fields: { ts: { stringValue: nowIso }, provider: { stringValue: email ? 'google.com' : 'anonymous' } } } })
     const unique=[...new Map(writes.map(w=>[w.delete||w.update.name,w])).values()]
-    await commitAll(base, headers, unique,fetcher)
+    // One pass carries at most MAX_DELETION_WRITES writes. A larger scope used to throw and leave the request `failed`
+    // for good; it now stops after this batch and asks for another pass. Deletes and anonymising updates are idempotent
+    // and every pass re-reads what is left, so the next run finishes the rest.
+    const batch=unique.slice(0,MAX_DELETION_WRITES)
+    const partial=unique.length>batch.length
+    await commitAll(base, headers, batch,fetcher)
+    if(partial)return{removed:batch.length,partial:true}
 
     // Finally remove the sign-in account itself (admin API, so no "recent login" is required).
     const idToken = await accessToken(sa, ['https://www.googleapis.com/auth/identitytoolkit', 'https://www.googleapis.com/auth/cloud-platform'])
@@ -274,7 +283,7 @@ async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) 
       // A retry after a partial run may find Auth already gone; that is the goal state, not a failure.
       if (!/USER_NOT_FOUND|user-not-found/i.test(JSON.stringify(detail))) throw new Error(`auth delete failed: ${ar.status}`)
     }
-    return writes.length
+    return {removed:writes.length,partial:false}
 }
 
 export function createAccountHandler({fetcher=globalThis.fetch,serviceAccount=getServiceAccount,verifyToken=verifyUserToken,accessToken=getGoogleAccessToken,requireStaffFn=requireStaff,cronSecret=()=>process.env.CRON_SECRET,nowFn=()=>new Date()}={}){
@@ -367,13 +376,22 @@ return async function handler(req, res) {
     }
     async function executeClaimed(uid, data, by) {
       try {
-        const removed = await executeDeletion({ sa, uid, email: data.email || '', fetcher, accessToken, nowFn })
+        const result = await executeDeletion({ sa, uid, email: data.email || '', fetcher, accessToken, nowFn })
+        if (result?.partial) {
+          // The data is not gone yet, so the sign-in account stays and the request goes back in the queue. claim()
+          // already counted this attempt; the next run re-reads what is left and continues.
+          const again = await getDocOrNull(base, headers, reqPath(uid), fetcher).catch(() => null)
+          if (again?.updateTime) await commitAll(base, headers, [
+            partialUpdateWrite(reqName(uid), { state: 'requested', lastError: '', lastAttemptAt: nowFn().toISOString() }, { updateTime: again.updateTime })
+          ], fetcher).catch(() => {})
+          return { ok: true, state: 'requested', partial: true, removed: result.removed }
+        }
         // Scrub: the request doc itself (id = uid, email inside) is deleted; only an anonymous audit line stays.
         await commitAll(base, headers, [
           { delete: reqName(uid) },
           auditWrite(root, { by, action: 'deletion_executed' }, nowFn().toISOString())
         ], fetcher)
-        return { ok: true, state: 'executed', removed }
+        return { ok: true, state: 'executed', removed: result.removed }
       } catch (e) {
         // Failed stays visible in the dashboard until a person resolves it; cron retries daily.
         const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher).catch(() => null)
