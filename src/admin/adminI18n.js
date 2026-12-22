@@ -923,6 +923,17 @@ export const ADMIN_EN = {
   // sentence it also stores (20 Dec 2026).
   'اللي اتدار فيه: بيانات الخدمات الموثقة — مفيش أي مطابقة للسؤال': 'What it searched: the verified services data, nothing matched the question',
   'اللي اتدار فيه: بيانات الخدمات الموثقة المطابقة للسؤال — مفيش فيها الإجابة': 'What it searched: the verified services data that matched the question, the answer was not in it',
+  // The school sync preview (src/Admin.jsx, commit 8cea751f): nine strings shipped without an English entry, so the
+  // English dashboard showed Arabic there. Added 22 Dec 2026 after tests/adminEveryAtStringHasEnglish caught it.
+  'تعذرت قراءة الفرق قبل المزامنة.': 'The diff could not be read before the sync.',
+  'معاينة المزامنة: قبل {before} · بعد {after} · جديد {added} · اتغير {changed} · زي ما هو {unchanged}. مفيش حاجة اتكتبت لحد دلوقتي.': 'Sync preview: before {before} · after {after} · new {added} · changed {changed} · unchanged {unchanged}. Nothing has been written yet.',
+  'معاينة الفرق قبل المزامنة': 'Preview the diff before syncing',
+  'الفرق اللي المزامنة هتعمله — لسه مفيش أي كتابة:': 'The diff the sync will make — nothing written yet:',
+  'قبل {before} · بعد {after} · جديد {added} · اتغير {changed} · زي ما هو {unchanged} · في القايمة ومش في المصدر {stale} (مش بيتشالوا).': 'Before {before} · after {after} · new {added} · changed {changed} · unchanged {unchanged} · in the list but not in the source {stale} (not removed).',
+  'أول الجديد:': 'First new:',
+  'أول المتغير:': 'First changed:',
+  'اعتماد المزامنة': 'Apply the sync',
+  'إلغاء المعاينة': 'Cancel the preview',
 }
 export function adminText(lang, ar, vars) {
   const text = lang === 'en' ? (ADMIN_EN[ar] || ar) : ar
