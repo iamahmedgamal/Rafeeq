@@ -33,7 +33,9 @@ export async function fileMissingSuggestion({ filed, base, fsHeaders, patch, log
         fallbackUsed: false,
         reason: FILING_FAILURE_REASON,
         suggestionId: filed.id,
-        missingKind: String((filed.doc && filed.doc.missing && filed.doc.missing.kind) || ''),
+        // missingSuggestion() files the kind under target.kind; a row built by hand may carry missing.kind. Reading
+        // only the second left every counted failure with an empty kind, which is the one thing the counter is for.
+        missingKind: String((filed.doc && ((filed.doc.missing && filed.doc.missing.kind) || (filed.doc.target && filed.doc.target.kind))) || ''),
         ts: now()
       }))
       .catch(() => {})
