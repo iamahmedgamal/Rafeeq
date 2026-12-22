@@ -20,13 +20,36 @@ const source = existsSync(path.join(process.cwd(), 'public/privacy.html'))
   : path.join(repo, 'public/privacy.html')
 const target = path.join(process.cwd(), 'public/privacy.html')
 
+// The share card belongs here for the same reason the description and the canonical do: a patch that adds it to the
+// one-line page rewrites the whole document. Ahmed asked for the card on the four informational pages on 22 Dec, and
+// the school pages had carried it for weeks.
+const TITLE = 'سياسة الخصوصية لتطبيق رفيق (Rafeeq) | رفيق'
+const shareCard = [
+  `<meta property="og:title" content="${TITLE}">`,
+  `<meta property="og:description" content="${DESCRIPTION}">`,
+  `<meta property="og:url" content="${CANONICAL}">`,
+  '<meta property="og:type" content="website">',
+  '<meta property="og:locale" content="ar_EG">',
+  `<meta property="og:image" content="${SITE_ORIGIN}/og.jpg">`,
+  '<meta property="og:image:width" content="1200">',
+  '<meta property="og:image:height" content="630">',
+  '<meta name="twitter:card" content="summary_large_image">',
+  `<meta name="twitter:image" content="${SITE_ORIGIN}/og.jpg">`
+].join('')
+
+const strip = html => html
+  .replace(/<meta name="description" content="[^"]*">/g, '')
+  .replace(/<link rel="canonical" href="[^"]*">/g, '')
+  .replace(/<meta property="og:[^>]*>/g, '')
+  .replace(/<meta name="twitter:[^>]*>/g, '')
+
 const head = (html) => {
   const description = `<meta name="description" content="${DESCRIPTION}">`
   const canonical = `<link rel="canonical" href="${CANONICAL}">`
-  let out = html.replace(/<meta name="description" content="[^"]*">/g, '').replace(/<link rel="canonical" href="[^"]*">/g, '')
+  const out = strip(html)
   const title = out.match(/<title>[^<]*<\/title>/)
   if (!title) throw new Error('privacy page has no <title> to anchor the head on')
-  return out.replace(title[0], title[0] + description + canonical)
+  return out.replace(title[0], title[0] + description + canonical + shareCard)
 }
 
 const before = readFileSync(source, 'utf8')
@@ -35,9 +58,9 @@ if (after === before) {
   console.log('privacy head already current')
 } else {
   // The body must come through byte for byte: strip the two tags from both sides and compare.
-  const bodyOf = html => html.replace(/<meta name="description" content="[^"]*">/g, '').replace(/<link rel="canonical" href="[^"]*">/g, '')
+  const bodyOf = strip
   if (bodyOf(after) !== bodyOf(before)) throw new Error('the policy body changed; refusing to write')
   mkdirSync(path.dirname(target), { recursive: true })
   writeFileSync(target, after)
-  console.log('privacy head written: description + canonical, body untouched')
+  console.log('privacy head written: description + canonical + share card, body untouched')
 }
