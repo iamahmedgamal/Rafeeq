@@ -56,3 +56,44 @@ test('the screen publishes the cart once, and clears it after the publication la
   assert.match(screen, /!dirty && !cart\.length/, 'leaving the screen with a cart does not ask')
   assert.doesNotMatch(screen, /onClick=\{save\}/, 'the single-item save button is back')
 })
+
+ // Exercise the actual handler bodies with isolated state/validation collaborators.
+test('cart handler rejects invalid and empty entries before touching draft state; valid entry queues', async () => {
+  const { readFileSync } = await import('node:fs')
+  const screen = readFileSync(new URL('../src/admin/AdminAppContent.jsx', import.meta.url), 'utf8')
+  const handler = screen.slice(screen.indexOf('  const addToCart = () => {'), screen.indexOf('  const reviewCart ='))
+  const row = { serviceId: 'passport', variantId: 'normal', base: { name: 'old', docs: [], steps: [] } }
+  let queued = 0, message = ''
+  const bindings = {
+    target: row, editable: [row], pick: 'passport/normal',
+    form: { name: 'new', docs: '', steps: '', note: '', sourceUrl: 'invalid', sourceDate: '' },
+    items: [], upsertContentItem: () => null, at: s => s, setMessage: s => { message = s },
+    cart: [], setCart: () => { queued++ }, setDirty: () => {}, itemTitle: () => ''
+  }
+  const invoke = values => Function(...Object.keys(values), handler + '\nreturn addToCart()')(...Object.values(values))
+  invoke(bindings)
+  assert.equal(queued, 0)
+  assert.match(message, /المصدر/)
+  invoke({ ...bindings, form: { ...bindings.form, name: 'old' }, upsertContentItem: () => ({}) })
+  assert.equal(queued, 0)
+  assert.match(message, /مفيش تغيير/)
+  invoke({ ...bindings, upsertContentItem: () => ({}) })
+  assert.equal(queued, 1)
+  assert.match(screen, /useAdminDraftProtection\(dirty \|\| cart.length > 0, busy\)/)
+})
+
+test('cart review never opens a partial publication', async () => {
+  const { readFileSync } = await import('node:fs')
+  const screen = readFileSync(new URL('../src/admin/AdminAppContent.jsx', import.meta.url), 'utf8')
+  const handler = screen.slice(screen.indexOf('  const reviewCart = () => {'), screen.indexOf('  const publish ='))
+  let reviews = 0, message = ''
+  const bindings = { cart: [{}, {}], dirty: false, items: [], at: s => s,
+    setMessage: s => { message = s }, propose: () => { reviews++ },
+    applyContentCart: () => ({ applied: 1, dropped: ['bad'], items: [] }) }
+  const invoke = values => Function(...Object.keys(values), handler + '\nreturn reviewCart()')(...Object.values(values))
+  invoke(bindings)
+  assert.equal(reviews, 0)
+  assert.match(message, /مش صالحة/)
+  invoke({ ...bindings, applyContentCart: () => ({ applied: 2, dropped: [], items: [{}, {}] }) })
+  assert.equal(reviews, 1)
+})
