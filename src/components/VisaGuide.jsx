@@ -20,6 +20,9 @@ const KIND = lang => ({ official: trEn('رسمي', lang), 'official-listing': tr
 
 import SourcesLink from './SourcesLink'
 
+// Per-line citations stay off this screen on purpose: the reading flow keeps one «المصادر» control at the bottom that
+// opens the sources page (see tests/appReviewPresentation.test.mjs). The calls below are kept so the place each
+// citation belongs is named in the code; this component draws nothing by design.
 function Srcs() { return null }
 
 function Block({ title, children }) {
@@ -115,8 +118,10 @@ export default function VisaGuide({ initialCountry = '', lang = 'ar' }) {
         {contact && <Block title={trEn('بيانات البعثة في القاهرة', lang)}>
           <p>{contact.address}</p>
           {telHref(contact.phone)&&<p>{trEn('التليفون:', lang)} <a href={telHref(contact.phone)} className="font-bold text-brand underline"><bdi dir="ltr">{contact.phone}</bdi></a></p>}
-          <p>{trEn('البريد:', lang)} <a href={'mailto:'+contact.email} className="break-all font-bold text-brand underline"><bdi dir="ltr">{contact.email}</bdi></a></p>
-          <p>{contact.days} · {contact.appointmentHours.map((hours,i)=><span key={hours}>{i>0&&' · '}<bdi dir="ltr" className="whitespace-nowrap">{hours}</bdi></span>)}</p>
+          {contact.email && <p>{trEn('البريد:', lang)} <a href={'mailto:'+contact.email} className="break-all font-bold text-brand underline"><bdi dir="ltr">{contact.email}</bdi></a></p>}
+          {/* A record without hours, or without days, prints the parts it has: the map over a missing array used to throw
+              inside render and take the whole screen to the error boundary. */}
+          {(contact.days || contact.appointmentHours?.length) ? <p>{contact.days}{contact.days && contact.appointmentHours?.length ? ' · ' : ''}{(contact.appointmentHours || []).map((hours,i)=><span key={hours}>{i>0&&' · '}<bdi dir="ltr" className="whitespace-nowrap">{hours}</bdi></span>)}</p> : null}
           <p>{contact.note}{!contactOverride?.patch.note&&<Srcs ids={contact.src} byId={byId}/>}</p>{contactOverride&&<ReferenceSource lang={lang} testId="visa-contact-source" item={contactOverride} fields={Object.keys(contactOverride.patch).map(k=>travelFields(lang)[k]||k).join(en?', ':'، ')}/>}
         </Block>}
         {!!costRows.length && <Block title={trEn('التكلفة', lang)}>{costRows.map((c, i) => <div key={i}><b>{c.label}:</b> {c.unknown||c.state==='unknown'?(c.amount&&c.amount!=='غير متاح'?c.amount:trEn('الرسوم مش مؤكدة عندنا؛ اتأكد من الجهة الرسمية قبل الدفع.', lang)):c.amount}{c.state&&c.state!=='unknown'&&<span className="ms-1 text-amber-800 dark:text-amber-200"> · {VISA_COST_STATES[c.state]}</span>}{c.kind ? ' (' + ({ base: trEn('رسم أساسي، مش الإجمالي', lang), appointment: trEn('رسم موعد، مش تكلفة الفحص', lang), extra: trEn('رسم إضافي', lang), total: practical?.patch.costs?trEn('إجمالي مذكور بالمصدر، مش محسوب', lang):trEn('الإجمالي', lang), other:trEn('أخرى', lang) }[c.kind] || c.kind) + ')' : ''}{c.note&&<details className="text-xs"><summary className="cursor-pointer">{trEn('تفاصيل الرسم ومصدره', lang)}</summary>{String(c.note).split('\n').map((line,j)=><span key={j} className="mt-1 block">{line}</span>)}</details>}</div>)}</Block>}

@@ -174,3 +174,36 @@ test('the fingerprint button says what it now does', () => {
   assert.doesNotMatch(mirrorTest, /assert\.equal\(pairs\.length, Object\.keys\(EN_VAULT\)\.length\)/)
   assert.match(mirrorTest, /const missing = Object\.keys\(EN_VAULT\)\.filter\(ar => !native\.has\(ar\)\)/)
 })
+
+// The second review's P1s, second slice.
+const prices = read('../src/components/TransportPrices.jsx')
+const sourcesPage = read('../src/components/SourcesPage.jsx')
+const visa = read('../src/components/VisaGuide.jsx')
+test('a failed transport index read can be retried by reopening the section', () => {
+  assert.match(prices, /const load=async e=>\{if\(!e\.target\.open\|\|index\)return\s*\n\s*setErr\(false\)/)
+})
+test('the offline notice is outside the day label and shows for a single-day index too', () => {
+  const noticeAt = prices.indexOf('data-testid="transport-index-source"')
+  const labelAt = prices.indexOf('{(dates.days||[]).length>1&&<label className="flex items-center gap-2">')
+  assert.ok(noticeAt > 0 && labelAt > 0)
+  assert.ok(noticeAt < labelAt, 'the notice must be drawn before, and outside, the label')
+  const label = prices.slice(labelAt, prices.indexOf('</label>', labelAt))
+  assert.ok(!label.includes('transport-index-source'), 'the notice is not inside the <label>')
+})
+test('one unreadable date cannot take the sources screen down', () => {
+  assert.match(sourcesPage, /const parts = days\.map\(d => arDate\(d\)\)\.filter\(p => typeof p === 'string' && p\.trim\(\)\)/)
+  assert.match(sourcesPage, /const lead = p => \(p\.match\(/)
+  assert.doesNotMatch(sourcesPage, /p\.match\(\/\^\\d\+\/\)\[0\]: p\)/)
+})
+
+test('per-line visa citations stay off the screen by design', () => {
+  // The review read Srcs() returning null as a defect. The code's own gate says the opposite: citations were moved to
+  // one control at the bottom of the screen (tests/appReviewPresentation.test.mjs), so the stub is the decision.
+  assert.match(visa, /function Srcs\(\) \{ return null \}/)
+  assert.ok(read('../tests/appReviewPresentation.test.mjs').includes('Srcs'))
+})
+test('a visa contact without hours or email does not throw', () => {
+  assert.doesNotMatch(visa, /contact\.appointmentHours\.map/)
+  assert.match(visa, /\(contact\.appointmentHours \|\| \[\]\)\.map/)
+  assert.match(visa, /\{contact\.email && <p>/)
+})

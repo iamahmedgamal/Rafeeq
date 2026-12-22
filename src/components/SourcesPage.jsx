@@ -104,10 +104,15 @@ const urlTail = url => {
 
 // «5 و6 ديسمبر 2026»: days in one month share the month and year once; days across months keep their own.
 const joinDays = days => {
-  const parts = days.map(d => arDate(d))
+  // arDate answers with the value it was given when it cannot read it, so a row whose date is missing, numeric or a
+  // Firestore Timestamp arrived here as something that is not a string: `tail` threw on null and `match` threw on a
+  // number, and one bad date in the transit or product data took the whole sources screen to the error boundary.
+  // Only the strings are dates; the rest are dropped, and a day list of nothing prints nothing.
+  const parts = days.map(d => arDate(d)).filter(p => typeof p === 'string' && p.trim())
   const tail = p => p.replace(/^\d+\s*/, '')
+  const lead = p => (p.match(/^\d+/) || [p])[0]
   const last = parts[parts.length - 1]
-  return parts.map((p, i) => (i < parts.length - 1 && tail(p) === tail(last) ? p.match(/^\d+/)[0] : p)).join(' و')
+  return parts.map((p, i) => (i < parts.length - 1 && tail(p) === tail(last) ? lead(p) : p)).join(' و')
 }
 
 function feeSources(service) {
