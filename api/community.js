@@ -250,6 +250,27 @@ export async function canSpeakAsOfficial(base, fsHeaders, user) {
   return perms.community === true
 }
 
+// Speaking as «رفيق» is a write in the app's own voice, and it left no record: afterwards a persona post could not be
+// told from one a member wrote, and the only evidence was the person's own memory. The permission is separate now
+// (canSpeakAsOfficial, above); the trace was still missing, so every persona write carries its own audit row in the same
+// commit as the write itself (Muse P0 #2, 22 Dec 2026). A voice the app used can always be traced to the person who used it.
+export function officialVoiceAudit({ root, by, action, targetId = '', postId = '', room = '' }) {
+  return {
+    currentDocument: { exists: false },
+    update: {
+      name: `${root}/auditLog/${crypto.randomUUID()}`,
+      fields: toFsDoc({
+        by: String(by || ''),
+        action: String(action || ''),
+        targetId: String(targetId || ''),
+        postId: String(postId || ''),
+        room: String(room || ''),
+        ts: new Date().toISOString()
+      })
+    }
+  }
+}
+
 async function isStaffOrOwner(base, fsHeaders, user) {
   const email = user && user.emailVerified ? user.email : ''
   if (!email) return false
@@ -769,6 +790,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // every award, which is exactly why a persona write must not create one.
       const postLedger = memberPointsLedgerWrite({ root: `projects/${sa.project_id}/databases/(default)/documents`, uid: user.uid, delta: postDelta, category: 'interaction', reason: 'نشر مشاركة في المجتمع', refId: postId, actor: user.uid, at: nowIso })
       writes.push(...personalActivityWrites(official, { profileWrite: ownProfileWrite, profileFields: profFields, ledger: postLedger }))
+      // The persona post itself is audited: who spoke as «رفيق», in which room, on which post.
+      if (official) writes.push(officialVoiceAudit({ root: `projects/${sa.project_id}/databases/(default)/documents`, by: user.email, action: 'official_post', targetId: postId, postId, room: String(room || '') }))
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -891,6 +914,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // and points stay out of it.
       const commentLedger = memberPointsLedgerWrite({ root: `projects/${sa.project_id}/databases/(default)/documents`, uid: user.uid, delta: commentDelta, category: 'interaction', reason: 'إضافة تعليق في المجتمع', refId: commentId, actor: user.uid, at: nowIso })
       writes.push(...personalActivityWrites(official, { profileWrite: ownProfileWrite, profileFields: profFields, ledger: commentLedger }))
+      if (official) writes.push(officialVoiceAudit({ root: `projects/${sa.project_id}/databases/(default)/documents`, by: user.email, action: 'official_comment', targetId: commentId, postId }))
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,

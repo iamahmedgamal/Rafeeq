@@ -58,6 +58,9 @@ export const AUDIT_ACTION_LABELS = {
   delete_conversations: 'حذف محادثات',
   delete_item: 'حذف عنصر',
   edit_own_post: 'تعديل بوست',
+  // Speaking as «رفيق»: a write in the app's own voice, recorded with who used it (Muse P0 #2, 22 Dec 2026).
+  official_post: 'نشر باسم رفيق',
+  official_comment: 'تعليق باسم رفيق',
   ended: 'انتهاء',
   fare_review: 'مراجعة أجرة',
   hijri_month_revert: 'تراجع عن شهر هجري',
