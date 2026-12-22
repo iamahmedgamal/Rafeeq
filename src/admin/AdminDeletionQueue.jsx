@@ -111,7 +111,7 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
   }
   return (
     <div className="space-y-4" dir={adminDir(lang)}>
-      <PageHeader title={at('طلبات حذف الحساب')} subtitle={at('الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.')} actions={<Button onClick={load} disabled={loading||!!busy}>{at(loading?'بيتحمّل…':'تحديث من السيرفر')}</Button>} />
+      <PageHeader title={at('طلبات حذف الحساب')} subtitle={at('الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد. اللي بيفضل من السجلات المالية بعد التنفيذ: المبلغ والتاريخ والمنتج بس — من غير رقم إيصال ومن غير أي معرّف للحساب.')} actions={<Button onClick={load} disabled={loading||!!busy}>{at(loading?'بيتحمّل…':'تحديث من السيرفر')}</Button>} />
       {error && <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-12 text-center"><div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold leading-6 text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-200">{error}</div><Button size="sm" onClick={load} disabled={loading}>{at('حاول تاني')}</Button></div>}
       {rows === null && !error && <Skeleton className="h-32 w-full" />}
       {rows?.length > 0 && <Card title={at('الطلبات حسب الحالة')} subtitle={at('من قراءة السيرفر الحالية')}><BarList items={[...Object.entries(STATE_AR).map(([state, label]) => ({ label: at(label), value: rows.filter(r => r.state === state).length })), { label: at('حالة غير معروفة'), value: rows.filter(r => !STATE_AR[r.state]).length }].filter(r => r.value > 0)} total={rows.length} scaleToTotal /></Card>}
@@ -128,7 +128,7 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.state === 'failed' ? 'bg-rose-100 text-rose-700' : 'bg-brand/10 text-brand'}`}>{STATE_AR[r.state] ? at(STATE_AR[r.state]) : at('حالة غير معروفة')}</span>
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            {at('اتطلب')} <bdi>{dayAr(r.requestedAt,lang)}</bdi> {at('من المصدر')} {r.source === 'website' ? at('الموقع') : r.source === 'app' ? at('التطبيق') : at('مش معروف')} · {at('التنفيذ')} <bdi>{dayAr(r.scheduledFor,lang)}</bdi>{remaining(r.scheduledFor) ? ` (${remaining(r.scheduledFor)})` : ''} · {at('الخزنة على درايف:')} {r.vaultDecision === 'delete' ? at('امسح المجلد') : r.vaultDecision === 'keep' ? at('سيبه') : at('مش معروف')}
+            {at('اتطلب')} <bdi>{dayAr(r.requestedAt,lang)}</bdi> {at('من المصدر')} {r.source === 'website' ? at('الموقع') : r.source === 'app' ? at('التطبيق') : at('مش معروف')} · {at('التنفيذ')} <bdi>{dayAr(r.scheduledFor,lang)}</bdi>{remaining(r.scheduledFor) ? ` (${remaining(r.scheduledFor)})` : ''}
             {r.attempts > 0 && at(' · محاولات: {n}',{n:r.attempts})}
             {r.state === 'failed' && r.lastError && at(' · آخر خطأ: {error}',{error:r.lastError})}
           </p>

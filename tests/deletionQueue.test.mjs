@@ -40,13 +40,16 @@ function harness() {
   return { docs, call }
 }
 
-test('request records a 7-day queue entry, default vault keep, and is idempotent', async () => {
+test('request records a 7-day queue entry, no vault choice, and is idempotent', async () => {
   const h = harness()
   const r = await h.call({ action: 'request_deletion', confirm: true, source: 'website' })
   assert.equal(r.code, 200)
   assert.equal(r.body.request.state, 'requested')
   assert.equal(r.body.request.scheduledFor, '2026-12-19T00:00:00.000Z')
-  assert.equal(r.body.request.vaultDecision, 'keep')
+  // 22 Dec 2026 (Ahmed): the request used to record keep|delete for the encrypted copy and nothing read it. The
+  // cloud copy is deleted either way, and a backup in the person's own Drive is theirs to delete. So the field is
+  // gone rather than promised; what the pages and the app say carries the truth now.
+  assert.equal('vaultDecision' in r.body.request, false, 'no vault choice is recorded, because none is honoured')
   assert.equal(r.body.request.source, 'website')
   const again = await h.call({ action: 'request_deletion', confirm: true })
   assert.equal(again.body.existing, true)

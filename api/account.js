@@ -150,8 +150,8 @@ function auditWrite(root, fields, nowIso) {
 }
 function publicRequest(data) {
   if (!data) return null
-  const { uid, email, name, requestedAt, scheduledFor, state, source, vaultDecision, attempts, lastError, remindedAt, executedAt, executedBy, cancelledAt, lastAttemptAt } = data
-  return { uid, email, name: typeof name === 'string' ? name.slice(0, 80) : '', requestedAt, scheduledFor, state, source, vaultDecision, attempts: attempts || 0, lastError: lastError || '', remindedAt: remindedAt || '', executedAt: executedAt || '', executedBy: executedBy || '', cancelledAt: cancelledAt || '', lastAttemptAt: lastAttemptAt || '' }
+  const { uid, email, name, requestedAt, scheduledFor, state, source, attempts, lastError, remindedAt, executedAt, executedBy, cancelledAt, lastAttemptAt } = data
+  return { uid, email, name: typeof name === 'string' ? name.slice(0, 80) : '', requestedAt, scheduledFor, state, source, attempts: attempts || 0, lastError: lastError || '', remindedAt: remindedAt || '', executedAt: executedAt || '', executedBy: executedBy || '', cancelledAt: cancelledAt || '', lastAttemptAt: lastAttemptAt || '' }
 }
 
 // Data first, Auth last; every write is idempotent so a retry continues where a partial run stopped.
@@ -491,7 +491,9 @@ return async function handler(req, res) {
       uid, email: user.email || '', requestedAt: nowIso,
       scheduledFor: new Date(now.getTime() + DELETION_DELAY_MS).toISOString(),
       state: 'requested', source: req.body?.source === 'website' ? 'website' : 'app',
-      vaultDecision: req.body?.vaultDecision === 'delete' ? 'delete' : 'keep',
+      // No vaultDecision: the request used to record keep|delete for the encrypted copy, and nothing read it.
+      // The cloud copy under users/{uid} is deleted in both cases (executeDeletion), and the backup in the
+      // person's own Drive is theirs - the server has no access to it. The pages and the app say so instead.
       attempts: 0, lastError: '', remindedAt: '', executedAt: '', executedBy: '', cancelledAt: '', lastAttemptAt: ''
     }
     const write = existing

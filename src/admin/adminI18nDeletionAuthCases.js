@@ -15,6 +15,7 @@ export const ADMIN_EN_DELETION_AUTH_CASES = {
   'التنفيذ': 'execution',
   'الخزنة على درايف:': 'Vault on Drive:',
   'الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.': 'Request executes automatically 7 days after recording. You can cancel before, no early execution or approval step because request itself is confirmation.',
+  'الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد. اللي بيفضل من السجلات المالية بعد التنفيذ: المبلغ والتاريخ والمنتج بس — من غير رقم إيصال ومن غير أي معرّف للحساب.': 'Request executes automatically 7 days after recording. You can cancel before, no early execution or approval step because the request is itself the confirmation. What stays from the financial records after execution: the amount, the date and the product only - no receipt number and no account identifier.',
   'الطلب ما اتنفذش': 'Request was not executed',
   'الطلبات حسب الحالة': 'Requests by state',
   'الموقع': 'the website',

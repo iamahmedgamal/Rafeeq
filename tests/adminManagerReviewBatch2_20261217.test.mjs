@@ -59,7 +59,9 @@ test('users/staff/owners: missing points are unread, Arabic summary is not LTR, 
 
 test('deletion queue: confirm names the account, unknowns stay unknown, minutes are not "0 hours"', () => {
   assert.ok(deletions.includes('personLine(row, names, lang)'), 'confirm names the person')
-  assert.ok(deletions.includes("r.vaultDecision === 'keep'"), 'vault decision is not guessed')
+  // 22 Dec 2026 (Ahmed): the queue used to print «الخزنة على درايف: امسح المجلد / سيبه» for a choice no code
+  // executes. It must not come back without a path that honours it.
+  assert.ok(!deletions.includes('vaultDecision'), 'the queue promises no vault choice it cannot carry out')
   assert.ok(deletions.includes("at('بعد {m} دقيقة'"), 'under an hour reads in minutes')
   assert.ok(deletions.includes("label: at('حالة غير معروفة')"), 'unknown states count in the bar total')
 })

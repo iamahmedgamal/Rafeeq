@@ -871,7 +871,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
     if(delBusy)return
     setDelBusy(true);setDelOpen(false);setCMsg(en?'Registering your deletion request…':homeProfileText(lang, "جاري تسجيل طلب حذف الحساب…"))
     try{
-      const result=await accountDeletionApi('request_deletion',{confirm:true,source:'app',vaultDecision:'keep'})
+      const result=await accountDeletionApi('request_deletion',{confirm:true,source:'app'})
       setDelReq(result.request||null)
       const when=deletionDate(result.request?.scheduledFor)
       setCMsg(en?`Deletion request registered. Your account will be deleted automatically on ${when}. You can cancel before then.`:homeProfileText(lang, "اتسجل طلب الحذف. حسابك هيتحذف أوتوماتيك يوم {when}، وتقدر تلغي الطلب قبل المعاد ده.", {when}))
