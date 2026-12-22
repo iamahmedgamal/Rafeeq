@@ -1,0 +1,163 @@
+# The daily transport snapshot, unattended: read tomorrow's trains and buses, check them, publish them.
+#
+# Why this file exists: on 22 December 2026 the index still carried 21 December at 07:00 while the app was open, and
+# 23 December had no trains at all until a person noticed at 13:15 and asked for a read. Nothing was broken; there was
+# simply no clock. A day of prices that exists only when someone remembers is a day that goes missing.
+#
+# What it does, in order, every night:
+#   1. reads tomorrow's trains from ENR (recipes/trains_set_from_enr.py, ~7-18 minutes measured);
+#   2. reads tomorrow's buses from the operators (scripts/refresh-transport-prices.mjs, ~65-90 minutes measured);
+#   3. merges the train set into the index through scripts/merge-train-set.mjs - no field is written by hand;
+#   4. runs scripts/check-transport-snapshot.mjs and publishes to main only if the check passed. The app bundle is not
+#      touched here: the build makes it from public/data, and a nightly job that rewrote it would change the next APK
+#      silently.
+#
+# The failure path is the point of the file. A step that fails fails the run, main keeps the last good snapshot, and a
+# step at the end opens an issue naming the day and linking the run. A cron that publishes broken data, or that fails
+# where nobody looks, is worse than no cron.
+#
+# 00:30 UTC is 02:30 in Cairo in winter (UTC+2) and 03:30 in summer (UTC+3): after midnight and before the morning in
+# both seasons. The bus read takes an hour and a half, so a 02:30 start still finishes before people open the app.
+name: transport daily
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# The same group as the manual run (transport-refresh.yml) on purpose: both rewrite the same index and the same chunk
+# files, and two of them at once would race on main. The lock means one at a time, and the later one waits.
+concurrency:
+  group: transport-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # The two reads measure 7-18 and 65-90 minutes. A cap of its own means a stalled read is a failed run that says so,
+    # instead of a job GitHub kills at six hours after the last checkpoint.
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Who is committing
+        # Before the reads, not after: the bus read checkpoints its progress with a commit after every operator.
+        run: |
+          set -euo pipefail
+          git config user.name "rafeeq transport"
+          git config user.email "transport@rafeeq.local"
+
+      - name: Which day this run is for
+        id: dates
+        # D+1 and D in Cairo, from the module the reads themselves use, so a DST edge cannot land the run on the wrong
+        # day. ENR only sells a train that still has seats, so a day read on the day itself has lost every departure
+        # that sold out: every run reads tomorrow.
+        run: |
+          set -euo pipefail
+          node -e "
+          import(process.cwd() + '/scripts/transport-date.mjs').then(m => {
+            const travel = m.cairoTomorrow()
+            const pass = m.cairoTomorrow(new Date(Date.now() - 24 * 60 * 60 * 1000))
+            console.log('travel=' + travel)
+            console.log('pass=' + pass)
+          })
+          " >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      - name: Read the trains for tomorrow
+        run: |
+          set -euo pipefail
+          python3 recipes/trains_set_from_enr.py --repo . \
+            --travel-date "${{ steps.dates.outputs.travel }}" \
+            --pass-date "${{ steps.dates.outputs.pass }}" \
+            --cache /tmp/enr-cache.jsonl --workers 20
+
+      - name: Read the buses for tomorrow
+        # A refusal from an operator stops the read and exits non-zero, so this step fails instead of reporting a day it
+        # only half read. What was read is checkpointed to transport-data before the failure.
+        run: |
+          set -euo pipefail
+          node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}"
+
+      - name: Merge the train set into the index
+        # The set, the header, both dated copies and the notes all come from the read's own summary through the repo's
+        # own builders; nothing here types a date or a count.
+        run: |
+          set -euo pipefail
+          node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}"
+
+      - name: Check the snapshot before anything is published
+        # The gate. It verifies every named file against its sha256, every row count, the dates, the two copies of each
+        # day, and the window each set claims. A snapshot that fails here is never committed and never published.
+        run: node scripts/check-transport-snapshot.mjs --against HEAD
+
+      - name: Commit the snapshot to the transport-data branch
+        id: snapshot
+        run: |
+          set -euo pipefail
+          # public/data only: the app bundle is built from it by `npm run build:full` (which runs sync-bundle-transport),
+          # and a nightly job that also rewrote src/data would change what the next APK ships without anyone asking.
+          git add public/data/transport-prices.index.json public/data/transportPrices
+          if git diff --cached --quiet; then
+            echo "The snapshot did not change; nothing to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)"
+          # This one branch stays a single reviewable snapshot instead of a pile of daily commits.
+          git push --force origin HEAD:refs/heads/transport-data
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "::notice::Committed to transport-data."
+
+      - name: Publish to main
+        # Reached only when every earlier step exited 0, and the check is one of them. main is moved forward, never
+        # forced: if a person pushed while this run was reading, the run stops and leaves its snapshot on
+        # transport-data for a human merge instead of overwriting that person's work.
+        if: steps.snapshot.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::warning::main moved during this run. The snapshot stays on transport-data for a person to merge."
+            exit 0
+          fi
+          git push origin HEAD:main
+          echo "::notice::Published to main; the site deploys from there."
+
+      - name: Say it out loud when the run failed
+        # A failed scheduled run notifies nobody by default beyond the repository owner's email, and this job can fail
+        # at 03:00 while everyone is asleep. The issue is the record that the day was lost, with the run that shows why.
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day="${{ steps.dates.outputs.travel }}"
+          [ -n "$day" ] || day="unknown day"
+          title="transport daily failed for $day"
+          body="$(printf '%s\n' \
+            "The nightly transport run failed, so $day was not published and main still carries the previous snapshot." \
+            "" \
+            "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            "- travel date this run was for: $day" \
+            "- nothing was pushed to main by this run" \
+            "" \
+            "Re-run the workflow once the cause is clear, or run the read by hand; the site keeps serving the last good day in the meantime.")"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
