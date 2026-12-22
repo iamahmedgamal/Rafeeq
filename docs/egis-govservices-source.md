@@ -56,3 +56,12 @@ Four more rows had two or more candidates in the same governorate and were left 
 - **CAPMAS**: boundary and census maps, no facility points.
 - **egyptgas.com.eg**: the branch page renders a Google map, but the markers arrive through an
   ASP.NET postback per governorate; a direct request returns the page with no markers.
+
+## Axis order: read the attributes, not the geometry
+
+The point layers return **`geometry.x`/`geometry.y` in swapped order** relative to the
+attributes: for every feature checked, `geometry.x` equals `Latitude` and `geometry.y` equals
+`Longitude`. The `Latitude`/`Longitude` attribute fields are the correct pair (Alexandria
+returns `Latitude 31.19`, `Longitude 29.92`). Nine points were first written from the geometry
+and came out transposed; they were corrected on 22 Dec 2026 from the attribute fields and each
+one now falls inside its own governorate.
