@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-22T06:40:45.095Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 1082,
-     "total": 1082,
+     "rows": 1127,
+     "total": 1127,
      "origins": [
       {
        "origin": "المطار",
@@ -1136,6 +1136,36 @@
        "file": "bus-1223-go-bus-22.json",
        "rows": 15,
        "operator": "Go Bus"
+      },
+      {
+       "origin": "سفاجا",
+       "file": "bus-1223-go-bus-23.json",
+       "rows": 11,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "مرسى علم",
+       "file": "bus-1223-go-bus-24.json",
+       "rows": 7,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "بورتو السخنة",
+       "file": "bus-1223-go-bus-25.json",
+       "rows": 11,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "بورتو ساوث بيتش",
+       "file": "bus-1223-go-bus-26.json",
+       "rows": 8,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "كانكون",
+       "file": "bus-1223-go-bus-27.json",
+       "rows": 8,
+       "operator": "Go Bus"
       }
      ]
     }
@@ -1471,7 +1501,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 674,
+     "rows": 719,
      "at": "2026-12-22T06:40:45.095Z",
      "done": false
     }
@@ -2015,7 +2045,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 2491,
+  "total": 2536,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2740,8 +2770,8 @@
     "readStartedAt": "2026-12-22T06:40:45.095Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 1082,
-    "total": 1082,
+    "rows": 1127,
+    "total": 1127,
     "origins": [
      {
       "origin": "المطار",
@@ -3119,6 +3149,36 @@
       "origin": "مرسى مطروح",
       "file": "bus-1223-go-bus-22.json",
       "rows": 15,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "سفاجا",
+      "file": "bus-1223-go-bus-23.json",
+      "rows": 11,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "مرسى علم",
+      "file": "bus-1223-go-bus-24.json",
+      "rows": 7,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "بورتو السخنة",
+      "file": "bus-1223-go-bus-25.json",
+      "rows": 11,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "بورتو ساوث بيتش",
+      "file": "bus-1223-go-bus-26.json",
+      "rows": 8,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "كانكون",
+      "file": "bus-1223-go-bus-27.json",
+      "rows": 8,
       "operator": "Go Bus"
      }
     ]
