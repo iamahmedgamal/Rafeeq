@@ -20,10 +20,10 @@
   "minyaNote": "المنيا→القاهرة: 7 صفوف أُضيفت بعد قراءة واحدة في 2026-12-05 عبر المتصفح لاستعلام Distribusion نفسه (لا عبر المسار المجمّع الذي كان يكرر نفسه). القراءة أعادت 70 وصلة، 10 لكل زوج، من 00:00 إلى 23:30، كلها FARE-1، ولا وصلة منتهية. الصفوف موضوعة في ملف المنيا الموجود أصلًا bus-19.json لا في ملف جديد، لأن المنيا كانت لها نقطة قيام واحدة في القائمة؛ ملف جديد كان سيُظهر المنيا مرتين في القائمة. وحدات السعر فُحصت قبل الكتابة: أرقام Distribusion تصل بالقرش وتُقسم على 100 كما في priceUnitNote، والدليل من البيانات نفسها أن زوج القاهرة→المنيا سمالوط يحمل 323.56 والرقم الخام المقروء له 32356. أسماء المحطات مأخوذة من صفوف الاتجاه المعاكس في البيانات (نفس أكواد المحطات)، لا من تخمين، والدرجة 5stars من FARE-1.",
   "sets": {
    "buses": {
-    "travelDate": "2026-12-22",
-    "fetchedAt": "2026-12-21",
-    "fetchedFrom": "2026-12-21",
-    "fetchedTo": "2026-12-21"
+    "travelDate": "2026-12-23",
+    "fetchedAt": "2026-12-22",
+    "fetchedFrom": "2026-12-22",
+    "fetchedTo": "2026-12-22"
    },
    "trains": {
     "travelDate": "2026-12-22",
@@ -754,10 +754,10 @@
      "fetchedFrom": "2026-12-22",
      "fetchedTo": "2026-12-22",
      "readStartedAt": "2026-12-22T06:40:45.095Z",
-     "readFinishedAt": "",
-     "complete": false,
-     "rows": 1338,
-     "total": 1338,
+     "readFinishedAt": "2026-12-22T08:06:49.258Z",
+     "complete": true,
+     "rows": 1417,
+     "total": 1417,
      "origins": [
       {
        "origin": "المطار",
@@ -1298,6 +1298,66 @@
        "file": "bus-1223-go-bus-49.json",
        "rows": 14,
        "operator": "Go Bus"
+      },
+      {
+       "origin": "بورسعيد وسط البلد",
+       "file": "bus-1223-go-bus-50.json",
+       "rows": 18,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "بورسعيد",
+       "file": "bus-1223-go-bus-51.json",
+       "rows": 3,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "قرية الجونة",
+       "file": "bus-1223-go-bus-52.json",
+       "rows": 35,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "qulalli",
+       "file": "bus-1223-high-jet-01.json",
+       "rows": 3,
+       "operator": "High Jet"
+      },
+      {
+       "origin": "ahmed helmi",
+       "file": "bus-1223-high-jet-02.json",
+       "rows": 3,
+       "operator": "High Jet"
+      },
+      {
+       "origin": "nasr city",
+       "file": "bus-1223-high-jet-03.json",
+       "rows": 3,
+       "operator": "High Jet"
+      },
+      {
+       "origin": "ghareb",
+       "file": "bus-1223-high-jet-04.json",
+       "rows": 2,
+       "operator": "High Jet"
+      },
+      {
+       "origin": "القاهرة",
+       "file": "bus-1223-blue-bus-01.json",
+       "rows": 3,
+       "operator": "Blue Bus"
+      },
+      {
+       "origin": "الإسكندرية",
+       "file": "bus-1223-blue-bus-02.json",
+       "rows": 5,
+       "operator": "Blue Bus"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1223-blue-bus-03.json",
+       "rows": 4,
+       "operator": "Blue Bus"
       }
      ]
     }
@@ -1594,8 +1654,8 @@
   },
   "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-22, 2026-12-23) ومجموعة قطارات لكل يوم سفر (2026-12-22). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
-  "travelDateBuses": "2026-12-22",
-  "fetchedAtBuses": "2026-12-21",
+  "travelDateBuses": "2026-12-23",
+  "fetchedAtBuses": "2026-12-22",
   "travelDateTrains": "2026-12-22",
   "fetchedAtTrains": "2026-12-21",
   "primumNote": "PRIMUM VIP: class 1087711519230591973, operator string «PRI VIP» (localization ar PRI VIP / en PRIMUM), created 2025-08-19, 461 rows on trains 2011, 996, 2010, 997, 1091, 1092, 905, 916, fares 150-700 EGP. The label is the operator's own and is not translated. HYPOTHESIS (unproven): the 454 rows dropped from the 2026-12-02 export as an unnamed ENR class are these same rows, which would make this a filter we got wrong rather than a class we never saw. Evidence: 454 dropped then against 461 now, same 8 trains, and the class carries a name in today's payload. What would settle it: the raw 2026-12-02 API payloads. Source panel line: «فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19».",
@@ -1633,9 +1693,19 @@
      "done": true
     },
     "gobus": {
-     "rows": 930,
+     "rows": 986,
      "at": "2026-12-22T06:40:45.095Z",
-     "done": false
+     "done": true
+    },
+    "highjet": {
+     "rows": 11,
+     "at": "2026-12-22T06:40:45.095Z",
+     "done": true
+    },
+    "bluebus": {
+     "rows": 12,
+     "at": "2026-12-22T06:40:45.095Z",
+     "done": true
     }
    }
   }
@@ -2177,7 +2247,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 2747,
+  "total": 2826,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2900,10 +2970,10 @@
     "fetchedFrom": "2026-12-22",
     "fetchedTo": "2026-12-22",
     "readStartedAt": "2026-12-22T06:40:45.095Z",
-    "readFinishedAt": "",
-    "complete": false,
-    "rows": 1338,
-    "total": 1338,
+    "readFinishedAt": "2026-12-22T08:06:49.258Z",
+    "complete": true,
+    "rows": 1417,
+    "total": 1417,
     "origins": [
      {
       "origin": "المطار",
@@ -3444,6 +3514,66 @@
       "file": "bus-1223-go-bus-49.json",
       "rows": 14,
       "operator": "Go Bus"
+     },
+     {
+      "origin": "بورسعيد وسط البلد",
+      "file": "bus-1223-go-bus-50.json",
+      "rows": 18,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-1223-go-bus-51.json",
+      "rows": 3,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "قرية الجونة",
+      "file": "bus-1223-go-bus-52.json",
+      "rows": 35,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "qulalli",
+      "file": "bus-1223-high-jet-01.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "ahmed helmi",
+      "file": "bus-1223-high-jet-02.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "nasr city",
+      "file": "bus-1223-high-jet-03.json",
+      "rows": 3,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "ghareb",
+      "file": "bus-1223-high-jet-04.json",
+      "rows": 2,
+      "operator": "High Jet"
+     },
+     {
+      "origin": "القاهرة",
+      "file": "bus-1223-blue-bus-01.json",
+      "rows": 3,
+      "operator": "Blue Bus"
+     },
+     {
+      "origin": "الإسكندرية",
+      "file": "bus-1223-blue-bus-02.json",
+      "rows": 5,
+      "operator": "Blue Bus"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1223-blue-bus-03.json",
+      "rows": 4,
+      "operator": "Blue Bus"
      }
     ]
    }
