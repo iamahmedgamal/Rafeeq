@@ -39,12 +39,32 @@ export function prayerInstant(dateKey, time, timezone = deviceTimeZone()) {
   } catch { return null }
 }
 
+// Minutes on the day's own clock, or null when the value is not a time this file can read.
+const dayMinutes = value => {
+  const match = String(value || '').match(/^(\d{1,2}):([0-5]\d)/)
+  if (!match) return null
+  const hour = Number(match[1])
+  if (hour > 47) return null
+  return hour * 60 + Number(match[2])
+}
+
 // `limit` is how many upcoming days to return. Seven is the default the screens use; the notification
 // scheduler asks for a longer horizon (see PRAYER_HORIZON_DAYS in utils/notificationPrefs.js).
+//
+// A day ends at 23:59 as it always has - this is the DISPLAY rule, so dropping today's card at Isha time would
+// blank the times screen every evening - or at its own last time when that is later: a high-latitude day can
+// carry Maghrib or Isha like 24:30, a real time on the next morning, and closing the day at 23:59 hid that Isha
+// while it was still ahead. (Native fix/prayer-sync 83cd0fb, same rule on both sides.)
 export function upcomingPrayerDays(days, now = new Date(), limit = 7) {
   const keep = Number.isSafeInteger(limit) && limit > 0 ? limit : 7
   return (Array.isArray(days) ? days : []).filter(day => {
-    const end = prayerInstant(day.dateKey, '23:59', day.timezone)
+    const last = Math.max(0, ...Object.values(day?.timings || {}).map(dayMinutes).filter(v => v !== null))
+    const endMinutes = Math.max(last, 23 * 60 + 59)
+    const end = prayerInstant(
+      day.dateKey,
+      `${String(Math.floor(endMinutes / 60)).padStart(2, '0')}:${String(endMinutes % 60).padStart(2, '0')}`,
+      day.timezone,
+    )
     return end && end > now
   }).sort((a,b)=>a.dateKey.localeCompare(b.dateKey)).slice(0,keep)
 }
