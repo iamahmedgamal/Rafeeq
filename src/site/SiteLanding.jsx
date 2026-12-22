@@ -6,7 +6,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpLeft, BookOpen, Check, ChevronDown, Download, Heart, Landmark, ShieldCheck, Train, Users, Wallet, X } from 'lucide-react'
-import { doc, getDoc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
+import { doc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { downloadOnce, eventDocId, eventMeta, forgetDownloadClick } from '../utils/eventMeta.js'
 import { APK_URL } from '../config'
@@ -218,7 +218,17 @@ export default function SiteLanding() {
     // so a visitor within the hour is answered from the device copy instead of two reads from the free tier.
     const cachedCfg = readCachedSiteDoc(SITE_CFG_KEY)
     if (cachedCfg) { const x = siteSettingsFrom(cachedCfg); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })) }
-    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = siteSettingsFrom(d.data()); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
+    // A cold visit reads the site's own copy from the edge-cached endpoint, not from Firestore in the browser: the
+    // document is the same, the round trip is one the edge answers instead of the free tier, and the visitor does not
+    // wait on a database connection before the real copy replaces the defaults.
+    if (!cachedCfg) fetch(apiUrl('/api/account?action=site_settings'), { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(payload => {
+        const x = siteSettingsFrom(payload?.settings)
+        if (!Object.keys(x).length) return
+        setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL }))
+        writeCachedSiteDoc(SITE_CFG_KEY, x)
+      }).catch(() => {})
     return()=>controller.abort()
   }, [])
   useEffect(() => {

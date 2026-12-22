@@ -10,7 +10,7 @@ import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
 import { handleStatsSnapshot, handleStatsSummary } from '../server/_statsSnapshot.js'
 import { handleAndroidRelease } from '../server/_androidRelease.js'
-import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handlePublishPacks, handlePackPreview, handleAppUpdate } from '../server/_packs.js'
+import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handlePublishPacks, handlePackPreview, handleAppUpdate, handleSiteSettings } from '../server/_packs.js'
 import { handleHijriMonths } from '../server/_hijriMonthsApi.js'
 import { handleNotificationTemplates } from '../server/_notificationTemplatesApi.js'
 import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, verifyUserToken } from '../server/_firebaseAdmin.js'
@@ -280,12 +280,13 @@ return async function handler(req, res) {
   const releaseAccess = packAccess(serviceAccount, accessToken)
   if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, releaseAccess || {})
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
-  if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update'].includes(req.query?.action)) {
+  if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update', 'site_settings'].includes(req.query?.action)) {
     const access = packAccess(serviceAccount, accessToken)
     if (!access) return res.status(503).json({ error: 'service_unavailable' })
     if (req.query.action === 'pack_manifest') return handlePackManifest(req, res, access)
     if (req.query.action === 'pack') return handlePack(req, res, access)
     if (req.query.action === 'app_update') return handleAppUpdate(req, res, access)
+    if (req.query.action === 'site_settings') return handleSiteSettings(req, res, access)
     return handleLiveControl(req, res, access)
   }
   if (req.method === 'GET' && typeof req.query?.action === 'string' && req.query.action.startsWith('hijri_')) return handleHijriMonths(req, res)

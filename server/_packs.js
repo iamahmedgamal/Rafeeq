@@ -327,6 +327,35 @@ export async function handleAppUpdate(req, res, { readDoc, now = () => new Date(
   return sendJson(req, res, buildAppUpdate(data, now()), { seconds: APP_UPDATE_CACHE_SECONDS })
 }
 
+// The landing page's copy and links live in the same settings/app document the update card reads. On a cold visit the
+// page read that document straight from the browser, so a first-time visitor waited on a Firestore round trip before
+// the real copy replaced the built-in defaults. This serves the same fields through the edge-cached read path the other
+// public reads use, and it serves only the fields the site reads: the document also carries admin settings that are
+// none of a visitor's business (22 Dec 2026).
+export const SITE_SETTINGS_CACHE_SECONDS = 300
+export const SITE_SETTING_FIELDS = Object.freeze([
+  'apkUrl', 'playStoreUrl', 'playStoreEnabled',
+  'fbUrl', 'igUrl', 'ttUrl', 'ytUrl', 'threadsUrl', 'xUrl',
+  'landingShowFaq', 'landingShowSupport', 'customFaqs', 'supportInstapayUrl', 'supportPaypalUrl',
+  'landingTitle', 'landingSubtitle', 'landingCta', 'landingNotice', 'landingBadge',
+  'landingTitleEn', 'landingSubtitleEn', 'landingCtaEn', 'landingNoticeEn', 'landingBadgeEn'
+])
+
+export function pickSiteSettings(document) {
+  const source = document && typeof document === 'object' ? document : {}
+  return Object.fromEntries(SITE_SETTING_FIELDS.filter(key => Object.hasOwn(source, key)).map(key => [key, source[key]]))
+}
+
+export async function handleSiteSettings(req, res, { readDoc } = {}) {
+  if (!readDoc) return readFailure(res)
+  let doc
+  try { doc = await readDoc('settings/app') } catch { return readFailure(res) }
+  // A document that is not there yet is not an error: the page falls back to its built-in copy.
+  if (doc && doc.ok === false && doc.status !== 404) return readFailure(res)
+  const data = doc && doc.ok === true && doc.data ? doc.data : {}
+  return sendJson(req, res, { schemaVersion: 1, settings: pickSiteSettings(data) }, { seconds: SITE_SETTINGS_CACHE_SECONDS })
+}
+
 export async function handleLiveControl(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
   if (!readDoc) return readFailure(res)
   let doc
