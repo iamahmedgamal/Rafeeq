@@ -101,9 +101,11 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}
     {/* 22 Dec 2026: «اتضاف، اشطبه» and «شطبه» sat side by side in the same ghost style, and a reader could not tell
         that the first closes a report as added while the second throws the report away. Different words, different
-        weight: the one that records an addition is primary, the one that discards is ghost. */}
+        weight: the one that records an addition is primary, the one that discards is ghost. The ghost keeps a border
+        because on the dark panel a borderless ghost reads as plain text, and this one wraps onto its own line where
+        nothing else in the row marks it as pressable. */}
     <Button size="sm" variant="primary" title={at('يقفل البلاغ لأنه اتضاف للدليل')} onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>{at('اتضاف — اقفل البلاغ')}</Button>
-    <Button size="sm" variant="ghost" title={at('يشيل البلاغ من غير ما يضيف حاجة للدليل')} onClick={discardRow} disabled={!!busy}>{at('شطب البلاغ')}</Button>
+    <Button size="sm" variant="ghost" className="border border-line dark:border-night-line" title={at('يشيل البلاغ من غير ما يضيف حاجة للدليل')} onClick={discardRow} disabled={!!busy}>{at('شطب البلاغ')}</Button>
     {msg && <p role="status" className="w-full text-xs">{msg}</p>}
   </li>
 }
