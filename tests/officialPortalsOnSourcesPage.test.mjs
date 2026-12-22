@@ -12,7 +12,10 @@ test('the sources page draws the official portals from the hook the screen reads
   assert.match(page, /import \{ usePublishedSources \} from '\.\.\/utils\/publishedAreas'/, 'one source of truth for the rows')
   assert.match(page, /data-testid="sources-official"/, 'the section exists')
   assert.match(page, /data-testid="sources-official-row"/, 'the rows exist')
-  assert.match(page, /officialPortals\.map/, 'and come from that hook')
+  // The rows still come from that hook; they are filtered by the search term first, so the drawn list is portalShown
+  // and the hook is what it is built from (22 Dec 2026).
+  assert.match(page, /const portalShown = term \? officialPortals\.filter/, 'and come from that hook')
+  assert.match(page, /portalShown\.map\(\(\[d, ar, english, source\]\)/)
 })
 
 test('the portals screen stops carrying the source link on each row', () => {

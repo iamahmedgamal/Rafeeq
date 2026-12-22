@@ -191,7 +191,7 @@ test('the offline notice is outside the day label and shows for a single-day ind
   assert.ok(!label.includes('transport-index-source'), 'the notice is not inside the <label>')
 })
 test('one unreadable date cannot take the sources screen down', () => {
-  assert.match(sourcesPage, /const parts = days\.map\(d => arDate\(d\)\)\.filter\(p => typeof p === 'string' && p\.trim\(\)\)/)
+  assert.match(sourcesPage, /const parts = days\.map\(d => arDate\(d, lang\)\)\.filter\(p => typeof p === 'string' && p\.trim\(\)\)/)
   assert.match(sourcesPage, /const lead = p => \(p\.match\(/)
   assert.doesNotMatch(sourcesPage, /p\.match\(\/\^\\d\+\/\)\[0\]: p\)/)
 })
@@ -221,4 +221,31 @@ test('a failed Play plans read says so instead of loading forever', () => {
   assert.match(sub, /const \[playPlansState, setPlayPlansState\] = useState\(''\)/)
   assert.match(sub, /catch\(\(\) => \{ if \(live\) setPlayPlansState\('failed'\) \}\)/)
   assert.match(sub, /playPlans\.length === 0 && playPlansState === 'failed'/)
+})
+
+// Arabic in an English screen: the dates and the fare labels.
+const transit = read('../src/components/Transit.jsx')
+const i18n = read('../src/utils/i18nContent.js')
+const everyDateFollowsTheScreen = (source, name) => {
+  for (const m of source.matchAll(/arDate\(([^()]*)\)/g)) {
+    assert.ok(m[1].trim().endsWith(', lang'), `${name}: arDate(${m[1]}) does not follow the screen language`)
+  }
+}
+test('every date on the sources and transit screens follows the screen language', () => {
+  everyDateFollowsTheScreen(sourcesPage, 'SourcesPage')
+  everyDateFollowsTheScreen(transit, 'Transit')
+  assert.match(sourcesPage, /const joinDays = \(days, lang = 'ar'\) => \{/)
+  assert.match(sourcesPage, /joinDays\(r\.earlier, lang\)/)
+})
+test('the sources empty sentence counts the bus lines and the portals, and the portals follow the search', () => {
+  assert.match(sourcesPage, /const portalShown = term \? officialPortals\.filter/)
+  assert.match(sourcesPage, /&& ctaShown\.length === 0 && portalShown\.length === 0/)
+  assert.match(sourcesPage, /\{portalShown\.map\(\(\[d, ar, english, source\]\)/)
+  assert.match(sourcesPage, /if \(prodErr\) setProdErr\(false\)/)
+})
+test('the transit fare labels are translated, not Arabic literals', () => {
+  for (const label of ['الجمهور', 'كبار السن (60–70 سنة)', 'أصحاب الهمم', 'الخط الأول', 'كل الخطوط', 'الأجرة موثقة', 'عريض', 'ستوري']) {
+    assert.match(transit, new RegExp(`ts\\('${label.replace(/[()–]/g, m => '\\' + m)}'\\)`), label)
+    assert.ok(i18n.includes(`'${label}':`), `no English entry for ${label}`)
+  }
 })

@@ -103,12 +103,12 @@ const urlTail = url => {
 }
 
 // «5 و6 ديسمبر 2026»: days in one month share the month and year once; days across months keep their own.
-const joinDays = days => {
+const joinDays = (days, lang = 'ar') => {
   // arDate answers with the value it was given when it cannot read it, so a row whose date is missing, numeric or a
   // Firestore Timestamp arrived here as something that is not a string: `tail` threw on null and `match` threw on a
   // number, and one bad date in the transit or product data took the whole sources screen to the error boundary.
   // Only the strings are dates; the rest are dropped, and a day list of nothing prints nothing.
-  const parts = days.map(d => arDate(d)).filter(p => typeof p === 'string' && p.trim())
+  const parts = days.map(d => arDate(d, lang)).filter(p => typeof p === 'string' && p.trim())
   const tail = p => p.replace(/^\d+\s*/, '')
   const lead = p => (p.match(/^\d+/) || [p])[0]
   const last = parts[parts.length - 1]
@@ -224,8 +224,11 @@ export default function SourcesPage({ lang = 'ar' }) {
   // Products and brands load when the group is opened: the sets are large and nothing else on the page needs them.
   const [prod, setProd] = useState(null)
   const [prodErr, setProdErr] = useState(false)
+  // A failed read used to latch: `prodErr` stayed true, so closing and reopening the group did nothing and the only
+  // way back was reloading the page. Reopening is the retry.
   const openProducts = e => {
-    if (!e.target.open || prod || prodErr) return
+    if (!e.target.open || prod) return
+    if (prodErr) setProdErr(false)
     loadProductSourceRows(() => import('../data/productsOpenFoodFacts.json')).then(setProd).catch(() => setProdErr(true))
   }
   const matchRow = r => !term || [r.name, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)
@@ -258,7 +261,10 @@ export default function SourcesPage({ lang = 'ar' }) {
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   // The empty sentence speaks for the whole page, so the products and brands are counted in it too: a search that
   // only matches a brand used to print «nothing matches» above the brand it had just found (Ahmed, 9 Dec).
-  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && tipShown.length === 0 && goldShown.length === 0 && fxShown.length === 0 && govTariffShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
+  // The portals list follows the search like every other list, and both it and the bus lines are counted in the empty
+  // sentence: a search that matched only a bus line used to print «nothing matches» above the line it had just found.
+  const portalShown = term ? officialPortals.filter(([d, ar, english]) => [d, ar, english].join(' ').toLowerCase().includes(term)) : officialPortals
+  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && tipShown.length === 0 && goldShown.length === 0 && fxShown.length === 0 && govTariffShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0 && ctaShown.length === 0 && portalShown.length === 0
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
   return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
@@ -282,7 +288,7 @@ export default function SourcesPage({ lang = 'ar' }) {
           ({visaShown.length} {en ? 'countries' : 'دولة'} · {visaCount} {en ? 'sources' : 'مصدر'})
         </span>
       </h2>
-      {visaUpdated && <p data-testid="sources-visas-updated" className="text-xs text-slate-500 dark:text-slate-400">{(en ? 'Last updated ' : 'آخر تحديث ') + arDate(visaUpdated)}</p>}
+      {visaUpdated && <p data-testid="sources-visas-updated" className="text-xs text-slate-500 dark:text-slate-400">{(en ? 'Last updated ' : 'آخر تحديث ') + arDate(visaUpdated, lang)}</p>}
       {visaShown.map(group => <details key={group.id} data-testid={'sources-visa-' + group.id} className="rounded-xl border border-line dark:border-night-line">
         <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">{group.name}</summary>
         <ul className="space-y-1 px-3 pb-3">
@@ -320,7 +326,7 @@ export default function SourcesPage({ lang = 'ar' }) {
             <span className="text-xs text-slate-500 dark:text-slate-400">
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
               {!r.own && r.url ? (en ? ' · directory' : ' · دليل') : ''}
-              {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
+              {' · '}{r.read ? arDate(r.read, lang) : (en ? 'no date' : 'مفيش تاريخ')}
             </span>
           </li>)}
         </ul>
@@ -339,7 +345,7 @@ export default function SourcesPage({ lang = 'ar' }) {
               {r.url && r.text ? r.text + ' · ' : ''}
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (r.text || (en ? 'no page' : 'مفيش صفحة'))}
               {r.url && urlTail(r.url) && <bdi dir="ltr" className="break-all text-xs text-slate-400 dark:text-slate-500">{' · ' + urlTail(r.url)}</bdi>}
-              {r.none ? '' : ' · ' + (r.read ? (en ? 'read ' : 'اتقرأت ') + arDate(r.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة'))}
+              {r.none ? '' : ' · ' + (r.read ? (en ? 'read ' : 'اتقرأت ') + arDate(r.read, lang) : (en ? 'no read date' : 'مفيش تاريخ قراءة'))}
             </span>
             {r.check && <span className="block text-xs text-slate-500 dark:text-slate-400">
               {r.check.supported ? (en ? 'covers: ' : 'بيغطي: ') + r.check.supported : ''}{r.check.supported && r.check.status ? ' · ' : ''}{r.check.status}
@@ -362,7 +368,7 @@ export default function SourcesPage({ lang = 'ar' }) {
               {r.pages.length
                 ? r.pages.map((e, i) => <span key={i}>{i ? ' · ' : ''}<a href={e.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(e.url)}</bdi></a></span>)
                 : (en ? 'no page' : 'مفيش صفحة')}
-              {r.read ? ' · ' + arDate(r.read) : ''}
+              {r.read ? ' · ' + arDate(r.read, lang) : ''}
             </span>
           </li>)}
         </ul>
@@ -372,14 +378,14 @@ export default function SourcesPage({ lang = 'ar' }) {
       <details className="rounded-xl border border-line dark:border-night-line">
         <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
           {en ? 'Official portals' : 'البوابات الرسمية'}{' '}
-          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({officialPortals.length} {en ? 'sources' : 'مصدر'})</span>
+          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({portalShown.length} {en ? 'sources' : 'مصدر'})</span>
         </summary>
         <ul className="space-y-1 p-3">
-          {officialPortals.map(([d, ar, english, source]) => <li key={d} data-testid="sources-official-row" className="flex flex-wrap items-center justify-between gap-x-2">
+          {portalShown.map(([d, ar, english, source]) => <li key={d} data-testid="sources-official-row" className="flex flex-wrap items-center justify-between gap-x-2">
             <span className="font-bold text-nile dark:text-white">{en ? english : ar}</span>
             <span className="text-xs text-slate-500 dark:text-slate-400">
               <a href={'https://' + d + '/'} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{d}</bdi></a>
-              {source && source.url ? <>{' · '}<a href={source.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(source.url)}</bdi></a>{' · '}<bdi dir="auto">{arDate(source.date)}</bdi></> : null}
+              {source && source.url ? <>{' · '}<a href={source.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(source.url)}</bdi></a>{' · '}<bdi dir="auto">{arDate(source.date, lang)}</bdi></> : null}
             </span>
           </li>)}
         </ul>
@@ -432,8 +438,8 @@ export default function SourcesPage({ lang = 'ar' }) {
             {r.note && <span className="mt-0.5 block text-slate-500 dark:text-slate-400">{r.note}</span>}
             <span className="block text-xs text-slate-500 dark:text-slate-400">
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : r.text}
-              {' · '}{r.read ? (r.earlier ? (en ? 'last read ' : 'آخر قراءة: ') : (en ? 'read ' : 'اتقرأت ')) + arDate(r.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
-              {r.earlier && r.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(r.earlier) : ''}
+              {' · '}{r.read ? (r.earlier ? (en ? 'last read ' : 'آخر قراءة: ') : (en ? 'read ' : 'اتقرأت ')) + arDate(r.read, lang) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+              {r.earlier && r.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(r.earlier, lang) : ''}
               {r.stamp ? ' · ' + (en ? 'dated: ' : 'مكتوب: ') + r.stamp : ''}
             </span>
           </li>)}
@@ -461,8 +467,8 @@ export default function SourcesPage({ lang = 'ar' }) {
             <span className="mt-0.5 block text-slate-500 dark:text-slate-400">{g.pageLabel}{g.pageKind ? ' — ' + g.pageKind : ''}</span>
             <span className="block text-xs text-slate-500 dark:text-slate-400">
               {g.pageUrl ? <a href={g.pageUrl} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(g.pageUrl)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
-              {' · '}{isDate(g.readAt) ? (en ? 'read ' : 'اتقرأت ') + arDate(g.readAt) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
-              {isDate(g.date) ? ' · ' + (en ? 'dated: ' : 'مكتوب: ') + arDate(g.date) : ''}
+              {' · '}{isDate(g.readAt) ? (en ? 'read ' : 'اتقرأت ') + arDate(g.readAt, lang) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+              {isDate(g.date) ? ' · ' + (en ? 'dated: ' : 'مكتوب: ') + arDate(g.date, lang) : ''}
             </span>
           </li>)}
         </ul>
@@ -523,8 +529,8 @@ export default function SourcesPage({ lang = 'ar' }) {
               {/* 10 Dec 2026 (Ahmed, item 13): a product row no longer names where its data came from, so the label
                   that names it is printed here, on the page that holds every source. */}
               {UI_TEXT['products-data-source']}{' · '}Open Food Facts · {prod.offSummary.count} {en ? 'products, each with its own page' : 'منتج، لكل منتج صفحته'}
-              {prod.offSummary.read ? ' · ' + (en ? 'last read ' : 'آخر قراءة: ') + arDate(prod.offSummary.read) : ''}
-              {prod.offSummary.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(prod.offSummary.earlier) : ''}
+              {prod.offSummary.read ? ' · ' + (en ? 'last read ' : 'آخر قراءة: ') + arDate(prod.offSummary.read, lang) : ''}
+              {prod.offSummary.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(prod.offSummary.earlier, lang) : ''}
             </p>
             <details className="rounded-lg border border-line dark:border-night-line">
               <summary className="min-h-11 cursor-pointer p-2 font-bold">{en ? 'Products' : 'منتجات'} ({prodProducts.length})</summary>
@@ -534,10 +540,10 @@ export default function SourcesPage({ lang = 'ar' }) {
                 <span className="min-w-0">{r.verdict ? <a href={r.verdict} target="_blank" rel="noreferrer" className="underline">{r.name}</a> : r.name}</span>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
                   {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
-                  {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
+                  {' · '}{r.read ? arDate(r.read, lang) : (en ? 'no date' : 'مفيش تاريخ')}
                 </span>
                 {r.extras.length > 0 && <span className="basis-full text-xs text-slate-500 dark:text-slate-400">
-                  {r.extras.map((x, i) => <span key={i}>{i > 0 ? ' · ' : ''}{x.kind === 'campaign' ? (en ? 'verdict ' : 'الحكم ') : (en ? 'ownership ' : 'الملكية ')}<a href={x.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(x.url)}</bdi></a>{x.read ? ' · ' + arDate(x.read) : ''}</span>)}
+                  {r.extras.map((x, i) => <span key={i}>{i > 0 ? ' · ' : ''}{x.kind === 'campaign' ? (en ? 'verdict ' : 'الحكم ') : (en ? 'ownership ' : 'الملكية ')}<a href={x.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(x.url)}</bdi></a>{x.read ? ' · ' + arDate(x.read, lang) : ''}</span>)}
                 </span>}
               </li>)}
               </ul>
@@ -549,10 +555,10 @@ export default function SourcesPage({ lang = 'ar' }) {
                 <span className="min-w-0">{r.name}</span>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
                   {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
-                  {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
+                  {' · '}{r.read ? arDate(r.read, lang) : (en ? 'no date' : 'مفيش تاريخ')}
                 </span>
                 {r.extras.length > 0 && <span className="basis-full text-xs text-slate-500 dark:text-slate-400">
-                  {r.extras.map((x, i) => <span key={i}>{i > 0 ? ' · ' : ''}{x.kind === 'campaign' ? (en ? 'verdict ' : 'الحكم ') : (en ? 'ownership ' : 'الملكية ')}<a href={x.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(x.url)}</bdi></a>{x.read ? ' · ' + arDate(x.read) : ''}</span>)}
+                  {r.extras.map((x, i) => <span key={i}>{i > 0 ? ' · ' : ''}{x.kind === 'campaign' ? (en ? 'verdict ' : 'الحكم ') : (en ? 'ownership ' : 'الملكية ')}<a href={x.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(x.url)}</bdi></a>{x.read ? ' · ' + arDate(x.read, lang) : ''}</span>)}
                 </span>}
               </li>)}
               </ul>
@@ -568,7 +574,7 @@ export default function SourcesPage({ lang = 'ar' }) {
             <span className="min-w-0">{fixHamza(row.name)}</span>
             <span className="shrink-0 text-end text-xs font-normal text-slate-500 dark:text-slate-400">
               {row.page ? hostOf(row.page.url) : (en ? 'no page' : 'مفيش صفحة')}
-              {row.page && <span data-testid="sources-row-date" className="mt-0.5 block">{row.read ? (en ? 'read ' : 'اتقرأت ') + arDate(row.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}</span>}
+              {row.page && <span data-testid="sources-row-date" className="mt-0.5 block">{row.read ? (en ? 'read ' : 'اتقرأت ') + arDate(row.read, lang) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}</span>}
             </span>
           </summary>
           <div className="space-y-2 px-3 pb-3">
@@ -576,7 +582,7 @@ export default function SourcesPage({ lang = 'ar' }) {
               ? <p data-testid="sources-page-line">
                   <a href={row.page.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{String(row.page.title || hostOf(row.page.url))}</a>
                   {' · '}{isCataloguePage(row) ? <>{catalogueName(hostOf(row.page.url))} (<bdi dir="ltr">{hostOf(row.page.url)}</bdi>)</> : <bdi dir="ltr">{hostOf(row.page.url)}</bdi>}
-                  {' · '}{isDate(row.page.readDate) ? (en ? 'read ' : 'اتقرأت ') + arDate(row.page.readDate) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+                  {' · '}{isDate(row.page.readDate) ? (en ? 'read ' : 'اتقرأت ') + arDate(row.page.readDate, lang) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
                 </p>
               : <p data-testid="sources-no-page" className="text-amber-800 dark:text-amber-200">
                   {row.sourced
@@ -586,14 +592,14 @@ export default function SourcesPage({ lang = 'ar' }) {
             {row.readPage && <p data-testid="sources-read-page" className="text-slate-500 dark:text-slate-400">
               {en ? 'The page that was read: ' : 'الصفحة اللي اتقرأت: '}
               <a href={row.readPage.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{hostOf(row.readPage.url)}</bdi></a>
-              {isDate(row.readPage.readDate) ? <> {' · '}{en ? 'read ' : 'اتقرأت '}{arDate(row.readPage.readDate)}</> : <> {' · '}{en ? 'no read date' : 'مفيش تاريخ قراءة'}</>}
+              {isDate(row.readPage.readDate) ? <> {' · '}{en ? 'read ' : 'اتقرأت '}{arDate(row.readPage.readDate, lang)}</> : <> {' · '}{en ? 'no read date' : 'مفيش تاريخ قراءة'}</>}
               {' — '}{en ? 'it does not explain this service.' : 'مش بتشرح الخدمة دي.'}
             </p>}
             {row.note && <p className="text-slate-500 dark:text-slate-400">{row.note}</p>}
             {row.manual && <p data-testid="sources-manual-edit">
               {en ? 'Manually edited and not confirmed. Input source: ' : 'تعديل يدوي لسه ما اتأكدش. مصدر الإدخال: '}
               {row.manual.url ? <a href={row.manual.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{row.manual.url}</bdi></a> : row.manual.note}
-              {row.manual.date ? <> {' · '}{en ? 'recorded ' : 'اتسجل '}<bdi dir="auto">{arDate(row.manual.date)}</bdi></> : null}
+              {row.manual.date ? <> {' · '}{en ? 'recorded ' : 'اتسجل '}<bdi dir="auto">{arDate(row.manual.date, lang)}</bdi></> : null}
             </p>}
             {row.lines.length > 0 && <div>
               <p className="font-bold">{en ? 'Document lines and the page that prints each one' : 'سطور الأوراق والصفحة اللي بتنشرها'} ({row.lines.length})</p>
@@ -612,7 +618,7 @@ export default function SourcesPage({ lang = 'ar' }) {
                 {row.fees.map((fee, i) => <li key={i} className="flex flex-wrap items-center gap-x-2">
                   <span className="font-bold">{fee.label || (en ? 'fee' : 'رسم')}</span>
                   {fee.url ? <a href={fee.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{hostOf(fee.url)}</bdi></a> : <span className="text-amber-800 dark:text-amber-200">{en ? 'no page' : 'مفيش صفحة'}</span>}
-                  {fee.date ? <span className="text-slate-500 dark:text-slate-400">{en ? 'reviewed ' : 'مُراجع '}<bdi dir="auto">{arDate(fee.date)}</bdi></span> : <span className="text-slate-500 dark:text-slate-400">{en ? 'no date' : 'مفيش تاريخ'}</span>}
+                  {fee.date ? <span className="text-slate-500 dark:text-slate-400">{en ? 'reviewed ' : 'مُراجع '}<bdi dir="auto">{arDate(fee.date, lang)}</bdi></span> : <span className="text-slate-500 dark:text-slate-400">{en ? 'no date' : 'مفيش تاريخ'}</span>}
                   {fee.state && <span className="block text-slate-500 dark:text-slate-400">{fee.state.badge}{' — '}{fee.state.line}</span>}
                 </li>)}
               </ul>

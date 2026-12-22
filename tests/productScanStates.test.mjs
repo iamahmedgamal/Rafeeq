@@ -29,7 +29,9 @@ test('a brand-level verdict keeps its source, on the sources page instead of the
   const sourcesPage = readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
   assert.match(sourcesPage, /data-testid="sources-brand-list"/, 'the sources page lists brands')
   assert.match(sourcesPage, /<bdi dir="ltr">\{hostOf\(r\.url\)\}<\/bdi>/, 'with the source name and not the word «المصدر»')
-  assert.match(sourcesPage, /r\.read \? arDate\(r\.read\)/, 'and the day it was read')
+  // The day follows the screen language now, so the assertion asks that the row's own read date is printed rather
+  // than one exact spelling of the call (22 Dec 2026).
+  assert.match(sourcesPage, /r\.read \? arDate\(r\.read(?:, lang)?\)/, 'and the day it was read')
 })
 
 test('a product with no verdict carries no boycott sentence at all', () => {

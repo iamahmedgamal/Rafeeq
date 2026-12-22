@@ -14,7 +14,9 @@ test('a document line names the host, and the page row above it carries the titl
   assert.ok(page.includes('String(row.page.title || hostOf(row.page.url))'), 'the title is on the page row')
   // The read date prints in words like every other day on the screen (9 Dec, Ahmed); the assertion still checks that
   // it is the page row's own read date sitting beside the title.
-  assert.ok(page.includes("arDate(row.page.readDate)"), 'and the read date sits beside it')
+  // The day follows the screen language, so the assertion asks for the page row's own read date rather than one
+  // spelling of the call (22 Dec 2026).
+  assert.match(page, /arDate\(row\.page\.readDate(?:, lang)?\)/, 'and the read date sits beside it')
 })
 
 test('one undated page gets one sentence, not one per fee read off it', () => {
