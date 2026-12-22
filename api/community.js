@@ -1236,6 +1236,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     if (action === 'admin_update_user') {
       const { targetUid, displayName, username, avatarId, frameId, emoteId, points, manualBadges, customTag, nameColor, pointsReason } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
+      // Points and badges are the fields a member cannot give themselves, so staff cannot either: a staffer with the
+      // users permission could otherwise award their own account 10,000,000 points and every badge that reads them
+      // (independent review). The same guard admin_grant_pro uses below.
+      if (staff.uid && staff.uid === targetUid && (points !== undefined || manualBadges !== undefined))
+        return res.status(403).json({ error: 'مينفعش تعدّل النقاط أو الشارات بتاعة حسابك من لوحة الإدارة. اختار حساب تاني.' })
       const pRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
       if (!pRes.ok && pRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.' })
       const currentRaw = pRes.ok ? await pRes.json() : null
