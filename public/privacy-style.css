@@ -12,10 +12,3 @@
 .copy:active{background:#E4F2EE}.site-nav{border-bottom:1px solid #DCE6E3;padding-bottom:12px;margin-bottom:18px}.site-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.site-nav-logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#123F46;text-decoration:none}.site-nav-logo img{width:30px;height:30px;border-radius:8px}.site-nav-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700}.site-nav-links a{display:inline-flex;align-items:center;min-height:44px;color:#0F766E;text-decoration:none}.site-footer{margin-top:28px;border-top:1px solid #DCE6E3;padding-top:14px}.site-footer nav{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}.site-footer nav a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:480px){.site-nav-links{gap:10px;font-size:12.5px}.site-footer nav{gap:10px;font-size:12.5px}}@media print{body{background:#fff;padding:0}main{border:0;border-radius:0;padding:0;max-width:none}.site-nav,.site-footer{display:none}a{color:#123F46;text-decoration:underline}}
 
 /* The Play mark under the APK button: a label, not a link, until the listing is live (Ahmed 2026-12-15). */
-.play-soon{margin:10px 0 0;text-align:center}
-.play-soon-badge{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:9px 16px;background:#000;border:1px solid rgba(0,0,0,.15);color:#fff;line-height:1.15}
-.play-soon-badge img{width:28px;height:28px;flex-shrink:0;display:block}
-.play-soon-text{display:flex;flex-direction:column;align-items:flex-start}
-.play-soon-top{font-size:12px;font-weight:600;opacity:.85}
-.play-soon-name{font-size:18px;font-weight:800;letter-spacing:.2px}
-@media(max-width:480px){.play-soon-badge{padding:8px 14px;gap:9px}.play-soon-name{font-size:17px}}

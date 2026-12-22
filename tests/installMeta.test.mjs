@@ -71,9 +71,14 @@ test('a stranger learns what the app is before the download, and where it comes 
   const button = page.indexOf('class="btn apk-dl"')
   assert.ok(lede > 0, 'the page never says what Rafeeq is')
   assert.ok(lede < button, 'the description sits below the download button, where a stranger has already been asked to install')
-  // Play is not live: the page says so once, plainly, instead of implying the app is in the store.
-  assert.match(page, /رفيق لسه مش على Google Play/, 'the page does not tell the reader the Play listing is not live')
+  // 22 Dec 2026, Ahmed: no sentence on any page may state where the app is distributed unless that is true at the
+  // moment the page is published. The page therefore says nothing about Play at all - neither "not on Play" nor
+  // "soon" - and the store button ships hidden, revealed only when the dashboard says the listing is live.
+  assert.doesNotMatch(page, /مش على Google Play|قريبًا على|SOON ON|not on Google Play|soon on/i, 'the page states a store status that goes stale the day the listing changes')
   assert.doesNotMatch(page, /حمّل من المتجر|نزّل من المتجر|ثبّت من Google Play|التثبيت من Google Play/, 'the page implies the app can be installed from Play')
+  const playBox = page.match(/<p class="play-live"([^>]*)>/)
+  assert.ok(playBox, 'the page carries no place for the store button')
+  assert.match(playBox[1], /hidden/, 'the store button is on the page before the listing exists')
   // The install page is not a dead end, and it is not a way into the app either: it offers the download
   // button it exists for and the privacy policy a stranger checks before installing. Nothing on it points
   // at the guide pages the site no longer serves (they 301 back to /install, so a click would go nowhere).

@@ -18,6 +18,30 @@
     var note = en ? ' (the last version known when this page was built)' : ' (آخر نسخة معروفة وقت بناء الصفحة)'
     if (line.textContent.indexOf(note) === -1) line.textContent += note
   }
+  // The Play button is not on the page until the store listing exists. It ships hidden and the dashboard decides:
+  // when settings/app says Play is live and carries a link that is exactly Rafeeq's listing, the button appears with
+  // that link; otherwise it stays hidden and the page says nothing about the store either way (Ahmed, 22 Dec 2026:
+  // no sentence about store status that is not true at the moment the page is published).
+  var playBox = document.querySelector('.play-live')
+  var playLink = playBox ? playBox.querySelector('a') : null
+  var playListing = function (value) {
+    if (typeof value !== 'string') return false
+    var url
+    try { url = new URL(value) } catch (e) { return false }
+    return url.origin === 'https://play.google.com' && url.pathname === '/store/apps/details' &&
+      url.searchParams.getAll('id').length === 1 && url.searchParams.get('id') === 'eg.rafeeq.app'
+  }
+  if (playBox && playLink && window.fetch) {
+    fetch('/api/account?action=site_settings', { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null })
+      .then(function (payload) {
+        var settings = payload && payload.settings ? payload.settings : {}
+        if (settings.playStoreEnabled === false || !playListing(settings.playStoreUrl)) return
+        playLink.setAttribute('href', settings.playStoreUrl)
+        playBox.removeAttribute('hidden')
+      })
+      .catch(function () {})
+  }
   if (!window.fetch) return markFallback()
   fetch('/api/account?action=android_release', { headers: { accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : null })
