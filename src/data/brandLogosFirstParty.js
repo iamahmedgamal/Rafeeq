@@ -61,8 +61,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
     "retrievedAt": "2026-12-20",
     "background": "#123F46",
     "originalSha256": "0daf947013472e0b28f44f84283e443c0a80b63922bb0422988b908a97260326",
-    "displaySha256": "2a25f4c50761c87147a83cdba1bbd0a45a047db5c1295319a91ae22be2b4ecdd",
-    "transformation": "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved",
+    "displaySha256": "e2ff74664b28b40d303268a3667e1e478f68e65ac19bd1259e597f6a484b83ec",
+    "transformation": "Cropped only transparent padding, resized to a maximum 1200px so the smallest side stays at or above 180px; colours preserved; re-encoded smaller for page weight; artwork unchanged",
     "guidelines": null
   },
   "dominos": {
@@ -217,8 +217,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
     "retrievedAt": "2026-11-22",
     "background": "#ffffff",
     "originalSha256": "a75caf01c476d0c861948725e69cc82df694518f2e3e594e3478ee3dcb8dd9ce",
-    "displaySha256": "c5b979c9b7e2c52a27d5bb4e063ebce499cbe66862b9659892d175d6ad3bba73",
-    "transformation": "Cropped only transparent or white outer padding; original colors preserved",
+    "displaySha256": "bb04c2a85a1cfe45ed691c75b3a5c4bd8609400f5a9dae221a8fbc9596687e34",
+    "transformation": "Cropped only transparent or white outer padding; original colors preserved; re-encoded smaller for page weight; artwork unchanged",
     "guidelines": null
   },
   "larocheposay": {

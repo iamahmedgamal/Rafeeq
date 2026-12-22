@@ -69,8 +69,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "eb26e50df57ffc0101360e6bcc33dea28b95e051105d30de7c8075ded2938e96",
-    displaySha256: "eb26e50df57ffc0101360e6bcc33dea28b95e051105d30de7c8075ded2938e96",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "b84d8de3a3eb3be90cb1bfb8c1b5e3dd022e5a2e3dab3144bd00881b4b32347b",
+    transformation: "re-encoded smaller for page weight; artwork unchanged, original bytes at originalSha256",
     guidelines: null
   },
   "dinafarms": {
@@ -82,8 +82,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "a9af2258d0cbc30a0bf534890a2ac80ab48f1fe39782207e32a9b06ad870f399",
-    displaySha256: "a9af2258d0cbc30a0bf534890a2ac80ab48f1fe39782207e32a9b06ad870f399",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "b5d4ecc766041b0c3cd1eacc70f2396d3cea661768866908b9ce57b9e0cf3563",
+    transformation: "re-encoded smaller for page weight; artwork unchanged, original bytes at originalSha256",
     guidelines: null
   },
   "molto": {
@@ -108,8 +108,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "8abd72389f5887b091937b86c50f99f0d648190946cd1f12d779d23ed2220325",
-    displaySha256: "8abd72389f5887b091937b86c50f99f0d648190946cd1f12d779d23ed2220325",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "9c18ba4d922fae6866984c3ebdd6c3b05866f6de19e1d9ab7f18e283269f2b41",
+    transformation: "re-encoded smaller for page weight; artwork unchanged, original bytes at originalSha256",
     guidelines: null
   },
   "bounty": {
@@ -175,8 +175,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "42fbfd78076d603c14b854f115d2f3f068fb7576950d6819b61504ab51427009",
-    displaySha256: "42fbfd78076d603c14b854f115d2f3f068fb7576950d6819b61504ab51427009",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "ad678f3c7d88d42569236d6d52b052f49d229526517d8de821142b2ac1ef4480",
+    transformation: "re-encoded smaller for page weight; artwork unchanged, original bytes at originalSha256",
     guidelines: null
   },
   "cocacola": {
@@ -244,8 +244,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "f4040c2f24c08a7a3ad026118dc7ff51b52fa2edaa78be9c9e54251415baabb8",
-    displaySha256: "f4040c2f24c08a7a3ad026118dc7ff51b52fa2edaa78be9c9e54251415baabb8",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "e1a10247eea49077aa1d633bdd04d37eb4d381730e4501c087ad8c7240165b35",
+    transformation: "re-encoded smaller for page weight; artwork unchanged, original bytes at originalSha256",
     guidelines: null
   },
   "coronachocolate": {
@@ -326,8 +326,8 @@ export const MUSE_BRAND_LOGOS = {
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "d3d1142ffe3db4b137c2c97db11f602788dc6f8f17617a43ec9462411fca318f",
-    displaySha256: "d3d1142ffe3db4b137c2c97db11f602788dc6f8f17617a43ec9462411fca318f",
-    transformation: 'none — stored in its original format and size',
+    displaySha256: "807424864c662e585d17ef901a67cd5820eae608c211b1f14573f4a332d11ce6",
+    transformation: "re-encoded smaller for page weight; artwork unchanged, original bytes at originalSha256",
     guidelines: null
   },
   "nutella": {
