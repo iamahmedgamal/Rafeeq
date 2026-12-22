@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { outdatedCount, UNKNOWN_VERSION_LABEL } from '../src/admin/versionSplit.js'
 
 const overview = () => fs.readFileSync('src/admin/AdminOverview.jsx', 'utf8')
 const admin = () => fs.readFileSync('src/Admin.jsx', 'utf8')
@@ -65,4 +66,25 @@ test('every read of versionCompare in the markup sits behind a guard', () => {
     const before = card.slice(Math.max(0, at - 320), at)
     assert.ok(/versionCompare\s*&&/.test(before) || /versionCompare\?\./.test(before), 'unguarded read at ' + at + ': ' + before.slice(-90))
   }
+})
+
+// 22 Dec 2026, measured on the live card: the sentence read «886 من 1,243» above columns that add up to 1,243 with
+// only 724 of them below the published version. The numerator counted the raw server list (which also holds web
+// sessions the card excludes, and parsed an unreadable version as 0, i.e. as older). It now counts the drawn split.
+test('the older-than sentence counts the bars it sits above, not a wider population', () => {
+  const items = [
+    { label: UNKNOWN_VERSION_LABEL, value: 519 },
+    { label: 'غير ذلك', value: 373 },
+    { label: 'v2.10.55', value: 199 },
+    { label: 'v2.10.56', value: 62 },
+    { label: 'v2.10.49', value: 31 },
+    { label: 'v2.10.47', value: 30 },
+    { label: 'v2.10.16', value: 29 }
+  ]
+  // 373 is the «غير ذلك» bucket: versions this list cannot place, so it is not called older.
+  assert.equal(outdatedCount(items, '2.11.1'), 199 + 62 + 31 + 30 + 29)
+  const withLatest = [...items, { label: 'v2.11.1', value: 5 }]
+  assert.equal(outdatedCount(withLatest, '2.11.1'), 351, 'a record on the published version is not older')
+  assert.ok(outdatedCount(withLatest, '2.11.1') < withLatest.reduce((a, r) => a + r.value, 0), 'the numerator can never exceed the bars')
+  assert.equal(outdatedCount(items, ''), null, 'no readable published version means no sentence')
 })

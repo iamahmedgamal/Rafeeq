@@ -153,10 +153,15 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
   }
   const dropBarcode = row => setRows(list => (list || []).filter(item => item.id !== row.id))
   const pending = (rows || []).filter(item => item.status === 'pending').length
+  // 22 Dec 2026: the status chips counted every row while the list below honoured the kind filter too, so with
+  // «باركود مش موجود» picked the chip read (4) over a list of 3. Each axis now counts within the other axis's
+  // current choice, so a chip's number is the number of rows you get when you press it.
+  const inKind = (rows || []).filter(item => kind === 'all' || item.kind === kind)
+  const inStatus = (rows || []).filter(item => status === 'all' || item.status === status)
   const shown = (rows || []).filter(item => (status === 'all' || item.status === status) && (kind === 'all' || item.kind === kind))
 
   return <Card dir={adminDir(lang)}
-    title={<>{at('اقتراحات وبلاغات المستخدمين')}{rows && <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">{at('{n} مستني',{n:pending})}</span>}</>}
+    title={<>{at('اقتراحات وبلاغات المستخدمين')}{rows && <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">{at('{n} في الانتظار',{n:pending})}</span>}</>}
     actions={<Button size="sm" onClick={load} disabled={!!busy}>{at('تحديث')}</Button>}
   >
     {msg && <p role="status" className="mb-3 text-sm">{msg}</p>}
@@ -166,10 +171,10 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     {!rows && !loadError && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{at('بيحمّل الطابور…')}</p>}
     {rows && <>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
-        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-brand dark:text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({rows.filter(item => item.status === key).length})</button>)}
+        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-brand dark:text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({inKind.filter(item => item.status === key).length})</button>)}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
-        {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? at('كل الأنواع') : at(KIND_LABELS[key])}</button>)}
+        {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? at('كل الأنواع') : at(KIND_LABELS[key])} ({key === 'all' ? inStatus.length : inStatus.filter(item => item.kind === key).length})</button>)}
       </div>
     </>}
     {rows && !shown.length && <Empty title={at(kind !== 'all' ? 'مفيش صفوف بالنوع والحالة دول في المحمّل' : status === 'pending' ? 'مفيش اقتراحات مستنية' : 'مفيش صفوف بالحالة دي في المحمّل')} body={kind !== 'all' ? at('جرّب «كل الأنواع» أو حدّث الطابور؛ المحمّل أحدث 50 من كل مصدر بس.') : status === 'pending' ? at('اللي في المحمّل اتراجع. المحمّل أحدث 50 من كل مصدر بس.') : ''} />}

@@ -14,7 +14,11 @@ function adminFiles() {
   const files = []
   for (const dir of ['src', 'src/admin']) {
     for (const name of fs.readdirSync(new URL(`../${dir}/`, import.meta.url))) {
-      if (/\.jsx$/.test(name) && /Admin/i.test(name)) files.push(`${dir}/${name}`)
+      // 22 Dec 2026: the scan used to pick dashboard files by name - /Admin/i plus four named exceptions - so 40
+      // files under src/admin that render in English mode were never read (LiveTableEditor was one, with 37 Arabic
+      // strings on an English screen). Everything under src/admin is a dashboard screen or a panel of one, so all of
+      // it is read now. src/*.jsx keeps the name rule: that directory also holds the app's own screens.
+      if (/\.jsx$/.test(name) && (dir === 'src/admin' || /Admin/i.test(name))) files.push(`${dir}/${name}`)
       // A dashboard panel whose file name does not start with Admin is held to the same rule: the bundled transit
       // editor is where a correction to a bundled row is written, and it renders in English mode too.
       if (name === 'bundledTransitEditor.jsx') files.push(`${dir}/${name}`)

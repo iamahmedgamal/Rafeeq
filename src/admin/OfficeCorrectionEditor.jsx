@@ -96,7 +96,7 @@ export default function OfficeCorrectionEditor({canEdit,lang='ar'}){
     {searchError&&<p role="alert" className="mt-2 text-xs font-bold text-rose-700 dark:text-rose-300">{searchError}</p>}
     {rows&&!rows.length&&<p role="status" className="mt-2 text-xs">{at('مفيش مكتب بالاسم أو المعرّف ده في المجموعة.')}</p>}
     {!!rows?.length&&<ul className="mt-3 space-y-2">{rows.map(row=><li key={row.id} className="rounded-xl border border-line p-2 text-xs dark:border-night-line">
-      <button type="button" className="w-full text-start" onClick={()=>pick(row)}>
+      <button type="button" className="min-h-11 w-full text-start" onClick={()=>pick(row)}>
         <b className="block text-sm">{row.name||at('بدون اسم')}</b>
         <span className="block text-slate-500 dark:text-slate-400" dir="ltr">{row.id}</span>
         <span className="block">{row.address||at('بدون عنوان')}{row.phone?` · ${row.phone}`:''}</span>

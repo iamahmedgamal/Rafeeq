@@ -211,7 +211,7 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
   const active = activePrayerCardBackground(value, today)
   const activeLabel = !active ? at('الكارت فاضي زي ما هو') : active.source === 'preset' ? at('صورة جاهزة: {name}', { name: at(active.name) }) : at('صورة مرفوعة')
   const chosenDefault = value.default?.image ? 'upload' : value.default?.preset || ''
-  function tileCls(selected) { return 'relative rounded-xl border-2 p-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:focus-visible:ring-offset-night-2 ' + (selected ? 'border-brand bg-mint-wash ring-2 ring-brand/40 dark:bg-brand/20' : 'border-line hover:border-brand/50 dark:border-night-line') }
+  function tileCls(selected) { return 'relative min-h-11 rounded-xl border-2 p-2 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:focus-visible:ring-offset-night-2 ' + (selected ? 'border-brand bg-mint-wash ring-2 ring-brand/40 dark:bg-brand/20' : 'border-line hover:border-brand/50 dark:border-night-line') }
   const publishProblem = dirty ? draftProblem() : null
   const publishReason = busy ? at('النشر مقفول مؤقتًا: فيه عملية شغالة دلوقتي. استنى تخلص.')
     : loading ? at('النشر مقفول مؤقتًا: لسه بنقرأ الخلفية الحالية من الخادم.')

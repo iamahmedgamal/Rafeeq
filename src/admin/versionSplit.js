@@ -15,6 +15,22 @@ import { beyondReleaseList } from './versionOrder.js'
 
 export const UNKNOWN_VERSION_LABEL = 'إصدار غير معروف'
 
+// 22 Dec 2026: the «older than» sentence counted the raw server list while the bars under it were drawn from this
+// split, so the card read «886 من 1,243» above columns that add up to 1,243 with only 724 of them below the
+// published version. The numerator now comes from the items that are drawn: a label that is a real version and
+// older than the published one. The unknown row is not older - it is unknown, and the card says so in its own
+// sentence - and the «غير ذلك» bucket carries versions this list cannot place, so it is not counted either.
+export function outdatedCount(items, publishedVersion) {
+  const cur = String(publishedVersion || '').split('.').map(n => parseInt(n, 10))
+  if (cur.length < 2 || cur.some(Number.isNaN)) return null
+  const older = v => {
+    const p = String(v).split('.').map(n => parseInt(n, 10))
+    for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }
+    return false
+  }
+  return (Array.isArray(items) ? items : []).filter(r => /^v\d/.test(String(r.label)) && older(String(r.label).slice(1))).reduce((a, r) => a + (Number(r.value) || 0), 0)
+}
+
 export function versionSplit(userCounts, topN = 6, publishedTags = null) {
   const rows = Array.isArray(userCounts?.versions) ? userCounts.versions : []
   const list = Array.isArray(publishedTags) && publishedTags.length ? publishedTags.map(String) : null

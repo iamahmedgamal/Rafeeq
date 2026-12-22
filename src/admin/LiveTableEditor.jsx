@@ -169,7 +169,7 @@ export function TransportPriceEditor({ items = [], ready, busy, propose, setMess
       <p role="status" className="text-xs">{at('{n} صف ظاهر من {total} في المجموعة.', { n: matches.length, total: rows?.length || 0 })}</p>
       <ul className="max-h-64 space-y-1 overflow-y-auto">
         {matches.map(row => <li key={row.id}>
-          <button type="button" disabled={busy} onClick={() => { if (abandon()) setPick(row.id) }} className={'w-full rounded-xl border p-2 text-start text-xs ' + (row.id === pick ? 'border-brand bg-paper dark:bg-night' : 'border-line dark:border-night-line')}>
+          <button type="button" disabled={busy} onClick={() => { if (abandon()) setPick(row.id) }} className={'min-h-11 w-full rounded-xl border p-2 text-start text-xs ' + (row.id === pick ? 'border-brand bg-paper dark:bg-night' : 'border-line dark:border-night-line')}>
             <span className="block font-bold">{row.originAr || row.origin} → {row.destinationAr || row.destination} · {row.serviceClass}</span>
             <span className="block">{at('من {price} ج · أول رحلة {time}', { price: row.startFrom, time: row.earliestDeparture || at('غير مذكور') })}</span>
             <bdi dir="ltr" className="block text-slate-500">{row.id}</bdi>

@@ -4,7 +4,7 @@ export const ADMIN_EN_FARES_SUGGESTIONS = {
   'من مستخدم': 'From a user',
   'بيحمّل الطابور…': 'Loading the queue…',
   'مفيش اقتراحات مستنية': 'No suggestions waiting',
-  '{n} مستني': '{n} waiting',
+  '{n} في الانتظار': '{n} waiting',
   'الطابور ما اتحمّلش. راجع الصلاحيات والاتصال.': 'The queue did not load. Check permissions and connection.',
   'الإصدار المنشور مش صالح، فالنشر مقفول لحد ما يتصلح. الأسعار المطبوعة في التطبيق شغالة زي ما هي.': 'Published version invalid, so publishing locked until fixed. Printed prices in app work as they are.',
   'تعذر تحميل الأسعار المنشورة. النشر مقفول لحد ما القراءة تنجح.': 'Could not load published prices. Publishing locked until reading succeeds.',

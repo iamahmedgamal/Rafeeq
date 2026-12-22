@@ -95,8 +95,8 @@ export default function AdminAppNavigation({ lang = 'ar' }) {
           <li key={id} className="flex flex-wrap items-center gap-2 rounded-xl border border-line p-2 text-xs dark:border-night-line">
             <span className="w-6 text-center font-bold">{index + 1}</span>
             <b className="min-w-0 flex-1">{at(TAB_LABELS[id] || id)}</b>
-            <button type="button" aria-label={at('طلّع {tab}', { tab: at(TAB_LABELS[id] || id) })} disabled={index === 0} onClick={() => move(id, -1)} className="min-h-9 rounded-lg border border-line px-2">▲</button>
-            <button type="button" aria-label={at('نزّل {tab}', { tab: at(TAB_LABELS[id] || id) })} disabled={index === order.length - 1} onClick={() => move(id, 1)} className="min-h-9 rounded-lg border border-line px-2">▼</button>
+            <button type="button" aria-label={at('طلّع {tab}', { tab: at(TAB_LABELS[id] || id) })} disabled={index === 0} onClick={() => move(id, -1)} className="min-h-11 rounded-lg border border-line px-2 sm:min-h-9">▲</button>
+            <button type="button" aria-label={at('نزّل {tab}', { tab: at(TAB_LABELS[id] || id) })} disabled={index === order.length - 1} onClick={() => move(id, 1)} className="min-h-11 rounded-lg border border-line px-2 sm:min-h-9">▼</button>
             <label className="inline-flex items-center gap-1">
               <input type="checkbox" checked={!hidden.includes(id)} disabled={id === 'home'} onChange={() => toggle(id)} />
               {at('ظاهر')}

@@ -90,14 +90,20 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     {Number(row.count) > 1 && <span data-testid="miss-count" className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{at('{n} بلاغ',{n:Number(row.count)})}</span>}
     <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed, lang).inBundle ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200' : 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200')}>{missLabel(row.gtin, seed, lang).text}</span>
     <span className="text-xs text-slate-500">{row.ts?.toDate ? arDate(row.ts.toDate(),{lang}) : ''}</span>
-    <Button size="sm" onClick={loadWatchers} disabled={!!busy}>{at('مستنيين الباركود')}{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
+    {/* 22 Dec 2026: this is a button (it loads the watchers) that sat in a row of static chips wearing the same
+        shape, so nothing on the row said it could be pressed. It keeps the count and gains a border and an
+        underline, and its accessible name says what pressing it does. */}
+    <Button size="sm" variant="ghost" className="border border-line underline dark:border-night-line" aria-label={at('اعرض متابعي الباركود {gtin}', { gtin: row.gtin })} onClick={loadWatchers} disabled={!!busy}>{at('متابعين الباركود')}{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
     {!!(watchers[row.gtin] || []).length && canClearWatchers && <>
       <input aria-label={at('اسم المنتج للإشعار (اختياري)')} className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder={at('اسم المنتج للإشعار (اختياري)')} maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
       <Button size="sm" variant="primary" onClick={thank} disabled={!!busy}>{at('ابعت شكر')}</Button>
     </>}
     {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}
-    <Button size="sm" variant="ghost" onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>{at('اتضاف، اشطبه')}</Button>
-    <Button size="sm" variant="ghost" onClick={discardRow} disabled={!!busy}>{at('شطبه')}</Button>
+    {/* 22 Dec 2026: «اتضاف، اشطبه» and «شطبه» sat side by side in the same ghost style, and a reader could not tell
+        that the first closes a report as added while the second throws the report away. Different words, different
+        weight: the one that records an addition is primary, the one that discards is ghost. */}
+    <Button size="sm" variant="primary" title={at('يقفل البلاغ لأنه اتضاف للدليل')} onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>{at('اتضاف — اقفل البلاغ')}</Button>
+    <Button size="sm" variant="ghost" title={at('يشيل البلاغ من غير ما يضيف حاجة للدليل')} onClick={discardRow} disabled={!!busy}>{at('شطب البلاغ')}</Button>
     {msg && <p role="status" className="w-full text-xs">{msg}</p>}
   </li>
 }
