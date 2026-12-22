@@ -217,18 +217,17 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     // the button do nothing. If there is still nothing, the screen says it instead of returning in silence.
     const row = target || editable.find(item => `${item.serviceId}/${item.variantId}` === pick)
     if (!row || !row.base) { setMessage(at('اختار نوع الطلب الأول، وبعدها أضف التغيير للسلة.')); return }
-    const target = row
-    const patch = {}, base = target.base
+    const patch = {}, base = row.base
     if (form.name.trim() && form.name.trim() !== base.name) patch.name = form.name.trim()
     if (form.docs.trim() && lines(form.docs).join('\n') !== (base.docs || []).join('\n')) patch.docs = lines(form.docs)
     if (form.steps.trim() && lines(form.steps).join('\n') !== (base.steps || []).join('\n')) patch.steps = lines(form.steps)
     if (form.note.trim() && form.note.trim() !== (base.note || '')) patch.note = form.note.trim()
-    const entry = { serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() }
+    const entry = { serviceId: row.serviceId, variantId: row.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() }
     const checked = upsertContentItem(items, { kind: 'variants', ...entry })
     if (!Object.keys(patch).length) { setMessage(at('مفيش تغيير في الحقول، فمفيش حاجة تتضاف للسلة.')); return }
     if (!checked) { setMessage(at('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.')); return }
-    const key = `${target.serviceId}/${target.variantId}`
-    const title = itemTitle({ kind: 'variants', ...target }, at)
+    const key = `${row.serviceId}/${row.variantId}`
+    const title = itemTitle({ kind: 'variants', ...row }, at)
     setCart(old => {
       const rest = old.filter(row => `${row.serviceId}/${row.variantId}` !== key)
       return [...rest, { ...entry, key, title }]
