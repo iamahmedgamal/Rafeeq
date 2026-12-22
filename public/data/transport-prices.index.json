@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-22T06:40:45.095Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 1298,
-     "total": 1298,
+     "rows": 1338,
+     "total": 1338,
      "origins": [
       {
        "origin": "المطار",
@@ -1268,6 +1268,36 @@
        "file": "bus-1223-go-bus-44.json",
        "rows": 5,
        "operator": "Go Bus"
+      },
+      {
+       "origin": "سهل حشيش",
+       "file": "bus-1223-go-bus-45.json",
+       "rows": 6,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "ملوي",
+       "file": "bus-1223-go-bus-46.json",
+       "rows": 7,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "القصير",
+       "file": "bus-1223-go-bus-47.json",
+       "rows": 7,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "سوما باي",
+       "file": "bus-1223-go-bus-48.json",
+       "rows": 6,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "المنصورة",
+       "file": "bus-1223-go-bus-49.json",
+       "rows": 14,
+       "operator": "Go Bus"
       }
      ]
     }
@@ -1603,7 +1633,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 890,
+     "rows": 930,
      "at": "2026-12-22T06:40:45.095Z",
      "done": false
     }
@@ -2147,7 +2177,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 2707,
+  "total": 2747,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2872,8 +2902,8 @@
     "readStartedAt": "2026-12-22T06:40:45.095Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 1298,
-    "total": 1298,
+    "rows": 1338,
+    "total": 1338,
     "origins": [
      {
       "origin": "المطار",
@@ -3383,6 +3413,36 @@
       "origin": "طابا هايتس",
       "file": "bus-1223-go-bus-44.json",
       "rows": 5,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "سهل حشيش",
+      "file": "bus-1223-go-bus-45.json",
+      "rows": 6,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "ملوي",
+      "file": "bus-1223-go-bus-46.json",
+      "rows": 7,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "القصير",
+      "file": "bus-1223-go-bus-47.json",
+      "rows": 7,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "سوما باي",
+      "file": "bus-1223-go-bus-48.json",
+      "rows": 6,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "المنصورة",
+      "file": "bus-1223-go-bus-49.json",
+      "rows": 14,
       "operator": "Go Bus"
      }
     ]
