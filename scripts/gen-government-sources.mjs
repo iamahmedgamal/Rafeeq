@@ -98,7 +98,11 @@ const OMITTED_SOURCES = new Map([
   ['https://ai.google.dev/', "the assistant model's vendor documentation, not a source of the app's data"],
   ['https://services.rta.gov.eg/login', 'a sign-in wall, not an information page'],
   ['https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=3', 'answers 200 with no readable text'],
-  ['https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=6', 'answers 200 with no readable text']
+  ['https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=6', 'answers 200 with no readable text'],
+  // The one nile.eg address the data cites that answers 404, on two attempts from two networks. The other
+  // nile.eg address the data cites (التسعير التلقائى, without «البتر») answers 3842 characters of text, and the
+  // host root answers 10529: the host stays, this path leaves (22 Dec 2026, the owner's rule below).
+  ['https://www.nile.eg/%d9%84%d8%ac%d9%86%d8%a9-%d8%a7%d9%84%d8%aa%d8%b3%d8%b9%d9%8a%d8%b1-%d8%a7%d9%84%d8%aa%d9%82%d8%a7%d8%a6%d9%89-%d9%84%d9%84%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d8%aa%d8%b1-3', 'the cited page answered 404 on two attempts']
 ])
 // A source whose cited page moved to another host on the same authority: the row keeps a working link rather than the
 // dead one, and the list does not lose the source.
@@ -106,14 +110,14 @@ const SOURCE_REPLACEMENTS = new Map([
   ['https://www.ewra.gov.eg/', 'https://sys.ewra.gov.eg/']
 ])
 const replaceSource = u => SOURCE_REPLACEMENTS.get(u) || u
+// A host leaves the list only when every one of its cited paths fails, on a second attempt, for a reason a retry
+// cannot fix. One dead path is a dead path, not a dead host: the owner's rule, 22 Dec 2026, after nosi.gov.eg (cited
+// 2393 times in the data) and nile.eg (whose root answers 10 KB of text) were dropped whole for one 503 and one 404.
 const OMITTED_HOSTS = new Map([
-  // The one nile.eg link this list cited answered 404; the host itself stays usable elsewhere in the app.
-  ['nile.eg', 'the cited page answered 404'],
   // psm.gov.eg answers with a certificate that expired on 2 January 2024: a tap shows a security warning before any
-  // content. It is not a link we control, so it leaves the list rather than being "fixed".
-  ['psm.gov.eg', 'its certificate expired on 2 January 2024'],
-  // nosi.gov.eg answered 503 for both paths the audit tried.
-  ['nosi.gov.eg', 'answers 503 for the cited paths'],
+  // content, on every path, and no retry changes a certificate. It is not a link we control, so it leaves the list
+  // rather than being "fixed".
+  ['psm.gov.eg', 'every path fails: its certificate expired on 2 January 2024'],
 ])
 const sourceOmitted = u => {
   if (!u) return true
