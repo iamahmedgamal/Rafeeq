@@ -181,7 +181,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
               {columns.map(c => (
                 <th key={c.key} scope="col" aria-sort={sort?.key===c.key?(sort.dir==='asc'?'ascending':'descending'):undefined} className={cx('whitespace-nowrap px-4 py-2.5 font-semibold', c.align === 'end' ? 'text-end' : 'text-start')} style={c.width ? { width: c.width } : undefined}>
                   {c.sortable === false ? c.label : (
-                    <button type="button" className="inline-flex min-h-11 items-center gap-1 hover:text-nile dark:hover:text-white" onClick={() => {setPage(0);setSort(s => ({ key: c.key, dir: s?.key === c.key && s.dir === 'desc' ? 'asc' : 'desc' }))}}>
+                    <button type="button" className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white" onClick={() => {setPage(0);setSort(s => ({ key: c.key, dir: s?.key === c.key && s.dir === 'desc' ? 'asc' : 'desc' }))}}>
                       {c.label}<ArrowDownUp size={13} aria-hidden="true" className={sort?.key === c.key ? 'shrink-0 text-brand dark:text-mint' : 'shrink-0 text-slate-500 dark:text-slate-300'} />
                     </button>
                   )}

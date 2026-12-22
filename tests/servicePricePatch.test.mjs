@@ -6,7 +6,7 @@ const base={source:'official old',sourceUrl:'https://example.test/old',checkedAt
 test('manual fee change invalidates only fee review and retains other field evidence',()=>{
  const p=servicePricePatch(base,[{label:'A',price:'11'},{label:'B',price:'20'}],'report entered','2026-11-23T12:00:00Z')
  assert.deepEqual(p.checkedFields,['docs']);assert.deepEqual(p.unresolvedFields,['duration','fees','current-tariff'])
- assert.deepEqual(p.fees[0],{label:'A',price:'11',state:'unconfirmed',note:'retained'});assert.deepEqual(p.fees[1],base.fees[1])
+ assert.deepEqual(p.fees[0],{label:'A',price:'11',state:'unconfirmed',note:'retained',verified:false,sourceUrl:'report entered',sourceDate:'2026-11-23'});assert.deepEqual(p.fees[1],base.fees[1])
  assert.equal(p.source,undefined);assert.equal(p.sourceUrl,undefined);assert.equal(p.checkedAt,undefined);assert.equal(p.verifiedAt,undefined)
  assert.equal(p.priceEdit.verification,'unconfirmed');assert.equal(serviceReviewStatus({...base,...p}).checkedFields.includes('fees'),false)
  assert.equal(base.fees[0].price,'10')

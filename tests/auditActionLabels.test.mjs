@@ -16,7 +16,12 @@ test('every action the code writes has an Arabic label', () => {
   const used = new Set()
   for (const file of walk('src')) {
     const text = readFileSync(file, 'utf8')
-    for (const match of text.matchAll(/action:\s*['"]([a-z_]+)['"]/g)) used.add(match[1])
+    // `{action:'preview'}` is also the body of an API request (Admin.jsx:1322 posts it to /api/sync-schools), and a
+    // request parameter is not an audit action: those lines are skipped, the audit payloads are still read.
+    for (const line of text.split('\n')) {
+      if (/adminApi\(|fetch\(|\bapi\(|axios\./.test(line)) continue
+      for (const match of line.matchAll(/action:\s*['"]([a-z_]+)['"]/g)) used.add(match[1])
+    }
     for (const match of text.matchAll(/audit\(\s*['"]([a-z_]+)['"]/g)) used.add(match[1])
   }
   const missing = [...used].filter(action => !AUDIT_ACTION_LABELS[action])
