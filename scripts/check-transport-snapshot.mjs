@@ -13,6 +13,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { sameInstant } from './transportWindows.mjs'
 import { createHash } from 'node:crypto'
+import { travelDayProblems } from './travelDayGuard.mjs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,15 +21,18 @@ import { fileURLToPath } from 'node:url'
 import { compareDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const INDEX = 'public/data/transport-prices.index.json'
+// TRANSPORT_INDEX lets a test point this check at a copy of the index and prove a contradictory file goes red. It
+// changes which file is read and nothing else: the chunk files are still resolved from the repository.
+const INDEX = process.env.TRANSPORT_INDEX || 'public/data/transport-prices.index.json'
+const INDEX_PATH = path.isAbsolute(INDEX) ? INDEX : path.join(root, INDEX)
 const DIR = 'public/data/transportPrices'
 const problems = []
 const fail = message => problems.push(message)
 
-const readJson = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
+const readJson = file => JSON.parse(readFileSync(path.isAbsolute(file) ? file : path.join(root, file), 'utf8'))
 const sha256 = file => createHash('sha256').update(readFileSync(path.join(root, file))).digest('hex')
 
-if (!existsSync(path.join(root, INDEX))) {
+if (!existsSync(INDEX_PATH)) {
   console.error(`${INDEX} is missing`)
   process.exit(1)
 }
@@ -238,12 +242,21 @@ if (problems.length) {
 // header names the day its file list belongs to (the widest); the scalar names the day the section opens on, which the
 // file's own sentence says is today when the index holds today. So the guard is the two things that are actually true:
 // the scalar names a day the index holds, and when the index holds today the scalar is today.
-const indexFile = readJson('public/data/transport-prices.index.json')
+const indexFile = readJson(INDEX_PATH)
 const busHeaderDay = indexFile?.meta?.sets?.buses?.travelDate
 const heldBusDays = Array.isArray(indexFile?.buses?.dates) ? indexFile.buses.dates : []
 const defaultBusDay = String(indexFile?.meta?.travelDateBuses || '')
-if (defaultBusDay && heldBusDays.length && !heldBusDays.includes(defaultBusDay)) {
-  console.error(`travelDateBuses ${defaultBusDay} names a day the index does not hold (${heldBusDays.join(', ')}); the header day is ${busHeaderDay}`)
+const defaultTrainDay = String(indexFile?.meta?.travelDateTrains || '')
+const todayHere0 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+const dayProblems = travelDayProblems({
+  heldBusDays,
+  defaultBusDay,
+  heldTrainDays: Object.keys(indexFile?.meta?.sets?.trainsByDate || {}),
+  defaultTrainDay,
+  today: todayHere0
+})
+if (dayProblems.length) {
+  for (const problem of dayProblems) console.error(problem + (problem.startsWith('buses') ? `; the header day is ${busHeaderDay}` : ''))
   process.exit(1)
 }
 // A bus day with no train day of its own. The trains are read by a separate path, so a day of buses arriving first is
@@ -256,10 +269,6 @@ for (const day of heldBusDays) {
     console.log(`::warning::buses are held for ${day} and no train set is (trains: ${trainDaysHeld.join(', ') || 'none'}); the buses section will show that day beside a train day that is older`)
   }
 }
-const todayHere = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
-if (defaultBusDay && heldBusDays.includes(todayHere) && defaultBusDay !== todayHere) {
-  console.error(`the index holds today (${todayHere}) and travelDateBuses is ${defaultBusDay}, so the section opens on a day the person is not standing in`)
-  process.exit(1)
-}
+
 
 console.log('transport snapshot ok ' + JSON.stringify(summary))
