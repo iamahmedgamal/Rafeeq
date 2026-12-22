@@ -91,10 +91,16 @@ test('the patched snapshot carries the dated train sets the index keeps, and eve
   const days = Object.keys(byDate).sort()
   assert.ok(days.length >= 1, 'no dated train sets')
   assert.equal(refreshStopped(days, today), false, `the newest train day is ${days.at(-1)}, before today ${today}: the refresh has stopped`)
-  assert.equal(byDate['2026-12-21'].rows, 19924)
+  // The day is the newest one the index carries, not a hardcoded 21 December: on 22 December the index dropped the
+  // 21st (a passed day goes with its files) and this test failed on a missing key rather than on anything wrong with
+  // the trains. Its rows were 19924 that day; what matters is that the set has rows and that they are train rows.
+  const newestDay = days[days.length - 1]
+  assert.ok(Number(byDate[newestDay].rows) > 0, `the newest dated train set (${newestDay}) holds no rows`)
   // total means every row the file carries, summed over its dated sets (unified with buses.total on 20 Dec 2026).
   assert.equal(index.trains.total, Object.values(byDate).reduce((n, set) => n + (Number(set.rows) || 0), 0))
-  const rows = JSON.parse(read('public/data/transportPrices/train/train-1221-01.json'))
+  const firstFile = (byDate[newestDay].files || [])[0]
+  assert.ok(firstFile && firstFile.name, `the newest dated train set (${newestDay}) names no file`)
+  const rows = JSON.parse(read('public/data/transportPrices/train/' + firstFile.name))
   for (const key of ['trainNumber', 'departAr', 'arriveAr', 'durationMinutes', 'trainTypeAr', 'seatsAvailable', 'stopsAr']) {
     assert.ok(key in rows[0], `a train row has no ${key}`)
   }
@@ -118,9 +124,13 @@ test('every dated train set names its own files, and the numbers add up', () => 
       assert.ok(file.origin, `${file.name} does not carry the operator's spelling`)
     }
   }
-  // A reader must not have to derive a name: the set for a later day lists files named for that day.
-  const later = byDate['2026-12-21']
-  assert.ok(later.files.every(f => f.name.startsWith('train-1221-')))
+  // A reader must not have to derive a name: the set for a later day lists files named for that day. The day is the
+  // newest the index carries, for the same reason as above - pinning it to the 21st made the test fail the day the
+  // index dropped the 21st, which says nothing about the files.
+  const newest = Object.keys(byDate).sort().at(-1)
+  const stamp = newest.slice(5).replace('-', '')
+  const later = byDate[newest]
+  assert.ok(later.files.every(f => f.name.startsWith(`train-${stamp}-`)), `a file in the ${newest} set is not named for that day`)
   const checker = read('scripts/check-transport-snapshot.mjs')
   assert.match(checker, /const listedFiles = Array\.isArray\(set\?\.files\)/, 'the checker does not read the file list')
   assert.match(checker, /names no files/, 'a dated set with no file list is not reported')

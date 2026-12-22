@@ -77,6 +77,16 @@ else {
       try { rows = JSON.parse(readFileSync(path.join(busDir, file), 'utf8')) } catch { fail(`${file} does not parse`); continue }
       if (!Array.isArray(rows)) { fail(`${file} is not a list of rows`); continue }
       if (Number.isFinite(entry?.rows) && rows.length !== entry.rows) fail(`${file}: the index says ${entry.rows} rows and the file holds ${rows.length}`)
+      // The digest is the only thing that ties the index to the bytes it ships, so a bus entry without one is a failure
+      // and not a shrug: on 22 December the whole day reached the site with no sha256 on any of its 100 entries, and the
+      // native sync gate reads an empty digest as "no digest" and falls back to a row count - which is how 96 of 200
+      // files went out with the wrong bytes on 21 December. Checked against the file, not merely present.
+      const wantDigest = String(entry?.sha256 || '')
+      if (!wantDigest) fail(`${file}: the index carries no sha256, so nothing downstream can check the bytes it names`)
+      else {
+        const gotDigest = sha256(path.join(DIR, 'bus', file))
+        if (gotDigest !== wantDigest) fail(`${file}: the index says sha256 ${wantDigest.slice(0, 12)}… and the file is ${gotDigest.slice(0, 12)}…`)
+      }
       setRows += rows.length
       busRows += rows.length
       for (const row of rows) {
@@ -222,11 +232,23 @@ if (problems.length) {
   process.exit(1)
 }
 // 21 Dec 2026: the scalar pair and the set header named two different days, and nothing compared them - a field with
-// no reader has no guard. The header is the truth; this fails if the scalar ever disagrees with it again.
+// no reader has no guard.
+//
+// 22 Dec 2026: they are not the same fact, and demanding they be equal is what made the section open on tomorrow. The
+// header names the day its file list belongs to (the widest); the scalar names the day the section opens on, which the
+// file's own sentence says is today when the index holds today. So the guard is the two things that are actually true:
+// the scalar names a day the index holds, and when the index holds today the scalar is today.
 const indexFile = readJson('public/data/transport-prices.index.json')
 const busHeaderDay = indexFile?.meta?.sets?.buses?.travelDate
-if (busHeaderDay && indexFile?.meta?.travelDateBuses && indexFile.meta.travelDateBuses !== busHeaderDay) {
-  console.error(`travelDateBuses ${indexFile.meta.travelDateBuses} disagrees with sets.buses.travelDate ${busHeaderDay}`)
+const heldBusDays = Array.isArray(indexFile?.buses?.dates) ? indexFile.buses.dates : []
+const defaultBusDay = String(indexFile?.meta?.travelDateBuses || '')
+if (defaultBusDay && heldBusDays.length && !heldBusDays.includes(defaultBusDay)) {
+  console.error(`travelDateBuses ${defaultBusDay} names a day the index does not hold (${heldBusDays.join(', ')}); the header day is ${busHeaderDay}`)
+  process.exit(1)
+}
+const todayHere = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+if (defaultBusDay && heldBusDays.includes(todayHere) && defaultBusDay !== todayHere) {
+  console.error(`the index holds today (${todayHere}) and travelDateBuses is ${defaultBusDay}, so the section opens on a day the person is not standing in`)
   process.exit(1)
 }
 

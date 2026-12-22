@@ -24,6 +24,7 @@
  * Exit codes: 0 wrote (or dry-ran) cleanly; 1 a source refused or failed; 2 bad arguments.
  */
 
+import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -180,11 +181,18 @@ export function refreshIndexNotes(index) {
   const newestTrain = trainDays.length ? index.meta.sets.trainsByDate[trainDays[trainDays.length - 1]] : null;
   const meta = (index.meta = index.meta || {});
   // 21 Dec 2026: two fields described the same day and disagreed - meta.sets.buses.travelDate named the widest day
-  // while this older scalar still named the newest, and the app reads the older one (TransportPrices.kt). One day, one
-  // home: the scalar pair is copied from the set header, never computed a second time.
+  // while this older scalar named the newest, and the app reads the older one (TransportPrices.kt).
+  //
+  // 22 Dec 2026: copying the scalar from the header fixed the disagreement and broke the default. The header names the
+  // WIDEST day, so on the 22nd - with the 22nd and the 23rd both held - the scalar named the 23rd, and the native app
+  // opened the section on tomorrow. The two fields answer different questions and must be allowed to differ: the header
+  // says which day the header's file list belongs to, the scalar says which day the section opens on. The sentence
+  // below already promises "the default is today when the index holds today", so the scalar follows that rule.
   const busHeader = index?.meta?.sets?.buses || newestBus || {};
-  meta.travelDateBuses = busHeader.travelDate || "";
-  meta.fetchedAtBuses = busHeader.fetchedAt || "";
+  const today = todayCairo();
+  const busDefault = busDays.includes(today) ? today : (busHeader.travelDate || "");
+  meta.travelDateBuses = busDefault;
+  meta.fetchedAtBuses = (index?.buses?.sets?.[busDefault] || busHeader).fetchedAt || "";
   meta.travelDateTrains = newestTrain?.travelDate || "";
   meta.fetchedAtTrains = newestTrain?.fetchedAt || "";
   meta.dateScope =
@@ -1164,8 +1172,14 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   for (const [origin, list] of byOrigin) {
     n += 1;
     const file = webChunkName(mode, date, operator, n);
-    await writeFile(join(dir, file), JSON.stringify(list, null, 1) + "\n", "utf8");
-    origins.push({ origin, file, rows: list.length, operator });
+    const body = JSON.stringify(list, null, 1) + "\n";
+    await writeFile(join(dir, file), body, "utf8");
+    // The digest of the bytes just written, on the row that names the file. A published file with no digest is a file
+    // nothing can check: on 22 December the day reached the site with {origin, file, rows, operator} and no sha256 on
+    // any of its 100 entries, and the native sync gate reads an empty digest as "no digest" and falls back to a row
+    // count - which is how 96 of 200 files went out with the wrong bytes on 21 December. Stamped here, from the bytes
+    // in hand, so it describes what was written rather than what someone recomputed later.
+    origins.push({ origin, file, rows: list.length, operator, sha256: createHash("sha256").update(body).digest("hex") });
   }
 
   // readAt is the moment this process STARTED (READ_AT), so using it as the finish wrote a window that begins and
