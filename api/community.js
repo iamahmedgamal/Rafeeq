@@ -102,6 +102,16 @@ export { computeEarnedBadges }
 export const POST_RATE_MS = 60000
 export const REPORT_TRUST_MIN_AGE_MS = 3 * 86400000
 
+// The dedupe reference for a vote or a report is the document that was acted on, not the ids the caller sent. A post
+// target carries no comment, so a commentId sent with one used to become the key itself: a fresh value per request
+// minted a fresh key, which let three reports hide any post and let votes grow likes without limit (independent
+// review, P0). A comment target already has to exist under that post, because targetPathOf builds its path and the
+// read 404s otherwise. The key formats are unchanged, so rows already written keep counting.
+export function dedupeRef(targetType, postId, commentId) {
+  if (targetType === 'comment') return commentId
+  return postId
+}
+
 // Validated Firestore path of a post or comment. Throws 400 on a bad type or unsafe id.
 export function targetPathOf(targetType, postId, commentId) {
   if (targetType === 'post') return docPath('communityPosts', postId)
@@ -882,7 +892,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const target = fromFsDoc(targetDoc)
       if (target.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك تقييم منشورك أو تعليقك الشخصي.' })
 
-      const voteId = `${targetType}_${commentId || postId}_${user.uid}`
+      const voteId = `${targetType}_${dedupeRef(targetType, postId, commentId)}_${user.uid}`
       const voteRes = await fetch(`${base}/communityVotes/${encodeURIComponent(voteId)}`, { headers: fsHeaders })
       const voteRaw = voteRes.ok ? await voteRes.json() : null
       const prevVoteDoc = voteRaw ? fromFsDoc(voteRaw) : null
@@ -1059,7 +1069,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
       // Only established accounts move the auto-hide counter; every report is still stored for staff.
       const counted = isTrustedReporter(curProf, now)
-      const repId = `rep_${targetType}_${commentId || postId}_${user.uid}`
+      const repId = `rep_${targetType}_${dedupeRef(targetType, postId, commentId)}_${user.uid}`
       const nextCount = (Number(target.reportCount) || 0) + (counted ? 1 : 0)
       const nextStatus = counted && nextCount >= 3 && (target.status || 'active') === 'active' ? 'hold' : (target.status || 'active')
 
