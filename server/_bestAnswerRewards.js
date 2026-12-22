@@ -27,8 +27,20 @@ export async function planBestAnswerReward({root,read,postId,postRaw,nextComment
   if(!profileRaw?.updateTime)throw Error('تعذر تأكيد حساب صاحب الإجابة. مفيش تغيير اتحفظ.')
   const profile=fromFsDoc(profileRaw),points=Math.max(0,(Number(profile.points)||0)+sign*amount),count=Math.max(0,(Number(profile.bestAnswersCount)||0)+sign)
   writes.push(partialUpdateWrite(`${root}/communityProfiles/${uid}`,{points,bestAnswersCount:count,badges:computeEarnedBadges({...profile,points,bestAnswersCount:count})},exists(profileRaw)))
-  writes.push(increment(`${root}/pointsBalances/${uid}`,{balance:sign*amount,reputationXp:sign*amount}))
-  writes.push(increment(`${root}/pointsMonths/${month}/members/${uid}`,{reputationXp:sign*amount}))
+  // The store balance and the monthly XP are read and clamped at zero instead of incremented: a member who already
+  // spent the points and then has the answer withdrawn would otherwise carry a negative balance and negative XP
+  // (independent review). The profile write above already clamps; these two documents did not.
+  const balRaw=await read('pointsBalances/'+uid)
+  const bal=fromFsDoc(balRaw||{})
+  writes.push(partialUpdateWrite(`${root}/pointsBalances/${uid}`,{
+    balance:Math.max(0,(Number(bal.balance)||0)+sign*amount),
+    reputationXp:Math.max(0,(Number(bal.reputationXp)||0)+sign*amount)
+  },exists(balRaw)))
+  const monthRaw=await read(`pointsMonths/${month}/members/${uid}`)
+  const monthDoc=fromFsDoc(monthRaw||{})
+  writes.push(partialUpdateWrite(`${root}/pointsMonths/${month}/members/${uid}`,{
+    reputationXp:Math.max(0,(Number(monthDoc.reputationXp)||0)+sign*amount)
+  },exists(monthRaw)))
  }
  const event={kind:'bestAnswer',reference:postId,policyVersion:1,policyId:'current-answer-v1',points:amount,month,uid:nextUid,commentId:withdraw?'':nextCommentId,active:!!nextUid,suppressed:raw?prior.suppressed===true:suppressed,actor,at:raw?prior.at:at,updatedAt:at,revision:(prior.revision||0)+1}
  writes.push(partialUpdateWrite(`${root}/${path}`,event,exists(raw)))
