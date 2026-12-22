@@ -52,6 +52,48 @@ export async function releaseSendKey(base, token, key) {
   } catch { return false }
 }
 
+// A staffer could send as fast as the button was clicked: the server had no ceiling, so a stuck loop or a second tab
+// meant the whole audience was pushed twice in a minute (Muse P0 #4, 22 Dec 2026). The window lives in the same
+// rateLimits document shape the rest of the API uses, keyed by the person who pressed send, and a broadcast is held to a
+// far lower number than a targeted message because it reaches every device at once.
+export const NOTIFY_WINDOW_MS = 60 * 60 * 1000
+export const NOTIFY_MAX_BROADCAST = 6
+export const NOTIFY_MAX_TARGETED = 60
+
+// ok       - the send may go out, and this send is now counted
+// limited  - the person is over the window; nothing was counted and nothing may go out
+// unavailable - the counter could not be read or written, so it cannot be trusted; the caller decides
+export async function takeNotifyBudget({ base, token, actorId, all, now = Date.now(), fetcher = fetch }) {
+  const limitId = 'notify_' + String(actorId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60)
+  if (limitId === 'notify_') return 'unavailable'
+  const max = all ? NOTIFY_MAX_BROADCAST : NOTIFY_MAX_TARGETED
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+  try {
+    const r = await fetcher(`${base}/rateLimits/${encodeURIComponent(limitId)}`, { headers })
+    if (!r.ok && r.status !== 404) return 'unavailable'
+    const raw = r.ok ? await r.json() : null
+    const doc = raw ? fromFsDoc(raw) : null
+    const windowStart = Number(doc?.windowStartMs || 0)
+    const inWindow = now - windowStart < NOTIFY_WINDOW_MS
+    const used = inWindow ? Number(doc?.count || 0) : 0
+    if (used >= max) return 'limited'
+    const write = {
+      update: {
+        name: `${base}/rateLimits/${limitId}`,
+        fields: {
+          actor: { stringValue: String(actorId || '') },
+          windowStartMs: { integerValue: String(inWindow ? windowStart : now) },
+          count: { integerValue: String(used + 1) },
+          updatedAt: { timestampValue: new Date(now).toISOString() }
+        }
+      }
+    }
+    const commit = await fetcher(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [write] }) }).catch(() => null)
+    if (!commit || !commit.ok) return 'unavailable'
+    return 'ok'
+  } catch { return 'unavailable' }
+}
+
 // tokens: [[token, fcmTokens doc id], ...]. Returns how many were delivered and which doc ids hold dead tokens.
 async function sendBatch(tokens, projectId, accessToken, title, body, data = {}) {
   let sent = 0
@@ -108,6 +150,22 @@ export default async function handler(req, res) {
     const claim = await claimSendKey(base, dsToken, idempotencyKey)
     if (claim === 'duplicate') return res.status(200).json({ ok: true, sent: 0, duplicate: true, reason: 'already_sent' })
     if (claim === 'unavailable') return res.status(503).json({ ok: false, sent: 0, reason: 'idempotency_unavailable', code: 'idempotency_unavailable' })
+    // The ceiling comes after the claim and gives the key back when it refuses: a limited request is a send that never
+    // happened, so the same key must still work once the window moves.
+    const actorId = String(outbound.ok ? (outbound.uid || outbound.email || '') : (tickets.uid || tickets.email || ''))
+    const budget = await takeNotifyBudget({ base, token: dsToken, actorId, all: !!all })
+    if (budget === 'limited') {
+      await releaseSendKey(base, dsToken, idempotencyKey)
+      return res.status(429).json({
+        ok: false, sent: 0, reason: 'rate_limited', code: 'rate_limited',
+        error: all
+          ? `بعتّ إشعارات لكل المستخدمين ${NOTIFY_MAX_BROADCAST} مرات في الساعة. استنى شوية قبل البعثة الجاية.`
+          : `بعتّ إشعارات كتير في وقت قصير (${NOTIFY_MAX_TARGETED} في الساعة). استنى شوية.`
+      })
+    }
+    // An unreadable counter must not turn into a silent bypass: the send still goes out (a support reply about a real
+    // person does not wait on bookkeeping), and the log says the ceiling was not applied this time.
+    if (budget === 'unavailable') console.warn('[notify] rate-limit counter unavailable; send allowed without a ceiling')
     const tokens = new Map() // token -> fcmTokens doc id
     const release = () => releaseSendKey(base, dsToken, idempotencyKey)
     let truncated = false
