@@ -62,13 +62,21 @@ export function keepsConversation(user) {
 }
 
 export function guestKeyFromReq(req) {
-  // Muse #20: x-forwarded-for is whatever the caller wrote. Cloudflare sets cf-connecting-ip itself, so it is the
-  // one header worth trusting - but only when the request really came through Cloudflare, which is what req.cf says
-  // (the runtime fills it, a client cannot). Reading the header without that check would hand the same spoofing back
-  // on any other host: a caller could send its own cf-connecting-ip and pick a fresh guest key per request.
-  const cf = req?.cf ? String(req.headers?.['cf-connecting-ip'] || '') : ''
-  const ip = String(cf || req?.socket?.remoteAddress || req?.headers?.['x-forwarded-for'] || 'unknown').split(',')[0].trim()
+  // The router now writes x-forwarded-for and x-real-ip from the edge's own cf-connecting-ip on Cloudflare, so these
+  // headers no longer carry what the caller typed (independent review W1). cf-connecting-ip is still read first, and
+  // the socket fallback is gone: req.socket is undefined in the Pages shim, so it only ever produced one shared
+  // "unknown" bucket for every visitor.
+  const ip = String(req?.headers?.['cf-connecting-ip'] || req?.headers?.['x-real-ip'] || req?.headers?.['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
   return 'guest_' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16)
+}
+
+// Who the daily AI limit counts. A signed-in person counts as themselves. An anonymous session counts as its network
+// address, because an anonymous uid is free to mint: createUserWithEmailAndPassword-style sign-up with the public web
+// key hands out a fresh uid per call, and each one carried its own daily allowance (independent review W5-3). promo.js
+// refuses anonymous for the same reason.
+export function aiQuotaKey(user, req) {
+  if (user && user.uid && !user.isAnonymous) return String(user.uid)
+  return guestKeyFromReq(req)
 }
 
 const SERVICES_CTX_CACHE = { docs: null, at: 0 }
@@ -350,7 +358,7 @@ export default async function handler(req, res) {
     }
     if (cfg.aiEnabled === false) return res.status(403).json({ error: 'المساعد الذكي متوقف حالياً من الإدارة.', reason: 'section_disabled' })
     const user = sa ? await verifyUserToken(req).catch(() => null) : null
-    const uid = user?.uid || guestKeyFromReq(req)
+    const uid = aiQuotaKey(user, req)
     const today = new Date().toISOString().slice(0, 10)
 
     let isPro = false
@@ -382,12 +390,27 @@ export default async function handler(req, res) {
           return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'daily_limit' })
         }
         const cond = rlRaw?.updateTime ? `?currentDocument.updateTime=${encodeURIComponent(rlRaw.updateTime)}` : '?currentDocument.exists=false'
-        await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}${cond}`, {
+        // The conditional write is the lock: if it loses (someone else wrote first), this request must re-read rather
+        // than carry on. Ignoring its result let N parallel questions all read the same count, write once and all call
+        // Gemini (independent review W5-4).
+        const claimed = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}${cond}`, {
           method: 'PATCH',
           headers: fsHeaders,
           body: JSON.stringify({ fields: toFsDoc({ uid, date: today, count: used + 1, updatedAt: new Date().toISOString() }) })
-        }).catch(() => {})
-      } catch {}
+        }).catch(() => null)
+        if (!claimed || !claimed.ok) {
+          const again = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders }).catch(() => null)
+          const fresh = again && again.ok ? Number(fromFsDoc(await again.json().catch(() => ({}))).count || 0) : dailyLimit
+          if (fresh >= dailyLimit) {
+            await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: 'daily_limit', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() }).catch(() => {})
+            return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'daily_limit' })
+          }
+        }
+      } catch {
+        // A read that failed is not a free question: the counter is unknown, so the answer falls back instead of
+        // calling Gemini on an unlimited tab.
+        return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'limit_unavailable' })
+      }
     } else if (used >= dailyLimit) {
       return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'daily_limit' })
     }
