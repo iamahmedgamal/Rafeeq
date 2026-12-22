@@ -54,6 +54,7 @@ export function saveAdminLang(lang) {
 export const ADMIN_EN = {
   // 21 Dec 2026: a filing the assistant could not write is counted on screen, not left in a log nobody reads.
   'كتابات اقتراحات فشلت (24 ساعة)': 'Suggestion writes that failed (24h)',
+  ' الدفعات اللي اتقفلت قبل كده ما اتبعتتش تاني.': ' Batches the server had already claimed were not sent again.',
   'السجلات لسه ما اتحمّلتش': 'The log has not loaded yet',
   'آخر فشل: {when} · الصف مش اتكتب، والرد رجع لصاحبه عادي': 'Last failure: {when} · the row was not written and the answer still reached the person',
   'مفيش فشل مسجّل في السجلات المحمّلة': 'No failure recorded in the loaded log',

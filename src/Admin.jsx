@@ -339,7 +339,7 @@ function AdminSession({s}){
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
-  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[threadsUrl,setThreadsUrl]=useState(''),[xUrl,setXUrl]=useState(''),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?true:saved==='1'}catch{return true}}),[latestBuild,setLatestBuild]=useState('')
+  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[threadsUrl,setThreadsUrl]=useState(''),[xUrl,setXUrl]=useState(''),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?true:saved==='1'}catch{return true}}),[latestBuild,setLatestBuild]=useState(''),[schoolPreview,setSchoolPreview]=useState(null)
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsSources,setTariffsSources]=useState({})
   const [presenceRows,setPresenceRows]=useState(null)
@@ -1317,11 +1317,29 @@ function AdminSession({s}){
           {tab==='schools'&&<div className="space-y-3">
             <PageHeader title={at('دليل المدارس')}
               actions={<>{can(s,'services')&&<Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
-                const result=await adminApi('/api/sync-schools',{},60000)
-                if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||at('فشلت مزامنة دليل المدارس.'))
-                return at('تمت مزامنة {count} مدرسة من المصدر الخارجي. جديد {added} · اتشال {removed} · اتغير {changed}. {note}',{count:result.count,added:result.added||0,removed:result.removed||0,changed:result.changed||0,note:at(result.revertible?'نسخة القائمة اللي قبل المزامنة محفوظة في «تاريخ مزامنة دليل المدارس».':'القائمة كبيرة عن إن نسخة منها تتحفظ، فالمزامنة دي مش قابلة للاستعادة.')})
-              })}>{at(at('مزامنة دليل المدارس'))}</Button>}
+                // The sync writes production, so the screen shows what it would change before it changes it (Ahmed's
+                // plan, section 6 item 4): the preview runs the same read and the same plan and stops before writing.
+                const result=await adminApi('/api/sync-schools',{action:'preview'},60000)
+                if(!result.ok||result.preview!==true)throw new Error(result.error||at('تعذرت قراءة الفرق قبل المزامنة.'))
+                setSchoolPreview(result)
+                return at('معاينة المزامنة: قبل {before} · بعد {after} · جديد {added} · اتغير {changed} · زي ما هو {unchanged}. مفيش حاجة اتكتبت لحد دلوقتي.',{before:result.before,after:result.after,added:result.added,changed:result.changed,unchanged:result.unchanged})
+              })}>{at('معاينة الفرق قبل المزامنة')}</Button>}
               {can(s,'settings')&&<Button onClick={()=>{setSetSub('app');setOpenSet(old=>({...old,patcher:true}));go('set')}}>{at(at('فتح مستورد JSON'))}</Button>}</>}/>
+            {schoolPreview&&<div data-testid="schools-sync-preview" className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+              <p className="font-bold">{at('الفرق اللي المزامنة هتعمله — لسه مفيش أي كتابة:')}</p>
+              <p>{at('قبل {before} · بعد {after} · جديد {added} · اتغير {changed} · زي ما هو {unchanged} · في القايمة ومش في المصدر {stale} (مش بيتشالوا).',{before:schoolPreview.before,after:schoolPreview.after,added:schoolPreview.added,changed:schoolPreview.changed,unchanged:schoolPreview.unchanged,stale:schoolPreview.staleNotDeleted})}</p>
+              {schoolPreview.sampleAdded?.length>0&&<p>{at('أول الجديد:')} <bdi dir="auto">{schoolPreview.sampleAdded.join(' · ')}</bdi></p>}
+              {schoolPreview.sampleChanged?.length>0&&<p>{at('أول المتغير:')} <bdi dir="auto">{schoolPreview.sampleChanged.join(' · ')}</bdi></p>}
+              <div className="flex flex-wrap gap-2">
+                <Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
+                  const result=await adminApi('/api/sync-schools',{},60000)
+                  if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||at('فشلت مزامنة دليل المدارس.'))
+                  setSchoolPreview(null)
+                  return at('تمت مزامنة {count} مدرسة من المصدر الخارجي. جديد {added} · اتشال {removed} · اتغير {changed}. {note}',{count:result.count,added:result.added||0,removed:result.removed||0,changed:result.changed||0,note:at(result.revertible?'نسخة القائمة اللي قبل المزامنة محفوظة في «تاريخ مزامنة دليل المدارس».':'القائمة كبيرة عن إن نسخة منها تتحفظ، فالمزامنة دي مش قابلة للاستعادة.')})
+                })}>{at('اعتماد المزامنة')}</Button>
+                <Button disabled={saving} onClick={()=>setSchoolPreview(null)}>{at('إلغاء المعاينة')}</Button>
+              </div>
+            </div>}
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')} lang={lang}/>
           </div>}
           {tab==='website'&&can(s,'settings')&&<div className="space-y-3">

@@ -4,11 +4,13 @@ import { fromFsValue, getGoogleAccessToken, getServiceAccount, toFsDoc, toFsValu
 import { SCHOOLS } from '../src/data/schools.js'
 
 const SOURCE_BASE = 'https://egyptschools.info'
+// How many names a preview returns per bucket: enough to recognise the change, small enough to read on a phone.
+export const PREVIEW_SAMPLE = 12
 
 // One list for the guard and the dispatch below. 'sync' is the default and the writing path, so it is the one
 // entry with no branch of its own; every other entry must have an `action === '<name>'` branch further down,
 // and tests/edgeRequestGuards20261222.test.mjs fails if the two ever drift apart.
-export const SYNC_ACTIONS = Object.freeze(['sync', 'history', 'state', 'restore'])
+export const SYNC_ACTIONS = Object.freeze(['sync', 'preview', 'history', 'state', 'restore'])
 
 export const SCHOOL_CATEGORIES_10 = [
   'إنترناشونال أمريكي',
@@ -558,6 +560,30 @@ export default async function handler(req, res) {
     const beforeCount = Number(current?.count) || existing.size
     const created = plan.writes.filter(row => row.action === 'create').length
     const updated = plan.writes.length - created
+
+    // A sync writes the production catalogue, and until now the screen could only run it blind and read the counts
+    // afterwards (Ahmed's plan, section 6 item 4). Preview runs the same fetch, the same rows and the same plan, and
+    // stops before the first write: the numbers plus the first names, nothing stored and nothing changed.
+    if (action === 'preview') {
+      const addedRows = plan.writes.filter(row => row.action === 'create')
+      const changedRows = plan.writes.filter(row => row.action === 'update')
+      const nameOf = row => String(row?.data?.name || row?.data?.title || row?.id || '')
+      return res.status(200).json({
+        ok: true,
+        preview: true,
+        sourceItems: items.length,
+        before: beforeCount,
+        after: rows.length,
+        added: addedRows.length,
+        changed: changedRows.length,
+        removed: 0,
+        unchanged: plan.unchanged,
+        staleNotDeleted: plan.stale.length,
+        sampleAdded: addedRows.slice(0, PREVIEW_SAMPLE).map(nameOf),
+        sampleChanged: changedRows.slice(0, PREVIEW_SAMPLE).map(nameOf),
+        sampleStale: plan.stale.slice(0, PREVIEW_SAMPLE).map(String)
+      })
+    }
 
     let historyId = ''
     try {
