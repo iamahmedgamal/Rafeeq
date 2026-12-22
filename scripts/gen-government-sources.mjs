@@ -100,9 +100,18 @@ const OMITTED_SOURCES = new Map([
   ['https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=3', 'answers 200 with no readable text'],
   ['https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=6', 'answers 200 with no readable text']
 ])
+// A source whose cited page moved to another host on the same authority: the row keeps a working link rather than the
+// dead one, and the list does not lose the source.
+const SOURCE_REPLACEMENTS = new Map([
+  ['https://www.ewra.gov.eg/', 'https://sys.ewra.gov.eg/']
+])
+const replaceSource = u => SOURCE_REPLACEMENTS.get(u) || u
 const OMITTED_HOSTS = new Map([
   // The one nile.eg link this list cited answered 404; the host itself stays usable elsewhere in the app.
   ['nile.eg', 'the cited page answered 404'],
+  // psm.gov.eg answers with a certificate that expired on 2 January 2024: a tap shows a security warning before any
+  // content. It is not a link we control, so it leaves the list rather than being "fixed".
+  ['psm.gov.eg', 'its certificate expired on 2 January 2024'],
   // nosi.gov.eg answered 503 for both paths the audit tried.
   ['nosi.gov.eg', 'answers 503 for the cited paths'],
 ])
@@ -125,7 +134,7 @@ const playNote=`<p>بعض المواقع الرسمية المصرية لا تف
 // Play page only (04/12/2026 listing audit): a plain link checker reads these as broken. tagned.mod.gov.eg answers
 // 200 with the title "Request Rejected" outside Egypt, www.ewra.gov.eg root is 404, and the moj press release renders
 // client-side so it reads empty (replaced by the ministry root, which renders without JavaScript). The app's own rows and the full site page keep them; only this reviewer page drops them.
-const playPageOmits=u=>hostOf(u)==='tagned.mod.gov.eg'||u==='https://www.ewra.gov.eg/'
+const playPageOmits=u=>hostOf(u)==='tagned.mod.gov.eg'
 
 const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
 const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
@@ -161,7 +170,7 @@ function datesInWords(html) {
 }
 
 function render(play){
-  const rows=sourceRows(BUILTIN).map(row=>({...row,urls:[...new Set(row.urls.filter(u=>!sourceOmitted(u)&&!(play&&playPageOmits(u))).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}))
+  const rows=sourceRows(BUILTIN).map(row=>({...row,urls:[...new Set(row.urls.map(replaceSource).filter(u=>!sourceOmitted(u)&&!(play&&playPageOmits(u))).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}))
   // One line per document: the parent's own sources stay as they are, then every merged document with the
   // source it belongs to. A URL already listed on the article is not linked twice - the document is named
   // and pointed at the reference above - so the same official source never appears as two lines.
@@ -229,7 +238,7 @@ function render(play){
   const intro=play
     ?'دي قائمة المصادر الرئيسية لكل ميزة في رفيق. كل سجل جوه التطبيق بيعرض مصدره جنبه، والسجلات المضافة عن بعد بتعرض مراجعها بنفس الطريقة. القائمة مش إثبات إن الروابط شغالة أو إن الرسوم محدثة؛ الروابط والمعلومات ممكن تتغير. راجع الجهة الرسمية قبل أي إجراء.'
     :'هذه قائمة مراجع البيانات المدمجة في نسخة الموقع الكاملة، وليست إثباتًا لصلاحية الروابط أو حداثة الرسوم. قد تتغير الروابط والمعلومات. راجع الجهة الرسمية قبل أي إجراء. السجلات المضافة عن بعد قد تحتوي مراجع أخرى تظهر داخل التطبيق.'
-  const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title>${play?'':'<meta name="description" content="قائمة المراجع الحكومية اللي بيعتمد عليها رفيق، لكل مصدر اسمه ورابطه وتاريخ قراءته، وحدود كل رقم منشور عليه."><link rel="canonical" href="https://rafeeq-eg.pages.dev/official-sources">'}<link rel="stylesheet" href="/privacy-style.css"><link rel="stylesheet" href="/site-motion.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`}</main><script src="/site-motion.js" defer></script></body></html>`
+  const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title>${play?'':'<meta name="description" content="قائمة المراجع الحكومية اللي بيعتمد عليها رفيق، لكل مصدر اسمه ورابطه وتاريخ قراءته، وحدود كل رقم منشور عليه."><link rel="canonical" href="https://rafeeq-eg.pages.dev/official-sources">'}<link rel="stylesheet" href="/privacy-style.css"><link rel="stylesheet" href="/site-motion.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`}</main><script src="/site-motion.js" defer></script></body></html>`
 }
 for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,urlsInBdi(datesInWords(render(play))))
