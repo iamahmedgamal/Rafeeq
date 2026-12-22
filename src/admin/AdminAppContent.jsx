@@ -199,7 +199,10 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     setMessage(''); setProposal({ value: valid, label, restoreVersion })
   }
   const addToCart = () => {
-    if (!target) return
+    // TEMP DIAGNOSTIC (22 Dec 2026): the button does nothing on the live panel and prints nothing. Each early return
+    // says which one it was, so the console names the branch instead of us guessing. Removed once the cause is fixed.
+    console.info('cart:entry', JSON.stringify({ hasTarget: !!target, pick, hasBase: !!target?.base, form: { note: form.note.trim().length, url: form.sourceUrl.trim().length, date: form.sourceDate.trim().length } }))
+    if (!target) return console.info('cart:exit', 'no-target')
     const patch = {}, base = target.base
     if (form.name.trim() && form.name.trim() !== base.name) patch.name = form.name.trim()
     if (form.docs.trim() && lines(form.docs).join('\n') !== (base.docs || []).join('\n')) patch.docs = lines(form.docs)
@@ -207,8 +210,8 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     if (form.note.trim() && form.note.trim() !== (base.note || '')) patch.note = form.note.trim()
     const entry = { serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() }
     const checked = upsertContentItem(items, { kind: 'variants', ...entry })
-    if (!checked) { setMessage(at('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.')); return }
-    if (!Object.keys(patch).length) { setMessage(at('مفيش تغيير في الحقول، فمفيش حاجة تتضاف للسلة.')); return }
+    if (!checked) { setMessage(at('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.')); return console.info('cart:exit', 'invalid-item') }
+    if (!Object.keys(patch).length) { setMessage(at('مفيش تغيير في الحقول، فمفيش حاجة تتضاف للسلة.')); return console.info('cart:exit', 'no-patch') }
     const key = `${target.serviceId}/${target.variantId}`
     const title = itemTitle({ kind: 'variants', ...target }, at)
     setCart(old => {
