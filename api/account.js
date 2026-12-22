@@ -227,6 +227,14 @@ async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) 
       for (const d of await runQuery(base, headers, c, 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     }
     // P0 #3 (Muse, 22 Dec 2026): these rows carried the person's uid and outlived the account.
+    // The split below is the rule the rest of this function already follows, applied to rows that were missed:
+    //   - a row that is the person's own record is deleted (a suggestion they filed, an install/event line, one AI
+    //     usage line, the referral row where they are the invitee);
+    //   - a row that records something about other people is kept and stripped of the person, because deleting it would
+    //     erase evidence someone else still needs: a report is the only record that content still on the site was
+    //     reported, and a referral row where they were the inviter belongs to the invitee's ledger and their points.
+    // Nothing here is guessed from a collection name: each query names the field the writer actually sets
+    // (suggestions.uid, events.u, aiUsageLogs.uid, communityReports.reporterUid, referrals.inviteeUid/inviterUid).
     // Their own rows go: a suggestion they filed, an install/event row, one AI usage line.
     for (const d of await runQuery(base, headers, 'suggestions', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     for (const d of await runQuery(base, headers, 'events', 'u', 'EQUAL', uid, false, '', fetcher)) del(d.name)
