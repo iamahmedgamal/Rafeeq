@@ -256,7 +256,13 @@
     "الخط غير موجود": 1,
     "سجّلت تأكيدك على هذا الإصدار من قبل": 1,
     "حصل تعارض لحظي مع تحديث تاني على الخط. جرّب تاني.": 2,
-    "بلّغت عن الخط ده قبل كده، ومش هيتحسب بلاغ تاني.": 1
+    "بلّغت عن الخط ده قبل كده، ومش هيتحسب بلاغ تاني.": 1,
+    "تصويتات كتير في وقت قصير. استنى شوية.": "arabic fallback; the response carries a code",
+    "بلاغات كتير في وقت قصير. استنى شوية.": "arabic fallback; the response carries a code",
+    "تغييرات كتير في أفضل إجابة. استنى شوية.": "arabic fallback; the response carries a code",
+    "مينفعش تعدّل النقاط أو الشارات بتاعة حسابك من لوحة الإدارة. اختار حساب تاني.": "arabic fallback; the response carries a code",
+    "العضو مسح المحتوى ده بنفسه. الإدارة مش بترجّعه.": "arabic fallback; the response carries a code",
+    "تاريخ غير صالح": "arabic fallback; the response carries a code"
   },
   "client_message_sites": {
     "src/admin/AdminPrayerCard.jsx": 1,

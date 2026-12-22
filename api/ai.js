@@ -66,7 +66,10 @@ export function guestKeyFromReq(req) {
   // headers no longer carry what the caller typed (independent review W1). cf-connecting-ip is still read first, and
   // the socket fallback is gone: req.socket is undefined in the Pages shim, so it only ever produced one shared
   // "unknown" bucket for every visitor.
-  const ip = String(req?.headers?.['cf-connecting-ip'] || req?.headers?.['x-real-ip'] || req?.headers?.['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
+  // cf-connecting-ip is only the edge's when the edge supplied the request (req.cf). Without that check a caller
+  // writes its own value and picks a fresh guest key per request, which is a fresh daily allowance per request.
+  const edgeIp = req?.cf ? req?.headers?.['cf-connecting-ip'] : ''
+  const ip = String(edgeIp || req?.headers?.['x-real-ip'] || req?.headers?.['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
   return 'guest_' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16)
 }
 

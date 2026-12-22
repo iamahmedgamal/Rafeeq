@@ -21,17 +21,17 @@ test('a signed-in person is counted as themselves, an anonymous session is not',
 })
 
 test('two anonymous sessions from one address share one bucket, two addresses do not', () => {
-  const a = guestKeyFromReq({ headers: { 'cf-connecting-ip': '203.0.113.9' } })
-  const b = guestKeyFromReq({ headers: { 'cf-connecting-ip': '203.0.113.9' } })
-  const c = guestKeyFromReq({ headers: { 'cf-connecting-ip': '198.51.100.4' } })
+  const a = guestKeyFromReq({ cf: {}, headers: { 'cf-connecting-ip': '203.0.113.9' } })
+  const b = guestKeyFromReq({ cf: {}, headers: { 'cf-connecting-ip': '203.0.113.9' } })
+  const c = guestKeyFromReq({ cf: {}, headers: { 'cf-connecting-ip': '198.51.100.4' } })
   assert.equal(a, b)
   assert.notEqual(a, c)
 })
 
 test('the guest key reads the edge-written headers, not a socket the shim never sets', () => {
   // After the router fix, x-forwarded-for is written from cf-connecting-ip; either one gives the same key.
-  const viaEdge = guestKeyFromReq({ headers: { 'cf-connecting-ip': '203.0.113.9' } })
-  const viaForwarded = guestKeyFromReq({ headers: { 'x-forwarded-for': '203.0.113.9' } })
+  const viaEdge = guestKeyFromReq({ cf: {}, headers: { 'cf-connecting-ip': '203.0.113.9' } })
+  const viaForwarded = guestKeyFromReq({ cf: {}, headers: { 'x-forwarded-for': '203.0.113.9' } })
   assert.equal(viaEdge, viaForwarded)
   // A request with no address at all is one shared bucket, not one bucket per request.
   assert.equal(guestKeyFromReq({ headers: {} }), guestKeyFromReq({ headers: {} }))

@@ -617,7 +617,7 @@ export default async function handler(req, res) {
       // A window that ends before it starts mints codes that can never redeem; refuse at mint time. A date that cannot
       // be parsed used to become '' - a code that never expires, with no error to the person who minted it.
       const startIso = validIso(startsAt), endIso = validIso(endOfCairoDay(expiresAt))
-      if ((startsAt && !startIso) || (expiresAt && !endIso)) return res.status(400).json({ error: 'تاريخ غير صالح' })
+      if ((startsAt && !startIso) || (expiresAt && !endIso)) return res.status(400).json({ error: 'تاريخ غير صالح', code: 'invalid_date' })
       if (startIso && endIso && Date.parse(endIso) <= Date.parse(startIso)) return res.status(400).json({ error: 'تاريخ انتهاء الكود لازم يكون بعد تاريخ بدايته.' })
       const nowIso = new Date().toISOString()
       const writes = cleanList.map(code => ({

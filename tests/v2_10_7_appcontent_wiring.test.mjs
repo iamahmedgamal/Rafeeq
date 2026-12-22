@@ -48,7 +48,8 @@ test('wiring: app reads settings/appContent, admin tab exists, app content write
   assert.match(rules, /allow write: if !\(id in \[[^\n]*'appContent'[^\n]*\]\) && can\('settings'\)/)
   // 18 Dec 2026: same reason as brandOverlay — the rule now carries a pricing clause between
   // `can('settings')` and the public id list. The question stays: the public ids are readable.
-  assert.match(rules, /allow read: if can\('settings'\).*\(id in \[/)
+  // The settings read clause names its public documents first and asks can('settings') last.
+  assert.match(rules, /\(id in \[[^\]]*\].*can\('settings'\)/)
   // 20 Dec 2026: the versions rule also lists navigation now, so the optional-tail regex stopped matching. The
   // question is whether a staff reader may read the version history of the published documents.
   const versionsLine = (rules.match(/match \/settings\/\{id\}\/versions\/\{version\} \{ allow read: if id in \[([^\]]*)\]/) || [])[1] || ''

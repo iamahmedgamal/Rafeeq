@@ -927,7 +927,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const target = fromFsDoc(targetDoc)
       if (target.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك تقييم منشورك أو تعليقك الشخصي.' })
       if (await overActionLimit(sa, base, fsHeaders, user.uid, 'vote', 60, 60000))
-        return res.status(429).json({ error: 'تصويتات كتير في وقت قصير. استنى شوية.' })
+        return res.status(429).json({ error: 'تصويتات كتير في وقت قصير. استنى شوية.', code: 'rate_limited' })
 
       const voteId = `${targetType}_${dedupeRef(targetType, postId, commentId)}_${user.uid}`
       const voteRes = await fetch(`${base}/communityVotes/${encodeURIComponent(voteId)}`, { headers: fsHeaders })
@@ -1010,7 +1010,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (unselect !== true && post.acceptedCommentId === commentId) return res.status(200).json({ ok: true, acceptedCommentId: commentId })
       if (unselect === true && post.acceptedCommentId !== commentId) return res.status(409).json({ error: 'الإجابة المقبولة اتغيرت. حدّث السؤال قبل إزالة الاختيار.' })
       if (await overActionLimit(sa, base, fsHeaders, user.uid, 'best', 30, 3600000))
-        return res.status(429).json({ error: 'تغييرات كتير في أفضل إجابة. استنى شوية.' })
+        return res.status(429).json({ error: 'تغييرات كتير في أفضل إجابة. استنى شوية.', code: 'rate_limited' })
       const nextAcceptedId = unselect === true ? '' : commentId
 
       const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
@@ -1112,7 +1112,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const target = fromFsDoc(tDoc)
       if (target.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك الإبلاغ عن محتواك' })
       if (await overActionLimit(sa, base, fsHeaders, user.uid, 'report', 6, 3600000))
-        return res.status(429).json({ error: 'بلاغات كتير في وقت قصير. استنى شوية.' })
+        return res.status(429).json({ error: 'بلاغات كتير في وقت قصير. استنى شوية.', code: 'rate_limited' })
 
       // Only established accounts move the auto-hide counter; every report is still stored for staff.
       const counted = isTrustedReporter(curProf, now)
