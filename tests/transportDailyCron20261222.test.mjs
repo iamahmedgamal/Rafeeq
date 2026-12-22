@@ -1,0 +1,35 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+
+// Ahmed, 22 Dec 2026 (Telegram voice 217638824, 13:47): every train and bus read has to happen by itself - «ما فيش حاجه
+// اسمها تحصل مانوال» - and GitHub may be used for it. This is the first scheduled trigger in the repository, so the
+// rules around it are written down here rather than in a comment: it reads and commits data, it never builds the app
+// and never deploys the site, and it is one job with one shared concurrency group.
+const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
+const daily = read('.github/workflows/transport-daily.yml')
+const steps = daily.split('\n').filter(line => !line.trim().startsWith('#')).join('\n')
+
+test('the night job runs on a clock, and only on that clock or by hand', () => {
+  assert.match(daily, /^on:\n  schedule:/m)
+  assert.match(daily, /cron: '30 0 \* \* \*'/, 'the clock is 00:30 UTC, before the Cairo morning')
+  assert.match(daily, /workflow_dispatch:/, 'a person cannot start it when the clock is late')
+  assert.doesNotMatch(daily, /^\s{2}(push|pull_request|release):/m, 'it also fires on an event nobody asked for')
+})
+
+test('it carries data and stops: no app build, no deploy', () => {
+  assert.doesNotMatch(steps, /android|apk|gradle|build:apk/i, 'it pulls in an app build')
+  assert.doesNotMatch(steps, /wrangler|pages deploy|cloudflare|vercel deploy|netlify deploy|gh (pages|workflow run)/i, 'it deploys by itself')
+  assert.match(daily, /permissions:\n  contents: write/, 'it cannot commit without contents: write')
+})
+
+test('one run at a time, sharing the group with the manual run', () => {
+  assert.match(daily, /concurrency:\n  group: transport-refresh/)
+  assert.match(read('.github/workflows/transport-refresh.yml'), /group: transport-refresh/, 'the manual run can collide with the night run')
+})
+
+test('the merge script the job calls exists and refuses a thin day', () => {
+  assert.ok(existsSync(new URL('../scripts/merge-train-set.mjs', import.meta.url)))
+  const merge = read('scripts/merge-train-set.mjs')
+  assert.match(merge, /check-transport-snapshot|complete/, 'it merges a day without checking it is whole')
+})

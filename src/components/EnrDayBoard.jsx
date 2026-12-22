@@ -173,6 +173,10 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   const otherRows = shownRows.filter(row => !row.booked)
   const clearFilters = () => onClearFilters?.()
   const seatsText = seats => (lang === 'en' ? (seats === 1 ? '1 seat' : `${seats} seats`) : enrSeatsLabel(seats))
+  // The seat counts on these cards are read from the railway's booking engine at the moment of the search, and a
+  // count without the moment it was read is a claim nobody can check. The time sits under the class rows, where the
+  // numbers are, not in a corner of the screen (Ahmed, 22 Dec: every seat number carries its read time).
+  const dayReadAt = result?.readAt ? new Date(result.readAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''
   // A route the person picks is their own answer to a station nothing could match, and the answer they were
   // looking at belongs to the route before it.
   const clearBoard = () => { setResult(null); setStops({}) }
@@ -325,6 +329,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
               </div>
             ))}
           </div>
+          {dayReadAt && <p data-testid="enr-day-readat" className="mt-1 text-xs text-slate-500 dark:text-slate-400">{trEn('آخر قراءة', lang)} <bdi dir="ltr">{dayReadAt}</bdi> · {trEn('من محرك حجز السكة الحديد، مش رقم محفوظ', lang)}</p>}
           <button type="button" onClick={() => { stopsFor(train); setStopsTrain(train) }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl border border-line px-2 text-xs font-bold text-brand dark:border-night-line dark:text-mint min-[420px]:w-[calc(50%-0.25rem)]">
             {trEn('محطات القطار ومواعيدها', lang)}{entry?.state === 'ok' ? ` (${entry.rows.length})` : ''}
           </button>

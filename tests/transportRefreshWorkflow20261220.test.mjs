@@ -9,15 +9,17 @@ import { readFileSync, existsSync } from 'node:fs'
 
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 
-test('the transport refresh is run by hand, never on a trigger', () => {
-  // This assertion used to ask for a daily cron. It changed on 20 Dec 2026: Ahmed's 6 December ruling (recorded in
-  // stats-snapshot.yml) is that nothing builds or runs on GitHub on a trigger, because the Actions allowance is his.
-  // The cron added on 19 Dec never fired once, and re-adding a trigger here is exactly what he forbade.
+test('the manual refresh stays manual, and points at the clock that runs the night', () => {
+  // This assertion has moved twice, and the second move is the one that counts. On 20 Dec 2026 it forbade a trigger
+  // here on the strength of Ahmed's 6 December words about builds on GitHub. On 22 Dec 2026 he ruled the other way by
+  // voice (Telegram, message 217638824, 13:47): «كل القطارات والباصات وكل حاجه تبقى اوتوماتيك … وجيت هب اعمل عليه اللي
+  // انت عايزه». The clock lives in transport-daily.yml, one file with one job, and this file stays the run a person
+  // starts and watches. What this test still holds is that the two are not mixed: no schedule in the manual file.
   const workflow = read('.github/workflows/transport-refresh.yml')
-  assert.doesNotMatch(workflow, /^\s{2}schedule:/m, 'a schedule is back on a job he ruled out')
-  assert.doesNotMatch(workflow, /cron:/, 'a cron expression is back')
+  assert.doesNotMatch(workflow, /^\s{2}schedule:/m, 'the manual job grew its own schedule; the clock belongs in transport-daily.yml')
+  assert.doesNotMatch(workflow, /cron:/, 'a cron expression belongs in transport-daily.yml, not here')
   assert.match(workflow, /workflow_dispatch:/, 'it cannot be run by hand')
-  assert.match(workflow, /Do not re-add a trigger here without his explicit word/, 'the reason is not written down')
+  assert.match(workflow, /transport-daily\.yml/, 'it does not say where the clock lives')
   assert.match(workflow, /contents: write/, 'it cannot commit without contents: write')
 })
 
