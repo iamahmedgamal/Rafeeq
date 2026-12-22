@@ -69,3 +69,34 @@ test('a refusal gives the idempotency key back, so the same campaign can be retr
   const block = src.slice(at, src.indexOf('return res.status(429)', at))
   assert.match(block, /releaseSendKey\(base, dsToken, idempotencyKey\)/, 'the key is released before the 429')
 })
+
+// Independent review, 23 Dec 2026: the counter was written as a plain update, so two tabs that read the same count both
+// wrote used+1 and one send disappeared from the total - the exact situation the ceiling exists for. The write now
+// carries the updateTime it was read at, and a request that loses the commit is refused instead of waved through.
+test('two sends at the same moment cannot both spend the last slot', async () => {
+  const now = Date.parse('2026-12-23T00:30:00Z')
+  const state = { count: NOTIFY_MAX_TARGETED - 1, windowStartMs: now - 1000, updateTime: 'v1', commits: 0 }
+  const fetcher = async (url, opts = {}) => {
+    if (String(url).endsWith(':commit')) {
+      const write = JSON.parse(opts.body).writes[0]
+      const expect = write.currentDocument?.updateTime
+      // Firestore answers 409 when the document is not at the version the write was planned on.
+      if (!expect || expect !== state.updateTime) return response({ error: { code: 409 } }, 409)
+      state.commits++
+      state.count = Number(write.update.fields.count.integerValue)
+      state.updateTime = 'v' + (state.commits + 1)
+      return response({ commitTime: '2026-12-23T00:30:00Z', writeResults: [{}] })
+    }
+    return response({
+      updateTime: state.updateTime,
+      fields: { windowStartMs: { integerValue: String(state.windowStartMs) }, count: { integerValue: String(state.count) } }
+    })
+  }
+  // Both read the same count before either writes: the second read happens while the first is still uncommitted.
+  const [a, b] = await Promise.all([
+    takeNotifyBudget({ base, token: 't', actorId: 'staff@example.test', all: false, now, fetcher }),
+    takeNotifyBudget({ base, token: 't', actorId: 'staff@example.test', all: false, now, fetcher })
+  ])
+  assert.deepEqual([a, b].sort(), ['limited', 'ok'], `one slot, one winner: ${a}/${b}`)
+  assert.equal(state.count, NOTIFY_MAX_TARGETED, 'the counter never passes the ceiling')
+})

@@ -77,19 +77,23 @@ export async function takeNotifyBudget({ base, token, actorId, all, now = Date.n
     const inWindow = now - windowStart < NOTIFY_WINDOW_MS
     const used = inWindow ? Number(doc?.count || 0) : 0
     if (used >= max) return 'limited'
+    const fields = {
+      actor: { stringValue: String(actorId || '') },
+      windowStartMs: { integerValue: String(inWindow ? windowStart : now) },
+      count: { integerValue: String(used + 1) },
+      updatedAt: { timestampValue: new Date(now).toISOString() }
+    }
+    // The counter is written with the precondition it was read at, the same way api/community.js writes its own: two
+    // tabs that read the same count would otherwise both write used+1 and one send would vanish from the total - which is
+    // the exact situation the ceiling exists for. A request that loses the commit has had its slot spent by the winner,
+    // so it is refused rather than waved through; a 5xx is the store being unavailable, not a decision about this send.
     const write = {
-      update: {
-        name: `${base}/rateLimits/${limitId}`,
-        fields: {
-          actor: { stringValue: String(actorId || '') },
-          windowStartMs: { integerValue: String(inWindow ? windowStart : now) },
-          count: { integerValue: String(used + 1) },
-          updatedAt: { timestampValue: new Date(now).toISOString() }
-        }
-      }
+      currentDocument: raw?.updateTime ? { updateTime: raw.updateTime } : { exists: false },
+      update: { name: `${base}/rateLimits/${limitId}`, fields }
     }
     const commit = await fetcher(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [write] }) }).catch(() => null)
-    if (!commit || !commit.ok) return 'unavailable'
+    if (!commit) return 'unavailable'
+    if (!commit.ok) return commit.status >= 500 ? 'unavailable' : 'limited'
     return 'ok'
   } catch { return 'unavailable' }
 }
