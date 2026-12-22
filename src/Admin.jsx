@@ -1,4 +1,5 @@
 import ConnectionNotice from './admin/ConnectionNotice'
+import { serverErrorText } from './admin/serverErrorText'
 import AdminSuggestions from './admin/AdminSuggestions'
 import AdminAudio from './admin/AdminAudio'
 import {ticketStatusLabel} from './utils/ticketLabels.js'
@@ -849,7 +850,7 @@ function AdminSession({s}){
     if(auth.currentUser?.uid!==accountUid)throw Error(at('جلسة الإدارة اتغيّرت.'))
     const expected=verify?{expectedVerified:{exists:Object.hasOwn(profile,'isVerified'),value:profile.isVerified??null}}:{expectedModeration:{banned:profile.banned??null,mutedUntil:profile.mutedUntil??null}}
     const result=await adminApi('/api/community',{action,targetUid,...patch,...expected})
-    if(!result.ok)throw new Error(result.error||at('تعذر تعديل المستخدم.'))
+    if(!result.ok)throw new Error((result.code?serverErrorText(lang,result.code):(result.error||at('تعذر تعديل المستخدم.'))))
     setUser360(row=>row?.u.uid===targetUid?{...row,cp:result.profile||{...row.cp,...(action==='admin_ban'?{banned:patch.mode==='ban',mutedUntil:result.mutedUntil}:{isVerified:result.isVerified})}}:row)
     return success
   })
@@ -1015,7 +1016,7 @@ function AdminSession({s}){
     const review=captureSubscriptionAction({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',action,days:u360Days,reason,lang})
     if(!window.confirm(subscriptionActionReview(review,lang)))return at('اتلغى تغيير الاشتراك، مفيش تغيير.')
     const result=await adminApi('/api/promo',{action:review.action,uid:review.uid,...(review.action==='admin_extend'?{addDays:review.addDays}:{reason:review.reason})})
-    if(!result.ok)throw Error(result.error||at('تعذر تغيير الاشتراك'))
+    if(!result.ok)throw Error((result.code?serverErrorText(lang,result.code):(result.error||at('تعذر تغيير الاشتراك'))))
     const isPro=review.action==='admin_extend'
     // The panel reads Pro from the subscription record, so the record is what moves here; the profile flag is left to
     // the server action that writes it.
@@ -1210,7 +1211,7 @@ function AdminSession({s}){
             if(!Object.keys(patch.after).length)return at('مفيش تعديل في الملف للحفظ.')
             if(!window.confirm(at('مراجعة تعديل ملف المستخدم: {uid}',{uid:targetUid})+'\n'+at('الحقول المتغيرة فقط. أي تغيير متزامن يوقف الحفظ.')+'\n'+JSON.stringify({before:patch.expected,after:patch.after},null,2)))return at('اتلغى حفظ الملف، المسودة محفوظة.')
             const result=await adminApi('/api/community',{action:'admin_update_user',targetUid,...patch.after,expectedProfile:patch.expected,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم'})
-            if(!result.ok){setU360SaveStatus(result.error||at('فشل التحديث'));throw Error(result.error||at('فشل التحديث'))}
+            if(!result.ok){setU360SaveStatus((result.code?serverErrorText(lang,result.code):(result.error||at('فشل التحديث'))));throw Error((result.code?serverErrorText(lang,result.code):(result.error||at('فشل التحديث'))))}
             setUser360(x=>x?.u.uid===targetUid?{...x,cp:result.profile}:x);if(u360Target.current===targetUid)u360FormBaseline.current=afterForm
             setU360SaveStatus(at('اتحفظت الحقول المعدّلة والتدقيق مع بعض.'));await loadStatic(false,['profiles']);return at('اتحفظت الحقول المعدّلة والتدقيق مع بعض.')
           })} className={btn+' w-full bg-brand text-white'}>{at('حفظ تعديلات المستخدم')}</button>
@@ -1231,7 +1232,7 @@ function AdminSession({s}){
               if(!window.confirm(at('تأكيد حذف منشور المستخدم: {title}',{title:post.title||at('بدون عنوان')})+'\n'+at('الهوية: {id}',{id:p.id})+'\n'+at('الكاتب: {uid}',{uid:post.uid})+'\n'+at('الحالة: {status}',{status:post.status||at('غير مسجلة')})+'\n'+(post.body||'')+'\n'+at('هيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.')))return at('اتلغى حذف المنشور، مفيش تغيير.')
               if(auth.currentUser?.uid!==accountUid)throw Error(at('جلسة الإدارة اتغيّرت.'))
               const result=await adminApi('/api/community',{action:'admin_moderate',targetType:'post',postId:p.id,status:'deleted',expectedContent:Object.fromEntries(['status','title','body','uid'].map(key=>[key,post[key]??null]))})
-              if(!result.ok)throw new Error(result.error||at('تعذر حذف المنشور'))
+              if(!result.ok)throw new Error((result.code?serverErrorText(lang,result.code):(result.error||at('تعذر حذف المنشور'))))
               setUserPosts(previous=>previous?.uid===selectedUserUid?{...previous,items:previous.items.filter(post=>post.id!==p.id)}:previous)
             })} className="min-h-11 rounded-lg px-3 text-rose-600 font-bold shrink-0">{at(at('حذف'))}</button>
           </div>)}
@@ -1320,7 +1321,7 @@ function AdminSession({s}){
                 // The sync writes production, so the screen shows what it would change before it changes it (Ahmed's
                 // plan, section 6 item 4): the preview runs the same read and the same plan and stops before writing.
                 const result=await adminApi('/api/sync-schools',{action:'preview'},60000)
-                if(!result.ok||result.preview!==true)throw new Error(result.error||at('تعذرت قراءة الفرق قبل المزامنة.'))
+                if(!result.ok||result.preview!==true)throw new Error((result.code?serverErrorText(lang,result.code):(result.error||at('تعذرت قراءة الفرق قبل المزامنة.'))))
                 setSchoolPreview(result)
                 return at('معاينة المزامنة: قبل {before} · بعد {after} · جديد {added} · اتغير {changed} · زي ما هو {unchanged}. مفيش حاجة اتكتبت لحد دلوقتي.',{before:result.before,after:result.after,added:result.added,changed:result.changed,unchanged:result.unchanged})
               })}>{at('معاينة الفرق قبل المزامنة')}</Button>}
@@ -1333,7 +1334,7 @@ function AdminSession({s}){
               <div className="flex flex-wrap gap-2">
                 <Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
                   const result=await adminApi('/api/sync-schools',{},60000)
-                  if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||at('فشلت مزامنة دليل المدارس.'))
+                  if(!result.ok||!Number.isInteger(result.count))throw new Error((result.code?serverErrorText(lang,result.code):(result.error||at('فشلت مزامنة دليل المدارس.'))))
                   setSchoolPreview(null)
                   return at('تمت مزامنة {count} مدرسة من المصدر الخارجي. جديد {added} · اتشال {removed} · اتغير {changed}. {note}',{count:result.count,added:result.added||0,removed:result.removed||0,changed:result.changed||0,note:at(result.revertible?'نسخة القائمة اللي قبل المزامنة محفوظة في «تاريخ مزامنة دليل المدارس».':'القائمة كبيرة عن إن نسخة منها تتحفظ، فالمزامنة دي مش قابلة للاستعادة.')})
                 })}>{at('اعتماد المزامنة')}</Button>

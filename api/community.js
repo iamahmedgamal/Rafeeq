@@ -441,8 +441,8 @@ export default async function handler(req, res) {
     }
     if(typeof action==='string'&&action.startsWith('points_')){
       const bpRes=await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`,{headers:fsHeaders})
-      if(!bpRes.ok&&bpRes.status!==404)return res.status(503).json({error:'تعذر التحقق من حالة الحساب.'})
-      if(bpRes.ok&&fromFsDoc(await bpRes.json())?.banned)return res.status(403).json({error:'تم إيقاف هذا الحساب من المجتمع.'})
+      if(!bpRes.ok&&bpRes.status!==404)return res.status(503).json({code:'community_account_state_unavailable'})
+      if(bpRes.ok&&fromFsDoc(await bpRes.json())?.banned)return res.status(403).json({code:'community_account_banned'})
       return await handleRewards({req,res,action,user,base,root,headers:fsHeaders,now,secret:sa.private_key})
     }
     const ptsRules = await loadPointsRules(base, fsHeaders)

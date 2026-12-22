@@ -14,6 +14,14 @@ const TEXTS = {
   preview_readonly: { ar: 'النسخة دي للقراءة بس', en: 'This build is read-only' },
   filter_review_required: { ar: 'المشاركة محتاجة مراجعة قبل ما تظهر', en: 'This post needs review before it appears' },
   http_error: { ar: 'الطلب ما نجحش', en: 'The request failed' },
+  // 22 Dec 2026: two refusals still travelled as Arabic prose, so an English screen printed Arabic. They are codes now,
+  // and the screens that show them translate through this map.
+  ai_conversations_delete_failed: { ar: 'ماقدرناش نمسح المحادثات من السيرفر دلوقتي. جرّب تاني.', en: 'Could not delete the saved conversations on the server. Try again.' },
+  community_account_state_unavailable: { ar: 'تعذر التحقق من حالة الحساب.', en: 'Could not check the account state.' },
+  community_account_banned: { ar: 'تم إيقاف هذا الحساب من المجتمع.', en: 'This account is suspended from the community.' },
+  idempotency_key_required: { ar: 'كل إرسال لازم يكون معاه مفتاح يمنع التكرار.', en: 'Every send needs a key that prevents duplicates.' },
+  idempotency_key_invalid: { ar: 'مفتاح منع التكرار غير صالح.', en: 'That duplicate-prevention key is not valid.' },
+  idempotency_unavailable: { ar: 'مش عرفنا نسجل هوية الإرسال، فمفيش إرسال.', en: 'The send could not be recorded, so nothing was sent.' },
 }
 
 // fallbackText is what an older server sent as `error`. It is used only when the Arabic interface is showing: an

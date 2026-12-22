@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { askConfirm } from '../utils/askConfirm'
 import { adminApi } from '../admin/api'
+import { serverErrorText } from '../admin/serverErrorText'
 import { auth } from '../firebase'
 import { onAuthStateChanged } from 'firebase/auth'
 import { cosmeticTargets } from '../utils/cosmetics'
@@ -47,7 +48,7 @@ export default function RewardsCenter({ lang='ar', surface='profile' }) {
       do{
         const page=await adminApi('/api/community',{action:'points_board',period,cursor})
         if(!active)return
-        if(!page.ok){setMessage(page.error);return}
+        if(!page.ok){setMessage(serverErrorText(lang==='en'?'en':'ar',page.code,page.error));return}
         rows.push(...page.rows)
         cursor=page.next
       }while(cursor)
@@ -66,7 +67,9 @@ export default function RewardsCenter({ lang='ar', surface='profile' }) {
         if(latest.ok){setData(latest);setStoreError(false);}
         else {setData(null);setStoreError(true)}
       }
-      setMessage(out.ok?t('تم الحفظ.','Saved.'):out.error)
+      // The server answers with a code, so the screen translates it: printing `error` raw put the server's own
+      // Arabic inside the English screen (22 Dec 2026).
+      setMessage(out.ok?t('تم الحفظ.','Saved.'):serverErrorText(lang==='en'?'en':'ar',out.code,out.error))
       return out.ok
     }finally{lock.current=false;setBusy(false)}
   }

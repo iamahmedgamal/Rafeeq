@@ -301,7 +301,7 @@ export default async function handler(req, res) {
         else failed += 1
       }
       const hasMore = mine.length >= 30
-      if (mine.length && deleted === 0) return res.status(503).json({ ok: false, deleted, failed, hasMore, error: 'ماقدرناش نمسح المحادثات من السيرفر دلوقتي. جرّب تاني.' })
+      if (mine.length && deleted === 0) return res.status(503).json({ ok: false, deleted, failed, hasMore, code: 'ai_conversations_delete_failed' })
       return res.status(200).json({ ok: failed === 0, deleted, failed, hasMore })
     }
     if (action === 'admin_list_conversations' || action === 'admin_read_conversation' || action === 'admin_ai_stats') {
