@@ -943,8 +943,11 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">{ts('بيانات الخط مش من جهة رسمية — راجع الشركة قبل ما تتحرك.')}</span>}
           </div>
           {(()=>{const n=SUPERJET_APP_NOTES[item.id];if(!n)return null;const m=SUPERJET_SAMPLE_24.meta
-            const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${arDate(m.travelDate, lang)} (اتقرا ${dmyAge(m.observedOn)}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`
-              :n.k==='multi'?`بحث موقع الحجز الرسمي ليوم ${arDate(m.travelDate, lang)} (اتقرا ${dmyAge(m.observedOn)}) لكل وجهة لوحدها من نقطة القيام المعروفة: ${n.parts.map(([to,st,fare,dep])=>st==='quote'?`${to}: ${fare} ج.م لراكب واحد، قيام ${dep}`:st==='catalog'?`${to}: مش مسجلة كمدينة في الموقع`:`${to}: نتيجة فاضية`).join(' · ')}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.`
+            // Every branch is a dictionary sentence with placeholders: the note used to be an Arabic template literal
+            // inside a screen that switches language, so an English reader got the whole paragraph in Arabic (22 Dec).
+            const money=(lo,hi)=>lo===hi?ts('{lo} ج.م',{lo}):ts('{lo} إلى {hi} ج.م',{lo,hi})
+            const txt=n.k==='quote'?ts('في موقع الحجز الرسمي يوم {travelDate} (اتقرا {readOn}): {price} لراكب واحد ({rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.',{travelDate:arDate(m.travelDate, lang),readOn:dmyAge(m.observedOn),price:money(n.lo,n.hi),rides:n.rides})
+              :n.k==='multi'?ts('بحث موقع الحجز الرسمي ليوم {travelDate} (اتقرا {readOn}) لكل وجهة لوحدها من نقطة القيام المعروفة: {parts}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.',{travelDate:arDate(m.travelDate, lang),readOn:dmyAge(m.observedOn),parts:n.parts.map(([to,st,fare,dep])=>st==='quote'?ts('{to}: {fare} ج.م لراكب واحد، قيام {dep}',{to,fare,dep}):st==='catalog'?ts('{to}: مش مسجلة كمدينة في الموقع',{to}):ts('{to}: نتيجة فاضية',{to})).join(' · ')})
               :n.k==='empty'?ts('بحث موقع الحجز الرسمي ليوم {travelDate} (اتقرا {readOn}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.', {travelDate: arDate(m.travelDate, lang), readOn: dmyAge(m.observedOn)})
               :ts('المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة ({readOn})، فمفيش سعر مؤكد من هناك.', {readOn: dmyAge(m.observedOn)})
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-xs leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}

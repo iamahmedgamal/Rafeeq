@@ -302,6 +302,17 @@ const EN_UI = {
   'مربع': 'Square',
   'طولي': 'Tall',
   'ستوري': 'Story',
+  // The Super Jet dated note on an intercity card: a sentence per shape, with the day, the read day and the price
+  // filled in. It was an Arabic template literal, so an English reader got the paragraph in Arabic (22 Dec 2026).
+  '{lo} ج.م': 'EGP {lo}',
+  '{lo} إلى {hi} ج.م': 'EGP {lo} to {hi}',
+  'في موقع الحجز الرسمي يوم {travelDate} (اتقرا {readOn}): {price} لراكب واحد ({rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.':
+    'On the official booking site for {travelDate} (read {readOn}): {price} for one passenger ({rides} rides in the result). One day\'s sample, not a fixed price and not proof that seats are available.',
+  'بحث موقع الحجز الرسمي ليوم {travelDate} (اتقرا {readOn}) لكل وجهة لوحدها من نقطة القيام المعروفة: {parts}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.':
+    'The official booking site was searched for {travelDate} (read {readOn}) for each destination separately from the known origin: {parts}. An empty result is not proof the line stopped, and the price is one day\'s sample.',
+  '{to}: {fare} ج.م لراكب واحد، قيام {dep}': '{to}: EGP {fare} for one passenger, departing {dep}',
+  '{to}: مش مسجلة كمدينة في الموقع': '{to}: not listed as a city on the site',
+  '{to}: نتيجة فاضية': '{to}: empty result',
 
   'ربط المكتب بالخدمة تعديل إداري مش من جهة رسمية': 'The office-to-service link is an admin edit, not officially confirmed',
   'مصدر ربط الخدمة': 'Source of the service link',

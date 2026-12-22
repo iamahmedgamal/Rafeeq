@@ -849,7 +849,7 @@ function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=(
       const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:cName,username:cUsername,avatarId:cAv,frameId:cFrame,backgroundId,gender:cGen,nameColor:cColor})})
       const j=await r.json().catch(()=>({}))
       if(r.ok&&j.ok){setCMsg(homeProfileText(lang, "تم حفظ ملفك وتحديث منشوراتك بنجاح."));window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||homeProfileText(lang, "تعذر الحفظ"))
-    }catch(err){setCMsg(failureText(err, 'ar'))}finally{setCBusy(false)}
+    }catch(err){setCMsg(failureText(err, lang))}finally{setCBusy(false)}
   }
   const accountDeletionApi=async(action,extra={})=>{
     const u=auth.currentUser
@@ -2096,7 +2096,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
 
   const askSystemPush=async()=>{
     if(pushBusy)return
-    setPushBusy(true);setPushStatus('جاري طلب صلاحية الإشعارات...')
+    setPushBusy(true);setPushStatus(lang==='en'?'Asking for notification permission...':'جاري طلب صلاحية الإشعارات...')
     try{
       let r
       if(isNative()){
@@ -2110,7 +2110,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
       const v=await readNotificationPermission().catch(()=>null)
       if(v?.granted){setPushPrompt(false);ls.set('push_prompt_dismissed','1');announceNotificationPermission();if(isNative())autoScheduleStartupReminders().catch(()=>{})}
       else if(v?.needsSettings){setPushPrompt(false);ls.set('push_prompt_dismissed','1');if(ls.get('push_denied_seen')!=='1'){ls.set('push_denied_seen','1');setPushDeniedHelp(true)}}
-    }catch(e){setPushStatus('تعذر تفعيل الإشعارات: '+(failureText(e, 'ar', 'حاول مرة أخرى.')))}
+    }catch(e){setPushStatus((lang==='en'?'Could not turn notifications on: ':'تعذر تفعيل الإشعارات: ')+(failureText(e, lang, lang==='en'?'Try again.':'حاول مرة أخرى.')))}
     finally{setPushBusy(false)}
   }
 
@@ -2319,7 +2319,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>{englishUiText("خليك على علم — من غير ما تفتح رفيق", lang)}</h3>
       <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{englishUiText("'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'", lang)}</p>
       <div className="flex gap-2">
-        <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{pushBusy?'جاري التفعيل...':'اسمح بالإشعارات'}</button>
+        <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{pushBusy?(lang==='en'?'Turning on...':'جاري التفعيل...'):(lang==='en'?'Allow notifications':'اسمح بالإشعارات')}</button>
         <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">{englishUiText("مش دلوقتي", lang)}</button>
       </div>
       {pushStatus&&<p role="status" className="mt-2 text-xs font-semibold leading-5 text-brand dark:text-mint">{pushStatus}</p>}
@@ -2331,7 +2331,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
       </div>
       <p className="mt-1">{englishUiText("من غير إذن الإشعارات، الصلاة والأذكار وتذكير صيام بكرة مش هيوصلوك وانت مش فاتح التطبيق. باقي رفيق شغال عادي زي ما هو. لو عايز تفعّلها: إعدادات الموبايل > التطبيقات > رفيق > الإشعارات (أو إعدادات الموقع في المتصفح)، أو من هنا في أي وقت.", lang)}</p>
-      <p className="mt-1">{isNative()?'التنبيهات جوّه التطبيق هتفضل شغالة وانت فاتحه.':'ولو المتصفح مش بيدعم إشعارات الخلفية، هتفضل التنبيهات جوّه التطبيق بس وانت فاتحه.'}</p>
+      <p className="mt-1">{isNative()?(lang==='en'?'In-app alerts keep working while the app is open.':'التنبيهات جوّه التطبيق هتفضل شغالة وانت فاتحه.'):(lang==='en'?'If the browser does not support background notifications, alerts stay in-app and only while it is open.':'ولو المتصفح مش بيدعم إشعارات الخلفية، هتفضل التنبيهات جوّه التطبيق بس وانت فاتحه.')}</p>
       {isNative()&&<button type="button" onClick={()=>{openNotificationSettings();setPushDeniedHelp(false);ls.set('push_denied_seen','1')}} className="mt-2 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-amber-200 dark:text-amber-950">{englishUiText("افتح إعدادات الإشعارات", lang)}</button>}
     </div>}
 

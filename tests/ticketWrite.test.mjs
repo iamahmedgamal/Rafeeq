@@ -109,7 +109,9 @@ test('every ticket screen waits for the server before it says «تم»', () => {
   assert.equal((app.match(/await writeTicketReply\(/g) || []).length, 1, 'the reply inside a ticket')
   assert.equal(app.includes("await addDoc(collection(db,'tickets')"), false, 'no ticket path may keep its own unchecked write')
   assert.equal(app.includes("await setDoc(doc(db,'tickets'"), false, 'including the anonymous one')
-  assert.ok(app.includes("failureText(e, 'ar'"), 'and the form shows what went wrong, in Arabic, instead of a generic line or the browser text')
+  // The sentence follows the screen language now, so the assertion asks that the real reason is shown through
+  // failureText rather than a generic line or the browser's own text (22 Dec 2026).
+  assert.ok(/failureText\(e, (?:'ar'|lang)/.test(app), 'and the form shows what went wrong, in the reader\'s language, instead of a generic line or the browser text')
 
   const abroad = read('../src/components/Abroad.jsx')
   assert.ok(abroad.includes('await writeTicket('), 'the rate report goes through the same door')
