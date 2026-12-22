@@ -138,7 +138,7 @@ function NoteEditor({ spec, items, ready, busy, propose, setMessage, abandon, ma
     propose({ schemaVersion: 1, items: next.items }, at(spec.title))
   }
   return <Card title={at(spec.title)} subtitle={at(spec.subtitle)}>
-    <select className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }} aria-label={at(spec.label)}><option value="">{at('اختار...')}</option>{spec.options.map(row => <option key={row.id} value={row.id}>{row.label}</option>)}</select>
+    <select className={inputCls} value={pick} disabled={busy} onChange={event => switchVariant(event.target.value)} aria-label={at(spec.label)}><option value="">{at('اختار...')}</option>{spec.options.map(row => <option key={row.id} value={row.id}>{row.label}</option>)}</select>
     {pick&&<p data-testid="content-selected-identity" className="mt-2 break-words rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{spec.options.find(row=>row.id===pick)?.label}</p>}
     {pick && <div className="mt-3 grid gap-2">{fields.map(({ key, label }) => <Field key={key} label={at(label)}><textarea className={textareaCls} value={form[key] || ''} rows={key === 'note' ? 3 : 2} maxLength={600} onChange={event => set(key, event.target.value)}/></Field>)}<Field label={at('رابط المصدر (HTTPS)')}><input dir="ltr" className={inputCls} value={form.sourceUrl || ''} onChange={event => set('sourceUrl', event.target.value)}/></Field><Field label={at('تاريخ قراءة المصدر')}><DateInput lang={lang}  className={inputCls} value={form.sourceDate || ''} onChange={event => set('sourceDate', event.target.value)}/></Field><div><Button variant="primary" disabled={busy || !ready || !PUBLISH_ENABLED} onClick={review}>{at('مراجعة الملاحظة قبل النشر')}</Button>{!PUBLISH_ENABLED && <p data-testid="note-draft-only" role="status" className="mt-2 text-xs">{at('مسودة فقط: النشر على البيانات الحقيقية مقفول لحد التحقق من المسار الآمن.')}</p>}</div></div>}
   </Card>
@@ -151,7 +151,8 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
   const [items, setItems] = useState([]), [ready, setReady] = useState(false), [busy, setBusy] = useState(false), [loading, setLoading] = useState(false)
   const [message, setMessage] = useState(''), [dirty, setDirty] = useState(false), [revision, setRevision] = useState(undefined), [version, setVersion] = useState('')
   const [mode, setMode] = useState('variants'), [pick, setPick] = useState(''), [form, setForm] = useState(emptyForm), [history, setHistory] = useState([]), [historyError, setHistoryError] = useState(false), [proposal, setProposal] = useState(null)
-  useAdminDraftProtection(dirty, busy)
+  const [cart, setCart] = useState([])
+  useAdminDraftProtection(dirty || cart.length > 0, busy)
   const lock = useRef(false), epoch = useRef(0), mounted = useRef(true)
   // `editable` comes from the items the server sent, so it changes when they arrive. The memo listed only `pick`, so a
   // type chosen before the items landed left `target` undefined for good - the screen could show the picker and the
@@ -191,11 +192,20 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
   }, [pick, items])
   // The cart holds the changes a reviewer made but has not published yet, one entry per request type. Publishing once
   // sends them together in one revision (Ahmed's plan, section 6 item 1).
-  const [cart, setCart] = useState([])
-  const allowDraftBoundary = () => (!dirty && !cart.length) || window.confirm(cart.length
-    ? at('في السلة {count} تغيير لسه ما اتنشرش. تسيبهم وتكمل؟', { count: cart.length })
-    : at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))
-  const abandon = () => { if (!allowDraftBoundary()) return false; setDirty(false); return true }
+  const allowDraftBoundary = () => {
+    if (!dirty && !cart.length) return true
+    if (!window.confirm(cart.length
+      ? at('في السلة {count} تغيير لسه ما اتنشرش. تسيبهم وتكمل؟', { count: cart.length })
+      : at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))) return false
+    setDirty(false); setCart([])
+    return true
+  }
+  // Switching request types within the cart must not discard the previously queued entries.
+  const abandon = () => allowDraftBoundary()
+  const switchVariant = next => {
+    if (dirty && !window.confirm(at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))) return
+    setDirty(false); setPick(next)
+  }
   const set = (key, value) => { setDirty(true); setForm(old => ({ ...old, [key]: value })) }
   const propose = (value, label, restoreVersion = '') => {
     const valid = validateAppContentPublication(value)
@@ -215,8 +225,8 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     if (form.note.trim() && form.note.trim() !== (base.note || '')) patch.note = form.note.trim()
     const entry = { serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() }
     const checked = upsertContentItem(items, { kind: 'variants', ...entry })
-    if (!checked) { setMessage(at('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.')) }
-    if (!Object.keys(patch).length) { setMessage(at('مفيش تغيير في الحقول، فمفيش حاجة تتضاف للسلة.')) }
+    if (!Object.keys(patch).length) { setMessage(at('مفيش تغيير في الحقول، فمفيش حاجة تتضاف للسلة.')); return }
+    if (!checked) { setMessage(at('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.')); return }
     const key = `${target.serviceId}/${target.variantId}`
     const title = itemTitle({ kind: 'variants', ...target }, at)
     setCart(old => {
@@ -228,9 +238,10 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
   }
   const reviewCart = () => {
     if (!cart.length) return
+    if (dirty && !window.confirm(at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))) return
     const applied = applyContentCart(items, cart)
     if (!applied.applied) { setMessage(at('السلة فيها تغييرات مش صالحة: {list}', { list: applied.dropped.join(' · ') })); return }
-    if (applied.dropped.length) setMessage(at('اتشال من السلة لأنه مش صالح: {list}', { list: applied.dropped.join(' · ') }))
+    if (applied.dropped.length) { setMessage(at('السلة فيها تغييرات مش صالحة: {list}', { list: applied.dropped.join(' · ') })); return }
     propose({ schemaVersion: 1, items: applied.items }, at('محتوى التطبيق: {count} تغيير', { count: applied.applied }))
   }
   const publish = async () => {
