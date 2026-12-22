@@ -21,11 +21,22 @@ test('verifying a route commits the status, points, inbox and audit together', a
     return Response.json({})
   })
   assert.deepEqual(await moderateTransitRoute(options), { status: 200, rewardedPts: 12 })
-  assert.equal(writes.length, 4)
+  // The award moves the ledger row, the balance, the month row and the profile in the same commit as the status,
+  // the audit line and the inbox message: the same three documents a suggestion award moves.
+  assert.equal(writes.length, 7)
   assert.deepEqual(writes[0].currentDocument, { updateTime: 'version-1' })
   assert.match(writes[1].update.name, /auditLog/)
-  assert.deepEqual(writes[2].updateTransforms, [{ fieldPath: 'points', increment: { integerValue: '12' } }])
-  assert.deepEqual(writes[3].updateTransforms, [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }])
+  const ledger = writes.find(w => /pointsLedger/.test(w.update?.name || ''))
+  assert.ok(ledger, 'a ledger row is written')
+  assert.deepEqual(ledger.currentDocument, { exists: false }, 'a retried award cannot write the row twice')
+  const balance = writes.find(w => /pointsBalances/.test(w.update?.name || ''))
+  assert.deepEqual(balance.updateTransforms, [{ fieldPath: 'balance', increment: { integerValue: '12' } }, { fieldPath: 'reputationXp', increment: { integerValue: '12' } }])
+  const month = writes.find(w => /pointsMonths/.test(w.update?.name || ''))
+  assert.deepEqual(month.updateTransforms, [{ fieldPath: 'reputationXp', increment: { integerValue: '12' } }])
+  const profile = writes.find(w => /communityProfiles/.test(w.update?.name || ''))
+  assert.deepEqual(profile.updateTransforms, [{ fieldPath: 'points', increment: { integerValue: '12' } }])
+  const message = writes.find(w => /messages/.test(w.update?.name || ''))
+  assert.deepEqual(message.updateTransforms, [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }])
 })
 
 test('retrying a previously rewarded moderation never increments points again', async t => {

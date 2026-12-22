@@ -6,6 +6,10 @@ import { ROUTE_STATUSES, REPORT_FIELD, proposalValue, fareReviewed, lineNumberKe
 import { TRANSIT_BUNDLE_INDEX } from './transitBundleIndex.js'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { storedNotification } from './_notificationTemplatesStore.js'
+import { memberPointsLedgerId, memberPointsLedgerWrite } from './_pointsLedger.js'
+import { cairoPeriod } from './_rewards.js'
+// The balance and the monthly row are moved with the profile, the way a suggestion award moves all three.
+const increment=(name,values)=>({update:{name,fields:{}},updateMask:{fieldPaths:[]},updateTransforms:Object.entries(values).map(([fieldPath,value])=>({fieldPath,increment:{integerValue:String(value)}}))})
 
 export async function moderateTransitRoute({ base, path, headers, routeId, status, staff, expected }) {
   if (!Object.hasOwn(ROUTE_STATUSES, status)) return { status: 400, error: 'حالة الخط غير صالحة' }
@@ -32,17 +36,29 @@ export async function moderateTransitRoute({ base, path, headers, routeId, statu
   }
 
   const now = new Date().toISOString()
+  // One award moves the profile the app shows, the balance the store spends from and the month row the leaderboard
+  // reads - the same three a suggestion award moves. Only the profile moved before, so the points showed on the member
+  // and could not be spent (independent review, P1).
+  const ledgerId = rewardedPts > 0 ? memberPointsLedgerId({ uid: author, category: 'transit', refId: routeId }) : ''
   const previous = Array.isArray(route.history) ? route.history : []
   const history = [...previous, { prevStatus: route.status || 'unconfirmed', nextStatus: status, at: now, by: staff.email }]
   const writes = [
     partialUpdateWrite(`${path}/transitRoutes/${routeId}`, {
-      status, history, updatedAt: now, ...(award ? { pointsAwarded: true, rewardedPts } : {})
+      status, history, updatedAt: now, ...(award ? { pointsAwarded: true, rewardedPts, ...(ledgerId ? { pointsLedgerId: ledgerId } : {}) } : {})
     }, { updateTime: raw.updateTime }),
     partialUpdateWrite(`${path}/auditLog/${randomUUID()}`, {
       action: 'transit_moderate', detail: `${routeId} → ${status} (+${rewardedPts})`, by: staff.email, ts: now
     }, { exists: false })
   ]
   if (rewardedPts > 0) {
+    const ledger = memberPointsLedgerWrite({
+      root: path, id: ledgerId, uid: author, delta: rewardedPts, category: 'transit',
+      reason: `اعتماد خط: ${route.name || routeId}`, refId: routeId, actor: staff.email || 'system', at: now
+    })
+    if (!ledger) return { status: 500, error: 'تعذر بناء قيد النقاط' }
+    writes.push(ledger)
+    writes.push(increment(`${path}/pointsBalances/${author}`, { balance: rewardedPts, reputationXp: rewardedPts }))
+    writes.push(increment(`${path}/pointsMonths/${cairoPeriod(new Date(now)).slice(0, 7)}/members/${author}`, { reputationXp: rewardedPts }))
     const profile = partialUpdateWrite(`${path}/communityProfiles/${author}`, { uid: author, updatedAt: now })
     profile.updateTransforms = [{ fieldPath: 'points', increment: { integerValue: String(rewardedPts) } }]
     const reward = await storedNotification('transit_reward', { points: rewardedPts, route: route.name || '' })
