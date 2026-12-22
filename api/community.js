@@ -107,6 +107,29 @@ export const REPORT_TRUST_MIN_AGE_MS = 3 * 86400000
 // minted a fresh key, which let three reports hide any post and let votes grow likes without limit (independent
 // review, P0). A comment target already has to exist under that post, because targetPathOf builds its path and the
 // read 404s otherwise. The key formats are unchanged, so rows already written keep counting.
+// A vote, a report and a best-answer pick each cost one Firestore write and had no per-member ceiling: one account
+// could sweep every post in the community, or open a report on everything it can see, and the counters, the auto-hide
+// and the owner's inbox all followed. Posts and comments already had a limiter; these three did not (independent
+// review). Fixed window per member and action, counted in one document. A failed count write lets the request through:
+// a race must not block a real member.
+export async function overActionLimit(sa, base, fsHeaders, uid, kind, max, windowMs) {
+  if (!isSafeId(uid)) return true
+  const bucket = Math.floor(Date.now() / windowMs)
+  const path = `rateLimits/${encodeURIComponent(`rl_${kind}_${uid}_${bucket}`)}`
+  const full = `projects/${sa.project_id}/databases/(default)/documents/${path}`
+  const r = await fetch(`${base}/${path}`, { headers: fsHeaders })
+  if (!r.ok && r.status !== 404) return false
+  const raw = r.ok ? await r.json() : null
+  const count = raw ? (Number(fromFsDoc(raw).count) || 0) + 1 : 1
+  if (count > max) return true
+  const at = new Date().toISOString()
+  const write = raw
+    ? partialUpdateWrite(full, { count, at }, { updateTime: raw.updateTime })
+    : { currentDocument: { exists: false }, update: { name: full, fields: toFsDoc({ count, at }) } }
+  await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) })
+  return false
+}
+
 export function dedupeRef(targetType, postId, commentId) {
   if (targetType === 'comment') return commentId
   return postId
@@ -891,6 +914,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const targetDoc = await targetRes.json()
       const target = fromFsDoc(targetDoc)
       if (target.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك تقييم منشورك أو تعليقك الشخصي.' })
+      if (await overActionLimit(sa, base, fsHeaders, user.uid, 'vote', 60, 60000))
+        return res.status(429).json({ error: 'تصويتات كتير في وقت قصير. استنى شوية.' })
 
       const voteId = `${targetType}_${dedupeRef(targetType, postId, commentId)}_${user.uid}`
       const voteRes = await fetch(`${base}/communityVotes/${encodeURIComponent(voteId)}`, { headers: fsHeaders })
@@ -972,6 +997,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if(post.uid===comment.uid||post.status!=='active'||comment.status!=='active')return res.status(400).json({error:'الإجابة دي مش مؤهلة للاختيار.'})
       if (unselect !== true && post.acceptedCommentId === commentId) return res.status(200).json({ ok: true, acceptedCommentId: commentId })
       if (unselect === true && post.acceptedCommentId !== commentId) return res.status(409).json({ error: 'الإجابة المقبولة اتغيرت. حدّث السؤال قبل إزالة الاختيار.' })
+      if (await overActionLimit(sa, base, fsHeaders, user.uid, 'best', 30, 3600000))
+        return res.status(429).json({ error: 'تغييرات كتير في أفضل إجابة. استنى شوية.' })
       const nextAcceptedId = unselect === true ? '' : commentId
 
       const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
@@ -1073,6 +1100,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const tDoc = await tRes.json()
       const target = fromFsDoc(tDoc)
       if (target.uid === user.uid) return res.status(400).json({ error: 'لا يمكنك الإبلاغ عن محتواك' })
+      if (await overActionLimit(sa, base, fsHeaders, user.uid, 'report', 6, 3600000))
+        return res.status(429).json({ error: 'بلاغات كتير في وقت قصير. استنى شوية.' })
 
       // Only established accounts move the auto-hide counter; every report is still stored for staff.
       const counted = isTrustedReporter(curProf, now)
