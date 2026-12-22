@@ -52,7 +52,11 @@ export const LOCAL_SOURCES = Object.freeze([
   // budgets: single-value settings, last write wins
   { key: 'rfq_expenses_settings_v1', collection: 'budgets', kind: 'expenses-settings' },
   { key: 'rfq_budget_categories', collection: 'budgets', kind: 'categories' },
+  // The limit is saved under `rfq_budget_limit`; the old name stays listed so a device that has not migrated yet still
+  // sends its value. See SYNC_KEYS in syncShape.js for why both travel and why `rfq_bill_calc_last` does not.
+  { key: 'rfq_budget_limit', collection: 'budgets', kind: 'monthly-limit' },
   { key: 'rfq_monthly_budget_limit', collection: 'budgets', kind: 'monthly-limit' },
+  { key: 'rfq_budget_alert', collection: 'budgets', kind: 'budget-alert' },
   { key: 'rfq_net_bill', collection: 'budgets', kind: 'bill' },
   { key: 'rfq_mob_bill', collection: 'budgets', kind: 'bill' },
   // khatma: which days were read, and how long the plan is
@@ -67,7 +71,7 @@ export const LOCAL_SOURCES = Object.freeze([
 
 // A single-value setting that more than one device can change. Last write wins, and the UI says
 // so, so a number never changes under someone without a trace.
-export const LAST_WRITE_WINS_KINDS = Object.freeze(['monthly-limit', 'bill', 'categories', 'expenses-settings', 'khatma-plan', 'self-role', 'adhan-sound'])
+export const LAST_WRITE_WINS_KINDS = Object.freeze(['monthly-limit', 'bill', 'categories', 'expenses-settings', 'khatma-plan', 'self-role', 'adhan-sound', 'budget-alert'])
 
 const money = (value) => {
   const n = Number(value)

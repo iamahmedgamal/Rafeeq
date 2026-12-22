@@ -78,7 +78,12 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
     const u = await ensureAuth()
     // RateReport shows «تم» on the promise this returns, so it only resolves once the server has the
     // ticket: a queued local write proves nothing (ticketWrite.js).
-    await writeTicket({ db, payload: { ...payload, uid: u.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp(), ts: serverTimestamp() } })
+    const row = { ...payload, uid: u.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp(), ts: serverTimestamp() }
+    // A report from someone not signed in with Google has to carry the id the tickets rule checks for an anonymous
+    // writer (`uid_epochDay`). Without it the write takes a random id and the rule refuses it, so the one person who
+    // most needs to report a wrong price was the only one who could not. App.jsx's own report form already did this.
+    if (u.isAnonymous) await writeTicket({ db, payload: row, anonUid: u.uid + '_' + Math.floor(Date.now() / 864e5) })
+    else await writeTicket({ db, payload: row })
   }
   const cur = EMBASSIES[sel]
   const detailsOverride = embassyDetailsFor(appContent?.items, cur.cityEn)

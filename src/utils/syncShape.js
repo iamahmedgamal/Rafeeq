@@ -70,7 +70,17 @@ export const SYNC_KEYS = Object.freeze({
     'rfq_expenses_v1',
     'rfq_expenses_settings_v1',
     'rfq_expenses_deleted_v1',
+    // The budget limit moved to `rfq_budget_limit` (expensesStore.js saves it there and deletes the old key), but this
+    // list still named only the old key - so a limit set on a new build stayed on that phone and never travelled, which
+    // is the one thing a sync list exists to prevent. Both names are carried: the old one so a device that still holds
+    // a pre-migration value syncs it up, the new one so the value it migrates to keeps travelling.
+    'rfq_budget_limit',
     'rfq_monthly_budget_limit',
+    // The budget alert is a choice about the person (whether this account wants the warning at all), so it travels
+    // with the limit it belongs to.
+    'rfq_budget_alert',
+    // Not here on purpose: `rfq_bill_calc_last` is the scratch input of the bill calculator on one device. Another
+    // phone's last bill would print on the home card as if it were this person's reading.
     'rfq_budget_categories',
   ]),
   [SYNC_DOCS.SETTINGS]: Object.freeze([

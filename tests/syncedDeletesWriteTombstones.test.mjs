@@ -63,7 +63,11 @@ const COVERAGE = {
   // and the sync's last-write-wins rule covers that. Nothing here can come back as a stray row.
   rfq_expenses_settings_v1: { collection: 'budgets', deletable: false, why: 'one settings value, overwritten in place' },
   rfq_budget_categories: { collection: 'budgets', deletable: false, why: 'categories are only added; there is no remove control' },
-  rfq_monthly_budget_limit: { collection: 'budgets', deletable: false, why: 'one number, overwritten in place' },
+  rfq_monthly_budget_limit: { collection: 'budgets', deletable: false, why: 'one number, overwritten in place (pre-migration key)' },
+  // The limit's current home and the alert beside it. Both are single values: clearing the limit removes the key, and
+  // the sync's last-write-wins rule carries that as an overwrite, the same as the old key above.
+  rfq_budget_limit: { collection: 'budgets', deletable: false, why: 'one number, overwritten in place; clearing it removes the key' },
+  rfq_budget_alert: { collection: 'budgets', deletable: false, why: 'one on/off choice, overwritten in place' },
   rfq_net_bill: { collection: 'budgets', deletable: false, why: 'one number, overwritten in place' },
   rfq_mob_bill: { collection: 'budgets', deletable: false, why: 'one number, overwritten in place' },
   rfq_khatmah_days: { collection: 'khatma', deletable: false, why: 'the plan length is one number, chosen from a list' },

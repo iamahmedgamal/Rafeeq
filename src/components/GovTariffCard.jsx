@@ -20,8 +20,11 @@ export default function GovTariffCard({ lang = 'ar' }) {
   const [gov, setGov] = useState(() => {
     try {
       const saved = localStorage.getItem(STORE_KEY)
-      return saved && GOVS.includes(saved) ? saved : ts('القاهرة')
-    } catch { return ts('القاهرة') }
+      // GOVS holds the Arabic governorate names the tariff rows are keyed by, so the default is the Arabic name too.
+      // It used to go through ts(), which answers 'Cairo' in English - a value no row matches - and the card then
+      // rendered empty until the person picked a governorate by hand.
+      return saved && GOVS.includes(saved) ? saved : 'القاهرة'
+    } catch { return 'القاهرة' }
   })
   const [remoteTransit, setRemoteTransit] = useState([])
   useEffect(() => { loadRefCollection('transitData').then(rows => { if (rows && rows.length) setRemoteTransit(rows) }) }, [])

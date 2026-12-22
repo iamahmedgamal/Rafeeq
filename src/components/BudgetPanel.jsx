@@ -115,7 +115,11 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
         </div>
         <div className="flex items-center gap-1.5 text-xs">
           <label htmlFor="rfq-monthly-limit" className="text-slate-500">{et('هدف الميزانية')}</label>
-          <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit??''} placeholder="—" onChange={e=>{const raw=e.target.value;if(!raw){setMonthlyLimit(null);saveBudgetLimit(null);return}const v=Math.max(500,Number(raw)||10000);setMonthlyLimit(v);saveBudgetLimit(v)}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
+          <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit??''} placeholder="—" onChange={e=>{const raw=e.target.value;if(!raw){setMonthlyLimit(null);saveBudgetLimit(null);return}
+            // The field used to clamp every keystroke to at least 500, so the first digit became 500 and 1000, 2000 or
+            // 3000 could not be typed at all. Typing is left alone; the floor is applied when the field is left.
+            const n=Number(raw);if(!Number.isFinite(n))return;setMonthlyLimit(n);if(n>=500)saveBudgetLimit(n)}}
+          onBlur={()=>{const n=Number(monthlyLimit);const v=Number.isFinite(n)&&n>=500?n:500;setMonthlyLimit(v);saveBudgetLimit(v)}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
         </div>
       </div>
 

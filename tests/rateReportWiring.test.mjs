@@ -15,7 +15,12 @@ test('Abroad wires RateReport to the tickets collection with rule-compliant fiel
   assert.match(s, /onSubmitReport=\{submitReport\}/)
   // التعاقد اتغير: نفس الحقول بالظبط، بس الكتابة بقت من ticketWrite.js اللي بيأكد من السيرفر
   // بعد الكتابة، عشان RateReport ما تقولش «تم» على write اتطابور محلياً.
-  assert.match(s, /await writeTicket\(\{ db, payload: \{ \.\.\.payload, uid: u\.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp\(\), ts: serverTimestamp\(\) \} \}\)/)
+  // The rule's fields, and the id an anonymous writer must carry. The row was pinned as one literal call, which broke
+  // the day the anonymous branch was added - a correct change that failed a test about the wrong thing. The question
+  // is which fields go out and under which id, so that is what is asked here (22 Dec 2026).
+  assert.match(s, /const row = \{ \.\.\.payload, uid: u\.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp\(\), ts: serverTimestamp\(\) \}/)
+  assert.match(s, /if \(u\.isAnonymous\) await writeTicket\(\{ db, payload: row, anonUid: u\.uid \+ '_' \+ Math\.floor\(Date\.now\(\) \/ 864e5\) \}\)/)
+  assert.match(s, /else await writeTicket\(\{ db, payload: row \}\)/)
   // Re-pinned 2026-12-20. The report used to be handed the web build constant. On 19 Dec 2026 it was changed to the
   // version the device actually reports, because the web constant names a build the installed app never ran. The
   // promise this line protects is that a report names the build it came from, so it pins that source instead.

@@ -115,3 +115,35 @@ test('the deploy check waits for its own bundle instead of failing on the first 
   assert.match(script, /while \(!response\.ok && ifLive && Date\.now\(\) < deadline\)/)
   assert.match(script, /const asset = await getWhenReady\(/)
 })
+
+// The third review's three P1s: an anonymous report the tickets rule refuses, a governorate default that matched no
+// row in English, and a budget goal that could not be typed.
+const abroad = read('../src/components/Abroad.jsx')
+const govTariff = read('../src/components/GovTariffCard.jsx')
+const budget = read('../src/components/BudgetPanel.jsx')
+test('an anonymous price report carries the id the tickets rule checks', () => {
+  assert.match(abroad, /if \(u\.isAnonymous\) await writeTicket\(\{ db, payload: row, anonUid: u\.uid \+ '_' \+ Math\.floor\(Date\.now\(\) \/ 864e5\) \}\)/)
+  assert.match(abroad, /else await writeTicket\(\{ db, payload: row \}\)/)
+})
+test('the tariff card starts on a governorate that exists in the list', () => {
+  assert.doesNotMatch(govTariff, /ts\('القاهرة'\)/)
+  assert.match(govTariff, /return saved && GOVS\.includes\(saved\) \? saved : 'القاهرة'/)
+})
+test('the budget goal can be typed and is clamped when the field is left', () => {
+  assert.doesNotMatch(budget, /Math\.max\(500,Number\(raw\)\|\|10000\)/)
+  assert.match(budget, /const n=Number\(raw\);if\(!Number\.isFinite\(n\)\)return;setMonthlyLimit\(n\);if\(n>=500\)saveBudgetLimit\(n\)/)
+  assert.match(budget, /onBlur=\{\(\)=>\{const n=Number\(monthlyLimit\);const v=Number\.isFinite\(n\)&&n>=500\?n:500;/)
+})
+
+test('the monthly budget limit and its alert travel with the account', () => {
+  const shape = read('../src/utils/syncShape.js')
+  const sync = read('../src/utils/userSync.js')
+  for (const [name, source] of [['syncShape', shape], ['userSync', sync]]) {
+    assert.match(source, /rfq_budget_limit/, `${name}: the key the limit is saved under`)
+    assert.match(source, /rfq_monthly_budget_limit/, `${name}: the pre-migration key`)
+    assert.match(source, /rfq_budget_alert/, `${name}: the alert choice`)
+    assert.doesNotMatch(source, /'rfq_bill_calc_last'/, `${name}: calculator scratch stays on the device`)
+  }
+  assert.match(shape, /`rfq_bill_calc_last` is the scratch input of the bill calculator on one device/)
+  assert.match(sync, /'budget-alert'/)
+})
