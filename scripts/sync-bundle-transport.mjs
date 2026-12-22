@@ -22,6 +22,8 @@ const DST_INDEX = path.join(root, 'src', 'data', 'transportPrices.index.json')
 const SRC_DIR = path.join(root, 'public', 'data', 'transportPrices')
 const DST_DIR = path.join(root, 'src', 'data', 'transportPrices')
 
+const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+
 const rowsIn = file => {
   try {
     const rows = JSON.parse(readFileSync(file, 'utf8'))
@@ -87,9 +89,18 @@ const keepTrains = argNum('keep-trains', argNum('keep', 0))
  * exactly the defect this whole script exists for - the bundle claimed 20 and 21 December while 78 train files were
  * missing. What the bundle declares and what it carries are the same set, by construction.
  */
-export function keepNewest(index, { buses = 0, trains = 0 } = {}) {
+// Which days the bundle keeps. With a budget of n days the bundle carries today when the index holds it, plus the
+// newest of the rest: a bundle that opens on tomorrow while the person wants today is worse than a bundle with one
+// day (Ahmed's ruling, 22 Dec 2026 - the default is today, and the bundle is what an offline screen has).
+export function keepNewest(index, { buses = 0, trains = 0, today = todayCairo() } = {}) {
   const out = JSON.parse(JSON.stringify(index))
-  const newest = (dates, n) => (n > 0 ? [...dates].sort().slice(-n) : [...dates])
+  const newest = (dates, n) => {
+    if (!(n > 0)) return [...dates]
+    const sorted = [...dates].sort()
+    const rest = n - 1 > 0 ? sorted.filter(d => d !== today).slice(-(n - 1)) : []
+    const keep = sorted.includes(today) ? [today, ...rest] : sorted.slice(-n)
+    return keep.sort()
+  }
   const busDates = newest(out?.buses?.dates || [], buses)
   const busSet = {}
   for (const d of busDates) busSet[d] = out.buses.sets[d]

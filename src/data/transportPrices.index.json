@@ -1,8 +1,8 @@
 {
  "meta": {
-  "dateScope": "This file holds one bus set per travel date (2026-12-22, 2026-12-23) and one train set per travel date (2026-12-22). A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. The picker selects the day and the default is today when the index holds today.",
+  "dateScope": "This file holds one bus set per travel date (2026-12-22, 2026-12-23) and one train set per travel date (2026-12-22, 2026-12-23). A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. The picker selects the day and the default is today when the index holds today.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
-  "trainsNote": "قطارات: 2026-12-22. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيوصف أحدث يوم محمول (2026-12-22).",
+  "trainsNote": "قطارات: 2026-12-22, 2026-12-23. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيوصف أحدث يوم محمول (2026-12-22).",
   "superjetNote": "Super Jet: صف واحد لكل زوج محطات × درجة، من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح). الانطلاقات محفوظة في departureCount، والدرجات زي ما المصدر بيسميها، وVIP مش مستبعد لأن المصدر بينشر سعره. مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع. الأعداد في المجموعة نفسها، مش في السطر ده.",
   "noCoordinates": true,
   "noGovernorate": true,
@@ -750,7 +750,7 @@
     "2026-12-23": {
      "travelDate": "2026-12-23",
      "fetchedAt": "2026-12-22",
-     "fetchedAtIso": "2026-12-22T06:40:45.095Z",
+     "fetchedAtIso": "2026-12-22T08:06:49.258Z",
      "fetchedFrom": "2026-12-22",
      "fetchedTo": "2026-12-22",
      "readStartedAt": "2026-12-22T06:40:45.095Z",
@@ -1752,7 +1752,7 @@
     }
    }
   },
-  "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-22, 2026-12-23) ومجموعة قطارات لكل يوم سفر (2026-12-22). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
+  "dateNote": "مجموعة أتوبيسات لكل يوم سفر (2026-12-22, 2026-12-23) ومجموعة قطارات لكل يوم سفر (2026-12-22, 2026-12-23). أي يوم بيعدّي بيتشال مع ملفاته: اليوم اللي فات مش بيتقري كامل، فمش بيتنشر. القائمة بتختار اليوم، والافتراضي النهاردة لما يكون في الملف.",
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
   "travelDateBuses": "2026-12-22",
   "fetchedAtBuses": "2026-12-21",
@@ -2048,7 +2048,7 @@
     "sha256": "995c458e67b58804f14bef9c39996ebe724138ba94d1f4042924ee68dbe8bcdd"
    }
   ],
-  "note": "قطارات: 2026-12-22 — 19888 صفًّا في الملف. أحدث يوم 2026-12-22: 19888 صفًّا على 39 نقطة قيام، قراءة 2026-12-21.",
+  "note": "قطارات 2026-12-22: 19888 صفًّا على 39 نقطة قيام، قراءة 2026-12-21 من obs.enr.gov.eg.",
   "dates": [
    "2026-12-22"
   ],
@@ -3066,7 +3066,7 @@
    "2026-12-23": {
     "travelDate": "2026-12-23",
     "fetchedAt": "2026-12-22",
-    "fetchedAtIso": "2026-12-22T06:40:45.095Z",
+    "fetchedAtIso": "2026-12-22T08:06:49.258Z",
     "fetchedFrom": "2026-12-22",
     "fetchedTo": "2026-12-22",
     "readStartedAt": "2026-12-22T06:40:45.095Z",

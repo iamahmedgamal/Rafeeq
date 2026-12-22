@@ -193,8 +193,13 @@ export function refreshIndexNotes(index) {
   const busDefault = busDays.includes(today) ? today : (busHeader.travelDate || "");
   meta.travelDateBuses = busDefault;
   meta.fetchedAtBuses = (index?.buses?.sets?.[busDefault] || busHeader).fetchedAt || "";
-  meta.travelDateTrains = newestTrain?.travelDate || "";
-  meta.fetchedAtTrains = newestTrain?.fetchedAt || "";
+  // 22 Dec 2026, the same rule for trains: the scalar is the day the section opens on, so it is today when the index
+  // holds today and the newest day otherwise. It used to be the newest train day unconditionally, which made the two
+  // scalars name different days in the same file - 22 for buses, 23 for trains - and every reader that trusts the
+  // scalar opened the trains section on tomorrow (Ahmed's ruling: the default is today for both).
+  const trainDefault = trainDays.includes(today) ? today : (newestTrain?.travelDate || "");
+  meta.travelDateTrains = trainDefault;
+  meta.fetchedAtTrains = (index?.meta?.sets?.trainsByDate?.[trainDefault] || newestTrain || {}).fetchedAt || "";
   meta.dateScope =
     `This file holds one bus set per travel date (${busText}) and one train set per travel date (${trainText}). ` +
     "A day that has passed is removed with its chunk files: a past day cannot be read whole, so it is not published. " +
