@@ -14,15 +14,13 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { syncDayCopies } from './dayRecords.mjs'
+import { defaultTravelDay, syncDayCopies, todayCairo } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
 const DST_INDEX = path.join(root, 'src', 'data', 'transportPrices.index.json')
 const SRC_DIR = path.join(root, 'public', 'data', 'transportPrices')
 const DST_DIR = path.join(root, 'src', 'data', 'transportPrices')
-
-const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 
 const rowsIn = file => {
   try {
@@ -97,9 +95,10 @@ export function keepNewest(index, { buses = 0, trains = 0, today = todayCairo() 
   const newest = (dates, n) => {
     if (!(n > 0)) return [...dates]
     const sorted = [...dates].sort()
-    const rest = n - 1 > 0 ? sorted.filter(d => d !== today).slice(-(n - 1)) : []
-    const keep = sorted.includes(today) ? [today, ...rest] : sorted.slice(-n)
-    return keep.sort()
+    // Same rule as the index notes, from the same function: today first, the newest of the rest after it.
+    const first = defaultTravelDay(sorted, today)
+    const rest = n - 1 > 0 ? sorted.filter(d => d !== first).slice(-(n - 1)) : []
+    return [first, ...rest].sort()
   }
   const busDates = newest(out?.buses?.dates || [], buses)
   const busSet = {}

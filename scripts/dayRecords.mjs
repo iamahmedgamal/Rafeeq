@@ -171,3 +171,15 @@ export function compareDayCopies(index) {
   }
   return problems
 }
+
+// Which travel day a section opens on, and which day the bundle keeps when it can only afford one: today when the
+// index holds today, the newest day it holds otherwise. This rule lived twice on 22 Dec 2026 - once in
+// refreshIndexNotes and once in sync-bundle-transport's keepNewest - and the two copies drifted: the index named 22
+// December for buses and 23 December for trains, and the bundle shipped tomorrow to someone who wanted today.
+export const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+
+export function defaultTravelDay(days, today = todayCairo()) {
+  const list = [...(days || [])].map(String).filter(Boolean).sort()
+  if (!list.length) return ''
+  return list.includes(today) ? today : list[list.length - 1]
+}

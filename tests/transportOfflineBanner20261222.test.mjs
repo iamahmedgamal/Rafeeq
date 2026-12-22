@@ -31,3 +31,17 @@ test('the bundle keeps today, not the newest day', () => {
   const later = keepNewest(index, { buses: 2, trains: 1, today: '2026-12-30' })
   assert.deepEqual(Object.keys(later.meta.sets.trainsByDate), ['2026-12-23'])
 })
+
+test('one rule, one place: both generators call the same function', async () => {
+  const fs = await import('node:fs')
+  const { defaultTravelDay } = await import('../scripts/dayRecords.mjs')
+  const notes = fs.readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
+  const bundle = fs.readFileSync(new URL('../scripts/sync-bundle-transport.mjs', import.meta.url), 'utf8')
+  assert.match(notes, /import \{[^}]*defaultTravelDay[^}]*\} from '\.\/dayRecords\.mjs'/, 'the index notes compute their own day again')
+  assert.match(bundle, /import \{[^}]*defaultTravelDay[^}]*\} from '\.\/dayRecords\.mjs'/, 'the bundle computes its own day again')
+  assert.ok(!/includes\(today\)/.test(notes), 'a second copy of the rule is back in transport-fetch')
+  assert.ok(!/includes\(today\)/.test(bundle), 'a second copy of the rule is back in the bundle sync')
+  assert.equal(defaultTravelDay(['2026-12-22', '2026-12-23'], '2026-12-22'), '2026-12-22')
+  assert.equal(defaultTravelDay(['2026-12-22', '2026-12-23'], '2026-12-25'), '2026-12-23')
+  assert.equal(defaultTravelDay([], '2026-12-22'), '')
+})
