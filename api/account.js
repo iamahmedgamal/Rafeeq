@@ -226,6 +226,23 @@ async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) 
     for (const c of ['communityBookmarks', 'communityVotes']) {
       for (const d of await runQuery(base, headers, c, 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
     }
+    // P0 #3 (Muse, 22 Dec 2026): these rows carried the person's uid and outlived the account.
+    // Their own rows go: a suggestion they filed, an install/event row, one AI usage line.
+    for (const d of await runQuery(base, headers, 'suggestions', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
+    for (const d of await runQuery(base, headers, 'events', 'u', 'EQUAL', uid, false, '', fetcher)) del(d.name)
+    for (const d of await runQuery(base, headers, 'aiUsageLogs', 'uid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
+    // A report is about someone else's content, so the moderation record stays and the reporter leaves it: their uid, the
+    // note they wrote and the preview of the reported text all go. Deleting the row would erase the evidence staff need
+    // about content that is still up.
+    for (const d of await runQuery(base, headers, 'communityReports', 'reporterUid', 'EQUAL', uid, false, '', fetcher)) {
+      writes.push(partialUpdateWrite(d.name, { reporterUid: '', note: '', preview: '', accountDeletedAt: nowIso }))
+    }
+    // A referral row is the invitee's record. Where this person was the invitee it is theirs and it goes; where they were
+    // the inviter the row belongs to the invitee's ledger and only the link to this person is removed.
+    for (const d of await runQuery(base, headers, 'referrals', 'inviteeUid', 'EQUAL', uid, false, '', fetcher)) del(d.name)
+    for (const d of await runQuery(base, headers, 'referrals', 'inviterUid', 'EQUAL', uid, false, '', fetcher)) {
+      writes.push(partialUpdateWrite(d.name, { inviterUid: '', accountDeletedAt: nowIso }))
+    }
     // Community posts and comments: content removed, authorship anonymised (threads stay readable for others)
     for (const d of await runQuery(base, headers, 'communityPosts', 'uid', 'EQUAL', uid, false, '', fetcher)) {
       writes.push(partialUpdateWrite(d.name, { uid: '', title: '', body: '', authorName: DELETED_NAME, authorUsername: '', authorAvatar: 'av_1', authorFrame: '', authorGender: '', authorNameColor: '', authorCustomTag: null, authorIsPro: false, authorPoints: 0, authorVerified: false, status: 'deleted_by_user', updatedAt: nowIso }))
