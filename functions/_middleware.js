@@ -510,24 +510,10 @@ async function handle(context) {
     return next();
   }
 
-  // A listed service page can still be missing from this build: the public landing drops the medical
-  // entries (scripts/play-public-boundary.mjs), and a page can be listed before its HTML is generated.
-  // Answer a missing page with the 404 page, never with the marketing homepage the SPA catch-all serves.
-  if (path.startsWith("/services/")) {
-    const id = path.slice("/services/".length);
-    const parent = SERVICE_REDIRECTS.get(id);
-    if (parent) {
-      // A service id is a path under /services; a value that starts with a slash is the whole path.
-      const target = new URL(parent.startsWith("/") ? parent : `/services/${parent}`, url);
-      target.search = url.search;
-      return Response.redirect(target.toString(), 301);
-    }
-    if (SERVICE_PAGES.has(id)) {
-      const page = await context.env.ASSETS.fetch(new URL(`/services/${id}/index.html`, url));
-      if (page.ok) return page;
-    }
-  }
-
+  // A /services/<id> redirect and page lookup used to sit here. Neither could run: the browsable redirect above
+  // answers every /services path with /install before this point, which is what the site is meant to do. The block is
+  // gone; SERVICE_PAGES and SERVICE_REDIRECTS stay because tests/pagesMiddleware.test.mjs ties them to the generated
+  // pages and to servicesRemoved.js in both directions.
   try {
     const notFound = await context.env.ASSETS.fetch(new URL("/404.html", url));
     if (!notFound.ok) return next();

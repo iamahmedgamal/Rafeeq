@@ -18,6 +18,13 @@ test('newlines collapse, so a comment cannot lay out its own notification', () =
   assert.equal(notificationPreview('أول سطر\n\nتاني سطر\tتالت'), 'أول سطر تاني سطر تالت')
 })
 
+test('a cut on an emoji does not leave half a character', () => {
+  const out = notificationPreview('a'.repeat(158) + '\u{1F600}'.repeat(10))
+  assert.ok(out.length <= 160, `length ${out.length}`)
+  assert.ok(!/[\uD800-\uDBFF]$/.test(out.slice(0, -1)), 'no lone high surrogate before the ellipsis')
+  assert.equal(out.slice(-1), '\u2026')
+})
+
 test('empty and missing text stay empty', () => {
   assert.equal(notificationPreview(''), '')
   assert.equal(notificationPreview(undefined), '')

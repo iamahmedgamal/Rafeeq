@@ -102,6 +102,14 @@ export async function buildReq(request, url) {
     const edgeIp = request.headers.get('cf-connecting-ip') || ''
     delete headers['x-vercel-forwarded-for']
     delete headers['x-real-ip']
+    // The same rule for the headers a client can also send: /api/ip reads the Vercel geo headers, and a forged
+    // true-client-ip or x-forwarded-host would be believed by any handler that trusts a host or a country.
+    delete headers['x-vercel-ip-country']
+    delete headers['x-vercel-ip-country-region']
+    delete headers['x-vercel-ip-city']
+    delete headers['x-vercel-ip-timezone']
+    delete headers['true-client-ip']
+    delete headers['x-forwarded-host']
     if (edgeIp) {
       headers['x-forwarded-for'] = edgeIp
       headers['x-real-ip'] = edgeIp

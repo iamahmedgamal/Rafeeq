@@ -55,3 +55,43 @@ test('the three actions that had no ceiling now call it', () => {
     assert.ok(src.includes(`user.uid, '${kind}',`), `${kind} has a per-member limit`)
   }
 })
+
+test('two requests at once at the ceiling: exactly one is refused', async () => {
+  const realNow = Date.now
+  Date.now = () => 1766400000000
+  try {
+    // A fake that honours the preconditions, so the loser of the race sees a real 409 like Firestore gives.
+    const store = new Map()
+    let clock = 0
+    globalThis.fetch = async (url, opts = {}) => {
+      if (String(url).endsWith(':commit')) {
+        const w = JSON.parse(opts.body).writes[0]
+        const key = decodeURIComponent(w.update.name.split('/rateLimits/')[1])
+        const cur = store.get(key)
+        const pre = w.currentDocument || {}
+        if (pre.exists === false && cur) return { ok: false, status: 409, json: async () => ({}) }
+        if (pre.updateTime && (!cur || cur.updateTime !== pre.updateTime)) return { ok: false, status: 409, json: async () => ({}) }
+        store.set(key, { count: Number(w.update.fields.count.integerValue), updateTime: `t${++clock}` })
+        return { ok: true, status: 200, json: async () => ({}) }
+      }
+      const key = decodeURIComponent(String(url).split('/rateLimits/')[1])
+      const cur = store.get(key)
+      if (!cur) return { ok: false, status: 404, json: async () => ({}) }
+      return { ok: true, status: 200, json: async () => ({ fields: { count: { integerValue: String(cur.count) } }, updateTime: cur.updateTime }) }
+    }
+    store.set(`rl_vote_uid_c_${Math.floor(1766400000000 / 60000)}`, { count: 4, updateTime: 't0' })
+    const results = await Promise.all([
+      overActionLimit(sa, base, headers, 'uid_c', 'vote', 5, 60000),
+      overActionLimit(sa, base, headers, 'uid_c', 'vote', 5, 60000)
+    ])
+    assert.equal(results.filter(Boolean).length, 1, `one refused, one allowed: ${JSON.stringify(results)}`)
+    assert.equal(await overActionLimit(sa, base, headers, 'uid_c', 'vote', 5, 60000), true, 'and the ceiling holds after the race')
+  } finally {
+    Date.now = realNow
+  }
+})
+
+test('a store that is down does not lock members out', async () => {
+  globalThis.fetch = async () => ({ ok: false, status: 503, json: async () => ({}) })
+  assert.equal(await overActionLimit(sa, base, headers, 'uid_d', 'report', 6, 3600000), false)
+})

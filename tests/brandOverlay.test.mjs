@@ -84,7 +84,8 @@ test('server publication path knows the kind, and rules keep it staff-write-only
   // 18 Dec 2026: the settings read rule gained a pricing clause before the public id list
   // (`|| (id == 'pricing' && signedIn()) ||`), so the old adjacency regex stopped matching while the
   // thing it asks about is still true. The question is unchanged: a public visitor may read brandReference.
-  assert.match(rules, /allow read: if can\('settings'\).*\(id in \[[^\]]*'brandReference'/)
+  // The settings read clause names the public documents first and asks can('settings') last.
+  assert.match(rules, /\(id in \[[^\]]*'brandReference'[^\]]*\].*can\('settings'\)/)
   assert.match(rules, /allow write: if !\(id in \[[^\]]*'brandReference'[^\]]*\]\) && can\('settings'\)/)
   assert.match(rules, /settings\/\{id\}\/versions\/\{version\} \{ allow read: if id in \[[^\]]*'brandReference'/)
 })

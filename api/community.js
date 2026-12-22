@@ -126,8 +126,11 @@ export async function overActionLimit(sa, base, fsHeaders, uid, kind, max, windo
   const write = raw
     ? partialUpdateWrite(full, { count, at }, { updateTime: raw.updateTime })
     : { currentDocument: { exists: false }, update: { name: full, fields: toFsDoc({ count, at }) } }
-  await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) })
-  return false
+  // A parallel request that loses the commit (exists:false or a stale updateTime) has already spent the slot, so it is
+  // refused rather than waved through: otherwise N requests at once all pass. A 5xx is the store being unavailable, not
+  // a decision about this member, and it lets the request through as before.
+  const w = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) })
+  return !w.ok && w.status < 500
 }
 
 export function dedupeRef(targetType, postId, commentId) {
@@ -416,7 +419,8 @@ async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, bod
 // already sliced to 160; this is the same cap, in one place, for every notification that echoes a member's text.
 export function notificationPreview(text) {
   const oneLine = String(text || '').replace(/\s+/g, ' ').trim()
-  return oneLine.length > 160 ? `${oneLine.slice(0, 159)}\u2026` : oneLine
+  // The cut can land inside an emoji, which is two UTF-16 units; a lone high surrogate is not text.
+  return oneLine.length > 160 ? `${oneLine.slice(0, 159).replace(/[\uD800-\uDBFF]$/, '')}\u2026` : oneLine
 }
 
 async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId, commentId = '') {
@@ -709,7 +713,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
       // The «مشرف المجتمع» badge and the post are a community power, not a staff one (independent review, W6a-1).
       const staffPostOk = await canSpeakAsOfficial(base, fsHeaders, user)
-      const official = asOfficialRafeeq ? await canSpeakAsOfficial(base, fsHeaders, user) : false
+      const official = asOfficialRafeeq ? staffPostOk : false
       const postId = `post_${now}_${user.uid.slice(0, 6)}`
       const capP = calcDailyCappedPoints(curProf, ptsRules.post, ptsRules)
       const nextPoints = capP.nextPoints
@@ -1041,10 +1045,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // Un-accepting has to take the bonus back. Without this, accept then un-accept then accept again mints
       // POINTS.bestAnswer every round: un-accept never wrote a negative, so the profile kept every previous round
       // (independent review). The comment document is already un-marked in `writes` above; this is the points half.
-      if (unselect === true && post.acceptedCommentId && isSafeId(post.acceptedCommentId)) {
-        const unRes = await fetch(`${base}/${targetPathOf('comment', postId, post.acceptedCommentId)}`, { headers: fsHeaders })
-        if (unRes.ok) addDelta(fromFsDoc(await unRes.json()).uid, -POINTS.bestAnswer, -1)
-      }
+      // The 409 above guarantees post.acceptedCommentId === commentId here, so the author is already in hand: no extra
+      // read, and no way for a failed read to skip the withdrawal silently.
+      if (unselect === true) addDelta(comment.uid, -POINTS.bestAnswer, -1)
 
       for (const [uid, d] of rewardPlan.handled?[]:pointDeltas) {
         if (!d.pts && !d.cnt) continue
@@ -1280,15 +1283,20 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     if (action === 'admin_update_user') {
       const { targetUid, displayName, username, avatarId, frameId, emoteId, points, manualBadges, customTag, nameColor, pointsReason } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
-      // Points and badges are the fields a member cannot give themselves, so staff cannot either: a staffer with the
-      // users permission could otherwise award their own account 10,000,000 points and every badge that reads them
-      // (independent review). The same guard admin_grant_pro uses below.
-      if (staff.uid && staff.uid === targetUid && (points !== undefined || manualBadges !== undefined))
-        return res.status(403).json({ error: 'مينفعش تعدّل النقاط أو الشارات بتاعة حسابك من لوحة الإدارة. اختار حساب تاني.' })
       const pRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
       if (!pRes.ok && pRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.' })
       const currentRaw = pRes.ok ? await pRes.json() : null
       const cur = currentRaw ? fromFsDoc(currentRaw) : { uid: targetUid, points: 0, badges: [] }
+      // Points and badges are the fields a member cannot give themselves, so staff cannot either: a staffer with the
+      // users permission could otherwise award their own account 10,000,000 points (independent review). The test is a
+      // comparison with what is stored, not the presence of the field, because the panel posts the whole row and a
+      // staffer editing only their own name must not be refused. Fail-closed on a missing staff uid, like admin_grant_pro.
+      const pointsChanged = points !== undefined && (Number(points) || 0) !== (Number(cur.points) || 0)
+      const badgesChanged = manualBadges !== undefined
+        && JSON.stringify((Array.isArray(manualBadges) ? manualBadges : []).map(String).sort())
+          !== JSON.stringify((cur.manualBadges || []).map(String).sort())
+      if ((pointsChanged || badgesChanged) && (!staff.uid || staff.uid === targetUid))
+        return res.status(403).json({ error: 'مينفعش تعدّل النقاط أو الشارات بتاعة حسابك من لوحة الإدارة. اختار حساب تاني.' })
       if(req.body.expectedProfile!==undefined&&!profilePatchMatches(currentRaw?cur:{},req.body.expectedProfile))return res.status(409).json({error:'بيانات العضو اتغيرت من نسخة تانية. المسودة محفوظة، أعد قراءة الملف قبل الحفظ.'})
       if(req.body.expectedProfile!==undefined&&['displayName','username','avatarId','frameId','emoteId','points','manualBadges','customTag','nameColor'].some(key=>req.body[key]!==undefined&&!Object.hasOwn(req.body.expectedProfile,key)))return res.status(400).json({error:'كل حقل متغيّر محتاج قيمة مرجعية للمراجعة.'})
 
@@ -1498,11 +1506,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const moderationRaw=await readRewardDoc(targetPath)
       if(!moderationRaw)return res.status(404).json({error:'العنصر غير موجود'})
       const currentContent=fromFsDoc(moderationRaw)
-      // A member's own deletion stays theirs. Without this, moderation's status picker could set an item the author
-      // took down back to active - the author's decision undone by someone else (independent review). Moderation may
-      // still delete; it may not restore `deleted_by_user`.
-      if (nextStatus !== 'deleted' && (currentContent.deletedByUser === true || currentContent.status === 'deleted_by_user'))
-        return res.status(409).json({ error: 'العضو مسح المحتوى ده بنفسه. الإدارة مش بترجّعه.' })
+      // A member's own deletion stays theirs: moderation may not set a `deleted_by_user` item back to active
+      // (independent review). Only that one status is refused - closing a report as dismissed also sends active, and
+      // that must still work, so a dismissed report resolves without touching the content.
+      const authorDeleted = currentContent.deletedByUser === true || currentContent.status === 'deleted_by_user'
+      const restoreRefused = authorDeleted && nextStatus === 'active'
       if(req.body.expectedContent&&['status','title','body','uid'].some(key=>JSON.stringify(currentContent[key]??null)!==JSON.stringify(req.body.expectedContent[key]??null)))return res.status(409).json({error:'بيانات المحتوى اتغيّرت بعد المراجعة. حدّث وراجع تاني.'})
       let reportRaw=null
       if(reportId){
@@ -1519,7 +1527,11 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // would create a state we cannot cleanly restore. If moderation ever becomes permanent, this is where that changes.
       const rewardWrites=nextStatus==='deleted'&&moderationPost?await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:moderationPost,actor:user.uid,at:nowIso}):[]
       const changes={status:nextStatus,updatedAt:nowIso,moderatedBy:staff.email,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
-      const writes=[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]
+      // A dismissed report on an author-deleted item resolves the report and writes no status at all, so the author's
+      // deletion is neither restored nor rewritten as a moderation delete.
+      if (restoreRefused && !reportRaw)
+        return res.status(409).json({ error: 'العضو مسح المحتوى ده بنفسه. الإدارة مش بترجّعه.' })
+      const writes=restoreRefused?[]:[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]
       if(reportRaw)writes.push(partialUpdateWrite(reportRaw.name,{status:'resolved',resolvedBy:staff.email,resolvedAt:nowIso},{updateTime:reportRaw.updateTime}))
       writes.push({currentDocument:{exists:false},update:{name:docName(`auditLog/${crypto.randomUUID()}`),fields:{...toFsDoc({by:staff.email,action:'moderate_community_content',targetPath,reportId:reportId||'',previousStatus:fromFsDoc(moderationRaw).status||'',nextStatus}),ts:{timestampValue:nowIso}}}})
       const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})

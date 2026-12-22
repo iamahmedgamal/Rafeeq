@@ -38,7 +38,9 @@ test('the list form is accepted and the code kind and tone always win', () => {
 test('the tier document is readable by the app, writable only by the API, and the server refuses a reclassification', async () => {
   const fs = await import('node:fs')
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
-  const readLine = rules.split('\n').find(line => line.includes("allow read: if can('settings')"))
+  // The settings read clause names its public documents first and asks can('settings') last, so the line is found by
+  // what it contains, not by the order of the two clauses.
+  const readLine = rules.split('\n').find(line => line.includes('allow read:') && line.includes("can('settings')") && line.includes("id == 'pricing'"))
   assert.match(readLine, /'brandTiers'/, 'without this the app cannot read the document and the words never move')
   const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))
   assert.match(writeLine, /'brandTiers'/, 'a direct client write would skip the server refusal')

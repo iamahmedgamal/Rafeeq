@@ -69,9 +69,11 @@ test('the account a purchase was made for is read from the purchase, not from th
 
 // Wiring: the checks above are only worth anything if the endpoint actually calls them, in this order.
 test('play_verify refuses a purchase bound to another account, and follows the linked token', () => {
-  assert.match(verifyBlock, /if \(ent\.accountId && ent\.accountId !== user\.uid\) return res\.status\(409\)/)
+  // The rule moved into mayClaimPlayToken when a released token became claimable again, so the check is the call.
+  assert.match(verifyBlock, /if \(!mayClaimPlayToken\(\{ tokenOwner, accountId: ent\.accountId, uid: user\.uid \}\)\) return res\.status\(409\)/)
   assert.match(verifyBlock, /const linkedId = linkedToken \? playTokenId\(linkedToken\) : ''/)
-  assert.match(verifyBlock, /if \(linkedDoc && fromFsDoc\(linkedDoc\)\.uid !== user\.uid\) return res\.status\(409\)/)
+  // The linked-token rule moved into mayClaimPlayToken too, so the same helper answers for the token it replaced.
+  assert.match(verifyBlock, /if \(!mayClaimPlayToken\(\{ tokenOwner: linkedOwner, uid: user\.uid \}\)\) return res\.status\(409\)/)
   assert.match(verifyBlock, /supersededBy: tokId/)
   assert.match(verifyBlock, /carriedOverExpiresAt/)
   assert.match(verifyBlock, /if \(claimedProduct && claimedProduct !== ent\.productId\)/)

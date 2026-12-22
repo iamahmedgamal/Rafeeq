@@ -54,7 +54,9 @@ test('the editor previews before it publishes, and publishes through the shared 
 
 test('the rules let the app read the document, and only the API write it', () => {
   const rules = read('firestore.rules')
-  const readLine = rules.split('\n').find(line => line.includes("allow read: if can('settings')"))
+  // The settings read clause names its public documents first and asks can('settings') last, so the line is found by
+  // what it contains, not by the order of the two clauses.
+  const readLine = rules.split('\n').find(line => line.includes('allow read:') && line.includes("can('settings')") && line.includes("id == 'pricing'"))
   assert.ok(readLine, 'the settings read rule is there')
   assert.match(readLine, /'navigation'/, 'the app cannot read settings/navigation without this, and the whole feature is a silent no-op')
   const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))

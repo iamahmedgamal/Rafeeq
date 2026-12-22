@@ -61,7 +61,9 @@ test('the version document names both hashes, and a body is wanted only when its
 test('the two bodies and their version are readable by the app and writable only by the API', async () => {
   const fs = await import('node:fs')
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
-  const readLine = rules.split('\n').find(line => line.includes("allow read: if can('settings')"))
+  // The settings read clause names its public documents first and asks can('settings') last, so the line is found by
+  // what it contains, not by the order of the two clauses.
+  const readLine = rules.split('\n').find(line => line.includes('allow read:') && line.includes("can('settings')") && line.includes("id == 'pricing'"))
   const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))
   const versionsLine = rules.split('\n').find(line => line.includes('match /settings/{id}/versions/{version}'))
   for (const id of ['brandAliases', 'brandLogos', 'brandDataVersion']) {

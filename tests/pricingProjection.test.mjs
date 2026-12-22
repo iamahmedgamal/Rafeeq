@@ -29,7 +29,8 @@ test('visitor surfaces read the projection and rules keep full pricing signed-in
   assert.match(rules, /id == 'pricing' && signedIn\(\)/)
   assert.match(rules, /'app','supportLinks','entitlements'/)
   assert.doesNotMatch(rules, /'app','pricing','entitlements'/)
-  assert.match(rules, /'pricing','supportLinks'\]\) && can\('settings'\)/)
+  // The settings read clause now names pricing with its own reader and asks can('settings') last.
+  assert.match(rules, /id == 'pricing' && signedIn\(\)\) \|\| can\('settings'\)/)
   const api = fs.readFileSync(new URL('../api/promo.js', import.meta.url), 'utf8')
   const block = api.slice(api.indexOf("if (action === 'admin_update_pricing')"), api.indexOf("if (action === 'admin_update_code_status')"))
   assert.match(block, /settings\/pricing/)
