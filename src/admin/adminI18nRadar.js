@@ -122,6 +122,9 @@ export const ADMIN_EN_RADAR = {
   "ناقص": "Incomplete",
   "من": "From",
   "سجل محمّل، مش إجمالي التاريخ": "loaded records, not the full history",
+  // 22 Dec 2026: the strip adds the review queue and the sources together, and the queue's own line counts one list -
+  // two numbers under one unlabelled total read as a contradiction. The line now names both lists.
+  "سجل محمّل في طابور المراجعة والمصادر، مش إجمالي التاريخ": "loaded records across the review queue and the sources, not the full history",
   "الأعداد لسه ما اتقريتش، مش أصفار": "The counts have not been read yet; they are not zeros",
   "السجلات ما اتقرتش، فالأعداد دي مش أصفار": "The records were not read, so these counts are not zeros",
   "مش محسوب: {labels}": "Not counted: {labels}",

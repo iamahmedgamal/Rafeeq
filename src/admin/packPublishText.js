@@ -122,7 +122,7 @@ export function droppedText(dropped, lang = 'ar') {
   if (!list.length) return ''
   const named = list.slice(0, 6).map(row => `${packLabel(row.class, lang)} · ${row.id || row.name || (lang === 'en' ? 'no ID' : 'بدون هوية')}`)
   const rest = list.length > named.length ? lang === 'en' ? ` and ${list.length - named.length} others` : ` وغيرهم ${list.length - named.length}` : ''
-  return lang === 'en' ? `${list.length} rows will not publish because the app will refuse them: ${named.join(', ')}${rest}. These rows will not enter the pack, and the app will use its bundled copy of them.` : `${list.length} صف مش هيتنشر لأن التطبيق هيرفضه: ${named.join('، ')}${rest}. الصفوف دي مش هتدخل الباكدج، والتطبيق هيستخدم نسخته المدمجة منها.`
+  return lang === 'en' ? `${list.length} rows will not publish because the app will refuse them: ${named.join(', ')}${rest}. These rows will not enter the pack, and the app will use its bundled copy of them. Open the screen each row belongs to and search for its id to see why the app refuses it.` : `${list.length} صف مش هيتنشر لأن التطبيق هيرفضه: ${named.join('، ')}${rest}. الصفوف دي مش هتدخل الباكدج، والتطبيق هيستخدم نسخته المدمجة منها. افتح شاشة كل صف وابحث بالمعرف اللي فوق عشان تشوف التطبيق بيرفضه ليه.`
 }
 
 export function publishResultText(result, lang = 'ar') {

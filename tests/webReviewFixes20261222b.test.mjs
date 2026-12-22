@@ -297,3 +297,14 @@ test('the day joiner follows the reader: و in Arabic, commas and «and» in Eng
   assert.match(sourcesPage, /if \(said\.length === 2\) return said\[0\] \+ ' and ' \+ said\[1\]/)
   assert.match(sourcesPage, /return said\.slice\(0, -1\)\.join\(', '\) \+ ' and ' \+ said\[said\.length - 1\]/)
 })
+
+test('the data-review strip names the lists its total adds up', () => {
+  const radar = read('../src/AdminRadar.jsx')
+  assert.match(radar, /at\('سجل محمّل في طابور المراجعة والمصادر، مش إجمالي التاريخ'\)/)
+  assert.ok(read('../src/admin/adminI18nRadar.js').includes('"سجل محمّل في طابور المراجعة والمصادر، مش إجمالي التاريخ"'))
+})
+test('a dropped pack row says how to find out why the app refuses it', () => {
+  const text = read('../src/admin/packPublishText.js')
+  assert.match(text, /Open the screen each row belongs to and search for its id to see why the app refuses it\./)
+  assert.match(text, /افتح شاشة كل صف وابحث بالمعرف اللي فوق عشان تشوف التطبيق بيرفضه ليه\./)
+})

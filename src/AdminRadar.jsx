@@ -405,7 +405,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
           {/* The funnel and the queue count different things unless both say their scope on the line: the funnel is
               every loaded record, the queue is the records of the section being reviewed. Two numbers with one small
               caveat below them read as a broken screen. */}
-          <span className="font-normal text-slate-500 dark:text-slate-400">{funnel==='ready'?<>{at('من')} <bdi className="rf-num">{all.length}</bdi> {at('سجل محمّل، مش إجمالي التاريخ')}</>:funnel==='loading'?at('الأعداد لسه ما اتقريتش، مش أصفار'):funnel==='unread'?at('السجلات ما اتقرتش، فالأعداد دي مش أصفار'):at('مش محسوب: {labels}',{labels:readErrors.map(label=>at(label)).join(at('، '))})}</span>
+          <span className="font-normal text-slate-500 dark:text-slate-400">{funnel==='ready'?<>{at('من')} <bdi className="rf-num">{all.length}</bdi> {at('سجل محمّل في طابور المراجعة والمصادر، مش إجمالي التاريخ')}</>:funnel==='loading'?at('الأعداد لسه ما اتقريتش، مش أصفار'):funnel==='unread'?at('السجلات ما اتقرتش، فالأعداد دي مش أصفار'):at('مش محسوب: {labels}',{labels:readErrors.map(label=>at(label)).join(at('، '))})}</span>
         </div>})()}
 
       <div className="flex flex-wrap gap-1.5">
