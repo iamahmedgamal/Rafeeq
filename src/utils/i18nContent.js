@@ -942,8 +942,6 @@ const EN_UI = {
   'إلى: اختار محطة': 'To: pick a station',
   'بنسأل الحجز الرسمي…': 'Asking the official booking…',
   'آخر قراءة': 'Last read',
-  // The train board's live seat counts carry the moment they were read (22 Dec 2026).
-  'من محرك حجز السكة الحديد، مش رقم محفوظ': "from the railway's booking engine, not a stored number",
   'السعر على الموقع': 'Price on the official site',
   'التذاكر نفدت': 'Sold out',
   'التوافر مش متأكد': 'Availability not confirmed',
