@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-22T06:40:45.095Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 1215,
-     "total": 1215,
+     "rows": 1245,
+     "total": 1245,
      "origins": [
       {
        "origin": "المطار",
@@ -1214,6 +1214,30 @@
        "file": "bus-1223-go-bus-35.json",
        "rows": 6,
        "operator": "Go Bus"
+      },
+      {
+       "origin": "مطارما باي_ راس سدر",
+       "file": "bus-1223-go-bus-36.json",
+       "rows": 5,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "تافيرا_ راس سدر",
+       "file": "bus-1223-go-bus-37.json",
+       "rows": 5,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "لاهاسيندا_ راس سدر",
+       "file": "bus-1223-go-bus-38.json",
+       "rows": 5,
+       "operator": "Go Bus"
+      },
+      {
+       "origin": "راس سدر",
+       "file": "bus-1223-go-bus-39.json",
+       "rows": 15,
+       "operator": "Go Bus"
       }
      ]
     }
@@ -1549,7 +1573,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 807,
+     "rows": 837,
      "at": "2026-12-22T06:40:45.095Z",
      "done": false
     }
@@ -2093,7 +2117,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 2624,
+  "total": 2654,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2818,8 +2842,8 @@
     "readStartedAt": "2026-12-22T06:40:45.095Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 1215,
-    "total": 1215,
+    "rows": 1245,
+    "total": 1245,
     "origins": [
      {
       "origin": "المطار",
@@ -3275,6 +3299,30 @@
       "origin": "مكادى",
       "file": "bus-1223-go-bus-35.json",
       "rows": 6,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "مطارما باي_ راس سدر",
+      "file": "bus-1223-go-bus-36.json",
+      "rows": 5,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "تافيرا_ راس سدر",
+      "file": "bus-1223-go-bus-37.json",
+      "rows": 5,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "لاهاسيندا_ راس سدر",
+      "file": "bus-1223-go-bus-38.json",
+      "rows": 5,
+      "operator": "Go Bus"
+     },
+     {
+      "origin": "راس سدر",
+      "file": "bus-1223-go-bus-39.json",
+      "rows": 15,
       "operator": "Go Bus"
      }
     ]
