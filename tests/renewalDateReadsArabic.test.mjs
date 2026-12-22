@@ -9,7 +9,9 @@ const card = fs.readFileSync(new URL('../src/components/SubscriptionCard.jsx', i
 
 test('the renewal date goes through arDate, not en-GB', () => {
   assert.doesNotMatch(card, /toLocaleDateString\('en-GB'/)
-  assert.match(card, /return arDate\(day\)/)
+  // The day goes through arDate with the screen's language: Arabic words on the Arabic card, English ones on the
+  // English card, never a raw en-GB string (22 Dec 2026).
+  assert.match(card, /return arDate\(day, lang\)/)
 })
 
 test('the day is still the Cairo day of the expiry instant', () => {

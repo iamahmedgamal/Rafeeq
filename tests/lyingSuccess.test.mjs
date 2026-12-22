@@ -51,7 +51,9 @@ test('the redeem path uses the same rule', async () => {
   const pro = read('../src/utils/pro.js')
   assert.ok(pro.includes('assertPromoActivation(data)'), 'redeeming a code has to read the body before reporting success')
   const card = read('../src/components/SubscriptionCard.jsx')
-  assert.ok(card.includes('untilOf(r?.expiresAt)'), 'the card must not print a date the server did not send')
+  // The rule is that the card prints a date only when the server sent one, and `untilOf` is what applies it. It now
+  // takes the language too, so the assertion follows the call rather than one exact spelling of it (22 Dec 2026).
+  assert.ok(/untilOf\(r\?\.expiresAt(?:, lang)?\)/.test(card), 'the card must not print a date the server did not send')
 })
 
 // 2) Reply to a payment review → «تم إرسال الاستكمال»

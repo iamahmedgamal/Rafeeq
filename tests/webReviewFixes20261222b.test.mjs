@@ -207,3 +207,18 @@ test('a visa contact without hours or email does not throw', () => {
   assert.match(visa, /\(contact\.appointmentHours \|\| \[\]\)\.map/)
   assert.match(visa, /\{contact\.email && <p>/)
 })
+
+// The second review's SubscriptionCard items.
+const sub = read('../src/components/SubscriptionCard.jsx')
+test('subscription dates follow the screen language', () => {
+  assert.match(sub, /const fmtDate = \(iso, lang = 'ar'\) => \{/)
+  assert.match(sub, /return arDate\(day, lang\)/)
+  assert.match(sub, /arDateTime\(expiresAt, \{ lang \}\)/)
+  assert.doesNotMatch(sub, /\{fmtDate\(expiresAt\)\}/)
+  assert.doesNotMatch(sub, /untilOf\(r\?\.expiresAt\)/)
+})
+test('a failed Play plans read says so instead of loading forever', () => {
+  assert.match(sub, /const \[playPlansState, setPlayPlansState\] = useState\(''\)/)
+  assert.match(sub, /catch\(\(\) => \{ if \(live\) setPlayPlansState\('failed'\) \}\)/)
+  assert.match(sub, /playPlans\.length === 0 && playPlansState === 'failed'/)
+})

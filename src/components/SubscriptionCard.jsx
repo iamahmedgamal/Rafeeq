@@ -29,18 +29,20 @@ const LEGACY_MANUAL_PAYMENT = !IS_PLAY_BUILD
 
 // 9 Dec: the renewal date printed «18/12/2026» in the middle of an Arabic screen. The day is still the Cairo day
 // (the plan's own clock), but it is said the way every other date in the app is said.
-const fmtDate = iso => {
+// The day is still the Cairo day (the plan's own clock); the words are the screen's language. Without `lang` an
+// English card printed «Renewal» over a date whose month was «سبتمبر» (22 Dec 2026).
+const fmtDate = (iso, lang = 'ar') => {
   if (!iso) return pt('مش متاح')
   try {
     const day = new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
-    return arDate(day)
+    return arDate(day, lang)
   } catch {
     return iso
   }
 }
 
 // The date is part of the good news, so it is only said when the server sent one.
-const untilOf = iso => (Number.isFinite(Date.parse(String(iso || ''))) ? ` ${pt('حتى {date}', { date: fmtDate(iso) })}` : '')
+const untilOf = (iso, lang = 'ar') => (Number.isFinite(Date.parse(String(iso || ''))) ? ` ${pt('حتى {date}', { date: fmtDate(iso, lang) })}` : '')
 
 function compressReceiptImage(file) {
   return new Promise((resolve) => {
@@ -164,6 +166,9 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const proofLock = useRef(false)
   const onAndroid = isAndroidApp()
   const [playPlans, setPlayPlans] = useState([])
+  // '' while the read is running, 'failed' when it came back empty because it failed. An empty list used to mean both, so
+  // a failed read left the loading line under the Play block on screen forever (22 Dec 2026).
+  const [playPlansState, setPlayPlansState] = useState('')
   const [playBusy, setPlayBusy] = useState(false)
   const [playMsg, setPlayMsg] = useState('')
   const showPayment = !loading && shouldShowPayment({ isPro, inRenewalGrace })
@@ -173,7 +178,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   useEffect(() => {
     if (!expanded || !showPayment || !onAndroid || !IS_PLAY_BUILD) return
     let live = true
-    loadPlayPlans(playProductIds(pricing.playProducts)).then(p => { if (live) setPlayPlans(p) }).catch(() => {})
+    setPlayPlansState('')
+    loadPlayPlans(playProductIds(pricing.playProducts)).then(p => { if (live) setPlayPlans(p) }).catch(() => { if (live) setPlayPlansState('failed') })
     return () => { live = false }
   }, [expanded, showPayment, onAndroid, pricing.playProducts])
   const getIdToken = async () => (await ensureAuth()).getIdToken()
@@ -182,7 +188,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await buyPlayPlan(plan.productId, { getIdToken })
-      setPlayMsg(`${pt('تم تفعيل رفيق Pro بنجاح')}${untilOf(r?.expiresAt)}`)
+      setPlayMsg(`${pt('تم تفعيل رفيق Pro بنجاح')}${untilOf(r?.expiresAt, lang)}`)
     } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The purchase did not complete.':'العملية اتلغت أو ما اكتملتش')) } finally { setPlayBusy(false) }
   }
   const playRestore = async () => {
@@ -190,7 +196,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await restorePlayPurchase({ getIdToken })
-      setPlayMsg(r ? `${pt('تم استرجاع اشتراكك')}${untilOf(r?.expiresAt)}` : pt('مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.'))
+      setPlayMsg(r ? `${pt('تم استرجاع اشتراكك')}${untilOf(r?.expiresAt, lang)}` : pt('مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.'))
     } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The subscription could not be restored.':'تعذر استرجاع الاشتراك')) } finally { setPlayBusy(false) }
   }
   useEffect(() => {
@@ -253,7 +259,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setCode('')
       // The code is active on his account; the family copy is a second write that can fail on its own.
       const familyNote = r?.familySynced === false ? ' ' + pt('صلاحية الأسرة ما اتزامنتش مع الحساب ده — هنحاول تاني لما تفتح صفحة «الأسرة»، ولو فضلت المشكلة كلّمنا من «تواصل معانا».') : ''
-      setMsg({ type: 'ok', text: `${pt('تم تفعيل باقة {package} بنجاح', { package: r.packageName ? displayPackageName(r.packageName) : 'Pro' })}${untilOf(r?.expiresAt)}${familyNote}` })
+      setMsg({ type: 'ok', text: `${pt('تم تفعيل باقة {package} بنجاح', { package: r.packageName ? displayPackageName(r.packageName) : 'Pro' })}${untilOf(r?.expiresAt, lang)}${familyNote}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The code was not activated. Try again.':'الكود ما اتفعّلش. جرّب تاني.') })
     } finally {
@@ -381,7 +387,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
               <p className="text-xs font-bold text-slate-500">{pt('جاري التحقق من الباقة...')}</p>
             ) : isPro ? (
               <p className="text-xs font-extrabold leading-5 text-nile dark:text-white">
-                {pt(packageName || 'رفيق Pro')} ✓ {expiresAt ? <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">{pt('· حتى')} <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span> : null}
+                {pt(packageName || 'رفيق Pro')} ✓ {expiresAt ? <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">{pt('· حتى')} <bdi dir="ltr">{fmtDate(expiresAt, lang)}</bdi></span> : null}
               </p>
             ) : (
               <p className="text-xs font-extrabold text-nile dark:text-white leading-snug">
@@ -410,11 +416,11 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             <tbody>{proComparisonRows(policy,lang).map(row=><tr key={row.id} className="border-t border-slate-200/70 dark:border-night-line"><th scope="row" className="p-2 text-start font-bold">{row.label}</th><td className="p-2">{row.free}</td><td className="p-2 font-bold">{row.pro}</td></tr>)}</tbody>
           </table>
           <p className="text-xs">{proDataNote(policy,lang)}</p>
-          {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{arDateTime(expiresAt)}</bdi></p>}
+          {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{arDateTime(expiresAt, { lang })}</bdi></p>}
           {isPro && (
             <div className="space-y-1.5 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night">
-              {startsAt && <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ البداية')}</span><span className="font-bold">{fmtDate(startsAt)}</span></div>}
-              <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ الانتهاء')}</span><span className="font-bold">{fmtDate(expiresAt)}</span></div>
+              {startsAt && <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ البداية')}</span><span className="font-bold">{fmtDate(startsAt, lang)}</span></div>}
+              <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ الانتهاء')}</span><span className="font-bold">{fmtDate(expiresAt, lang)}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">{pt('المدة المتبقية')}</span><span className="inline-flex items-center gap-1 font-bold text-brand tabular-nums"><Clock size={13} /> {pt('{days} يوم', { days: daysRemaining })}</span></div>
               {isExpiringSoon && <button type="button" onClick={() => rootRef.current?.querySelector('[data-pro-plans]')?.scrollIntoView({ block: 'start', behavior: 'smooth' })} className="mt-2 flex w-full items-center gap-1.5 rounded-xl bg-brass/15 p-2 text-start text-xs font-bold text-[#B45309] dark:text-brass"><AlertTriangle size={14} /> {lang==='en' ? `Your subscription ends in ${daysRemaining} days. Renew or extend from the plans below.` : `اشتراكك قرب ينتهي خلال ${daysRemaining} أيام. جدّد أو مدّد من الباقات اللي تحت.`}</button>}
             </div>
@@ -424,7 +430,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             <section data-pro-plans className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label={pt('الاشتراك عبر جوجل بلاي')}>
               <p className="font-bold text-nile dark:text-white">{isPro ? pt('جدّد أو مدّد رفيق Pro عبر جوجل بلاي') : pt('اشترك في رفيق Pro عبر جوجل بلاي')}</p>
               {onAndroid ? <>
-                {playPlans.length === 0 && <p className="text-slate-500 dark:text-slate-400">{pt('جاري تحميل الباقات من جوجل بلاي...')}</p>}
+                {playPlans.length === 0 && playPlansState === 'failed' && <p role="alert" className="text-rose-700 dark:text-rose-300">{pt('مش قادرين نقرا باقات جوجل بلاي دلوقتي. اقفل الخانة وافتحها تاني، أو استخدم جوجل بلاي مباشرة.')}</p>}
+                {playPlans.length === 0 && playPlansState !== 'failed' && <p className="text-slate-500 dark:text-slate-400">{pt('جاري تحميل الباقات من جوجل بلاي...')}</p>}
                 <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? pt('سنوي') : pt('شهري')} · {plan.priceString}</button>)}</div>
                 <button type="button" disabled={playBusy} onClick={playRestore} className="w-full rounded-xl bg-white py-2 text-xs font-bold text-slate-600 dark:bg-night-2 dark:text-slate-300">{pt('استرجاع اشتراكي')}</button>
                 <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{pt('الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.')}</p>

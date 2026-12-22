@@ -168,6 +168,8 @@ export const EN_PRO_TRAVEL_CHROME = {
   "مفيش اشتراك متاح للشرا دلوقتي، ومش هيتخصم منك أي مبلغ. أول ما يفتح هتلاقي الباقات هنا.": "No subscription is available to buy right now, and nothing will be charged. As soon as it opens, the plans will be here.",
   "الباقات مش متاحة دلوقتي. حاول تاني": "Plans are not available right now. Try again",
   "جاري تحميل الباقات من جوجل بلاي...": "Loading plans from Google Play...",
+  // 22 Dec 2026: a failed Play read now says so instead of spinning forever.
+  "مش قادرين نقرا باقات جوجل بلاي دلوقتي. اقفل الخانة وافتحها تاني، أو استخدم جوجل بلاي مباشرة.": "We could not read the Google Play plans. Close this section and open it again, or use Google Play directly.",
   "استرجاع اشتراكي": "Restore my subscription",
   "الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.": "Payment, renewal and cancellation happen through Google Play. You can cancel any time from your subscriptions in Google Play.",
   "الاشتراك من تطبيق رفيق على جوجل بلاي": "Subscribe from the Rafeeq app on Google Play",
