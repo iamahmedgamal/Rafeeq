@@ -23,6 +23,7 @@ export const AUDIT_ACTION_LABELS = {
   admin_list_conversations: 'عرض محادثات المساعد',
   admin_moderate: 'إجراء إشراف',
   admin_pin_lock: 'تثبيت أو قفل',
+  automation_toggle: 'تشغيل أو إيقاف مهمة أتمتة',
   admin_purge_community_row: 'حذف صف مجتمع',
   admin_read_conversation: 'قراءة محادثة مساعد',
   admin_review_filtered: 'مراجعة محتوى مفلتر',

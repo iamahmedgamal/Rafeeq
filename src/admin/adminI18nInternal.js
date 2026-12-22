@@ -2,6 +2,10 @@
 export const ADMIN_EN_INTERNAL = {
   'تعذر رسم المعاينة. زرار التحميل لسه بيولّد البطاقة.': 'Could not draw the preview. The download button still generates the card.',
   'وصلت لحد 20 أفاتار.': 'You reached the 20-avatar limit.',
+  'الصورة اتقصّت واتضافت ظاهرة في الاختيارات في الجلسة دي. القايمة دي مش بتتحفظ مع الإعدادات لسه، ونشرها شغل منفصل.': 'The photo was cropped and added to this session\'s choices. This list is not saved with the settings yet; publishing it is a separate job.',
+  'الصورة اتقصّت واتضافت للمعاينة في الجلسة دي. القايمة دي مش بتتحفظ مع الإعدادات لسه، ونشرها شغل منفصل.': 'The photo was cropped and added for this session\'s preview. This list is not saved with the settings yet; publishing it is a separate job.',
+  'تغيير مفاتيح الأتمتة لصلاحية الإعدادات بس.': 'Only the settings permission can change an automation switch.',
+  'قايمة الأفاتار فيها صورة غير صالحة.': 'The avatar list contains an image that is not valid.',
   'الصورة اتقصّت واتضافت ظاهرة في الاختيارات. احفظ الإعدادات.': 'Image cropped and added visible in choices. Save settings.',
   'الصورة اتقصّت واتضافت للمعاينة. اختار إظهارها في القائمة واحفظ الإعدادات.': 'Image cropped and added for preview. Choose to show it in the list and save settings.',
   'الصورة ما اتحمّلتش للمعاينة.': 'Image did not load for preview.',

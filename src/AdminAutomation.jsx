@@ -3,7 +3,7 @@ import { errorText } from './admin/serverErrorText'
 import OsmSourceReview from './admin/OsmSourceReview'
 import { useEffect, useRef, useState } from 'react'
 import { Play, ToggleLeft, ToggleRight } from 'lucide-react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, documentId, serverTimestamp } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, documentId, serverTimestamp, writeBatch } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { readAdminSource, sourceMessage } from './admin/sourceStatus'
 import CardState from './admin/CardState'
@@ -19,7 +19,7 @@ const formatRunDate=(value,lang='ar')=>{try{const d=typeof value?.toDate==='func
 import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
 import { dmy } from './utils/dateFormat.js'
 
-export default function AdminAutomation({ setMsg,canReviewCommunity=false,canReviewSchools=false,lang='ar' }) {
+export default function AdminAutomation({ setMsg,canToggle=false,canReviewCommunity=false,canReviewSchools=false,lang='ar' }) {
   const at=(ar,vars)=>adminText(lang,ar,vars)
   // The server copy under settings/automationJobs is the truth. This local value is only the last thing this browser
   // saw: it fills the cards while the read is in flight, and it is labelled as unconfirmed once the read fails.
@@ -88,6 +88,8 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
 
   const toggleJob = async id => {
     if(operationLock.current||busyJob)return
+    // The switch is a settings decision: a services admin reaches this screen to watch the jobs, not to move them.
+    if(!canToggle){setMsg?.(at('تغيير مفاتيح الأتمتة لصلاحية الإعدادات بس.'));return}
     if(!jobsKnown(jobsSource)){
       setMsg?.(at('المفاتيح ما اتحمّلتش من الخادم، فالتغيير متوقف. اضغط «إعادة قراءة مفاتيح التشغيل».'))
       return
@@ -106,7 +108,17 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
     setJobsSave('saving')
     try {
       const jobsRef=doc(db,'settings','automationJobs')
-      await setDoc(jobsRef,{...jobsPayload(next),updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true})
+      // The flag and its audit line travel in one commit: a switch that moved with no record is a change nobody can
+      // answer for later (independent review). The rules accept an audit row whose `by` is the caller's own address.
+      const batch=writeBatch(db)
+      batch.set(jobsRef,{...jobsPayload(next),updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true})
+      batch.set(doc(collection(db,'auditLog')),{
+        action:'automation_toggle',
+        detail:`${id} → ${next[id]?.enabled?'on':'off'}`,
+        by:auth.currentUser?.email||'',
+        ts:serverTimestamp()
+      })
+      await batch.commit()
       // A resolved setDoc is a queued write (firebase.js opens Firestore with persistentLocalCache), so
       // «اتحفظ في إعدادات الخادم» waits for the server's own copy to show the flag. A read that fails
       // is a failure, and the catch below already flips the card back and says so.
@@ -229,7 +241,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                     :                   <button
                     type="button"
                     aria-pressed={toggleOn}
-                    disabled={!!busyJob||jobsSave==='saving'||denied||!known||!implemented}
+                    disabled={!!busyJob||jobsSave==='saving'||denied||!known||!implemented||!canToggle}
                     onClick={() => toggleJob(job.id)}
                     className={`min-h-11 sm:min-h-9 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-100 ${
                       toggleOn ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-100'

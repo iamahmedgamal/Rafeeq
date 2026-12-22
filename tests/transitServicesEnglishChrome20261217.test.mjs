@@ -109,8 +109,15 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/TransitServicesChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [unesc(m[1]), unesc(m[2])])
-  assert.equal(pairs.length, Object.keys(EN_TRANSIT_SERVICES_CHROME).length)
-  for (const [ar, en] of pairs) assert.equal(EN_TRANSIT_SERVICES_CHROME[ar], en, `native/web drift: ${ar}`)
+  // Coverage is a set, not a count: equal totals can hide one side carrying a key the other lost. Every entry the web
+  // has must be in the mirror with the same English, and every entry the mirror has must exist on the web.
+  const native = new Map(pairs)
+  const web = new Map(Object.entries(EN_TRANSIT_SERVICES_CHROME))
+  const missingInNative = [...web.keys()].filter(k => !native.has(k))
+  const missingInWeb = [...native.keys()].filter(k => !web.has(k))
+  assert.deepEqual(missingInNative, [], `native is missing ${missingInNative.length} entries`)
+  assert.deepEqual(missingInWeb, [], `web is missing ${missingInWeb.length} entries`)
+  for (const [ar, en] of pairs) assert.equal(web.get(ar), en, `native/web drift: ${ar}`)
 })
 
 test('screens are wired to the dictionary, not just covered by it', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {

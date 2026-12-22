@@ -559,7 +559,7 @@ function AdminSession({s}){
     // a separate job.
     aiEnabled:aiOn,
     aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),
-    aiDailyProLimit:Math.max(1,Number(aiProLim)||30),
+    aiDailyProLimit:Math.max(1,Number(aiProLim)||25),
     communityPointsRules:Object.fromEntries(Object.entries(ptsCfg).map(([key,value])=>[key,Number(value)])),
     playStoreEnabled:playOn,widgetsEnabled:widgetsOn,
     uiScale,
@@ -608,7 +608,7 @@ function AdminSession({s}){
       const url=canvas.toDataURL('image/jpeg',0.75)
       if(!validAvatarImage(url))throw new Error('Invalid avatar')
       setCustomAvatars(existing=>existing.length>=20?existing:[...existing,{id:'ca_'+crypto.randomUUID(),url,public:publicAvatar}])
-      setMsg(customAvatars.length>=20?at('وصلت لحد 20 أفاتار.'):publicAvatar?at('الصورة اتقصّت واتضافت ظاهرة في الاختيارات. احفظ الإعدادات.'):at('الصورة اتقصّت واتضافت للمعاينة. اختار إظهارها في القائمة واحفظ الإعدادات.'))
+      setMsg(customAvatars.length>=20?at('وصلت لحد 20 أفاتار.'):publicAvatar?at('الصورة اتقصّت واتضافت ظاهرة في الاختيارات في الجلسة دي. القايمة دي مش بتتحفظ مع الإعدادات لسه، ونشرها شغل منفصل.'):at('الصورة اتقصّت واتضافت للمعاينة في الجلسة دي. القايمة دي مش بتتحفظ مع الإعدادات لسه، ونشرها شغل منفصل.'))
     }catch{setMsg(at('الصورة ما اتحمّلتش للمعاينة.'))}
     finally{image?.close()}
   }
@@ -1297,7 +1297,7 @@ function AdminSession({s}){
           {tab==='services'&&<AdminServices canEdit={can(s,'services')} lang={lang}/>}
 
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishTips={can(s,'outbound')} lang={lang}/>}
-          {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg} lang={lang}/>}
+          {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canToggle={can(s,'settings')} canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg} lang={lang}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild} lang={lang}/>}
           {tab==='promos'&&<AdminPromos lang={lang} canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk lang={lang} onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}

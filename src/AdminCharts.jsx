@@ -46,17 +46,20 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
         {state === 'loading' ? (isEn ? 'Loading…' : 'بيتحمّل…') : (isEn ? 'Try again' : 'حاول تاني')}</button>}
     </div>
   }
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(Date.now() - (6 - i) * 86400000)
-    return d.toISOString().slice(0, 10)
-  })
+  // The day keys are Cairo days. toISOString() is UTC, so anything between midnight and 2am was counted on the day
+  // before - a session at 12:30am landed on yesterday's bar (independent review).
+  const cairoDay = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms))
+  const days = Array.from({ length: 7 }, (_, i) => cairoDay(Date.now() - (6 - i) * 86400000))
   // The axis printed 12-09: a machine date read month-first. The dashboard has one date shape and it is words.
   const labels = days.map(d => arDate(d, { lang, time: false, year: false }))
-  const dailyUsers = days.map(day => users.filter(u => String(u.firstSeen || '').slice(0, 10) === day).length)
+  const dailyUsers = days.map(day => users.filter(u => {
+    const ms = Date.parse(String(u.firstSeen || ''))
+    return ms ? cairoDay(ms) === day : false
+  }).length)
 
   const dailyEvents = days.map(day => events.filter(e => {
     const ms = e?.ts?.toMillis ? e.ts.toMillis() : (e?.ts?.seconds ? e.ts.seconds * 1000 : 0)
-    return ms ? new Date(ms).toISOString().slice(0, 10) === day : false
+    return ms ? cairoDay(ms) === day : false
   }).length)
 
   const openT = tickets.filter(t => t.status === 'open').length
@@ -77,7 +80,10 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
       <SvgLineChart title={isEn ? 'Daily App Activity (Last 7 Days)' : 'النشاط اليومي (آخر 7 أيام)'} data={dailyEvents} labels={labels} stroke="#6083B2" fill="rgba(96,131,178,0.16)" />
 
       <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
-        <p className="mb-3 text-xs font-bold text-nile dark:text-line">{isEn ? `Tickets & Pro Activations (${redemptions.length})` : `حالة التذاكر وتفعيلات Pro (${redemptions.length})`}</p>
+        <p className="mb-1 text-xs font-bold text-nile dark:text-line">{isEn ? `Ticket status (${openT + ansT + clsT})` : `حالة التذاكر (${openT + ansT + clsT})`}</p>
+        {/* The bars below are ticket states. Pro activations are a different number, so they get their own line instead
+            of a title that promised bars nobody could see. */}
+        <p className="mb-3 text-xs text-slate-500">{isEn ? `Pro activations: ${redemptions.length}` : `تفعيلات Pro: ${redemptions.length}`}</p>
         <div className="space-y-2 text-xs">
           {[[isEn ? 'Open' : 'مفتوحة', openT, 'bg-gold'], [isEn ? 'Answered' : 'تم الرد', ansT, 'bg-brand'], [isEn ? 'Closed' : 'مقفولة', clsT, 'bg-slate-400']].map(([l, v, cls]) => (
             <div key={l} className="space-y-1">
