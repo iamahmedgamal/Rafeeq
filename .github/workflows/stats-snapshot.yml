@@ -5,8 +5,12 @@ name: stats snapshot
 
 # The dashboard's summary strip reads a cached payload that only a POST to /api/account with
 # action=stats_snapshot rebuilds. Nothing scheduled that call, so the numbers on the panel were
-# frozen at whatever the last manual run left there. This runs it hourly, which is well inside the
-# 30-minute floor server/_statsSnapshot.js enforces, and keeps the count of runs trivial.
+# frozen at whatever the last manual run left there. A person runs this when the panel needs
+# rebuilding: the "runs it hourly" line that used to sit here described a cron this file no longer
+# has (stopped 2026-12-06, see the header), and the trigger below is workflow_dispatch only.
+# The server still refuses a rebuild closer than 30 minutes to the last one
+# (server/_statsSnapshot.js, MIN_RUN_GAP_MS), so running it twice in a row rebuilds nothing the
+# second time.
 on:
   workflow_dispatch:
 

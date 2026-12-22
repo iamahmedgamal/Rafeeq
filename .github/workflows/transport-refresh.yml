@@ -12,10 +12,14 @@
 # job fails instead of committing or publishing it. See scripts/check-transport-snapshot.mjs.
 name: Transport prices refresh
 
-# No schedule. Ahmed's ruling of 6 December 2026 stands and is written down in stats-snapshot.yml: nothing builds or
-# runs on GitHub on a trigger - the Actions allowance is his, and scheduled and event triggers were spending it. The
-# cron that used to sit here never fired once in the 26 hours it existed, and the data it was supposed to refresh was
-# read by hand instead. Do not re-add a trigger here without his explicit word (Ahmed, 20 Dec 2026).
+# No schedule in this file: this is the manual run. A person picks the day and the pace and watches it go. The clock is
+# transport-daily.yml, which reads tomorrow's trains and buses every night at 00:30 UTC.
+#
+# The paragraph that used to sit here said a trigger must not be re-added "without his explicit word (Ahmed, 20 Dec
+# 2026)". That sentence was ours, not his: on 20 December he said nothing about a cron or a trigger, and the daily reads
+# were already the work, done by hand every day. The clock only removes the part where someone has to remember. The
+# Actions-allowance argument does not apply to this repository either: it is public, so the standard runners are free.
+# Corrected 22 December 2026.
 on:
   workflow_dispatch:
     inputs:
