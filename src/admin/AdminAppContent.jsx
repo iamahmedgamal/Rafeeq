@@ -153,7 +153,11 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
   const [mode, setMode] = useState('variants'), [pick, setPick] = useState(''), [form, setForm] = useState(emptyForm), [history, setHistory] = useState([]), [historyError, setHistoryError] = useState(false), [proposal, setProposal] = useState(null)
   useAdminDraftProtection(dirty, busy)
   const lock = useRef(false), epoch = useRef(0), mounted = useRef(true)
-  const target = useMemo(() => editable.find(row => `${row.serviceId}/${row.variantId}` === pick), [pick])
+  // `editable` comes from the items the server sent, so it changes when they arrive. The memo listed only `pick`, so a
+  // type chosen before the items landed left `target` undefined for good - the screen could show the picker and the
+  // form while the button's own closure still held no target, and `addToCart` returned at its first guard without a
+  // word (22 Dec 2026).
+  const target = useMemo(() => editable.find(row => `${row.serviceId}/${row.variantId}` === pick), [pick, editable])
   const [historyMore,setHistoryMore]=useState(false),[historyCursor,setHistoryCursor]=useState(null),[historyBusy,setHistoryBusy]=useState(false)
   const historyLock=useRef(false)
   const appendHistory=async()=>{
@@ -199,10 +203,11 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     setMessage(''); setProposal({ value: valid, label, restoreVersion })
   }
   const addToCart = () => {
-    // TEMP DIAGNOSTIC (22 Dec 2026): the button does nothing on the live panel and prints nothing. Each early return
-    // says which one it was, so the console names the branch instead of us guessing. Removed once the cause is fixed.
-    console.info('cart:entry', JSON.stringify({ hasTarget: !!target, pick, hasBase: !!target?.base, form: { note: form.note.trim().length, url: form.sourceUrl.trim().length, date: form.sourceDate.trim().length } }))
-    if (!target) return console.info('cart:exit', 'no-target')
+    // The row is looked up here as well, from the same list the picker was built from, so a stale closure cannot make
+    // the button do nothing. If there is still nothing, the screen says it instead of returning in silence.
+    const row = target || editable.find(item => `${item.serviceId}/${item.variantId}` === pick)
+    if (!row || !row.base) { setMessage(at('اختار نوع الطلب الأول، وبعدها أضف التغيير للسلة.')); return }
+    const target = row
     const patch = {}, base = target.base
     if (form.name.trim() && form.name.trim() !== base.name) patch.name = form.name.trim()
     if (form.docs.trim() && lines(form.docs).join('\n') !== (base.docs || []).join('\n')) patch.docs = lines(form.docs)

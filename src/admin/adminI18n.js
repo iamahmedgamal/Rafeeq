@@ -933,6 +933,8 @@ export const ADMIN_EN = {
   'أول الجديد:': 'First new:',
   'أول المتغير:': 'First changed:',
   'اعتماد المزامنة': 'Apply the sync',
+  // The cart's guard: a press with no request type chosen says so instead of doing nothing (22 Dec 2026).
+  'اختار نوع الطلب الأول، وبعدها أضف التغيير للسلة.': 'Choose the request type first, then add the change to the cart.',
   'إلغاء المعاينة': 'Cancel the preview',
 }
 export function adminText(lang, ar, vars) {
