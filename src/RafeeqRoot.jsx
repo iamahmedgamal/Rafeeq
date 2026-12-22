@@ -112,10 +112,14 @@ function AppPreview({ theme, setTheme }) {
 function PublicDirectoryPage({kind, initialId = ''}) {
   const config = usePublishedConfig('liveControl', liveConfiguration)
   const section = liveSection(config, kind)
-  return <main className="mx-auto max-w-3xl space-y-4 px-4 py-6" dir="rtl" lang="ar">
-    <nav className="text-sm font-bold text-brand dark:text-mint"><a href="/">رئيسية رفيق</a></nav>
+  // The page was pinned to Arabic direction and language, so an English reader who followed a link here got Arabic chrome: the same
+  // leak every other surface in this file already avoids with englishUiText. The section title and message are the
+  // publisher's own words and stay as written; the chrome follows the reader.
+  const en = getSavedLang() === 'en'
+  return <main className="mx-auto max-w-3xl space-y-4 px-4 py-6" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
+    <nav className="text-sm font-bold text-brand dark:text-mint"><a href="/">{englishUiText('رئيسية رفيق')}</a></nav>
     {section.state==='active'?(kind==='cards'?<CardsGallery title={section.title} initialId={initialId}/>:<ProductsDirectory title={section.title}/>):<p role="status">
-      {section.state==='maintenance'?(section.message||'القسم تحت الصيانة.'):'القسم غير متاح.'}
+      {section.state==='maintenance'?(section.message||englishUiText('القسم تحت الصيانة.')):englishUiText('القسم غير متاح.')}
     </p>}
   </main>
 }

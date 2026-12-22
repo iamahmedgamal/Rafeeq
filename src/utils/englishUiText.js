@@ -3,6 +3,9 @@ import { getSavedLang } from './i18nData.js'
 // Text that used to bypass the English lookup when it was written directly in JSX.
 // Source data, Arabic-only branches and community quotations do not go through this map.
 const EN_UI_TEXT = Object.freeze({
+  "رئيسية رفيق": "Rafeeq home",
+  "القسم تحت الصيانة.": "This section is under maintenance.",
+  "القسم غير متاح.": "This section is not available.",
   "الصورة المختارة للمنتج": "Selected product image",
   "الأوراق:": "Documents:",
   "الرسوم:": "Fees:",
