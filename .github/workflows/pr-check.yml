@@ -1,6 +1,7 @@
-# Stopped 2026-12-06: Ahmed ruled that nothing builds or runs on GitHub - the Actions
-# allowance is his and it was being spent by scheduled and event triggers. Local scripts
-# replace this. Do not re-add a trigger without his say-so.
+# The 6 December 2026 rule ("nothing builds or runs on GitHub") was narrowed by Ahmed on 22 December 2026 (Telegram
+# voice 217638824, 13:47): the nightly transport read is scheduled in transport-daily.yml and only reads public pages
+# and commits data. A BUILD on GitHub - this file's job - is still his call alone: do not add a trigger that builds
+# the app or the site without his say-so.
 # Cheap pull-request signal only: lint + unit tests.
 # The full release gate runs ONLY via workflow_dispatch of android-apk.yml
 # for a batched release or a critical fix (batch mode).

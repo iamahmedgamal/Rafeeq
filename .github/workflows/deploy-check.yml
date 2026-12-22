@@ -8,9 +8,11 @@
 # busy Cloudflare queue produced a green check that had asked the site nothing - and a green check is read as proof.
 # The wait is now long enough for this site's builds and the run goes red with "could not verify" instead.
 name: deploy check
-# Push only. Three workflows in this repo carry Ahmed's rule from 6 December 2026 in their own header: nothing runs
-# on GitHub on a schedule, because a schedule spends his Actions allowance without anyone asking. There is no cron
-# here: the push run waits for the deploy to land and then asks the site.
+# Push only, and no cron of its own: the push run waits for the deploy to land and then asks the site. The rule this
+# header used to cite ("nothing runs on GitHub on a schedule", 6 December 2026) was replaced by Ahmed on 22 December
+# 2026 (Telegram voice 217638824, 13:47): the nightly transport read is now scheduled in transport-daily.yml, which
+# reads public pages and commits data - it does not build the app or deploy the site. A build on GitHub is still his
+# call alone.
 on:
   push:
     branches: [main]
