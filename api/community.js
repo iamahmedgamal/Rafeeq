@@ -411,6 +411,14 @@ async function notifyUserInboxAndPush(sa, base, fsHeaders, targetUid, title, bod
   } catch {}
 }
 
+// The notification body carried the commenter's text whole, so one comment could push a wall of someone else's words
+// into the post owner's inbox and onto their phone, and a flood of comments multiplied it (independent review). Mentions
+// already sliced to 160; this is the same cap, in one place, for every notification that echoes a member's text.
+export function notificationPreview(text) {
+  const oneLine = String(text || '').replace(/\s+/g, ' ').trim()
+  return oneLine.length > 160 ? `${oneLine.slice(0, 159)}\u2026` : oneLine
+}
+
 async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId, commentId = '') {
   const handles = usernameMentions(text).handles
   const notified = new Set()
@@ -421,7 +429,7 @@ async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, post
       const uDoc = fromFsDoc(await uRes.json())
       if (!uDoc?.uid || uDoc.uid === fromUid || notified.has(uDoc.uid)) continue
       notified.add(uDoc.uid)
-      const mention = await storedNotification('community_mention', { name: fromName || 'عضو', text: String(text || '').slice(0, 160) })
+      const mention = await storedNotification('community_mention', { name: fromName || 'عضو', text: notificationPreview(text) })
       await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, mention.title, mention.body, postId, 'community_mention', commentId)
     } catch {}
   }
@@ -893,14 +901,14 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
             const pc = fromFsDoc(await pcRes.json())
             if (pc?.uid && pc.uid !== user.uid && !mentionedUids.has(pc.uid)) {
               mentionedUids.add(pc.uid)
-              const reply = await storedNotification('community_reply', { name: cFields.authorName || 'عضو', text: cleanBody })
+              const reply = await storedNotification('community_reply', { name: cFields.authorName || 'عضو', text: notificationPreview(cleanBody) })
               await notifyUserInboxAndPush(sa, base, fsHeaders, pc.uid, reply.title, reply.body, postId, 'community_reply', commentId)
             }
           }
         } catch {}
       }
       if (post.uid && post.uid !== user.uid && !mentionedUids.has(post.uid)) {
-        const onPost = await storedNotification('community_comment', { name: cFields.authorName || 'عضو', text: cleanBody })
+        const onPost = await storedNotification('community_comment', { name: cFields.authorName || 'عضو', text: notificationPreview(cleanBody) })
         await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, onPost.title, onPost.body, postId, 'community_reply', commentId)
       }
       return res.status(200).json({ ok: true, comment: cFields, points: nextPoints, badges: nextBadges })
