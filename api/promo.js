@@ -79,6 +79,28 @@ export function cleanCode(c) {
   return String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '')
 }
 
+// A date-only value («2026-06-30», what <input type="date"> sends) means "through the end of that day in Cairo", not
+// midnight UTC: Date.parse gives 00:00Z, which is 02:00 or 03:00 in Cairo, so a campaign valid through 30 June ended 21
+// hours early and a start date began hours late. The offset is the winter one (+02:00) and lives here alone: Egypt has
+// changed its DST by decree before, and an hour late in summer is a smaller error than a code dying a day early.
+const CAIRO_END_OF_DAY = 'T21:59:59.000Z'
+const isDateOnly = s => /^\d{4}-\d\d-\d\d$/.test(String(s || '').trim())
+export const endOfCairoDay = s => (isDateOnly(s) ? String(s).trim() + CAIRO_END_OF_DAY : s)
+
+// The window check for a code, as one rule so the mint and the redeem side cannot disagree. An unparseable stored date
+// is refused rather than skipped: `new Date('bad') < now` is false, so the old check let a broken row redeem for ever.
+export function promoWindowProblem({ startsAt = '', expiresAt = '' } = {}, nowMs = Date.now()) {
+  if (startsAt) {
+    const start = Date.parse(startsAt)
+    if (!Number.isFinite(start) || start > nowMs) return 'not-started'
+  }
+  if (expiresAt) {
+    const end = Date.parse(expiresAt)
+    if (!Number.isFinite(end) || end < nowMs) return 'expired'
+  }
+  return ''
+}
+
 // May this Google Play purchase token be claimed by this account?
 //
 // A token bound to another live account cannot move: that is a stolen token, not a purchase. A token released by
@@ -384,8 +406,11 @@ export default async function handler(req, res) {
 
       if (promo.reservedForUid && promo.reservedForUid !== user.uid) return res.status(404).json({ error: 'كود الخصم غير موجود' })
       if (!promo.active || promo.paused || promo.revoked) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
-      if (promo.startsAt && new Date(promo.startsAt).getTime() > now) return res.status(400).json({ error: 'الكود لم يبدأ تفعيله بعد' })
-      if (promo.expiresAt && new Date(promo.expiresAt).getTime() < now) return res.status(400).json({ error: 'انتهت صلاحية هذا الكود' })
+      // One window rule for mint and redeem, and it fails closed: a stored date that cannot be parsed is refused, not
+      // skipped (independent review, W4-2).
+      const windowProblem = promoWindowProblem({ startsAt: promo.startsAt, expiresAt: promo.expiresAt }, now)
+      if (windowProblem === 'not-started') return res.status(400).json({ error: 'الكود لم يبدأ تفعيله بعد' })
+      if (windowProblem === 'expired') return res.status(400).json({ error: 'انتهت صلاحية هذا الكود' })
       if ((promo.usedCount || 0) >= (promo.maxUses || 1)) return res.status(400).json({ error: 'تم استنفاد الحد الأقصى لاستخدام الكود' })
 
       const redId = `${code}_${user.uid}`
@@ -589,8 +614,10 @@ export default async function handler(req, res) {
       const validIso = s => (s && Number.isFinite(Date.parse(s)) ? new Date(s).toISOString() : '')
       const cleanList = [...new Set(codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32))].slice(0, 50)
       if (!cleanList.length) return res.status(400).json({ error: 'لا توجد أكواد صالحة' })
-      // A window that ends before it starts mints codes that can never redeem; refuse at mint time.
-      const startIso = validIso(startsAt), endIso = validIso(expiresAt)
+      // A window that ends before it starts mints codes that can never redeem; refuse at mint time. A date that cannot
+      // be parsed used to become '' - a code that never expires, with no error to the person who minted it.
+      const startIso = validIso(startsAt), endIso = validIso(endOfCairoDay(expiresAt))
+      if ((startsAt && !startIso) || (expiresAt && !endIso)) return res.status(400).json({ error: 'تاريخ غير صالح' })
       if (startIso && endIso && Date.parse(endIso) <= Date.parse(startIso)) return res.status(400).json({ error: 'تاريخ انتهاء الكود لازم يكون بعد تاريخ بدايته.' })
       const nowIso = new Date().toISOString()
       const writes = cleanList.map(code => ({
@@ -606,8 +633,8 @@ export default async function handler(req, res) {
             active: toFsValue(true),
             paused: toFsValue(false),
             revoked: toFsValue(false),
-            startsAt: toFsValue(validIso(startsAt) || nowIso),
-            expiresAt: toFsValue(validIso(expiresAt)),
+            startsAt: toFsValue(startIso || nowIso),
+            expiresAt: toFsValue(endIso),
             createdBy: toFsValue(staff.email),
             createdAt: toFsValue(nowIso)
           }
