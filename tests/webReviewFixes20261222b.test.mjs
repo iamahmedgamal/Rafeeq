@@ -272,3 +272,28 @@ test('the suggestion chips and the two sources labels are not Arabic on an Engli
   assert.match(sourcesPage, /\(en \? 'Governorate tariff ' : 'تعريفة محافظة '\) \+ g\.gov/)
   assert.match(sourcesPage, /\{en \? 'Products data source' : UI_TEXT\['products-data-source'\]\}/)
 })
+
+// The dashboard review's P2s, first two.
+const adminUsers = read('../src/admin/AdminUsers.jsx')
+test('the users screen does not page the whole collection in by itself', () => {
+  // The Google default is the owner's own instruction and stays; what goes is the silent 40-page read on open.
+  assert.match(adminUsers, /const \[prov, setProv\] = useState\('google\.com'\)/)
+  assert.doesNotMatch(adminUsers, /if \(autoLoadRef\.current >= 40\) return/)
+  assert.doesNotMatch(adminUsers, /onLoadMore\('users'\)\n  \}, \[prov, onLoadMore, paging/)
+  assert.match(adminUsers, /\{!usersPage\.done && onLoadMore && <button type="button" disabled=\{paging\} onClick=\{\(\) => onLoadMore\('users'\)\}/)
+  assert.match(adminUsers, /at\('حمّل 50 كمان'\)/)
+})
+test('the users export says it carries no personal data', () => {
+  const admin = read('../src/Admin.jsx')
+  assert.match(admin, /\{at\('تصدير ملخص بلا بيانات شخصية \(CSV\)'\)\}/)
+  assert.doesNotMatch(admin, /\{at\('تصدير ملخص المستخدمين \(CSV\)'\)\}/)
+  assert.ok(read('../src/admin/adminI18nShellOverview.js').includes("'تصدير ملخص بلا بيانات شخصية (CSV)': 'Export a summary without personal data (CSV)'"))
+})
+
+test('the day joiner follows the reader: و in Arabic, commas and «and» in English', () => {
+  // Verified by running the function on the reported cases: ['5 December 2026','6 December 2026'] used to print
+  // «5 و6 December 2026» on an English screen.
+  assert.match(sourcesPage, /if \(lang !== 'en'\) return said\.join\(' و'\)/)
+  assert.match(sourcesPage, /if \(said\.length === 2\) return said\[0\] \+ ' and ' \+ said\[1\]/)
+  assert.match(sourcesPage, /return said\.slice\(0, -1\)\.join\(', '\) \+ ' and ' \+ said\[said\.length - 1\]/)
+})

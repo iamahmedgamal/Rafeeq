@@ -112,7 +112,13 @@ const joinDays = (days, lang = 'ar') => {
   const tail = p => p.replace(/^\d+\s*/, '')
   const lead = p => (p.match(/^\d+/) || [p])[0]
   const last = parts[parts.length - 1]
-  return parts.map((p, i) => (i < parts.length - 1 && tail(p) === tail(last) ? lead(p) : p)).join(' و')
+  const said = parts.map((p, i) => (i < parts.length - 1 && tail(p) === tail(last) ? lead(p) : p))
+  // The joiner is the reader's, not the data's: an English screen was printing «5 و6 December 2026», the Arabic و inside
+  // an English sentence. Arabic joins with و, English with commas and a final «and» (22 Dec 2026).
+  if (lang !== 'en') return said.join(' و')
+  if (said.length <= 1) return said.join('')
+  if (said.length === 2) return said[0] + ' and ' + said[1]
+  return said.slice(0, -1).join(', ') + ' and ' + said[said.length - 1]
 }
 
 function feeSources(service) {

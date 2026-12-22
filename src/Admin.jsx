@@ -1293,7 +1293,7 @@ function AdminSession({s}){
               </button>
               {openSet.dashTools&&<div className="mt-3 flex flex-wrap gap-2">
               {top&&<button className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={exportFullDashboardJson}>{at('تصدير ملخص الداشبورد (JSON)')}</button>}
-              {d.usersLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,[at('طريقة التسجيل'),at('نظام جهاز آخر دخول'),at('الإصدار')],d.users.map(publicUserRow))}>{at('تصدير ملخص المستخدمين (CSV)')}</button>}
+              {d.usersLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,[at('طريقة التسجيل'),at('نظام جهاز آخر دخول'),at('الإصدار')],d.users.map(publicUserRow))}>{at('تصدير ملخص بلا بيانات شخصية (CSV)')}</button>}
               {d.paymentsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,[at('الباقة'),at('الطريقة'),at('المبلغ'),at('العملة'),at('الحالة')],d.payReqs.map(publicPaymentRow))}>{at('تصدير ملخص المدفوعات (CSV)')}</button>}
               {can(s,'tickets')&&d.ticketsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,[at('الحالة')],d.tickets.map(publicTicketRow))}>{at('تصدير ملخص التذاكر (CSV)')}</button>}
               {can(s,'settings')&&<button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>{at('مسح رقم الذروة القديم')}</button>}

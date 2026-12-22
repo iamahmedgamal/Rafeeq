@@ -81,13 +81,10 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   }).sort(byLastSeen), [d.users, profiles, subs, recordsRead])
 
   const usersPage = (pageInfo && pageInfo('users')) || {}
-  useEffect(() => {
-    if (prov === 'all') { autoLoadRef.current = 0; return }
-    if (!onLoadMore || paging || usersPage.done || !usersPage.cursor) return
-    if (autoLoadRef.current >= 40) return
-    autoLoadRef.current += 1
-    onLoadMore('users')
-  }, [prov, onLoadMore, paging, usersPage.done, usersPage.cursor])
+  // 22 Dec 2026: this used to page the whole collection in by itself - 26 pages, 1,261 records, on the first open -
+  // which is exactly the read budget the gate above exists to protect. The Google default stays (Ahmed, 9 Dec), and the
+  // rest of the pages come in only when someone asks for them, from the button under the count line.
+  useEffect(() => { autoLoadRef.current = 0 }, [prov])
   const loadedUsers = (d.users || []).length
   const needle = catalogSearchKey(q)
   const filtered = rows.filter(r => {
@@ -147,6 +144,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         <Stat lang={lang} label={at('اشتراكات Pro فعّالة')} value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null, lang)} foot={Number.isFinite(d.st?.subsCount) ? at('من عدّاد الخادم للاشتراكات الفعّالة') : at(sourceMessage(d.sources?.subsCount)) || at('لسه')} />
       </div>
       <p className="mt-3 rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs leading-6 text-slate-600 dark:border-slate-600 dark:text-slate-300" role="status">{at('من السجلات المحمّلة ({n}): حسابات Google {google} ({share})، ونشطون اليوم {dau}',{n:fmtNum(rows.length),google:fmtNum(google),share:loadedShareFoot(rows.length,google,fmtNum,lang),dau:fmtNum(act.dau)})}</p>
+      {/* The rest of the pages are a press, not an open: the count above is the loaded slice, and this says so. */}
+      {!usersPage.done && onLoadMore && <button type="button" disabled={paging} onClick={() => onLoadMore('users')} className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold disabled:opacity-60 dark:border-night-line">{paging ? at('بيتحمّل…') : at('حمّل 50 كمان')}</button>}
       <Card className="mt-4" pad={false}>
         {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
           <span>{summary.live ? at('الملخص العام: قراءة حالية من الخادم') : at('الملخص العام: أرقام محفوظة من قراءة سابقة')} · {at('آخر تحديث')} {arDateTime(summary.asOf,{lang}) || at('مفيش وقت مسجل')}{!summary.live && isStale(summary) ? at(' · قديم') : ''}</span>

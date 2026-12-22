@@ -303,6 +303,7 @@ export const ADMIN_EN_SHELL = {
   'فتح ▼': 'Open ▼',
   'تصدير ملخص الداشبورد (JSON)': 'Export dashboard summary (JSON)',
   'تصدير ملخص المستخدمين (CSV)': 'Export users summary (CSV)',
+  'تصدير ملخص بلا بيانات شخصية (CSV)': 'Export a summary without personal data (CSV)',
   'تصدير ملخص المدفوعات (CSV)': 'Export payments summary (CSV)',
   'تصدير ملخص التذاكر (CSV)': 'Export tickets summary (CSV)',
   'طريقة التسجيل': 'Registration method',

@@ -176,6 +176,9 @@ export const ADMIN_EN = {
   'إعدادات التطبيق والتحكم عن بُعد (Remote Config)': 'App settings & remote control (Remote Config)',
   // Shared table / chart primitives (admin/ui.jsx)
   'جدول البيانات': 'Data table', 'بيتحمّل…': 'Loading…', 'لا توجد بيانات بعد': 'No data yet',
+  // The users export carries the provider, the device system and the version, and no name, email or uid on purpose, so
+  // the label says what the file is instead of reading like an export of the table beside it (22 Dec 2026).
+  'تصدير ملخص بلا بيانات شخصية (CSV)': 'Export a summary without personal data (CSV)',
   'السابق': 'Previous', 'التالي': 'Next', 'لا توجد بيانات في الفترة دي': 'No data in this period',
   'لا توجد بيانات': 'No data', 'لسه': 'Not read yet',
   // Promos / Guide / Growth screens (17 Dec 2026)

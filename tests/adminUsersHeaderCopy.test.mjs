@@ -32,8 +32,11 @@ test('the users screen opens on Google and says how much of the population that 
   assert.match(line, /usersTotal/, 'it names the total the server reported')
   assert.match(line, /الإجمالي مش متاح دلوقتي/, 'an unread total says so instead of printing a number')
   assert.match(line, /لسه فيه صفحات مش محمّلة/, 'an unfinished load is named, so the count is never read as the population')
-  // A filter that counts the first page only would print «6 من 50» and read as 12% of everyone. While a provider is
-  // selected the screen pages the rest in itself, with a guard, so the number under the toolbar counts every record.
-  assert.match(users, /if \(autoLoadRef\.current >= 40\) return/, 'the self-paging stops at a guard')
-  assert.match(users, /onLoadMore\('users'\)/, 'and it pages through the screen\'s own loader')
+  // A filter that counts the first page only would print «6 من 50» and read as 12% of everyone. The screen used to page
+  // the rest in by itself, up to forty pages - 1,261 records on the first open - which is the read budget the gate
+  // above exists to protect. The Google default stays (Ahmed, 9 Dec) and the rest of the pages come on a press, with
+  // the count line still saying the load is unfinished (22 Dec 2026).
+  assert.ok(!users.includes('if (autoLoadRef.current >= 40) return'), 'the silent self-paging is gone')
+  assert.match(users, /\{!usersPage\.done && onLoadMore && <button type="button" disabled=\{paging\} onClick=\{\(\) => onLoadMore\('users'\)\}/, 'the rest of the pages are a press')
+  assert.match(users, /at\('حمّل 50 كمان'\)/, 'and the press says what it does')
 })
