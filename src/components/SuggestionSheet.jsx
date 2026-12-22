@@ -6,6 +6,10 @@ import { db, ensureAuth } from '../firebase'
 import { confirmDocument } from '../utils/confirmedWrite'
 import { SUGGESTION_LIMITS, SUGGESTION_TYPES, SUGGESTION_TYPE_KEYS, suggestionDocId, suggestionProblem } from '../utils/suggestions.js'
 
+// The stored value stays Arabic - it is what the row carries and what the dashboard reads - and only the chip is said
+// in the reader's language. The four chips were the last Arabic text on an English sheet (22 Dec 2026).
+const TYPE_LABELS_EN = { product: 'Missing product', edit: 'Correction to existing data', error: 'Wrong information', general: 'General suggestion' }
+
 // What a person sends us about Rafeeq's own data: a product we are missing, a correction to a line or a service, a
 // wrong fact, or an idea. One sheet for the four, because the person does not care which queue it lands in.
 //
@@ -108,7 +112,7 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
           {SUGGESTION_TYPE_KEYS.map(key => <button key={key} type="button" onClick={() => { setType(key); setMsg('') }}
             aria-pressed={type === key}
             className={'col-span-2 min-h-10 rounded-full px-2 text-xs font-bold ' + (type === key ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>
-            {SUGGESTION_TYPES[key]}
+            {tr(SUGGESTION_TYPES[key], TYPE_LABELS_EN[key] || SUGGESTION_TYPES[key])}
           </button>)}
         </div>
 

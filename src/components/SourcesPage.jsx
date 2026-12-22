@@ -463,7 +463,7 @@ export default function SourcesPage({ lang = 'ar' }) {
         </summary>
         <ul className="space-y-2 p-3">
           {govTariffShown.map(g => <li key={g.gov} data-testid="sources-gov-tariff-row">
-            <span className="block font-bold text-nile dark:text-white">{'تعريفة محافظة ' + g.gov}</span>
+            <span className="block font-bold text-nile dark:text-white">{(en ? 'Governorate tariff ' : 'تعريفة محافظة ') + g.gov}</span>
             <span className="mt-0.5 block text-slate-500 dark:text-slate-400">{g.pageLabel}{g.pageKind ? ' — ' + g.pageKind : ''}</span>
             <span className="block text-xs text-slate-500 dark:text-slate-400">
               {g.pageUrl ? <a href={g.pageUrl} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(g.pageUrl)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
@@ -528,7 +528,7 @@ export default function SourcesPage({ lang = 'ar' }) {
             <p data-testid="sources-off">
               {/* 10 Dec 2026 (Ahmed, item 13): a product row no longer names where its data came from, so the label
                   that names it is printed here, on the page that holds every source. */}
-              {UI_TEXT['products-data-source']}{' · '}Open Food Facts · {prod.offSummary.count} {en ? 'products, each with its own page' : 'منتج، لكل منتج صفحته'}
+              {en ? 'Products data source' : UI_TEXT['products-data-source']}{' · '}Open Food Facts · {prod.offSummary.count} {en ? 'products, each with its own page' : 'منتج، لكل منتج صفحته'}
               {prod.offSummary.read ? ' · ' + (en ? 'last read ' : 'آخر قراءة: ') + arDate(prod.offSummary.read, lang) : ''}
               {prod.offSummary.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(prod.offSummary.earlier, lang) : ''}
             </p>

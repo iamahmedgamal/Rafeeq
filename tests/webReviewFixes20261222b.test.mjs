@@ -264,3 +264,11 @@ test('the intercity note and the push prompts are not Arabic on an English scree
   assert.doesNotMatch(app, /setPushStatus\('جاري طلب صلاحية الإشعارات\.\.\.'\)/)
   assert.doesNotMatch(app, /\{pushBusy\?'جاري التفعيل\.\.\.':'اسمح بالإشعارات'\}/)
 })
+
+test('the suggestion chips and the two sources labels are not Arabic on an English screen', () => {
+  const sug = read('../src/components/SuggestionSheet.jsx')
+  assert.match(sug, /const TYPE_LABELS_EN = \{ product: 'Missing product'/)
+  assert.match(sug, /\{tr\(SUGGESTION_TYPES\[key\], TYPE_LABELS_EN\[key\]/)
+  assert.match(sourcesPage, /\(en \? 'Governorate tariff ' : 'تعريفة محافظة '\) \+ g\.gov/)
+  assert.match(sourcesPage, /\{en \? 'Products data source' : UI_TEXT\['products-data-source'\]\}/)
+})
