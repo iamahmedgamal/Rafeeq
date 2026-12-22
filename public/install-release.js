@@ -15,7 +15,9 @@
   var mb = function (bytes) { var v = Number(bytes) / 1e6; return isFinite(v) && v > 0 ? v.toFixed(1) : '' }
   var markFallback = function () {
     if (!line) return
-    var note = en ? ' (the last version known when this page was built)' : ' (آخر نسخة معروفة وقت بناء الصفحة)'
+    var note = en
+      ? ' (the last version known when this page was built; the button downloads the newest published file)'
+      : ' (آخر نسخة معروفة وقت بناء الصفحة، والزرار بينزّل أحدث ملف منشور)'
     if (line.textContent.indexOf(note) === -1) line.textContent += note
   }
   // The Play button is not on the page until the store listing exists. It ships hidden and the dashboard decides:

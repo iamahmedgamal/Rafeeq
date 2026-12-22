@@ -26,7 +26,12 @@ const ABSOLUTE_FREE = /(?:رفيق|التطبيق|تطبيق)(?:\s+\S+){0,2}?\s+
 // The absolute free claim on its own, for the surfaces the full guard does not read: the hand-written legal pages
 // name the paid tier on purpose (a Play subscription disclosure), so running the whole guard over them would flag
 // lawful copy. This one pattern is the claim Ahmed ruled out, and it is checked everywhere.
-export const hasAbsoluteFreeClaim = value => ABSOLUTE_FREE.test(String(value || ''))
+// A sentence that asks whether the app is free is a question, not the claim: the answer under it is what the guard
+// reads. Ahmed, 22 Dec 2026, after the recursive scan over every static page flagged the help page's "هل التطبيق مجاني؟".
+const QUESTION = /[؟?]\s*$/
+const claimsAbsoluteFree = text => !QUESTION.test(String(text || '').trim()) && ABSOLUTE_FREE.test(String(text || ''))
+
+export const hasAbsoluteFreeClaim = value => claimsAbsoluteFree(value)
 
 const FEE_CONTEXT = /(رسوم|رسم|تكلفة|تكاليف|مصاريف|غرامة|fees?\b|cost|charge)/i
 const GOV_FEE = text => FEE_CONTEXT.test(text) && !PLAN_PITCH.test(text) && !PAID_TIER.test(text)
@@ -35,7 +40,7 @@ export function isSiteMarketingSafe(value) {
   if (typeof value !== 'string') return true
   // Muse 17 Dec: a government or service fee is information, not marketing, so it passes. The paid tier and a plan
   // pitch are refused before the fee test runs, and the exception needs a fee word in the same sentence.
-  if (PAID_TIER.test(value) || PLAN_PITCH.test(value) || ABSOLUTE_FREE.test(value)) return false
+  if (PAID_TIER.test(value) || PLAN_PITCH.test(value) || claimsAbsoluteFree(value)) return false
   if (GOV_FEE(value)) return true
   return !(CURRENCY_AMOUNT.test(value) || SUBSCRIPTION_PRICE.test(value) || RECURRING_PRICE.test(value))
 }

@@ -39,18 +39,41 @@ test('an unverified address is never the official voice, whatever the admin row 
 // The guard reads dashboard content. public/*.html is hand-written and never passes through it, so an absolute
 // "free" claim could land in a legal page and nothing would notice. The full guard cannot run over those pages (they
 // name the paid tier on purpose, in the Play subscription disclosure), so this pins the one claim Ahmed ruled out.
+// 22 Dec 2026: this scanned the top level of public/ only, so the English pages and every generated directory (help,
+// support, about, schools, transit) were never read. Measured today: 170 html pages under public/, against the 5 the
+// top level holds. The scan is recursive now, and the one page it flags is the help page's question heading, which the
+// guard reads as a question rather than a claim.
+const htmlPages = (dir, base = dir, out = []) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir)
+    if (entry.isDirectory()) htmlPages(full, base, out)
+    else if (entry.name.endsWith('.html')) out.push(full)
+  }
+  return out
+}
+
+test('a question about being free is a question, not the claim', () => {
+  assert.equal(hasAbsoluteFreeClaim('هل التطبيق مجاني؟'), false)
+  assert.equal(hasAbsoluteFreeClaim('Is the app free?'), false)
+  assert.equal(hasAbsoluteFreeClaim('التطبيق مجاني'), true)
+  assert.equal(hasAbsoluteFreeClaim('Rafeeq is free'), true)
+})
+
 test('no static public page carries the absolute free claim', () => {
   const dir = new URL('../public/', import.meta.url)
-  const pages = readdirSync(dir).filter(name => name.endsWith('.html'))
-  assert.ok(pages.length >= 5, `public html pages found: ${pages.length}`)
+  const pages = htmlPages(dir)
+  assert.ok(pages.length > 100, `public html pages found: ${pages.length}`)
   const offenders = []
-  for (const name of pages) {
-    const html = readFileSync(new URL(name, dir), 'utf8')
+  for (const url of pages) {
+    const name = url.pathname.split('/public/')[1]
+    const html = readFileSync(url, 'utf8')
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
       .replace(/&nbsp;/g, ' ')
-    for (const sentence of html.split(/[.!?؟\n]+/)) {
+    // The terminator stays on the sentence: the guard reads a trailing ؟ or ? as a question, and splitting it off
+    // first turned the help page's question heading into a claim.
+    for (const sentence of html.match(/[^.!?؟\n]+[.!?؟]?/g) || []) {
       const text = sentence.trim()
       if (text.length < 3) continue
       if (hasAbsoluteFreeClaim(text)) offenders.push(`${name}: ${text.slice(0, 90)}`)
