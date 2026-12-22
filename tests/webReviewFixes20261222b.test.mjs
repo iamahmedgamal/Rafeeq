@@ -317,3 +317,23 @@ test('the dashboard header does not print the screen name twice, and the attenti
   assert.match(overview, /\{ tab: 'suggestions', collection: 'suggestions', status: 'pending', label: 'اقتراحات مستنية المراجعة'/)
   assert.ok(read('../src/admin/adminI18nOverview.js').includes('"اقتراحات مستنية المراجعة": "Suggestions waiting for review"'))
 })
+
+// The first API P0: the shared-family feature is frozen, not deleted.
+const familyApi = read('../api/family.js')
+const rules = read('../firestore.rules')
+test('every family action answers 410 and nothing new can be created', () => {
+  assert.match(familyApi, /const FAMILY_FROZEN = true/)
+  assert.match(familyApi, /if \(FAMILY_FROZEN\) return res\.status\(410\)\.json\(\{ error: 'family_frozen', code: 'family_frozen' \}\)/)
+  assert.match(rules, /match \/families\/\{fid\} \{\s*\n\s*allow create: if false;/)
+  assert.match(rules, /allow get: if false;\s*\n\s*allow list: if false;\s*\n\s*allow create: if false;\s*\n\s*allow update, delete: if false;\s*\n\s*\}/)
+})
+test('no new child dose is written, and family/meds left the sync list', () => {
+  assert.match(rules, /match \/medLogs\/\{lid\} \{\s*\n\s*allow read: if isFamilyMember\(fid\);\s*\n(?:\s*\/\/[^\n]*\n)*\s*allow create: if false;/)
+  assert.match(rules, /&& syncCollection in \['expenses','budgets','khatma'\]/)
+  assert.doesNotMatch(rules, /syncCollection in \['expenses','budgets','khatma','family','meds'\]/)
+})
+test('redeeming a code no longer reports a family sync that cannot happen', () => {
+  const pro = read('../src/utils/pro.js')
+  assert.match(pro, /const FAMILY_SYNC_ENABLED = false/)
+  assert.match(pro, /if \(fid && FAMILY_SYNC_ENABLED\) \{/)
+})

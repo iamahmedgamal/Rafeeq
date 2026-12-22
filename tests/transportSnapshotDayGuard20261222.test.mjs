@@ -41,5 +41,8 @@ test('a contradictory index makes the snapshot check exit red, not green', () =>
     stderr = String(error.stderr || '')
   }
   assert.equal(code, 1, 'the check passed an index whose train default names another day than the buses default')
-  assert.match(stderr, /trains: the index holds today/)
+  // Which kind is named first depends on the day the check runs on: the guard reports the first contradiction it meets,
+  // and after midnight the buses are the ones holding today. The rule is what is asserted - the check exits red and says
+  // the default names a day other than today's own set - not which of the two kinds speaks first (23 Dec 2026).
+  assert.match(stderr, /(buses|trains): the index holds today/)
 })

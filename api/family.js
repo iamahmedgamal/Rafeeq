@@ -60,6 +60,9 @@ async function loadPolicy(base, headers) {
   return entitlementPolicy(fromFsDoc(await response.json()))
 }
 
+// Frozen, not deleted: see the 410 in the handler.
+const FAMILY_FROZEN = true
+
 function randomInviteCode() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   return Array.from({ length: 10 }, () => alphabet[randomInt(alphabet.length)]).join('')
@@ -81,6 +84,12 @@ export default async function handler(req, res) {
   if (!['accept_invite', 'create_family', 'create_invite', 'sync_pro'].includes(action)) {
     return res.status(400).json({ error: 'Unknown action' })
   }
+  // 22 Dec 2026 (the owner's decision, relayed): the shared-family feature was cancelled and its four actions are
+  // frozen - no new family, no new invite, no joining, and no re-syncing of Pro into a family document. Existing
+  // families keep their read access and their Pro: revoking either is a money decision about people already using it,
+  // and that one belongs to the owner alone. The code below stays, behind the flag, for the day it is re-decided.
+  // A code, not prose: the client maps `code` to the reader's language (tests/serverErrorCodesOnly20261217).
+  if (FAMILY_FROZEN) return res.status(410).json({ error: 'family_frozen', code: 'family_frozen' })
 
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
   try {

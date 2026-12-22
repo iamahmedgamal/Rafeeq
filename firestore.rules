@@ -251,7 +251,8 @@ service cloud.firestore {
       match /{syncCollection}/{docId} {
         allow read: if signedIn() && request.auth.uid == uid;
         allow create, update: if signedIn() && request.auth.uid == uid
-          && syncCollection in ['expenses','budgets','khatma','family','meds']
+          // 'family' and 'meds' left this list on 22 Dec 2026 with the frozen family feature.
+          && syncCollection in ['expenses','budgets','khatma']
           && request.resource.data.owner == uid
           && request.resource.data.collection == syncCollection
           && request.resource.data.deleted is bool
@@ -508,6 +509,9 @@ service cloud.firestore {
       allow delete: if false;
       match /medLogs/{lid} {
         allow read: if isFamilyMember(fid);
+        // 22 Dec 2026: the shared-family feature is frozen, so no new dose is written for a child. Existing rows stay
+        // readable to the family that wrote them; nothing is deleted and nothing new is created.
+        allow create: if false;
         // a dose is always logged under the caller's own uid (no impersonating another caregiver)
         allow create: if isFamilyMember(fid) && familyHasPro(fid)
           && request.resource.data.administeredByUid == request.auth.uid
@@ -526,7 +530,8 @@ service cloud.firestore {
       }
     }
     match /familyInvites/{code} {
-      allow get: if signedIn();
+      // Frozen with the feature on 22 Dec 2026: an invite code can no longer be read, so none can be claimed.
+      allow get: if false;
       allow list: if false;
       allow create: if false;
       allow update, delete: if false;

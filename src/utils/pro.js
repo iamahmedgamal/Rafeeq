@@ -127,6 +127,8 @@ export function useSubscription() {
   return { ...own, ownExpiresAt:own.expiresAt, hasFamilyPro: familyDoc ? (owner?own.isPro:shared) : own.isPro, viaFamily: false, loading }
 }
 
+const FAMILY_SYNC_ENABLED = false
+
 export async function redeemPromoCode(code) {
   const user = await ensureAuth()
   const token = await user.getIdToken()
@@ -140,7 +142,10 @@ export async function redeemPromoCode(code) {
   assertPromoActivation(data)
   const fid = readFamilyId()
   let familySynced = true
-  if (fid) {
+  // 22 Dec 2026: the shared-family feature is frozen on the server (api/family.js answers 410 to every action), so there
+  // is nothing to sync and no failure to report. Without this the card printed «صلاحية الأسرة ما اتزامنتش» after a
+  // redeem that had worked. The retry pair below stays for the day the freeze is lifted.
+  if (fid && FAMILY_SYNC_ENABLED) {
     // Awaited, retried once, and reported. This used to be fire-and-forget with .catch(() => {}):
     // api/family.js answers 409 when its commit is refused, and the screen said «تم تفعيل الباقة»
     // while the family kept its old expiry and nobody knew.
