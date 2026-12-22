@@ -132,21 +132,30 @@ test('a written set records when its read started and when it finished', async (
   const { join } = await import('node:path')
   const { writeWebShape } = await import('../scripts/transport-fetch.mjs')
   const dir = await mkdtemp(join(tmpdir(), 'rafeeq-clock-'))
-  const row = { id: 'b1', operator: 'gobus', originAr: 'الجيزة', destinationAr: 'المنصورة', priceTravelDate: '2026-12-21', priceFetchedAt: '2026-12-20T01:21:12+02:00' }
-  await writeWebShape(dir, 'bus', '2026-12-21', [row], '2026-12-20T01:21:12+02:00', { key: 'gobus', rows: 1, finished: false })
+  // The day has to be one the index may still carry. It was hardcoded to 2026-12-21, and on 22 December that became a
+  // past day: writeWebShape prunes it (prunePastDays, then pruneChunkFiles), so the set was gone before the assertion
+  // could read it and the test failed on a missing key rather than on a wrong clock. Tomorrow in Cairo is always a day
+  // the index carries, so the fixture cannot go stale again.
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + 86400000))
+  const readDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+  const row = { id: 'b1', operator: 'gobus', originAr: 'الجيزة', destinationAr: 'المنصورة', priceTravelDate: day, priceFetchedAt: `${readDay}T01:21:12+02:00` }
+  await writeWebShape(dir, 'bus', day, [row], `${readDay}T01:21:12+02:00`, { key: 'gobus', rows: 1, finished: false })
   const midway = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
-  const set = midway.buses.sets['2026-12-21']
+  const set = midway.buses.sets[day]
   assert.match(set.readStartedAt, /^\d{4}-\d{2}-\d{2}T/, 'the set does not say when the read started')
   // The assertion used to demand `undefined`. It changed on 20 Dec 2026, when a day's two descriptions became one
   // record with a fixed key set: a key that is not known yet is carried empty, not left out, because a missing key
   // is what let trains.sets[day] be read as a day with no `complete`. The question is unchanged - a checkpoint in
   // the middle of a read must not claim the read finished - so it is asked of the value, which is what readers use.
   assert.ok(!set.readFinishedAt, 'a checkpoint in the middle of a read claims the read finished')
-  await writeWebShape(dir, 'bus', '2026-12-21', [row], '2026-12-20T01:39:14+02:00', { key: 'gobus', rows: 1, finished: true })
+  // The finish is the moment the flush finished, not the readAt it is handed: readAt is the moment the process started,
+  // and writing it as the finish is what made the 22 December set claim a window of zero length.
+  await writeWebShape(dir, 'bus', day, [row], `${readDay}T01:39:14+02:00`, { key: 'gobus', rows: 1, finished: true, finishedAt: `${readDay}T02:41:03+02:00` })
   const done = JSON.parse(await readFile(join(dir, 'transport-prices.index.json'), 'utf8'))
-  assert.match(done.buses.sets['2026-12-21'].readFinishedAt, /^\d{4}-\d{2}-\d{2}T/)
+  assert.equal(done.buses.sets[day].readFinishedAt, `${readDay}T02:41:03+02:00`, 'the finish is not the moment the flush finished')
+  assert.notEqual(done.buses.sets[day].readFinishedAt, `${readDay}T01:39:14+02:00`, 'the finish is the readAt, which is the start')
   // The start is the earliest one, not the last write's clock.
-  assert.equal(done.buses.sets['2026-12-21'].readStartedAt, set.readStartedAt)
+  assert.equal(done.buses.sets[day].readStartedAt, set.readStartedAt)
 })
 
 test('the daily job reads the buses, leaves the trains to their own path, and a source that answers is not read as empty', () => {
