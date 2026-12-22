@@ -183,4 +183,7 @@ export const ADMIN_EN_SERVICES = {
   "السجل اتغيّر من نسخة تانية. ألغِ المراجعة وحدّث البيانات، وبعدها اختار السجل من جديد. مسودتك لسه موجودة.": "The record was changed from another copy. Cancel the review, refresh the data, then choose the record again. Your draft is still there.",
   "تعذر إنشاء نسخة تاريخية جديدة. لم يتم تغيير الخدمة.": "Could not create a new historical version. The service was not changed.",
   "بنية حالات الخدمة غير صالحة. لم يتم تغيير الخدمة.": "The service cases structure is invalid. The service was not changed.",
+  "افتح الخدمة": "Open the service",
+  " · {name}": " · {name}",
+  "و{n} خدمة تانية — افتحها بالبحث بالهوية تحت.": "and {n} more — open them with the id search below.",
 }
