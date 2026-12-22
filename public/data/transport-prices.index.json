@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-22T06:40:45.095Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 234,
-     "total": 234,
+     "rows": 244,
+     "total": 244,
      "origins": [
       {
        "origin": "المطار",
@@ -835,6 +835,18 @@
        "origin": "العامريه",
        "file": "bus-1223-super-jet-arab-union-for-land-transport-13.json",
        "rows": 14,
+       "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "مرسي مطروح",
+       "file": "bus-1223-super-jet-arab-union-for-land-transport-14.json",
+       "rows": 3,
+       "operator": "Super Jet (Arab Union for Land Transport)"
+      },
+      {
+       "origin": "بورسعيد",
+       "file": "bus-1223-super-jet-arab-union-for-land-transport-15.json",
+       "rows": 7,
        "operator": "Super Jet (Arab Union for Land Transport)"
       }
      ]
@@ -1166,7 +1178,7 @@
    },
    "2026-12-23": {
     "superjet": {
-     "rows": 234,
+     "rows": 244,
      "at": "2026-12-22T06:40:45.095Z",
      "done": false
     }
@@ -1710,7 +1722,7 @@
    "2026-12-22",
    "2026-12-23"
   ],
-  "total": 1643,
+  "total": 1653,
   "sets": {
    "2026-12-22": {
     "travelDate": "2026-12-22",
@@ -2435,8 +2447,8 @@
     "readStartedAt": "2026-12-22T06:40:45.095Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 234,
-    "total": 234,
+    "rows": 244,
+    "total": 244,
     "origins": [
      {
       "origin": "المطار",
@@ -2514,6 +2526,18 @@
       "origin": "العامريه",
       "file": "bus-1223-super-jet-arab-union-for-land-transport-13.json",
       "rows": 14,
+      "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "مرسي مطروح",
+      "file": "bus-1223-super-jet-arab-union-for-land-transport-14.json",
+      "rows": 3,
+      "operator": "Super Jet (Arab Union for Land Transport)"
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-1223-super-jet-arab-union-for-land-transport-15.json",
+      "rows": 7,
       "operator": "Super Jet (Arab Union for Land Transport)"
      }
     ]
