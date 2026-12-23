@@ -64,13 +64,13 @@ function heavyAccount(tickets) {
   const handler = createAccountHandler({
     fetcher, serviceAccount: () => ({ project_id: 'test' }),
     verifyToken: async () => ({ uid: 'u', email: 'x@example.invalid' }),
-    accessToken: async () => 'offline', cronSecret: () => 'secret',
+    accessToken: async () => 'offline', cronSecret: () => 'secret-0123456789abcdefg',
     nowFn: () => new Date('2026-11-25T00:00:00Z')
   })
   const res = { statusCode: 200, setHeader() {}, status(n) { this.statusCode = n; return this }, json(b) { this.body = b; return this }, end() {} }
   return {
     calls, req, res,
-    run: () => handler({ method: 'POST', body: { action: 'run_deletions' }, headers: { authorization: 'Bearer secret' } }, res),
+    run: () => handler({ method: 'POST', body: { action: 'run_deletions' }, headers: { authorization: 'Bearer secret-0123456789abcdefg' } }, res),
     deletes: () => calls.filter(c => c.body?.writes).flatMap(c => c.body.writes).filter(w => w.delete).length
   }
 }

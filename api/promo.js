@@ -317,6 +317,13 @@ export default async function handler(req, res) {
       // a stolen token), a token released by account deletion can be claimed again (the person paid and Google keeps
       // billing them), and a fresh token cannot name someone else. The account id is asked after the token is read,
       // because a released token still echoes the address that bought it (independent review, W4-1).
+      // The app does not send obfuscatedExternalAccountId yet, so this check passes on every real purchase today: it only
+      // bites once a client starts sending it. The absence is logged on every purchase so the real coverage can be
+      // measured before the check is tightened - refusing the absence now would break people who are paying (decision,
+      // 23 Dec 2026: implement, do not remove).
+      if (!ent.accountId) {
+        console.warn('[play] purchase arrived with no obfuscatedExternalAccountId', { uid: user.uid, productId: ent.productId, token: tokId })
+      }
       if (!mayClaimPlayToken({ tokenOwner, accountId: ent.accountId, uid: user.uid })) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       // An upgrade, downgrade or resubscribe issues a new token linked to the one it replaces. The link is the
       // same subscription, so it cannot move to a second account, and the replaced token is marked as replaced.

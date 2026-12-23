@@ -37,7 +37,7 @@ const cronRequest = () => ({ method: 'POST', headers: { authorization: `Bearer $
 const fakeRes = () => { const r = { code: 0, body: null, headers: {} }; r.status = code => { r.code = code; return r }; r.json = body => { r.body = body; return r }; r.setHeader = (k, v) => { r.headers[k] = v; return r }; r.end = () => r; return r }
 
 test('a switch that reads stopped stops the scheduled run too', async () => {
-  process.env.CRON_SECRET = 'test-cron-secret'
+  process.env.CRON_SECRET = 'test-cron-secret-0123456789abcdefg'
   const res = fakeRes()
   await handler(cronRequest(), res, { jobDisabledBySettings: async () => true })
   assert.equal(res.code, 409)
@@ -45,7 +45,7 @@ test('a switch that reads stopped stops the scheduled run too', async () => {
 })
 
 test('an enabled switch lets the scheduled run through', async () => {
-  process.env.CRON_SECRET = 'test-cron-secret'
+  process.env.CRON_SECRET = 'test-cron-secret-0123456789abcdefg'
   const res = fakeRes()
   await handler(cronRequest(), res, { jobDisabledBySettings: async () => false })
   assert.equal(res.code, 200)
@@ -53,7 +53,7 @@ test('an enabled switch lets the scheduled run through', async () => {
 })
 
 test('a settings document we cannot read lets the scheduled run through', async () => {
-  process.env.CRON_SECRET = 'test-cron-secret'
+  process.env.CRON_SECRET = 'test-cron-secret-0123456789abcdefg'
   const res = fakeRes()
   const unreadable = jobId => jobDisabledBySettings(jobId, { project_id: 'test', client_email: 'test@example.test', private_key: 'not-a-real-key' })
   await handler(cronRequest(), res, { jobDisabledBySettings: unreadable })

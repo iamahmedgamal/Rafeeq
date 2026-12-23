@@ -31,7 +31,7 @@ test('the automation handler imports no catalog or audit module at module scope'
 })
 
 test('a scheduled data_watchdog answers 200 from the build report, with no catalog work in the request', async () => {
-  process.env.CRON_SECRET = 'test-cron-secret'
+  process.env.CRON_SECRET = 'test-cron-secret-0123456789abcdefg'
   delete process.env.FIREBASE_SERVICE_ACCOUNT
   const res = fakeRes()
   await handler(

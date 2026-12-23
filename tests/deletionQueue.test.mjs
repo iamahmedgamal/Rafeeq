@@ -29,7 +29,7 @@ function harness() {
   const handler = createAccountHandler({
     fetcher, serviceAccount: () => ({ project_id: 'test' }),
     verifyToken: async () => ({ uid: 'u', email: 'a@b.c' }), accessToken: async () => 'offline',
-    requireStaffFn: async () => ({ ok: true, email: 'staff@x.y' }), cronSecret: () => 'secret',
+    requireStaffFn: async () => ({ ok: true, email: 'staff@x.y' }), cronSecret: () => 'secret-0123456789abcdefg',
     nowFn: () => new Date('2026-12-12T00:00:00Z')
   })
   const call = async (body, headers = {}) => {
@@ -74,7 +74,7 @@ test('admin list shows the queue; run_deletions before due only reminds inside t
   await h.call({ action: 'request_deletion', confirm: true })
   const list = await h.call({ action: 'admin_list_deletions' })
   assert.equal(list.body.requests.length, 1)
-  const run = await h.call({ action: 'run_deletions' }, { authorization: 'Bearer secret' })
+  const run = await h.call({ action: 'run_deletions' }, { authorization: 'Bearer secret-0123456789abcdefg' })
   assert.equal(run.body.executed, 0)
   assert.equal(run.body.reminded, 0)
 })
@@ -110,7 +110,7 @@ test('an anonymous session cannot use the deletion queue', async () => {
     verifyToken: async () => ({ uid: 'anon1', email: '', isAnonymous: true }),
     accessToken: async () => 'offline',
     requireStaffFn: async () => ({ ok: false, status: 403 }),
-    cronSecret: () => 'secret',
+    cronSecret: () => 'secret-0123456789abcdefg',
     nowFn: () => new Date('2026-12-12T00:00:00Z')
   })
   for (const body of [

@@ -9,7 +9,7 @@ const document=(id,fields)=>({name:'projects/fictional/databases/(default)/docum
 const call=async(headers={authorization:'Bearer sample'})=>{const res={code:200,status(n){this.code=n;return this},json(value){this.value=value;return this},setHeader(){},end(){}};await handler({method:'POST',headers,body:{action:'run_job',jobId:'school_sync'}},res);return res}
 test('actual handler enforces school permission, manual-only scope, bounded comparison and redacted history',async()=>{
  const old=process.env.FIREBASE_SERVICE_ACCOUNT,oldCron=process.env.CRON_SECRET
- process.env.FIREBASE_SERVICE_ACCOUNT=JSON.stringify({project_id:'fictional',client_email:'local@test.invalid',private_key:sa});process.env.CRON_SECRET='synthetic-cron'
+ process.env.FIREBASE_SERVICE_ACCOUNT=JSON.stringify({project_id:'fictional',client_email:'local@test.invalid',private_key:sa});process.env.CRON_SECRET='synthetic-cron-0123456789abcdef'
  let permission=false,unavailable=false;const calls=[]
  globalThis.fetch=async(url,init={})=>{
   calls.push({url:String(url),...init})

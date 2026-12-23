@@ -17,7 +17,10 @@ test('the tickets scope is "not closed", so a status added tomorrow still counts
 
 test('the retry job answers to CRON_SECRET and to nobody else', () => {
   assert.ok(ack.length > 0, 'the play_ack_retry branch must exist')
-  assert.match(ack, /if \(!cronSecret \|\| req\.headers\.authorization !== `Bearer \$\{cronSecret\}`\) return res\.status\(401\)/)
+  // 23 Dec 2026: this used to pin the `!==` comparison, which is the defect the money path review found - the same
+  // secret is compared in constant time by secretMatches everywhere else. The guarantee is the one asserted now.
+  assert.match(ack, /if \(!secretMatches\(req\.headers\.authorization, cronSecret\)\) return res\.status\(401\)/)
+  assert.doesNotMatch(ack, /authorization !== `Bearer/, 'the secret is compared with !== again')
   // It runs before the first verifyUserToken, so no user token can reach it.
   assert.ok(promo.indexOf("if (action === 'play_ack_retry')") < promo.indexOf('const user = await verifyUserToken(req)'))
 })
