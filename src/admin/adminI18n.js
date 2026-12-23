@@ -52,6 +52,9 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+  'الفلتر على {provider} — {rows} من {loaded} صف محمّل. مفيش حساب بالطريقة دي في اللي اتحمّل لحد دلوقتي.': 'The filter is on {provider} - {rows} of {loaded} loaded rows. No account with that method is in what has been loaded so far.',
+  'اعرض كل طرق التسجيل': 'Show every sign-in method',
+
   // Overview and users, 23 Dec 2026: the tile that counted the latest release as if it were a yes/no, and the count line
   // that mixed a share of the loaded rows with a whole-collection counter.
   'فتحوا على آخر إصدار منشور': 'Opened on the latest published release',

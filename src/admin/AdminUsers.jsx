@@ -61,9 +61,11 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   // flipped it back to «الكل» on 15 Dec on the argument that a filter applied on open hides the rest of the records;
   // the owner asked for Google, so Google is the default and the test that records his words pins it. The count line
   // still prints the slice and the server total whatever the filter is, and «شوف الكل» drops the filter in one press.
-  // 23 Dec 2026: the screen opened on «حسابات Google بس», so a dashboard with 1,261 accounts showed an empty table until
-  // the admin found the filter. It opens on every method; the filter is a choice the admin makes, not a default.
-  const [prov, setProv] = useState('all')
+  // The default view is Google, in Ahmed's own words on 9 Dec 2026: «انا عايز الديفولت هو جوجل يظهرلي بدال كله، يعني كل
+  // اللي مسجل بجوجل يظهرلي هنا». The 23 Dec review found a first-time admin staring at «مفيش صف مطابق» beside 1,261
+  // accounts, so the screen answers that without touching the default: a banner over the table names the filter, how
+  // many rows it matched in what is loaded, and offers one button back to every method.
+  const [prov, setProv] = useState('google.com')
   // A provider filter that counts the first page only would print «6 من 50» and read as 12% of the population. While a
   // provider is selected the screen pages the rest in by itself, up to a guard, so the number under the toolbar is a
   // count over every loaded record; until it finishes, the line says pages are still missing.
@@ -167,6 +169,9 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         </div>
 {prov !== 'all' && <p data-testid="users-count-line" className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300"><span>{at('{provider} — من الصفوف المحمّلة ({loaded} صف): {rows}{share}{more}',{provider:at(PROVIDER_LABELS[prov]||prov),loaded:fmtNum(rows.length),rows:fmtNum(provRows),share:rows.length?at(' · {share}% من المحمّل',{share:fmtNum(Math.round((provRows/rows.length)*100))}):'',more:usersPage.done?'':at(' · لسه فيه صفحات مش محمّلة')})}{providerServerCount!=null?at(' · على الخادم: {n} حساب بالطريقة دي',{n:fmtNum(providerServerCount)}):''}{Number.isFinite(d.st?.usersTotal)?at(' · إجمالي الحسابات على الخادم (كل الطرق): {n}',{n:fmtNum(d.st.usersTotal)}):at(' · إجمالي الحسابات على الخادم مش متاح دلوقتي')}</span><Button variant="ghost" onClick={() => setProv('all')}>{at(at('شوف الكل'))}</Button></p>}
         {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{at(sourceMessage(d.recordsError))}</p>}
+        {/* 23 Dec 2026: an empty table under a filter looks like an empty account list. This says which filter is on, how
+            many rows it matched out of what is loaded, and gives one button back to every sign-in method. */}
+        {prov !== 'all' && !loading && provRows === 0 && <div role="status" data-testid="users-filter-banner" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200"><span>{at('الفلتر على {provider} — {rows} من {loaded} صف محمّل. مفيش حساب بالطريقة دي في اللي اتحمّل لحد دلوقتي.',{provider:at(PROVIDER_LABELS[prov]||prov),rows:fmtNum(provRows),loaded:fmtNum(rows.length)})}</span><Button size="sm" onClick={() => setProv('all')}>{at('اعرض كل طرق التسجيل')}</Button></div>}
         {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">{at(at('ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.'))}</p> : <DataTable lang={lang} label={at('جدول المستخدمين')} columns={columns} rows={filtered} loading={loading && !loadedUsers} empty={!loading && emptyCopy ? <Empty title={emptyCopy.title} body={emptyCopy.body} /> : undefined} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">

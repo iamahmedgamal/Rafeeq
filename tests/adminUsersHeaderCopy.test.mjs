@@ -15,19 +15,17 @@ test('the row column is not called a user when a guest sits in it', () => {
   assert.ok(users.includes("key: 'displayName', label: at('الحساب')"), 'the column is labelled as an account record')
 })
 
-// 2026-12-09: the screen used to open on every provider, with a comment arguing that starting filtered would make a
-// handful of Google accounts read as the whole population. Ahmed asked for Google to be the default view, so the
-// default changed and the comment went with it - a comment describing a default the screen no longer has is read as
-// the truth by the next person. What carries the limit is a number on the screen: how many rows sit inside how many
+// 2026-12-09, in Ahmed's own words: «انا عايز الديفولت هو جوجل يظهرلي بدال كله، يعني كل اللي مسجل بجوجل يظهرلي هنا».
+// The screen opens on Google. What carries the limit is a number on the screen: how many rows sit inside how many
 // loaded rows, plus the server's total, printed on every render whatever the filter is.
 //
 // 23 Dec 2026, review of the dashboard as a first-time admin: opening on «حسابات Google بس» left the table saying «مفيش
-// صف مطابق في المحمّل» while the server held 1,261 accounts, and the reader had no way to know the screen was filtered.
-// The instruction was to open on every sign-in method and let the filter be a choice. The rule above is unchanged: the
-// numbers still say how much of the loaded rows and of the server the filtered view covers.
-test('the users screen opens on every sign-in method and says what a filter covers', () => {
-  assert.ok(users.includes("const [prov, setProv] = useState('all')"), 'the provider filter opens on every sign-in method (23 Dec 2026 review)')
-  assert.ok(!users.includes("const [prov, setProv] = useState('google.com')"), 'the Google-only default that hid 1,261 accounts does not come back')
+// صف مطابق في المحمّل» while the server held 1,261 accounts. The default is the owner's and stays; the screen now says
+// which filter is on and offers one button back to every method.
+test('the users screen opens on Google, and says so when the filter matches nothing', () => {
+  assert.ok(users.includes("const [prov, setProv] = useState('google.com')"), 'the provider filter opens on Google, the default Ahmed set on 9 Dec 2026')
+  assert.ok(users.includes('users-filter-banner'), 'an empty filtered table carries a banner naming the filter')
+  assert.ok(users.includes("at('اعرض كل طرق التسجيل')"), 'and one button back to every sign-in method')
   assert.ok(!users.includes('Opens on everyone'), 'the comment that argued for the old default is gone')
   assert.ok(users.includes('<option value="all">{at(at(\'كل طرق التسجيل\'))}</option>'), 'every provider is still one click away')
   const line = users.split('\n').find(row => row.includes('users-count-line')) || ''
