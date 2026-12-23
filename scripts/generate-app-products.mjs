@@ -268,26 +268,33 @@ if (items.length > LIMITS.rows) over.push(`rows ${items.length} > ${LIMITS.rows}
 if (manifest.bytes > LIMITS.bytes) over.push(`bytes ${manifest.bytes} > ${LIMITS.bytes}`)
 if (manifest.largestRowBytes > LIMITS.rowBytes) over.push(`largest row ${manifest.largestRowBytes} > ${LIMITS.rowBytes}`)
 
-if (CHECK) {
-  const current = fs.existsSync(path.join(root, OUT)) ? fs.readFileSync(path.join(root, OUT), 'utf8') : ''
-  const same = current === body
-  console.log(`${same ? 'app products ok' : 'APP PRODUCTS STALE'}: ${items.length} rows · ${manifest.bytes} bytes · ${manifest.sha256.slice(0, 12)}`)
-  for (const line of over) console.log('  over the app limit: ' + line)
-  process.exit(same && !over.length ? 0 : 1)
+// Nothing below runs when this file is imported: tests/productNameIsNotACode20261221.test.mjs imports isCodeLike, and
+// the import itself used to rewrite public/data/products.json and its manifest from whatever sources that clone had.
+// That is how a commit carried 7866 raw rows instead of 14273 (23 Dec 2026). The generation above still computes in
+// memory; the writing, and the --check exit, are the script's own and happen only when it is run.
+const isMain = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (isMain) {
+  if (CHECK) {
+    const current = fs.existsSync(path.join(root, OUT)) ? fs.readFileSync(path.join(root, OUT), 'utf8') : ''
+    const same = current === body
+    console.log(`${same ? 'app products ok' : 'APP PRODUCTS STALE'}: ${items.length} rows · ${manifest.bytes} bytes · ${manifest.sha256.slice(0, 12)}`)
+    for (const line of over) console.log('  over the app limit: ' + line)
+    process.exit(same && !over.length ? 0 : 1)
+  }
+
+  fs.mkdirSync(path.dirname(path.join(root, OUT)), { recursive: true })
+  fs.writeFileSync(path.join(root, OUT), body)
+  fs.writeFileSync(path.join(root, manifestPath), JSON.stringify(manifest, null, 2) + '\n')
+
+  console.log(`wrote ${OUT}`)
+  console.log(`  rows            : ${items.length} (from ${raw} raw rows, ${byKey.size} distinct barcodes)`)
+  console.log(`  listed/reviewed : ${counts.listed} / ${counts.reviewed} / unlisted ${counts.unlisted}`)
+  console.log(`  verdict basis   : source ${basis.source} · decision ${basis.decision}`)
+  console.log(`  bytes           : ${manifest.bytes} · largest row ${manifest.largestRowBytes}`)
+  console.log(`  brand records   : ${brandRecords} rows keyed by name, identity 'brand'`)
+  console.log(`  images          : ours ${imageCounts.own} · open food facts ${imageCounts.off} · none ${imageCounts.none} (${ownImages.size} files on disk)`)
+  console.log(`  demoted         : ${demoted} listed rows had no https page and became unlisted`)
+  console.log(`  sha256          : ${manifest.sha256}`)
+  for (const line of over) console.log(`  OVER THE APP LIMIT: ${line}`)
+  for (const s of manifest.generatedFrom) console.log(`  from ${s.source}: ${s.rows} rows, sha256 ${s.sha256}`)
 }
-
-fs.mkdirSync(path.dirname(path.join(root, OUT)), { recursive: true })
-fs.writeFileSync(path.join(root, OUT), body)
-fs.writeFileSync(path.join(root, manifestPath), JSON.stringify(manifest, null, 2) + '\n')
-
-console.log(`wrote ${OUT}`)
-console.log(`  rows            : ${items.length} (from ${raw} raw rows, ${byKey.size} distinct barcodes)`)
-console.log(`  listed/reviewed : ${counts.listed} / ${counts.reviewed} / unlisted ${counts.unlisted}`)
-console.log(`  verdict basis   : source ${basis.source} · decision ${basis.decision}`)
-console.log(`  bytes           : ${manifest.bytes} · largest row ${manifest.largestRowBytes}`)
-console.log(`  brand records   : ${brandRecords} rows keyed by name, identity 'brand'`)
-console.log(`  images          : ours ${imageCounts.own} · open food facts ${imageCounts.off} · none ${imageCounts.none} (${ownImages.size} files on disk)`)
-console.log(`  demoted         : ${demoted} listed rows had no https page and became unlisted`)
-console.log(`  sha256          : ${manifest.sha256}`)
-for (const line of over) console.log(`  OVER THE APP LIMIT: ${line}`)
-for (const s of manifest.generatedFrom) console.log(`  from ${s.source}: ${s.rows} rows, sha256 ${s.sha256}`)
