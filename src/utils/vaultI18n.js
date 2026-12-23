@@ -319,7 +319,7 @@ export const EN_VAULT = {
   "الاسترجاع مابيغيّرش حسابك: مفيش باسورد بيتحط ومفيش إيميل بيتبعت. بعد ما تتأكد، بتحط رقم سري جديد على الجهاز، ومستنداتك تفضل زي ما هي.": "Recovery does not change your account: no password is set and no email is sent. Once you are confirmed, you set a new PIN on this device and your documents stay exactly as they are.",
   "رقم سري جديد": "A new PIN",
   "مفيش": "None",
-  "محاولات غلط كتير. استنى {seconds} ثانية وجرّب تاني.": "Too many wrong attempts. Wait {seconds} seconds and try again.",
+  "محاولات غلط كتير. استنى {seconds} ثانية وجرّب تاني.": "Too many wrong tries. Wait {seconds} seconds and try again.",
   "مفيش نسخة استرجاع على الحساب ده. الخزنة زي ما هي.": "This account has no recovery copy. The vault is untouched.",
   "سجّل دخول بالحساب صاحب الخزنة الأول.": "Sign in with the account that owns the vault first.",
   "فيه مستند مش قابل للفتح بالمفتاح المسترجع، فمفيش حاجة اتغيرت. جرّب استعادة النسخة من درايف.": "A document would not open with the recovered key, so nothing was changed. Try restoring the copy from Drive.",
