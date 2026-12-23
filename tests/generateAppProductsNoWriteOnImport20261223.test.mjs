@@ -6,7 +6,7 @@
 // checked for absence.
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -29,13 +29,33 @@ test('importing the generator writes nothing', () => {
   } finally { clean() }
 })
 
+// A source that is missing has to stop the run: the generator used to skip it and write a smaller catalogue, which is
+// how 14273 raw rows became 7866 and reached a commit (23 Dec 2026). A warning nobody reads is what allowed that.
+test('a missing source stops the run and names the file it expected', () => {
+  const empty = mkdtempSync(join(tmpdir(), 'rafeeq-products-missing-'))
+  try {
+    const run = spawnSync('node', [join(root, 'scripts/generate-app-products.mjs'), '--check'], {
+      cwd: root, encoding: 'utf8', timeout: 60000, env: { ...process.env, RAFEEQ_APP_DATA: empty }
+    })
+    assert.equal(run.status, 2, 'a partial set of sources is a refusal, not a smaller catalogue')
+    assert.match(run.stderr, /missing source: app assets productsOffEgypt\.json/)
+    assert.match(run.stderr, /expected at: .*productsOffEgypt\.json/)
+    assert.match(run.stderr, /app assets productsOffEgypt622\.json/)
+  } finally { rmSync(empty, { recursive: true, force: true }) }
+})
+
 test('running it still does the work, so the guard did not switch the generator off', () => {
-  // --check runs the same tail without writing: it compares against the committed file. This clone has fewer sources
-  // than the one the file was generated on, so it reports STALE and exits 1; either answer proves the tail ran.
-  const run = spawnSync('node', [join(root, 'scripts/generate-app-products.mjs'), '--check'], { cwd: root, encoding: 'utf8', timeout: 60000 })
-  // The generator prints «app products ok» in lowercase when the file is in step and «APP PRODUCTS STALE» in capitals
-  // when it is not. The first version of this test matched only the capitals, so it was green exactly when the tree was
-  // out of date and red on a complete clone (independent review, 23 Dec). The case is not the meaning.
-  assert.match(run.stdout, /app products (ok|STALE): \d+ rows/i, 'the generator ran and reported its own result')
-  assert.ok([0, 1].includes(run.status), 'and exited on its own terms: ' + run.status)
+  // --check runs the same tail without writing. The two app sources are stubbed as empty arrays so this test does not
+  // depend on the machine: the point is that the tail runs and reports its own result, not how many rows it found.
+  const data = mkdtempSync(join(tmpdir(), 'rafeeq-products-data-'))
+  for (const name of ['productsOffEgypt.json', 'productsOffEgypt622.json']) writeFileSync(join(data, name), '[]')
+  try {
+    const run = spawnSync('node', [join(root, 'scripts/generate-app-products.mjs'), '--check'], {
+      cwd: root, encoding: 'utf8', timeout: 60000, env: { ...process.env, RAFEEQ_APP_DATA: data }
+    })
+    // «app products ok» in lowercase when the file is in step, «APP PRODUCTS STALE» in capitals when it is not: the
+    // case is not the meaning, and the first version of this assertion matched only the capitals (23 Dec).
+    assert.match(run.stdout, /app products (ok|STALE): \d+ rows/i, 'the generator ran and reported its own result')
+    assert.ok([0, 1].includes(run.status), 'and exited on its own terms: ' + run.status)
+  } finally { rmSync(data, { recursive: true, force: true }) }
 })

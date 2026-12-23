@@ -79,9 +79,13 @@ for (const name of webFiles) {
   const file = path.join(root, 'src/data', name)
   sources.push({ label: `src/data/${name}`, rows: readJson(file), hash: sha(file) })
 }
+// A source that is not there is not a smaller catalogue, it is a catalogue nobody can vouch for: 14273 raw rows became
+// 7866 when two app sources were missing and the generator skipped them without a word (23 Dec 2026). Missing inputs
+// are collected here and stop the run below, where stopping is safe - an import must stay silent.
+const missingSources = []
 for (const name of appFiles) {
   const file = path.join(APP_DATA, name)
-  if (!fs.existsSync(file)) continue
+  if (!fs.existsSync(file)) { missingSources.push({ label: `app assets ${name}`, file }); continue }
   sources.push({ label: `app assets ${name}`, rows: readJson(file), hash: sha(file) })
 }
 
@@ -274,6 +278,14 @@ if (manifest.largestRowBytes > LIMITS.rowBytes) over.push(`largest row ${manifes
 // memory; the writing, and the --check exit, are the script's own and happen only when it is run.
 const isMain = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
+  if (missingSources.length) {
+    for (const source of missingSources) {
+      console.error(`missing source: ${source.label}`)
+      console.error(`  expected at: ${source.file}`)
+    }
+    console.error(`The catalogue is not generated from a partial set of sources. Set RAFEEQ_APP_DATA to the app's assets/data directory (currently ${APP_DATA}).`)
+    process.exit(2)
+  }
   if (CHECK) {
     const current = fs.existsSync(path.join(root, OUT)) ? fs.readFileSync(path.join(root, OUT), 'utf8') : ''
     const same = current === body
