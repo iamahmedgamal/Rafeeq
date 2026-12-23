@@ -563,6 +563,7 @@ const EN_UI = {
   'مرجع مطابق': 'Matching reference',
   // Travel screen
   'إعادة المحاولة': 'Try again',
+  'آخر قراية للأسعار دي كانت قبل {hours} ساعة، فالأرقام مش النهاردة. راجعها قبل ما تعتمد عليها.': 'These prices were last read {hours} hours ago, so the numbers are not today’s. Check them before you rely on them.',
   'لسه مفيش حاجة هنا.': 'Nothing here yet.',
   'تعذر إتمام الطلب': 'Could not complete the request',
   'أسعار الصرف مقابل الجنيه المصري': 'Exchange rates against the Egyptian pound',

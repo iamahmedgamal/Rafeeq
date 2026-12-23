@@ -215,6 +215,17 @@ export function refreshIndexNotes(index) {
   for (const [key, day] of Object.entries(DAY_SCOPED_NOTES)) if (!heldDays.has(day)) delete meta[key];
   meta.trainsNote =
     `قطارات: ${trainText}. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيوصف أحدث يوم محمول (${meta.travelDateTrains}).`;
+  // 23 Dec 2026: the refresh can stop without an error - a missed dispatch, a dead scheduler - and until now the only
+  // sign was a day that stayed the same. This is the sign in the product: the moment the last read finished, taken from
+  // the sets themselves (never typed), so a screen can say "these numbers are 27 hours old" instead of showing an old
+  // day as if it were today's.
+  const readStamps = [
+    ...busDays.map(day => index?.buses?.sets?.[day]?.readFinishedAt),
+    ...trainDays.map(day => index?.meta?.sets?.trainsByDate?.[day]?.readFinishedAt),
+  ].map(value => Date.parse(String(value || ''))).filter(Number.isFinite)
+  // The sets carry their stamps in two formats (one with a Z, one with +00:00), so the newest is the largest instant,
+  // written back as one ISO string rather than whichever string sorts last.
+  meta.readFinishedAt = readStamps.length ? new Date(Math.max(...readStamps)).toISOString() : '';
   if (index.buses && index.buses.note) {
     index.buses.note =
       `one bus set per travel date (${busText}), each carrying its own origins and files; a row never appears under a ` +

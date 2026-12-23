@@ -3,7 +3,7 @@ import { getSavedLang } from '../utils/i18nData'
 import { trEn } from '../utils/i18nContent'
 import {orderPriceRows, routePriceLabel} from '../utils/routePrice'
 import IndependenceBanner from './IndependenceBanner'
-import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportPriceDates'
+import {priceDatesFor,priceSets,readAgeHours,readIsStale,readRange,snapshotKey} from '../utils/transportPriceDates'
 import {loadTransportIndex,TRANSPORT_FETCH_TIMEOUT_MS,TRANSPORT_MAX_BYTES} from '../utils/transportIndexSource'
 import {arDate} from '../utils/dateFormat.js'
 import busOperators from '../data/transportOperators.json'
@@ -174,6 +174,9 @@ export default function TransportPrices({kind}){
     {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">{ts('القائمة ما اتحمّلتش. جرّب تاني.')}</p>}
       {/* A day whose rows are not on the site yet says so: the screen keeps working, it just has nothing for that day
           instead of falling over on a missing file. */}
+      {/* The refresh can stop without an error: a missed dispatch, a dead scheduler. A file that is more than a day old
+          must say so on the screen instead of showing yesterday's numbers as today's (Ahmed, 23 Dec 2026). */}
+      {readIsStale(index)&&<p role="status" data-testid="transport-stale-read" className="mt-2 rounded-xl bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{ts('آخر قراية للأسعار دي كانت قبل {hours} ساعة، فالأرقام مش النهاردة. راجعها قبل ما تعتمد عليها.',{hours:Math.floor(readAgeHours(index)||0)})}</p>}
       {rowsErr&&dates&&dates.travelDate&&<p role="status" className="mt-2 text-amber-800 dark:text-amber-200">{ts('داتا يوم {date} مش متاحة دلوقتي — جرّب يوم تاني من «يوم السفر».',{date:arDate(dates.travelDate)})}</p>}
     {!index&&!err&&<p role="status" className="mt-2 text-slate-500">{ts('جاري التحميل…')}</p>}
     {index&&<div className="mt-2 space-y-2">
