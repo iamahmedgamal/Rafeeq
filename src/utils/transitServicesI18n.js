@@ -1288,6 +1288,12 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "حاسبة تكلفة التذاكر (": "Ticket cost calculator (",
   "خدمة مرجعية — مفيش ورق بيتقدم فيها": "Reference service — no documents are submitted for it",
   "خطوات التنفيذ — المصدر بالعربية": "Steps — Arabic source",
+  // The service page's conditions section and the request-details card (native, 23 Dec): the app had English for both
+  // and the web dictionary did not, so an English visitor read Arabic there. The third is the Arabic-source label above
+  // that section; its siblings are all "<label> — Arabic source", so it follows them word for word.
+  "شروط لازم تعرفها": "Conditions you should know",
+  "بيانات الطلب": "Request details",
+  "الشروط — المصدر بالعربية": "Conditions — Arabic source",
   "دليل المسارات المسجّلة": "Guide to the recorded routes",
   "دليل المواقف الكبرى والميكروباصات (": "Guide to the main stands and microbuses (",
   "راجع الجهة قبل التحرك للتشغيل الحالي.": "Check with the office before you go about the current service.",
