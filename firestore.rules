@@ -512,11 +512,6 @@ service cloud.firestore {
         // 22 Dec 2026: the shared-family feature is frozen, so no new dose is written for a child. Existing rows stay
         // readable to the family that wrote them; nothing is deleted and nothing new is created.
         allow create: if false;
-        // a dose is always logged under the caller's own uid (no impersonating another caregiver)
-        allow create: if isFamilyMember(fid) && familyHasPro(fid)
-          && request.resource.data.administeredByUid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['childId','childName','medId','medName','prescribedDose','actualDose','administeredAt','administeredByUid','administeredByRole','notes','overrideDuplicate'])
-          && str(request.resource.data.get('notes', ''), 500);
         allow update, delete: if false;
       }
       match /audit/{aid} {
