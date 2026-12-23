@@ -21,8 +21,11 @@
 name: transport daily
 
 on:
-  schedule:
-    - cron: '30 0 * * *'
+  # No schedule: this repo's scheduler delivers hours late. The 00:30 UTC run of 23 December 2026 arrived at
+  # 06:24 UTC - five hours and fifty-four minutes late - which put the day's data on the site around 10:00 Cairo,
+  # after people had opened the app. The dispatch is now made on time from outside (a wake at 00:35Z and 22:35Z
+  # that runs this workflow by workflow_dispatch), so a delayed schedule would only add a duplicate run for the
+  # same night. workflow_dispatch stays: it is how the dispatch arrives.
   workflow_dispatch:
 
 permissions:

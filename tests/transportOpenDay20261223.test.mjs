@@ -39,8 +39,10 @@ test('it is idempotent: a second run on the same file writes nothing', () => {
 
 test('the workflow runs at 00:01 Cairo, under the transport lock, and publishes only the index', () => {
   const wf = read('.github/workflows/transport-open-day.yml')
-  // 00:01 in Cairo is 22:01 UTC, so the cron fires the evening before in UTC terms.
-  assert.match(wf, /cron: '1 22 \* \* \*'/)
+  // 23 Dec 2026: this used to require the 22:01 UTC cron. The repo's scheduler delivers hours late, and the dispatch is
+  // now made from outside at 22:35Z, so the cron is gone on purpose: a late run would race the on-time one.
+  assert.doesNotMatch(wf, /^\s{2}schedule:/m, 'a schedule is back on a workflow that is dispatched on time')
+  assert.match(wf, /workflow_dispatch:/, 'nothing can start it')
   assert.match(wf, /group: transport-refresh/)
   assert.match(wf, /node scripts\/refresh-index-scalars\.mjs/)
   assert.match(wf, /node scripts\/check-transport-snapshot\.mjs/)

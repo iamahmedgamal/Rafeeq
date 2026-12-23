@@ -10,10 +10,13 @@ const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 const daily = read('.github/workflows/transport-daily.yml')
 const steps = daily.split('\n').filter(line => !line.trim().startsWith('#')).join('\n')
 
-test('the night job runs on a clock, and only on that clock or by hand', () => {
-  assert.match(daily, /^on:\n  schedule:/m)
-  assert.match(daily, /cron: '30 0 \* \* \*'/, 'the clock is 00:30 UTC, before the Cairo morning')
-  assert.match(daily, /workflow_dispatch:/, 'a person cannot start it when the clock is late')
+test('the night job runs by hand, on time, and not on a clock this repo cannot keep', () => {
+  // 23 Dec 2026: the schedule that this test used to require delivered its 00:30 UTC run at 06:24 UTC - five hours and
+  // fifty-four minutes late - so the day's data landed around 10:00 Cairo, after people had opened the app. The
+  // dispatch is now made on time from outside (a wake at 00:35Z that calls this workflow), and a delayed schedule would
+  // only add a second run for the same night. So: dispatch only, and no other trigger.
+  assert.doesNotMatch(daily, /^\s{2}schedule:/m, 'a schedule is back on a workflow this repo dispatches on time')
+  assert.match(daily, /workflow_dispatch:/, 'nothing can start it')
   assert.doesNotMatch(daily, /^\s{2}(push|pull_request|release):/m, 'it also fires on an event nobody asked for')
 })
 
