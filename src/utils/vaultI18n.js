@@ -349,8 +349,6 @@ export const EN_VAULT = {
   'خليها بالرقم السري بس': 'Keep PIN-only protection',
   'مقدرتش أحفظ الرقم السري الجديد. جرّب تاني.': 'Could not save the new PIN. Try again.',
   // 23 Dec 2026: the app's vault screen, added by the native pass.
-  'محاولات خاطئة كتير. استنى {seconds} ثانية وجرّب تاني.': 'Too many wrong attempts. Wait {seconds} seconds and try again.',
-  'مقدرتش أحفظ الباسورد الجديد. جرّب تاني.': 'Could not save the new PIN. Try again.',
 }
 
 export function vaultText(lang, ar, values = {}) {
