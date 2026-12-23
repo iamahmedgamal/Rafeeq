@@ -1,6 +1,6 @@
 import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
 import { arDateTime, arDate } from '../utils/dateFormat'
-import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_IMAGE_BYTES, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
+import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_BYTES, MAX_RECEIPT_IMAGE_BYTES, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { getProPlans, PLAN_PRICES, PLAY_PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
@@ -72,7 +72,9 @@ function compressReceiptImage(file) {
 async function readReceipt(file, lang = 'ar') {
   const en = lang === 'en'
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
-    if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error(en ? 'The PDF is larger than 1 MB. Compress it and try again.' : 'حجم ملف الـPDF أكبر من 1 ميجا. صغّره وجرّب تاني.')
+    // The number is the one the store allows, not a round one: a PDF at "1 MB" was accepted by the screen and refused
+    // by the database, and the person saw a "try again" that could never work (23 Dec 2026).
+    if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error(en ? `The PDF is larger than ${Math.round(MAX_RECEIPT_PDF_BYTES / 1024)} KB. Compress it and try again.` : `حجم ملف الـPDF أكبر من ${Math.round(MAX_RECEIPT_PDF_BYTES / 1024)} كيلو. صغّره وجرّب تاني.`)
     const bytes = new Uint8Array(await file.arrayBuffer())
     let binary = ''
     for (const chunk of bytes) binary += String.fromCharCode(chunk)
@@ -89,7 +91,7 @@ async function readReceipt(file, lang = 'ar') {
   if (!data) throw new Error(en ? 'The receipt could not be read. Try another photo or a PDF.' : 'الإيصال ما اتقراش. جرّب صورة تانية أو PDF.')
   if (!isReceiptImage(data)) {
     const kb = Math.round(data.length / 1024)
-    throw new Error(en ? `After shrinking it the receipt is still ${kb} KB, over the limit. Crop the part that shows the transfer and try again.` : `بعد الضغط الإيصال لسه ${kb} كيلو، أكبر من السقف. اقصّ الجزء اللي فيه التحويل وجرّب تاني.`)
+    throw new Error(en ? `After shrinking it the receipt is still ${kb} KB, over the ${Math.round(MAX_RECEIPT_BYTES / 1024)} KB limit. Crop the part that shows the transfer and try again.` : `بعد الضغط الإيصال لسه ${kb} كيلو، أكبر من السقف ${Math.round(MAX_RECEIPT_BYTES / 1024)} كيلو. اقصّ الجزء اللي فيه التحويل وجرّب تاني.`)
   }
   return data
 }

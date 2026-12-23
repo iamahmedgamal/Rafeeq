@@ -92,6 +92,12 @@ export async function savePaymentSubmission({ base, headers, proof, fetcher = fe
     return { status: 200, requestId }
   }
   const failure = await written.json().catch(() => ({}))
+  // The store refuses a document over its size cap with 400 INVALID_ARGUMENT. That used to fall through to the 503
+  // "try again", so an oversized receipt asked the person to repeat a step that could never succeed. It is a 413 now,
+  // and it says which part is too big (23 Dec 2026).
+  if (written.status === 400 && /maximum allowed size|too large|exceeds/i.test(String(failure?.error?.message || ''))) {
+    return { status: 413, error: 'الإيصال أكبر من الحجم اللي بنقدر نحفظه. اقصّ الجزء اللي فيه التحويل أو صغّر الصورة وجرّب تاني.' }
+  }
   if (written.status === 409 || ['ALREADY_EXISTS', 'FAILED_PRECONDITION', 'ABORTED'].includes(failure.error?.status)) {
     return (await previousRequest()) || unavailable
   }

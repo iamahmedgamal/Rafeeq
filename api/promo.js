@@ -722,7 +722,14 @@ export default async function handler(req, res) {
         if (Array.isArray(cur.replies)&&cur.replies.length>=10) return res.status(409).json({error:'الطلب وصل للحد الأقصى من جولات الاستكمال.'})
         patch.infoRequestId=randomUUID()
       }
-      if (isTest !== undefined) patch.isTest = Boolean(isTest)
+      if (isTest !== undefined) {
+        // isTest decides whether the request can be activated at all: a real transfer marked as a test can never be
+        // approved ("تعذر تفعيل طلب تجريبي"), and a test one marked real passes as paid. The owner is the only role that
+        // activates a transfer (server/_paymentReview), so it is the only role that may move this flag - otherwise a
+        // member holding just the settings permission could decide a money outcome (money path review, 23 Dec 2026).
+        if (staff.role !== 'owner') return res.status(403).json({ error: 'تحويل الطلب بين تجريبي وحقيقي محتاج المالك.' })
+        patch.isTest = Boolean(isTest)
+      }
       const docPath = `projects/${sa.project_id}/databases/(default)/documents`
       // A refund returns the money, so the days that payment bought go back with it, in the same commit
       // as the record change: a request is never marked refunded while its Pro is still running.

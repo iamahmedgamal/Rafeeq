@@ -43,6 +43,11 @@ export async function submitPaymentReply({base,root,headers,uid,body,now=new Dat
     }catch{}
     return {status:200}
   }
+  // The attachment is a data URL in one document, exactly like the receipt: a store that refuses it for its size must
+  // not come back as "the request changed, resend" - that is a loop with no exit (23 Dec 2026).
+  if(commit.status===400&&/maximum allowed size|too large|exceeds/i.test(String((await commit.json().catch(()=>({})))?.error?.message||''))){
+    return fail(413,'المرفق أكبر من الحجم اللي بنقدر نحفظه. صغّر الصورة أو ارفع ملف أصغر وجرّب تاني.')
+  }
   const latest=await fetch(`${base}/paymentRequests/${requestId}`,{headers})
   if(latest.ok&&fromFsDoc(await latest.json()).replies?.some(row=>row.id===id&&row.signature===signature)){
     return {status:200,duplicate:true}
