@@ -9,7 +9,10 @@ export default function PublicProductHistory({productId,lang='ar'}){
  const lock=useRef(false),epoch=useRef(0)
  useEffect(()=>{epoch.current++;setRows([]);setCursor(null);setMore(false);setState('idle');return()=>{epoch.current++}},[productId])
  const load=async append=>{
-  if(lock.current||!productId||productId.includes('/'))return
+  // A product id with a slash in it is not a document path the rules accept, and a missing id is a screen with nothing
+  // to read: both used to return in silence, so the press did nothing and said nothing (23 Dec 2026).
+  if(productId&&productId.includes('/')){setState('error');return}
+  if(lock.current||!productId)return
   lock.current=true;const request=epoch.current;setState('loading')
   try{
    const page=await getDocsFromServer(query(collection(db,'products',productId,'history'),where('listed','==',true),orderBy(documentId()),...(append&&cursor?[startAfter(cursor)]:[]),limit(26)))

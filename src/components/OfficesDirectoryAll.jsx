@@ -88,7 +88,8 @@ export default function OfficesDirectoryAll({lang='ar'}){
           <summary className="flex cursor-pointer items-center justify-between gap-2 font-bold text-nile dark:text-white"><span>{trEn(s.label,lang)}</span><bdi className="rf-num text-slate-500">{s.count}</bdi></summary>
           {open===s.cat&&<div className="mt-2">
             {!list&&<p className="text-slate-500">{trEn('بيتحمّل…',lang)}</p>}
-            {list&&<p data-testid="office-section-note" className="rounded-xl bg-slate-100 px-2.5 py-2 leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{withPoint
+            {list&&!list.length&&<p role="status" data-testid="office-section-empty" className="rounded-xl bg-slate-100 px-2.5 py-2 leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{trEn('مفيش مكاتب منشورة في القسم ده لسه.',lang)}</p>}
+            {list&&!!list.length&&<p data-testid="office-section-note" className="rounded-xl bg-slate-100 px-2.5 py-2 leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{withPoint
               ? trEn('الصفوف اللي عليها شارة ليها موقع منشور. الباقي الاسم والعنوان هو اللي تعتمد عليه.',lang)
               : trEn('مكاتب القسم ده بلا موقع على الخريطة، الاسم والعنوان هو اللي تعتمد عليه.',lang)}</p>}
             {list&&<ul className="mt-2 space-y-2">{list.slice(0,shown[s.cat]||PAGE).map(r=><Row key={r.id} r={r} lang={lang}/>)}</ul>}
