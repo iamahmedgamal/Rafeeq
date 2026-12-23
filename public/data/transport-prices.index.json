@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-23T01:39:39.767Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 408,
-     "total": 408,
+     "rows": 712,
+     "total": 712,
      "origins": [
       {
        "origin": "المطار",
@@ -1045,6 +1045,48 @@
        "rows": 4,
        "operator": "Super Jet (Arab Union for Land Transport)",
        "sha256": "5a27309635d4c08618565f970a5ba6d8ebc912270814ba26270635fa9e42b79b"
+      },
+      {
+       "origin": "عبد المنعم رياض",
+       "file": "bus-1224-go-bus-01.json",
+       "rows": 99,
+       "operator": "Go Bus",
+       "sha256": "5271443b0d2f6681e9212d82912c7066de2f22f043e7136bba23e2e743eea3ea"
+      },
+      {
+       "origin": "الجيزة",
+       "file": "bus-1224-go-bus-02.json",
+       "rows": 46,
+       "operator": "Go Bus",
+       "sha256": "cb18b39143dbd1ab3d60f1ed8fa1e6e428d7d4a542a29da1ca4a878756411b1a"
+      },
+      {
+       "origin": "التجمع الخامس",
+       "file": "bus-1224-go-bus-03.json",
+       "rows": 56,
+       "operator": "Go Bus",
+       "sha256": "fa8a117666ef1bed9d7c2354dd72876cf5a14fdc0c9ef5a747859990a91c4e58"
+      },
+      {
+       "origin": "محطة مدينه نصر",
+       "file": "bus-1224-go-bus-04.json",
+       "rows": 82,
+       "operator": "Go Bus",
+       "sha256": "cc7643e4f8ffb9e500a2567b574216dc230ddba8163a409154ed27da5692b9e3"
+      },
+      {
+       "origin": "ستودا",
+       "file": "bus-1224-go-bus-05.json",
+       "rows": 20,
+       "operator": "Go Bus",
+       "sha256": "4dbc2c559f8571ce5610bbd22cfa28bf85a0f6890d042db4dae49525ef4cc342"
+      },
+      {
+       "origin": "رمسيس",
+       "file": "bus-1224-go-bus-06.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "1389be44266c075b37c648f72ac47503e92309de39bf516dd3cd2c0b6d17a14e"
       }
      ]
     }
@@ -1378,6 +1420,11 @@
      "rows": 408,
      "at": "2026-12-23T01:39:39.766Z",
      "done": true
+    },
+    "gobus": {
+     "rows": 304,
+     "at": "2026-12-23T01:39:39.766Z",
+     "done": false
     }
    }
   }
@@ -1919,7 +1966,7 @@
    "2026-12-23",
    "2026-12-24"
   ],
-  "total": 1825,
+  "total": 2129,
   "sets": {
    "2026-12-23": {
     "travelDate": "2026-12-23",
@@ -2644,8 +2691,8 @@
     "readStartedAt": "2026-12-23T01:39:39.767Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 408,
-    "total": 408,
+    "rows": 712,
+    "total": 712,
     "origins": [
      {
       "origin": "المطار",
@@ -2933,6 +2980,48 @@
       "rows": 4,
       "operator": "Super Jet (Arab Union for Land Transport)",
       "sha256": "5a27309635d4c08618565f970a5ba6d8ebc912270814ba26270635fa9e42b79b"
+     },
+     {
+      "origin": "عبد المنعم رياض",
+      "file": "bus-1224-go-bus-01.json",
+      "rows": 99,
+      "operator": "Go Bus",
+      "sha256": "5271443b0d2f6681e9212d82912c7066de2f22f043e7136bba23e2e743eea3ea"
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-1224-go-bus-02.json",
+      "rows": 46,
+      "operator": "Go Bus",
+      "sha256": "cb18b39143dbd1ab3d60f1ed8fa1e6e428d7d4a542a29da1ca4a878756411b1a"
+     },
+     {
+      "origin": "التجمع الخامس",
+      "file": "bus-1224-go-bus-03.json",
+      "rows": 56,
+      "operator": "Go Bus",
+      "sha256": "fa8a117666ef1bed9d7c2354dd72876cf5a14fdc0c9ef5a747859990a91c4e58"
+     },
+     {
+      "origin": "محطة مدينه نصر",
+      "file": "bus-1224-go-bus-04.json",
+      "rows": 82,
+      "operator": "Go Bus",
+      "sha256": "cc7643e4f8ffb9e500a2567b574216dc230ddba8163a409154ed27da5692b9e3"
+     },
+     {
+      "origin": "ستودا",
+      "file": "bus-1224-go-bus-05.json",
+      "rows": 20,
+      "operator": "Go Bus",
+      "sha256": "4dbc2c559f8571ce5610bbd22cfa28bf85a0f6890d042db4dae49525ef4cc342"
+     },
+     {
+      "origin": "رمسيس",
+      "file": "bus-1224-go-bus-06.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "1389be44266c075b37c648f72ac47503e92309de39bf516dd3cd2c0b6d17a14e"
      }
     ]
    }
