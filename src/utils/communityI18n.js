@@ -368,6 +368,20 @@ export const EN_COMMUNITY = {
   "تم إرسال البلاغ، شكراً لك.": "Report sent. Thank you.",
   "تعذّر اختيار أفضل إجابة، حاول مرة أخرى.": "Could not choose the best answer. Try again.",
   "المجتمع غير متاح بدون اتصال بالخادم.": "The community is not available without a server connection.",
+  // 23 Dec 2026: the app's community screens (Gemini's native pass) added these Arabic strings and the web
+  // dictionary did not have them, so an English reader in the app got Arabic. The key is the Kotlin literal.
+  'تفاصيل إضافية (اختياري)...': 'More details (optional)...',
+  ' مقدرناش نقرا المشاركات دلوقتي. اللي اتحمّل محفوظ؛ جرّب تاني.': ' Read access was denied (permission-denied). The cause is not confirmed. Loaded posts are kept; retry.',
+  ' فهرس المشاركات لسه مش جاهز.': ' The feed index is not ready yet (failed-precondition).',
+  'مفيش نت دلوقتي، فممكن المشاركات الجديدة ما تظهرش.': 'You are offline right now — new posts may not appear.',
+  'وصل البلاغ للإدارة.': 'Report sent to the team successfully.',
+  'وصل البلاغ، والمحتوى متوقف لحد ما نراجعه.': 'Report sent and the content was held for review.',
+  'التعليقات مقفولة على المشاركة دي.': 'Comments are closed on this post.',
+  'سجّل دخولك الأول عشان تستخدم المجتمع.': 'Sign in first to use the community.',
+  'اكتب عنوان ونص المشاركة الأول.': 'Write a title and text for the post first.',
+  'وصل البلاغ، شكرًا ليك.': 'Report sent. Thank you.',
+  // 23 Dec 2026: the app's feed header, added by the native pass.
+  'اسأل مجرب': "Ask someone who's tried it",
 }
 
 export function communityText(lang, ar, values = {}) {

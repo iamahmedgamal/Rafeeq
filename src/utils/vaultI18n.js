@@ -319,7 +319,7 @@ export const EN_VAULT = {
   "الاسترجاع مابيغيّرش حسابك: مفيش باسورد بيتحط ومفيش إيميل بيتبعت. بعد ما تتأكد، بتحط رقم سري جديد على الجهاز، ومستنداتك تفضل زي ما هي.": "Recovery does not change your account: no password is set and no email is sent. Once you are confirmed, you set a new PIN on this device and your documents stay exactly as they are.",
   "رقم سري جديد": "A new PIN",
   "مفيش": "None",
-  "محاولات غلط كتير. استنى {seconds} ثانية وجرّب تاني.": "Too many wrong tries. Wait {seconds} seconds and try again.",
+  "محاولات غلط كتير. استنى {seconds} ثانية وجرّب تاني.": "Too many wrong attempts. Wait {seconds} seconds and try again.",
   "مفيش نسخة استرجاع على الحساب ده. الخزنة زي ما هي.": "This account has no recovery copy. The vault is untouched.",
   "سجّل دخول بالحساب صاحب الخزنة الأول.": "Sign in with the account that owns the vault first.",
   "فيه مستند مش قابل للفتح بالمفتاح المسترجع، فمفيش حاجة اتغيرت. جرّب استعادة النسخة من درايف.": "A document would not open with the recovered key, so nothing was changed. Try restoring the copy from Drive.",
@@ -337,6 +337,20 @@ export const EN_VAULT = {
   "«{title}» صلاحيته النهاردة — ابدأ إجراءات التجديد.": "“{title}” expires today — start the renewal.",
   "«{title}» صلاحيته بكرة — ابدأ إجراءات التجديد.": "“{title}” expires tomorrow — start the renewal.",
   "«{title}» صلاحيته خلال {days} يوم — ابدأ إجراءات التجديد.": "“{title}” expires in {days} days — start the renewal.",
+  // 23 Dec 2026: the app's vault screen added these sentences; the web dictionary did not have them.
+  'لو نسيت الرقم السري، الاسترجاع بحساب جوجل اختيار بتفعّله بنفسك بعد ما تفتح الخزنة. من غير تفعيله، نسيان الرقم السري معناه إن المستندات مش هتتفتح تاني، ومفيش إعادة تعيين.': 'If you forget your PIN, recovery through your Google account is a choice you turn on yourself after opening the vault. Without it, forgetting your PIN means the documents can never be opened again, and there is no reset.',
+  'استرجاع الخزنة بحساب جوجل': 'Vault recovery with your Google account',
+  'لو فعّلت الاسترجاع ونسيت الرقم السري، تسجيل الدخول بنفس حساب جوجل هيفتح الخزنة. ده معناه إن الخزنة ما بقتش محمية بالرقم السري لوحده: أي حد يقدر يدخل حساب جوجل بتاعك ويوصل لملف الخزنة يقدر يفتح مستنداتك. لو ما فعّلتوش، نسيان الرقم السري معناه إن المستندات مش هتتفتح تاني، ومفيش إعادة تعيين.': 'If you turn on recovery and forget your PIN, signing in with the same Google account will open the vault. That means the vault is no longer protected by your PIN alone: anyone who can sign in to your Google account and reach the vault file can open your documents. If you leave recovery off, forgetting your PIN means the documents can never be opened again, and there is no reset.',
+  'الاسترجاع مفعّل بحساب جوجل.': 'Recovery is on, through your Google account.',
+  'أوقف الاسترجاع': 'Turn off recovery',
+  // 23 Dec 2026: the app defines these and the web dictionary did not; the English is the app's own entry,
+  // copied verbatim so the two files agree on the same sentence.
+  'فعّل الاسترجاع': 'Turn on recovery',
+  'خليها بالرقم السري بس': 'Keep PIN-only protection',
+  'مقدرتش أحفظ الرقم السري الجديد. جرّب تاني.': 'Could not save the new PIN. Try again.',
+  // 23 Dec 2026: the app's vault screen, added by the native pass.
+  'محاولات خاطئة كتير. استنى {seconds} ثانية وجرّب تاني.': 'Too many wrong attempts. Wait {seconds} seconds and try again.',
+  'مقدرتش أحفظ الباسورد الجديد. جرّب تاني.': 'Could not save the new PIN. Try again.',
 }
 
 export function vaultText(lang, ar, values = {}) {
