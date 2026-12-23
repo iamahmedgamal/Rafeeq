@@ -275,7 +275,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const nextAtMs=np?new Date(np.at).getTime():NaN
   const remainingMs=Number.isFinite(nextAtMs)?Math.max(0,nextAtMs-clockMs):null
   const clockText=remainingMs===null?'':remainingClock(remainingMs)
-  const fridayLine=weekdayAr(new Date()).includes('جمعة')
+  // The date line above this one is read in the prayer zone; the Friday line was read on the device clock, so a device
+  // set elsewhere could show Al-Kahf on the wrong day or lose it on the real Friday.
+  const fridayLine=new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:'Africa/Cairo'}).format(new Date()).includes('الجمعة')
   const liveLine=fridayLine?(()=>{const [occasion,...rest]=FRIDAY_KAHF_LINE.split(' · ');return {occasion,detail:rest.join(' · ')}})():(fr&&fr.kind!=='boundary'?(()=>{const short=fr.detail.split('.')[0].trim();return {occasion:fr.title,detail:(short&&(fr.title+' · '+short).length<=32)?short:''}})():null)
   // The day of the next prayer, and only when it is not today: a countdown and a clock time say the rest.
   const npDay=np?.dateKey?prayerDayLabel(np.dateKey,todayKey,lang):''

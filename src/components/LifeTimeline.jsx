@@ -25,6 +25,7 @@ async function readVaultSummaries() {
   return vaultTransaction(VAULT_DOCUMENTS, 'readonly', store=>store.getAll()).catch(()=>[])
 }
 
+const cairoDayKey = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
   const [vaultDocs, setVaultDocs] = useState([])
   const [nearestMetro, setNearestMetro] = useState(null)
@@ -82,7 +83,10 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
     if (Array.isArray(vaultDocs)) {
       vaultDocs.forEach(d => {
         if (!d?.expiry) return
-        const days = Math.ceil((new Date(d.expiry).getTime() - now) / 86400000)
+        // A YYYY-MM-DD expiry is a calendar day, not an instant: parsed on its own it is UTC midnight, and compared to
+        // the device clock a document expiring today could read as "1 day left" or as already expired depending on the
+        // hour the screen was opened. Both sides are taken as Cairo calendar days, which is the day the person lives in.
+        const days = Math.round((Date.parse(String(d.expiry).slice(0, 10) + 'T00:00:00Z') - Date.parse(cairoDayKey() + 'T00:00:00Z')) / 86400000)
         if (days <= 60) {
           list.push({
             id: 'vault-' + d.id,

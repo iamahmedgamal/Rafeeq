@@ -339,7 +339,9 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
           <ShareCardButton className="mt-2" label={trEn('شارك القطار', lang)} filename={`rafeeq-train-${train.no}.png`} title={`${trEn('قطار', lang)} ${train.no}`} spec={() => trainCardSpec({ no: train.no, from: enrPlaceAr(fromNameValue), to: enrPlaceAr(toNameValue), dateLabel: arDate(date), depart: timeCairo(train.departIso), arrive: timeCairo(train.arriveIso), duration: durationAr(train.durationMin), classes: shown.filter(row => row.fare !== null).map(row => ({ label: enrClassAr(row.name), value: `${row.fare.toLocaleString('en-US')} ${trEn('ج.م', lang)}` })) })} />
           {seats[key]?.answer && (() => {
             const answer = seats[key].answer
-            const readAt = answer.readAt ? new Date(answer.readAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''
+            // Cairo time, like every other clock on this card: a device set elsewhere was showing a read time that was not the
+            // operator's, next to a line the person reads as evidence.
+            const readAt = answer.readAt ? clockCairo(new Date(answer.readAt)) : ''
             if (answer.state !== 'ok') return <p data-testid="enr-day-seats" className="mt-2 rounded-xl bg-amber-50 p-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('التوافر مش متأكد', lang)}{readAt ? ts(' · {lastRead} {readAt}', {lastRead: trEn('آخر قراءة', lang), readAt: readAt}) : ''} · <a href={answer.link} target="_blank" rel="noreferrer" className="font-bold underline">{trEn('الحجز الرسمي', lang)}</a></p>
             return <div data-testid="enr-day-seats" className="mt-2 space-y-1 rounded-xl bg-mint-wash p-2 text-xs dark:bg-night">
               {answer.classes.map(row => <p key={row.name} className="flex items-center justify-between gap-2"><span className="font-bold">{enrClassAr(row.name)}</span><span className="font-extrabold">{seatsText(row.seats)}</span></p>)}

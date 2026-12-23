@@ -38,7 +38,9 @@ const durationLine = minutes => {
 const readLine = iso => {
   if (!iso) return ''
   try {
-    return new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date(iso))
+    // ar-EG on its own answers in Arabic-Indic digits (٠٤:٠٥), which the owner's ruling keeps out of the app: the locale
+    // is pinned to Latin numerals while the rest of the line stays Arabic.
+    return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date(iso))
   } catch { return '' }
 }
 
