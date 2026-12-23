@@ -37,7 +37,7 @@ test('the users screen opens on Google, and says so when the filter matches noth
   assert.match(line, /rows:fmtNum\(provRows\)/, 'the matching rows come from the rows it loaded')
   assert.match(line, /loaded:fmtNum\(rows\.length\)/, 'and the denominator is the loaded rows, named as such')
   assert.match(line, /على الخادم: \{n\} حساب بالطريقة دي/, 'the server count names the method it counts')
-  assert.match(line, /إجمالي الحسابات على الخادم \(كل الطرق\)/, 'the total names that it is every method')
+  assert.match(line, /إجمالي الحسابات على الخادم — كل الطرق/, 'the total names that it is every method')
   assert.match(line, /usersTotal/, 'it names the total the server reported')
   // 23 Dec 2026: the sentence names the source of each number, so the unread total says which total it could not read.
   assert.match(line, /إجمالي الحسابات على الخادم مش متاح دلوقتي/, 'an unread total says so instead of printing a number')

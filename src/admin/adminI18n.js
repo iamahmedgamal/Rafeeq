@@ -63,7 +63,7 @@ export const ADMIN_EN = {
   '{provider} — من الصفوف المحمّلة ({loaded} صف): {rows}{share}{more}': '{provider} - of the loaded rows ({loaded} rows): {rows}{share}{more}',
   ' · {share}% من المحمّل': ' · {share}% of the loaded rows',
   ' · على الخادم: {n} حساب بالطريقة دي': ' · On the server: {n} accounts with this method',
-  ' · إجمالي الحسابات على الخادم (كل الطرق): {n}': ' · Total accounts on the server (all methods): {n}',
+  ' · إجمالي الحسابات على الخادم — كل الطرق: {n}': ' · Total accounts on the server (all methods): {n}',
   ' · إجمالي الحسابات على الخادم مش متاح دلوقتي': ' · The total account count on the server is not available right now',
 
   // The release fields screen (23 Dec 2026): the six values /api/account?action=app_update serves are editable in the

@@ -388,6 +388,9 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const publishedOn = publishedRelease?.publishedAt && Number.isFinite(Number(publishedRelease.publishedAt))
     ? arDateTime(new Date(Number(publishedRelease.publishedAt)), { lang })
     : ''
+  // In an Arabic sentence a bare number is reordered by the bidi algorithm: «0 من 934» came out «من 934 0», and a
+  // thousands separator could land at the wrong end. Isolating each number keeps its digits and its comma together.
+  const isoNum = value => `\u2066${fmtNum(value)}\u2069`
   const latestFoot = headlineCounted != null
     ? headlineInstalls == null
       ? at('عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا')
@@ -466,12 +469,12 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
             current, which is the opposite of what it counts. It counts the installs that opened the latest release, so
             the number is out of the total and the label says what it counts. With no total read yet there is no
             denominator, and the card shows the count alone rather than a number that cannot be read. */}
-        <Stat lang={lang} label={at('فتحوا على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : headlineInstalls == null ? fmtNum(headline.latest) : at('{n} من {total}', { n: fmtNum(headline.latest), total: fmtNum(headlineInstalls) })} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => { markReadIntent('releases'); setTab('releases') } : undefined} />
+        <Stat lang={lang} label={at('فتحوا على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : headlineInstalls == null ? fmtNum(headline.latest) : at('{n} من {total}', { n: isoNum(headline.latest), total: isoNum(headlineInstalls) })} icon={Activity} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => { markReadIntent('releases'); setTab('releases') } : undefined} />
         <Stat lang={lang} label={at('التطبيق على الإصدار اللي قبله')} value={headline.previous == null ? at('لسه') : fmtNum(headline.previous)} icon={History} foot={previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
       {/* Three denominators on one screen (all records / app installed / readable version) read as a
           contradiction until the groups are named together, once, in one small line. */}
-      {Number.isFinite(uc?.all)&&Number.isFinite(uc?.native)&&Number.isFinite(versionSplitData?.denom)&&<p className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('الأرقام دي بتعد حاجات مختلفة: {all} سجل جهاز — كل تثبيت أو إعادة تثبيت بيسيب سجل جديد — منهم {native} تثبيت شغّال دلوقتي، و{withVer} سجل فيه رقم إصدار مقروء. الفرق بين السجلات واللي برقم إصدار {gap} سجل من غير رقم إصدار مقروء.', { all: fmtNum(uc.all), native: fmtNum(uc.native), withVer: fmtNum(versionSplitData.denom), gap: fmtNum(Math.max(0, Number(uc.all) - Number(versionSplitData.denom))) })}</p>}
+      {Number.isFinite(uc?.all)&&Number.isFinite(uc?.native)&&Number.isFinite(versionSplitData?.denom)&&<p className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('الأرقام دي بتعد حاجات مختلفة: {all} سجل جهاز — كل تثبيت أو إعادة تثبيت بيسيب سجل جديد — منهم {native} تثبيت شغّال دلوقتي، و{withVer} سجل فيه رقم إصدار مقروء. الفرق بين السجلات واللي برقم إصدار {gap} سجل من غير رقم إصدار مقروء.', { all: isoNum(uc.all), native: isoNum(uc.native), withVer: isoNum(versionSplitData.denom), gap: isoNum(Math.max(0, Number(uc.all) - Number(versionSplitData.denom))) })}</p>}
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
