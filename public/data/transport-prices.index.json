@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-23T01:39:39.767Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 968,
-     "total": 968,
+     "rows": 1081,
+     "total": 1081,
      "origins": [
       {
        "origin": "المطار",
@@ -1161,9 +1161,44 @@
       {
        "origin": "عرب سات - نبق",
        "file": "bus-1224-go-bus-17.json",
-       "rows": 11,
+       "rows": 23,
        "operator": "Go Bus",
-       "sha256": "bba36bff35b89e475b22b204e60d38ac43407975bcf8fcc43c07c427f7001b64"
+       "sha256": "1199735bc733b6fbf955b83fdf70977f8867876169c8f424e2827908a2a64edf"
+      },
+      {
+       "origin": "سيدي جابر _ سموحة",
+       "file": "bus-1224-go-bus-18.json",
+       "rows": 28,
+       "operator": "Go Bus",
+       "sha256": "d8bf12ac580de62e917769addd62729acfcb8c850b593457d87384080e90609f"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-1224-go-bus-19.json",
+       "rows": 27,
+       "operator": "Go Bus",
+       "sha256": "43eca74377c4693475accdd0822213401be015563fd8c71ffb70a35442e73960"
+      },
+      {
+       "origin": "الكيلو 21",
+       "file": "bus-1224-go-bus-20.json",
+       "rows": 15,
+       "operator": "Go Bus",
+       "sha256": "e82752195b5306ff809d3b08c0790b08531fa4af94270d83c612be3625160c26"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-1224-go-bus-21.json",
+       "rows": 16,
+       "operator": "Go Bus",
+       "sha256": "cdec675192d62bec895b7b370c8de256c158b37d64763af888bda5f58aa630cc"
+      },
+      {
+       "origin": "مرسى مطروح",
+       "file": "bus-1224-go-bus-22.json",
+       "rows": 15,
+       "operator": "Go Bus",
+       "sha256": "1f304e5a655363ad540898906b4bc962cbc880aa5211e5f2056dc3d74ea141b2"
       }
      ]
     }
@@ -1499,7 +1534,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 560,
+     "rows": 673,
      "at": "2026-12-23T01:39:39.766Z",
      "done": false
     }
@@ -2043,7 +2078,7 @@
    "2026-12-23",
    "2026-12-24"
   ],
-  "total": 2385,
+  "total": 2498,
   "sets": {
    "2026-12-23": {
     "travelDate": "2026-12-23",
@@ -2768,8 +2803,8 @@
     "readStartedAt": "2026-12-23T01:39:39.767Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 968,
-    "total": 968,
+    "rows": 1081,
+    "total": 1081,
     "origins": [
      {
       "origin": "المطار",
@@ -3173,9 +3208,44 @@
      {
       "origin": "عرب سات - نبق",
       "file": "bus-1224-go-bus-17.json",
-      "rows": 11,
+      "rows": 23,
       "operator": "Go Bus",
-      "sha256": "bba36bff35b89e475b22b204e60d38ac43407975bcf8fcc43c07c427f7001b64"
+      "sha256": "1199735bc733b6fbf955b83fdf70977f8867876169c8f424e2827908a2a64edf"
+     },
+     {
+      "origin": "سيدي جابر _ سموحة",
+      "file": "bus-1224-go-bus-18.json",
+      "rows": 28,
+      "operator": "Go Bus",
+      "sha256": "d8bf12ac580de62e917769addd62729acfcb8c850b593457d87384080e90609f"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-1224-go-bus-19.json",
+      "rows": 27,
+      "operator": "Go Bus",
+      "sha256": "43eca74377c4693475accdd0822213401be015563fd8c71ffb70a35442e73960"
+     },
+     {
+      "origin": "الكيلو 21",
+      "file": "bus-1224-go-bus-20.json",
+      "rows": 15,
+      "operator": "Go Bus",
+      "sha256": "e82752195b5306ff809d3b08c0790b08531fa4af94270d83c612be3625160c26"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-1224-go-bus-21.json",
+      "rows": 16,
+      "operator": "Go Bus",
+      "sha256": "cdec675192d62bec895b7b370c8de256c158b37d64763af888bda5f58aa630cc"
+     },
+     {
+      "origin": "مرسى مطروح",
+      "file": "bus-1224-go-bus-22.json",
+      "rows": 15,
+      "operator": "Go Bus",
+      "sha256": "1f304e5a655363ad540898906b4bc962cbc880aa5211e5f2056dc3d74ea141b2"
      }
     ]
    }
