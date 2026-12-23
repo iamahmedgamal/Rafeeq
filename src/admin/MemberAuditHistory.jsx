@@ -1,8 +1,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {collection,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
 import {db} from '../firebase'
-import {memberAuditLine} from './memberAuditLine.js'
-import {arDateTime} from '../utils/dateFormat.js'
+import {memberAuditLine,memberAuditStamp} from './memberAuditLine.js'
 import {adminText} from './adminI18n.js'
 import {toDate} from './analytics'
 
@@ -65,14 +64,15 @@ export default function MemberAuditHistory({uid, at: atProp, lang='ar', canRead=
     return()=>{mounted.current=false;epoch.current++}
   },[]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const when=value=>{try{const d=toDate(value);return d&&Number.isFinite(d.getTime())?arDateTime(d,{lang}):''}catch{return ''}}
+  // The date and the clock are two pieces so the paragraph cannot reorder them, and the clock always carries ص/م.
+  const when=value=>memberAuditStamp(value,{lang})
 
   return <section className="rounded-2xl border border-softgray p-3 text-xs dark:border-night-line" data-testid="member-audit-history">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h4 className="font-extrabold">{at('تاريخ العضو في سجل العمليات')}</h4>
       <button type="button" disabled={state==='loading'||!canRead} onClick={()=>load(false)} className="min-h-11 rounded-lg bg-slate-100 px-3 py-1.5 font-bold sm:min-h-9 dark:bg-night">{at('تحديث')}</button>
     </div>
-    <p className="mt-1 text-slate-500">{at('الصفوف اللي على الحساب ده في auditLog، الأحدث الأول. للقراءة بس — مفيش تعديل ولا حذف من هنا.')}</p>
+    <p className="mt-1 text-slate-500">{at('الصفوف المسجّلة على هذا الحساب في سجل العمليات، الأحدث الأول، وكل الأوقات بتوقيت القاهرة. للقراءة فقط — لا تعديل ولا حذف من هنا.')}</p>
     <p className="mt-1 text-slate-500">{at('سطر تنفيذ الحذف مش بيظهر هنا: الصف بيتكتب من غير هوية العضو عن قصد، فالربط بالحساب مش موجود. الحذف نفسه ظاهر في «الطلبات».')}</p>
     {state==='loading'&&<p role="status" className="mt-2">{at('جاري قراءة تاريخ العضو…')}</p>}
     {(state==='denied'||state==='error')&&<p role="alert" className="mt-2 font-bold text-rose-700 dark:text-rose-300">{error}{code&&<> <bdi dir="ltr" className="font-normal">({code})</bdi></>}</p>}
@@ -81,7 +81,7 @@ export default function MemberAuditHistory({uid, at: atProp, lang='ar', canRead=
       {rows.map(row=><li key={row.id} className="py-1.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <b className="min-w-0 break-words" dir="auto">{memberAuditLine(row,at)}</b>
-          <bdi className="shrink-0 text-slate-500" dir="ltr">{when(row.ts)}</bdi>
+          <span className="shrink-0 text-slate-500" dir="rtl"><bdi>{when(row.ts).date}</bdi> · <bdi dir="ltr">{when(row.ts).time}</bdi> {when(row.ts).period}</span>
         </div>
         {row.detail&&<p className="break-words text-slate-500" dir="auto">{String(row.detail)}</p>}
         <p className="text-slate-500" dir="ltr">{String(row.by||row.actor||'')}</p>

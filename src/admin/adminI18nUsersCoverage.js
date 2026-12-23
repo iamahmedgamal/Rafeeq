@@ -132,7 +132,7 @@ export const ADMIN_EN_USERS_COVERAGE = {
   'نصوص وأوراق وخطوات ولوجستيات للموجود، وإنشاء حالات إضافية بمصدر وتاريخ تحت خدمة موجودة. الإضافات تحتاج نسخة تطبيق تدعمها، مش معنى وجود النموذج إنها منشورة.': 'Texts, papers, steps and logistics for existing, and creating extra cases with source and date under existing service. Additions need app version supporting them; form existence does not mean published.',
   // «تاريخ العضو» panel in the member editor (23 Dec 2026).
   'تاريخ العضو في سجل العمليات': "The member's history in the operations log",
-  'الصفوف اللي على الحساب ده في auditLog، الأحدث الأول. للقراءة بس — مفيش تعديل ولا حذف من هنا.': 'The rows this account has in auditLog, newest first. Read-only: nothing is edited or deleted from here.',
+  'الصفوف المسجّلة على هذا الحساب في سجل العمليات، الأحدث الأول، وكل الأوقات بتوقيت القاهرة. للقراءة فقط — لا تعديل ولا حذف من هنا.': 'The rows recorded for this account in the operations log, newest first, all times in Cairo. Read-only: nothing is edited or deleted from here.',
   'جاري قراءة تاريخ العضو…': "Reading the member's history…",
   'تاريخ العضو ما اتحمّلش. الصفوف السابقة اللي على الشاشة لسه هي هي، وإعادة المحاولة بتحافظ على المكان.': "The member's history did not load. The rows already on screen are kept, and retrying keeps its place.",
   'مفيش عمليات مسجّلة على العضو ده.': 'No operations are recorded for this member.',
