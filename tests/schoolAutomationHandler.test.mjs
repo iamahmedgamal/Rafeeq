@@ -9,7 +9,10 @@ const document=(id,fields)=>({name:'projects/fictional/databases/(default)/docum
 const call=async(headers={authorization:'Bearer sample'})=>{const res={code:200,status(n){this.code=n;return this},json(value){this.value=value;return this},setHeader(){},end(){}};await handler({method:'POST',headers,body:{action:'run_job',jobId:'school_sync'}},res);return res}
 test('actual handler enforces school permission, manual-only scope, bounded comparison and redacted history',async()=>{
  const old=process.env.FIREBASE_SERVICE_ACCOUNT,oldCron=process.env.CRON_SECRET
- process.env.FIREBASE_SERVICE_ACCOUNT=JSON.stringify({project_id:'fictional',client_email:'local@test.invalid',private_key:sa});process.env.CRON_SECRET='synthetic-cron-0123456789abcdef'
+ process.env.FIREBASE_SERVICE_ACCOUNT=JSON.stringify({project_id:'fictional',client_email:'local@test.invalid',private_key:sa});// A realistic secret: the server refuses any secret under 24 characters outright, so a short fixture secret made the
+ // handler treat the cron caller as a person and the manual-only rule was never exercised (23 Dec 2026).
+ const CRON='synthetic-cron-0123456789abcdef'
+ process.env.CRON_SECRET=CRON
  let permission=false,unavailable=false;const calls=[]
  globalThis.fetch=async(url,init={})=>{
   calls.push({url:String(url),...init})
@@ -29,7 +32,7 @@ test('actual handler enforces school permission, manual-only scope, bounded comp
   assert.equal((await call()).code,403);assert.equal(calls.some(c=>c.url.endsWith(':runQuery')),false)
   permission=true;const response=await call();assert.equal(response.code,200);assert.equal(response.value.report.status,'success');assert.equal(response.value.report.candidates[0].schoolId,'fixture');assert.equal(response.value.logged,true)
   assert.equal(calls.filter(c=>c.method==='POST'&&!c.url.includes('accounts:lookup')&&!c.url.includes('oauth2.googleapis.com')&&!c.url.endsWith(':runQuery')&&!c.url.endsWith('/automationRuns')).length,0)
-  const before=calls.length;assert.equal((await call({authorization:'Bearer synthetic-cron'})).code,403);assert.equal(calls.length,before)
+  const before=calls.length;assert.equal((await call({authorization:'Bearer '+CRON})).code,403,'a cron caller may not run a manual-only job');assert.equal(calls.length,before)
   unavailable=true;assert.equal((await call()).value.report.status,'unavailable')
  }finally{globalThis.fetch=originalFetch;if(old===undefined)delete process.env.FIREBASE_SERVICE_ACCOUNT;else process.env.FIREBASE_SERVICE_ACCOUNT=old;if(oldCron===undefined)delete process.env.CRON_SECRET;else process.env.CRON_SECRET=oldCron}
 })

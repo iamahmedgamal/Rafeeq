@@ -20,6 +20,7 @@ test('redeem updates the subscription partially, keeping Play fields', () => {
 })
 
 test('minting dedupes codes and refuses an inverted window', () => {
-  assert.match(source, /\[\.\.\.new Set\(codes\.map\(cleanCode\)/)
+  // Dedupe now runs over the shape results, so the same floor that decides a mint decides the dedupe (23 Dec 2026).
+  assert.match(source, /\[\.\.\.new Set\(shapes\.filter\(s => s\.ok\)\.map\(s => s\.code\)\)\]/)
   assert.match(source, /Date\.parse\(endIso\) <= Date\.parse\(startIso\)/)
 })

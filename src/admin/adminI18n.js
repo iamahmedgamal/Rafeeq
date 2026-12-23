@@ -52,6 +52,17 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+  'سحب الاشتراك أو تفعيله محتاج المالك': 'Taking the subscription back or activating it needs the owner',
+  'تحويل الطلب بين تجريبي وحقيقي محتاج المالك': 'Moving a request between test and real needs the owner',
+  'الإيصال أكبر من الحجم اللي بنقدر نحفظه. اقصّ الجزء اللي فيه التحويل أو صغّر الصورة وجرّب تاني.': 'The receipt is larger than we can store. Crop it to the transfer part, or shrink the image, and try again.',
+  'ارفق صورة إيصال أو PDF صالح.': 'Attach a valid receipt image or PDF.',
+  'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.': 'Attach a valid receipt image or PDF within the allowed size.',
+  'الكود أقصر من الحد الأدنى المسموح.': 'The code is shorter than the minimum.',
+  'الكود ده قديم وأقصر من ٨ حروف، فمش بيتصرف. اطلب من المالك كود جديد.': 'This code is older than the eight-character floor, so it cannot be redeemed. Ask the owner for a new one.',
+  'سر الكرون مش مضبوط على السيرفر.': 'The cron secret is not set on the server.',
+  'سر الكرون على السيرفر أقصر من ٢٤ حرف، فمفيش نداء كرون بيتقبل.': 'The server cron secret is shorter than 24 characters, so no cron call can pass.',
+  'سر الكرون مش متطابق.': 'The cron secret does not match.',
+  'الطلب من غير سر كرون.': 'The request carried no cron secret.',
   // 21 Dec 2026: a filing the assistant could not write is counted on screen, not left in a log nobody reads.
   'كتابات اقتراحات فشلت (24 ساعة)': 'Suggestion writes that failed (24h)',
   ' الدفعات اللي اتقفلت قبل كده ما اتبعتتش تاني.': ' Batches the server had already claimed were not sent again.',

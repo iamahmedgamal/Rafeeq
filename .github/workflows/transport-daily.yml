@@ -160,14 +160,10 @@ jobs:
           day="${{ steps.dates.outputs.travel }}"
           [ -n "$day" ] || day="unknown day"
           title="transport daily failed for $day"
-          body="$(printf '%s\n' \
-            "The nightly transport run failed, so $day was not published and main still carries the previous snapshot." \
-            "" \
-            "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            "- travel date this run was for: $day" \
-            "- nothing was pushed to main by this run" \
-            "" \
-            "Re-run the workflow once the cause is clear, or run the read by hand; the site keeps serving the last good day in the meantime.")"
+          # The body states what the published index holds, not what the run intended: on 23 Dec 2026 a run that stopped
+          # at the merge step announced that 24 December was not published while the day was in the index and being served.
+          git fetch -q origin main || true
+          body="$(node scripts/transport-failure-note.mjs "$day" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $title" --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"

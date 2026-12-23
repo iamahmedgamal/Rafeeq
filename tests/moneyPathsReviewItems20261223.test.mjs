@@ -14,8 +14,11 @@ const account = read('api/account.js')
 test('6: the cron secret is compared in constant time in both endpoints', () => {
   assert.doesNotMatch(promo, /authorization !== `Bearer \$\{cronSecret\}`/, 'promo.js still compares the secret with !==')
   assert.doesNotMatch(account, /\(req\.headers\.authorization \|\| ''\) === `Bearer \$\{secret\}`/, 'account.js still compares the secret with ===')
+  // The comparison moved behind secretMatchReason so a refusal can say why it happened (missing / short / mismatch);
+  // secretMatches is still the one place the timing-safe compare lives, and both endpoints still go through it.
+  assert.match(promo, /secretMatchReason\(req\.headers\.authorization, cronSecret\)/)
+  assert.match(account, /secretMatchReason\(req\.headers\.authorization, secret\)/)
   assert.match(promo, /secretMatches\(req\.headers\.authorization, cronSecret\)/)
-  assert.match(account, /secretMatches\(req\.headers\.authorization, secret\)/)
   // The helper itself: a wrong secret, a short secret and a missing header all fail, and a right one passes.
   assert.equal(secretMatches('Bearer abcdefghijklmnopqrstuvwx', 'abcdefghijklmnopqrstuvwx'), true)
   assert.equal(secretMatches('Bearer abcdefghijklmnopqrstuvwy', 'abcdefghijklmnopqrstuvwx'), false)
@@ -24,8 +27,11 @@ test('6: the cron secret is compared in constant time in both endpoints', () => 
 })
 
 test('7: the code floor is eight characters and a stopped code answers like a wrong one', () => {
-  assert.match(promo, /code\.length < 8/, 'redeem still accepts a four-character code')
-  assert.doesNotMatch(promo, /code\.length < 4 /, 'the old four-character floor is back')
+  // The floor moved into promoCodeShape, which the mint path and the redeem path both call, and it is answered after
+  // the lookup so a short code that really exists says what to do instead of "bad format" (23 Dec 2026).
+  assert.match(promo, /PROMO_CODE_MIN = 8/, 'the floor is not eight')
+  assert.match(promo, /if \(code\.length < PROMO_CODE_MIN\) return \{ code, ok: false, reason: 'too_short' \}/, 'the floor is not enforced in one place')
+  assert.doesNotMatch(promo, /filter\(c => c\.length >= 4/, 'the old four-character mint floor is back')
   // One message for missing, reserved-for-someone and stopped: no reply tells a guesser which codes exist.
   const block = promo.slice(promo.indexOf('const NOT_AVAILABLE'), promo.indexOf('const redId'))
   assert.match(block, /const NOT_AVAILABLE = 'كود الخصم غير موجود أو مش متاح'/)

@@ -31,11 +31,12 @@ test('the automation handler imports no catalog or audit module at module scope'
 })
 
 test('a scheduled data_watchdog answers 200 from the build report, with no catalog work in the request', async () => {
-  process.env.CRON_SECRET = 'test-cron-secret-0123456789abcdefg'
+  const CRON = 'test-cron-secret-0123456789abcdefg'
+  process.env.CRON_SECRET = CRON
   delete process.env.FIREBASE_SERVICE_ACCOUNT
   const res = fakeRes()
   await handler(
-    { method: 'POST', headers: { authorization: 'Bearer test-cron-secret' }, body: { action: 'run_job', jobId: 'data_watchdog' } },
+    { method: 'POST', headers: { authorization: `Bearer ${CRON}` }, body: { action: 'run_job', jobId: 'data_watchdog' } },
     res,
     { jobDisabledBySettings: async () => false }
   )

@@ -17,11 +17,22 @@ export const SUMMARY_PATH = 'internalStats/summary'
 export const MIN_RUN_GAP_MS = 30 * 60 * 1000
 export const KEYS = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'installs', 'eventsTotal', 'landingVisits']
 
-export function secretMatches(header, secret) {
-  if (!secret || typeof secret !== 'string' || secret.length < 24) return false
+// Why a cron call was refused, not just that it was. A missing secret, a secret shorter than the floor and a wrong
+// secret all answered the same 401, which made "the queue never ran" indistinguishable from "someone guessed": an
+// operator reading the log could not tell a misconfiguration from an attack (23 Dec 2026). The reason names the state
+// of the server's own configuration, never the secret.
+export function secretMatchReason(header, secret) {
+  if (!secret || typeof secret !== 'string') return 'secret_missing'
+  if (secret.length < 24) return 'secret_short'
   const given = typeof header === 'string' && header.startsWith('Bearer ') ? header.slice(7) : ''
+  if (!given) return 'header_missing'
   const a = Buffer.from(given), b = Buffer.from(secret)
-  return a.length === b.length && timingSafeEqual(a, b)
+  if (a.length !== b.length) return 'mismatch'
+  return timingSafeEqual(a, b) ? 'ok' : 'mismatch'
+}
+
+export function secretMatches(header, secret) {
+  return secretMatchReason(header, secret) === 'ok'
 }
 
 // Auth accounts created since launch. Google = a linked google.com provider. Anonymous = no linked provider,
@@ -220,7 +231,11 @@ export async function writeStoredSummary(ctx, summary, fetcher = fetch) {
 
 export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getServiceAccount, accessToken = getGoogleAccessToken, staff = requireStaff, now = Date.now, env = () => process.env, listAccounts = listAllAccounts } = {}) {
   async function handleStatsSnapshot(req, res) {
-    if (!secretMatches(req.headers?.authorization, env().SNAPSHOT_SECRET)) return res.status(401).json({ error: 'Unauthorized' })
+    if (!secretMatches(req.headers?.authorization, env().SNAPSHOT_SECRET)) {
+      const reason = secretMatchReason(req.headers?.authorization, env().SNAPSHOT_SECRET)
+      console.warn('[cron] snapshot auth refused', { reason, action: 'stats_snapshot' })
+      return res.status(401).json({ error: 'Unauthorized', code: `cron_${reason}` })
+    }
     const sa = serviceAccount()
     if (!sa) return res.status(503).json({ error: 'not configured' })
     try {

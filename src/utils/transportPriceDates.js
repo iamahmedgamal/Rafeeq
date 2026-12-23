@@ -97,7 +97,7 @@ export function defaultTrainSet (sets, today = todayCairo()) {
 // 20th, and the day they were in showed nothing (Ahmed's ruling: the default is today).
 // How old the newest read in the file is, in hours, and whether that is old enough to say so on the screen. The index
 // carries meta.readFinishedAt (written by refreshIndexNotes from the sets themselves). Twenty-six hours is one missed
-// nightly read plus slack: the read runs at 00:35 Cairo and takes about ninety minutes, so a healthy file is never more
+// nightly read plus slack: the read starts at 00:35Z (02:35 Cairo) and takes about ninety minutes, so a healthy file is never more
 // than about a day old, and a second missed night is not something to present as current.
 export const STALE_READ_HOURS = 26
 

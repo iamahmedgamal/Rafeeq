@@ -10,7 +10,7 @@ import { reviewPayment } from '../server/_paymentReview.js'
 import { refundPlan, reinstatePlan } from '../server/_paymentRefund.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
 import { applyCors } from '../server/_cors.js'
-import { secretMatches } from '../server/_statsSnapshot.js'
+import { secretMatches, secretMatchReason } from '../server/_statsSnapshot.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
@@ -75,9 +75,26 @@ export function promoDaysGuard(days, ownerConfirmed, what = 'الكود') {
 export const RATE_WINDOW_MS = 15000
 export const HOURLY_WINDOW_MS = 3600000
 export const HOURLY_MAX_ATTEMPTS = 12
+// One floor for a promo code, in one place. The dashboard mints codes and the redemption path spends them, and while the
+// two disagreed (four characters at mint, eight at redeem) the dashboard could create a code that could never be spent,
+// and every short code already in production answered its holder with "bad format". Eight, not four, because the
+// dashboard mints about 50 bits and the floor only decides what a guesser is allowed to try (23 Dec 2026).
+export const PROMO_CODE_MIN = 8
+export const PROMO_CODE_MAX = 32
 
 export function cleanCode(c) {
   return String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '')
+}
+
+// The shape rule in one function, called by both the mint and the redeem path so the two can never disagree again:
+// the dashboard used to accept four characters while redemption refused anything under eight, which minted codes that
+// could never be spent. 'format' is "not a code at all" and is answered before any lookup; 'too_short' is a real code
+// from before the floor existed and is answered after the lookup, where the reply can tell the holder what to do.
+export function promoCodeShape(raw) {
+  const code = cleanCode(raw)
+  if (code.length < 4 || code.length > PROMO_CODE_MAX) return { code, ok: false, reason: 'format' }
+  if (code.length < PROMO_CODE_MIN) return { code, ok: false, reason: 'too_short' }
+  return { code, ok: true, reason: '' }
 }
 
 // A date-only value («2026-06-30», what <input type="date"> sends) means "through the end of that day in Cairo", not
@@ -204,7 +221,11 @@ export default async function handler(req, res) {
       // Constant-time, through the helper this repo already uses for its other cron endpoint (money path review, 23 Dec
       // 2026). The secret is long, so this was never the likeliest hole; two comparisons for one secret is still one too
       // many when the safe one is already written.
-      if (!secretMatches(req.headers.authorization, cronSecret)) return res.status(401).json({ error: 'auth' })
+      if (!secretMatches(req.headers.authorization, cronSecret)) {
+        const reason = secretMatchReason(req.headers.authorization, cronSecret)
+        console.warn('[cron] play_ack_retry auth refused', { reason })
+        return res.status(401).json({ error: 'auth', code: `cron_${reason}` })
+      }
       const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
       const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
       const docRoot = `projects/${sa.project_id}/databases/(default)/documents`
@@ -419,16 +440,23 @@ export default async function handler(req, res) {
       })
       if (!rlCommit.ok) return res.status(429).json({ error: 'محاولات متزامنة سريعة، انتظر لحظة وجرّب تاني' })
 
-      const code = cleanCode(req.body.code)
-      // Eight, not four: the dashboard mints codes of about 50 bits, so the floor only decides what a guesser is allowed
-      // to try, and four characters made the hourly attempt cap the only thing standing in the way (23 Dec 2026).
-      if (code.length < 8 || code.length > 32) return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
+      const shape = promoCodeShape(req.body.code)
+      const code = shape.code
+      // Shape first so an empty or absurd value never reaches the database. The length floor is answered after the
+      // lookup instead: a code minted before the floor existed (4-7 characters) is a real code, and telling its holder
+      // "bad format" is a dead end they cannot act on. A short code that does not exist gets the same answer as any
+      // other missing code, so the reply still does not say which codes are real.
+      if (shape.reason === 'format') return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
 
       // One answer for a code that does not exist, one that belongs to someone else, and one that is stopped: a
       // different reply for each told a guesser which codes are real (money path review, 23 Dec 2026).
       const NOT_AVAILABLE = 'كود الخصم غير موجود أو مش متاح'
       const promoRes = await fetch(`${base}/promoCodes/${encodeURIComponent(code)}`, { headers: fsHeaders })
       if (!promoRes.ok) return res.status(404).json({ error: NOT_AVAILABLE })
+      if (shape.reason === 'too_short') {
+        // The code exists and is real: say what to do about it instead of a silent refusal.
+        return res.status(409).json({ error: 'الكود ده قديم وأقصر من ٨ حروف، فمش بيتصرف. اطلب من المالك كود جديد.', code: 'legacy_short_code' })
+      }
       const promoDoc = await promoRes.json()
       const promo = fromFsDoc(promoDoc)
 
@@ -546,11 +574,11 @@ export default async function handler(req, res) {
       // "attach a valid image or PDF within the allowed size", which does not tell the payer what to change (23 Dec 2026).
       const receiptLooksRight = typeof receiptData === 'string' && /^data:(?:image\/(?:jpeg|png|webp|gif|avif|bmp)|application\/pdf);base64,/.test(receiptData)
       if (receiptLooksRight && receiptData.length > MAX_RECEIPT_DATA_URL_CHARS) {
-        return res.status(413).json({ error: 'الإيصال أكبر من الحجم اللي بنقدر نحفظه. اقصّ الجزء اللي فيه التحويل أو صغّر الصورة وجرّب تاني.' })
+        return res.status(413).json({ error: 'الإيصال أكبر من الحجم اللي بنقدر نحفظه. اقصّ الجزء اللي فيه التحويل أو صغّر الصورة وجرّب تاني.', code: 'receipt_too_large' })
       }
       const cleanReceipt = isReceiptImage(receiptData) || isReceiptPdf(receiptData) ? receiptData : ''
-      if (receiptData && !cleanReceipt && !receiptLooksRight) return res.status(400).json({ error: 'ارفق صورة إيصال أو PDF صالح.' })
-      if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.' })
+      if (receiptData && !cleanReceipt && !receiptLooksRight) return res.status(400).json({ error: 'ارفق صورة إيصال أو PDF صالح.', code: 'receipt_invalid' })
+      if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.', code: 'receipt_missing' })
       if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
       const nowIso = new Date().toISOString()
       let prof = {}
@@ -656,7 +684,12 @@ export default async function handler(req, res) {
       const days = requestedDays
       const uses = Math.max(1, Math.min(10000, Math.floor(Number(maxUses) || 1)))
       const validIso = s => (s && Number.isFinite(Date.parse(s)) ? new Date(s).toISOString() : '')
-      const cleanList = [...new Set(codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32))].slice(0, 50)
+      // The same floor the redemption path uses, and a short code is refused out loud rather than dropped from the list:
+      // a code that disappears from a batch of ten is a code the owner thinks exists (23 Dec 2026).
+      const shapes = codes.map(promoCodeShape)
+      const tooShort = [...new Set(shapes.filter(s => s.reason === 'too_short').map(s => s.code))]
+      if (tooShort.length) return res.status(400).json({ error: `الكود لازم ${PROMO_CODE_MIN} حروف على الأقل: ${tooShort.join('، ')}`, code: 'code_too_short', min: PROMO_CODE_MIN })
+      const cleanList = [...new Set(shapes.filter(s => s.ok).map(s => s.code))].slice(0, 50)
       if (!cleanList.length) return res.status(400).json({ error: 'لا توجد أكواد صالحة' })
       // A window that ends before it starts mints codes that can never redeem; refuse at mint time. A date that cannot
       // be parsed used to become '' - a code that never expires, with no error to the person who minted it.
@@ -770,14 +803,14 @@ export default async function handler(req, res) {
       // reviewPayment and admin_revoke_sub. A member may still move a request to rejected/cancelled, which only blocks
       // activation, and that is already refused to non-owners by the status check above.
       if (['refunded', 'activated'].includes(String(newStatus || '')) && staff.role !== 'owner') {
-        return res.status(403).json({ error: 'سحب الاشتراك أو تفعيله محتاج المالك.' })
+        return res.status(403).json({ error: 'سحب الاشتراك أو تفعيله محتاج المالك.', code: 'owner_only_refund' })
       }
       if (isTest !== undefined) {
         // isTest decides whether the request can be activated at all: a real transfer marked as a test can never be
         // approved ("تعذر تفعيل طلب تجريبي"), and a test one marked real passes as paid. The owner is the only role that
         // activates a transfer (server/_paymentReview), so it is the only role that may move this flag - otherwise a
         // member holding just the settings permission could decide a money outcome (money path review, 23 Dec 2026).
-        if (staff.role !== 'owner') return res.status(403).json({ error: 'تحويل الطلب بين تجريبي وحقيقي محتاج المالك.' })
+        if (staff.role !== 'owner') return res.status(403).json({ error: 'تحويل الطلب بين تجريبي وحقيقي محتاج المالك.', code: 'owner_only_test_flag' })
         patch.isTest = Boolean(isTest)
       }
       const docPath = `projects/${sa.project_id}/databases/(default)/documents`

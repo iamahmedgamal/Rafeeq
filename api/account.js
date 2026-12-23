@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { secretMatches } from '../server/_statsSnapshot.js'
+import { secretMatches, secretMatchReason } from '../server/_statsSnapshot.js'
 import { handleProducts, handlePublicProducts } from '../server/_products.js'
 import { handleCatalogImport } from '../server/_catalogImport.js'
 import { handleOwnerGrant } from '../server/_ownerGrantHandler.js'
@@ -454,14 +454,21 @@ return async function handler(req, res) {
     async function staffOrCron() {
       const secret = cronSecret()
       // Constant time, the same helper promo.js uses (money path review, 23 Dec 2026).
-      if (secretMatches(req.headers.authorization, secret)) return { ok: true, by: 'cron' }
+      const cronReason = secretMatchReason(req.headers.authorization, secret)
+      if (cronReason === 'ok') return { ok: true, by: 'cron' }
+      if (cronReason !== 'header_missing' && cronReason !== 'mismatch') {
+        // The caller presented something that looks like a cron call and the server's own secret is the problem. Log it
+        // here, where it can be seen, and carry it in the refusal so a client can tell misconfiguration from a wrong key.
+        console.warn('[cron] staffOrCron secret refused', { reason: cronReason, action: String(req.body?.action || '') })
+        return { ok: false, status: 401, error: 'auth', code: `cron_${cronReason}` }
+      }
       const staff = await requireStaffFn(req, null)
       return staff.ok ? { ok: true, by: staff.email } : { ok: false, status: staff.status || 403, error: staff.error || 'Forbidden' }
     }
 
     if (action === 'run_deletions') {
       const auth = await staffOrCron()
-      if (!auth.ok) return res.status(auth.status).json({ error: auth.error })
+      if (!auth.ok) return res.status(auth.status).json(auth.code ? { error: auth.error, code: auth.code } : { error: auth.error })
       const rows = await listRequests()
       const out = { executed: 0, failed: 0, reminded: 0, skipped: 0 }
       for (const row of rows) {
