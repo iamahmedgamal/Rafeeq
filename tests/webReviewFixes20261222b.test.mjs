@@ -276,8 +276,9 @@ test('the suggestion chips and the two sources labels are not Arabic on an Engli
 // The dashboard review's P2s, first two.
 const adminUsers = read('../src/admin/AdminUsers.jsx')
 test('the users screen does not page the whole collection in by itself', () => {
-  // The Google default is the owner's own instruction and stays; what goes is the silent 40-page read on open.
-  assert.match(adminUsers, /const \[prov, setProv\] = useState\('google\.com'\)/)
+  // What goes is the silent 40-page read on open. 23 Dec 2026, review: the default filter itself moved to «كل طرق
+  // التسجيل», because opening on Google showed an empty table beside 1,261 accounts.
+  assert.match(adminUsers, /const \[prov, setProv\] = useState\('all'\)/)
   assert.doesNotMatch(adminUsers, /if \(autoLoadRef\.current >= 40\) return/)
   assert.doesNotMatch(adminUsers, /onLoadMore\('users'\)\n  \}, \[prov, onLoadMore, paging/)
   assert.match(adminUsers, /\{!usersPage\.done && onLoadMore && <button type="button" disabled=\{paging\} onClick=\{\(\) => onLoadMore\('users'\)\}/)

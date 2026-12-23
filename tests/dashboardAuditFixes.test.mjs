@@ -82,12 +82,14 @@ test('the users search says it searches what is loaded', () => {
 test('the provider filter shows the slice, the server total, and a way back to everything', () => {
   const src = users()
   assert.ok(src.includes('const providerServerCount = prov === \'google.com\''))
-  // The count line keeps the states the old one had (an unread total says so, an unfinished load is named) and adds the
-  // server's own count for this provider, so «8 من 1,238» is on the screen without changing the default view.
-  assert.ok(src.includes("{rows} من {loaded} محمّل") && src.includes('rows:fmtNum(provRows),loaded:fmtNum(rows.length)'))
-  assert.ok(src.includes("'الإجمالي مش متاح دلوقتي'"))
+  // The count line keeps the states the old one had (an unread total says so, an unfinished load is named) and carries
+  // the server's own count for this provider, so «8 من 1,238» is on the screen. 23 Dec 2026: each number now names the
+  // source and scope it belongs to, and the share is marked as a share of the loaded rows, never of everyone.
+  assert.ok(src.includes("من الصفوف المحمّلة ({loaded} صف): {rows}") && src.includes('rows:fmtNum(provRows)') && src.includes('loaded:fmtNum(rows.length)'))
+  assert.ok(src.includes("' · إجمالي الحسابات على الخادم مش متاح دلوقتي'"))
   assert.ok(src.includes("' · لسه فيه صفحات مش محمّلة'"))
-  assert.ok(src.includes("at(' · على الخادم {n}',{n:fmtNum(providerServerCount)})"))
+  assert.ok(src.includes("at(' · على الخادم: {n} حساب بالطريقة دي',{n:fmtNum(providerServerCount)})"))
+  assert.ok(src.includes("at(' · {share}% من المحمّل'"))
   assert.ok(src.includes("onClick={() => setProv('all')}>{at(at('شوف الكل'))}</Button>"))
 })
 

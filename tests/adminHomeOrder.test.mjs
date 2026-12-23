@@ -34,8 +34,12 @@ test('the lead row holds exactly the three numbers the owner asked for, in his o
   const gridEnd = src.indexOf('      </div>\n', gridStart)
   const row = src.slice(gridStart, gridEnd)
   assert.equal((row.match(/<Stat /g) || []).length, 3, 'three tiles, not eight: a phone reached the trend after eight cards')
-  assert.ok(row.indexOf("label={at('تنزيلات APK {launch}'") < row.indexOf("label={at('التطبيق على آخر إصدار منشور')}"))
-  assert.ok(row.indexOf("label={at('التطبيق على آخر إصدار منشور')}") < row.indexOf("label={at('التطبيق على الإصدار اللي قبله')}"))
+  // The tiles keep the owner's order: downloads, the installs on the latest release, then the ones on the release
+  // before it. 23 Dec 2026: the middle tile's label now says what it counts («فتحوا على آخر إصدار منشور»), because
+  // «التطبيق على آخر إصدار منشور · 0» read as a yes/no answer. The order this test holds did not change.
+  const latestTile = row.indexOf("label={at('فتحوا على آخر إصدار منشور')}")
+  assert.ok(row.indexOf("label={at('تنزيلات APK {launch}'") < latestTile)
+  assert.ok(latestTile < row.indexOf("label={at('التطبيق على الإصدار اللي قبله')}"))
 })
 
 test('the context counters moved into «مؤشرات تانية» instead of off the screen', () => {
@@ -99,7 +103,11 @@ test('the headline numbers come from one shared mapping, not from arithmetic wri
   // shape rather than by the exact argument list.
   assert.match(src, /const headline = headlineNumbers\(\{ downloads, versionCompare/)
   // A tile that could print a dash instead of a state would be the defect this screen keeps being fixed for.
-  for (const tile of ['headline.downloads', 'headline.latest', 'headline.previous']) {
+  for (const tile of ['headline.downloads', 'headline.previous']) {
     assert.ok(src.includes(`value={${tile} == null ? at('لسه') : fmtNum(${tile})}`), tile + ' names an unread count')
   }
+  // 23 Dec 2026, review: the latest-release tile read «التطبيق على آخر إصدار منشور · 0», and a zero beside that title
+  // says the app is current, which is the opposite of what it counts. The rule this test holds is unchanged - an unread
+  // count is named, never a dash - and the read count now says what it counts, out of the installs it is counted from.
+  assert.ok(src.includes("value={headline.latest == null ? at('لسه') : headlineInstalls == null ? fmtNum(headline.latest) : at('{n} من {total}'"), 'the latest tile names its unread state and its denominator')
 })

@@ -10,6 +10,7 @@ import { doc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firesto
 import { auth, db } from '../firebase'
 import { downloadOnce, eventDocId, eventMeta, forgetDownloadClick } from '../utils/eventMeta.js'
 import { APK_URL, SHOW_DIRECT_APK } from '../config'
+import { landingFaqFor } from './helpFaq.js'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
@@ -304,12 +305,9 @@ export default function SiteLanding() {
     cfg.landingShowSupport !== false && ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
   ].filter(Boolean)
 
-  const FAQ = [...customFaqs,
-    [tx('هل تحميل رفيق واستخدامه الأساسي مجانًا؟', 'Is downloading Rafeeq and using its basic features free?'), tx('أيوه، تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب.', 'Yes. Downloading Rafeeq and using its basic features are free, with no account needed.')],
-    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من المصدر الرسمي قبل أي إجراء.', 'No. Rafeeq is independent and not part of any government body. Check the official source before acting.')],
-    [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت».', 'Tap Download, open the file, allow installs from your browser if asked, then Install.')],
-    [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('المصحف بعد أول تحميل وبيانات التطبيق الأساسية شغالين من غير نت. تحديث الأسعار والمواعيد محتاج نت.', 'The Mushaf after its first download and the core app data work offline. Price and timetable updates need a connection.')],
-  ]
+  // The four the landing shows come from the one list the help page prints in full (src/site/helpFaq.js), so the two
+  // pages cannot ask the same question in two different voices again.
+  const FAQ = [...customFaqs, ...landingFaqFor(en ? 'en' : 'ar').map(item => [item.q, item.a])]
 
   const playTop = tx('احصل عليه على', 'GET IT ON')
   const playName = tx('Google Play', 'Google Play')
@@ -378,7 +376,7 @@ export default function SiteLanding() {
               {showMockups && <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>}
             </div>
             {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
-            <p className="rs-cta-note">{tx('لأندرويد 7 أو أحدث، ولسه مفيش نسخة آيفون.','For Android 7 or newer; there is no iPhone version yet.')} <a className="rs-inline-link" href={en ? '/en/install.html' : '/install.html'}>{tx('خطوات التثبيت','Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('لأندرويد 7 أو أحدث، ولسه مفيش نسخة آيفون.','For Android 7 or newer; there is no iPhone version yet.')}{'\u00a0'}<a className="rs-inline-link" href={en ? '/en/install.html' : '/install.html'}>{tx('خطوات التثبيت','Install steps')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('تحميل مجاني', 'Free download')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>

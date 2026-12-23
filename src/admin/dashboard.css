@@ -455,6 +455,11 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 .rf-admin-shell .rf-admin-main .text-slate-500 { color: #4E666A !important; }
 .dark .rf-admin-shell .rf-admin-main .text-slate-500, .rf-admin-shell.dark .rf-admin-main .text-slate-500 { color: rgb(203 225 219 / .82) !important; }
 .rf-admin-shell header.sticky h1, .rf-admin-shell header.sticky h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 23 Dec 2026: on a 390px phone the bar cut «نظرة عامة» to «نظرة …». The screen's name is the one thing the bar must say
+   in full, so on a narrow screen it wraps to two lines instead of being ellipsized. */
+@media (max-width: 640px) {
+  .rf-admin-shell header.sticky h1, .rf-admin-shell header.sticky h2 { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+}
 @media (max-width: 420px) { .rf-admin-shell header.sticky a[href*="preview"] { display: none; } }
 
 /* ---------- v3 fixes 2026-12-18 ----------

@@ -391,7 +391,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const latestFoot = headlineCounted != null
     ? headlineInstalls == null
       ? at('عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش نسبة هنا')
-      : at('من {installs} تثبيت فتح التطبيق{share}', { installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}', { share: `\u2066${headlineShare}%\u2069` }) })
+      : at('من {installs} تثبيت فتح التطبيق{share}', { installs: fmtNum(headlineInstalls), share: headlineShare == null ? '' : at(' · {share}', { share: `\u200e${headlineShare}%\u200e` }) })
 
     : headlineInstalls == null
       ? at('عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
@@ -401,7 +401,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const prevRow = versionCompare?.previous && numOrNull(versionCompare.previous.n) != null ? versionCompare.previous : null
   const prevShare = prevRow && headlineInstalls ? Math.round((prevRow.n / headlineInstalls) * 100) : null
   const previousFoot = prevRow
-    ? `${prevRow.v ? `v${prevRow.v}` : at('إصدار أقدم من غير رقم مسجل')}${headlineInstalls == null ? at(' · عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش مقام ولا نسبة هنا') : at(' · من {installs} تثبيت فتح التطبيق{share}', { installs: fmtNum(headlineInstalls), share: prevShare == null ? '' : ` · \u2066${prevShare}%\u2069` })}`
+    ? `${prevRow.v ? `v${prevRow.v}` : at('إصدار أقدم من غير رقم مسجل')}${headlineInstalls == null ? at(' · عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش مقام ولا نسبة هنا') : at(' · من {installs} تثبيت فتح التطبيق{share}', { installs: fmtNum(headlineInstalls), share: prevShare == null ? '' : ` · \u200e${prevShare}%\u200e` })}`
     : headlineInstalls == null
       ? at('العدّ لسه ما اتقراش')
       : at('مفيش إصدار أقدم مسجل')
@@ -462,12 +462,16 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         {/* Muse's Overview note: one card's sentence ran longer than its neighbours', lifted the row, and left 31px of empty card
             beside them. The label names the number; the sentence says what the number counts, in one line. */}
         <Stat lang={lang} label={at('تنزيلات APK')} value={headline.downloads == null ? at('لسه') : fmtNum(headline.downloads)} icon={Download} foot={at(sourceMessage(downloads.state)) || at(headline.downloadsFoot)} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat lang={lang} label={at('التطبيق على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : fmtNum(headline.latest)} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => { markReadIntent('releases'); setTab('releases') } : undefined} />
+        {/* 23 Dec 2026: the card read «التطبيق على آخر إصدار منشور · 0», and a zero beside that title says the app is
+            current, which is the opposite of what it counts. It counts the installs that opened the latest release, so
+            the number is out of the total and the label says what it counts. With no total read yet there is no
+            denominator, and the card shows the count alone rather than a number that cannot be read. */}
+        <Stat lang={lang} label={at('فتحوا على آخر إصدار منشور')} value={headline.latest == null ? at('لسه') : headlineInstalls == null ? fmtNum(headline.latest) : at('{n} من {total}', { n: fmtNum(headline.latest), total: fmtNum(headlineInstalls) })} icon={Smartphone} foot={latestFoot} onClick={allowedTabs.includes('releases') ? () => { markReadIntent('releases'); setTab('releases') } : undefined} />
         <Stat lang={lang} label={at('التطبيق على الإصدار اللي قبله')} value={headline.previous == null ? at('لسه') : fmtNum(headline.previous)} icon={History} foot={previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
       {/* Three denominators on one screen (all records / app installed / readable version) read as a
           contradiction until the groups are named together, once, in one small line. */}
-      {Number.isFinite(uc?.all)&&Number.isFinite(uc?.native)&&Number.isFinite(versionSplitData?.denom)&&<p className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('المقامات مختلفة: {all} سجل · {native} تثبيت · {withVer} برقم إصدار. إعادة التثبيت بتعمل سجل جديد.', { all: fmtNum(uc.all), native: fmtNum(uc.native), withVer: fmtNum(versionSplitData.denom) })}</p>}
+      {Number.isFinite(uc?.all)&&Number.isFinite(uc?.native)&&Number.isFinite(versionSplitData?.denom)&&<p className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('الأرقام دي بتعد حاجات مختلفة: {all} سجل جهاز — كل تثبيت أو إعادة تثبيت بيسيب سجل جديد — منهم {native} تثبيت شغّال دلوقتي، و{withVer} سجل فيه رقم إصدار مقروء. الفرق بين السجلات واللي برقم إصدار {gap} سجل من غير رقم إصدار مقروء.', { all: fmtNum(uc.all), native: fmtNum(uc.native), withVer: fmtNum(versionSplitData.denom), gap: fmtNum(Math.max(0, Number(uc.all) - Number(versionSplitData.denom))) })}</p>}
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">

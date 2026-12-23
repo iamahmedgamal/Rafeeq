@@ -60,7 +60,10 @@ test('no removed section and no paid-tier wording on the public site', () => {
   // Ahmed 2026-12-17: no prices and no plans on the public site either
   for (const gone of ['باقات', '34.99', '89.99', '299.99', 'PLAN_PRICES', 'proPrice', 'landingShowPlans', 'id="plans"', '#plans', 'rs-plans'])
     assert.ok(!landing.includes(gone) && !css.includes(gone), gone)
-  assert.ok(landing.includes('أيوه، تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب.'))
+  // 23 Dec 2026: the landing's FAQ and the help page read from one list (src/site/helpFaq.js), so the precise free
+  // answer lives there and the landing renders it from that source.
+  assert.ok(readFileSync(new URL('../src/site/helpFaq.js', import.meta.url), 'utf8').includes('أيوه، تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب.'))
+  assert.ok(landing.includes('landingFaqFor('), 'the landing renders the shared FAQ')
   assert.ok(!/[٠-٩]/.test(landing), 'western digits only')
 })
 

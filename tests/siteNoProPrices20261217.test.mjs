@@ -37,13 +37,19 @@ test('help, about and the services download card state the free claim precisely,
     'public/en/help/index.html', 'public/en/about/index.html', 'scripts/gen-seo.mjs']) {
     const src = read(f)
     assert.ok(!/\bPro\b/.test(src), f)
-    assert.ok(!src.includes('رفيق مجاني') && !/Rafeeq is free|free app/.test(src), `${f}: absolute free claim`)
+    // 23 Dec 2026: the help page asks its questions in the same Egyptian the landing page uses, so the question is
+    // «رفيق مجاني؟» - a question, not the claim - and the answer under it keeps the precise wording. The rule here is
+    // unchanged: no absolute free claim anywhere on these pages.
+    const asked = src.split('\n').filter(line => /رفيق مجاني\؟|Is Rafeeq free\?/.test(line)).join(' ')
+    const withoutQuestions = src.split('رفيق مجاني؟').join('').split('Is Rafeeq free?').join('')
+    assert.ok(!withoutQuestions.includes('رفيق مجاني') && !/Rafeeq is free|free app/.test(withoutQuestions), `${f}: absolute free claim`)
     for (const price of ['34.99', '89.99', '299.99', '99.99', '339.99']) assert.ok(!src.includes(price), `${f}: ${price}`)
   }
-  assert.ok(read('public/help/index.html').includes(`<h2>هل التطبيق مجاني؟</h2><p>نعم، ${ar}</p>`))
+  assert.ok(read('public/help/index.html').includes(`<h2>رفيق مجاني؟</h2><p>أيوه، ${ar}</p>`), 'the help page asks in the app\'s own voice and keeps the precise claim')
   assert.ok(read('public/about/index.html').includes(`<p>${ar}</p>`))
   assert.ok(read('public/services/index.html').includes(ar), 'services download card carries the claim')
-  assert.ok(read('public/en/help/index.html').includes(`<h2>Is the app free?</h2><p>Yes. ${en}</p>`))
+  // The English question follows the Arabic one, which asks it in the app's own voice; the answer keeps the precise claim.
+  assert.ok(read('public/en/help/index.html').includes(`<h2>Is Rafeeq free?</h2><p>Yes. ${en}</p>`))
   assert.ok(read('public/en/about/index.html').includes(en))
   const gen = read('scripts/gen-seo.mjs')
   assert.ok(gen.includes(ar) && gen.includes(en), 'generator carries both lines, so regeneration keeps the claim')

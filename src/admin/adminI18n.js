@@ -52,6 +52,17 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+  // Overview and users, 23 Dec 2026: the tile that counted the latest release as if it were a yes/no, and the count line
+  // that mixed a share of the loaded rows with a whole-collection counter.
+  'فتحوا على آخر إصدار منشور': 'Opened on the latest published release',
+  '{n} من {total}': '{n} of {total}',
+  'الأرقام دي بتعد حاجات مختلفة: {all} سجل جهاز — كل تثبيت أو إعادة تثبيت بيسيب سجل جديد — منهم {native} تثبيت شغّال دلوقتي، و{withVer} سجل فيه رقم إصدار مقروء. الفرق بين السجلات واللي برقم إصدار {gap} سجل من غير رقم إصدار مقروء.': 'These numbers count different things: {all} device records - every install or reinstall leaves a new record - of which {native} are running now, and {withVer} records carry a readable version. The difference between the records and the ones with a version is {gap} records with no readable version.',
+  '{provider} — من الصفوف المحمّلة ({loaded} صف): {rows}{share}{more}': '{provider} - of the loaded rows ({loaded} rows): {rows}{share}{more}',
+  ' · {share}% من المحمّل': ' · {share}% of the loaded rows',
+  ' · على الخادم: {n} حساب بالطريقة دي': ' · On the server: {n} accounts with this method',
+  ' · إجمالي الحسابات على الخادم (كل الطرق): {n}': ' · Total accounts on the server (all methods): {n}',
+  ' · إجمالي الحسابات على الخادم مش متاح دلوقتي': ' · The total account count on the server is not available right now',
+
   // The release fields screen (23 Dec 2026): the six values /api/account?action=app_update serves are editable in the
   // dashboard, and each refusal names what is wrong instead of leaving the save button off with no reason.
   'حقول الإصدار اللي التطبيق بيقراها': 'The release fields the app reads',

@@ -44,9 +44,11 @@ test('a missing published release or a missing count reads as unrecorded, never 
   const card = overview()
   // 2026-12-11: the two install counts moved to the lead row of the home screen, so the card stopped repeating them.
   // The guarantee follows them: an unread count is the tile's «لسه», never a dash and never a zero.
-  for (const tile of ['headline.latest', 'headline.previous']) {
-    assert.ok(card.includes(`value={${tile} == null ? at('لسه') : fmtNum(${tile})}`), tile + ' names an unread count')
-  }
+  assert.ok(card.includes("value={headline.previous == null ? at('لسه') : fmtNum(headline.previous)}"), 'headline.previous names an unread count')
+  // 23 Dec 2026, review: the latest tile printed 0 beside «التطبيق على آخر إصدار منشور», which reads as "the app is
+  // current". It still names an unread count as «لسه» - the guarantee here - and the read count now says what it counts
+  // and out of what.
+  assert.ok(card.includes("value={headline.latest == null ? at('لسه') : headlineInstalls == null ? fmtNum(headline.latest) : at('{n} من {total}'"), 'headline.latest names an unread count and its denominator')
   // What the card keeps is what the tiles cannot say: the web sessions are a separate number, and they are named.
   assert.ok(card.includes('جلسات الويب (native false) مش محسوبة هنا'))
   assert.ok(card.includes('webLatest'))
