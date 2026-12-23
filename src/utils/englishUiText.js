@@ -3,7 +3,7 @@ import { getSavedLang } from './i18nData.js'
 // Text that used to bypass the English lookup when it was written directly in JSX.
 // Source data, Arabic-only branches and community quotations do not go through this map.
 const EN_UI_TEXT = Object.freeze({
-  "مستند في الخزنة": "A document in the vault",
+  "راجع الشركة": "Check with the operator",  "مستند في الخزنة": "A document in the vault",
   "منتهي الصلاحية — يُنصح بالتجديد": "Expired — renewal recommended",
   "جاري تحديد أقرب محطة...": "Finding the nearest station…",
   "تحديد أقرب محطة مترو لموقعي": "Find the nearest metro station to me",

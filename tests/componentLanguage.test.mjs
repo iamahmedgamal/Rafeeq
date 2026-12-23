@@ -22,7 +22,6 @@ const LEGACY_AR_ONLY = [
   'ProGate.jsx',
   'RankInsignia.jsx',
   'RouteAnswerCard.jsx',
-  'ShareCardButton.jsx',
   'TariffRow.jsx',
     'ui/DateTimeInput.jsx',
 ]

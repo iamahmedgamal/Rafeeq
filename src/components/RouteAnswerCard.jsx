@@ -1,4 +1,5 @@
 import { englishUiText } from '../utils/englishUiText.js'
+import { getSavedLang } from '../utils/i18nData'
 // كارت جواب «منين لفين» في البحث. بيعرض نفس اللي answerRouteQuery رجّعه:
 // جملة واحدة بالعامية، وتحتها الأضلاع، والمجموع، والبديل، والافتراض، واللي مش عارفينه.
 import { Bus, Footprints, MapPin, Train } from 'lucide-react'
@@ -35,7 +36,7 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
   // سطر المجموع بيظهر مع أي مسار: لو الزمن أو الأجرة مش في البيانات، بيتقال مش معروف
   // بدل ما السطر يختفي وتبقى الأرقام في الجملة بس.
   const hasTotal = legs.length > 0
-  return <section dir="rtl" aria-label={englishUiText("مسار من مكان لمكان")}
+  return <section dir={getSavedLang() === 'en' ? 'ltr' : 'rtl'} aria-label={englishUiText("مسار من مكان لمكان")}
     className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
     <p className="text-sm font-semibold leading-7">{answer.sentence}</p>
 

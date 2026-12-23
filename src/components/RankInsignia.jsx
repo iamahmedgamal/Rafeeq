@@ -1,3 +1,4 @@
+import { getSavedLang } from '../utils/i18nData'
 import React, { useEffect, useId, useRef, useState } from 'react'
 import './rank-insignia.css'
 
@@ -34,7 +35,7 @@ export default function RankInsignia({ rankId = 'new', size = 24,
   return <span ref={host}
     className={`rf-rank-insignia ${visible ? 'is-visible' : ''} ${className}`}
     style={{ width: size, height: size }}
-    role="img" aria-label={`${rank.label} — من ${rank.min} نقطة`}>
+    role="img" aria-label={getSavedLang() === 'en' ? `${rank.label} — from ${rank.min} points` : `${rank.label} — من ${rank.min} نقطة`}>
     <img src={`${assetBase}/rank-${key}.svg`} alt="" aria-hidden="true"
       className="rf-rank-art" width={size} height={size}/>
     <svg key={playToken ?? 'initial'} className="rf-rank-metal" viewBox="-8 -8 116 116"
