@@ -51,11 +51,11 @@ test('the rule lets a signed-in rider create an unconfirmed suggestion in their 
 test('the rule lets a reviewer close a suggestion without rewriting the rider words',()=>{
   const block=between(rules(),'match /transitStops/{sid} {','match /transitVotes')
   assert.match(block,/allow read: if can\('catalog'\)/,'riders never read the queue')
-  assert.match(block,/allow update: if can\('catalog'\)/)
-  assert.match(block,/request\.resource\.data\.status in \['reviewed', 'rejected'\]/,'a reviewer closes it, that is all')
-  assert.match(block,/request\.resource\.data\.name == resource\.data\.name/)
-  assert.match(block,/request\.resource\.data\.place == resource\.data\.place/)
-  assert.match(block,/request\.resource\.data\.createdBy == resource\.data\.createdBy/)
+  // 23 Dec 2026: the client used to close a suggestion itself, so the rule had to describe exactly what it could
+  // touch. The decision is now /api/transit's `decide_stop`, which writes the status and its audit row together, so
+  // the rule stops describing a client write and refuses it. The rule the test holds is unchanged: a suggestion is
+  // closed by a staff decision and nothing the rider wrote can be rewritten.
+  assert.match(block,/allow update: if false/,'the client cannot close a suggestion: the API does it, with its audit row')
   assert.match(block,/allow delete: if can\('catalog'\)/)
 })
 

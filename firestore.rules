@@ -576,14 +576,10 @@ service cloud.firestore {
         && str(request.resource.data.get('note', ''), 500)
         && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.status == 'unconfirmed';
-      // The rider's own words are kept as written: a reviewer may only close the suggestion, never rewrite it.
-      allow update: if can('catalog')
-        && request.resource.data.keys().hasOnly(['name','mode','line','place','note','status','createdBy','createdAt','reviewedAt'])
-        && request.resource.data.name == resource.data.name
-        && request.resource.data.place == resource.data.place
-        && request.resource.data.get('line', '') == resource.data.get('line', '')
-        && request.resource.data.createdBy == resource.data.createdBy
-        && request.resource.data.status in ['reviewed', 'rejected'];
+      // The rider's own words are kept as written, and the decision is an event: closing a suggestion is
+      // /api/transit's `decide_stop`, which writes the status and its audit row in one commit. A client write here
+      // would close a suggestion with nothing saying who did it, so the client cannot write this collection at all.
+      allow update: if false;
       allow delete: if can('catalog');
     }
     match /transitVotes/{vid} {
