@@ -10,6 +10,11 @@ const source = fs.readFileSync(new URL('../src/site/SiteLanding.jsx', import.met
 test('the Play badge follows the published setting instead of a switch in the code', () => {
   assert.equal(source.includes('SITE_PLAY_LIVE'), false, 'a hardcoded Play switch is back in the landing page')
   assert.equal(source.includes('SITE_PLAY_URL'), false, 'a hardcoded Play store URL is back in the landing page')
-  assert.ok(source.includes('const playHref = playStoreUrl'), 'the Play badge no longer reads the published store URL')
-  assert.ok(source.includes('const playSoonTop = playStoreUrl ?'), 'the badge label no longer follows the published store URL')
+  // 23 Dec 2026 (Ahmed): the app is on Play, so the badge is a link and the site hands out the store first. The rule
+  // this file holds is unchanged - the landing page carries no store URL or switch of its own, the address lives in
+  // config and the dashboard's published value still wins. What changed is the mechanism: the badge reads the
+  // published URL and falls back to that one constant, instead of rendering a dead «قريبًا» mark while the listing is
+  // live. playSoonTop went with it: there is no soon state left to label.
+  assert.ok(source.includes('const playHref = playStoreUrl || PLAY_STORE_URL'), 'the badge reads the published URL, and the constant only as a fallback')
+  assert.equal(source.includes("tx('قريبًا على'"), false, 'no dead «soon» label is left while the app is on Play')
 })
