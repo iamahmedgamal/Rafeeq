@@ -83,4 +83,9 @@ test('the app screens take the published listing and say so when there is none',
   assert.ok(!card.includes('PLAY_STORE_URL'), 'the Pro card carries its own store address again')
   assert.ok(card.includes('const playListing = publishedPlayListing(playSettings)'), 'the Pro card gates on the published listing')
   assert.ok(card.includes('disabled className="inline-flex cursor-not-allowed'), 'with no listing the store button is disabled, not a link')
+  // ProGate renders the same card; a gate that drops the settings would show a store button that can never open, even
+  // after the listing is published. It passes them straight through.
+  const gate = read('src/components/ProGate.jsx')
+  assert.ok(gate.includes('playSettings = null'), 'the gate takes the settings')
+  assert.ok(gate.includes('<SubscriptionCard playSettings={playSettings} />'), 'the gate hands them to the card')
 })

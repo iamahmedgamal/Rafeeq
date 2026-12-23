@@ -4,7 +4,10 @@ import { LoadingState } from './ui/StateViews'
 import SubscriptionCard from './SubscriptionCard'
 import { pt } from '../utils/proTravelI18n.js'
 
-export default function ProGate({ title = pt('ميزة رفيق Pro'), description = '', children }) {
+// playSettings is the published app settings the Pro card needs to know whether a Play listing exists at all. It is
+// passed straight through: a gate that renders the card without it would show a store button that can never open, even
+// after the listing is published (23 Dec 2026).
+export default function ProGate({ title = pt('ميزة رفيق Pro'), description = '', children, playSettings = null }) {
   const { isPro, loading } = useSubscription()
 
   if (loading) return <LoadingState text={pt('جاري التحقق من حالة الاشتراك...')} />
@@ -22,7 +25,7 @@ export default function ProGate({ title = pt('ميزة رفيق Pro'), descripti
           {pt('بياناتك المحلية المحفوظة سابقاً آمنة ولن تُحذف، وستظهر فور تفعيل اشتراك Pro.')}
         </p>
       </div>
-      <SubscriptionCard />
+      <SubscriptionCard playSettings={playSettings} />
     </div>
   )
 }
