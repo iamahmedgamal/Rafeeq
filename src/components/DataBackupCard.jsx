@@ -18,7 +18,8 @@ export default function DataBackupCard({ lang = 'ar' }) {
     setBusy(true); setMsg('')
     try {
       const text = await createDataBackup(pass)
-      const file = new File([text], 'rafeeq-backup-' + new Date().toISOString().slice(0, 10) + '.json', { type: 'application/json' })
+      // The day in the name is the person's day: a backup taken at 01:00 Cairo was dated the UTC day before (23 Dec 2026).
+      const file = new File([text], 'rafeeq-backup-' + new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) + '.json', { type: 'application/json' })
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: en ? 'Rafeeq backup' : 'نسخة رفيق الاحتياطية' })
       else { const url = URL.createObjectURL(file); const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000) }
       setMsg(en ? 'The backup is ready. Keep the password: without it there is no restore.' : 'النسخة جاهزة. احتفظ بكلمة السر، من غيرها مفيش استرجاع.')

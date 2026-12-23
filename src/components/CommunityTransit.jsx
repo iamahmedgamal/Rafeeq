@@ -276,7 +276,10 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        setMsg(data.error || tx('ct-connect-failed'))
+        // The server's own message is a diagnostic, not this screen's voice: it was printed raw, in whatever language the
+        // endpoint answered in. The person gets the screen's sentence; the detail goes to the console for us (23 Dec 2026).
+        if (data?.error) console.warn('[community-transit] vote refused:', String(data.error).slice(0, 200))
+        setMsg(tx('ct-connect-failed'))
         return
       }
       setLastActionMs(Date.now())

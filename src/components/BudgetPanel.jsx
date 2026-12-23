@@ -16,8 +16,10 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
   const lastBills=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'{}');return {elec:Number(v.elec)||0,water:Number(v.water)||0,gas:Number(v.gas)||0,kwh:v.kwh,m3:v.m3,gasM3:v.gasM3}}catch{return {elec:0,water:0,gas:0}}})()
   const elecRes={total:lastBills.elec},waterRes={total:lastBills.water},gasRes={total:lastBills.gas}
   const kwh=lastBills.kwh??'-',m3=lastBills.m3??'-',gasM3=lastBills.gasM3??'-'
-  const [netBill,setNetBill]=useState(()=>Number(localStorage.getItem('rfq_net_bill')||0))
-  const [mobBill,setMobBill]=useState(()=>Number(localStorage.getItem('rfq_mob_bill')||0))
+  // Every other read in this file is wrapped: these two were not, and a WebView with storage disabled threw during
+  // render, which takes the whole expenses screen down instead of showing a zero (23 Dec 2026).
+  const [netBill,setNetBill]=useState(()=>{try{return Number(localStorage.getItem('rfq_net_bill')||0)}catch{return 0}})
+  const [mobBill,setMobBill]=useState(()=>{try{return Number(localStorage.getItem('rfq_mob_bill')||0)}catch{return 0}})
   const [savedMonths,setSavedMonths]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_household_budget_history')||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[]}catch{return []}})
   const [smartInput,setSmartInput]=useState('')
   const [voiceBusy,setVoiceBusy]=useState(false)
