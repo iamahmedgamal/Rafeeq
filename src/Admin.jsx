@@ -343,7 +343,7 @@ function AdminSession({s}){
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
-  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[threadsUrl,setThreadsUrl]=useState(''),[xUrl,setXUrl]=useState(''),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?true:saved==='1'}catch{return true}}),[latestBuild,setLatestBuild]=useState(''),[schoolPreview,setSchoolPreview]=useState(null)
+  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[threadsUrl,setThreadsUrl]=useState(''),[xUrl,setXUrl]=useState(''),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?true:saved==='1'}catch{return true}}),[latestBuild,setLatestBuild]=useState(''),[latestVersion,setLatestVersion]=useState(''),[apkSha256,setApkSha256]=useState(''),[updateMode,setUpdateMode]=useState('optional'),[minSupportedBuild,setMinSupportedBuild]=useState('0'),[releaseCheck,setReleaseCheck]=useState(''),[schoolPreview,setSchoolPreview]=useState(null)
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsSources,setTariffsSources]=useState({})
   const [presenceRows,setPresenceRows]=useState(null)
@@ -546,6 +546,12 @@ function AdminSession({s}){
     threadsUrl:threadsUrl.trim(),
     xUrl:xUrl.trim(),
     latestBuild:Number(latestBuild)||0,
+    // The six fields the app reads from settings/app to learn an update exists (23 Dec 2026). They used to be typed
+    // nowhere in this dashboard, so they drifted to 2.10.56/398 while the published release was 458.
+    latestVersion:latestVersion.trim(),
+    apkSha256:apkSha256.trim().toLowerCase(),
+    updateMode,
+    minSupportedBuild:Number(minSupportedBuild)||0,
     tariffsSources,
     radioStreamOverride:radioOverride.trim(),
     landingTitle:landingTitle.trim(),
@@ -772,7 +778,7 @@ function AdminSession({s}){
     if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
       settingsRaw.current=apd;settingsCapture.current=true
       setSettingsReady(true)
-      setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setThreadsUrl(apd.threadsUrl||'');setXUrl(apd.xUrl||'');setLatestBuild(String(apd.latestBuild||''));setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(readPointsRules(apd.communityPointsRules));setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||SHARE_SITE)
+      setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setThreadsUrl(apd.threadsUrl||'');setXUrl(apd.xUrl||'');setLatestBuild(String(apd.latestBuild||''));setLatestVersion(String(apd.latestVersion||''));setApkSha256(String(apd.apkSha256||''));setUpdateMode(['optional','mandatory','silent'].includes(apd.updateMode)?apd.updateMode:'optional');setMinSupportedBuild(String(Number.isInteger(apd.minSupportedBuild)?apd.minSupportedBuild:0));setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(readPointsRules(apd.communityPointsRules));setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||SHARE_SITE)
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
     }
@@ -867,6 +873,51 @@ function AdminSession({s}){
   // panel from a broken one. The state is kept, and the line says which it is (Ahmed's plan, section 6: a silent catch
   // hides the reason).
   const [publishedReleaseState,setPublishedReleaseState]=useState('loading')
+  // The six release fields the app reads from settings/app, checked here before they can be saved (23 Dec 2026): a
+  // floor above the build the channel serves locks out every device below it with nothing to move to, and a digest that
+  // does not match the published file is a verification section that lies. Nothing about a release is typed anywhere
+  // else in this dashboard, and nothing here is written by a script.
+  const releaseFieldsProblem=()=>{
+    const version=latestVersion.trim()
+    if(!/^\d+\.\d+\.\d+$/.test(version))return at('الإصدار لازم يكون ثلاثة أرقام، مثل 2.12.0.')
+    const build=Number(latestBuild)
+    if(!Number.isSafeInteger(build)||build<=0)return at('البناء لازم يكون رقماً صحيحاً أكبر من صفر.')
+    const url=apk.trim()
+    if(!/^https:\/\//.test(url))return at('رابط الـAPK لازم يبدأ بـhttps.')
+    if(!url.endsWith(`/v${version}/rafeeq.apk`))return at('رابط الـAPK لازم يكون ملف الإصدار {version} نفسه، مش إصدار تاني.',{version})
+    if(!/^[a-f0-9]{64}$/.test(apkSha256.trim().toLowerCase()))return at('بصمة الملف (SHA-256) لازم تكون 64 حرفاً سداسياً.')
+    if(!['optional','mandatory','silent'].includes(updateMode))return at('وضع التحديث لازم يكون optional أو mandatory أو silent.')
+    const floor=Number(minSupportedBuild||0)
+    if(!Number.isSafeInteger(floor)||floor<0)return at('الأرضية لازم تكون صفر أو رقماً صحيحاً.')
+    if(floor>build)return at('الأرضية {floor} فوق البناء {build} نفسه.',{floor,build})
+    if(publishedRelease&&Number(publishedRelease.build)>0&&floor>Number(publishedRelease.build))return at('الأرضية {floor} فوق البناء اللي القناة بتخدّمه ({served})، فأي جهاز تحته هيتقاله حدّث ومفيش نسخة ينقلها.',{floor,served:publishedRelease.build})
+    return ''
+  }
+  // Reads the release the channel actually serves and puts it in the form, or says how the form differs from it. The
+  // digest comes from the published manifest, so this is the same number the app and the install page read.
+  const compareWithChannel=async fill=>{
+    setReleaseCheck(at('جاري قراءة القناة المنشورة…'))
+    try{
+      const r=await fetch(apiUrl('/api/account?action=android_release&cb='+Date.now()),{headers:{accept:'application/json'}})
+      if(!r.ok){setReleaseCheck(at('القناة ردّت {status}، مفيش مطابقة.',{status:r.status}));return}
+      const d=await r.json()
+      if(!d||d.packageName!=='eg.rafeeq.app'||!Number.isSafeInteger(d.build)){setReleaseCheck(at('رد القناة مش مانيفست إصدار مفهوم، مفيش مطابقة.'));return}
+      if(fill){
+        setLatestVersion(String(d.version||''))
+        setLatestBuild(String(d.build))
+        setApk(String(d.apkUrl||''))
+        setApkSha256(String(d.apkSha256||''))
+        setReleaseCheck(at('اتملى من القناة: {version} · بناء {build}. راجع وضع التحديث والأرضية قبل الحفظ.',{version:d.version,build:d.build}))
+        return
+      }
+      const diffs=[]
+      if(String(d.version||'')!==latestVersion.trim())diffs.push(at('النسخة: القناة {served} والنموذج {form}',{served:d.version,form:latestVersion.trim()||at('فاضي')}))
+      if(Number(d.build)!==Number(latestBuild))diffs.push(at('البناء: القناة {served} والنموذج {form}',{served:d.build,form:latestBuild||at('فاضي')}))
+      if(String(d.apkSha256||'').toLowerCase()!==apkSha256.trim().toLowerCase())diffs.push(at('البصمة مختلفة عن الملف المنشور'))
+      if(String(d.apkUrl||'')!==apk.trim())diffs.push(at('الرابط مختلف عن رابط الملف المنشور'))
+      setReleaseCheck(diffs.length?at('مش مطابق: {list}',{list:diffs.join(' · ')}):at('مطابق للقناة المنشورة: {version} · بناء {build}، والبصمة هي بصمة الملف المنشور.',{version:d.version,build:d.build}))
+    }catch(e){setReleaseCheck(at('تعذّرت قراءة القناة دلوقتي، مفيش مطابقة.'))}
+  }
   useEffect(()=>{
     let live=true
     readPublishedRelease()
@@ -1487,6 +1538,25 @@ function AdminSession({s}){
                 can install a test build from the published APK link. */}
               {publishedRelease&&latestBuild!==''&&Number(latestBuild)<Number(publishedRelease.build)&&<div data-testid="ota-fallback-behind" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200"><p className="font-bold">{at('المخزّن {stored} أقدم من آخر بناء منشور {published}.',{stored:latestBuild,published:publishedRelease.build})}</p><p className="mt-1">{at('البوّابة اللي التطبيق بيقارن بيها هي بناء المنشور من release API. الرقم المخزّن بديل بيتستخدم لو قراءة المنشور فشلت — ولو فضل أقدم، المستخدمين بين الاتنين مش هيتعرض عليهم التحديث في الحالة دي.')}</p><Button size="sm" className="mt-2" onClick={()=>setLatestBuild(String(publishedRelease.build))}>{at('حدّث المخزّن لبناة المنشور')} ({publishedRelease.build})</Button></div>}
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><Field label={at('أحدث رقم بناء OTA المنشور')} hint={at('بديل بيتقارن بيه التطبيق لو قراءة المنشور فشلت. بيتغير لما تحفظ الإعدادات.')}><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder={at('مثال: 175')}/></Field></div>
+              {/* The six fields /api/account?action=app_update serves, editable here instead of by a script with a
+                  service-account key (23 Dec 2026). Save is blocked while any of them is wrong: a floor above the
+                  served build, a digest that is not a digest, or a link to another version's file. */}
+              <div data-testid="release-fields" className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
+                <h4 className="text-sm font-bold">{at('حقول الإصدار اللي التطبيق بيقراها')}</h4>
+                <p className="text-xs">{at('دي الستة حقول اللي /api/account?action=app_update بيرجّعها. الحفظ بيتم مع «حفظ الإعدادات» ومسجّل في سجل الإدارة زي أي إعداد تاني.')}</p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <Field label={at('أحدث نسخة منشورة')} hint={at('ثلاثة أرقام، زي 2.12.0.')}><input className={inp} dir="ltr" value={latestVersion} onChange={e=>setLatestVersion(e.target.value)} placeholder="2.12.0"/></Field>
+                  <Field label={at('بصمة ملف الـAPK (SHA-256)')} hint={at('64 حرفاً سداسياً من مانيفست الإصدار المنشور.')}><input className={inp} dir="ltr" value={apkSha256} onChange={e=>setApkSha256(e.target.value)} placeholder={at('64 حرفاً')}/></Field>
+                  <Field label={at('وضع التحديث')} hint={at('optional: يقدر يأجّل. mandatory: الشاشة مش بتتقفل. silent: من غير إزعاج.')}><select className={inp} value={updateMode} onChange={e=>setUpdateMode(e.target.value)}><option value="optional">{at('اختياري')}</option><option value="mandatory">{at('إجباري')}</option><option value="silent">{at('صامت')}</option></select></Field>
+                  <Field label={at('أقل بناء مسموح (الأرضية)')} hint={at('أقل بناء يقدر يشتغل. سيبها 0 لحد ما نسخة بلاي توصل نفس الإصدار.')}><input className={inp} dir="ltr" type="number" value={minSupportedBuild} onChange={e=>setMinSupportedBuild(e.target.value)} placeholder="0"/></Field>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button size="sm" onClick={()=>compareWithChannel(true)}>{at('املأ من القناة المنشورة')}</Button>
+                  <Button size="sm" onClick={()=>compareWithChannel(false)}>{at('طابق مع القناة المنشورة')}</Button>
+                </div>
+                {releaseCheck&&<p role="status" className="text-xs leading-6">{releaseCheck}</p>}
+                {releaseFieldsProblem()&&<p role="alert" className="rounded-lg border border-rose-300 bg-rose-50 p-2 text-xs leading-6 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200">{releaseFieldsProblem()}</p>}
+              </div>
               <div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
                 <h4 className="text-sm font-bold">{at(at('مصادر تعريفات المرافق'))}</h4>
                 <p className="text-xs">{at(at('سجّل رابط التعريفة المطابقة للأرقام في الحاسبة وتاريخ مراجعتها. لو المصدر مفقود، الحاسبة هتعرض إن الأرقام محتاجة مراجعة.'))}</p>
@@ -1650,7 +1720,7 @@ function AdminSession({s}){
               </div>}
               </fieldset>
               <Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'])}>{at(at('إعادة قراءة الإعدادات من الخادم'))}</Button>
-              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview||!!releaseFieldsProblem()} className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>
