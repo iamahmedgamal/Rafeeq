@@ -1871,6 +1871,17 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "{count} قطارًا للبيع": "{count} trains on sale",
   "{count} قطارًا في الجدول بس": "{count} trains in the timetable only",
   "{count} قطارًا مخفي بالفلتر": "{count} trains hidden by the filter",
+  // 23 Dec 2026: the native live-seat and departures screens added these and the web dictionary did not have them, so
+  // an English reader on those screens got Arabic. Keyed by the Kotlin literal, byte for byte.
+  'بكرة': 'Tomorrow',
+  'بعد بكرة': 'The day after tomorrow',
+  'حدّث الرحلات': 'Refresh trips',
+  'مفيش نتائج متحققة لليوم ده؛ بعض المصادر مش متاحة.': 'No verified results for this day; some sources are unavailable.',
+  'مفيش رحلات مباشرة لليوم ده بالاختيارات دي.': 'No direct trips for this day with these choices.',
+  'المقاعد المتاحة لكل عربة في الرد: ': 'Seats available per coach in the reply: ',
+  '${hours}س ${rest}د': '${hours}h ${rest}m',
+  '${hours}س': '${hours}h',
+  '${rest}د': '${rest}m',
 }
 
 export function transitServicesText(lang, ar, values = {}) {
