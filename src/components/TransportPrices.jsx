@@ -92,6 +92,9 @@ export default function TransportPrices({kind}){
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const rows=useMemo(()=>rawRows?mergeTransportPriceRows(rawRows,appContent?.items):null,[rawRows,appContent])
   const [rowsErr,setRowsErr]=useState(false)
+  // A chunk that is not on the site yet (the index lands before its files) used to leave the person with a sentence and
+  // no way forward except closing the section. The counter makes the same read run again on demand.
+  const [retryTick,setRetryTick]=useState(0)
   const [limit,setLimit]=useState(PAGE)
   // 'time' is the order the list always had; the two price orders are what item 46 asked for.
   const [order,setOrder]=useState('time')
@@ -155,7 +158,7 @@ export default function TransportPrices({kind}){
     setRowsErr(false);setRawRows(null)
     loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file,indexSource==='network').then(r=>{if(alive)setRawRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
     return()=>{alive=false}
-  },[mode,entry,dates,indexSource])
+  },[mode,entry,dates,indexSource,retryTick])
   // The list's own order first - departure for trains, cheapest for buses - and the price orders on top of it.
   // A price order never drops a row: one without a readable price goes last, because a missing price is not a
   // cheap one, and hiding it would be the app deciding for the person.
@@ -203,7 +206,7 @@ export default function TransportPrices({kind}){
           <option value="dear">{ts('الأغلى الأول')}</option>
         </select>
       </label>}
-      {entry&&rowsErr&&<p role="alert" className="text-rose-700 dark:text-rose-300">{ts('أسعار الخط ده ما اتحمّلتش. جرّب تاني.')}</p>}
+      {entry&&rowsErr&&<p role="alert" className="flex flex-wrap items-center gap-2 text-rose-700 dark:text-rose-300"><span>{ts('أسعار الخط ده ما اتحمّلتش. جرّب تاني.')}</span><button type="button" data-testid="transport-retry" onClick={()=>{setRowsErr(false);setRawRows(null);setRetryTick(n=>n+1)}} className="min-h-9 rounded-xl bg-brand/10 px-3 font-bold text-brand-ink dark:text-mint">{ts('إعادة المحاولة')}</button></p>}
       {entry&&!rows&&!rowsErr&&<p role="status" className="text-slate-500">{ts('جاري تحميل أسعار الخط…')}</p>}
       {from&&to&&rows&&!shown.length&&<p className="text-slate-500">{ts('الخط ده مفيش له رحلات مقروءة يوم')} <bdi>{arDate(dates.travelDate)}</bdi>{ts('. جرّب يوم تاني من «يوم السفر» فوق، أو شوف أجرة الخط من غير مواعيد.')}</p>}
       {shown.slice(0,limit).map(r=><div key={r.id} data-testid="transport-price-row" className="rounded-xl border border-slate-200 p-2 dark:border-night-line">
