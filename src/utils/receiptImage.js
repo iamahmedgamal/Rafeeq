@@ -9,8 +9,14 @@ export const FIRESTORE_DOC_LIMIT_BYTES = 1048576
 // The uid, the field names and the JSON around the value. Measured on the receipt document: uid is 28 characters and
 // the envelope is under 100 bytes, so this is generous on purpose.
 export const RECEIPT_DOC_RESERVE_BYTES = 4096
-export const MAX_RECEIPT_DATA_URL_CHARS = FIRESTORE_DOC_LIMIT_BYTES - RECEIPT_DOC_RESERVE_BYTES
-export const MAX_RECEIPT_BYTES = Math.floor(MAX_RECEIPT_DATA_URL_CHARS * 3 / 4)
+// The prefix ('data:image/jpeg;base64,' is 23 characters, 'data:application/pdf;base64,' is 28) is part of the stored
+// value, so it is part of the budget: without it the ceiling was 21 bytes too generous, and the file that fitted the
+// number was refused a moment later by the shape check, which reported it as unreadable instead of too large.
+export const RECEIPT_DATA_URL_PREFIX_CHARS = 32
+export const MAX_RECEIPT_DATA_URL_CHARS = FIRESTORE_DOC_LIMIT_BYTES - RECEIPT_DOC_RESERVE_BYTES - RECEIPT_DATA_URL_PREFIX_CHARS
+// The file ceiling leaves room for the prefix inside the same budget, so a receipt at the ceiling still fits the value
+// that is stored: 23 characters of prefix, and base64 rounds the encoded length up to a multiple of four.
+export const MAX_RECEIPT_BYTES = Math.floor((MAX_RECEIPT_DATA_URL_CHARS - RECEIPT_DATA_URL_PREFIX_CHARS) * 3 / 4)
 
 export function isReceiptImage(value) {
   return typeof value === 'string' && value.length <= MAX_RECEIPT_DATA_URL_CHARS &&

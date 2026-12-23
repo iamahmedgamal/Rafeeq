@@ -20,7 +20,13 @@ const dataUrlOf = bytes => 'data:image/jpeg;base64,' + 'A'.repeat(Math.ceil(byte
 test('the receipt ceiling is the one the store allows, not a round number', () => {
   assert.equal(FIRESTORE_DOC_LIMIT_BYTES, 1048576)
   // Four characters per three bytes, plus the envelope the document needs.
-  assert.ok(MAX_RECEIPT_BYTES * 4 / 3 <= MAX_RECEIPT_DATA_URL_CHARS, 'the byte ceiling does not fit the character budget')
+  // A real data URL, prefix included: 'data:image/jpeg;base64,' is 23 characters and it is stored with the value, so a
+  // budget without it lets a file through that the shape check then refuses as unreadable.
+  const atCeiling = dataUrlOf(MAX_RECEIPT_BYTES)
+  assert.ok(atCeiling.length <= MAX_RECEIPT_DATA_URL_CHARS, `a receipt at the byte ceiling is ${atCeiling.length} characters, over the ${MAX_RECEIPT_DATA_URL_CHARS} budget`)
+  assert.equal(isReceiptImage(atCeiling), true, 'a receipt at the byte ceiling must be accepted')
+  const oneOver = dataUrlOf(MAX_RECEIPT_BYTES + 9)
+  assert.ok(oneOver.length > MAX_RECEIPT_DATA_URL_CHARS, 'the ceiling does not actually bind')
   assert.ok(MAX_RECEIPT_DATA_URL_CHARS + 4096 <= FIRESTORE_DOC_LIMIT_BYTES, 'the data URL plus the document envelope overflows the document')
   assert.equal(MAX_RECEIPT_PDF_BYTES, MAX_RECEIPT_BYTES, 'the PDF path uses a different ceiling from the image path')
 })

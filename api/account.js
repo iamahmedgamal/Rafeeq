@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { secretMatches } from '../server/_statsSnapshot.js'
 import { handleProducts, handlePublicProducts } from '../server/_products.js'
 import { handleCatalogImport } from '../server/_catalogImport.js'
 import { handleOwnerGrant } from '../server/_ownerGrantHandler.js'
@@ -420,8 +421,12 @@ return async function handler(req, res) {
       } catch (e) {
         // Failed stays visible in the dashboard until a person resolves it; cron retries daily.
         const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher).catch(() => null)
+        // The person sees a code, not our internals: "auth delete failed: 500" reached the account owner's own
+        // deletion_status, which tells them about our stack and helps nobody (money path review, 23 Dec 2026). The
+        // message goes to the log where an operator can read it.
+        console.error('[account] deletion failed', uid, e?.message || e)
         if (cur?.updateTime) await commitAll(base, headers, [
-          partialUpdateWrite(reqName(uid), { state: 'failed', lastError: String(e?.message || 'failed').slice(0, 200) }, { updateTime: cur.updateTime }),
+          partialUpdateWrite(reqName(uid), { state: 'failed', lastError: 'deletion_failed' }, { updateTime: cur.updateTime }),
           auditWrite(root, { by, action: 'deletion_failed', uid }, nowFn().toISOString())
         ], fetcher).catch(() => {})
         return { ok: false, state: 'failed', error: 'deletion_failed' }
@@ -448,7 +453,8 @@ return async function handler(req, res) {
     }
     async function staffOrCron() {
       const secret = cronSecret()
-      if (secret && (req.headers.authorization || '') === `Bearer ${secret}`) return { ok: true, by: 'cron' }
+      // Constant time, the same helper promo.js uses (money path review, 23 Dec 2026).
+      if (secretMatches(req.headers.authorization, secret)) return { ok: true, by: 'cron' }
       const staff = await requireStaffFn(req, null)
       return staff.ok ? { ok: true, by: staff.email } : { ok: false, status: staff.status || 403, error: staff.error || 'Forbidden' }
     }

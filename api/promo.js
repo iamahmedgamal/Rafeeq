@@ -3,13 +3,14 @@ import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
 import { randomUUID } from 'node:crypto'
 import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, carriedTerm, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, isSupersededPurchase, mergedExpiry, playTokenId, termAfterRevoke } from '../server/_playVerify.js'
-import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
+import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_DATA_URL_CHARS } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
 import { reviewPayment } from '../server/_paymentReview.js'
 import { refundPlan, reinstatePlan } from '../server/_paymentRefund.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
 import { applyCors } from '../server/_cors.js'
+import { secretMatches } from '../server/_statsSnapshot.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
@@ -200,7 +201,10 @@ export default async function handler(req, res) {
     // Google never does: the retry missing is our failure, not the payer's.
     if (action === 'play_ack_retry') {
       const cronSecret = process.env.CRON_SECRET
-      if (!cronSecret || req.headers.authorization !== `Bearer ${cronSecret}`) return res.status(401).json({ error: 'auth' })
+      // Constant-time, through the helper this repo already uses for its other cron endpoint (money path review, 23 Dec
+      // 2026). The secret is long, so this was never the likeliest hole; two comparisons for one secret is still one too
+      // many when the safe one is already written.
+      if (!secretMatches(req.headers.authorization, cronSecret)) return res.status(401).json({ error: 'auth' })
       const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
       const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
       const docRoot = `projects/${sa.project_id}/databases/(default)/documents`
@@ -336,8 +340,12 @@ export default async function handler(req, res) {
       const docBase = `projects/${sa.project_id}/databases/(default)/documents`
       const writes = [
         { currentDocument: tokDoc ? { updateTime: tokDoc.updateTime } : { exists: false }, update: { name: `${docBase}/playPurchases/${tokId}`, fields: toFsDoc({ uid: user.uid, productId: ent.productId, lastVerifiedAt: nowIso, state: ent.state, test: Boolean(ent.test), purchaseToken, ...(linkedToken ? { linkedPurchaseToken: linkedToken } : {}) }) } },
-        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), playTest: toFsValue(Boolean(ent.test)), playTokenId: toFsValue(tokId), playExpiresAt: toFsValue(ent.expiresAt), carriedOverExpiresAt: toFsValue(carried?.expiresAt || ''), carriedOverSource: toFsValue(carried?.source || ''), ackPending: toFsValue(Boolean(ent.needsAck)), updatedAt: toFsValue(nowIso) } } },
-        partialUpdateWrite(`${docBase}/communityProfiles/${user.uid}`, { isPro: true, proAppearanceUntil: expiresAt })
+        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), playTest: toFsValue(Boolean(ent.test)), playTokenId: toFsValue(tokId), playExpiresAt: toFsValue(ent.expiresAt), carriedOverExpiresAt: toFsValue(carried?.expiresAt || ''), carriedOverSource: toFsValue(carried?.source || ''), ackPending: toFsValue(Boolean(ent.needsAck)), updatedAt: toFsValue(nowIso) } } }
+        // No communityProfiles write here. A partial update on a document that does not exist CREATES it with those two
+        // fields only, and api/community.js then takes its "profile exists" branch forever - so a paying subscriber who
+        // had not opened the community yet ended up with a public profile with no name, no counts and no createdAt. The
+        // community already reads Pro from the subscription on every request, so it does not need this write at all
+        // (money path review, 23 Dec 2026).
       ]
       // The replaced token is written as replaced in the same commit as the grant, so the hourly retry reads an
       // upgrade as an upgrade instead of finding a dead purchase on an account that is paying.
@@ -397,15 +405,20 @@ export default async function handler(req, res) {
       if (!rlCommit.ok) return res.status(429).json({ error: 'محاولات متزامنة سريعة، انتظر لحظة وجرّب تاني' })
 
       const code = cleanCode(req.body.code)
-      if (code.length < 4 || code.length > 32) return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
+      // Eight, not four: the dashboard mints codes of about 50 bits, so the floor only decides what a guesser is allowed
+      // to try, and four characters made the hourly attempt cap the only thing standing in the way (23 Dec 2026).
+      if (code.length < 8 || code.length > 32) return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
 
+      // One answer for a code that does not exist, one that belongs to someone else, and one that is stopped: a
+      // different reply for each told a guesser which codes are real (money path review, 23 Dec 2026).
+      const NOT_AVAILABLE = 'كود الخصم غير موجود أو مش متاح'
       const promoRes = await fetch(`${base}/promoCodes/${encodeURIComponent(code)}`, { headers: fsHeaders })
-      if (!promoRes.ok) return res.status(404).json({ error: 'كود الخصم غير موجود' })
+      if (!promoRes.ok) return res.status(404).json({ error: NOT_AVAILABLE })
       const promoDoc = await promoRes.json()
       const promo = fromFsDoc(promoDoc)
 
-      if (promo.reservedForUid && promo.reservedForUid !== user.uid) return res.status(404).json({ error: 'كود الخصم غير موجود' })
-      if (!promo.active || promo.paused || promo.revoked) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
+      if (promo.reservedForUid && promo.reservedForUid !== user.uid) return res.status(404).json({ error: NOT_AVAILABLE })
+      if (!promo.active || promo.paused || promo.revoked) return res.status(404).json({ error: NOT_AVAILABLE })
       // One window rule for mint and redeem, and it fails closed: a stored date that cannot be parsed is refused, not
       // skipped (independent review, W4-2).
       const windowProblem = promoWindowProblem({ startsAt: promo.startsAt, expiresAt: promo.expiresAt }, now)
@@ -460,9 +473,14 @@ export default async function handler(req, res) {
             startsAt,
             expiresAt,
             lastCode: code,
-            updatedAt: nowIso
+            updatedAt: nowIso,
+            // A code redeemed on top of a Play purchase is a term of its own. carriedTerm reads carriedOverExpiresAt
+            // for a google_play subscription, so leaving it alone meant a later refund took the code's days with it and
+            // the person lost days they had paid for or been given (money path review, 23 Dec 2026).
+            ...(String(curSub?.source || '') === 'google_play' ? { carriedOverExpiresAt: expiresAt, carriedOverSource: 'promo' } : {})
           }, subDoc ? { updateTime: subDoc.updateTime } : { exists: false }),
-          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`,{isPro:true,proAppearanceUntil:expiresAt})
+          // Same reason as the Play path above: a two-field profile created here is a public profile without a name,
+          // and api/community.js computes Pro from the subscription anyway (money path review, 23 Dec 2026).
         ]
       }
 
@@ -508,7 +526,15 @@ export default async function handler(req, res) {
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
       // The app form is receipt only: the transfer reference is read by the owner at approval, off the
       // receipt and the receiving account, and it is the key that stops one payment being activated twice.
+      // Size first, shape second: a well-formed receipt that is too large for the document it lands in is a 413 that says
+      // so, and only a value that is not a receipt at all is a 400. Before this, an oversized receipt came back as
+      // "attach a valid image or PDF within the allowed size", which does not tell the payer what to change (23 Dec 2026).
+      const receiptLooksRight = typeof receiptData === 'string' && /^data:(?:image\/(?:jpeg|png|webp|gif|avif|bmp)|application\/pdf);base64,/.test(receiptData)
+      if (receiptLooksRight && receiptData.length > MAX_RECEIPT_DATA_URL_CHARS) {
+        return res.status(413).json({ error: 'الإيصال أكبر من الحجم اللي بنقدر نحفظه. اقصّ الجزء اللي فيه التحويل أو صغّر الصورة وجرّب تاني.' })
+      }
       const cleanReceipt = isReceiptImage(receiptData) || isReceiptPdf(receiptData) ? receiptData : ''
+      if (receiptData && !cleanReceipt && !receiptLooksRight) return res.status(400).json({ error: 'ارفق صورة إيصال أو PDF صالح.' })
       if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.' })
       if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
       const nowIso = new Date().toISOString()
@@ -549,7 +575,10 @@ export default async function handler(req, res) {
     }
 
     // Staff actions
-    const staff = await requireStaff(req, action === 'admin_update_payment' ? ['payments', 'settings'] : 'settings')
+    // admin_update_payment changes a payment's status, and a status can take Pro away (refunded revokes the plan) or
+    // give it (activated). That is the payments permission, not the content-settings one: a member with settings alone
+    // could withdraw Pro from a paying account through this door after the isTest door was closed (23 Dec 2026).
+    const staff = await requireStaff(req, action === 'admin_update_payment' ? 'payments' : 'settings')
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
 
     // Minting Pro - as a code or as an extension - is the owner's decision, the same as approving a payment.
@@ -721,6 +750,12 @@ export default async function handler(req, res) {
         if (cur.status==='needs_info') return res.status(409).json({ error:'فيه طلب استكمال مفتوح بالفعل.' })
         if (Array.isArray(cur.replies)&&cur.replies.length>=10) return res.status(409).json({error:'الطلب وصل للحد الأقصى من جولات الاستكمال.'})
         patch.infoRequestId=randomUUID()
+      }
+      // Refunding and activating move money in opposite directions, and both are the owner's alone - the same rule as
+      // reviewPayment and admin_revoke_sub. A member may still move a request to rejected/cancelled, which only blocks
+      // activation, and that is already refused to non-owners by the status check above.
+      if (['refunded', 'activated'].includes(String(newStatus || '')) && staff.role !== 'owner') {
+        return res.status(403).json({ error: 'سحب الاشتراك أو تفعيله محتاج المالك.' })
       }
       if (isTest !== undefined) {
         // isTest decides whether the request can be activated at all: a real transfer marked as a test can never be
