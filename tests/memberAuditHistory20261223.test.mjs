@@ -37,3 +37,13 @@ test('the member editor renders it for the open account', () => {
   assert.match(admin, /const MemberAuditHistory=lazy\(\(\)=>import\('\.\/admin\/MemberAuditHistory'\)\)/)
   assert.match(admin, /<MemberAuditHistory uid=\{user360\.u\.uid\}/)
 })
+
+test('empty, refused and failed are three different answers', () => {
+  // A screen that says «nothing recorded» when the rules refused the read tells the reader the account has no history.
+  assert.match(source, /code==='permission-denied'/)
+  assert.match(source, /setState\('denied'\)/)
+  assert.match(source, /setState\('error'\)/)
+  assert.match(source, /مش مسموح لك تقرا سجل العمليات/)
+  assert.match(source, /setCode\(code\|\|''\)/)
+  assert.match(source, /state==='ready'&&!rows\.length/)
+})

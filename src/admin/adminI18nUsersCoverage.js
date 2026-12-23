@@ -135,7 +135,10 @@ export const ADMIN_EN_USERS_COVERAGE = {
   'الصفوف اللي على الحساب ده في auditLog، الأحدث الأول. للقراءة بس — مفيش تعديل ولا حذف من هنا.': 'The rows this account has in auditLog, newest first. Read-only: nothing is edited or deleted from here.',
   'جاري قراءة تاريخ العضو…': "Reading the member's history…",
   'تاريخ العضو ما اتحمّلش. الصفوف السابقة اللي على الشاشة لسه هي هي، وإعادة المحاولة بتحافظ على المكان.': "The member's history did not load. The rows already on screen are kept, and retrying keeps its place.",
-  'مفيش صفوف مسجلة على الحساب ده.': 'No rows are recorded for this account.',
+  'مفيش عمليات مسجّلة على العضو ده.': 'No operations are recorded for this member.',
+  'مش مسموح لك تقرا سجل العمليات — الصلاحية لسه مش مفعّلة.': 'You are not allowed to read the operations log - the permission is not active yet.',
+  'سطر تنفيذ الحذف مش بيظهر هنا: الصف بيتكتب من غير هوية العضو عن قصد، فالربط بالحساب مش موجود. الحذف نفسه ظاهر في «الطلبات».': 'The deletion-executed line does not appear here: that row is written without the member identity on purpose, so there is nothing to link it to. The deletion itself shows in Requests.',
+  'تاريخ العضو ما اتحمّلش. جرّب تحديث الصفحة، ولو استمر قول للمالك.': "The member's history did not load. Refresh the page, and tell the owner if it keeps failing.",
   'تحميل المزيد': 'Load more',
   'من غير إجراء مسجّل': 'No action recorded',
 }

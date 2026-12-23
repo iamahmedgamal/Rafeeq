@@ -27,10 +27,15 @@ await env.withSecurityRulesDisabled(async ctx => {
   await setDoc(doc(db, 'auditLog', 'entry1'), {
     by: 'desk@example.test', action: 'support_reply', targetUid: 'u_member', ts: '2026-12-23T10:00:00.000Z'
   })
+  await setDoc(doc(db, 'auditLog', 'entryOther'), {
+    by: 'community@example.test', action: 'points_award', targetUid: 'u_other_member', ts: '2026-12-23T10:05:00.000Z'
+  })
 })
 
-test('the support desk can read the entry it wrote', async () => {
+test('the support desk can read the entry it wrote, and only that', async () => {
   await assertSucceeds(getDoc(doc(desk, 'auditLog', 'entry1')))
+  // A row about a member, written by someone else, is not the desk's to read: it names the colleague and the member.
+  await assertFails(getDoc(doc(desk, 'auditLog', 'entryOther')))
 })
 
 test('a staff member without the tickets permission still cannot read it', async () => {
