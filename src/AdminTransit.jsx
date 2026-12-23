@@ -49,7 +49,7 @@ export default function AdminTransit({go,publishedBuild,lang='ar'}) {
     finally{readLocks.current[key]=false}
   }
   const load=async()=>{setLoadState('loading');const done=await Promise.all([loadPage('routes'),loadPage('reports'),loadPage('stops')]);if(mounted.current)setLoadState(done.filter(v=>v!==undefined).every(Boolean)?'ready':'error')}
-  useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;readEpoch.current.routes++;readEpoch.current.reports++}},[]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;readEpoch.current.routes++;readEpoch.current.reports++;readEpoch.current.stops++}},[]) // eslint-disable-line react-hooks/exhaustive-deps
   useAdminDraftProtection(!!proposal||!!reportDecision||!!stopDecision,!!reviewing)
 
   const reviewFare = async (route, clear) => {

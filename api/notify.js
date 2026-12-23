@@ -138,6 +138,11 @@ export default async function handler(req, res) {
   const sa = getServiceAccount()
   // Nothing was sent, so nothing may answer 200: the sender has to see that the server is not configured.
   if (!sa) return res.status(503).json({ ok: false, sent: 0, reason: 'service_account_missing', error: 'الإرسال متوقف: إعدادات الإشعارات ناقصة على السيرفر.' })
+  // A claimed key that is never given back turns the next attempt into a silent «already sent» while nothing went
+  // out. Every exit that sends nothing gives it back, including the two that leave by throwing (independent review,
+  // 23 Dec): the staff-ticket 403 below, and anything that fails between the claim and the first send.
+  let releaseKey = null
+  let sendStarted = false
   try {
     if (!body) return res.status(400).json({ ok: false, sent: 0, reason: 'empty_body', error: 'نص الإشعار فاضي.' })
     if (!all && (!Array.isArray(uids) || !uids.length)) return res.status(400).json({ ok: false, sent: 0, reason: 'no_targets', error: 'مفيش مستخدمين محددين.' })
@@ -154,6 +159,7 @@ export default async function handler(req, res) {
     const claim = await claimSendKey(base, dsToken, idempotencyKey)
     if (claim === 'duplicate') return res.status(200).json({ ok: true, sent: 0, duplicate: true, reason: 'already_sent' })
     if (claim === 'unavailable') return res.status(503).json({ ok: false, sent: 0, reason: 'idempotency_unavailable', code: 'idempotency_unavailable' })
+    releaseKey = () => releaseSendKey(base, dsToken, idempotencyKey)
     // The ceiling comes after the claim and gives the key back when it refuses: a limited request is a send that never
     // happened, so the same key must still work once the window moves.
     const actorId = String(outbound.ok ? (outbound.uid || outbound.email || '') : (tickets.uid || tickets.email || ''))
@@ -171,7 +177,7 @@ export default async function handler(req, res) {
     // person does not wait on bookkeeping), and the log says the ceiling was not applied this time.
     if (budget === 'unavailable') console.warn('[notify] rate-limit counter unavailable; send allowed without a ceiling')
     const tokens = new Map() // token -> fcmTokens doc id
-    const release = () => releaseSendKey(base, dsToken, idempotencyKey)
+    const release = releaseKey
     let truncated = false
 
     if (all) {
@@ -209,7 +215,11 @@ export default async function handler(req, res) {
             const status = row?.document?.fields?.status?.stringValue
             return typeof status === 'string' && status !== 'closed'
           })
-          if (!hasOpen) return res.status(403).json({ error: 'صلاحية التذاكر تبعت لصاحب تذكرة مفتوحة بس. الإرسال لغيره محتاج صلاحية الرسائل.' })
+          if (!hasOpen) {
+            // Refused before a single message: the key goes back, or the staffer's corrected retry reads «already sent».
+            await release()
+            return res.status(403).json({ error: 'صلاحية التذاكر تبعت لصاحب تذكرة مفتوحة بس. الإرسال لغيره محتاج صلاحية الرسائل.' })
+          }
         }
       }
       await Promise.all(uniqueUids.map(async uid => {
@@ -233,6 +243,8 @@ export default async function handler(req, res) {
     // answer now says so instead of looking like a complete send (independent review, W5-1). The durable fix is one
     // topic send for the broadcast; until the app subscribes, the cut is at least visible.
     truncated = tokens.size > MAX_BROADCAST_TOKENS
+    // From here the key is spent whatever happens: a batch that half went out is not a batch to send again.
+    sendStarted = true
     const { sent, dead } = await sendBatch([...tokens.entries()].slice(0, MAX_BROADCAST_TOKENS), sa.project_id, accessToken, title, body, targetTab ? { targetTab } : {})
     // keep the device list clean: uninstalled apps and expired tokens are removed after a failed send
     await Promise.all(dead.filter(isSafeId).map(id => fetch(`${base}/fcmTokens/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${dsToken}` } }).catch(() => {})))
@@ -256,6 +268,8 @@ export default async function handler(req, res) {
     }).catch(() => {})
     return res.status(200).json({ sent, total: tokens.size, removedDeadTokens: dead.length, ...(truncated ? { truncated: true, cappedAt: MAX_BROADCAST_TOKENS } : {}) })
   } catch (e) {
+    // Nothing had gone out, so the claim goes back: a failure before the first send must leave the key usable.
+    if (!sendStarted && releaseKey) await releaseKey().catch(() => {})
     return serverError(res, e)
   }
 }

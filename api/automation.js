@@ -172,7 +172,12 @@ export default async function handler(req, res, deps = {}) {
           body: JSON.stringify({ fields: toFsDoc({ ...historyReport, triggeredBy }) })
         })
         logged = entry.ok
-      } catch {}
+      } catch (e) {
+        // Falling back to «unavailable» is the intended answer for these read-only monitors: nothing ran, and the
+        // report says so. Swallowing the reason is not - a failing read looked exactly like an empty one, with no
+        // line anywhere to say which (independent review, 23 Dec).
+        console.warn('[automation] ' + jobId + ' read failed: ' + (e?.message || e))
+      }
     }
 
     return res.status(200).json({ ok: true, report, logged })
