@@ -315,7 +315,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         body: JSON.stringify({ action: 'admin_update_payment', requestId: reqItem.id, ...patch, reason: reason.trim(), expectedPayment })
       })
       const j = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(serverErrorText(j.code, at, j.error || at('فشل التحديث')))
+      if (!res.ok) throw new Error(serverErrorText(lang, j.code, j.error || at('فشل التحديث')))
       setMsg(at('تم تحديث حالة الطلب بنجاح ✓') + familySyncNotice(j.familySynced, lang))
     } catch (e) {
       setMsg(serverFailureLine(e, at('تحديث حالة الطلب ما تمش. جرّب تاني.'), lang))
@@ -340,7 +340,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
     promoLock.current=true;setPromoBusy(true)
     try{
       const result=await adminApi('/api/promo',{...approved,ownerConfirmedLong:approved.long===true})
-      if(!result.ok)throw Error(serverErrorText(result.code, at, result.error||at('تعذر تنفيذ العملية.')))
+      if(!result.ok)throw Error(serverErrorText(lang, result.code, result.error||at('تعذر تنفيذ العملية.')))
       setPromoReview(null)
       if(approved.action==='admin_create'){setCustomCode('');setMsg(Number.isFinite(result.created)?at('تم إنشاء {n} كود بنجاح.',{n:result.created}):at('تم حفظ قرار المراجعة.'));await load(true)}
       else{setExtendUid('');setMsg(result.expiresAt?at('تم تمديد الاشتراك حتى {date}',{date:dmy(String(result.expiresAt).slice(0,10))}):at('تم حفظ قرار المراجعة.'))}
