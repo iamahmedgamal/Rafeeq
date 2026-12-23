@@ -1,3 +1,4 @@
+import { assertMirror } from './helpers/nativeDictionaryMirror.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -105,6 +106,7 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
   const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/CommunityChrome.kt`, import.meta.url), 'utf8')
   const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
     .map(m => [unesc(m[1]), unesc(m[2])])
-  assert.equal(pairs.length, Object.keys(EN_COMMUNITY).length)
-  for (const [ar, en] of pairs) assert.equal(EN_COMMUNITY[ar], en, `native/web drift: ${ar}`)
+    // A count is not a guard: the two dictionaries are compared entry by entry, in both directions, and a missing
+  // key is named (23 Dec 2026).
+  assertMirror(assert, pairs, EN_COMMUNITY)
 })

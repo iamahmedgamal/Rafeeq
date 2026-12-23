@@ -132,7 +132,8 @@ test('the relay refuses an operator it does not know before it fetches anything'
 test('the bus screen reads through the relay and has one uncertain word for everything it does not know', () => {
   const src = fs.readFileSync(new URL('../src/components/BusLiveTrips.jsx', import.meta.url), 'utf8')
   assert.match(src, /from '\.\.\/utils\/liveBusTrips'/)
-  assert.match(src, /seatsLine\(trip\.seatsLeft, trip\.seatsTotal\)/)
+  // 23 Dec 2026: the seat line takes the reader's language, so an English screen stops printing the Arabic suffix.
+  assert.match(src, /seatsLine\(trip\.seatsLeft, trip\.seatsTotal, lang\)/)
   assert.match(src, /fareLine\(trip\.fareEgp\)/)
   assert.match(src, /مفيش رحلات ظاهرة بالشكل ده/)
   // A station the operator lists but does not sell from online is explained, not hidden.

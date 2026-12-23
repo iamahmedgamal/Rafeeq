@@ -1,0 +1,31 @@
+// A mirror is two dictionaries that must agree, and comparing their sizes proves nothing: two sets of three entries can
+// share none of them. These tests used to assert `native.length === web.length` and then compare the values of whatever
+// pairs the native file happened to contain, so a key present on one side and missing on the other passed whenever the
+// counts happened to match, and a real drift failed with «356 !== 359» and no name (23 Dec 2026).
+export function mirrorDrift(pairs, dict) {
+  const native = new Map(pairs)
+  const web = new Map(Object.entries(dict || {}).filter(([, value]) => typeof value === 'string'))
+  const missingInNative = [...web.keys()].filter(key => !native.has(key))
+  const missingInWeb = [...native.keys()].filter(key => !web.has(key))
+  const valueDrift = [...web.keys()].filter(key => native.has(key) && native.get(key) !== web.get(key))
+  return { nativeSize: native.size, webSize: web.size, missingInNative, missingInWeb, valueDrift }
+}
+
+export function nameList(list, cap = 12) {
+  if (!list.length) return ''
+  const shown = list.slice(0, cap).join(' | ')
+  return list.length > cap ? `${shown} … and ${list.length - cap} more` : shown
+}
+
+// One call per mirror test: each direction is its own assertion, so a failure says which side is behind and by which keys.
+export function assertMirror(assert, pairs, dict, { nativeOnlyAllowed = new Set() } = {}) {
+  const drift = mirrorDrift(pairs, dict)
+  assert.deepEqual(drift.missingInNative, [],
+    `the web dictionary has ${drift.missingInNative.length} key(s) the native side does not: ${nameList(drift.missingInNative)}`)
+  const unexpectedNative = drift.missingInWeb.filter(key => !nativeOnlyAllowed.has(key))
+  assert.deepEqual(unexpectedNative, [],
+    `the native side has ${unexpectedNative.length} key(s) the web dictionary does not: ${nameList(unexpectedNative)}`)
+  assert.deepEqual(drift.valueDrift, [],
+    `${drift.valueDrift.length} shared key(s) carry different English: ${nameList(drift.valueDrift)}`)
+  return drift
+}
