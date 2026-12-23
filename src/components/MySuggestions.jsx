@@ -11,6 +11,8 @@ export default function MySuggestions({ uid, lang = 'ar', refreshKey = 0 }) {
   const tr = (ar, english) => (en ? english : ar)
   const [rows, setRows] = useState(null)
   const [state, setState] = useState('idle')
+  // A read that failed left a sentence and nothing to press: the only way back was leaving the screen (23 Dec 2026).
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!uid) return
@@ -26,11 +28,14 @@ export default function MySuggestions({ uid, lang = 'ar', refreshKey = 0 }) {
       })
       .catch(() => { if (live) setState('error') })
     return () => { live = false }
-  }, [uid, refreshKey])
+  }, [uid, refreshKey, attempt])
 
   if (!uid || state === 'idle') return null
   if (state === 'loading') return <p role="status" className="px-1 text-xs text-slate-500 dark:text-slate-400">{tr('جاري تحميل اقتراحاتك…', 'Loading your suggestions…')}</p>
-  if (state === 'error') return <p role="alert" className="px-1 text-xs text-rose-700 dark:text-rose-300">{tr('اقتراحاتك ما اتحمّلتش.', 'Your suggestions did not load.')}</p>
+  if (state === 'error') return <p role="alert" className="flex flex-wrap items-center gap-2 px-1 text-xs text-rose-700 dark:text-rose-300">
+    <span>{tr('اقتراحاتك ما اتحمّلتش.', 'Your suggestions did not load.')}</span>
+    <button type="button" onClick={() => { setState('loading'); setAttempt(n => n + 1) }} className="min-h-9 rounded-lg border border-rose-300 px-2 font-bold dark:border-rose-800">{tr('جرّب تاني', 'Try again')}</button>
+  </p>
   if (!rows.length) return null
 
   const tone = { pending: 'bg-amber-100 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200', accepted: 'bg-mint-wash/70 text-nile dark:bg-brand/20 dark:text-mint', rejected: 'bg-slate-200 text-slate-700 dark:bg-night dark:text-slate-300' }

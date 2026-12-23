@@ -454,7 +454,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const result = await response.json()
       if (!response.ok) throw new Error(result.error)
       cancelSuggestImage();setShowSuggest(false);setSuggestTarget(null);setSuggestDirty(false); setSuggestImg(''); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
-    } catch (error) { setStatus(failureText(error, 'ar') || tr(tx('products-suggestion-failed'), 'Could not send the suggestion.')) }
+    } catch (error) { setStatus(failureText(error, en ? 'en' : 'ar') || tr(tx('products-suggestion-failed'), 'Could not send the suggestion.')) }
     finally { suggestLock.current=false;setBusy(false) }
   }
 

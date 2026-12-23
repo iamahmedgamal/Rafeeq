@@ -15,7 +15,9 @@ export default function MicrobusLines({lang='ar'}){
   // A correction written in the dashboard is a transitData row of type microbusLine; it is layered over the bundled line
   // here, at read time. The bundled file is never edited, and a line with no correction is the line the source printed.
   const [remoteTransit,setRemoteTransit]=useState([])
-  useEffect(()=>{loadRefCollection('transitData').then(r=>{if(r&&r.length)setRemoteTransit(r)})},[])
+  // The corrections are an overlay on the bundled lines, so a failed read is not a failed screen: the bundled line stands
+  // and the screen says nothing it cannot back. What it must not do is leave an unhandled rejection behind (23 Dec 2026).
+  useEffect(()=>{let live=true;loadRefCollection('transitData').then(r=>{if(live&&r&&r.length)setRemoteTransit(r)}).catch(()=>{});return()=>{live=false}},[])
   const lines=useMemo(()=>mergeMicrobusLineCorrections(MICROBUS_LINES,remoteTransit),[remoteTransit])
   const cities=useMemo(()=>[...new Set(lines.map(r=>r.city))].sort((a,b)=>a.localeCompare(b,'ar')),[lines])
   const rows=useMemo(()=>{

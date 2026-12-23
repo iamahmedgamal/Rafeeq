@@ -40,7 +40,8 @@ export default function NearestOffice({ lang = 'ar', inline = false, single = fa
     setBusy(false)
   }
   useEffect(() => { if (ask > 0) locate() }, [ask])
-  const Wrap = inline ? 'div' : 'div'
+  // Both arms were 'div': the wrapper never changed with `inline`, and the next reader would have trusted it to.
+  const Wrap = 'div'
   return <Wrap className={inline ? 'contents' : 'space-y-2'} data-testid="nearest-office">
     {hideButton && busy && <p role="status" data-testid="nearest-office-locating" className="text-xs font-bold text-slate-500 dark:text-slate-400">{en ? 'Locating you…' : ts('بنحدد موقعك...')}</p>}
     {!hideButton && <button type="button" onClick={locate} disabled={busy}

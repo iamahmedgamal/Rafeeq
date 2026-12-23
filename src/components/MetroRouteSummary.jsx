@@ -11,6 +11,14 @@ const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 export default function MetroRouteSummary({ route, tier, stations = [], onShare, onSave, onExpense }) {
   const [expanded, setExpanded] = useState(false)
+  // Share, save and log-cost all leave the screen (a card render, a storage write, a sheet). Two presses before the first
+  // finished produced two cards or two entries, and the button never said it was working (23 Dec 2026).
+  const [busy, setBusy] = useState(false)
+  const run = handler => async () => {
+    if (busy || typeof handler !== 'function') return
+    setBusy(true)
+    try { await handler() } finally { setBusy(false) }
+  }
   const stationsId = useId()
   const legs = metroRouteLegs(route)
   const hasIntermediate = legs.some(leg => leg.stations.length > 2)
@@ -35,9 +43,9 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-400">{ts('التكلفة حسب التعريفة المسجلة بالتطبيق، راجع التعريفة المعلنة بالمحطة. المدة تقريبية ولا تشمل الانتظار. العدد يشمل محطتي الركوب والنزول.')}</p>
       {planned && <p role="note" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">{ts('مسار تخطيطي يشمل الخط الرابع قيد التنفيذ، مش رحلة تشغيل حالية على الخط الرابع.')}</p>}
       <div className="flex flex-wrap gap-2 border-b border-line pb-4 dark:border-night-line">
-        <button type="button" onClick={onShare} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-bold text-white"><Image size={14}/>{ts('بطاقة المشوار')}</button>
-        <button type="button" onClick={onSave} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-nile dark:border-night-line dark:text-mint"><Bookmark size={14}/>{ts('حفظ المشوار')}</button>
-        <button type="button" onClick={onExpense} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl px-2 text-xs font-bold text-brand dark:text-mint"><Plus size={14}/>{ts('سجل التكلفة')}</button>
+        <button type="button" onClick={run(onShare)} disabled={busy} aria-busy={busy} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-bold text-white"><Image size={14}/>{ts('بطاقة المشوار')}</button>
+        <button type="button" onClick={run(onSave)} disabled={busy} aria-busy={busy} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-nile dark:border-night-line dark:text-mint"><Bookmark size={14}/>{ts('حفظ المشوار')}</button>
+        <button type="button" onClick={run(onExpense)} disabled={busy} aria-busy={busy} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl px-2 text-xs font-bold text-brand dark:text-mint"><Plus size={14}/>{ts('سجل التكلفة')}</button>
       </div>
       <div className="flex items-center justify-between gap-2">
         <h4 className="text-sm font-extrabold text-nile dark:text-white">{ts('خطوات الرحلة')}</h4>
