@@ -317,10 +317,12 @@ export default async function handler(req, res) {
       // a stolen token), a token released by account deletion can be claimed again (the person paid and Google keeps
       // billing them), and a fresh token cannot name someone else. The account id is asked after the token is read,
       // because a released token still echoes the address that bought it (independent review, W4-1).
-      // The app does not send obfuscatedExternalAccountId yet, so this check passes on every real purchase today: it only
-      // bites once a client starts sending it. The absence is logged on every purchase so the real coverage can be
-      // measured before the check is tightened - refusing the absence now would break people who are paying (decision,
-      // 23 Dec 2026: implement, do not remove).
+      // Coverage, read from the app source rather than assumed (23 Dec 2026): Rafeeq-native main (2.12.0, website build
+      // 464, Play 465) sets no obfuscatedExternalAccountId in PlayBilling.kt, ProPaywall.kt or ProWall.kt, and the
+      // published APK (2.11.1, build 458) has none either - so this check passes on every real purchase today and only
+      // bites once a client starts sending it. When it does arrive, mayClaimPlayToken compares it to the raw uid, not a
+      // hash. The absence is logged on every purchase so the real coverage can be measured before the check is tightened;
+      // refusing the absence now would break people who are paying (decision, 23 Dec 2026: implement, do not remove).
       if (!ent.accountId) {
         // A purchase token is a secret: anyone holding it can claim the subscription. The line names the purchase by a
         // short hash so it can still be tied to a record, and never by the token itself (23 Dec 2026).
