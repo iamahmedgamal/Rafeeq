@@ -13,7 +13,7 @@ import { trainNoteFor } from '../utils/siteContent'
 import ShareCardButton from './ShareCardButton'
 import { trainCardSpec } from '../utils/shareCardSpecs'
 import {
-  ENR_CLASS_ORDER, cairoReadWords, cairoStamp, dayHasNothingOnSale, enrClassAr, enrPlaceAr, enrSeatsLabel,
+  ENR_CLASS_ORDER, cairoReadWords, cairoStamp, dayHasNothingOnSale, enrClassAr, enrPlaceAr, enrPlaceName, enrSeatsLabel,
   boardCanShowRows, fetchEnrDay, fetchEnrTimetable, loadEnrStationNames, matchTripStops, timetableRouteTrips,
 } from '../utils/enrDay.js'
 
@@ -212,7 +212,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
       <ol className="space-y-1 text-xs">
         {entry.rows.map((row, index) => {
           const station = entry.names?.get(row.id)
-          const name = enrPlaceAr(station?.ar || station?.en || '') || trEn('محطة', lang)
+          const name = enrPlaceName(station?.ar || station?.en || '', lang) || trEn('محطة', lang)
           const arrive = timeCairo(row.arriveIso)
           const depart = timeCairo(row.departIso)
           const pairs = []
@@ -308,7 +308,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
             <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand-ink dark:bg-mint/10 dark:text-mint">{trEn('قطار', lang)} <bdi dir="ltr">{train.no}</bdi></span>
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">
-            <span>{lang === 'en' ? (fromNameValue || '') : enrPlaceAr(fromNameValue)} ← {lang === 'en' ? (toNameValue || '') : enrPlaceAr(toNameValue)}</span>
+            <span>{enrPlaceName(fromNameValue, lang)} ← {enrPlaceName(toNameValue, lang)}</span>
             {durationAr(train.durationMin) && <><span aria-hidden="true">·</span><span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true"/>{durationAr(train.durationMin)}</span></>}
           </p>
           <TrainNoteRow note={trainNoteFor({ trainNotes }, train.no)}/>
@@ -394,7 +394,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
         <div className="flex items-center justify-between border-b border-line px-4 py-3 dark:border-night-line">
           <div>
             <p className="text-base font-extrabold text-nile dark:text-white">{trEn('محطات القطار', lang)} <bdi dir="ltr">{stopsTrain.no}</bdi></p>
-            <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{enrPlaceAr(fromNameValue)} ← {enrPlaceAr(toNameValue)} · <bdi dir="auto">{arDate(date)}</bdi></p>
+            <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{enrPlaceName(fromNameValue, lang)} ← {enrPlaceName(toNameValue, lang)} · <bdi dir="auto">{arDate(date)}</bdi></p>
           </div>
           <button type="button" onClick={() => setStopsTrain(null)} aria-label={trEn('إغلاق', lang)} className="grid min-h-11 min-w-11 place-items-center rounded-xl bg-slate-100 px-2.5 py-1 text-sm dark:bg-night">×</button>
         </div>

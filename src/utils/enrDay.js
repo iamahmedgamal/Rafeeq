@@ -236,6 +236,15 @@ const PLACE_AR = {
   'بنها': 'بنها', 'طنطا': 'طنطا', 'سوهاج': 'سوهاج', 'قنا': 'قنا', 'المنيا': 'المنيا',
 }
 export const enrPlaceAr = name => PLACE_AR[name] || name
+// The English name of the same station, from the ENR list the app already ships (enrStations.js): the screen's job is to
+// name the place, and in English that name exists rather than being the Arabic one. A stop outside the list keeps the
+// name it came with, because inventing a translation is worse than showing the source's own word.
+const PLACE_EN = new Map(ENR_STATIONS.map(station => [station.ar, station.en]))
+export const enrPlaceName = (name, lang = 'ar') => {
+  if (lang !== 'en') return enrPlaceAr(name)
+  const key = String(name || '')
+  return PLACE_EN.get(key) || PLACE_EN.get(enrPlaceAr(key)) || key
+}
 
 const CAIRO_STAMP = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,

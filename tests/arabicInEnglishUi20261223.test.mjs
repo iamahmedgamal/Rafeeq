@@ -7,6 +7,8 @@ import fs from 'node:fs'
 import test from 'node:test'
 
 import { englishUiText } from '../src/utils/englishUiText.js'
+import { enrPlaceName } from '../src/utils/enrDay.js'
+import { ENR_STATIONS } from '../src/data/enrStations.js'
 import { trEn } from '../src/utils/i18nContent.js'
 import { communityText } from '../src/utils/communityI18n.js'
 import { ABROAD_META } from '../src/data/abroad.js'
@@ -44,7 +46,18 @@ test('abroad, community, the bus line and the gold alert branch on the language'
 })
 
 test('station names and the brand mark carry the reader’s language', () => {
-  assert.match(read('src/components/EnrDayBoard.jsx'), /lang === 'en' \? \(fromNameValue \|\| ''\) : enrPlaceAr\(fromNameValue\)/)
+  // Run the function, not the source line: the first version of this test matched a regex and passed on code that
+  // printed the Arabic name with ENR's own spelling on the English screen (independent review, 23 Dec 2026).
+  assert.equal(enrPlaceName('القاهره', 'en'), 'CAIRO')
+  assert.equal(enrPlaceName('الاسكندريه', 'en'), 'ALEXANDRIA')
+  assert.equal(enrPlaceName('القاهره', 'ar'), 'القاهرة', 'Arabic keeps the app’s own spelling, not ENR’s')
+  for (const station of ENR_STATIONS) {
+    const english = enrPlaceName(station.ar, 'en')
+    assert.doesNotMatch(english, /[\u0600-\u06FF]/, `${station.ar} still prints Arabic in English: ${english}`)
+  }
+  const board = read('src/components/EnrDayBoard.jsx')
+  assert.doesNotMatch(board, /lang === 'en' \? \(fromNameValue \|\| ''\)/, 'the raw value is not printed in English')
+  assert.equal((board.match(/enrPlaceName\(/g) || []).length >= 4, true, 'both screens use the lookup')
   const brand = read('src/components/BrandMark.jsx')
   assert.match(brand, /englishUiText\('شعار \{brand\}'\)/)
 })
