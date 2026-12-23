@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-23T01:39:39.767Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 712,
-     "total": 712,
+     "rows": 812,
+     "total": 812,
      "origins": [
       {
        "origin": "المطار",
@@ -1084,9 +1084,44 @@
       {
        "origin": "رمسيس",
        "file": "bus-1224-go-bus-06.json",
-       "rows": 1,
+       "rows": 6,
        "operator": "Go Bus",
-       "sha256": "1389be44266c075b37c648f72ac47503e92309de39bf516dd3cd2c0b6d17a14e"
+       "sha256": "4c38e8009fe2d78aec367c9e585f479554eb82635a4b7d2b224c4bf222147d8f"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-1224-go-bus-07.json",
+       "rows": 14,
+       "operator": "Go Bus",
+       "sha256": "636e072c67645b150f525d11c3c4f4ca7bfd76b87f3ded3da5a667dd998fde4b"
+      },
+      {
+       "origin": "مكتب نادي السكة",
+       "file": "bus-1224-go-bus-08.json",
+       "rows": 33,
+       "operator": "Go Bus",
+       "sha256": "a21d4ea0d1731d3ccb77097738105c126e84fa5517595b3dde9dfdf3fd9ea27f"
+      },
+      {
+       "origin": "مدينة الرحاب",
+       "file": "bus-1224-go-bus-09.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "c8dd71ce24a2040faa4982b733ad38977437002de76680b1679e44831a10a601"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-1224-go-bus-10.json",
+       "rows": 25,
+       "operator": "Go Bus",
+       "sha256": "26139379bf9444f8107800cea71ac8fb01c0374da83b06666d8cc43a4437605e"
+      },
+      {
+       "origin": "القللى",
+       "file": "bus-1224-go-bus-11.json",
+       "rows": 12,
+       "operator": "Go Bus",
+       "sha256": "ef7cdb4e636b11bbe9da298897fe1e54ba873c190f5e73c8ccaf9f5f74f69180"
       }
      ]
     }
@@ -1422,7 +1457,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 304,
+     "rows": 404,
      "at": "2026-12-23T01:39:39.766Z",
      "done": false
     }
@@ -1966,7 +2001,7 @@
    "2026-12-23",
    "2026-12-24"
   ],
-  "total": 2129,
+  "total": 2229,
   "sets": {
    "2026-12-23": {
     "travelDate": "2026-12-23",
@@ -2691,8 +2726,8 @@
     "readStartedAt": "2026-12-23T01:39:39.767Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 712,
-    "total": 712,
+    "rows": 812,
+    "total": 812,
     "origins": [
      {
       "origin": "المطار",
@@ -3019,9 +3054,44 @@
      {
       "origin": "رمسيس",
       "file": "bus-1224-go-bus-06.json",
-      "rows": 1,
+      "rows": 6,
       "operator": "Go Bus",
-      "sha256": "1389be44266c075b37c648f72ac47503e92309de39bf516dd3cd2c0b6d17a14e"
+      "sha256": "4c38e8009fe2d78aec367c9e585f479554eb82635a4b7d2b224c4bf222147d8f"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-1224-go-bus-07.json",
+      "rows": 14,
+      "operator": "Go Bus",
+      "sha256": "636e072c67645b150f525d11c3c4f4ca7bfd76b87f3ded3da5a667dd998fde4b"
+     },
+     {
+      "origin": "مكتب نادي السكة",
+      "file": "bus-1224-go-bus-08.json",
+      "rows": 33,
+      "operator": "Go Bus",
+      "sha256": "a21d4ea0d1731d3ccb77097738105c126e84fa5517595b3dde9dfdf3fd9ea27f"
+     },
+     {
+      "origin": "مدينة الرحاب",
+      "file": "bus-1224-go-bus-09.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "c8dd71ce24a2040faa4982b733ad38977437002de76680b1679e44831a10a601"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-1224-go-bus-10.json",
+      "rows": 25,
+      "operator": "Go Bus",
+      "sha256": "26139379bf9444f8107800cea71ac8fb01c0374da83b06666d8cc43a4437605e"
+     },
+     {
+      "origin": "القللى",
+      "file": "bus-1224-go-bus-11.json",
+      "rows": 12,
+      "operator": "Go Bus",
+      "sha256": "ef7cdb4e636b11bbe9da298897fe1e54ba873c190f5e73c8ccaf9f5f74f69180"
      }
     ]
    }
