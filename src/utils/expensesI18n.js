@@ -316,6 +316,12 @@ export const EN_EXPENSES = {
   "فهمت": "Got it",
   "التصنيف ده موجود قبل كده أو وصلت لآخر عدد من التصنيفات.": "This category already exists or you've reached the maximum number of categories.",
   "الحفظ ما تمش. جرّب تاني.": "The save did not go through. Try again.",
+  // 23 Dec 2026: the app's expenses screens (the native pass) added these; the web dictionary did not have them.
+  "الإذن مرفوض — من الإعدادات": "Permission denied — open Settings",
+  "الجهاز ده مفيش فيه تعرّف صوت على الجهاز — اكتب المبلغ.": "This device has no voice recognition — type the amount.",
+  "+ حفظ إجمالي الشهر ده في السجل": "+ Save this month's total to the history",
+  "الفترة: {start} إلى {end} (آخر يوم مش داخل)": "Period: {start} to {end} (end exclusive)",
+  "السجل مش مقروء، عشان ما يتمسحش. افتح شاشة المصاريف وصلّحه الأول.": "The log cannot be read, so it was not overwritten. Open the expenses screen and fix it first.",
 }
 
 export function expensesText(lang, ar, values = {}) {

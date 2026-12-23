@@ -320,6 +320,33 @@ export const EN_PRO_TRAVEL_CHROME = {
   "صورة التحويل {v}": "Transfer screenshot {v}",
   "{v} ك.ب": "{v} KB",
   "يعادل ${amount} شهريًا": "Works out to ${amount} a month",
+
+  // 23 Dec 2026: the app defines these; the English is the app's own entry, copied verbatim.
+  "تعذر التأكد من الاشتراك من السيرفر. جرّب «استرجاع المشتريات» بعد شوية.": "Could not confirm the subscription from the server. Try “Restore purchases” in a little while.",
+  "الاشتراك مش فعّال حالياً على جوجل بلاي.": "The subscription is not active on Google Play right now.",
+  "الاشتراك ما اتفعّلش على السيرفر (مفيش تاريخ صلاحية). جرّب «استرجاع المشتريات».": "The subscription was not activated on the server (no expiry date). Try “Restore purchases”.",
+  "بيانات الشراء غير صحيحة": "The purchase details are not valid",
+  "سجّل الدخول بحساب جوجل الأول عشان نربط اشتراكك بحسابك": "Sign in with your Google account first so we can link your subscription to your account",
+  "السفر": "Travel",
+  "ذهب وعملات": "Gold and currencies",
+  "أسعار الذهب": "Gold prices",
+  "بنجيب أسعار الذهب…": "Fetching gold prices…",
+  "أسعار الذهب مش متاحة دلوقتي. مش بنعرض رقم من غير مصدر موثق.": "Gold prices are not available right now. We do not show a number without a verified source.",
+  "بتشتري": "You pay",
+  "بتبيع": "You get",
+  "الجرام": "per gram",
+  "عيار 24": "24K",
+  "عيار 21": "21K",
+  "عيار 18": "18K",
+  "الجنيه الذهب": "Gold pound",
+  "أسعار تجار في مصر، مش السعر العالمي. الأسعار ليوم {day}.": "Dealer prices in Egypt, not the world price. Prices for {day}.",
+  "أسعار العملات ليوم {day}.": "Currency rates for {day}.",
+  "المصدر: دليلك · getdaleelak.com": "Source: Daleelak · getdaleelak.com",
+  "بياناتك المحفوظة على الجهاز آمنة ومش هتتمسح، وهتظهر أول ما اشتراك Pro يتفعّل.": "Your previously saved local data is safe and will not be deleted; it will appear as soon as Pro is activated.",
+  "متأكد إنك عايز تبدّل {cost} نقطة بـ«{title}»؟": "Redeem {cost} points for “{title}”?",
+  // 23 Dec 2026: the app's abroad lane (the native pass) added these.
+  'آخر تحديث: {date}': 'Last updated: {date}',
+  'جنيه، أسعار العملات': 'EGP, exchange rates',
 }
 
 export function proTravelText(lang, ar, values = {}) {
