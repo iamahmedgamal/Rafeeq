@@ -33,6 +33,9 @@ test('running it still does the work, so the guard did not switch the generator 
   // --check runs the same tail without writing: it compares against the committed file. This clone has fewer sources
   // than the one the file was generated on, so it reports STALE and exits 1; either answer proves the tail ran.
   const run = spawnSync('node', [join(root, 'scripts/generate-app-products.mjs'), '--check'], { cwd: root, encoding: 'utf8', timeout: 60000 })
-  assert.match(run.stdout, /APP PRODUCTS (STALE|ok): \d+ rows/, 'the generator ran and reported its own result')
+  // The generator prints «app products ok» in lowercase when the file is in step and «APP PRODUCTS STALE» in capitals
+  // when it is not. The first version of this test matched only the capitals, so it was green exactly when the tree was
+  // out of date and red on a complete clone (independent review, 23 Dec). The case is not the meaning.
+  assert.match(run.stdout, /app products (ok|STALE): \d+ rows/i, 'the generator ran and reported its own result')
   assert.ok([0, 1].includes(run.status), 'and exited on its own terms: ' + run.status)
 })
