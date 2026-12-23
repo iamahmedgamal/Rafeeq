@@ -1,0 +1,23 @@
+[
+ {
+  "id": "superjet-own-270-29-5stars-2026-12-24",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "صقر قريش",
+  "destination": "الاقــصر",
+  "originAr": "صقر قريش",
+  "destinationAr": "الاقــصر",
+  "stopsAr": [
+   "صقر قريش",
+   "الاقــصر"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "01:15",
+  "priceTravelDate": "2026-12-24",
+  "priceFetchedAt": "2026-12-23",
+  "priceFetchedAtIso": "2026-12-23T01:39:39.766Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=270&station_to_id=29&date=2026-12-24",
+  "startFrom": 510,
+  "departureCount": 4,
+  "seatsAvailable": 46
+ }
+]
