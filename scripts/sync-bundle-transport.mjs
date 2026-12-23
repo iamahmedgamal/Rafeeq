@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defaultTravelDay, syncDayCopies, todayCairo } from './dayRecords.mjs'
+import { keepDays, syncDayCopies, todayCairo } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
@@ -92,14 +92,8 @@ const keepTrains = argNum('keep-trains', argNum('keep', 0))
 // day (Ahmed's ruling, 22 Dec 2026 - the default is today, and the bundle is what an offline screen has).
 export function keepNewest(index, { buses = 0, trains = 0, today = todayCairo() } = {}) {
   const out = JSON.parse(JSON.stringify(index))
-  const newest = (dates, n) => {
-    if (!(n > 0)) return [...dates]
-    const sorted = [...dates].sort()
-    // Same rule as the index notes, from the same function: today first, the newest of the rest after it.
-    const first = defaultTravelDay(sorted, today)
-    const rest = n - 1 > 0 ? sorted.filter(d => d !== first).slice(-(n - 1)) : []
-    return [first, ...rest].sort()
-  }
+  // Which days ship is dayRecords.keepDays: one rule for buses and trains, and no second copy of it here.
+  const newest = (dates, n) => keepDays(dates, n, today)
   const busDates = newest(out?.buses?.dates || [], buses)
   const busSet = {}
   for (const d of busDates) busSet[d] = out.buses.sets[d]

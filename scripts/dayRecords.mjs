@@ -183,3 +183,23 @@ export function defaultTravelDay(days, today = todayCairo()) {
   if (!list.length) return ''
   return list.includes(today) ? today : list[list.length - 1]
 }
+
+// Which days the app bundle keeps when it can afford n of them: the newest day the index holds, plus today when the
+// budget allows and the index holds today. Buses and trains use this one function, so the two kinds cannot ship
+// different days.
+//
+// It used to be "today, then the newest of the rest", which with a budget of one kept today and dropped tomorrow: on
+// 23 December 2026 the trains bundle carried the 23rd while the site served the 23rd and the 24th, and the APK would
+// have shipped yesterday's trains the moment the clock passed midnight (Ahmed's review, 23 Dec 2026).
+export function keepDays(days, n, today = todayCairo()) {
+  const list = [...(days || [])].map(String).filter(Boolean).sort()
+  if (!(n > 0)) return list
+  const keep = new Set()
+  if (list.length) keep.add(list[list.length - 1])
+  if (n >= 2 && list.includes(today)) keep.add(today)
+  for (const day of [...list].reverse()) {
+    if (keep.size >= n) break
+    keep.add(day)
+  }
+  return [...keep].sort()
+}

@@ -23,7 +23,10 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
   assert.ok(statSync('src/data/transportPrices.index.json').size < 165000)
   assert.ok(gzipSync(readFileSync('src/data/transportPrices.index.json'), { level: 9 }).length < 36000, 'the bundled index is too big to ship')
   assert.ok(busSets.length <= 2, `the bundle carries ${busSets.length} bus days; the build asks for two`)
-  assert.ok(Object.keys((idx.meta.sets && idx.meta.sets.trainsByDate) || {}).length <= 1, 'the bundle carries more than one train day')
+  // 23 Dec 2026: the bundle used to carry one train day, chosen as "today", so on the 23rd it shipped the 23rd while the
+  // site served the 23rd and the 24th. It now carries the newest day plus today, the same rule as the buses, and the
+  // build asks for two of each.
+  assert.ok(Object.keys((idx.meta.sets && idx.meta.sets.trainsByDate) || {}).length <= 2, 'the bundle carries more than two train days')
   const busFiles = busSets.flatMap(s => s.origins.map(o => o.file))
   // One file belongs to one set: the same file named by two dates would serve one day's rows under
   // the other day's date line, which is the defect this file layout exists to prevent.
@@ -33,7 +36,10 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
   const trainDated = Object.values((idx.meta.sets && idx.meta.sets.trainsByDate) || {}).map(s => s.files || [])
   // Only the header day ships inside the bundle. A later day lives on the site and is fetched when it is picked, so
   // 42 MB of JSON does not go through the bundle graph for a day most visits never open.
-  for (const [mode, lists] of [['train', [idx.trains.origins]], ['bus', busSets.map(s => s.origins)]]) {
+  // Every day the bundle carries names its own files: the header day plus each dated set (23 Dec 2026, when the trains
+  // bundle started carrying two days and the header alone no longer described the directory).
+  const trainDatedFiles = Object.values(idx.meta.sets.trainsByDate || {}).map(set => set.files || [])
+  for (const [mode, lists] of [['train', [idx.trains.origins, ...trainDatedFiles]], ['bus', busSets.map(s => s.origins)]]) {
     const files = readdirSync(`src/data/transportPrices/${mode}`).sort()
     // The header day's files are named twice (once by trains.origins, once by its own dated set), so the expected
     // list is a set: a file named by two places is still one file on disk.
@@ -68,11 +74,14 @@ test('every transport price row carries startFrom with travel and fetch dates, a
   // sold out: the 23rd holds 18,804 rows, so the floor failed on a correct bundle. The floor is now the property it
   // was standing in for - the bundle's day is the day the index opens on, and its rows are that day's rows.
   const bundledTrainDays = Object.keys(idx.meta.sets.trainsByDate)
-  assert.equal(bundledTrainDays.length, 1, 'the bundle carries one train day')
-  const bundledDay = bundledTrainDays[0]
+  assert.ok(bundledTrainDays.length >= 1 && bundledTrainDays.length <= 2, `the bundle carries ${bundledTrainDays.length} train days`)
   const full = JSON.parse(readFileSync('public/data/transport-prices.index.json', 'utf8'))
-  assert.ok(full.meta.sets.trainsByDate[bundledDay], `the bundle carries ${bundledDay}, which the site does not publish`)
-  assert.equal(idx.meta.sets.trainsByDate[bundledDay].rows, full.meta.sets.trainsByDate[bundledDay].rows, 'the bundle rows are that day\'s rows')
+  const newestPublished = Object.keys(full.meta.sets.trainsByDate).sort().at(-1)
+  assert.ok(bundledTrainDays.includes(newestPublished), `the bundle must carry the newest published day (${newestPublished}), not only ${bundledTrainDays.join(', ')}`)
+  for (const bundledDay of bundledTrainDays) {
+    assert.ok(full.meta.sets.trainsByDate[bundledDay], `the bundle carries ${bundledDay}, which the site does not publish`)
+    assert.equal(idx.meta.sets.trainsByDate[bundledDay].rows, full.meta.sets.trainsByDate[bundledDay].rows, 'the bundle rows are that day\'s rows')
+  }
   assert.ok(d.trains.length > 5000, 'trains: ' + d.trains.length)
   assert.ok(d.buses.length >= 409, 'buses: ' + d.buses.length)
   for (const r of [...d.trains, ...d.buses]) {
