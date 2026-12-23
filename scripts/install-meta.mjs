@@ -9,6 +9,8 @@ const RELEASE_REPO = 'iamahmedgamal/Rafeeq-eg'
 const RELEASE_API = `https://api.github.com/repos/${RELEASE_REPO}/releases`
 
 // Placeholders that public/install.html carries instead of the numbers.
+import { SHOW_DIRECT_APK } from '../src/config.js'
+
 export const APK_URL_TOKEN = '<!--APK_URL-->'
 export const APK_LABEL_TOKEN = '<!--APK_LABEL-->'
 export const APK_SIZE_NOTE_TOKEN = '<!--APK_SIZE_NOTE-->'
@@ -19,6 +21,11 @@ export const APK_HASH_TOKEN = '<!--APK_HASH-->'
 // of the release, and a page that carries one number for both promises a build nobody can download.
 export const APK_RELEASE_TOKEN = '<!--APK_RELEASE-->'
 export const TOKENS = [APK_URL_TOKEN, APK_RELEASE_TOKEN, APK_LABEL_TOKEN, APK_SIZE_NOTE_TOKEN, APK_HASH_TOKEN]
+// 23 Dec 2026 (Ahmed): the store button is the way in, and the direct APK is the alternative under it. The whole APK
+// block - the release line, the button and its note - sits between these two markers so one constant in src/config.js
+// takes it off both install pages, the day Play carries the release.
+export const DIRECT_APK_START = '<!--DIRECT_APK_START-->'
+export const DIRECT_APK_END = '<!--DIRECT_APK_END-->'
 // Read by the prebuild release gate: an ahead site is only honest while this says the download block
 // takes its version from the release manifest rather than from public/version.json.
 export const DOWNLOAD_VERSION_SOURCE = 'release-manifest'
@@ -95,6 +102,7 @@ export async function releaseApk(version, fetchImpl = fetch) {
       const infoAsset = (data.assets || []).find(item => item.name === 'android-release.json')
       let sha256 = ''
       let signer = ''
+      let build = 0
       if (infoAsset && infoAsset.browser_download_url) {
         try {
           const infoRes = await fetchImpl(infoAsset.browser_download_url, { headers: { accept: 'application/json' } })
@@ -150,6 +158,16 @@ export function installMeta({ version, apkUrl, release } = {}, lang = 'ar') {
   }
 }
 
+// Every marked block goes, not only the first one: the download line sits under the store button and the APK steps
+// sit further down, and a switch that removed one of them would leave the page telling a reader to press a button
+// that is not there. Exported so a test can prove the switch on the page itself.
+export function stripDirectApk(html) {
+  return String(html)
+    .replace(new RegExp(`${DIRECT_APK_START}[\\s\\S]*?${DIRECT_APK_END}`, 'g'), '')
+    .split(DIRECT_APK_START).join('')
+    .split(DIRECT_APK_END).join('')
+}
+
 // Throws when a placeholder survives, so a broken substitution fails the build instead of shipping a token.
 export function renderInstallPage(html, meta) {
   const out = String(html)
@@ -158,9 +176,11 @@ export function renderInstallPage(html, meta) {
     .split(APK_LABEL_TOKEN).join(meta.label)
     .split(APK_SIZE_NOTE_TOKEN).join(meta.sizeNote)
     .split(APK_HASH_TOKEN).join(meta.hash || '')
-  const leftover = TOKENS.filter(token => out.includes(token))
+  // The markers never ship: they either bracket the block that stays or the block they held is gone.
+  const kept = SHOW_DIRECT_APK ? out : stripDirectApk(out)
+  const leftover = TOKENS.filter(token => kept.includes(token))
   if (leftover.length) throw new Error(`install page still carries unresolved placeholders: ${leftover.join(', ')}`)
-  return out
+  return kept
 }
 
 // Both install pages carry the tokens: the Arabic one at the root and the English twin the site serves at /en/install.

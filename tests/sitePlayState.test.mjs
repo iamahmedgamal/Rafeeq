@@ -10,11 +10,11 @@ const source = fs.readFileSync(new URL('../src/site/SiteLanding.jsx', import.met
 test('the Play badge follows the published setting instead of a switch in the code', () => {
   assert.equal(source.includes('SITE_PLAY_LIVE'), false, 'a hardcoded Play switch is back in the landing page')
   assert.equal(source.includes('SITE_PLAY_URL'), false, 'a hardcoded Play store URL is back in the landing page')
-  // 23 Dec 2026 (Ahmed): the app is on Play, so the badge is a link and the site hands out the store first. The rule
-  // this file holds is unchanged - the landing page carries no store URL or switch of its own, the address lives in
-  // config and the dashboard's published value still wins. What changed is the mechanism: the badge reads the
-  // published URL and falls back to that one constant, instead of rendering a dead «قريبًا» mark while the listing is
-  // live. playSoonTop went with it: there is no soon state left to label.
-  assert.ok(source.includes('const playHref = playStoreUrl || PLAY_STORE_URL'), 'the badge reads the published URL, and the constant only as a fallback')
-  assert.equal(source.includes("tx('قريبًا على'"), false, 'no dead «soon» label is left while the app is on Play')
+  // 23 Dec 2026, evening: a constant was tried here for a few hours, on the reading that the app was already on Play.
+  // Checked before shipping: play.google.com/store/apps/details?id=eg.rafeeq.app answers 404, and the dashboard's
+  // published settings say playStoreEnabled:false. So the constant is gone again and the badge is a link only when the
+  // dashboard publishes Rafeeq's own listing - the day it does, the badge appears with no build. Until then the hero
+  // hands out the APK button, and no badge claims a store the app is not in.
+  assert.ok(source.includes('const playHref = playStoreUrl'), 'the badge reads the published URL and nothing else')
+  assert.equal(source.includes('PLAY_STORE_URL'), false, 'a store address is hardcoded in the landing page again')
 })

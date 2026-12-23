@@ -683,6 +683,9 @@ export const EN_WORSHIP_CHROME = {
   // 23 Dec 2026: the app's worship screen and its high-latitude note (the native pass).
   'صلاتك': 'Your prayer',
   "الفجر عند منتصف الليل اللي انتهى بشروق النهارده، والعشاء عند منتصف الليل اللي بيبدأ بعد مغرب النهارده.": "Fajr falls at the midnight that ended with today's sunrise, and Isha at the midnight that begins after today's sunset.",
+  // 23 Dec 2026: the app's mushaf long-press (a2d35ab7). The English is the app's own entry, copied verbatim.
+  "تحديد الآية محتاج بيانات الآيات — بننزّلها دلوقتي، وبعدها الضغطة هتشتغل.": "Selecting a verse needs the verse data - downloading it now, and the press will work after that.",
+  "تحديد الآية محتاج بيانات الآيات، ومش قادرين ننزّلها دلوقتي.": "Selecting a verse needs the verse data, and it cannot be downloaded right now.",
 }
 
 export function worshipText(lang, ar, values = {}) {

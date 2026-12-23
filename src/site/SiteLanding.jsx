@@ -9,7 +9,7 @@ import { ArrowLeft, ArrowUpLeft, BookOpen, Check, ChevronDown, Download, Heart, 
 import { doc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { downloadOnce, eventDocId, eventMeta, forgetDownloadClick } from '../utils/eventMeta.js'
-import { APK_URL, PLAY_STORE_URL, SHOW_DIRECT_APK } from '../config'
+import { APK_URL, SHOW_DIRECT_APK } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
@@ -313,11 +313,12 @@ export default function SiteLanding() {
 
   const playTop = tx('احصل عليه على', 'GET IT ON')
   const playName = tx('Google Play', 'Google Play')
-  // Ahmed, 23 Dec 2026: the store button is the way in, and the direct APK is the alternative underneath it. The
-  // dashboard can still publish a store URL; the constant is the listing that is live now, so the button never
-  // renders as a dead «قريبًا» mark while the app is on Play.
-  const playHref = playStoreUrl || PLAY_STORE_URL
-  const playSoonTop = playTop
+  // Ahmed, 23 Dec 2026: the store button is the way in, and the direct APK is the alternative underneath it.
+  // Checked the same evening before shipping it: play.google.com/store/apps/details?id=eg.rafeeq.app answers 404,
+  // and the dashboard's published settings still say playStoreEnabled:false. A badge here would be a link to nothing,
+  // so the badge waits for the dashboard to publish the listing and the APK button is the way in until then. The day
+  // the listing is public the badge appears on its own, with no build.
+  const playHref = playStoreUrl
   // The nav and the phone bar hand out one link: the store while it is the way in, the APK when the switch says the
   // store is the only way and there is no listing to hand out.
   const download = { href: playHref || (SHOW_DIRECT_APK ? dlUrl : ''), label: playHref ? tx('نزّل من جوجل بلاي', 'Get it on Google Play') : dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: trackDl }
@@ -325,7 +326,7 @@ export default function SiteLanding() {
   // copy - the two builds share a package name and do not share a signing key, so the store copy has to go first.
   const apkNote = SHOW_DIRECT_APK && dlUrl ? <>
     <a className="rs-inline-link" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{tx('نسخة APK مباشرة', 'Direct APK')}</a>
-    {' '}{tx('للأجهزة اللي مش بتدعم جوجل بلاي، أو لو عايز تدفع InstaPay أو PayPal. لو عندك نسخة من بلاي، امسحها الأول قبل تثبيت نسخة الموقع — نفس اسم الحزمة، ومفاتيح توقيع مختلفة.', 'For devices without Google Play, or to pay by InstaPay or PayPal. If you already have the Play copy, uninstall it before installing the site build - same package name, different signing keys.')}
+    {' '}{tx('— لأجهزة مش بتدعم بلاي أو للدفع بـInstaPay/PayPal. لو عندك نسخة بلاي امسحها الأول.', '- for devices without Play, or to pay by InstaPay/PayPal. Uninstall the Play copy first.')}
   </> : null
 
   // Support goes straight to the payment services through the site's own two fields (Muse 17 Dec).
@@ -371,10 +372,12 @@ export default function SiteLanding() {
             <h1 className="rs-h1">{copy.landingTitle || <>{titleLine1}{' '}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
             <p className="rs-sub">{copy.landingSubtitle || landingCopyDefault('landingSubtitle', lang)}</p>
             <div className="rs-cta-row">
-              <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
+              {playHref
+                ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
+                : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
               {showMockups && <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>}
             </div>
-            {apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
+            {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
             <p className="rs-cta-note">{tx('لأندرويد 7 أو أحدث، ولسه مفيش نسخة آيفون.','For Android 7 or newer; there is no iPhone version yet.')} <a className="rs-inline-link" href={en ? '/en/install.html' : '/install.html'}>{tx('خطوات التثبيت','Install steps')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('تحميل مجاني', 'Free download')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
@@ -486,9 +489,11 @@ export default function SiteLanding() {
           <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل خطوة', 'Take Rafeeq with you at every step')}</h2>
           <p className="rs-lead">{tx('تحميل رفيق واستخدامه الأساسي مجانًا، ومن غير حساب.', 'Downloading Rafeeq and using its basic features are free, with no account needed.')}</p>
           <div className="rs-cta-row rs-cta-center">
-            <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
+            {playHref
+              ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
+              : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
           </div>
-          {apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
+          {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
         </div>
       </section>
 

@@ -22,8 +22,9 @@ test('the hero names the app and its promise, with a clear download', () => {
   // 23 Dec 2026 (Ahmed): the store button is the way in and the direct APK is the alternative underneath it. The hero
   // used to hand out the APK as the primary button; the rule this test holds is unchanged - the hero carries a clear
   // download - so what it looks for is the store button as the primary and the APK note behind the switch.
-  assert.ok(landing.includes('<PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />'), 'the store button is the hero CTA')
-  assert.ok(landing.includes('{apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}'), 'and the APK line follows it, behind the switch')
+  assert.ok(landing.includes('<PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />'), 'the store button is the hero CTA')
+  assert.ok(landing.includes('{playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}'), 'and the APK line follows it, behind the switch, when the store button is there')
+  assert.ok(landing.includes('className="rs-cta rs-cta-lg" href={dlUrl}'), 'with no published listing the APK button is the way in')
   assert.ok(landing.includes('SHOW_DIRECT_APK && dlUrl'), 'the APK line reads the one switch')
 })
 

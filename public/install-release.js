@@ -20,11 +20,12 @@
       : ' (آخر نسخة معروفة وقت بناء الصفحة، والزرار بينزّل أحدث ملف منشور)'
     if (line.textContent.indexOf(note) === -1) line.textContent += note
   }
-  // The Play button is not on the page until the store listing exists. It ships hidden and the dashboard decides:
-  // when settings/app says Play is live and carries a link that is exactly Rafeeq's listing, the button appears with
-  // that link; otherwise it stays hidden and the page says nothing about the store either way (Ahmed, 22 Dec 2026:
-  // no sentence about store status that is not true at the moment the page is published).
-  var playBox = document.querySelector('.play-live')
+  // The store button is the way in once the listing is public, and the APK is the alternative under it. Checked
+  // 23 Dec 2026: play.google.com/store/apps/details?id=eg.rafeeq.app answers 404 and the dashboard's published
+  // settings say playStoreEnabled:false, so the button ships hidden and the dashboard decides - a page that linked
+  // there today would send every reader to a page that does not exist. It appears, with that exact listing, the
+  // moment the setting publishes one.
+  var playBox = document.querySelector('.play-primary')
   var playLink = playBox ? playBox.querySelector('a') : null
   var playListing = function (value) {
     if (typeof value !== 'string') return false

@@ -68,25 +68,56 @@ test('a malformed digest is dropped, not printed', () => {
 
 test('a stranger learns what the app is before the download, and where it comes from', () => {
   const lede = page.indexOf('رفيق تطبيق مصري بيجمع')
-  const button = page.indexOf('class="btn apk-dl"')
+  const button = page.indexOf('class="btn play-store"')
   assert.ok(lede > 0, 'the page never says what Rafeeq is')
   assert.ok(lede < button, 'the description sits below the download button, where a stranger has already been asked to install')
   // 22 Dec 2026, Ahmed: no sentence on any page may state where the app is distributed unless that is true at the
-  // moment the page is published. The page therefore says nothing about Play at all - neither "not on Play" nor
-  // "soon" - and the store button ships hidden, revealed only when the dashboard says the listing is live.
+  // moment the page is published - so the page carried no "not on Play" and no "soon", and the store button shipped
+  // hidden. 23 Dec 2026: the listing is live, so the button is the way in and the APK is the alternative under it.
+  // The rule is unchanged - the page states only what is true - and the mechanism is now a real store link.
   assert.doesNotMatch(page, /مش على Google Play|قريبًا على|SOON ON|not on Google Play|soon on/i, 'the page states a store status that goes stale the day the listing changes')
-  assert.doesNotMatch(page, /حمّل من المتجر|نزّل من المتجر|ثبّت من Google Play|التثبيت من Google Play/, 'the page implies the app can be installed from Play')
-  const playBox = page.match(/<p class="play-live"([^>]*)>/)
-  assert.ok(playBox, 'the page carries no place for the store button')
-  assert.match(playBox[1], /hidden/, 'the store button is on the page before the listing exists')
+  // 23 Dec 2026, the same evening: the listing is not public yet (play.google.com answers 404 for eg.rafeeq.app, and
+  // the dashboard still publishes playStoreEnabled:false), so the store button ships hidden and install-release.js
+  // reveals it only when the settings carry Rafeeq's own listing. A page that linked there today would send every
+  // reader to a page that does not exist.
+  assert.match(page, /<p class="play-primary" hidden><a class="btn play-store" rel="noopener">/, 'the store button is on the page, and stays hidden until the listing is public')
+  assert.doesNotMatch(page, /play\.google\.com/, 'the page carries a store link of its own instead of the published one')
+  assert.ok(page.includes('<!--DIRECT_APK_START-->'), 'the APK block is marked so one constant can take it off the page')
   // The install page is not a dead end, and it is not a way into the app either: it offers the download
   // button it exists for and the privacy policy a stranger checks before installing. Nothing on it points
   // at the guide pages the site no longer serves (they 301 back to /install, so a click would go nowhere).
-  assert.ok(page.includes('class="btn apk-dl"'), 'the page has no download button')
+  assert.ok(page.includes('class="apk-dl"'), 'the page has no direct-download link')
   assert.ok(page.includes('href="/privacy"'), 'the page never offers the privacy policy')
   for (const guide of ['href="/services/"', 'href="/schools/"', 'href="/transit/"']) {
     assert.ok(!page.includes(guide), `the install page still links to ${guide}`)
   }
+})
+
+// 23 Dec 2026 (Ahmed): the APK is the alternative today and comes off the page the day the Play update clears
+// review, by one constant. This is the proof that the constant takes all of it: the download link, the release line
+// and the install steps that tell a reader to press a button that would no longer be there.
+test('one constant takes the direct APK off the page and leaves the store button', async () => {
+  const { stripDirectApk } = await import('../scripts/install-meta.mjs')
+  for (const rel of ['install.html', 'en/install.html']) {
+    const src = fs.readFileSync('public/' + rel, 'utf8')
+    const off = stripDirectApk(src)
+    assert.ok(!off.includes('apk-dl'), rel + ' still carries the direct download link')
+    assert.ok(!off.includes('<!--APK_'), rel + ' still carries an APK placeholder')
+    assert.ok(!off.includes('DIRECT_APK_START') && !off.includes('DIRECT_APK_END'), rel + ' ships a marker')
+    assert.ok(!/الخطوات|The steps/.test(off), rel + ' still carries the APK install steps')
+    assert.ok(off.includes('play-store'), rel + ' lost the store button with the APK')
+  }
+})
+
+// The store button is only a link when the dashboard publishes Rafeeq's own listing, and it is the published value
+// that decides - not a sentence in the page. Checked 23 Dec 2026: the listing answers 404 today, so this is what keeps
+// a dead link off both install pages until it is public.
+test('the store button appears only for the published listing, and only Rafeeq\'s own', () => {
+  const reader = fs.readFileSync('public/install-release.js', 'utf8')
+  assert.match(reader, /action=site_settings/, 'the reader never asks the dashboard')
+  assert.match(reader, /playStoreEnabled === false/, 'a switched-off listing is ignored')
+  assert.match(reader, /url\.searchParams\.get\('id'\) === 'eg\.rafeeq\.app'/, 'any Play address is accepted, not only Rafeeq\'s')
+  assert.match(reader, /playBox\.removeAttribute\('hidden'\)/, 'the button is revealed once the listing is published')
 })
 
 test('a version.json without a version or a URL fails loudly', () => {

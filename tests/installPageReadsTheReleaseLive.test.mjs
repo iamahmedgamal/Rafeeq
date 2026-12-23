@@ -32,7 +32,10 @@ test('a failed or invalid read is labelled, never passed off as the latest versi
 })
 
 test('the page keeps a working download when the read never happens', () => {
-  assert.match(ar, /class="btn apk-dl" href="<!--APK_URL-->"/, 'the built link stays in the markup')
+  // 23 Dec 2026: the store button is the way in and the APK is the alternative link under it, so the built link is
+  // no longer a primary button - it is still in the markup, which is what this guards: a failed read cannot leave the
+  // page with no way to download the file.
+  assert.match(ar, /<a class="apk-dl" href="<!--APK_URL-->">/, 'the built link stays in the markup')
   assert.match(reader, /if \(!window\.fetch\) return markFallback\(\)/)
 })
 
