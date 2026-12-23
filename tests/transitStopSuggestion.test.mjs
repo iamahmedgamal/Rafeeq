@@ -56,7 +56,7 @@ test('the rule lets a reviewer close a suggestion without rewriting the rider wo
   // the rule stops describing a client write and refuses it. The rule the test holds is unchanged: a suggestion is
   // closed by a staff decision and nothing the rider wrote can be rewritten.
   assert.match(block,/allow update: if false/,'the client cannot close a suggestion: the API does it, with its audit row')
-  assert.match(block,/allow delete: if can\('catalog'\)/)
+  assert.match(block,/allow delete: if false/,'a client cannot delete a suggestion either: a row that is gone cannot be audited')
 })
 
 test('a reviewer sees the suggestions in AdminTransit, beside the reports',()=>{

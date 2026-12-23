@@ -35,6 +35,8 @@ test('the decision is one commit: the stop and its audit row land together', () 
   const block = rules.slice(rules.indexOf('match /transitStops/{sid}'), rules.indexOf('match /transitVotes'))
   assert.match(block, /allow update: if false/, 'a client cannot write a stop decision')
   assert.equal(/allow update: if can\('catalog'\)/.test(block), false, 'the old client write is gone, not narrowed')
+  assert.match(block, /allow delete: if false/, 'and a client cannot delete one either')
+  assert.equal(/allow delete: if can\('catalog'\)/.test(block), false, 'the delete permission is gone, not narrowed')
 })
 
 test('the panel goes through the API and no longer writes the stop itself', () => {

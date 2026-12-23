@@ -580,7 +580,9 @@ service cloud.firestore {
       // /api/transit's `decide_stop`, which writes the status and its audit row in one commit. A client write here
       // would close a suggestion with nothing saying who did it, so the client cannot write this collection at all.
       allow update: if false;
-      allow delete: if can('catalog');
+      // Deleting a suggestion is the same decision as closing it, and it leaves even less behind: a row that is gone
+      // cannot be audited, and no screen in the dashboard deletes one. A client cannot remove a suggestion at all.
+      allow delete: if false;
     }
     match /transitVotes/{vid} {
       allow read: if authed();
