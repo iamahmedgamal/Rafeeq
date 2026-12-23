@@ -130,4 +130,12 @@ export const ADMIN_EN_USERS_COVERAGE = {
   'من اللوحة: {where}': 'From panel: {where}',
   'نص السن والخطوات للمسارات الأربعة، وعناوين ونقاط دليل التعليم فقط. إضافة وتعديل بنود أوراق المسارات الموجودة وتصنيفها وروابط خدماتها بمصدر وتاريخ. تفاصيل STEM المؤرخة منفصلة. الإضافات تحتاج نسخة تدعمها.': 'Age text and steps for four paths, and education guide addresses/points only. Adding/editing existing path paper items, classification and service links with source and date. Dated STEM details separate. Additions need supporting version.',
   'نصوص وأوراق وخطوات ولوجستيات للموجود، وإنشاء حالات إضافية بمصدر وتاريخ تحت خدمة موجودة. الإضافات تحتاج نسخة تطبيق تدعمها، مش معنى وجود النموذج إنها منشورة.': 'Texts, papers, steps and logistics for existing, and creating extra cases with source and date under existing service. Additions need app version supporting them; form existence does not mean published.',
+  // «تاريخ العضو» panel in the member editor (23 Dec 2026).
+  'تاريخ العضو في سجل العمليات': "The member's history in the operations log",
+  'الصفوف اللي على الحساب ده في auditLog، الأحدث الأول. للقراءة بس — مفيش تعديل ولا حذف من هنا.': 'The rows this account has in auditLog, newest first. Read-only: nothing is edited or deleted from here.',
+  'جاري قراءة تاريخ العضو…': "Reading the member's history…",
+  'تاريخ العضو ما اتحمّلش. الصفوف السابقة اللي على الشاشة لسه هي هي، وإعادة المحاولة بتحافظ على المكان.': "The member's history did not load. The rows already on screen are kept, and retrying keeps its place.",
+  'مفيش صفوف مسجلة على الحساب ده.': 'No rows are recorded for this account.',
+  'تحميل المزيد': 'Load more',
+  'من غير إجراء مسجّل': 'No action recorded',
 }

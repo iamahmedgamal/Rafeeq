@@ -69,6 +69,8 @@ import { failureText } from './utils/failureText'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {readPublishedRelease} from './utils/releases'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
+// The member's own audit history: read-only, paged on targetUid + ts (23 Dec 2026).
+const MemberAuditHistory=lazy(()=>import('./admin/MemberAuditHistory'))
 const AdminCardsStudio=lazy(()=>import('./admin/AdminCardsStudio'))
 const AdminPrayerCard=lazy(()=>import('./admin/AdminPrayerCard'))
 const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
@@ -1130,6 +1132,7 @@ function AdminSession({s}){
         <nav aria-label={at('أقسام ملف المستخدم')} className="sticky top-0 z-10 grid grid-cols-2 gap-2 rounded-xl bg-white py-2 dark:bg-night-2 sm:flex sm:flex-wrap">{[['profile',at('التخصيص والإجراءات')],['posts',at('منشورات المجتمع')],['payments',at('طلبات الدفع')],...(can(s,'tickets')?[['tickets',at('التذاكر')]]:[])].map(([id,label])=><Button key={id} onClick={()=>userPanelRef.current?.querySelector('[data-user-section="'+id+'"]')?.scrollIntoView({block:'start'})}>{label}</Button>)}</nav>
         <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold text-brand">{user360Pro.label}</p><p className="text-xs text-slate-500">{at('الاشتراك')}</p>{user360Pro.detail&&<p className="text-xs text-slate-500">{user360Pro.detail}</p>}</div>
+        <Suspense fallback={null}><MemberAuditHistory uid={user360.u.uid} at={at} lang={lang}/></Suspense>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold">{user360.cp?.points??at('مش معروفة')}</p><p className="text-xs text-slate-500">{at('نقاط المجتمع')}</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion}`:at('مش مسجّل')}</p><p className="text-xs text-slate-500">{at('إصدار التطبيق')}</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||at('مش مسجّل')}</p><p className="text-xs text-slate-500">{user360.u.platform||at('نظام مش مسجّل')} · IP</p></div>
