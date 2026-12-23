@@ -122,7 +122,12 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
     .map(m => [unesc(m[1]), unesc(m[2])])
     // A count is not a guard: the two dictionaries are compared entry by entry, in both directions, and a missing
   // key is named (23 Dec 2026).
-  assertMirror(assert, pairs, EN_PRO_TRAVEL_CHROME)
+  // The Play plans sheet is web only: ProGate.jsx, RewardsCenter.jsx and SubscriptionCard.jsx have no file in the
+  // native tree, so this string has no native counterpart to mirror (23 Dec 2026).
+  const WEB_ONLY = new Set([
+    'مش قادرين نقرا باقات جوجل بلاي دلوقتي. اقفل الخانة وافتحها تاني، أو استخدم جوجل بلاي مباشرة.',
+  ])
+  assertMirror(assert, pairs, EN_PRO_TRAVEL_CHROME, { webOnlyAllowed: WEB_ONLY })
 })
 
 test('wiring: display sites call the dictionary, stored values stay Arabic', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {

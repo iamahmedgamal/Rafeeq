@@ -108,5 +108,12 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
     .map(m => [unesc(m[1]), unesc(m[2])])
     // A count is not a guard: the two dictionaries are compared entry by entry, in both directions, and a missing
   // key is named (23 Dec 2026).
-  assertMirror(assert, pairs, EN_COMMUNITY)
+  // The three suggestion prompts are the web community screen's own chips; the app has no suggestions panel, so they
+  // are not a native gap (reviewer evidence, 23 Dec 2026: grep over the native tree finds no file that renders them).
+  const WEB_ONLY = new Set([
+    'أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟',
+    'أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟',
+    'حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟',
+  ])
+  assertMirror(assert, pairs, EN_COMMUNITY, { webOnlyAllowed: WEB_ONLY })
 })

@@ -18,10 +18,14 @@ export function nameList(list, cap = 12) {
 }
 
 // One call per mirror test: each direction is its own assertion, so a failure says which side is behind and by which keys.
-export function assertMirror(assert, pairs, dict, { nativeOnlyAllowed = new Set() } = {}) {
+export function assertMirror(assert, pairs, dict, { nativeOnlyAllowed = new Set(), webOnlyAllowed = new Set() } = {}) {
   const drift = mirrorDrift(pairs, dict)
-  assert.deepEqual(drift.missingInNative, [],
-    `the web dictionary has ${drift.missingInNative.length} key(s) the native side does not: ${nameList(drift.missingInNative)}`)
+  // A string only a web screen uses is not a native gap: the screens behind it (ProGate, RewardsCenter, the community
+  // suggestions) have no counterpart in the app, and `native-english-coverage.py --check` reports zero missing lookups
+  // on the same tree. Those keys are listed per test with the reason, so a real gap still fails (23 Dec 2026).
+  const unexpectedWeb = drift.missingInNative.filter(key => !webOnlyAllowed.has(key))
+  assert.deepEqual(unexpectedWeb, [],
+    `the web dictionary has ${unexpectedWeb.length} key(s) the native side does not: ${nameList(unexpectedWeb)}`)
   const unexpectedNative = drift.missingInWeb.filter(key => !nativeOnlyAllowed.has(key))
   assert.deepEqual(unexpectedNative, [],
     `the native side has ${unexpectedNative.length} key(s) the web dictionary does not: ${nameList(unexpectedNative)}`)

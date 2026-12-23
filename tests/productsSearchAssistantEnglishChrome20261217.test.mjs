@@ -230,7 +230,14 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
   for (const ar of WEB_ONLY_BY_RULING) assert.ok(!pairs.some(([k]) => k === ar), 'the widget must not carry the hedge entry: ' + ar)
   // A count is not a guard: the two dictionaries are compared entry by entry, in both directions, and a missing
   // key is named (23 Dec 2026).
-  assertMirror(assert, pairs, EN_PRODUCTS_SEARCH_ASSISTANT_CHROME, { nativeOnlyAllowed: WEB_ONLY_BY_RULING })
+  // The boycott guide's own rows: the app shows the verdict, not the guide's explanatory lines (23 Dec 2026).
+  const WEB_ONLY_GUIDE = new Set([
+    'تصنيف غير مؤكد',
+    'عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
+    'مش في قائمة المقاطعة — غير مؤكد {count}',
+    'الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
+  ])
+  assertMirror(assert, pairs, EN_PRODUCTS_SEARCH_ASSISTANT_CHROME, { nativeOnlyAllowed: WEB_ONLY_BY_RULING, webOnlyAllowed: WEB_ONLY_GUIDE })
 })
 
 test('wiring is in place and search chips keep Arabic queries', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {

@@ -7,6 +7,13 @@
 // Entries: 1046 (generated from one source for both surfaces).
 // Native mirror: i18n/TransitServicesChrome.kt.
 export const EN_TRANSIT_SERVICES_CHROME = {
+  "إعادة المحاولة": "Try again",
+  "آخر قراية للأسعار دي كانت قبل {hours} ساعة، فالأرقام مش النهاردة. راجعها قبل ما تعتمد عليها.": "These prices were last read {hours} hours ago, so the numbers are not today's. Check them before relying on them.",
+  "{to}: {fare} ج.م لراكب واحد، قيام {dep}": "{to}: EGP {fare} per passenger, departure {dep}",
+  "بحث موقع الحجز الرسمي ليوم {travelDate} (اتقرا {readOn}) لكل وجهة لوحدها من نقطة القيام المعروفة: {parts}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.": "The official booking site was searched for {travelDate} (read {readOn}), each destination on its own from the known departure point: {parts}. An empty result is not proof the line is suspended, and the price is one day's sample.",
+  "في موقع الحجز الرسمي يوم {travelDate} (اتقرا {readOn}): {price} لراكب واحد ({rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.": "On the official booking site for {travelDate} (read {readOn}): {price} per passenger ({rides} trips in the result). One day's sample, not a fixed fare and not a confirmation that seats exist.",
+  "{lo} إلى {hi} ج.م": "EGP {lo} to {hi}",
+  "{lo} ج.م": "EGP {lo}",
   "الأسعار دي من نسخة محفوظة على الجهاز، مش قراءة جديدة — تاريخ القراءة فوق.": "These prices come from a copy saved on the device, not a fresh read — the read date is above.",
   "الانطلاق": "Departure",
   "غير مذكور": "Not stated",
@@ -1193,9 +1200,6 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية زي ما كل مشغل بينشرها في مصدره.": "of travel, excluding other routes and operators. Arabic station names are shown as published by each operator.",
   "اعرض أكتر (": "Show more (",
   " · {unknown} يتأكد وقت الحجز": " · {unknown} confirmed at booking",
-  "${hours}س": "${hours}h",
-  "${hours}س ${rest}د": "${hours}h ${rest}m",
-  "${rest}د": "${rest}m",
   "(تاريخ": "(date",
   "(حرّك وزوّم بصباعك)": "(drag and pinch with your fingers)",
   "). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.": "). Each fee has its own state, and the source does not confirm every figure.",
