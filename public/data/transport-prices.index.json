@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-23T01:39:39.767Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 812,
-     "total": 812,
+     "rows": 968,
+     "total": 968,
      "origins": [
       {
        "origin": "المطار",
@@ -1119,9 +1119,51 @@
       {
        "origin": "القللى",
        "file": "bus-1224-go-bus-11.json",
-       "rows": 12,
+       "rows": 15,
        "operator": "Go Bus",
-       "sha256": "ef7cdb4e636b11bbe9da298897fe1e54ba873c190f5e73c8ccaf9f5f74f69180"
+       "sha256": "f866c524d6efca98b5c7a78c19d213377cb2778268dc26bad077d430eb20c9ef"
+      },
+      {
+       "origin": "السادس من اكتوبر",
+       "file": "bus-1224-go-bus-12.json",
+       "rows": 27,
+       "operator": "Go Bus",
+       "sha256": "7c723e8a58081371ed3fd5381aae7a4b7dd9d43349b01fef27a8c73df8759899"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1224-go-bus-13.json",
+       "rows": 40,
+       "operator": "Go Bus",
+       "sha256": "24930cbf559fe7564955d01c75aad1e16387f9b70e31ea201516b1449cc8c59b"
+      },
+      {
+       "origin": "مكتب الأحياء",
+       "file": "bus-1224-go-bus-14.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "37c788adb8f2811286c5d8673931bbd18f32823018919151a6972faaaa25f1f1"
+      },
+      {
+       "origin": "الرويسات",
+       "file": "bus-1224-go-bus-15.json",
+       "rows": 27,
+       "operator": "Go Bus",
+       "sha256": "a501f7994f643b8cc9fdaaa171fb3e31bc01f55894487ea64078394363aa4a83"
+      },
+      {
+       "origin": "محطة جوباص شرم",
+       "file": "bus-1224-go-bus-16.json",
+       "rows": 37,
+       "operator": "Go Bus",
+       "sha256": "d5740370cfef4cddef41b5d1781033b05b7ad1bc763c8519e219ce5095ec82b8"
+      },
+      {
+       "origin": "عرب سات - نبق",
+       "file": "bus-1224-go-bus-17.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "bba36bff35b89e475b22b204e60d38ac43407975bcf8fcc43c07c427f7001b64"
       }
      ]
     }
@@ -1457,7 +1499,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 404,
+     "rows": 560,
      "at": "2026-12-23T01:39:39.766Z",
      "done": false
     }
@@ -2001,7 +2043,7 @@
    "2026-12-23",
    "2026-12-24"
   ],
-  "total": 2229,
+  "total": 2385,
   "sets": {
    "2026-12-23": {
     "travelDate": "2026-12-23",
@@ -2726,8 +2768,8 @@
     "readStartedAt": "2026-12-23T01:39:39.767Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 812,
-    "total": 812,
+    "rows": 968,
+    "total": 968,
     "origins": [
      {
       "origin": "المطار",
@@ -3089,9 +3131,51 @@
      {
       "origin": "القللى",
       "file": "bus-1224-go-bus-11.json",
-      "rows": 12,
+      "rows": 15,
       "operator": "Go Bus",
-      "sha256": "ef7cdb4e636b11bbe9da298897fe1e54ba873c190f5e73c8ccaf9f5f74f69180"
+      "sha256": "f866c524d6efca98b5c7a78c19d213377cb2778268dc26bad077d430eb20c9ef"
+     },
+     {
+      "origin": "السادس من اكتوبر",
+      "file": "bus-1224-go-bus-12.json",
+      "rows": 27,
+      "operator": "Go Bus",
+      "sha256": "7c723e8a58081371ed3fd5381aae7a4b7dd9d43349b01fef27a8c73df8759899"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1224-go-bus-13.json",
+      "rows": 40,
+      "operator": "Go Bus",
+      "sha256": "24930cbf559fe7564955d01c75aad1e16387f9b70e31ea201516b1449cc8c59b"
+     },
+     {
+      "origin": "مكتب الأحياء",
+      "file": "bus-1224-go-bus-14.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "37c788adb8f2811286c5d8673931bbd18f32823018919151a6972faaaa25f1f1"
+     },
+     {
+      "origin": "الرويسات",
+      "file": "bus-1224-go-bus-15.json",
+      "rows": 27,
+      "operator": "Go Bus",
+      "sha256": "a501f7994f643b8cc9fdaaa171fb3e31bc01f55894487ea64078394363aa4a83"
+     },
+     {
+      "origin": "محطة جوباص شرم",
+      "file": "bus-1224-go-bus-16.json",
+      "rows": 37,
+      "operator": "Go Bus",
+      "sha256": "d5740370cfef4cddef41b5d1781033b05b7ad1bc763c8519e219ce5095ec82b8"
+     },
+     {
+      "origin": "عرب سات - نبق",
+      "file": "bus-1224-go-bus-17.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "bba36bff35b89e475b22b204e60d38ac43407975bcf8fcc43c07c427f7001b64"
      }
     ]
    }
