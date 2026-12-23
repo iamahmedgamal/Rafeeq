@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url'
 import { EGYPT_PRODUCTS_SEED } from '../src/data/productsSeed.js'
 import { BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
 import { findBrandReference, brandCardPresentation } from '../src/utils/brandPresentation.js'
+import PRODUCT_BRAND_EXTRACTIONS from '../src/data/productBrandExtractions.json' with { type: 'json' }
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, '..')
@@ -163,7 +164,11 @@ const upcValid = code => {
 }
 for (const row of byKey.values()) {
   const fix = BRAND_FIXES[clean(row.gtin).replace(/^0+/, '')]
-  const brand = String((fix && fix.brand) || row.brand || '')
+  // 23 Dec 2026: a row with no brand carries one read out of its own name, reviewed row by row before it was written
+  // (src/data/productBrandExtractions.json). It only fills an empty field - a brand the row already carries always wins -
+  // and the row says so, because a verdict inherited from a brand is not a verdict from the row's own source page.
+  const extracted = !row.brand && PRODUCT_BRAND_EXTRACTIONS[clean(row.gtin).replace(/^0+/, '')]
+  const brand = String((fix && fix.brand) || extracted || row.brand || '')
   const reference = findBrandReference(brand)
   let classification = 'unlisted'
   if (reference) {
@@ -220,6 +225,12 @@ for (const row of byKey.values()) {
   // that promises «not on the list» and can never show it (Ahmed, 20 Dec 2026).
   if (classification === 'listed') item.verdict = 'yes'
   else if (classification === 'reviewed') item.verdict = 'no'
+  // Where a verdict came from a brand read out of the row's own name, the row says so instead of claiming a source page
+  // of its own: the same verdict, a different thing to check when it is wrong.
+  if (extracted) {
+    item.brandExtractedFrom = 'name'
+    if (item.verdictBasis) { basis[item.verdictBasis]--; item.verdictBasis = 'brand-inherited'; basis['brand-inherited'] = (basis['brand-inherited'] || 0) + 1 }
+  }
   // A photo, in the order that was asked for: ours when we accepted one, otherwise the Open Food Facts photo the row
   // already carries, otherwise nothing at all. Ours never replaces an OFF photo the row already has.
   const key14 = barcode ? barcode.padStart(14, '0') : ''
