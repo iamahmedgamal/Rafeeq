@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-23T01:39:39.767Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 1201,
-     "total": 1201,
+     "rows": 1214,
+     "total": 1214,
      "origins": [
       {
        "origin": "المطار",
@@ -1273,9 +1273,23 @@
       {
        "origin": "اسيوط الهلالي",
        "file": "bus-1224-go-bus-33.json",
-       "rows": 8,
+       "rows": 14,
        "operator": "Go Bus",
-       "sha256": "48705637da66dc8218e82004a7f9d2cda5650f3ccb69b80981c36523043fb250"
+       "sha256": "e044375ba3163403d2251b6356c953d99286d17a34723647b7e3a7fea94d1071"
+      },
+      {
+       "origin": "دمياط",
+       "file": "bus-1224-go-bus-34.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "b5fb9eb59d30c5599f77a3232cb8eb772f035d2f98336ea53a33064caeebda53"
+      },
+      {
+       "origin": "مكادى",
+       "file": "bus-1224-go-bus-35.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "ce8bc73c9c8c2894b49ca0049e4a488d9b1a4821945b7af959c7bb2d587bd265"
       }
      ]
     }
@@ -1611,7 +1625,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 793,
+     "rows": 806,
      "at": "2026-12-23T01:39:39.766Z",
      "done": false
     }
@@ -2155,7 +2169,7 @@
    "2026-12-23",
    "2026-12-24"
   ],
-  "total": 2618,
+  "total": 2631,
   "sets": {
    "2026-12-23": {
     "travelDate": "2026-12-23",
@@ -2880,8 +2894,8 @@
     "readStartedAt": "2026-12-23T01:39:39.767Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 1201,
-    "total": 1201,
+    "rows": 1214,
+    "total": 1214,
     "origins": [
      {
       "origin": "المطار",
@@ -3397,9 +3411,23 @@
      {
       "origin": "اسيوط الهلالي",
       "file": "bus-1224-go-bus-33.json",
-      "rows": 8,
+      "rows": 14,
       "operator": "Go Bus",
-      "sha256": "48705637da66dc8218e82004a7f9d2cda5650f3ccb69b80981c36523043fb250"
+      "sha256": "e044375ba3163403d2251b6356c953d99286d17a34723647b7e3a7fea94d1071"
+     },
+     {
+      "origin": "دمياط",
+      "file": "bus-1224-go-bus-34.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "b5fb9eb59d30c5599f77a3232cb8eb772f035d2f98336ea53a33064caeebda53"
+     },
+     {
+      "origin": "مكادى",
+      "file": "bus-1224-go-bus-35.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "ce8bc73c9c8c2894b49ca0049e4a488d9b1a4821945b7af959c7bb2d587bd265"
      }
     ]
    }
