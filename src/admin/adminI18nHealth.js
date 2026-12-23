@@ -99,6 +99,7 @@ export const ADMIN_EN_HEALTH = {
   "إعادة محاولة السجل": "Retry log",
   "نطاق العمليات": "Operations scope",
   "السجلات المؤرخة": "Dated records",
+  "مفيش عمليات مؤرخة في القراءة دي. غيّر النطاق إلى «كل العمليات بالهوية» لعرض السجلات اللي من غير تاريخ.": "No dated rows in this read. Switch the scope to \"every row by identity\" to show the rows that carry no date.",
   "كل العمليات بالهوية، يشمل بدون تاريخ": "All operations by ID, including undated",
   "بحث في الإجراء أو المنفّذ أو التفاصيل، في المحمّل فقط": "Search action, actor or details, loaded only",
   "بحث في العمليات المحملة": "Search loaded operations",

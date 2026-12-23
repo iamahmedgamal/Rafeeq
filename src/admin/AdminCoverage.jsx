@@ -30,12 +30,12 @@ export default function AdminCoverage({lang='ar'}={}) {
       </button>
       {open && (
         <div className="mt-2 space-y-1.5">
-          <p className="opacity-80">{at('قائمة يدوية للقراءة بس، مش فحص حي. مش معناها إن كل حقل في القسم قابل للتعديل.')}</p>
+          <p className="text-slate-700 dark:text-slate-300">{at('قائمة يدوية للقراءة بس، مش فحص حي. مش معناها إن كل حقل في القسم قابل للتعديل.')}</p>
           {EDITABLE_COVERAGE.map(r => (
             <div key={r.area} className="space-y-1 rounded-xl bg-white/60 p-2 dark:bg-white/5">
               <div className="font-bold">{at(r.area)}</div>
-              <span className={'inline-block max-w-full rounded-full px-2 py-0.5 font-bold ' + (r.live ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')}>{r.live ? at('من اللوحة: {where}',{where:at(r.where)}) : at('إصدار فقط')}</span>
-              {r.note && <div className="opacity-75">{at(r.note)}</div>}
+              <span className={'inline-block max-w-full rounded-full px-2 py-0.5 font-bold ' + (r.live ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200')}>{r.live ? at('من اللوحة: {where}',{where:at(r.where)}) : at('إصدار فقط')}</span>
+              {r.note && <div className="text-slate-700 dark:text-slate-300">{at(r.note)}</div>}
             </div>
           ))}
         </div>

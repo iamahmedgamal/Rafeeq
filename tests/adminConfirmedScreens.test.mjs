@@ -53,14 +53,19 @@ test('a cleared barcode miss leaves the list only once the server no longer has 
 })
 
 test('a stop suggestion decision is only reported once the server holds the status it wrote', () => {
+  // 23 Dec 2026: this used to be a client write followed by a read-back, because updateDoc resolves when the write
+  // is queued on the device and not when the server has it. The decision now goes through /api/transit, which writes
+  // the stop and its audit row in one commit with an updateTime precondition, so the API's own answer is the proof
+  // and the read-back it replaced is gone. The rule this test holds is unchanged: nothing is reported before the
+  // server holds it.
   const screen = read('../src/AdminTransit.jsx')
-  const writeAt = screen.indexOf("await updateDoc(doc(db, 'transitStops', row.id), { status, reviewedAt: serverTimestamp() })")
-  const readAt = screen.indexOf("await readDocumentNow(doc(db, 'transitStops', row.id))")
+  const callAt = screen.indexOf("action: 'decide_stop'")
+  const guardAt = screen.indexOf('if (!result?.ok) throw new Error')
   const saidAt = screen.indexOf('اتقفل اقتراح الموقف بعد المراجعة')
-  assert.ok(writeAt > 0 && readAt > writeAt, 'the stop is read back after the write')
-  assert.ok(readAt < saidAt, 'and the sentence comes after the read')
-  assert.ok(screen.includes("savedStop?.status !== status"), 'the status on the server is what decides')
-  assert.ok(screen.includes('قرار اقتراح الموقف ما اتأكدش على السيرفر'), 'a failed read has its own sentence')
+  assert.ok(callAt > 0 && guardAt > callAt, 'the decision is the API call, and its answer is what is checked')
+  assert.ok(guardAt < saidAt, 'and the sentence comes after that answer')
+  assert.equal(screen.includes("await updateDoc(doc(db, 'transitStops'"), false, 'the panel no longer writes the stop itself')
+  assert.ok(screen.includes('قرار اقتراح الموقف ما اتأكدش على السيرفر'), 'a refused decision has its own sentence')
 })
 
 test('a saved announcement waits for the message document on the server', () => {

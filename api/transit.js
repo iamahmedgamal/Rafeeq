@@ -22,6 +22,15 @@ export function computeNextRouteStatus(currentStatus, confirmCount = 0, reportCo
 
 export const reportDocId = (routeId, version, uid) => `rep_${routeId}_v${version}_${uid}`
 
+// A stop suggestion is closed once. A decision on one that is already closed is refused, and the refusal says that
+// rather than reporting a success: the second reviewer is told somebody got there first, not that they decided it.
+// The race between this read and the write is the commit's own precondition, which answers «conflict».
+export function stopDecisionRefusal(currentStatus) {
+  return (currentStatus || 'unconfirmed') === 'unconfirmed'
+    ? null
+    : { status: 409, code: 'stop_already_decided' }
+}
+
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -52,10 +61,56 @@ export default async function handler(req, res) {
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
 
-  const { action, routeId, reportId, reason, note = '', status, proposed = '', evidence = '', clear = false, expected } = req.body || {}
-  if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
+  const { action, routeId, stopId, reportId, reason, note = '', status, proposed = '', evidence = '', clear = false, expected } = req.body || {}
   const path = `projects/${sa.project_id}/databases/(default)/documents`
   const base = `https://firestore.googleapis.com/v1/${path}`
+
+  // A stop suggestion is closed by a decision, and a decision is an event. The row it changed and the audit row
+  // that says who changed it are one commit, so there is no moment where a stop reads «reviewed» and nothing says
+  // by whom. The rules still let a staff client write that status on its own, so this API is the only path that can
+  // refuse a decision on a suggestion somebody already closed, and the only one that leaves a trace.
+  if (action === 'decide_stop') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    if (!isSafeId(stopId)) return res.status(400).json({ error: 'stop_id_required', code: 'stop_id_required' })
+    if (status !== 'reviewed' && status !== 'rejected') return res.status(400).json({ error: 'stop_status_invalid', code: 'stop_status_invalid' })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const stopRes = await fetch(`${base}/transitStops/${encodeURIComponent(stopId)}`, { headers })
+      if (!stopRes.ok) return res.status(stopRes.status === 404 ? 404 : 503).json({ error: 'stop_not_found', code: 'stop_not_found' })
+      const stopDoc = await stopRes.json()
+      const current = fromFsDoc(stopDoc)
+      const refusal = stopDecisionRefusal(current.status)
+      if (refusal) return res.status(refusal.status).json({ error: refusal.code, code: refusal.code })
+      const nowIso = new Date().toISOString()
+      const auditId = `stop_${stopId}_${Date.now()}`
+      const commitRes = await fetch(`${base}:commit`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          writes: [
+            partialUpdateWrite(`${path}/transitStops/${stopId}`, { status, reviewedAt: nowIso, reviewedBy: staff.email }, { updateTime: stopDoc.updateTime }),
+            {
+              update: {
+                name: `${path}/auditLog/${auditId}`,
+                fields: {
+                  action: toFsValue('transit_stop_decide'),
+                  detail: toFsValue(`${stopId} -> ${status}`),
+                  by: toFsValue(staff.email),
+                  ts: toFsValue(nowIso),
+                }
+              }
+            }
+          ]
+        })
+      })
+      if (!commitRes.ok) return res.status(409).json({ error: 'stop_decision_conflict', code: 'stop_decision_conflict' })
+      return res.status(200).json({ ok: true, status })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
 
   if(action === 'moderate') {
     const staff = await requireStaff(req, 'catalog')

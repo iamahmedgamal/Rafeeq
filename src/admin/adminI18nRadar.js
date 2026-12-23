@@ -135,6 +135,7 @@ export const ADMIN_EN_RADAR = {
   "مدارس": "Schools",
   "نصائح ذكية للبيت والمشاوير": "Smart tips for home and errands",
   "غير مصنّف": "Unfiled",
+  "مفيش سجلات غير مصنّفة في القراءة الحالية.": "No unfiled records in this read.",
   "التابات دي بتقسّم بالسؤال اللي المستخرج اتبعت له (mode)، مش بتحليل محتوى السجل: سجل في قسم «مصالح حكومية» ممكن يكون جواه حقول مواصلات من القالب. والأرقام جنب التابات هي صفوف محمّلة في الصفحة دي ({count} سجل)، مش إجمالي السيرفر — الإجمالي المستني على السيرفر هو رقم كارت «تحديثات بيانات مستنية المراجعة» على الرئيسية.": "These tabs split by the question the extractor was sent (mode), not by analysing the record's content: a record in the \"Government services\" section may hold transit fields from the template. The numbers beside the tabs are rows loaded on this page ({count} records), not the server total — the total waiting on the server is the \"Data updates awaiting review\" card number on the home screen.",
   "طابور المراجعة ما اتقراش لسه، فمفيش أرقام جنب التابات.": "The review queue has not been read yet, so there are no numbers beside the tabs.",
   // Extraction card

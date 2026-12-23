@@ -4,14 +4,14 @@ import {transitReviewBinding} from './utils/transitReviewBinding'
 import AdminTransitRecords from './admin/AdminTransitRecords'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
-import { readDocumentNow } from './utils/confirmedWrite'
 import { Button, PageHeader } from './admin/ui'
 import LastRead, { useReadState } from './admin/LastReadLine'
 import { useEffect, useState,useRef } from 'react'
-import { collection, doc, getDocsFromServer, limit, orderBy, query, serverTimestamp, startAfter, updateDoc } from 'firebase/firestore'
+import { collection, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
 import { db } from './firebase'
 import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEvidenceValid, proposalValue, promoteBlockedReason } from './utils/transitModeration'
 import { failureText } from './utils/failureText'
+import { serverErrorText } from './admin/serverErrorText'
 import { adminDir, adminText } from './admin/adminI18n'
 
 // A count in a heading is a claim about a read. Before the read lands, or after it fails, the heading says so
@@ -101,11 +101,10 @@ export default function AdminTransit({go,publishedBuild,lang='ar'}) {
     reviewLock.current = true
     setReviewing(row.id); setReviewError(''); setReviewMsg('')
     try {
-      await updateDoc(doc(db, 'transitStops', row.id), { status, reviewedAt: serverTimestamp() })
-      // updateDoc resolves once the write is queued on this device, so the decision is only real when the
-      // server's own copy of the stop carries the status we wrote. A read that fails is a failure.
-      const savedStop = await readDocumentNow(doc(db, 'transitStops', row.id))
-      if (savedStop?.status !== status) throw new Error(at('قرار اقتراح الموقف ما اتأكدش على السيرفر. جرّب تاني.'))
+      // The decision goes through the API, which writes the stop and its audit row in one commit and refuses a
+      // suggestion somebody else already closed. A write from this page could do neither.
+      const result = await adminApi('/api/transit', { action: 'decide_stop', stopId: row.id, status })
+      if (!result?.ok) throw new Error(serverErrorText(lang, result?.code, at('قرار اقتراح الموقف ما اتأكدش على السيرفر. جرّب تاني.')))
       setReviewMsg(status === 'reviewed' ? at('اتقفل اقتراح الموقف بعد المراجعة. نص الراكب زي ما هو.') : at('اترفض اقتراح الموقف من غير أي تغيير في البيانات المعروضة.')); setStopDecision(null)
       await load()
     } catch (error) { setReviewError(failureText(error, lang, at('تعذر حفظ قرار اقتراح الموقف.'))) }
@@ -240,13 +239,13 @@ export default function AdminTransit({go,publishedBuild,lang='ar'}) {
               <span className="font-bold">{at(st.label)}</span>
             </div>
             {p.proposed && <p className="font-semibold">{at('المقترح: {value}',{value:p.proposed})}</p>}
-            {p.note && <p className="text-slate-600">{p.note}</p>}
+            {p.note && <p className="text-slate-600 dark:text-slate-300">{p.note}</p>}
             <p className="text-slate-500 dark:text-slate-400">{at('الخط: {id}{detail}',{id:p.routeId,detail:route?at(' · المعروض الآن: {fare}{status}',{fare:route.fare||at('بدون أجرة'),status:route.status?` · ${at(ROUTE_STATUSES[route.status]?.label||route.status)}`:''}):at(' · مش محمّل في القائمة')})}</p>
             {p.resolution?.by && <p className="text-slate-500 dark:text-slate-400">{at('قرار: {by} · {date}',{by:p.resolution.by,date:String(p.resolution.at||'').slice(0,10)})}</p>}
             {(p.status||'open')==='open' && <>
               {check.ok && check.field==='fare' && <input aria-label={at('مصدر مراجعة الأجرة المقترحة')} className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-night-line dark:bg-night-2" placeholder={at('مصدر مراجعة الأجرة وتاريخه (10 أحرف على الأقل)')} value={reportEvidence[p.id] || ''} onChange={e => setReportEvidence({ ...reportEvidence, [p.id]: e.target.value })} />}
               {!check.ok && <p className="text-slate-500 dark:text-slate-400">{at('مينفعش يتطبق: {reason}',{reason:at(check.reason)})}</p>}
-              {check.ok && <p className="text-slate-600">{at('هيتغيّر: {detail}',{detail:check.field==='fare'?at('الأجرة من «{from}» إلى «{to}»',{from:route?.fare||at('بدون'),to:check.value}):at('المحطات من «{from}» إلى «{to}»',{from:(route?.stops||[]).join(' · ')||at('بدون'),to:check.value.join(' · ')})})}</p>}
+              {check.ok && <p className="text-slate-600 dark:text-slate-300">{at('هيتغيّر: {detail}',{detail:check.field==='fare'?at('الأجرة من «{from}» إلى «{to}»',{from:route?.fare||at('بدون'),to:check.value}):at('المحطات من «{from}» إلى «{to}»',{from:(route?.stops||[]).join(' · ')||at('بدون'),to:check.value.join(' · ')})})}</p>}
               <div className="flex flex-wrap gap-1.5">
                 <button disabled={!!reviewing||!check.ok||pages.reports.state!=='ready'||(check.field==='fare'&&!fareEvidenceValid(reportEvidence[p.id]))} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'apply', field: check.field, value: proposed }) }} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">{at('تطبيق التصحيح بعد المراجعة')}</button>
                 <button disabled={!!reviewing||pages.reports.state!=='ready'} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'dismiss', note: '' }) }} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">{at('رفض البلاغ')}</button>

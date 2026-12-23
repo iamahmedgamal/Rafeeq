@@ -22,7 +22,9 @@ import { summarizeDataWarnings, dataWarningSentence, recordedAbsences } from './
 import { adminDir, adminText } from './admin/adminI18n'
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
-const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
+// A timeout that outlives its request is a timer per click, and a page left open collects them. The signal is
+// what the request needs; the timer is cleared the moment the request settles either way.
+const timeout=(ms)=>{if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);c.signal.addEventListener('abort',()=>clearTimeout(t),{once:true});return c.signal}
 
 // كل تكامل في صف، وكل صف بيتفحص لوحده كمان: الصف بيقول حالة تكامل واحد، فالزرار اللي جنبه بيعيد فحصه هو بس.
 const PROBES = (tok, at) => [
@@ -170,7 +172,7 @@ export default function AdminHealth({lang='ar'}){
       {!dataIssues.length&&!dataWarnings.length&&<p className="text-xs font-semibold text-emerald-700">{at('لا توجد ملاحظات هيكلية في مجموعات البيانات المحلية.')}</p>}
     </div>
     <div className={card+' space-y-2'}>
-      <button type="button" onClick={()=>setShowSvcDates(v=>!v)} className="flex min-h-11 w-full items-center justify-between font-bold text-right sm:min-h-0">
+      <button type="button" onClick={()=>setShowSvcDates(v=>!v)} className="flex min-h-11 w-full items-center justify-between font-bold text-start sm:min-h-0">
         <span>{at('مواعيد مراجعة محتوى الخدمات ({n})',{n:rows.length})}</span>
         <span className="text-xs text-brand">{at(showSvcDates?'إخفاء ▲':'فتح ▼')}</span>
       </button>
@@ -185,7 +187,7 @@ export default function AdminHealth({lang='ar'}){
       {(logState==='ready'||log.length>0)&&<p className="text-xs" title={at('50 في الدفعة. {order} الدفعات مش لقطة ثابتة.',{order:at(logScope==='all'?'ترتيب الهوية، يشمل السجلات بدون تاريخ، مش ترتيب زمني.':'ترتيب حقل التاريخ في قاعدة البيانات ثم الهوية.')})}>{at('محمّل {n} عملية',{n:log.length})}</p>}
       {logSearch.trim()&&<p className="text-xs">{at('نتائج البحث في المحمّل: {n}، مش بحث شامل في قاعدة البيانات.',{n:visibleLog.length})}</p>}
       {logMore&&<Button disabled={logState==='loading'} onClick={()=>loadLog(true)}>{at('تحميل 50 عملية إضافية')}</Button>}
-      {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">{logScope==='all'?at('مفيش عمليات متسجلة لسه. أول إجراء من اللوحة (حفظ أو نشر أو حذف) بيظهر هنا لوحده، بسجل مين عمله ووقت إيه.'):at('السجلات المؤرخة')+' — '+at('كل العمليات بالهوية، يشمل بدون تاريخ')}</p>:!visibleLog.length?<p className="text-sm text-slate-500 dark:text-slate-400">{at('نتائج البحث في المحمّل: {n}، مش بحث شامل في قاعدة البيانات.',{n:0})}</p>:<ul className="space-y-2">
+      {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">{logScope==='all'?at('مفيش عمليات متسجلة لسه. أول إجراء من اللوحة (حفظ أو نشر أو حذف) بيظهر هنا لوحده، بسجل مين عمله ووقت إيه.'):at('مفيش عمليات مؤرخة في القراءة دي. غيّر النطاق إلى «كل العمليات بالهوية» لعرض السجلات اللي من غير تاريخ.')}</p>:!visibleLog.length?<p className="text-sm text-slate-500 dark:text-slate-400">{at('نتائج البحث في المحمّل: {n}، مش بحث شامل في قاعدة البيانات.',{n:0})}</p>:<ul className="space-y-2">
         {visibleLog.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
           <p className="font-bold" dir="auto">{auditActionLabel(row.action).startsWith('عملية غير معروفة: ')?at('عملية غير معروفة: {action}',{action:row.action}):at(auditActionLabel(row.action))}</p>
           {/* Muse's Integrations note: the detail printed as a bare token glued to the row, so «cardTemplates» or a

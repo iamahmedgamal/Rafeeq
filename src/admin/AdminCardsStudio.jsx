@@ -6,6 +6,7 @@ import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { versionName, versionWhen } from '../utils/versionHistory'
 import { CARD_KINDS, CARD_PALETTES, cardsStudio, STARTER_CARDS } from '../utils/cardsStudio'
+import { failureText } from '../utils/failureText'
 import { CardPreview } from '../components/CardsGallery'
 import { adminApi } from './api'
 import { normalizeDailyCards } from '../utils/dailyCards'
@@ -110,7 +111,8 @@ export default function AdminCardsStudio({lang='ar'}){
         if(!approved.onlyDaily){setDraft(empty);setEditing('');setPreview(null)}
         setReview(null);await refresh();setMessage(result.version?at('تم حفظ نسخة جديدة. {version}.',{version:versionName({ id: result.version },lang)}):at('تم حفظ نسخة جديدة.'))
       }else setReviewError(result.error||at('تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.'))
-    }finally{lock.current=false;setBusy(false)}
+    }catch(err){setReviewError(failureText(err, lang, at('تعذر الحفظ. راجع الاتصال وحاول تاني.')))}
+    finally{lock.current=false;setBusy(false)}
   }
   const inspect=()=>{
     const value=cardsStudio({schemaVersion:1,templates:[draft]})

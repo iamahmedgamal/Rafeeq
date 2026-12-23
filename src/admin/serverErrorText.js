@@ -14,6 +14,16 @@ const TEXTS = {
   preview_readonly: { ar: 'النسخة دي للقراءة بس', en: 'This build is read-only' },
   filter_review_required: { ar: 'المشاركة محتاجة مراجعة قبل ما تظهر', en: 'This post needs review before it appears' },
   http_error: { ar: 'الطلب ما نجحش', en: 'The request failed' },
+  // 23 Dec 2026: the stop-decision path and the AI run path answer with codes now, so an English dashboard does not
+  // print the server's Arabic and the panel says which of the refusals happened.
+  stop_id_required: { ar: 'معرّف اقتراح الموقف مطلوب', en: 'A stop suggestion id is required' },
+  stop_status_invalid: { ar: 'حالة قرار الموقف غير صالحة', en: 'That is not a valid stop decision' },
+  stop_not_found: { ar: 'اقتراح الموقف غير موجود', en: 'That stop suggestion does not exist' },
+  stop_already_decided: { ar: 'اقتراح الموقف ده اتقفل خلاص. حدّث القائمة.', en: 'This stop suggestion is already closed. Refresh the list.' },
+  stop_decision_conflict: { ar: 'تعذر حفظ قرار اقتراح الموقف بسبب تعارض لحظي.', en: 'The stop decision could not be saved because of a momentary conflict.' },
+  tips_not_saved: { ar: 'تعذر حفظ النصائح المولّدة في قاعدة البيانات، ومفيش نصيحة اتسجلت.', en: 'The generated tips could not be saved, and none was recorded.' },
+  tips_not_audited: { ar: 'النصائح اتحفظت، لكن العملية نفسها ما اتسجلتش في سجل التدقيق، فالنتيجة مش موثّقة.', en: 'The tips were saved, but the run itself was not written to the audit log, so it is not documented.' },
+  audit_unavailable: { ar: 'تعذر تسجيل العملية في سجل التدقيق؛ تم حجب العرض.', en: 'The action could not be recorded in the audit log, so it was blocked.' },
   // 22 Dec 2026: two refusals still travelled as Arabic prose, so an English screen printed Arabic. They are codes now,
   // and the screens that show them translate through this map.
   ai_conversations_delete_failed: { ar: 'ماقدرناش نمسح المحادثات من السيرفر دلوقتي. جرّب تاني.', en: 'Could not delete the saved conversations on the server. Try again.' },

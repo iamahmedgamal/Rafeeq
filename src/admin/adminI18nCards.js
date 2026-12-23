@@ -16,6 +16,7 @@ export const ADMIN_EN_CARDS = {
   "تم حفظ نسخة جديدة. {version}.": "A new version was saved. {version}.",
   "تم حفظ نسخة جديدة.": "A new version was saved.",
   "تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.": "Could not save. Cancel the review and refresh the source before trying.",
+  "تعذر الحفظ. راجع الاتصال وحاول تاني.": "Could not save. Check the connection and try again.",
   "راجع معرّف البطاقة والعنوان والنص ورابط المصدر.": "Review the card ID, title, text and source link.",
   "استوديو بطاقات رفيق": "Rafeeq cards studio",
   "البطاقات المنشورة علنية. استخدم نصوص عامة من مصدر موثوق ومن غير بيانات شخصية.": "Published cards are public. Use general texts from a trusted source, with no personal data.",

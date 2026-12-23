@@ -117,7 +117,7 @@ export default function AdminCairoBusFares({lang='ar'}={}) {
               <Field label={at('المصدر')} hint={at('رابط https')}><input className={inputCls} dir="ltr" placeholder="https://" value={draft.source} onChange={event => set(draft.key, 'source', event.target.value)} /></Field>
               <Field label={at('تاريخ القراءة')} hint={at('سنة-شهر-يوم')}><input className={inputCls} dir="ltr" placeholder="yyyy-mm-dd" value={draft.checkedAt} onChange={event => set(draft.key, 'checkedAt', event.target.value)} /></Field>
             </div>
-            {problems.length > 0 && changed && <ul role="alert" className="mt-2 list-disc space-y-1 pr-5 text-xs text-rose-800 dark:text-rose-300">{problems.map(problem => <li key={problem}>{at(problem)}</li>)}</ul>}
+            {problems.length > 0 && changed && <ul role="alert" className="mt-2 list-disc space-y-1 ps-5 text-xs text-rose-800 dark:text-rose-300">{problems.map(problem => <li key={problem}>{at(problem)}</li>)}</ul>}
           </div>
         })}
       </div>

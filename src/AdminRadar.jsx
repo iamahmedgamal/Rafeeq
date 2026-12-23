@@ -497,7 +497,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
               </div>
             </div>
           ))}
-          {!visibleQueue.length && (pageReadState(pageState.radarQueue)==='counted' ? <p className="text-xs text-slate-400">{section==='__other'?at('غير مصنّف'):at('اضغط «بحث وجلب بيانات مهيكلة الآن» أو الصق رابطاً/نصاً لاستخراج أحدث البيانات في قسم ({section}).',{section:SECTION_LABELS[section]||''})}</p> : <p className="text-xs text-slate-500">{pageReadState(pageState.radarQueue)==='loading' ? at('جاري قراءة طابور المراجعة…') : at('طابور المراجعة ما اتقراش، فالقائمة دي مش فاضية، هي لسه ما اتقرتش.')}</p>)}
+          {!visibleQueue.length && (pageReadState(pageState.radarQueue)==='counted' ? <p className="text-xs text-slate-400">{section==='__other'?at('مفيش سجلات غير مصنّفة في القراءة الحالية.'):at('اضغط «بحث وجلب بيانات مهيكلة الآن» أو الصق رابطاً/نصاً لاستخراج أحدث البيانات في قسم ({section}).',{section:SECTION_LABELS[section]||''})}</p> : <p className="text-xs text-slate-500">{pageReadState(pageState.radarQueue)==='loading' ? at('جاري قراءة طابور المراجعة…') : at('طابور المراجعة ما اتقراش، فالقائمة دي مش فاضية، هي لسه ما اتقرتش.')}</p>)}
         </div>
       </div>
 

@@ -13,6 +13,19 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, patchFiel
 // The whole request must finish well inside the hosting limit, otherwise the platform kills the
 // function and the app keeps showing "typing…" forever (the bug reported in Build 201).
 export const config = { maxDuration: 30 }
+
+// A generation run answers with what it did. Tips that did not land are not a success with a smaller number, and a
+// run whose own record could not be written is not documented even when some tips were saved: both answer 503 and
+// both carry the counts, so the person who pressed the button knows which of the two happened.
+export function tipsRunAnswer(saved, failed, audited) {
+  if (saved === 0) {
+    return { status: 503, body: { ok: false, error: 'tips_not_saved', code: 'tips_not_saved', saved, failed, audited } }
+  }
+  if (!audited) {
+    return { status: 503, body: { ok: false, error: 'tips_not_audited', code: 'tips_not_audited', saved, failed, audited } }
+  }
+  return { status: 200, body: { ok: true, count: saved, saved, failed } }
+}
 // A question that has not been answered in this window is answered from the app's own directory instead
 // (the client stops waiting at 9s), so one slow model cannot hold the screen.
 export const MODEL_CALL_TIMEOUT_MS = 9000
@@ -263,14 +276,28 @@ export default async function handler(req, res) {
         }
       }
       const nowIso = new Date().toISOString()
+      let saved = 0
+      let failed = 0
       for (const t of tips) {
-        await fetch(`${base}/aiNotificationBank`, {
-          method: 'POST',
-          headers: fsHeaders,
-          body: JSON.stringify({ fields: toFsDoc({ title: t.title, body: t.body, status: 'pending', createdAt: nowIso, createdBy: staff.email }) })
-        }).catch(() => {})
+        try {
+          const wr = await fetch(`${base}/aiNotificationBank`, {
+            method: 'POST',
+            headers: fsHeaders,
+            body: JSON.stringify({ fields: toFsDoc({ title: t.title, body: t.body, status: 'pending', createdAt: nowIso, createdBy: staff.email }) })
+          })
+          if (wr.ok) saved += 1
+          else failed += 1
+        } catch { failed += 1 }
       }
-      return res.status(200).json({ ok: true, count: tips.length })
+      // A tip bank that lost rows is not a success with a smaller number: the run says how many landed, and the
+      // row it writes to the audit log is the record that it ran at all.
+      const auditRes = await fetch(`${base}/auditLog`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({ fields: toFsDoc({ action: 'admin_generate_tips', detail: `saved=${saved}, failed=${failed}`, by: staff.email, ts: nowIso }) })
+      }).catch(() => null)
+      const answer = tipsRunAnswer(saved, failed, !!(auditRes && auditRes.ok))
+      return res.status(answer.status).json(answer.body)
     }
 
     // ---- In-app report of an AI answer (signed-in users). Lands in the staff "user reports" list. ----
@@ -344,7 +371,10 @@ export default async function handler(req, res) {
       const r = await fetch(`${base}/aiConversations/${encodeURIComponent(docId)}`, { headers: fsHeaders })
       if (!r.ok) return res.status(404).json({ error: 'المحادثة غير موجودة' })
       const conv = { docId, ...fromFsDoc(await r.json()) }
-      await fetch(`${base}/auditLog`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: toFsDoc({ action: 'ai_conversation_read', detail: `${docId} — ${reason}`, targetUid: conv.uid || '', by: staff.email, ts: new Date().toISOString() }) }) }).catch(() => {})
+      const auditRes = await fetch(`${base}/auditLog`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: toFsDoc({ action: 'ai_conversation_read', detail: `${docId} — ${reason}`, targetUid: conv.uid || '', by: staff.email, ts: new Date().toISOString() }) }) }).catch(() => null)
+      // Reading somebody's conversation is the thing the log exists for: if the log cannot be written, the read
+      // does not happen. A member's private words are not shown on a promise to record it later.
+      if (!auditRes || !auditRes.ok) return res.status(503).json({ error: 'audit_unavailable', code: 'audit_unavailable' })
       return res.status(200).json({ ok: true, conversation: conv })
     }
 

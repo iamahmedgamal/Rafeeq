@@ -463,9 +463,9 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         {paymentLoad === 'ready' && payReqs.length === 0 && <p className="text-sm">{at('مفيش طلبات دفع في تبويب {tab}.',{tab:at((PAYMENT_TABS.find(([key]) => key === reqFilter) || [null, 'الكل'])[1])})}</p>}
         {paymentLoad === 'ready' && orderedPayReqs.length > 0 && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{orderLine({ page: cursors.length + 1, count: orderedPayReqs.length, more: !!nextCursor, lang })}</p>}
         {paymentLoad === 'ready' && (cursors.length > 0 || nextCursor) && <div className="flex items-center justify-between gap-3 text-sm">
-          <button type="button" disabled={!cursors.length} className="inline-flex min-h-11 items-center px-3 font-bold text-brand disabled:opacity-40 sm:min-h-9" onClick={() => {setPaymentLoad('loading');setCursors(value => value.slice(0, -1))}}>{at('السابق')}</button>
+          <button type="button" disabled={!cursors.length} className="inline-flex min-h-11 items-center px-3 font-bold text-brand disabled:text-slate-400 dark:disabled:text-slate-500 disabled:opacity-100 sm:min-h-9" onClick={() => {setPaymentLoad('loading');setCursors(value => value.slice(0, -1))}}>{at('السابق')}</button>
           <span>{at('صفحة')} {cursors.length + 1}</span>
-          <button type="button" disabled={!nextCursor} className="inline-flex min-h-11 items-center px-3 font-bold text-brand disabled:opacity-40 sm:min-h-9" onClick={() => {setPaymentLoad('loading');setCursors(value => [...value, nextCursor])}}>{at('التالي')}</button>
+          <button type="button" disabled={!nextCursor} className="inline-flex min-h-11 items-center px-3 font-bold text-brand disabled:text-slate-400 dark:disabled:text-slate-500 disabled:opacity-100 sm:min-h-9" onClick={() => {setPaymentLoad('loading');setCursors(value => [...value, nextCursor])}}>{at('التالي')}</button>
         </div>}
       </div>
 
@@ -552,7 +552,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           <h3 className="text-sm font-bold">{at('الأكواد المطابقة في السجلات المحمّلة')} ({codesLoad==='ready'?filteredCodes.length:codesLoad==='error'?at('ما اتقرأتش'):at('بتتحمّل…')})</h3><Button disabled={inventoryScopeBusy||updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>{at('تحديث الأكواد والتفعيلات')}</Button>
           <div className="flex flex-wrap gap-2">
             <input aria-label={at('بحث بالكود أو الباقة...')} dir="auto" className={inp + ' max-w-xs'} placeholder={at('بحث بالكود أو الباقة...')} value={searchQ} onChange={e => setSearchQ(e.target.value)} />
-            <button type="button" disabled={codesLoad!=='ready'||!filteredCodes.length||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} title={!filteredCodes.length?at('لا توجد أكواد مطابقة.'):undefined} className="min-h-11 shrink-0 rounded-xl border border-line bg-white px-3 py-2 text-xs font-bold text-nile disabled:opacity-50 dark:border-night-line dark:bg-night-2 dark:text-slate-200 sm:min-h-9">{at('تصدير Excel / CSV')}</button>
+            <button type="button" disabled={codesLoad!=='ready'||!filteredCodes.length||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} title={!filteredCodes.length?at('لا توجد أكواد مطابقة.'):undefined} className="min-h-11 shrink-0 rounded-xl border border-line bg-white px-3 py-2 text-xs font-bold text-nile disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100 dark:border-night-line dark:bg-night-2 dark:text-slate-200 dark:disabled:bg-night dark:disabled:text-slate-400 sm:min-h-9">{at('تصدير Excel / CSV')}</button>
           </div>
         </div>
         <label className="block text-xs font-bold">{at('نطاق مخزون الأكواد والتفعيلات')}<select aria-label={at('نطاق مخزون الأكواد والتفعيلات')} className={inp} value={inventoryScope} disabled={inventoryScopeBusy||promoBusy||updatingCode||!!flagReview||!!promoReview||codesLoad==='loading'||redemptionsLoad==='loading'||codesMore==='loading'||redemptionsMore==='loading'} onChange={e=>resetInventoryScope(e.target.value)}><option value="dated">{at('المؤرخ بالأحدث')}</option><option value="all">{at('كل السجلات بالهوية، يشمل بدون تاريخ')}</option></select></label>
@@ -570,8 +570,8 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
             </div>
             <div className="flex gap-1.5">
               {/* One state, one action: a cancelled code can only be reversed, so it does not also offer pause. */}
-              {!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'paused')} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? at('تشغيل') : at('إيقاف مؤقت')}</button>}
-              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'revoked')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? at('التراجع عن إلغاء الكود') : at('إلغاء الكود')}</button>
+              {!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'paused')} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:text-slate-500 disabled:opacity-100 dark:bg-night-2 dark:text-line dark:disabled:text-slate-400">{c.paused ? at('تشغيل') : at('إيقاف مؤقت')}</button>}
+              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'revoked')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100 dark:bg-red-950/40 dark:text-red-300 dark:disabled:bg-night dark:disabled:text-slate-400">{c.revoked ? at('التراجع عن إلغاء الكود') : at('إلغاء الكود')}</button>
             </div>
           </div>
         ))}

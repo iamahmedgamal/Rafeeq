@@ -444,6 +444,13 @@ export function notificationPreview(text) {
   return oneLine.length > 160 ? `${oneLine.slice(0, 159).replace(/[\uD800-\uDBFF]$/, '')}\u2026` : oneLine
 }
 
+// An edit can add a handle the text did not have. Those people are being spoken to now and are told now; the ones
+// who were already there were told when it was first written, and a second notice for an unchanged mention is noise.
+export function addedMentionHandles(beforeText, afterText) {
+  const before = new Set(usernameMentions(beforeText || '').handles)
+  return usernameMentions(afterText || '').handles.filter(handle => !before.has(handle))
+}
+
 async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, postId, commentId = '') {
   const handles = usernameMentions(text).handles
   const notified = new Set()
@@ -826,6 +833,12 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const modCfg = await getModerationConfig(base, fsHeaders)
       const profCheck = checkProfanity(`${cleanTitle} ${cleanBody}`, modCfg)
       const result = await prepareOwnPostEdit({ base, headers: fsHeaders, root: filterRoot, postId, postRaw, post, user, staffEdit: staffOk, candidate: { title: cleanTitle, body: cleanBody, tag: cleanTag }, flagged: !profCheck.ok, matchedWord: profCheck.matchedWord || '', nowIso, now })
+      // An edit can add a handle the post did not have. That person is being spoken to now, so they are told now;
+      // handles that were already there were told when the post was first written and are not told again.
+      if (result.status === 200 && result.body?.ok) {
+        const added = addedMentionHandles(`${post.title || ''} ${post.body || ''}`, `${cleanTitle} ${cleanBody}`)
+        if (added.length) await notifyMentions(sa, base, fsHeaders, added.map(handle => `@${handle}`).join(' '), post.authorName || 'عضو', post.uid, postId)
+      }
       return res.status(result.status).json(result.body)
     }
 
@@ -937,7 +950,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       }
       if (post.uid && post.uid !== user.uid && !mentionedUids.has(post.uid)) {
         const onPost = await storedNotification('community_comment', { name: cFields.authorName || 'عضو', text: notificationPreview(cleanBody) })
-        await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, onPost.title, onPost.body, postId, 'community_reply', commentId)
+        // A comment on the post itself is a comment, not a reply: the type is what the inbox labels it with and
+        // what decides where tapping it goes.
+        await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, onPost.title, onPost.body, postId, 'community_comment', commentId)
       }
       return res.status(200).json({ ok: true, comment: cFields, points: nextPoints, badges: nextBadges })
     }

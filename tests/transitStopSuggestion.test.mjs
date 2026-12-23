@@ -67,8 +67,14 @@ test('a reviewer sees the suggestions in AdminTransit, beside the reports',()=>{
 })
 
 test('closing a suggestion changes its status only',()=>{
+  // 23 Dec 2026: the panel used to write the stop itself from the browser, which left no audit row and no check that
+  // the suggestion was still open. The decision now goes through /api/transit, which writes the status, the reviewer
+  // and the time in one commit beside the audit row. What this test holds is unchanged: nothing the rider wrote is
+  // rewritten, and the decision is the only field the reviewer sets.
   const body=between(admin(),'const decideStop = async (row, status) => {','const decideReport')
-  assert.ok(body.includes("updateDoc(doc(db, 'transitStops', row.id), { status, reviewedAt: serverTimestamp() })"),'the write is the decision, nothing else')
+  assert.ok(body.includes("action: 'decide_stop'"),'the decision is the API call')
   assert.ok(!/\bname:/.test(body),'the rider name is never rewritten here')
   assert.ok(!/\bplace:/.test(body),'nor the place they gave')
+  const api=src('api/transit.js')
+  assert.match(api,/partialUpdateWrite\(`\$\{path\}\/transitStops\/\$\{stopId\}`, \{ status, reviewedAt: nowIso, reviewedBy: staff\.email \}/,'the server writes the status and who decided it, nothing else')
 })

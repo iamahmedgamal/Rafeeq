@@ -46,7 +46,7 @@ test('the community disclosures and colour inputs get a phone target', () => {
 test('the health scan button and the services disclosure get a phone target', () => {
   const health = read('src/AdminHealth.jsx')
   assert.match(health, /min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 sm:min-h-9/)
-  assert.match(health, /className="flex min-h-11 w-full items-center justify-between font-bold text-right sm:min-h-0"/)
+  assert.match(health, /className="flex min-h-11 w-full items-center justify-between font-bold text-start sm:min-h-0"/)
 })
 
 // Nothing added here may raise the desktop height: each of the touched elements carries its own sm: reset, and the
@@ -56,7 +56,7 @@ test('no touched control is left without a desktop reset', () => {
     ['src/admin/AdminUsers.jsx', /<summary className="inline-flex min-h-11 cursor-pointer items-center py-3\.5 -my-3\.5 font-bold sm:min-h-0">/],
     ['src/admin/AdminGrowth.jsx', /inline-flex min-h-11 items-center font-semibold text-brand hover:underline sm:min-h-0/],
     ['src/AdminCommunity.jsx', /<summary className="inline-flex min-h-11 cursor-pointer items-center py-3\.5 -my-3\.5 font-bold sm:min-h-0">/],
-    ['src/AdminHealth.jsx', /className="flex min-h-11 w-full items-center justify-between font-bold text-right sm:min-h-0"/]
+    ['src/AdminHealth.jsx', /className="flex min-h-11 w-full items-center justify-between font-bold text-start sm:min-h-0"/]
   ]
   for (const [path, pattern] of touched) {
     const source = read(path)
