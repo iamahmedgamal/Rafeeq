@@ -352,8 +352,11 @@ service cloud.firestore {
       }
     }
     match /auditLog/{id} {
+      // The write guard stays: a row can only be created under the caller's own email, so nobody can forge an entry
+      // in someone else's name. The read is the one that was missing - a moderator with the tickets permission wrote
+      // every row and could not read one, so the record existed and nobody could use it (23 Dec 2026).
       allow create: if isStaff() && request.resource.data.by == email();
-      allow read: if isOwner() || isSuper();
+      allow read: if isOwner() || isSuper() || can('tickets');
     }
     match /customerExportAudit/{id} {
       allow read: if isOwner();
