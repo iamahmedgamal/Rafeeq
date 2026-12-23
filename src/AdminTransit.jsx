@@ -30,7 +30,7 @@ export default function AdminTransit({go,publishedBuild,lang='ar'}) {
   const [reviewMsg, setReviewMsg] = useState('')
   const [proposal,setProposal]=useState(null),[reviewError,setReviewError]=useState('')
   const [promoteDecision,setPromoteDecision]=useState(null)
-  const reviewLock=useRef(false),readLocks=useRef({}),readEpoch=useRef({}),mounted=useRef(true)
+  const reviewLock=useRef(false),readLocks=useRef({}),readEpoch=useRef({routes:0,reports:0,stops:0}),mounted=useRef(true)
   const [pages,setPages]=useState({routes:{state:'idle'},reports:{state:'idle'},stops:{state:'idle'}}),[routeSearch,setRouteSearch]=useState(''),[reportSearch,setReportSearch]=useState('')
   const [reportEvidence,setReportEvidence]=useState({}),[reportDecision,setReportDecision]=useState(null),[reportError,setReportError]=useState(''),[stopSearch,setStopSearch]=useState(''),[stopDecision,setStopDecision]=useState(null)
 

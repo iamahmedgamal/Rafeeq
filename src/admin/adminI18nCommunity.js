@@ -66,6 +66,7 @@ export const ADMIN_EN_COMMUNITY = {
   "حالة العضو ما اتأكدتش من الخادم. مفيش إجراء اتبعت.": "The member status could not be confirmed from the server. No action was sent.",
   "تغيير نطاق المنشورات ما اتأكدش. النتائج والنطاق السابق محفوظين.": "The post scope change could not be confirmed. The previous results and scope are kept.",
   "دفعة الأعضاء ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.": "The member batch could not be confirmed. The previous results, scope and cursor are kept.",
+  "إيميلات بعض الأعضاء ما اتحمّلتش. الخانة الفاضية مش معناها إن مفيش إيميل. حدّث الأعضاء وجرّب تاني.": "Some members' emails did not load. A blank cell does not mean there is no email. Refresh the members and try again.",
   "راجع النص: من 2 إلى {max} حرف، والعنوان حتى 120 ، من غير قص تلقائي.": "Check the text: 2 to {max} characters, and the title up to 120, with no automatic trimming.",
   "جلسة الإدارة اتغيّرت.": "The admin session changed.",
   "الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وحدّث المحتوى قبل محاولة جديدة.": "The save could not be confirmed. The draft is kept. Close the review and refresh the content before trying again.",

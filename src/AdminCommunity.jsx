@@ -80,6 +80,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
   })
   const reportLock=useRef(false)
   const [profiles, setProfiles] = useState([])
+  const [accountsError,setAccountsError]=useState('')
   const [profileScope,setProfileScope]=useState('points'),[profileCursor,setProfileCursor]=useState(null),[profileMore,setProfileMore]=useState(false),[profileBusy,setProfileBusy]=useState(false),[profilePageError,setProfilePageError]=useState('')
   const profileReadLock=useRef(false),profileScopeRef=useRef('points')
   const readProfiles=async(scope=profileScopeRef.current,append=false)=>{if(profileReadLock.current||dataLoading)return;profileReadLock.current=true;setProfileBusy(true);setProfilePageError('');const revision=dataRevision.current;try{const snapshot=await getDocs(query(collection(db,'communityProfiles'),scope==='all'?orderBy(documentId()):orderBy('points','desc'),...(append&&profileCursor?[startAfter(profileCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==dataRevision.current)return;profileScopeRef.current=scope;setProfileScope(scope);setProfiles(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setProfileCursor(page.at(-1)||null);setProfileMore(snapshot.size>150);void readAccounts(page)}catch{if(revision===dataRevision.current)setProfilePageError(at('دفعة الأعضاء ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.'))}finally{profileReadLock.current=false;setProfileBusy(false)}}
@@ -182,11 +183,15 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
   const readAccounts=async rows=>{
     const uids=[...new Set(rows.map(r=>r.uid||r.id).filter(Boolean))]
     const found={}
+    let failed=false
     for(let i=0;i<uids.length;i+=30){
       try{const snap=await getDocs(query(collection(db,'users'),where(documentId(),'in',uids.slice(i,i+30))))
-        snap.docs.forEach(d=>{found[d.id]=d.data()})}catch{}
+        snap.docs.forEach(d=>{found[d.id]=d.data()})}catch{failed=true}
     }
     if(Object.keys(found).length)setUsersMap(old=>({...old,...found}))
+    // An email cell that is blank because the read failed looks exactly like a member with no email on file, and the
+    // dashboard used to say nothing at all (independent review, 23 Dec).
+    setAccountsError(failed?at('إيميلات بعض الأعضاء ما اتحمّلتش. الخانة الفاضية مش معناها إن مفيش إيميل. حدّث الأعضاء وجرّب تاني.'):'')
   }
   const openSub=async(key=sub,force=false)=>{
     try{
@@ -194,7 +199,11 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
       if(key==='reports'&&(force||subStale('reports'))){await readReportsFirst();markLoaded('reports');return}
       if(key==='users'&&(force||subStale('users'))){await readProfiles(profileScopeRef.current);markLoaded('users');return}
       if(key==='moderation'){await readLists(force);if(force||subStale('moderation')){await readReviews(reviewScopeRef.current);markLoaded('moderation')}}
-    }catch{}
+    }catch(e){
+      // Each reader above reports its own failure on its own card; this catch is the backstop for one that throws
+      // before it can, and it used to leave no trace anywhere (independent review, 23 Dec).
+      console.warn('[community] ' + key + ' open failed: ' + (e?.message || e))
+    }
   }
   const refreshLock=useRef(false)
   const retryAll=async()=>{
@@ -577,7 +586,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
 
       {sub === 'users' && (
         <div className="space-y-2.5">
-          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">{at('نطاق ملفات الأعضاء')}<select aria-label={at('نطاق ملفات الأعضاء')} disabled={profileBusy||dataLoading} value={profileScope} className={inp} onChange={e=>readProfiles(e.target.value)}><option value="points">{at('الأعلى بالنقاط المسجلة')}</option><option value="all">{at('كل الملفات بالهوية')}</option></select></label><p title={at('150 ملف في الدفعة، مش إجمالي الحسابات أو قائمة Firebase Auth.')}>{profileScope==='all'?at('كل الملفات بترتيب الهوية، يشمل اللي بدون نقاط مسجلة.'):at('الأعلى بالنقاط، والملفات اللي بدون حقل نقاط مش ضمن النطاق ده.')}</p><p>{loadedAt.users?at('ملفات الأعضاء المحمّلة: {count}',{count:profiles.length}):at('لسه ما اتقرأتش')}</p>{profilePageError&&<p role="alert">{profilePageError}</p>}</div>
+          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">{at('نطاق ملفات الأعضاء')}<select aria-label={at('نطاق ملفات الأعضاء')} disabled={profileBusy||dataLoading} value={profileScope} className={inp} onChange={e=>readProfiles(e.target.value)}><option value="points">{at('الأعلى بالنقاط المسجلة')}</option><option value="all">{at('كل الملفات بالهوية')}</option></select></label><p title={at('150 ملف في الدفعة، مش إجمالي الحسابات أو قائمة Firebase Auth.')}>{profileScope==='all'?at('كل الملفات بترتيب الهوية، يشمل اللي بدون نقاط مسجلة.'):at('الأعلى بالنقاط، والملفات اللي بدون حقل نقاط مش ضمن النطاق ده.')}</p><p>{loadedAt.users?at('ملفات الأعضاء المحمّلة: {count}',{count:profiles.length}):at('لسه ما اتقرأتش')}</p>{profilePageError&&<p role="alert">{profilePageError}</p>}{accountsError&&<p role="alert">{accountsError}</p>}</div>
           {filteredProfiles.map(pr => {
             const uid = pr.id || pr.uid
             const u = usersMap[uid] || {}
