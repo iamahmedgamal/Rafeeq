@@ -73,7 +73,12 @@ test('an edit tells only the handles it added', () => {
 
 test('the dashboard fixes: contrast, a cleared timer, and empty states that are about the read', () => {
   const promos = read('src/AdminPromos.jsx')
-  assert.equal((promos.match(/disabled:opacity-(40|50)/g) || []).length, 2, 'only the two receipt zoom buttons keep the fade: it is the affordance they have')
+  // 23 Dec 2026: this counted opacity-40/50, so it broke the moment a later pass moved the fade to 70% - a count of a
+  // colour is not the rule. The rule is that a disabled action says it is not clickable and shows a disabled state,
+  // and that the half-faded look never comes back. No opacity number is pinned here.
+  assert.equal(/disabled:opacity-(?:40|50)\b/.test(promos), false, 'no disabled action is faded to half its colour again')
+  assert.ok((promos.match(/disabled:cursor-not-allowed/g) || []).length >= 5, 'every disabled action carries the cursor that says so')
+  assert.match(promos, /disabled:text-slate-400/, 'and a disabled label is still readable')
   assert.match(promos, /disabled:text-slate-400/, 'a disabled action reads as text, not as a missing one')
   const health = read('src/AdminHealth.jsx')
   assert.match(health, /AbortSignal\.timeout/, 'a timeout no longer leaves a timer per click')
