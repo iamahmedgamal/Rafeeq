@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -52,18 +52,26 @@ test('the messages rule is not armed with the scheduled gate until the inbox que
   assert.doesNotMatch(inbox, /where\('scheduledForMs'/, 'if the queries now carry the filter, the rule can go back in')
 })
 
-// Muse #39: the Play APK is named with the number it really carries. The block is run, not read: the workflow reads
-// playVersionCode out of app/build.gradle.kts and the Play build is that plus one.
-test('the Play APK file name carries playVersionCode + 1, and the website name is untouched', () => {
+// Muse #39, corrected 23 Dec: the name carries the number inside the APK. The tree we build from (Rafeeq-native
+// 33187473) writes `versionCode = playVersionCode` in both flavours, so the gradle arithmetic this block used named
+// the website build with nothing at all and the Play build one ahead of the file it named. The block is run, not
+// read: aapt is stubbed to report the number the APK really carries, and the gradle file is shaped like the real
+// tree so any return to reading the number out of gradle fails here.
+test('the APK file name carries the versionCode inside the APK, on both channels', () => {
   const dir = mkdtempSync(join(tmpdir(), 'rafeeq-play-'))
   const gradle = join(dir, 'app.build.gradle.kts')
-  writeFileSync(gradle, 'versionName = "2.13.0"\nplayVersionCode = 464\n')
+  writeFileSync(gradle, 'versionName = "2.13.0"\nval playVersionCode = 477\nversionCode = playVersionCode\n')
+  const built = join(dir, 'app-website-release-unsigned.apk')
+  writeFileSync(built, 'not really an apk')
+  const aapt = join(dir, 'aapt')
+  writeFileSync(aapt, '#!/bin/sh\necho "package: name=\'eg.rafeeq.app\' versionCode=\'477\' versionName=\'2.13.0\'"\n')
+  chmodSync(aapt, 0o755)
   const snippet = readFileSync(new URL('../.github/workflows/native-android-release.yml', import.meta.url), 'utf8')
-  const start = snippet.indexOf('          version=$(grep -o')
-  const end = snippet.indexOf('          out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}${suffix}.apk"')
-  assert.ok(start > 0 && end > start, 'the naming block is found')
-  const body = snippet.slice(start, end)
-  const run = variant => execFileSync('bash', ['-c', `set -e\napp=${gradle}\nRUNNER_TEMP=${dir}\nVARIANT=${variant}\n${body.replace(/app\/build\.gradle\.kts/g, gradle)}\nprintf '%s' "$build$suffix"`], { encoding: 'utf8' })
-  assert.equal(run('play'), '465-play', 'the Play name says the versionCode the APK carries')
-  assert.equal(run('website'), '464', 'the site build keeps its own number')
+  const from = snippet.indexOf('          version=$(grep -o')
+  const to = snippet.indexOf('          out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}${suffix}.apk"')
+  assert.ok(from > 0 && to > from, 'the naming block is found')
+  const body = snippet.slice(from, to).replace(/app\/build\.gradle\.kts/g, gradle)
+  const run = variant => execFileSync('bash', ['-c', `set -e\ntools=${dir}\nbuilt=${built}\nRUNNER_TEMP=${dir}\nVARIANT=${variant}\n${body}\nprintf '%s' "$build$suffix"`], { encoding: 'utf8' })
+  assert.equal(run('website'), '477', 'the site build says the number the APK carries')
+  assert.equal(run('play'), '477-play', 'the Play build says the number the APK carries, not one ahead of it')
 })

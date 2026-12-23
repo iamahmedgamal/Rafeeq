@@ -149,32 +149,6 @@ jobs:
           echo "store=$store" >> "$GITHUB_OUTPUT"
           echo "Keystore certificate matches the published app."
 
-      # A build number that has already been published is not a build: an APK with the same versionCode as the one
-      # on a phone is never offered as an update, so the work ships and reaches nobody. 458 went out on 18 and again
-      # on 19 December for exactly that reason (main, 19 Dec). This refuses the repeat before anything is signed.
-      - name: Refuse a versionCode that is already published
-        working-directory: native
-        env:
-          VARIANT: ${{ inputs.variant }}
-        run: |
-          set -euo pipefail
-          manifest="https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json"
-          published="$(curl -fsSL --max-time 20 "$manifest" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("build", 0))')" || {
-            echo "::error::could not read the published android-release.json — refusing to guess a build number"
-            exit 1
-          }
-          if [ "${VARIANT:-website}" = "play" ]; then
-            code="$(sed -n 's/^val playVersionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
-            code=$((code + 1))
-          else
-            code="$(sed -n 's/^ *versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | head -1)"
-          fi
-          echo "build to publish: $code · already published: $published"
-          if [ -z "$code" ] || [ "$code" -le "$published" ]; then
-            echo "::error::versionCode $code is not ahead of the published build $published. Bump it: a repeated number never reaches anyone who already installed the app."
-            exit 1
-          fi
-
       # The channel being released is the one whose tests have to pass: the Play build is the same code with
       # PLAY_BUILD=true, so a website-only suite shipped the Play variant untested (main, 23 Dec).
       - name: Unit tests (a red suite stops the job here)
@@ -260,15 +234,29 @@ jobs:
           built=$(ls app/build/outputs/apk/$flavour/release/*.apk | head -1)
           test -s "$built"
           version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
-          build=$(sed -n "s/.*playVersionCode *= *\([0-9]*\).*/\1/p" app/build.gradle.kts | head -1)
+          # The number comes from the APK, not from re-deriving it out of gradle. The tree we build from says
+          # `versionCode = playVersionCode` in both flavours, so the gradle arithmetic named the website build with
+          # nothing and the Play build one ahead of the file (main, 23 Dec). aapt reads what is inside the file.
+          builtBadging=$("$tools/aapt" dump badging "$built")
+          build=$(echo "$builtBadging" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)
+          test -n "$build" || { echo "::error::the built APK reports no versionCode"; exit 1; }
           suffix=""
-          if [ "${VARIANT:-website}" = "play" ]; then
-            # app/build.gradle.kts line 11: "The Play build is playVersionCode + 1". The file name has to say the
-            # number the APK really carries, or a Play upload is named one build behind its own versionCode.
-            build=$((build + 1))
-            suffix="-play"
-          fi
+          if [ "${VARIANT:-website}" = "play" ]; then suffix="-play"; fi
           out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}${suffix}.apk"
+          # A build number that has already been published is not a build: an APK with the same versionCode as the
+          # one on a phone is never offered as an update, so the work ships and reaches nobody. 458 went out on 18
+          # and again on 19 December for exactly that reason (main, 19 Dec). Checked here, against the number the
+          # APK really carries, and before anything is uploaded.
+          manifest="https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json"
+          published="$(curl -fsSL --max-time 20 "$manifest" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("build", 0))')" || {
+            echo "::error::could not read the published android-release.json — refusing to guess a build number"
+            exit 1
+          }
+          echo "build to publish: $build · already published: $published"
+          if [ "$build" -le "$published" ]; then
+            echo "::error::versionCode $build is not ahead of the published build $published. Bump it: a repeated number never reaches anyone who already installed the app."
+            exit 1
+          fi
           # Signed here every time, whatever Gradle produced: trusting a signature the build made would be
           # trusting the wrong key. Align, sign, then read the certificate back.
           "$tools/zipalign" -p -f 4 "$built" "$RUNNER_TEMP/aligned.apk"
@@ -289,6 +277,7 @@ jobs:
           code=$(echo "$badging" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)
           name=$(echo "$badging" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
           test "$package" = eg.rafeeq.app || { echo "::error::package is $package"; exit 1; }
+          test "$code" = "$build" || { echo "::error::the signed APK carries versionCode $code but is named build$build"; exit 1; }
           sha256sum "$out" | tee "$out.sha256"
           bytes=$(stat -c %s "$out")
           {

@@ -82,11 +82,18 @@ test('the coverage sheet does not call a screen new while it is wired and live',
   assert.match(admin, /tab === 'brands'|'brands'/)
 })
 
-test('the release workflow refuses a published versionCode before it spends the build', () => {
-  const guard = release.indexOf('Refuse a versionCode that is already published')
-  const assemble = release.indexOf('Assemble the release APK for the chosen channel')
-  assert.ok(guard > 0 && assemble > 0)
-  assert.ok(guard < assemble, 'the versionCode guard runs before assemble')
+test('the release workflow names and guards the APK by the number inside the APK', () => {
+  // The tree we build from (Rafeeq-native 33187473) writes `versionCode = playVersionCode` in both flavours, so
+  // re-deriving the number out of gradle named the website build with nothing and the Play build one ahead of the
+  // file it named. aapt reads what is really in the APK, and the name, the guard and the receipt all take it.
+  assert.doesNotMatch(release, /build=\$\(sed -n "s\/\.\*playVersionCode/)
+  assert.doesNotMatch(release, /build=\$\(\(build \+ 1\)\)/)
+  assert.match(release, /builtBadging=\$\(\"\$tools\/aapt\" dump badging \"\$built\"\)/)
+  assert.match(release, /build=\$\(echo "\$builtBadging"/)
+  assert.match(release, /if \[ "\$build" -le "\$published" \]/)
+  // The name is composed from that number, and the signed file has to still carry it.
+  assert.ok(release.indexOf('build=$(echo "$builtBadging"') < release.indexOf('out="$RUNNER_TEMP/rafeeq-native-'))
+  assert.match(release, /test "\$code" = "\$build"/)
 })
 
 test('the release workflow tests the channel it is building', () => {
