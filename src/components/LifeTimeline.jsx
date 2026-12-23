@@ -26,6 +26,26 @@ async function readVaultSummaries() {
 }
 
 const cairoDayKey = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+
+// The sentences this screen writes itself follow the reader. They are exported and the tests call them, so a check reads
+// the line the person actually sees: a source-shaped assertion passed on a build that printed Arabic in English, and it
+// broke again every time the line was reworded (final build review, 23 Dec 2026).
+export function vaultDocTitle(title, lang = getSavedLang()) {
+  return title || englishUiText('مستند في الخزنة', lang)
+}
+
+export function vaultDocLine(days, lang = getSavedLang()) {
+  if (days < 0) return englishUiText('منتهي الصلاحية — يُنصح بالتجديد', lang)
+  return lang === 'en'
+    ? `${days} ${days === 1 ? 'day' : 'days'} left`
+    : `متبقي ${arabicCount(days, DAY_COUNT, { dropDigitForOneTwo: true })} على الانتهاء`
+}
+
+export function nearestMetroLine({ locating = false, station = null, lang = getSavedLang() } = {}) {
+  if (locating) return englishUiText('جاري تحديد أقرب محطة...', lang)
+  if (station) return lang === 'en' ? `Nearest station: ${station.name} (${station.dKm} km)` : `أقرب محطة: ${station.name} (${station.dKm} كم)`
+  return englishUiText('تحديد أقرب محطة مترو لموقعي', lang)
+}
 export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
   const [vaultDocs, setVaultDocs] = useState([])
   const [nearestMetro, setNearestMetro] = useState(null)
@@ -92,12 +112,8 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
             id: 'vault-' + d.id,
             type: 'vault',
             // The document's own title is the person's; everything the screen says about it follows the reader.
-            title: d.title || englishUiText('مستند في الخزنة'),
-            sub: days < 0
-              ? englishUiText('منتهي الصلاحية — يُنصح بالتجديد')
-              : getSavedLang() === 'en'
-                ? `${days} ${days === 1 ? 'day' : 'days'} left`
-                : `متبقي ${arabicCount(days, DAY_COUNT, { dropDigitForOneTwo: true })} على الانتهاء`,
+            title: vaultDocTitle(d.title),
+            sub: vaultDocLine(days),
             urgent: days <= 14,
             target: 'vault'
           })
@@ -209,13 +225,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
             >
               <span className="flex items-center gap-2">
                 <Train size={15} className="text-brand" />
-                <span>{locBusy
-                  ? englishUiText('جاري تحديد أقرب محطة...')
-                  : nearestMetro
-                    ? (getSavedLang() === 'en'
-                        ? `Nearest station: ${nearestMetro.name} (${nearestMetro.dKm} km)`
-                        : `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)`)
-                    : englishUiText('تحديد أقرب محطة مترو لموقعي')}</span>
+                <span>{nearestMetroLine({ locating: locBusy, station: nearestMetro })}</span>
               </span>
               <ChevronLeft size={15} className="text-slate-400" />
             </button>}

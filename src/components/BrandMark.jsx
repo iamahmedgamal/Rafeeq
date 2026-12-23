@@ -2,6 +2,13 @@ import { brandLogoFor } from '../data/brandLogos'
 import { canonicalBrandKey } from '../data/brandAliases'
 import { brandInitials } from '../utils/brandInitials.js'
 import { englishUiText } from '../utils/englishUiText.js'
+import { getSavedLang } from '../utils/i18nData.js'
+
+// The alt text is the only thing a screen reader gets from a logo, so it is exported and called by the test rather than
+// matched in the source (final build review, 23 Dec 2026).
+export function brandAlt(brand, lang = getSavedLang()) {
+  return englishUiText('شعار {brand}', lang).replace('{brand}', brand)
+}
 
 export default function BrandMark({ brand, size = 'h-16 w-28' }) {
   const logo = brandLogoFor(canonicalBrandKey(brand))
@@ -28,7 +35,7 @@ export default function BrandMark({ brand, size = 'h-16 w-28' }) {
   const text = hasArtwork ? '' : 'text-slate-600 dark:text-white'
   return <span style={!paired && logo?.background ? { backgroundColor: logo.background } : undefined} className={`${plate} ${text} flex ${size} max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl p-0.5`} aria-label={hasArtwork ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
     {hasArtwork
-      ? <img src={logo.srcLight || logo.src} alt={englishUiText('شعار {brand}').replace('{brand}', brand)} className="rf-brand-art max-h-full max-w-full object-contain" loading="lazy" decoding="async"/>
+      ? <img src={logo.srcLight || logo.src} alt={brandAlt(brand)} className="rf-brand-art max-h-full max-w-full object-contain" loading="lazy" decoding="async"/>
       : <span className="text-center text-base font-extrabold" dir="auto" data-testid="brand-letter-mark">{brandInitials(brand)}</span>}
   </span>
 }
