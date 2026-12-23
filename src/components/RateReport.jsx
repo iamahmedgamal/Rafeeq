@@ -26,8 +26,11 @@ export default function RateReport({ rateUrl = '', onRateFallback, onSubmitRepor
   const send = async () => {
     const r = buildReport({ text, kind, appVersion })
     if (!r.ok) { setState('short'); return }
+    // A screen with no sender used to print «تم» on a report nothing received. The callback is the only thing that can
+    // make the report true, so without one the answer is the failure state, not the success one (23 Dec 2026).
+    if (typeof onSubmitReport !== 'function') { setState('failed'); return }
     setState('sending')
-    try { await onSubmitReport?.(r.payload); setState('sent'); setText('') }
+    try { await onSubmitReport(r.payload); setState('sent'); setText('') }
     catch { setState('failed') }
   }
   const btn = 'inline-flex min-h-11 flex-1 basis-36 items-center justify-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold'

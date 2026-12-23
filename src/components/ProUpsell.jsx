@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
 import { Crown, Lock, X } from 'lucide-react'
 import { useSubscription } from '../utils/pro'
+import { useModal } from '../utils/useModal'
 import { proBenefits } from '../utils/proCopy'
 
 // Pro upsell is on in every build. The store build buys through Google Play Billing and the direct APK through the
@@ -60,9 +61,12 @@ export function ProUpsellHost({ policy, goToAccount, lang = 'ar' }) {
     window.addEventListener(OPEN_SUB_EVENT, goSub)
     return () => { window.removeEventListener(UPSELL_EVENT, show); window.removeEventListener(OPEN_SUB_EVENT, goSub) }
   }, [goToAccount])
+  // The sheet had no Escape and no focus trap: the keyboard stayed on the page behind it and the only way out was the
+  // pointer. It uses the app's own modal contract now (23 Dec 2026).
+  const panel = useModal(PRO_UPSELL_ENABLED && open && !isPro, () => setOpen(false))
   if (!PRO_UPSELL_ENABLED || !open || isPro) return null
   return createPortal(<div role="dialog" aria-modal="true" aria-labelledby="pro-upsell-title" className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 p-3 sm:items-center" onClick={() => setOpen(false)}>
-    <div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-4 text-sm shadow-xl dark:bg-night-2" onClick={event => event.stopPropagation()}>
+    <div ref={panel} tabIndex={-1} className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-4 text-sm shadow-xl dark:bg-night-2" onClick={event => event.stopPropagation()}>
       <div className="flex items-center justify-between gap-2">
         <h2 id="pro-upsell-title" className="inline-flex items-center gap-1.5 text-base font-extrabold text-nile dark:text-white"><Crown size={18} className="text-brass" />{en ? 'Rafeeq Pro' : 'رفيق Pro'}</h2>
         <button type="button" aria-label={en ? 'Close' : 'إغلاق'} onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full"><X size={16} /></button>
