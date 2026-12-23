@@ -382,6 +382,8 @@ export const EN_COMMUNITY = {
   'وصل البلاغ، شكرًا ليك.': 'Report sent. Thank you.',
   // 23 Dec 2026: the app's feed header, added by the native pass.
   'اسأل مجرب': "Ask someone who's tried it",
+  // 23 Dec 2026: the app's feed added this; the web dictionary did not have it.
+  'تحميل المزيد من التعليقات': 'Load more comments',
 }
 
 export function communityText(lang, ar, values = {}) {
