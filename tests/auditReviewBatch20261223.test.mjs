@@ -29,7 +29,12 @@ test('the decision is one commit: the stop and its audit row land together', () 
   assert.match(transitApi, /:commit/, 'the two writes go in one commit')
   assert.match(transitApi, /auditLog\/\$\{auditId\}/, 'one of them is the audit row')
   assert.match(transitApi, /action: toFsValue\('transit_stop_decide'\)/, 'and it says what happened')
-  assert.equal(/allow update: if can\('catalog'\)/.test(read('firestore.rules')), true, 'the rules still allow a staff client write; the narrowing is a separate decision')
+  // 23 Dec 2026 (main's decision): the hole is closed the same day, not described and left open. The rule no longer
+  // lets a staff client write the status at all, so the API above is the only path a decision can take.
+  const rules = read('firestore.rules')
+  const block = rules.slice(rules.indexOf('match /transitStops/{sid}'), rules.indexOf('match /transitVotes'))
+  assert.match(block, /allow update: if false/, 'a client cannot write a stop decision')
+  assert.equal(/allow update: if can\('catalog'\)/.test(block), false, 'the old client write is gone, not narrowed')
 })
 
 test('the panel goes through the API and no longer writes the stop itself', () => {
