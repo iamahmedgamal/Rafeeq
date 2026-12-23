@@ -41,7 +41,12 @@ test('the refresh job carries data only, and publishes to main only behind the c
   // Publishing exists, and it is gated: the publish step runs only on the commit step's own output, refuses when main
   // has moved under it, and never forces.
   assert.match(workflow, /if: steps\.snapshot\.outputs\.changed == 'true'/, 'the publish step is not tied to a real change')
-  assert.match(workflow, /git merge-base --is-ancestor origin\/main HEAD/, 'publishing does not check that main has not moved')
+  // 23 Dec 2026: this used to assert the ancestor gate, and the gate was the bug - main takes a commit every few
+  // minutes, so "main moved" was true every night and the day's data never reached the site. The publish now rebases
+  // onto main, re-runs the snapshot check on the rebased tree, and only then pushes; a conflict is the one stop.
+  assert.doesNotMatch(workflow, /merge-base --is-ancestor/, 'the gate gives up whenever main has moved, which is every night')
+  assert.match(workflow, /git rebase origin\/main/, 'the publish does not rebase onto main')
+  assert.match(workflow, /git rebase --abort/, 'a conflicted rebase is left in place instead of being aborted')
   const publishStep = workflow.slice(workflow.indexOf('- name: Publish to main'))
   assert.ok(publishStep.length > 0, 'there is no publish step')
   assert.match(publishStep, /git push origin HEAD:main/, 'the publish step does not push to main')
