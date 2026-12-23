@@ -123,7 +123,7 @@ export default function AdminHealth({lang='ar'}){
   const rows=BUILTIN.map(service=>({id:service.id,name:service.name,...serviceReviewStatus(service)})).sort((a,b)=>b.days-a.days)
   return <div className="space-y-3" dir={adminDir(lang)}>
     <div className={card+' space-y-2'}>
-      <div className="flex items-center justify-between"><h2 className="font-bold">{at('التكاملات والسجل')}</h2><button type="button" disabled={busy} onClick={run} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 sm:min-h-9">{at(busy?'بيفحص...':'افحص الآن')}</button></div>
+      <div className="flex items-center justify-between"><h2 className="font-bold">{at('التكاملات والسجل')}</h2><button type="button" disabled={busy} onClick={run} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9">{at(busy?'بيفحص...':'افحص الآن')}</button></div>
       {/* One row per integration: the state is a chip, the detail is a separate line, and the moment of the check is
           printed. A failing integration is a different card, not the same sentence in another colour, because a red
           word inside a green row is read as a note rather than as a fault. */}

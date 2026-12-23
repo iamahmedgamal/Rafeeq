@@ -38,7 +38,7 @@ export default function SummaryStrip({ summary, state, onRetry, lang='ar' }) {
           {state === 'loading' ? at('جاري تحميل الملخص…') : at('الملخص لسه مش متاح. الأرقام هتظهر مع أول قراءة ناجحة.')}
         </p>
         {onRetry && <p className="mt-2"><button type="button" onClick={onRetry} disabled={state === 'loading'}
-          className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-50 sm:min-h-9 dark:border-night-line dark:text-mint">
+          className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9 dark:border-night-line dark:text-mint">
           {state === 'loading' ? at('بيتحمّل…') : at('حاول تاني')}</button></p>}
       </Card>)
   }
@@ -111,7 +111,7 @@ export default function SummaryStrip({ summary, state, onRetry, lang='ar' }) {
       {(!counts.complete || !live) && onRetry && (
         <p className="mt-2">
           <button type="button" onClick={onRetry} disabled={state === 'loading'}
-            className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-50 sm:min-h-9 dark:border-night-line dark:text-mint">
+            className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9 dark:border-night-line dark:text-mint">
             {state === 'loading' ? at('بيتحمّل…') : at('حاول تاني')}
           </button>
         </p>)}

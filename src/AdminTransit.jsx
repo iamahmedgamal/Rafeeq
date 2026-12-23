@@ -175,7 +175,7 @@ export default function AdminTransit({go,publishedBuild,lang='ar'}) {
               <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','rejected')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">{at('رفض')}</button>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <button disabled={!!reviewing||pages.routes.state!=='ready'||!!promoteBlockedReason(r.status)} onClick={() => {setReviewError('');setPromoteDecision({route:r,expected:transitReviewBinding(r)})}} className="min-h-11 sm:min-h-9 rounded-lg bg-emerald-700 px-2.5 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">{at('نشر في البيانات المعروضة')}</button>
+              <button disabled={!!reviewing||pages.routes.state!=='ready'||!!promoteBlockedReason(r.status)} onClick={() => {setReviewError('');setPromoteDecision({route:r,expected:transitReviewBinding(r)})}} className="min-h-11 sm:min-h-9 rounded-lg bg-emerald-700 px-2.5 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-70">{at('نشر في البيانات المعروضة')}</button>
               {promoteBlockedReason(r.status)&&<span className="text-slate-500 dark:text-slate-400">{at('النشر متاح بعد التوثيق فقط. الحالة الحالية: {status}',{status:at(ROUTE_STATUSES[r.status]?.label||r.status||'غير معروفة')})}</span>}
             </div>
             {r.fare && <div className="space-y-1.5 rounded-xl bg-slate-50 p-2 dark:bg-night">

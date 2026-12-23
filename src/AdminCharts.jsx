@@ -42,7 +42,7 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
         {state === 'loading' ? (isEn ? 'Loading charts…' : 'جاري تحميل الرسوم…') : (isEn ? 'Charts could not be loaded. The zeros are not real readings.' : 'الرسوم ما اتحمّلتش. الأصفار دي مش قراءات حقيقية.')}
       </p>
       {onRetry && <button type="button" onClick={onRetry} disabled={state === 'loading'}
-        className="mt-2 inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-50 sm:min-h-9 dark:border-night-line dark:text-mint">
+        className="mt-2 inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9 dark:border-night-line dark:text-mint">
         {state === 'loading' ? (isEn ? 'Loading…' : 'بيتحمّل…') : (isEn ? 'Try again' : 'حاول تاني')}</button>}
     </div>
   }
@@ -106,7 +106,7 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
                 <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-softgray dark:bg-night">
                   <div className="h-full bg-nile dark:bg-brand" style={{ width: `${Math.round((val / maxS) * 100)}%` }} />
                 </div>
-                <span className="w-8 text-left font-bold" dir="ltr">{val}</span>
+                <span className="w-8 text-end font-bold" dir="ltr">{val}</span>
               </div>
             ))}
           </div>

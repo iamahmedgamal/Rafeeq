@@ -607,9 +607,9 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           <div onClick={e => e.stopPropagation()} className="flex items-center justify-between pb-3 text-white">
             <span className="text-xs font-bold">{at('معاينة إيصال التحويل')}</span>
             <div className="flex items-center gap-2">
-              <button type="button" disabled={rcZoom<=0.5} aria-label={at('صغّر صورة الإيصال')} onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold disabled:opacity-40 min-w-11 sm:min-w-0">-</button>
+              <button type="button" disabled={rcZoom<=0.5} aria-label={at('صغّر صورة الإيصال')} onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold disabled:opacity-70 disabled:cursor-not-allowed min-w-11 sm:min-w-0">-</button>
               <button type="button" onClick={() => setRcZoom(1)} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">100%</button>
-              <button type="button" disabled={rcZoom>=3.5} aria-label={at('كبّر صورة الإيصال')} onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold disabled:opacity-40 min-w-11 sm:min-w-0">+</button>
+              <button type="button" disabled={rcZoom>=3.5} aria-label={at('كبّر صورة الإيصال')} onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold disabled:opacity-70 disabled:cursor-not-allowed min-w-11 sm:min-w-0">+</button>
               <button type="button" onClick={() => setReceiptModal(null)} className="min-h-11 sm:min-h-9 rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold">{at('إغلاق')}</button>
             </div>
           </div>

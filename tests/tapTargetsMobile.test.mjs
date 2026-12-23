@@ -45,7 +45,7 @@ test('the community disclosures and colour inputs get a phone target', () => {
 
 test('the health scan button and the services disclosure get a phone target', () => {
   const health = read('src/AdminHealth.jsx')
-  assert.match(health, /min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 sm:min-h-9/)
+  assert.match(health, /min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9/)
   assert.match(health, /className="flex min-h-11 w-full items-center justify-between font-bold text-start sm:min-h-0"/)
 })
 

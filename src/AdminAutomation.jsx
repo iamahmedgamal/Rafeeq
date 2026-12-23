@@ -268,7 +268,7 @@ export default function AdminAutomation({ setMsg,canToggle=false,canReviewCommun
                   type="button"
                   disabled={!known || !enabled || !!busyJob||denied||!implemented}
                   onClick={() => executeJobNow(job)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed sm:min-h-9 ${implemented?'bg-brand text-white disabled:opacity-50':'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-100'}`}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed sm:min-h-9 ${implemented?'bg-brand text-white disabled:opacity-70 disabled:cursor-not-allowed':'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-100'}`}
                 >
                   <Play size={12} />
                   <span>{at(denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !implemented?(manualOnly?'يدوي فقط — الطابور بيتغذّى من الرادار':'غير منفّذ'):!known?'الحالة غير معروفة':!enabled?'الزر متوقف':busyJob?'جاري التنفيذ...':'تشغيل يدوي الآن')}</span>

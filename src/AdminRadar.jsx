@@ -441,7 +441,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
             <h2 className="font-bold text-sm">{at('⚡ المهام التلقائية واستخراج البيانات الذكي في {section}',{section:SECTION_LABELS[section]||at('غير مصنّف')})}</h2>
             <p className="text-xs text-slate-500">{at('يستخرج بيانات مهيكلة (خطوط مواصلات، قطارات، إرشادات أسرة، مصالح، ونصائح) من المصادر الرسمية والإنترنت ويضعها في طابور المراجعة لتعتمدها بضغطة زر.')}</p>
           </div>
-          <button onClick={scanOnline} disabled={rss.loading} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-50 sm:min-h-9">
+          <button onClick={scanOnline} disabled={rss.loading} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9">
             {rss.loading ? at('جاري السحب والاستخراج...') : at('بحث وجلب بيانات مهيكلة الآن')}
           </button>
         </div>
@@ -457,7 +457,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
               onChange={e => setExtractUrl(e.target.value)}
               placeholder={at('https://... الصق رابط صفحة ويب (هيئة الأنفاق، السكة الحديد، وزارة الصحة...)')}
             />
-            <button type="submit" disabled={extractBusy} className="min-h-11 rounded-xl bg-nile px-4 py-2 text-xs font-bold text-white dark:bg-brand disabled:opacity-50 sm:min-h-9">
+            <button type="submit" disabled={extractBusy} className="min-h-11 rounded-xl bg-nile px-4 py-2 text-xs font-bold text-white dark:bg-brand disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9">
               {extractBusy ? at('جاري التحليل...') : at('استخراج لطابور المراجعة')}
             </button>
           </div>
@@ -526,7 +526,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
               </select>
             </div>
             <input aria-label={at('شرح مبسط للمستخدم (ما الذي تغير؟)')} className={inp} placeholder={at('شرح مبسط للمستخدم (ما الذي تغير؟)')} value={form.userExplanation} onChange={e => setForm({ ...form, userExplanation: e.target.value })} />
-            <button type="submit" disabled={reviewBusy} className="min-h-11 rounded-xl bg-brand px-5 py-2 text-xs font-bold text-white disabled:opacity-50 sm:min-h-9">{at(reviewBusy?'جاري التنفيذ...':'إضافة لقائمة المراجعة')}</button>
+            <button type="submit" disabled={reviewBusy} className="min-h-11 rounded-xl bg-brand px-5 py-2 text-xs font-bold text-white disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9">{at(reviewBusy?'جاري التنفيذ...':'إضافة لقائمة المراجعة')}</button>
           </form>
 
           <div className={card + ' space-y-2'}>
