@@ -104,7 +104,9 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     const wanted = {from, to, number, ...next}
     const mine = ++run.current
     setType(''); setFareClass('')
-    setSearch({from: railKey(wanted.from), to: railKey(wanted.to), number: railKey(wanted.number), date: wanted.date || travelDay})
+    // The keys are what the search compares; the names are what the person typed and what the line under it prints.
+    // Showing the key meant «القاهره» in the app's own spelling turned into its normalised form on screen.
+    setSearch({from: railKey(wanted.from), to: railKey(wanted.to), number: railKey(wanted.number), date: wanted.date || travelDay, fromName: wanted.from || '', toName: wanted.to || ''})
     setRows([]); setPending(true)
     const origins = index?.trains?.origins || []
     const budget = { left: TRAIN_FETCH_BUDGET_BYTES }
@@ -157,7 +159,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     {search && <>
       {search.date && <div className="rounded-xl border border-line bg-paper p-3 text-sm dark:border-night-line dark:bg-night">
         <p className="font-bold">{trEn('اتأكد من المقاعد ليوم', lang)} <bdi>{search.date}</bdi></p>
-        {(search.from || search.to || search.number) && <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{[search.from && ts('{clock} {ampm}', {clock: trEn('من', lang), ampm: search.from}), search.to && ts('{clock} {ampm}', {clock: trEn('إلى', lang), ampm: search.to}), search.number && ts('{clock} {ampm}', {clock: trEn('قطار', lang), ampm: search.number})].filter(Boolean).join(' · ')}</p>}
+        {(search.from || search.to || search.number) && <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{[search.from && ts('{clock} {ampm}', {clock: trEn('من', lang), ampm: search.fromName || search.from}), search.to && ts('{clock} {ampm}', {clock: trEn('إلى', lang), ampm: search.toName || search.to}), search.number && ts('{clock} {ampm}', {clock: trEn('قطار', lang), ampm: search.number})].filter(Boolean).join(' · ')}</p>}
         <p className="my-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('استخدم نفس الاختيارات على بوابة السكة الحديد.', lang)}</p>
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">{trEn('شوف المقاعد في الحجز الرسمي', lang)}</a>
       </div>}

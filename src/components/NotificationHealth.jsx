@@ -1,4 +1,5 @@
 import { englishUiText } from '../utils/englishUiText.js'
+import { getSavedLang } from '../utils/i18nData'
 // "Are notifications working?" card at the top of the profile. It checks every link in the chain on
 // Android (permission, exact alarms, battery restrictions, blocked channels) and offers a one-tap fix
 // for each broken link. Profile-card test buttons and the diagnostics dump were removed, not moved.
@@ -28,14 +29,23 @@ function Row({ ok, warn, icon: I, title, note, action, onAction }) {
   )
 }
 
-function batteryGuide(m) {
+function batteryGuide(m, en = false) {
   const b = String(m || '').toLowerCase()
-  if (/xiaomi|redmi|poco/.test(b)) return 'شاومي: من إعدادات رفيق اختار «توفير البطارية» ← «بدون قيود»، وفعّل «التشغيل التلقائي» (Autostart)، وثبّت رفيق في شاشة التطبيقات الأخيرة.'
-  if (/samsung/.test(b)) return 'سامسونج: الإعدادات ← البطارية ← حدود الاستخدام في الخلفية، وشيل رفيق من «التطبيقات النائمة» و«النائمة العميقة»، وخلّي بطارية رفيق «غير مقيّدة».'
-  if (/huawei|honor/.test(b)) return 'هواوي: الإعدادات ← البطارية ← تشغيل التطبيقات، واختار رفيق «إدارة يدوية» وفعّل التشغيل التلقائي والتشغيل في الخلفية.'
-  return `موبايلات ${m} بتقفل التطبيقات في الخلفية. من الإعدادات اختار البطارية ← «بدون قيود» لرفيق.`
+  // The steps are the same words on every phone; only the language changes. English instructions are the phone's own
+  // menu names, which is what the reader will look for (23 Dec 2026).
+  if (/xiaomi|redmi|poco/.test(b)) return en
+    ? 'Xiaomi: in Rafeeq\u2019s settings choose Battery saver \u2190 No restrictions, turn on Autostart, and lock Rafeeq in the recent apps screen.'
+    : 'شاومي: من إعدادات رفيق اختار «توفير البطارية» ← «بدون قيود»، وفعّل «التشغيل التلقائي» (Autostart)، وثبّت رفيق في شاشة التطبيقات الأخيرة.'
+  if (/samsung/.test(b)) return en
+    ? 'Samsung: Settings \u2190 Battery \u2190 Background usage limits, remove Rafeeq from Sleeping apps and Deep sleeping apps, and set its battery use to Unrestricted.'
+    : 'سامسونج: الإعدادات ← البطارية ← حدود الاستخدام في الخلفية، وشيل رفيق من «التطبيقات النائمة» و«النائمة العميقة»، وخلّي بطارية رفيق «غير مقيّدة».'
+  if (/huawei|honor/.test(b)) return en
+    ? 'Huawei: Settings \u2190 Battery \u2190 App launch, set Rafeeq to Manage manually and turn on Auto-launch and Run in background.'
+    : 'هواوي: الإعدادات ← البطارية ← تشغيل التطبيقات، واختار رفيق «إدارة يدوية» وفعّل التشغيل التلقائي والتشغيل في الخلفية.'
+  return en
+    ? `${m} phones close apps in the background. In Settings choose Battery \u2190 No restrictions for Rafeeq.`
+    : `موبايلات ${m} بتقفل التطبيقات في الخلفية. من الإعدادات اختار البطارية ← «بدون قيود» لرفيق.`
 }
-
 export default function NotificationHealth() {
   // One verdict object carries the chip, the summary line and every row, so the card cannot show a
   // red «مقفولة» chip above a sentence that says everything is ready.
@@ -132,7 +142,7 @@ export default function NotificationHealth() {
           )}
           {native && v?.hasDeviceInfo && (!batteryOk || v.aggressiveOem) && (
             <Row ok={batteryOk && !v.aggressiveOem} warn icon={BatteryCharging} title={englishUiText("توفير البطارية")}
-              note={batteryGuide(v.manufacturer)} action="افتح" onAction={openAppSettings} />
+              note={batteryGuide(v.manufacturer, getSavedLang() === 'en')} action={englishUiText('افتح')} onAction={openAppSettings} />
           )}
         </ul>
       )}
