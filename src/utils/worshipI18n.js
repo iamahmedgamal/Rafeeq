@@ -682,7 +682,7 @@ export const EN_WORSHIP_CHROME = {
   "مقدرتش أمسح الملف — جرّب تاني": "Couldn't delete the file — try again",
   // 23 Dec 2026: the app's worship screen and its high-latitude note (the native pass).
   'صلاتك': 'Your prayer',
-  'الفجر عند منتصف الليل اللي انتهى بشروق النهارده، والعشاء عند منتصف الليل اللي بيبدأ بعد مغرب النهارده.': 'Fajr uses the midnight that ended at today\u2019s sunrise, and Isha the midnight that begins after today\u2019s maghrib.',
+  "الفجر عند منتصف الليل اللي انتهى بشروق النهارده، والعشاء عند منتصف الليل اللي بيبدأ بعد مغرب النهارده.": "Fajr falls at the midnight that ended with today's sunrise, and Isha at the midnight that begins after today's sunset.",
 }
 
 export function worshipText(lang, ar, values = {}) {

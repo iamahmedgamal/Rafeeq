@@ -35,6 +35,10 @@ const NATIVE_FILES = [
   'util/FailureText.kt', ...nativeDir('pro'), ...nativeDir('abroad'), 'lanes/AbroadLane.kt',
 ]
 // Stored/server values and regexes: never display chrome, never translated.
+// 23 Dec 2026: these three are not chrome. AbroadLane.kt's input filter rewrites what a person types on an Arabic
+// keyboard into 0-9 and '.', and every formatter in that file pins Locale.US - nothing here is drawn on a screen, so
+// there is no English to give it (main's ruling, after the app's own note on the filter).
+const INPUT_FILTER_CHARS = new Set(['٠', '٩', '٫'])
 const EXCLUDED = new Set([
   'تفعيل برو', 'طلب تفعيل Pro', 'تاريخ التحويل ', 'صورة التحويل ', ' ك.ب)',
   'رقم الطلب: ${j.requestId}\\nالحساب المحول منه: ${payerAccount.trim()}\\nالباقة: ${planDetails.label} (${amountVal} ${currencyVal})',
@@ -90,7 +94,7 @@ test('every Pro/travel/util-error chrome string in web + native has an English e
   let checked = 0
   const scan = (label, text) => {
     for (const s of new Set(literals(text, label.endsWith('.jsx')))) {
-      if (EXCLUDED.has(s) || isFragment(s) || isRegex(s)) continue
+      if (EXCLUDED.has(s) || isFragment(s) || isRegex(s) || INPUT_FILTER_CHARS.has(s)) continue
       checked += 1
       if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
     }
