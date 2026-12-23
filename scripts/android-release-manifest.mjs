@@ -77,15 +77,18 @@ export function releaseSettingsFields(manifest, { updateMode = 'mandatory', minS
   const build = Number(manifest.build)
   if (!Number.isSafeInteger(build) || build <= 0) throw new Error('release build is not a positive integer')
   if (!/^[a-f0-9]{64}$/.test(String(manifest.apkSha256 || ''))) throw new Error('release sha256 is not 64 lowercase hex')
+  // A release published before the manifest carried apkUrl (v2.11.1, 19 Dec 2026) has none. The address is not a fact
+  // to guess: it is the release's own tag and asset name, which is what apkUrlFor builds, so the field is derived from
+  // the version. A manifest that names a different address is still refused - that one disagrees with itself.
   const expected = apkUrlFor(manifest.repo || 'iamahmedgamal/Rafeeq-eg', manifest.version)
-  if (manifest.apkUrl !== expected) throw new Error('release apkUrl does not point at its own version')
+  if (manifest.apkUrl && manifest.apkUrl !== expected) throw new Error('release apkUrl does not point at its own version')
   if (!['mandatory', 'optional', 'silent'].includes(updateMode)) throw new Error('unknown update mode')
   const floor = Number(minSupportedBuild)
   if (!Number.isSafeInteger(floor) || floor < 0 || floor > build) throw new Error('minSupportedBuild is not a build at or below this one')
   return {
     latestVersion: manifest.version,
     latestBuild: build,
-    apkUrl: manifest.apkUrl,
+    apkUrl: expected,
     apkSha256: manifest.apkSha256,
     updateMode,
     minSupportedBuild: floor,

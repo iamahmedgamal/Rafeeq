@@ -10,9 +10,11 @@ import { readFileSync } from 'node:fs'
 import { getServiceAccount, getGoogleAccessToken, toFsDoc } from '../server/_firebaseAdmin.js'
 import { releaseSettingsFields, floorProblem, apkLinkProblem } from './android-release-manifest.mjs'
 
-const [manifestPath, repo] = process.argv.slice(2)
+const args = process.argv.slice(2)
+const dryRun = args.includes('--dry-run')
+const [manifestPath, repo] = args.filter(arg => !arg.startsWith('--'))
 if (!manifestPath) {
-  console.error('usage: node scripts/write-release-settings.mjs <android-release.json> [repo]')
+  console.error('usage: node scripts/write-release-settings.mjs <android-release.json> [repo] [--dry-run]')
   process.exit(2)
 }
 
@@ -57,6 +59,21 @@ const floorIssue = floorProblem(fields.minSupportedBuild, publicRelease.build)
 if (floorIssue) {
   console.error(`::error::${floorIssue}: minSupportedBuild ${fields.minSupportedBuild}, public channel serves ${publicRelease.build}. Every device below the floor would be told to update with nothing to move to. Lower the floor or publish the build first.`)
   process.exit(1)
+}
+
+// --dry-run prints the six fields the manifest resolves to and what the channel serves now, and writes nothing. It needs
+// no credential, so the values can be read and compared before anyone commits them.
+if (dryRun) {
+  console.log('dry run, nothing written. settings/app would become: ' + JSON.stringify(fields, null, 1))
+  console.log('the channel serves now: ' + (await (async () => {
+    try {
+      const r = await fetch('https://rafeeq-eg.pages.dev/api/account?action=app_update&v=' + Date.now())
+      if (!r.ok) return 'app_update answered ' + r.status
+      const j = await r.json()
+      return `${j.release && j.release.version}/${j.release && j.release.build} ${j.updateMode} floor ${j.minSupportedBuild}`
+    } catch (e) { return 'app_update could not be read: ' + String((e && e.message) || e).slice(0, 120) }
+  })()))
+  process.exit(0)
 }
 
 // The deploy environment carries the Firebase service account as FCM_SERVICE_ACCOUNT_JSON; FIREBASE_SERVICE_ACCOUNT is

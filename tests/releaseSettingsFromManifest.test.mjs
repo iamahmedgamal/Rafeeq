@@ -21,6 +21,18 @@ test('the six fields come out of the manifest, not out of a form', () => {
   assert.equal(fields.updateMode, 'mandatory', 'everyone who has the app is told, not invited')
 })
 
+// 23 Dec 2026: the release that is public today (v2.11.1, build 458) was published on 19 Dec, before the manifest carried
+// apkUrl, so the writer refused it and settings/app stayed at 2.10.56/398. The address of a release is its own tag and
+// asset name, not a guess: it is derived from the version when the manifest does not name one.
+test('a manifest published before apkUrl existed still yields the release own address', () => {
+  const old = { version: '2.11.1', build: 458, apkSha256: 'c'.repeat(64), packageName: 'eg.rafeeq.app', signer: 'd'.repeat(64) }
+  const fields = releaseSettingsFields(old)
+  assert.equal(fields.apkUrl, 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.11.1/rafeeq.apk')
+  assert.equal(fields.latestVersion, '2.11.1')
+  assert.equal(fields.latestBuild, 458)
+  assert.throws(() => releaseSettingsFields({ ...old, apkUrl: apkUrlFor('iamahmedgamal/Rafeeq-eg', '2.11.4') }), /apkUrl/)
+})
+
 test('a manifest that disagrees with itself is refused, not written', () => {
   const wrongUrl = { ...manifest(), apkUrl: apkUrlFor('iamahmedgamal/Rafeeq-eg', '2.11.4') }
   assert.throws(() => releaseSettingsFields(wrongUrl), /apkUrl/)
