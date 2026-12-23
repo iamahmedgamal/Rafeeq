@@ -86,6 +86,36 @@ export function defaultTrainSet (sets, today = todayCairo()) {
   return pool.length ? pool[pool.length - 1] : null
 }
 
+// The day a section opens on, decided at READ time from the sets the file holds - never from a stored scalar that a
+// job has to move at midnight. The rule, in order:
+//   1. today, when the file holds today: the person opening the app at 00:01 is standing in today, and today's set is
+//      already in the file because last night's read wrote it as "tomorrow";
+//   2. the nearest complete day after today, when today is missing but a later day has been read;
+//   3. the newest complete day held, when nothing at or after today is complete;
+//   4. the newest day held, whatever its state.
+// Tomorrow is never opened by habit: on 20 Dec 2026 the picker opened on the 21st while the person was standing in the
+// 20th, and the day they were in showed nothing (Ahmed's ruling: the default is today).
+export function openDayFor (days, today = todayCairo()) {
+  const list = (days || []).filter(day => day && day.date)
+  if (!list.length) return null
+  const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)
+  const sorted = [...list].sort(byDate)
+  // Today first, and only today. At 00:01 that is the day the person is standing in, because last night's read wrote
+  // it as "tomorrow" - so the section opens correctly with no job moving anything at midnight.
+  const todaySet = sorted.find(day => day.date === today)
+  if (todaySet) return todaySet
+  // Today is not held: the nearest whole day after it, so a file that is missing today but already carries tomorrow
+  // opens on tomorrow rather than on a day that has passed.
+  const after = sorted.filter(day => day.date > today)
+  const afterComplete = after.filter(day => day.complete)
+  if (afterComplete.length) return afterComplete[0]
+  if (after.length) return after[0]
+  // Nothing at or after today: the newest whole day, and failing that the newest day held. A past day that is short
+  // is a read that came back thin, and it must not be chosen over a whole one.
+  const complete = sorted.filter(day => day.complete)
+  return (complete.length ? complete : sorted)[(complete.length ? complete : sorted).length - 1]
+}
+
 export function priceSets (index, today = todayCairo()) {
   const meta = (index && index.meta) || {}
   const sets = meta.sets || {}
@@ -97,28 +127,28 @@ export function priceSets (index, today = todayCairo()) {
   // it would show a thin network as if it were the whole one. With no complete day at all, the newest is the answer and
   // the screen says it is partial.
   // Today first, for the same reason as the trains: the newest complete day is tomorrow when tomorrow has been read.
-  const completeBuses = dated.filter(day => day.complete)
-  const pool = completeBuses.length ? completeBuses : dated
   // Today opens the section whether it is whole or not: it is the day the person is standing in, and the line under
-  // the picker says the numbers move. A day that has passed still has to be whole to be chosen over it.
-  const todayBus = dated.find(day => day.date === today)
-  const newest = todayBus || (pool.length ? pool.reduce((a, b) => (a.date >= b.date ? a : b)) : null)
+  // the picker says the numbers move. A day that has passed still has to be whole to be chosen over it. The rule lives
+  // in openDayFor so the day is decided from the file every time the screen is read, not by a job at midnight.
+  const newest = openDayFor(dated, today)
+  // No sets at all: the screen makes no date claim. A stored scalar used to stand in here, and it could only name the
+  // right day if some job moved it first - which is the dependency this replaced (23 Dec 2026).
   const buses = newest
     ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, readStartedAt: newest.readStartedAt, readFinishedAt: newest.readFinishedAt, complete: newest.complete, state: newest.state, date: newest.date }
     : pair(sets.buses).travelDate
       ? pair(sets.buses)
-      : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }
+      : { travelDate: '', fetchedAt: '', fetchedFrom: '', fetchedTo: '' }
   // Trains are one set per travel day too. The default is the newest complete set: a day read on the day itself holds
   // about half the rows, and opening on it would show a partial day as if it were the whole one.
   const trainDated = trainSets(index).map(day => ({ ...day, state: dayState(day, today) }))
-  const trainPick = defaultTrainSet(trainDated, today)
-  // Trains never fall back to the scalar pair. An empty pair means "not dated", and the
-  // component then makes no date claim rather than an untrue one.
+  const trainPick = openDayFor(trainDated, today)
+  // Trains never fall back to a stored scalar either. An empty pair means "not dated", and the component then makes no
+  // date claim rather than an untrue one.
   const trains = trainPick
     ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, readStartedAt: trainPick.readStartedAt, readFinishedAt: trainPick.readFinishedAt, complete: trainPick.complete, state: trainPick.state, files: trainPick.files, date: trainPick.date }
     : pair(sets.trains).travelDate
       ? pair(sets.trains)
-      : { travelDate: str(meta.travelDateTrains), fetchedAt: str(meta.fetchedAtTrains), fetchedFrom: '', fetchedTo: '' }
+      : { travelDate: '', fetchedAt: '', fetchedFrom: '', fetchedTo: '' }
   return { buses, trains, disagree: !same(buses, trains), busesDates: dated, trainsDates: trainDated }
 }
 

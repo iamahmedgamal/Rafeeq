@@ -154,10 +154,13 @@ test('the cache key differs between two sets with different dates', () => {
   assert.equal(snapshotKey(idx, 'train'), setDates.train.key)
 })
 
-test('trains are never dated from the scalar pair when the set is missing', () => {
-  const noSet = { meta: { travelDate: '2026-12-07', fetchedAt: '2026-12-05', sets: {} } }
+test('neither section is dated from the stored scalar when the file holds no set', () => {
+  // 23 Dec 2026: the bus side used to take its date from `meta.travelDateBuses`, a scalar a job had to move at midnight.
+  // A date that is only right when a job ran is the dependency this removed: the opening day is now decided from the
+  // sets at read time, and a file with no set makes no date claim at all instead of an unmaintained one.
+  const noSet = { meta: { travelDate: '2026-12-07', fetchedAt: '2026-12-05', travelDateBuses: '2026-12-07', travelDateTrains: '2026-12-07', sets: {} } }
   assert.equal(priceDatesFor(noSet, 'train').travelDate, '')
-  assert.equal(priceDatesFor(noSet, 'bus').travelDate, '2026-12-07')
+  assert.equal(priceDatesFor(noSet, 'bus').travelDate, '')
 })
 
 test('the component never reads the scalar dates directly', () => {
