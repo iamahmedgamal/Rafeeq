@@ -367,23 +367,29 @@ export async function fetchBusSeats({ operator, tripDataId, tripSubDataId, signa
 // The seat map in words. Only what the operator's own answer carried is printed; a seat whose state
 // the operator did not make clear is counted as unclear, never as free, and «نفدت المقاعد» needs a
 // real zero with no unclear seat standing in the way.
-export const seatCountsLine = ({ free, taken, unknown, total } = {}) => {
+export const seatCountsLine = ({ free, taken, unknown, total } = {}, lang = 'ar') => {
+  const en = String(lang || 'ar').toLowerCase().startsWith('en')
   const has = value => Number.isSafeInteger(value) && value >= 0
-  if (!has(free) && !has(taken) && !has(unknown)) return 'التوافر مش متأكد'
+  if (!has(free) && !has(taken) && !has(unknown)) return en ? 'Availability is not confirmed' : 'التوافر مش متأكد'
   const unclear = has(unknown) && unknown > 0
-  if (has(free) && free === 0 && !unclear) return 'نفدت المقاعد'
+  if (has(free) && free === 0 && !unclear) return en ? 'Sold out' : 'نفدت المقاعد'
   const parts = []
-  if (has(free)) parts.push(free === 1 ? 'فاضل مقعد واحد' : `فاضل ${free} مقعد`)
-  if (has(taken)) parts.push(`${taken} محجوز`)
-  if (unclear) parts.push(`${unknown} مقعد حالتهم مش واضحة`)
-  const of = has(total) && total > 0 ? ` من ${total}` : ''
+  if (has(free)) parts.push(en ? `${free} ${free === 1 ? 'seat' : 'seats'} left` : (free === 1 ? 'فاضل مقعد واحد' : `فاضل ${free} مقعد`))
+  if (has(taken)) parts.push(en ? `${taken} booked` : `${taken} محجوز`)
+  if (unclear) parts.push(en ? `${unknown} seats in an unclear state` : `${unknown} مقعد حالتهم مش واضحة`)
+  const of = has(total) && total > 0 ? (en ? ` of ${total}` : ` من ${total}`) : ''
   return parts.join(' · ') + of
 }
 
 // A count is printed only when the operator said it. Zero is the operator's own zero, not an absence.
-export const seatsLine = (left, total) => {
-  if (!Number.isSafeInteger(left) || left < 0) return 'التوافر مش متأكد'
-  if (left === 0) return 'نفدت المقاعد'
+export const seatsLine = (left, total, lang = 'ar') => {
+  const en = String(lang || 'ar').toLowerCase().startsWith('en')
+  if (!Number.isSafeInteger(left) || left < 0) return en ? 'Availability is not confirmed' : 'التوافر مش متأكد'
+  if (left === 0) return en ? 'Sold out' : 'نفدت المقاعد'
+  if (en) {
+    const seats = `${left} ${left === 1 ? 'seat' : 'seats'} left`
+    return Number.isSafeInteger(total) && total > 0 ? `${seats} of ${total}` : seats
+  }
   const word = left === 1 ? 'مقعد واحد' : left === 2 ? 'مقعدين' : left <= 10 ? `${left} مقاعد` : `${left} مقعد`
   return Number.isSafeInteger(total) && total > 0 ? `فاضل ${word} من ${total}` : `فاضل ${word}`
 }

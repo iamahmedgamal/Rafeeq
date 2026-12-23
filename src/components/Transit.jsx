@@ -51,7 +51,7 @@ import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
 import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
 import {routePriceLabel} from '../utils/routePrice'
 import {haptic} from '../utils/haptics'
-import { arabicCount, LINE_COUNT, STATION_COUNT, RECORD_COUNT, TRIP_COUNT } from '../utils/arabicCount'
+import { arabicCount, countIn, LINE_COUNT, STATION_COUNT, RECORD_COUNT, TRIP_COUNT } from '../utils/arabicCount'
 import { dmyAge } from '../utils/readAge'
 import { orderBusesByFare, busHasDocumentedFare } from '../utils/busFareOrder'
 import { splitPrintedFare } from '../utils/fareDisplay'
@@ -593,7 +593,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             {/* The route name sat inside a 40px circle meant for an icon, so a long name spilled over the line
                 under it. It is a heading now, with the meta line under it. */}
             <h3 className="text-base font-extrabold text-nile dark:text-white">{BRT_ROUTE.name}</h3>
-            <p className="text-xs text-slate-500">{arabicCount(BRT_ROUTE.stations.length,STATION_COUNT)}{" "}{ts("في بياناتنا · طول المسار")}{" "}{BRT_ROUTE.lengthKm}{" "}{ts("كم · 24 ساعة على 3 دوريات (صفحة بوابة محافظة القاهرة، آخر تحديث على الصفحة: يونيو 2026، اتقرأت 09/12/2026)")}</p>
+            <p className="text-xs text-slate-500">{countIn(lang, BRT_ROUTE.stations.length, STATION_COUNT, {one:'station', many:'stations'})}{" "}{ts("في بياناتنا · طول المسار")}{" "}{BRT_ROUTE.lengthKm}{" "}{ts("كم · 24 ساعة على 3 دوريات (صفحة بوابة محافظة القاهرة، آخر تحديث على الصفحة: يونيو 2026، اتقرأت 09/12/2026)")}</p>
           </div>
           <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{brtFareRange}</span>
         </div>
@@ -614,7 +614,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
                 {brtSolved.fare!=null
                   ?<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{ts("التذكرة:")}{" "}{brtSolved.fare}{" "}{ts("ج.م")}</span>
                   :<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">{ts('التذكرة: راجع المحطة')}</span>}
-                <span className="font-bold">{arabicCount(brtSolved.count,STATION_COUNT)} · ~{brtSolved.minutes}{" "}{ts("دقيقة")}</span>
+                <span className="font-bold">{countIn(lang, brtSolved.count, STATION_COUNT, {one:'station', many:'stations'})} · ~{ts("{minutes} دقيقة", {minutes: brtSolved.minutes})}</span>
               </div>
               {brtSolved.fare!=null&&<button type="button" onClick={()=>logTripExpense(ts('ترددي BRT: {from} ← {to}', {from: brtFrom, to: brtTo}),brtSolved.fare)} className="min-h-11 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{ts('+ سجل التكلفة')}</button>}
             </div>
@@ -665,7 +665,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
                 {lrtSolved.fare===null
                   ?<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">{lang==='en' ? <>Fare for {lrtSolved.operatorLabel} is not published on an official page</> : <>تعريفة {lrtSolved.operatorLabel} مش معلنة على صفحة رسمية</>}</span>
                   :<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{ts("تذكرة")}{" "}{lrtSolved.operatorLabel}: {lrtSolved.fare}{" "}{ts("ج.م")}</span>}
-                <span className="font-bold">{arabicCount(lrtSolved.count,STATION_COUNT)} · ~{lrtSolved.minutes}{" "}{ts("دقيقة")}</span>
+                <span className="font-bold">{countIn(lang, lrtSolved.count, STATION_COUNT, {one:'station', many:'stations'})} · ~{ts("{minutes} دقيقة", {minutes: lrtSolved.minutes})}</span>
               </div>
               {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="min-h-11 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{ts('+ سجل التكلفة')}</button>}
             </div>
@@ -676,7 +676,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
       {LRT_AND_MONORAIL.map(n=><div key={n.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
         <div className="flex items-start justify-between gap-2">
           <h3 className="min-w-0 text-base font-extrabold leading-6 text-nile dark:text-white">{n.name}</h3>
-          <span className="shrink-0 whitespace-nowrap rounded-full bg-mint-wash px-3 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{arabicCount(n.stations.length,STATION_COUNT)}</span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-mint-wash px-3 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{countIn(lang, n.stations.length, STATION_COUNT, {one:'station', many:'stations'})}</span>
         </div>
         {n.fares&&<p className="text-brand font-bold">{n.fares}</p>}
         {n.faresUnannounced&&<p data-testid="lrt-fare-unannounced" className="font-bold text-ink/80 dark:text-white/80">{ts('التعريفة مش معلنة على صفحة رسمية.')}</p>}

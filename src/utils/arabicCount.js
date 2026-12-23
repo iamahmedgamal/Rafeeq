@@ -80,6 +80,15 @@ export const REQUIRED_TRIP_COUNT = FORMS.requiredTrip
 // A dual is the one place a sentence usually drops the number: «كل ساعتين» is what a person says, «كل 2 ساعتين» is
 // what a grammar table says. Callers that read as speech pass dropDigitForOneTwo; callers that print a value beside
 // other values (a badge, a card, a list of counts) keep the digit so the column stays consistent.
+// English has no count grammar: the same noun covers every number. Screens that print a count in both languages call
+// this instead of arabicCount, so an English shell can no longer show «3 محطات» built on the fly (23 Dec 2026).
+export function countIn(lang, n, forms, en = {}) {
+  if (!String(lang || 'ar').toLowerCase().startsWith('en')) return arabicCount(n, forms)
+  const count = Number.isFinite(Number(n)) ? Math.abs(Math.trunc(Number(n))) : 0
+  const noun = count === 1 ? (en.one || en.many || '') : (en.many || en.one || '')
+  return `${count} ${noun}`.trim()
+}
+
 export function arabicCount(n, forms, { dropDigitForOneTwo = false } = {}) {
   if (IN_TESTS && !isCountForms(forms)) {
     throw new Error('arabicCount: pass a table from countForms() — an inline form literal is a second grammar rule')

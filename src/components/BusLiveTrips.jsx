@@ -240,7 +240,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                   <span><Coins size={13} className="ml-1 inline-block align-[-2px]" aria-hidden="true" /> <strong className="text-brand">{fareLine(trip.fareEgp)}</strong></span>
                   {trip.durationMin && <span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true" />{durationLine(trip.durationMin)}</span>}
-                  <span data-testid="bus-live-seats" className={trip.seatsLeft === 0 ? 'font-bold text-rose-700 dark:text-rose-300' : 'font-bold'}>{seatsLine(trip.seatsLeft, trip.seatsTotal)}</span>
+                  <span data-testid="bus-live-seats" className={trip.seatsLeft === 0 ? 'font-bold text-rose-700 dark:text-rose-300' : 'font-bold'}>{seatsLine(trip.seatsLeft, trip.seatsTotal, lang)}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <a href={answer.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand-ink">{trEn('احجز في موقع الشركة', lang)} <ExternalLink size={12} aria-hidden="true" /></a>
@@ -273,7 +273,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                         ))}
                         <span className="absolute bottom-1 left-1/2 -translate-x-1/2 text-xs text-slate-400">{ts('مقدمة الأتوبيس')}</span>
                       </div>
-                      <p className="font-bold">{seatCountsLine(seatAnswer.counts)}</p>
+                      <p className="font-bold">{seatCountsLine(seatAnswer.counts, lang)}</p>
                       <p className="text-slate-500 dark:text-slate-400">{ts('اتقرأ {time} — المقاعد بتتغير، حدّث قبل ما تنزل.', { time: clockLabel(seatAnswer.readAt) })}</p>
                       <button type="button" onClick={() => askSeats(trip)} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-3 font-bold text-brand dark:border-night-line dark:text-mint">{ts('حدّث الخريطة')}</button>
                     </> : <div className="space-y-1">
