@@ -19,7 +19,7 @@ export const ADMIN_EN_BRAND_TIERS = {
   'عدّل الصف': 'Edit row',
   'المرادفات، بينهم ·': 'The aliases, separated by ·',
   'مسار اللوجو': 'The logo path',
-  'الملفات والمصدر، بينهم · (فاتح · غامق · المصدر)': 'The files and the source, separated by · (light · dark · source)',
+  'الملفات والمصدر، بينهم · (الملف الأساسي · فاتح · غامق · المصدر)': 'The files and the source, separated by · (main file · light · dark · source)',
   'نسختين فاتح وغامق': 'light and dark copies',
   'له مصدر': 'has a source',
   'من غير مصدر': 'no source',

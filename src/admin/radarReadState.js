@@ -11,3 +11,8 @@ export const pageReadState = page => {
 // read. One failed list makes the numbers partial, not zero.
 export const funnelReadState = ({ readState, readErrors = [], listCount = 3 } = {}) =>
   readState !== 'ready' ? 'loading' : !readErrors.length ? 'ready' : readErrors.length >= listCount ? 'unread' : 'partial'
+
+// A read where every list failed is not a read. loadAll used to call the screen ready whatever came back, so a
+// dashboard whose three lists all errored printed a funnel of zeros over nothing (main, 23 Dec).
+export const allPagesUnread = results =>
+  Array.isArray(results) && results.length > 0 && results.every(ok => ok === false)

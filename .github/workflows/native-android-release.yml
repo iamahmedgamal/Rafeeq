@@ -149,54 +149,6 @@ jobs:
           echo "store=$store" >> "$GITHUB_OUTPUT"
           echo "Keystore certificate matches the published app."
 
-      - name: Unit tests (a red suite stops the job here)
-        working-directory: native
-        run: gradle :app:testWebsiteDebugUnitTest --stacktrace
-
-      - name: Count the tests that ran
-        working-directory: native
-        run: |
-          python3 - <<'PY'
-          import glob, xml.etree.ElementTree as ET
-          tests = failures = errors = skipped = 0
-          files = glob.glob("app/build/test-results/testWebsiteDebugUnitTest/*.xml")
-          for f in files:
-              r = ET.parse(f).getroot()
-              tests += int(r.get("tests", 0)); failures += int(r.get("failures", 0))
-              errors += int(r.get("errors", 0)); skipped += int(r.get("skipped", 0))
-          line = f"tests={tests} failures={failures} errors={errors} skipped={skipped} files={len(files)}"
-          print(line)
-          open("/tmp/test-count.txt", "w").write(line + "\n")
-          PY
-          cat /tmp/test-count.txt >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload the unit test report
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: native-unit-test-report-${{ github.run_number }}
-          path: native/app/build/reports/tests/testWebsiteDebugUnitTest
-          if-no-files-found: ignore
-          retention-days: 14
-
-      # Gradle builds the release variant unsigned: the app declares no signingConfig, and the injected-signing
-      # properties that the Capacitor project uses did not take effect here (the APK came out unsigned and the
-      # check below refused it). So the APK is signed where the signature is actually made - apksigner, with the
-      # same key, after alignment - instead of depending on a Gradle property the project does not read.
-      # The two channels are the same app with two promises: the website build sells through the manual route and
-      # updates itself, the Play build sells only through Play. Building one is not evidence about the other, so the
-      # channel is an input and the variant name comes from it.
-      - name: Assemble the release APK for the chosen channel
-        working-directory: native
-        env:
-          VARIANT: ${{ inputs.variant }}
-        run: |
-          set -euo pipefail
-          case "$VARIANT" in
-            play) gradle :app:assemblePlayRelease --stacktrace ;;
-            *) gradle :app:assembleWebsiteRelease --stacktrace ;;
-          esac
-
       # A build number that has already been published is not a build: an APK with the same versionCode as the one
       # on a phone is never offered as an update, so the work ships and reaches nobody. 458 went out on 18 and again
       # on 19 December for exactly that reason (main, 19 Dec). This refuses the repeat before anything is signed.
@@ -222,6 +174,69 @@ jobs:
             echo "::error::versionCode $code is not ahead of the published build $published. Bump it: a repeated number never reaches anyone who already installed the app."
             exit 1
           fi
+
+      # The channel being released is the one whose tests have to pass: the Play build is the same code with
+      # PLAY_BUILD=true, so a website-only suite shipped the Play variant untested (main, 23 Dec).
+      - name: Unit tests (a red suite stops the job here)
+        working-directory: native
+        env:
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          case "${VARIANT:-website}" in
+            play) task=:app:testPlayDebugUnitTest ;;
+            *) task=:app:testWebsiteDebugUnitTest ;;
+          esac
+          gradle "$task" --stacktrace
+
+      - name: Count the tests that ran
+        working-directory: native
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          tests = failures = errors = skipped = 0
+          files = sorted(glob.glob("app/build/test-results/test*UnitTest/*.xml"))
+          for f in files:
+              r = ET.parse(f).getroot()
+              tests += int(r.get("tests", 0)); failures += int(r.get("failures", 0))
+              errors += int(r.get("errors", 0)); skipped += int(r.get("skipped", 0))
+          line = f"tests={tests} failures={failures} errors={errors} skipped={skipped} files={len(files)}"
+          print(line)
+          # No XML means the task name and the variant drifted apart, not that there are no tests: a count of zero
+          # used to print here as if the suite had run and passed (main, 23 Dec).
+          if not files:
+              print("::error::the unit-test task produced no result XML - the task name and the variant no longer match")
+              raise SystemExit(1)
+          open("/tmp/test-count.txt", "w").write(line + "\n")
+          PY
+          cat /tmp/test-count.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the unit test report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: native-unit-test-report-${{ github.run_number }}
+          path: native/app/build/reports/tests/test*UnitTest
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # Gradle builds the release variant unsigned: the app declares no signingConfig, and the injected-signing
+      # properties that the Capacitor project uses did not take effect here (the APK came out unsigned and the
+      # check below refused it). So the APK is signed where the signature is actually made - apksigner, with the
+      # same key, after alignment - instead of depending on a Gradle property the project does not read.
+      # The two channels are the same app with two promises: the website build sells through the manual route and
+      # updates itself, the Play build sells only through Play. Building one is not evidence about the other, so the
+      # channel is an input and the variant name comes from it.
+      - name: Assemble the release APK for the chosen channel
+        working-directory: native
+        env:
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          case "$VARIANT" in
+            play) gradle :app:assemblePlayRelease --stacktrace ;;
+            *) gradle :app:assembleWebsiteRelease --stacktrace ;;
+          esac
 
       - name: Sign the APK with the published key, then verify the certificate
         id: apk

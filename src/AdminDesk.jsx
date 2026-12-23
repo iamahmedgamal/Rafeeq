@@ -127,7 +127,14 @@ export default function AdminDesk({onOpenUser,lang='ar'}){
     try{const current=await getDocFromServer(doc(db,'tickets',id));if(!current.exists()){setRawRows(previous=>previous.filter(row=>row.id!==id));setMsg(at('التذكرة مش موجودة على الخادم.'));return}setRawRows(previous=>previous.some(row=>row.id===id)?previous.map(row=>row.id===id?{...current.data(),id}:row):[...previous,{...current.data(),id}]);setSel(id);setDraft('');setMsg('')}
     catch{setMsg(at('التذكرة ما اتفتحتش من الخادم. جرّب تاني.'))}finally{lock.current=false;setBusy(false)}
   }
-  const proposeReply=()=>{if(!cur||busy||!draft.trim())return;setReplyError('');setReplyReview({ticketId:cur.id,uid:cur.uid||'',status:cur.status||'open',name:cur.name||cur.email||at('زائر'),text:draft.trim()})}
+  // The review carries its own id because the notification's idempotency key is built from it. Without one, every
+  // reply sent «reply-undefined»: the second reply to anyone was treated as a duplicate of the first and its
+  // notification was dropped without a word (main, 23 Dec).
+  const proposeReply=()=>{
+    if(!cur||busy||!draft.trim())return
+    setReplyError('')
+    setReplyReview({id:globalThis.crypto?.randomUUID?.()||`${cur.id}-${Date.now()}`,ticketId:cur.id,uid:cur.uid||'',status:cur.status||'open',name:cur.name||cur.email||at('زائر'),text:draft.trim()})
+  }
   const send=()=>{
     const approved=replyReview
     if(!approved||replyError||approved.ticketId!==cur?.id)return

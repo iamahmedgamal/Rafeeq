@@ -42,6 +42,8 @@ export const ADMIN_EN_FARES_SUGGESTIONS = {
   'تعذّر تحميل الطابور. راجع الصلاحيات والاتصال.': 'Could not load queue. Check permissions and connection.',
   'اكتب مصدر القبول (رابط أو وثيقة) قبل ما تقبل.': 'Write acceptance source (link or document) before accepting.',
   'اكتب سبب الرفض.': 'Write rejection reason.',
+  // The same prompt covers a refund, an activation and a test flag, so it no longer says "rejection" (main, 23 Dec).
+  'اكتب سبب التعديل (3 حروف على الأقل).': 'Write the reason for the change (3 characters at least).',
   'قبول الاقتراح وتسجيل {n} نقطة لصاحبه وإرسال رسالة له؟': 'Accept suggestion, record {n} points for its owner and send them a message?',
   'قبول الاقتراح وتسجيل نقاطه من إعدادات الخادم وإرسال رسالة له؟': 'Accept suggestion, record its points from server settings and send them a message?',
   'القرار ما اتحفظش.': 'Decision was not saved.',

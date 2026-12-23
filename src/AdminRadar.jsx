@@ -4,7 +4,7 @@ import {radarQueuePayload} from './admin/radarQueuePayload'
 import {assertReviewedRadarQueue,RADAR_QUEUE_DESTINATIONS} from './admin/radarQueueReview'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import {RADAR_LISTS,mergeRadarPage,radarPageResult} from './admin/radarPages'
-import {funnelReadState,pageReadState} from './admin/radarReadState'
+import {allPagesUnread,funnelReadState,pageReadState} from './admin/radarReadState'
 import { invalidateRefCache } from './utils/refCache'
 import { afterRefChange } from './admin/packAutoPublish'
 import { sharedTopics } from './utils/radarTopics'
@@ -94,17 +94,20 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
       pageRefs.current[name]={cursor:next.cursor,more:next.more,scope}
       setPageState(old=>({...old,[name]:{state:'ready',more:next.more,scope,count:append?(old[name]?.count||0)+next.rows.length:next.rows.length}}))
       setReadErrors(old=>old.filter(label=>label!==config.label))
+      return true
     }catch{
       if(generation!==pageGeneration.current)return
       setPageState(old=>({...old,[name]:{...old[name],state:'error'}}))
       setReadErrors(old=>[...new Set([...old,config.label])])
+      return false
     }finally{pageLocks.current[name]=false}
   }
   const loadAll=async()=>{
     if(Object.values(pageLocks.current).some(Boolean)||queueReview)return
     setReadState('loading')
-    await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
-    setReadState('ready')
+    const results=await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
+    // "ready" over a read where every list failed says the screen has data it does not have.
+    setReadState(allPagesUnread(results)?'error':'ready')
   }
   const pageControls=name=><div className="space-y-2 text-xs" data-testid={'radar-page-'+name}>
     <div role="status">{(()=>{const st=pageReadState(pageState[name]);return st==='counted'?<>{at('محمّل')} <bdi className="rf-num">{pageState[name].count||0}</bdi> {at('سجل: {label}.',{label:at(RADAR_LISTS[name].label)})}</>:<>{st==='loading'?at('جاري قراءة'):at('لسه ما اتقراش')}: {at('{label}، فمفيش عدد محمّل.',{label:at(RADAR_LISTS[name].label)})}</>})()} <details className="inline"><summary className="inline-flex min-h-11 cursor-pointer items-center px-1 font-bold underline sm:min-h-9">{at('تفاصيل القراءة')}</summary> {(pageState[name]?.scope||'dated')==='all'?at('كل الهويات، بما فيها بلا تاريخ، بترتيب الهوية مش الأحدث.'):at('المرتب بالتاريخ فقط، السجلات بلا تاريخ مش ضمن القراءة دي.')} {at('مش إجمالي التاريخ ولا لقطة ثابتة.')}</details></div>
@@ -472,7 +475,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
 
         <div className="space-y-2">
           <h3 className="text-xs font-bold text-slate-500">{at('قائمة الانتظار للمراجعة والاعتماد')} {(()=>{const st=pageReadState(pageState.radarQueue);return st==='counted'?at('({visible} من {loaded} محمّل في القسم ده)',{visible:visibleQueue.length,loaded:queue.length}):st==='loading'?at('(جاري قراءة القائمة، فمفيش عدد)'):at('(القائمة لسه ما اتقرتش، فمفيش عدد)')})()}</h3>
-          {(()=>{const groups=sharedTopics(visibleQueue);if(!groups.length)return null;return <div className="rounded-xl border border-brand/30 bg-mint-wash/40 p-2 dark:bg-night"><p className="text-xs font-bold">{at('مواضيع فيها أكتر من مصدر: قرار واحد لكل موضوع')}</p>{groups.map(group=><div key={group.key} className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="min-w-0 break-words">{at('{label} · {count} مصدر',{label:group.label,count:group.items.length})}</span><button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={()=>setTopicReview(group)} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">{at('اعتماد الموضوع كله')}</button></div>)}</div>})()}
+          {(()=>{const groups=sharedTopics(visibleQueue);if(!groups.length)return null;return <div className="rounded-xl border border-brand/30 bg-mint-wash/40 p-2 dark:bg-night"><p className="text-xs font-bold">{at('مواضيع فيها أكتر من مصدر: قرار واحد لكل موضوع')}</p>{groups.map(group=><div key={group.key} className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="min-w-0 break-words">{at('{label} · {count} مصدر',{label:group.label,count:group.items.length})}</span><button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(group.items.some(item=>item.mode==='tips')&&!canPublishTips)} onClick={()=>setTopicReview(group)} title={group.items.some(item=>item.mode==='tips')&&!canPublishTips?at('النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».'):undefined} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">{at('اعتماد الموضوع كله')}</button></div>)}</div>})()}
           {pageControls('radarQueue')}{visibleQueue.map(item => (
             <div key={item.id} className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-200 p-3 text-xs dark:border-night-line">
               <div className="min-w-0 flex-1 space-y-1">

@@ -301,7 +301,9 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
   const updatePaymentStatus = async (reqItem, patch) => {
     if (reviewLock.current) return
     const reason = window.prompt(at('سبب تعديل حالة الطلب:'), patch.isTest !== undefined ? at('تصنيف طلب تجريبي/حقيقي') : at('تحديث حالة الدفع'))
-    if (!reason || reason.trim().length < 3) { setMsg(at('اكتب سبب الرفض.')); return }
+    // This runs for every status change, not only a rejection: a refund, an activation and a test flag all asked for
+    // «اكتب سبب الرفض», which reads as the wrong instruction on three of the four.
+    if (!reason || reason.trim().length < 3) { setMsg(at('اكتب سبب التعديل (3 حروف على الأقل).')); return }
     const expectedPayment=paymentStatusSnapshot(reqItem)
     if(!window.confirm(paymentStatusReview(reqItem,patch,reason.trim(),lang)))return
     reviewLock.current = true
@@ -507,6 +509,9 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         </div>
         <div><label className={lbl}>{at('تعليمات الدفع للمستخدم')}</label><input aria-label={at('تعليمات الدفع للمستخدم')} className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
         <div><label className={lbl}>{at('سبب التغيير (بيتسجل في سجل التدقيق)')}</label><input aria-label={at('سبب التغيير (بيتسجل في سجل التدقيق)')} className={inp} value={pricingReason} maxLength={300} onChange={e=>setPricingReason(e.target.value)} placeholder={at('مثال: تصحيح قص — المخزّن 89، المعتمد 89.99')} /></div>
+        {/* The refusal used to go only into the confirmation modal, which is not open yet when the form itself is
+            refused: the save did nothing and said nothing. */}
+        {pricingError&&!pricingReview&&<p role="alert" className="text-sm font-bold text-rose-700 dark:text-rose-300">{pricingError}</p>}
         <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?at('جاري الحفظ…'):at('مراجعة إعدادات الأسعار')}</Button>
         {pricingLoad==='loading'&&<p role="status" className="text-sm">{at('جاري تحميل إعدادات الأسعار…')}</p>}
         {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{at('إعدادات الأسعار ما اتحمّلتش.')}<Button size="sm" onClick={reloadPricing}>{at('حاول تاني')}</Button></p>}

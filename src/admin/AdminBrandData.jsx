@@ -112,7 +112,7 @@ export default function AdminBrandData({ kind, lang = 'ar' }) {
               </div>
               {editing === row.brand ? (
                 <div className="mt-1">
-                  <Field label={isAliases ? at('المرادفات، بينهم ·') : at('الملفات والمصدر، بينهم · (فاتح · غامق · المصدر)')}>
+                  <Field label={isAliases ? at('المرادفات، بينهم ·') : at('الملفات والمصدر، بينهم · (الملف الأساسي · فاتح · غامق · المصدر)')}>
                     <input className={inputCls} dir={isAliases ? 'auto' : 'ltr'} value={draft} onChange={e => setDraft(e.target.value)} />
                   </Field>
                   <div className="mt-1 flex gap-2">
