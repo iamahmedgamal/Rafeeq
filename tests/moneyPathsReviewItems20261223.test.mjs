@@ -81,6 +81,10 @@ test('a purchase with no account id is logged, not refused, until the app sends 
   // on every purchase, and the check tightens once the app sends it.
   assert.match(promo, /console\.warn\('\[play\] purchase arrived with no obfuscatedExternalAccountId'/, 'the absence is not recorded')
   assert.match(promo, /if \(!ent\.accountId\) \{/, 'the absence is not detected')
+  // The purchase token is a secret: it never goes into a log line, only a short hash of it does.
+  assert.doesNotMatch(promo, /token: tokId/, 'the purchase token is written to the log')
+  assert.match(promo, /tokenFingerprint: fingerprint/, 'the log line cannot be tied to a purchase')
+  assert.match(promo, /createHash\('sha256'\)\.update\(tokId\)\.digest\('hex'\)\.slice\(0, 8\)/, 'the fingerprint is not a short hash of the token')
   assert.match(promo, /mayClaimPlayToken\(\{ tokenOwner, accountId: ent\.accountId, uid: user\.uid \}\)/, 'the token-owner check was removed')
   // The dashboard's refund and undo controls follow the same flag as activation.
   const admin = read('src/AdminPromos.jsx')

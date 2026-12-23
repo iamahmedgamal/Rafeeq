@@ -1,7 +1,7 @@
 import {paymentStatusMatches} from '../src/admin/paymentStatusReview.js'
 import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, carriedTerm, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, isSupersededPurchase, mergedExpiry, playTokenId, termAfterRevoke } from '../server/_playVerify.js'
 import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_DATA_URL_CHARS } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
@@ -322,7 +322,10 @@ export default async function handler(req, res) {
       // measured before the check is tightened - refusing the absence now would break people who are paying (decision,
       // 23 Dec 2026: implement, do not remove).
       if (!ent.accountId) {
-        console.warn('[play] purchase arrived with no obfuscatedExternalAccountId', { uid: user.uid, productId: ent.productId, token: tokId })
+        // A purchase token is a secret: anyone holding it can claim the subscription. The line names the purchase by a
+        // short hash so it can still be tied to a record, and never by the token itself (23 Dec 2026).
+        const fingerprint = createHash('sha256').update(tokId).digest('hex').slice(0, 8)
+        console.warn('[play] purchase arrived with no obfuscatedExternalAccountId', { uid: user.uid, productId: ent.productId, tokenFingerprint: fingerprint })
       }
       if (!mayClaimPlayToken({ tokenOwner, accountId: ent.accountId, uid: user.uid })) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       // An upgrade, downgrade or resubscribe issues a new token linked to the one it replaces. The link is the
