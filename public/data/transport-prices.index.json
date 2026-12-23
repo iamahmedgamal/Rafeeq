@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-23T01:39:39.767Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 1244,
-     "total": 1244,
+     "rows": 1299,
+     "total": 1299,
      "origins": [
       {
        "origin": "المطار",
@@ -1318,6 +1318,41 @@
        "rows": 15,
        "operator": "Go Bus",
        "sha256": "0d2f67334bf3a40048bf8107ec629b9cb5067f94f52b756ce4e695b269b691a2"
+      },
+      {
+       "origin": "نزهة بيتش _ راس سدر",
+       "file": "bus-1224-go-bus-40.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "d4b5063cd9f3630c6d30c4d5b2e0c0d9349cc34ce52dd25e5be0b6fdcab995c2"
+      },
+      {
+       "origin": "دهب",
+       "file": "bus-1224-go-bus-41.json",
+       "rows": 31,
+       "operator": "Go Bus",
+       "sha256": "b15b70874d0a71d62c64d826e873535289f58ed56294ff78f8e074d42a19119a"
+      },
+      {
+       "origin": "نويبع",
+       "file": "bus-1224-go-bus-42.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "e1ff5e0267f01ed07eddb426a20e74518cc48eb9b3e4de5a7da181dcfae2808f"
+      },
+      {
+       "origin": "المنيا",
+       "file": "bus-1224-go-bus-43.json",
+       "rows": 9,
+       "operator": "Go Bus",
+       "sha256": "363f085adc44f1ffb5c02d68e0174454b138c924fd930d3538d31cc9792a0d58"
+      },
+      {
+       "origin": "طابا هايتس",
+       "file": "bus-1224-go-bus-44.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "9d7c3871f030a6612c568defc4f453c7b09df9dd6aa5a7ba70d1516209f8ed71"
       }
      ]
     }
@@ -1653,7 +1688,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 836,
+     "rows": 891,
      "at": "2026-12-23T01:39:39.766Z",
      "done": false
     }
@@ -2197,7 +2232,7 @@
    "2026-12-23",
    "2026-12-24"
   ],
-  "total": 2661,
+  "total": 2716,
   "sets": {
    "2026-12-23": {
     "travelDate": "2026-12-23",
@@ -2922,8 +2957,8 @@
     "readStartedAt": "2026-12-23T01:39:39.767Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 1244,
-    "total": 1244,
+    "rows": 1299,
+    "total": 1299,
     "origins": [
      {
       "origin": "المطار",
@@ -3484,6 +3519,41 @@
       "rows": 15,
       "operator": "Go Bus",
       "sha256": "0d2f67334bf3a40048bf8107ec629b9cb5067f94f52b756ce4e695b269b691a2"
+     },
+     {
+      "origin": "نزهة بيتش _ راس سدر",
+      "file": "bus-1224-go-bus-40.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "d4b5063cd9f3630c6d30c4d5b2e0c0d9349cc34ce52dd25e5be0b6fdcab995c2"
+     },
+     {
+      "origin": "دهب",
+      "file": "bus-1224-go-bus-41.json",
+      "rows": 31,
+      "operator": "Go Bus",
+      "sha256": "b15b70874d0a71d62c64d826e873535289f58ed56294ff78f8e074d42a19119a"
+     },
+     {
+      "origin": "نويبع",
+      "file": "bus-1224-go-bus-42.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "e1ff5e0267f01ed07eddb426a20e74518cc48eb9b3e4de5a7da181dcfae2808f"
+     },
+     {
+      "origin": "المنيا",
+      "file": "bus-1224-go-bus-43.json",
+      "rows": 9,
+      "operator": "Go Bus",
+      "sha256": "363f085adc44f1ffb5c02d68e0174454b138c924fd930d3538d31cc9792a0d58"
+     },
+     {
+      "origin": "طابا هايتس",
+      "file": "bus-1224-go-bus-44.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "9d7c3871f030a6612c568defc4f453c7b09df9dd6aa5a7ba70d1516209f8ed71"
      }
     ]
    }
