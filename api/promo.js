@@ -323,6 +323,9 @@ export default async function handler(req, res) {
       // bites once a client starts sending it. When it does arrive, mayClaimPlayToken compares it to the raw uid, not a
       // hash. The absence is logged on every purchase so the real coverage can be measured before the check is tightened;
       // refusing the absence now would break people who are paying (decision, 23 Dec 2026: implement, do not remove).
+      // The native repo's fix/claude-pass branch (414 commits ahead of main, 23 Dec 2026) already sends it: PlayBilling.kt
+      // sets setObfuscatedAccountId(obfuscatedAccountId) and ProPaywall passes the raw uid, so the value starts arriving
+      // when that branch ships - not never.
       if (!ent.accountId) {
         // A purchase token is a secret: anyone holding it can claim the subscription. The line names the purchase by a
         // short hash so it can still be tied to a record, and never by the token itself (23 Dec 2026).
