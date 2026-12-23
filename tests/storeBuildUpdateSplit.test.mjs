@@ -19,12 +19,14 @@ test('the flag is read from the build, once, in its own module', () => {
 test('the store build is off: no check, no install, no OTA, and the link goes to the listing', () => {
   const guards = updater.match(/if \(STORE_BUILD\) return/g) || []
   assert.equal(guards.length, 3, 'checkForAppUpdate, applyOtaOrStoreUpdate and downloadAndInstallApk are each guarded')
-  assert.ok(updater.includes('const target = STORE_BUILD ? PLAY_LISTING_URL : url'), 'the opener follows the build')
+  // 23 Dec 2026: the store build no longer opens a store address of its own - it opens the listing it was handed, and
+  // only when that is Rafeeq's listing. The rule this line holds is the same: a Play install never opens a download.
+  assert.ok(updater.includes("const target = STORE_BUILD ? (isRafeeqPlayListing(url) ? url : '') : url"), 'the opener follows the build, and checks the address')
 })
 
 test('the app shows the update row and the prompt only where an update can be installed', () => {
   assert.ok(app.includes('{!STORE_BUILD&&<PfRow icon={RefreshCw}'), 'the profile row is APK-only')
-  assert.ok(app.includes('if(STORE_BUILD){openUpdateInBrowser(PLAY_LISTING_URL);return}'), 'the blocking screen sends the store build to the listing')
+  assert.ok(app.includes('if(STORE_BUILD){if(!openUpdateInBrowser(playListing))setNotice(storeUpdateNote);return}'), 'the blocking screen sends the store build to the published listing, and says so when there is none')
   assert.ok(app.includes('appUpdate.mode===\'optional\''), 'the APK build still offers the update')
 })
 

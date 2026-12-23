@@ -1,5 +1,6 @@
 import { isValidHttpsUrl, isValidIsoDate } from '../utils/dataValidation.js'
 import { siteTextForLang } from '../utils/siteMarketingGuard.js'
+import { isRafeeqPlayListing, publishedPlayListing } from '../utils/playListing.js'
 
 export function verifiedGuideFees(service) {
   return (Array.isArray(service?.fees) ? service.fees : []).filter(fee =>
@@ -12,12 +13,9 @@ export const LANDING_COPY_KEYS = ['landingTitle', 'landingSubtitle', 'landingCta
 
 const clean = text => typeof text === 'string' ? text.trim() : ''
 
-export function isRafeeqPlayLink(value) {
-  if (!isValidHttpsUrl(value)) return false
-  const url = new URL(value)
-  return url.origin === 'https://play.google.com' && url.pathname === '/store/apps/details' &&
-    url.searchParams.getAll('id').length === 1 && url.searchParams.get('id') === 'eg.rafeeq.app'
-}
+// One check for the whole repo (src/utils/playListing.js): the site is not allowed a second opinion about what counts
+// as Rafeeq's listing, and neither is the app.
+export const isRafeeqPlayLink = isRafeeqPlayListing
 
 // Ahmed 2026-12-17: no prices and no paid tier on the public site; the visitor
 // discovers it inside the app. Nothing here resolves plan prices any more.
@@ -47,7 +45,7 @@ export function resolveLandingSettings(config, lang, fallbackApk) {
   return {
     copy, customFaqs,
     showMockups: true,
-    playStoreUrl: config.playStoreEnabled !== false && isRafeeqPlayLink(config.playStoreUrl) ? config.playStoreUrl : '',
+    playStoreUrl: publishedPlayListing(config),
     apkUrl: [config.apkUrl, fallbackApk].find(isValidHttpsUrl)
   }
 }

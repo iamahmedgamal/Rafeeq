@@ -41,6 +41,7 @@ function proStatusOf(sub,lang='ar'){
 import { recentPresenceCount } from './admin/analytics'
 import { customTagText, customTagPatch } from './admin/userProfileEditor'
 import { validAvatarImage } from './utils/cosmetics'
+import { PLAY_LISTING_URL } from './utils/playListing'
 import { Button, Card, DataTable, Field, PageHeader, Segmented } from './admin/ui'
 import { PREVIEW_READONLY } from './previewReadonly'
 import { LANDING_COPY_KEYS } from './site/settings'
@@ -1476,7 +1477,7 @@ function AdminSession({s}){
               <fieldset disabled={!settingsReady} className="min-w-0 space-y-3">
               {setSub==='app'&&<div className="space-y-3">
               <div><label className="mb-1 block text-xs font-bold">{at(at('رابط تحميل الـ APK المباشر (GitHub Releases)'))}</label><input aria-label={at(at('رابط تحميل الـ APK المباشر (GitHub Releases)'))} className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
-              <div><label className="mb-1 block text-xs font-bold">{at(at('رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)'))}</label><input aria-label={at(at('رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)'))} className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
+              <div><label className="mb-1 block text-xs font-bold">{at(at('رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)'))}</label><input aria-label={at(at('رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)'))} className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder={PLAY_LISTING_URL}/></div>
               <div><label className="mb-1 block text-xs font-bold">{at(at('رسالة تنبيه عامة أعلى التطبيق (اختياري)'))}</label><input aria-label={at(at('رسالة تنبيه عامة أعلى التطبيق (اختياري)'))} className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder={at('اتركه فارغاً لإخفاء التنبيه')}/></div>
               <p className="text-xs font-bold text-brand">{at('بناء اللوحة اللي بتقرا منها:')} v{APP_VERSION} (Build {APP_BUILD})</p>
               <p className="text-xs">{publishedRelease?<>{at('آخر بناء منشور (من release API):')} <bdi dir="ltr">{publishedRelease.version?`v${publishedRelease.version}`:at('رقم الإصدار لسه ما اتقرأش')} · Build {publishedRelease.build}</bdi>{latestBuild!==''&&Number(latestBuild)!==publishedRelease.build&&<>{at('· المخزّن')} <bdi dir="ltr">{latestBuild}</bdi> {at('متأخر عنه')}</>}</>:at(publishedReleaseState==='error'?'آخر بناء منشور: تعذّرت قراءته دلوقتي، فالرقم المخزّن هو اللي بيتحسب':'آخر بناء منشور: لسه ما اتقرأش')}</p>{/* src/utils/releases.js decides the update UI: remote.build comes from the release manifest the app reads, and

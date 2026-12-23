@@ -65,7 +65,8 @@ import NotificationHealth from './components/NotificationHealth'
 import { failureText } from './utils/failureText'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,tripFeeRows,feeShareLine} from './utils/fees'
-import {PLAY_LISTING_URL,UPDATE_FALLBACK_URL,decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
+import {UPDATE_FALLBACK_URL,decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
+import {publishedPlayListing} from './utils/playListing'
 import SourcesPage from './components/SourcesPage'
 import PfPage from './components/PfPage'
 import IndependenceBanner from './components/IndependenceBanner'
@@ -1655,6 +1656,10 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
   const effectiveTheme=preferredTheme&&(!preferredThemeIsPaid||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
   useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
   const {lang,setLang,t}=useAppLang()
+  // The Play listing every update screen may open, or '' - the published settings decide, and a store address in the
+  // code is not a fallback (23 Dec 2026: the listing answers 404, so a hardcoded one is a dead button).
+  const playListing=publishedPlayListing(remoteCfg)
+  const storeUpdateNote=lang==='en'?'The next version installs from Google Play. That listing is not public yet, so there is nothing to open.':'الإصدار الجاي بيتنزّل من جوجل بلاي. الصفحة لسه مش متاحة، فمفيش حاجة تتفتح دلوقتي.'
   const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
@@ -2281,7 +2286,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
         <div className="min-w-0"><p className="text-[13px] font-bold text-nile dark:text-white">{lang==='en'?'Update available':'فيه تحديث جديد'} <span className="font-medium text-slate-500 rf-num" dir="ltr">v{appUpdate.version}</span></p><p className="text-xs text-slate-500 dark:text-slate-400">{lang==='en'?'Optional — install whenever you like.':'اختياري، نزّله وقت ما تحب.'}</p></div>
         <div className="flex shrink-0 gap-1.5">
           <button onClick={()=>{ls.set('rfq_upd_dismissed',String(appUpdate.build||0));setAppUpdate(null)}} className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-500">{lang==='en'?'Later':'بعدين'}</button>
-          <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="shrink-0 whitespace-nowrap rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
+          <button disabled={updPct!==null} onClick={async()=>{if(STORE_BUILD){if(!openUpdateInBrowser(playListing))setNotice(storeUpdateNote);return}setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="shrink-0 whitespace-nowrap rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{updPct!==null?`${updPct}%`:(lang==='en'?'Update':'حدّث')}</button>
         </div>
       </div>
       {updPct!==null&&<div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full bg-brand transition-all" style={{width:updPct+'%'}}/></div>}
@@ -2292,7 +2297,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
         <h2 className="mt-3 text-lg font-bold text-nile dark:text-white">{lang==='en'?'Please update Rafeeq':'محتاج تحدّث رفيق'}</h2>
         <p className="mt-1.5 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{lang==='en'?'This version is no longer supported. The update keeps your data.':'النسخة دي مبقتش مدعومة. التحديث بيحافظ على بياناتك كلها.'}</p>
         <ul className="mt-3 space-y-1 text-start text-[13px] text-ink dark:text-slate-200">{releaseNotes(remoteCfg,appUpdate,lang).slice(0,4).map((n,i)=><li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
-        <button disabled={updPct!==null} onClick={async()=>{if(STORE_BUILD){openUpdateInBrowser(PLAY_LISTING_URL);return}if(!appUpdate?.apkUrl){openUpdateInBrowser(UPDATE_FALLBACK_URL);return}setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
+        <button disabled={updPct!==null||(STORE_BUILD&&!playListing)} onClick={async()=>{if(STORE_BUILD){if(!openUpdateInBrowser(playListing))setNotice(storeUpdateNote);return}if(!appUpdate?.apkUrl){openUpdateInBrowser(UPDATE_FALLBACK_URL);return}setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(STORE_BUILD&&!playListing?storeUpdateNote:(lang==='en'?'Update now':'حدّث دلوقتي'))}</button>
       </div>
     </div>}
     {whatsNew&&<div className="fixed inset-0 z-[65] flex items-end justify-center bg-night/50 sm:items-center" role="dialog" aria-modal="true" onClick={()=>setWhatsNew(false)}>
@@ -2420,7 +2425,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
           sheet for no reason; openPortal('ask') already opens the sheet through autoOpen, and the sheet covers the
           screen, so nothing is drawn behind it. Closing the sheet on this tab returns to the home screen instead of
           leaving a blank page under it (onClosed on the assistant host above). */}
-      <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile theme={theme} setTheme={setTheme} openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang} surface="profile"/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>{setTab('home');ls.set('rfq_last_tab','home');setPermsIntro(true)}} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
+      <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile theme={theme} setTheme={setTheme} openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy} playSettings={remoteCfg}/><RewardsCenter lang={lang} surface="profile"/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>{setTab('home');ls.set('rfq_last_tab','home');setPermsIntro(true)}} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </LazySection></div></ErrorBoundary>
     </main>

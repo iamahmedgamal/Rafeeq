@@ -1,5 +1,6 @@
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
 import { STORE_BUILD } from './buildFlavours.js'
+import { isRafeeqPlayListing } from './playListing.js'
 
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.11.4'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
@@ -111,10 +112,11 @@ export async function downloadAndInstallApk(update, onProgress) {
 }
 
 // The site build opens the APK it just checked; the store build must never point at a download outside the store, so
-// it opens the listing instead of whatever URL it was handed.
-export const PLAY_LISTING_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+// it opens only Rafeeq's own Play listing - and when the settings publish no listing there is nothing honest to open,
+// so it opens nothing and says so. A store address of its own is not a fallback: checked 23 Dec 2026, the listing
+// answers 404.
 export function openUpdateInBrowser(url) {
-  const target = STORE_BUILD ? PLAY_LISTING_URL : url
+  const target = STORE_BUILD ? (isRafeeqPlayListing(url) ? url : '') : url
   if (!target) return false
   try { window.open(target, '_blank', 'noopener,noreferrer'); return true } catch { return false }
 }

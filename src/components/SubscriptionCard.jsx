@@ -19,7 +19,8 @@ import { proComparisonRows, proBenefits, proDataNote, shouldShowPayment } from '
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
 import { IS_PLAY_BUILD } from '../utils/updater'
 import { OPEN_SUBSCRIPTION_EVENT, consumeOpenSubscription } from './ProUpsell'
-import { PLAY_STORE_URL, buyPlayPlan, isAndroidApp, loadPlayPlans, playProductIds, restorePlayPurchase } from '../utils/playBilling'
+import { buyPlayPlan, isAndroidApp, loadPlayPlans, playProductIds, restorePlayPurchase } from '../utils/playBilling'
+import { publishedPlayListing } from '../utils/playListing'
 import { duplicateProofText } from '../utils/paymentDuplicateText'
 import { pt } from '../utils/proTravelI18n.js'
 
@@ -124,8 +125,10 @@ function PaymentReply({ payment, lang }) {
   </form>
 }
 
-export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEFAULTS }) {
+export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEFAULTS, playSettings = null }) {
   const { isPro, inRenewalGrace, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
+  // The published Play listing, or '' - the same gate every other store link uses (utils/playListing.js).
+  const playListing = publishedPlayListing(playSettings)
   const autoOpenRef = useRef(false)
   const [expanded, setExpanded] = useState(() => {
     const auto = consumeOpenSubscription()
@@ -437,7 +440,13 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                 <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? pt('سنوي') : pt('شهري')} · {plan.priceString}</button>)}</div>
                 <button type="button" disabled={playBusy} onClick={playRestore} className="w-full rounded-xl bg-white py-2 text-xs font-bold text-slate-600 dark:bg-night-2 dark:text-slate-300">{pt('استرجاع اشتراكي')}</button>
                 <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{pt('الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.')}</p>
-              </> : <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 font-bold text-white"><ExternalLink size={13} />{pt('الاشتراك من تطبيق رفيق على جوجل بلاي')}</a>}
+              </> : playListing
+                // The Play listing is the only store address this card may hand out, and only while the settings
+                // publish it (23 Dec 2026: the listing answers 404). With none published the button says what is true
+                // and does nothing, instead of opening a page that does not exist.
+                ? <a href={playListing} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 font-bold text-white"><ExternalLink size={13} />{pt('الاشتراك من تطبيق رفيق على جوجل بلاي')}</a>
+                : <button type="button" disabled className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-xl bg-slate-200 px-3 py-2 font-bold text-slate-500 dark:bg-night-line dark:text-slate-400"><ExternalLink size={13} />{pt('الاشتراك من تطبيق رفيق على جوجل بلاي')}</button>}
+              {!onAndroid && !playListing && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{lang === 'en' ? "Subscription opens on Rafeeq's Google Play page, and that page is not public yet." : 'الاشتراك بيتفتح من صفحة رفيق على جوجل بلاي، والصفحة دي لسه مش متاحة.'}</p>}
               {playMsg && <p role="status" className="font-semibold text-brand">{playMsg}</p>}
             </section>
           </>}

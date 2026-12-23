@@ -3,7 +3,6 @@
 import { apiUrl } from './apiBase.js'
 
 export const PLAY_PLAN_IDS = Object.freeze({ monthly: 'rafeeq_pro_monthly', yearly: 'rafeeq_pro_yearly' })
-export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
 const TOKEN_KEY = 'rfq_play_token'
 const CHECK_KEY = 'rfq_play_checked'
 const DAY_MS = 86400000
