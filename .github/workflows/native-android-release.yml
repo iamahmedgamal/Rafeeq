@@ -233,6 +233,61 @@ jobs:
             exit 1
           fi
 
+      # main, 23 Dec: Play needs an AAB, and this workflow only ever built APKs. The bundle is built from the same
+      # checked-out commit and signed here, with the same keystore, and it is verified before it is kept: an AAB
+      # signed with a key that is not the published certificate is refused the same way a bad APK is.
+      - name: Build the Play bundle and sign it with the published key
+        id: aab
+        working-directory: native
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASS }}
+          STORE: ${{ steps.keystore.outputs.store }}
+          EXPECTED: ${{ inputs.expect_signer_sha256 }}
+        run: |
+          set -euo pipefail
+          gradle :app:bundlePlayRelease --stacktrace --no-daemon \
+            -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=512m" \
+            -Dkotlin.daemon.jvmargs=-Xmx2g \
+            -PrequireGoogleServices=true
+          built=$(ls app/build/outputs/bundle/playRelease/*.aab | head -1)
+          test -s "$built"
+          version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
+          build=$(sed -n "s/.*playVersionCode *= *\([0-9]*\).*/\1/p" app/build.gradle.kts | head -1)
+          build=$((build + 1))
+          out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}-play.aab"
+          cp "$built" "$out"
+          # A bundle is a JAR, so it is signed with jarsigner rather than apksigner.
+          jarsigner -keystore "$STORE" -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
+            -sigalg SHA256withRSA -digestalg SHA-256 "$out" "$KEY_ALIAS"
+          jarsigner -verify "$out"
+          keytool -printcert -jarfile "$out" > "$RUNNER_TEMP/aab-cert.txt"
+          cat "$RUNNER_TEMP/aab-cert.txt"
+          actual=$(grep -i 'SHA256:' "$RUNNER_TEMP/aab-cert.txt" | head -1 | sed 's/.*SHA256: *//' | tr -d ': ' | tr '[:upper:]' '[:lower:]')
+          if [ -z "$actual" ] || [ "$actual" != "$EXPECTED" ]; then
+            echo "::error::AAB signer is $actual, not the published $EXPECTED. Refusing to keep it."
+            exit 1
+          fi
+          sha256sum "$out" | tee "$out.sha256"
+          {
+            echo "path=$out"
+            echo "sha256=$(cut -d' ' -f1 "$out.sha256")"
+            echo "cert=$actual"
+            echo "version=$version"
+            echo "build=$build"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload the signed Play bundle
+        uses: actions/upload-artifact@v5
+        with:
+          name: rafeeq-play-aab-signed
+          path: |
+            ${{ steps.aab.outputs.path }}
+            ${{ steps.aab.outputs.path }}.sha256
+            ${{ runner.temp }}/aab-cert.txt
+          if-no-files-found: error
+
       - name: Sign the APK with the published key, then verify the certificate
         id: apk
         working-directory: native
