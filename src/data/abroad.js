@@ -2,7 +2,8 @@ export const ABROAD_META = {
   prayerApi: 'https://api.aladhan.com/v1/timingsByCity',
   source: 'وزارة الخارجية والهجرة وشؤون المصريين بالخارج (mfa.gov.eg) · القنصليات الرسمية · AlAdhan API (api.aladhan.com) · منصة أبنائنا في الخارج',
   verifiedAt: '2026-11-15',
-  note: 'مواعيد العمل الرسمية قد تتغير في العطلات الرسمية للدولة المضيفة أو الأعياد المصرية. تأكد عبر موقع البعثة قبل التوجه.'
+  note: 'مواعيد العمل الرسمية قد تتغير في العطلات الرسمية للدولة المضيفة أو الأعياد المصرية. تأكد عبر موقع البعثة قبل التوجه.',
+  noteEn: 'Official working hours can change on the host country’s public holidays or Egyptian holidays. Confirm on the mission’s website before you go.',
 }
 
 export const CURRENCY_NAMES_AR = {

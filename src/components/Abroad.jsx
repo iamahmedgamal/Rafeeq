@@ -196,7 +196,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
 
         <div id="selected-embassy" role="region" aria-labelledby="embassy-selection" className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
           <h4 className="font-bold">{cur.country} · {cur.name}</h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400"><bdi dir="auto">{detail.address || cur.address}</bdi>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return !detail.address&&ck&&!/العنوان|الحي/.test(ck.supported||'')?' (العنوان لم يتأكد)':''})()}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400"><bdi dir="auto">{detail.address || cur.address}</bdi>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return !detail.address&&ck&&!/العنوان|الحي/.test(ck.supported||'')?(en?' (address not confirmed)':' (العنوان لم يتأكد)'):''})()}</p>
           <p data-testid="embassy-check-date" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('آخر مراجعة للبيانات', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT)}</bdi></p>
           {detailsOverride&&<p data-testid="embassy-details-source" className="rounded-xl border border-brand/20 p-2 text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('الحقول المعدّلة فقط:', lang)} {Object.keys(detail).map(key=>({address:trEn('العنوان', lang),phone:trEn('الهاتف', lang),hours:trEn('المواعيد', lang),url:trEn('الموقع', lang)}[key])).join('، ')}. {trEn('· اتقرا', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(detailsOverride.sourceDate)}</bdi>{trEn('. مش تأكيد لكل بيانات البعثة أو الإحداثيات، واتأكد قبل الزيارة.', lang)}</p>}
           {(()=>{const n=embassyNoteFor(appContent?.items,cur.cityEn);return n?<p data-testid="embassy-note" className="rounded-xl bg-white p-2 text-xs leading-5 text-slate-700 dark:bg-night-2 dark:text-slate-300">{n.patch.note} ({trEn('اتقرا', lang)} {arDate(n.sourceDate)}).</p>:null})()}
@@ -249,7 +249,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
       </div>
       </div>
       <p hidden={section==='currency'||section==='visas'} className="text-center text-xs text-slate-500 dark:text-slate-400">
-        {ABROAD_META.note}
+        {en ? ABROAD_META.noteEn : ABROAD_META.note}
       </p>
       {section==='embassies'&&<div className="space-y-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
           {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(!ck)return null;const t={matched:trEn('اتطابق مع المصدر', lang),partial:trEn('اتطابق جزئيًا', lang),conflict:trEn('مش محسوم', lang),unconfirmed:trEn('لم يتأكد من مصدر رسمي', lang)}[ck.status];return <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">{detailsOverride?trEn('مراجعة بيانات الدليل الأصلي: ', lang):''}{t} <span className="block pt-0.5">{trEn('دي مقارنة مصادر مش توثيق رسمي.', lang)}</span></p>})()}

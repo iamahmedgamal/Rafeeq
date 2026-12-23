@@ -273,6 +273,8 @@ export const EN_EMERGENCY = {
 }
 
 const EN_UI = {
+  "الأرقام دي منشورة بالعربي في المصدر، ومنقولة زي ما هي.": "These figures are published in Arabic at the source and are quoted as they are",
+  "مصدر مجتمعي غير رسمي — اتأكد من التشغيل قبل ما تتحرك": "Community source, not official — confirm with the operator before you travel",
   // An unknown arrival time and an unavailable rate are said, not dashed (Ahmed, 19 Dec 2026).
   'وقت الوصول مش معروف': 'arrival time unknown',
   'سعر الصرف مش متاح دلوقتي': 'the exchange rate is not available right now',

@@ -104,12 +104,14 @@ export function CompactBusRow({ row }) {
 // provenance line all said a piece of this, so on these rows they give way to it instead of stacking three greys on a
 // card. What the card says about the fare itself stays - that is about money, not about where the row came from.
 export const COMMUNITY_SOURCE_LINE = 'مصدر مجتمعي غير رسمي — اتأكد من التشغيل قبل ما تتحرك'
+// The same line in the reader's language: it is a warning the screen writes, not a quotation from a source.
+export const communitySourceLine = (lang = getSavedLang()) => trEn(COMMUNITY_SOURCE_LINE, lang)
 
 export function BusSourceTierLine({ row }) {
   if (!row || row.hidden === true || row.sourceTier !== 'community') return null
   return (
     <span data-testid="bus-community-source" className="mt-0.5 block text-xs font-normal leading-4 text-slate-500 dark:text-slate-400">
-      {COMMUNITY_SOURCE_LINE}
+      {communitySourceLine()}
     </span>
   )
 }

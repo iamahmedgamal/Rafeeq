@@ -1,4 +1,5 @@
 import { englishUiText } from '../utils/englishUiText.js'
+import { getSavedLang } from '../utils/i18nData'
 import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -86,8 +87,13 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
           list.push({
             id: 'vault-' + d.id,
             type: 'vault',
-            title: d.title || 'مستند في الخزنة',
-            sub: days < 0 ? 'منتهي الصلاحية — يُنصح بالتجديد' : `متبقي ${arabicCount(days, DAY_COUNT, { dropDigitForOneTwo: true })} على الانتهاء`,
+            // The document's own title is the person's; everything the screen says about it follows the reader.
+            title: d.title || englishUiText('مستند في الخزنة'),
+            sub: days < 0
+              ? englishUiText('منتهي الصلاحية — يُنصح بالتجديد')
+              : getSavedLang() === 'en'
+                ? `${days} ${days === 1 ? 'day' : 'days'} left`
+                : `متبقي ${arabicCount(days, DAY_COUNT, { dropDigitForOneTwo: true })} على الانتهاء`,
             urgent: days <= 14,
             target: 'vault'
           })
@@ -199,7 +205,13 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
             >
               <span className="flex items-center gap-2">
                 <Train size={15} className="text-brand" />
-                <span>{locBusy ? 'جاري تحديد أقرب محطة...' : nearestMetro ? `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم، إحداثيات المحطات تقريبية)` : 'تحديد أقرب محطة مترو لموقعي'}</span>
+                <span>{locBusy
+                  ? englishUiText('جاري تحديد أقرب محطة...')
+                  : nearestMetro
+                    ? (getSavedLang() === 'en'
+                        ? `Nearest station: ${nearestMetro.name} (${nearestMetro.dKm} km)`
+                        : `أقرب محطة: ${nearestMetro.name} (${nearestMetro.dKm} كم)`)
+                    : englishUiText('تحديد أقرب محطة مترو لموقعي')}</span>
               </span>
               <ChevronLeft size={15} className="text-slate-400" />
             </button>}

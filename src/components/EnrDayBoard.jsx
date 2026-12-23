@@ -308,7 +308,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
             <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand-ink dark:bg-mint/10 dark:text-mint">{trEn('قطار', lang)} <bdi dir="ltr">{train.no}</bdi></span>
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">
-            <span>{enrPlaceAr(fromNameValue)} ← {enrPlaceAr(toNameValue)}</span>
+            <span>{lang === 'en' ? (fromNameValue || '') : enrPlaceAr(fromNameValue)} ← {lang === 'en' ? (toNameValue || '') : enrPlaceAr(toNameValue)}</span>
             {durationAr(train.durationMin) && <><span aria-hidden="true">·</span><span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true"/>{durationAr(train.durationMin)}</span></>}
           </p>
           <TrainNoteRow note={trainNoteFor({ trainNotes }, train.no)}/>

@@ -135,8 +135,11 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <summary className="cursor-pointer select-none font-extrabold text-nile dark:text-mint">{trEn('أسعار تانية: الأنبوبة والإنترنت وتعريفة المياه', lang)}</summary>
       <div className="mt-2 space-y-3">
         {UTILITY_RATES.map(r=><div key={r.id}>
-          <p className="font-bold">{r.title}{r.state==='estimate'&&<span className="mr-1 rounded-md bg-amber-100 px-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('تقدير', lang)}</span>}</p>
-          <ul className="list-disc pr-4">{r.lines.map((l,i)=><li key={i}>{l}</li>)}</ul>
+          <p className="font-bold">{en ? (r.titleEn || r.title) : r.title}{r.state==='estimate'&&<span className="mr-1 rounded-md bg-amber-100 px-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('تقدير', lang)}</span>}</p>
+          {/* The figures are the source's own words, kept in Arabic rather than retyped: a number translated by hand is a
+              number nobody checked. In English mode the block says so once instead of printing Arabic with no explanation. */}
+          {en&&<p className="text-xs text-slate-500 dark:text-slate-400">{trEn('الأرقام دي منشورة بالعربي في المصدر، ومنقولة زي ما هي.', lang)}</p>}
+          <ul className="list-disc pr-4" dir={en ? 'rtl' : undefined}>{r.lines.map((l,i)=><li key={i}>{l}</li>)}</ul>
           <p className="text-slate-500 dark:text-slate-400">{r.note} {trEn('آخر مراجعة', lang)} <bdi dir="auto">{arDate(r.checkedAt)}</bdi>.{r.source&&<> </>}</p>
         </div>)}
       </div>

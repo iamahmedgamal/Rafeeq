@@ -8,6 +8,10 @@
 import { getSavedLang } from './i18nData.js'
 
 export const EN_COMMUNITY = {
+  "أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟": "Easiest way to get a replacement ID card from Giza?",
+  "أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟": "Which transit line is fastest from Maadi to Tahrir in the morning?",
+  "حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟": "Has anyone renewed a car licence without going to the traffic office?",
+
   " اتأكد من الاتصال بالنت.": " Check your connection.",
   " القراءة اترفضت (permission-denied). السبب مش مؤكد. المشاركات المحمّلة محفوظة؛ حاول تاني.": " Read access was denied (permission-denied). The cause is not confirmed. Loaded posts are kept; retry.",
   " حاول تاني.": " Try again.",

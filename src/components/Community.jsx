@@ -779,9 +779,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               happened when they did. They are quoted examples, so they are set as quoted text: a start rule,
               no fill, no radius, nothing that looks tappable. */}
           <ul className="space-y-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
-            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟</li>
-            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟</li>
-            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟</li>
+            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">{communityText(lang,'أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟')}</li>
+            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">{communityText(lang,'أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟')}</li>
+            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">{communityText(lang,'حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟')}</li>
           </ul>
             <p className="text-xs text-slate-500 dark:text-slate-400">{communityText(lang,'أمثلة فقط.')}</p>
           </section>
