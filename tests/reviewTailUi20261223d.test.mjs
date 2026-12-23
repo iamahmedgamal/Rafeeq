@@ -21,3 +21,10 @@ test('the Pro sheet uses the app’s modal contract', () => {
   // The hook runs before the early return, or it would be a conditional hook.
   assert.ok(pro.indexOf('const panel = useModal(') < pro.indexOf('if (!PRO_UPSELL_ENABLED || !open || isPro) return null'))
 })
+
+// Item 24: a failed office read had no retry anyone could see - closing and reopening the panel was the only way.
+test('a failed office read carries its own retry', () => {
+  const src = fs.readFileSync(new URL('../src/components/OfficesDirectory.jsx', import.meta.url), 'utf8')
+  assert.match(src, /onClick=\{\(\) => loadSlice\(false\)\}/)
+  assert.match(src, /trEn\('جرّب تاني', lang\)/)
+})

@@ -103,7 +103,11 @@ export default function OfficesDirectory({id,lang='ar'}){
   if(!cat)return null
   return <details data-testid="offices-directory" onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
     <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{trEn(CAT_LABEL[cat], lang)} · {trEn('باقي المحافظات (قائمة بدون خريطة)', lang)}</summary>
-    {state==='failed'&&<p role="alert" className="mt-2 text-amber-800 dark:text-amber-200">{tx('offices-load-error')}</p>}
+    {state==='failed'&&<p role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-amber-800 dark:text-amber-200">
+      <span>{tx('offices-load-error')}</span>
+      {/* Closing and reopening the panel retried, which nobody would guess: the sentence now carries the action it means. */}
+      <button type="button" onClick={() => loadSlice(false)} className="min-h-9 rounded-lg border border-amber-300 px-2 font-bold dark:border-amber-800">{trEn('جرّب تاني', lang)}</button>
+    </p>}
     {state==='loading'&&<p role="status" className="mt-2 text-slate-500">{tx('offices-loading')}</p>}
     {(state==='ready'||state==='failed')&&<div className="mt-2 space-y-2">
       <p className="leading-6 text-slate-500 dark:text-slate-400">{trEn('مكاتب مؤكدة من مصدر رسمي أو من مصدرين. مفيش لها موقع على الخريطة، وبعضها من غير مواعيد أو تليفون. راجع المكتب قبل ما تروح.', lang)}</p>
