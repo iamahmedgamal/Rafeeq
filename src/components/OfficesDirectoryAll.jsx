@@ -1,6 +1,6 @@
 import {useMemo,useState} from 'react'
 import {OFFICE_COUNTS,OFFICE_TOTAL} from '../data/officesIndex'
-import {publishedPoint} from '../utils/coordQuality'
+import {rowPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import {hasPublishedAddress,publishedAddressText} from '../utils/publishedAddress'
 import PlaceLocationQuality from './PlaceLocationQuality'
@@ -26,24 +26,29 @@ const ORDER=[
 const EXTRA_LABEL={health_teaching:'مستشفيات تعليمية',labour_training:'تدريب العمالة',moss:'التضامن الاجتماعي',rta:'الضرائب العقارية',police:'الشرطة',school:'مدارس (دليل المكاتب)',passport:'الجوازات',government:'جهات حكومية',ambulance:'الإسعاف',post:'البريد',labour_abroad:'العمل بالخارج',courts:'المحاكم',other:'أقسام تانية'}
 const PAGE=40
 
+// قسم من الملف القديم + الصفوف اللي المصدر الرسمي بينشر إحداثيها لنفس القسم، في قايمة واحدة.
+const withExtra=(base,cat)=>()=>Promise.all([base(),import('../data/offices/officialPlacesExtra.js')]).then(([m,x])=>({ROWS:[...m.ROWS,...x.ROWS.filter(r=>r.cat===cat)]}))
+
 // الصفوف بتتحمّل عند فتح القسم بس، ملف لوحده لكل قسم.
 const LOADERS={
-  labour:()=>import('../data/offices/labour.js'),insurance:()=>import('../data/offices/insurance.js'),
+  labour:()=>import('../data/offices/labour.js'),insurance:withExtra(()=>import('../data/offices/insurance.js'),'insurance'),
   notary:()=>import('../data/offices/notary.js'),health:()=>import('../data/offices/health.js'),
-  electricity:()=>import('../data/offices/electricity.js'),rta:()=>import('../data/offices/rta.js'),
-  water:()=>import('../data/offices/water.js'),directorate:()=>import('../data/offices/directorate.js'),
+  electricity:()=>import('../data/offices/electricity.js'),rta:withExtra(()=>import('../data/offices/rta.js'),'rta'),
+  water:withExtra(()=>import('../data/offices/water.js'),'water'),directorate:()=>import('../data/offices/directorate.js'),
   gas:()=>import('../data/offices/gas.js'),civil:()=>import('../data/offices/civil.js'),
   tax:()=>import('../data/offices/tax.js'),health_teaching:()=>import('../data/offices/health_teaching.js'),
   labour_training:()=>import('../data/offices/labour_training.js'),moss:()=>import('../data/offices/moss.js'),
   police:()=>import('../data/offices/police.js'),school:()=>import('../data/offices/school.js'),
-  passport:()=>import('../data/offices/passport.js'),traffic:()=>import('../data/offices/traffic.js'),government:()=>import('../data/offices/government.js'),
+  passport:()=>import('../data/offices/passport.js'),traffic:withExtra(()=>import('../data/offices/traffic.js'),'traffic'),government:()=>import('../data/offices/government.js'),
   ambulance:()=>import('../data/offices/ambulance.js'),post:()=>import('../data/offices/post.js'),
-  labour_abroad:()=>import('../data/offices/labour_abroad.js')
+  labour_abroad:()=>import('../data/offices/labour_abroad.js'),
+  // المحاكم قسم كامل جاي من ملف المصادر الرسمية، مالوش ملف قسم قديم.
+  courts:()=>import('../data/offices/officialPlacesExtra.js').then(m=>({ROWS:m.ROWS.filter(r=>r.cat==='courts')}))
 }
 
 function Row({r,lang}){
   const [warn,setWarn]=useState(false)
-  const point=publishedPoint(r.id)
+  const point=rowPoint(r)
   const pub=PUBLISHED_ADDRESSES[r.id]
   const address=r.address||publishedAddressText(pub)
   return <li data-testid="office-all-row" className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
@@ -84,7 +89,7 @@ export default function OfficesDirectoryAll({lang='ar'}){
     <div className="mt-2 space-y-1.5">
       {sections.map(s=>{
         const list=rows[s.cat]
-        const withPoint=list?list.filter(r=>publishedPoint(r.id)).length:null
+        const withPoint=list?list.filter(r=>rowPoint(r)).length:null
         return <details key={s.cat} data-testid={`office-section-${s.cat}`} open={open===s.cat} onToggle={e=>toggle(s.cat,e.currentTarget.open)} className="rounded-xl border border-slate-200/80 px-2.5 py-2 dark:border-night-line">
           <summary className="flex cursor-pointer items-center justify-between gap-2 font-bold text-nile dark:text-white"><span>{trEn(s.label,lang)}</span><bdi className="rf-num text-slate-500">{s.count}</bdi></summary>
           {open===s.cat&&<div className="mt-2">

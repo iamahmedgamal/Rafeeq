@@ -2,13 +2,14 @@
 export const OFFICE_COUNTS = {
   "ambulance": 14,
   "civil": 73,
+  "courts": 356,
   "directorate": 84,
   "electricity": 377,
   "gas": 33,
   "government": 5,
   "health": 649,
   "health_teaching": 13,
-  "insurance": 575,
+  "insurance": 884,
   "labour": 675,
   "labour_abroad": 9,
   "labour_training": 19,
@@ -17,10 +18,10 @@ export const OFFICE_COUNTS = {
   "passport": 16,
   "police": 25,
   "post": 1,
-  "rta": 299,
+  "rta": 395,
   "school": 477,
   "tax": 347,
-  "traffic": 13,
-  "water": 153,
+  "traffic": 182,
+  "water": 153
 }
-export const OFFICE_TOTAL = 4444
+export const OFFICE_TOTAL = 5374

@@ -11,7 +11,7 @@ import {collection,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,st
 import {db} from '../firebase'
 import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFilters,officeSliceText} from '../utils/officeCatalogSource'
 import {officeRowVisible} from '../utils/officeCorrections'
-import {publishedPoint} from '../utils/coordQuality'
+import {publishedPoint,rowPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import {withPublishedAddress} from '../utils/publishedAddress'
 import PlaceLocationQuality from './PlaceLocationQuality'
@@ -99,7 +99,7 @@ export default function OfficesDirectory({id,lang='ar'}){
   const govOf=r=>r.governorate||r.group
   const groupOptions=useMemo(()=>[...new Set(mine.map(govOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
   const shown=useMemo(()=>{const t=q.trim();return mine.filter(r=>(!group||govOf(r)===group)&&(!t||(r.name+' '+r.address).includes(t)))},[mine,group,q])
-  const hasAnyPoint=useMemo(()=>shown.some(r=>!!publishedPoint(r.id)),[shown])
+  const hasAnyPoint=useMemo(()=>shown.some(r=>!!rowPoint(r)),[shown])
   useEffect(()=>{setShowAll(false)},[group,cat])
   if(!cat)return null
   return <details data-testid="offices-directory" onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
@@ -120,7 +120,7 @@ export default function OfficesDirectory({id,lang='ar'}){
       <p role="status" className="text-slate-500 dark:text-slate-400">{officeSliceText({state,loaded:mine.length,total:serverCount,searching:!!q.trim(),more,bundle})}</p>
       <p className="text-slate-500 dark:text-slate-400"><bdi className="rf-num">{shown.length}</bdi> {trEn('من', lang)} <bdi className="rf-num">{mine.length}</bdi></p>
       <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
-        {(showAll?shown:shown.slice(0,60)).map(r=>{const links=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2);const point=publishedPoint(r.id);const mapUrl=point?`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`:null;return <li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
+        {(showAll?shown:shown.slice(0,60)).map(r=>{const links=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2);const point=rowPoint(r);const mapUrl=point?`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`:null;return <li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
           <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{lang==='en'?officeDisplayName(r,lang):fixHamza(r.name)}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?trEn('مصدر رسمي', lang):trEn('أكتر من مصدر', lang)}</span></div>
           {(r.governorate||r.group)&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.governorate||r.group}</p>}
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}

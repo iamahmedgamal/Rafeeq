@@ -24,10 +24,19 @@ import {ROWS as r18} from './offices/school.js'
 import {ROWS as r19} from './offices/tax.js'
 import {ROWS as r20} from './offices/traffic.js'
 import {ROWS as r21} from './offices/water.js'
+import {ROWS as rExtra} from './offices/officialPlacesExtra.js'
+import {WATER_COORDINATES} from './offices/waterCoordinates.js'
 import {buildGovernorateResolver} from './officesGovernorate.js'
 // الدليل كامل زي ما كان، مجمّع من ملف كل قسم عشان الشاشة تقدر تحمّل قسم واحد بس.
 // الشكل اللي الشاشة والخادم بيقرأوه: كل صف بياخد governorate محسوبة من group وعنوانه، والـgroup الأصلي بيفضل زي ما المصدر كتبه.
 // القاعدة في officesGovernorate.js، وبتتنفذ هنا كمان مش في الشاشة بس، عشان سينك الداشبورد يكتب القيمة الصح بدل ما يرجّع العيب.
-const RAW=[...r0,...r1,...r2,...r3,...r4,...r5,...r6,...r7,...r8,...r9,...r10,...r11,...r12,...r13,...r14,...r15,...r16,...r17,...r18,...r19,...r20,...r21]
+// rExtra: المكاتب اللي المصدر الرسمي بينشر إحداثيها (محاكم، تأمينات، ضرائب عقارية، مرور، مياه).
+// كانت في التطبيق وغيبة عن دليل الويب، ومعاها إحداثيها ومصدره، فبتتجمّع هنا بدل ما تفضل ناقصة.
+const RAW=[...r0,...r1,...r2,...r3,...r4,...r5,...r6,...r7,...r8,...r9,...r10,...r11,...r12,...r13,...r14,...r15,...r16,...r17,...r18,...r19,...r20,...r21,...rExtra]
 const governorateOfRow=buildGovernorateResolver(RAW)
-export const OFFICES_DIRECTORY=RAW.map(row=>({...row,governorate:governorateOfRow(row)}))
+// إحداثي المياه بينتقل للصف القديم (نفس المكتب، معرّف مختلف) بدل ما المكتب يتكرر مرتين.
+export const OFFICES_DIRECTORY=RAW.map(row=>{
+  const water=WATER_COORDINATES[row.id]
+  const withCoord=water?{...row,...water}:row
+  return {...withCoord,governorate:governorateOfRow(withCoord)}
+})

@@ -12,9 +12,9 @@ for (const f of ['src/components/OfficesDirectory.jsx','src/components/OfficesDi
     assert.match(s, /ابدأ المسار/)
   })
 }
-test('offices index reconciles 22 sections / 4444 rows', async () => {
+test('offices index reconciles 23 sections / 5374 rows', async () => {
   const m = await import('../src/data/officesIndex.js')
-  assert.equal(Object.keys(m.OFFICE_COUNTS).length, 22)
-  assert.equal(Object.values(m.OFFICE_COUNTS).reduce((a,b)=>a+b,0), 4444)
-  assert.equal(m.OFFICE_TOTAL, 4444)
+  assert.equal(Object.keys(m.OFFICE_COUNTS).length, 23)
+  assert.equal(Object.values(m.OFFICE_COUNTS).reduce((a,b)=>a+b,0), 5374)
+  assert.equal(m.OFFICE_TOTAL, 5374)
 })

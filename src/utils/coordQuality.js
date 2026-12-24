@@ -18,6 +18,15 @@ function hostOf(url){
 // نقطة منشورة لمكتب مالوش lat/lng في الداتا. مفتاحها id الصف، وكل نقطة معاها رابط مصدرها.
 export function publishedPoint(id){return OFFICIAL_POINTS[id]||PUBLISHED_POINTS[id]||null}
 
+// نقطة الصف: النقطة المنشورة أولاً زي ما كانت، وإلا إحداثي الصف نفسه لو جايّ بمصدره.
+// الدليل بقى فيه صفوف بإحداثي رسمي منقول من ملف المصادر الرسمية، والشاشة كانت بتقرا الدبوس من خريطة
+// تانية مش من الصف، فالصف اللي إحداثيه في السطر كان بيتعرض بلا دبوس.
+export function rowPoint(row){
+  const p=publishedPoint(row?.id)
+  if(p)return p
+  return hasCatalogCoordinates(row)?{lat:Number(row.lat),lng:Number(row.lng),q:'exact',c:'official',src:row.coordinateSourceUrl||''}:null
+}
+
 // الإحداثي اللي الشاشة تستخدمه: إحداثي الصف نفسه لو موجود، وإلا النقطة المنشورة، وإلا مفيش.
 export function resolvePlaceCoordinates(place){
   if(hasCatalogCoordinates(place))return {lat:Number(place.lat),lng:Number(place.lng),sourceUrl:place.coordinateSourceUrl||''}
