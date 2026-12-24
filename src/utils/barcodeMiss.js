@@ -1,6 +1,6 @@
-// A report about a product: the barcode, once per device per code. The report carries the code and, from
-// the app, the build that missed it - never the product name (2026-12-24: the owner took the name out of
-// the web report, so the privacy policy's account of what is sent is true). The document id is the
+// A report about a product: the barcode, once per device per code. The report carries the code and nothing
+// else about the product (2026-12-24: the owner took the product name and the app version out of the web
+// report, so the policy's account of what is sent is the whole of it). The document id is the
 // SHA-256 of the code, so every device that reports the same code writes the same single document
 // (create-only in firestore.rules). The document itself holds no uid and no device id; the server records
 // the sending account in its own rate-limit row, which the policy names.
@@ -45,7 +45,7 @@ export const silentAutoReportState = result => {
 // Returns 'sent' | 'skipped' | 'signin' | 'failed'. Never throws.
 // 'skipped' means this device already sent this code. 'signin' means the queue only takes a real
 // account, so the screen must ask for sign-in instead of claiming the code went anywhere.
-export async function reportBarcodeMiss(code, { storage, send, getUser, appVersion } = {}) {
+export async function reportBarcodeMiss(code, { storage, send, getUser } = {}) {
   if (!validMissCode(code)) return 'skipped'
   if (readSentMisses(storage).includes(code)) return 'skipped'
   try {
@@ -61,7 +61,7 @@ export async function reportBarcodeMiss(code, { storage, send, getUser, appVersi
       const response = await fetch(apiUrl('/api/suggestions'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        body: JSON.stringify({ action: 'barcode_miss', gtin: code, ...(appVersion ? { appVersion } : {}) })
+        body: JSON.stringify({ action: 'barcode_miss', gtin: code })
       })
       if (response.status === 401 || response.status === 403) return 'signin'
       if (!response.ok) throw new Error(`barcode-miss-${response.status}`)

@@ -73,7 +73,10 @@ test('static privacy and deletion pages describe existing administrative record 
   const deletion=fs.readFileSync(new URL('../public/delete-account.html',import.meta.url),'utf8')
   assert.ok(!deletion.includes('جميع بياناتك السحابية'))
   const privacy=fs.readFileSync(new URL('../public/privacy.html',import.meta.url),'utf8')
-  assert.ok(privacy.includes('معرف مجهول لإحصاءات زيارة الموقع'))
+  // 2026-12-24, the owner's ruling: the page named an anonymous visitor identifier for site statistics and no
+  // such identifier exists anywhere in the code. The sentence came out of all four pages and the in-app sheet,
+  // and this assert now holds it out instead of holding it in. Nothing about the record exceptions changed.
+  assert.ok(!privacy.includes('معرف مجهول'))
 })
 
 test('public help and transit copy do not promise universal encryption, fastest routing or current fares', () => {

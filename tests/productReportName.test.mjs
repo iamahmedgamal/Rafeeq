@@ -47,7 +47,9 @@ test('the stored document takes the code and the app version, and no name', () =
   // carries the code and an optional app version, and nothing that names the product or the person.
   const payload = source.slice(source.indexOf("action: 'barcode_miss'"), source.indexOf('rememberMiss(code, storage)'))
   assert.match(payload, /gtin: code/)
-  assert.match(payload, /\.\.\.\(appVersion \? \{ appVersion \} : \{\}\)/)
+  // 2026-12-24: the app sends gtin and ts only, so the web drops the build number too - the policy says what
+  // is sent, and nothing else rides along.
+  assert.doesNotMatch(payload, /appVersion/)
   assert.doesNotMatch(payload, /name/)
   assert.doesNotMatch(payload, /uid|deviceId|email|phone/)
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
