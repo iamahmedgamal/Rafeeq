@@ -185,11 +185,23 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   ctx.lineTo(w-margin,h-105-footerLift)
   ctx.stroke()
   ctx.globalAlpha=1
-  ctx.drawImage(logo,w-margin-42,h-87-footerLift,42,42)
+  // اللوك-أب: العلامة الأول، بعدها فاصل، وبعدها الاسمين مع بعض على ناحية واحدة.
+  // قبل كده كان النص 'رفيق | Rafeeq' والعلامة على يمينه، فالفاصل وقع بين العربي
+  // واللاتيني: الاسمين اتقروا كأنهم لافتتين منفصلتين واللاتيني أبعد عن العلامة.
+  // دلوقتي الفاصل بيفصل العلامة عن الاسمين، والعين بتقرا: علامة، فاصل، اسم.
+  const markLeft=w-margin-42
+  ctx.drawImage(logo,markLeft,h-87-footerLift,42,42)
+  ctx.strokeStyle=surfaceAccent
+  ctx.globalAlpha=.48
+  ctx.beginPath()
+  ctx.moveTo(markLeft-14,h-78-footerLift)
+  ctx.lineTo(markLeft-14,h-54-footerLift)
+  ctx.stroke()
+  ctx.globalAlpha=1
   ctx.textAlign='right'
   ctx.direction='rtl'
   ctx.font=`700 24px ${font}`
-  ctx.fillText('رفيق | Rafeeq',w-margin-55,h-66-footerLift)
+  ctx.fillText('رفيق Rafeeq',markLeft-26,h-66-footerLift)
   ctx.textAlign='left'
   ctx.direction='ltr'
   ctx.font=`500 20px ${font}`
