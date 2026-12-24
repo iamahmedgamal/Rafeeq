@@ -72,7 +72,7 @@ async function listHashes(base, headers) {
   for (let page = 0; page < 30; page++) {
     const url = `${base}/${COLLECTION}?pageSize=300&mask.fieldPaths=contentHash&mask.fieldPaths=correction&mask.fieldPaths=deleted${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`
     const response = await fetch(url, { headers })
-    if (response.status === 404) return out
+    if (response.status === 404) return { hashes: out, pinned, deleted }
     if (!response.ok) throw new Error('firestore_read_failed')
     const body = await response.json()
     for (const document of Array.isArray(body.documents) ? body.documents : []) {
