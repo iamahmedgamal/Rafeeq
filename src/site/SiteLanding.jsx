@@ -179,7 +179,9 @@ export default function SiteLanding() {
   const [androidRelease,setAndroidRelease]=useState(null)
   // The first two answers start open: one open row next to a list of closed ones reads as a broken accordion, and the
   // two that matter to a first-time visitor are the first two (24 Dec 2026).
-  const [faq, setFaq] = useState([0, 1])
+  // One answer at a time (main, 24 Dec 2026): opening a question closes the one before it, and the page starts
+  // with every answer closed so the four questions read as a list rather than a wall.
+  const [faq, setFaq] = useState([])
   const [menu, setMenu] = useState(false)
   const menuButton = useRef(null)
   const closeMenuOnEscape = event => {
@@ -476,7 +478,7 @@ export default function SiteLanding() {
           <div className="rs-faq">
             {FAQ.map(([q, a], i) => (
               <div key={i+q} className="rs-faq-item rs-reveal">
-                <button onClick={() => setFaq(open => open.includes(i) ? open.filter(x => x !== i) : [...open, i])} aria-expanded={faq.includes(i)} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
+                <button onClick={() => setFaq(open => open.includes(i) ? [] : [i])} aria-expanded={faq.includes(i)} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
                 <p id={`faq-answer-${i}`} hidden={!faq.includes(i)} className="rs-faq-a">{a}</p>
               </div>))}
           </div>
