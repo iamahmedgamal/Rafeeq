@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 228,
-     "total": 228,
+     "rows": 269,
+     "total": 269,
      "origins": [
       {
        "origin": "المطار",
@@ -863,6 +863,41 @@
        "rows": 7,
        "operator": "Super Jet (Arab Union for Land Transport)",
        "sha256": "c3e7766c971455c6c1b0bfad7f83bcddc5786b164f23eaf0a545cb1c2e1154a3"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1225-super-jet-arab-union-for-land-transport-16.json",
+       "rows": 11,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "3c5b208ec22c1a5c06303c86ea6ea3c8d5b02871479481ffbd381a51c8841bb6"
+      },
+      {
+       "origin": "شرم - الرويسات",
+       "file": "bus-1225-super-jet-arab-union-for-land-transport-17.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "256dd8a16ab129fe74e01fdeba5fea1dd380221e1933a740668c4769ef4c18c0"
+      },
+      {
+       "origin": "الاقــصر",
+       "file": "bus-1225-super-jet-arab-union-for-land-transport-18.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "67ef3a22e4a93ac3eb08a1b63522410eac161800e84f5f80ec9876fce81e17d3"
+      },
+      {
+       "origin": "سوهاج",
+       "file": "bus-1225-super-jet-arab-union-for-land-transport-19.json",
+       "rows": 12,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "60c5ad8e173002d2d2476970e11c0e22f6a0261843a6fe0a878c6e81e60f853b"
+      },
+      {
+       "origin": "جرجا",
+       "file": "bus-1225-super-jet-arab-union-for-land-transport-20.json",
+       "rows": 8,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "2c700916c3b802a3679eaf15399cff1a68e6acae8fed566e67c7011831401546"
       }
      ]
     }
@@ -1193,7 +1228,7 @@
    },
    "2026-12-25": {
     "superjet": {
-     "rows": 228,
+     "rows": 269,
      "at": "2026-12-24T00:54:21.562Z",
      "done": false
     }
@@ -1738,7 +1773,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 1652,
+  "total": 1693,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -2463,8 +2498,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 228,
-    "total": 228,
+    "rows": 269,
+    "total": 269,
     "origins": [
      {
       "origin": "المطار",
@@ -2570,6 +2605,41 @@
       "rows": 7,
       "operator": "Super Jet (Arab Union for Land Transport)",
       "sha256": "c3e7766c971455c6c1b0bfad7f83bcddc5786b164f23eaf0a545cb1c2e1154a3"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1225-super-jet-arab-union-for-land-transport-16.json",
+      "rows": 11,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "3c5b208ec22c1a5c06303c86ea6ea3c8d5b02871479481ffbd381a51c8841bb6"
+     },
+     {
+      "origin": "شرم - الرويسات",
+      "file": "bus-1225-super-jet-arab-union-for-land-transport-17.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "256dd8a16ab129fe74e01fdeba5fea1dd380221e1933a740668c4769ef4c18c0"
+     },
+     {
+      "origin": "الاقــصر",
+      "file": "bus-1225-super-jet-arab-union-for-land-transport-18.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "67ef3a22e4a93ac3eb08a1b63522410eac161800e84f5f80ec9876fce81e17d3"
+     },
+     {
+      "origin": "سوهاج",
+      "file": "bus-1225-super-jet-arab-union-for-land-transport-19.json",
+      "rows": 12,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "60c5ad8e173002d2d2476970e11c0e22f6a0261843a6fe0a878c6e81e60f853b"
+     },
+     {
+      "origin": "جرجا",
+      "file": "bus-1225-super-jet-arab-union-for-land-transport-20.json",
+      "rows": 8,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "2c700916c3b802a3679eaf15399cff1a68e6acae8fed566e67c7011831401546"
      }
     ]
    }
