@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "2026-12-24T02:10:30.298Z",
      "complete": false,
-     "rows": 654,
-     "total": 654,
+     "rows": 668,
+     "total": 668,
      "origins": [
       {
        "origin": "qulalli",
@@ -1346,6 +1346,34 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "1731c6b3bcea7edcbe39d7e716888cf7f943debd7ca53325cb34261644eb1418"
+      },
+      {
+       "origin": "سهل حشيش",
+       "file": "bus-1225-go-bus-37.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "fdc6d55f3d8f7b602a3291b6b8fe7e40fe1d4891a59375d7024895aa7be0dd68"
+      },
+      {
+       "origin": "ملوي",
+       "file": "bus-1225-go-bus-38.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "fcf54ad326536a2fc1ea4be400dd996c3c8cbfb20d44743a6adba1972ab8d518"
+      },
+      {
+       "origin": "سوما باي",
+       "file": "bus-1225-go-bus-39.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "cbf419f85df5f3527ae1733810c7d69084653c6699441d0d3b71f5561f7b408a"
+      },
+      {
+       "origin": "المنصورة",
+       "file": "bus-1225-go-bus-40.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "3cc720889e204f5cb5de8ae25c5f1b196fd71780297b1a8bcd31e95e4e45814c"
       }
      ]
     }
@@ -1968,7 +1996,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 239,
+     "rows": 253,
      "at": "2026-12-24T02:30:41.055Z",
      "done": false
     },
@@ -2811,7 +2839,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 2078,
+  "total": 2092,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -3536,8 +3564,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "2026-12-24T02:10:30.298Z",
     "complete": false,
-    "rows": 654,
-    "total": 654,
+    "rows": 668,
+    "total": 668,
     "origins": [
      {
       "origin": "qulalli",
@@ -4126,6 +4154,34 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "1731c6b3bcea7edcbe39d7e716888cf7f943debd7ca53325cb34261644eb1418"
+     },
+     {
+      "origin": "سهل حشيش",
+      "file": "bus-1225-go-bus-37.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "fdc6d55f3d8f7b602a3291b6b8fe7e40fe1d4891a59375d7024895aa7be0dd68"
+     },
+     {
+      "origin": "ملوي",
+      "file": "bus-1225-go-bus-38.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "fcf54ad326536a2fc1ea4be400dd996c3c8cbfb20d44743a6adba1972ab8d518"
+     },
+     {
+      "origin": "سوما باي",
+      "file": "bus-1225-go-bus-39.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "cbf419f85df5f3527ae1733810c7d69084653c6699441d0d3b71f5561f7b408a"
+     },
+     {
+      "origin": "المنصورة",
+      "file": "bus-1225-go-bus-40.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "3cc720889e204f5cb5de8ae25c5f1b196fd71780297b1a8bcd31e95e4e45814c"
      }
     ]
    }
