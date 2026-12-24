@@ -15,7 +15,8 @@ Usage
         --travel-date 2026-12-18 --pass-date 2026-12-17 --out /tmp/gobus_baseline_2026-12-17.json
 
 Rules baked in (do not relax):
-  * one read per pair per pass; 10 workers, 40 ms between a worker's fetches
+  * one read per pair per pass; 3 workers, 400 ms between a worker's fetches (lowered on 24 December 2026:
+    ten workers at 40 ms is about 1,500 requests a minute, and that rate is what produced a burst of 500s)
   * prices are stored raw as the API returns them (never converted)
   * the baseline is append-only: an existing --out file is never overwritten
   * key = (origin, dest, depart, service); `depart` carries the travel date, so
@@ -65,7 +66,7 @@ def read_pairs(path):
     return out
 
 
-def fetch(pair, travel_date, delay_ms, retries=3):
+def fetch(pair, travel_date, delay_ms, retries=6):
     f, t = pair
     dd_mm_yyyy = travel_date[8:10] + "/" + travel_date[5:7] + "/" + travel_date[0:4]
     url = API + "?" + urllib.parse.urlencode({"from": f, "to": t, "tripDate": dd_mm_yyyy})
@@ -81,8 +82,12 @@ def fetch(pair, travel_date, delay_ms, retries=3):
                 time.sleep(delay_ms / 1000.0)
             return {"pair": [f, t], "status": status, "trips": trips}
         except Exception as exc:  # noqa: BLE001 - reported per pair, never fatal
+            # A 500 from this API is not a fact about the route: on 24 December 2026 Go Bus answered 500 for 17 of
+            # the 33 unread origins on both dates, while 16 others answered 200 with real trips. Three attempts a
+            # second apart is not enough to tell a burst limit from an outage, so the backoff grows (1, 2, 4, 8, 16s)
+            # and a pair is only given up after six.
             last = "%s: %s" % (type(exc).__name__, exc)
-            time.sleep(1 + attempt)
+            time.sleep(min(2 ** attempt, 16))
     return {"pair": [f, t], "status": None, "error": last, "trips": []}
 
 
@@ -93,8 +98,11 @@ def main():
     ap.add_argument("--travel-date", required=True, help="yyyy-mm-dd")
     ap.add_argument("--pass-date", required=True, help="yyyy-mm-dd the read happened")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--workers", type=int, default=10)
-    ap.add_argument("--delay-ms", type=int, default=40)
+    # Ten workers at 40ms is about 1,500 requests a minute against a small operator's public API, which is the
+    # rate that produced a burst of 500s on 24 December 2026. Three workers at 400ms is about 450 a minute and
+    # still reads a day in minutes.
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--delay-ms", type=int, default=400)
     args = ap.parse_args()
 
     if os.path.exists(args.out):
