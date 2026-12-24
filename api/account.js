@@ -7,6 +7,7 @@ import { handlePublishedSettings } from '../server/_publishedSettings.js'
 import { handleAuthDirectory } from '../server/_authDirectory.js'
 import { handleCustomerExport } from '../server/_customerExport.js'
 import { handleOfficeCatalog } from '../server/_officesCatalog.js'
+import { createAccountAdminHandler } from '../server/_accountAdminLookup.js'
 import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
 import { handleStatsSnapshot, handleStatsSummary } from '../server/_statsSnapshot.js'
@@ -161,7 +162,7 @@ async function getDocOrNull(base, headers, path, fetcher) {
 // An audit row is permanent, and a person who asked us to delete their account should not be identifiable in one. The
 // reference is a truncated hash: an operator holding a uid can still find the row by hashing it, and a reader of the
 // collection learns nothing. (Account deletion review, 24 Dec 2026.)
-function accountRef(uid) {
+export function accountRef(uid) {
   return createHash('sha256').update(String(uid || '')).digest('hex').slice(0, 16)
 }
 function auditWrite(root, fields, nowIso) {
@@ -175,7 +176,11 @@ function publicRequest(data) {
 
 // Data first, Auth last; every write is idempotent so a retry continues where a partial run stopped.
 // The username reservation is released here, at execution, never at request time.
-async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) {
+// `plan: true` runs the same reads and returns the same list of documents without writing one of them, so a uid-keyed
+// read can say how many documents an account still has by asking the deletion path itself rather than re-implementing
+// its scope. A count built from a second list would drift from the delete, and "0 documents left" would then be a
+// statement about the wrong list (uid lookup, 24 Dec 2026).
+export async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn, plan = false }) {
   const fetch = fetcher
   const root = `projects/${sa.project_id}/databases/(default)/documents`
   const base = `https://firestore.googleapis.com/v1/${root}`
@@ -298,6 +303,10 @@ async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) 
     // One pass carries at most MAX_DELETION_WRITES writes. A larger scope used to throw and leave the request `failed`
     // for good; it now stops after this batch and asks for another pass. Deletes and anonymising updates are idempotent
     // and every pass re-reads what is left, so the next run finishes the rest.
+    if (plan) {
+      // Nothing is written and Auth is not touched: the caller only wants to know what is left.
+      return { names: unique.filter(w => w.delete).map(w => w.delete), planned: unique.length, partial: false, plannedOnly: true }
+    }
     const batch=unique.slice(0,MAX_DELETION_WRITES)
     const partial=unique.length>batch.length
     await commitAll(base, headers, batch,fetcher)
@@ -331,6 +340,8 @@ return async function handler(req, res) {
   // ?refresh=1 asks for a synchronous lookup instead of the stored copy. The endpoint honours it only when the copy is
   // older than ten minutes, so it cannot be used to hammer GitHub (24 Dec 2026).
   if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, releaseAccess || {}, { force: req.query?.refresh === '1' })
+  // The uid lookup for the deletion review: counts only, admin key only, an audit row on every call.
+  if (req.method === 'GET' && req.query?.action === 'account_admin_lookup') return createAccountAdminHandler({ fetcher, serviceAccount, accessToken, cronSecret, nowFn })(req, res)
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
   if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update', 'site_settings'].includes(req.query?.action)) {
     const access = packAccess(serviceAccount, accessToken)
