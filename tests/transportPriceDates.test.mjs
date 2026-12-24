@@ -199,7 +199,7 @@ test('the section opens on today when today is a whole read, and on the newest c
   ]
   const pick = today => (sets.find(s => s.date === today) || sets.filter(s => s.complete).slice(-1)[0]).date
   assert.equal(pick('2026-12-19'), '2026-12-19', 'the index holds today, so today is the answer')
-  assert.equal(pick('2026-12-20'), '2026-12-20', 'today is a running day, and it still opens')
+  assert.equal(pick('2026-12-20'), '2026-12-20', 'today opens even when it is short: it is the day the person is standing in')
   assert.equal(pick('2026-12-22'), '2026-12-21', 'a day the index does not hold falls back to the newest complete')
   // And through the real function, with the day injected: on 20 Dec 2026 the picker must not open on 21 Dec just
   // because 21 Dec had already been read.
@@ -210,29 +210,47 @@ test('the section opens on today when today is a whole read, and on the newest c
   assert.equal(priceSets(index, '2026-12-19').buses.date, '2026-12-19')
   assert.equal(priceSets(index, '2026-12-20').buses.date, '2026-12-21', 'no 20 Dec bus set: newest complete')
   assert.equal(priceSets(index, '2026-12-20').trains.date, '2026-12-20', '20 Dec is today, so it opens')
-  assert.equal(priceSets(index, '2026-12-20').trains.state, 'running')
+  assert.equal(priceSets(index, '2026-12-20').trains.state, 'partial', 'a short read is short on its own day too')
+  assert.equal(priceSets(index, '2026-12-20').trains.today, true, 'and it is still today')
   index.buses.sets['2026-12-20'] = { travelDate: '2026-12-20', total: 1300, complete: true }
   index.buses.dates.push('2026-12-20')
   assert.equal(priceSets(index, '2026-12-20').buses.date, '2026-12-20', 'today complete, so today')
 })
 
-test('today is "running", not "partial": its numbers fall by themselves', () => {
-  // Measured on ENR, 20 Dec 2026: 37 trips today against 128 tomorrow on the same four pairs, and 0 for the day that
-  // had passed. A departure that has left stops being sold, so today read at 00:53 holds fewer rows than the same day
-  // read the evening before - re-reading it later makes it smaller. Today is the day people are standing in, so it
-  // opens by default and says the numbers move; a day that has passed and is still short is the one called partial.
+test('a short day is called short on the day itself too, and "today" is a separate fact', () => {
+  // 24 Dec 2026: the 25th had been read short - 532 bus rows against about 1,400, and 33 Go Bus boarding points
+  // never read - and it became today at midnight. The old three-valued state called a short TODAY 'running', so the
+  // word «ناقصة» disappeared at midnight and the screen explained the shortfall as departures leaving. The two words
+  // answer different questions: «النهاردة» says which day this is, «ناقصة» says how much of it we have. Both can be
+  // true at once. Ahmed, 24 Dec 2026.
   const index = {
     buses: { dates: ['2026-12-19', '2026-12-20'], sets: { '2026-12-19': { travelDate: '2026-12-19', total: 1272, complete: true }, '2026-12-20': { travelDate: '2026-12-20', total: 700, complete: false } } },
     meta: { sets: { trainsByDate: { '2026-12-19': { travelDate: '2026-12-19', rows: 19876, complete: true }, '2026-12-20': { travelDate: '2026-12-20', rows: 9919, complete: false } } } },
   }
   const today = priceSets(index, '2026-12-20')
-  assert.equal(today.buses.date, '2026-12-20', 'today does not open on yesterday')
-  assert.equal(today.buses.state, 'running')
-  assert.equal(today.trains.date, '2026-12-20')
-  assert.equal(today.trains.state, 'running')
-  assert.deepEqual(today.busesDates.map(d => [d.date, d.state]), [['2026-12-19', 'complete'], ['2026-12-20', 'running']])
-  // The same day once it has passed and is still short is the partial one.
+  assert.equal(today.buses.date, '2026-12-20', 'today does not open on yesterday, even when it is short')
+  assert.equal(today.buses.state, 'partial', 'a short day is never presented as whole, today included')
+  assert.equal(today.buses.today, true)
+  assert.equal(today.trains.state, 'partial')
+  assert.equal(today.trains.today, true)
+  assert.deepEqual(today.busesDates.map(d => [d.date, d.state, d.today]), [['2026-12-19', 'complete', false], ['2026-12-20', 'partial', true]])
+  // A passed, short day is still partial, and is still not chosen over a whole one.
   const later = priceSets(index, '2026-12-21')
   assert.equal(later.busesDates.find(d => d.date === '2026-12-20').state, 'partial')
   assert.equal(later.buses.date, '2026-12-19', 'a passed, short day is not chosen over a whole one')
+  // A whole day that is today keeps the departures sentence: that sentence is about departures, so it is only true
+  // of a day that was read whole.
+  const wholeToday = { buses: { dates: ['2026-12-19', '2026-12-20'], sets: { ...index.buses.sets, '2026-12-20': { travelDate: '2026-12-20', total: 1300, complete: true } } }, meta: index.meta }
+  assert.equal(priceSets(wholeToday, '2026-12-20').buses.state, 'complete')
+  assert.equal(priceSets(wholeToday, '2026-12-20').buses.today, true)
+})
+
+test('the screen shows both labels at once and keeps the departures sentence for whole days only', () => {
+  const src = readFileSync(new URL('../src/components/TransportPrices.jsx', import.meta.url), 'utf8')
+  assert.ok(src.includes("d.state==='partial'?(d.today?ts('{date} (النهاردة) (ناقصة)'"), 'a short today says both: today and short')
+  assert.ok(src.includes("ts('{date} (ناقصة)'"), 'a short day that is not today still says short')
+  assert.ok(src.includes('dates.state===\'complete\'&&dates.today&&<p data-testid="transport-running-day"'), 'the departures sentence is for a day read whole, today')
+  assert.ok(!/dates\.state==='running'/.test(src), 'no day is called running any more')
+  assert.ok(src.includes('مش كل الرحلات اتقرت'), 'the short-day line does not claim it was read on the travel day itself')
+  assert.ok(!src.includes('اتقرت في يوم السفر نفسه'), 'a short future day is not explained as a travel-day read')
 })

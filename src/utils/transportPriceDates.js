@@ -25,16 +25,19 @@ const same = (a, b) => a.travelDate === b.travelDate && a.fetchedAt === b.fetche
 // traveller opening the app today is looking for today first.
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 
-// What a day's numbers are, in three states rather than two.
+// What a day's numbers are: complete, or short. Whether it is TODAY is a second, separate fact.
 //   complete - a whole day, read as wide as the widest day held.
-//   running  - TODAY. Its numbers fall all day on their own: every departure that leaves stops being sold, so a day
-//              read at 00:53 holds fewer trains than the same day read the evening before, and re-reading it later
-//              makes it smaller, not bigger (measured on ENR, 20 Dec 2026: 37 trips today against 128 tomorrow on the
-//              same four pairs, and 0 for the day that had passed). Today is not a broken read, so it is not called
-//              partial; it is the day people are standing in, and it opens by default with one line saying why the
-//              numbers move.
-//   partial  - a day that has passed and still is not a whole day: that one is a read that came back short.
-const dayState = (day, today) => (day.complete ? 'complete' : day.date === today ? 'running' : 'partial')
+//   partial  - a read that came back short. It is called short on the day itself too: the two words answer different
+//              questions, and both can be true at once - «النهاردة» says which day this is, «ناقصة» says how much of
+//              it we have. This used to be one three-valued state where a short TODAY was called 'running', so on
+//              25 Dec 2026 the word «ناقصة» would have disappeared at midnight from a day read at 532 bus rows
+//              against about 1,400, with 33 Go Bus boarding points never read, and the screen would have explained
+//              that shortfall as departures leaving (Ahmed, 24 Dec 2026).
+// A whole day that is today keeps the one honest sentence about numbers moving: its rows really do fall as
+// departures leave (measured on ENR, 20 Dec 2026: 37 trips today against 128 tomorrow on the same four pairs). That
+// sentence is about departures, so it may only appear on a day that was read whole.
+const dayState = day => (day.complete ? 'complete' : 'partial')
+const dayIsToday = (day, today) => Boolean(today) && day.date === today
 
 // A refresh that stops is the failure worth naming, for buses and trains alike. The index carries more than one day,
 // so an old day inside it is normal; what proves the refresh is alive is the NEWEST day it carries. True means the
@@ -137,7 +140,7 @@ export function openDayFor (days, today = todayCairo()) {
 export function priceSets (index, today = todayCairo()) {
   const meta = (index && index.meta) || {}
   const sets = meta.sets || {}
-  const dated = busSets(index).map(day => ({ ...day, state: dayState(day, today) }))
+  const dated = busSets(index).map(day => ({ ...day, state: dayState(day), today: dayIsToday(day, today) }))
   // The default bus set is the newest travel date the index holds, not the first in the list:
   // a screen that opens on the oldest day we still keep shows the stalest price it has.
   // The scalar pair IS the newest bus set's pair.
@@ -152,18 +155,18 @@ export function priceSets (index, today = todayCairo()) {
   // No sets at all: the screen makes no date claim. A stored scalar used to stand in here, and it could only name the
   // right day if some job moved it first - which is the dependency this replaced (23 Dec 2026).
   const buses = newest
-    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, readStartedAt: newest.readStartedAt, readFinishedAt: newest.readFinishedAt, complete: newest.complete, state: newest.state, date: newest.date }
+    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo, readStartedAt: newest.readStartedAt, readFinishedAt: newest.readFinishedAt, complete: newest.complete, state: newest.state, today: newest.today, date: newest.date }
     : pair(sets.buses).travelDate
       ? pair(sets.buses)
       : { travelDate: '', fetchedAt: '', fetchedFrom: '', fetchedTo: '' }
   // Trains are one set per travel day too. The default is the newest complete set: a day read on the day itself holds
   // about half the rows, and opening on it would show a partial day as if it were the whole one.
-  const trainDated = trainSets(index).map(day => ({ ...day, state: dayState(day, today) }))
+  const trainDated = trainSets(index).map(day => ({ ...day, state: dayState(day), today: dayIsToday(day, today) }))
   const trainPick = openDayFor(trainDated, today)
   // Trains never fall back to a stored scalar either. An empty pair means "not dated", and the component then makes no
   // date claim rather than an untrue one.
   const trains = trainPick
-    ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, readStartedAt: trainPick.readStartedAt, readFinishedAt: trainPick.readFinishedAt, complete: trainPick.complete, state: trainPick.state, files: trainPick.files, date: trainPick.date }
+    ? { travelDate: trainPick.travelDate, fetchedAt: trainPick.fetchedAt, fetchedFrom: trainPick.fetchedFrom, fetchedTo: trainPick.fetchedTo, readStartedAt: trainPick.readStartedAt, readFinishedAt: trainPick.readFinishedAt, complete: trainPick.complete, state: trainPick.state, today: trainPick.today, files: trainPick.files, date: trainPick.date }
     : pair(sets.trains).travelDate
       ? pair(sets.trains)
       : { travelDate: '', fetchedAt: '', fetchedFrom: '', fetchedTo: '' }
