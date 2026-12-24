@@ -161,6 +161,15 @@ jobs:
           git push origin HEAD:main
           echo "::notice::Published to main; the site deploys from there."
 
+      - name: Say how short the day is, after everything it can still write is written
+        # The gate the bus side never had (24 Dec 2026: the 25th published complete:false, 532 rows over 67 origins
+        # against 1,424 over 100, and the run went green). It runs here - after the read, the bundle sync and the
+        # operator file, and after the publish - because a short day is worth a red run and never a lost one. Off the
+        # pre-publish path on purpose: the snapshot that publishes keeps the rules it was checked under, and this one
+        # says what to re-read in the morning, by count and by name.
+        if: always()
+        run: node scripts/check-transport-snapshot.mjs --bus-complete
+
       - name: Say it out loud when the run failed
         # A failed scheduled run notifies nobody by default beyond the repository owner's email, and this job can fail
         # at 03:00 while everyone is asleep. The issue is the record that the day was lost, with the run that shows why.

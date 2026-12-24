@@ -8,8 +8,11 @@
 // It is also the floor against a bad read: a snapshot that came back with fewer rows than the one before it is a
 // partial read, not a cheaper day, and it fails here instead of on the user's screen.
 //
-// Usage: node scripts/check-transport-snapshot.mjs [--against <git-ref>]
-//   --against  compare the totals with the index at that ref and fail when the snapshot shrank.
+// Usage: node scripts/check-transport-snapshot.mjs [--against <git-ref>] [--bus-complete]
+//   --against       compare the totals with the index at that ref and fail when the snapshot shrank.
+//   --bus-complete  also fail when a bus day is not whole, naming how short it is and which origins did not
+//                   come back. Off by default: the pre-publish gate keeps the rules it published under, and
+//                   the daily pipeline runs this afterwards so a short day still gets its files written.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { sameInstant } from './transportWindows.mjs'
 import { createHash } from 'node:crypto'
@@ -19,6 +22,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { compareDayCopies } from './dayRecords.mjs'
+import { busCompletenessProblems } from './busCompleteness.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 // TRANSPORT_INDEX lets a test point this check at a copy of the index and prove a contradictory file goes red. It
@@ -107,6 +111,12 @@ else {
     if (!listedBusFiles.has(file)) fail(`${file} is in the directory and no set points at it, so its rows can never be picked`)
   }
 }
+// The bus side's completeness, when this run asked for it. Kept behind a flag so the pre-publish gate keeps the rules
+// the snapshot was published under, and the daily pipeline can run it after the sync and operator steps have written
+// their output: a short day is worth a red run, never a lost one.
+const REQUIRE_BUS_COMPLETE = process.argv.includes('--bus-complete')
+for (const problem of busCompletenessProblems(busSets, { require: REQUIRE_BUS_COMPLETE })) fail(problem)
+
 const summedSets = Object.values(busSets).reduce((n, set) => n + (Number(set?.total) || 0), 0)
 if (Number.isFinite(index?.buses?.total) && summedSets !== index.buses.total) fail(`buses.total says ${index.buses.total} rows and the sets add up to ${summedSets}`)
 if (busOrigins.size && Array.isArray(index?.buses?.origins) && index.buses.origins.length) {
