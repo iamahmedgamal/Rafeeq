@@ -37,7 +37,7 @@ export async function grantRenewalGrace({base,root,headers,staff,body,now=Date.n
   const graceUntil=new Date(end).toISOString()
   const at=new Date(now).toISOString()
   const writes=[
-    {verify:`${root}/confirmedPaymentReferences/${referenceKey}`,currentDocument:{exists:false}},
+    partialUpdateWrite(`${root}/confirmedPaymentReferences/${referenceKey}`,{requestId,at},{exists:false}),
     partialUpdateWrite(`${root}/renewalGraceReferences/${referenceKey}`,{requestId,at},{exists:false}),
     partialUpdateWrite(subRaw.name,{graceForExpiry:sub.expiresAt,graceUntil,graceRequestId:requestId},{updateTime:subRaw.updateTime}),
     partialUpdateWrite(paymentRaw.name,{renewalGraceUntil:graceUntil,updatedAt:at},{updateTime:paymentRaw.updateTime}),

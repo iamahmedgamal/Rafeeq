@@ -153,6 +153,15 @@ function buildMasked(obj) {
   return { fields, paths }
 }
 
+// Create-or-guard a document: pass {exists:false} as the precondition and this write both creates the document and
+// refuses if it already exists. Do NOT reach for Firestore's `verify` field to do that job. `verify` is accepted by the
+// API and is a member of the commit's operation oneof - a probe on 24 December 2026 got 409 ALREADY_EXISTS for a verify
+// on an existing document and 400 "oneof field 'operation' is already set. Cannot set 'update'" when combined with an
+// update - but it only CHECKS the precondition: it never writes the document. It is also absent from the published v1
+// discovery document (schemas.Write.properties lists exactly currentDocument, delete, transform, update, updateMask,
+// updateTransforms; the string "verify" appears nowhere in the 323 KB document), so nothing documents the behaviour.
+// server/_renewalGrace.js used verify as its replay guard and silently wrote no reference at all, which let one
+// transfer grant renewal grace again and again; tests/rules/renewalGraceReference.test.mjs is the guard for that now.
 export function partialUpdateWrite(name, obj, precondition) {
   const { fields, paths } = buildMasked(obj)
   const w = { update: { name, fields }, updateMask: { fieldPaths: paths } }
