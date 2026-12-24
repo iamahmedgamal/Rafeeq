@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 473,
-     "total": 473,
+     "rows": 477,
+     "total": 477,
      "origins": [
       {
        "origin": "المطار",
@@ -1115,6 +1115,20 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "80eca3a0ef32849fe520291975c92d005b7c72d4fccd23f94222e78101fabe24"
+      },
+      {
+       "origin": "سفاجا",
+       "file": "bus-1225-go-bus-11.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "1fac76f6cd37b54b03bee7f5a9d45957a24bf86ac68a0ff245e1405d642e4216"
+      },
+      {
+       "origin": "بورتو ساوث بيتش",
+       "file": "bus-1225-go-bus-12.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "d081d39dc2cf8645a7694818e0ca2f8fb1adff253e901e65aee1d16d0c04a2b9"
       }
      ]
     }
@@ -1450,7 +1464,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 81,
+     "rows": 85,
      "at": "2026-12-24T00:54:21.562Z",
      "done": false
     }
@@ -1995,7 +2009,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 1897,
+  "total": 1901,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -2720,8 +2734,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 473,
-    "total": 473,
+    "rows": 477,
+    "total": 477,
     "origins": [
      {
       "origin": "المطار",
@@ -3079,6 +3093,20 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "80eca3a0ef32849fe520291975c92d005b7c72d4fccd23f94222e78101fabe24"
+     },
+     {
+      "origin": "سفاجا",
+      "file": "bus-1225-go-bus-11.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "1fac76f6cd37b54b03bee7f5a9d45957a24bf86ac68a0ff245e1405d642e4216"
+     },
+     {
+      "origin": "بورتو ساوث بيتش",
+      "file": "bus-1225-go-bus-12.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "d081d39dc2cf8645a7694818e0ca2f8fb1adff253e901e65aee1d16d0c04a2b9"
      }
     ]
    }
