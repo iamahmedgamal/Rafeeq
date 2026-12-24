@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "2026-12-24T02:10:30.298Z",
      "complete": false,
-     "rows": 618,
-     "total": 618,
+     "rows": 632,
+     "total": 632,
      "origins": [
       {
        "origin": "qulalli",
@@ -1262,6 +1262,41 @@
        "rows": 8,
        "operator": "Go Bus",
        "sha256": "707df244cdc1ff25691a7905c66898a0f3eae0fce3e6e07d41e583cd60970081"
+      },
+      {
+       "origin": "ماونتن فيو 1 (دايره كامب)",
+       "file": "bus-1225-go-bus-25.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "1362f8be0e12cbd25af31e71814d033c99aef467175dbc7e453ac236506d8e0e"
+      },
+      {
+       "origin": "جراند اوشن",
+       "file": "bus-1225-go-bus-26.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "661e083b3096d66c354d868f6a353d2ddf9448a692b18fe7ea2316736ae78e7a"
+      },
+      {
+       "origin": "قنا",
+       "file": "bus-1225-go-bus-27.json",
+       "rows": 4,
+       "operator": "Go Bus",
+       "sha256": "21980654ee30c1a545d5bac07e8f52c5c59e52dc8e9d6f94ae10dfe37440162e"
+      },
+      {
+       "origin": "الاقصر",
+       "file": "bus-1225-go-bus-28.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "e957c3085a8d13478338045157a61c38bd41fbcc002f09ae091b8f1b453167a8"
+      },
+      {
+       "origin": "اسيوط المعلمين",
+       "file": "bus-1225-go-bus-29.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "7b9db2970a37af8fdd8a7d6b58cb415550ab3697fdf1b290b4c53370b66724a7"
       }
      ]
     }
@@ -1884,7 +1919,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 203,
+     "rows": 217,
      "at": "2026-12-24T02:30:41.055Z",
      "done": false
     },
@@ -2727,7 +2762,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 2042,
+  "total": 2056,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -3452,8 +3487,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "2026-12-24T02:10:30.298Z",
     "complete": false,
-    "rows": 618,
-    "total": 618,
+    "rows": 632,
+    "total": 632,
     "origins": [
      {
       "origin": "qulalli",
@@ -3958,6 +3993,41 @@
       "rows": 8,
       "operator": "Go Bus",
       "sha256": "707df244cdc1ff25691a7905c66898a0f3eae0fce3e6e07d41e583cd60970081"
+     },
+     {
+      "origin": "ماونتن فيو 1 (دايره كامب)",
+      "file": "bus-1225-go-bus-25.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "1362f8be0e12cbd25af31e71814d033c99aef467175dbc7e453ac236506d8e0e"
+     },
+     {
+      "origin": "جراند اوشن",
+      "file": "bus-1225-go-bus-26.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "661e083b3096d66c354d868f6a353d2ddf9448a692b18fe7ea2316736ae78e7a"
+     },
+     {
+      "origin": "قنا",
+      "file": "bus-1225-go-bus-27.json",
+      "rows": 4,
+      "operator": "Go Bus",
+      "sha256": "21980654ee30c1a545d5bac07e8f52c5c59e52dc8e9d6f94ae10dfe37440162e"
+     },
+     {
+      "origin": "الاقصر",
+      "file": "bus-1225-go-bus-28.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "e957c3085a8d13478338045157a61c38bd41fbcc002f09ae091b8f1b453167a8"
+     },
+     {
+      "origin": "اسيوط المعلمين",
+      "file": "bus-1225-go-bus-29.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "7b9db2970a37af8fdd8a7d6b58cb415550ab3697fdf1b290b4c53370b66724a7"
      }
     ]
    }
