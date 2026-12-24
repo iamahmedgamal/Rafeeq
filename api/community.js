@@ -21,6 +21,7 @@ import { handleRewards, qualifiedAwardWrites, qualifiedRules, rewardTargetExpiry
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import { postEditAllowed, POST_EDIT_LOCKED_MESSAGE } from '../src/utils/postEditWindow.js'
 import crypto from 'node:crypto'
+import { newCommunityProfile } from '../server/_communityProfile.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { isOwnerEmail, readOwnerGrant } from '../server/_ownerGrants.js'
@@ -525,27 +526,9 @@ export default async function handler(req, res) {
 
     const profRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
     const profRaw = profRes.ok ? await profRes.json() : null
-    const curProf = profRaw ? fromFsDoc(profRaw) : {
-      uid: user.uid,
-      // Never derive the public name from the email address (it would leak the address publicly)
-      displayName: `عضو رفيق ${user.uid.slice(-4)}`,
-      username: '',
-      avatarId: 'av_1',
-      gender: 'unspecified',
-      nameColor: '',
-      customTag: null,
-      manualBadges: [],
-      isPro,
-      points: 0,
-      badges: isPro ? ['pro_supporter'] : [],
-      postsCount: 0,
-      commentsCount: 0,
-      bestAnswersCount: 0,
-      likesReceived: 0,
-      banned: false,
-      mutedUntil: '',
-      createdAt: nowIso
-    }
+    // One definition of a new profile, shared with the money paths (server/_communityProfile.js): a two-field write on
+    // a missing profile used to leave this screen with a member who had no name, points or badges.
+    const curProf = profRaw ? fromFsDoc(profRaw) : newCommunityProfile({ uid: user.uid, isPro, proAppearanceUntil, now: nowIso })
 
     // Own-profile write: an existing profile only gets the changed fields (guarded against concurrent
     // vote/point updates); a brand-new profile is written in full.

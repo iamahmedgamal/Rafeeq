@@ -20,6 +20,8 @@ test('payment approval commits renewal, request decision and audit together', as
     }
     // the reference is checked before the commit, so an approval cannot reuse another account's transfer
     if (url.startsWith(base + '/confirmedPaymentReferences/')) return new Response(null, { status: 404 })
+    // the profile is read before the commit too, so a missing profile is created whole instead of as two fields
+    if (url.startsWith(base + '/communityProfiles/')) return new Response(null, { status: 404 })
     assert.equal(url, base + ':commit')
     writes = JSON.parse(init.body).writes
     status = 'activated'
@@ -38,8 +40,8 @@ test('payment approval commits renewal, request decision and audit together', as
 
   const retried = await reviewPayment({ ...options, decision: 'activate' })
   assert.equal(retried.status, 200)
-  // first approval: request, reference check, subscription, commit. The retry stops at the request read.
-  assert.equal(globalThis.fetch.mock.callCount(), 5)
+  // first approval: request, reference check, subscription, profile read, commit. The retry stops at the request read.
+  assert.equal(globalThis.fetch.mock.callCount(), 6)
   assert.equal((await reviewPayment({ ...options, decision: 'send_code' })).status, 409)
 })
 
@@ -55,6 +57,7 @@ test('owner approval requires verified transfer details and refuses a reused cro
     if (url.includes('/paymentRequests/')) return document({uid:'another-user',days:30,status:'processing',method:'InstaPay (EGP)',currency:'EGP',amount:39,txRef:'ref12345'},'req')
     if (url.includes('/subscriptions/')) return new Response(null,{status:404})
     if (url.includes('/confirmedPaymentReferences/')) return new Response(null,{status:404})
+    if (url.includes('/communityProfiles/')) return new Response(null,{status:404})
     if (url === base + ':commit') commits++
     return new Response(null,{status:409})
   })

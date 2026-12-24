@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { proProfileWrite } from './_communityProfile.js'
 import { entitlementPolicy } from '../src/utils/entitlements.js'
 import { cleanPaymentReference } from '../src/utils/receiptImage.js'
 
@@ -36,12 +37,13 @@ export async function grantRenewalGrace({base,root,headers,staff,body,now=Date.n
   }
   const graceUntil=new Date(end).toISOString()
   const at=new Date(now).toISOString()
+  const profileWrite=await proProfileWrite({base,headers,name:`${root}/communityProfiles/${payment.uid}`,uid:payment.uid,isPro:true,proAppearanceUntil:graceUntil,now:at})
   const writes=[
     partialUpdateWrite(`${root}/confirmedPaymentReferences/${referenceKey}`,{requestId,at},{exists:false}),
     partialUpdateWrite(`${root}/renewalGraceReferences/${referenceKey}`,{requestId,at},{exists:false}),
     partialUpdateWrite(subRaw.name,{graceForExpiry:sub.expiresAt,graceUntil,graceRequestId:requestId},{updateTime:subRaw.updateTime}),
     partialUpdateWrite(paymentRaw.name,{renewalGraceUntil:graceUntil,updatedAt:at},{updateTime:paymentRaw.updateTime}),
-    partialUpdateWrite(`${root}/communityProfiles/${payment.uid}`,{isPro:true,proAppearanceUntil:graceUntil}),
+    profileWrite,
     partialUpdateWrite(`${root}/proAuditLogs/grace_${requestId}`,{action:'renewal_grace',requestId,uid:payment.uid,by:staff.email,ts:at,graceUntil},{exists:false})
   ]
   const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes})})

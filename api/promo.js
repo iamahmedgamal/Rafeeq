@@ -10,6 +10,7 @@ import { reviewPayment } from '../server/_paymentReview.js'
 import { refundPlan, reinstatePlan } from '../server/_paymentRefund.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
 import { ownerOnlyStatus, permissionForAction } from '../server/_moneyPermissions.js'
+import { proProfileWrite } from '../server/_communityProfile.js'
 import { applyCors } from '../server/_cors.js'
 import { secretMatches, secretMatchReason } from '../server/_statsSnapshot.js'
 import { requireStaff } from '../server/_auth.js'
@@ -305,7 +306,7 @@ export default async function handler(req, res) {
           partialUpdateWrite(doc.name, { tier: term.tier, status: term.status, expiresAt: term.expiresAt, source: term.source, ackPending: false, revokedAt: nowIso, revokedReason: ent.reason || 'not_active' }, { updateTime: doc.updateTime }),
           partialUpdateWrite(`${docRoot}/proAuditLogs/${auditId}`, { action: keepPro ? 'play_ack_revoke_carried' : 'play_ack_revoke', uid, reason: ent.reason || 'not_active', state: ent.state || '', at: nowIso }, { exists: false })
         ]
-        if (!keepPro) writes.push(partialUpdateWrite(`${docRoot}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil: '' }))
+        if (!keepPro) writes.push(await proProfileWrite({ base, headers: fsHeaders, name: `${docRoot}/communityProfiles/${uid}`, uid, isPro: false }))
         const pulled = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) }).catch(() => null)
         if (!(pulled && pulled.ok)) commitFailed++
       }
@@ -755,7 +756,7 @@ export default async function handler(req, res) {
             status: 'active', startsAt: (active && cur.startsAt) || nowIso, expiresAt,
             updatedAt: nowIso, extendedBy: staff.email
           }, raw ? { updateTime: raw.updateTime } : { exists: false }),
-          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }),
+          await proProfileWrite({ base, headers: fsHeaders, name: `${docPath}/communityProfiles/${uid}`, uid, isPro: true, proAppearanceUntil: expiresAt, now: nowIso }),
           partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
             action: 'admin_extend', uid, by: staff.email, days: daysNum, at: nowIso
           }, { exists: false }),
@@ -848,7 +849,7 @@ export default async function handler(req, res) {
             : { expiresAt: plan.expiresAt, updatedAt: nowIso, refundedRequestId: requestId }
           if (plan.action === 'revoke') { subPatch.tier = 'free'; subPatch.status = 'revoked' }
           writes.push(partialUpdateWrite(`${docPath}/subscriptions/${cur.uid}`, subPatch, subRaw ? { updateTime: subRaw.updateTime } : { exists: false }))
-          writes.push(partialUpdateWrite(`${docPath}/communityProfiles/${cur.uid}`, { isPro: active, proAppearanceUntil: active ? plan.expiresAt : '', updatedAt: nowIso }))
+          writes.push(await proProfileWrite({ base, headers: fsHeaders, name: `${docPath}/communityProfiles/${cur.uid}`, uid: cur.uid, isPro: active, proAppearanceUntil: active ? plan.expiresAt : '', now: nowIso }))
           if (refunding) {
             patch.refundExpiresAt = plan.expiresAt
             patch.refundPrevExpiresAt = typeof sub.expiresAt === 'string' ? sub.expiresAt : ''
@@ -907,7 +908,7 @@ export default async function handler(req, res) {
           partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
             uid, tier: 'free', status: 'revoked', expiresAt: nowIso, updatedAt: nowIso
           }, { exists: true }),
-          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil:'', updatedAt: nowIso }),
+          await proProfileWrite({ base, headers: fsHeaders, name: `${docPath}/communityProfiles/${uid}`, uid, isPro: false, now: nowIso }),
           partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
             action: 'admin_revoke_sub', uid, by: staff.email, reason: cleanReason.slice(0, 300), at: nowIso,
             previous: { tier: cur.tier || '', status: cur.status || '', expiresAt: cur.expiresAt || '', packageName: cur.packageName || '' }

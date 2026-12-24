@@ -1,6 +1,7 @@
 import { cleanPaymentReference } from '../src/utils/receiptImage.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { proProfileWrite } from './_communityProfile.js'
 import { storedNotification } from './_notificationTemplatesStore.js'
 import { notificationDate } from '../src/utils/notificationTemplates.js'
 
@@ -72,7 +73,9 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
       uid, email: payment.email || '', tier: 'pro', status: 'active', packageName: 'رفيق برو',
       startsAt: (active && sub.startsAt) || nowIso, expiresAt, updatedAt: nowIso
     }, rawSub ? { updateTime: rawSub.updateTime } : { exists: false }))
-    writes.push(partialUpdateWrite(path('communityProfiles', uid), { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }))
+    // A whole profile when there is none: a two-field write created an empty member and the community screen then took
+    // its "already exists" branch, so a receipt payer never got a name, points or badges (money path review, 24 Dec 2026).
+    writes.push(await proProfileWrite({ base, headers, name: path('communityProfiles', uid), uid, isPro: true, proAppearanceUntil: expiresAt, now: nowIso }))
     // The copy comes from the panel when it has one, and from the repo otherwise.
     const notice = await storedNotification('payment_activated', { requestId, until: notificationDate(expiresAt.slice(0, 10)) })
     writes.push(partialUpdateWrite(path('messages', `payment_${requestId}`), {
@@ -90,7 +93,7 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
     if(sub.graceRequestId===requestId&&sub.graceUntil===payment.renewalGraceUntil&&sub.graceForExpiry===sub.expiresAt){
       const paidActive=sub.tier==='pro'&&sub.status==='active'&&Date.parse(sub.expiresAt)>now
       writes.push(partialUpdateWrite(current.name,{graceUntil:'',graceRequestId:''},{updateTime:current.updateTime}))
-      writes.push(partialUpdateWrite(path('communityProfiles',uid),{isPro:paidActive,proAppearanceUntil:paidActive?sub.expiresAt:''}))
+      writes.push(await proProfileWrite({ base, headers, name: path('communityProfiles', uid), uid, isPro: paidActive, proAppearanceUntil: paidActive ? sub.expiresAt : '', now: nowIso }))
       clearedGrace={was:sub.graceUntil,expiresAt:sub.expiresAt}
     }
   }
