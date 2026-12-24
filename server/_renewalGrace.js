@@ -3,6 +3,7 @@ import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { proProfileWrite } from './_communityProfile.js'
 import { entitlementPolicy } from '../src/utils/entitlements.js'
 import { cleanPaymentReference } from '../src/utils/receiptImage.js'
+import { paymentCurrencyMatches } from './_paymentReview.js'
 
 export async function grantRenewalGrace({base,root,headers,staff,body,now=Date.now()}) {
   const fail=(status,error)=>({status,error})
@@ -21,7 +22,7 @@ export async function grantRenewalGrace({base,root,headers,staff,body,now=Date.n
   if(!isSafeId(payment.uid)||payment.isTest||payment.delivered||
       !['pending','processing','approved','needs_info'].includes(payment.status)||
       reference!==cleanPaymentReference(payment.txRef)||
-      !['PayPal (USD)','InstaPay (EGP)'].includes(payment.method)||!(Number(payment.amount)>0)){
+      !paymentCurrencyMatches(payment)||!(Number(payment.amount)>0)){
     return fail(409,'الطلب مش مؤهل لمهلة التجديد.')
   }
   const referenceKey=createHash('sha256').update(JSON.stringify([payment.method,reference])).digest('hex')

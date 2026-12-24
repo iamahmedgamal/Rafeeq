@@ -5,6 +5,13 @@ import { proProfileWrite } from './_communityProfile.js'
 import { storedNotification } from './_notificationTemplatesStore.js'
 import { notificationDate } from '../src/utils/notificationTemplates.js'
 
+// The method a transfer arrived on decides the currency it arrived in. One definition, because the payment screen
+// and the renewal-grace path both judge the same record: a method/currency pair that disagrees is a record the
+// owner has not reviewed, not a payment.
+export const PAYMENT_METHOD_CURRENCY = Object.freeze({ 'InstaPay (EGP)': 'EGP', 'PayPal (USD)': 'USD' })
+export const paymentCurrencyMatches = payment =>
+  PAYMENT_METHOD_CURRENCY[payment?.method] === payment?.currency
+
 const reviewable = new Set(['pending', 'processing', 'approved'])
 
 export async function reviewPayment({ base, projectId, headers, staff, requestId, decision, confirmedTransfer, verifiedReference }) {
@@ -33,8 +40,7 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
   // The reference the owner read from the receiving account is the only key: it is required, and a
   // receipt image is never used instead of it (the same receipt can be re-encoded into a new file).
   if (delivered && (confirmedTransfer !== true || !reference || submittedReference && reference !== submittedReference ||
-    !['InstaPay (EGP)', 'PayPal (USD)'].includes(payment.method) ||
-    payment.currency !== (payment.method === 'InstaPay (EGP)' ? 'EGP' : 'USD') || !(Number(payment.amount) > 0))) {
+    !paymentCurrencyMatches(payment) || !(Number(payment.amount) > 0))) {
     return { status:400, error:'راجع التحويل الفعلي والمبلغ والعملة، واكتب مرجع العملية المطابق قبل الاعتماد.' }
   }
 
