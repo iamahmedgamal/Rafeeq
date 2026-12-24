@@ -750,36 +750,15 @@
     "2026-12-25": {
      "travelDate": "2026-12-25",
      "fetchedAt": "2026-12-24",
-     "fetchedAtIso": "2026-12-24T02:30:41.055Z",
+     "fetchedAtIso": "2026-12-24T05:01:42.104Z",
      "fetchedFrom": "2026-12-24",
      "fetchedTo": "2026-12-24",
      "readStartedAt": "2026-12-24T00:54:21.562Z",
-     "readFinishedAt": "2026-12-24T02:10:30.298Z",
+     "readFinishedAt": "2026-12-24T05:01:42.104Z",
      "complete": false,
      "rows": 670,
      "total": 670,
      "origins": [
-      {
-       "origin": "القاهرة",
-       "file": "bus-1225-blue-bus-01.json",
-       "rows": 3,
-       "operator": "Blue Bus",
-       "sha256": "ae7586ac63faceab7217012e67df5395e4f166b5568bd848553135fc9c483553"
-      },
-      {
-       "origin": "الإسكندرية",
-       "file": "bus-1225-blue-bus-02.json",
-       "rows": 5,
-       "operator": "Blue Bus",
-       "sha256": "1915d9b57d03652770d6ab3637161eabbc1991d41a0c4101829374491ca71ad2"
-      },
-      {
-       "origin": "الغردقة",
-       "file": "bus-1225-blue-bus-03.json",
-       "rows": 4,
-       "operator": "Blue Bus",
-       "sha256": "4ede7261097842167b82c922bda1167b63173c8c7b78b310071780d060d99e50"
-      },
       {
        "origin": "المطار",
        "file": "bus-1225-super-jet-arab-union-for-land-transport-01.json",
@@ -1381,6 +1360,27 @@
        "rows": 2,
        "operator": "High Jet",
        "sha256": "92e6174bf820d9eec7a521ada7cae3c660c5244898b4aa540ada9a466e32887c"
+      },
+      {
+       "origin": "القاهرة",
+       "file": "bus-1225-blue-bus-01.json",
+       "rows": 3,
+       "operator": "Blue Bus",
+       "sha256": "220c41e8e21cc7955faa7bd2f904b780403d486875f45b072b85ea52d00bd69f"
+      },
+      {
+       "origin": "الإسكندرية",
+       "file": "bus-1225-blue-bus-02.json",
+       "rows": 5,
+       "operator": "Blue Bus",
+       "sha256": "0fb30df58352ac3bfab304777d78322244c92bf0901af5fd6e9589e0986b1a02"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1225-blue-bus-03.json",
+       "rows": 4,
+       "operator": "Blue Bus",
+       "sha256": "830203dc30ea79cb2bc99b64a3782fef4aa4a9bf4e62774f604ee884fc7f2020"
       }
      ]
     }
@@ -2014,12 +2014,12 @@
     },
     "bluebus": {
      "rows": 12,
-     "at": "2026-12-24T00:54:21.562Z",
+     "at": "2026-12-24T02:30:41.055Z",
      "done": true
     }
    }
   },
-  "readFinishedAt": "2026-12-24T02:10:30.298Z"
+  "readFinishedAt": "2026-12-24T05:01:42.104Z"
  },
  "trains": {
   "total": 39496,
@@ -3565,36 +3565,15 @@
    "2026-12-25": {
     "travelDate": "2026-12-25",
     "fetchedAt": "2026-12-24",
-    "fetchedAtIso": "2026-12-24T02:30:41.055Z",
+    "fetchedAtIso": "2026-12-24T05:01:42.104Z",
     "fetchedFrom": "2026-12-24",
     "fetchedTo": "2026-12-24",
     "readStartedAt": "2026-12-24T00:54:21.562Z",
-    "readFinishedAt": "2026-12-24T02:10:30.298Z",
+    "readFinishedAt": "2026-12-24T05:01:42.104Z",
     "complete": false,
     "rows": 670,
     "total": 670,
     "origins": [
-     {
-      "origin": "القاهرة",
-      "file": "bus-1225-blue-bus-01.json",
-      "rows": 3,
-      "operator": "Blue Bus",
-      "sha256": "ae7586ac63faceab7217012e67df5395e4f166b5568bd848553135fc9c483553"
-     },
-     {
-      "origin": "الإسكندرية",
-      "file": "bus-1225-blue-bus-02.json",
-      "rows": 5,
-      "operator": "Blue Bus",
-      "sha256": "1915d9b57d03652770d6ab3637161eabbc1991d41a0c4101829374491ca71ad2"
-     },
-     {
-      "origin": "الغردقة",
-      "file": "bus-1225-blue-bus-03.json",
-      "rows": 4,
-      "operator": "Blue Bus",
-      "sha256": "4ede7261097842167b82c922bda1167b63173c8c7b78b310071780d060d99e50"
-     },
      {
       "origin": "المطار",
       "file": "bus-1225-super-jet-arab-union-for-land-transport-01.json",
@@ -4196,6 +4175,27 @@
       "rows": 2,
       "operator": "High Jet",
       "sha256": "92e6174bf820d9eec7a521ada7cae3c660c5244898b4aa540ada9a466e32887c"
+     },
+     {
+      "origin": "القاهرة",
+      "file": "bus-1225-blue-bus-01.json",
+      "rows": 3,
+      "operator": "Blue Bus",
+      "sha256": "220c41e8e21cc7955faa7bd2f904b780403d486875f45b072b85ea52d00bd69f"
+     },
+     {
+      "origin": "الإسكندرية",
+      "file": "bus-1225-blue-bus-02.json",
+      "rows": 5,
+      "operator": "Blue Bus",
+      "sha256": "0fb30df58352ac3bfab304777d78322244c92bf0901af5fd6e9589e0986b1a02"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1225-blue-bus-03.json",
+      "rows": 4,
+      "operator": "Blue Bus",
+      "sha256": "830203dc30ea79cb2bc99b64a3782fef4aa4a9bf4e62774f604ee884fc7f2020"
      }
     ]
    }
