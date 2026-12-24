@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 431,
-     "total": 431,
+     "rows": 441,
+     "total": 441,
      "origins": [
       {
        "origin": "المطار",
@@ -1066,6 +1066,20 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "b3d986e3c220f76fd198486b2c92960391fe4e3f54dd92ed3fd5ebbb044e4deb"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-1225-go-bus-04.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "a46fcba59e054ee97cd390698bf35a04b0dad946fd03efd8846fc142ddd6b324"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-1225-go-bus-05.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "b43b7a6ec747817c7ffed00195d93fa77da7c4b63f4adf86af5a2098118fba1c"
       }
      ]
     }
@@ -1401,7 +1415,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 39,
+     "rows": 49,
      "at": "2026-12-24T00:54:21.562Z",
      "done": false
     }
@@ -1946,7 +1960,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 1855,
+  "total": 1865,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -2671,8 +2685,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 431,
-    "total": 431,
+    "rows": 441,
+    "total": 441,
     "origins": [
      {
       "origin": "المطار",
@@ -2981,6 +2995,20 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "b3d986e3c220f76fd198486b2c92960391fe4e3f54dd92ed3fd5ebbb044e4deb"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-1225-go-bus-04.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "a46fcba59e054ee97cd390698bf35a04b0dad946fd03efd8846fc142ddd6b324"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-1225-go-bus-05.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "b43b7a6ec747817c7ffed00195d93fa77da7c4b63f4adf86af5a2098118fba1c"
      }
     ]
    }
