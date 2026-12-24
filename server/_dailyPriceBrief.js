@@ -1,4 +1,5 @@
 import {dailyGoldBrief} from '../src/utils/dailyPriceBrief.js'
+import { secretMatches } from '../server/_cronSecret.js'
 // Preparation only: no production caller or scheduler. Dependencies isolate all external effects.
 // Reservation is before transport. Ambiguous delivery consumes the daily slot, never auto-resend.
 export const DAILY_GOLD_CAP=300
@@ -46,7 +47,7 @@ export async function handleDailyGoldCron(req,res){
  const {dailyGoldEnabled,priceStorage}=await import('./_priceSubscriptions.js')
  res.setHeader('Cache-Control','private, no-store')
  if(req.method!=='GET')return res.status(405).json({error:'method'})
- if(!process.env.CRON_SECRET||req.headers?.authorization!==`Bearer ${process.env.CRON_SECRET}`)return res.status(401).json({error:'auth'})
+ if(!secretMatches(req.headers?.authorization,process.env.CRON_SECRET))return res.status(401).json({error:'auth'})
  if(!dailyGoldEnabled())return res.status(200).json({state:'disabled',attempted:0,sent:0})
  try{
   const {getSharedGold}=await import('./_localGold.js'),{fromFsDoc,getGoogleAccessToken,fcmMessage}=await import('./_firebaseAdmin.js')

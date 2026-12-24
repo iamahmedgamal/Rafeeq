@@ -175,7 +175,7 @@ export default async function handler(req, res) {
   const user = await verifyUserToken(req)
   if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
   // Anonymous sessions are free to create, so they cannot vote or report (prevents mass fake confirmations).
-  if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تأكد أو تبلّغ عن خط', code: 'login_required' })
+  if (user.isAnonymous || !user.email || user.emailVerified !== true) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان تأكد أو تبلّغ عن خط', code: 'login_required' })
 
   if (action !== 'vote' && action !== 'report') return res.status(400).json({ error: 'Unknown action' })
 

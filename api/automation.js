@@ -9,6 +9,7 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, serverError, toFsDo
 
 export {AUTOMATION_JOBS} from '../src/utils/automationJobs.js'
 import {AUTOMATION_JOBS} from '../src/utils/automationJobs.js'
+import { secretMatches } from '../server/_cronSecret.js'
 
 // A manual run is refused only when settings/automationJobs says so explicitly. A missing document, a missing jobs
 // map, a missing row or a value we cannot read all mean the job runs: a scheduled job that silently stops doing its
@@ -41,7 +42,7 @@ export default async function handler(req, res, deps = {}) {
 
   const { action = 'run_job', jobId = 'data_watchdog' } = req.body || req.query || {}
   const cronHeader = req.headers['authorization'] || ''
-  const isCron = Boolean(process.env.CRON_SECRET && cronHeader === `Bearer ${process.env.CRON_SECRET}`)
+  const isCron = secretMatches(cronHeader, process.env.CRON_SECRET)
 
   if(isCron&&['community_moderation','school_sync','source_health'].includes(jobId))return res.status(403).json({error:'Manual review only'})
   let triggeredBy = "cron"

@@ -103,7 +103,9 @@ export async function reviewSuggestion({
   // rewards engine has the same rule for the same reason (independent review, P1).
   if (isSafeId(uid) && staff?.uid && uid === String(staff.uid)) return { status: 403, error: 'مينفعش تراجع اقتراح كتبته بنفسك. حد تاني يراجعه.' }
   const accept = decision === 'accepted'
-  const alreadyAwarded = row?.points?.awarded === true
+  // points.awarded is the count the accept branch below writes (`{ awarded: points, ... }`), so asking whether it
+  // is literally true could never answer yes and the flag guarded nothing (review, 24 Dec 2026).
+  const alreadyAwarded = Number(row?.points?.awarded) > 0
   const award = accept && !alreadyAwarded && isSafeId(uid)
   let points = 0
   if (award) {

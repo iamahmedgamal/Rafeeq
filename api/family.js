@@ -132,8 +132,11 @@ export default async function handler(req, res) {
         })
       })
       if (!wr.ok) {
+        // The upstream text can name a document path or a field, so it stays in the log: the client gets a sentence
+        // it can read, and the operator gets the detail (review, 24 Dec 2026).
         const errTxt = await wr.text().catch(() => '')
-        return res.status(500).json({ error: `تعذر إنشاء الأسرة (${wr.status}) ${errTxt.slice(0, 120)}` })
+        console.error('family_create_failed', wr.status, String(errTxt).replace(/[^\x20-\x7E\u0600-\u06FF]+/g, ' ').slice(0, 300))
+        return res.status(500).json({ error: 'family_create_failed', code: 'family_create_failed' })
       }
       return res.status(200).json({ ok: true, familyId: fid, inviteCode: code, inviteExpiresAt: expiresAt, proExpiresAt, family: famData })
     }

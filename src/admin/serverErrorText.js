@@ -47,6 +47,9 @@ const TEXTS = {
   cron_secret_short: { ar: 'سر الكرون على السيرفر أقصر من ٢٤ حرف، فمفيش نداء كرون بيتقبل.', en: 'The server cron secret is shorter than 24 characters, so no cron call can pass.' },
   cron_secret_mismatch: { ar: 'سر الكرون مش متطابق.', en: 'The cron secret does not match.' },
   cron_header_missing: { ar: 'الطلب من غير سر كرون.', en: 'The request carried no cron secret.' },
+  // 24 Dec 2026: creating a family answered with the upstream Firestore text, which can name a document path or a
+  // field. The client gets this sentence; the upstream text stays in the log.
+  family_create_failed: { ar: 'تعذر إنشاء الأسرة. جرّب تاني.', en: 'Could not create the family. Try again.' },
 }
 
 // fallbackText is what an older server sent as `error`. It is used only when the Arabic interface is showing: an

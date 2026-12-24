@@ -2,6 +2,7 @@ import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsValue, getGoogleAccessToken, getServiceAccount, toFsDoc, toFsValue } from '../server/_firebaseAdmin.js'
 import { SCHOOLS } from '../src/data/schools.js'
+import { secretMatches } from '../server/_cronSecret.js'
 
 const SOURCE_BASE = 'https://egyptschools.info'
 // How many names a preview returns per bucket: enough to recognise the change, small enough to read on a phone.
@@ -369,7 +370,7 @@ export default async function handler(req, res) {
     const staff = await requireStaff(req, 'services')
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
     triggeredBy = staff.email
-  } else if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
+  } else if (!secretMatches(req.headers.authorization, process.env.CRON_SECRET)) {
     return res.status(401).json({ error: 'Unauthorized cron request' })
   }
   if (req.method === 'GET' && action !== 'sync') return res.status(405).json({ error: 'Method not allowed' })

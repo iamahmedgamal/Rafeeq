@@ -13,7 +13,9 @@ test('challenge, crossdomain redirect, short response and unreadable source neve
 })
 
 test('public source probe is manual only and unauthenticated callers cannot trigger network',async()=>{
- const {default:handler}=await import('../api/automation.js');const old=process.env.CRON_SECRET;process.env.CRON_SECRET='synthetic-probe-cron'
+ const {default:handler}=await import('../api/automation.js');// 24 Dec 2026: this endpoint compares through secretMatches now, which refuses a secret below the 24-character
+// floor every cron endpoint shares. A synthetic secret shorter than that is not a valid cron secret any more.
+ const old=process.env.CRON_SECRET;process.env.CRON_SECRET='synthetic-probe-cron-secret-32ch'
  const result=()=>({code:0,setHeader(){},status(n){this.code=n;return this},json(v){this.body=v;return this},end(){}})
- try{for(const headers of [{authorization:'Bearer synthetic-probe-cron'},{}]){const r=result();await handler({method:'POST',headers,body:{action:'run_job',jobId:'source_health'}},r);assert.equal(r.code,headers.authorization?403:401)}}finally{if(old===undefined)delete process.env.CRON_SECRET;else process.env.CRON_SECRET=old}
+ try{for(const headers of [{authorization:'Bearer synthetic-probe-cron-secret-32ch'},{}]){const r=result();await handler({method:'POST',headers,body:{action:'run_job',jobId:'source_health'}},r);assert.equal(r.code,headers.authorization?403:401)}}finally{if(old===undefined)delete process.env.CRON_SECRET;else process.env.CRON_SECRET=old}
 })

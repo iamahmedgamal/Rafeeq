@@ -138,7 +138,10 @@ test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.
   assert.ok(rules.includes('match /userReports/{rid}') && rules.includes('match /proAuditLogs/{lid}'))
 
   const ss = fs.readFileSync('api/sync-schools.js', 'utf8')
-  assert.ok(ss.includes('!process.env.CRON_SECRET'))
+  // 24 Dec 2026: the literal `!process.env.CRON_SECRET` guard became the shared constant-time helper, so the
+  // assertion follows the guard rather than the string it used to be. The rule is unchanged: a cron call has to
+  // carry the secret.
+  assert.ok(ss.includes('secretMatches(req.headers.authorization, process.env.CRON_SECRET)'))
 
   const mc = fs.readFileSync('src/utils/mushafCache.js', 'utf8')
   // V2.10.58: pages are stored as gzip members and the dead PNG fallback is gone.
