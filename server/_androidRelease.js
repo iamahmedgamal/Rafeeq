@@ -34,20 +34,22 @@ async function readRelease(release,fetcher,options) {
     ...(typeof record.notes==='string'?{notes:record.notes.slice(0,4000)}:{})}
 }
 
-// Why the last lookup failed, for the 503 body: only the HTTP status and its short
-// status text, never the token and never a response body.
-let lastFailure=''
-const failLookup=(what,response)=>{
+// Why this lookup failed, for the 503 body: only the HTTP status and its short status text, never the token and
+// never a response body. It travels in a per-request state object rather than in a module variable, because one
+// instance answers several requests: a shared variable let one request report another's failure, or clear it while
+// the other was still reading (24 Dec 2026).
+const failLookup=(what,response,state)=>{
   const quota=response.headers&&typeof response.headers.get==='function'
     ?` limit=${response.headers.get('x-ratelimit-limit')||'?'} remaining=${response.headers.get('x-ratelimit-remaining')||'?'}`:''
-  lastFailure=`${what} ${response.status}${response.statusText?' '+response.statusText:''}${quota}`
-  console.error('release lookup failed',lastFailure)
+  const reason=`${what} ${response.status}${response.statusText?' '+response.statusText:''}${quota}`
+  if(state)state.failure=reason
+  console.error('release lookup failed',reason)
   return null
 }
 
-async function readAssetRelease(fetcher, options) {
+async function readAssetRelease(fetcher, options, state) {
   const response = await fetcher(assetManifest, options)
-  if (!response.ok) return failLookup('asset', response)
+  if (!response.ok) return failLookup('asset', response, state)
   const record = await response.json().catch(() => null)
   if (!record) return null
   const version = String(record.version || '')
@@ -108,38 +110,38 @@ export const REQUEST_TIMEOUT_MS = 9000
 
 // One retry on the whole lookup: a slow first call is usually a slow edge, not a slow GitHub, and the second attempt is
 // cheap when the first failed on the clock.
-async function egAndroidRelease(fetcher=fetch) {
-  lastFailure=''
+async function egAndroidRelease(fetcher=fetch, state={}) {
+  state.failure=''
   const token=String(globalThis.process?.env?.GITHUB_TOKEN||'').trim()
   // 21 Dec 2026: 3.5s was too short for a chain of up to four GitHub calls, and when it fired the endpoint answered 503
   // to every device - which on an update day means nobody is told there is an update. Nine seconds, and the whole lookup
   // is retried once below.
   const options={signal:AbortSignal.timeout(REQUEST_TIMEOUT_MS),...(token&&fetcher===fetch?{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}}:{})}
-  const fromAsset=await readAssetRelease(fetcher,options).catch(() => null)
+  const fromAsset=await readAssetRelease(fetcher,options,state).catch(() => null)
   if(fromAsset)return fromAsset
   const response=await fetcher(latest,options)
-  if(!response.ok)return failLookup('github',response)
+  if(!response.ok)return failLookup('github',response,state)
   const head=await response.json()
   const newest=await readRelease(head,fetcher,options)
   if(newest)return newest
   // A staged release can take over the APK alias before its verified receipt arrives.
   const history=await fetcher(latest.replace('/latest','?per_page=5'),options)
-  if(!history.ok)return failLookup('github history',history)
+  if(!history.ok)return failLookup('github history',history,state)
   const releases=await history.json()
-  if(!Array.isArray(releases)){lastFailure=lastFailure||'release list not verifiable';return null}
+  if(!Array.isArray(releases)){state.failure=state.failure||'release list not verifiable';return null}
   for(const release of releases.filter(row=>row.tag_name!==head.tag_name)){
     const verified=await readRelease(release,fetcher,options)
     if(verified)return verified
   }
-  lastFailure=lastFailure||'release not verifiable'
+  state.failure=state.failure||'release not verifiable'
   return null
 }
 
 // Public downloads accept only the canonical signed website release. The native listing above is diagnostic-only:
 // a GitHub asset digest alone does not establish an APK's signing identity.
-export async function publishedAndroidRelease(fetcher=fetch) {
+export async function publishedAndroidRelease(fetcher=fetch, state={}) {
   // Only the public repository's signed website receipt is eligible for the public download channel.
-  return egAndroidRelease(fetcher)
+  return egAndroidRelease(fetcher, state)
 }
 
 // Last verified release, kept per instance and now also stored: a serverless instance is cold far more often than the
@@ -170,10 +172,11 @@ const serve=(res,release,extra)=>{res.setHeader('Cache-Control','public, s-maxag
 async function refreshInBackground(store, fetcher) {
   const { writeDoc } = store || {}
   if (!writeDoc) return
+  const state = {}
   try {
     let release = null
     for (let attempt = 0; attempt < 2 && !release; attempt++) {
-      try { release = await publishedAndroidRelease(fetcher) } catch (e) { lastFailure = 'network ' + String((e && e.name) || e).slice(0, 40) }
+      try { release = await publishedAndroidRelease(fetcher, state) } catch (e) { state.failure = 'network ' + String((e && e.name) || e).slice(0, 40) }
     }
     if (!release) return
     lastGood = { release, at: Date.now() }
@@ -206,13 +209,14 @@ export async function handleAndroidRelease(res, store = {}, { fetcher = fetch, w
   }
   // 2. Nothing stored: look, but not for long. Two seconds is the ceiling for a first request that has no answer to give.
   let release = null
+  const state = {}
   const deadline = Date.now() + FIRST_LOOK_MS
   try {
     release = await Promise.race([
-      publishedAndroidRelease(fetcher),
+      publishedAndroidRelease(fetcher, state),
       new Promise(resolve => setTimeout(() => resolve(null), FIRST_LOOK_MS)),
     ])
-  } catch (e) { lastFailure = 'network ' + String((e && e.name) || e).slice(0, 40) }
+  } catch (e) { state.failure = 'network ' + String((e && e.name) || e).slice(0, 40) }
   if (release) {
     lastGood = { release, at: Date.now() }
     if (writeDoc) { try { await writeDoc(RELEASE_DOC, { ...release, verifiedAt: new Date().toISOString() }) } catch {} }
@@ -220,5 +224,5 @@ export async function handleAndroidRelease(res, store = {}, { fetcher = fetch, w
   }
   void deadline
   res.setHeader('Cache-Control','no-store')
-  return res.status(503).json({error:'Published Android release could not be verified',...(lastFailure?{reason:lastFailure}:{})})
+  return res.status(503).json({error:'Published Android release could not be verified',...(state.failure?{reason:state.failure}:{})})
 }
