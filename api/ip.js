@@ -4,6 +4,7 @@ import { handleExchangeRates, refreshFxFromCron } from '../server/_exchangeRates
 import { getSharedGold } from '../server/_localGold.js'
 import { handleExchangeRates as handleLegacyExchangeRates } from '../server/_exchangeRatesLegacy.js'
 import { applyCors } from '../server/_cors.js'
+import { secretMatches } from '../server/_cronSecret.js'
 
 const COUNTRY_NAMES_AR = {
   EG: '🇪🇬 مصر',
@@ -79,7 +80,7 @@ export default async function handler(req, res) {
   if (req.query?.action === 'refresh_prices_cron') {
     res.setHeader('Cache-Control', 'no-store')
     const secret = process.env.CRON_SECRET
-    if (req.method !== 'POST' || !secret || req.headers['authorization'] !== `Bearer ${secret}`)
+    if (req.method !== 'POST' || !secretMatches(req.headers['authorization'], secret))
       return res.status(401).json({ error: 'auth' })
     const [fx, gold] = await Promise.allSettled([refreshFxFromCron(), getSharedGold()])
     return res.status(200).json({

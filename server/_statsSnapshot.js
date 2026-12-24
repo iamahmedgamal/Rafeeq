@@ -6,7 +6,6 @@
 //  - Event counts use Firestore aggregation count() queries: about 1 read per 1000 index entries, a few reads per run.
 //  - A key that fails keeps its previous value and is flagged ok:false. Nothing is ever replaced by zero.
 //  - Nothing here deletes or mutates accounts or events.
-import { timingSafeEqual } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { getGoogleAccessToken, getServiceAccount, serverError } from './_firebaseAdmin.js'
 import { listAllAccounts } from './_adminStats.js'
@@ -21,19 +20,10 @@ export const KEYS = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'installs', 
 // secret all answered the same 401, which made "the queue never ran" indistinguishable from "someone guessed": an
 // operator reading the log could not tell a misconfiguration from an attack (23 Dec 2026). The reason names the state
 // of the server's own configuration, never the secret.
-export function secretMatchReason(header, secret) {
-  if (!secret || typeof secret !== 'string') return 'secret_missing'
-  if (secret.length < 24) return 'secret_short'
-  const given = typeof header === 'string' && header.startsWith('Bearer ') ? header.slice(7) : ''
-  if (!given) return 'header_missing'
-  const a = Buffer.from(given), b = Buffer.from(secret)
-  if (a.length !== b.length) return 'mismatch'
-  return timingSafeEqual(a, b) ? 'ok' : 'mismatch'
-}
-
-export function secretMatches(header, secret) {
-  return secretMatchReason(header, secret) === 'ok'
-}
+// The comparison lives in one module now: the price cron and the snapshot cron answer to the same secret and
+// had two copies of the same guard (24 Dec 2026). Re-exported here so every existing caller keeps its import.
+import { secretMatchReason, secretMatches } from './_cronSecret.js'
+export { secretMatchReason, secretMatches, MIN_CRON_SECRET_LENGTH } from './_cronSecret.js'
 
 // Auth accounts created since launch. Google = a linked google.com provider. Anonymous = no linked provider,
 // no email, no phone and not a custom-auth account (the same rule the app uses for isAnonymous).
