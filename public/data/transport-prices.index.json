@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 484,
-     "total": 484,
+     "rows": 489,
+     "total": 489,
      "origins": [
       {
        "origin": "المطار",
@@ -1143,6 +1143,20 @@
        "rows": 2,
        "operator": "Go Bus",
        "sha256": "c6106424b13e9a558a8394e3ccba024a4dcfb46187135722e4533dce5caf894d"
+      },
+      {
+       "origin": "نزهة بيتش _ راس سدر",
+       "file": "bus-1225-go-bus-15.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "37073f5bc6e4b45aca1b947c96412b28a342992bbbd989bcbc93be4e5364af54"
+      },
+      {
+       "origin": "نويبع",
+       "file": "bus-1225-go-bus-16.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "0dca3bc1fb1c8556df9047bdbbaca06ecb8449132046348871218d1588586ae2"
       }
      ]
     }
@@ -1478,7 +1492,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 92,
+     "rows": 97,
      "at": "2026-12-24T00:54:21.562Z",
      "done": false
     }
@@ -2023,7 +2037,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 1908,
+  "total": 1913,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -2748,8 +2762,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 484,
-    "total": 484,
+    "rows": 489,
+    "total": 489,
     "origins": [
      {
       "origin": "المطار",
@@ -3135,6 +3149,20 @@
       "rows": 2,
       "operator": "Go Bus",
       "sha256": "c6106424b13e9a558a8394e3ccba024a4dcfb46187135722e4533dce5caf894d"
+     },
+     {
+      "origin": "نزهة بيتش _ راس سدر",
+      "file": "bus-1225-go-bus-15.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "37073f5bc6e4b45aca1b947c96412b28a342992bbbd989bcbc93be4e5364af54"
+     },
+     {
+      "origin": "نويبع",
+      "file": "bus-1225-go-bus-16.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "0dca3bc1fb1c8556df9047bdbbaca06ecb8449132046348871218d1588586ae2"
      }
     ]
    }
