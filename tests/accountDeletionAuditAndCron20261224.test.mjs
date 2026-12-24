@@ -1,0 +1,64 @@
+// Account deletion review, 24 December 2026.
+//
+// 1. The deletion succeeded and deleted the request row in the same commit, so nothing permanent said it happened. The
+//    audit row existed but carried no count and carried the raw uid - a permanent identifier for a person who asked us
+//    to forget them. Now every deletion audit row carries a truncated hash and the executed row carries the number of
+//    documents that went with the account.
+// 2. A cron call refused for the wrong reason answered "Forbidden" whether its secret was missing, short or wrong, so a
+//    queue that stopped running said nothing about why. Each state has its own code now, and a caller holding a
+//    Firebase ID token (an expired session) still gets no cron code at all.
+//
+// Fails on the code as it stood: no ref, no removed count, and one refusal for every cron failure.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+
+import { createAccountHandler } from '../api/account.js'
+
+const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8')
+const LONG = 'abcdefghijklmnopqrstuvwx' // 24 characters, the floor
+
+const call = async ({ secret = LONG, authorization, staffOk = false } = {}) => {
+  const handler = createAccountHandler({
+    fetcher: async () => ({ ok: false, status: 500, json: async () => ({}) }),
+    serviceAccount: () => ({ project_id: 'demo', private_key: 'k', client_email: 'e@example.test' }),
+    accessToken: async () => 'token',
+    verifyToken: async () => null,
+    requireStaffFn: async () => (staffOk ? { ok: true, email: 'staff@example.test' } : { ok: false, status: 403, error: 'Forbidden' }),
+    cronSecret: () => secret,
+  })
+  const out = { code: 0, body: null }
+  const res = {
+    setHeader: () => {},
+    status(c) { out.code = c; return { json: b => { out.body = b; return out }, end: () => out } },
+    end() { return out },
+  }
+  const headers = authorization ? { authorization } : {}
+  await handler({ method: 'POST', query: {}, headers, body: { action: 'run_deletions' } }, res)
+  return out
+}
+
+test('a short server secret, a wrong secret and a missing secret each answer with their own code', async () => {
+  const short = await call({ secret: 'tooshort', authorization: 'Bearer tooshort' })
+  assert.equal(short.body?.code, 'cron_secret_short', 'a short server secret is not named as one')
+
+  const wrong = await call({ authorization: 'Bearer not-the-secret-at-all-xx' })
+  assert.equal(wrong.body?.code, 'cron_secret_mismatch', 'a wrong secret still answers like an ordinary refusal')
+
+  const missing = await call({})
+  assert.equal(missing.body?.code, 'cron_header_missing', 'a cron call with no key is not named as one')
+})
+
+test('an expired staff session is not told it has a cron problem', async () => {
+  const jwt = await call({ authorization: 'Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ4In0.c2ln' })
+  assert.equal(jwt.body?.code, undefined, 'a person whose session ended was told the cron secret was wrong')
+  assert.ok(jwt.code >= 400)
+})
+
+test('the deletion audit rows carry a hash, never a raw uid, and the executed row counts what went', () => {
+  const account = read('api/account.js')
+  assert.doesNotMatch(account, /action: 'deletion_(executing|failed|cancelled|requested)', uid \}/, 'an audit row still carries the raw uid')
+  assert.match(account, /action: 'deletion_executing', ref: accountRef\(uid\)/, 'the pre-deletion row has no reference')
+  assert.match(account, /action: 'deletion_executed', removed: Number\(result\.removed\) \|\| 0/, 'the executed row does not count the documents')
+  assert.match(account, /function accountRef\(uid\)/, 'the reference helper is missing')
+})

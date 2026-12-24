@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { secretMatches, secretMatchReason } from '../server/_statsSnapshot.js'
 import { handleProducts, handlePublicProducts } from '../server/_products.js'
 import { handleCatalogImport } from '../server/_catalogImport.js'
@@ -157,6 +157,12 @@ async function getDocOrNull(base, headers, path, fetcher) {
   const doc = await r.json()
   if (!validDocument(doc, base)) throw new Error('Deletion request invalid')
   return { doc, data: fromFsDoc(doc), updateTime: doc.updateTime }
+}
+// An audit row is permanent, and a person who asked us to delete their account should not be identifiable in one. The
+// reference is a truncated hash: an operator holding a uid can still find the row by hashing it, and a reader of the
+// collection learns nothing. (Account deletion review, 24 Dec 2026.)
+function accountRef(uid) {
+  return createHash('sha256').update(String(uid || '')).digest('hex').slice(0, 16)
 }
 function auditWrite(root, fields, nowIso) {
   return { currentDocument: { exists: false }, update: { name: `${root}/auditLog/${randomUUID()}`, fields: { ...toFsDoc(fields), ts: { timestampValue: nowIso } } } }
@@ -397,7 +403,7 @@ return async function handler(req, res) {
       try {
         await commitAll(base, headers, [
           partialUpdateWrite(reqName(uid), { state: 'executing', attempts, lastAttemptAt: nowIso, executedBy: by }, { updateTime: cur.updateTime }),
-          auditWrite(root, { by, action: 'deletion_executing', uid }, nowIso)
+          auditWrite(root, { by, action: 'deletion_executing', ref: accountRef(uid) }, nowIso)
         ], fetcher)
       } catch { return { error: 409, state: st } }
       return { data: { ...cur.data, attempts } }
@@ -417,7 +423,10 @@ return async function handler(req, res) {
         // Scrub: the request doc itself (id = uid, email inside) is deleted; only an anonymous audit line stays.
         await commitAll(base, headers, [
           { delete: reqName(uid) },
-          auditWrite(root, { by, action: 'deletion_executed' }, nowFn().toISOString())
+          // The permanent record of a deletion: when, by whom, and how many documents went with it. The request
+          // document itself is deleted in the same commit, so this row is the only thing that proves the deletion
+          // happened (account deletion review, 24 Dec 2026).
+          auditWrite(root, { by, action: 'deletion_executed', removed: Number(result.removed) || 0 }, nowFn().toISOString())
         ], fetcher)
         return { ok: true, state: 'executed', removed: result.removed }
       } catch (e) {
@@ -429,7 +438,7 @@ return async function handler(req, res) {
         console.error('[account] deletion failed', uid, e?.message || e)
         if (cur?.updateTime) await commitAll(base, headers, [
           partialUpdateWrite(reqName(uid), { state: 'failed', lastError: 'deletion_failed' }, { updateTime: cur.updateTime }),
-          auditWrite(root, { by, action: 'deletion_failed', uid }, nowFn().toISOString())
+          auditWrite(root, { by, action: 'deletion_failed', ref: accountRef(uid) }, nowFn().toISOString())
         ], fetcher).catch(() => {})
         return { ok: false, state: 'failed', error: 'deletion_failed' }
       }
@@ -465,7 +474,17 @@ return async function handler(req, res) {
         return { ok: false, status: 401, error: 'auth', code: `cron_${cronReason}` }
       }
       const staff = await requireStaffFn(req, null)
-      return staff.ok ? { ok: true, by: staff.email } : { ok: false, status: staff.status || 403, error: staff.error || 'Forbidden' }
+      if (staff.ok) return { ok: true, by: staff.email }
+      // Not staff. A caller holding a Firebase ID token is a person whose session ended, and telling them "wrong cron
+      // secret" would be a lie; anything else is a cron caller and gets the precise reason, so a queue that stopped
+      // running says whether its secret is missing, short or wrong instead of answering "Forbidden" to all three
+      // (account deletion review, 24 Dec 2026).
+      const looksLikeIdToken = /^Bearer\s+ey[A-Za-z0-9_-]+\./.test(String(req.headers?.authorization || ''))
+      const code = looksLikeIdToken ? undefined
+        : cronReason === 'mismatch' ? 'cron_secret_mismatch'
+        : cronReason === 'header_missing' ? 'cron_header_missing'
+        : undefined
+      return { ok: false, status: staff.status || 403, error: staff.error || 'Forbidden', code }
     }
 
     if (action === 'run_deletions') {
@@ -529,7 +548,7 @@ return async function handler(req, res) {
       if (!['requested', 'failed'].includes(cur.data.state) || !cur.updateTime) return res.status(409).json({ error: 'الطلب مش قابل للإلغاء دلوقتي', code: 'request_not_cancellable', state: cur.data.state })
       await commitAll(base, headers, [
         partialUpdateWrite(reqName(uid), { state: 'cancelled', cancelledAt: nowIso, email: '' }, { updateTime: cur.updateTime }),
-        auditWrite(root, { by: staff.email, action: 'deletion_cancelled', uid }, nowIso)
+        auditWrite(root, { by: staff.email, action: 'deletion_cancelled', ref: accountRef(uid) }, nowIso)
       ], fetcher)
       return res.status(200).json({ ok: true, state: 'cancelled' })
     }
@@ -547,7 +566,7 @@ return async function handler(req, res) {
         return res.status(409).json({ error: 'الطلب مش قابل للإلغاء دلوقتي', state: cur.data.state })
       await commitAll(base, headers, [
         partialUpdateWrite(reqName(uid), { state: 'cancelled', cancelledAt: nowIso, email: '' }, { updateTime: cur.updateTime }),
-        auditWrite(root, { by: uid, action: 'deletion_cancelled', uid }, nowIso)
+        auditWrite(root, { by: 'user', action: 'deletion_cancelled', ref: accountRef(uid) }, nowIso)
       ], fetcher)
       return res.status(200).json({ ok: true, state: 'cancelled' })
     }
@@ -568,7 +587,7 @@ return async function handler(req, res) {
       ? partialUpdateWrite(reqName(uid), data, { updateTime: existing.updateTime })
       : { currentDocument: { exists: false }, update: { name: reqName(uid), fields: toFsDoc(data) } }
     try {
-      await commitAll(base, headers, [write, auditWrite(root, { by: uid, action: 'deletion_requested', uid }, nowIso)], fetcher)
+      await commitAll(base, headers, [write, auditWrite(root, { by: 'user', action: 'deletion_requested', ref: accountRef(uid) }, nowIso)], fetcher)
     } catch {
       const again = await getDocOrNull(base, headers, reqPath(uid), fetcher)
       if (again) return res.status(200).json({ ok: true, request: publicRequest(again.data), existing: true })
