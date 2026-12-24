@@ -292,5 +292,26 @@
   "startFrom": 310,
   "departureCount": 1,
   "seatsAvailable": 46
+ },
+ {
+  "id": "superjet-own-155-184-5stars-2026-12-25",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الخلوه",
+  "destination": "ملوي",
+  "originAr": "الخلوه",
+  "destinationAr": "ملوي",
+  "stopsAr": [
+   "الخلوه",
+   "ملوي"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "01:00",
+  "priceTravelDate": "2026-12-25",
+  "priceFetchedAt": "2026-12-24",
+  "priceFetchedAtIso": "2026-12-24T02:30:41.055Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=155&station_to_id=184&date=2026-12-25",
+  "startFrom": 395,
+  "departureCount": 1,
+  "seatsAvailable": 41
  }
 ]
