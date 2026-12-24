@@ -16,16 +16,37 @@
 # step at the end opens an issue naming the day and linking the run. A cron that publishes broken data, or that fails
 # where nobody looks, is worse than no cron.
 #
-# 00:30 UTC is 02:30 in Cairo in winter (UTC+2) and 03:30 in summer (UTC+3): after midnight and before the morning in
-# both seasons. The bus read takes an hour and a half, so a 02:30 start still finishes before people open the app.
+# THE HOUR IS THE VARIABLE. Read this before moving the dispatch earlier "so it finishes sooner".
+#
+# On 24 December 2026 the same travel date (2026-12-25) was read four times and counted each time. The counts are rows
+# over origins for that date, and each line is the read's own window, from start to readFinishedAt in the index:
+#
+#   00:48Z - 02:30Z   532 rows /  67 origins   (the nightly, dispatched 00:35Z, pace 1200)
+#   02:30Z - 05:01Z   670 rows /  89 origins   (pace 1200)   <- the best of the four
+#   05:05Z - 07:40Z   639 rows /  89 origins   (pace 1200)
+#   07:41Z - 08:55Z   497 rows /  89 origins   (pace 400, 75 minutes)
+#
+# The source accumulates the day through the small hours and then starts DROPPING it as the date approaches: reading
+# later gave fewer rows, at either pace. Pace was settled separately - 400 ms finished in 75 minutes against 1200 ms at
+# 2h35m and produced no more rows at the same hour - so the dispatch stays at 400 ms and the HOUR is what this file
+# cares about.
+#
+# The dispatch therefore arrives at 05:00Z (07:00 Cairo in winter, 08:00 in summer), from the wake that runs this
+# workflow by workflow_dispatch, and a 400 ms read of about 75 minutes lands the day around 06:15Z. If you move it
+# earlier, you are moving it back toward the 532 over 67 that the 00:35Z dispatch produced, and the numbers above are
+# the only argument you need to leave it alone.
+#
+# Still open: the best measured window ENDED at 05:01Z, so a dispatch that finished at 05:00Z rather than starting
+# there may do better still. The 25 December 2026 run is the first at this hour and its row count over origins is the
+# measurement that answers it.
 name: transport daily
 
 on:
   # No schedule: this repo's scheduler delivers hours late. The 00:30 UTC run of 23 December 2026 arrived at
   # 06:24 UTC - five hours and fifty-four minutes late - which put the day's data on the site around 10:00 Cairo,
-  # after people had opened the app. The dispatch is now made on time from outside (a wake at 00:35Z and 22:35Z
+  # after people had opened the app. The dispatch is now made on time from outside (a wake at 05:00Z and 22:35Z
   # that runs this workflow by workflow_dispatch), so a delayed schedule would only add a duplicate run for the
-  # same night. workflow_dispatch stays: it is how the dispatch arrives.
+  # same night. workflow_dispatch stays: it is how the dispatch arrives. The wake fires at 05:00Z and 22:35Z.
   workflow_dispatch:
 
 permissions:
