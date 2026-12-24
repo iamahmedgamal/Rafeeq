@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 477,
-     "total": 477,
+     "rows": 484,
+     "total": 484,
      "origins": [
       {
        "origin": "المطار",
@@ -1129,6 +1129,20 @@
        "rows": 3,
        "operator": "Go Bus",
        "sha256": "d081d39dc2cf8645a7694818e0ca2f8fb1adff253e901e65aee1d16d0c04a2b9"
+      },
+      {
+       "origin": "ماونتن فيو 1 (دايره كامب)",
+       "file": "bus-1225-go-bus-13.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "8afaffbe855edf68fb88521bcfa01803c1bd7f2b289f035142dcc5ee8022f0d1"
+      },
+      {
+       "origin": "قنا",
+       "file": "bus-1225-go-bus-14.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "c6106424b13e9a558a8394e3ccba024a4dcfb46187135722e4533dce5caf894d"
       }
      ]
     }
@@ -1464,7 +1478,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 85,
+     "rows": 92,
      "at": "2026-12-24T00:54:21.562Z",
      "done": false
     }
@@ -2009,7 +2023,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 1901,
+  "total": 1908,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -2734,8 +2748,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 477,
-    "total": 477,
+    "rows": 484,
+    "total": 484,
     "origins": [
      {
       "origin": "المطار",
@@ -3107,6 +3121,20 @@
       "rows": 3,
       "operator": "Go Bus",
       "sha256": "d081d39dc2cf8645a7694818e0ca2f8fb1adff253e901e65aee1d16d0c04a2b9"
+     },
+     {
+      "origin": "ماونتن فيو 1 (دايره كامب)",
+      "file": "bus-1225-go-bus-13.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "8afaffbe855edf68fb88521bcfa01803c1bd7f2b289f035142dcc5ee8022f0d1"
+     },
+     {
+      "origin": "قنا",
+      "file": "bus-1225-go-bus-14.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "c6106424b13e9a558a8394e3ccba024a4dcfb46187135722e4533dce5caf894d"
      }
     ]
    }
