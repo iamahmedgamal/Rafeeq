@@ -69,6 +69,8 @@ test('public/_headers carries an enforcing policy, and the cache rules stay', ()
     'https://securetoken.googleapis.com',
     'https://rafeeq-22196.firebaseapp.com',
     'https://www.gstatic.com',
+    // The dashboard project has no API of its own: its admin calls cross to the site origin.
+    'https://rafeeq-eg.pages.dev',
     'https://api.github.com',
     'https://api.aladhan.com',
     'https://nominatim.openstreetmap.org'

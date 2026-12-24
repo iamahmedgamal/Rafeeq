@@ -4,9 +4,12 @@
 # Firebase endpoints both of them sign in and read through. `script-src` keeps 'unsafe-inline' because index.html
 # carries three inline scripts (the language shim, the WebView 91 shims and the JSON-LD block) that cannot be moved to a
 # file without changing the shell every deploy. `frame-ancestors 'self'` and SAMEORIGIN keep the dashboard's own
-# same-origin app preview working; DENY would break it.
+# same-origin app preview working; DENY would break it. `connect-src` names the site origin because the dashboard
+# project has no API of its own: every admin call from it goes to https://rafeeq-eg.pages.dev/api/*, and leaving that
+# origin out blocked them - the overview's release card answered «بيانات النشر المتحقق منها مش متاحة حاليًا» on a
+# build where the data was fine (25 Dec 2026).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://api.github.com https://api.open-meteo.com https://open.er-api.com https://nominatim.openstreetmap.org https://api.aladhan.com; frame-src 'self' https://rafeeq-22196.firebaseapp.com https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: https:; connect-src 'self' https://rafeeq-eg.pages.dev https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://api.github.com https://api.open-meteo.com https://open.er-api.com https://nominatim.openstreetmap.org https://api.aladhan.com; frame-src 'self' https://rafeeq-22196.firebaseapp.com https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
