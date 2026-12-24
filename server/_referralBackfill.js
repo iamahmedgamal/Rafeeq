@@ -116,7 +116,7 @@ export async function referralBackfill({
     currentDocument: { exists: false },
     update: {
       name: `${root}/auditLog/${crypto.randomUUID()}`,
-      fields: { ...toFsDoc({ action: 'admin_referral_backfill', uid, actor: actor.email || actor.uid || '', points: plan.points, count: plan.count, before: balance, after: balanceAfter }), ts: { timestampValue: nowIso } }
+      fields: { ...toFsDoc({ action: 'admin_referral_backfill', uid, by: actor.email || actor.uid || '', points: plan.points, count: plan.count, before: balance, after: balanceAfter }), ts: { timestampValue: nowIso } }
     }
   })
   const commitRes = await fetcher(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: built.writes }) })

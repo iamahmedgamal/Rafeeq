@@ -95,17 +95,33 @@ export async function runQuery(base, headers, collectionId, field, op, value, al
   return rows
 }
 
+// A subcollection is read to the end. It used to refuse a collection with a next page token, so one member with more
+// than 500 rows in a single subcollection could never delete their account: the request stayed `failed` and every daily
+// retry failed the same way (25 Dec review). The scope check runs on every page, and the brake sits on the total.
 export async function listChildren(base, headers, path, collectionId,fetcher=globalThis.fetch) {
   const fetch=fetcher
-  const r = await fetch(`${base}/${path}/${collectionId}?pageSize=500`, { headers })
-  if(!r.ok)throw new Error('Deletion children unavailable')
-  const body=await r.json()
-  if(!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).some(k=>!['documents','nextPageToken'].includes(k)) || body.error)throw new Error('Deletion children invalid')
-  if(body.nextPageToken)throw new Error('Deletion children exceed safe limit')
-  if(body.documents!==undefined&&(!Array.isArray(body.documents)||body.documents.some(d=>!validDocument(d,base))))throw new Error('Deletion children invalid')
-  const documents=body.documents||[]
   const scope=base.replace('https://firestore.googleapis.com/v1/','')+'/'+path+'/'+collectionId+'/'
-  if(documents.some(d=>!d.name.startsWith(scope)||d.name.slice(scope.length).includes('/')))throw new Error('Deletion children outside scope')
+  const documents=[]
+  const seenTokens=new Set()
+  let pageToken=''
+  for(;;){
+    const page=pageToken?`&pageToken=${encodeURIComponent(pageToken)}`:''
+    const r = await fetch(`${base}/${path}/${collectionId}?pageSize=500${page}`, { headers })
+    if(!r.ok)throw new Error('Deletion children unavailable')
+    const body=await r.json()
+    if(!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).some(k=>!['documents','nextPageToken'].includes(k)) || body.error)throw new Error('Deletion children invalid')
+    if(body.documents!==undefined&&(!Array.isArray(body.documents)||body.documents.some(d=>!validDocument(d,base))))throw new Error('Deletion children invalid')
+    const rows=body.documents||[]
+    if(rows.some(d=>!d.name.startsWith(scope)||d.name.slice(scope.length).includes('/')))throw new Error('Deletion children outside scope')
+    documents.push(...rows)
+    if(documents.length>MAX_CHILDREN_ROWS)throw new Error('Deletion children exceed safe limit')
+    pageToken=typeof body.nextPageToken==='string'?body.nextPageToken:''
+    if(!pageToken)break
+    // A token that comes back unchanged is a read that is not advancing. Refusing it is the difference between a
+    // deletion that says why it stopped and one that loops until the invocation dies.
+    if(seenTokens.has(pageToken))throw new Error('Deletion children not advancing')
+    seenTokens.add(pageToken)
+  }
   return documents
 }
 
@@ -113,6 +129,9 @@ const COMMIT_CHUNK=400,MAX_DELETION_WRITES=5000,QUERY_PAGE=300
 // One collection's read stops here. The write cap is what splits a large account into passes; this is only a brake on a
 // runaway scope, so it sits far above any real member's row count.
 const MAX_QUERY_ROWS=25000
+// One subcollection's children stop here. Like the query brake above it is a runaway guard, not a member limit: it sits
+// far above any real account's ticket or post count.
+const MAX_CHILDREN_ROWS=25000
 export async function commitAll(base, headers, writes,fetcher=globalThis.fetch) {
   const fetch=fetcher
   if(writes.length>MAX_DELETION_WRITES)throw new Error('Deletion scope requires separate processing')

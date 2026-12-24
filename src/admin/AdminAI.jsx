@@ -1,6 +1,6 @@
 import { arDateTime } from '../utils/dateFormat.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { addDoc, collection, getDocsFromServer, documentId, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { addDoc, collection, getDocsFromServer, documentId, limit, orderBy, query, serverTimestamp, startAfter, where } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { storedConversationMetrics, loadedConversationMetrics, mergeConversationPages } from '../utils/conversationMetrics'
 import { ArrowRight, Bot, Copy, Download, MessageSquare, RefreshCw, Search, ShieldCheck, User, X } from 'lucide-react'
@@ -177,7 +177,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
     if (direct && Array.isArray(c.messages)) {
       setOpened(c)
       const by = auth.currentUser?.email || ''
-      addDoc(collection(db, 'auditLog'), { action: 'ai_conversation_read', detail: `${c.docId} — عرض من لوحة التحكم`, targetUid: c.uid || '', by, ts: new Date().toISOString() }).catch(() => {})
+      addDoc(collection(db, 'auditLog'), { action: 'ai_conversation_read', detail: `${c.docId} — عرض من لوحة التحكم`, targetUid: c.uid || '', by, ts: serverTimestamp() }).catch(() => {})
       return
     }
     const revision=convReadRevision.current
