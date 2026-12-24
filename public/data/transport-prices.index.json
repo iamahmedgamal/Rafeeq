@@ -1846,7 +1846,7 @@
     "superjet": {
      "rows": 392,
      "at": "2026-12-24T02:30:41.055Z",
-     "done": false
+     "done": true
     },
     "gobus": {
      "rows": 117,
