@@ -1,0 +1,38 @@
+# The firestore rules had no pipeline: `npm test` is `node --test tests/*.test.mjs`, which does not reach tests/rules,
+# and no workflow started the emulator, so the proof for the money-document rules was a command someone had to remember
+# to type (independent review of 0d366de9, item 4, 24 Dec 2026).
+#
+# This job runs TESTS, not a build: the 6 December 2026 rule narrowed by Ahmed on 22 December 2026 keeps a build on
+# GitHub his call, and nothing here compiles the app or touches a deploy. The runner's preinstalled JDK is what the
+# Firestore emulator needs, the same reason pr-check.yml keeps one.
+name: Rafeeq — Firestore rules tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firestore.rules'
+      - 'tests/rules/**'
+      - 'server/**'
+      - 'api/**'
+      - '.github/workflows/rules-check.yml'
+  workflow_dispatch:
+concurrency:
+  group: rules-check-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Firestore rules and emulator tests
+        run: npx firebase emulators:exec --only firestore --project demo-rafeeq "node --test tests/rules/*.test.mjs"

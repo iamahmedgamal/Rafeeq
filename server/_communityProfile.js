@@ -36,13 +36,23 @@ export function newCommunityProfile({ uid, isPro = false, proAppearanceUntil = '
 // when there is one (the profile's own name, points and badges are the member's and are never overwritten here).
 // `name` is the full resource name of the document, `base` the documents collection URL.
 export async function proProfileWrite({ base, headers, name, uid, isPro, proAppearanceUntil = '', now, fetcher = globalThis.fetch }) {
-  const response = await fetcher(`${base}/communityProfiles/${encodeURIComponent(uid)}`, { headers })
-  if (!response.ok && response.status !== 404) throw new Error('community profile read failed')
+  // A profile read that fails must not decide a money outcome. Before this read existed, one failed profile read in the
+  // Play acknowledgement loop 500'd the whole cycle and skipped the remaining subscriptions (independent review of
+  // 0d366de9, item 2). So a failed read falls back to the entitlement-only write, which is what every money path wrote
+  // before, and says so in the log instead of throwing.
+  const fallback = () => {
+    console.error('[communityProfile] profile read failed; writing the entitlement only for', uid)
+    return partialUpdateWrite(name, { isPro: Boolean(isPro), proAppearanceUntil: isPro ? proAppearanceUntil : '' })
+  }
+  let response
+  try { response = await fetcher(`${base}/communityProfiles/${encodeURIComponent(uid)}`, { headers }) } catch { return fallback() }
+  if (!response || (!response.ok && response.status !== 404)) return fallback()
   if (response.status === 404) {
     const profile = newCommunityProfile({ uid, isPro, proAppearanceUntil, now: now || new Date().toISOString() })
     return { currentDocument: { exists: false }, update: { name, fields: toFsDoc(profile) } }
   }
-  const raw = await response.json()
+  let raw
+  try { raw = await response.json() } catch { return fallback() }
   const fields = { isPro: Boolean(isPro), proAppearanceUntil: isPro ? proAppearanceUntil : '' }
   if (now) fields.updatedAt = now
   return partialUpdateWrite(name, fields, raw.updateTime ? { updateTime: raw.updateTime } : undefined)

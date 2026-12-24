@@ -241,6 +241,9 @@ export default async function handler(req, res) {
       const nowMs = Date.now(), nowIso = new Date(nowMs).toISOString(), THREE_DAYS = 3 * 864e5
       let acked = 0, revoked = 0, kept = 0, needsOwnerReview = 0, commitFailed = 0
       for (const row of Array.isArray(rows) ? rows : []) {
+       // One item's failure is not the cycle's failure: the remaining subscriptions still get their answer, and the
+       // count says a write did not land so the run is not green (independent review of 0d366de9, item 2, 24 Dec 2026).
+       try {
         const doc = row?.document
         if (!doc?.name) continue
         const sub = fromFsDoc(doc)
@@ -309,6 +312,10 @@ export default async function handler(req, res) {
         if (!keepPro) writes.push(await proProfileWrite({ base, headers: fsHeaders, name: `${docRoot}/communityProfiles/${uid}`, uid, isPro: false }))
         const pulled = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) }).catch(() => null)
         if (!(pulled && pulled.ok)) commitFailed++
+       } catch (e) {
+         commitFailed++
+         console.error('[play_ack]', row?.document?.name || 'unknown', e?.message || e)
+       }
       }
       // A refused write means the hour did nothing, and a green run would hide that. The next run retries the same
       // records, so this answers a failure without losing anything.
