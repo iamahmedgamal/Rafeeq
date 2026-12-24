@@ -101,6 +101,11 @@ function stubFetch({ suggestion, settings = {}, missingSuggestion = false, barco
       calls.commits.push(JSON.parse(init.body || '{}'))
       return { ok: true, status: 200, json: async () => ({}) }
     }
+    // The points award reads the profile before it writes: a partial update on a missing document fails the whole
+    // commit, so the read decides between a whole new profile and an increment (item 7, 24 Dec 2026).
+    if (String(url).includes('/communityProfiles/')) {
+      return { ok: true, status: 200, json: async () => fakeDoc({ uid: 'u1', points: 0 }) }
+    }
     if (String(url).includes('/settings/app')) {
       return { ok: true, status: 200, json: async () => ({ fields: toFsDoc(settings) }) }
     }

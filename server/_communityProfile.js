@@ -35,6 +35,28 @@ export function newCommunityProfile({ uid, isPro = false, proAppearanceUntil = '
 // The write a money path should commit: a full document when there is no profile yet, and only the entitlement fields
 // when there is one (the profile's own name, points and badges are the member's and are never overwritten here).
 // `name` is the full resource name of the document, `base` the documents collection URL.
+// A points award has the same shape of fault as the Pro write above: a partial update on a profile that does not exist
+// yet fails the whole commit, so a member who earned points but never had a profile row lost the award and the action
+// that carried it (money path review, item 7, 24 December 2026). The read decides between a whole new profile carrying
+// the points and an increment on the existing one; a failed read still writes the increment, because a read failure is
+// not a reason to drop the award, and a missing document then fails loudly instead of quietly.
+export async function profilePointsIncrementWrite({ base, headers, name, uid, points, now, fetcher = globalThis.fetch }) {
+  const amount = Number(points) || 0
+  const at = now || new Date().toISOString()
+  let response = null
+  try { response = await fetcher(`${base}/communityProfiles/${encodeURIComponent(uid)}`, { headers }) } catch {}
+  if (response && response.status === 404) {
+    const profile = newCommunityProfile({ uid, now: at })
+    profile.points = amount
+    return { currentDocument: { exists: false }, update: { name, fields: toFsDoc(profile) } }
+  }
+  let raw = null
+  if (response && response.ok) { try { raw = await response.json() } catch {} }
+  const write = partialUpdateWrite(name, { uid, updatedAt: at }, raw?.updateTime ? { updateTime: raw.updateTime } : undefined)
+  write.updateTransforms = [{ fieldPath: 'points', increment: { integerValue: String(amount) } }]
+  return write
+}
+
 export async function proProfileWrite({ base, headers, name, uid, isPro, proAppearanceUntil = '', now, fetcher = globalThis.fetch }) {
   // A profile read that fails must not decide a money outcome. Before this read existed, one failed profile read in the
   // Play acknowledgement loop 500'd the whole cycle and skipped the remaining subscriptions (independent review of

@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { memberPointsLedgerId, memberPointsLedgerWrite } from './_pointsLedger.js'
+import { profilePointsIncrementWrite } from './_communityProfile.js'
 import { cairoPeriod } from './_rewards.js'
 import { storedNotification } from './_notificationTemplatesStore.js'
 import { reportName, validMissCode } from '../src/utils/barcodeMiss.js'
@@ -153,9 +154,7 @@ export async function reviewSuggestion({
     writes.push(ledger)
     // The profile carries the number the app shows; the balance is what the rewards store spends from; the month
     // row is what the leaderboard reads. One award moves all three, or none of them.
-    const profileWrite = partialUpdateWrite(`${path}/communityProfiles/${uid}`, { uid, updatedAt: now })
-    profileWrite.updateTransforms = [{ fieldPath: 'points', increment: { integerValue: String(points) } }]
-    writes.push(profileWrite)
+    writes.push(await profilePointsIncrementWrite({ base, headers, name: `${path}/communityProfiles/${uid}`, uid, points, now }))
     writes.push(increment(`${path}/pointsBalances/${uid}`, { balance: points, reputationXp: points }))
     writes.push(increment(`${path}/pointsMonths/${cairoPeriod(new Date(now)).slice(0, 7)}/members/${uid}`, { reputationXp: points }))
     const reward = await storedNotification('suggestion_reward', { points: String(points), type: SUGGESTION_TYPES[row.type] || 'اقتراح' })

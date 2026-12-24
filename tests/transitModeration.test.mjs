@@ -14,6 +14,7 @@ const doc = fields => Response.json({ fields: toFsDoc(fields), updateTime: 'vers
 test('verifying a route commits the status, points, inbox and audit together', async t => {
   let writes
   t.mock.method(globalThis, 'fetch', async (url, request) => {
+    if (/\/communityProfiles\//.test(url)) return doc({ uid: 'rider', points: 0 })
     if (url === base + '/transitRoutes/route') return doc({ status: 'unconfirmed', createdBy: 'rider' })
     if (url === base + '/settings/app') return doc({ communityPointsRules: { transitApprove: 12 } })
     assert.equal(url, base + ':commit')
@@ -63,6 +64,7 @@ import { fareReviewed } from '../src/utils/transitModeration.js'
 test('fare review needs evidence, stores the reviewed fare text with a date, and is audited', async t => {
   let writes
   t.mock.method(globalThis, 'fetch', async (url, request) => {
+    if (/\/communityProfiles\//.test(url)) return doc({ uid: 'rider', points: 0 })
     if (url === base + '/transitRoutes/route') return doc({ status: 'unconfirmed', fare: '10 ج' })
     writes = JSON.parse(request.body).writes
     return Response.json({})

@@ -5,6 +5,7 @@ import { ROUTE_STATUSES, REPORT_FIELD, proposalValue, fareReviewed, lineNumberKe
 // never imports src/data/transit.js. Regenerate with: node scripts/buildTransitBundleIndex.mjs
 import { TRANSIT_BUNDLE_INDEX } from './transitBundleIndex.js'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { profilePointsIncrementWrite } from './_communityProfile.js'
 import { storedNotification } from './_notificationTemplatesStore.js'
 import { memberPointsLedgerId, memberPointsLedgerWrite } from './_pointsLedger.js'
 import { cairoPeriod } from './_rewards.js'
@@ -59,8 +60,7 @@ export async function moderateTransitRoute({ base, path, headers, routeId, statu
     writes.push(ledger)
     writes.push(increment(`${path}/pointsBalances/${author}`, { balance: rewardedPts, reputationXp: rewardedPts }))
     writes.push(increment(`${path}/pointsMonths/${cairoPeriod(new Date(now)).slice(0, 7)}/members/${author}`, { reputationXp: rewardedPts }))
-    const profile = partialUpdateWrite(`${path}/communityProfiles/${author}`, { uid: author, updatedAt: now })
-    profile.updateTransforms = [{ fieldPath: 'points', increment: { integerValue: String(rewardedPts) } }]
+    writes.push(await profilePointsIncrementWrite({ base, headers, name: `${path}/communityProfiles/${author}`, uid: author, points: rewardedPts, now }))
     const reward = await storedNotification('transit_reward', { points: rewardedPts, route: route.name || '' })
     const message = partialUpdateWrite(`${path}/messages/${randomUUID()}`, {
       title: reward.title,
@@ -68,7 +68,7 @@ export async function moderateTransitRoute({ base, path, headers, routeId, statu
       kind: 'inbox', to: 'group', toUids: [author], targetTab: 'transit', from: 'transit_reward'
     }, { exists: false })
     message.updateTransforms = [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
-    writes.push(profile, message)
+    writes.push(message)
   }
   const committed = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes }) })
   if (committed.ok) return { status: 200, rewardedPts }
