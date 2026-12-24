@@ -889,7 +889,7 @@ export const ADMIN_EN = {
   "ده تعديل للسجل المحدد فقط.": "This changes only the selected record.",
   "أي تغيير في بيانات المراجعة يوقف الحفظ. تكمل؟": "Any change in the review data stops the save. Continue?",
   "و": "and",
-  "InstaPay: {m} / {q} / {y} ج.م · PayPal: ${mu} / ${qu} / ${yu} — وبعدها راجع واحفظ، الحفظ هو اللي بيكتب settings/pricing.": "InstaPay: {m} / {q} / {y} EGP · PayPal: ${mu} / ${qu} / ${yu} — then review and save; saving is what writes settings/pricing.",
+  "InstaPay: {m} / {q} / {y} ج.م · PayPal: ${mu} / ${qu} / ${yu} — وبعدها راجع واحفظ، الحفظ هو اللي بيكتب الأسعار.": "InstaPay: {m} / {q} / {y} EGP · PayPal: ${mu} / ${qu} / ${yu} — then review and save; saving is what writes the prices.",
   "أسعار Google Play في مصر (تتظبط من Play Console): شهري {m} ج.م · 3 شهور {q} ج.م · سنوي {y} ج.م": "Google Play prices in Egypt (set from Play Console): monthly {m} EGP · 3 months {q} EGP · yearly {y} EGP",
   "اعرض الإيصال بالحجم الكامل": "View the receipt full size",
   "،": ",",

@@ -81,6 +81,9 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
 
       <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
         <p className="mb-1 text-xs font-bold text-nile dark:text-line">{isEn ? `Ticket status (${openT + ansT + clsT})` : `حالة التذاكر (${openT + ansT + clsT})`}</p>
+        {/* Where the number comes from: the support counters and the attention badge on the overview are two different
+            sources, and reading them as one number is what made them look wrong (24 Dec 2026). */}
+        <p className="mb-1 text-xs text-slate-500">{isEn ? 'From the loaded tickets only, not the whole support history.' : 'من التذاكر المحمّلة بس، مش كل تاريخ الدعم.'}</p>
         {/* The bars below are ticket states. Pro activations are a different number, so they get their own line instead
             of a title that promised bars nobody could see. */}
         <p className="mb-3 text-xs text-slate-500">{isEn ? `Pro activations: ${redemptions.length}` : `تفعيلات Pro: ${redemptions.length}`}</p>

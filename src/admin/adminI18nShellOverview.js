@@ -162,6 +162,7 @@ export const ADMIN_EN_SHELL_OVERVIEW = {
   'تفاصيل إضافية': 'More details',
   'مؤشرات تانية': 'Other indicators',
   'الشغل المستني': 'Waiting work',
+  'بلاغات ومراجعات عبر الأقسام، مش تذاكر الدعم': 'Reports and reviews across sections, not support tickets',
   'أقسام فيها شغل مستني': 'Sections with waiting work',
   'تذاكر مفتوحة': 'Open tickets',
   'المساعد الذكي · آخر 7 أيام': 'AI assistant · last 7 days',

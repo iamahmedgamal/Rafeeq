@@ -177,7 +177,9 @@ export default function SiteLanding() {
   const supportInstapayUrl = isValidHttpsUrl(cfg.supportInstapayUrl) ? cfg.supportInstapayUrl : instapayUrlFor(null)
   const supportPaypalUrl = isValidHttpsUrl(cfg.supportPaypalUrl) ? cfg.supportPaypalUrl : paypalUrlFor(null)
   const [androidRelease,setAndroidRelease]=useState(null)
-  const [faq, setFaq] = useState(0)
+  // The first two answers start open: one open row next to a list of closed ones reads as a broken accordion, and the
+  // two that matter to a first-time visitor are the first two (24 Dec 2026).
+  const [faq, setFaq] = useState([0, 1])
   const [menu, setMenu] = useState(false)
   const menuButton = useRef(null)
   const closeMenuOnEscape = event => {
@@ -474,8 +476,8 @@ export default function SiteLanding() {
           <div className="rs-faq">
             {FAQ.map(([q, a], i) => (
               <div key={i+q} className="rs-faq-item rs-reveal">
-                <button onClick={() => setFaq(faq === i ? -1 : i)} aria-expanded={faq === i} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
-                <p id={`faq-answer-${i}`} hidden={faq !== i} className="rs-faq-a">{a}</p>
+                <button onClick={() => setFaq(open => open.includes(i) ? open.filter(x => x !== i) : [...open, i])} aria-expanded={faq.includes(i)} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
+                <p id={`faq-answer-${i}`} hidden={!faq.includes(i)} className="rs-faq-a">{a}</p>
               </div>))}
           </div>
         </div>
@@ -500,7 +502,7 @@ export default function SiteLanding() {
           <header className="rs-support-head rs-reveal">
             <span className="rs-support-heart"><Heart size={22} aria-hidden="true" /></span>
             <h2 className="rs-h2">{tx('ادعم رفيق', 'Support Rafeeq')}</h2>
-            <p>{tx('تحميل رفيق واستخدامه الأساسي مجانًا، وبيتطوّر باستمرار. لو حابب تدعم المطوّر، اختار وسيلة والدفع هيفتح عندها على طول. الدعم اختياري ومن غير مقابل.', 'Downloading Rafeeq and using its basic features are free, and it keeps improving. If you would like to support the developer, pick a method and payment opens there directly. Support is optional, with nothing in return.')}</p>
+            <p>{tx('تحميل رفيق واستخدامه الأساسي مجانًا، وبيتطوّر باستمرار. لو حابب تدعم المطوّر، اختار وسيلة، والدفع هيفتح على طول. الدعم اختياري ومن غير مقابل.', 'Downloading Rafeeq and using its basic features are free, and it keeps improving. If you would like to support the developer, pick a method, and payment opens right away. Support is optional, with nothing in return.')}</p>
           </header>
           <div className="rs-support-grid">
             {supportInstapayUrl && (

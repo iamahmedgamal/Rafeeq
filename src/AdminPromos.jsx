@@ -486,7 +486,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Button size="sm" type="button" onClick={() => setPricing(p => ({ ...p, ...PLAN_PRICES }))}>{at('حط الأسعار المتفق عليها')}</Button>
-          <span className="text-slate-500 dark:text-slate-400">{at('InstaPay: {m} / {q} / {y} ج.م · PayPal: ${mu} / ${qu} / ${yu} — وبعدها راجع واحفظ، الحفظ هو اللي بيكتب settings/pricing.',{m:PLAN_PRICES.monthlyEgp,q:PLAN_PRICES.quarterlyEgp,y:PLAN_PRICES.yearlyEgp,mu:PLAN_PRICES.monthlyUsd,qu:PLAN_PRICES.quarterlyUsd,yu:PLAN_PRICES.yearlyUsd})}</span>
+          <span className="text-slate-500 dark:text-slate-400">{at('InstaPay: {m} / {q} / {y} ج.م · PayPal: ${mu} / ${qu} / ${yu} — وبعدها راجع واحفظ، الحفظ هو اللي بيكتب الأسعار.',{m:PLAN_PRICES.monthlyEgp,q:PLAN_PRICES.quarterlyEgp,y:PLAN_PRICES.yearlyEgp,mu:PLAN_PRICES.monthlyUsd,qu:PLAN_PRICES.quarterlyUsd,yu:PLAN_PRICES.yearlyUsd})}</span>
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">{at('أسعار Google Play في مصر (تتظبط من Play Console): شهري {m} ج.م · 3 شهور {q} ج.م · سنوي {y} ج.م',{m:PLAY_PLAN_PRICES.monthlyEgp,q:PLAY_PLAN_PRICES.quarterlyEgp,y:PLAY_PLAN_PRICES.yearlyEgp})}</p>
         <div className="grid gap-2 sm:grid-cols-3">

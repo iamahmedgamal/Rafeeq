@@ -181,7 +181,6 @@ export default function AdminDesk({onOpenUser,lang='ar'}){
     <fieldset disabled={pageBusy} className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
     <div className={'space-y-2 '+(sel?'hidden md:block':'')}>
       <div className="flex flex-wrap gap-1.5">{TICKET_FILTERS.map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'min-h-11 sm:min-h-9 rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{at(l)}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>
-      <Card title={at('فتح تذكرة بالهوية')}><p className="text-xs">{at('افتح تذكرة معروفة خارج الصفحات أو بدون تاريخ. بنقرأها من الخادم قبل فتح المحادثة، من غير تغيير الهوية.')}</p><label className="grid gap-1 text-xs">{at('هوية التذكرة')}<input aria-label={at('هوية التذكرة للفتح')} dir="ltr" className={inp} disabled={busy} value={lookupId} onChange={e=>setLookupId(e.target.value)}/></label><Button disabled={busy||!lookupId.trim()} onClick={()=>selectTicket(lookupId.trim())}>{at('فتح التذكرة من الخادم')}</Button>{!busy&&!lookupId.trim()&&<p className="text-xs text-slate-500 dark:text-slate-400">{at('اكتب هوية تذكرة واحدة بدون شرطة مائلة.')}</p>}</Card>
       <input type="search" aria-label={at('البحث في التذاكر')} className={inp} placeholder={at('بحث بالاسم أو البريد أو النص...')} value={q} onChange={e=>setQ(e.target.value)}/>
       <p role="status" className="text-xs">{listState==='ready'?loadedLine:at('عدد التذاكر لسه ما اتقرأش. ')}{at(scope==='all'?'نطاق الهوية من غير تحديث مباشر.':'التذاكر القديمة المحمّلة مش باشتراك مباشر.')}</p>
       {orderedList.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{orderLine({ page: listPage, count: orderedList.length, more: pageMore, lang })}</p>}
@@ -196,6 +195,15 @@ export default function AdminDesk({onOpenUser,lang='ar'}){
         {listState==='error'&&<p role="alert" className="p-3 text-sm text-rose-700 dark:text-rose-300">{at('التذاكر ما اتحمّلتش. اتأكد من الاتصال والصلاحيات.')}</p>}
         {listState==='ready'&&!list.length&&<Card><Empty title={ticketEmptyTitle(f,q,lang)} body={ticketEmptyBody(f,q,datedCount,lang)}/></Card>}
       </div>
+      {/* The list is what the screen is for, so it comes first and the by-id door is a link under it: it took the top of
+          the column and pushed the queue below the fold (24 Dec 2026). */}
+      <details className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line">
+        <summary className="flex min-h-11 cursor-pointer items-center font-bold sm:min-h-9">{at('فتح تذكرة بالهوية')}</summary>
+        <p className="mt-2 leading-6">{at('افتح تذكرة معروفة خارج الصفحات أو بدون تاريخ. بنقرأها من الخادم قبل فتح المحادثة، من غير تغيير الهوية.')}</p>
+        <label className="mt-2 grid gap-1">{at('هوية التذكرة')}<input aria-label={at('هوية التذكرة للفتح')} dir="ltr" className={inp} disabled={busy} value={lookupId} onChange={e=>setLookupId(e.target.value)}/></label>
+        <Button disabled={busy||!lookupId.trim()} onClick={()=>selectTicket(lookupId.trim())}>{at('فتح التذكرة من الخادم')}</Button>
+        {!busy&&!lookupId.trim()&&<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{at('اكتب هوية تذكرة واحدة بدون شرطة مائلة.')}</p>}
+      </details>
     </div>
     <div className={sel?'':'hidden md:block'}>
       {!cur?<p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">{at(list.length?'اختار محادثة من القائمة.':listState==='ready'?'مفيش تذاكر في الفلتر الحالي، فمفيش محادثة تتفتح. غيّر الفلتر أو امسح البحث.':listState==='loading'?'التذاكر لسه بتتحمل، فما فيش محادثة تتفتح دلوقتي.':'التذاكر ما اتحمّلتش، فما فيش محادثة تتفتح. جرّب تحديث القائمة.')}</p>:
