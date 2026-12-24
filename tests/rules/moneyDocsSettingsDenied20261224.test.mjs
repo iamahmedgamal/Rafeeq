@@ -30,12 +30,27 @@ await env.withSecurityRulesDisabled(async ctx => {
   await setDoc(doc(db, 'paymentReceipts', 'R-2'), { uid: 'u_other', dataUrl: 'data:image/png;base64,BBBB' })
   await setDoc(doc(db, 'subscriptions', 'u_member'), { tier: 'pro', status: 'active', expiresAt: '2027-01-01T00:00:00.000Z' })
   await setDoc(doc(db, 'subscriptions', 'u_other'), { tier: 'pro', status: 'active', expiresAt: '2027-02-01T00:00:00.000Z' })
+  // A live promo code is up to 365 days of Pro: reading one is a money decision too (independent review, 24 Dec 2026).
+  await setDoc(doc(db, 'promoCodes', 'PRO-LIVE1'), { code: 'PRO-LIVE1', durationDays: 365, maxUses: 10, usedCount: 0, active: true })
+  await setDoc(doc(db, 'promoRedemptions', 'RD-1'), { uid: 'u_member', code: 'PRO-LIVE1', redeemedAt: '2026-12-24T08:00:00.000Z' })
 })
 
 test('the settings permission cannot read a payment request, a receipt or a subscription', async () => {
   await assertFails(getDoc(doc(settings, 'paymentRequests', 'PAY-1')))
   await assertFails(getDoc(doc(settings, 'paymentReceipts', 'R-1')))
   await assertFails(getDoc(doc(settings, 'subscriptions', 'u_member')))
+})
+
+test('the settings permission cannot read a live promo code or a redemption', async () => {
+  await assertFails(getDoc(doc(settings, 'promoCodes', 'PRO-LIVE1')))
+  await assertFails(getDoc(doc(settings, 'promoRedemptions', 'RD-1')))
+})
+
+test('the payments permission reads the codes and the redemptions, and a member reads their own redemption', async () => {
+  await assertSucceeds(getDoc(doc(payments, 'promoCodes', 'PRO-LIVE1')))
+  await assertSucceeds(getDoc(doc(payments, 'promoRedemptions', 'RD-1')))
+  await assertSucceeds(getDoc(doc(member, 'promoRedemptions', 'RD-1')))
+  await assertFails(getDoc(doc(other, 'promoRedemptions', 'RD-1')))
 })
 
 test('the payments permission still reads all three', async () => {

@@ -27,7 +27,10 @@ test('billing settings capture review, and the price of record is written by the
 test('billing form and navigation protect dirty draft, unrelated promo reloads skip pricing',()=>{
  assert.match(source,/useAdminDraftProtection\(pricingDirty,pricingSaving\)/)
  assert.match(source,/<fieldset disabled=\{pricingSaving\|\|!!pricingReview\|\|pricingLoad!=='ready'\}/)
- assert.match(source,/if\(skipPricing\)return/)
+ // 24 Dec 2026: the pricing reader also skips when the member cannot manage pricing at all, so an inventory reload by
+ // someone with only the payments permission does not ask for settings/pricing (independent review, items 1 and 3).
+ // What this guards is unchanged: reloading the codes does not reload the price form under a dirty draft.
+ assert.match(source,/if\(skipPricing\|\|!managePricing\)return/)
  assert.ok((source.match(/load\(true\)/g)||[]).length>=3)
  assert.match(source,/if\(!pricingSaving\)setPricingReview\(null\)/)
 })

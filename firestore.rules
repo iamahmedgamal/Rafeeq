@@ -489,12 +489,15 @@ service cloud.firestore {
       allow read: if (authed() && request.auth.uid == uid) || can('payments');
       allow write: if false;
     }
+    // A live code is up to 365 days of Pro, so reading one is a money decision: the writes moved to the payments
+    // permission and the reads did not, which left a settings member able to read a live code and redeem it
+    // (independent review of 0d366de9, item 1, 24 Dec 2026).
     match /promoCodes/{code} {
-      allow read: if can('settings');
+      allow read: if can('payments');
       allow write: if false;
     }
     match /promoRedemptions/{id} {
-      allow read: if can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow read: if can('payments') || (authed() && resource.data.uid == request.auth.uid);
       allow write: if false;
     }
     match /rateLimits/{id} {

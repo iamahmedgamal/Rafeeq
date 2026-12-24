@@ -88,7 +88,7 @@ export function exportPromoCodesCsv(codes = []) {
   a.click()
 }
 
-export default function AdminPromos({ managePricing, canApprove = false, canManagePricing = false, lang = 'ar' }) {
+export default function AdminPromos({ managePricing, canApprove = false, canManagePricing = false, canReadCodes = false, lang = 'ar' }) {
   const at = (ar, vars) => adminText(lang, ar, vars)
   // Server sentences arrive in Arabic; in English the translated fallback carries the meaning instead.
   const failText = (err, fallback) => { const text = failureText(err, lang, fallback); return lang === 'en' && /[\u0600-\u06FF]/.test(text) ? fallback : text }
@@ -150,23 +150,27 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
   const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
 
   const load = async (skipPricing=false) => {
-    if(!managePricing||inventoryLock.current)return
+    // The codes and the redemptions are money documents: the server refuses the toggle without the payments permission
+    // and firestore.rules refuses the read, so the screen asks the same question instead of offering a button that
+    // refuses (independent review of 0d366de9, items 1 and 3, 24 Dec 2026).
+    if((!managePricing&&!canReadCodes)||inventoryLock.current)return
     const revision=++loadRevision.current
-    setCodesLoad('loading');setRedemptionsLoad('loading');if(!skipPricing)setPricingLoad('loading')
+    if(canReadCodes){setCodesLoad('loading');setRedemptionsLoad('loading')}else{setCodesLoad('ready');setRedemptionsLoad('ready')}
+    if(!skipPricing&&managePricing)setPricingLoad('loading')
     setCodesMore('ready');setRedemptionsMore('ready')
     await Promise.all([
-      (async()=>{try{
+      (async()=>{if(!canReadCodes)return;try{
         const cSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoCodes'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy('createdAt','desc')]),limit(81))))
         if(revision!==loadRevision.current)return
         const page=promoInventoryPage(cSnap,80);setCodes(page.rows);setCodesCursor(page.next);setCodesLoad('ready')
       }catch{if(revision===loadRevision.current)setCodesLoad('error')}})(),
-      (async()=>{try{
+      (async()=>{if(!canReadCodes)return;try{
         const rSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoRedemptions'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy('redeemedAt','desc')]),limit(41))))
         if(revision!==loadRevision.current)return
         const page=promoInventoryPage(rSnap,40);setRedemptions(page.rows);setRedemptionsCursor(page.next);setRedemptionsLoad('ready')
       }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
       (async()=>{try{
-        if(skipPricing)return
+        if(skipPricing||!managePricing)return
         const pSnap=await readPromoSource(()=>getDocFromServer(doc(db,'settings','pricing')))
         if(revision!==loadRevision.current)return
         const next={showPlans:false,...PLAN_PRICES,instapayHandle:INSTAPAY,paypalUrl:PAYPAL,note: 'حوّل قيمة الباقة على InstaPay أو PayPal، وبعدها ارفع صورة الإيصال من هنا في التطبيق — مفيش داعي تبعت حاجة على الإيميل.',...(pSnap.data()||{})}
@@ -177,7 +181,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
   }
 
   const resetInventoryScope=async scope=>{
-    if(inventoryLock.current||inventoryScopeBusy||promoBusy||updatingCode||flagReview||promoReview||codesLoad==='loading'||redemptionsLoad==='loading')return
+    if(!canReadCodes||inventoryLock.current||inventoryScopeBusy||promoBusy||updatingCode||flagReview||promoReview||codesLoad==='loading'||redemptionsLoad==='loading')return
     inventoryLock.current=true;setInventoryScopeBusy(true);setInventoryScopeError('');const revision=loadRevision.current
     try{const [c,r]=await Promise.all([getDocsFromServer(query(collection(db,'promoCodes'),...(scope==='all'?[orderBy(documentId())]:[orderBy('createdAt','desc')]),limit(81))),getDocsFromServer(query(collection(db,'promoRedemptions'),...(scope==='all'?[orderBy(documentId())]:[orderBy('redeemedAt','desc')]),limit(41)))]);if(revision!==loadRevision.current)return;const cp=promoInventoryPage(c,80),rp=promoInventoryPage(r,40);inventoryScopeRef.current=scope;setInventoryScope(scope);setCodes(cp.rows);setCodesCursor(cp.next);setRedemptions(rp.rows);setRedemptionsCursor(rp.next);setCodesLoad('ready');setRedemptionsLoad('ready');setCodesMore('ready');setRedemptionsMore('ready')}
     catch{if(revision===loadRevision.current)setInventoryScopeError(at('تغيير نطاق المخزون ما اتأكدش. النطاق والنتائج والمؤشرات السابقة محفوظين.'))}
@@ -185,7 +189,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
   }
   const moreInventory=async kind=>{
     const isCodes=kind==='codes',cursor=isCodes?codesCursor:redemptionsCursor
-    if(!managePricing||promoBusy||updatingCode||flagReview||promoReview||inventoryLock.current||!cursor||codesLoad==='loading'||redemptionsLoad==='loading')return
+    if(!canReadCodes||promoBusy||updatingCode||flagReview||promoReview||inventoryLock.current||!cursor||codesLoad==='loading'||redemptionsLoad==='loading')return
     inventoryLock.current=true
     const revision=loadRevision.current,setMore=isCodes?setCodesMore:setRedemptionsMore
     setMore('loading')
@@ -547,6 +551,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       </>}
       <ConfirmModal lang={lang} cancelText={at('إلغاء')} open={!!promoReview} title={promoReview?.action==='admin_create'?at('مراجعة إنشاء أكواد Pro'):at('مراجعة تمديد اشتراك')} confirmText={at('تأكيد العملية')} confirmDisabled={promoBusy||!!promoError} cancelDisabled={promoBusy} error={promoError} onCancel={()=>{if(!promoBusy)setPromoReview(null)}} onConfirm={confirmPromo} message={<span className="block max-h-[45dvh] overflow-auto break-words space-y-2">{promoReview?.action==='admin_create'?<><span className="block">{at('الباقة:')} {at(displayPackageName(promoReview.packageName))}</span><span className="block">{at('المدة: {days} يوم. الاستخدامات لكل كود: {uses}. العدد: {count}',{days:promoReview.durationDays,uses:promoReview.maxUses,count:promoReview.codes.length})}</span><span className="block">{at('تنتهي الصلاحية: {date}',{date:promoReview.expiresAt||at('بدون تاريخ انتهاء')})}</span><bdi className="block whitespace-pre-wrap">{promoReview.codes.join('\n')}</bdi></>:<><span className="block">{at('UID المستهدف:')}<bdi>{promoReview?.uid}</bdi></span><span className="block">{at('إضافة {days} يوم Pro. راجع UID من ملف المستخدم قبل التأكيد. التاريخ النهائي يحسبه الخادم من الاشتراك الحالي.',{days:promoReview?.addDays})}</span></>}{promoReview?.long&&<span className="block font-bold">{at('المدة أطول من 90 يوم. التأكيد ده موافقة المالك الصريحة على المدة دي.')}</span>}<span className="block">{at('لا يتم خصم أو تحويل مال. التأكيد يغيّر صلاحيات Pro أو ينشئ أكواد تمنحها. الإلغاء لا ينفّذ العملية.')}</span></span>}/>
 
+      {canReadCodes&&<>
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-bold">{at('الأكواد المطابقة في السجلات المحمّلة')} ({codesLoad==='ready'?filteredCodes.length:codesLoad==='error'?at('ما اتقرأتش'):at('بتتحمّل…')})</h3><Button disabled={inventoryScopeBusy||updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>{at('تحديث الأكواد والتفعيلات')}</Button>
@@ -597,6 +602,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         <p className="text-xs text-slate-500">{at('السجل المحمّل مش عدد كل التفعيلات.')} {inventoryScope==='dated'?at('السجلات بلا تاريخ تفعيل لا تظهر في الترتيب ده.'):at('الترتيب بالهوية يشمل اللي بدون تاريخ تفعيل.')}</p>
         {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">{at('لا توجد تفعيلات مسجلة بعد.')}</p>}
       </div>
+      </>}
 
       <PlayPurchasesSection lang={lang} />
 

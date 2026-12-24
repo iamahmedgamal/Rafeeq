@@ -1372,7 +1372,7 @@ function AdminSession({s}){
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishTips={can(s,'outbound')} lang={lang}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canToggle={can(s,'settings')} canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg} lang={lang}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild} lang={lang}/>}
-          {tab==='promos'&&<AdminPromos lang={lang} canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
+          {tab==='promos'&&<AdminPromos lang={lang} canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')} canReadCodes={can(s,'payments')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk lang={lang} onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='suggestions'&&(can(s,'catalog')||can(s,'services'))&&<AdminSuggestions lang={lang} canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'} lang={lang}/>}
