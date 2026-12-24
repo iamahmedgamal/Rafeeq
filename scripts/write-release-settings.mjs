@@ -6,8 +6,9 @@
 //
 // It fails loudly when it cannot write. A release that publishes an APK and leaves the app unaware of it is the failure
 // this script exists to prevent, so a missing credential is an error and not a skip.
+import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { getServiceAccount, getGoogleAccessToken, toFsDoc } from '../server/_firebaseAdmin.js'
+import { getServiceAccount, getGoogleAccessToken, partialUpdateWrite } from '../server/_firebaseAdmin.js'
 import { releaseSettingsFields, floorProblem, apkLinkProblem } from './android-release-manifest.mjs'
 
 const args = process.argv.slice(2)
@@ -110,12 +111,18 @@ if (!token) {
 }
 
 // A merge write of exactly these six fields: the rest of settings/app (referral awards, pack switches) is not ours here.
-const mask = Object.keys(fields).map(key => 'updateMask.fieldPaths=' + encodeURIComponent(key)).join('&')
-const url = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents/settings/app?${mask}`
-const res = await fetch(url, {
-  method: 'PATCH',
+// The audit row rides in the same commit, because a writer that leaves no trace is a hole: the dashboard's publish path
+// writes publish_settings with detail and by, and a script that moved the same document without one made "who changed
+// this" unanswerable (owner's rule, 24 Dec 2026). `by` names the writer honestly - a script has no staff address.
+const root = `projects/${sa.project_id}/databases/(default)/documents`
+const publishedAt = new Date().toISOString()
+const res = await fetch(`https://firestore.googleapis.com/v1/${root}:commit`, {
+  method: 'POST',
   headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-  body: JSON.stringify({ fields: toFsDoc(fields) }),
+  body: JSON.stringify({ writes: [
+    partialUpdateWrite(`${root}/settings/app`, fields),
+    partialUpdateWrite(`${root}/auditLog/${randomUUID()}`, { action: 'publish_settings', detail: 'app', ts: publishedAt, by: 'script:write-release-settings' }, { exists: false })
+  ] }),
 })
 if (!res.ok) {
   console.error(`::error::settings/app was not written (${res.status}). The release is published; the app will not learn about it until this succeeds.`)
