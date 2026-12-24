@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 441,
-     "total": 441,
+     "rows": 463,
+     "total": 463,
      "origins": [
       {
        "origin": "المطار",
@@ -1080,6 +1080,27 @@
        "rows": 3,
        "operator": "Go Bus",
        "sha256": "b43b7a6ec747817c7ffed00195d93fa77da7c4b63f4adf86af5a2098118fba1c"
+      },
+      {
+       "origin": "السادس من اكتوبر",
+       "file": "bus-1225-go-bus-06.json",
+       "rows": 9,
+       "operator": "Go Bus",
+       "sha256": "b654d4bc2ef195e43f5ee8cecbb7c4ebc847f8066762ea819bccd93a631646e4"
+      },
+      {
+       "origin": "محطة جوباص شرم",
+       "file": "bus-1225-go-bus-07.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "231356bb59c93dc252fc87436d7c52729c24527fd9274ead5515f51b42d8b2c6"
+      },
+      {
+       "origin": "عرب سات - نبق",
+       "file": "bus-1225-go-bus-08.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "1560149f4f13a764ce553a481a0aa27d24ad094cd2c51f229ae0fb3fe8e42a63"
       }
      ]
     }
@@ -1415,7 +1436,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 49,
+     "rows": 71,
      "at": "2026-12-24T00:54:21.562Z",
      "done": false
     }
@@ -1960,7 +1981,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 1865,
+  "total": 1887,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -2685,8 +2706,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 441,
-    "total": 441,
+    "rows": 463,
+    "total": 463,
     "origins": [
      {
       "origin": "المطار",
@@ -3009,6 +3030,27 @@
       "rows": 3,
       "operator": "Go Bus",
       "sha256": "b43b7a6ec747817c7ffed00195d93fa77da7c4b63f4adf86af5a2098118fba1c"
+     },
+     {
+      "origin": "السادس من اكتوبر",
+      "file": "bus-1225-go-bus-06.json",
+      "rows": 9,
+      "operator": "Go Bus",
+      "sha256": "b654d4bc2ef195e43f5ee8cecbb7c4ebc847f8066762ea819bccd93a631646e4"
+     },
+     {
+      "origin": "محطة جوباص شرم",
+      "file": "bus-1225-go-bus-07.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "231356bb59c93dc252fc87436d7c52729c24527fd9274ead5515f51b42d8b2c6"
+     },
+     {
+      "origin": "عرب سات - نبق",
+      "file": "bus-1225-go-bus-08.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "1560149f4f13a764ce553a481a0aa27d24ad094cd2c51f229ae0fb3fe8e42a63"
      }
     ]
    }
