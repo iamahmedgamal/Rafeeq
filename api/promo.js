@@ -2,7 +2,7 @@ import {paymentStatusMatches} from '../src/admin/paymentStatusReview.js'
 import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
 import { createHash, randomUUID } from 'node:crypto'
-import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, carriedTerm, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, isSupersededPurchase, mergedExpiry, playTokenId, termAfterRevoke } from '../server/_playVerify.js'
+import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, carriedTerm, cleanPlayToken, entitlementFromSubscriptionV2, extendedCarriedTerm, fetchPlaySubscription, isSupersededPurchase, mergedExpiry, playTokenId, termAfterRevoke } from '../server/_playVerify.js'
 import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_DATA_URL_CHARS } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
@@ -758,6 +758,8 @@ export default async function handler(req, res) {
       const currentExpiry = Date.parse(cur.expiresAt)
       const active = cur.tier === 'pro' && cur.status === 'active' && currentExpiry > now
       const expiresAt = new Date((active ? currentExpiry : now) + daysNum * 86400000).toISOString()
+      // The carried term moves with the extension, or the next refund falls back to the old one and the days are gone.
+      const carried = extendedCarriedTerm(cur, expiresAt, daysNum, now)
       const docPath = `projects/${sa.project_id}/databases/(default)/documents`
       const response = await fetch(`${base}:commit`, {
         method: 'POST', headers: fsHeaders,
@@ -765,6 +767,7 @@ export default async function handler(req, res) {
           partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
             uid, email: cur.email || '', tier: 'pro', packageName: cur.packageName || 'Pro (Admin Extended)',
             status: 'active', startsAt: (active && cur.startsAt) || nowIso, expiresAt,
+            ...(carried || {}),
             updatedAt: nowIso, extendedBy: staff.email
           }, raw ? { updateTime: raw.updateTime } : { exists: false }),
           await proProfileWrite({ base, headers: fsHeaders, name: `${docPath}/communityProfiles/${uid}`, uid, isPro: true, proAppearanceUntil: expiresAt, now: nowIso }),

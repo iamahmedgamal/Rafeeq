@@ -70,6 +70,24 @@ export function carriedTerm(current, playExpiresAt, nowMs = Date.now()) {
   if (Number.isFinite(play) && cur <= play) return null
   return { expiresAt: new Date(cur).toISOString(), source }
 }
+// An extension the owner grants has to survive the next refund. A Play subscription keeps the receipt term it carried
+// in `carriedOverExpiresAt`, and termAfterRevoke falls back to it when the Play purchase is refunded: an extension that
+// only moved `expiresAt` was silently dropped by that fallback (money path review, item 5, 24 Dec 2026). The carried
+// term moves with the extension when it is still running, and becomes the extended term when there is nothing to carry.
+export function extendedCarriedTerm(cur, extendedExpiresAt, addDays, nowMs = Date.now()) {
+  const days = Number(addDays) || 0
+  const extended = Date.parse(String(extendedExpiresAt || ''))
+  const carried = Date.parse(String(cur?.carriedOverExpiresAt || ''))
+  if (Number.isFinite(carried) && carried > nowMs) {
+    return {
+      carriedOverExpiresAt: new Date(carried + days * 86400000).toISOString(),
+      carriedOverSource: String(cur?.carriedOverSource || 'carried_over')
+    }
+  }
+  if (!Number.isFinite(extended)) return null
+  return { carriedOverExpiresAt: new Date(extended).toISOString(), carriedOverSource: 'admin_extend' }
+}
+
 // The term a refunded Play purchase leaves behind: the carried receipt term while it still runs, nothing otherwise.
 export function termAfterRevoke(sub, nowMs = Date.now()) {
   const carried = Date.parse(sub?.carriedOverExpiresAt || '')
