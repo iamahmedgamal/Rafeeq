@@ -146,7 +146,6 @@ const SERVICE_PAGES = new Set([
   "marriage-cert",
   "marriage-doc",
   "marriage-doc-copy",
-  "marriage-health-cert",
   "mfa-attestation",
   "military-cert",
   "notary",
