@@ -359,6 +359,7 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "وجّه الكاميرا على الباركود وهيلقطه لوحده.": "Point the camera at the barcode and it will capture it automatically.",
   "وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.": "Point the camera at the barcode and keep the number clear in the frame.",
   "وصل البلاغ ومعاه اسم المنتج والباركود، من غير أي بيانات عنك.": "Sent, with the product name and barcode, and nothing about you.",
+  "وصل البلاغ ومعاه اسم المنتج والباركود من حسابك، وإحنا عارفين مين بلّغ.": "Sent from your account with the product name and barcode, so we know who reported it.",
   "وصل البلاغ ومعاه الباركود، من غير أي بيانات عنك. شكراً إنك نبهتنا.": "Your report arrived with the barcode, with no data about you. Thanks for flagging it.",
   "وصلت للحد اليومي للأسئلة الذكية.": "You have reached the daily limit for smart questions.",
   "وصلت للحد اليومي للأسئلة.": "You have reached the daily question limit.",

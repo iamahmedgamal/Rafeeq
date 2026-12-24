@@ -564,8 +564,8 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {exact&&<div className="space-y-2">
         {reportState===''&&<button type="button" className={btnSoft} onClick={reportUnknown}>{tr(tx('products-report-missing'),'بلّغ إن الباركود مش مسجّل')}</button>}
         {reportState==='sending'&&<p role="status" className="text-xs leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-report-sending'),'Sending…')}</p>}
-        {reportState==='sent'&&<p role="status" className="text-xs font-semibold leading-5 text-emerald-800 dark:text-mint">{tr(tx('products-report-sent'),'Sent for review. Only the barcode number, with no data about you.')}</p>}
-        {reportState==='already'&&<p role="status" className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-report-already'),'This barcode was already sent for review, with no data about you.')}</p>}
+        {reportState==='sent'&&<p role="status" className="text-xs font-semibold leading-5 text-emerald-800 dark:text-mint">{tr(tx('products-report-sent'),'Sent for review. The report went from your account with the barcode number and the time.')}</p>}
+        {reportState==='already'&&<p role="status" className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-report-already'),'This barcode was already sent for review from your account.')}</p>}
         {reportState==='signin'&&<>
           <p role="status" className="text-xs font-semibold leading-5 text-amber-800 dark:text-amber-200">{tr(tx('products-report-signin'),'The report only goes from your account, and you are not signed in. Sign in with Google and it goes by itself.')}</p>
           <button type="button" className={btnMain} onClick={signInForReport}>{tr(tx('products-report-signin-cta'),'Sign in with Google')}</button>

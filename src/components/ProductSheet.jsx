@@ -131,7 +131,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
           <Flag size={14} aria-hidden="true"/>{tr('بلّغ إن فيه حاجة غلط في بيانات المنتج', 'Report something wrong with this product')}
         </button>}
         {reportState === 'sending' && <p role="status" className="text-center font-semibold text-slate-600 dark:text-slate-300">{tr('جاري التبليغ…', 'Sending…')}</p>}
-        {reportState === 'sent' && <p role="status" className="rounded-xl bg-mint-wash/60 p-2.5 font-bold text-nile dark:bg-brand/15 dark:text-mint">{tr('وصل البلاغ ومعاه اسم المنتج والباركود، من غير أي بيانات عنك.', 'Sent, with the product name and barcode, and nothing about you.')}</p>}
+        {reportState === 'sent' && <p role="status" className="rounded-xl bg-mint-wash/60 p-2.5 font-bold text-nile dark:bg-brand/15 dark:text-mint">{tr('وصل البلاغ ومعاه اسم المنتج والباركود من حسابك، وإحنا عارفين مين بلّغ.', 'Sent from your account with the product name and barcode, so we know who reported it.')}</p>}
         {reportState === 'limit' && <p role="status" className="rounded-xl bg-amber-50 p-2.5 font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{tr('وصلنا الحد اليومي للبلاغات من الجهاز ده. جرّب تاني بكرة.', 'The daily report limit for this device is reached. Try again tomorrow.')}</p>}
         {reportState === 'failed' && <p role="alert" className="rounded-xl bg-rose-50 p-2.5 font-semibold text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">{tr('البلاغ ما اتبعتش. اتأكد من النت وجرّب تاني.', 'It did not send. Check your connection and try again.')}</p>}
       </div>}
