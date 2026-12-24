@@ -56,7 +56,7 @@ export default function OfficesDirectory({id,lang='ar'}){
     const wantedGroup=nextGroup===undefined?group:nextGroup
     if(!append){setState('loading');setRows([]);setBundle(false);setMore(false);cursor.current=null}
     try{
-      const filters=officeSliceFilters({cat,group:wantedGroup})
+      const filters=officeSliceFilters({cat,governorate:wantedGroup})
       const snap=await withTimeout(()=>getDocsFromServer(query(collection(db,'officesDirectory'),...filters.map(f=>where(f.field,'==',f.value)),orderBy('name'),limit(OFFICE_PAGE_LIMIT+1),...(after?[startAfter(after)]:[]))))
       if(request!==epoch.current)return
       // A row deleted from the dashboard is a document marked `deleted`, kept so the next catalog sync does not put it
@@ -96,8 +96,9 @@ export default function OfficesDirectory({id,lang='ar'}){
   const mine=useMemo(()=>rows.filter(r=>r.cat===cat&&!r.hidden),[rows,cat])
   // A row may carry no group at all: the health and electricity office lists are kept for a future fill, and their
   // rows have no governorate or region. A missing group prints nothing rather than a dash or a placeholder word.
-  const groupOptions=useMemo(()=>[...new Set(mine.map(r=>r.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
-  const shown=useMemo(()=>{const t=q.trim();return mine.filter(r=>(!group||r.group===group)&&(!t||(r.name+' '+r.address).includes(t)))},[mine,group,q])
+  const govOf=r=>r.governorate||r.group
+  const groupOptions=useMemo(()=>[...new Set(mine.map(govOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
+  const shown=useMemo(()=>{const t=q.trim();return mine.filter(r=>(!group||govOf(r)===group)&&(!t||(r.name+' '+r.address).includes(t)))},[mine,group,q])
   const hasAnyPoint=useMemo(()=>shown.some(r=>!!publishedPoint(r.id)),[shown])
   useEffect(()=>{setShowAll(false)},[group,cat])
   if(!cat)return null
@@ -121,7 +122,7 @@ export default function OfficesDirectory({id,lang='ar'}){
       <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
         {(showAll?shown:shown.slice(0,60)).map(r=>{const links=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2);const point=publishedPoint(r.id);const mapUrl=point?`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`:null;return <li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
           <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{lang==='en'?officeDisplayName(r,lang):fixHamza(r.name)}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?trEn('مصدر رسمي', lang):trEn('أكتر من مصدر', lang)}</span></div>
-          {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
+          {(r.governorate||r.group)&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.governorate||r.group}</p>}
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
           {r.publishedAddress&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{trEn('العنوان من:', lang)} <a href={r.publishedAddress.src} target="_blank" rel="noopener noreferrer" className="underline">{trEn('كتيب وزارة العدل — الشهر العقاري والتوثيق', lang)}</a> <bdi className="rf-num">· {trEn('ص', lang)} {r.publishedAddress.page}</bdi></p>}
           {r.hours&&<p className="mt-1">{trEn('المواعيد:', lang)} {r.hours}</p>}

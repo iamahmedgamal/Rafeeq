@@ -9,14 +9,23 @@ const office = (id, extra = {}) => ({ id, cat: 'civil', group: 'الجيزة', n
 // anything, and a read that needs a deploy nobody planned is a read that fails in production.
 test('a slice read filters by category, and by governorate only when one is chosen', () => {
   assert.deepEqual(officeSliceFilters({ cat: 'health' }), [{ field: 'cat', value: 'health' }])
-  assert.deepEqual(officeSliceFilters({ cat: 'health', group: 'الجيزة' }), [
+  assert.deepEqual(officeSliceFilters({ cat: 'health', governorate: 'الجيزة' }), [
     { field: 'cat', value: 'health' },
-    { field: 'group', value: 'الجيزة' }
+    { field: 'governorate', value: 'الجيزة' }
   ])
 })
 
 test('an empty governorate is the whole category, not a filter on the empty string', () => {
+  assert.deepEqual(officeSliceFilters({ cat: 'tax', governorate: '' }), [{ field: 'cat', value: 'tax' }])
   assert.deepEqual(officeSliceFilters({ cat: 'tax', group: '' }), [{ field: 'cat', value: 'tax' }])
+})
+
+// The slice filter must never go back to the source's group column: it is not a governorate column.
+test('the slice filter names the governorate field', () => {
+  assert.deepEqual(officeSliceFilters({ cat: 'health', group: 'الجيزة' }), [
+    { field: 'cat', value: 'health' },
+    { field: 'governorate', value: 'الجيزة' }
+  ])
 })
 
 test('paging never duplicates an office that arrived on an earlier page', () => {

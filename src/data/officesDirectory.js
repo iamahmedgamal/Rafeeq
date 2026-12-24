@@ -24,5 +24,10 @@ import {ROWS as r18} from './offices/school.js'
 import {ROWS as r19} from './offices/tax.js'
 import {ROWS as r20} from './offices/traffic.js'
 import {ROWS as r21} from './offices/water.js'
+import {buildGovernorateResolver} from './officesGovernorate.js'
 // الدليل كامل زي ما كان، مجمّع من ملف كل قسم عشان الشاشة تقدر تحمّل قسم واحد بس.
-export const OFFICES_DIRECTORY=[...r0,...r1,...r2,...r3,...r4,...r5,...r6,...r7,...r8,...r9,...r10,...r11,...r12,...r13,...r14,...r15,...r16,...r17,...r18,...r19,...r20,...r21]
+// الشكل اللي الشاشة والخادم بيقرأوه: كل صف بياخد governorate محسوبة من group وعنوانه، والـgroup الأصلي بيفضل زي ما المصدر كتبه.
+// القاعدة في officesGovernorate.js، وبتتنفذ هنا كمان مش في الشاشة بس، عشان سينك الداشبورد يكتب القيمة الصح بدل ما يرجّع العيب.
+const RAW=[...r0,...r1,...r2,...r3,...r4,...r5,...r6,...r7,...r8,...r9,...r10,...r11,...r12,...r13,...r14,...r15,...r16,...r17,...r18,...r19,...r20,...r21]
+const governorateOfRow=buildGovernorateResolver(RAW)
+export const OFFICES_DIRECTORY=RAW.map(row=>({...row,governorate:governorateOfRow(row)}))

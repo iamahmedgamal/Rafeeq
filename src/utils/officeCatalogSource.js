@@ -12,10 +12,14 @@ export const OFFICE_SOURCE_TIMEOUT_MS = 12000
 
 // The filters a slice read uses. Equality filters only, on purpose: two equality fields are served by the
 // single-field indexes Firestore builds by default, so this needs no composite index deployed to work.
-export function officeSliceFilters({ cat, group } = {}) {
+// The second filter is the governorate, not the source's group column: 58 of that column's 107 values are not
+// governorates (electricity companies, tax districts, offices abroad), so filtering on it split a governorate across
+// a dozen keys and a slice of القاهرة missed every row filed under «شركة جنوب القاهرة لتوزيع الكهرباء».
+export function officeSliceFilters({ cat, governorate, group } = {}) {
   const filters = []
   if (typeof cat === 'string' && cat) filters.push({ field: 'cat', value: cat })
-  if (typeof group === 'string' && group) filters.push({ field: 'group', value: group })
+  const gov = typeof governorate === 'string' && governorate ? governorate : (typeof group === 'string' && group ? group : '')
+  if (gov) filters.push({ field: 'governorate', value: gov })
   return filters
 }
 

@@ -33,7 +33,7 @@ test('the office page cursor follows the documents read, not the visible rows', 
 test('a governorate change is read with its own value and is not dropped mid-read', () => {
   assert.match(offices, /const loadSlice=async\(append=false,nextGroup\)=>\{\s*\n\s*if\(!cat\|\|\(append&&\(lock\.current\|\|!cursor\.current\)\)\)return/)
   assert.match(offices, /const wantedGroup=nextGroup===undefined\?group:nextGroup/)
-  assert.match(offices, /officeSliceFilters\(\{cat,group:wantedGroup\}\)/)
+  assert.match(offices, /officeSliceFilters\(\{cat,governorate:wantedGroup\}\)/)
   assert.match(offices, /onChange=\{e=>\{const next=e\.target\.value;setGroup\(next\);loadSlice\(false,next\)\}\}/)
 })
 

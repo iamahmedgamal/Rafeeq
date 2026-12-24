@@ -7,6 +7,7 @@ import PlaceLocationQuality from './PlaceLocationQuality'
 import {trEn, officeDisplayName} from '../utils/i18nContent'
 import SourcesLink from './SourcesLink'
 import {latinDigitsDeep} from '../utils/digits.js'
+import {governorateOf} from '../data/officesGovernorate.js'
 
 // ترتيب الأقسام زي ما اتحدد. العدد جاي من ملف الأعداد، مش من تحميل الصفوف.
 const ORDER=[
@@ -47,7 +48,7 @@ function Row({r,lang}){
   const address=r.address||publishedAddressText(pub)
   return <li data-testid="office-all-row" className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
     <b className="block break-words text-[13px]">{officeDisplayName(r,lang)}</b>
-    {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
+    {(r.governorate||r.group)&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.governorate||r.group}</p>}
     {address&&<p className="mt-1 break-words">{address}</p>}
     {hasPublishedAddress(pub)&&!r.address&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{trEn('العنوان من:',lang)} <a href={pub.src} target="_blank" rel="noopener noreferrer" className="underline">{trEn('كتيب وزارة العدل',lang)}</a> <bdi className="rf-num">· {trEn('ص',lang)} {pub.page}</bdi></p>}
     {point&&<div className="mt-1 space-y-1">
@@ -74,7 +75,7 @@ export default function OfficesDirectoryAll({lang='ar'}){
   const [shown,setShown]=useState({})
   const load=cat=>{
     if(rows[cat]||!LOADERS[cat])return
-    LOADERS[cat]().then(m=>setRows(v=>({...v,[cat]:m.ROWS.map(row=>latinDigitsDeep(row))}))).catch(()=>setRows(v=>({...v,[cat]:[]})))
+    LOADERS[cat]().then(m=>setRows(v=>({...v,[cat]:m.ROWS.map(row=>latinDigitsDeep({...row,governorate:governorateOf(row)}))}))).catch(()=>setRows(v=>({...v,[cat]:[]})))
   }
   const toggle=(cat,isOpen)=>{if(isOpen){setOpen(cat);setShown(v=>v[cat]?v:{...v,[cat]:PAGE});load(cat)}else if(open===cat)setOpen('')}
   return <details data-testid="offices-all" className="rounded-2xl border border-line bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2">
