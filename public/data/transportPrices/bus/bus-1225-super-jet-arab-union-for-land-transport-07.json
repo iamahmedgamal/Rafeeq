@@ -124,5 +124,26 @@
   "startFrom": 500,
   "departureCount": 1,
   "seatsAvailable": 45
+ },
+ {
+  "id": "superjet-own-200-216-5stars-2026-12-25",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "دائري الجديد",
+  "destination": "الطور",
+  "originAr": "دائري الجديد",
+  "destinationAr": "الطور",
+  "stopsAr": [
+   "دائري الجديد",
+   "الطور"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "15:45",
+  "priceTravelDate": "2026-12-25",
+  "priceFetchedAt": "2026-12-24",
+  "priceFetchedAtIso": "2026-12-24T02:30:41.055Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=200&station_to_id=216&date=2026-12-25",
+  "startFrom": 410,
+  "departureCount": 1,
+  "seatsAvailable": 45
  }
 ]
