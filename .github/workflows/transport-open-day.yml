@@ -59,7 +59,10 @@ jobs:
           set -euo pipefail
           git config user.name "rafeeq-bot"
           git config user.email "bot@rafeeq-eg.pages.dev"
-          git add public/data/transport-prices.index.json
+          # The committed test fixture is generated from the index, so it is regenerated and committed with it: a
+          # fixture left behind fails the tests for anyone who runs them without `npm run pretest` (25 Dec 2026).
+          node scripts/gen-transport-set-dates.mjs
+          git add public/data/transport-prices.index.json tests/fixtures/transportSetDates.json
           if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
           git commit -m "transport: the section opens on $(date -u -d '+2 hours' +%Y-%m-%d) without waiting for the read"
           git fetch origin main

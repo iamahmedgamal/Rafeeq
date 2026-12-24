@@ -46,6 +46,10 @@ test('the workflow runs at 00:01 Cairo, under the transport lock, and publishes 
   assert.match(wf, /group: transport-refresh/)
   assert.match(wf, /node scripts\/refresh-index-scalars\.mjs/)
   assert.match(wf, /node scripts\/check-transport-snapshot\.mjs/)
-  assert.match(wf, /git add public\/data\/transport-prices\.index\.json\n/)
+  // 25 Dec 2026: the committed test fixture is generated from this same index, so it is staged with it. Ahmed's
+  // instruction: «ولّد الفيكستشر واعمله كوميت في نفس الباتش اللي بيغيّر الإنдекс». The rule this line guards did not
+  // change - the workflow still stages named files and never `git add -A`.
+  assert.match(wf, /git add public\/data\/transport-prices\.index\.json tests\/fixtures\/transportSetDates\.json\n/)
+  assert.match(wf, /node scripts\/gen-transport-set-dates\.mjs/, 'and regenerates it in the same step')
   assert.doesNotMatch(wf, /git add -A|git add \./)
 })

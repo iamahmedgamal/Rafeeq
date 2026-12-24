@@ -48,17 +48,28 @@ export async function readMonthDocument() {
 
 export async function readWatchState() {
   const fs = await firestore()
-  if (!fs) return { available: false, state: {} }
-  const { value } = await readDoc(fs, WATCH_DOC)
-  return { available: true, state: value || {} }
+  if (!fs) return { available: false, state: {}, revision: null }
+  const { value, revision } = await readDoc(fs, WATCH_DOC)
+  return { available: true, state: value || {}, revision }
 }
 
-export async function saveWatchState(state) {
+// The revision is the caller's, exactly like saveMonthRows. Reading it here and writing with it meant the caller's
+// read was ignored: two writers that both read the same state both succeeded, and the second silently undid the first
+// (25 Dec review). A lost write comes back as a conflict so the caller can read again instead of overwriting.
+export async function saveWatchState(state, revision) {
   const fs = await firestore()
-  if (!fs) return false
-  const { revision } = await readDoc(fs, WATCH_DOC)
+  if (!fs) return { ok: false, unavailable: true, conflict: false }
   const written = await writeDoc(fs, WATCH_DOC, state, revision)
-  return written.ok
+  return { ok: written.ok, conflict: !written.ok, revision: written.revision || null }
+}
+
+// The row cap stops the set growing, not a correction. Replacing the row that already exists for the same month
+// keeps the count the same, so at the cap a wrong month stayed wrong with no way to fix it from the panel
+// (25 Dec review). Returns true only when the write would add a month the document does not hold.
+export function manualRowBlocked(rows, row, max) {
+  const list = Array.isArray(rows) ? rows : []
+  const replacing = list.some(r => Number(r?.hy) === Number(row?.hy) && Number(r?.hm) === Number(row?.hm))
+  return !replacing && list.length >= max
 }
 
 // One write of the whole row set, conditional on the revision the caller read. Returns { ok, conflict } so the
