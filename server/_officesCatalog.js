@@ -112,15 +112,25 @@ async function countDocs(base, headers) {
 }
 
 async function commitWrites(base, headers, writes) {
+  // A write's document name is a resource path, `projects/.../databases/(default)/documents/...`, never the request
+  // URL. Google answers a name that starts with the host with INVALID_ARGUMENT "Document name ... lacks projects at
+  // index 0", and that is the whole reason the first sync stopped at 0 rows. The URL base is right for the fetch and
+  // wrong for the name, so the name root is derived from it once, here.
+  const root = base.replace(/^https:\/\/firestore\.googleapis\.com\/v1\//, '')
   let written = 0
   for (let at = 0; at < writes.length; at += BATCH) {
     const batch = writes.slice(at, at + BATCH)
     const response = await fetch(`${base}:commit`, {
       method: 'POST',
       headers,
-      body: JSON.stringify({ writes: batch.map(row => ({ update: { name: `${base}/${COLLECTION}/${row.id}`, fields: toFsDoc(row.data) } })) })
+      body: JSON.stringify({ writes: batch.map(row => ({ update: { name: `${root}/${COLLECTION}/${row.id}`, fields: toFsDoc(row.data) } })) })
     })
-    if (!response.ok) throw new Error('firestore_write_failed')
+    if (!response.ok) {
+      // The upstream status and body are the only thing that says why a batch was refused; without them every cause
+      // reads the same and the screen can only say "it stopped".
+      const detail = await response.text().catch(() => '')
+      throw new Error(`firestore_write_failed ${response.status} ${detail.slice(0, 400)}`)
+    }
     written += batch.length
   }
   return written
@@ -260,11 +270,12 @@ export async function handleOfficeCatalog(req, res) {
     let written = 0
     try {
       written = await commitWrites(base, headers, plan.writes)
-    } catch {
+    } catch (e) {
       return res.status(500).json({
         error: `الكتابة وقفت بعد ${written} سجل. اللي اتكتب اتكتب، والباقي زي ما هو. شغّل المزامنة تاني وهي كمّلت من غير تكرار.`,
         historyId,
-        written
+        written,
+        detail: String(e && e.message || '').slice(0, 400)
       })
     }
 
