@@ -74,12 +74,15 @@ export async function handleSuggestions(req, res) {
       if (used >= BARCODE_MAX_PER_WINDOW) {
         return res.status(429).json({ error: 'بلّغت عن باركودات كتير في وقت قصير. جرّب بعد شوية.', code: 'rate_limited' })
       }
+      // The counter is written against the version it was read at: two reports arriving together would otherwise both
+      // read 0 and both write 1, and the window would count one report instead of two. A refused write is logged like
+      // any other refused counter write - the report itself is not lost, and the count can only come out short.
       const limitWrite = partialUpdateWrite(`${path}/rateLimits/${limitId}`, {
         uid: user.uid,
         windowStartMs: inWindow ? windowStart : now,
         count: used + 1,
         updatedAt: new Date(now).toISOString()
-      })
+      }, limitRaw?.updateTime ? { updateTime: limitRaw.updateTime } : { exists: false })
       // The limit is abuse control, not the report itself: a refused counter write is not a reason to lose the
       // report, but the answer is still read so the failure is visible in the logs instead of disappearing.
       const limitCommit = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [limitWrite] }) }).catch(() => null)

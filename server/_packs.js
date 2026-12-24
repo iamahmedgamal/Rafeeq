@@ -225,11 +225,23 @@ export function buildPackDocument(name, document, publishedAt) {
 //  - the publisher states the count it started from (`floor`), and a pack smaller than that floor is refused: a verdict
 //    is never removed by a publish that did not mean to remove it.
 const GTIN = /^[0-9]{8,14}$/
+// The rows travel under `items`, which is the name the device reader looks for (21 Dec 2026 contract); `rows` is
+// accepted as an alias so a publisher written against the first draft still produces a readable pack.
+export function verdictPackRows(document) {
+  if (document && Array.isArray(document.items)) return document.items
+  if (document && Array.isArray(document.rows)) return document.rows
+  return null
+}
+// The floor under a published verdict pack is our number, not the publisher's. The document may state the count it
+// started from, but a document that states 0 - or states nothing - must not be able to empty the pack and quietly
+// undo every verdict on the phone. This is the number of verdict rows the bundled catalogue carries, which is the
+// floor the pack sits on: 5,192 at 25 Dec 2026 (3,768 `no` + 1,424 `yes` on public/data/products.json).
+// tests/reviewBatch2.test.mjs fails if the catalogue ever drops below it, so the constant cannot drift unnoticed.
+export const PRODUCT_VERDICT_FLOOR = 5192
 // The rows travel under `items`, which is the name the device reader looks for (21 Dec 2026 contract); `rows` is accepted
 // as an alias so a publisher written against the first draft still produces a readable pack.
 export function verdictPackProblem(document) {
-  const rows = document && Array.isArray(document.items) ? document.items
-    : document && Array.isArray(document.rows) ? document.rows : null
+  const rows = verdictPackRows(document)
   if (!rows) return 'verdict-rows-missing'
   if (!rows.length) return 'verdict-rows-empty'
   for (const row of rows) {
@@ -412,7 +424,11 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
       continue
     }
     if (name === 'productVerdicts') {
+      // Our floor, then the publisher's own stricter claim: neither the document's `floor` nor its silence can take
+      // the pack below the count the bundled catalogue already carries.
+      const statedFloor = Number(document.floor) || 0
       const problem = verdictPackProblem(document)
+        || (verdictPackRows(document).length < Math.max(PRODUCT_VERDICT_FLOOR, statedFloor) ? 'verdict-rows-below-floor' : null)
       if (problem) { dropped.push({ class: name, id: '', name, reason: problem }); continue }
     }
     const { version, body } = buildPackDocument(name, document, publishedAt)
