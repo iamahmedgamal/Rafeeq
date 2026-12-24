@@ -106,13 +106,25 @@ jobs:
         # day, and the window each set claims. A snapshot that fails here is never committed and never published.
         run: node scripts/check-transport-snapshot.mjs --against HEAD
 
+      - name: Copy the published days into the app bundle
+        # The site and the app read two different copies of the same data. This step was only in transport-refresh.yml,
+        # so the nightly path published the index and left the bundle a day behind: on 24 December 2026 the index
+        # carried 25 December and the bundle still carried 23 and 24, which made main red on transportPricesAsset.test
+        # and left the app showing a day the site no longer did. Same step, same flags as the manual path, so the two
+        # cannot drift apart again (Ahmed, 24 Dec 2026).
+        run: |
+          node scripts/sync-bundle-transport.mjs --keep-buses 3 --keep-trains 1 --write
+          # The operator file is derived from the bundle just synced. Left out, it goes stale and
+          # tests/transportOperators.test.mjs reddens main on every data publish (24 Dec 2026).
+          node scripts/gen-transport-operators.mjs
+
       - name: Commit the snapshot to the transport-data branch
         id: snapshot
         run: |
           set -euo pipefail
-          # public/data only: the app bundle is built from it by `npm run build:full` (which runs sync-bundle-transport),
-          # and a nightly job that also rewrote src/data would change what the next APK ships without anyone asking.
-          git add public/data/transport-prices.index.json public/data/transportPrices
+          # public/data and the bundle it feeds are committed together: a bundle synced but not committed is a working
+          # tree nobody publishes, and an index published without its bundle is the drift this step exists to stop.
+          git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json
           if git diff --cached --quiet; then
             echo "The snapshot did not change; nothing to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"

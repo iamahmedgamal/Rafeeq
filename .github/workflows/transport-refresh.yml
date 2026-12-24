@@ -80,7 +80,11 @@ jobs:
         # The site and the app read two different copies of the same data. On 20 December the site held three bus days
         # and the bundle held one, so the app showed a thinner day than the site and nobody was told. This copies what
         # was just checked, reads no operator and invents nothing, and writes nothing at all on a single mismatch.
-        run: node scripts/sync-bundle-transport.mjs --keep-buses 3 --keep-trains 1 --write
+        run: |
+          node scripts/sync-bundle-transport.mjs --keep-buses 3 --keep-trains 1 --write
+          # The operator file is derived from the bundle just synced. Left out, it goes stale and
+          # tests/transportOperators.test.mjs reddens main on every data publish (24 Dec 2026).
+          node scripts/gen-transport-operators.mjs
 
       - name: Commit the data to the transport-data branch
         id: snapshot
@@ -88,7 +92,7 @@ jobs:
           set -euo pipefail
           git config user.name "rafeeq transport"
           git config user.email "transport@rafeeq.local"
-          git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json
+          git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json
           if git diff --cached --quiet; then
             echo "The snapshot did not change; nothing to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
