@@ -1,0 +1,23 @@
+[
+ {
+  "id": "superjet-own-258-29-5stars-2026-12-25",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "رمسيس محطة مصر",
+  "destination": "الاقــصر",
+  "originAr": "رمسيس محطة مصر",
+  "destinationAr": "الاقــصر",
+  "stopsAr": [
+   "رمسيس محطة مصر",
+   "الاقــصر"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:15",
+  "priceTravelDate": "2026-12-25",
+  "priceFetchedAt": "2026-12-24",
+  "priceFetchedAtIso": "2026-12-24T00:54:21.562Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=258&station_to_id=29&date=2026-12-25",
+  "startFrom": 510,
+  "departureCount": 4,
+  "seatsAvailable": 48
+ }
+]
