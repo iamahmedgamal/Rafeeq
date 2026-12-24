@@ -482,8 +482,11 @@ service cloud.firestore {
     }
 
     // Pro Subscriptions, Promo Codes & Backend Rate Limits (server-authoritative)
+    // A subscription is a payer's record: who they are, what they paid and until when. The settings permission used to
+    // read it, which meant a content editor could read every payer (money path review, item 4, 24 Dec 2026). Reading it
+    // is the payments permission; the member's own row stays theirs.
     match /subscriptions/{uid} {
-      allow read: if (authed() && request.auth.uid == uid) || can('settings');
+      allow read: if (authed() && request.auth.uid == uid) || can('payments');
       allow write: if false;
     }
     match /promoCodes/{code} {
@@ -679,12 +682,12 @@ service cloud.firestore {
       allow write: if false;
     }
     match /paymentReceipts/{rid} {
-      allow get: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow get: if can('payments') || (authed() && resource.data.uid == request.auth.uid);
       allow list, write: if false;
     }
     match /confirmedPaymentReferences/{id} { allow read, write: if false; }
     match /paymentRequests/{rid} {
-      allow read: if can('payments') || can('settings') || (authed() && resource.data.uid == request.auth.uid);
+      allow read: if can('payments') || (authed() && resource.data.uid == request.auth.uid);
       allow write: if false;
     }
   }

@@ -36,7 +36,10 @@ test('a selected section outside NAV falls back to the first entry', () => {
 
 test('the document readers behind those screens are permission-gated', () => {
   assert.match(admin, /const canReadUsers=can\(s,'outbound'\)\|\|can\(s,'tickets'\)/)
-  assert.match(admin, /const canReadPayments=can\(s,'payments'\)\|\|can\(s,'settings'\)/)
+  // 24 Dec 2026: the payments tab reads paymentRequests, and firestore.rules gives those documents to the payments
+  // permission only, so the screen asks the same question. The rule this test guards did not change - the payments tab
+  // is permission-gated - only which permission it names (money path review, item 4).
+  assert.match(admin, /const canReadPayments=can\(s,'payments'\)\n/)
   assert.match(admin, /const canReadAi=can\(s,'ai'\)\|\|can\(s,'settings'\)/)
   assert.match(admin, /users:canReadUsers\?/)
   assert.match(admin, /payments:canReadPayments\?/)

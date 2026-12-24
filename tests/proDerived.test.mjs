@@ -33,9 +33,12 @@ test('the Pro count cannot print before the subscription read lands', () => {
   const budget = read('src/admin/readBudget.js')
   assert.match(budget, /home:\['settings','subsCount'\]/)
   assert.match(budget, /users:\['users','usersTotal','subsCount'\]/,'the users tab no longer reads the first page of profiles and subscriptions')
-  assert.match(admin, /subs:\(\)=>readPage\('subs',query\(col\('subscriptions'\),limit\(PAGE_SIZE\)\)/)
+  // 24 Dec 2026: both subscription readers sit behind the payments permission, which is what firestore.rules gives those
+  // documents (money path review, item 4). The rule this test guards did not change: the Pro count cannot print before
+  // the read lands.
+  assert.match(admin, /subs:canReadPayments\?\(\)=>readPage\('subs',query\(col\('subscriptions'\),limit\(PAGE_SIZE\)\)/)
   assert.match(admin, /subs:subs\.value\|\|\[\]/)
-  assert.match(admin, /subsCount:\(\)=>cnt\(query\(col\('subscriptions'\),where\('tier','==','pro'\),where\('status','==','active'\)\)\)/)
+  assert.match(admin, /subsCount:canReadPayments\?\(\)=>cnt\(query\(col\('subscriptions'\),where\('tier','==','pro'\),where\('status','==','active'\)\)\):null/)
   assert.match(admin, /proUsersLoaded=\{Number\.isFinite\(d\.st\?\.subsCount\)\}/)
 })
 
@@ -44,7 +47,8 @@ test('grant and revoke move the subscription record, not only the profile flag',
   assert.match(admin, /setUser360\(previous=>previous\?\.u\.uid===review\.uid\?\{\.\.\.previous,sub:/)
   assert.match(admin, /loadStatic\(false,\['profiles','payments','subs'\]\)/)
   // the panel reads the subscription doc alongside the user and profile docs
-  assert.match(admin, /\['users','communityProfiles','subscriptions'\]\.map\(kind=>getDocFromServer/)
+  assert.match(admin, /can\(s,'payments'\)\?\['users','communityProfiles','subscriptions'\]:\['users','communityProfiles'\]/)
+  assert.match(admin, /uKinds\.map\(kind=>getDocFromServer/)
 })
 
 // The users table shows 50 people; their records are looked up by id. Reading the first 50 documents of a collection

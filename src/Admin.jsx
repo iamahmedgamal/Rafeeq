@@ -277,9 +277,9 @@ function AdminSession({s}){
     const build={
       users:()=>query(col('users'),orderBy(documentId()),startAfter(state.cursor),limit(PAGE_SIZE)),
       profiles:()=>query(col('communityProfiles'),startAfter(state.cursor),limit(PAGE_SIZE)),
-      subs:()=>query(col('subscriptions'),startAfter(state.cursor),limit(PAGE_SIZE)),
+      subs:can(s,'payments')?()=>query(col('subscriptions'),startAfter(state.cursor),limit(PAGE_SIZE)):null,
       ai:()=>query(col('aiUsageLogs'),orderBy('ts','desc'),startAfter(state.cursor),limit(PAGE_SIZE)),
-      payments:()=>query(col('paymentRequests'),orderBy('createdAt','desc'),startAfter(state.cursor),limit(PAGE_SIZE))
+      payments:can(s,'payments')?()=>query(col('paymentRequests'),orderBy('createdAt','desc'),startAfter(state.cursor),limit(PAGE_SIZE)):null
     }[key]
     if(!build)return
     setPaging(key)
@@ -311,7 +311,9 @@ function AdminSession({s}){
       for(let i=0;i<need.length;i+=30){
         const chunk=need.slice(i,i+30)
         try{
-          const [p,s]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk)))])
+          // A member without the payments permission cannot read a subscription, so the Pro column stays empty for them
+          // instead of asking a question the rules refuse.
+          const [p,s]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),can(s,'payments')?getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk))):Promise.resolve({docs:[]})])
           const byUid=(rows,fresh)=>[...new Map([...(rows||[]),...fresh].map(row=>[row.uid,row])).values()]
           const prev=dataSnapshot.current
           dataSnapshot.current={...prev,cProfs:byUid(prev.cProfs,p.docs.map(x=>({uid:x.id,...x.data()}))),subs:byUid(prev.subs,s.docs.map(x=>({uid:x.id,...x.data()}))),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
@@ -662,7 +664,10 @@ function AdminSession({s}){
     setStaticLoading(true)
     if(requested.has('settings'))setSettingsReady(false)
     const canReadUsers=can(s,'outbound')||can(s,'tickets')
-    const canReadPayments=can(s,'payments')||can(s,'settings')
+    // The rules give paymentRequests, paymentReceipts and subscriptions to the payments permission only, so the screen
+    // asks the same question: a settings member used to see the payments tab and the Pro column and get refused
+    // (money path review, item 4, 24 Dec 2026).
+    const canReadPayments=can(s,'payments')
     const canReadAi=can(s,'ai')||can(s,'settings')
     const availableSources={
       settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
@@ -753,12 +758,12 @@ function AdminSession({s}){
       payments:canReadPayments?()=>readPage('payments',query(col('paymentRequests'),orderBy('createdAt','desc'),limit(PAGE_SIZE)),x=>({...x.data(),id:x.id}),force):null,
       profiles:()=>readPage('profiles',query(col('communityProfiles'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
       // Pro lives on the subscription record, not on the profile. Read as a sample, and every screen says so.
-      subs:()=>readPage('subs',query(col('subscriptions'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
+      subs:canReadPayments?()=>readPage('subs',query(col('subscriptions'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force):null,
       // The overview needs the number, not fifty records. It used to filter a 50-record sample on screen and print the
       // result as «اشتراكات Pro سارية في العينة» - 50 reads for a number that was never the total. One aggregation is
       // one read. Expiry is not in the filter (equality filters only: a range would need a composite index), so the
       // label says exactly what is counted instead of implying more.
-      subsCount:()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active'))),
+      subsCount:canReadPayments?()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active'))):null,
       ai:canReadAi?()=>readPage('ai',query(col('aiUsageLogs'),orderBy('ts','desc'),limit(PAGE_SIZE)),x=>({...x.data(),id:x.id}),force):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
@@ -1050,10 +1055,11 @@ function AdminSession({s}){
     if(!fresh){
       setU360Notice('');setU360Busy(true)
       try{
-        const [userSnapshot,profileSnapshot,subSnapshot]=await Promise.all(['users','communityProfiles','subscriptions'].map(kind=>getDocFromServer(doc(db,kind,uid))))
+        const uKinds=can(s,'payments')?['users','communityProfiles','subscriptions']:['users','communityProfiles']
+        const [userSnapshot,profileSnapshot,subSnapshot]=await Promise.all(uKinds.map(kind=>getDocFromServer(doc(db,kind,uid))))
         if(epoch!==u360OpenEpoch.current||auth.currentUser?.uid!==accountUid)return
         if(!userSnapshot.exists()&&!profileSnapshot.exists()){setU360Notice(at('الحساب مش موجود في القراءة الحالية، فمفيش ملف يتفتح. لم يتم فتح بيانات قديمة.'));return}
-        u={...(userSnapshot.exists()?userSnapshot.data():{}),uid};cp=profileSnapshot.exists()?profileSnapshot.data():undefined;sub=subSnapshot.exists()?subSnapshot.data():null
+        u={...(userSnapshot.exists()?userSnapshot.data():{}),uid};cp=profileSnapshot.exists()?profileSnapshot.data():undefined;sub=subSnapshot?.exists?.()?subSnapshot.data():null
       }catch{if(epoch===u360OpenEpoch.current)setU360Notice(at('ملف المستخدم ما اتأكدش من الخادم. حاول فتحه تاني؛ لم يتم فتح نسخة قديمة.'));return}
       finally{if(epoch===u360OpenEpoch.current)setU360Busy(false)}
     }
@@ -1193,11 +1199,11 @@ function AdminSession({s}){
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-xs text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
         <Button disabled={saving} onClick={()=>run(async()=>{
           if(!window.confirm(at('إعادة قراءة الملف من الخادم هتستبدل مسودة الملف الحالية. تكمل؟')))return at('المسودة محفوظة.')
-          const uid=user360.u.uid,[userSnapshot,snapshot,subSnap]=await Promise.all(['users','communityProfiles','subscriptions'].map(kind=>getDocFromServer(doc(db,kind,uid))))
+          const uid=user360.u.uid,uKinds=can(s,'payments')?['users','communityProfiles','subscriptions']:['users','communityProfiles'],[userSnapshot,snapshot,subSnap]=await Promise.all(uKinds.map(kind=>getDocFromServer(doc(db,kind,uid))))
           if(!userSnapshot.exists()&&!snapshot.exists())throw Error(at('الحساب لم يعد موجودًا في القراءة الحالية.'))
           const cp=snapshot.exists()?snapshot.data():{},u={...(userSnapshot.exists()?userSnapshot.data():{}),uid}
           if(u360Target.current!==uid)return at('اتغير الملف المفتوح، مفيش مسودة اتبدلت.')
-          setUser360(x=>x?.u.uid===uid?{...x,u,cp:snapshot.exists()?cp:undefined,sub:subSnap.exists()?subSnap.data():null,readAt:new Date().toISOString()}:x);setU360Edit({displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagText(cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,badges:(cp.manualBadges||[]).join(', ')})
+          setUser360(x=>x?.u.uid===uid?{...x,u,cp:snapshot.exists()?cp:undefined,sub:subSnap?.exists?.()?subSnap.data():null,readAt:new Date().toISOString()}:x);setU360Edit({displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagText(cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,badges:(cp.manualBadges||[]).join(', ')})
           u360FormBaseline.current={displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagPatch(customTagText(cp.customTag),cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,manualBadges:cp.manualBadges||[]};setU360SaveStatus(at('اتقرت بيانات الملف من الخادم، وبدأت مسودة جديدة.'));return at('اتحدث ملف المستخدم من الخادم.')
         })}>{at('إعادة قراءة ملف المستخدم')}</Button>
         {u360SaveStatus&&<p role="status" className="rounded-xl border border-brand/30 p-3 text-xs leading-6">{u360SaveStatus}</p>}

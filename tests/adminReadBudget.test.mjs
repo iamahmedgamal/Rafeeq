@@ -33,5 +33,8 @@ test('readBudget carries no decorative limit and the overview label prints the r
  assert.ok(!/export const SOURCE_LIMITS/.test(rb),'the unenforced limit table is gone')
  assert.ok(!/SOURCE_LIMITS/.test(admin),'and nothing imports it')
  assert.ok(admin.includes("at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE})"),'the pending-payment label names the page it counted')
- assert.ok(admin.includes("subsCount:()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active')))"),'the Pro number is one server count')
+ // 24 Dec 2026: the reader is now behind the payments permission, because firestore.rules gives a subscription to that
+ // permission only (money path review, item 4). What this guards is unchanged: the Pro number is one server count, not a
+ // filtered sample.
+ assert.ok(admin.includes("subsCount:canReadPayments?()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active'))):null"),'the Pro number is one server count')
 })
