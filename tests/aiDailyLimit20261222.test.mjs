@@ -39,8 +39,12 @@ test('the guest key reads the edge-written headers, not a socket the shim never 
 
 test('the counter write is checked, and a failed read falls back instead of granting a free question', () => {
   const src = fs.readFileSync(new URL('../api/ai.js', import.meta.url), 'utf8')
-  assert.match(src, /const claimed = await fetch\(/, 'the conditional write result is kept')
-  assert.match(src, /if \(!claimed \|\| !claimed\.ok\)/, 'and acted on')
+  // The lock moved into claimAiQuota on 25 Dec 2026: the write is still checked and still acted on, and a request that
+  // cannot win it is refused instead of reaching the model. tests/reviewBatch3P1.test.mjs runs the function against a
+  // lost write; this test keeps the source honest about where the check lives.
+  assert.match(src, /const claimed = await fetcher\(/, 'the conditional write result is kept')
+  assert.match(src, /if \(claimed && claimed\.ok\) return \{ ok: true, used: count \}/, 'and acted on')
   assert.match(src, /reason: 'limit_unavailable'/, 'a read that failed answers the fallback')
+  assert.match(src, /await claimAiQuota\(/, 'the route uses the claim rather than a write of its own')
   assert.doesNotMatch(src, /\.catch\(\(\) => \{\}\)\n\s*\} catch \{\}/, 'the counter write is not fire-and-forget')
 })

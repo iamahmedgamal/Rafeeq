@@ -1,3 +1,17 @@
+# Security headers for both hosts built from this file: the site and the dashboard. Everything here is enforced, not
+# reported: a report-only policy is a policy nobody is held to. The one file is why the policy has to name both apps'
+# origins - the dashboard's GitHub and weather reads, the app's prayer times, geocoding and product images, and the
+# Firebase endpoints both of them sign in and read through. `script-src` keeps 'unsafe-inline' because index.html
+# carries three inline scripts (the language shim, the WebView 91 shims and the JSON-LD block) that cannot be moved to a
+# file without changing the shell every deploy. `frame-ancestors 'self'` and SAMEORIGIN keep the dashboard's own
+# same-origin app preview working; DENY would break it.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://api.github.com https://api.open-meteo.com https://open.er-api.com https://nominatim.openstreetmap.org https://api.aladhan.com; frame-src 'self' https://rafeeq-22196.firebaseapp.com https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+
 # The app shell is the file that names every hashed asset, so a stored copy keeps pointing a phone at the previous
 # build's chunks — the deploy lands, build-info answers with the new commit, and the panel still renders the old one.
 # Measured 2026-12-17: a fresh deploy was invisible until the URL was cache-busted by hand.

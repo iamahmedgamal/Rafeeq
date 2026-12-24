@@ -67,6 +67,34 @@ const MEM_RATE_LIMITS = new Map()
 // dynamic thinking at 'minimal' by default, gemini-3.6-flash at 'medium'.
 export const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite']
 
+// The daily counter is the lock, not a note beside it. A request may call the model only after it has won the write
+// that counts it: two questions arriving together used to read the same count, lose the same write and both reach
+// Gemini, so N parallel requests spent N of the day's quota for one count (independent review W5-4, reopened 25 Dec).
+// A lost write re-reads and tries again with a bounded number of attempts; a request that never wins the counter is
+// refused, because the count is the only thing that says whether it may spend a question.
+export async function claimAiQuota({ base, headers, rlId, fields, dailyLimit, used = 0, attempts = 3, fetcher = globalThis.fetch }) {
+  const path = `${base}/rateLimits/${encodeURIComponent(rlId)}`
+  let known = Number(used) || 0
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const read = await fetcher(path, { headers }).catch(() => null)
+    if (!read || !read.ok) return { ok: false, reason: 'limit_unavailable' }
+    const raw = await read.json().catch(() => null)
+    const count = Math.max(known, Number(fromFsDoc(raw || {}).count || 0))
+    if (count >= dailyLimit) return { ok: false, reason: 'daily_limit' }
+    const cond = raw?.updateTime ? `?currentDocument.updateTime=${encodeURIComponent(raw.updateTime)}` : '?currentDocument.exists=false'
+    const claimed = await fetcher(`${path}${cond}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ fields: toFsDoc({ ...fields, count: count + 1, updatedAt: new Date().toISOString() }) })
+    }).catch(() => null)
+    if (claimed && claimed.ok) return { ok: true, used: count }
+    // Someone else wrote first: the next read is the one that decides, and the count this request tried to write is
+    // not lost - it is at least what it saw.
+    known = count + 1
+  }
+  return { ok: false, reason: 'claim_lost' }
+}
+
 // The one place that decides whether a conversation may be written down. A visitor is either a request with no token
 // at all (the uid is the hashed address, guest_...) or the app's anonymous sign-in; neither has an account to keep a
 // conversation for, so neither gets one stored. Only a real signed-in person does.
@@ -414,31 +442,12 @@ export default async function handler(req, res) {
 
     if (base && fsHeaders) {
       try {
-        const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
-        const rlRaw = rlRes.ok ? await rlRes.json() : null
-        const rlDoc = rlRaw ? fromFsDoc(rlRaw) : { count: 0 }
-        used = Math.max(used, Number(rlDoc.count || 0))
-        if (used >= dailyLimit) {
-          await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: 'daily_limit', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() })
-          return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'daily_limit' })
+        const claim = await claimAiQuota({ base, headers: fsHeaders, rlId, fields: { uid, date: today }, dailyLimit, used })
+        if (!claim.ok) {
+          await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: claim.reason, latencyMs: Date.now() - startedAt, ts: new Date().toISOString() }).catch(() => {})
+          return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: claim.reason })
         }
-        const cond = rlRaw?.updateTime ? `?currentDocument.updateTime=${encodeURIComponent(rlRaw.updateTime)}` : '?currentDocument.exists=false'
-        // The conditional write is the lock: if it loses (someone else wrote first), this request must re-read rather
-        // than carry on. Ignoring its result let N parallel questions all read the same count, write once and all call
-        // Gemini (independent review W5-4).
-        const claimed = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}${cond}`, {
-          method: 'PATCH',
-          headers: fsHeaders,
-          body: JSON.stringify({ fields: toFsDoc({ uid, date: today, count: used + 1, updatedAt: new Date().toISOString() }) })
-        }).catch(() => null)
-        if (!claimed || !claimed.ok) {
-          const again = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders }).catch(() => null)
-          const fresh = again && again.ok ? Number(fromFsDoc(await again.json().catch(() => ({}))).count || 0) : dailyLimit
-          if (fresh >= dailyLimit) {
-            await logAiUsage(base, fsHeaders, { uid, ok: true, fallbackUsed: true, reason: 'daily_limit', latencyMs: Date.now() - startedAt, ts: new Date().toISOString() }).catch(() => {})
-            return res.status(200).json({ ok: true, fallback: true, remaining: 0, limit: dailyLimit, reason: 'daily_limit' })
-          }
-        }
+        used = claim.used
       } catch {
         // A read that failed is not a free question: the counter is unknown, so the answer falls back instead of
         // calling Gemini on an unlimited tab.

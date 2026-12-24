@@ -173,7 +173,11 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
     ]
     return await commit(writes)?res.status(200).json({ok:true}):error(409,'الترشيح اتراجع قبل كده أو اتغير.')
   }
-  const staff=await requireStaff(req,action.startsWith('points_catalog')?null:'tickets')
+  // Community work asks for the community box. It asked for the ticket box, so ticket staff could review reports and
+  // grant points while the community moderators - the people the screen is for - were refused (25 Dec review).
+  // points_catalog_* stays owner-only through the null above, and the community_mod rule is the same one the community
+  // screen uses (src/utils/communityAdminAccess.js).
+  const staff=await requireStaff(req,action.startsWith('points_catalog')?null:'community',{communityMod:true})
   if(!staff.ok)return error(staff.status,staff.error)
   if(action.startsWith('points_catalog')&&staff.role!=='owner')return error(403,'إدارة المكافآت متاحة للمالك.')
   if(action==='points_catalog_policy_read'){

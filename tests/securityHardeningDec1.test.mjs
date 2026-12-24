@@ -18,10 +18,15 @@ test('landing security headers ship only with the landing build',(t)=>{
    if(fresh('dist-dashboard/_headers','public/_headers'))assert.equal(fs.readFileSync('dist-dashboard/_headers','utf8'),fs.readFileSync('public/_headers','utf8'))
    else t.diagnostic('skipped: dist-dashboard/_headers predates public/_headers - run npm run build:dashboard to compare it')
  }
- // public/_headers now exists, but only to keep the two build manifests out of the edge cache. The landing
- // security headers still come from config/landing.headers and are still written for the landing build alone.
+ // public/_headers used to carry only the cache rules, and the security headers came from config/landing.headers for
+ // the landing build alone. Ahmed changed that on 25 Dec 2026: «ضيف CSP حقيقي (مش Report-Only)، X-Frame-Options، HSTS،
+ // X-Content-Type-Options، Referrer-Policy. خلّي بالك من إن الداشبورد والموقع على نفس الملف.» The file both hosts are
+ // built from now carries them, so this test asserts the opposite of what it did: the policy is there, it is enforced,
+ // and the cache rules that were its only job are still there. The landing build keeps its own copy as before.
  const pub=fs.existsSync('public/_headers')?fs.readFileSync('public/_headers','utf8'):''
- for(const line of ['X-Frame-Options','Content-Security-Policy','Strict-Transport-Security','Permissions-Policy'])assert.ok(!pub.includes(line),'public/_headers must not carry '+line)
+ for(const line of ['X-Frame-Options: SAMEORIGIN','Content-Security-Policy:','Strict-Transport-Security: max-age=','X-Content-Type-Options: nosniff','Referrer-Policy: strict-origin-when-cross-origin'])assert.ok(pub.includes(line),'public/_headers must carry '+line)
+ assert.ok(!pub.includes('Content-Security-Policy-Report-Only'),'the policy is enforced, not only reported')
+ assert.ok(!pub.includes('X-Frame-Options: DENY'),'the dashboard previews the app in a same-origin frame')
  assert.match(pub,/^\/version\.json$/m)
  assert.match(pub,/^\/build-info\.json$/m)
  assert.match(pub,/no-store/)
