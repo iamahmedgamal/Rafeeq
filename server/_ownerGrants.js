@@ -72,8 +72,14 @@ export async function readOwnerGrant(email, { base, headers, fetcher = globalThi
   try {
     const response = await fetcher(`${base}/ownerGrants/${encodeURIComponent(target)}`, { headers })
     if (!response || !response.ok) return null
-    const fields = (await response.json()).fields || {}
-    return { active: !!(fields.active && fields.active.booleanValue === true) }
+    const body = await response.json()
+    const fields = body.fields || {}
+    // The row's own version travels with the answer: a writer that read it can then refuse to overwrite a change
+    // it never saw, which is the difference between one grant and two (24 Dec 2026).
+    return {
+      active: !!(fields.active && fields.active.booleanValue === true),
+      ...(typeof body.updateTime === 'string' && body.updateTime ? { updateTime: body.updateTime } : {})
+    }
   } catch {
     return null
   }

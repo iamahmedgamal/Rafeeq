@@ -33,7 +33,10 @@ export async function handleOwnerGrant(req, res, { requireStaffFn = requireStaff
           writes: writes.map(write => ({
             // The document name is a resource path (projects/...), not the request URL: a URL here is
             // rejected with INVALID_ARGUMENT 'lacks "projects" at index 0' and nothing is written.
-            update: { name: `${root}/${write.path}`, fields: toFields(write.value) }
+            update: { name: `${root}/${write.path}`, fields: toFields(write.value) },
+            // A write that carries a precondition is refused by Firestore when the document moved under it, and
+            // that refusal is the whole race guard: it must reach the commit body, not stay in the planner.
+            ...(write.currentDocument ? { currentDocument: write.currentDocument } : {})
           }))
         })
       })

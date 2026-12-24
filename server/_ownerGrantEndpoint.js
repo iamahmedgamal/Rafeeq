@@ -40,8 +40,14 @@ export async function runOwnerGrant({
   const current = typeof readGrant === 'function' ? await readGrant(planned.grant.email) : null
   if (verb === 'grant' && current && current.active === true) return { ok: false, status: 409, error: 'المنحة موجودة بالفعل.' }
   if (verb === 'revoke' && (!current || current.active !== true)) return { ok: false, status: 409, error: 'مفيش منحة شغالة تتشال.' }
+  // One write, one precondition: over a row that was read, the version that was read; where there was no row,
+  // create-only. Two owners granting at the same instant therefore cannot both land, which is the only way the
+  // audit row and the grant stay one decision.
+  const precondition = current && typeof current.updateTime === 'string' && current.updateTime
+    ? { updateTime: current.updateTime }
+    : { exists: false }
   const writes = [
-    { path: `ownerGrants/${planned.grant.email}`, value: planned.grant },
+    { path: `ownerGrants/${planned.grant.email}`, value: planned.grant, currentDocument: precondition },
     { path: `ownerAudit/${randomUUID()}`, value: planned.audit }
   ]
   const committed = await commit(writes)
