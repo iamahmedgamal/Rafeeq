@@ -59,9 +59,14 @@ index.meta = index.meta || {}
 index.meta.sets = index.meta.sets || {}
 index.meta.sets.trainsByDate = index.meta.sets.trainsByDate || {}
 index.trains = index.trains || {}
+// A day that is already in the index has nothing for this script to do, and that is not a failure. The nightly run
+// can land on a day a manual run already covered (a delayed cron did exactly that on 23 December 2026, run
+// 51265404311: both reads completed, the bus step said the day was already read, and this line then failed the job,
+// skipped check/commit/publish and opened an issue that had to be closed by hand). Nothing is written here: the
+// published entry stays exactly as it is, and re-reading a published day stays a person's decision.
 if (index.meta.sets.trainsByDate[day]) {
-  console.error(`${day} is already in the index; re-reading a published day is a person's decision, not this script's`)
-  process.exit(1)
+  console.log(JSON.stringify({ merged: null, alreadyRead: day, note: 'the day is already in the index; nothing to merge' }))
+  process.exit(0)
 }
 index.meta.sets.trainsByDate[day] = summary
 const dates = new Set(Array.isArray(index.trains.dates) ? index.trains.dates : [])
