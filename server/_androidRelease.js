@@ -152,6 +152,10 @@ const STALE_MS=6*3600*1000
 export const STORED_MAX_MS=24*3600*1000
 // A first request with nothing stored waits at most this long before it answers with what it has.
 export const FIRST_LOOK_MS=2500
+// A caller may ask for a synchronous refresh (?refresh=1) instead of the stored copy. It is honoured only when the copy is
+// older than this, so the endpoint cannot be used to hammer GitHub: a request inside the window is answered from the store
+// exactly as it would have been (24 Dec 2026).
+export const REFRESH_MIN_MS=10*60*1000
 const RELEASE_DOC='settings/androidRelease'
 
 const serve=(res,release,extra)=>{res.setHeader('Cache-Control','public, s-maxage=60');return res.status(200).json({...release,...(extra||{})})}
@@ -177,23 +181,26 @@ async function refreshInBackground(store, fetcher) {
   } catch {}
 }
 
-export async function handleAndroidRelease(res, store = {}, { fetcher = fetch, waitUntil = null } = {}) {
+export async function handleAndroidRelease(res, store = {}, { fetcher = fetch, waitUntil = null, force = false } = {}) {
   const { readDoc, writeDoc } = store
   const background = task => { if (typeof waitUntil === 'function') { try { waitUntil(task) } catch {} } else { task.catch(() => {}) } }
-  // 1. A stored release answers the request. No network on this path.
+  // 1. A stored release answers the request. No network on this path - unless the caller asked for a refresh and the copy
+  // is older than REFRESH_MIN_MS, in which case the lookup below runs inside the request and its result is written.
+  let forcedLookup = false
   if (readDoc) {
     try {
       const doc = await readDoc(RELEASE_DOC)
       const stored = doc && doc.ok === true ? doc.data : null
       const at = stored && Date.parse(stored.verifiedAt)
-      if (stored && Number.isFinite(at) && Date.now() - at < STORED_MAX_MS) {
+      if (force && stored && Number.isFinite(at) && Date.now() - at >= REFRESH_MIN_MS) forcedLookup = true
+      if (!forcedLookup && stored && Number.isFinite(at) && Date.now() - at < STORED_MAX_MS) {
         background(refreshInBackground(store, fetcher))
         const { verifiedAt, ...rest } = stored
         return serve(res, rest, { stale: true, verifiedAt })
       }
     } catch {}
   }
-  if (lastGood && Date.now() - lastGood.at < STALE_MS) {
+  if (!forcedLookup && lastGood && Date.now() - lastGood.at < STALE_MS) {
     background(refreshInBackground(store, fetcher))
     return serve(res, lastGood.release, { stale: true, verifiedAt: new Date(lastGood.at).toISOString() })
   }

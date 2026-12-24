@@ -322,7 +322,9 @@ return async function handler(req, res) {
   // built here, above its first use - reading it from the block below threw a ReferenceError and the endpoint answered
   // 500 to every device, which is worse than the 503 it replaced.
   const releaseAccess = packAccess(serviceAccount, accessToken)
-  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, releaseAccess || {})
+  // ?refresh=1 asks for a synchronous lookup instead of the stored copy. The endpoint honours it only when the copy is
+  // older than ten minutes, so it cannot be used to hammer GitHub (24 Dec 2026).
+  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, releaseAccess || {}, { force: req.query?.refresh === '1' })
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
   if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update', 'site_settings'].includes(req.query?.action)) {
     const access = packAccess(serviceAccount, accessToken)
