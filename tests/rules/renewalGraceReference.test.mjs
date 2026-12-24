@@ -42,7 +42,9 @@ const readDoc = async path => {
 test('a granted renewal grace leaves the transfer reference behind, and the same transfer cannot grant a second', async () => {
   const now = Date.parse('2026-12-24T09:00:00Z')
   const expiresAt = new Date(now + 24 * 3600 * 1000).toISOString()
-  await setDoc(`paymentRequests/${requestId}`, { uid, txRef: reference, method: 'InstaPay (EGP)', amount: 250, status: 'pending', isTest: false, delivered: false })
+  // 24 Dec 2026: the grace path now checks that the currency belongs to the method, the same condition the payment
+// screen applies, so a seeded payment carries the currency a real record carries (InstaPay is EGP).
+ await setDoc(`paymentRequests/${requestId}`, { uid, txRef: reference, method: 'InstaPay (EGP)', currency: 'EGP', amount: 250, status: 'pending', isTest: false, delivered: false })
   await setDoc(`subscriptions/${uid}`, { tier: 'pro', status: 'active', expiresAt })
   await setDoc('settings/entitlements', { renewalGraceHours: 48 })
 
