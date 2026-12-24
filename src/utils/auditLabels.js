@@ -133,6 +133,7 @@ export const AUDIT_ACTION_LABELS = {
   vote: 'تصويت',
   // 22 Dec 2026: the server writes audit rows too, and these ids had no label, so the log named them «عملية غير
   // معروفة: deletion_executing» next to the admin's email. The guard now reads api/ as well as src/.
+  deletion_cron_run: 'نبضة تشغيل حذف الحساب',
   deletion_executing: 'تنفيذ حذف حساب',
   deletion_executed: 'تم حذف الحساب',
   deletion_failed: 'فشل حذف الحساب',

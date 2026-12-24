@@ -527,6 +527,14 @@ return async function handler(req, res) {
           } catch { /* push is best-effort; remindedAt already prevents a repeat */ }
         }
       }
+      // A pulse on every run, including a run that found nothing to do: the absence of a row is the evidence that the
+      // cron never called, which is the only way to answer "is the queue alive" without reading Cloudflare's logs or
+      // asking for an account. `by` says who called it - 'cron' or the staff address that pressed the button - and the
+      // counts say what it saw and what it did (account deletion review, 24 Dec 2026).
+      await commitAll(base, headers, [auditWrite(root, {
+        by: auth.by, action: 'deletion_cron_run',
+        seen: rows.length, executed: out.executed, failed: out.failed, reminded: out.reminded, skipped: out.skipped
+      }, nowFn().toISOString())], fetcher).catch(() => {})
       return res.status(out.failed ? 500 : 200).json({ ok: !out.failed, ...out })
     }
 

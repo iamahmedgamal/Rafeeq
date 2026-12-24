@@ -62,3 +62,46 @@ test('the deletion audit rows carry a hash, never a raw uid, and the executed ro
   assert.match(account, /action: 'deletion_executed', removed: Number\(result\.removed\) \|\| 0/, 'the executed row does not count the documents')
   assert.match(account, /function accountRef\(uid\)/, 'the reference helper is missing')
 })
+
+// The heartbeat: every run leaves a row, including a run that found nothing. The absence of a row is then evidence
+// that the cron never called, which is the only way to answer "is the queue alive" without Cloudflare's logs.
+const runOnce = async ({ authorization, staffOk = false } = {}) => {
+  const commits = []
+  const handler = createAccountHandler({
+    fetcher: async (url, init) => {
+      if (String(url).includes('/deletionRequests?')) return { ok: true, status: 200, json: async () => ({ documents: [] }) }
+      if (String(url).endsWith(':commit')) { commits.push(JSON.parse(init.body)); return { ok: true, status: 200, json: async () => ({}) } }
+      return { ok: false, status: 404, json: async () => ({}) }
+    },
+    serviceAccount: () => ({ project_id: 'demo', private_key: 'k', client_email: 'e@example.test' }),
+    accessToken: async () => 'token',
+    verifyToken: async () => null,
+    requireStaffFn: async () => (staffOk ? { ok: true, email: 'staff@example.test' } : { ok: false, status: 403, error: 'Forbidden' }),
+    cronSecret: () => LONG,
+  })
+  const out = { code: 0, body: null }
+  const res = {
+    setHeader: () => {},
+    status(c) { out.code = c; return { json: b => { out.body = b; return out }, end: () => out } },
+    end() { return out },
+  }
+  const headers = authorization ? { authorization } : {}
+  await handler({ method: 'POST', query: {}, headers, body: { action: 'run_deletions' } }, res)
+  return { out, commits }
+}
+
+test('a run that found nothing still leaves a heartbeat naming who called it', async () => {
+  const cron = await runOnce({ authorization: `Bearer ${LONG}` })
+  assert.equal(cron.out.code, 200)
+  const write = cron.commits.flatMap(c => c.writes || []).find(w => w.update?.name?.includes('/auditLog/'))
+  assert.ok(write, 'a run with an empty queue left no trace at all')
+  const fields = write.update.fields
+  assert.equal(fields.action.stringValue, 'deletion_cron_run', 'the row is not a run pulse')
+  assert.equal(fields.by.stringValue, 'cron', 'the pulse does not say the cron called it')
+  assert.equal(fields.seen.integerValue, '0')
+  assert.equal(fields.executed.integerValue, '0')
+
+  const staff = await runOnce({ staffOk: true })
+  const staffWrite = staff.commits.flatMap(c => c.writes || []).find(w => w.update?.name?.includes('/auditLog/'))
+  assert.equal(staffWrite.update.fields.by.stringValue, 'staff@example.test', 'a manual run does not say who pressed it')
+})
