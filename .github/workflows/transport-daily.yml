@@ -91,13 +91,15 @@ jobs:
         # A refusal from an operator stops the read and exits non-zero, so this step fails instead of reporting a day it
         # only half read. What was read is checkpointed to transport-data before the failure.
         #
-        # 1200 ms, not 400 (24 Dec 2026). The fetcher asks one pair at a time and sleeps PACE_MS between them, so this
-        # number IS the request rate: 400 was 150 a minute against a small operator's public API, and the 25th came back
-        # with 33 origins missing after a burst of 500s. The same day re-read at 1200 (50 a minute) came back with 22
-        # more origins and 138 more rows. ~5,900 pairs at this pace is about two hours, inside the job's 180-minute cap.
+        # 400 ms, and that is measured, not a default (24 Dec 2026). The fetcher asks one pair at a time and sleeps
+        # PACE_MS between them, so this number IS the request rate. Run 51219569309 read the 24th at 400 and finished
+        # complete: 1,424 rows over 100 origins, in 83 minutes against the job's 180-minute cap. The 25th was read at
+        # 1200 (run 51492008967) and took 151 minutes - 84% of the cap - for a day that was still short at 89 origins.
+        # A slower read is not a better one here, and a run that overruns loses the whole day instead of shortening it.
+        # Pace is therefore NOT the variable that explains a short day: the 24th was whole at this rate.
         run: |
           set -euo pipefail
-          node scripts/refresh-transport-prices.mjs --pace 1200 --date "${{ steps.dates.outputs.travel }}"
+          node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}"
 
       - name: Merge the train set into the index
         # The set, the header, both dated copies and the notes all come from the read's own summary through the repo's

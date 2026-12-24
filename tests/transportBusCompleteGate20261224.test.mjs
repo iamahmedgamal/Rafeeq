@@ -60,12 +60,14 @@ test('the daily pipeline runs it after everything it can still write, and the pr
   assert.ok(!daily.includes('--against HEAD --bus-complete'), 'the completeness check entered the publish path')
 })
 
-test('the nightly bus read asks at a rate a small operator can answer', () => {
-  // The fetcher is sequential: one pair, then sleep(PACE_MS). So the workflow's --pace is the request rate. 400 ms is
-  // 150 requests a minute, which is what produced the 500s on 24 December 2026; 1200 is 50 a minute and recovered 22
-  // origins on the same day (Ahmed, 24 Dec 2026). The recipe under recipes/ is not what the pipeline runs.
+test('the nightly bus read keeps the pace that has actually produced a whole day', () => {
+  // The fetcher is sequential: one pair, then sleep(PACE_MS). So the workflow's --pace IS the request rate.
+  // Measured, 24 Dec 2026: run 51219569309 read the 24th at 400 ms and finished complete (1,424 rows over 100 origins)
+  // in 83 of the job's 180 minutes. Run 51492008967 read the 25th at 1200 ms, took 151 minutes - 84% of the cap - and
+  // the day was still short at 89 origins. Pace is not the variable that explains a short day, and a slower read eats
+  // the margin that turns an overrun into a lost day.
   const daily = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
   const pace = Number((daily.match(/refresh-transport-prices\.mjs --pace (\d+)/) || [])[1])
-  assert.ok(Number.isFinite(pace) && pace >= 1200, `the nightly read paces at ${pace} ms, which is too fast for this API`)
-  assert.ok(!daily.includes('--pace 400'), 'the old pace is still in the nightly run')
+  assert.equal(pace, 400, `the nightly read paces at ${pace} ms; 400 is the measured one`)
+  assert.ok(!/--pace 1200/.test(daily), 'the unproven 1200 pace is back in the nightly run')
 })
