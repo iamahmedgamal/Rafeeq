@@ -9,7 +9,7 @@ import { savePaymentSubmission } from '../server/_paymentSubmission.js'
 import { reviewPayment } from '../server/_paymentReview.js'
 import { refundPlan, reinstatePlan } from '../server/_paymentRefund.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
-import { ownerOnlyStatus, permissionForAction } from '../server/_moneyPermissions.js'
+import { ownerOnlyAction, ownerOnlyStatus, permissionForAction } from '../server/_moneyPermissions.js'
 import { proProfileWrite } from '../server/_communityProfile.js'
 import { applyCors } from '../server/_cors.js'
 import { secretMatches, secretMatchReason } from '../server/_statsSnapshot.js'
@@ -680,6 +680,10 @@ export default async function handler(req, res) {
     }
 
     if (action === 'admin_update_code_status') {
+      // Owner only: this is the button that takes Pro away from a customer who already paid for it (24 Dec 2026).
+      if (ownerOnlyAction(action) && staff.role !== 'owner') {
+        return res.status(403).json({ code: 'owner_only_code_status' })
+      }
       const { code, field, value, expectedFlags } = req.body || {}
       const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value, expectedFlags })
       if (changed.error) return res.status(changed.status).json({ error: changed.error })

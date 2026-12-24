@@ -575,8 +575,10 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
             </div>
             <div className="flex gap-1.5">
               {/* One state, one action: a cancelled code can only be reversed, so it does not also offer pause. */}
-              {!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'paused')} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:text-slate-500 disabled:opacity-100 disabled:cursor-not-allowed dark:bg-night-2 dark:text-line dark:disabled:text-slate-400">{c.paused ? at('تشغيل') : at('إيقاف مؤقت')}</button>}
-              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'revoked')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100 disabled:cursor-not-allowed dark:bg-red-950/40 dark:text-red-300 dark:disabled:bg-night dark:disabled:text-slate-400">{c.revoked ? at('التراجع عن إلغاء الكود') : at('إلغاء الكود')}</button>
+              {/* Pausing or cancelling a code is the owner's decision on the server, so the screen shows the two buttons
+                  to the owner only: a button that answers 403 is a button that lied (promo review, item 3, 24 Dec 2026). */}
+              {canApprove&&!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'paused')} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:text-slate-500 disabled:opacity-100 disabled:cursor-not-allowed dark:bg-night-2 dark:text-line dark:disabled:text-slate-400">{c.paused ? at('تشغيل') : at('إيقاف مؤقت')}</button>}
+              {canApprove&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || codesLoad!=='ready'} onClick={() => toggleFlag(c, 'revoked')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100 disabled:cursor-not-allowed dark:bg-red-950/40 dark:text-red-300 dark:disabled:bg-night dark:disabled:text-slate-400">{c.revoked ? at('التراجع عن إلغاء الكود') : at('إلغاء الكود')}</button>}
             </div>
           </div>
         ))}

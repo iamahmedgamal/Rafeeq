@@ -40,6 +40,7 @@ const TEXTS = {
   owner_only_refund: { ar: 'سحب الاشتراك أو تفعيله محتاج المالك.', en: 'Taking the subscription back or activating it needs the owner' },
   owner_only_settle: { ar: 'تسوية الطلب كمكتمل محتاجة المالك.', en: 'Settling a request as completed needs the owner' },
   owner_only_test_flag: { ar: 'تحويل الطلب بين تجريبي وحقيقي محتاج المالك.', en: 'Moving a request between test and real needs the owner' },
+  owner_only_code_status: { ar: 'إيقاف أو إلغاء كود مستخدم بيحتاج المالك.', en: 'Pausing or cancelling a promo code needs the owner' },
   code_too_short: { ar: 'الكود أقصر من الحد الأدنى المسموح.', en: 'The code is shorter than the minimum.' },
   legacy_short_code: { ar: 'الكود ده قديم وأقصر من ٨ حروف، فمش بيتصرف. اطلب من المالك كود جديد.', en: 'This code is older than the eight-character floor, so it cannot be redeemed. Ask the owner for a new one.' },
   cron_secret_missing: { ar: 'سر الكرون مش مضبوط على السيرفر.', en: 'The cron secret is not set on the server.' },
