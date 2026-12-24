@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "2026-12-24T02:10:30.298Z",
      "complete": false,
-     "rows": 632,
-     "total": 632,
+     "rows": 634,
+     "total": 634,
      "origins": [
       {
        "origin": "qulalli",
@@ -1297,6 +1297,13 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "7b9db2970a37af8fdd8a7d6b58cb415550ab3697fdf1b290b4c53370b66724a7"
+      },
+      {
+       "origin": "مكادى",
+       "file": "bus-1225-go-bus-30.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "e7d998e4de9c75a46f50c43689a4ad199aa4d7c2943db08b9061f24ae7fe8a6f"
       }
      ]
     }
@@ -1919,7 +1926,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 217,
+     "rows": 219,
      "at": "2026-12-24T02:30:41.055Z",
      "done": false
     },
@@ -2762,7 +2769,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 2056,
+  "total": 2058,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -3487,8 +3494,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "2026-12-24T02:10:30.298Z",
     "complete": false,
-    "rows": 632,
-    "total": 632,
+    "rows": 634,
+    "total": 634,
     "origins": [
      {
       "origin": "qulalli",
@@ -4028,6 +4035,13 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "7b9db2970a37af8fdd8a7d6b58cb415550ab3697fdf1b290b4c53370b66724a7"
+     },
+     {
+      "origin": "مكادى",
+      "file": "bus-1225-go-bus-30.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "e7d998e4de9c75a46f50c43689a4ad199aa4d7c2943db08b9061f24ae7fe8a6f"
      }
     ]
    }
