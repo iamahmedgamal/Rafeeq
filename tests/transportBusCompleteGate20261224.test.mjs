@@ -59,3 +59,13 @@ test('the daily pipeline runs it after everything it can still write, and the pr
   assert.ok(daily.includes('run: node scripts/check-transport-snapshot.mjs --against HEAD'), 'the pre-publish gate changed')
   assert.ok(!daily.includes('--against HEAD --bus-complete'), 'the completeness check entered the publish path')
 })
+
+test('the nightly bus read asks at a rate a small operator can answer', () => {
+  // The fetcher is sequential: one pair, then sleep(PACE_MS). So the workflow's --pace is the request rate. 400 ms is
+  // 150 requests a minute, which is what produced the 500s on 24 December 2026; 1200 is 50 a minute and recovered 22
+  // origins on the same day (Ahmed, 24 Dec 2026). The recipe under recipes/ is not what the pipeline runs.
+  const daily = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
+  const pace = Number((daily.match(/refresh-transport-prices\.mjs --pace (\d+)/) || [])[1])
+  assert.ok(Number.isFinite(pace) && pace >= 1200, `the nightly read paces at ${pace} ms, which is too fast for this API`)
+  assert.ok(!daily.includes('--pace 400'), 'the old pace is still in the nightly run')
+})
