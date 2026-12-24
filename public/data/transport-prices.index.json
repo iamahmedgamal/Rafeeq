@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "2026-12-24T02:10:30.298Z",
      "complete": false,
-     "rows": 650,
-     "total": 650,
+     "rows": 654,
+     "total": 654,
      "origins": [
       {
        "origin": "qulalli",
@@ -1332,6 +1332,20 @@
        "rows": 5,
        "operator": "Go Bus",
        "sha256": "bd72eb249ecc74c7339e5825d91edd12a3245eeda51bc5a49dceba2bdc74d150"
+      },
+      {
+       "origin": "دهب",
+       "file": "bus-1225-go-bus-35.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "3700e4e7ff772cfc3079271a65c5cf2ab334d10ffdbc4505604db7fe432c5918"
+      },
+      {
+       "origin": "طابا هايتس",
+       "file": "bus-1225-go-bus-36.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "1731c6b3bcea7edcbe39d7e716888cf7f943debd7ca53325cb34261644eb1418"
       }
      ]
     }
@@ -1954,7 +1968,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 235,
+     "rows": 239,
      "at": "2026-12-24T02:30:41.055Z",
      "done": false
     },
@@ -2797,7 +2811,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 2074,
+  "total": 2078,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -3522,8 +3536,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "2026-12-24T02:10:30.298Z",
     "complete": false,
-    "rows": 650,
-    "total": 650,
+    "rows": 654,
+    "total": 654,
     "origins": [
      {
       "origin": "qulalli",
@@ -4098,6 +4112,20 @@
       "rows": 5,
       "operator": "Go Bus",
       "sha256": "bd72eb249ecc74c7339e5825d91edd12a3245eeda51bc5a49dceba2bdc74d150"
+     },
+     {
+      "origin": "دهب",
+      "file": "bus-1225-go-bus-35.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "3700e4e7ff772cfc3079271a65c5cf2ab334d10ffdbc4505604db7fe432c5918"
+     },
+     {
+      "origin": "طابا هايتس",
+      "file": "bus-1225-go-bus-36.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "1731c6b3bcea7edcbe39d7e716888cf7f943debd7ca53325cb34261644eb1418"
      }
     ]
    }
