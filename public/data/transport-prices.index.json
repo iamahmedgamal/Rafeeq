@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "2026-12-24T02:10:30.298Z",
      "complete": false,
-     "rows": 599,
-     "total": 599,
+     "rows": 618,
+     "total": 618,
      "origins": [
       {
        "origin": "qulalli",
@@ -1227,6 +1227,41 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "a7c835dcc903fd781567e32716ae914a54dbb8e3d4d62621fc584a40fed9f158"
+      },
+      {
+       "origin": "سفاجا",
+       "file": "bus-1225-go-bus-20.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "8a829a32819d3fbc3aa4f1f1de244272bf3d091ba3e6e778cf0c937455c21cba"
+      },
+      {
+       "origin": "مرسى علم",
+       "file": "bus-1225-go-bus-21.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "9c18f5e2e06d0a3f54bdfabcb492b7c732efcc5fbae3316359f0996274279c10"
+      },
+      {
+       "origin": "بورتو السخنة",
+       "file": "bus-1225-go-bus-22.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "7022cf2a0c603cb1440b114287bdc9d182666732fd2a800fd9bf2ffac9a94f81"
+      },
+      {
+       "origin": "بورتو ساوث بيتش",
+       "file": "bus-1225-go-bus-23.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "ea486ce6113f51f9460d363fef5b83c5ff11a9b8afe73b2b9051b7bc2152c399"
+      },
+      {
+       "origin": "كانكون",
+       "file": "bus-1225-go-bus-24.json",
+       "rows": 8,
+       "operator": "Go Bus",
+       "sha256": "707df244cdc1ff25691a7905c66898a0f3eae0fce3e6e07d41e583cd60970081"
       }
      ]
     }
@@ -1849,7 +1884,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 184,
+     "rows": 203,
      "at": "2026-12-24T02:30:41.055Z",
      "done": false
     },
@@ -2692,7 +2727,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 2023,
+  "total": 2042,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -3417,8 +3452,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "2026-12-24T02:10:30.298Z",
     "complete": false,
-    "rows": 599,
-    "total": 599,
+    "rows": 618,
+    "total": 618,
     "origins": [
      {
       "origin": "qulalli",
@@ -3888,6 +3923,41 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "a7c835dcc903fd781567e32716ae914a54dbb8e3d4d62621fc584a40fed9f158"
+     },
+     {
+      "origin": "سفاجا",
+      "file": "bus-1225-go-bus-20.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "8a829a32819d3fbc3aa4f1f1de244272bf3d091ba3e6e778cf0c937455c21cba"
+     },
+     {
+      "origin": "مرسى علم",
+      "file": "bus-1225-go-bus-21.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "9c18f5e2e06d0a3f54bdfabcb492b7c732efcc5fbae3316359f0996274279c10"
+     },
+     {
+      "origin": "بورتو السخنة",
+      "file": "bus-1225-go-bus-22.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "7022cf2a0c603cb1440b114287bdc9d182666732fd2a800fd9bf2ffac9a94f81"
+     },
+     {
+      "origin": "بورتو ساوث بيتش",
+      "file": "bus-1225-go-bus-23.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "ea486ce6113f51f9460d363fef5b83c5ff11a9b8afe73b2b9051b7bc2152c399"
+     },
+     {
+      "origin": "كانكون",
+      "file": "bus-1225-go-bus-24.json",
+      "rows": 8,
+      "operator": "Go Bus",
+      "sha256": "707df244cdc1ff25691a7905c66898a0f3eae0fce3e6e07d41e583cd60970081"
      }
     ]
    }
