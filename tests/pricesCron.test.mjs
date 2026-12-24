@@ -68,7 +68,11 @@ test('cron branch rejects without secret, wrong method and wrong token before an
 test('cron branch wiring: POST + Bearer secret, both refreshers, no-store', () => {
   const src = fs.readFileSync(new URL('../api/ip.js', import.meta.url), 'utf8')
   assert.match(src, /req\.query\?\.action === 'refresh_prices_cron'/)
-  assert.match(src, /req\.method !== 'POST' \|\| !secret \|\| req\.headers\['authorization'\] !== `Bearer \$\{secret\}`/)
+  // 24 Dec 2026: the plain comparison this line used to require is the defect the review named (item 3), so the
+  // assertion now requires the constant-time helper instead. The rule it guards is unchanged: POST only, and a
+  // bearer secret that must match exactly.
+  assert.match(src, /req\.method !== 'POST' \|\| !secretMatches\(req\.headers\['authorization'\], secret\)/)
+  assert.doesNotMatch(src, /req\.headers\['authorization'\] !==/)
   assert.match(src, /Promise\.allSettled\(\[refreshFxFromCron\(\), getSharedGold\(\)\]\)/)
   assert.match(src, /process\.env\.CRON_SECRET/)
   assert.match(src, /res\.status\(401\)\.json\(\{ error: 'auth' \}\)/)
