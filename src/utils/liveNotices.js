@@ -10,6 +10,7 @@
 
 import { localDateKey, prayerInstant } from './prayerCalendar.js'
 import { buildDailyEvents } from './dailyEvents.js'
+import { ADHAN_ADVICE } from '../data/adhanCopy.js'
 
 // How long after the adhan the notice still makes sense, and how long an adhkar window stays open.
 export const PRAYER_JUST_ARRIVED_MINUTES = 12
@@ -75,6 +76,7 @@ export function dueLiveNotice({ now = new Date(), snapshot = {}, calendar = [], 
     const notice = {
       key: `prayer-${today}-${key}`,
       title: `حان الآن موعد أذان ${label}`,
+      body: ADHAN_ADVICE,
       targetTab: 'worship'
     }
     return notice.key === seenKey ? null : notice

@@ -25,6 +25,8 @@ const load=async path=>{
  source=source.replace(/^import .*HEALTH_FEATURES.*$/m,'const HEALTH_FEATURES=true')
  source=source.replace(/^import .*LocalNotifications.*$/m,'const LocalNotifications=globalThis.__tonePlugin')
   source=source.replace(/^import .*dailyEvents.*$/m,'const buildDailyEvents=()=>[]')
+  // 24 Dec 2026: the adhan body moved into src/data/adhanCopy.js so all four senders share one literal.
+  source=source.replace(/^import .*adhanCopy.*$/m,"const ADHAN_ADVICE='حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.'")
  // reminders.js reads the tone table from notificationPrefs; a data: module cannot resolve a relative
  // import, so hand it the already-loaded module's table instead.
  source=source.replace(/^import \{ APP_TONES \}.*$/m,'const APP_TONES=globalThis.__APP_TONES')

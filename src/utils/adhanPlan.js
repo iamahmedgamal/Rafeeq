@@ -9,6 +9,7 @@
 
 import { PRAYER_KEYS, prayerInstant } from './prayerCalendar.js'
 import { adhanChannelFor, adhanNativeFile, adhanSoundForPrayer, PRAYER_VOICES } from './notificationPrefs.js'
+import { ADHAN_ADVICE } from '../data/adhanCopy.js'
 
 export const ADHAN_PLAN_VERSION = 1
 export const PRAYER_LABELS = { Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' }
@@ -46,6 +47,7 @@ export function buildAdhanPlan({ prefs, days, now = new Date(), coveredUntil = 0
           prayer: key,
           label,
           title: `حان الآن موعد أذان ${label}`,
+          body: ADHAN_ADVICE,
           sound: sound.id,
           file: adhanNativeFile(sound),
           seconds: Number(sound.seconds) || 180
@@ -61,6 +63,7 @@ export function buildAdhanPlan({ prefs, days, now = new Date(), coveredUntil = 0
         prayer: key,
         label,
         title: `حان الآن موعد أذان ${label}`,
+        body: ADHAN_ADVICE,
         channelId: channel.id,
         channelName: `تنبيه صلاة ${(PRAYER_VOICES[key] || {}).label || label}`,
         channelSound: String(channel.sound || ''),

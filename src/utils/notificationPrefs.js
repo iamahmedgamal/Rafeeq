@@ -1,5 +1,6 @@
 import {readCachedPrayerSchedule} from './prayerSchedule.js'
 import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
+import { ADHAN_ADVICE } from '../data/adhanCopy.js'
 import { localDateKey, prayerInstant, upcomingPrayerDays } from './prayerCalendar.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { buildDailyEvents } from './dailyEvents.js'
@@ -564,6 +565,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
         id:10000+dayIndex*5+prayerIndex,
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:`حان الآن موعد أذان ${label}`,
+        body:ADHAN_ADVICE,
         schedule:{at,allowWhileIdle:true},
         sound:ch.sound,
         extra: { targetTab: 'worship' }
