@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-24T00:54:21.562Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 463,
-     "total": 463,
+     "rows": 473,
+     "total": 473,
      "origins": [
       {
        "origin": "المطار",
@@ -1101,6 +1101,20 @@
        "rows": 11,
        "operator": "Go Bus",
        "sha256": "1560149f4f13a764ce553a481a0aa27d24ad094cd2c51f229ae0fb3fe8e42a63"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-1225-go-bus-09.json",
+       "rows": 9,
+       "operator": "Go Bus",
+       "sha256": "bcb761b0780571931d0ae70bf9413d9fb57ae4ca15fda65a631fd999213da47f"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-1225-go-bus-10.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "80eca3a0ef32849fe520291975c92d005b7c72d4fccd23f94222e78101fabe24"
       }
      ]
     }
@@ -1436,7 +1450,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 71,
+     "rows": 81,
      "at": "2026-12-24T00:54:21.562Z",
      "done": false
     }
@@ -1981,7 +1995,7 @@
    "2026-12-24",
    "2026-12-25"
   ],
-  "total": 1887,
+  "total": 1897,
   "sets": {
    "2026-12-24": {
     "travelDate": "2026-12-24",
@@ -2706,8 +2720,8 @@
     "readStartedAt": "2026-12-24T00:54:21.562Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 463,
-    "total": 463,
+    "rows": 473,
+    "total": 473,
     "origins": [
      {
       "origin": "المطار",
@@ -3051,6 +3065,20 @@
       "rows": 11,
       "operator": "Go Bus",
       "sha256": "1560149f4f13a764ce553a481a0aa27d24ad094cd2c51f229ae0fb3fe8e42a63"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-1225-go-bus-09.json",
+      "rows": 9,
+      "operator": "Go Bus",
+      "sha256": "bcb761b0780571931d0ae70bf9413d9fb57ae4ca15fda65a631fd999213da47f"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-1225-go-bus-10.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "80eca3a0ef32849fe520291975c92d005b7c72d4fccd23f94222e78101fabe24"
      }
     ]
    }
