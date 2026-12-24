@@ -31,22 +31,25 @@
 # 2h35m and produced no more rows at the same hour - so the dispatch stays at 400 ms and the HOUR is what this file
 # cares about.
 #
-# The dispatch therefore arrives at 05:00Z (07:00 Cairo in winter, 08:00 in summer), from the wake that runs this
-# workflow by workflow_dispatch, and a 400 ms read of about 75 minutes lands the day around 06:15Z. If you move it
-# earlier, you are moving it back toward the 532 over 67 that the 00:35Z dispatch produced, and the numbers above are
-# the only argument you need to leave it alone.
+# The dispatch therefore arrives at 03:30Z, from the wake that runs this workflow by workflow_dispatch. The table
+# above measures when a read FINISHES, not when it starts: the 670 came from a read that ran 02:30Z to 05:01Z, and a
+# dispatch that STARTED at 05:00Z would read the window after the peak and return something like the 639.
 #
-# Still open: the best measured window ENDED at 05:01Z, so a dispatch that finished at 05:00Z rather than starting
-# there may do better still. The 25 December 2026 run is the first at this hour and its row count over origins is the
-# measurement that answers it.
+# 03:30Z also keeps the promise this file has always made, to finish before people open the app. At 400 ms a read takes
+# about 75 minutes, so a 03:30Z start finishes around 04:45Z and publishes around 04:45Z to 05:15Z - 06:45 to 07:15 in
+# Cairo, before the morning. A 05:00Z start would publish around 06:15Z, which is 08:15 Cairo, after it.
+#
+# If you move this earlier, you move it back toward the 532 over 67 that the 00:35Z dispatch produced. If you move it
+# later, you move it past the peak and toward the 639 and the 497. The numbers above are the only argument you need to
+# leave it where it is.
 name: transport daily
 
 on:
   # No schedule: this repo's scheduler delivers hours late. The 00:30 UTC run of 23 December 2026 arrived at
   # 06:24 UTC - five hours and fifty-four minutes late - which put the day's data on the site around 10:00 Cairo,
-  # after people had opened the app. The dispatch is now made on time from outside (a wake at 05:00Z and 22:35Z
+  # after people had opened the app. The dispatch is now made on time from outside (a wake at 03:30Z and 22:35Z
   # that runs this workflow by workflow_dispatch), so a delayed schedule would only add a duplicate run for the
-  # same night. workflow_dispatch stays: it is how the dispatch arrives. The wake fires at 05:00Z and 22:35Z.
+  # same night. workflow_dispatch stays: it is how the dispatch arrives. The wake fires at 03:30Z and 22:35Z.
   workflow_dispatch:
 
 permissions:
