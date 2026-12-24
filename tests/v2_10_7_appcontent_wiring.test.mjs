@@ -45,7 +45,8 @@ test('wiring: app reads settings/appContent, admin tab exists, app content write
   assert.match(readFileSync('src/App.jsx', 'utf8'), /usePublishedConfig\('appContent',normalizeAppContent\)/)
   assert.match(readFileSync('src/Admin.jsx', 'utf8'), /tab==='appContent'/)
   const rules = readFileSync('firestore.rules', 'utf8')
-  assert.match(rules, /allow write: if !\(id in \[[^\n]*'appContent'[^\n]*\]\) && can\('settings'\)/)
+  const allowLine = rules.split('\n').find(line => line.includes('allow write: if id in ['))
+  assert.ok(allowLine && !allowLine.includes("'appContent'") && allowLine.includes("can('settings')"))
   // 18 Dec 2026: same reason as brandOverlay — the rule now carries a pricing clause between
   // `can('settings')` and the public id list. The question stays: the public ids are readable.
   // The settings read clause names its public documents first and asks can('settings') last.

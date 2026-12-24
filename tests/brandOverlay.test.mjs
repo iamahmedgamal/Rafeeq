@@ -86,7 +86,9 @@ test('server publication path knows the kind, and rules keep it staff-write-only
   // thing it asks about is still true. The question is unchanged: a public visitor may read brandReference.
   // The settings read clause names the public documents first and asks can('settings') last.
   assert.match(rules, /\(id in \[[^\]]*'brandReference'[^\]]*\].*can\('settings'\)/)
-  assert.match(rules, /allow write: if !\(id in \[[^\]]*'brandReference'[^\]]*\]\) && can\('settings'\)/)
+  // 24 Dec 2026: the write rule is an allowlist now, so "staff-write-only" means brandReference is absent from it.
+  const allowLine = rules.split('\n').find(line => line.includes('allow write: if id in ['))
+  assert.ok(allowLine && !allowLine.includes("'brandReference'") && allowLine.includes("can('settings')"))
   assert.match(rules, /settings\/\{id\}\/versions\/\{version\} \{ allow read: if id in \[[^\]]*'brandReference'/)
 })
 test('app screens read the merged list, not the raw bundle; the one-shot config cache includes the kind', () => {

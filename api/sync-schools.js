@@ -265,7 +265,7 @@ async function commitSchoolWrites(base, headers, writes) {
     const response = await fetch(`${base}:commit`, {
       method: 'POST',
       headers,
-      body: JSON.stringify({ writes: batch.map(row => ({ update: { name: `${base}/${CATALOG_COLLECTION}/${row.id}`, fields: toFsDoc(row.data) } })) })
+      body: JSON.stringify({ writes: batch.map(row => ({ update: { name: `projects/${base.split("/projects/")[1]}/${CATALOG_COLLECTION}/${row.id}`, fields: toFsDoc(row.data) } })) })
     })
     if (!response.ok) throw new Error('firestore_write_failed')
     written += batch.length

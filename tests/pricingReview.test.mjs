@@ -10,7 +10,9 @@ test('billing settings capture review, and the price of record is written by the
  assert.match(source,/pricingError\)return/)
  // The same document is the price a receipt is checked against, so no client may write it.
  const rules=fs.readFileSync(new URL('../firestore.rules',import.meta.url),'utf8')
- assert.ok(rules.includes("'hijriWatch','pricing'")) // )
+ // 24 Dec 2026: the settings write rule is an allowlist, so "no client may write it" means pricing is not on it.
+ const allow=rules.split('\n').find(line=>line.includes('allow write: if id in ['))
+ assert.ok(allow&&!allow.includes("'pricing'"))
  const api=fs.readFileSync(new URL('../api/promo.js',import.meta.url),'utf8')
  const block=api.slice(api.indexOf("if (action === 'admin_update_pricing')"),api.indexOf("if (action === 'admin_update_code_status')"))
  assert.ok(block.length>0,'the pricing action must exist')

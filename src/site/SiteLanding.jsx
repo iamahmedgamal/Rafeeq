@@ -323,7 +323,7 @@ export default function SiteLanding() {
   const playHref = playStoreUrl
   // The nav and the phone bar hand out one link: the store while it is the way in, the APK when the switch says the
   // store is the only way and there is no listing to hand out.
-  const download = { href: playHref || (SHOW_DIRECT_APK ? dlUrl : ''), label: playHref ? tx('نزّل من جوجل بلاي', 'Get it on Google Play') : dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: trackDl }
+  const download = { href: playHref || (SHOW_DIRECT_APK ? dlUrl : ''), label: playHref ? tx('نزّل من جوجل بلاي', 'Get it on Google Play') : dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: playHref ? undefined : trackDl }
   // The APK line under the primary button: what it is for, and the one thing that bites a person who has the Play
   // copy - the two builds share a package name and do not share a signing key, so the store copy has to go first.
   const apkNote = SHOW_DIRECT_APK && dlUrl ? <>
@@ -416,7 +416,7 @@ export default function SiteLanding() {
           </header>
           <div className="rs-features">
             {FEATURES.map((feature, index) => (
-              <article key={feature.id} className={'rs-feature rs-reveal' + (index % 2 ? ' rs-feature-flip' : '')}>
+              <article key={feature.id} className={'rs-feature rs-reveal' + (index % 2 ? ' rs-feature-flip' : '') + (showMockups && feature.shot ? '' : ' rs-feature-solo')}>
                 <div className="rs-feature-copy">
                   <span className="rs-feature-icon"><feature.icon size={24} aria-hidden="true" /></span>
                   <h3>{feature.title}</h3>
@@ -542,7 +542,7 @@ export default function SiteLanding() {
           </div>
           <nav className="rs-footer-links" aria-label={tx('روابط رفيق', 'Rafeeq links')}>
             <a href={en ? '/en/privacy.html' : '/privacy.html'}>{tx('سياسة الخصوصية', 'Privacy policy')}</a>
-            <a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a>
+            <a href={en ? '/en/delete-account.html' : '/delete-account.html'}>{tx('حذف الحساب', 'Delete account')}</a>
             <a href={en ? '/en/terms.html' : '/terms.html'}>{tx('شروط الاستخدام', 'Terms of use')}</a>
             <a href={en ? '/en/install.html' : '/install.html'}>{tx('خطوات التثبيت', 'Install steps')}</a>
             <a href={en ? '/en/help/' : '/help/'}>{tx('المساعدة','Help')}</a>

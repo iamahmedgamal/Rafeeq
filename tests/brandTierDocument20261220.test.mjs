@@ -42,8 +42,8 @@ test('the tier document is readable by the app, writable only by the API, and th
   // what it contains, not by the order of the two clauses.
   const readLine = rules.split('\n').find(line => line.includes('allow read:') && line.includes("can('settings')") && line.includes("id == 'pricing'"))
   assert.match(readLine, /'brandTiers'/, 'without this the app cannot read the document and the words never move')
-  const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))
-  assert.match(writeLine, /'brandTiers'/, 'a direct client write would skip the server refusal')
+  const writeLine = rules.split('\n').find(line => line.includes('allow write: if id in ['))
+  assert.doesNotMatch(writeLine, /'brandTiers'/, 'a direct client write would skip the server refusal')
   const versionsLine = rules.split('\n').find(line => line.includes('match /settings/{id}/versions/{version}'))
   assert.match(versionsLine, /'brandTiers'/, 'the editor reads the version history through this line')
 

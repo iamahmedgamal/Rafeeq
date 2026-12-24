@@ -43,6 +43,8 @@ test('the payment routes are not staff-writable from the browser', () => {
   const section = rules.slice(rules.indexOf('match /settings/{id}'))
   const write = section.split('\n').find(l => l.trimStart().startsWith('allow write:'))
   assert.ok(write, 'the settings write rule is still there')
-  assert.ok(/'pro'/.test(write), 'settings/pro must be protected from staff writes')
-  assert.ok(/'pricing'/.test(write), 'and pricing stays protected')
+  // 24 Dec 2026: an allowlist, so "protected" means absent from it.
+  assert.ok(/allow write: if id in \[/.test(write), 'the settings write rule is an allowlist')
+  assert.ok(!/'pro'/.test(write), 'settings/pro must be protected from staff writes')
+  assert.ok(!/'pricing'/.test(write), 'and pricing stays protected')
 })

@@ -330,7 +330,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   const [prayerClock,prayerPeriod]=np?formatPrayerTime(np.time,lang).split(' '):['','']
   return <div className="rf-home space-y-4">
-    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">{homeProfileText(lang, "تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.")}</p>}
+    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700 dark:text-red-300">{homeProfileText(lang, "تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.")}</p>}
     <section className="rf-home-intro space-y-2.5">
       <div className="px-0.5">
         <div className="flex items-center justify-between gap-2">

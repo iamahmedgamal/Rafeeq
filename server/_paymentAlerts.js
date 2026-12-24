@@ -21,8 +21,11 @@ const ownerUids = async ({ base, headers, fetcher, email }) => {
   })
   if (!response.ok) return []
   const rows = await response.json().catch(() => [])
-  return (Array.isArray(rows) ? rows : []).map(row => row?.document).filter(Boolean).map(fromFsDoc)
-    .map(user => user.uid).filter(uid => typeof uid === 'string' && uid.length > 0)
+  return (Array.isArray(rows) ? rows : []).map(row => row?.document).filter(Boolean).map(document => {
+    // fromFsDoc returns the stored fields only, and the account id is the document id (users/{uid}), not a field.
+    const stored = fromFsDoc(document).uid
+    return typeof stored === 'string' && stored ? stored : String(document.name || '').split('/').pop()
+  }).filter(uid => typeof uid === 'string' && uid.length > 0)
 }
 
 // A proof landing with nobody told is the failure this exists to stop. It runs after the request is committed and

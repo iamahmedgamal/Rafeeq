@@ -37,6 +37,8 @@ export default {
         'mint-wash': v('mint-wash'),// icon tiles, selected rows
         brass: v('brass'),          // Pro and rare highlights only
         'brass-deep': v('brass-deep'),
+        'brand-deep': v('nile'),    // alias of nile: the dark fill of the dashboard's Pro grant button
+        'brand-gold': v('brass'),   // alias of brass: its label colour (nile/brass is well above AA)
         night: v('night'),          // dark background
         'night-2': v('night-2'),    // dark surfaces
         'night-line': v('night-line'),

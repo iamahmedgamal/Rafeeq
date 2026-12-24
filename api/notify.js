@@ -89,7 +89,7 @@ export async function takeNotifyBudget({ base, token, actorId, all, now = Date.n
     // so it is refused rather than waved through; a 5xx is the store being unavailable, not a decision about this send.
     const write = {
       currentDocument: raw?.updateTime ? { updateTime: raw.updateTime } : { exists: false },
-      update: { name: `${base}/rateLimits/${limitId}`, fields }
+      update: { name: `projects/${base.split("/projects/")[1]}/rateLimits/${limitId}`, fields }
     }
     const commit = await fetcher(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [write] }) }).catch(() => null)
     if (!commit) return 'unavailable'

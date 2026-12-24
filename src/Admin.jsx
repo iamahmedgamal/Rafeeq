@@ -313,10 +313,10 @@ function AdminSession({s}){
         try{
           // A member without the payments permission cannot read a subscription, so the Pro column stays empty for them
           // instead of asking a question the rules refuse.
-          const [p,s]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),can(s,'payments')?getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk))):Promise.resolve({docs:[]})])
+          const [p,subSnap]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),can(s,'payments')?getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk))):Promise.resolve({docs:[]})])
           const byUid=(rows,fresh)=>[...new Map([...(rows||[]),...fresh].map(row=>[row.uid,row])).values()]
           const prev=dataSnapshot.current
-          dataSnapshot.current={...prev,cProfs:byUid(prev.cProfs,p.docs.map(x=>({uid:x.id,...x.data()}))),subs:byUid(prev.subs,s.docs.map(x=>({uid:x.id,...x.data()}))),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
+          dataSnapshot.current={...prev,cProfs:byUid(prev.cProfs,p.docs.map(x=>({uid:x.id,...x.data()}))),subs:byUid(prev.subs,subSnap.docs.map(x=>({uid:x.id,...x.data()}))),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
           answered+=1
           setD(dataSnapshot.current)
         }catch(e){
@@ -1190,11 +1190,11 @@ function AdminSession({s}){
         <nav aria-label={at('أقسام ملف المستخدم')} className="sticky top-0 z-10 grid grid-cols-2 gap-2 rounded-xl bg-white py-2 dark:bg-night-2 sm:flex sm:flex-wrap">{[['profile',at('التخصيص والإجراءات')],['posts',at('منشورات المجتمع')],['payments',at('طلبات الدفع')],...(can(s,'tickets')?[['tickets',at('التذاكر')]]:[])].map(([id,label])=><Button key={id} onClick={()=>userPanelRef.current?.querySelector('[data-user-section="'+id+'"]')?.scrollIntoView({block:'start'})}>{label}</Button>)}</nav>
         <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold text-brand">{user360Pro.label}</p><p className="text-xs text-slate-500">{at('الاشتراك')}</p>{user360Pro.detail&&<p className="text-xs text-slate-500">{user360Pro.detail}</p>}</div>
-        <Suspense fallback={null}><MemberAuditHistory uid={user360.u.uid} at={at} lang={lang} canRead={role==='owner'||role==='superadmin'}/></Suspense>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold">{user360.cp?.points??at('مش معروفة')}</p><p className="text-xs text-slate-500">{at('نقاط المجتمع')}</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion}`:at('مش مسجّل')}</p><p className="text-xs text-slate-500">{at('إصدار التطبيق')}</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||at('مش مسجّل')}</p><p className="text-xs text-slate-500">{user360.u.platform||at('نظام مش مسجّل')} · IP</p></div>
         </div>
+        <Suspense fallback={null}><MemberAuditHistory uid={user360.u.uid} at={at} lang={lang} canRead={role==='owner'||role==='superadmin'}/></Suspense>
         {user360FlagStale&&<p role="status" className="rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{at('علم الملف المخزّن (isPro) مش متطابق مع سجل الاشتراك. المعروض فوق من السجل، والعلم محتاج يتصلّح من إجراء دفع أو سحب.')}</p>}
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-xs text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
         <Button disabled={saving} onClick={()=>run(async()=>{

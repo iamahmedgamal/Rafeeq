@@ -64,11 +64,11 @@ test('the two bodies and their version are readable by the app and writable only
   // The settings read clause names its public documents first and asks can('settings') last, so the line is found by
   // what it contains, not by the order of the two clauses.
   const readLine = rules.split('\n').find(line => line.includes('allow read:') && line.includes("can('settings')") && line.includes("id == 'pricing'"))
-  const writeLine = rules.split('\n').find(line => line.includes('allow write: if !(id in'))
+  const writeLine = rules.split('\n').find(line => line.includes('allow write: if id in ['))
   const versionsLine = rules.split('\n').find(line => line.includes('match /settings/{id}/versions/{version}'))
   for (const id of ['brandAliases', 'brandLogos', 'brandDataVersion']) {
     assert.match(readLine, new RegExp(`'${id}'`), id + ' must be readable by the app')
-    assert.match(writeLine, new RegExp(`'${id}'`), id + ' must not be writable by a client')
+    assert.doesNotMatch(writeLine, new RegExp(`'${id}'`), id + ' must not be writable by a client (the write rule is an allowlist)')
     assert.match(versionsLine, new RegExp(`'${id}'`), id + ' version history must be readable by staff')
   }
 })

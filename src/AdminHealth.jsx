@@ -163,12 +163,12 @@ export default function AdminHealth({lang='ar'}){
 
       </div>
       <p className="text-xs text-slate-500">{at('الفحص يتحقق من البنية والإحداثيات والروابط والحقول المطلوبة؛ لا يثبت وحده أن السعر أو الموعد ما زال سارياً لدى الجهة الرسمية.')}</p>
-      {dataIssues.length>0&&<p className="text-xs font-semibold text-red-700">{at('{n} ملاحظة هيكلية محتاجة معالجة في بيانات التطبيق.',{n:fmtNum(dataIssues.length,lang)})}</p>}
+      {dataIssues.length>0&&<p className="text-xs font-semibold text-red-700 dark:text-red-300">{at('{n} ملاحظة هيكلية محتاجة معالجة في بيانات التطبيق.',{n:fmtNum(dataIssues.length,lang)})}</p>}
       {dataWarningSummary.distinct>0&&<p className="text-xs font-semibold text-amber-700">{dataWarningText}</p>}
       {recordedAbsenceCount>0&&<p data-testid="recorded-absences" className="text-xs font-semibold text-amber-700">{at('{n} مكان مواعيده مش منشورة رسميًا',{n:fmtNum(recordedAbsenceCount,lang)})} <span className="font-normal text-slate-500" title={at('من src/data/places.js. الرقم من ملفات التطبيق نفسها. مفيش قراءة من السيرفر ومفيش تاريخ قراءة.')}>{at('· من ملف الأماكن المدمج · بيانات التطبيق، مش قراءة من السيرفر')}</span></p>}
       {dataWarningSummary.repeatedRows>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{at('الفحص بيسجّل صف لكل خدمة، فعدد الصفوف {rows} لنفس الـ{distinct} قيمة.',{rows:fmtNum(dataWarningSummary.rows,lang),distinct:fmtNum(dataWarningSummary.distinct,lang)})}</p>}
       {(dataIssues.length>0||dataWarnings.length>0)&&<button type="button" onClick={()=>setShowDataDetail(v=>!v)} className="inline-flex min-h-11 items-center px-2 text-xs font-bold text-brand sm:min-h-9">{showDataDetail?at('إخفاء تفاصيل الفحص ▲'):at('عرض تفاصيل الفحص ({n} صف) ▼',{n:fmtNum(dataIssues.length+dataWarnings.length,lang)})}</button>}
-      {showDataDetail&&<div className="space-y-1" dir="ltr">{dataIssues.map((x,i)=><p key={'e'+i} className="break-words text-xs text-red-700">• {x}</p>)}{dataWarnings.map((x,i)=><p key={'w'+i} className="break-words text-xs text-amber-700">• {x}</p>)}</div>}
+      {showDataDetail&&<div className="space-y-1" dir="ltr">{dataIssues.map((x,i)=><p key={'e'+i} className="break-words text-xs text-red-700 dark:text-red-300">• {x}</p>)}{dataWarnings.map((x,i)=><p key={'w'+i} className="break-words text-xs text-amber-700">• {x}</p>)}</div>}
       {!dataIssues.length&&!dataWarnings.length&&<p className="text-xs font-semibold text-emerald-700">{at('لا توجد ملاحظات هيكلية في مجموعات البيانات المحلية.')}</p>}
     </div>
     <div className={card+' space-y-2'}>

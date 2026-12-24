@@ -50,18 +50,23 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
   const patch = { status, delivered, handledBy: staff.email, handledAt: nowIso }
   const writes = []
   let referenceKey = ''
+  let referenceRaw = null
   const alreadyUsed = async () => {
     if (!referenceKey) return null
     const readRef = await fetch(`${base}/confirmedPaymentReferences/${referenceKey}`, { headers })
     if (!readRef.ok) return null
-    const used = fromFsDoc(await readRef.json())
+    referenceRaw = await readRef.json()
+    const used = fromFsDoc(referenceRaw)
     return used.requestId && used.requestId !== requestId ? used.requestId : null
   }
   if (delivered) {
     referenceKey = createHash('sha256').update(JSON.stringify([payment.method, reference])).digest('hex')
     const usedBy = await alreadyUsed()
     if (usedBy) return { status: 409, error: `المرجع ده اتعمد قبل كده في طلب تاني (${usedBy}). راجع الطلب ده قبل ما تفعّل.` }
-    writes.push(partialUpdateWrite(path('confirmedPaymentReferences', referenceKey), { requestId, matchedAt:nowIso }, { exists:false }))
+    // A renewal grace already wrote this reference document for this same request (server/_renewalGrace.js). A second
+    // exists:false write on it fails the whole commit with ALREADY_EXISTS, so a request that was granted a grace could
+    // never be approved. When the document is this request's own, update it at the version just read instead.
+    writes.push(partialUpdateWrite(path('confirmedPaymentReferences', referenceKey), { requestId, matchedAt:nowIso }, referenceRaw?.updateTime ? { updateTime: referenceRaw.updateTime } : { exists:false }))
     patch.transferVerifiedAt = nowIso
   }
   let expiresAt

@@ -1360,8 +1360,11 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 .rf-admin-shell .rf-admin-main .rf-a-card label + div { margin-top: 10px !important; }
 .rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:first-child > p[role="status"] {
   margin-top: 14px !important;
-  color: rgb(148 163 184) !important;
+  color: #546C70 !important; /* 5.4:1+ on white and paper; the cool grey was 2.56:1 on a light surface */
   line-height: 1.7;
+}
+html.dark .rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:first-child > p[role="status"] {
+  color: rgb(148 163 184) !important; /* 7.08:1 on dark, unchanged */
 }
 
 /* --------------------------------------------------------------------------
