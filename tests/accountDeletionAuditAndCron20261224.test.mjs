@@ -59,7 +59,7 @@ test('the deletion audit rows carry a hash, never a raw uid, and the executed ro
   const account = read('api/account.js')
   assert.doesNotMatch(account, /action: 'deletion_(executing|failed|cancelled|requested)', uid \}/, 'an audit row still carries the raw uid')
   assert.match(account, /action: 'deletion_executing', ref: accountRef\(uid\)/, 'the pre-deletion row has no reference')
-  assert.match(account, /action: 'deletion_executed', removed: Number\(result\.removed\) \|\| 0/, 'the executed row does not count the documents')
+  assert.match(account, /action: 'deletion_executed', ref: accountRef\(uid\), removed: Number\(result\.removed\) \|\| 0/, 'the executed row counts the documents but carries no reference, so a uid lookup cannot tie the execution to the account')
   assert.match(account, /function accountRef\(uid\)/, 'the reference helper is missing')
 })
 

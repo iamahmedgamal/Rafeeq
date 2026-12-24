@@ -425,8 +425,10 @@ return async function handler(req, res) {
           { delete: reqName(uid) },
           // The permanent record of a deletion: when, by whom, and how many documents went with it. The request
           // document itself is deleted in the same commit, so this row is the only thing that proves the deletion
-          // happened (account deletion review, 24 Dec 2026).
-          auditWrite(root, { by, action: 'deletion_executed', removed: Number(result.removed) || 0 }, nowFn().toISOString())
+          // happened (account deletion review, 24 Dec 2026). The reference is the same truncated hash as the rows
+          // before it, so a uid-keyed read can follow requested -> executing -> executed without any row holding the
+          // uid itself (uid lookup, 24 Dec 2026).
+          auditWrite(root, { by, action: 'deletion_executed', ref: accountRef(uid), removed: Number(result.removed) || 0 }, nowFn().toISOString())
         ], fetcher)
         return { ok: true, state: 'executed', removed: result.removed }
       } catch (e) {
