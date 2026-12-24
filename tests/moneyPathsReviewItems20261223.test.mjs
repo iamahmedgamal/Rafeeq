@@ -75,8 +75,12 @@ test('an oversized receipt is refused as oversized before the commit, and a bad 
 test('admin_update_payment needs the payments permission, and refund or activate needs the owner', () => {
   // The isTest door was closed while the status door stood open: refunded revokes the plan and activated grants it.
   assert.doesNotMatch(promo, /admin_update_payment' \? \['payments', 'settings'\]/, 'the settings permission can still reach a payment status')
-  assert.match(promo, /action === 'admin_update_payment' \? 'payments' : 'settings'/, 'the payment action does not require payments')
-  assert.match(promo, /\['refunded', 'activated'\]\.includes\(String\(newStatus \|\| ''\)\) && staff\.role !== 'owner'/, 'a member can still refund or activate')
+  // 24 Dec 2026: the inline ternary moved into server/_moneyPermissions.js so every money action asks one place, and
+  // `completed` joined the owner-only statuses (money path review, item 2). The rule this test guards is unchanged - a
+  // payment status needs the payments permission, and refund/activate needs the owner - so it now asserts the shared
+  // decision instead of the shape it used to have inline. tests/moneyOutcomePermissions20261224.test.mjs pins it.
+  assert.match(promo, /requireStaff\(req, permissionForAction\(action\)\)/, 'the payment action does not require payments')
+  assert.match(promo, /ownerOnlyStatus\(newStatus\) && staff\.role !== 'owner'/, 'a member can still refund or activate')
   const admin = read('src/AdminPromos.jsx')
   assert.match(admin, /canApprove/, 'the refund control is not tied to the owner check in the dashboard')
 })

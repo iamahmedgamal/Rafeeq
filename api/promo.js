@@ -9,6 +9,7 @@ import { savePaymentSubmission } from '../server/_paymentSubmission.js'
 import { reviewPayment } from '../server/_paymentReview.js'
 import { refundPlan, reinstatePlan } from '../server/_paymentRefund.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
+import { ownerOnlyStatus, permissionForAction } from '../server/_moneyPermissions.js'
 import { applyCors } from '../server/_cors.js'
 import { secretMatches, secretMatchReason } from '../server/_statsSnapshot.js'
 import { requireStaff } from '../server/_auth.js'
@@ -603,7 +604,9 @@ export default async function handler(req, res) {
     }
 
     if (action === 'admin_review_payment') {
-      const staff = await requireStaff(req, ['payments', 'settings'])
+      // Approving and rejecting are both money outcomes: the payments box, or the owner. A settings member used to be
+      // able to reject a real transfer through this line, and a rejection never reopens (money path review, 24 Dec 2026).
+      const staff = await requireStaff(req, permissionForAction(action))
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       const { requestId, decision, confirmedTransfer, verifiedReference } = req.body || {}
       const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision, confirmedTransfer, verifiedReference })
@@ -621,7 +624,7 @@ export default async function handler(req, res) {
     // admin_update_payment changes a payment's status, and a status can take Pro away (refunded revokes the plan) or
     // give it (activated). That is the payments permission, not the content-settings one: a member with settings alone
     // could withdraw Pro from a paying account through this door after the isTest door was closed (23 Dec 2026).
-    const staff = await requireStaff(req, action === 'admin_update_payment' ? 'payments' : 'settings')
+    const staff = await requireStaff(req, permissionForAction(action))
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
 
     // Minting Pro - as a code or as an extension - is the owner's decision, the same as approving a payment.
@@ -802,7 +805,14 @@ export default async function handler(req, res) {
       // Refunding and activating move money in opposite directions, and both are the owner's alone - the same rule as
       // reviewPayment and admin_revoke_sub. A member may still move a request to rejected/cancelled, which only blocks
       // activation, and that is already refused to non-owners by the status check above.
-      if (['refunded', 'activated'].includes(String(newStatus || '')) && staff.role !== 'owner') {
+      if (ownerOnlyStatus(newStatus) && staff.role !== 'owner') {
+        if (String(newStatus) === 'completed') {
+          // 'completed' says the money arrived without going through the review that requires the transfer reference,
+          // and a settled request cannot be reviewed afterwards. Only the owner settles one (money path review, 24 Dec 2026).
+          // The code is the answer, not prose: the screen translates it (src/admin/serverErrorText.js), so an English
+          // interface does not show an Arabic sentence (17 Dec 2026 ruling, tests/serverErrorCodesOnly20261217.test.mjs).
+          return res.status(403).json({ code: 'owner_only_settle' })
+        }
         return res.status(403).json({ error: 'سحب الاشتراك أو تفعيله محتاج المالك.', code: 'owner_only_refund' })
       }
       if (isTest !== undefined) {

@@ -38,6 +38,7 @@ const TEXTS = {
   receipt_invalid: { ar: 'ارفق صورة إيصال أو PDF صالح.', en: 'Attach a valid receipt image or PDF.' },
   receipt_missing: { ar: 'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.', en: 'Attach a valid receipt image or PDF within the allowed size.' },
   owner_only_refund: { ar: 'سحب الاشتراك أو تفعيله محتاج المالك.', en: 'Taking the subscription back or activating it needs the owner' },
+  owner_only_settle: { ar: 'تسوية الطلب كمكتمل محتاجة المالك.', en: 'Settling a request as completed needs the owner' },
   owner_only_test_flag: { ar: 'تحويل الطلب بين تجريبي وحقيقي محتاج المالك.', en: 'Moving a request between test and real needs the owner' },
   code_too_short: { ar: 'الكود أقصر من الحد الأدنى المسموح.', en: 'The code is shorter than the minimum.' },
   legacy_short_code: { ar: 'الكود ده قديم وأقصر من ٨ حروف، فمش بيتصرف. اطلب من المالك كود جديد.', en: 'This code is older than the eight-character floor, so it cannot be redeemed. Ask the owner for a new one.' },
