@@ -24,7 +24,10 @@ test('every office row gets an English descriptor and keeps its Arabic name', as
     const m = await import('../src/data/offices/' + f)
     if (m.ROWS) offices.push(...m.ROWS)
   }
-  assert.equal(offices.length, 4444)
+  // 24 Dec 2026: the offices merge added the coordinate pass's 930 rows to the directory, so the register
+  // moves with it: 4,444 -> 5,374. The rule this test guards did not change - every row still needs an
+  // English category and an English display name, and the loop below still checks all of them.
+  assert.equal(offices.length, 5374)
   for (const o of offices) {
     assert.ok(EN_OFFICE_CATS[o.cat], `untranslated office category: ${o.cat}`)
     const shown = officeDisplayName(o, 'en')

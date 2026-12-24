@@ -53,13 +53,19 @@ test('the cap is the message page, not the popup page', () => {
 test('firestore.indexes.json carries the index the ordered query needs', () => {
   const { indexes } = JSON.parse(read('../firestore.indexes.json'))
   const tickets = indexes.filter(i => i.collectionGroup === 'tickets')
-  assert.equal(tickets.length, 1, 'one tickets index, the one this query needs')
-  const [index] = tickets
-  assert.equal(index.queryScope, 'COLLECTION')
-  assert.deepEqual(index.fields, [
-    { fieldPath: 'uid', order: 'ASCENDING' },
-    { fieldPath: 'ts', order: 'DESCENDING' }
-  ], 'uid equality first, then ts descending: the shape of the query above')
+  // Two queries read this collection and each keeps its own index. The web list above orders by ts; the
+  // native newest-ticket read orders by updatedAt before it takes its page (Rafeeq-native
+  // FirestoreTicketSource.kt at 5759f84a), so uid + updatedAt descending is declared beside it rather than
+  // in place of it: 24 Dec 2026, by main's instruction.
+  assert.equal(tickets.length, 2, 'the ts list and the updatedAt read each need their own index')
+  const shapes = tickets.map(index => {
+    assert.equal(index.queryScope, 'COLLECTION')
+    return index.fields
+  })
+  assert.deepEqual(shapes, [
+    [{ fieldPath: 'uid', order: 'ASCENDING' }, { fieldPath: 'ts', order: 'DESCENDING' }],
+    [{ fieldPath: 'uid', order: 'ASCENDING' }, { fieldPath: 'updatedAt', order: 'DESCENDING' }]
+  ], 'uid equality first, then ts descending for the web list and updatedAt descending for the native read')
 })
 
 test('every path that creates a ticket writes a ts', () => {

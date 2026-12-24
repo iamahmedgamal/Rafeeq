@@ -70,6 +70,11 @@ const MACHINE = new Map([
   ['src/data/offices/government.js', 5],
   ['src/data/offices/health.js', 652],
   ['src/data/offices/insurance.js', 575],
+  // 24 Dec 2026: the offices merge brings the coordinate pass's own read dates with it, 930 rows stamped
+  // 2026-11-30 (two per row: the read date and the source check), and 40 water rows that borrow a
+  // coordinate from an office already verified. Owner of that data: the reference-data agent.
+  ['src/data/offices/officialPlacesExtra.js', 1860],
+  ['src/data/offices/waterCoordinates.js', 40],
   ['src/data/offices/notary.js', 560],
   ['src/data/offices/passport.js', 16],
   ['src/data/offices/police.js', 25],

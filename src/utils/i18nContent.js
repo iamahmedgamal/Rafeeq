@@ -1237,6 +1237,9 @@ export const EN_OFFICE_CATS = {
   labour_training: 'Vocational training centre',
   moss: 'Social solidarity office',
   government: 'Government office',
+  // 24 Dec 2026: the offices merge brings the courts section's 356 rows into the directory, and this map had no
+  // entry for their category, so an English reader got no descriptor at all.
+  courts: 'Court',
 }
 
 export function officeDisplayName(row, lang = 'ar') {
