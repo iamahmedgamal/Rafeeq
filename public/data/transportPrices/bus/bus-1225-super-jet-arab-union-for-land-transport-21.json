@@ -292,5 +292,26 @@
   "startFrom": 310,
   "departureCount": 1,
   "seatsAvailable": 46
+ },
+ {
+  "id": "superjet-own-141-184-5stars-2026-12-25",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "اخميم",
+  "destination": "ملوي",
+  "originAr": "اخميم",
+  "destinationAr": "ملوي",
+  "stopsAr": [
+   "اخميم",
+   "ملوي"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:45",
+  "priceTravelDate": "2026-12-25",
+  "priceFetchedAt": "2026-12-24",
+  "priceFetchedAtIso": "2026-12-24T00:54:21.562Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=141&station_to_id=184&date=2026-12-25",
+  "startFrom": 395,
+  "departureCount": 1,
+  "seatsAvailable": 41
  }
 ]
