@@ -3768,16 +3768,20 @@ export default {
   },
   "cairo-giza-civil-malls": {
    "page": {
-    "url": "https://cso.moi.gov.eg/news1",
+    "url": "https://cso.moi.gov.eg/smartrecords",
     "title": "MOI",
-    "readDate": "2026-12-08"
+    "readDate": "2026-12-24"
    },
    "kept": [
     {
      "n": 1,
-     "text": "لم نثبت قائمة بطاقة رقم قومي موحدة لكل مركز مول.",
-     "basis": "page-has-no-documents-list",
+     "text": "مفيش مستندات مطلوبة: الماكينة بتطابق بصمة الوجه وأحد الأصابع مع قاعدة بيانات الرقم القومي البايومترية قبل ما تطلع الشهادة، والصفحة بتقول إنها بتخزن صورة وبصمة المواطن لاسترجاعها حال طلبها.",
+     "basis": "official-page-states-no-papers-and-identity-check",
      "sources": [
+      {
+       "url": "https://cso.moi.gov.eg/smartrecords",
+       "title": "MOI"
+      },
       {
        "url": "https://cso.moi.gov.eg/news1",
        "title": "MOI"
@@ -3787,11 +3791,11 @@ export default {
     },
     {
      "n": 2,
-     "text": "خبر الماكينات يذكر التحقق بالبصمة للوثائق المميكنة؛ لا يثبت استخراج البطاقة أو القيد العائلي من كل ماكينة.",
-     "basis": "page-has-no-documents-list",
+     "text": "الماكينة بتطلع شهادات ميلاد/وفاة/زواج/طلاق مميكنة، مش بطاقة رقم قومي؛ أول بطاقة بتستخرج من السجل المدني التابع لمحل السكن.",
+     "basis": "official-page-states-issuance-type",
      "sources": [
       {
-       "url": "https://cso.moi.gov.eg/news1",
+       "url": "https://cso.moi.gov.eg/smartrecords",
        "title": "MOI"
       }
      ],

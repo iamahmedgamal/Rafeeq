@@ -98,7 +98,7 @@ const MACHINE = new Map([
   ['src/data/schools.js', 195],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
   ['src/data/serviceRequestCases.js', 58],
-  ['src/data/serviceResearch.js', 219],
+  ['src/data/serviceResearch.js', 218],
   ['src/data/services.js', 279],
   ['src/data/serviceSourceMap.js', 109],
   ['src/data/superjetSample.js', 1],
