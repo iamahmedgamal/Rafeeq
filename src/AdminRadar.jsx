@@ -27,6 +27,7 @@ import { adminText, adminDir } from './admin/adminI18n'
 // A scan stages at most this many results, so every message after it has to say what was left out.
 const RADAR_STAGE_CAP = 8
 import {radarSourceUrl} from './admin/radarSource.js'
+import { confirmAction } from './admin/confirmAction'
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
@@ -238,7 +239,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
       const sourceUrl=window.prompt(at('الرابط الرسمي اللي راجعت منه المعلومة:'))
       if(!sourceUrl)return
       if(!/^https:\/\//i.test(sourceUrl.trim())){setMsg(at('الرابط لازم يبدأ بـ https.'));return}
-      if(!window.confirm(at('راجعت صحة الملخص، والحقوق، والخصوصية؟')+'\n'+title))return
+      if(!(await confirmAction({message: at('راجعت صحة الملخص، والحقوق، والخصوصية؟')+'\n'+title})))return
       const result=await adminApi('/api/community',{action:'points_knowledge_publish',reference:item.id,title,summary,sourceUrl,confirmed:true})
       setMsg(result.ok?at('تم نشر الدليل وتسجيل الاعتماد.'):result.error)
       if(result.ok)await loadAll()
@@ -492,7 +493,7 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
               <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
                 <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(failureText(e, lang))}}}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-3 py-1.5 font-bold text-white">{at('اعتماد وإضافة للتطبيق')}</button>
                 {item.mode==='tips'&&!canPublishTips&&<p className="w-full text-xs text-slate-500">{at('النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».')}</p>}
-                {section === 'gov' && <button onClick={() => {const dirty=(form.newInfo.trim()&&form.newInfo!==(item.title||''))||(form.officialSourceUrl.trim()&&form.officialSourceUrl!==(item.sourceUrl||''))||(form.sourceAuthority.trim()&&form.sourceAuthority!==(item.sourceName||''));if(dirty&&!window.confirm(at('النموذج فيه كلام مكتوب هيتستبدل ببيانات النتيجة دي. تكمل؟')))return;setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))}} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{at('مقارنة قبل/بعد')}</button>}
+                {section === 'gov' && <button onClick={async () => {const dirty=(form.newInfo.trim()&&form.newInfo!==(item.title||''))||(form.officialSourceUrl.trim()&&form.officialSourceUrl!==(item.sourceUrl||''))||(form.sourceAuthority.trim()&&form.sourceAuthority!==(item.sourceName||''));if(dirty&&!(await confirmAction({message: at('النموذج فيه كلام مكتوب هيتستبدل ببيانات النتيجة دي. تكمل؟')})))return;setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))}} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{at('مقارنة قبل/بعد')}</button>}
                 <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={() => {setConfirmRemove(item);setRemoveError('')}} className="min-h-11 sm:min-h-9 rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">{at('تجاهل')}</button>
               </div>
             </div>
