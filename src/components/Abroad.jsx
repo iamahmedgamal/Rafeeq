@@ -124,8 +124,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />{trEn('أسعار الصرف مقابل الجنيه المصري', lang)}</h3>
             <button type="button" onClick={refreshRates} disabled={ratesLoading} className="inline-flex min-h-11 items-center rounded-lg border border-softgray px-3 text-xs font-bold text-brand disabled:opacity-50">{ratesLoading ? trEn('جارٍ التحقق…', lang) : trEn('تحديث', lang)}</button>
           </div>
-                    {rateNote&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn(rateNote.template, lang).replace('{delay}', String(rateNote.delayMinutes)).replace('{time}', exchangeUpdatedLabel(rates.updatedAt || rates.fetchedAt))}</p>}
-          <p className="text-xs leading-5 text-slate-500">{trEn('آخر تغيير في السعر:', lang)} {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)}<br />{trEn('آخر فحص:', lang)} {exchangeUpdatedLabel(rates.fetchedAt)}{" "}{englishUiText("· المصدر:", lang)}{" "}<bdi dir="ltr">{sourceHost(rates.sourceUrl) || '—'}</bdi> {trEn('· مراجعة كل ساعة', lang)}</p>
+                    {rateNote&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn(rateNote.template, lang).replace('{delay}', String(rateNote.delayMinutes)).replace('{time}', exchangeUpdatedLabel(rates.updatedAt || rates.fetchedAt, lang))}</p>}
+          <p className="text-xs leading-5 text-slate-500">{trEn('آخر تغيير في السعر:', lang)} {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt, lang)}<br />{trEn('آخر فحص:', lang)} {exchangeUpdatedLabel(rates.fetchedAt, lang)}{" "}{englishUiText("· المصدر:", lang)}{" "}<bdi dir="ltr">{sourceHost(rates.sourceUrl) || '—'}</bdi> {trEn('· مراجعة كل ساعة', lang)}</p>
           {/* 21 Dec 2026 (Ahmed): the rate line names the feed it was read from and no longer links it - the link lives
               on the one sources page, which the «المصادر» control at the top of this screen opens. */}
 
@@ -142,7 +142,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           <details className="text-xs text-slate-600 dark:text-slate-300">
             <summary className="cursor-pointer">{trEn('مقارنة أسعار البنوك', lang)} · {trEn(CURRENCY_NAMES_AR[convCur] || convCur, lang)}</summary>
             <p className="py-1">{trEn('شراء: البنك يشتري منك. بيع: تشتري من البنك. اتأكد منه قبل الصرف.', lang)}</p>
-            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:trEn('بنك مصر', lang),nbe:trEn('البنك الأهلي المصري', lang),cib:'CIB'}[bank.bank] || bank.bank} · {pt('شراء')} {exchangeRateLabel(bank.buy)} · {pt('بيع')} {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
+            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:trEn('بنك مصر', lang),nbe:trEn('البنك الأهلي المصري', lang),cib:'CIB'}[bank.bank] || bank.bank} · {pt('شراء')} {exchangeRateLabel(bank.buy)} · {pt('بيع')} {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt, lang)}</span></p>)}
             {!(rates.bankRates?.[convCur] || []).length && <p className="py-1">{trEn('مفيش أسعار بنوك للعملة دي عندنا.', lang)}</p>}
             <a href="https://geneh.app/en/rates" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{trEn('كل البنوك على جنيه', lang)} · <bdi dir="ltr">geneh.app</bdi></a>
           </details>

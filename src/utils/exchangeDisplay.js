@@ -1,8 +1,14 @@
 import { arDateTime } from './dateFormat.js'
-export function exchangeUpdatedLabel(value, locale = 'ar-EG-u-nu-latn') {
+// The label prints a date, a clock and the city the clock is in. It used to print all three in Arabic whatever the
+// screen's language, so an English dashboard showed «16 ديسمبر 2026 03:19 م (القاهرة)» in the audit log (25 Dec 2026).
+// lang defaults to 'ar' so every existing caller keeps its words.
+export function exchangeUpdatedLabel(value, lang = 'ar') {
   const time = typeof value === 'number' ? value : Date.parse(value)
-  if (!Number.isFinite(time)) return 'مش مسجل عندنا'
-  return arDateTime(time,{time:false}) + ' ' + new Date(time).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) + ' (القاهرة)'
+  const en = lang === 'en'
+  if (!Number.isFinite(time)) return en ? 'Not recorded' : 'مش مسجل عندنا'
+  const date = arDateTime(time, { time: false, lang })
+  const clock = new Date(time).toLocaleTimeString(en ? 'en-GB' : 'ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })
+  return date + ' ' + clock + (en ? ' (Cairo)' : ' (القاهرة)')
 }
 
 // The rate the screen prints is the rate the calculator multiplies. The stored rate carries four decimals

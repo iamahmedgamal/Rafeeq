@@ -34,7 +34,10 @@ test('the audit trail is read from its own collection, newest first and bounded'
   assert.ok(src.includes('آخر أحداث السجل'))
   assert.ok(src.includes('مش بتتمسح لما منحة تتشال'))
   // The stored value is UTC; the screen prints Cairo like every other screen, and only the display moves.
-  assert.ok(src.includes('exchangeUpdatedLabel(row.at)'), 'the trail prints Cairo time')
+  // The rule this guards is unchanged: the stored value is UTC and the screen prints Cairo, never the raw string.
+  // 25 Dec 2026 the call gained the screen language, because the label printed an Arabic date on the English
+  // dashboard; the Cairo clock is still what is printed.
+  assert.ok(src.includes('exchangeUpdatedLabel(row.at, lang)'), 'the trail prints Cairo time in the screen language')
   assert.ok(!src.includes("replace('T',' ')"), 'no raw UTC string is printed')
 })
 
