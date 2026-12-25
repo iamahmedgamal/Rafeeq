@@ -15,7 +15,7 @@ import LastRead, { useReadState } from './admin/LastReadLine'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Eye, Radio, Rocket } from 'lucide-react'
-import { addDoc, collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, documentId } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, documentId } from 'firebase/firestore'
 import { addConfirmed } from './utils/confirmedWrite'
 import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
@@ -134,7 +134,14 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
     for (const item of items.slice(0, RADAR_STAGE_CAP)) {
       if (readState!=='ready'||pageState.radarQueue?.state!=='ready'||readErrors.includes('طابور المراجعة')) throw new Error(at('حدّث طابور المراجعة قبل إضافة نتائج جديدة.'))
       if (queue.some(q => q.title === item.title && q.mode === (item.mode || modeOverride))) { duplicates++; continue }
-      const created = await addDoc(collection(db, 'radarQueue'), {
+      // The row and its audit entry are one commit. This was the only writer on this screen that left no trace: a raw
+      // addDoc with no `auditLog` row and no expected-version check beside it (main, 25 Dec 2026). «مفيش كاتب بلا أثر»
+      // is the rule, and a transaction that reads the id first also refuses a second write of the same row, so a retry
+      // cannot duplicate one.
+      const ref = doc(collection(db, 'radarQueue'))
+      const auditRef = doc(collection(db, 'auditLog'))
+      const reviewer = auth.currentUser?.email || 'admin'
+      const staged = {
         mode: item.mode || modeOverride,
         title: item.title || '',
         summary: item.summary || item.description || '',
@@ -152,10 +159,24 @@ export default function AdminRadar({ canPublishTips, lang = 'ar' }) {
         workflowStage: item.isVerifiedSource ? 'needs_verification' : 'detected',
         status: 'pending',
         createdAt: serverTimestamp()
+      }
+      await runTransaction(db, async transaction => {
+        const fresh = await transaction.get(ref)
+        if (fresh.exists()) throw new Error(at('الصف ده اتضاف قبل كده، حدّث الطابور وجرّب تاني.'))
+        transaction.set(ref, staged)
+        transaction.set(auditRef, {
+          action: 'radar_queue_stage',
+          target: ref.id,
+          mode: staged.mode,
+          title: staged.title,
+          sourceUrl: staged.sourceUrl,
+          by: reviewer,
+          ts: serverTimestamp()
+        })
       })
-      // addDoc resolves when the write is queued on this device (persistentLocalCache), not when the server
-      // has it. The count this screen prints is a number an admin decides on, so a row only counts once the
-      // server's own copy exists; anything else is reported as not confirmed instead of as staged.
+      const created = { id: ref.id }
+      // A transaction commits on the server, and the count this screen prints is a number an admin decides on, so the
+      // server's own copy is still read back: anything else is reported as not confirmed instead of as staged.
       const savedRow = await getDocFromServer(doc(db, 'radarQueue', created.id))
       if (!savedRow.exists()) { unconfirmed++; continue }
       added++

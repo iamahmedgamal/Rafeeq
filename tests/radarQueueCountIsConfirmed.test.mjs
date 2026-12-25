@@ -9,7 +9,10 @@ import { readFileSync } from 'node:fs'
 const src = readFileSync(new URL('../src/AdminRadar.jsx', import.meta.url), 'utf8')
 
 test('a queued row is confirmed on the server before it is counted', () => {
-  assert.match(src, /const created = await addDoc\(collection\(db, 'radarQueue'\)/)
+  // 25 Dec 2026: the raw addDoc became a transaction that writes the row and its audit entry together (the id is
+  // chosen on this side, so the commit can refuse a second write of the same row). The read-back is unchanged.
+  assert.match(src, /const ref = doc\(collection\(db, 'radarQueue'\)\)/)
+  assert.match(src, /const created = \{ id: ref\.id \}/)
   assert.match(src, /const savedRow = await getDocFromServer\(doc\(db, 'radarQueue', created\.id\)\)/)
   assert.match(src, /if \(!savedRow\.exists\(\)\) \{ unconfirmed\+\+; continue \}/)
   // the counter must sit after the confirmation, never before it
