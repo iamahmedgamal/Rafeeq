@@ -1,23 +1,44 @@
 [
  {
-  "id": "gobus-43-1-2026-12-26-GoMini",
+  "id": "gobus-670-63-2026-12-26-EliteBusinessClassV",
   "operator": "Go Bus",
-  "origin": "مدينتي",
-  "destination": "الغردقة",
-  "originAr": "مدينتي",
-  "destinationAr": "الغردقة",
+  "origin": "ستودا",
+  "destination": "قنا",
+  "originAr": "ستودا",
+  "destinationAr": "قنا",
   "stopsAr": [
-   "مدينتي",
-   "الغردقة"
+   "ستودا",
+   "قنا"
   ],
-  "serviceClass": "gomini",
-  "earliestDeparture": "00:10",
+  "serviceClass": "elitebusinessclassv",
+  "earliestDeparture": "19:00",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=43&to=1&tripDate=26/12/2026",
-  "startFrom": 770,
-  "departureCount": 7,
-  "seatsAvailable": 8
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=670&to=63&tripDate=26/12/2026",
+  "startFrom": 920,
+  "departureCount": 1,
+  "seatsAvailable": 29
+ },
+ {
+  "id": "gobus-670-57-2026-12-26-EliteBusinessClassV",
+  "operator": "Go Bus",
+  "origin": "ستودا",
+  "destination": "الاقصر",
+  "originAr": "ستودا",
+  "destinationAr": "الاقصر",
+  "stopsAr": [
+   "ستودا",
+   "الاقصر"
+  ],
+  "serviceClass": "elitebusinessclassv",
+  "earliestDeparture": "19:00",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=670&to=57&tripDate=26/12/2026",
+  "startFrom": 1100,
+  "departureCount": 1,
+  "seatsAvailable": 29
  }
 ]

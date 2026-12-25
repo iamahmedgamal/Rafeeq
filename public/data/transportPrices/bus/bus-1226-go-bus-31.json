@@ -1,65 +1,128 @@
 [
  {
-  "id": "gobus-10-57-2026-12-26-SuperGoD",
+  "id": "gobus-51-40-2026-12-26-SuperGoD",
   "operator": "Go Bus",
-  "origin": "سفاجا",
-  "destination": "الاقصر",
-  "originAr": "سفاجا",
-  "destinationAr": "الاقصر",
+  "origin": "محطة جوباص شرم",
+  "destination": "دهب",
+  "originAr": "محطة جوباص شرم",
+  "destinationAr": "دهب",
   "stopsAr": [
-   "سفاجا",
-   "الاقصر"
+   "محطة جوباص شرم",
+   "دهب"
   ],
   "serviceClass": "supergod",
-  "earliestDeparture": "09:05",
+  "earliestDeparture": "00:00",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=10&to=57&tripDate=26/12/2026",
-  "startFrom": 385,
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=40&tripDate=26/12/2026",
+  "startFrom": 200,
   "departureCount": 4,
-  "seatsAvailable": 25
+  "seatsAvailable": 47
  },
  {
-  "id": "gobus-10-36-2026-12-26-SuperGoD",
+  "id": "gobus-51-40-2026-12-26-BusinessClassDD",
   "operator": "Go Bus",
-  "origin": "سفاجا",
-  "destination": "اسيوط المعلمين",
-  "originAr": "سفاجا",
-  "destinationAr": "اسيوط المعلمين",
+  "origin": "محطة جوباص شرم",
+  "destination": "دهب",
+  "originAr": "محطة جوباص شرم",
+  "destinationAr": "دهب",
   "stopsAr": [
-   "سفاجا",
-   "اسيوط المعلمين"
+   "محطة جوباص شرم",
+   "دهب"
   ],
-  "serviceClass": "supergod",
-  "earliestDeparture": "14:02",
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "07:15",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=10&to=36&tripDate=26/12/2026",
-  "startFrom": 385,
-  "departureCount": 1,
-  "seatsAvailable": 42
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=40&tripDate=26/12/2026",
+  "startFrom": 330,
+  "departureCount": 2,
+  "seatsAvailable": 53
  },
  {
-  "id": "gobus-10-146-2026-12-26-GoMini",
+  "id": "gobus-51-40-2026-12-26-EliteBusinessClassM",
   "operator": "Go Bus",
-  "origin": "سفاجا",
-  "destination": "اسيوط الهلالي",
-  "originAr": "سفاجا",
-  "destinationAr": "اسيوط الهلالي",
+  "origin": "محطة جوباص شرم",
+  "destination": "دهب",
+  "originAr": "محطة جوباص شرم",
+  "destinationAr": "دهب",
   "stopsAr": [
-   "سفاجا",
-   "اسيوط الهلالي"
+   "محطة جوباص شرم",
+   "دهب"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "08:05",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=40&tripDate=26/12/2026",
+  "startFrom": 330,
+  "departureCount": 3,
+  "seatsAvailable": 22
+ },
+ {
+  "id": "gobus-51-106-2026-12-26-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "محطة جوباص شرم",
+  "destination": "نويبع",
+  "originAr": "محطة جوباص شرم",
+  "destinationAr": "نويبع",
+  "stopsAr": [
+   "محطة جوباص شرم",
+   "نويبع"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "04:45",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=106&tripDate=26/12/2026",
+  "startFrom": 320,
+  "departureCount": 1,
+  "seatsAvailable": 57
+ },
+ {
+  "id": "gobus-51-129-2026-12-26-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "محطة جوباص شرم",
+  "destination": "طابا هايتس",
+  "originAr": "محطة جوباص شرم",
+  "destinationAr": "طابا هايتس",
+  "stopsAr": [
+   "محطة جوباص شرم",
+   "طابا هايتس"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "04:45",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=129&tripDate=26/12/2026",
+  "startFrom": 310,
+  "departureCount": 1,
+  "seatsAvailable": 57
+ },
+ {
+  "id": "gobus-51-378-2026-12-26-GoMini",
+  "operator": "Go Bus",
+  "origin": "محطة جوباص شرم",
+  "destination": "بورسعيد وسط البلد",
+  "originAr": "محطة جوباص شرم",
+  "destinationAr": "بورسعيد وسط البلد",
+  "stopsAr": [
+   "محطة جوباص شرم",
+   "بورسعيد وسط البلد"
   ],
   "serviceClass": "gomini",
-  "earliestDeparture": "00:10",
+  "earliestDeparture": "15:00",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=10&to=146&tripDate=26/12/2026",
-  "startFrom": 550,
-  "departureCount": 6,
-  "seatsAvailable": 9
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=378&tripDate=26/12/2026",
+  "startFrom": 770,
+  "departureCount": 1,
+  "seatsAvailable": 12
  }
 ]
