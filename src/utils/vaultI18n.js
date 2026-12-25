@@ -361,7 +361,9 @@ export const EN_VAULT = {
   "جارٍ التحقق والاستيراد…": "Checking and importing…",
   "ما قدرناش نوصل لنسخة درايف دلوقتي. اتأكد من الاتصال وجرّب تاني.": "We could not reach your Drive copy right now. Check your connection and try again.",
   "• احفظ صور بطاقتك وجوازك وأوراقك المهمة مشفّرة على جهازك.": "• Keep photos of your ID, passport and important papers encrypted on your device.",
-  "• مفيش حاجة بتترفع على السيرفر إلا لو فعّلت نسخة درايف بنفسك.": "• Nothing is uploaded to a server unless you turn on your own Drive copy.",
+  // 25 Dec 2026: the app still carries «• مفيش حاجة بتترفع على السيرفر إلا لو فعّلت نسخة درايف بنفسك.» and the
+  // owner removed that claim from the web on 20 Dec (tests/sixWebDefects20261220). It is NOT added back here: a
+  // mirror test does not outrank a privacy sentence the owner took off the screen. Reported to main.
   "• الاسترجاع بحساب جوجل اختياري بعد الفتح؛ من غيره نسيان الرقم يعني عدم فتح المستندات.": "• Google recovery is optional after unlocking; without it a forgotten PIN means the documents cannot be opened.",
 }
 
