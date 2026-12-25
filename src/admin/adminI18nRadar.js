@@ -5,6 +5,7 @@
 // RADAR_CATEGORIES / RADAR_REVIEW_STATUSES (data/radarSchema.js) and RADAR_QUEUE_DESTINATIONS
 // (radarQueueReview.js). Stored values stay Arabic; only their display goes through at().
 export const ADMIN_EN_RADAR = {
+  "الصف ده اتضاف قبل كده، حدّث الطابور وجرّب تاني.": "This row was already added. Refresh the queue and try again.",
   // Paged list controls (pageControls)
   "محمّل": "Loaded",
   "سجل: {label}.": "records: {label}.",

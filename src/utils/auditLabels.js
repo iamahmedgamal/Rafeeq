@@ -100,6 +100,7 @@ export const AUDIT_ACTION_LABELS = {
   publish_packs: 'نشر الباقات',
   publish_settings: 'نشر إعدادات',
   radar_decide: 'قرار على الرادار',
+  radar_queue_stage: 'إضافة لطابور الرادار',
   radar_queue_publish: 'نشر من طابور الرادار',
   radar_queue_remove: 'إزالة من طابور الرادار',
   radar_rollback: 'تراجع عن إجراء رادار',
