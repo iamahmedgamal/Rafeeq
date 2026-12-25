@@ -37,7 +37,11 @@ export function setBaseline(index, kind, baseline) {
 // one by one, and that a row count alone can miss (a day can hold its rows and be missing a company).
 export function assetsOf(set) {
   const list = Array.isArray(set?.origins) ? set.origins : Array.isArray(set?.files) ? set.files : []
-  return list.length
+  // A row carried over from an earlier read is not an asset of this day: it was read for another date and kept because
+  // the operator did not answer for this one (main, 25 Dec 2026). Counting it would let a day we read half of call
+  // itself whole.
+  const carried = new Set(set?.carried || [])
+  return list.filter(entry => !carried.has(entry?.origin || entry?.name)).length
 }
 
 export function rowsOf(set, rowsKey = 'total') {

@@ -602,7 +602,7 @@ export async function fetchGoBus(date, budget, onProgress = null) {
     const more = unanswered.length > named.length ? ` و${unanswered.length - named.length} غيرها` : "";
     throw new Unanswered(`gobus: ${unanswered.length} من ${pairsAsked} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered);
   }
-  return { rows, coverage: null, answeredOrigins: [...answeredOrigins] };
+  return { rows, coverage: null, answeredOrigins: [...answeredOrigins], network: { [src.name]: fromStations.length } };
 }
 
 /** GoBus answers a list of trips; class + fare + departure are read from the fields the app's normalizer reads. */
@@ -991,7 +991,7 @@ export function busOperatorsInWindow(sets) {
  * taken from the window cannot see a company that is missing from all of it, and would call the window complete without
  * it (Ahmed, 20 Dec 2026).
  */
-export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = BUS_ASSETS_FLOOR } = {}) {
+export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = BUS_ASSETS_FLOOR, network = null } = {}) {
   const wanted = [...new Set([...expected, ...busOperatorsInWindow(sets)])];
   const { baseline: advanced } = markDaysComplete({
     days: sets,
@@ -1020,7 +1020,20 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
     },
     covered: (set) => {
       const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
-      return wanted.length > 0 && wanted.every((operator) => have.has(operator));
+      if (!(wanted.length > 0 && wanted.every((operator) => have.has(operator)))) return false;
+      if (!network) return true;
+      // Per operator, against the operator's OWN network: a day is whole only when every operator reached its own
+      // sellable-station count. 25 Dec 2026 was published complete with Go Bus at 41 origins against 52 the day before,
+      // because the yardstick was "the widest day in the window" and that day had left the window (main, 25 Dec 2026).
+      // Rows carried over from a previous read are not an answer for today, so they do not count (see `carried`).
+      const carried = new Set(set?.carried || []);
+      const counts = {};
+      for (const origin of set?.origins || []) {
+        const operator = origin?.operator;
+        if (!operator || carried.has(origin?.origin)) continue;
+        counts[operator] = (counts[operator] || 0) + 1;
+      }
+      return Object.entries(network).every(([operator, n]) => !wanted.includes(operator) || (counts[operator] || 0) >= (Number(n) || 0));
     },
   });
   return { sets, baseline: advanced };
@@ -1136,8 +1149,9 @@ export function applyBusCompleteness(index, date, completenessOptions = {}) {
     .filter(([, mark]) => mark && mark.absent)
     .map(([key]) => (SOURCES[key] || {}).name)
     .filter(Boolean));
+  const network = completenessOptions.network || index?.meta?.busesNetwork?.operators || null;
   setBaseline(index, 'buses', markBusDayComplete(sets,
-    expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses'), completenessOptions).baseline);
+    expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses'), { ...completenessOptions, network }).baseline);
   // Every day the index carries is re-judged on every write, not only the day being read: a day written under an older
   // rule would otherwise keep a label nothing recomputes, and the next read writes tomorrow, never that day again
   // (25 Dec 2026: 25 December holds 89 origins and says complete:true, and no future run would ever touch it).
@@ -1270,14 +1284,17 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   // disk, and the day's total is the sum of both.
   const answered = Array.isArray(mark?.answered) ? new Set(mark.answered) : null;
   const kept = [];
+  const carriedOrigins = [];
   if (answered) {
     const previous = (index?.buses?.sets?.[date]?.origins || []).filter(o => o.operator === operator && !answered.has(o.origin));
     for (const entry of previous) {
       try {
         const rows = JSON.parse(await readFile(join(dir, entry.file), 'utf8'));
-        if (Array.isArray(rows)) kept.push(...rows);
+        if (Array.isArray(rows)) { kept.push(...rows); carriedOrigins.push(entry.origin); }
       } catch {}
     }
+    // Counted, not just excluded: "how much of this day is carried over" has to be a number someone can read.
+    if (carriedOrigins.length) console.error(`carried ${carriedOrigins.length} origin(s) that did not answer: ${carriedOrigins.join(', ')}`);
   }
   for (const row of kept) webRows.push(row);
   const byOrigin = new Map();
@@ -1316,6 +1333,22 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   // ends at the same instant - the 22 December run published a set stamped 05:08:54.572 at both ends while it was
   // still reading at 06:30. The finish comes from the flush that actually finished.
   mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator, readStartedAt: READ_STARTED_AT, readFinishedAt: mark && mark.finished ? (mark.finishedAt || new Date().toISOString()) : "" });
+  // The origins carried over from a previous read are named on the day, in both shapes the readers use: they are rows
+  // that exist, but they are not an answer for this date, so the completeness rule must not count them as one.
+  if (mode === "bus" && carriedOrigins.length) {
+    const set = index?.buses?.sets?.[date];
+    if (set) set.carried = carriedOrigins.slice();
+    const entry = index?.meta?.sets?.busesByDate?.[date];
+    if (entry) { entry.carried = carriedOrigins.slice(); entry.carriedCount = carriedOrigins.length; }
+  }
+  // The operator's own network size, from the source it was read from - not a number in the code. A fixed 123 goes
+  // stale the first time an operator adds a station, and nobody would know why the day stopped reading complete.
+  if (mode === "bus" && mark?.network && typeof mark.network === "object") {
+    index.meta.busesNetwork = index.meta.busesNetwork || { operators: {} };
+    index.meta.busesNetwork.operators = { ...(index.meta.busesNetwork.operators || {}), ...mark.network };
+    index.meta.busesNetwork.readAt = readAt;
+    index.meta.busesNetwork.total = Object.values(index.meta.busesNetwork.operators).reduce((n, v) => n + (Number(v) || 0), 0);
+  }
   if (mark && mark.key) {
     index.meta.sources = index.meta.sources || {};
     index.meta.sources[date] = index.meta.sources[date] || {};
