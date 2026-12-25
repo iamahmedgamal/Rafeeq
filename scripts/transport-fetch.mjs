@@ -1129,9 +1129,17 @@ export function applyBusCompleteness(index, date, completenessOptions = {}) {
     .filter(Boolean));
   setBaseline(index, 'buses', markBusDayComplete(sets,
     expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses'), completenessOptions).baseline);
+  // Every day the index carries is re-judged on every write, not only the day being read: a day written under an older
+  // rule would otherwise keep a label nothing recomputes, and the next read writes tomorrow, never that day again
+  // (25 Dec 2026: 25 December holds 89 origins and says complete:true, and no future run would ever touch it).
   for (const [day, set] of Object.entries(sets)) {
     const entry = index.meta?.sets?.busesByDate?.[day];
     if (entry) entry.complete = set?.complete === true;
+  }
+  // A day the map names but the sets do not carry has no origins to judge: it says false, explicitly, rather than
+  // keeping whatever label it was written with.
+  for (const [day, entry] of Object.entries(index.meta?.sets?.busesByDate || {})) {
+    if (entry && typeof entry === 'object' && !sets[day]) entry.complete = false;
   }
   return index;
 }
