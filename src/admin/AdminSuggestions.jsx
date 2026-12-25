@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { useEffect, useRef, useState } from 'react'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, Empty, inputCls } from './ui'
@@ -16,7 +16,7 @@ import {
 // place, a correction to a line or a service, a wrong fact, or an idea. Five kinds, one screen — the reviewer should
 // not have to remember which screen a row is on.
 //
-// Reads happen on the buttons only: the newest 50 rows of each source, filtered on screen. A queue this size does not
+// Read the newest 50 rows of each source on open; older pages use independent snapshot cursors. The displayed page is filtered on screen. A queue this size does not
 // need a live subscription, and a subscription would keep a phone awake for rows nobody is looking at. A suggestion's
 // decision is a server call (api/suggestions.js): it writes the status, the source and — on acceptance — the points,
 // so this screen never claims an award the ledger does not have. A barcode row keeps its own two actions, because what
@@ -49,6 +49,8 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
   const [award, setAward] = useState(null)
   const [seed, setSeed] = useState([])
   const [loadError, setLoadError] = useState('')
+  const [page,setPage]=useState({number:1,suggestion:null,barcode:null,moreSuggestion:false,moreBarcode:false})
+  const loadLock=useRef(false)
 
   const loadAward = async () => {
     try {
@@ -59,17 +61,20 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     } catch { setAward(null); setMsg(at('قيمة نقاط القبول ما اتقرأتش، فمش معروضة هنا. القبول لسه بيسجّل نقاطه من إعدادات الخادم.')) }
   }
 
-  const load = async () => {
+  const load = async (older=false) => {
+    if(loadLock.current)return
+    loadLock.current=true
     setBusy('load'); setMsg(''); setLoadError('')
-    loadAward()
+    if(!older)loadAward()
     try {
       const [suggestions, misses] = await Promise.all([
-        getDocsFromServer(query(collection(db, 'suggestions'), orderBy('createdAt', 'desc'), limit(PAGE))),
-        getDocsFromServer(query(collection(db, 'barcodeMisses'), orderBy('ts', 'desc'), limit(PAGE)))
+        older&&!page.moreSuggestion?Promise.resolve({docs:[]}):getDocsFromServer(query(collection(db, 'suggestions'), orderBy('createdAt', 'desc'), ...(older&&page.suggestion?[startAfter(page.suggestion)]:[]), limit(PAGE+1))),
+        older&&!page.moreBarcode?Promise.resolve({docs:[]}):getDocsFromServer(query(collection(db, 'barcodeMisses'), orderBy('ts', 'desc'), ...(older&&page.barcode?[startAfter(page.barcode)]:[]), limit(PAGE+1)))
       ])
+      const suggestionRows=suggestions.docs.slice(0,PAGE), barcodeRows=misses.docs.slice(0,PAGE)
       const list = [
-        ...suggestions.docs.map(d => ({ source: 'suggestion', id: d.id, kind: d.data().type, status: d.data().status || 'pending', at: timeOf(d.data().createdAt), row: { id: d.id, ...d.data() } })),
-        ...misses.docs.map(d => ({ source: 'barcode', id: d.id, kind: 'barcode', status: 'pending', at: timeOf(d.data().ts), row: { id: d.id, ...d.data() } }))
+        ...suggestionRows.map(d => ({ source: 'suggestion', id: d.id, kind: d.data().type, status: d.data().status || 'pending', at: timeOf(d.data().createdAt), row: { id: d.id, ...d.data() } })),
+        ...barcodeRows.map(d => ({ source: 'barcode', id: d.id, kind: 'barcode', status: 'pending', at: timeOf(d.data().ts), row: { id: d.id, ...d.data() } }))
       ].sort((a, b) => b.at - a.at)
       // The same request from several people is one row for the reviewer: the newest one is drawn, with how many
       // people asked for it. Two rows saying «جبنة رومي الأسرة ناقصة» are not two decisions, they are one request
@@ -92,11 +97,12 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
         return true
       })
       setRows(merged)
+      setPage({number:older?page.number+1:1,suggestion:suggestionRows.at(-1)||null,barcode:barcodeRows.at(-1)||null,moreSuggestion:suggestions.docs.length>PAGE,moreBarcode:misses.docs.length>PAGE})
       import('../data/productsSeed').then(m => setSeed(m.EGYPT_PRODUCTS_SEED || [])).catch(() => {})
     } catch {
       setLoadError(at('الطابور ما اتحمّلش. راجع الصلاحيات والاتصال.'))
     }
-    setBusy('')
+    setBusy('');loadLock.current=false
   }
 
   // Muse: the queue loads by itself when the screen opens, like the rest of the dashboard.
@@ -162,13 +168,13 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
   const shown = (rows || []).filter(item => (status === 'all' || item.status === status) && (kind === 'all' || item.kind === kind))
 
   return <Card dir={adminDir(lang)}
-    title={<>{at('اقتراحات وبلاغات المستخدمين')}{rows && <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">{at('{n} في الانتظار',{n:pending})}</span>}</>}
-    actions={<Button size="sm" onClick={load} disabled={!!busy}>{at('تحديث')}</Button>}
+    title={<>{at('اقتراحات وبلاغات المستخدمين')}{rows && <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">{lang==='en'?pending+' pending in this page':pending+' في انتظار في الدفعة دي'}</span>}</>}
+    actions={<Button size="sm" onClick={()=>load()} disabled={!!busy}>{at('تحديث')}</Button>}
   >
     {msg && <p role="status" className="mb-3 text-sm">{msg}</p>}
     {/* Muse, 21 Dec 2026: a failed load put one sentence in a corner of an otherwise empty screen, so the screen read as
         blank rather than as failed. The answer sits in the middle of the space it is about, with its retry beside it. */}
-    {loadError && <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-12 text-center"><p role="alert" className="text-sm font-bold leading-6 text-rose-600 dark:text-rose-300">{loadError}</p><Button size="sm" onClick={load} disabled={!!busy}>{at('حاول تاني')}</Button></div>}
+    {loadError && <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-12 text-center"><p role="alert" className="text-sm font-bold leading-6 text-rose-600 dark:text-rose-300">{loadError}</p><Button size="sm" onClick={()=>load()} disabled={!!busy}>{at('حاول تاني')}</Button></div>}
     {!rows && !loadError && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{at('بيحمّل الطابور…')}</p>}
     {rows && <>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
@@ -246,5 +252,6 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
         </li>
       })}
     </ul>
+    {rows&&<div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs" role="status">{lang==='en'?'Page '+page.number:'الدفعة '+page.number}</span>{(page.moreSuggestion||page.moreBarcode)&&<Button size="sm" disabled={!!busy} onClick={()=>load(true)}>{lang==='en'?'Load older rows':'حمّل دفعة أقدم'}</Button>}{page.number>1&&<Button size="sm" disabled={!!busy} onClick={()=>load()}>{lang==='en'?'Back to newest':'ارجع لأحدث دفعة'}</Button>}</div>}
   </Card>
 }

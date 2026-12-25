@@ -109,9 +109,9 @@ export function logDownloadClick(version) {
     // A click with no version cannot be tied to a release, and the counter only counts releases: nothing is written.
     if (!v) return
     // Once per browser per version, across sessions: a person who clicks twice intended one download.
-    if (!downloadOnce(globalThis.localStorage, v)) return
     const uid = auth.currentUser?.uid
     if (!uid) return
+    if (!downloadOnce(globalThis.localStorage, v)) return
     const meta = eventMeta({ storage: globalThis.localStorage, userAgent: globalThis.navigator?.userAgent })
     // The id is fixed by the account and the version, so the same click from a second tab or a retry lands on the
     // same row instead of adding a second one (firestore.rules accepts no other id).
@@ -376,7 +376,7 @@ export default function SiteLanding() {
             <div className="rs-cta-row">
               {playHref
                 ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
-                : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
+                : <DownloadLink {...download} big />}
               {showMockups && <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>}
             </div>
             {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
@@ -493,7 +493,7 @@ export default function SiteLanding() {
           <div className="rs-cta-row rs-cta-center">
             {playHref
               ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
-              : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
+              : <DownloadLink {...download} big />}
           </div>
           {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
         </div>

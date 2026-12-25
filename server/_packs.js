@@ -556,7 +556,7 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   // says whether anything changed at all.
   let indexDoc
   try { indexDoc = await access.readDoc(PACK_INDEX_PATH) } catch { return readFailure(res) }
-  if (indexDoc && indexDoc.ok === false && indexDoc.status !== 404) return readFailure(res)
+  if (!indexDoc || (indexDoc.ok !== true && indexDoc.status !== 404)) return readFailure(res)
   const stored = indexDoc && indexDoc.ok === true && indexDoc.data ? indexDoc.data : {}
   const storedPacks = stored.packs && typeof stored.packs === 'object' ? stored.packs : {}
   const collectionScope = PACK_COLLECTIONS.filter(name => !scope || scope.includes(name))
@@ -580,8 +580,11 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   const documents = {}
   for (const kind of PACK_DOCUMENTS) {
     if (scope && !scope.includes(kind)) continue
-    const doc = await access.readDoc('settings/' + kind)
-    if (doc && doc.ok === true && doc.data) documents[kind] = doc.data
+    let doc
+    try { doc = await access.readDoc('settings/' + kind) } catch { return readFailure(res) }
+    // A failed read is not a deletion. Keep the published index untouched unless absence is explicit.
+    if (!doc || (doc.ok !== true && doc.status !== 404) || (doc.ok === true && !doc.data)) return readFailure(res)
+    if (doc.ok === true) documents[kind] = doc.data
   }
   const { manifest: rendered, writes, dropped } = renderPacks({ collections, documents, now, only: scope })
   const plan = publishPlan({ storedPacks, rendered: rendered.packs, scope })
@@ -602,8 +605,18 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   const stampedIndex = writes.find(write => write.path === PACK_INDEX_PATH)
   if (stampedIndex && dropped.length) stampedIndex.data = { ...stampedIndex.data, dropped: dropped.slice(0, 200) }
   for (const write of writes) {
-    const result = await access.writeDoc(write.path, write.data)
-    if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', code: 'packs_write_failed' })
+    // Immutable pack documents are safe to write first. The index must still be the one we read,
+    // otherwise another publish could have changed an unrelated class in the meantime.
+    const precondition = write.path === PACK_INDEX_PATH
+      ? indexDoc.ok === true
+        ? (indexDoc.updateTime ? { updateTime: indexDoc.updateTime } : undefined)
+        : { exists: false }
+      : undefined
+    const result = await access.writeDoc(write.path, write.data, precondition)
+    if (!result || result.ok !== true) {
+      if (precondition && [409, 412].includes(result?.status)) return res.status(409).json({ error: 'index_changed', code: 'packs_index_changed' })
+      return res.status(503).json({ error: 'write_failed', code: 'packs_write_failed' })
+    }
   }
   return res.status(200).json({ ok: true, manifest: stamped, written: writes.length, dropped })
 }
@@ -625,11 +638,17 @@ export function createFirestoreAccess(sa, { fetchImpl = (...args) => globalThis.
     const res = await fetchImpl(`${base}/${path}`, { headers: await headers(), signal: AbortSignal.timeout(6000) })
     if (res.status === 404) return { ok: false, status: 404 }
     if (!res.ok) return { ok: false, status: res.status }
-    return { ok: true, status: 200, data: fromFsDoc(await res.json()) }
+    const body = await res.json()
+    if (path === PACK_INDEX_PATH && !body.updateTime) return { ok: false, status: 503 }
+    return { ok: true, status: 200, data: fromFsDoc(body), updateTime: body.updateTime }
   }
 
-  async function writeDoc(path, data) {
-    const res = await fetchImpl(`${base}/${path}`, { method: 'PATCH', headers: await headers(), body: JSON.stringify({ fields: toFsDoc(data) }) })
+  async function writeDoc(path, data, precondition) {
+    const params = new URLSearchParams()
+    if (precondition?.updateTime) params.set('currentDocument.updateTime', precondition.updateTime)
+    else if (precondition?.exists === false) params.set('currentDocument.exists', 'false')
+    const suffix = params.size ? '?' + params.toString() : ''
+    const res = await fetchImpl(`${base}/${path}${suffix}`, { method: 'PATCH', headers: await headers(), body: JSON.stringify({ fields: toFsDoc(data) }) })
     return { ok: res.ok, status: res.status }
   }
 
