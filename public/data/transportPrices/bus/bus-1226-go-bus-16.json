@@ -1,65 +1,65 @@
 [
  {
-  "id": "gobus-76-59-2026-12-26-GoMini",
+  "id": "gobus-85-146-2026-12-26-GoMini",
   "operator": "Go Bus",
-  "origin": "القللى",
-  "destination": "عرب سات - نبق",
-  "originAr": "القللى",
-  "destinationAr": "عرب سات - نبق",
+  "origin": "رمسيس",
+  "destination": "اسيوط الهلالي",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
   "stopsAr": [
-   "القللى",
-   "عرب سات - نبق"
+   "رمسيس",
+   "اسيوط الهلالي"
   ],
   "serviceClass": "gomini",
-  "earliestDeparture": "22:00",
+  "earliestDeparture": "00:15",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T08:59:43.046Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=76&to=59&tripDate=26/12/2026",
-  "startFrom": 730,
-  "departureCount": 1,
-  "seatsAvailable": 13
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=85&to=146&tripDate=26/12/2026",
+  "startFrom": 390,
+  "departureCount": 2,
+  "seatsAvailable": 8
  },
  {
-  "id": "gobus-76-26-2026-12-26-SuperGoD",
+  "id": "gobus-85-146-2026-12-26-GoMini",
   "operator": "Go Bus",
-  "origin": "القللى",
-  "destination": "بورتو السخنة",
-  "originAr": "القللى",
-  "destinationAr": "بورتو السخنة",
+  "origin": "رمسيس",
+  "destination": "اسيوط الهلالي",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
   "stopsAr": [
-   "القللى",
-   "بورتو السخنة"
+   "رمسيس",
+   "اسيوط الهلالي"
   ],
-  "serviceClass": "supergod",
-  "earliestDeparture": "10:30",
+  "serviceClass": "gomini",
+  "earliestDeparture": "01:15",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T08:59:43.046Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=76&to=26&tripDate=26/12/2026",
-  "startFrom": 385,
-  "departureCount": 1,
-  "seatsAvailable": 41
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=85&to=146&tripDate=26/12/2026",
+  "startFrom": 440,
+  "departureCount": 5,
+  "seatsAvailable": 11
  },
  {
-  "id": "gobus-76-63-2026-12-26-SuperGoD",
+  "id": "gobus-85-146-2026-12-26-GoMini-Tawfeer",
   "operator": "Go Bus",
-  "origin": "القللى",
-  "destination": "قنا",
-  "originAr": "القللى",
-  "destinationAr": "قنا",
+  "origin": "رمسيس",
+  "destination": "اسيوط الهلالي",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
   "stopsAr": [
-   "القللى",
-   "قنا"
+   "رمسيس",
+   "اسيوط الهلالي"
   ],
-  "serviceClass": "supergod",
-  "earliestDeparture": "23:58",
+  "serviceClass": "gomini-tawfeer",
+  "earliestDeparture": "09:00",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T08:59:43.046Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=76&to=63&tripDate=26/12/2026",
-  "startFrom": 605,
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=85&to=146&tripDate=26/12/2026",
+  "startFrom": 440,
   "departureCount": 1,
-  "seatsAvailable": 54
+  "seatsAvailable": 11
  }
 ]
