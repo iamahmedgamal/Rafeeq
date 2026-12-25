@@ -1,5 +1,6 @@
 import {reviewFieldLabel} from './serviceReviewStatus'
 import ConfirmModal from '../components/ui/ConfirmModal'
+import { confirmAction } from './confirmAction'
 import {catalogReviewSnapshot} from './catalogReview'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import {validCatalogPreview,validCatalogHistory} from './catalogImportState'
@@ -37,7 +38,9 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
   const lock=useRef(false),readEpoch=useRef(0),mounted=useRef(true)
   const [historyState,setHistoryState]=useState('idle'),[more,setMore]=useState(false),[cursor,setCursor]=useState(null)
   useAdminDraftProtection(drafts.length>0||!!pasted.trim()||!!review,busy)
-  const abandon=()=>!drafts.length&&!pasted.trim()||window.confirm(at('عندك معاينة أو اختيار صفوف لسه ما اتنشرش. تسيبه وتكمل؟'))
+  // Async and returning a real boolean: the dashboard's own dialog replaces window.confirm, whose buttons come from
+  // the browser's language. Every caller awaits it (25 Dec 2026).
+  const abandon=async()=>{if(!drafts.length&&!pasted.trim())return true;return await confirmAction({message: at('عندك معاينة أو اختيار صفوف لسه ما اتنشرش. تسيبه وتكمل؟')})}
   const types=Object.entries(CATALOG_TYPES).filter(([key])=>(!allowedKinds||allowedKinds.includes(key))&&(key!=='services'||services))
   const load=async(append=false)=>{
     const ticket=++readEpoch.current
@@ -52,7 +55,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
   }
   useEffect(()=>{mounted.current=true;setHistory([]);setCursor(null);setMore(false);load();return()=>{mounted.current=false;readEpoch.current++}},[kind]) // eslint-disable-line react-hooks/exhaustive-deps
   const preview=async file=>{
-    if(!file||lock.current||!abandon())return
+    if(!file||lock.current||!(await abandon()))return
     lock.current=true;setBusy(true);setDrafts([]);setMessage('')
     let parsed=0,previewed=0
     try{
@@ -102,7 +105,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
   }
   const historyRows=history.filter(row=>row.kind===kind)
   const errorRows=drafts.flatMap(item=>item.records.filter(row=>['older','invalid','duplicate'].includes(row.status)))
-  const recover=row=>{if(historyState!=='ready'||!validCatalogHistory(row,kind)||!abandon())return;setDrafts(items=>[...items.filter(item=>item.id!==row.id),{id:row.id,expectedReview:catalogReviewSnapshot(row),records:row.entries,selected:row.entries.filter(entry=>['new','changed'].includes(entry.status)).map(entry=>entry.id)}])}
+  const recover=async row=>{if(historyState!=='ready'||!validCatalogHistory(row,kind)||!(await abandon()))return;setDrafts(items=>[...items.filter(item=>item.id!==row.id),{id:row.id,expectedReview:catalogReviewSnapshot(row),records:row.entries,selected:row.entries.filter(entry=>['new','changed'].includes(entry.status)).map(entry=>entry.id)}])}
   return <div className="space-y-4" dir={adminDir(lang)}>
     <ConfirmModal lang={lang} dir={adminDir(lang)} open={!!review} danger={review?.action!=='catalog_publish'} title={at('مراجعة قرار دفعة الدليل')} confirmText={at('تأكيد قرار الدفعة')} cancelText={at('إلغاء')} confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy){setReview(null);setReviewError('')}}} onConfirm={decide} message={<span className="block max-h-[52dvh] space-y-3 overflow-y-auto break-words [overflow-wrap:anywhere]">
       <span className="block">{at('النوع: {type}. القرار: {decision}',{type:at(CATALOG_TYPES[review?.kind]?.label||''),decision:({catalog_publish:at('نشر الصفوف المختارة'),catalog_reject:at('رفض الدفعة'),catalog_rollback:at('التراجع عن الدفعة المنشورة')})[review?.action]||''})}</span><bdi className="block">{review?.id}</bdi>
@@ -114,7 +117,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
     <OfficeCorrectionEditor canEdit={!!(services||settings)} lang={lang}/>
     <Card title={at('ملف الاستيراد')}>
       <div className="flex flex-wrap gap-2">
-        <select aria-label={at('نوع البيانات')} className={inputCls} value={kind} disabled={busy} onChange={e=>{if(abandon()){setKind(e.target.value);setDrafts([]);setPasted('');setMessage('')}}}>
+        <select aria-label={at('نوع البيانات')} className={inputCls} value={kind} disabled={busy} onChange={async e=>{const nextKind=e.target.value;if(await abandon()){setKind(nextKind);setDrafts([]);setPasted('');setMessage('')}}}>
           {types.map(([key,value])=><option value={key} key={key}>{at(value.label)}</option>)}
         </select>
         <Button onClick={()=>download('rafeeq-'+kind+'.csv',['id','source','verifiedAt',...CATALOG_TYPES[kind].fields].join(',')+'\n','text/csv')}>{at('قالب CSV')}</Button>

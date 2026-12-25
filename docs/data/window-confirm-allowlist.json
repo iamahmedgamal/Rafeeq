@@ -8,19 +8,13 @@
   "src/AdminDesk.jsx": 5,
   "src/AdminRadar.jsx": 2,
   "src/components/Vault.jsx": 4,
-  "src/components/DataBackupCard.jsx": 1,
-  "src/utils/askConfirm.js": 1,
-  "src/utils/vaultWipeGuard.js": 1,
   "src/admin/AdminAppContent.jsx": 3,
   "src/admin/AdminAudio.jsx": 3,
   "src/admin/AdminCardsStudio.jsx": 1,
-  "src/admin/AdminCatalogImport.jsx": 1,
   "src/admin/AdminGrowth.jsx": 3,
-  "src/admin/AdminLiveSettings.jsx": 1,
   "src/admin/AdminOverview.jsx": 2,
   "src/admin/AdminPrayerCard.jsx": 2,
   "src/admin/AdminProducts.jsx": 7,
-  "src/admin/AdminProfileAssets.jsx": 1,
   "src/admin/AdminRewards.jsx": 1,
   "src/admin/AdminSchools.jsx": 3,
   "src/admin/AdminServices.jsx": 3,
@@ -31,6 +25,5 @@
   "src/admin/VaultAlertSettings.jsx": 1,
   "src/admin/WebsiteFaqEditor.jsx": 1,
   "src/admin/useAdminDraftProtection.js": 1,
-  "src/admin/confirmAction.jsx": 4,
-  "src/admin/confirmHost.js": 3
+  "src/admin/confirmHost.js": 1
 }
