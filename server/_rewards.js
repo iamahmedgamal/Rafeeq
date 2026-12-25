@@ -69,6 +69,9 @@ export function normalizeReward(value) {
   return { seasonStart,seasonEnd,title,titleEn:typeof value.titleEn==='string'?value.titleEn.trim().slice(0,80):'',kind:value.kind,target:value.target,enabled:value.enabled===true,...Object.fromEntries(Object.keys(bounds).map(key=>[key,value[key]])) }
 }
 
+// Public quote is tied to the normalized terms, not the redeemed counter; CAS below still protects stock and balance.
+export const rewardQuoteRevision=value=>{const terms=normalizeReward(value);return terms?hash(JSON.stringify(terms)):null}
+
 export const rewardRevisionMatches=(body,current)=>!Object.hasOwn(body,'expectedRevision')||body.expectedRevision===(current?.updateTime||null)
 
 export async function handleRewards({req,res,action,user,base,root,headers,now,secret}) {
@@ -104,10 +107,10 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
   if(action==='points_store'){
     const [catalog,balance,prefs]=await Promise.all([query('','rewardsCatalog','updatedAt',100),read('pointsBalances/'+user.uid),read('leaderboardPreferences/'+user.uid)])
     const data=fromFsDoc(balance||{})
-    return res.status(200).json({ok:true,rewards:catalog.filter(row=>row.enabled&&rewardInSeason(row,now)&&normalizeReward(row)).map(({id,...row})=>({id,...normalizeReward(row)})),balance:Math.max(0,data.balance||0),xp:Math.max(0,data.reputationXp||0),visible:fromFsDoc(prefs||{}).visible===true})
+    return res.status(200).json({ok:true,rewards:catalog.filter(row=>row.enabled&&rewardInSeason(row,now)&&normalizeReward(row)).map(({id,...row})=>({id,...normalizeReward(row),revision:rewardQuoteRevision(row)})),balance:Math.max(0,data.balance||0),xp:Math.max(0,data.reputationXp||0),visible:fromFsDoc(prefs||{}).visible===true})
   }
   if(action==='points_redeem'){
-    const {rewardId,requestId}=req.body||{}
+    const {rewardId,requestId,expectedCost,expectedRevision}=req.body||{}
     if(!isSafeId(rewardId)||!isSafeId(requestId))return error(400,'طلب الاستبدال غير صالح.')
     const receiptPath='rewardRedemptions/'+hash(user.uid+'|'+requestId)
     const retry=async()=>{
@@ -117,12 +120,21 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
     const result=receipt=>res.status(200).json({ok:true,expiresAt:receipt.expiresAt})
     const existing=await retry()
     if(existing)return result(existing)
+    // A retry of an already committed request is returned above, even after a catalog change. New requests need explicit consent.
+    const rejectQuote=(code,message)=>res.status(409).json({error:message,code})
+    if(!Number.isInteger(expectedCost)||expectedCost<1||typeof expectedRevision!=='string'||!/^[a-f0-9]{64}$/.test(expectedRevision)){
+      return rejectQuote('reward_quote_required','حدّث التطبيق أو المتجر لتأكيد تكلفة المكافأة قبل الاستبدال. مفيش نقاط اتخصمت.')
+    }
     const [balance,reward,grant]=await Promise.all([read('pointsBalances/'+user.uid),read('rewardsCatalog/'+rewardId),read(`rewardGrants/${user.uid}/items/${rewardId}`)])
+    const currentTerms=fromFsDoc(reward||{})
+    if(expectedCost!==currentTerms.cost||expectedRevision!==rewardQuoteRevision(currentTerms)){
+      return rejectQuote('reward_quote_changed','سعر المكافأة أو شروطها اتغيّروا. مفيش نقاط اتخصمت. راجع العرض الجديد وأكّد من جديد.')
+    }
     const plan=redemptionWrites({root,uid:user.uid,balance,reward,grant,requestId,now})
     if(plan.error)return error(409,plan.error)
     if(await commit(plan.writes))return result(plan)
     const repeated=await retry()
-    return repeated?result(repeated):error(409,'الرصيد أو المكافأة اتغيّروا. حدّث المتجر وحاول تاني.')
+    return repeated?result(repeated):rejectQuote('reward_quote_changed','الرصيد أو المكافأة اتغيّروا. حدّث المتجر وأكّد من جديد.')
   }
   if(['points_knowledge_stage','points_knowledge_publish','points_knowledge_reject'].includes(action)){
     const staging=action==='points_knowledge_stage'

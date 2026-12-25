@@ -114,6 +114,8 @@ const TEXTS = {
   // Community write paths: each of these answers "nothing was saved", which is the part a person needs to know.
   community_state_unconfirmed: { ar: 'تعذر تأكيد حالة المجتمع.', en: 'Could not confirm the community state.' },
   post_publish_failed: { ar: 'تعذر نشر المشاركة، حاول مرة أخرى.', en: 'The post could not be published. Try again.' },
+  reward_quote_required: { ar: 'حدّث التطبيق أو المتجر لتأكيد تكلفة المكافأة قبل الاستبدال. مفيش نقاط اتخصمت.', en: 'Update the app or store to confirm the reward cost before redeeming. No points were deducted.' },
+  reward_quote_changed: { ar: 'السعر أو شروط المكافأة اتغيّروا. راجع العرض الجديد وأكّد من جديد.', en: 'The price or reward terms changed. Review the new offer and confirm again.' },
   reward_policy_invalid: { ar: 'سياسة المكافآت غير صالحة. مفيش تغيير اتحفظ.', en: 'The rewards policy is not valid. Nothing was saved.' },
   member_posts_unread: { ar: 'تعذّر التأكد إن الملف له منشورات. مفيش حذف.', en: 'Could not check whether the profile has posts, so nothing was deleted.' },
   member_profile_unconfirmed: { ar: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.', en: "Could not confirm the member's details. Nothing was saved." },
