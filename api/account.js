@@ -12,6 +12,7 @@ import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
 import { handleStatsSnapshot, handleStatsSummary } from '../server/_statsSnapshot.js'
 import { handleAndroidRelease } from '../server/_androidRelease.js'
+import { createGithubReleases, handleGithubReleases } from '../server/_githubReleases.js'
 import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handlePublishPacks, handlePackPreview, handleAppUpdate, handleSiteSettings } from '../server/_packs.js'
 import { handleHijriMonths } from '../server/_hijriMonthsApi.js'
 import { handleNotificationTemplates } from '../server/_notificationTemplatesApi.js'
@@ -356,9 +357,13 @@ return async function handler(req, res) {
   // built here, above its first use - reading it from the block below threw a ReferenceError and the endpoint answered
   // 500 to every device, which is worse than the 503 it replaced.
   const releaseAccess = packAccess(serviceAccount, accessToken)
+  const githubReleases = createGithubReleases({ fetcher, now: () => nowFn().getTime() })
   // ?refresh=1 asks for a synchronous lookup instead of the stored copy. The endpoint honours it only when the copy is
   // older than ten minutes, so it cannot be used to hammer GitHub (24 Dec 2026).
   if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, releaseAccess || {}, { force: req.query?.refresh === '1' })
+  // The dashboard's release card reads the GitHub list through here, not from the browser: an unauthenticated
+  // api.github.com budget is 60 an hour per IP and every visit spent two (25 Dec 2026).
+  if (req.method === 'GET' && req.query?.action === 'github_releases') return handleGithubReleases(githubReleases)(req, res)
   // The uid lookup for the deletion review: counts only, admin key only, an audit row on every call.
   if (req.method === 'GET' && req.query?.action === 'account_admin_lookup') return createAccountAdminHandler({ fetcher, serviceAccount, accessToken, cronSecret, nowFn })(req, res)
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)

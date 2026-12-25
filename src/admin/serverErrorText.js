@@ -119,6 +119,7 @@ const TEXTS = {
   subscription_unconfirmed: { ar: 'تعذر تأكيد الاشتراك الحالي.', en: 'Could not confirm the current subscription.' },
   review_state_unconfirmed: { ar: 'تعذر تأكيد حالة المراجعة. مفيش تغيير اتحفظ.', en: 'Could not confirm the review state. Nothing was saved.' },
   notifications_unread: { ar: 'تعذر قراءة الإشعارات.', en: 'Could not read the notifications.' },
+  github_releases_unavailable: { ar: 'تعذر قراءة قائمة إصدارات GitHub.', en: 'Could not read the GitHub release list.' },
   // Promo and subscription reads: a screen that cannot read the current state must not look like a refusal.
   pending_subscriptions_unread: { ar: 'تعذر قراءة الاشتراكات المعلقة.', en: 'Could not read the pending subscriptions.' },
   purchase_record_unread: { ar: 'تعذر قراءة سجل الشراء.', en: 'Could not read the purchase record.' },

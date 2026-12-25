@@ -129,7 +129,10 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         setAndroidRelease(null);setDownloads({state:'loading',value:null})
         const [releaseResult,downloadResult]=await Promise.all([
           readAdminSource(async()=>{const response=await fetch(apiUrl('/api/account?action=android_release'));if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
-          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100');if(!response.ok)throw {status:response.status};const list=await response.json();return {sum:apkDownloadsSince(list,LAUNCH_DOWNLOAD_CUTOFF_MS),tags:list.map(row=>String(row?.tag_name||'').replace(/^v/,'')).filter(Boolean),published:latestPublishedRelease(list),newest:newestBuildTag(list)}})
+          // The list comes from our own function, which holds the token and lets the edge keep the answer for ten
+          // minutes. Read straight from the browser it spent an unauthenticated GitHub budget of 60 an hour per IP,
+          // and a night of pushes emptied it (25 Dec 2026).
+          readAdminSource(async()=>{const response=await fetch(apiUrl('/api/account?action=github_releases'));if(!response.ok)throw {status:response.status};const body=await response.json();const list=Array.isArray(body?.releases)?body.releases:null;if(!list)throw {code:'invalid-response'};return {sum:apkDownloadsSince(list,LAUNCH_DOWNLOAD_CUTOFF_MS),tags:list.map(row=>String(row?.tag_name||'').replace(/^v/,'')).filter(Boolean),published:latestPublishedRelease(list),newest:newestBuildTag(list)}})
         ])
         // The published-release read can come back empty for reasons that are not "no release": a rate-limited or
         // offline request, a timeout, an unexpected body. Read the stored record as well in that case, from our own
