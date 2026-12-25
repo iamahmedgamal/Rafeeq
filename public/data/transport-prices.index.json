@@ -679,8 +679,8 @@
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 470,
-     "total": 470,
+     "rows": 485,
+     "total": 485,
      "origins": [
       {
        "origin": "المطار",
@@ -1024,6 +1024,20 @@
        "rows": 6,
        "operator": "Go Bus",
        "sha256": "d09acb95b743ced85a6773a9fbf4f21e522fc61ab1d7efb8ff16b651f22e3e4c"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-1226-go-bus-09.json",
+       "rows": 14,
+       "operator": "Go Bus",
+       "sha256": "42b0e3be7387530abd2e342da1982b89ac80874dfe43985b7376e0daa09c273c"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-1226-go-bus-10.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "52db4e58bbc1ab3281a0eb2bb7eb8c646117d1862ffb558aba6a604e5b7af8d5"
       }
      ]
     }
@@ -1359,7 +1373,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 65,
+     "rows": 80,
      "at": "2026-12-25T03:54:18.545Z",
      "done": false
     }
@@ -1904,7 +1918,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1140,
+  "total": 1155,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -2552,8 +2566,8 @@
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 470,
-    "total": 470,
+    "rows": 485,
+    "total": 485,
     "origins": [
      {
       "origin": "المطار",
@@ -2897,6 +2911,20 @@
       "rows": 6,
       "operator": "Go Bus",
       "sha256": "d09acb95b743ced85a6773a9fbf4f21e522fc61ab1d7efb8ff16b651f22e3e4c"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-1226-go-bus-09.json",
+      "rows": 14,
+      "operator": "Go Bus",
+      "sha256": "42b0e3be7387530abd2e342da1982b89ac80874dfe43985b7376e0daa09c273c"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-1226-go-bus-10.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "52db4e58bbc1ab3281a0eb2bb7eb8c646117d1862ffb558aba6a604e5b7af8d5"
      }
     ]
    }
