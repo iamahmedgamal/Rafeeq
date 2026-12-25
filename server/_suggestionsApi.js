@@ -19,7 +19,7 @@ export async function handleSuggestions(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
-  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+  if (!sa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
 
   const path = `projects/${sa.project_id}/databases/(default)/documents`
   const base = `https://firestore.googleapis.com/v1/${path}`

@@ -14,10 +14,6 @@ const TEXTS = {
   preview_readonly: { ar: 'النسخة دي للقراءة بس', en: 'This build is read-only' },
   filter_review_required: { ar: 'المشاركة محتاجة مراجعة قبل ما تظهر', en: 'This post needs review before it appears' },
   http_error: { ar: 'الطلب ما نجحش', en: 'The request failed' },
-  // 25 Dec 2026: the generic 500 now carries a code. It was prose only, so an English screen had nothing to translate
-  // and the person read a server sentence in an English interface (or a bare generic line).
-  server_error: { ar: 'حصل خطأ في الخادم، حاول مرة أخرى', en: 'Something went wrong on the server. Try again.' },
-  sync_schools_failed: { ar: 'المزامنة ما كملتش، جرّب تاني.', en: 'The sync did not finish. Try again.' },
   // 25 Dec 2026: a suggestion has a ceiling per member and a ceiling for the queue. Both answer with a code so the
   // English screen says what happened instead of a silent failure.
   product_suggest_daily_limit: { ar: 'وصلت للحد اليومي من اقتراح المنتجات (١٠ في اليوم). جرّب تاني بكرة.', en: 'You have reached the daily limit of product suggestions (10 a day). Try again tomorrow.' },
@@ -59,6 +55,46 @@ const TEXTS = {
   // 24 Dec 2026: creating a family answered with the upstream Firestore text, which can name a document path or a
   // field. The client gets this sentence; the upstream text stays in the log.
   family_create_failed: { ar: 'تعذر إنشاء الأسرة. جرّب تاني.', en: 'Could not create the family. Try again.' },
+  // 25 Dec 2026: codes api/ and server/ were already sending with no entry here. A code with no translation reaches
+  // the screen as the generic line, so a refusal looked like a broken request in English. Every code the server sends
+  // now has both languages (guarded by tests/serverErrorCodesAreTranslated20261217.test.mjs).
+  server_error: { ar: 'حصل خطأ في الخادم، حاول مرة أخرى', en: 'Something went wrong on the server. Try again.' },
+  already_promoted: { ar: 'الخط اتنشر قبل كده.', en: 'This line has already been promoted.' },
+  already_reported: { ar: 'بلّغت عن الخط ده قبل كده.', en: 'You already reported this line.' },
+  already_voted: { ar: 'سجّلت تأكيدك على الإصدار ده قبل كده.', en: 'You already confirmed this version.' },
+  asset_reward_unconfirmed: { ar: 'مقدرناش نتأكد إن مكافأة الأصل سارية. مفيش حاجة اتغيرت، جرّب تاني.', en: 'We could not confirm the item reward is active. Nothing changed; try again.' },
+  asset_unpublished_or_pro: { ar: 'الأصل مش منشور أو محتاج اشتراك ساري.', en: 'This item is unpublished or needs an active subscription.' },
+  author_deleted: { ar: 'العضو مسح المحتوى ده بنفسه.', en: 'The member deleted this content themselves.' },
+  avatar_not_allowed: { ar: 'الصورة الرمزية محتاجة صلاحية أو مكافأة سارية.', en: 'This avatar needs a permission or an active reward.' },
+  avatar_unpublished: { ar: 'الصورة الرمزية مش منشورة.', en: 'This avatar is unpublished.' },
+  background_invalid: { ar: 'الخلفية غير صالحة.', en: 'That background is not valid.' },
+  commit_refused: { ar: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش حاجة اتغيرت.', en: 'The file changed or the save did not complete. Nothing was changed.' },
+  conflict: { ar: 'حصل تعارض لحظي مع تحديث تاني على الخط. جرّب تاني.', en: 'Someone else updated this line at the same moment. Try again.' },
+  counters_moved: { ar: 'الأرقام اتغيّرت من حد تاني. حمّل الصفحة تاني وجرّب.', en: 'Someone else changed the numbers. Reload and try again.' },
+  daily_gold_unavailable: { ar: 'أسعار الذهب مش متاحة دلوقتي.', en: 'Gold prices are not available right now.' },
+  display_name_length: { ar: 'اسم العرض لازم يكون من ١ لـ٤٠ حرف.', en: 'A display name must be 1 to 40 characters.' },
+  duplicate_line: { ar: 'الخط ده موجود بالفعل.', en: 'This line already exists.' },
+  family_frozen: { ar: 'الحساب العائلي متوقف دلوقتي.', en: 'The family account is frozen right now.' },
+  frame_not_allowed: { ar: 'الإطار محتاج صلاحية أو مكافأة سارية.', en: 'This frame needs a permission or an active reward.' },
+  fx_unavailable: { ar: 'أسعار العملات مش متاحة دلوقتي.', en: 'Exchange rates are not available right now.' },
+  gold_unavailable: { ar: 'أسعار الذهب مش متاحة دلوقتي.', en: 'Gold prices are not available right now.' },
+  invalid_date: { ar: 'التاريخ غير صالح.', en: 'That date is not valid.' },
+  login_required: { ar: 'سجّل الدخول بحساب مصرّح له.', en: 'Sign in with a verified account.' },
+  method_not_allowed: { ar: 'نوع الطلب ده مش مسموح.', en: 'This request method is not allowed.' },
+  name_not_allowed: { ar: 'الاسم أو اليوزرنيم مش مسموح.', en: 'That name or username is not allowed.' },
+  not_verified: { ar: 'حسابك مش متأكد منه عشان تعمل ده.', en: 'Your account is not verified for this.' },
+  packs_write_failed: { ar: 'ما قدرناش نحفظ الحزمة. جرّب تاني.', en: 'We could not save the pack. Try again.' },
+  price_subscriptions_unavailable: { ar: 'تنبيهات الأسعار مش متاحة دلوقتي.', en: 'Price alerts are not available right now.' },
+  profile_changed: { ar: 'الاسم أو بيانات الحساب اتغيّرت. حمّل الصفحة تاني وجرّب.', en: 'Your name or account details changed. Reload and try again.' },
+  profile_unconfirmed: { ar: 'ما قدرناش نتأكد من الملف. جرّب تاني.', en: 'We could not confirm the profile. Try again.' },
+  radio_unavailable: { ar: 'الراديو مش متاح دلوقتي.', en: 'The radio is not available right now.' },
+  rate_limited: { ar: 'طلبات كتير في وقت قصير. استنى شوية.', en: 'Too many requests in a short time. Wait a moment.' },
+  reward_grants_unavailable: { ar: 'المكافآت مش متاحة دلوقتي.', en: 'Rewards are not available right now.' },
+  self_points: { ar: 'مينفعش تعدّل النقاط أو الشارات بتاعة حسابك.', en: 'You cannot change your own points or badges.' },
+  store_unavailable: { ar: 'بيانات المتجر مش متاحة دلوقتي.', en: 'The store data is not available right now.' },
+  username_length: { ar: 'طول اليوزرنيم مش مسموح.', en: 'That username length is not allowed.' },
+  username_reserved: { ar: 'اليوزرنيم ده محجوز.', en: 'That username is reserved.' },
+  sync_schools_failed: { ar: 'المزامنة ما كملتش، جرّب تاني.', en: 'The sync did not finish. Try again.' },
 }
 
 // fallbackText is what an older server sent as `error`. It is used only when the Arabic interface is showing: an

@@ -24,9 +24,19 @@ test('the server text is still shown to an Arabic screen', () => {
   assert.ok(!ARABIC.test(serverErrorText('en', undefined, 'نص قديم')))
 })
 
-test('every code api/account.js sends has a translation', () => {
-  const src = read('api/account.js')
-  const sent = new Set([...src.matchAll(/code: '([a-z0-9_]+)'/g)].map(m => m[1]))
+// 25 Dec 2026: the guard read api/account.js only, so 29 codes the rest of the server sent had no entry at all and
+// reached an English screen as the generic line. It now reads every file in api/ and server/. A literal that is the
+// start of a concatenation ('cron_' + reason) is skipped: the finished code is what the client receives, and those
+// (cron_header_missing, cron_secret_mismatch) are in the map.
+test('every code the server sends has a translation', () => {
+  const files = [...fs.readdirSync(new URL('../api/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => 'api/' + f),
+    ...fs.readdirSync(new URL('../server/', import.meta.url)).filter(f => f.endsWith('.js')).map(f => 'server/' + f)]
+  const sent = new Set()
+  for (const f of files) {
+    const src = read(f)
+    for (const m of src.matchAll(/(?<![A-Za-z_])code:\s*'([a-z][a-z0-9_]*)'(\s*\+)?/g)) if (!m[2]) sent.add(m[1])
+  }
+  assert.ok(sent.size > 50, 'the scan found too few codes to trust: ' + sent.size)
   const missing = [...sent].filter(c => !SERVER_ERROR_CODES.includes(c))
   assert.deepEqual(missing, [], 'codes sent with no translation: ' + missing.join(', '))
 })

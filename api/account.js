@@ -364,7 +364,7 @@ return async function handler(req, res) {
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
   if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update', 'site_settings'].includes(req.query?.action)) {
     const access = packAccess(serviceAccount, accessToken)
-    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    if (!access) return res.status(503).json({ error: 'service_unavailable', code: 'service_unavailable' })
     if (req.query.action === 'pack_manifest') return handlePackManifest(req, res, access)
     if (req.query.action === 'pack') return handlePack(req, res, access)
     if (req.query.action === 'app_update') return handleAppUpdate(req, res, access)
@@ -383,12 +383,12 @@ return async function handler(req, res) {
   if (req.body?.action === 'publish_settings') return handlePublishedSettings(req, res)
   if (req.body?.action === 'pack_preview') {
     const access = packAccess(serviceAccount, accessToken)
-    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    if (!access) return res.status(503).json({ error: 'service_unavailable', code: 'service_unavailable' })
     return handlePackPreview(req, res, access)
   }
   if (req.body?.action === 'publish_packs') {
     const access = packAccess(serviceAccount, accessToken)
-    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    if (!access) return res.status(503).json({ error: 'service_unavailable', code: 'service_unavailable' })
     return handlePublishPacks(req, res, access)
   }
   if (req.body?.action === 'auth_directory') return handleAuthDirectory(req, res)
@@ -404,7 +404,7 @@ return async function handler(req, res) {
   if (!QUEUE_ACTIONS.includes(action)) return res.status(400).json({ error: 'Unknown action', code: 'unknown_action' })
   if (['request_deletion', 'delete_account'].includes(action) && req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action', code: 'confirmation_required' })
   const sa = serviceAccount()
-  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured', code: 'service_unavailable' })
+  if (!sa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
   let user = null
   if (['request_deletion', 'delete_account', 'deletion_status', 'cancel_deletion'].includes(action)) {
     user = await verifyToken(req)

@@ -378,7 +378,7 @@ export default async function handler(req, res) {
   if (!SYNC_ACTIONS.includes(action)) return res.status(400).json({ error: 'Unknown action' })
 
   const sa = getServiceAccount()
-  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+  if (!sa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
 
   const base = firestoreBase(sa)
   let accessToken

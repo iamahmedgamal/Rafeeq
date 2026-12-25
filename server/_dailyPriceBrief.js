@@ -78,5 +78,5 @@ export async function handleDailyGoldCron(req,res){
   }
   // truncated:true means more opted-in users remain; they are served on the next runs, in rotation, not skipped forever.
   return res.status(200).json({...report,truncated,rotating:truncated||Boolean(current)})
- }catch{return res.status(503).json({error:'daily_gold_unavailable'})}
+ }catch{return res.status(503).json({error:'daily_gold_unavailable', code:'daily_gold_unavailable'})}
 }
