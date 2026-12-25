@@ -679,8 +679,8 @@
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 485,
-     "total": 485,
+     "rows": 491,
+     "total": 491,
      "origins": [
       {
        "origin": "المطار",
@@ -1038,6 +1038,20 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "52db4e58bbc1ab3281a0eb2bb7eb8c646117d1862ffb558aba6a604e5b7af8d5"
+      },
+      {
+       "origin": "سفاجا",
+       "file": "bus-1226-go-bus-11.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "1f2d3b3be52702a234692531762bb0904479458806395c285e7f60e054b7dcfe"
+      },
+      {
+       "origin": "بورتو ساوث بيتش",
+       "file": "bus-1226-go-bus-12.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "0ca1e688f33db4f628f7d89872cfc01332989f2648f74584f404a4adfb689bc8"
       }
      ]
     }
@@ -1373,7 +1387,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 80,
+     "rows": 86,
      "at": "2026-12-25T03:54:18.545Z",
      "done": false
     }
@@ -1918,7 +1932,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1155,
+  "total": 1161,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -2566,8 +2580,8 @@
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 485,
-    "total": 485,
+    "rows": 491,
+    "total": 491,
     "origins": [
      {
       "origin": "المطار",
@@ -2925,6 +2939,20 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "52db4e58bbc1ab3281a0eb2bb7eb8c646117d1862ffb558aba6a604e5b7af8d5"
+     },
+     {
+      "origin": "سفاجا",
+      "file": "bus-1226-go-bus-11.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "1f2d3b3be52702a234692531762bb0904479458806395c285e7f60e054b7dcfe"
+     },
+     {
+      "origin": "بورتو ساوث بيتش",
+      "file": "bus-1226-go-bus-12.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "0ca1e688f33db4f628f7d89872cfc01332989f2648f74584f404a4adfb689bc8"
      }
     ]
    }
