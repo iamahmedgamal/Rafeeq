@@ -1,0 +1,47 @@
+[
+  {
+    "file": "src/App.jsx",
+    "line": 1490,
+    "text": "بينعرض آخر",
+    "kind": "jsx-text",
+    "count": 2,
+    "bucket": "intentional",
+    "reason": "Arabic branch of a lang === \"en\" conditional"
+  },
+  {
+    "file": "src/App.jsx",
+    "line": 1490,
+    "text": "رد بس، والردود الأقدم من كده مش ظاهرة هنا.",
+    "kind": "jsx-text",
+    "count": 1,
+    "bucket": "intentional",
+    "reason": "Arabic branch of a lang === \"en\" conditional"
+  },
+  {
+    "file": "src/App.jsx",
+    "line": 1525,
+    "text": "تذاكر بس، والأقدم من كده مش ظاهر هنا.",
+    "kind": "jsx-text",
+    "count": 1,
+    "bucket": "intentional",
+    "reason": "Arabic branch of a lang === \"en\" conditional"
+  },
+  {
+    "file": "src/App.jsx",
+    "line": 2188,
+    "text": "رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.",
+    "kind": "jsx-text",
+    "count": 1,
+    "bucket": "intentional",
+    "reason": "Arabic branch of a lang === \"en\" conditional"
+  },
+  {
+    "file": "src/App.jsx",
+    "line": 2320,
+    "text": "إغلاق",
+    "kind": "attribute",
+    "count": 1,
+    "bucket": "intentional",
+    "reason": "Arabic branch of a lang === \"en\" conditional"
+  }
+]

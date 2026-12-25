@@ -95,7 +95,7 @@ export const ADMIN_EN_STAFF_PRICES = {
   'ده مالك أساسي أصلًا، وسلطته مش من منحة فمش بتتغيّر من هنا.': 'This is already a root owner, and their authority is not from a grant, so it does not change from here.',
   'سبب المنحة': 'Grant reason',
   'سبب المنحة (بيتسجل في السجل)': 'Grant reason (recorded in the log)',
-  'شغالة': 'Active',
+  'شغالة': 'Running',
   'قائمة المنح ما اتقرأتش. اللي معروض مش دليل على إن مفيش منح.': 'The grants list was not read. What is shown is not proof there are no grants.',
   'مفيش أحداث في السجل.': 'No events in the log.',
   'مفيش منح مسجلة. السلطة دلوقتي للأساسيين بس.': 'No grants recorded. Authority is with root owners only now.',

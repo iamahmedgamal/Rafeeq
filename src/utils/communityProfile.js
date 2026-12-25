@@ -109,7 +109,7 @@ export const GENDERS = [
 
 export const TIERS = [
   { id: 'new', min: 0, label: 'عضو جديد', en: 'New', bg: 'bg-slate-100 dark:bg-slate-700', text: 'text-slate-700 dark:text-slate-200' },
-  { id: 'active', min: 25, label: 'مشارك', en: 'Active', bg: 'bg-emerald/15', text: 'text-brand dark:text-mint' },
+  { id: 'active', min: 25, label: 'مشارك', en: 'Member', bg: 'bg-emerald/15', text: 'text-brand dark:text-mint' },
   { id: 'guide', min: 75, label: 'مساهم', en: 'Guide', bg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-800 dark:text-purple-200' },
   { id: 'expert', min: 200, label: 'مرشد', en: 'Expert', bg: 'bg-amber-100 dark:bg-amber-900/40', text: 'text-amber-900 dark:text-amber-200' },
   { id: 'ambassador', min: 500, label: 'قدوة', en: 'Ambassador', bg: 'bg-nile dark:bg-brass', text: 'text-brass dark:text-nile' }

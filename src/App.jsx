@@ -1589,7 +1589,7 @@ function Tour({onClose}){
   const tx=uiTextMap(usePublishedConfig('appContent',normalizeAppContent))
   return <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5">
     <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-night-2">
-      <p className="mb-1 text-xs font-bold text-emerald">{englishUiText("جولة سريعة (الخطوة")}{" "}{step+1}{" "}{englishUiText("من")}{" "}{TOUR_STEPS.length})</p>
+      <p className="mb-1 text-xs font-bold text-emerald">{englishUiText("جولة سريعة")}{" ("}{englishUiText("الخطوة")}{" "}{step+1}{" "}{englishUiText("من")}{" "}{TOUR_STEPS.length}{")"}</p>
       <h3 className="mb-2 text-lg font-bold">{cur.t}</h3>
       <p className="mb-5 text-sm leading-7 text-slate-600 dark:text-slate-300">{cur.d}</p>
       <div className="flex items-center justify-between gap-2">

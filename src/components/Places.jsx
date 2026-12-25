@@ -98,7 +98,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
     </div>
     {locErr&&<div role="status" className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p>{locErr}</p><button type="button" onClick={locate} className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-3 text-xs font-bold text-white">{trEn('حاول تاني', lang)}</button></div>}
     {nearest&&<div className="flex flex-col items-stretch gap-2 rounded-xl border border-emerald/40 sm:flex-row sm:items-center sm:justify-between bg-emerald/10 p-2.5 text-xs">
-      <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)}{" "}{englishUiText("كم خط مستقيم تقريبًا)", lang)}</p><p className="text-slate-600 dark:text-slate-300">{placeHoursText(nearest.p)}</p></div>
+      <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)}{" "}{englishUiText("كم خط مستقيم تقريبًا", lang)})</p><p className="text-slate-600 dark:text-slate-300">{placeHoursText(nearest.p)}</p></div>
       {resolveLocationDisplay(nearest.p).mapMode==='pin'&&placeMapUrl(nearest.p)&&<a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{tx('places-route')}</a>}
     </div>}
     {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?tx('places-hide-branches'):officesToggleLabel(filteredList.length,list.length)}</button>}

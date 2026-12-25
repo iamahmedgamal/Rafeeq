@@ -307,7 +307,14 @@ export const EN_COMMUNITY = {
   "مساهم": "Guide",
   "مستخدم رفيق": "Rafeeq user",
   "مستكشف": "Explorer",
-  "مشارك": "Active",
+  // «مشارك» is the community rank, «نشط» is the active account: one word each. The app carries the same change
+  // (Rafeeq-native a1990038).
+  "مشارك": "Member",
+  // The four in-progress lines the app's own sheets render; the web screens word them differently, so they had no
+  // entry here and the native side read Arabic in English (25 Dec 2026).
+  "جارٍ الحذف…": "Deleting…",
+  "جارٍ النشر...": "Publishing…",
+  "جارٍ الإرسال…": "Sending…",
   "مشاركات": "Posts",
   "مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.": "Health posts are personal experiences. Keep health data and anything that identifies people private.",
   "مشاركة": "Post",

@@ -61,7 +61,7 @@ export const ADMIN_EN_CARDS = {
   "التاريخ ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.": "History did not load. Previous results and cursor are kept; try again.",
   "· الحالية": "· current",
   "المعرّف الخام": "Raw ID",
-  "استرجاع": "Restore",
+  "استرجاع": "Revert",
   "جاري تحميل الاستوديو من الخادم…": "Loading the studio from the server…",
   "تأكيد حفظ الإصدار": "Confirm saving version",
   "الاسترجاع يستبدل إعدادات الاستوديو والبطاقات كإصدار جديد، ويلغي المسودة المفتوحة عند نجاحه. سجل الإصدارات مش بيتحذف.": "Restoring replaces the studio settings and cards as a new version, and discards the open draft if it succeeds. Version history is not deleted.",

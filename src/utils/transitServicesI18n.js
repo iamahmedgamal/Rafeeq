@@ -7,7 +7,7 @@
 // Entries: 1046 (generated from one source for both surfaces).
 // Native mirror: i18n/TransitServicesChrome.kt.
 export const EN_TRANSIT_SERVICES_CHROME = {
-  "إعادة المحاولة": "Try again",
+  "إعادة المحاولة": "Retry",
   "آخر قراية للأسعار دي كانت قبل {hours} ساعة، فالأرقام مش النهاردة. راجعها قبل ما تعتمد عليها.": "These prices were last read {hours} hours ago, so the numbers are not today\u2019s. Check them before you rely on them.",
   "{to}: {fare} ج.م لراكب واحد، قيام {dep}": "{to}: EGP {fare} per passenger, departure {dep}",
   "بحث موقع الحجز الرسمي ليوم {travelDate} (اتقرا {readOn}) لكل وجهة لوحدها من نقطة القيام المعروفة: {parts}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.": "The official booking site was searched for {travelDate} (read {readOn}), each destination on its own from the known departure point: {parts}. An empty result is not proof the line is suspended, and the price is one day's sample.",
@@ -163,7 +163,7 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "احجز في موقع الشركة": "Book on the company's site",
   "احجز من موقع الشركة ↗": "Book on the company's website ↗",
   "احسب تكلفة مشوارك": "Calculate your trip cost",
-  "اختار": "Pick",
+  "اختار": "Choose",
   "اختار الشركة والمحطتين واليوم، واقرأ الرحلات والأسعار والمقاعد من موقع الشركة نفسه وقت ما تطلبها.": "Choose the company, the two stations and the day, and read trips, prices and seats from the company's own website when you ask for them.",
   "اختار المحافظة": "Choose the governorate",
   "اختار المركز": "Choose the district",

@@ -47,7 +47,7 @@ export const ADMIN_EN_COMMUNITY = {
   "قائد ملهم Pro": "Inspiring leader Pro",
   "صانع أثر Pro": "Impact maker Pro",
   "عضو جديد": "New member",
-  "مشارك": "Active",
+  "مشارك": "Member",
   "مساهم": "Contributor",
   "مرشد": "Guide",
   "قدوة": "Role model",

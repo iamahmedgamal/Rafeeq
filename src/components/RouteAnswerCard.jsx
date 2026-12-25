@@ -53,7 +53,7 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
             <span className="font-bold">{name}</span>
             {' · '}{leg.from} ← {leg.to}
             {' · '}{minutesText(leg.minutes)}
-            {leg.certainty === 'suggestion' && <span className="text-slate-500 dark:text-slate-400">{" "}{englishUiText("· اقتراح مش ميعاد")}</span>}
+            {leg.certainty === 'suggestion' && <span className="text-slate-500 dark:text-slate-400">{" · "}{englishUiText("اقتراح مش ميعاد")}</span>}
           </span>
         </li>
       })}
@@ -67,7 +67,7 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
     {!!alternatives.length && <ul className="mt-2 space-y-1">
       {alternatives.map((alt, i) => <li key={i} className="flex items-start gap-2 text-[12px] leading-6 text-slate-600 dark:text-slate-300">
         <Bus size={14} aria-hidden="true" className="mt-1 shrink-0 text-slate-400" />
-        <span className="min-w-0 break-words">{" "}{englishUiText("بديل ·")}{" "}<span className="font-bold">{alt.line}</span>{alt.from ? ` · ${alt.from} ← ${alt.to}` : ''}
+        <span className="min-w-0 break-words">{" "}{englishUiText("بديل")}{" · "}<span className="font-bold">{alt.line}</span>{alt.from ? ` · ${alt.from} ← ${alt.to}` : ''}
           {Number.isFinite(alt.fare)
             ? <>{' · '}{moneyText(alt.fare)}{alt.scheduleKnown === false && ' · مفيش مواعيد منشورة'}</>
             : <>{' · '}{alt.scheduleKnown === false ? 'مفيش أجرة ولا مواعيد منشورة' : 'الأجرة مش منشورة'}</>}
