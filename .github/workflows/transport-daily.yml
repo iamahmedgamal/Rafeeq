@@ -126,6 +126,9 @@ jobs:
           node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}"
 
       - name: Merge the train set into the index
+        # Runs even when the read ended red: a source that answered only part of its pairs still read real rows, and the
+        # failure is about the pairs it did not get. The check below is what decides whether the result is publishable.
+        if: always()
         # The set, the header, both dated copies and the notes all come from the read's own summary through the repo's
         # own builders; nothing here types a date or a count.
         run: |
@@ -133,11 +136,14 @@ jobs:
           node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}"
 
       - name: Check the snapshot before anything is published
+        id: check
+        if: always()
         # The gate. It verifies every named file against its sha256, every row count, the dates, the two copies of each
         # day, and the window each set claims. A snapshot that fails here is never committed and never published.
         run: node scripts/check-transport-snapshot.mjs --against HEAD
 
       - name: Copy the published days into the app bundle
+        if: always() && steps.check.outcome == 'success'
         # The site and the app read two different copies of the same data. This step was only in transport-refresh.yml,
         # so the nightly path published the index and left the bundle a day behind: on 24 December 2026 the index
         # carried 25 December and the bundle still carried 23 and 24, which made main red on transportPricesAsset.test
@@ -151,6 +157,8 @@ jobs:
 
       - name: Commit the snapshot to the transport-data branch
         id: snapshot
+        # Only a snapshot the gate passed is committed: the red run is about the read, not about publishing a broken set.
+        if: always() && steps.check.outcome == 'success'
         run: |
           set -euo pipefail
           # public/data and the bundle it feeds are committed together: a bundle synced but not committed is a working
@@ -181,7 +189,7 @@ jobs:
         #
         # Nothing is ever forced onto main. A real conflict is the one thing that stops the run: it aborts the rebase,
         # leaves the snapshot on transport-data, and fails loudly.
-        if: steps.snapshot.outputs.changed == 'true'
+        if: always() && steps.check.outcome == 'success' && steps.snapshot.outputs.changed == 'true'
         run: |
           set -euo pipefail
           git fetch origin main
