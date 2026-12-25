@@ -702,9 +702,12 @@ function AdminSession({s}){
         // producing no count at all.
         const namesFromReleases=async()=>{
           try{
-            const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100')
+            // Through our own function, not api.github.com: the browser's unauthenticated budget is 60 an hour per
+            // IP and every home open spent one (25 Dec 2026).
+            const response=await fetch(apiUrl('/api/account?action=github_releases'))
             if(!response.ok)throw {status:response.status}
-            const list=await response.json()
+            const body=await response.json()
+            const list=body?.releases
             if(!Array.isArray(list))throw {code:'invalid-response'}
             const tags=list.map(r=>String(r?.tag_name||'').replace(/^v/,'')).filter(v=>/^\d+(\.\d+)*$/.test(v))
             // Newest first, compared as numbers: 2.10.56 is newer than 2.9.1, which string order gets wrong.
