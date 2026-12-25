@@ -66,6 +66,43 @@ export async function handlePublicProducts(req,res) {
   }catch{return fail(503,'service_unavailable')}
 }
 
+// A suggestion is a queue row anyone signed in can add, and the only limit was one row per (member, day, item): a
+// member who wanted to could fill radarQueue with a hundred different names. Two ceilings, both claimed the same way
+// the AI quota is - a conditional write, so two requests cannot both read the same count and both pass (25 Dec 2026).
+export const SUGGEST_PER_USER_DAILY = 10
+export const SUGGEST_QUEUE_DAILY = 200
+
+async function claimCounter({ base, root, headers, id, cap, code, fetcher }) {
+  const name = `${root}/rateLimits/${id}`
+  const read = await fetcher(`${base}/rateLimits/${encodeURIComponent(id)}`, { headers }).catch(() => null)
+  if (!read || !read.ok) {
+    // A counter that cannot be read is not a free suggestion: the ceiling is unknown, so the answer is a refusal
+    // that says so, not a write nobody counted.
+    if (read && read.status === 404) {
+      const created = await fetcher(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [partialUpdateWrite(name, { count: 1, windowStartMs: Date.now() }, { exists: false })] }) }).catch(() => null)
+      return created && created.ok ? { ok: true } : { ok: false, code: 'product_suggest_limit_unavailable' }
+    }
+    return { ok: false, code: 'product_suggest_limit_unavailable' }
+  }
+  const raw = await read.json().catch(() => null)
+  const used = Number(fromFsDoc(raw || {}).count || 0)
+  if (used >= cap) return { ok: false, code }
+  const write = partialUpdateWrite(name, { count: used + 1, windowStartMs: Date.now() }, raw?.updateTime ? { updateTime: raw.updateTime } : { exists: false })
+  const commit = await fetcher(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [write] }) }).catch(() => null)
+  if (!commit) return { ok: false, code: 'product_suggest_limit_unavailable' }
+  if (!commit.ok) return { ok: false, code: commit.status >= 500 ? 'product_suggest_limit_unavailable' : code }
+  return { ok: true }
+}
+
+// The member's own ceiling first, then the queue's: a full queue refuses everyone, and a member at their ceiling is
+// refused without touching the queue counter.
+export async function claimSuggestQuota({ base, root, headers, uid, day, fetcher = globalThis.fetch, perUser = SUGGEST_PER_USER_DAILY, queue = SUGGEST_QUEUE_DAILY }) {
+  const mine = await claimCounter({ base, root, headers, id: `product_suggest_${uid}_${day}`, cap: perUser, code: 'product_suggest_daily_limit', fetcher })
+  if (!mine.ok) return mine
+  const all = await claimCounter({ base, root, headers, id: `product_suggest_queue_${day}`, cap: queue, code: 'product_suggest_queue_full', fetcher })
+  return all.ok ? { ok: true } : all
+}
+
 export async function handleProducts(req, res) {
   const { action, value, id, revision, suggestionId, cursor } = req.body || {}
   const fail = (status, error) => res.status(status).json({ error })
@@ -143,6 +180,11 @@ export async function handleProducts(req, res) {
       const itemKey = gtin || name.toLowerCase()
       const digest = createHash('sha256').update(JSON.stringify([actor.uid, day, itemKey])).digest('hex')
       const candidate = `product_${digest.slice(0, 32)}`
+      const quota = await claimSuggestQuota({ base, root, headers, uid: actor.uid, day })
+      if (!quota.ok) {
+        // A ceiling that refuses silently reads as a broken button: the screen gets a code it can translate.
+        return res.status(quota.code === 'product_suggest_limit_unavailable' ? 503 : 429).json({ error: quota.code, code: quota.code })
+      }
       const write = partialUpdateWrite(`${root}/radarQueue/${candidate}`, {
         mode:'products', productCandidate:true, status:'pending', title:name, sourceUrl:source,
         gtin, ...(imageUrl?{imageUrl}:{}), productId:value.productId || '', submittedByUid:actor.uid,

@@ -14,6 +14,11 @@ const TEXTS = {
   preview_readonly: { ar: 'النسخة دي للقراءة بس', en: 'This build is read-only' },
   filter_review_required: { ar: 'المشاركة محتاجة مراجعة قبل ما تظهر', en: 'This post needs review before it appears' },
   http_error: { ar: 'الطلب ما نجحش', en: 'The request failed' },
+  // 25 Dec 2026: a suggestion has a ceiling per member and a ceiling for the queue. Both answer with a code so the
+  // English screen says what happened instead of a silent failure.
+  product_suggest_daily_limit: { ar: 'وصلت للحد اليومي من اقتراح المنتجات (١٠ في اليوم). جرّب تاني بكرة.', en: 'You have reached the daily limit of product suggestions (10 a day). Try again tomorrow.' },
+  product_suggest_queue_full: { ar: 'الاقتراحات المستنية المراجعة كتير النهارده. جرّب تاني بكرة.', en: 'The review queue is full for today. Try again tomorrow.' },
+  product_suggest_limit_unavailable: { ar: 'مش قادرين نتأكد من حد الاقتراحات دلوقتي. جرّب تاني بعد شوية.', en: 'We could not check the suggestion limit right now. Try again in a bit.' },
   // 23 Dec 2026: the stop-decision path and the AI run path answer with codes now, so an English dashboard does not
   // print the server's Arabic and the panel says which of the refusals happened.
   stop_id_required: { ar: 'معرّف اقتراح الموقف مطلوب', en: 'A stop suggestion id is required' },
