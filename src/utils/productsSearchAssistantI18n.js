@@ -421,6 +421,12 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "جرّب تاني بعد شوية.": "Try again in a moment.",
   "ملقيناش حاجة اسمها «{q}».": "We found nothing called «{q}».",
   "جرّب كلمة أقصر أو جزء من الاسم.": "Try a shorter word or part of the name.",
+  // 25 Dec 2026: the app carries these and the web dictionary did not (mirror test, main: native is the
+  // reference). The English is copied from the app verbatim.
+  "جارٍ التبليغ…": "Sending…",
+  "جارٍ تجهيز البطاقة…": "Generating card…",
+  "جارٍ قراءة القرارات…": "Loading decisions…",
+  "وصل البلاغ. بيتبعت من حسابك، ومحتواه الباركود ووقت الإبلاغ واسم المنتج اللي على الشاشة.": "Report received. It goes out from your account, and it carries the barcode, the time of the report, and the product name shown on screen.",
 }
 
 export function productsSearchAssistantText(lang, ar, values = {}) {
