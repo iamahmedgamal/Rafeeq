@@ -202,6 +202,9 @@ check('unknown path', missing.status === 404, `HTTP ${missing.status} (a 200 her
 // 5. the transport index the app reads is the one this build committed - the bytes first, then the values, so a
 // failure says what changed (scripts/check-transport-live.mjs has the rule and the reason it compares values too).
 const committedPath = new URL('../public/data/transport-prices.index.json', import.meta.url)
+// Absent from the checkout, the comparison below would be skipped and the check would report nothing about the file
+// it exists to watch: a guard that cannot fail. This says so instead (the deploy-check workflow lists the file).
+check('transport index committed', fs.existsSync(committedPath), 'public/data/transport-prices.index.json is not in this checkout')
 if (fs.existsSync(committedPath)) {
   const servedResponse = await get('/data/transport-prices.index.json')
   const servedText = await servedResponse.text()

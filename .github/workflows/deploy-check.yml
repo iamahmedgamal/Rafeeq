@@ -40,6 +40,11 @@ jobs:
             scripts/check-deploy.mjs
             scripts/check-panel-shell.mjs
             scripts/build-gate.mjs
+            # The transport index the app reads, and the rule that compares it with the served bytes. Left out of this
+            # list, the comparison is skipped silently and the check asks the site nothing about the file it exists to
+            # watch (25 Dec 2026: the guard shipped and the job went red on ERR_MODULE_NOT_FOUND instead).
+            scripts/check-transport-live.mjs
+            public/data/transport-prices.index.json
           sparse-checkout-cone-mode: false
       - name: ask the live site
         run: node scripts/check-deploy.mjs "$GITHUB_SHA" --if-live --wait 240
