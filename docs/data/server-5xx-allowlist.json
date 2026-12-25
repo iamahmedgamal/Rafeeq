@@ -8,9 +8,7 @@
   "server/_androidRelease.js": 1,
   "server/_authDirectory.js": 2,
   "server/_customerExport.js": 2,
-  "server/_hijriMonthsApi.js": 6,
   "server/_notificationTemplatesApi.js": 3,
-  "server/_officesCatalog.js": 9,
   "server/_ownerGrantHandler.js": 1,
   "server/_publishedSettings.js": 2,
   "server/_statsSnapshot.js": 2

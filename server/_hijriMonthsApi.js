@@ -59,7 +59,7 @@ async function watch(req, res, fetchPage) {
   // run's memory is dropped rather than overwriting it.
   await saveWatchState(next, watchState.revision)
   // The month landed and its audit line did not: the run is not complete, and a green answer would say it was.
-  if (auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الفحص تاني عشان يتكتب.', checked: look.checked, reason: look.reason, wrote, conflict })
+  if (auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الفحص تاني عشان يتكتب.', code: 'hijri_audit_missing', checked: look.checked, reason: look.reason, wrote, conflict })
   return res.status(200).json({
     checked: look.checked, reason: look.reason, wrote, conflict, lastRunAt: next.lastRunAt,
     window: look.window ? { open: look.window.open, hy: look.window.hy, hm: look.window.hm, days: look.window.days } : null,
@@ -85,7 +85,7 @@ async function watchToggle(req, res) {
   const enabled = req.body?.enabled
   if (typeof enabled !== 'boolean') return res.status(400).json({ error: 'لازم تحدد تشغيل أو إيقاف.' })
   const watch = await readWatchState()
-  if (!watch.available) return res.status(503).json({ error: 'حالة الفحص مش متاحة حاليًا.' })
+  if (!watch.available) return res.status(503).json({ error: 'حالة الفحص مش متاحة حاليًا.', code: 'hijri_watch_unavailable' })
   const saved = await saveWatchState({ ...watch.state, enabled, enabledBy: staff.email, enabledAt: new Date().toISOString() }, watch.revision)
   if (!saved.ok) return res.status(saved.conflict ? 409 : 503).json({ error: saved.conflict ? 'الحالة اتغيّرت من حد تاني. حدّث الصفحة وجرّب تاني.' : 'الحفظ ما اتأكدش. جرّب تاني.' })
   return res.status(200).json({ ok: true, enabled })
@@ -97,7 +97,7 @@ async function revisionOf(req, res) {
   const staff = await requireStaff(req, 'settings')
   if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
   const months = await readMonthDocument()
-  if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.' })
+  if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.', code: 'hijri_save_unavailable' })
   const watch = await readWatchState()
   return res.status(200).json({
     ok: true,
@@ -113,14 +113,14 @@ async function byHand(req, res) {
   if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
   const { action, hy, hm, start, source = '', baseRevision = null } = req.body || {}
   const months = await readMonthDocument()
-  if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.' })
+  if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.', code: 'hijri_save_unavailable' })
   if (!revisionMatches(months.revision, baseRevision)) return res.status(409).json({ error: 'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل الحفظ.' })
   if (action === 'hijri_month_revert') {
     const reverted = withRevertedMonth(months.rows, hy, hm)
     if (!reverted.changed) return res.status(404).json({ error: 'الشهر ده مش محدد يدويًا.' })
     const saved = await saveMonthRows(reverted.rows, months.revision, { by: staff.email, action: 'hijri_month_reverted' })
     if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
-    if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows, revision: saved.revision || null })
+    if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', code: 'hijri_audit_missing', rows: saved.rows, revision: saved.revision || null })
     return res.status(200).json({ ok: true, rows: saved.rows, updatedAt: saved.updatedAt, revision: saved.revision || null })
   }
   const row = normalizeMonthRow({ hy, hm, start, sourceKind: 'manual', source, confirmedBy: staff.email, confirmedAt: new Date().toISOString() })
@@ -128,7 +128,7 @@ async function byHand(req, res) {
   if (manualRowBlocked(months.rows, row, MAX_ROWS)) return res.status(400).json({ error: 'الشهور المحفوظة كتير. راجع الصفوف القديمة.' })
   const saved = await saveMonthRows(withManualRow(months.rows, row), months.revision, { by: staff.email, action: 'hijri_month_by_hand' })
   if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
-  if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows, revision: saved.revision || null })
+  if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', code: 'hijri_audit_missing', rows: saved.rows, revision: saved.revision || null })
   // A first write leaves the store with a revision; the answer carries it so the screen is not blind afterwards.
   return res.status(200).json({ ok: true, rows: saved.rows, updatedAt: saved.updatedAt, revision: saved.revision || null })
 }

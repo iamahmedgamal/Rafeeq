@@ -173,7 +173,7 @@ export async function handleOfficeCatalog(req, res) {
   try {
     accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
   } catch {
-    return res.status(503).json({ error: 'تعذر تجهيز الوصول لقاعدة البيانات دلوقتي. مفيش تغيير حصل.' })
+    return res.status(503).json({ error: 'تعذر تجهيز الوصول لقاعدة البيانات دلوقتي. مفيش تغيير حصل.', code: 'offices_db_unavailable' })
   }
   const headers = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
   const nowIso = new Date().toISOString()
@@ -192,7 +192,7 @@ export async function handleOfficeCatalog(req, res) {
         syncedBy: String(meta?.syncedBy || '')
       })
     } catch {
-      return res.status(503).json({ error: 'حالة دليل المكاتب ما اتقرأتش. جرّب تاني.' })
+      return res.status(503).json({ error: 'حالة دليل المكاتب ما اتقرأتش. جرّب تاني.', code: 'offices_state_unread' })
     }
   }
 
@@ -219,7 +219,7 @@ export async function handleOfficeCatalog(req, res) {
       })
       return res.status(200).json({ ok: true, entries })
     } catch {
-      return res.status(503).json({ error: 'تاريخ المزامنة ما اتقرأش. جرّب تاني.' })
+      return res.status(503).json({ error: 'تاريخ المزامنة ما اتقرأش. جرّب تاني.', code: 'offices_sync_date_unread' })
     }
   }
 
@@ -235,7 +235,7 @@ export async function handleOfficeCatalog(req, res) {
       deletedIds = state.deleted
       meta = await readDocument(base, headers, COUNT_DOC)
     } catch {
-      return res.status(503).json({ error: 'مش قادر أقرا الحالة الحالية، فمش هكتب عليها من غير ما أعرفها. مفيش تغيير حصل.' })
+      return res.status(503).json({ error: 'مش قادر أقرا الحالة الحالية، فمش هكتب عليها من غير ما أعرفها. مفيش تغيير حصل.', code: 'offices_current_unread' })
     }
 
     const rows = OFFICES_DIRECTORY
@@ -264,7 +264,7 @@ export async function handleOfficeCatalog(req, res) {
         staleNotDeleted: plan.stale.length
       })
     } catch {
-      return res.status(503).json({ error: 'تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.' })
+      return res.status(503).json({ error: 'تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.', code: 'offices_sync_log_failed' })
     }
 
     let written = 0
@@ -273,9 +273,9 @@ export async function handleOfficeCatalog(req, res) {
     } catch (e) {
       return res.status(500).json({
         error: `الكتابة وقفت بعد ${written} سجل. اللي اتكتب اتكتب، والباقي زي ما هو. شغّل المزامنة تاني وهي كمّلت من غير تكرار.`,
+        code: 'offices_sync_partial',
         historyId,
-        written,
-        detail: String(e && e.message || '').slice(0, 400)
+        written
       })
     }
 
@@ -294,7 +294,7 @@ export async function handleOfficeCatalog(req, res) {
       })
     })
     if (!metaRes.ok) {
-      return res.status(500).json({ error: 'السجلات اتكتبت، ومستند العدد ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', historyId, written })
+      return res.status(500).json({ error: 'السجلات اتكتبت، ومستند العدد ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', code: 'offices_count_doc_missing', historyId, written })
     }
 
     let docsInCollection = null
@@ -319,7 +319,7 @@ export async function handleOfficeCatalog(req, res) {
     } catch {
       // The audit line is part of the record, not a nicety. If it was not written, the sync did not finish, and this
       // answers exactly like the count document above does instead of reporting a clean run with a missing line.
-      return res.status(500).json({ error: 'السجلات اتكتبت، وسجل التدقيق ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', historyId, written })
+      return res.status(500).json({ error: 'السجلات اتكتبت، وسجل التدقيق ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', code: 'offices_audit_missing', historyId, written })
     }
 
     return res.status(200).json({
@@ -336,6 +336,6 @@ export async function handleOfficeCatalog(req, res) {
     })
   } catch (e) {
     console.error('[sync-offices]', e)
-    return res.status(500).json({ error: 'Sync error' })
+    return res.status(500).json({ error: 'تعذر إكمال مزامنة دليل المكاتب.', code: 'offices_sync_failed' })
   }
 }
