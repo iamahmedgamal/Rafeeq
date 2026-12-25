@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {compareShell} from './check-panel-shell.mjs'
 import {IGNORED_FILES, IGNORED_PREFIXES} from './build-gate.mjs'
+import {compareServedIndex} from './check-transport-live.mjs'
 
 // After a deploy: does the live site answer what the build says it should?
 //
@@ -198,36 +199,15 @@ check('/install', install.status === 200, `HTTP ${install.status}`)
 const missing = await get('/this-path-was-never-a-page-' + Date.now())
 check('unknown path', missing.status === 404, `HTTP ${missing.status} (a 200 here means the SPA shell swallowed it)`)
 
-// 5. the transport index the app reads is the one this build committed: the same meta keys, the same day totals.
-// 25 Dec 2026: the live index answered 19 meta keys while the repo committed 34 - no busesNetwork, no busesBaseline -
-// which reads exactly like a build step stripping the file. It was the previous deploy still being served (the new one
-// landed 80 seconds later), but nothing compared the two, so the only way to tell was by eye at the right moment. A
-// difference here is either a stripper or a deploy that has not landed; both are worth failing for.
+// 5. the transport index the app reads is the one this build committed - the bytes first, then the values, so a
+// failure says what changed (scripts/check-transport-live.mjs has the rule and the reason it compares values too).
 const committedPath = new URL('../public/data/transport-prices.index.json', import.meta.url)
 if (fs.existsSync(committedPath)) {
-  const committed = JSON.parse(fs.readFileSync(committedPath, 'utf8'))
   const servedResponse = await get('/data/transport-prices.index.json')
-  let served = null
-  try { served = JSON.parse(await servedResponse.text()) } catch {}
-  if (!served) {
-    check('transport index parses', false, `HTTP ${servedResponse.status}`)
-  } else {
-    const keysOf = (o) => Object.keys(o?.meta || {}).sort().join(',')
-    check('transport index meta keys', keysOf(served) === keysOf(committed),
-      `${Object.keys(served?.meta || {}).length} live vs ${Object.keys(committed?.meta || {}).length} committed`)
-    for (const day of Object.keys(committed?.buses?.sets || {})) {
-      const liveDay = served?.buses?.sets?.[day]
-      const repoDay = committed.buses.sets[day]
-      check(`transport day ${day}`,
-        !!liveDay && Number(liveDay.total) === Number(repoDay.total) && (liveDay.origins || []).length === (repoDay.origins || []).length,
-        liveDay ? `${liveDay.total} rows / ${(liveDay.origins || []).length} origins` : 'missing from the live index')
-    }
-    const net = served?.meta?.busesNetwork
-    if (net) {
-      const sum = Object.values(net.operators || {}).reduce((n, v) => n + Number(v || 0), 0)
-      check('transport network total', Number(net.total) === sum, `total ${net.total}, operators sum ${sum}`)
-    }
-  }
+  const servedText = await servedResponse.text()
+  const problems = compareServedIndex(fs.readFileSync(committedPath), servedText)
+  for (const problem of problems) check('transport index', false, problem)
+  if (!problems.length) check('transport index', true, 'served bytes are the committed bytes')
 }
 
 console.log(`deployed sha      : ${info.sha}`)
