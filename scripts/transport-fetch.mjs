@@ -982,7 +982,7 @@ export function busOperatorsInWindow(sets) {
  * taken from the window cannot see a company that is missing from all of it, and would call the window complete without
  * it (Ahmed, 20 Dec 2026).
  */
-export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null) {
+export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = BUS_ASSETS_FLOOR } = {}) {
   const wanted = [...new Set([...expected, ...busOperatorsInWindow(sets)])];
   const { baseline: advanced } = markDaysComplete({
     days: sets,
@@ -990,7 +990,7 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
     rowsKey: "total",
     // No stored baseline yet: the floor keeps the fallback from measuring a day against a window that no longer holds
     // the full one (scripts/dayBaseline.mjs).
-    minAssets: BUS_ASSETS_FLOOR,
+    minAssets,
     // The floor is the reference's own asset count, minus the origins of an operator whose own answer says it runs
     // nothing that day. It is NOT `min(assets, wanted.length)`: that collapsed to the number of operators (four) and
     // left the 90% row share as the only protection in production (25 Dec 2026).

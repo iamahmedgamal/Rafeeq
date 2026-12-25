@@ -7,6 +7,9 @@ import { expectedBusOperators } from '../scripts/busOperators.mjs'
 // The expected list is passed in these tests so each one is about the rule and not about who the tree happens to read.
 const SJ = 'Super Jet (Arab Union for Land Transport)'
 const THREE = ['Go Bus', SJ, 'Blue Bus']
+// The asset floor is the sellable-station network (123), which no fixture in this file reaches: these tests are about
+// the operator rule, so they pass the floor out of the way. The floor itself is pinned in
+// tests/transportFloorProvisional20261225.test.mjs, where the production default is what is under test.
 
 // 19 December 2026 was published as complete with two companies on it. Blue Bus reports three origins, so its absence
 // cost the day 3 rows out of 1,272 and the 90% row-share test waved it through. Ahmed, 20 Dec 2026: a day is complete
@@ -24,7 +27,7 @@ test('an operator missing from one day makes that day incomplete, however few ro
     '2026-12-20': set(1169, ['Go Bus', SJ, 'Blue Bus']),
     '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
   }
-  markBusDayComplete(sets, THREE)
+  markBusDayComplete(sets, THREE, null, { minAssets: 0 })
   assert.equal(sets['2026-12-19'].complete, false, 'Blue Bus is missing, so 19 December is not a whole day')
   assert.equal(sets['2026-12-21'].complete, true)
 })
@@ -34,7 +37,7 @@ test('the row share still has to hold: a covered day that is a sample is not com
     '2026-12-20': set(1169, ['Go Bus', SJ, 'Blue Bus']),
     '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
   }
-  markBusDayComplete(sets, THREE)
+  markBusDayComplete(sets, THREE, null, { minAssets: 0 })
   assert.equal(sets['2026-12-20'].complete, false, '83% of the widest day is a running day, not a complete one')
   assert.equal(sets['2026-12-21'].complete, true)
 })
@@ -44,7 +47,7 @@ test('every day carrying every operator and the share is complete, so the rule d
     '2026-12-20': set(1400, ['Go Bus', SJ, 'Blue Bus']),
     '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
   }
-  markBusDayComplete(sets, THREE)
+  markBusDayComplete(sets, THREE, null, { minAssets: 0 })
   assert.equal(sets['2026-12-20'].complete, true)
   assert.equal(sets['2026-12-21'].complete, true)
 })
@@ -56,7 +59,7 @@ test('a company known to the tree but absent from every day makes every day inco
     '2026-12-20': set(1400, ['Go Bus', SJ, 'Blue Bus']),
     '2026-12-21': set(1401, ['Go Bus', SJ, 'Blue Bus']),
   }
-  markBusDayComplete(sets, ['Go Bus', SJ, 'Blue Bus', 'High Jet'])
+  markBusDayComplete(sets, ['Go Bus', SJ, 'Blue Bus', 'High Jet'], null, { minAssets: 0 })
   assert.equal(sets['2026-12-20'].complete, false)
   assert.equal(sets['2026-12-21'].complete, false)
 })
@@ -68,7 +71,7 @@ test('the expected list is written outside the days it judges, and names every o
   // 25 Dec 2026: the function takes the stored baseline too, so the share half is measured against a fixed
   // reference instead of the widest day in the window. The operator half - the reason this test exists - is
   // unchanged.
-  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\), baseline = null\)/)
+  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\), baseline = null, \{ minAssets = BUS_ASSETS_FLOOR \} = \{\}\)/)
 })
 
 test('the window is every operator on any day, sorted, and nothing else', () => {
@@ -81,7 +84,7 @@ test('the window is every operator on any day, sorted, and nothing else', () => 
 
 test('a set with no operator at all is not complete', () => {
   const sets = { '2026-12-21': { total: 50, origins: [{ origin: 'x', rows: 50 }] } }
-  markBusDayComplete(sets, THREE)
+  markBusDayComplete(sets, THREE, null, { minAssets: 0 })
   assert.equal(sets['2026-12-21'].complete, false)
 })
 
