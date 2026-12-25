@@ -250,5 +250,47 @@
   "startFrom": 490,
   "departureCount": 1,
   "seatsAvailable": 22
+ },
+ {
+  "id": "superjet-own-111-7-5stars-2026-12-26",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "سوهاج",
+  "destination": "محرم بك",
+  "originAr": "سوهاج",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "سوهاج",
+   "محرم بك"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "20:00",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=111&station_to_id=7&date=2026-12-26",
+  "startFrom": 520,
+  "departureCount": 1,
+  "seatsAvailable": 42
+ },
+ {
+  "id": "superjet-own-111-18-5stars-2026-12-26",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "سوهاج",
+  "destination": "الغردقة",
+  "originAr": "سوهاج",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "سوهاج",
+   "الغردقة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "07:30",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=111&station_to_id=18&date=2026-12-26",
+  "startFrom": 310,
+  "departureCount": 1,
+  "seatsAvailable": 45
  }
 ]
