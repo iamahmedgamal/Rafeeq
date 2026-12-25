@@ -14,6 +14,13 @@ export const COMPLETE_SHARE = 0.9
 
 export const BASELINE_KEY = { buses: 'busesBaseline', trains: 'trainsBaseline' }
 
+// The floor the bus side falls back to when the index carries no baseline at all: the size of the SELLABLE STATION
+// NETWORK, not the widest day ever read. 25 Dec 2026 (main, from the operators' own sources): Go Bus publishes 57
+// stations, Super Jet 56, High Jet 7 and Blue Bus 3 - 123 in all - while the best day the index ever held was 100
+// origins. A baseline seeded from a day would therefore be a sample, and every day under it would read incomplete for
+// ever. A stored baseline replaces this on the next write.
+export const BUS_ASSETS_FLOOR = 123
+
 export function baselineOf(index, kind) {
   const stored = index?.meta?.[BASELINE_KEY[kind]]
   return stored && Number(stored.rows) > 0 ? stored : null
@@ -37,14 +44,14 @@ export function rowsOf(set, rowsKey = 'total') {
   return Number(set?.[rowsKey]) || 0
 }
 
-export function baselineFromWindow(days, rowsKey = 'total') {
+export function baselineFromWindow(days, rowsKey = 'total', { minAssets = 0 } = {}) {
   let best = null
   for (const [day, set] of Object.entries(days || {})) {
     const rows = rowsOf(set, rowsKey)
     const assets = assetsOf(set)
     if (!best || rows > best.rows || (rows === best.rows && assets > best.assets)) best = { rows, assets, day }
   }
-  return best && best.rows > 0 ? { ...best, provisional: true } : null
+  return best && best.rows > 0 ? { ...best, assets: Math.max(best.assets, minAssets), provisional: true } : null
 }
 
 /**
@@ -53,8 +60,8 @@ export function baselineFromWindow(days, rowsKey = 'total') {
  * `covered` is the per-day condition that rows and assets cannot express (every expected operator present on the bus
  * days). `baseline` is the stored one, if the index already has it.
  */
-export function markDaysComplete({ days, baseline = null, rowsKey = 'total', covered = () => true, assetsFloor = (reference) => Number(reference.assets) || 0 }) {
-  const reference = baseline && Number(baseline.rows) > 0 ? baseline : baselineFromWindow(days, rowsKey)
+export function markDaysComplete({ days, baseline = null, rowsKey = 'total', covered = () => true, minAssets = 0, assetsFloor = (reference) => Number(reference.assets) || 0 }) {
+  const reference = baseline && Number(baseline.rows) > 0 ? baseline : baselineFromWindow(days, rowsKey, { minAssets })
   const entries = Object.entries(days || {}).filter(([, set]) => set && typeof set === 'object')
   // Two passes, on purpose. First the reference moves to the best day in this index; then every day is judged against
   // where it ended up. One pass would judge the older days against the reference it started with, and a day that a

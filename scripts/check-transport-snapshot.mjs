@@ -115,7 +115,12 @@ else {
 // the snapshot was published under, and the daily pipeline can run it after the sync and operator steps have written
 // their output: a short day is worth a red run, never a lost one.
 const REQUIRE_BUS_COMPLETE = process.argv.includes('--bus-complete')
-for (const problem of busCompletenessProblems(busSets, { require: REQUIRE_BUS_COMPLETE, baseline: index?.meta?.busesBaseline || null })) fail(problem)
+const READ_DAY = (() => { const at = process.argv.indexOf('--day'); return at > -1 ? String(process.argv[at + 1] || '') : '' })()
+for (const problem of busCompletenessProblems(busSets, { require: REQUIRE_BUS_COMPLETE, baseline: index?.meta?.busesBaseline || null, requireDay: READ_DAY })) {
+  // A WARNING line is a short day this run did not read: reported, never fatal (25 Dec 2026).
+  if (problem.startsWith('WARNING ')) console.log('::warning::' + problem.slice(8))
+  else fail(problem)
+}
 
 const summedSets = Object.values(busSets).reduce((n, set) => n + (Number(set?.total) || 0), 0)
 if (Number.isFinite(index?.buses?.total) && summedSets !== index.buses.total) fail(`buses.total says ${index.buses.total} rows and the sets add up to ${summedSets}`)
