@@ -25,7 +25,7 @@ export const EN_EXPENSES = {
   "نوفمبر": "November",
   "ديسمبر": "December",
   "أكل وشرب": "Food & drink",
-  "مواصلات": "Transport",
+  "\u0645\u0648\u0627\u0635\u0644\u0627\u062a": "Transit",
   "تسوق": "Shopping",
   "البيت": "Home",
   "صحة": "Health",

@@ -221,7 +221,7 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
     : publishProblem
 
   return <div className="space-y-4" dir={adminDir(lang)}>
-    <PageHeader title={at('خلفية كارت الصلاة')} subtitle={at('صورة بتتحط ورا محتوى الكارت، من غير أي تغيير في شكل الكارت أو مقاسه. التغيير بيوصل للمستخدمين في دقايق من غير تحديث للتطبيق، والكارت بيرجع زي ما هو لو مفيش حاجة مختارة.')} actions={<Button onClick={() => { if (!dirty || window.confirm(at('فيه تغييرات مش منشورة. تسيبها؟'))) refresh() }} disabled={busy || loading || !!review}>{at('تحديث')}</Button>} />
+    <PageHeader title={at('خلفية كارت الصلاة')} subtitle={at('صورة بتتحط ورا محتوى الكارت، من غير أي تغيير في شكل الكارت أو مقاسه. التغيير بيوصل للمستخدمين في دقايق من غير تحديث للتطبيق، والكارت بيرجع زي ما هو لو مفيش حاجة مختارة.')} actions={<Button onClick={() => { if (!dirty || await confirmAction({message: at('فيه تغييرات مش منشورة. تسيبها؟')})) refresh() }} disabled={busy || loading || !!review}>{at('تحديث')}</Button>} />
     <fieldset disabled={busy || loading || !!review} className="min-w-0 space-y-4">
       <Card title={at('الخلفية الأساسية')} subtitle={at('اللي بتظهر طول السنة. اختار «بدون» لو عايز الكارت فاضي زي ما هو.')}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
@@ -268,7 +268,7 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
               <label className="grid gap-1 text-xs font-bold">{at('لحد')}<DateInput lang={lang} className={inputCls} value={row.to || ''} onChange={event => patchRow(row.id, { to: event.target.value })} />
               </label>
               <Button onClick={() => pickImage(row.id)}>{at('ارفع صورة')}</Button>
-              <Button variant="danger" onClick={() => { if (window.confirm(at('تشيل الخلفية المجدولة دي من المسودة؟ النشر بس هو اللي بيوصّل الحذف للمستخدمين.'))) removeRow(row.id) }}>{at('شيل')}</Button>
+              <Button variant="danger" onClick={() => { if (await confirmAction({message: at('تشيل الخلفية المجدولة دي من المسودة؟ النشر بس هو اللي بيوصّل الحذف للمستخدمين.')})) removeRow(row.id) }}>{at('شيل')}</Button>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {srcOf(row) ? <img src={srcOf(row)} alt="" className="aspect-[1200/498] w-36 rounded-lg object-cover" /> : <span className="grid h-12 w-36 place-items-center rounded-lg border border-dashed border-line text-xs dark:border-night-line">{at('مفيش صورة')}</span>}

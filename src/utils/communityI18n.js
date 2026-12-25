@@ -313,7 +313,7 @@ export const EN_COMMUNITY = {
   // The four in-progress lines the app's own sheets render; the web screens word them differently, so they had no
   // entry here and the native side read Arabic in English (25 Dec 2026).
   "جارٍ الحذف…": "Deleting…",
-  "جارٍ النشر...": "Publishing…",
+  "\u062c\u0627\u0631\u064d \u0627\u0644\u0646\u0634\u0631...": "Posting...",
   "جارٍ الإرسال…": "Sending…",
   "مشاركات": "Posts",
   "مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.": "Health posts are personal experiences. Keep health data and anything that identifies people private.",

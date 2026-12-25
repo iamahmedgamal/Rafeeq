@@ -1481,7 +1481,7 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "اضغط على الرقم للاتصال على طول.": "Tap a number to call straight away.",
   "اتصال بـ{name}، {number}": "Call {name}, {number}",
   "الأرقام من صفحات الجهات الرسمية، اتراجعت 8 ديسمبر 2026.": "Numbers from the authorities' official pages, reviewed 8 December 2026.",
-  "النجدة": "Police emergency",
+  "\u0627\u0644\u0646\u062c\u062f\u0629": "Emergency help",
   "بلاغات الشرطة والطوارئ الأمنية العاجلة": "Police reports and urgent security emergencies",
   "الإسعاف": "Ambulance",
   "حالات الطوارئ الطبية والحوادث الحرجة": "Medical emergencies and critical accidents",
