@@ -64,14 +64,34 @@ for (const r of rows) {
 console.log(`operators in the window: ${expected.join(', ')}`)
 console.log(`${changed} day(s) changed, ${Object.keys(sets).length} bus day(s) checked`)
 
+// The train header names the same day the bus header names (Ahmed, 25 Dec 2026). The writer's own normalize and the
+// bundle sync each keep that true, but a read that only touches the buses leaves the train header on the newest day it
+// carries - and then one index says 26 Dec for the trains and 25 Dec for the buses. Doing it here means every cycle
+// that republishes the flags also republishes the one-day invariant.
+const alignTrainHeader = () => {
+  const busDay = String(index?.meta?.sets?.buses?.travelDate || '')
+  const dated = index?.meta?.sets?.trainsByDate || {}
+  const set = busDay ? dated[busDay] : null
+  if (!set || !index.trains) return false
+  if (String(index.meta.sets?.trains?.travelDate || '') === busDay) return false
+  const header = (set.files || []).map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }))
+  index.trains.origins = header.filter(o => o && o.file)
+  // trains.total means every row the file carries, summed over its dated sets - the same meaning buses.total has.
+  index.trains.total = Object.values(dated).reduce((n, d) => n + (Number(d?.rows) || 0), 0)
+  index.meta.sets.trains = { travelDate: busDay, fetchedAt: set.fetchedAt || '', fetchedFrom: set.fetchedFrom || '', fetchedTo: set.fetchedTo || '', ...(set.fetchedAtIso ? { fetchedAtIso: set.fetchedAtIso } : {}) }
+  return true
+}
+const aligned = alignTrainHeader()
+if (aligned) console.log(`trains header moved to the bus day (${index.meta.sets.buses.travelDate})`)
+
 if (!write) {
   console.log('dry run: nothing written (pass --write)')
   process.exit(0)
 }
-if (changed) {
+if (changed || aligned) {
   syncDayCopies(index)
   writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n', 'utf8')
   console.log(`wrote ${path.relative(root, INDEX)}`)
 } else {
-  console.log('nothing to write: every flag already agrees with the rule')
+  console.log('nothing to write: every flag already agrees with the rule and the two headers name one day')
 }
