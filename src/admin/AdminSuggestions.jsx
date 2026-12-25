@@ -5,6 +5,7 @@ import { adminApi } from './api'
 import { Button, Card, Empty, inputCls } from './ui'
 import { adminDir, adminText } from './adminI18n.js'
 import { arDateTime } from '../utils/dateFormat.js'
+import { confirmAction } from './confirmAction'
 import { BarcodeMissRow } from './BarcodeMissesPanel'
 import {
   REJECT_REASONS, STATION_STATES, SUGGESTION_STATUSES, SUGGESTION_TYPES, TARGET_KIND_LABELS,
@@ -123,7 +124,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     }
     if (decision === 'rejected' && reasonCode === 'other' && !note) { setMsg(at('اكتب سبب الرفض.')); return }
     // Acceptance writes points and messages the person; it is not undone from this screen.
-    if (decision === 'accepted' && !window.confirm(award !== null ? at('قبول الاقتراح وتسجيل {n} نقطة لصاحبه وإرسال رسالة له؟',{n:award}) : at('قبول الاقتراح وتسجيل نقاطه من إعدادات الخادم وإرسال رسالة له؟'))) return
+    if (decision === 'accepted' && !(await confirmAction({message: award !== null ? at('قبول الاقتراح وتسجيل {n} نقطة لصاحبه وإرسال رسالة له؟',{n:award}) : at('قبول الاقتراح وتسجيل نقاطه من إعدادات الخادم وإرسال رسالة له؟')}))) return
     setBusy(row.id); setMsg('')
     const result = await adminApi('/api/suggestions', { action: 'review', id: row.id, decision, source, reasonCode, note, ...(stationRow ? coords : {}) })
     if (!result.ok) { setMsg(result.error || at('القرار ما اتحفظش.')); setBusy(''); return }
@@ -239,7 +240,7 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
               </select>
               <input aria-label={at('ملاحظة (اختياري)')} className={inputCls} placeholder={at('ملاحظة (اختياري)')} value={draft.note || ''} onChange={e => setDraft(row.id, { note: e.target.value })} />
               <Button size="sm" onClick={() => decide(item, 'rejected')} disabled={!!busy}>{at('رفض')}</Button>
-              <Button size="sm" variant="ghost" onClick={() => { if (window.confirm(at('تشطب الاقتراح؟ هيتشال من الطابور، ومش هيترفض ولا هيتقبل. مش هتقدر ترجّعه من هنا.'))) discard(item, 'suggestions') }} disabled={!!busy}>{at('شطبه')}</Button>
+              <Button size="sm" variant="ghost" onClick={async () => { if (await confirmAction({message: at('تشطب الاقتراح؟ هيتشال من الطابور، ومش هيترفض ولا هيتقبل. مش هتقدر ترجّعه من هنا.')})) discard(item, 'suggestions') }} disabled={!!busy}>{at('شطبه')}</Button>
             </div>
           </div>}
         </li>

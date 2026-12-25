@@ -62,6 +62,7 @@ import { pendingAdminSources, readAdminSource, sourceFailure, sourceHasData } fr
 import { useModal } from './utils/useModal'
 import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
+import { ConfirmActionHost } from './admin/confirmAction'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
 import {addDoc,collection,deleteField,doc,documentId,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,Timestamp,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
@@ -1151,6 +1152,7 @@ function AdminSession({s}){
   }
   const sidebar=<AdminNavigation sidebarCollapsed={desktopNavigation&&sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} lang={lang} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div data-admin-tab={tab} data-admin-group={curNav[2]} className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={adminDir(lang)}>
+    <ConfirmActionHost lang={lang}/>
     <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:font-bold focus:text-nile dark:focus:bg-night-2 dark:focus:text-white">{at('انتقل إلى المحتوى')}</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
     {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label={at('أقسام لوحة التحكم')}><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="rf-admin-sidebar absolute inset-y-0 w-[min(320px,88vw)] bg-nile shadow-2xl" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white min-h-11 min-w-11" aria-label={at('إغلاق القائمة')}><XIcon size={18}/></button>{sidebar}</aside></div>}

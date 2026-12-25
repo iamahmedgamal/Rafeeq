@@ -6,6 +6,7 @@ import {OWNER_EMAILS} from '../config'
 import {exchangeUpdatedLabel} from '../utils/exchangeDisplay'
 import {Button,Card,Field,inputCls} from './ui'
 import {adminDir,adminText} from './adminI18n'
+import { confirmAction } from './confirmAction'
 
 // Granting an owner used to be a code change and a deploy. It is a row now, written by the server in one
 // transaction with its audit event, so this screen only sends the request and reads back what the server says.
@@ -40,7 +41,7 @@ export default function AdminOwnerGrants({lang='ar'}){
     // granted or revoked when their authority never came from a grant row in the first place.
     if(isRootOwner(target)){setMessage('');setError(at('ده مالك أساسي أصلًا، وسلطته مش من منحة فمش بتتغيّر من هنا.'));return}
     // Granting an owner is the widest door in the panel; it never happens on one stray click.
-    if(!window.confirm(action==='owner_grant'?at('منح {email} سلطة مالك كاملة على اللوحة والبيانات؟ الحدث هيتسجل في السجل.',{email:target}):at('إلغاء منحة {email}؟ صلاحية المالك هتسقط من أول طلب.',{email:target})))return
+    if(!(await confirmAction({message: action==='owner_grant'?at('منح {email} سلطة مالك كاملة على اللوحة والبيانات؟ الحدث هيتسجل في السجل.',{email:target}):at('إلغاء منحة {email}؟ صلاحية المالك هتسقط من أول طلب.',{email:target})})))return
     setBusy(true);setError('');setMessage('')
     try{
       // Every other admin call goes through adminApi: it resolves the API base, attaches the signed-in token and
