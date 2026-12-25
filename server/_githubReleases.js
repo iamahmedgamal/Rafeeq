@@ -15,7 +15,7 @@ const KEEP = ['tag_name', 'name', 'draft', 'prerelease', 'published_at', 'create
 // the card sums download_count over them; nothing else is needed on the screen.
 export function trimReleases(list) {
   if (!Array.isArray(list)) return []
-  return list.filter(row => row && typeof row === 'object').map(row => {
+  return list.filter(row => row && typeof row === 'object' && row.draft !== true).map(row => {
     const out = {}
     for (const key of KEEP) if (row[key] !== undefined) out[key] = row[key]
     if (Array.isArray(row.assets)) out.assets = row.assets.map(a => ({ name: a?.name, size: a?.size, state: a?.state, digest: a?.digest, download_count: a?.download_count, browser_download_url: a?.browser_download_url }))

@@ -1,0 +1,15 @@
+# Independent optional pilot worker: no public HTTP route, no cron configured here.
+name = "rafeeq-train-crowd-gate"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+[durable_objects]
+bindings = [{ name = "TRAIN_CROWD_GATE", class_name = "TrainCrowdGate" }]
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TrainCrowdGate"]
+[vars]
+API_BASE = "https://rafeeq-eg.pages.dev"
+TRAIN_CROWD_CLEANUP_ENABLED = "0"
+# Owner may separately configure */15 * * * * after review. No existing worker changed.

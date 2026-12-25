@@ -6,7 +6,7 @@ import { applyLiveCards, liveConfiguration } from '../src/utils/liveControl.js'
 import { validatePublication } from '../server/_publishedSettings.js'
 import { parseImport } from '../src/utils/catalogImport.js'
 import { compareCatalogRow, normalizeCatalogRow, planCatalogRollback } from '../server/_catalogImport.js'
-import { handleRewards, qualifiedAwardWrites, redemptionWrites, cairoPeriod, qualifiedRules, normalizeReward } from '../server/_rewards.js'
+import { handleRewards, qualifiedAwardWrites, redemptionWrites, cairoPeriod, qualifiedRules, normalizeReward, rewardQuoteRevision } from '../server/_rewards.js'
 import { toFsDoc } from '../server/_firebaseAdmin.js'
 
 const start=Date.parse('2026-11-12T00:00:00Z')
@@ -135,16 +135,31 @@ test('simultaneous redemptions preserve the balance and a retry returns the orig
     }
     return Response.json({})
   })
-  const call=async rewardId=>{
+  const call=async (rewardId,quote={expectedCost:reward.cost,expectedRevision:rewardQuoteRevision(reward)})=>{
     const result={}
     const res={status(code){result.code=code;return this},json(body){return {...result,body}}}
-    return handleRewards({req:{body:{rewardId,requestId:'request_'+rewardId}},res,action:'points_redeem',user:{uid:'u1'},base,root,headers:{},now:start})
+    return handleRewards({req:{body:{rewardId,requestId:'request_'+rewardId,...quote}},res,action:'points_redeem',user:{uid:'u1'},base,root,headers:{},now:start})
   }
+  // Neither a legacy client nor one accepting an older lower cost may spend any points.
+  const before=JSON.stringify([...documents.entries()])
+  const missing=await call('one',{})
+  assert.equal(missing.code,409)
+  assert.equal(missing.body.code,'reward_quote_required')
+  const stale=await call('one',{expectedCost:10,expectedRevision:rewardQuoteRevision({...reward,cost:10})})
+  assert.equal(stale.code,409)
+  assert.equal(stale.body.code,'reward_quote_changed')
+  const changedTerms=await call('one',{expectedCost:20,expectedRevision:rewardQuoteRevision({...reward,days:8})})
+  assert.equal(changedTerms.code,409)
+  assert.equal(changedTerms.body.code,'reward_quote_changed')
+  assert.equal(JSON.stringify([...documents.entries()]),before)
+  assert.equal(rewardQuoteRevision(reward),rewardQuoteRevision({...reward,redeemed:40}))
   const ids=['one','two']
-  const results=await Promise.all(ids.map(call))
+  const results=await Promise.all(ids.map(id=>call(id)))
   assert.deepEqual(results.map(row=>row.code).sort(),[200,409])
   const winner=results.findIndex(row=>row.code===200)
   assert.deepEqual(await call(ids[winner]),results[winner])
+  // A completed id remains safe to replay with a missing or stale quote after a lost network response.
+  assert.deepEqual(await call(ids[winner],{}),results[winner])
   assert.deepEqual(documents.get(root+'/pointsBalances/u1').fields,toFsDoc({balance:10,reputationXp:50,uid:'u1'}))
   assert.equal([...documents.keys()].filter(path=>path.includes('/rewardRedemptions/')).length,1)
 })

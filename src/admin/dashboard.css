@@ -583,3 +583,22 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 .rf-admin-shell .rf-admin-main button.bg-brand:not(:disabled) { background: #0F766E; }
 .rf-admin-shell .rf-admin-main button.bg-brand:hover:not(:disabled) { filter: none; background: #0C625B; }
 @media (max-width:640px) { .rf-admin-shell .rf-admin-main { padding-inline: 16px; } }
+
+/* Shared density, visible keyboard affordances and wrapping for 320px/RTL. */
+.rf-admin-shell .rf-admin-page-header { align-items: flex-start; }
+.rf-admin-shell .rf-admin-page-header > p { min-width: 0; overflow-wrap: anywhere; }
+.rf-admin-shell .rf-admin-header-actions { justify-content: flex-start; }
+.rf-admin-shell .rf-a-card header > div { min-width: 0; max-width: 100%; }
+.rf-admin-shell .rf-card-title, .rf-admin-shell .rf-card-sub, .rf-admin-shell .rf-a-stat-text { overflow-wrap: anywhere; }
+.rf-admin-shell .rf-a-stat-num bdi { white-space: inherit; }
+.rf-admin-shell .rf-admin-main tr[tabindex="0"]:focus-visible { outline: 2px solid #0F766E; outline-offset: -2px; }
+.dark .rf-admin-shell .rf-admin-main tr[tabindex="0"]:focus-visible,
+.rf-admin-shell.dark .rf-admin-main tr[tabindex="0"]:focus-visible { outline-color: #BDE5D9; }
+@media (max-width: 400px) {
+  .rf-admin-shell .rf-admin-main { padding-inline: 12px; }
+  .rf-admin-shell .rf-a-card header { padding-inline: 12px; }
+  .rf-admin-shell .rf-admin-header-actions { width: 100%; }
+  .rf-admin-shell .rf-admin-header-actions > button { flex: 1 1 auto; white-space: normal; }
+  .rf-admin-shell .rf-a-stat { padding: 12px; }
+  .rf-admin-shell .rf-a-stat-text { white-space: normal; }
+}

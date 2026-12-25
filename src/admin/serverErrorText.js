@@ -3,6 +3,7 @@
 // because the refusal travelled up as text. api/account.js now sends `code` beside `error`: the code is what this
 // map translates, and the old text stays only for builds already installed on a phone, which read `error` raw.
 const TEXTS = {
+  unavailable: { ar: 'الخدمة مش متاحة دلوقتي. جرّب تاني بعد شوية.', en: 'The service is unavailable right now. Try again shortly.' },
   service_unavailable: { ar: 'الخدمة غير متاحة على هذا الخادم', en: 'The service is not available on this server' },
   sign_in_required: { ar: 'لازم تسجيل الدخول الأول', en: 'Sign in first' },
   unknown_action: { ar: 'الطلب مش معروف', en: 'Unknown request' },
@@ -84,6 +85,7 @@ const TEXTS = {
   name_not_allowed: { ar: 'الاسم أو اليوزرنيم مش مسموح.', en: 'That name or username is not allowed.' },
   not_verified: { ar: 'حسابك مش متأكد منه عشان تعمل ده.', en: 'Your account is not verified for this.' },
   packs_write_failed: { ar: 'ما قدرناش نحفظ الحزمة. جرّب تاني.', en: 'We could not save the pack. Try again.' },
+  packs_index_changed: { ar: 'فيه نشر تاني حصل قبل ما العملية تخلص. راجع آخر نسخة وجرّب تاني.', en: 'Another publish landed before this operation finished. Review the latest version and retry.' },
   price_subscriptions_unavailable: { ar: 'تنبيهات الأسعار مش متاحة دلوقتي.', en: 'Price alerts are not available right now.' },
   profile_changed: { ar: 'الاسم أو بيانات الحساب اتغيّرت. حمّل الصفحة تاني وجرّب.', en: 'Your name or account details changed. Reload and try again.' },
   profile_unconfirmed: { ar: 'ما قدرناش نتأكد من الملف. جرّب تاني.', en: 'We could not confirm the profile. Try again.' },
@@ -113,6 +115,8 @@ const TEXTS = {
   // Community write paths: each of these answers "nothing was saved", which is the part a person needs to know.
   community_state_unconfirmed: { ar: 'تعذر تأكيد حالة المجتمع.', en: 'Could not confirm the community state.' },
   post_publish_failed: { ar: 'تعذر نشر المشاركة، حاول مرة أخرى.', en: 'The post could not be published. Try again.' },
+  reward_quote_required: { ar: 'حدّث التطبيق أو المتجر لتأكيد تكلفة المكافأة قبل الاستبدال. مفيش نقاط اتخصمت.', en: 'Update the app or store to confirm the reward cost before redeeming. No points were deducted.' },
+  reward_quote_changed: { ar: 'السعر أو شروط المكافأة اتغيّروا. راجع العرض الجديد وأكّد من جديد.', en: 'The price or reward terms changed. Review the new offer and confirm again.' },
   reward_policy_invalid: { ar: 'سياسة المكافآت غير صالحة. مفيش تغيير اتحفظ.', en: 'The rewards policy is not valid. Nothing was saved.' },
   member_posts_unread: { ar: 'تعذّر التأكد إن الملف له منشورات. مفيش حذف.', en: 'Could not check whether the profile has posts, so nothing was deleted.' },
   member_profile_unconfirmed: { ar: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.', en: "Could not confirm the member's details. Nothing was saved." },

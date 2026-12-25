@@ -169,4 +169,5 @@ export const ADMIN_EN_AUDIENCE = {
   "[حالة غير معروفة] ": "[Unknown status] ",
   "منبثقة": "Popup",
   "صندوق": "Inbox",
+  "اختار وقت في المستقبل، أو امسح الوقت لو عايز تبعت دلوقتي.": "Choose a future time, or clear the time to send now.",
 }

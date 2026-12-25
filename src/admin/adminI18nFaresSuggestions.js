@@ -94,4 +94,13 @@ export const ADMIN_EN_FARES_SUGGESTIONS = {
   'غير صحيح': 'Incorrect',
   'خارج نطاق رفيق': 'Outside Rafeeq scope',
   'سبب تاني': 'Another reason',
+  "{n} في انتظار في الدفعة دي": "{n} pending on this page",
+  "الدفعة {n}": "Page {n}",
+  "حمّل دفعة أقدم": "Load older rows",
+  "ارجع لأحدث دفعة": "Back to newest",
+  "المستني المراجعة أولًا": "Pending first",
+  "كل السجلات (حتى القديمة)": "All records (including legacy)",
+  "وضع المعلّق بيقرأ الاقتراحات المستنية المراجعة من الخادم بترتيب المعرّف؛ السجل القديم اللي من غير حالة تلاقيه في كل السجلات. الأعداد تخص الدفعة المحمّلة.": "Pending mode reads recorded pending statuses directly, in ID order. Legacy records without status are available in All records. Counts refer to the loaded page.",
+  "مفيش سجلات مطابقة في الدفعة دي. حمّل دفعة تانية أو غيّر الفلتر أو افتح كل السجلات عشان تشمل السجلات القديمة.": "No matching records on this page. Load another page, change the filter, or open All records to include legacy entries.",
+  "امسح فلتر النوع": "Clear type filter",
 }

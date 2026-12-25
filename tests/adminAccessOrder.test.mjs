@@ -65,8 +65,9 @@ test('the queue figure counts sections and says so', () => {
   assert.match(overview, /const queueCard = queueCardState\(\{ queueTotal: queue\.length, measured: measuredQueues\.length, needs: measuredQueues\.filter\(value => value > 0\)\.length \}, lang\)/, 'the card reads its state from queueCardState')
 })
 
-test('the overview still reads once per session, and adds no read', () => {
-  assert.match(overview, /rfq_overview_autoload_v1/, 'the once-per-session load is still there')
+test('the overview reuses a valid account-scope snapshot instead of rereading on a tab revisit', () => {
+  assert.match(overview, /overviewCacheFor\(overviewCache,cacheKey\)/, 'the snapshot is restored before auto-loading')
+  assert.match(overview, /if\(!shouldAutoLoadOverview\(sourceBusy,autoBusy.current,autoLoadedAt\)\)return/, 'a restored snapshot prevents duplicate auto-loading')
   assert.equal(/onSnapshot/.test(overview), false, 'no live listener was added')
 })
 

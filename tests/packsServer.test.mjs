@@ -242,3 +242,24 @@ test('an unreadable kill-switch document falls back to "nothing withdrawn", not 
   const { config } = buildLiveControl({ schemaVersion: 9 }, fixedNow())
   assert.deepEqual(config.cards, [])
 })
+
+
+test('public live-control response omits staff identity and internal source links', async () => {
+  const r = res()
+  await handleLiveControl(req(), r, { readDoc: async () => ({ ok: true, data: {
+    schemaVersion: 1, cards: [{ id: 'transit', state: 'maintenance', maintenanceEn: 'Try later', source: 'https://example.com/internal-review' }],
+    banner: { textEn: 'Announcement' }, reviewedBy: 'staff@example.com', reviewedAt: '2026-12-20'
+  }}), now: fixedNow })
+  assert.equal(r.statusCode, 200)
+  const config = body(r).config
+  assert.equal(config.cards[0].state, 'maintenance')
+  assert.equal(config.cards[0].maintenanceEn, 'Try later')
+  assert.equal(config.banner.textEn, 'Announcement')
+  assert.equal(config.reviewedBy, undefined)
+  assert.equal(config.cards[0].source, undefined)
+})
+test('invalid existing live-control document returns unavailable instead of reopening a withdrawal', async () => {
+  const r = res()
+  await handleLiveControl(req(), r, { readDoc: async () => ({ ok: true, data: { schemaVersion: 99 }}), now: fixedNow })
+  assert.equal(r.statusCode, 503)
+})

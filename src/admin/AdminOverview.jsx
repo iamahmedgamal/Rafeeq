@@ -5,11 +5,12 @@ import { arDateTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince,latestPublishedRelease,newestBuildTag,isVersionLabel} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
+import {overviewCacheFor,shouldAutoLoadOverview} from './overviewCache.js'
 import { versionSplit, UNKNOWN_VERSION_LABEL } from './versionSplit.js'
 import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,canRefresh,afterRefresh} from './refreshPolicy.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
-import { db } from '../firebase'
+import { auth, db } from '../firebase'
 import { Activity, AlertTriangle, Download, History, LifeBuoy, RefreshCw, Smartphone, MessageCircle, Users } from 'lucide-react'
 import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
@@ -47,6 +48,9 @@ const QUEUES = [
   { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة', waits: 'مراجعة خط أو محطة' }
 ]
 
+// Keep only a short-lived in-memory snapshot for the signed-in account/scope. No durable storage of user rows.
+let overviewCache = null
+
 export default function AdminOverview({ canCleanNotifications = false, allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   const at = (ar, vars) => adminText(lang, ar, vars)
   // waitText() in refreshPolicy.js composes its Arabic with the minute count inside it, so it cannot be
@@ -56,17 +60,23 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // Declared before anything that reads it: `status()` and the foot lines below call into this, and as a const
   // further down it sat in the temporal dead zone for every render that took the not-yet-loaded branch.
   const sources = d.sources || {}
+  const cacheKey=auth.currentUser?.uid ? JSON.stringify([auth.currentUser.uid,[...allowedTabs].sort(),canReadAuthStats]) : ''
+  const [initialCache] = useState(()=>{
+    overviewCache=overviewCacheFor(overviewCache,cacheKey)
+    return overviewCache
+  })
+  const [autoLoadedAt,setAutoLoadedAt]=useState(initialCache?.at||0)
   const metricNow = useMetricClock()
   const [range, setRange] = useState('7')
   const [chartView, setChartView] = useState('first')
-  const [events, setEvents] = useState(null)
+  const [events, setEvents] = useState(initialCache?.events??null)
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
-  const [queueCounts, setQueueCounts] = useState({})
+  const [queueCounts, setQueueCounts] = useState(initialCache?.queueCounts??{})
   // One count, not a listener (see overviewTicketCount.js): the number has to be real without opening the
   // tickets tab first, and opening the overview must not start a stream over the tickets collection.
   const [ticketCount,setTicketCount]=useState({state:'not_requested',value:null})
-  const [familyStates,setFamilyStates]=useState({})
+  const [familyStates,setFamilyStates]=useState(initialCache?.familyStates??{})
   const locks=useRef(new Set()),mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
   // Scoped to a boolean, not to the allowedTabs array: a new array on every render must not re-run the count.
@@ -80,19 +90,19 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
       .catch(()=>{if(alive)setTicketCount({state:'error',value:null})})
     return()=>{alive=false}
   },[canReadTickets])
-  const [downloads,setDownloads]=useState({state:'not_requested',value:null})
-  const [publishedTags,setPublishedTags]=useState(null)
+  const [downloads,setDownloads]=useState(initialCache?.downloads??{state:'not_requested',value:null})
+  const [publishedTags,setPublishedTags]=useState(initialCache?.publishedTags??null)
   // The published release and the newest build, read from the same GitHub list as the downloads. A stored release
   // record is kept for the build number and the download link, but the version a person is compared against comes
   // from the releases themselves.
-  const [publishedRelease,setPublishedRelease]=useState(null)
-  const [newestBuild,setNewestBuild]=useState(null)
-  const [androidRelease,setAndroidRelease]=useState(null)
+  const [publishedRelease,setPublishedRelease]=useState(initialCache?.publishedRelease??null)
+  const [newestBuild,setNewestBuild]=useState(initialCache?.newestBuild??null)
+  const [androidRelease,setAndroidRelease]=useState(initialCache?.androidRelease??null)
   // The strip under this card falls back to the stored release record and, failing that, says why (25 Dec 2026).
-  const [releaseState,setReleaseState]=useState('loading')
-  const [storedRelease,setStoredRelease]=useState(null)
-  const [eventStatus,setEventStatus]=useState('not_requested')
-  const [eventsStale,setEventsStale]=useState(false)
+  const [releaseState,setReleaseState]=useState(initialCache?.releaseState??'loading')
+  const [storedRelease,setStoredRelease]=useState(initialCache?.storedRelease??null)
+  const [eventStatus,setEventStatus]=useState(initialCache?.eventStatus??'not_requested')
+  const [eventsStale,setEventsStale]=useState(initialCache?.eventsStale??false)
   const [gateNote,setGateNote]=useState('')
   const gate=useRef({}),quotaSeen=useRef(false)
   const guard=key=>{const g=canRefresh(gate.current[key]);if(!g.ok){setGateNote(g.reason==='quota'?at('وصلنا لحد الاستخدام. المحاولة الجاية {wait}. المعروض آخر بيانات محفوظة.',{wait:waitLabel(g.waitMs)}):at('استنى {wait} قبل التحديث تاني.',{wait:waitLabel(g.waitMs)}));return false}setGateNote('');return true}
@@ -173,7 +183,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         }catch{}
       }
       if(quotaSeen.current){note('overview','quota');setGateNote(at('وصلنا لحد الاستخدام. توقفت القراءة وهنعيد المحاولة {wait}. المعروض آخر بيانات محفوظة.',{wait:waitLabel(30*60e3)}));if(Array.isArray(events))setEventsStale(true);return}
-      const cacheKey='rfq_overview_events_v1'
+      const cacheKey='rfq_overview_events_v2:'+ (auth.currentUser?.uid||'')
       let cached=null
       try{const raw=sessionStorage.getItem(cacheKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.events)&&Date.now()-parsed.at<5*60*1000)cached=parsed}}catch{}
       if(cached){if(mounted.current){setEvents(cached.events);setEventStatus('settled');setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}note('overview','ok');return}
@@ -182,31 +192,19 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
       if(light.value)try{sessionStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),events:light.value}))}catch{}
       note('overview',light.value?'ok':light.state==='quota'?'quota':'error')
       if(mounted.current){if(light.value){setEvents(light.value);setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}else if(Array.isArray(events))setEventsStale(true);else setEvents(light.value);setEventStatus(light.state)}
-    }finally{autoBusy.current=false}
+    }finally{autoBusy.current=false;if(mounted.current)setAutoLoadedAt(Date.now())}
   }
-  // The numbers load once per browser session: a staff member opening the dashboard should not meet four empty
-  // cards, and moving between tabs must not read again. تحديث still forces a fresh read whenever it is pressed.
-  //
-  // The page opens while the parent is still reading its own sources, and sourceBusy makes every family below
-  // return before it asks a source for anything. A run started in that window delivered nothing and still wrote
-  // the session flag, so the screen stayed on four «لسه ما اتقرأش» cards for the rest of the session. The run now
-  // waits for the parent to go quiet, and the flag is written only after it actually ran: a run that never
-  // happened is not a run.
+  // Returning from another tab restores the previous data instead of suppressing a fresh load over empty state.
+  // Only an actual completed run can leave a snapshot, and the account and permission scope must match.
   useEffect(()=>{
-    const key='rfq_overview_autoload_v1'
-    let seen=false
-    try{seen=sessionStorage.getItem(key)==='1'}catch{}
-    if(seen)return
-    if(sourceBusy||autoBusy.current)return
-    let cancelled=false
-    ;(async()=>{
-      await runAutoLoad()
-      if(cancelled||!mounted.current)return
-      try{sessionStorage.setItem(key,'1')}catch{}
-    })()
-    return()=>{cancelled=true}
+    if(!cacheKey||!autoLoadedAt)return
+    overviewCache={key:cacheKey,at:autoLoadedAt,events,queueCounts,familyStates,downloads,publishedTags,publishedRelease,newestBuild,androidRelease,releaseState,storedRelease,eventStatus,eventsStale}
+  },[cacheKey,autoLoadedAt,events,queueCounts,familyStates,downloads,publishedTags,publishedRelease,newestBuild,androidRelease,releaseState,storedRelease,eventStatus,eventsStale])
+  useEffect(()=>{
+    if(!shouldAutoLoadOverview(sourceBusy,autoBusy.current,autoLoadedAt))return
+    void runAutoLoad()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[sourceBusy])
+  },[sourceBusy,autoLoadedAt])
 
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
   // The client sample can only be trusted as far as its rows say they are production: rows with no env predate the stamp.
