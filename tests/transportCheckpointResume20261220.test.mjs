@@ -139,7 +139,14 @@ test('every bus day carries its rows and whether it is complete, in the map the 
   // 20 Dec 2026: the flag now needs two things, not one - 90% of the widest day AND every operator the tree knows
   // (scripts/busOperators.mjs). So a day that is meant to read complete has to carry all of them; the day below that
   // carries one company is the case the operator half of the rule exists for.
-  const full = total => KNOWN_BUS_OPERATORS.map((o, i) => origin(o.operator, `stop-${i}`, Math.round(total / KNOWN_BUS_OPERATORS.length)))
+  // A whole day now also has to hold the sellable-station network (123), not only every operator: the floor lives in
+  // scripts/dayBaseline.mjs and a four-origin fixture would fail it on the floor instead of on the rule here.
+  const NETWORK = 124
+  const full = total => {
+    const per = Math.ceil(NETWORK / KNOWN_BUS_OPERATORS.length)
+    const rows = Math.max(1, Math.round(total / (per * KNOWN_BUS_OPERATORS.length)))
+    return KNOWN_BUS_OPERATORS.flatMap(o => Array.from({ length: per }, (_, i) => origin(o.operator, `stop-${o.operator}-${i}`, rows)))
+  }
   mergeWebSet(index, 'bus', '2026-12-21', full(424), '2026-12-21')
   assert.equal(index.meta.sets.busesByDate['2026-12-21'].rows, 424)
   assert.equal(index.meta.sets.busesByDate['2026-12-21'].complete, true)
