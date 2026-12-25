@@ -76,7 +76,7 @@ export default function AdminOwnerGrants({lang='ar'}){
       {audit===null?<p role="status" className="mt-2 text-xs text-slate-500 dark:text-slate-400">{at(loading?'بيتحمّل…':'السجل ما اتقرأش.')}</p>:
         audit.length===0?<p className="mt-2 text-sm">{at('مفيش أحداث في السجل.')}</p>:
         <div className="mt-2 space-y-1">{audit.map((row,i)=><p key={i} className="text-xs">
-          <b>{at(row.action==='owner_grant'?'منح':row.action==='owner_revoke'?'إلغاء':String(row.action||''))}</b> · <bdi dir="ltr" className="break-all">{row.email}</bdi> · {at('بواسطة')} <bdi dir="ltr">{row.by}</bdi> · {exchangeUpdatedLabel(row.at)}
+          <b>{at(row.action==='owner_grant'?'منح':row.action==='owner_revoke'?'إلغاء':String(row.action||''))}</b> · <bdi dir="ltr" className="break-all">{row.email}</bdi> · {at('بواسطة')} <bdi dir="ltr">{row.by}</bdi> · {exchangeUpdatedLabel(row.at, lang)}
         </p>)}</div>}
     </div>
   </Card></div>

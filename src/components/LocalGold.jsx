@@ -38,7 +38,7 @@ export default function LocalGold({active=true,onData,lang='ar'}){
     <p className="text-lg font-extrabold text-brand">{row.sellers.find(s=>s.name==='iSagha').sell.toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:2})} {trEn('ج.م', lang)}</p>
    </div>)}</div>
    <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('لا تشمل المصنعية والدمغة. اتأكد من التاجر قبل التعامل، وليست نصيحة استثمارية.', lang)}</p>
-   <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('آي صاغة عبر دليلك', lang)}{sourceHost(LOCAL_GOLD_SOURCE)?<> · <bdi dir="ltr">{sourceHost(LOCAL_GOLD_SOURCE)}</bdi></>:null}<br/>{trEn('آخر تحديث من المصدر', lang)}: {exchangeUpdatedLabel(snapshot.generatedAt)}{value.lastSuccessMs?<><br/>{trEn('آخر فحص', lang)}: {exchangeUpdatedLabel(value.lastSuccessMs)}</>:null}</p>
+   <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('آي صاغة عبر دليلك', lang)}{sourceHost(LOCAL_GOLD_SOURCE)?<> · <bdi dir="ltr">{sourceHost(LOCAL_GOLD_SOURCE)}</bdi></>:null}<br/>{trEn('آخر تحديث من المصدر', lang)}: {exchangeUpdatedLabel(snapshot.generatedAt, lang)}{value.lastSuccessMs?<><br/>{trEn('آخر فحص', lang)}: {exchangeUpdatedLabel(value.lastSuccessMs, lang)}</>:null}</p>
   </>}
   {/* 21 Dec 2026 (Ahmed): the card names its source and no longer links it - the link and the reading live on the one
       sources page inside «حسابي», which the «المصادر» control at the top of this screen opens. */}
