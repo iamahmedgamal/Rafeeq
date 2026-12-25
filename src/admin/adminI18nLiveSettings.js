@@ -19,7 +19,7 @@ export const ADMIN_EN_LIVE_SETTINGS = {
   "السفر": "Travel",
   "الطوارئ": "Emergency",
   "الأهداف": "Goals",
-  "دليل المنتجات": "Products directory",
+  "دليل المنتجات": "Products",
   "بطاقات رفيق": "Rafeeq cards",
   "الإشعارات": "Notifications",
   "الحساب": "Account",
@@ -122,7 +122,7 @@ export const ADMIN_EN_LIVE_SETTINGS = {
   "لسه ما اتقرأش: سجل الإصدارات.": "Not read yet: the versions history.",
   "سجل الإصدارات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.": "The versions history did not load. The previous results and cursor are kept; try again.",
   "معرّف النسخة": "Version ID",
-  "استرجاع": "Restore",
+  "استرجاع": "Revert",
   "جاري تحميل الإعدادات من الخادم…": "Loading settings from the server…",
   // Publish / restore confirmation
   "استرجاع إصدار إعدادات": "Restore a settings version",

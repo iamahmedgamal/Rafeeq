@@ -180,7 +180,7 @@ export const ADMIN_EN_CATALOG_IMPORT = {
   "المدارس": "Schools",
   "المواصلات": "Transit",
   "الخدمات والأسعار": "Services & fees",
-  "المنتجات والبدائل": "Products directory",
+  "المنتجات والبدائل": "Products & alternatives",
   // OfficeCatalogSync.jsx (exclusive to this screen)
   "مزامنة دليل المكاتب": "Sync offices directory",
   "{total} مكتب في التطبيق بيتحوّلوا لمستند لكل مكتب في قاعدة البيانات. المزامنة بتضيف اللي ناقص وتحدّث اللي اتغيّر، ومش بتحذف حاجة.": "{total} offices in the app become one document per office in the database. Sync adds what is missing and updates what changed, and deletes nothing.",

@@ -7,6 +7,8 @@
 // Entries: 1046 (generated from one source for both surfaces).
 // Native mirror: i18n/TransitServicesChrome.kt.
 export const EN_TRANSIT_SERVICES_CHROME = {
+  // "Retry" is the right word for a retry button, and it is pinned: this key is mirrored value-by-value against
+  // Rafeeq-native's transit chrome dictionary, so it moves on both sides in one change or not at all (25 Dec 2026).
   "إعادة المحاولة": "Try again",
   "آخر قراية للأسعار دي كانت قبل {hours} ساعة، فالأرقام مش النهاردة. راجعها قبل ما تعتمد عليها.": "These prices were last read {hours} hours ago, so the numbers are not today\u2019s. Check them before you rely on them.",
   "{to}: {fare} ج.م لراكب واحد، قيام {dep}": "{to}: EGP {fare} per passenger, departure {dep}",

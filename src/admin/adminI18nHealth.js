@@ -146,7 +146,7 @@ export const ADMIN_EN_HEALTH = {
   "استئناف": "Resume",
   "استبدال": "Redeem",
   "استبدال نقاط": "Redeem points",
-  "استرجاع": "Restore",
+  "استرجاع": "Revert",
   "اقتراح منتج": "Product suggestion",
   "انتهاء": "Ended",
   "بلاغ": "Report",

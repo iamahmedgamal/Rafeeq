@@ -27,7 +27,7 @@ export const ADMIN_EN_PRODUCTS = {
   "تم تسجيل قرار المراجعة.": "The review decision was recorded.",
   "راجع صيغة JSON وعناوين المصادر. الحد 12 سجل.": "Check the JSON format and source URLs. The limit is 12 records.",
   "اتحفظ {staged} سجل في الرادار للمراجعة.": "Saved {staged} records to the radar for review.",
-  "دليل المنتجات": "Products directory",
+  "دليل المنتجات": "Products",
   "انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر.": "Publish records after reviewing the source and licence. The master publishing switch is in Live control.",
   "منشور من اللوحة (تعديلات فوق الدليل المدمج): {published} · قيد المراجعة: {pending}": "Published from the dashboard (edits over the built-in directory): {published} · In review: {pending}",
   "مفيش تعديلات منشورة من اللوحة لسه. ده مش معناه إن الدليل فاضي: الدليل المدمج في التطبيق شغال زي ما هو. لو عايز تضيف أو تصحح سجل، افتح سجل جديد أو راجع اقتراح من الرادار، سجّل المصدر وتاريخ المراجعة، وانشر من هنا.": "No edits have been published from the dashboard yet. That does not mean the directory is empty: the directory built into the app works as it is. To add or correct a record, open a new record or review a radar suggestion, record the source and review date, and publish from here.",
