@@ -142,14 +142,17 @@ test('every bus day carries its rows and whether it is complete, in the map the 
   // A whole day now also has to hold the sellable-station network (123), not only every operator: the floor lives in
   // scripts/dayBaseline.mjs and a four-origin fixture would fail it on the floor instead of on the rule here.
   const NETWORK = 124
+  // The writer requires the operator network now (Ahmed, 25 Dec 2026): without it a day is written complete:false,
+  // because the only test left would be the row share - the rule that flagged 25 Dec complete for seven and a half
+  // hours while Go Bus sat at 41 origins of 57. So the fixture carries the same network production carries.
+  const PER_OPERATOR = { 'Go Bus': 57, 'Super Jet (Arab Union for Land Transport)': 56, 'High Jet': 7, 'Blue Bus': 3 }
   const full = total => {
-    const per = Math.ceil(NETWORK / KNOWN_BUS_OPERATORS.length)
-    const slots = per * KNOWN_BUS_OPERATORS.length
+    const slots = Object.values(PER_OPERATOR).reduce((n, c) => n + c, 0)
     const base = Math.floor(total / slots)
     let extra = total - base * slots
     const out = []
     for (const o of KNOWN_BUS_OPERATORS) {
-      for (let i = 0; i < per; i += 1) {
+      for (let i = 0; i < (PER_OPERATOR[o.operator] || 0); i += 1) {
         const rows = base + (extra > 0 ? 1 : 0)
         if (extra > 0) extra -= 1
         out.push(origin(o.operator, `stop-${o.operator}-${i}`, rows))
@@ -157,6 +160,7 @@ test('every bus day carries its rows and whether it is complete, in the map the 
     }
     return out
   }
+  index.meta.busesNetwork = { operators: PER_OPERATOR, total: 123 }
   mergeWebSet(index, 'bus', '2026-12-21', full(424), '2026-12-21')
   assert.equal(index.meta.sets.busesByDate['2026-12-21'].rows, 424)
   assert.equal(index.meta.sets.busesByDate['2026-12-21'].complete, true)

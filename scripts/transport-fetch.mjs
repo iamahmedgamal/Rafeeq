@@ -995,7 +995,17 @@ export function busOperatorsInWindow(sets) {
  * taken from the window cannot see a company that is missing from all of it, and would call the window complete without
  * it (Ahmed, 20 Dec 2026).
  */
-export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = BUS_ASSETS_FLOOR, network = null } = {}) {
+// Once per day: a warning that repeats every time the rule runs on the same day is noise, and noise is what makes a
+// real one invisible.
+const warnedNoNetwork = new Set()
+function warnNoNetwork(set) {
+  const day = String(set?.travelDate || set?.fetchedFrom || '');
+  if (warnedNoNetwork.has(day)) return
+  warnedNoNetwork.add(day)
+  console.error(`::warning::the bus day ${day || '(unknown)'} has no operator network (meta.busesNetwork.operators), so it is written complete:false: without the network the flag would fall back to the row share alone`)
+}
+
+export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = BUS_ASSETS_FLOOR, network = null, networkRequired = false } = {}) {
   const wanted = [...new Set([...expected, ...busOperatorsInWindow(sets)])];
   const { baseline: advanced } = markDaysComplete({
     days: sets,
@@ -1025,7 +1035,14 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
     covered: (set) => {
       const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
       if (!(wanted.length > 0 && wanted.every((operator) => have.has(operator)))) return false;
-      if (!network) return true;
+      // Without the network the only test left is the row share, and that is what flagged 25 Dec 2026 complete for
+      // seven and a half hours while Go Bus sat at 41 origins of 57 (Ahmed, 25 Dec 2026: publish the day, never claim
+      // completeness without the network). The writer requires it, so a missing network writes `false` and says why
+      // instead of falling back to the share; the rule itself stays tolerant for callers that only test the share.
+      if (!network) {
+        if (networkRequired) warnNoNetwork(set);
+        return !networkRequired;
+      }
       // Per operator, against the operator's OWN network: a day is whole only when every operator reached its own
       // sellable-station count. 25 Dec 2026 was published complete with Go Bus at 41 origins against 52 the day before,
       // because the yardstick was "the widest day in the window" and that day had left the window (main, 25 Dec 2026).
@@ -1106,7 +1123,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   // operator's own network said "complete" for a day missing part of a company, and only the later recompute caught it
   // (25 Dec 2026: Go Bus at 42 of 57 origins, the index written complete:true). One rule, applied where it is written.
   setBaseline(index, 'buses', markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)),
-    baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null }).baseline);
+    baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null, networkRequired: true }).baseline);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(readMoment ? { fetchedAtIso: readMoment } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
