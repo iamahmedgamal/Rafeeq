@@ -527,6 +527,23 @@ return async function handler(req, res) {
     if (action === 'run_deletions') {
       const auth = await staffOrCron()
       if (!auth.ok) return res.status(auth.status).json(auth.code ? { error: auth.error, code: auth.code } : { error: auth.error })
+      // The pulse is opened BEFORE anything is read or executed, and closed when the run is done (25 Dec 2026).
+      // It used to be one row written at the end and swallowed with `.catch(() => {})`, so a run that crashed, a run
+      // whose write failed and a run that never happened all looked identical: no row. A run that starts now always
+      // leaves a `started` row, and the absence of its `finished` row is the record that it stopped part way.
+      const runId = randomUUID()
+      const pulse = { state: 'written' }
+      const writePulse = async (fields) => {
+        try {
+          await commitAll(base, headers, [auditWrite(root, { by: auth.by, action: 'deletion_cron_run', runId, ...fields }, nowFn().toISOString())], fetcher)
+        } catch (e) {
+          // A pulse that fails silently is the same defect one level down: it is logged where the Worker's own logs
+          // can see it, and reported in the response so the caller knows the run is unrecorded.
+          pulse.state = 'failed'
+          console.error('[account] deletion pulse write failed', { state: fields.state, message: e?.message || e })
+        }
+      }
+      await writePulse({ state: 'started' })
       const rows = await listRequests()
       const out = { executed: 0, failed: 0, reminded: 0, skipped: 0 }
       for (const row of rows) {
@@ -564,15 +581,13 @@ return async function handler(req, res) {
           } catch { /* push is best-effort; remindedAt already prevents a repeat */ }
         }
       }
-      // A pulse on every run, including a run that found nothing to do: the absence of a row is the evidence that the
-      // cron never called, which is the only way to answer "is the queue alive" without reading Cloudflare's logs or
-      // asking for an account. `by` says who called it - 'cron' or the staff address that pressed the button - and the
-      // counts say what it saw and what it did (account deletion review, 24 Dec 2026).
-      await commitAll(base, headers, [auditWrite(root, {
-        by: auth.by, action: 'deletion_cron_run',
-        seen: rows.length, executed: out.executed, failed: out.failed, reminded: out.reminded, skipped: out.skipped
-      }, nowFn().toISOString())], fetcher).catch(() => {})
-      return res.status(out.failed ? 500 : 200).json({ ok: !out.failed, ...out })
+      // The closing row carries what the run saw and what it did. `by` says who called it - 'cron' or the staff
+      // address that pressed the button. A run that found nothing to do still writes both rows.
+      await writePulse({
+        state: 'finished',
+        seen: rows.length, executed: out.executed, failed: out.failed, reminded: out.reminded, skipped: out.skipped,
+      })
+      return res.status(out.failed ? 500 : 200).json({ ok: !out.failed, ...out, audit: pulse.state })
     }
 
     if (action.startsWith('admin_')) {

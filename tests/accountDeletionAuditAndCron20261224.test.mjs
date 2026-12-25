@@ -90,18 +90,56 @@ const runOnce = async ({ authorization, staffOk = false } = {}) => {
   return { out, commits }
 }
 
+// 25 Dec 2026 (main): the pulse opens BEFORE the queue is read, so a run that stops part way still leaves the row that
+// proves it started. A run that crashes and a run that never happened used to look identical - no row at all.
+test('a run that stops before it finishes still leaves the row that says it started', async () => {
+  const commits = []
+  const handler = createAccountHandler({
+    fetcher: async (url, init) => {
+      // The queue read fails: everything after the pulse is skipped.
+      if (String(url).includes('/deletionRequests?')) return { ok: false, status: 503, json: async () => ({}) }
+      if (String(url).endsWith(':commit')) { commits.push(JSON.parse(init.body)); return { ok: true, status: 200, json: async () => ({}) } }
+      return { ok: false, status: 404, json: async () => ({}) }
+    },
+    serviceAccount: () => ({ project_id: 'demo', private_key: 'k', client_email: 'e@example.test' }),
+    accessToken: async () => 'token',
+    verifyToken: async () => null,
+    requireStaffFn: async () => ({ ok: false, status: 403, error: 'Forbidden' }),
+    cronSecret: () => LONG,
+  })
+  const out = { code: 0, body: null }
+  const res = {
+    setHeader: () => {},
+    status(c) { out.code = c; return { json: b => { out.body = b; return out }, end: () => out } },
+    end() { return out },
+  }
+  await handler({ method: 'POST', query: {}, headers: { authorization: `Bearer ${LONG}` }, body: { action: 'run_deletions' } }, res)
+  assert.ok(out.code >= 500, 'a queue that could not be read is not a success')
+  const rows = commits.flatMap(c => c.writes || []).filter(w => w.update?.name?.includes('/auditLog/')).map(w => w.update.fields)
+  assert.equal(rows.length, 1, 'the run left no evidence that it started')
+  assert.equal(rows[0].state.stringValue, 'started')
+  assert.ok(rows[0].runId.stringValue, 'the opening row does not name its run')
+  assert.ok(!rows.some(f => f.state.stringValue === 'finished'), 'a run that stopped part way wrote a finished row')
+})
+
 test('a run that found nothing still leaves a heartbeat naming who called it', async () => {
   const cron = await runOnce({ authorization: `Bearer ${LONG}` })
   assert.equal(cron.out.code, 200)
-  const write = cron.commits.flatMap(c => c.writes || []).find(w => w.update?.name?.includes('/auditLog/'))
-  assert.ok(write, 'a run with an empty queue left no trace at all')
-  const fields = write.update.fields
-  assert.equal(fields.action.stringValue, 'deletion_cron_run', 'the row is not a run pulse')
-  assert.equal(fields.by.stringValue, 'cron', 'the pulse does not say the cron called it')
-  assert.equal(fields.seen.integerValue, '0')
-  assert.equal(fields.executed.integerValue, '0')
+  // 25 Dec 2026 (main): the pulse is opened before anything is read or executed and closed when the run is done, so a
+  // run that stops part way leaves its `started` row behind. Two rows, one runId - not one row at the end.
+  const rows = cron.commits.flatMap(c => c.writes || []).filter(w => w.update?.name?.includes('/auditLog/')).map(w => w.update.fields)
+  assert.equal(rows.length, 2, 'a run with an empty queue did not leave both pulse rows')
+  const [opened, closed] = rows
+  assert.equal(opened.action.stringValue, 'deletion_cron_run', 'the row is not a run pulse')
+  assert.equal(opened.state.stringValue, 'started', 'the first row is not the start of the run')
+  assert.equal(opened.by.stringValue, 'cron', 'the pulse does not say the cron called it')
+  assert.equal(closed.state.stringValue, 'finished')
+  assert.equal(closed.runId.stringValue, opened.runId.stringValue, 'the two rows do not belong to one run')
+  assert.equal(closed.seen.integerValue, '0')
+  assert.equal(closed.executed.integerValue, '0')
 
   const staff = await runOnce({ staffOk: true })
-  const staffWrite = staff.commits.flatMap(c => c.writes || []).find(w => w.update?.name?.includes('/auditLog/'))
-  assert.equal(staffWrite.update.fields.by.stringValue, 'staff@example.test', 'a manual run does not say who pressed it')
+  const staffRows = staff.commits.flatMap(c => c.writes || []).filter(w => w.update?.name?.includes('/auditLog/')).map(w => w.update.fields)
+  assert.ok(staffRows.length >= 1)
+  assert.equal(staffRows[0].by.stringValue, 'staff@example.test', 'a manual run does not say who pressed it')
 })
