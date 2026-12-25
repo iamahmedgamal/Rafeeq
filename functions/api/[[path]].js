@@ -242,7 +242,10 @@ export async function onRequest(context) {
   }
   const res = buildRes()
   try {
-    await handler(req, res)
+    if(name==='transit') {
+      const {trainCrowdGate}=await import('../../server/_trainCrowdGate.js')
+      await handler(req,res,{trainCrowdGate:trainCrowdGate(context.env?.TRAIN_CROWD_GATE),trainCrowdEnv:context.env})
+    } else await handler(req, res)
   } catch (error) {
     if (!res._body) {
       res.status(500).json({ error: 'Internal error' })

@@ -15,13 +15,47 @@ const ID = /^\d{1,20}$/
 const SHA = /^[a-f0-9]{32}$/
 const TRAIN = /^\d{1,5}$/
 const allowed = new Set(['train_crowd_report','train_crowd_read','train_crowd_probe','train_crowd_cleanup'])
-const stationIds = new Set([
-  '606535391914229842','606535392467877956','606535391364775989','606535384603557938','606535391914229829',
-  '606535391364776019','606535390282645575','606535386352582723','606534187276566625','606535388638478397',
-  '606535390819516493','606535383991189573','606535390819516470','606535386352582751','606535383991189592',
-  '606535388638478418','606535391364776008','606535383991189602','606535383991189582','606535391364776001',
-  '606535391914229815','606535391914229822','606535392467877941','606535392467877944','606535386352582719'
-]) // IDs with verified coordinates in pinned Native EnrStations.kt; no coordinate received or stored.
+// Exact verified coordinate subset copied from pinned Native EnrStations.kt (25 of 39). No device GPS accepted.
+const stationCoordinates = new Map([
+  ['606535391914229842',[25.31003,32.57084]],
+  ['606535392467877956',[24.0928,32.9011]],
+  ['606535391364775989',[27.1811,31.1869]],
+  ['606535384603557938',[31.1928,29.9061]],
+  ['606535391914229829',[25.6967,32.6446]],
+  ['606535391364776019',[26.23482,31.99722]],
+  ['606535390282645575',[30.0102,31.2075]],
+  ['606535386352582723',[30.5844,31.5036]],
+  ['606534187276566625',[30.0632,31.2468]],
+  ['606535388638478397',[31.0419,31.3833]],
+  ['606535390819516493',[28.0961,30.7547]],
+  ['606535383991189573',[30.4591,31.1786]],
+  ['606535390819516470',[29.0731,31.0978]],
+  ['606535386352582751',[31.2589,32.2889]],
+  ['606535383991189592',[31.0364,30.4686]],
+  ['606535388638478418',[31.4167,31.8133]],
+  ['606535391364776008',[26.5572,31.6956]],
+  ['606535383991189602',[31.2189,29.9422]],
+  ['606535383991189582',[30.7828,30.9961]],
+  ['606535391364776001',[26.76763,31.5064]],
+  ['606535391914229815',[26.1581,32.7189]],
+  ['606535391914229822',[25.91536,32.75857]],
+  ['606535392467877941',[24.62376,32.94969]],
+  ['606535392467877944',[24.47666,32.94702]],
+  ['606535386352582719',[30.51468,31.34161]],
+])
+const stationIds = new Set(stationCoordinates.keys())
+function plausiblePassage(anchor,station,previousMinute,currentMinute){
+  if(!anchor||!station||anchor.order>=station.order||!isInteger(previousMinute)||currentMinute<=previousMinute)return false
+  if(previousMinute<minStamp(anchor.arrival)-15||previousMinute>minStamp(anchor.arrival)+24*60)return false
+  const a=stationCoordinates.get(anchor.id), b=stationCoordinates.get(station.id)
+  if(!a||!b)return false
+  const rad=Math.PI/180, dLat=(b[0]-a[0])*rad, dLon=(b[1]-a[1])*rad
+  const h=Math.sin(dLat/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dLon/2)**2
+  const km=6371*2*Math.asin(Math.sqrt(Math.min(1,h)))
+  // 2 minutes of quantization/measurement uncertainty, generous upper physical sanity check. Not train speed.
+  return km>=0.5 && km/((currentMinute-previousMinute+2)/60)<=250
+}
+
 const digest = value => createHash('sha256').update(value).digest('hex').slice(0,32)
 const tag = (key, value) => createHmac('sha256',key).update(value).digest('hex').slice(0,32)
 const isInteger = v => typeof v === 'number' && Number.isSafeInteger(v)
@@ -44,18 +78,20 @@ export function validateCrowdRequest(body, now) {
   const action = body.action
   const report = action === 'train_crowd_report'
   if (!report && action !== 'train_crowd_read' && action !== 'train_crowd_probe') return null
-  const keys = new Set(['action','trainNumber','fromId','toId','departMs','arriveMs',...(report ? ['stationId','observedMinute'] : [])])
+  const keys = new Set(['action','trainNumber','fromId','toId','departMs','arriveMs',...(report ? ['stationId','observedMinute','previousStationId','previousObservedMinute'] : [])])
   if (Object.keys(body).length !== keys.size || Object.keys(body).some(k => !keys.has(k))) return null
-  const {trainNumber,fromId,toId,departMs,arriveMs,stationId,observedMinute} = body
+  const {trainNumber,fromId,toId,departMs,arriveMs,stationId,observedMinute,previousStationId,previousObservedMinute} = body
   if (typeof trainNumber !== 'string' || !TRAIN.test(trainNumber) || !exactId(fromId) || !exactId(toId) ||
       fromId === toId || !stationIds.has(fromId) && !stationIds.has(toId) ||
       !safelyMinute(departMs) || !safelyMinute(arriveMs) || arriveMs <= departMs ||
-      arriveMs - departMs > DAY || departMs > now + (action==='train_crowd_read' ? DAY : 15*MINUTE) || departMs < now - 30*HOUR ||
-      now > arriveMs + 6*HOUR) return null
+      arriveMs - departMs > DAY || departMs > now + (action==='train_crowd_read' ? DAY : 15*MINUTE) || departMs < now - (action==='train_crowd_read'? 48*HOUR : DAY) ||
+      now > (action==='train_crowd_read' ? arriveMs + DAY : departMs + DAY)) return null
   if (report && (!stationIds.has(stationId) || !isInteger(observedMinute) ||
       observedMinute > minStamp(now) || observedMinute < minStamp(now)-2 ||
-      observedMinute < minStamp(departMs) - 15)) return null
-  return {action,trainNumber,fromId,toId,departMs,arriveMs,...(report ? {stationId,observedMinute} : {})}
+      observedMinute < minStamp(departMs) - 15 ||
+      !stationIds.has(previousStationId)||previousStationId===stationId||!isInteger(previousObservedMinute)||
+      previousObservedMinute>=observedMinute||previousObservedMinute<minStamp(departMs)-15)) return null
+  return {action,trainNumber,fromId,toId,departMs,arriveMs,...(report ? {stationId,observedMinute,previousStationId,previousObservedMinute} : {})}
 }
 
 export function parseCrowdTimetable(text) {
@@ -99,7 +135,8 @@ export function reconcileCrowdRun(trips, req) {
   const {trip,from,to}=hits[0]
   const runId = digest([trip.no,trip.start,...trip.stops.map(s=>s.id)].join('|'))
   const candidates = trip.stops.filter(s=>s.id===req.stationId && s.order>=from.order && s.order<=to.order)
-  return {runId,trip,station:candidates.length===1 ? candidates[0] : null}
+  const anchors=trip.stops.filter(s=>s.id===req.previousStationId&&s.order>=from.order&&s.order<=to.order)
+  return {runId,trip,station:candidates.length===1 ? candidates[0] : null,anchor:anchors.length===1?anchors[0]:null}
 }
 
 const slotOf = minute => Math.floor(minute/5)*5
@@ -109,12 +146,12 @@ const plainReport = (r,now) => r && exactId(r.stationId) && isInteger(r.order) &
 /** Private entries contain one run-scoped HMAC tag, coarse station, rounded 5-minute bucket. No raw identity/GPS. */
 export function addCrowdSignal(old, {run, request, participant, now}) {
   const station = run.station
-  if (!station || !SHA.test(participant)) return null
+  if (!station || !SHA.test(participant) || !plausiblePassage(run.anchor,station,request.previousObservedMinute,request.observedMinute)) return null
   const seen = Array.isArray(old?.signals) ? old.signals.filter(r=>plainReport(r,now)).slice(-40) : []
   const minute = slotOf(request.observedMinute)
   const wall = minStamp(station.arrival)
   // Conservative plausible window. A station report is not evidence of actual vehicle position.
-  if (request.observedMinute < wall - 15 || request.observedMinute > wall + 360) return null
+  if (request.observedMinute < wall - 15 || request.observedMinute > wall + 24*60) return null
   const userSignals = seen.filter(r=>r.tag===participant)
   if (userSignals.some(r=>r.order >= station.order)) return null
   if (old?.summary && Number.isInteger(old.summary.order) && station.order < old.summary.order) return null
@@ -136,7 +173,7 @@ export function publicCrowdView(row, now) {
   if (!s || !stationIds.has(s.stationId) || !isInteger(s.observedMinute) || !isInteger(s.delayMinutes) ||
       !isInteger(row.expiresAtMs) || row.expiresAtMs<=now ||
       now-s.observedMinute*MINUTE >= TTL || s.observedMinute*MINUTE > now ||
-      s.delayMinutes<0 || s.delayMinutes>360) return {state:'schedule'}
+      s.delayMinutes<0 || s.delayMinutes>24*60) return {state:'schedule'}
   // Explicit allowlist: never spread private docs, HMAC tags or counters to callers.
   return {state:'riders',stationId:s.stationId,observedMinute:s.observedMinute,delayMinutes:s.delayMinutes,
     source:'riders_aggregate'}
@@ -197,13 +234,17 @@ function firestoreStore(sa, token, fetcher) {
       return r.ok
     },
     async cleanup(now) {
-      let count=0
+      let count=0,backlog=false
       for (const collectionId of ['trainCrowdStates','trainCrowdRate','trainCrowdBudget']) {
         const q=await fetcher(base+':runQuery',{method:'POST',headers,signal:AbortSignal.timeout(8_000),body:JSON.stringify({structuredQuery:{
           from:[{collectionId}],where:{fieldFilter:{field:{fieldPath:'expiresAtMs'},op:'LESS_THAN_OR_EQUAL',value:{integerValue:String(now)}}},limit:25
         }})})
         if(!q.ok) throw new Error('cleanup unavailable')
-        const rows=(await q.json()).map(x=>x.document).filter(Boolean)
+        const response=await q.json()
+        if(!Array.isArray(response)||!response.length||response.some(x=>!x||x.error||(!x.document&&!x.readTime)))throw Error('invalid cleanup')
+        const rows=response.map(x=>x.document).filter(Boolean)
+        if(rows.length>25)throw Error('cleanup limit')
+        if(rows.length===25)backlog=true
         const prefix=path+'/'+collectionId+'/'
         const writes=rows.map(d=>{
           if (!d.name?.startsWith(prefix) || d.name.slice(prefix.length).includes('/') || !d.updateTime) throw new Error('invalid cleanup')
@@ -215,7 +256,7 @@ function firestoreStore(sa, token, fetcher) {
           count+=writes.length
         }
       }
-      return count
+      return {deleted:count,backlog}
     }
   }
 }
@@ -227,17 +268,32 @@ export async function handleTrainCrowd(req,res,deps={}) {
   const action=req.body?.action
   if (action!=='train_crowd_cleanup' && !trainCrowdEnabled(env)) return genericReply(res,503,'service_unavailable')
   try {
-    const sa=(deps.getServiceAccount||getServiceAccount)()
-    if (!sa) return genericReply(res,503,'service_unavailable')
+    // Mandatory distributed admission before Firebase, auth or ENR reads. Flags alone are never proof.
+    const gate=deps.gate
+    if(!gate)return genericReply(res,503,'service_unavailable')
     if(action==='train_crowd_cleanup') {
       if(!secretMatches(req.headers.authorization,env.CRON_SECRET)) return genericReply(res,401,'unauthorized')
+      const permit=await gate.cleanup()
+      if(!permit?.ok||!permit.ticket)return genericReply(res,permit?.code==='limit'?429:503,'service_unavailable')
+      const sa=(deps.getServiceAccount||getServiceAccount)()
+      if(!sa)return genericReply(res,503,'service_unavailable')
       const store=deps.store||firestoreStore(sa,await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore']),fetcher)
-      return res.status(200).json({ok:true,deleted:await store.cleanup(now)})
+      const result=await store.cleanup(now)
+      if(!result||!Number.isInteger(result.deleted)||typeof result.backlog!=='boolean')return genericReply(res,503,'service_unavailable')
+      if(!result.backlog){
+        const marked=await gate.cleanupOk(permit.ticket)
+        if(!marked?.ok)return genericReply(res,503,'service_unavailable')
+      }
+      return res.status(200).json({ok:true,deleted:result.deleted,backlog:result.backlog})
     }
     const request=validateCrowdRequest(req.body,now)
     if(!request) return genericReply(res,400,'bad_request')
     const authHeader=req.headers.authorization||''
     if(!authHeader.startsWith('Bearer ')||authHeader.length>10_000||!localGate(digest(authHeader+'|'+action),now)) return genericReply(res,429,'rate_limited')
+    const admitted=await gate.pilot()
+    if(!admitted?.ok)return genericReply(res,admitted?.code==='limit'?429:503,admitted?.code==='limit'?'rate_limited':'service_unavailable')
+    const sa=(deps.getServiceAccount||getServiceAccount)()
+    if(!sa)return genericReply(res,503,'service_unavailable')
     const user=await (deps.verifyUserToken||verifyUserToken)(req)
     if(!user||user.isAnonymous||!user.emailVerified||typeof user.uid!=='string') return genericReply(res,401,'unauthorized')
     if(!localGate(tag(env.TRAIN_CROWD_HMAC_SECRET,'local|'+user.uid+'|'+action),now)) return genericReply(res,429,'rate_limited')
@@ -257,7 +313,7 @@ export async function handleTrainCrowd(req,res,deps={}) {
                : (now-(previous.lastReadMs||0)<120_000 || (previous.reads||0)>=12)) return genericReply(res,429,'rate_limited')
     const trips=await (deps.loadSchedule||trustedSchedule)(request,fetcher,now)
     const run=reconcileCrowdRun(trips,request)
-    if(!run || report && !run.station) return genericReply(res,409,'service_unavailable')
+    if(!run || report && (!run.station||!run.anchor||!plausiblePassage(run.anchor,run.station,request.previousObservedMinute,request.observedMinute))) return genericReply(res,409,'service_unavailable')
     const name='trainCrowdStates/'+run.runId, record=await store.get(name)
     const items=[
       {name:budgetName,precondition:budget.precondition,value:{read:current.read||0,report:current.report||0,
