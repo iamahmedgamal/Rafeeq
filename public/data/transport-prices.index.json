@@ -679,8 +679,8 @@
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 455,
-     "total": 455,
+     "rows": 470,
+     "total": 470,
      "origins": [
       {
        "origin": "المطار",
@@ -1010,6 +1010,20 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "36f4eb6c1e6e24b78e84b9883db5e41f011e11f6b0abd81ebb812c42a230b474"
+      },
+      {
+       "origin": "السادس من اكتوبر",
+       "file": "bus-1226-go-bus-07.json",
+       "rows": 9,
+       "operator": "Go Bus",
+       "sha256": "898817c1f24340d8fdd1433d4e3d01424ecd8f17920cb4c557c2f2471e7b275d"
+      },
+      {
+       "origin": "محطة جوباص شرم",
+       "file": "bus-1226-go-bus-08.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "d09acb95b743ced85a6773a9fbf4f21e522fc61ab1d7efb8ff16b651f22e3e4c"
       }
      ]
     }
@@ -1345,7 +1359,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 50,
+     "rows": 65,
      "at": "2026-12-25T03:54:18.545Z",
      "done": false
     }
@@ -1890,7 +1904,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1125,
+  "total": 1140,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -2538,8 +2552,8 @@
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 455,
-    "total": 455,
+    "rows": 470,
+    "total": 470,
     "origins": [
      {
       "origin": "المطار",
@@ -2869,6 +2883,20 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "36f4eb6c1e6e24b78e84b9883db5e41f011e11f6b0abd81ebb812c42a230b474"
+     },
+     {
+      "origin": "السادس من اكتوبر",
+      "file": "bus-1226-go-bus-07.json",
+      "rows": 9,
+      "operator": "Go Bus",
+      "sha256": "898817c1f24340d8fdd1433d4e3d01424ecd8f17920cb4c557c2f2471e7b275d"
+     },
+     {
+      "origin": "محطة جوباص شرم",
+      "file": "bus-1226-go-bus-08.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "d09acb95b743ced85a6773a9fbf4f21e522fc61ab1d7efb8ff16b651f22e3e4c"
      }
     ]
    }
