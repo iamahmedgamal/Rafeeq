@@ -12,17 +12,16 @@
   "src/admin/AdminAudio.jsx": 3,
   "src/admin/AdminCardsStudio.jsx": 1,
   "src/admin/AdminGrowth.jsx": 3,
-  "src/admin/AdminOverview.jsx": 2,
-  "src/admin/AdminPrayerCard.jsx": 2,
   "src/admin/AdminProducts.jsx": 6,
   "src/admin/AdminRewards.jsx": 1,
-  "src/admin/AdminSchools.jsx": 3,
   "src/admin/AdminServices.jsx": 3,
   "src/admin/AdminSiteContent.jsx": 1,
-  "src/admin/BarcodeMissesPanel.jsx": 2,
   "src/admin/BestAnswerPolicySettings.jsx": 1,
   "src/admin/VaultAlertSettings.jsx": 1,
   "src/admin/WebsiteFaqEditor.jsx": 1,
   "src/admin/useAdminDraftProtection.js": 1,
-  "src/admin/confirmHost.js": 1
+  "src/admin/confirmHost.js": 1,
+  "__exceptions": {
+    "src/admin/AdminServices.jsx": "abandonMain/abandonCase/abandon are called synchronously in six+ handlers in this file (if(abandon())...), the same shape as AdminAppContent: an async guard would hand them a truthy Promise and the draft question would be skipped silently. Left on window.confirm by main's rule (stop on the file, record the exception)."
+  }
 }

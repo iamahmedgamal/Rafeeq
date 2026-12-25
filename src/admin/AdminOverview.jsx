@@ -33,6 +33,7 @@ import { usersScope } from './usersScope.js'
 import { apiUrl } from '../utils/apiBase'
 import { failureText } from '../utils/failureText'
 import { adminText, adminDir } from './adminI18n.js'
+import { confirmAction } from './confirmAction'
 
 const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة', waits: 'رد على عميل أو إغلاق' },
@@ -103,7 +104,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const loadFamily=async id=>{
     const family=overviewFamily(id)
     if(!family||locks.current.size>0||sourceBusy)return
-    if(id==='auth'&&(!canReadAuthStats||!window.confirm(at('قراءة Auth قد تمسح حتى 20000 حساب وتعدّ طلبات الحذف. تبدأ القراءة المستقلة دي؟'))))return
+    if(id==='auth'&&(!canReadAuthStats||!(await confirmAction({message: at('قراءة Auth قد تمسح حتى 20000 حساب وتعدّ طلبات الحذف. تبدأ القراءة المستقلة دي؟')}))))return
     locks.current.add(id);setFamilyStates(old=>({...old,[id]:{state:'loading',asOf:null}}))
     let result
     try{
@@ -506,7 +507,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           <div className="mt-2 grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night-2 sm:grid-cols-2 xl:grid-cols-3 [&_button]:min-h-11 [&_button]:whitespace-normal">
         <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{at('عينة أحداث أكبر ({n})', { n: fmtNum(EVENTS_SAMPLE_LARGE) })}</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>{at('طرق الدخول من Auth')}</Button>}
-        {canCleanNotifications && <Button size="sm" disabled={cleaning||autoBusy.current||sourceBusy} onClick={async()=>{if(cleaning||!window.confirm(at('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)')))return;setCleaning(true);try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?(at('اتفحص {scanned} · يتيم {orphans} · اتمسح {removed}',{scanned:r.scanned,orphans:r.orphans,removed:r.removed})+(r.more?at(' · فيه كمان، شغّلها تاني'):'')):(r.error||at('تعذر التنظيف')))}catch(e){window.alert(failureText(e, lang, at('تعذر التنظيف')))}finally{setCleaning(false)}}}>{cleaning?at('جاري التنظيف…'):at('تنظيف إشعارات البوستات المحذوفة')}</Button>}
+        {canCleanNotifications && <Button size="sm" disabled={cleaning||autoBusy.current||sourceBusy} onClick={async()=>{if(cleaning||!(await confirmAction({message: at('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)')})))return;setCleaning(true);try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?(at('اتفحص {scanned} · يتيم {orphans} · اتمسح {removed}',{scanned:r.scanned,orphans:r.orphans,removed:r.removed})+(r.more?at(' · فيه كمان، شغّلها تاني'):'')):(r.error||at('تعذر التنظيف')))}catch(e){window.alert(failureText(e, lang, at('تعذر التنظيف')))}finally{setCleaning(false)}}}>{cleaning?at('جاري التنظيف…'):at('تنظيف إشعارات البوستات المحذوفة')}</Button>}
           </div>
         </details>
         <div role="status" aria-live="polite" className="flex min-w-0 flex-wrap items-center gap-2 text-slate-700 dark:text-slate-200">
