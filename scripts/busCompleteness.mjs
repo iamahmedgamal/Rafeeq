@@ -8,7 +8,7 @@
 // complete:false, 532 rows over 67 origins against 1,424 rows over 100). A boolean on its own is not a useful red
 // either: the message names the day, the row and origin counts, and the origins that did not come back, so the morning
 // after it says what to re-read instead of the word "incomplete".
-export function busCompletenessProblems(sets = {}, { require = false, baseline = null } = {}) {
+export function busCompletenessProblems(sets = {}, { require = false, baseline = null, requireDay = '' } = {}) {
   if (!require) return []
   const entries = Object.entries(sets || {})
   if (!entries.length) return []
@@ -26,6 +26,10 @@ export function busCompletenessProblems(sets = {}, { require = false, baseline =
   const widestOrigins = new Set(((reference.set?.origins) || []).map(keyOf))
   const widestRows = reference.rows
   const out = []
+  // 25 Dec 2026 (main): only the day this run read can fail it. An older short day that is still in the window is a
+  // warning with an issue already open for it - a run that goes red every night on a fixed, known cause teaches people
+  // to ignore red, and that is worse than the red itself.
+  const warnOnly = date => Boolean(requireDay) && date !== requireDay
   for (const [date, set] of entries) {
     if (typeof set?.complete !== 'boolean') { out.push(`the bus set for ${date} does not say whether it is complete`); continue }
     if (set.complete === true) continue
@@ -33,7 +37,7 @@ export function busCompletenessProblems(sets = {}, { require = false, baseline =
     const missing = [...widestOrigins].filter(key => !held.has(key)).map(nameOf)
     const againstOrigins = reference.set ? `${widestOrigins.size} on ${reference.day}` : `${reference.origins} origins on ${reference.day}`
     const rows = Number(set?.total) || 0
-    out.push(`the bus set for ${date} is short: ${rows} rows over ${held.size} origins against ${widestRows} rows over ${againstOrigins}; ${missing.length} origin(s) did not come back${missing.length ? `: ${missing.join(', ')}` : ''}`)
+    out.push(`${warnOnly(date) ? 'WARNING ' : ''}the bus set for ${date} is short: ${rows} rows over ${held.size} origins against ${widestRows} rows over ${againstOrigins}; ${missing.length} origin(s) did not come back${missing.length ? `: ${missing.join(', ')}` : ''}`)
   }
   return out
 }

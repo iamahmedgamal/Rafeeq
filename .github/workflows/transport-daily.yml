@@ -202,7 +202,7 @@ jobs:
         # pre-publish path on purpose: the snapshot that publishes keeps the rules it was checked under, and this one
         # says what to re-read in the morning, by count and by name.
         if: always()
-        run: node scripts/check-transport-snapshot.mjs --bus-complete
+        run: node scripts/check-transport-snapshot.mjs --bus-complete --day "${{ steps.dates.outputs.travel }}"
 
       - name: Say it out loud when the run failed
         # A failed scheduled run notifies nobody by default beyond the repository owner's email, and this job can fail

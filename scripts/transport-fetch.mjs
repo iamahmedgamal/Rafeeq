@@ -31,7 +31,7 @@ import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
 import { expectedBusOperators } from './busOperators.mjs'
 import { defaultTravelDay, syncDayCopies } from './dayRecords.mjs'
-import { COMPLETE_SHARE as DAY_COMPLETE_SHARE, markDaysComplete, baselineOf, setBaseline } from './dayBaseline.mjs';
+import { COMPLETE_SHARE as DAY_COMPLETE_SHARE, BUS_ASSETS_FLOOR, markDaysComplete, baselineOf, setBaseline } from './dayBaseline.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(HERE);
@@ -948,6 +948,9 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
     days: sets,
     baseline,
     rowsKey: "total",
+    // No stored baseline yet: the floor keeps the fallback from measuring a day against a window that no longer holds
+    // the full one (scripts/dayBaseline.mjs).
+    minAssets: BUS_ASSETS_FLOOR,
     // An operator whose own answer says it runs nothing that day is not a missing asset: it left the expected list, so
     // the asset floor cannot sit above the number of operators the day was actually expected to hold.
     assetsFloor: (reference) => Math.min(Number(reference.assets) || 0, wanted.length),

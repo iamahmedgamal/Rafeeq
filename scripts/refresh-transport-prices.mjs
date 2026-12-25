@@ -15,6 +15,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { cairoTomorrow } from './transport-date.mjs'
+import { BUS_ASSETS_FLOOR } from './dayBaseline.mjs'
+import { planReadDays, assetsOf, assetsTarget } from './readPlan.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const fetcher = path.join(root, 'scripts/transport-fetch.mjs')
@@ -35,32 +37,25 @@ if (!existsSync(fetcher)) {
   process.exit(2)
 }
 
-// A day already read is not read again: the set the index holds for that date is compared with the widest set it
-// holds, and only a day as wide as the best day counts as done. --force reads it anyway.
+// Which days this run reads: tomorrow, plus any day the index already carries with fewer assets than the baseline.
+//
+// A day that came back short stays short forever otherwise: the read is always "tomorrow in Cairo", so 26 December was
+// read once, published at 538 rows over 66 origins, and the next run would have read 27 December and left it there
+// (25 Dec 2026). At most two extra days, because a read takes about 75 minutes and the window is not open-ended.
+const MAX_EXTRA_DAYS = 2
 const indexPath = path.join(root, 'public', 'data', 'transport-prices.index.json')
-if (!flag('force') && existsSync(indexPath)) {
-  try {
-    const index = JSON.parse(readFileSync(indexPath, 'utf8'))
-    const sets = index?.buses?.sets
-    const today = !Array.isArray(sets) && sets && typeof sets === 'object' ? sets[date] : null
-    if (today) {
-      // The reference is the stored baseline's assets, not the widest day in the window: with a two-day window the
-      // widest day IS the one being judged once the wider day leaves, and the day was declared done on its own
-      // strength (25 Dec 2026, scripts/dayBaseline.mjs). 26 Dec gets re-read when the 11 missing origins land.
-      const stored = index?.meta?.busesBaseline
-      const widest = Number(stored?.assets) > 0
-        ? Number(stored.assets)
-        : Math.max(...Object.values(sets).map(set => Number(set?.origins?.length ?? set?.total) || 0))
-      const mine = Number(today?.origins?.length ?? today?.total) || 0
-      if (mine >= widest) {
-        console.log(`::notice::${date} is already read (${mine} origins, the widest day in the index); nothing to fetch.`)
-        process.exit(0)
-      }
-      console.log(`${date} is in the index with ${mine} origins against ${widest} on the widest day; reading it again.`)
-    }
-  } catch (error) {
+
+function readIndex() {
+  try { return JSON.parse(readFileSync(indexPath, 'utf8')) } catch (error) {
     console.error(`::warning::could not read ${indexPath}: ${error.message}`)
+    return null
   }
+}
+
+const index = flag('force') ? null : readIndex()
+const planned = arg('date', '') ? [date] : planReadDays({ tomorrow: date, index })
+if (planned.length > 1) {
+  console.log(`::notice::this run reads ${planned.join(', ')} - the extra day(s) came back short of ${assetsTarget(index)} assets`)
 }
 
 // The trains are NOT read here. They have their own path: meta.sets.trainsByDate is built by the transport agent's
@@ -68,12 +63,6 @@ if (!flag('force') && existsSync(indexPath)) {
 // 50558026410 spent 70+ minutes reading ENR for a write that was skipped, and would have hit the job's ceiling doing
 // it (Ahmed, 20 Dec 2026: a run that sits for 70 minutes reading something it throws away is worse than one that
 // does not read it). --trains is still accepted by the fetcher for a manual run; the daily job is the buses.
-const args = [fetcher, '--date', date, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250')]
-if (flag('trains')) args.push('--trains')
-if (arg('limit', '')) args.push('--limit', arg('limit', ''))
-// --force re-reads a day the index already holds, including the operators it holds a mark for.
-if (flag('force')) args.push('--force')
-if (flag('dry-run')) args.push('--dry-run')
 // The read writes a checkpoint after every operator. The job's own commit step runs at the end, so without this a job
 // killed at the ceiling loses everything it read - the checkpoints only existed in the runner's working tree.
 if (!flag('trains')) {
@@ -99,25 +88,47 @@ const commitCheckpoint = () => {
 }
 
 let lastCheckpoint = ''
-const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, RAFEEQ_CHECKPOINT_FILE: checkpointFile }, stdio: ['ignore', 'pipe', 'pipe'] })
 let stdout = ''
 let stderr = ''
-child.stdout.on('data', (d) => { stdout += d })
-child.stderr.on('data', (d) => { stderr += d })
-const timer = setInterval(() => {
-  let mark = ''
-  try { mark = readFileSync(checkpointFile, 'utf8') } catch { return }
-  if (!mark || mark === lastCheckpoint) return
-  lastCheckpoint = mark
-  try {
-    if (commitCheckpoint()) console.log(`::notice::checkpoint committed (${mark.trim()})`)
-  } catch (error) {
-    // A failed checkpoint commit is reported and the read carries on: the next one tries again.
-    console.error(`::warning::checkpoint commit failed: ${String(error?.message || error)}`)
+
+/** Read one day. Returns the fetcher's exit code. */
+async function readDay(day) {
+  const args = [fetcher, '--date', day, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250')]
+  if (flag('trains')) args.push('--trains')
+  if (arg('limit', '')) args.push('--limit', arg('limit', ''))
+  // --force re-reads a day the index already holds, including the operators it holds a mark for.
+  if (flag('force')) args.push('--force')
+  if (flag('dry-run')) args.push('--dry-run')
+  const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, RAFEEQ_CHECKPOINT_FILE: checkpointFile }, stdio: ['ignore', 'pipe', 'pipe'] })
+  child.stdout.on('data', (d) => { stdout += d })
+  child.stderr.on('data', (d) => { stderr += d })
+  const timer = setInterval(() => {
+    let mark = ''
+    try { mark = readFileSync(checkpointFile, 'utf8') } catch { return }
+    if (!mark || mark === lastCheckpoint) return
+    lastCheckpoint = mark
+    try {
+      if (commitCheckpoint()) console.log(`::notice::checkpoint committed (${mark.trim()})`)
+    } catch (error) {
+      // A failed checkpoint commit is reported and the read carries on: the next one tries again.
+      console.error(`::warning::checkpoint commit failed: ${String(error?.message || error)}`)
+    }
+  }, 10_000)
+  const code = await new Promise((resolve) => child.on('close', resolve))
+  clearInterval(timer)
+  return code
+}
+
+let exitCode = 0
+for (const day of planned) {
+  if (!flag('force') && index?.buses?.sets?.[day] && assetsOf(index.buses.sets[day]) >= assetsTarget(index)) {
+    console.log(`::notice::${day} is already read (${assetsOf(index.buses.sets[day])} origins, the target is ${assetsTarget(index)}); nothing to fetch.`)
+    continue
   }
-}, 10_000)
-const exitCode = await new Promise((resolve) => child.on('close', resolve))
-clearInterval(timer)
+  if (planned.length > 1) console.log(`::notice::reading ${day}`)
+  exitCode = await readDay(day)
+  if (exitCode !== 0) break
+}
 if (exitCode !== 0) {
   console.error('::error::the read failed')
   console.error(stdout.trim())
