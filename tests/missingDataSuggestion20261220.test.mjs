@@ -90,6 +90,33 @@ test('the row carries no client clock: the server stamps createdAt', () => {
   assert.match(screen, /sort\(\(a, b\) => b\.at - a\.at\)/, 'the queue trusts the server order instead of sorting both kinds itself')
 })
 
+test('the server timestamp goes as one commit: the fields, then the transform', async () => {
+  // The shape is the load-bearing part: a PATCH carries values only, so a request-time stamp has to be a transform in
+  // a commit, and the stale value must not travel beside it. A stubbed fetch pins the body instead of trusting that
+  // the helper was called.
+  const { patchFields } = await import('../server/_firebaseAdmin.js')
+  const calls = []
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async (url, opts) => { calls.push({ url, opts }); return { ok: true, status: 200, text: async () => '' } }
+  try {
+    await patchFields(
+      'https://firestore.googleapis.com/v1/projects/p/databases/(default)/documents',
+      'suggestions/abc',
+      { id: 'abc', text: 'x', createdAt: '2026-12-24T00:59:28.851Z' },
+      { Authorization: 'Bearer t' },
+      { mustExist: false, serverTimestamp: ['createdAt'] }
+    )
+  } finally { globalThis.fetch = realFetch }
+  assert.equal(calls.length, 1)
+  assert.match(calls[0].url, /\/documents:commit$/)
+  const body = JSON.parse(calls[0].opts.body)
+  assert.equal(body.writes.length, 2, 'the fields and the transform are not two writes of one commit')
+  assert.equal(body.writes[0].update.name, 'projects/p/databases/(default)/documents/suggestions/abc')
+  assert.equal('createdAt' in (body.writes[0].update.fields || {}), false, 'the stale createdAt still travels with the update')
+  assert.equal(body.writes[0].update.fields.text.stringValue, 'x')
+  assert.deepEqual(body.writes[1].transform, { document: 'projects/p/databases/(default)/documents/suggestions/abc', fieldTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }] })
+})
+
 test('the dashboard shows the search and the assistant answer beside the question', () => {
   const screen = read('src/admin/AdminSuggestions.jsx')
   assert.match(screen, /row\.payload\?\.searched/)
