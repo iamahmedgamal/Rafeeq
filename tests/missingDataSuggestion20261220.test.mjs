@@ -69,6 +69,27 @@ test('the endpoint strips the marker before answering, and files only when it lo
   assert.match(filing, /suggestions\/\$\{encodeURIComponent\(filed\.id\)\}/, 'the row is not written to the suggestions collection')
 })
 
+test('the row carries no client clock: the server stamps createdAt', () => {
+  // 25 Dec 2026: the four rows the assistant had filed carried an ISO string while every row the app writes carries a
+  // Timestamp. Firestore orders by type, so those rows landed in a different bucket from the app's, and the app's own
+  // reader cast the string to a Timestamp and got 0. One type, written by the server: the row leaves this function
+  // without a clock of its own, and the write asks for a transform.
+  const filed = missingSuggestion({
+    uid: 'u1', question: 'خط ٩٥٤ بيروح فين؟', answer: 'مش عندنا.',
+    searched: 'بيانات الخدمات الموثقة', missing: { kind: 'route', value: 'خط ٩٥٤' },
+    now: Date.parse('2026-12-20T00:30:00Z'),
+  })
+  assert.equal('createdAt' in filed.doc, false, 'the row still carries a client-side createdAt')
+  const filing = read('server/_suggestionFiling.js')
+  assert.match(filing, /serverTimestamp:\s*\['createdAt'\]/, 'the write does not ask for a server timestamp')
+  const admin = read('server/_firebaseAdmin.js')
+  assert.match(admin, /setToServerValue: 'REQUEST_TIME'/, 'nothing turns the request into a server timestamp')
+  // The old rows are still readable: the queue sorts on the client and reads both a Timestamp and an ISO string.
+  const screen = read('src/admin/AdminSuggestions.jsx')
+  assert.match(screen, /typeof value === 'string' \? new Date\(value\)/, 'the queue no longer reads the old string rows')
+  assert.match(screen, /sort\(\(a, b\) => b\.at - a\.at\)/, 'the queue trusts the server order instead of sorting both kinds itself')
+})
+
 test('the dashboard shows the search and the assistant answer beside the question', () => {
   const screen = read('src/admin/AdminSuggestions.jsx')
   assert.match(screen, /row\.payload\?\.searched/)

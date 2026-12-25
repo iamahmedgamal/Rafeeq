@@ -20,7 +20,7 @@ export const FILING_FAILURE_REASON = 'suggestion_write_failed'
 export async function fileMissingSuggestion({ filed, base, fsHeaders, patch, log, warn = () => {}, now = () => new Date().toISOString() }) {
   if (!filed || !filed.id) return { written: false, error: 'no-row' }
   try {
-    await patch(base, `suggestions/${encodeURIComponent(filed.id)}`, { ...filed.doc, id: filed.id }, fsHeaders, { mustExist: false })
+    await patch(base, `suggestions/${encodeURIComponent(filed.id)}`, { ...filed.doc, id: filed.id }, fsHeaders, { mustExist: false, serverTimestamp: ['createdAt'] })
     return { written: true }
   } catch (error) {
     const text = String((error && (error.message || error)) || error).slice(0, 200)

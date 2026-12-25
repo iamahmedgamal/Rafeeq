@@ -180,9 +180,38 @@ export function updateMaskQuery(keys) {
 }
 
 // PATCH only the listed fields of an existing document. Missing document → 404 instead of silently creating one.
-export async function patchFields(base, path, obj, headers, { mustExist = true } = {}) {
-  const qs = updateMaskQuery(Object.keys(obj)) + (mustExist ? '&currentDocument.exists=true' : '')
-  return fetch(`${base}/${path}?${qs}`, { method: 'PATCH', headers, body: JSON.stringify({ fields: buildMasked(obj).fields }) })
+//
+// A server timestamp is not a value: it is a transform, and a transform needs the document's own name inside a commit.
+// When `serverTimestamp` names fields, the write is one commit - the fields, then the transform - so the row never
+// exists for a moment without its stamp. The fields that are named are removed from the update body: a value and a
+// transform for the same field in one commit would leave whichever the server applied last.
+export async function patchFields(base, path, obj, headers, { mustExist = true, serverTimestamp = [] } = {}) {
+  const stamped = (Array.isArray(serverTimestamp) ? serverTimestamp : [])
+    .filter(key => Object.prototype.hasOwnProperty.call(obj, key))
+  if (!stamped.length) {
+    const qs = updateMaskQuery(Object.keys(obj)) + (mustExist ? '&currentDocument.exists=true' : '')
+    return fetch(`${base}/${path}?${qs}`, { method: 'PATCH', headers, body: JSON.stringify({ fields: buildMasked(obj).fields }) })
+  }
+  const name = `${base.replace(/^https?:\/\/[^/]+\/v1\//, '')}/${path}`
+  const plain = { ...obj }
+  for (const key of stamped) delete plain[key]
+  const writes = []
+  if (Object.keys(plain).length) {
+    writes.push({
+      update: { name, fields: buildMasked(plain).fields },
+      updateMask: { fieldPaths: Object.keys(plain) },
+      ...(mustExist ? { currentDocument: { exists: true } } : {})
+    })
+  }
+  writes.push({ transform: { document: name, fieldTransforms: stamped.map(fieldPath => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })) } })
+  const response = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes }) })
+  // A refused commit is a row that does not exist, so it has to reach the caller as a failure instead of a response
+  // nobody reads: the filing path counts it and says so.
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '')
+    throw Object.assign(new Error(`commit refused (${response.status})`), { status: response.status, detail: String(detail).slice(0, 300) })
+  }
+  return response
 }
 
 // Generic error reply: details go to the server log, never to the client. The reply carries a code as well as the

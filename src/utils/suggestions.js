@@ -70,7 +70,9 @@ export function missingSuggestion({ uid = '', question = '', answer = '', search
       text: asked,
       source: String(source || '').slice(0, SUGGESTION_LIMITS.sourceMax),
       conversationId: String(conversationId || ''),
-      createdAt: new Date(now).toISOString(),
+      // No client clock: the write stamps createdAt as a server transform. A row written with an ISO string
+      // sits in a different Firestore type bucket from the app's Timestamp rows, and the queue that sorts by
+      // createdAt then shows it in the wrong place (25 Dec 2026).
       // A station is filed as a name with no point on the map. It becomes a place only when a reviewer types the
       // coordinates at acceptance; until then it says «مرشّح» and nothing downstream may treat it as located.
       ...(missing.kind === 'station' ? { station: { state: 'مرشّح' } } : {}),
