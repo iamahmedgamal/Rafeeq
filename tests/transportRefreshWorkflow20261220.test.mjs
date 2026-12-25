@@ -62,11 +62,12 @@ test('the snapshot check refuses a read that came back smaller', () => {
   assert.match(script, /partial, not a cheaper day/, 'the shrinkage failure has no reason attached')
   // The coverage rule from src/data/transportPrices/README.md: an origin in a chunk and not in the index is unreachable.
   assert.match(script, /can never be picked/)
-  // The scalar pair has to name the WIDEST set, not merely the newest: the native index of 20 Dec carried five bus
-  // dates and named 12-07, the oldest and the smallest - and a day read by one operator is newer and still narrower.
-  // The rule was rewritten on 20 Dec for that reason (the assertion follows the rule, not the other way round).
-  assert.match(script, /names \$\{header\} with \$\{headerTotal\} rows/, 'the widest-set rule is not in the check')
-  assert.match(script, /narrower \(one operator read/, 'the check does not say why a newer day can be the wrong one')
+  // The header and the day the section opens on are the same day. It used to have to name the WIDEST set; on
+  // 25 Dec 2026 that made the bus header say 26 December while the trains section and the app opened on the 25th, so
+  // main ruled one function decides the day for both and the check now compares the two instead of measuring width
+  // (main, 25 Dec 2026: "دالة واحدة تقرر اليوم للاتنين"). The assertion follows the rule.
+  assert.match(script, /while the bus section opens on/, 'the header and the open day are not compared')
+  assert.doesNotMatch(script, /headerTotal\} rows/, 'the widest-set rule is still in the check')
 })
 
 test('the refresh script refuses to invent a read when there is no fetcher', () => {

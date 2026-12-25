@@ -725,7 +725,10 @@ async function fetchHighJet(date) {
       sourceUrl: src.trips(null, null, date),
     });
   }
-  return { rows, coverage: null, bandsWithoutFare, tripsWithNoBand };
+  // The operator's own station count, from the routes it publishes: the completeness rule judges it against this, and
+  // without it High Jet was in nobody's arithmetic - a day could lose the whole company and still read complete
+  // (main, 25 Dec 2026). Distinct names, because one stop can carry several route_stop_ids.
+  return { rows, coverage: null, bandsWithoutFare, tripsWithNoBand, network: { [src.name]: new Set([...stopOf.values()]).size } };
 }
 
 // ---------------------------------------------------------------- Blue Bus (Distribusion)
@@ -775,7 +778,8 @@ async function fetchBlueBus(date) {
       }
     }
   }
-  return { rows, coverage: null };
+  // Blue Bus sells from a fixed list of cities in this file; that list IS its network, so the rule can judge it.
+  return { rows, coverage: null, network: { [src.name]: codes.length } };
 }
 
 // ---------------------------------------------------------------- ENR trains
@@ -1527,7 +1531,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}), ...(c.answered ? { answered: c.answered } : {}) });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}), ...(c.answered ? { answered: c.answered } : {}), ...(c.network ? { network: c.network } : {}) });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });

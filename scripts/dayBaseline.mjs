@@ -122,5 +122,11 @@ export function markDaysComplete({ days, baseline = null, rowsKey = 'total', cov
     const assets = assetsOf(set)
     set.complete = !!advanced && covered(set, day) && rows >= advanced.rows * COMPLETE_SHARE && assets >= floor
   }
+  // A reference that names a day this rule now calls incomplete is not a confirmed reference: it was seeded under a
+  // rule that did not see what this one sees (25 Dec 2026: busesBaseline named 26 December with provisional:false while
+  // that same day read complete:false). It stays the reference - it is still the widest day the index has - but it says
+  // so, instead of passing for a day that confirmed it.
+  const named = advanced && advanced.day ? days?.[advanced.day] : null
+  if (advanced && named && named.complete !== true) advanced = { ...advanced, provisional: true }
   return { baseline: advanced }
 }

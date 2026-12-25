@@ -198,27 +198,18 @@ if (Number.isFinite(index?.trains?.total)) {
 }
 if (Array.isArray(index?.trains?.dates) && sets?.trains?.travelDate && !index.trains.dates.includes(sets.trains.travelDate)) fail(`trains.dates does not include the travel date ${sets.trains.travelDate}`)
 
-// ---- the scalar pair must name a day the index carries, and when the index says how big each day is, it must name
-// the widest one. The native index of 20 Dec 2026 carried five bus dates and named 2026-12-07 - the oldest and the
-// smallest - so the screen opened on a twelve-day-old day while newer rows sat in the same file. A day that is newer
-// but narrower (one operator read, not every operator) is not the one to open on either.
+// ---- the header must name a day the index carries, and the same day the section opens on. The native index of
+// 20 Dec 2026 carried five bus dates and named 2026-12-07 - the oldest and the smallest - so the screen opened on a
+// twelve-day-old day while newer rows sat in the same file. The header used to be checked against the WIDEST day
+// instead, which on 25 Dec 2026 made it name 26 December while the trains section and the app opened on the 25th:
+// two answers to one question (main, 25 Dec 2026 - one function decides the day for both). The rule now: the header
+// and the day the section opens on are the same day, or the index is contradictory.
 if (busDates.size && sets?.buses?.travelDate) {
   const header = sets.buses.travelDate
   if (!busDates.has(header)) fail(`meta.sets.buses names ${header}, which is not one of the bus dates in the index`)
-  const byDate = index?.buses?.sets
-  if (byDate && !Array.isArray(byDate) && typeof byDate === 'object') {
-    const totals = Object.entries(byDate).map(([date, set]) => [date, Number(set?.total) || 0])
-    if (totals.length > 1) {
-      // The header names the day the completeness flag is measured against, so the baseline day is the reference
-      // here too (25 Dec 2026, scripts/dayBaseline.mjs). Falling back to the widest day keeps an index written before
-      // the baseline existed checkable.
-      const storedDay = index.meta?.busesBaseline?.day
-      const widest = storedDay && totals.some(([day]) => day === storedDay)
-        ? totals.find(([day]) => day === storedDay)
-        : totals.sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0]
-      const headerTotal = Number(byDate[header]?.total) || 0
-      if (headerTotal < widest[1]) fail(`meta.sets.buses names ${header} with ${headerTotal} rows, and ${widest[0]} holds ${widest[1]}`)
-    }
+  const openDay = String(index?.meta?.travelDateBuses || '')
+  if (openDay && busDates.has(openDay) && header !== openDay) {
+    fail(`meta.sets.buses names ${header} while the bus section opens on ${openDay}`)
   }
 }
 

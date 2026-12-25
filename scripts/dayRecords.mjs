@@ -110,18 +110,14 @@ export function syncDayCopies(index) {
     // on, which is today when the index holds today, and refreshIndexNotes in transport-fetch.mjs is its one writer.
     // Until 22 December the scalar was copied from this header, and that is what made the section open on tomorrow.
     if (type === 'bus' && Object.keys(nextSets).length) {
-      // The header names the BASELINE day when the index carries one: it is the day the flag is measured against, and
-      // a header that names one day while the flag measures another is two sources of truth for one question
-      // (25 Dec 2026, scripts/dayBaseline.mjs). Without a baseline yet, the widest day stands in, as before.
-      const stored = index.meta?.busesBaseline?.day
-      const widest = stored && nextSets[stored]
-        ? [stored, num(nextSets[stored]?.rows)]
-        : Object.entries(nextSets)
-          .map(([day, record]) => [day, num(record.rows)])
-          .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0]
-      const own = nextSets[widest[0]] || {}
+      // ONE rule for the day a section opens on, the app's own: defaultTravelDay - today when the index holds today,
+      // otherwise the newest day it carries. The header used to name the baseline's day (the widest), so on 25 Dec 2026
+      // the bus header said 26 December while the trains section and the app opened on the 25th: one question, two
+      // answers, and a person looking at two screens saw two different days (main, 25 Dec 2026).
+      const openDay = defaultTravelDay(Object.keys(nextSets))
+      const own = nextSets[openDay] || {}
       index.meta.sets.buses = {
-        travelDate: widest[0],
+        travelDate: openDay,
         fetchedAt: own.fetchedAt || '',
         fetchedFrom: own.fetchedFrom || '',
         fetchedTo: own.fetchedTo || '',
