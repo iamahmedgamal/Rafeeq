@@ -20,5 +20,5 @@ export async function handlePriceSubscriptions(req,res){
   if(!row?.state?.token)return res.status(409).json({error:'device_not_bound'})
   if(!await store.commit(path,{dailyGoldOptIn:req.body.enabled,dailyGoldOptInAt:new Date().toISOString()},{updateTime:row.version}))return res.status(409).json({error:'changed_retry'})
   return res.status(200).json({available:dailyGoldEnabled(),enabled:req.body.enabled})
- }catch{return res.status(503).json({error:'unavailable'})}
+ }catch{return res.status(503).json({error:'unavailable', code:'price_subscriptions_unavailable'})}
 }

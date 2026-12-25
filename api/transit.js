@@ -59,7 +59,7 @@ export default async function handler(req, res) {
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
-  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+  if (!sa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
 
   const { action, routeId, stopId, reportId, reason, note = '', status, proposed = '', evidence = '', clear = false, expected } = req.body || {}
   const path = `projects/${sa.project_id}/databases/(default)/documents`

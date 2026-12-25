@@ -69,7 +69,7 @@ async function handleRadio(req, res) {
       }
     } catch {}
   }
-  res.status(502).json({ error: 'radio_unavailable' })
+  res.status(502).json({ error: 'radio_unavailable', code: 'radio_unavailable' })
 }
 
 export default async function handler(req, res) {

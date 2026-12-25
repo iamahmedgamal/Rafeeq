@@ -4,7 +4,6 @@
   "api_prose": {
     "Method not allowed": 9,
     "Unknown action": 6,
-    "FIREBASE_SERVICE_ACCOUNT not configured": 10,
     "يجب تسجيل الدخول أولاً": 6,
     "بيانات غير صالحة": 1,
     "الطلب مش موجود": 1,
@@ -265,7 +264,21 @@
     "الإيصال أكبر من الحجم اللي بنقدر نحفظه. اقصّ الجزء اللي فيه التحويل أو صغّر الصورة وجرّب تاني.": 1,
     "ارفق صورة إيصال أو PDF صالح.": 1,
     "سحب الاشتراك أو تفعيله محتاج المالك.": 1,
-    "تحويل الطلب بين تجريبي وحقيقي محتاج المالك.": 1
+    "تحويل الطلب بين تجريبي وحقيقي محتاج المالك.": 1,
+    "الخدمة غير متاحة على هذا الخادم": [
+      "api/account.js:407",
+      "api/ai.js:281",
+      "api/ai.js:333",
+      "api/ai.js:349",
+      "api/ai.js:374",
+      "api/community.js:493",
+      "api/family.js:76",
+      "api/promo.js:207",
+      "api/sync-schools.js:381",
+      "api/transit.js:62",
+      "server/_officesCatalog.js:170",
+      "server/_suggestionsApi.js:22"
+    ]
   },
   "client_message_sites": {
     "src/admin/AdminPrayerCard.jsx": 1,

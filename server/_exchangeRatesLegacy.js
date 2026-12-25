@@ -100,7 +100,7 @@ export async function handleExchangeRates(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'method' })
   if (req.query?.action !== 'exchange_rates' || Object.keys(req.query || {}).some(key => key !== 'action')) return res.status(400).json({ error: 'request' })
   const key = process.env.EXCHANGERATE_API_KEY
-  if (!key) return res.status(503).json({ error: 'fx_unavailable' })
+  if (!key) return res.status(503).json({ error: 'fx_unavailable', code: 'fx_unavailable' })
   try {
     // Existing anonymous Firebase users remain eligible. No membership or Pro gate.
     const user = await verifyUserToken(req)
@@ -116,6 +116,6 @@ export async function handleExchangeRates(req, res) {
     const result = await pending
     return res.status(result.snapshot ? 200 : 503).json(result)
   } catch {
-    return res.status(503).json({ error: 'fx_unavailable' })
+    return res.status(503).json({ error: 'fx_unavailable', code: 'fx_unavailable' })
   }
 }

@@ -19,7 +19,7 @@ async function watch(req, res, fetchPage) {
   const secret = process.env.CRON_SECRET
   if (req.method !== 'POST' || !secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: 'auth' })
   const months = await readMonthDocument()
-  if (!months.available) return res.status(503).json({ error: 'store_unavailable' })
+  if (!months.available) return res.status(503).json({ error: 'store_unavailable', code: 'store_unavailable' })
   const watchState = await readWatchState()
   // The panel owns the switch. A paused watcher answers honestly instead of looking like a silent failure.
   if (watchState.state && watchState.state.enabled === false) {
@@ -155,7 +155,7 @@ export async function handleHijriMonths(req, res, deps = {}) {
     if (req.method === 'OPTIONS') return res.status(204).end()
     if (req.method !== 'GET') return res.status(405).json({ error: 'method' })
     const months = await readMonthDocument()
-    if (!months.available) return res.status(503).json({ error: 'store_unavailable' })
+    if (!months.available) return res.status(503).json({ error: 'store_unavailable', code: 'store_unavailable' })
     const plan = hijriReadPlan(months.revision, req.headers['if-none-match'])
     for (const [key, value] of Object.entries(plan.headers)) res.setHeader(key, value)
     if (plan.notModified) return res.status(304).end()

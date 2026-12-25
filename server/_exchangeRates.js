@@ -168,7 +168,7 @@ export async function handleExchangeRates(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'method' })
   if (req.query?.action !== 'exchange_rates_geneh_v1' || Object.keys(req.query || {}).some(key => key !== 'action')) return res.status(400).json({ error: 'request' })
   const key = process.env.GENEH_API_KEY
-  if (!key) return res.status(503).json({ error: 'fx_unavailable' })
+  if (!key) return res.status(503).json({ error: 'fx_unavailable', code: 'fx_unavailable' })
   try {
     // The rate is public information and the home strip shows it beside the
     // weather for guests too, so this read needs no token. Upstream stays
@@ -188,6 +188,6 @@ export async function handleExchangeRates(req, res) {
     return res.status(200).json({ ...result, available: Boolean(result.snapshot) })
   } catch (error) {
     console.error('fx_handler_failed', String(error?.message || error).slice(0, 80))
-    return res.status(503).json({ error: 'fx_unavailable' })
+    return res.status(503).json({ error: 'fx_unavailable', code: 'fx_unavailable' })
   }
 }

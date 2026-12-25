@@ -167,7 +167,7 @@ export async function handleOfficeCatalog(req, res) {
   if (action !== 'sync' && action !== 'state' && action !== 'history') return res.status(400).json({ error: 'طلب غير معروف.' })
 
   const sa = getServiceAccount()
-  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+  if (!sa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
   const base = firestoreBase(sa)
   let accessToken
   try {

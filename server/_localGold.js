@@ -79,5 +79,5 @@ export async function handleLocalGold(req,res){
   if(!user?.uid)return res.status(401).json({error:'auth'})
   const value=await getSharedGold()
   return res.status(value.snapshot?200:503).json(value)
- }catch{return res.status(503).json({error:'gold_unavailable'})}
+ }catch{return res.status(503).json({error:'gold_unavailable', code:'gold_unavailable'})}
 }

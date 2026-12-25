@@ -278,7 +278,7 @@ export default async function handler(req, res) {
     }
 
     if (action === 'admin_generate_tips') {
-      if (!sa || !fsHeaders) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+      if (!sa || !fsHeaders) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
       const staff = await requireStaff(req, ['ai', 'settings'])
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       let tips = BUILTIN_TIPS
@@ -330,7 +330,7 @@ export default async function handler(req, res) {
 
     // ---- In-app report of an AI answer (signed-in users). Lands in the staff "user reports" list. ----
     if (action === 'report_answer') {
-      if (!sa || !fsHeaders) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+      if (!sa || !fsHeaders) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
       const me = await verifyUserToken(req).catch(() => null)
       if (!me || !isSafeId(me.uid)) return res.status(401).json({ error: 'سجّل الدخول عشان تبلّغ عن إجابة' })
       const reasons = ['wrong', 'harmful', 'private', 'other']
@@ -346,7 +346,7 @@ export default async function handler(req, res) {
 
     // ---- Conversation history (owner) and review (staff, audited) ----
     if (['list_conversations', 'get_conversation', 'delete_conversations'].includes(action)) {
-      if (!sa || !fsHeaders) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+      if (!sa || !fsHeaders) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
       const me = await verifyUserToken(req).catch(() => null)
       if (!me || !isSafeId(me.uid)) return res.status(401).json({ error: 'سجّل الدخول لعرض محادثاتك' })
       const mine = await queryConversations(base, fsHeaders, me.uid, 30)
@@ -371,7 +371,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: failed === 0, deleted, failed, hasMore })
     }
     if (action === 'admin_list_conversations' || action === 'admin_read_conversation' || action === 'admin_ai_stats') {
-      if (!sa || !fsHeaders) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+      if (!sa || !fsHeaders) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
       const staff = await requireStaff(req, ['ai', 'settings'])
       if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
       if (action === 'admin_ai_stats') return res.status(200).json({ ok: true, ...(await aiUsageStats(base, fsHeaders)) })

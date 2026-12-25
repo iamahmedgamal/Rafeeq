@@ -267,7 +267,7 @@ export function buildLiveControl(raw, publishedAt) {
 
 // ---------- endpoints ----------
 
-function readFailure(res) { return res.status(503).json({ error: 'service_unavailable' }) }
+function readFailure(res) { return res.status(503).json({ error: 'service_unavailable', code: 'service_unavailable' }) }
 
 export async function handlePackManifest(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
   if (!readDoc) return readFailure(res)
@@ -603,7 +603,7 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   if (stampedIndex && dropped.length) stampedIndex.data = { ...stampedIndex.data, dropped: dropped.slice(0, 200) }
   for (const write of writes) {
     const result = await access.writeDoc(write.path, write.data)
-    if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', path: write.path })
+    if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', code: 'packs_write_failed' })
   }
   return res.status(200).json({ ok: true, manifest: stamped, written: writes.length, dropped })
 }
