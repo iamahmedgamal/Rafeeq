@@ -8,7 +8,10 @@ const src = name => readFileSync(new URL(`../src/admin/${name}`, import.meta.url
 
 test('granting or revoking an owner asks first, and the root count is read, not typed', () => {
   const grants = src('AdminOwnerGrants.jsx')
-  assert.match(grants, /window\.confirm\(action==='owner_grant'/, 'owner grant/revoke has no confirmation')
+  // 25 Dec 2026: the confirmation moved from window.confirm to the dashboard's own dialog (confirmAction), because
+  // window.confirm's buttons come from the browser's language. The rule is the same: the widest door in the panel
+  // asks first, and it still asks with the grant/revoke sentence.
+  assert.match(grants, /confirmAction\(\{message: action==='owner_grant'/, 'owner grant/revoke has no confirmation')
   assert.doesNotMatch(grants, /التلاتة الأساسيين/, 'root-owner count is hardcoded in prose')
   assert.match(grants, /OWNER_EMAILS\.length/, 'root-owner count does not come from the list')
 })
@@ -16,7 +19,7 @@ test('granting or revoking an owner asks first, and the root count is read, not 
 test('cancelling the discard prompt cancels the discard; acceptance confirms the points', () => {
   const suggestions = src('AdminSuggestions.jsx')
   assert.match(suggestions, /if \(reason === null\) return/, 'prompt cancel still discards the row')
-  assert.match(suggestions, /decision === 'accepted' && !window\.confirm/, 'acceptance awards points with no confirmation')
+  assert.match(suggestions, /decision === 'accepted' && !\(await confirmAction/, 'acceptance awards points with no confirmation')
   assert.match(suggestions, /discarded: 'bg-/, 'discarded rows render an undefined tone class')
 })
 

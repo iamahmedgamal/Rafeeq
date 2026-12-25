@@ -6,6 +6,7 @@ import { adminApi } from './api'
 import { BarList, Button, Card, Empty, PageHeader, Skeleton } from './ui'
 import { adminDir, adminText } from './adminI18n.js'
 import { arDate } from '../utils/dateFormat.js'
+import { confirmAction } from './confirmAction'
 
 // A name is a read, and the queue can hold hundreds of rows, so names are resolved here rather than on the server:
 // only for rows drawn on screen, once per account, and remembered for the session. Firestore bills per document, so
@@ -93,7 +94,7 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
   }, [wanted.length])
   const act = async (action, row, label) => {
     const who = personLine(row, names, lang) + (row.email ? ' · ' + row.email : ' · ' + row.uid)
-    if (!window.confirm((action === 'admin_execute_deletion' ? at('تنفيذ حذف الحساب دلوقتي؟ الخطوة دي مش بتتراجع.') : at('إلغاء طلب الحذف؟ الحساب هيفضل زي ما هو.')) + '\n' + who)) return
+    if (!(await confirmAction({message: (action === 'admin_execute_deletion' ? at('تنفيذ حذف الحساب دلوقتي؟ الخطوة دي مش بتتراجع.') : at('إلغاء طلب الحذف؟ الحساب هيفضل زي ما هو.')) + '\n' + who}))) return
     setBusy(row.uid + action)
     try {
       const r = await adminApi('/api/account', { action, uid: row.uid })
