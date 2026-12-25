@@ -1,3 +1,4 @@
+import { confirmAction } from './confirmAction'
 import {afterRefChange} from './packAutoPublish'
 import PlaceServicesEditor from './PlaceServicesEditor'
 import { versionPublishedAt } from './versionRowText'
@@ -194,6 +195,10 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
   // sends them together in one revision (Ahmed's plan, section 6 item 1).
   const allowDraftBoundary = () => {
     if (!dirty && !cart.length) return true
+    // Stays on window.confirm on purpose (25 Dec). `abandon` hands this question to the ~15 child editors below, and
+    // each of them calls it synchronously inside its own change handler (`if (abandon()) ...`). An async guard would
+    // hand them a Promise - always truthy - so every one of those screens would drop the question without saying so.
+    // Recorded as a written exception in docs/data/window-confirm-allowlist.json; the other two sites here are converted.
     if (!window.confirm(cart.length
       ? at('في السلة {count} تغيير لسه ما اتنشرش. تسيبهم وتكمل؟', { count: cart.length })
       : at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))) return false
@@ -202,8 +207,8 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
   }
   // Switching request types within the cart must not discard the previously queued entries.
   const abandon = () => allowDraftBoundary()
-  const switchVariant = next => {
-    if (dirty && !window.confirm(at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))) return
+  const switchVariant = async next => {
+    if (dirty && !(await confirmAction({message: at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟')}))) return
     setDirty(false); setPick(next)
   }
   const set = (key, value) => { setDirty(true); setForm(old => ({ ...old, [key]: value })) }
@@ -235,9 +240,9 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     setDirty(false)
     setMessage(at('التغيير اتضاف للسلة: {title}. في السلة {count} تغيير.', { title, count: cart.filter(row => `${row.serviceId}/${row.variantId}` !== key).length + 1 }))
   }
-  const reviewCart = () => {
+  const reviewCart = async () => {
     if (!cart.length) return
-    if (dirty && !window.confirm(at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟'))) return
+    if (dirty && !(await confirmAction({message: at('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟')}))) return
     const applied = applyContentCart(items, cart)
     if (!applied.applied) { setMessage(at('السلة فيها تغييرات مش صالحة: {list}', { list: applied.dropped.join(' · ') })); return }
     if (applied.dropped.length) { setMessage(at('السلة فيها تغييرات مش صالحة: {list}', { list: applied.dropped.join(' · ') })); return }

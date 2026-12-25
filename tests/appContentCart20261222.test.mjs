@@ -85,15 +85,17 @@ test('cart handler rejects invalid and empty entries before touching draft state
 test('cart review never opens a partial publication', async () => {
   const { readFileSync } = await import('node:fs')
   const screen = readFileSync(new URL('../src/admin/AdminAppContent.jsx', import.meta.url), 'utf8')
-  const handler = screen.slice(screen.indexOf('  const reviewCart = () => {'), screen.indexOf('  const publish ='))
+  const handler = screen.slice(screen.indexOf('  const reviewCart = async () => {'), screen.indexOf('  const publish ='))
   let reviews = 0, message = ''
   const bindings = { cart: [{}, {}], dirty: false, items: [], at: s => s,
     setMessage: s => { message = s }, propose: () => { reviews++ },
     applyContentCart: () => ({ applied: 1, dropped: ['bad'], items: [] }) }
-  const invoke = values => Function(...Object.keys(values), handler + '\nreturn reviewCart()')(...Object.values(values))
-  invoke(bindings)
+  // reviewCart asks the styled confirm now, which resolves a promise: the handler is awaited so the assertion reads
+  // the state after the answer, not before it.
+  const invoke = values => Function(...Object.keys(values), 'confirmAction', handler + '\nreturn reviewCart()')(...Object.values(values), () => Promise.resolve(true))
+  await invoke(bindings)
   assert.equal(reviews, 0)
   assert.match(message, /مش صالحة/)
-  invoke({ ...bindings, applyContentCart: () => ({ applied: 2, dropped: [], items: [{}, {}] }) })
+  await invoke({ ...bindings, applyContentCart: () => ({ applied: 2, dropped: [], items: [{}, {}] }) })
   assert.equal(reviews, 1)
 })

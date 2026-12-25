@@ -44,7 +44,8 @@ test('the admin shell mounts the host once, so every screen shares it', () => {
 })
 
 test('the converted screens no longer call window.confirm', () => {
-  for (const f of ['src/admin/AdminOwnerGrants.jsx', 'src/admin/AdminDeletionQueue.jsx', 'src/admin/AdminSuggestions.jsx']) {
+  for (const f of ['src/admin/AdminOwnerGrants.jsx', 'src/admin/AdminDeletionQueue.jsx', 'src/admin/AdminSuggestions.jsx',
+    'src/admin/AdminAudio.jsx', 'src/admin/AdminGrowth.jsx']) {
     const src = read(f)
     assert.ok(!/window\.confirm\s*\(/.test(src), f + ' still calls window.confirm')
     assert.match(src, /confirmAction\(\{message: /, f + ' must use confirmAction')
@@ -52,7 +53,8 @@ test('the converted screens no longer call window.confirm', () => {
 })
 
 test('every await on confirmAction is awaited, never a bare truthy promise', () => {
-  for (const f of ['src/admin/AdminOwnerGrants.jsx', 'src/admin/AdminDeletionQueue.jsx', 'src/admin/AdminSuggestions.jsx']) {
+  for (const f of ['src/admin/AdminOwnerGrants.jsx', 'src/admin/AdminDeletionQueue.jsx', 'src/admin/AdminSuggestions.jsx',
+    'src/admin/AdminAudio.jsx', 'src/admin/AdminGrowth.jsx', 'src/admin/AdminAppContent.jsx']) {
     const src = read(f)
     for (const m of src.matchAll(/(!?)\s*confirmAction\(/g)) {
       const before = src.slice(Math.max(0, m.index - 8), m.index)
@@ -73,6 +75,16 @@ test('an async abandon guard is awaited at every call site', () => {
       const before = src.slice(Math.max(0, m.index - 12), m.index)
       assert.match(before, /await\s*\(?$|const abandon/, `${f}: abandon() is not awaited near "${src.slice(m.index - 40, m.index + 20)}"`)
     }
+  }
+})
+
+// A site kept on window.confirm has to say why, in the file that holds the number. An exception nobody wrote down is
+// how a migration quietly stops halfway.
+test('every exception is written down with its reason, and the number still matches', () => {
+  for (const [f, reason] of Object.entries(allow.__exceptions || {})) {
+    assert.ok(typeof reason === 'string' && reason.length > 40, f + ': the exception has no reason worth reading')
+    const n = (read(f).match(/window\.confirm\s*\(/g) || []).length
+    assert.equal(allow[f], n, f + ': the allowlist says ' + allow[f] + ', the file has ' + n)
   }
 })
 

@@ -6,6 +6,7 @@ import {ADHKAR_CATS} from '../data/worship'
 import { AUDIO_SETTINGS_UNREAD, AUDIO_SUMMARY_UNREAD, audioSettingsKnown } from './audioSettingsState.js'
 import {APP_TONES,ADHAN_STYLES,PRAYER_VOICES,SMART_NOTIF_CATEGORIES,DEFAULT_SMART_TEMPLATES,pickAdviceTemplates,previewAdhanSound,previewRafeeqChime} from '../utils/notificationPrefs'
 import { adminDir, adminText } from './adminI18n'
+import { confirmAction } from './confirmAction'
 
 export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,setAdvEnabled,advMax,setAdvMax,advQuietOn,setAdvQuietOn,advQuietFrom,setAdvQuietFrom,advQuietTo,setAdvQuietTo,advCats,setAdvCats,defaultPrayerStyle,setDefaultPrayerStyle,defaultAppTone,setDefaultAppTone,prayerAudioOverrides,setPrayerAudioOverrides,disabledTones,setDisabledTones,radioOverride,setRadioOverride,customAdhkar,setCustomAdhkar,newDhikrCat,setNewDhikrCat,newDhikrText,setNewDhikrText,newDhikrRef,setNewDhikrRef,newDhikrCount,setNewDhikrCount,newTplTitle,setNewTplTitle,newTplCat,setNewTplCat,newTplHour,setNewTplHour,newTplMin,setNewTplMin,newTplWeekday,setNewTplWeekday,newTplTab,setNewTplTab,newTplBody,setNewTplBody,updNoticeOn,setUpdNoticeOn,updText,setUpdText,saveAllSettings,inp,btn,card,settingsState,lang='ar'}){
   const at=(ar,vars)=>adminText(lang,ar,vars)
@@ -60,7 +61,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   <h2 className="font-bold text-sm">{at('إدارة قوالب ومواعيد الإشعارات')}</h2>
                   <p className="text-xs text-slate-500">{at('تعمل تلقائياً على موبايلات المستخدمين حسب المواعيد المحددة، ويمكن لكل مستخدم ضبط كل فئة (بصوت / صامت / إيقاف).')}</p>
                 </div>
-                <button type="button" onClick={()=>{if(window.confirm(at('استعادة القوالب الافتراضية؟ القوالب الحالية في المسودة هتتستبدل كلها، ومفيش تراجع. الحفظ لسه محتاج تأكيدك بعدها.')))setSmartTemplates(DEFAULT_SMART_TEMPLATES)}} className="inline-flex min-h-11 items-center text-xs font-bold text-rose-600 underline">{at('استعادة القوالب الافتراضية')}</button>
+                <button type="button" onClick={async()=>{if(await confirmAction({message: at('استعادة القوالب الافتراضية؟ القوالب الحالية في المسودة هتتستبدل كلها، ومفيش تراجع. الحفظ لسه محتاج تأكيدك بعدها.')}))setSmartTemplates(DEFAULT_SMART_TEMPLATES)}} className="inline-flex min-h-11 items-center text-xs font-bold text-rose-600 underline">{at('استعادة القوالب الافتراضية')}</button>
               </div>
               <div className="grid gap-2 rounded-2xl border border-softgray bg-paper p-3 text-xs dark:border-night-line dark:bg-night sm:grid-cols-3">
                 <label className="flex items-center gap-2 font-bold accent-brand"><input type="checkbox" checked={advEnabled} onChange={e=>setAdvEnabled(e.target.checked)}/>{at('تفعيل النصائح والتنبيهات الذكية')}</label>
@@ -96,7 +97,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                       <div className="flex items-center gap-2">
                         <label className="flex items-center gap-1 font-bold text-xs">
                           <input type="checkbox" className="accent-brand" checked={tpl.enabled!==false} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,enabled:e.target.checked}:x))}/>{at('مفعل')}</label>
-                        <button type="button" aria-label={at('حذف قالب {title}',{title:tpl.title||at('بدون عنوان')})} onClick={()=>{if(window.confirm(at('تحذف قالب «{title}» من المسودة؟ الحذف بيتنفذ على المستخدمين بعد الحفظ بس.',{title:tpl.title||at('بدون عنوان')})))setSmartTemplates(p=>p.filter((_,i)=>i!==idx))}} className="min-h-11 px-2 text-rose-600 font-bold text-xs">{at('حذف')}</button>
+                        <button type="button" aria-label={at('حذف قالب {title}',{title:tpl.title||at('بدون عنوان')})} onClick={async()=>{if(await confirmAction({message: at('تحذف قالب «{title}» من المسودة؟ الحذف بيتنفذ على المستخدمين بعد الحفظ بس.',{title:tpl.title||at('بدون عنوان')})}))setSmartTemplates(p=>p.filter((_,i)=>i!==idx))}} className="min-h-11 px-2 text-rose-600 font-bold text-xs">{at('حذف')}</button>
                       </div>
                     </div>
                     <div className="grid gap-2 sm:grid-cols-4">
@@ -172,7 +173,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                     <div className="min-w-0 flex-1">
                       <span className="font-bold text-brand">[{at(item.cat)}]</span> <span className="truncate">{item.text}</span> <span className="text-xs text-slate-600">({item.count}× · {item.ref})</span>
                     </div>
-                    <button type="button" aria-label={at('حذف ذكر: {text}',{text:String(item.text||'').slice(0,40)})} onClick={()=>{if(window.confirm(at('تحذف الذكر ده من المسودة؟ الحذف بيتنفذ على المستخدمين بعد الحفظ والنشر بس.')))setCustomAdhkar(p=>p.filter(x=>x.id!==item.id))}} className="min-h-11 shrink-0 px-2 text-rose-600 font-bold">{at('حذف')}</button>
+                    <button type="button" aria-label={at('حذف ذكر: {text}',{text:String(item.text||'').slice(0,40)})} onClick={async()=>{if(await confirmAction({message: at('تحذف الذكر ده من المسودة؟ الحذف بيتنفذ على المستخدمين بعد الحفظ والنشر بس.')}))setCustomAdhkar(p=>p.filter(x=>x.id!==item.id))}} className="min-h-11 shrink-0 px-2 text-rose-600 font-bold">{at('حذف')}</button>
                   </div>
                 ))}
               </div>}
