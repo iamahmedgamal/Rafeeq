@@ -679,8 +679,8 @@
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 445,
-     "total": 445,
+     "rows": 455,
+     "total": 455,
      "origins": [
       {
        "origin": "المطار",
@@ -989,6 +989,27 @@
        "rows": 2,
        "operator": "Go Bus",
        "sha256": "64c2cc346f0d6116a37a052f60791ba82caf04d3a24c8228b5ac0026a6e34f9f"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-1226-go-bus-04.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "6ae9f8235a8ca110e17fa91259f3493680f22b9266731c8073be9230ad91697f"
+      },
+      {
+       "origin": "مدينة الرحاب",
+       "file": "bus-1226-go-bus-05.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "f70eaf6793bd6a040b7e1ab4be09cddbb5d64f7cb71bd5e242d1cc54f40d9438"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-1226-go-bus-06.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "36f4eb6c1e6e24b78e84b9883db5e41f011e11f6b0abd81ebb812c42a230b474"
       }
      ]
     }
@@ -1324,7 +1345,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 40,
+     "rows": 50,
      "at": "2026-12-25T03:54:18.545Z",
      "done": false
     }
@@ -1869,7 +1890,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1115,
+  "total": 1125,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -2517,8 +2538,8 @@
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 445,
-    "total": 445,
+    "rows": 455,
+    "total": 455,
     "origins": [
      {
       "origin": "المطار",
@@ -2827,6 +2848,27 @@
       "rows": 2,
       "operator": "Go Bus",
       "sha256": "64c2cc346f0d6116a37a052f60791ba82caf04d3a24c8228b5ac0026a6e34f9f"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-1226-go-bus-04.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "6ae9f8235a8ca110e17fa91259f3493680f22b9266731c8073be9230ad91697f"
+     },
+     {
+      "origin": "مدينة الرحاب",
+      "file": "bus-1226-go-bus-05.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "f70eaf6793bd6a040b7e1ab4be09cddbb5d64f7cb71bd5e242d1cc54f40d9438"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-1226-go-bus-06.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "36f4eb6c1e6e24b78e84b9883db5e41f011e11f6b0abd81ebb812c42a230b474"
      }
     ]
    }
