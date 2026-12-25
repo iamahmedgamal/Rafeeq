@@ -536,6 +536,10 @@ export async function fetchGoBus(date, budget, onProgress = null) {
   const toStations = uniq.filter((s) => s.to);
   const rows = [];
   const unanswered = [];
+  // The stations that answered at all, even with no trips: a station that answered "nothing" is a fact, and a station
+  // whose pairs all failed is a gap. The writer keeps the previous rows of the second kind and replaces the first
+  // (main, 25 Dec 2026: a failed read must not cost a day the rows it already had).
+  const answeredOrigins = new Set();
   let done = 0;
   // Pairs asked once each. `done` counts requests, and the retry pass asks the failed ones again: reporting "2662 of
   // 6104" for a 3,192-pair network (25 Dec 2026) counted the retries as if they were new pairs.
@@ -576,6 +580,7 @@ export async function fetchGoBus(date, budget, onProgress = null) {
       if (budget && done >= budget) break;
       const r = await ask(a, b);
       pairsAsked += 1;
+      if (r.ok) answeredOrigins.add(a.nameAr);
       // A pair that did not answer is not a pair with no trips. It is counted here and retried once below; what is
       // still missing after that ends the run with a failure that names it.
       if (!r.ok) { unanswered.push({ a, b, status: r.status, error: r.error || "" }); continue; }
@@ -586,7 +591,7 @@ export async function fetchGoBus(date, budget, onProgress = null) {
     const retry = [];
     for (const miss of unanswered) {
       const r = await ask(miss.a, miss.b);
-      if (r.ok) takeRows(miss.a, miss.b, r.json);
+      if (r.ok) { answeredOrigins.add(miss.a.nameAr); takeRows(miss.a, miss.b, r.json); }
       else retry.push({ ...miss, status: r.status, error: r.error || "" });
     }
     unanswered.length = 0;
@@ -597,7 +602,7 @@ export async function fetchGoBus(date, budget, onProgress = null) {
     const more = unanswered.length > named.length ? ` و${unanswered.length - named.length} غيرها` : "";
     throw new Unanswered(`gobus: ${unanswered.length} من ${pairsAsked} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered);
   }
-  return { rows, coverage: null };
+  return { rows, coverage: null, answeredOrigins: [...answeredOrigins] };
 }
 
 /** GoBus answers a list of trips; class + fare + departure are read from the fields the app's normalizer reads. */
@@ -1258,6 +1263,23 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     departureCount: r.departureCount ?? null,
     seatsAvailable: r.seatsAvailable ?? null,
   }));
+  // A station that did not answer this time keeps the rows it already had. The operator's set is rewritten whole, so
+  // without this a partial read deletes what it could not re-read: on 25 Dec 2026 a read that answered 217 of the 538
+  // rows would have replaced the day with a worse one, and a failure at the operator's end would cost the person data
+  // they had yesterday. Only stations that answered are replaced; the rest are carried over from the files already on
+  // disk, and the day's total is the sum of both.
+  const answered = Array.isArray(mark?.answered) ? new Set(mark.answered) : null;
+  const kept = [];
+  if (answered) {
+    const previous = (index?.buses?.sets?.[date]?.origins || []).filter(o => o.operator === operator && !answered.has(o.origin));
+    for (const entry of previous) {
+      try {
+        const rows = JSON.parse(await readFile(join(dir, entry.file), 'utf8'));
+        if (Array.isArray(rows)) kept.push(...rows);
+      } catch {}
+    }
+  }
+  for (const row of kept) webRows.push(row);
   const byOrigin = new Map();
   for (const row of webRows) {
     const key = row.originAr;
@@ -1405,7 +1427,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}) });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}), ...(c.answered ? { answered: c.answered } : {}) });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
@@ -1456,6 +1478,8 @@ async function main() {
       // An absence the operator itself stated is a fact for that day, recorded and used when the day is judged. A zero
       // answer with no such statement is a failure: it is reported loudly and the day stays incomplete.
       if (out.absent) entry.absent = out.absent;
+      // Which stations answered at all: the writer keeps the previous rows of the ones that did not.
+      if (Array.isArray(out.answeredOrigins)) entry.answered = out.answeredOrigins;
       report.sources[key] = out.rows.length
         ? { rows: out.rows.length, refused: false, ...(out.bandsWithoutFare ? { bandsWithoutFare: out.bandsWithoutFare } : {}), ...(out.tripsWithNoBand ? { tripsWithNoBand: out.tripsWithNoBand } : {}) }
         : out.absent
