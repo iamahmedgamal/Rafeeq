@@ -9,6 +9,7 @@ import { adminApi } from './api'
 import LiveLimitRow from './LiveLimitRow'
 import { liveReadText } from './liveReadState'
 import ConfirmModal from '../components/ui/ConfirmModal'
+import { confirmAction } from './confirmAction'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { adminText, adminDir } from './adminI18n'
@@ -78,7 +79,9 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
   // A limit the server would clamp away must not be published as if it were chosen.
   const limitIssues=kind==='entitlements'?entitlementIssues(draft):[]
   useAdminDraftProtection(dirty,busy)
-  const abandon=()=>!busy&&!loading&&(!dirty||window.confirm(at('فيه مسودة إعدادات غير منشورة. تستبدلها بالنسخة من الخادم؟')))
+  // Async and returning a real boolean (25 Dec 2026): the dashboard's dialog replaces window.confirm, whose buttons
+  // come from the browser's language. busy/loading still answer no without asking.
+  const abandon=async()=>{if(busy||loading)return false;if(!dirty)return true;return await confirmAction({message: at('فيه مسودة إعدادات غير منشورة. تستبدلها بالنسخة من الخادم؟')})}
   const refresh=async()=>{
     const request=++epoch.current
     setLoading(true);setVersion(null);setPreview(false);setHistoryState('loading');setMessage('');setReadState('loading')
@@ -144,7 +147,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
   // The name is never the sentence subject: «Free and Pro limits» as subject gave «limits is published» in English.
   const publishStateText=historyState==='loading'?at('بنجيب نسخ {name} المنشورة…',{name:publishName}):historyState==='error'?at('مش قادرين نقرا نسخ {name}، فمش عارفين إذا كانت اتنشرت قبل كده ولا لأ.',{name:publishName}):history.length>0?at('اللي شغال دلوقتي: {name}.',{name:publishName}):at('مفيش نسخة منشورة من {name} لسه، والتطبيق شغال على الافتراضي المدمج في الكود.',{name:publishName})
   return <div dir={adminDir(lang)} className="space-y-4">
-    {!embedded&&<PageHeader title={at(kind==='entitlements'?'الباقات والحدود':'تحكم عن بُعد')} subtitle={kind==='entitlements'?undefined:at('مفاتيح التشغيل والباقات والحدود في شاشة واحدة.')} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};setChildRefresh(n=>n+1);refresh()}}}>{at('تحديث من السيرفر')}</Button>}/>}
+    {!embedded&&<PageHeader title={at(kind==='entitlements'?'الباقات والحدود':'تحكم عن بُعد')} subtitle={kind==='entitlements'?undefined:at('مفاتيح التشغيل والباقات والحدود في شاشة واحدة.')} actions={<Button disabled={busy||loading||!!review} onClick={async()=>{if(await abandon()){try{localStorage.removeItem(draftKey)}catch{};setChildRefresh(n=>n+1);refresh()}}}>{at('تحديث من السيرفر')}</Button>}/>}
     {kind==='liveControl'&&<h2 className="text-base font-extrabold text-nile dark:text-white">{at('مفاتيح التشغيل')}</h2>}
     {embedded&&<h2 className="border-t border-line pt-4 text-base font-extrabold text-nile dark:border-night-line dark:text-white">{at('الباقات والحدود')}</h2>}
     <p role="status" className="text-xs font-bold text-slate-600 dark:text-slate-300">{publishStateText}</p>

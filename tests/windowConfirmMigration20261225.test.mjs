@@ -46,7 +46,7 @@ test('the admin shell mounts the host once, so every screen shares it', () => {
 test('the converted screens no longer call window.confirm', () => {
   for (const f of ['src/admin/AdminOwnerGrants.jsx', 'src/admin/AdminDeletionQueue.jsx', 'src/admin/AdminSuggestions.jsx']) {
     const src = read(f)
-    assert.ok(!src.includes('window.confirm'), f + ' still calls window.confirm')
+    assert.ok(!/window\.confirm\s*\(/.test(src), f + ' still calls window.confirm')
     assert.match(src, /confirmAction\(\{message: /, f + ' must use confirmAction')
   }
 })
@@ -68,7 +68,7 @@ test('the ratchet only shrinks', () => {
       const rel = dir + '/' + e.name
       if (e.isDirectory()) walk(rel)
       else if (/\.jsx?$/.test(e.name)) {
-        const n = (fs.readFileSync(path.join(root, rel), 'utf8').match(/window\.confirm/g) || []).length
+        const n = (fs.readFileSync(path.join(root, rel), 'utf8').match(/window\.confirm\s*\(/g) || []).length
         if (n) found[rel] = n
       }
     }

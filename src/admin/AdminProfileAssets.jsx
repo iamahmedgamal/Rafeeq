@@ -7,6 +7,7 @@ import { db } from '../firebase'
 import { ASSET_SIZES, profileAssets } from '../utils/profileAssets'
 import { adminApi } from './api'
 import ConfirmModal from '../components/ui/ConfirmModal'
+import { confirmAction } from './confirmAction'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { adminDir, adminText } from './adminI18n.js'
@@ -31,8 +32,10 @@ export default function AdminProfileAssets({lang='ar'}={}) {
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false),[historyState,setHistoryState]=useState('idle')
   const dirty=JSON.stringify(draft)!==JSON.stringify(assets.find(row=>row.id===draft.id)||empty)
   useAdminDraftProtection(dirty,busy)
-  const abandon=()=>!busy&&!loading&&(!dirty||window.confirm(at('فيه أصل بمسودة غير محفوظة. تسيب التغييرات دي؟')))
-  const choose=row=>{if(abandon())setDraft(row||empty)}
+  // Async and returning a real boolean: the dashboard's dialog replaces window.confirm, whose buttons come from the
+  // browser's language. busy/loading still answer no without asking, exactly as before (25 Dec 2026).
+  const abandon=async()=>{if(busy||loading)return false;if(!dirty)return true;return await confirmAction({message: at('فيه أصل بمسودة غير محفوظة. تسيب التغييرات دي؟')})}
+  const choose=async row=>{if(await abandon())setDraft(row||empty)}
   const refresh=async()=>{
     historyEpoch.current++
     setLoading(true);setVersion(null)
@@ -126,7 +129,7 @@ export default function AdminProfileAssets({lang='ar'}={}) {
   }
   const startersMissing=starters.filter(item=>!assets.some(row=>row.id===item.id)).length
   return <div className="space-y-4" dir={adminDir(lang)}>
-    <PageHeader title={at('ملفات البروفايل')} subtitle={at('اختار صورة أو إطار أو خلفية. التطبيق بيقصّ الصورة من النص ويظبط مقاسها قبل المعاينة.')} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){setDraft(empty);refresh()}}}>{at(at('تحديث'))}</Button>}/>
+    <PageHeader title={at('ملفات البروفايل')} subtitle={at('اختار صورة أو إطار أو خلفية. التطبيق بيقصّ الصورة من النص ويظبط مقاسها قبل المعاينة.')} actions={<Button disabled={busy||loading||!!review} onClick={async()=>{if(await abandon()){setDraft(empty);refresh()}}}>{at(at('تحديث'))}</Button>}/>
     <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
     <Card title={at('الأصول')}>
       <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>{at(at('أصل جديد'))}</Button><Button disabled={busy||version===null||!startersMissing} onClick={addStarters}>{at('أضف مجموعة النيل كمسودات ({n} من {total} لسه مش مضافة)',{n:startersMissing,total:starters.length})}</Button>{assets.map(row=><Button key={row.id} onClick={()=>choose(row)}>{at(row.name)} · {row.enabled?at('منشور'):at('مسودة')}</Button>)}</div>
