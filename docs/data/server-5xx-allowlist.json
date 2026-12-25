@@ -6,7 +6,6 @@
   "api/family.js": 1,
   "api/notify.js": 2,
   "api/promo.js": 8,
-  "api/sync-schools.js": 13,
   "server/_adminStats.js": 1,
   "server/_androidRelease.js": 1,
   "server/_authDirectory.js": 2,

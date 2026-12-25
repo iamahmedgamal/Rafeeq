@@ -95,6 +95,21 @@ const TEXTS = {
   username_length: { ar: 'طول اليوزرنيم مش مسموح.', en: 'That username length is not allowed.' },
   username_reserved: { ar: 'اليوزرنيم ده محجوز.', en: 'That username is reserved.' },
   sync_schools_failed: { ar: 'المزامنة ما كملتش، جرّب تاني.', en: 'The sync did not finish. Try again.' },
+  // The schools sync answers a person on the dashboard too, not only the cron: each refusal says what state the data
+  // is in, because a partial write and a refusal that changed nothing are different answers.
+  schools_db_unavailable: { ar: 'تعذر تجهيز الوصول لقاعدة البيانات دلوقتي. مفيش تغيير حصل.', en: 'Could not reach the database right now. Nothing changed.' },
+  schools_sync_date_unread: { ar: 'تاريخ المزامنة ما اتقرأش. جرّب تاني.', en: 'The last sync date could not be read. Try again.' },
+  schools_list_state_unread: { ar: 'حالة القائمة ما اتقرأتش. جرّب تاني.', en: 'The list state could not be read. Try again.' },
+  schools_snapshot_unread: { ar: 'تعذر قراءة النسخة أو القائمة الحالية. مفيش تغيير حصل.', en: 'Could not read the snapshot or the current list. Nothing changed.' },
+  schools_directory_unread: { ar: 'دليل المدارس الحالي ما اتقرأش، فمش هكتب عليه من غير ما أعرفه. مفيش تغيير حصل.', en: 'The current schools directory could not be read, so nothing was written. Nothing changed.' },
+  schools_restore_log_failed: { ar: 'تعذر حفظ سجل الاستعادة، فالاستعادة ما اتنفذتش.', en: 'The restore log could not be saved, so the restore did not run.' },
+  schools_restore_partial: { ar: 'الاستعادة وقفت في النص. اللي اتكتب اتكتب، والباقي زي ما هو. جرّب الاستعادة تاني وهي كمّلت من غير تكرار.', en: 'The restore stopped partway. What was written stays; run it again and it continues without repeating.' },
+  schools_count_doc_missing: { ar: 'المدارس اتكتبت، ومستند العدد ما اتكتبش. جرّب الاستعادة تاني عشان يتكتب.', en: 'The schools were written but the count document was not. Run the restore again to write it.' },
+  schools_source_unavailable: { ar: 'تعذر جلب المدارس من egyptschools.info حالياً (قد يكون المصدر محجوباً أو غير متاح).', en: 'Could not fetch the schools from egyptschools.info right now (the source may be blocked or down).' },
+  schools_list_unread: { ar: 'مش قادر أقرا القائمة الحالية، فمش هكتب عليها من غير ما أعرفها. مفيش تغيير حصل.', en: 'The current list could not be read, so nothing was written. Nothing changed.' },
+  schools_sync_log_failed: { ar: 'تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.', en: 'The sync log could not be saved, so the sync did not run.' },
+  schools_sync_partial: { ar: 'المزامنة وقفت في النص. اللي اتكتب اتكتب، والباقي زي ما هو. شغّلها تاني وهي كمّلت من غير تكرار.', en: 'The sync stopped partway. What was written stays; run it again and it continues without repeating.' },
+  schools_count_doc_missing_after_sync: { ar: 'السجلات اتكتبت، ومستند العدد ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', en: 'The records were written but the count document was not. Run the sync again to write it.' },
 }
 
 // fallbackText is what an older server sent as `error`. It is used only when the Arabic interface is showing: an

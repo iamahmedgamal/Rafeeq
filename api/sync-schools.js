@@ -385,7 +385,7 @@ export default async function handler(req, res) {
   try {
     accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
   } catch {
-    return res.status(503).json({ error: 'تعذر تجهيز الوصول لقاعدة البيانات دلوقتي. مفيش تغيير حصل.' })
+    return res.status(503).json({ error: 'تعذر تجهيز الوصول لقاعدة البيانات دلوقتي. مفيش تغيير حصل.', code: 'schools_db_unavailable' })
   }
   const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
   const nowIso = new Date().toISOString()
@@ -394,7 +394,7 @@ export default async function handler(req, res) {
     try {
       return res.status(200).json({ ok: true, entries: await listHistory(base, fsHeaders) })
     } catch {
-      return res.status(503).json({ error: 'تاريخ المزامنة ما اتقرأش. جرّب تاني.' })
+      return res.status(503).json({ error: 'تاريخ المزامنة ما اتقرأش. جرّب تاني.', code: 'schools_sync_date_unread' })
     }
   }
 
@@ -413,7 +413,7 @@ export default async function handler(req, res) {
         syncedBy: String(current?.syncedBy || '')
       })
     } catch {
-      return res.status(503).json({ error: 'حالة القائمة ما اتقرأتش. جرّب تاني.' })
+      return res.status(503).json({ error: 'حالة القائمة ما اتقرأتش. جرّب تاني.', code: 'schools_list_state_unread' })
     }
   }
 
@@ -426,7 +426,7 @@ export default async function handler(req, res) {
       entry = await readDocument(base, fsHeaders, `${HISTORY_COLLECTION}/${historyId}`)
       current = await readDocument(base, fsHeaders, CATALOG_DOC_PATH)
     } catch {
-      return res.status(503).json({ error: 'تعذر قراءة النسخة أو القائمة الحالية. مفيش تغيير حصل.' })
+      return res.status(503).json({ error: 'تعذر قراءة النسخة أو القائمة الحالية. مفيش تغيير حصل.', code: 'schools_snapshot_unread' })
     }
     if (!entry) return res.status(404).json({ error: 'النسخة دي مش موجودة.' })
     if (!entry.revertible || !Array.isArray(entry.beforeItems)) return res.status(409).json({ error: 'النسخة دي محفوظة بالملخص بس، مش بالقائمة، فمش ممكن الاستعادة منها.' })
@@ -438,7 +438,7 @@ export default async function handler(req, res) {
 
     let existing
     try { existing = await listSchoolHashes(base, fsHeaders) } catch {
-      return res.status(503).json({ error: 'دليل المدارس الحالي ما اتقرأش، فمش هكتب عليه من غير ما أعرفه. مفيش تغيير حصل.' })
+      return res.status(503).json({ error: 'دليل المدارس الحالي ما اتقرأش، فمش هكتب عليه من غير ما أعرفه. مفيش تغيير حصل.', code: 'schools_directory_unread' })
     }
     // The writer follows the reader: the catalog is one document per school, so a restore writes those documents.
     // Writing the list back into the meta document would answer 200 while the app kept reading untouched schools.
@@ -470,7 +470,7 @@ export default async function handler(req, res) {
         revertible: false
       })
     } catch {
-      return res.status(503).json({ error: 'تعذر حفظ سجل الاستعادة، فالاستعادة ما اتنفذتش.' })
+      return res.status(503).json({ error: 'تعذر حفظ سجل الاستعادة، فالاستعادة ما اتنفذتش.', code: 'schools_restore_log_failed' })
     }
 
     let written = 0
@@ -479,6 +479,7 @@ export default async function handler(req, res) {
     } catch {
       return res.status(500).json({
         error: `الاستعادة وقفت بعد ${written} مدرسة. اللي اتكتب اتكتب، والباقي زي ما هو. جرّب الاستعادة تاني وهي كمّلت من غير تكرار.`,
+        code: 'schools_restore_partial',
         historyId: restoreId,
         written
       })
@@ -506,7 +507,7 @@ export default async function handler(req, res) {
       })
     })
     if (!metaRes.ok) {
-      return res.status(500).json({ error: 'المدارس اتكتبت، ومستند العدد ما اتكتبش. جرّب الاستعادة تاني عشان يتكتب.', historyId: restoreId, written })
+      return res.status(500).json({ error: 'المدارس اتكتبت، ومستند العدد ما اتكتبش. جرّب الاستعادة تاني عشان يتكتب.', code: 'schools_count_doc_missing', historyId: restoreId, written })
     }
 
     const auditFailed = !(await writeAudit(base, fsHeaders, {
@@ -543,6 +544,7 @@ export default async function handler(req, res) {
     if (!items.length) {
       return res.status(502).json({
         error: 'تعذر جلب المدارس من egyptschools.info حالياً (قد يكون المصدر محجوباً أو غير متاح).',
+        code: 'schools_source_unavailable',
         itemsCount: 0
       })
     }
@@ -553,7 +555,7 @@ export default async function handler(req, res) {
       current = await readDocument(base, fsHeaders, CATALOG_DOC_PATH)
       existing = await listSchoolHashes(base, fsHeaders)
     } catch {
-      return res.status(503).json({ error: 'مش قادر أقرا القائمة الحالية، فمش هكتب عليها من غير ما أعرفها. مفيش تغيير حصل.' })
+      return res.status(503).json({ error: 'مش قادر أقرا القائمة الحالية، فمش هكتب عليها من غير ما أعرفها. مفيش تغيير حصل.', code: 'schools_list_unread' })
     }
 
     const rows = buildSeedRows({ builtin: SCHOOLS, source: items })
@@ -607,7 +609,7 @@ export default async function handler(req, res) {
         revertible: false
       })
     } catch {
-      return res.status(503).json({ error: 'تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.' })
+      return res.status(503).json({ error: 'تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.', code: 'schools_sync_log_failed' })
     }
 
     let written = 0
@@ -616,6 +618,7 @@ export default async function handler(req, res) {
     } catch {
       return res.status(500).json({
         error: `الكتابة وقفت بعد ${written} سجل. اللي اتكتب اتكتب، والسجلات التانية زي ما هي. شغّل المزامنة تاني وهي كمّلت من غير تكرار.`,
+        code: 'schools_sync_partial',
         historyId,
         written
       })
@@ -645,7 +648,7 @@ export default async function handler(req, res) {
       })
     })
     if (!metaRes.ok) {
-      return res.status(500).json({ error: 'السجلات اتكتبت، ومستند العدد ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', historyId, written })
+      return res.status(500).json({ error: 'السجلات اتكتبت، ومستند العدد ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', code: 'schools_count_doc_missing_after_sync', historyId, written })
     }
 
     let docsInCollection = null
