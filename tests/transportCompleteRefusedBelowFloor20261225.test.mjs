@@ -1,0 +1,96 @@
+// A writer may not publish "this day is complete" when the operator's own network says it is not.
+//
+// 25 Dec 2026: a partial Go Bus reader handed the index a finished mark, the day cleared the old 90%-of-widest test,
+// and the index said complete:true with Go Bus holding 42 of its 57 origins. It was caught only because the recompute
+// ran afterwards. A protection that depends on the next step happening is not a protection, so the rule now lives in
+// two places that cannot be skipped: the writer judges the day with the same per-operator network it publishes, and it
+// refuses outright when any day still claims complete below that network.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { writeWebShape } from '../scripts/transport-fetch.mjs'
+
+const SJ = 'Super Jet (Arab Union for Land Transport)'
+const GJ = 'Go Bus'
+const HJ = 'High Jet'
+const BB = 'Blue Bus'
+// The operators' own sellable-station counts, as meta.busesNetwork carries them.
+const NETWORK = { [SJ]: 56, [GJ]: 57, [HJ]: 7, [BB]: 3 }
+
+const rowsFor = (operator, count, date = '2026-12-26') =>
+  Array.from({ length: count }, (_, i) => ({
+    id: `${operator}-${i}-${date}`,
+    operator,
+    origin: `${operator}-${i}`,
+    originAr: `${operator}-${i}`,
+    destination: 'الغردقة',
+    destinationAr: 'الغردقة',
+    serviceClass: 'vip',
+    priceTravelDate: date,
+    priceFetchedAt: '2026-12-25',
+    startFrom: 100,
+    departureCount: 1,
+  }))
+
+function seed(index) {
+  const out = mkdtempSync(join(tmpdir(), 'web-floor-'))
+  mkdirSync(join(out, 'transportPrices', 'bus'), { recursive: true })
+  writeFileSync(join(out, 'transport-prices.index.json'), JSON.stringify(index))
+  return out
+}
+
+const emptyIndex = (network) => ({
+  meta: { busesNetwork: { operators: network, total: Object.values(network).reduce((n, v) => n + v, 0), readAt: '2026-12-25T05:00:00Z' } },
+  trains: { total: 0, origins: [] },
+  buses: { dates: [], total: 0, sets: {} },
+})
+
+test('the writer judges a day against the operator network it publishes, not only the row share', async () => {
+  // 123 origins - the old sellable-station floor is met, every operator is present and the day is the widest in the
+  // index, so the old rule called it whole. Go Bus is at 50 of its 57: the per-operator rule is the only one that sees
+  // it, and the writer must apply that rule itself.
+  const out = seed(emptyIndex(NETWORK))
+  const plan = [[SJ, 63], [GJ, 50], [HJ, 7], [BB, 3]]
+  for (const [operator, count] of plan) {
+    await writeWebShape(out, 'bus', '2026-12-26', rowsFor(operator, count), '2026-12-25T05:00:00Z', { key: operator, rows: count, finished: true, done: true })
+  }
+  const index = JSON.parse(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'))
+  const day = index.buses.sets['2026-12-26']
+  assert.equal(day.origins.length, 123)
+  assert.equal(day.complete, false, 'Go Bus at 50 of 57 was published as a whole day')
+  assert.equal(index.meta.sets.busesByDate['2026-12-26'].complete, false, 'the dated copy kept the false claim')
+})
+
+test('a whole day - every operator at its own count - is still written complete', async () => {
+  // The refusal must not turn every day incomplete: the same writer, with the counts the network names, says true.
+  const out = seed(emptyIndex(NETWORK))
+  const plan = [[SJ, 56], [GJ, 57], [HJ, 7], [BB, 3]]
+  for (const [operator, count] of plan) {
+    await writeWebShape(out, 'bus', '2026-12-26', rowsFor(operator, count), '2026-12-25T05:00:00Z', { key: operator, rows: count, finished: true, done: true })
+  }
+  const index = JSON.parse(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'))
+  assert.equal(index.buses.sets['2026-12-26'].complete, true)
+  assert.equal(index.meta.sets.busesByDate['2026-12-26'].complete, true)
+})
+
+test('a day that claims complete below the network is refused, and nothing is written', async () => {
+  // The stale claim is on another day, in the dated map a reader uses: the writer re-judges the day it is writing, and
+  // must not carry someone else's false label into the file it publishes.
+  const stale = emptyIndex(NETWORK)
+  stale.meta.sets = { busesByDate: { '2026-12-25': { travelDate: '2026-12-25', rows: 12, complete: true } } }
+  const out = seed(stale)
+  const before = readFileSync(join(out, 'transport-prices.index.json'), 'utf8')
+
+  await assert.rejects(
+    () => writeWebShape(out, 'bus', '2026-12-26', rowsFor(GJ, 57), '2026-12-25T05:00:00Z', { key: GJ, rows: 57, finished: true, done: true }),
+    (err) => {
+      assert.equal(err.name, 'BusDayCompleteBelowFloor')
+      assert.match(err.message, /2026-12-25/)
+      assert.match(err.message, /Go Bus 0\/57/)
+      return true
+    },
+  )
+  assert.equal(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'), before, 'the refused write still changed the index')
+})

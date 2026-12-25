@@ -1098,8 +1098,11 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     .filter(([, mark]) => mark && mark.absent)
     .map(([key]) => (SOURCES[key] || {}).name)
     .filter(Boolean));
+  // The floor the writer judges with is the same one applyBusCompleteness uses: a flag computed here without the
+  // operator's own network said "complete" for a day missing part of a company, and only the later recompute caught it
+  // (25 Dec 2026: Go Bus at 42 of 57 origins, the index written complete:true). One rule, applied where it is written.
   setBaseline(index, 'buses', markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)),
-    baselineOf(index, 'buses')).baseline);
+    baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null }).baseline);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(readMoment ? { fetchedAtIso: readMoment } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
@@ -1168,6 +1171,62 @@ export function applyBusCompleteness(index, date, completenessOptions = {}) {
 }
 
 /**
+ * Refused at the write, never corrected silently: a day claiming to be complete below the operator's own network.
+ *
+ * The flag is judged in two places - here, as the day is written, and again by applyBusCompleteness when the run
+ * finishes - and a writer that reaches the index without either leaves a false "complete" on the site (25 Dec 2026:
+ * Go Bus held 42 of its 57 origins and the index said the day was whole; the recompute caught it only because someone
+ * remembered to run it). A protection that depends on the next step happening is not a protection, so the writer
+ * refuses: it names the day, the operator and the count, and writes nothing.
+ */
+export class BusDayCompleteBelowFloor extends Error {
+  constructor(claims) {
+    const list = claims.map(c => `${c.day}: ${c.operator} ${c.have}/${c.need} origins`).join('; ');
+    super(`refusing to publish complete:true below the operator's own network - ${list}`);
+    this.name = 'BusDayCompleteBelowFloor';
+    this.claims = claims;
+  }
+}
+
+/**
+ * Every claim of "this day is complete" that the per-operator network in the index says is false.
+ *
+ * Checked on both shapes a reader uses (`buses.sets` and `meta.sets.busesByDate`), because a flag written into one of
+ * them is a claim someone reads. Rows carried over from an earlier read are not an answer for this date and do not
+ * count, the same as in the rule itself.
+ */
+export function completeClaimsBelowFloor(index) {
+  const network = index?.meta?.busesNetwork?.operators || null;
+  if (!network || !Object.keys(network).length) return [];
+  const counts = (set) => {
+    const carried = new Set(set?.carried || []);
+    const have = {};
+    for (const origin of set?.origins || []) {
+      const operator = origin?.operator;
+      if (!operator || carried.has(origin?.origin)) continue;
+      have[operator] = (have[operator] || 0) + 1;
+    }
+    return have;
+  };
+  const claims = [];
+  const judge = (day, set) => {
+    const have = counts(set);
+    for (const [operator, need] of Object.entries(network)) {
+      const n = Number(need) || 0;
+      if ((have[operator] || 0) < n) claims.push({ day, operator, have: have[operator] || 0, need: n });
+    }
+  };
+  for (const [day, set] of Object.entries(index?.buses?.sets || {})) {
+    if (set?.complete === true) judge(day, set);
+  }
+  for (const [day, entry] of Object.entries(index?.meta?.sets?.busesByDate || {})) {
+    // A day the map names without a set has no origins to count: it is a claim with nothing behind it.
+    if (entry?.complete === true && !(index?.buses?.sets || {})[day]) judge(day, null);
+  }
+  return claims;
+}
+
+/**
  * Record that an operator runs nothing on a date, without writing any rows.
  *
  * A source that answers "no trips today" used to be silent: nothing was written, the older rows stayed, and the day was
@@ -1191,6 +1250,10 @@ export async function recordSourceMark(webOut, date, key, mark) {
   prunePastDays(index);
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
   syncDayCopies(index);
+  // Before the bytes, not after: the index is what the site and the app read, and a false "complete" in it is the lie
+  // this guard exists to stop. The correction belongs to applyBusCompleteness; here the only honest answer is refusal.
+  const belowFloor = completeClaimsBelowFloor(index);
+  if (belowFloor.length) throw new BusDayCompleteBelowFloor(belowFloor);
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   return { written: true };
 }
@@ -1367,6 +1430,10 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   prunePastDays(index);
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
   syncDayCopies(index);
+  // Before the bytes, not after: the index is what the site and the app read, and a false "complete" in it is the lie
+  // this guard exists to stop. The correction belongs to applyBusCompleteness; here the only honest answer is refusal.
+  const belowFloor = completeClaimsBelowFloor(index);
+  if (belowFloor.length) throw new BusDayCompleteBelowFloor(belowFloor);
   await writeFile(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
   // After the index, never before: the day list the pruning trusts is the one just written.
   await pruneChunkFiles(base, index);
