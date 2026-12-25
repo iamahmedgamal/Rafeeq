@@ -694,6 +694,11 @@ service cloud.firestore {
       allow list, write: if false;
     }
     match /confirmedPaymentReferences/{id} { allow read, write: if false; }
+    // Train rider evidence, dedupe and quota state are service-account-only. The API projects an allowlisted
+    // aggregate after independent reports; neither a viewer nor an admin browser reads any private row.
+    match /trainCrowdStates/{id} { allow read, write: if false; }
+    match /trainCrowdRate/{id} { allow read, write: if false; }
+    match /trainCrowdBudget/{id} { allow read, write: if false; }
     match /paymentRequests/{rid} {
       allow read: if can('payments') || (authed() && resource.data.uid == request.auth.uid);
       allow write: if false;

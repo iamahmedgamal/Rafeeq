@@ -58,6 +58,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'طلب غير معروف' })
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  if (['train_crowd_report','train_crowd_read','train_crowd_probe','train_crowd_cleanup'].includes(req.body?.action)) {
+    const {handleTrainCrowd}=await import('../server/_trainCrowd.js')
+    return handleTrainCrowd(req,res)
+  }
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
 
