@@ -1,5 +1,6 @@
 import { isValidHttpsUrl } from '../utils/dataValidation.js'
 import { adminText } from './adminI18n.js'
+import { sourceMessage } from './sourceStatus.js'
 
 export const validReleaseManifest = value => !!value && typeof value === 'object' && !Array.isArray(value) && typeof value.version === 'string' && /^\d+\.\d+\.\d+$/.test(value.version) && Number.isSafeInteger(value.build) && value.build > 0 && isValidHttpsUrl(value.apkUrl) && (value.notes === undefined || typeof value.notes === 'string' || Array.isArray(value.notes) && value.notes.every(note => typeof note === 'string'))
 export const validAndroidRelease = value => validReleaseManifest(value) && value.packageName === 'eg.rafeeq.app' && (value.publishedAt === undefined || typeof value.publishedAt === 'string' && Number.isFinite(Date.parse(value.publishedAt))) && (value.workflowRunId === undefined || /^\d{1,20}$/.test(value.workflowRunId))
@@ -22,6 +23,23 @@ export function releaseSample(d, minimum) {
     else unversioned++
   }
   return { state: 'ready', count: users.length, knownBuilds: known.length, missingBuilds: users.length - known.length, unversioned, outdated: validBuild(minimum) ? known.filter(user => Number(user.appBuild) < Number(minimum)).length : null, versions: [...versions].map(([label, value]) => ({ label, value })) }
+}
+
+// The strip at the top of the release card names the published Android release. It used to print
+// «بيانات النشر المتحقق منها مش متاحة حاليًا» whenever the API read came back empty, which reads as "there is no
+// release" and was what Ahmed saw first on the home screen (25 Dec 2026, a night of pushes). The strip now falls back
+// to the stored release record, which is served by our own function and does not touch GitHub, and when that is
+// missing too it says why (rate limit, offline, timeout, unexpected body) instead of a flat "not available".
+// A fallback line is labelled as the stored record: it is not the verified publishing data.
+export function releaseStrip(androidRelease, storedRelease, state, lang = 'ar') {
+  const at = (ar, vars) => adminText(lang, ar, vars)
+  const valid = r => !!r && typeof r === 'object' && typeof r.version === 'string' && /^\d+\.\d+\.\d+$/.test(r.version) && validBuild(r.build)
+  if (valid(androidRelease)) return { source: 'verified', version: androidRelease.version, build: Number(androidRelease.build), apkUrl: androidRelease.apkUrl, workflowRunId: androidRelease.workflowRunId, publishedAt: androidRelease.publishedAt, message: '' }
+  if (valid(storedRelease)) return { source: 'stored', version: storedRelease.version, build: Number(storedRelease.build), apkUrl: storedRelease.apkUrl, workflowRunId: storedRelease.workflowRunId, publishedAt: storedRelease.publishedAt, message: at('من سجل الإصدار المحفوظ، مش من التحقق.') }
+  // 'empty' and 'loading' are not reasons: an empty answer from our own function is a failed read, and the card says
+  // so in the owner's words rather than "there is no recorded data", which would claim the release does not exist.
+  const reason = ['quota', 'offline', 'timeout', 'invalid', 'forbidden', 'error', 'configuration', 'provisioning'].includes(state) ? sourceMessage(state) : ''
+  return { source: 'none', version: '', build: null, apkUrl: '', workflowRunId: '', publishedAt: '', message: at(reason) || at('بيانات النشر المتحقق منها مش متاحة حاليًا.') }
 }
 
 export function releaseFormError(r, published, lang = 'ar') {

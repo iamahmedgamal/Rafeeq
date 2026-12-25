@@ -104,6 +104,7 @@ export const ADMIN_EN_OVERVIEW = {
   "تحميل APK": "Download APK",
   "تشغيل النشر المتحقق": "Verified publishing run",
   "بيانات النشر المتحقق منها مش متاحة حاليًا.": "Verified publishing data is not available right now.",
+  "من سجل الإصدار المحفوظ، مش من التحقق.": "From the stored release record, not the verified publishing data.",
   "{old} من {known} سجل على إصدار منشور أقدم من": "{old} of {known} records on a published release are on one older than",
   "{n} سجل بيقولوا إنهم على إصدار مش منشور على GitHub{installs}{web}. الرقم اللي هم كاتبينه مش إصدار عمره ما اتنشر، فالكارت تحت بيعدّهم في صف «إصدار غير معروف» بدل ما يعدّهم إصدار. والصف ده بيجمعهم مع إصدارات القايمة مش عارفاها، فبيظهر فيه {unknown} سجل، منهم {n} بتوع الرقم ده.": "{n} records say they are on a version that no GitHub release published{installs}{web}. The number they carry was never a published release, so the card below counts them under «unknown version» instead of as a release. That row also holds versions this list cannot place, so it shows {unknown} records, {n} of them on this number.",
   "، منهم {n} تثبيت فتح التطبيق": ", including {n} installs that opened the app",
