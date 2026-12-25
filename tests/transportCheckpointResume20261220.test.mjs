@@ -144,8 +144,18 @@ test('every bus day carries its rows and whether it is complete, in the map the 
   const NETWORK = 124
   const full = total => {
     const per = Math.ceil(NETWORK / KNOWN_BUS_OPERATORS.length)
-    const rows = Math.max(1, Math.round(total / (per * KNOWN_BUS_OPERATORS.length)))
-    return KNOWN_BUS_OPERATORS.flatMap(o => Array.from({ length: per }, (_, i) => origin(o.operator, `stop-${o.operator}-${i}`, rows)))
+    const slots = per * KNOWN_BUS_OPERATORS.length
+    const base = Math.floor(total / slots)
+    let extra = total - base * slots
+    const out = []
+    for (const o of KNOWN_BUS_OPERATORS) {
+      for (let i = 0; i < per; i += 1) {
+        const rows = base + (extra > 0 ? 1 : 0)
+        if (extra > 0) extra -= 1
+        out.push(origin(o.operator, `stop-${o.operator}-${i}`, rows))
+      }
+    }
+    return out
   }
   mergeWebSet(index, 'bus', '2026-12-21', full(424), '2026-12-21')
   assert.equal(index.meta.sets.busesByDate['2026-12-21'].rows, 424)
