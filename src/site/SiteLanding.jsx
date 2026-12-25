@@ -109,9 +109,9 @@ export function logDownloadClick(version) {
     // A click with no version cannot be tied to a release, and the counter only counts releases: nothing is written.
     if (!v) return
     // Once per browser per version, across sessions: a person who clicks twice intended one download.
-    if (!downloadOnce(globalThis.localStorage, v)) return
     const uid = auth.currentUser?.uid
     if (!uid) return
+    if (!downloadOnce(globalThis.localStorage, v)) return
     const meta = eventMeta({ storage: globalThis.localStorage, userAgent: globalThis.navigator?.userAgent })
     // The id is fixed by the account and the version, so the same click from a second tab or a retry lands on the
     // same row instead of adding a second one (firestore.rules accepts no other id).
@@ -183,6 +183,7 @@ export default function SiteLanding() {
   // with every answer closed so the four questions read as a list rather than a wall.
   const [faq, setFaq] = useState([])
   const [menu, setMenu] = useState(false)
+  const [stripPaused,setStripPaused] = useState(false)
   const menuButton = useRef(null)
   const closeMenuOnEscape = event => {
     if (event.key === 'Escape' && menu) {
@@ -253,10 +254,10 @@ export default function SiteLanding() {
     const els = Array.from(document.querySelectorAll('.rs-reveal:not(.rs-in)'))
     if (!els.length) return
     // Numbers the reveals inside each group so the list arrives in order (see site/motion.js).
-    numberRevealGroups()
-    const stopCounters = startCounters()
     const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced || typeof IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('rs-in')); return }
+    numberRevealGroups()
+    const stopCounters = startCounters()
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('rs-in'); io.unobserve(entry.target) } })
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' })
@@ -328,7 +329,7 @@ export default function SiteLanding() {
   // copy - the two builds share a package name and do not share a signing key, so the store copy has to go first.
   const apkNote = SHOW_DIRECT_APK && dlUrl ? <>
     <a className="rs-inline-link" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{tx('نسخة APK مباشرة', 'Direct APK')}</a>
-    {' '}{tx('— لأجهزة مش بتدعم بلاي أو للدفع بـInstaPay/PayPal. لو عندك نسخة بلاي امسحها الأول.', '- for devices without Play, or to pay by InstaPay/PayPal. Uninstall the Play copy first.')}
+    {' '}{tx('— لأجهزة مش بتدعم بلاي أو للدفع بـInstaPay/PayPal. لو عندك نسخة بلاي، صدّر نسخة احتياطية وتأكد إنك تقدر تسترجع بياناتك قبل إزالة التطبيق.', '- for devices without Play, or to pay by InstaPay/PayPal. Before uninstalling the Play copy, export a backup and verify your data can be restored.')}
   </> : null
 
   // Support goes straight to the payment services through the site's own two fields (Muse 17 Dec).
@@ -353,17 +354,17 @@ export default function SiteLanding() {
             <span className="rs-nav-download">
               <DownloadLink {...download} />
             </span>
-            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle" aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
+            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle" aria-label={tx(menu?'إغلاق القائمة':'فتح القائمة', menu?'Close menu':'Open menu')} aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
           </div>
         </div>
         <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="rs-mobile-nav">
-          {links.map(([href, label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          {links.map(([href, label]) => <a key={href} href={href} onClick={()=>{setMenu(false);requestAnimationFrame(()=>document.querySelector(href)?.focus({preventScroll:true}))}}>{label}</a>)}
           <DownloadLink {...download} className="rs-mobile-download" />
         </nav>
       </header>
 
       <main id="site-content" tabIndex={-1}>
-      <section id="top" className="rs-hero">
+      <section id="top" className="rs-hero" tabIndex={-1}>
         <svg className="rs-hero-path" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
           <path d="M-40 470 C 240 470, 300 300, 560 300 S 920 150, 1080 120" fill="none" />
           <circle cx="1080" cy="120" r="9" />
@@ -376,7 +377,7 @@ export default function SiteLanding() {
             <div className="rs-cta-row">
               {playHref
                 ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
-                : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
+                : <DownloadLink {...download} big />}
               {showMockups && <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>}
             </div>
             {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
@@ -396,8 +397,8 @@ export default function SiteLanding() {
         </div>
       </section>
 
-      <div className="rs-strip" aria-hidden="true">
-        <div className="rs-strip-track">
+      <div className="rs-strip" data-paused={stripPaused}>
+        <div className="rs-strip-track" aria-hidden="true">
           {[0, 1].map(copyIndex => (
             <span className="rs-strip-group" key={copyIndex}>
               {[tx('صلاتك ومصحفك','Prayer & Mushaf'), tx('خلّص ورقك','Papers'), tx('مواصلاتك','Transit'), tx('اسأل مجرب','Ask someone who tried'), tx('مصروفاتك','Expenses'), tx('اتجاه القبلة','Qibla'), tx('الاستماع للقرآن','Listening')].map(word => (
@@ -406,6 +407,7 @@ export default function SiteLanding() {
             </span>
           ))}
         </div>
+        <button type="button" className="rs-strip-toggle" onClick={()=>setStripPaused(value=>!value)} aria-pressed={stripPaused}>{stripPaused?tx('شغّل الحركة','Resume motion'):tx('وقّف الحركة','Pause motion')}</button>
       </div>
 
       <section id="features" className="rs-section" tabIndex={-1}>
@@ -478,7 +480,7 @@ export default function SiteLanding() {
           <div className="rs-faq">
             {FAQ.map(([q, a], i) => (
               <div key={i+q} className="rs-faq-item rs-reveal">
-                <button onClick={() => setFaq(open => open.includes(i) ? [] : [i])} aria-expanded={faq.includes(i)} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
+                <button type="button" onClick={() => setFaq(open => open.includes(i) ? [] : [i])} aria-expanded={faq.includes(i)} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
                 <p id={`faq-answer-${i}`} hidden={!faq.includes(i)} className="rs-faq-a">{a}</p>
               </div>))}
           </div>
@@ -493,7 +495,7 @@ export default function SiteLanding() {
           <div className="rs-cta-row rs-cta-center">
             {playHref
               ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
-              : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
+              : <DownloadLink {...download} big />}
           </div>
           {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
         </div>
@@ -555,7 +557,7 @@ export default function SiteLanding() {
 
       {installHelp && <div className="rs-install" role="dialog" aria-modal="true" onClick={event => { if (event.target === event.currentTarget) closeInstallHelp() }} aria-labelledby="install-help-title">
         <div className="rs-install-card">
-          <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button ref={helpClose} onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
+          <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button type="button" ref={helpClose} onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
           <ol>
             <li>{tx('افتح الملف من الإشعارات أو «التنزيلات».', 'Open the file from notifications or Downloads.')}</li>
             <li>{tx('لو الجهاز طلب إذن التثبيت، اسمح به للمتصفح مؤقتًا. لو ظهر تحذير أمان، وقف التثبيت.', 'Grant installation permission temporarily only if needed. Stop if you see a security warning.')}</li>

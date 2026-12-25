@@ -84,6 +84,7 @@ const TEXTS = {
   name_not_allowed: { ar: 'الاسم أو اليوزرنيم مش مسموح.', en: 'That name or username is not allowed.' },
   not_verified: { ar: 'حسابك مش متأكد منه عشان تعمل ده.', en: 'Your account is not verified for this.' },
   packs_write_failed: { ar: 'ما قدرناش نحفظ الحزمة. جرّب تاني.', en: 'We could not save the pack. Try again.' },
+  packs_index_changed: { ar: 'فيه نشر تاني حصل قبل ما العملية تخلص. راجع آخر نسخة وجرّب تاني.', en: 'Another publish landed before this operation finished. Review the latest version and retry.' },
   price_subscriptions_unavailable: { ar: 'تنبيهات الأسعار مش متاحة دلوقتي.', en: 'Price alerts are not available right now.' },
   profile_changed: { ar: 'الاسم أو بيانات الحساب اتغيّرت. حمّل الصفحة تاني وجرّب.', en: 'Your name or account details changed. Reload and try again.' },
   profile_unconfirmed: { ar: 'ما قدرناش نتأكد من الملف. جرّب تاني.', en: 'We could not confirm the profile. Try again.' },

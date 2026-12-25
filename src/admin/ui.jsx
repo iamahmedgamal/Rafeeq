@@ -16,17 +16,17 @@ export function PageHeader({ title, subtitle, actions, equalActions = false }) {
   // a band of colour with no meaning. The shell bar already names the screen, so the header simply is not drawn.
   if (!subtitle && !actions) return null
   return (
-    <div className={cx('rf-admin-page-header mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2', !subtitle && 'rf-page-header--bare')}>
-      {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
-      {subtitle && <p className="order-last w-full max-w-3xl text-[13px] leading-6 text-slate-600 dark:text-slate-300">{subtitle}</p>}
+    <div className={cx('rf-admin-page-header mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3', !subtitle && 'rf-page-header--bare')}>
+      {actions && <div className={cx('rf-admin-header-actions flex min-w-0 max-w-full flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
+      {subtitle && <p className="min-w-0 flex-1 basis-[18rem] max-w-3xl text-[13px] leading-6 text-slate-600 dark:text-slate-300">{subtitle}</p>}
     </div>
   )
 }
 
 export function Card({ title, subtitle, actions, children, className = '', pad = true, dir }) {
   return (
-    <section dir={dir} className={cx('rf-a-card rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-2', className)}>
-      {(title || actions) && (
+    <section dir={dir} className={cx('rf-a-card min-w-0 rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-2', className)}>
+      {(title || subtitle || actions) && (
         <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3 dark:border-night-line">
           <div className="min-w-0">
             {title && <h2 className="rf-card-title text-[14px] font-semibold text-nile dark:text-white">{title}</h2>}
@@ -35,7 +35,7 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
           {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">{actions}</div>}
         </header>
       )}
-      {children ? <div className={pad ? 'p-4' : ''}>{children}</div> : null}
+      {children != null ? <div className={pad ? 'min-w-0 p-3 sm:p-4' : 'min-w-0'}>{children}</div> : null}
     </section>
   )
 }
@@ -49,7 +49,7 @@ export function Button({ variant = 'secondary', size = 'md', className = '', ...
     danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 disabled:border-slate-300 disabled:bg-slate-100 disabled:text-slate-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300 dark:disabled:border-night-line dark:disabled:bg-night dark:disabled:text-slate-200'
   }[variant]
   const s = size === 'sm' ? 'min-h-11 px-3 py-2 text-xs sm:min-h-8 sm:py-1' : 'min-h-11 px-3.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5'
-  return <button type="button" className={cx('inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-100', v, s, className)} {...p} />
+  return <button type="button" className={cx('inline-flex min-w-0 max-w-full items-center justify-center gap-1.5 break-words rounded-lg text-center font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-100', v, s, className)} {...p} />
 }
 
 const TONES = {
@@ -74,10 +74,10 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
   const down = typeof delta === 'number' && delta < 0
   const Tag = onClick ? 'button' : 'div'
   // A value that was never read is a state, not a number: a dashed card and a named placeholder, not a dash.
-  const unread = value === '\u2014'
+  const unread = value === '\u2014' || value == null || value === adminText(lang, 'لسه')
   const numeric = /^[\d.,%+\-\u2014\s]+$/.test(String(value ?? ''))
   return (
-    <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-start gap-2 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
+    <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-w-0 min-h-[108px] flex-col justify-start gap-2 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
       <div className="flex min-h-10 items-start gap-1.5">
         {Icon && <Icon size={22} aria-hidden="true" className="shrink-0 rounded-lg bg-mint-wash p-1 text-brand dark:bg-brand/20 dark:text-brand-light" />}
         <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
@@ -87,8 +87,8 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
           216px card with 142px of content look empty. */}
       <div className="mt-1 min-w-0">
         {unread
-          ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">{adminText(lang, 'لسه ما اتحمّلش')}</p>
-          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')} dir="ltr" style={{ textAlign: 'end' }}>{value}</p>}
+          ? <p className="inline-flex max-w-full items-center break-words rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">{adminText(lang, 'لسه ما اتحمّلش')}</p>
+          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')}><bdi dir={numeric?'ltr':'auto'}>{value}</bdi></p>}
         {sample && <p className="rf-a-stat-sample mt-1 text-[13px] font-medium leading-tight text-slate-500 dark:text-slate-400">{adminText(lang, 'عينة من {sample}', { sample })}</p>}
         {(delta !== undefined || foot) && (
           <p className="rf-a-stat-foot mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
@@ -104,7 +104,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
 export function Empty({ title, body, action }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
-      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light"><Inbox size={20} /></span>
+      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light"><Inbox size={20} aria-hidden="true" /></span>
       <p className="text-sm font-semibold text-nile dark:text-white">{title}</p>
       {body && <p className="max-w-sm text-xs leading-6 text-slate-500 dark:text-slate-400">{body}</p>}
       {action}
@@ -113,7 +113,7 @@ export function Empty({ title, body, action }) {
 }
 
 export function Skeleton({ className = '' }) {
-  return <div className={cx('animate-pulse rounded-lg bg-slate-200/70 dark:bg-white/10', className)} />
+  return <div aria-hidden="true" className={cx('animate-pulse motion-reduce:animate-none rounded-lg bg-slate-200/70 dark:bg-white/10', className)} />
 }
 
 // Sortable, searchable table. columns: [{key, label, render?, sort?, align?, width?}]
@@ -129,7 +129,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
       const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), lang === 'en' ? 'en' : 'ar')
       return sort.dir === 'asc' ? c : -c
     })
-  }, [rows, sort, columns])
+  }, [rows, sort, columns, lang])
   const pages = Math.max(1, Math.ceil(sorted.length / pageSize))
   const currentPage = Math.min(page, pages - 1)
   useEffect(() => setPage(previous => Math.min(previous, pages - 1)), [pages])
@@ -147,7 +147,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
   // follows: loading, content, empty and error are separate states, one at a time).
   if (!rows.length) {
     if (loading) return (
-      <div role="status" data-testid="data-skeleton" className="w-full">
+      <div role="status" aria-busy="true" data-testid="data-skeleton" className="w-full">
         <div className="max-w-full overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-[13px]" aria-hidden="true">
             <thead>
@@ -172,7 +172,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
   return (
     <div>
       {cardRender&&<ul className="divide-y divide-line/70 md:hidden dark:divide-night-line/70" aria-label={label || adminText(lang,'جدول البيانات')} data-testid="data-cards">
-        {view.map(r=><li key={rowKey(r)}><div role={onRowClick?'button':undefined} tabIndex={onRowClick?0:undefined} onClick={onRowClick?()=>onRowClick(r):undefined} onKeyDown={onRowClick?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onRowClick(r)}}:undefined} className={cx('px-4 py-3',onRowClick&&'cursor-pointer active:bg-paper dark:active:bg-night')}>{cardRender(r)}</div></li>)}
+        {view.map(r=><li key={rowKey(r)}><div role={onRowClick?'button':undefined} tabIndex={onRowClick?0:undefined} onClick={onRowClick?()=>onRowClick(r):undefined} onKeyDown={onRowClick?e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onRowClick(r)}}:undefined} className={cx('px-4 py-3',onRowClick&&'cursor-pointer active:bg-paper dark:active:bg-night')}>{cardRender(r)}</div></li>)}
       </ul>}
       <div role="region" aria-label={label || adminText(lang,'جدول البيانات')} tabIndex={0} className={cx(cardRender&&'hidden md:block','max-w-full overflow-x-auto focus-visible:outline-offset-[-2px]')}>
         <table className="w-full min-w-[640px] border-collapse text-[13px]">
@@ -191,7 +191,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
           </thead>
           <tbody>
             {view.map(r => (
-              <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cx('border-b border-line/70 last:border-0 dark:border-night-line/70', onRowClick && 'rf-press-row cursor-pointer hover:bg-paper dark:hover:bg-night')}>
+              <tr key={rowKey(r)} tabIndex={onRowClick?0:undefined} onKeyDown={onRowClick?event=>{if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();onRowClick(r)}}:undefined} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cx('border-b border-line/70 last:border-0 dark:border-night-line/70', onRowClick && 'rf-press-row cursor-pointer hover:bg-paper dark:hover:bg-night')}>
                 {columns.map(c => <td key={c.key} className={cx('px-4 text-nile dark:text-slate-200', dense ? 'py-2' : 'py-3', c.align === 'end' && 'text-end')}>{c.render ? c.render(r) : (r[c.key] === null || r[c.key] === undefined || r[c.key] === '' ? adminText(lang, 'لسه') : r[c.key])}</td>)}
               </tr>
             ))}
@@ -199,7 +199,7 @@ export function DataTable({ lang = 'ar', label, columns, rows, rowKey = r => r.i
         </table>
       </div>
       {pages > 1 && (
-        <div className="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-slate-500 dark:border-night-line">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3 py-2.5 sm:px-4 text-xs text-slate-500 dark:border-night-line">
           <span role="status" className="rf-num">{fmtNum(currentPage * pageSize + 1)}–{fmtNum(Math.min(sorted.length, (currentPage + 1) * pageSize))} {lang==='en'?'of':'من'} {fmtNum(sorted.length)}</span>
           <div className="flex gap-1">
             <Button size="sm" onClick={() => setPage(currentPage - 1)} disabled={currentPage === 0}>{adminText(lang,'السابق')}</Button>
@@ -301,7 +301,7 @@ export function Toggle({ checked, onChange, label, hint }) {
 
 export function Segmented({ value, onChange, options }) {
   return (
-    <div className="inline-flex rounded-xl border border-line bg-paper p-1 dark:border-night-line dark:bg-night" role="group">
+    <div className="inline-flex max-w-full flex-wrap items-stretch rounded-xl border border-line bg-paper p-1 dark:border-night-line dark:bg-night" role="group">
       {options.map(([k, l]) => (
         <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)} className={cx('min-h-11 rounded-md px-3 py-1.5 text-xs font-semibold transition sm:min-h-9', value === k ? 'bg-white text-nile shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
       ))}

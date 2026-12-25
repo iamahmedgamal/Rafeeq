@@ -33,4 +33,7 @@ export const ADMIN_EN_RESIDUALS2 = {
   'قد يقرأ حتى 20000 حساب Auth على صفحات من 500 حساب ويعدّ طلبات الحذف. قراءة مكلفة مستقلة، ليست عينة التطبيق.': 'May read up to 20000 Auth accounts in pages of 500 and count deletion requests. Independent costly reading, not app sample.',
   'مرجع Android والتنزيلات': 'Android reference and downloads',
   'طلب مرجع النشر المتحقق + طلب أحدث إصدار GitHub. لا يقرأ مستخدمين أو أحداثاً.': 'Verified publishing reference request + latest GitHub release request. Reads no users or events.',
+  "عدادات خادم حسب الصلاحيات؛ توزيع الإصدارات قد يحتاج استعلامات إضافية وعينة تسمية حتى 100 سجل. تكلفة العد تعتمد على الفهارس وحجم السجلات.": "Server counters within permissions; version breakdown may require extra queries and a naming sample of up to 100 rows. Count cost depends on indexes and data size.",
+  "العينة الأكبر: 1000 حدث كحد أقصى من آخر 90 يوم. ليست عدد أشخاص فريدين ولا كل التاريخ.": "Up to 1000 events when the larger sample is selected, from the last 90 days. Not unique people or all history.",
+  "حتى 7 استعلامات عدّ حسب التبويبات المسموحة. تكلفة المسح غير محدودة بحجم الرقم الراجع.": "Up to 7 count queries across allowed tabs. Scan costs are not limited to the returned number.",
 }

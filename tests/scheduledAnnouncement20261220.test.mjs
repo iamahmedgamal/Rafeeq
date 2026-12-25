@@ -42,7 +42,7 @@ test('the app hides a row until its time and shows it after', () => {
 
 test('the dashboard writes the time and stops promising an instant send', () => {
   assert.match(panel, /scheduledForMs:Number\(plan\.scheduledForMs\)\|\|0/, 'the message document carries the time')
-  assert.match(panel, /parseScheduledFor\(m\.scheduledFor\)/, 'the screen reads the field it renders')
+  assert.match(panel, /parseScheduledFor\(m\.scheduledFor,now\)/, 'the screen reads the field it renders')
   assert.match(panel, /type="datetime-local"/)
   assert.match(panel, /announcementChannel\(/)
   // The instant-only sentence survives only as the other branch of the same question: a plan with no time still sends

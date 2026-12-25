@@ -16,7 +16,8 @@ test('a push send says how many notification records it can reach', () => {
 })
 
 test('a plan that reaches nobody never opens the dialog', () => {
-  assert.ok(/const reach=m\.push\?pushCount:/.test(panel), 'reach is the selected channel count, not the loaded audience')
+  assert.ok(/const reach=channel\.push\?pushCount:/.test(panel), 'reach is the selected channel count, not the loaded audience')
+  assert.ok(panel.indexOf('const channel=announcementChannel')<panel.indexOf('const reach=channel.push'), 'normalized effective channel governs reach before review')
   assert.ok(/if\(!reach\)\{setSt\(/.test(panel), 'zero reach stops before review')
   assert.ok(/confirmDisabled=\{sending\|\|!!sendError\|\|!confirmation\?\.reach\|\|\(confirmation\?\.all&&typedCount\.trim\(\)!==String\(confirmation\?\.loaded\|\|0\)\)\}/.test(panel), 'and the confirm button stays shut, and stays shut for everyone until the count is typed')
 })

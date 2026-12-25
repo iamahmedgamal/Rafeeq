@@ -418,29 +418,30 @@
   html:has(.rs-site) { scroll-behavior: smooth; }
 
   /* the hero arrives in order: badge, name, line, buttons, notes, then the phones */
-  .rs-hero-copy > * { animation: rs-rise .8s cubic-bezier(.2, .8, .3, 1) both; }
-  .rs-hero-copy > *:nth-child(2) { animation-delay: .09s; }
-  .rs-hero-copy > *:nth-child(3) { animation-delay: .18s; }
-  .rs-hero-copy > *:nth-child(4) { animation-delay: .27s; }
-  .rs-hero-copy > *:nth-child(5) { animation-delay: .36s; }
-  .rs-hero-copy > *:nth-child(6) { animation-delay: .45s; }
+  .rs-hero-copy > * { animation: rs-rise .60s cubic-bezier(.2, .8, .3, 1) both; }
+  .rs-hero-copy > *:nth-child(2) { animation-delay: .06s; }
+  .rs-hero-copy > *:nth-child(3) { animation-delay: .12s; }
+  .rs-hero-copy > *:nth-child(4) { animation-delay: .18s; }
+  .rs-hero-copy > *:nth-child(5) { animation-delay: .24s; }
+  .rs-hero-copy > *:nth-child(6) { animation-delay: .30s; }
   .rs-hero-mobile-shot { animation: rs-rise .9s .3s cubic-bezier(.2, .8, .3, 1) both; }
-  .rs-phone-main { animation: rs-phone-in 1s .35s cubic-bezier(.2, .8, .3, 1) both, rs-float 7s 1.6s ease-in-out infinite; }
-  .rs-phone-back { animation: rs-phone-in 1s .55s cubic-bezier(.2, .8, .3, 1) both, rs-float 8.5s 1.9s ease-in-out infinite reverse; }
-  .rs-hero-glow { animation: rs-breathe 9s ease-in-out infinite; }
-  .rs-hero-path path { animation: rs-road 26s linear infinite; }
-  .rs-hero-path circle { transform-origin: 1080px 120px; animation: rs-sun-pulse 3.6s ease-in-out infinite; }
-  .rs-pill img { animation: rs-sun-pulse 3.6s ease-in-out infinite; }
+  .rs-phone-main { animation: rs-phone-in .85s .30s cubic-bezier(.2, .8, .3, 1) both, rs-float 5s 1.25s ease-in-out 1; }
+  .rs-phone-back { animation: rs-phone-in .85s .45s cubic-bezier(.2, .8, .3, 1) both, rs-float 6s 1.45s ease-in-out 1 reverse; }
+  .rs-hero-glow { animation: rs-breathe 6s ease-in-out 1; }
+  .rs-hero-path path { animation: rs-road 12s ease-out 1; }
+  .rs-hero-path circle { transform-origin: 1080px 120px; animation: rs-sun-pulse 2.6s ease-in-out 1; }
+  /* The brand mark stays still. Only the route destination gives a one-time pulse. */
 
   .rs-strip-track { animation: rs-strip-move 36s linear infinite; }
   .rs-strip:hover .rs-strip-track { animation-play-state: paused; }
   [dir="rtl"] .rs-strip-track { animation-direction: reverse; }
 
   /* sections rise as they reach the viewport, numbered inside their group by site/motion.js */
-  .rs-reveal { opacity: 0; transform: translateY(30px); }
+  .rs-reveal { opacity: 0; transform: translateY(16px); }
+  .rs-reveal:focus-within { opacity: 1; transform: none; transition: none; }
   .rs-reveal.rs-in {
     opacity: 1; transform: none;
-    transition: opacity .75s ease, transform .75s cubic-bezier(.2, .8, .3, 1);
+    transition: opacity .50s ease, transform .50s cubic-bezier(.2, .8, .3, 1);
     transition-delay: calc(var(--rs-i, 0) * 70ms);
   }
   /* hover lifts must not wait for the reveal delay once the card has arrived */
@@ -451,8 +452,8 @@
 
   .rs-faq-a { animation: rs-rise .4s cubic-bezier(.2, .8, .3, 1) both; }
   .rs-install-card { animation: rs-install-in .45s cubic-bezier(.2, .8, .3, 1) both; }
-  .rs-support-heart { animation: rs-heart 3.2s ease-in-out infinite; }
-  .rs-final img { animation: rs-float 7s ease-in-out infinite; }
+  .rs-support-heart { animation: rs-heart 2.8s ease-in-out 1; }
+  .rs-final img { animation: rs-float 5s ease-in-out 1; }
 }
 
 @keyframes rs-rise {
@@ -512,4 +513,31 @@
 .rs-site .rs-phone-screen img { display: block; }
 @media (forced-colors: active) {
   .rs-site :is(button, a):focus-visible { outline-color: Highlight; }
+}
+
+/* Narrow/mobile and keyboard refinements: keep all controls visible without relying on hover. */
+.rs-strip { position: relative; padding-block-end: 48px; -webkit-mask-image: none; mask-image: none; }
+.rs-strip-toggle { position: absolute; inset-inline-end: 18px; bottom: 4px; min-height: 44px; padding: 4px 12px; border: 1px solid rgba(189,229,217,.5); border-radius: 9px; color: var(--rs-mint); background: var(--rs-nile-deep); font: inherit; font-size: 12px; cursor: pointer; }
+.rs-strip[data-paused="true"] .rs-strip-track, .rs-strip:focus-within .rs-strip-track { animation-play-state: paused; }
+.rs-site :where(.rs-hero-copy,.rs-feature-copy,.rs-step,.rs-footer-brand,.rs-footer-links) { min-width: 0; overflow-wrap: anywhere; }
+.rs-site .rs-h1 { text-wrap: balance; }
+.rs-site .rs-faq-q:focus-visible { outline-offset: -4px; }
+.rs-site .rs-reveal:focus-within { opacity: 1; transform: none; }
+@media (min-width: 1024px) { .rs-mobile-nav { display: none; } }
+@media (max-width: 420px) {
+  .rs-site .rs-wrap { padding-inline: 16px; }
+  .rs-hero-grid { padding-block: 36px 48px; }
+  .rs-nav-inner { gap: 8px; }
+  .rs-logo { gap: 6px; }
+  .rs-hero-copy .rs-h1 { font-size: clamp(32px, 10vw, 44px); line-height: 1.35; }
+  .rs-hero-copy .rs-sub { font-size: 15px; line-height: 1.9; }
+  .rs-cta-row > :is(.rs-cta,.rs-play,.rs-ghost) { flex: 1 1 100%; justify-content: center; }
+  .rs-cta-row { gap: 10px; }
+  .rs-section { padding-block: 52px; }
+  .rs-final { padding-block: 56px; }
+  .rs-footer-links { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-strip { padding-block-end: 15px; }
+  .rs-strip-toggle { display: none; }
 }

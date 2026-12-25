@@ -73,7 +73,6 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
       </div>
       {!sidebarCollapsed && (
         <form role="search" aria-label={at('بحث في أقسام لوحة التحكم')} className="px-3 pb-3" onSubmit={event => { event.preventDefault(); if (needle && matches.length === 1) go(matches[0][0]) }}>
-          <span id={searchId + '-count'} role="status" aria-live="polite" className="sr-only">{needle ? at('عدد الأقسام المطابقة {count}', { count: matches.length }) : ''}</span>
           <label className="sr-only" htmlFor={searchId}>{at('بحث في الأقسام')}</label>
           <div className="flex min-h-11 items-center gap-2 rounded-md border border-white/20 bg-white/[.06] px-2.5 focus-within:border-brand-light">
             <Search size={16} aria-hidden="true" className="shrink-0 text-white/70" />
@@ -91,8 +90,8 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
               </button>
             )}
           </div>
-          <div id={searchId + '-count'} role="status" aria-atomic="true">
-          {needle && matches.length > 0 && <p className="mt-1.5 text-xs text-white/70">{matches.length === 1 ? at('نتيجة واحدة · Enter للفتح') : at('{count} نتائج', { count: matches.length })}</p>}
+          <div id={searchId + '-count'} role="status" aria-live="polite" aria-atomic="true">
+          {needle && <p className="mt-1.5 text-xs text-white/70">{matches.length === 1 ? at('نتيجة واحدة · Enter للفتح') : at('{count} نتائج', { count: matches.length })}</p>}
         </div>
         </form>
       )}
