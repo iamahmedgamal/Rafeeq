@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { busOperatorsInWindow, markBusDayComplete } from './transport-fetch.mjs'
+import { baselineOf, setBaseline } from './dayBaseline.mjs'
 import { expectedBusOperators } from './busOperators.mjs'
 import { syncDayCopies } from './dayRecords.mjs'
 
@@ -35,7 +36,7 @@ const before = Object.fromEntries(Object.entries(sets).map(([day, set]) => [day,
 // The list a day is judged against comes from scripts/busOperators.mjs, not from the days being judged: a company
 // missing from every day of the window would otherwise never appear here at all.
 const expected = [...new Set([...expectedBusOperators(), ...busOperatorsInWindow(sets)])]
-markBusDayComplete(sets)
+setBaseline(index, 'buses', markBusDayComplete(sets, undefined, baselineOf(index, 'buses')).baseline)
 
 const rows = []
 let changed = 0

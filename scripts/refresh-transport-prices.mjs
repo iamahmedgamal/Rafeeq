@@ -44,7 +44,13 @@ if (!flag('force') && existsSync(indexPath)) {
     const sets = index?.buses?.sets
     const today = !Array.isArray(sets) && sets && typeof sets === 'object' ? sets[date] : null
     if (today) {
-      const widest = Math.max(...Object.values(sets).map(set => Number(set?.origins?.length ?? set?.total) || 0))
+      // The reference is the stored baseline's assets, not the widest day in the window: with a two-day window the
+      // widest day IS the one being judged once the wider day leaves, and the day was declared done on its own
+      // strength (25 Dec 2026, scripts/dayBaseline.mjs). 26 Dec gets re-read when the 11 missing origins land.
+      const stored = index?.meta?.busesBaseline
+      const widest = Number(stored?.assets) > 0
+        ? Number(stored.assets)
+        : Math.max(...Object.values(sets).map(set => Number(set?.origins?.length ?? set?.total) || 0))
       const mine = Number(today?.origins?.length ?? today?.total) || 0
       if (mine >= widest) {
         console.log(`::notice::${date} is already read (${mine} origins, the widest day in the index); nothing to fetch.`)

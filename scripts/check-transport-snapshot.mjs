@@ -115,7 +115,7 @@ else {
 // the snapshot was published under, and the daily pipeline can run it after the sync and operator steps have written
 // their output: a short day is worth a red run, never a lost one.
 const REQUIRE_BUS_COMPLETE = process.argv.includes('--bus-complete')
-for (const problem of busCompletenessProblems(busSets, { require: REQUIRE_BUS_COMPLETE })) fail(problem)
+for (const problem of busCompletenessProblems(busSets, { require: REQUIRE_BUS_COMPLETE, baseline: index?.meta?.busesBaseline || null })) fail(problem)
 
 const summedSets = Object.values(busSets).reduce((n, set) => n + (Number(set?.total) || 0), 0)
 if (Number.isFinite(index?.buses?.total) && summedSets !== index.buses.total) fail(`buses.total says ${index.buses.total} rows and the sets add up to ${summedSets}`)
@@ -204,7 +204,13 @@ if (busDates.size && sets?.buses?.travelDate) {
   if (byDate && !Array.isArray(byDate) && typeof byDate === 'object') {
     const totals = Object.entries(byDate).map(([date, set]) => [date, Number(set?.total) || 0])
     if (totals.length > 1) {
-      const widest = totals.sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0]
+      // The header names the day the completeness flag is measured against, so the baseline day is the reference
+      // here too (25 Dec 2026, scripts/dayBaseline.mjs). Falling back to the widest day keeps an index written before
+      // the baseline existed checkable.
+      const storedDay = index.meta?.busesBaseline?.day
+      const widest = storedDay && totals.some(([day]) => day === storedDay)
+        ? totals.find(([day]) => day === storedDay)
+        : totals.sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0]
       const headerTotal = Number(byDate[header]?.total) || 0
       if (headerTotal < widest[1]) fail(`meta.sets.buses names ${header} with ${headerTotal} rows, and ${widest[0]} holds ${widest[1]}`)
     }

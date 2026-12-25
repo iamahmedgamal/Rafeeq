@@ -1,0 +1,89 @@
+// The reference a day's completeness is measured against, kept OUTSIDE the days being judged.
+//
+// 25 December 2026: the flag was computed against "the widest day in the index". The index carries a two-day window,
+// so when 24 December (1,424 rows over 100 origins) left the window, the widest day became 25 December (670 rows over
+// 89), and 670 >= 90% of 670 turned the flag to complete - the data never moved, the yardstick did. A reader then saw
+// a 670-row day presented as whole, and the "still short" line disappeared.
+//
+// The reference is now a stored baseline (`meta.busesBaseline` / `meta.trainsBaseline`): rows and assets. A day is
+// complete when it clears 90% of the baseline's rows AND holds at least the baseline's assets (origins for the buses,
+// files for the trains). The baseline advances only when a day passes every condition, so a short day can never lower
+// it. With no baseline yet, the widest day in the window stands in, marked `provisional: true`, and the first real
+// complete day replaces it.
+export const COMPLETE_SHARE = 0.9
+
+export const BASELINE_KEY = { buses: 'busesBaseline', trains: 'trainsBaseline' }
+
+export function baselineOf(index, kind) {
+  const stored = index?.meta?.[BASELINE_KEY[kind]]
+  return stored && Number(stored.rows) > 0 ? stored : null
+}
+
+export function setBaseline(index, kind, baseline) {
+  if (!baseline) return index
+  index.meta = index.meta || {}
+  index.meta[BASELINE_KEY[kind]] = baseline
+  return index
+}
+
+// The buses count origins, the trains count files. Both are "assets": the parts of a day that a partial read loses
+// one by one, and that a row count alone can miss (a day can hold its rows and be missing a company).
+export function assetsOf(set) {
+  const list = Array.isArray(set?.origins) ? set.origins : Array.isArray(set?.files) ? set.files : []
+  return list.length
+}
+
+export function rowsOf(set, rowsKey = 'total') {
+  return Number(set?.[rowsKey]) || 0
+}
+
+export function baselineFromWindow(days, rowsKey = 'total') {
+  let best = null
+  for (const [day, set] of Object.entries(days || {})) {
+    const rows = rowsOf(set, rowsKey)
+    const assets = assetsOf(set)
+    if (!best || rows > best.rows || (rows === best.rows && assets > best.assets)) best = { rows, assets, day }
+  }
+  return best && best.rows > 0 ? { ...best, provisional: true } : null
+}
+
+/**
+ * Set `complete` on every day and return the baseline to store.
+ *
+ * `covered` is the per-day condition that rows and assets cannot express (every expected operator present on the bus
+ * days). `baseline` is the stored one, if the index already has it.
+ */
+export function markDaysComplete({ days, baseline = null, rowsKey = 'total', covered = () => true, assetsFloor = (reference) => Number(reference.assets) || 0 }) {
+  const reference = baseline && Number(baseline.rows) > 0 ? baseline : baselineFromWindow(days, rowsKey)
+  const entries = Object.entries(days || {}).filter(([, set]) => set && typeof set === 'object')
+  // Two passes, on purpose. First the reference moves to the best day in this index; then every day is judged against
+  // where it ended up. One pass would judge the older days against the reference it started with, and a day that a
+  // newly arrived wider day turned into a sample would keep saying complete - the flag has to be recomputed for every
+  // day, not only for the one being written (the 22 Dec index named a 1,409-row day while the 21st held 1,412).
+  let advanced = reference
+  for (const [day, set] of entries) {
+    const rows = rowsOf(set, rowsKey)
+    const assets = assetsOf(set)
+    const passes = !!reference && covered(set, day) && rows >= reference.rows * COMPLETE_SHARE && assets >= (reference ? assetsFloor(reference) : 0)
+    const wider = !advanced || rows > advanced.rows || (rows === advanced.rows && assets > advanced.assets)
+    if (passes && (wider || advanced.provisional)) {
+      advanced = {
+        rows: Math.max(rows, Number(advanced?.rows) || 0),
+        assets: Math.max(assets, Number(advanced?.assets) || 0),
+        day,
+        provisional: false,
+      }
+    } else if (advanced?.provisional && wider) {
+      // Until a real complete day confirms the reference, it follows the widest day seen - that is what "the widest
+      // day so far" means, and freezing it on the first day of a fresh index would name the wrong day for weeks.
+      advanced = { rows, assets, day, provisional: true }
+    }
+  }
+  const floor = advanced ? assetsFloor(advanced) : 0
+  for (const [day, set] of entries) {
+    const rows = rowsOf(set, rowsKey)
+    const assets = assetsOf(set)
+    set.complete = !!advanced && covered(set, day) && rows >= advanced.rows * COMPLETE_SHARE && assets >= floor
+  }
+  return { baseline: advanced }
+}
