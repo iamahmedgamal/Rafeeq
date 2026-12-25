@@ -8,10 +8,8 @@
   "src/AdminDesk.jsx": 5,
   "src/AdminRadar.jsx": 2,
   "src/components/Vault.jsx": 4,
-  "src/admin/AdminAppContent.jsx": 3,
-  "src/admin/AdminAudio.jsx": 3,
+  "src/admin/AdminAppContent.jsx": 1,
   "src/admin/AdminCardsStudio.jsx": 1,
-  "src/admin/AdminGrowth.jsx": 3,
   "src/admin/AdminOverview.jsx": 2,
   "src/admin/AdminPrayerCard.jsx": 2,
   "src/admin/AdminProducts.jsx": 6,
@@ -24,5 +22,8 @@
   "src/admin/VaultAlertSettings.jsx": 1,
   "src/admin/WebsiteFaqEditor.jsx": 1,
   "src/admin/useAdminDraftProtection.js": 1,
-  "src/admin/confirmHost.js": 1
+  "src/admin/confirmHost.js": 1,
+  "__exceptions": {
+    "src/admin/AdminAppContent.jsx": "allowDraftBoundary() carries the unsaved-draft question and reaches ~15 child editors as the `abandon` prop; they call it synchronously inside their own change handlers (if (abandon()) ...), so an async guard would be a truthy Promise and every one of them would skip the question. Left on window.confirm by main's rule (stop on the file, record the exception). The file's other two sites are converted."
+  }
 }
