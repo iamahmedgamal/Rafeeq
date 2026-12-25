@@ -1,23 +1,86 @@
 [
  {
-  "id": "gobus-100-8-2026-12-26-GoMini",
+  "id": "gobus-104-8-2026-12-26-SuperGoD",
   "operator": "Go Bus",
-  "origin": "دمياط",
+  "origin": "المنيا",
   "destination": "عبد المنعم رياض",
-  "originAr": "دمياط",
+  "originAr": "المنيا",
   "destinationAr": "عبد المنعم رياض",
   "stopsAr": [
-   "دمياط",
+   "المنيا",
    "عبد المنعم رياض"
   ],
-  "serviceClass": "gomini",
-  "earliestDeparture": "06:30",
+  "serviceClass": "supergod",
+  "earliestDeparture": "11:45",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
-  "priceFetchedAtIso": "2026-12-25T15:10:25.948Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=100&to=8&tripDate=26/12/2026",
-  "startFrom": 330,
+  "priceFetchedAtIso": "2026-12-25T15:36:11.472Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=8&tripDate=26/12/2026",
+  "startFrom": 300,
   "departureCount": 2,
-  "seatsAvailable": 13
+  "seatsAvailable": 44
+ },
+ {
+  "id": "gobus-104-8-2026-12-26-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "المنيا",
+  "destination": "عبد المنعم رياض",
+  "originAr": "المنيا",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "المنيا",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "15:30",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T15:36:11.472Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=8&tripDate=26/12/2026",
+  "startFrom": 350,
+  "departureCount": 1,
+  "seatsAvailable": 19
+ },
+ {
+  "id": "gobus-104-27-2026-12-26-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "المنيا",
+  "destination": "محطة مدينه نصر",
+  "originAr": "المنيا",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "المنيا",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "05:45",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T15:36:11.472Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=27&tripDate=26/12/2026",
+  "startFrom": 350,
+  "departureCount": 2,
+  "seatsAvailable": 19
+ },
+ {
+  "id": "gobus-104-27-2026-12-26-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "المنيا",
+  "destination": "محطة مدينه نصر",
+  "originAr": "المنيا",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "المنيا",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "11:45",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T15:36:11.472Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=104&to=27&tripDate=26/12/2026",
+  "startFrom": 300,
+  "departureCount": 2,
+  "seatsAvailable": 44
  }
 ]
