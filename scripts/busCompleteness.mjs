@@ -8,23 +8,32 @@
 // complete:false, 532 rows over 67 origins against 1,424 rows over 100). A boolean on its own is not a useful red
 // either: the message names the day, the row and origin counts, and the origins that did not come back, so the morning
 // after it says what to re-read instead of the word "incomplete".
-export function busCompletenessProblems(sets = {}, { require = false } = {}) {
+export function busCompletenessProblems(sets = {}, { require = false, baseline = null } = {}) {
   if (!require) return []
   const entries = Object.entries(sets || {})
   if (!entries.length) return []
   const keyOf = origin => `${origin?.operator || ''}|${origin?.origin || ''}`
   const nameOf = key => key.split('|').slice(1).join('|')
-  const widest = entries.reduce((best, entry) => ((Number(entry[1]?.total) || 0) > (Number(best[1]?.total) || 0) ? entry : best), entries[0])
-  const widestOrigins = new Set((widest[1]?.origins || []).map(keyOf))
-  const widestRows = Number(widest[1]?.total) || 0
+  // Measured against the stored baseline when there is one. "The widest day in the window" is the yardstick that
+  // moved on 25 Dec 2026 and let a 670-row day pass as whole: the message has to name the same reference the flag was
+  // computed from, or the morning report and the flag disagree (scripts/dayBaseline.mjs).
+  const reference = baseline && Number(baseline.rows) > 0
+    ? { rows: Number(baseline.rows), origins: Number(baseline.assets) || 0, day: baseline.day || 'the baseline day', set: null }
+    : (() => {
+        const widest = entries.reduce((best, entry) => ((Number(entry[1]?.total) || 0) > (Number(best[1]?.total) || 0) ? entry : best), entries[0])
+        return { rows: Number(widest[1]?.total) || 0, origins: (widest[1]?.origins || []).length, day: widest[0], set: widest[1] }
+      })()
+  const widestOrigins = new Set(((reference.set?.origins) || []).map(keyOf))
+  const widestRows = reference.rows
   const out = []
   for (const [date, set] of entries) {
     if (typeof set?.complete !== 'boolean') { out.push(`the bus set for ${date} does not say whether it is complete`); continue }
     if (set.complete === true) continue
     const held = new Set((set?.origins || []).map(keyOf))
     const missing = [...widestOrigins].filter(key => !held.has(key)).map(nameOf)
+    const againstOrigins = reference.set ? `${widestOrigins.size} on ${reference.day}` : `${reference.origins} origins on ${reference.day}`
     const rows = Number(set?.total) || 0
-    out.push(`the bus set for ${date} is short: ${rows} rows over ${held.size} origins against ${widestRows} rows over ${widestOrigins.size} on ${widest[0]}; ${missing.length} origin(s) did not come back${missing.length ? `: ${missing.join(', ')}` : ''}`)
+    out.push(`the bus set for ${date} is short: ${rows} rows over ${held.size} origins against ${widestRows} rows over ${againstOrigins}; ${missing.length} origin(s) did not come back${missing.length ? `: ${missing.join(', ')}` : ''}`)
   }
   return out
 }

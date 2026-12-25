@@ -65,7 +65,10 @@ test('the expected list is written outside the days it judges, and names every o
   const known = expectedBusOperators()
   assert.ok(known.includes('Go Bus') && known.includes('Blue Bus') && known.includes('High Jet'), known.join(', '))
   const script = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
-  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\)\)/)
+  // 25 Dec 2026: the function takes the stored baseline too, so the share half is measured against a fixed
+  // reference instead of the widest day in the window. The operator half - the reason this test exists - is
+  // unchanged.
+  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\), baseline = null\)/)
 })
 
 test('the window is every operator on any day, sorted, and nothing else', () => {
@@ -89,5 +92,5 @@ test('the fetcher uses this rule and not a second copy of it', () => {
   assert.match(src, /markBusDayComplete\(block\.sets, expectedBusOperators\(\)\.filter/)
   assert.equal((src.match(/>= widestBus \* COMPLETE_SHARE/g) || []).length, 0, 'the old share-only flag is gone')
   const migration = readFileSync(new URL('../scripts/add-train-files-to-sets.mjs', import.meta.url), 'utf8')
-  assert.match(migration, /markBusDayComplete\(busSets\)/)
+  assert.match(migration, /markBusDayComplete\(busSets, undefined, baselineOf\(index, 'buses'\)\)/)
 })

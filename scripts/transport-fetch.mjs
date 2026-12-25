@@ -31,6 +31,7 @@ import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
 import { expectedBusOperators } from './busOperators.mjs'
 import { defaultTravelDay, syncDayCopies } from './dayRecords.mjs'
+import { COMPLETE_SHARE as DAY_COMPLETE_SHARE, markDaysComplete, baselineOf, setBaseline } from './dayBaseline.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(HERE);
@@ -327,11 +328,15 @@ export function prunePastDays(index, today = todayCairo()) {
     }
   }
   refreshIndexNotes(index);
-  // The bus header describes the widest day it carries, the same rule mergeWebSet uses.
+  // The bus header names the day the completeness flag is measured against, the same rule mergeWebSet and dayRecords
+  // use (25 Dec 2026, scripts/dayBaseline.mjs). Without a baseline the widest day stands in.
   if (buses?.dates?.length && meta.sets) {
-    const widest = Object.entries(buses.sets)
-      .map(([day, set]) => [day, Number(set?.total) || 0])
-      .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
+    const storedDay = meta.busesBaseline?.day;
+    const widest = storedDay && buses.sets[storedDay]
+      ? [storedDay, Number(buses.sets[storedDay]?.total) || 0]
+      : Object.entries(buses.sets)
+        .map(([day, set]) => [day, Number(set?.total) || 0])
+        .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
     if (widest) {
       const own = buses.sets[widest[0]] || {};
       meta.sets.buses = { travelDate: widest[0], fetchedAt: own.fetchedAt || "", fetchedFrom: own.fetchedFrom || "", fetchedTo: own.fetchedTo || "" };
@@ -355,7 +360,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // checkpoint that only fires when it finishes is a checkpoint that never fires for the operator that needs it most.
 const FLUSH_EVERY = 300;
 // A set holding less than this share of the widest day is a partial read, and nothing opens on it by default.
-const COMPLETE_SHARE = 0.9;
+const COMPLETE_SHARE = DAY_COMPLETE_SHARE;
 
 /** One HTTP GET. Returns {ok, status, json}. A refusal is reported, never retried. */
 async function getJson(url, tokenEnv) {
@@ -937,16 +942,21 @@ export function busOperatorsInWindow(sets) {
  * taken from the window cannot see a company that is missing from all of it, and would call the window complete without
  * it (Ahmed, 20 Dec 2026).
  */
-export function markBusDayComplete(sets, expected = expectedBusOperators()) {
-  const widest = Math.max(...Object.values(sets || {}).map((set) => Number(set?.total) || 0), 0);
+export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null) {
   const wanted = [...new Set([...expected, ...busOperatorsInWindow(sets)])];
-  for (const set of Object.values(sets || {})) {
-    const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
-    const shareOk = widest > 0 && (Number(set?.total) || 0) >= widest * COMPLETE_SHARE;
-    const covered = wanted.length > 0 && wanted.every((operator) => have.has(operator));
-    set.complete = shareOk && covered;
-  }
-  return sets;
+  const { baseline: advanced } = markDaysComplete({
+    days: sets,
+    baseline,
+    rowsKey: "total",
+    // An operator whose own answer says it runs nothing that day is not a missing asset: it left the expected list, so
+    // the asset floor cannot sit above the number of operators the day was actually expected to hold.
+    assetsFloor: (reference) => Math.min(Number(reference.assets) || 0, wanted.length),
+    covered: (set) => {
+      const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
+      return wanted.length > 0 && wanted.every((operator) => have.has(operator));
+    },
+  });
+  return { sets, baseline: advanced };
 }
 
 export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperator = "", readStartedAt = "", readFinishedAt = "" } = {}) {
@@ -1008,7 +1018,8 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     .filter(([, mark]) => mark && mark.absent)
     .map(([key]) => (SOURCES[key] || {}).name)
     .filter(Boolean));
-  markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)));
+  setBaseline(index, 'buses', markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)),
+    baselineOf(index, 'buses')).baseline);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(readMoment ? { fetchedAtIso: readMoment } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
@@ -1023,9 +1034,15 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     if (set?.readStartedAt) entry.readStartedAt = set.readStartedAt;
     if (set?.readFinishedAt) entry.readFinishedAt = set.readFinishedAt;
   }
-  const widest = Object.entries(block.sets)
-    .map(([day, set]) => [day, Number(set?.total) || 0])
-    .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
+  // The header names the day the flag is measured against - the baseline day - not the widest day in the window: a
+  // header naming one day while `complete` measures another is two sources of truth for one question (25 Dec 2026,
+  // scripts/dayBaseline.mjs). Without a baseline yet the widest day stands in, as before.
+  const storedDay = index.meta?.busesBaseline?.day;
+  const widest = storedDay && block.sets[storedDay]
+    ? [storedDay, Number(block.sets[storedDay]?.total) || 0]
+    : Object.entries(block.sets)
+      .map(([day, set]) => [day, Number(set?.total) || 0])
+      .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
   // The header carries the day's OWN read date, never this run's: the check refuses a snapshot fetched after the day
   // it names, and naming a fresh read date on an old day is exactly that.
   if (widest) {
@@ -1052,7 +1069,8 @@ export function applyBusCompleteness(index, date) {
     .filter(([, mark]) => mark && mark.absent)
     .map(([key]) => (SOURCES[key] || {}).name)
     .filter(Boolean));
-  markBusDayComplete(sets, expectedBusOperators().filter(operator => !absentHere.has(operator)));
+  setBaseline(index, 'buses', markBusDayComplete(sets,
+    expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses')).baseline);
   for (const [day, set] of Object.entries(sets)) {
     const entry = index.meta?.sets?.busesByDate?.[day];
     if (entry) entry.complete = set?.complete === true;

@@ -12,14 +12,13 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { markBusDayComplete } from './transport-fetch.mjs'
+import { markDaysComplete, baselineOf, setBaseline } from './dayBaseline.mjs'
 import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const INDEXES = ['public/data/transport-prices.index.json', 'src/data/transportPrices.index.json']
 const TRAIN_DIR = path.join(root, 'public/data/transportPrices/train')
 const checkOnly = process.argv.includes('--check')
-// A set holding less than this share of the widest day is a partial read, and the web must not open on it.
-const COMPLETE_SHARE = 0.9
 const problems = []
 
 const sha256 = file => createHash('sha256').update(readFileSync(path.join(TRAIN_DIR, file))).digest('hex')
@@ -76,17 +75,16 @@ for (const rel of INDEXES) {
   // A day read on its own day comes back with roughly half the rows of a day read a day early: ENR only offers a
   // train while it still has seats, so the nearest day is the emptiest. A set is complete when it holds at least 90%
   // of the widest day the index carries - the threshold is stated here because a number without one is a guess.
-  const widest = Math.max(...Object.values(byDate).map(set => Number(set?.rows) || 0), 0)
-  for (const set of Object.values(byDate)) {
-    set.complete = widest > 0 ? (Number(set?.rows) || 0) >= widest * COMPLETE_SHARE : false
-  }
+  // The reference is the stored baseline, never "the widest day in this file" - that yardstick moves with the window
+  // and turned a 670-row day into a complete one on 25 Dec 2026 (scripts/dayBaseline.mjs).
+  setBaseline(index, 'trains', markDaysComplete({ days: byDate, baseline: baselineOf(index, 'trains'), rowsKey: 'rows' }).baseline)
   // The buses carry the same flag for the same reason: a day read in its own day comes back as a sample, and the
   // screen must not open on it. Computed here too so an index that was built before the rule existed gets it.
   // The bus flag uses the fetcher's own rule, from the fetcher itself: 90% of the widest day AND every operator in the
   // window present on the day. Two copies of that rule would drift, and this script runs rarely enough that a drift
   // would be found by a user rather than by us.
   const busSets = index?.buses?.sets && typeof index.buses.sets === 'object' ? index.buses.sets : {}
-  markBusDayComplete(busSets)
+  setBaseline(index, 'buses', markBusDayComplete(busSets, undefined, baselineOf(index, 'buses')).baseline)
   if (checkOnly) continue
   // Both copies of every day are written from one record, never one at a time (scripts/dayRecords.mjs).
   syncDayCopies(index)
