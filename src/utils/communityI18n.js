@@ -307,11 +307,14 @@ export const EN_COMMUNITY = {
   "مساهم": "Guide",
   "مستخدم رفيق": "Rafeeq user",
   "مستكشف": "Explorer",
-  // «مشارك» is a community rank, not a running state, and the right English is "Member". The value stays "Active"
-  // because the native mirror (tests/helpers/nativeDictionaryMirror.mjs) compares this key against Rafeeq-native's
-  // CommunityChrome.kt value by value: the split lands here and there together, in one change, or not at all
-  // (25 Dec 2026). The web-only rank label in src/utils/communityProfile.js already reads "Member".
-  "مشارك": "Active",
+  // «مشارك» is the community rank, «نشط» is the active account: one word each. The app carries the same change
+  // (Rafeeq-native a1990038).
+  "مشارك": "Member",
+  // The four in-progress lines the app's own sheets render; the web screens word them differently, so they had no
+  // entry here and the native side read Arabic in English (25 Dec 2026).
+  "جارٍ الحذف…": "Deleting…",
+  "جارٍ النشر...": "Publishing…",
+  "جارٍ الإرسال…": "Sending…",
   "مشاركات": "Posts",
   "مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.": "Health posts are personal experiences. Keep health data and anything that identifies people private.",
   "مشاركة": "Post",

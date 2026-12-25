@@ -39,9 +39,8 @@ test('the five section terms are the same words everywhere', () => {
 })
 
 test('a member is a member, an account is active, a service is running', () => {
-  // «مشارك» is a community rank and the right English is "Member", but that key is mirrored value-by-value against
-  // Rafeeq-native's CommunityChrome.kt, so it moves on both sides or not at all (25 Dec 2026). This asserts the two
-  // dictionaries agree with each other today, so a change made on one side alone fails here instead of drifting.
+  // «مشارك» is the community rank and the right English is "Member"; it moves with the native commit that carries the
+  // same change to Rafeeq-native's main. Until then the three files must agree, so an edit on one side fails here.
   assert.equal(EN_COMMUNITY['مشارك'], ADMIN_EN_COMMUNITY['مشارك'])
   assert.equal(EN_COMMUNITY['مشارك'], TIERS.find(tier => tier.id === 'active')?.en, 'one rank, one word, three files')
   assert.equal(ADMIN_EN_USERS_COVERAGE['نشط'], 'Active', 'an account is active')
@@ -58,12 +57,8 @@ test('restore is putting a row back, revert is undoing a change', () => {
   }
 })
 
-test('the retry label is one word, and it is the same word the app ships', () => {
-  // The word for a retry button is "Retry". This key is mirrored against Rafeeq-native's transit chrome dictionary,
-  // so it moves on both sides in one change or not at all (25 Dec 2026); until then both say the same thing, and this
-  // assertion is what fails if one side is edited alone.
-  assert.equal(EN_TRANSIT_SERVICES_CHROME['إعادة المحاولة'], 'Try again')
-  assert.equal(EN_TRANSIT_SERVICES_CHROME['إعادة المحاولة'], EN_TRANSIT_SERVICES_CHROME['حاول تاني'])
+test('retry is the button, try again is the sentence', () => {
+  assert.equal(EN_TRANSIT_SERVICES_CHROME['إعادة المحاولة'], 'Retry')
 })
 
 test('the products directory and the alternatives are two different things', () => {
