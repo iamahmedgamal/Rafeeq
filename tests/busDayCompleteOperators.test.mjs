@@ -71,7 +71,7 @@ test('the expected list is written outside the days it judges, and names every o
   // 25 Dec 2026: the function takes the stored baseline too, so the share half is measured against a fixed
   // reference instead of the widest day in the window. The operator half - the reason this test exists - is
   // unchanged.
-  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\), baseline = null, \{ minAssets = BUS_ASSETS_FLOOR \} = \{\}\)/)
+  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\), baseline = null, \{ minAssets = BUS_ASSETS_FLOOR, network = null \} = \{\}\)/)
 })
 
 test('the window is every operator on any day, sorted, and nothing else', () => {

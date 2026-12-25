@@ -200,12 +200,16 @@ test('a bus day is complete or it is not, by the same rule as the trains', async
   // The expected list is written in scripts/busOperators.mjs, outside the days it judges: a company absent from every
   // day would never appear in a list taken from those days (Ahmed, 20 Dec 2026).
   const { expectedBusOperators } = await import('../scripts/busOperators.mjs')
-  const expected = new Set([...expectedBusOperators(), ...sets.flatMap(([, s]) => (s.origins || []).map(o => o.operator)).filter(Boolean)])
+  const { markBusDayComplete } = await import('../scripts/transport-fetch.mjs')
+  // 25 Dec 2026: the rule moved from "the widest day in the window" to the operators' own networks (main). The share
+  // is no longer the whole test: a day is whole when every operator reached its own sellable-station count, so this
+  // check now asks the rule itself rather than restating the old formula (which is what let 25 December pass at 41
+  // Go Bus origins against 52 the day before).
+  const copy = JSON.parse(JSON.stringify(index.buses.sets))
+  markBusDayComplete(copy, expectedBusOperators(), index.meta?.busesBaseline || null, { network: index.meta?.busesNetwork?.operators || null })
   for (const [date, set] of sets) {
     assert.equal(typeof set.complete, 'boolean', `the bus set for ${date} does not say whether it is complete`)
-    const have = new Set((set.origins || []).map(o => o.operator).filter(Boolean))
-    const covered = expected.size > 0 && [...expected].every(operator => have.has(operator))
-    assert.equal(set.complete, (Number(set.total) || 0) >= widest * 0.9 && covered, `the bus set for ${date} is flagged wrongly`)
+    assert.equal(set.complete, copy[date].complete === true, `the bus set for ${date} is flagged wrongly`)
   }
   // The section opens on today whether today is whole or not: it is the day the person is standing in, and the line
   // under the picker says the numbers move. It must never open on a day that is not in the index.
