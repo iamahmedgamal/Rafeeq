@@ -1120,7 +1120,7 @@ export function sourcesAlreadyRead(webIndex, date) {
 }
 
 /** Recompute every bus day's completeness in an index, honouring the absences recorded for that day. */
-export function applyBusCompleteness(index, date) {
+export function applyBusCompleteness(index, date, completenessOptions = {}) {
   const sets = index?.buses?.sets;
   if (!sets) return index;
   const absentHere = new Set(Object.entries(index.meta?.sources?.[date] || {})
@@ -1128,7 +1128,7 @@ export function applyBusCompleteness(index, date) {
     .map(([key]) => (SOURCES[key] || {}).name)
     .filter(Boolean));
   setBaseline(index, 'buses', markBusDayComplete(sets,
-    expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses')).baseline);
+    expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses'), completenessOptions).baseline);
   for (const [day, set] of Object.entries(sets)) {
     const entry = index.meta?.sets?.busesByDate?.[day];
     if (entry) entry.complete = set?.complete === true;
