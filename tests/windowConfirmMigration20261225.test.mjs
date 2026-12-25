@@ -61,6 +61,21 @@ test('every await on confirmAction is awaited, never a bare truthy promise', () 
   }
 })
 
+// A local `abandon` guard that became async must be awaited everywhere: a bare call is a truthy Promise, which
+// would skip the question entirely - the one failure mode this migration could introduce.
+test('an async abandon guard is awaited at every call site', () => {
+  const files = ['src/admin/AdminCatalogImport.jsx', 'src/admin/AdminProfileAssets.jsx', 'src/admin/AdminLiveSettings.jsx',
+    'src/admin/AdminTransitRecords.jsx', 'src/admin/AdminProducts.jsx']
+  for (const f of files) {
+    const src = read(f)
+    if (!/const abandon=async/.test(src)) continue
+    for (const m of src.matchAll(/(?<!await )abandon\(\)/g)) {
+      const before = src.slice(Math.max(0, m.index - 12), m.index)
+      assert.match(before, /await\s*\(?$|const abandon/, `${f}: abandon() is not awaited near "${src.slice(m.index - 40, m.index + 20)}"`)
+    }
+  }
+})
+
 test('the ratchet only shrinks', () => {
   const found = {}
   const walk = dir => {

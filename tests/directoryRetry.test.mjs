@@ -8,7 +8,7 @@ for(const name of ['AdminSchools','AdminTransitRecords'])test(name+' retains fai
  assert.match(s,/setState\('ready'\);failedRequest.current=null/)
  assert.match(s,/if\(failedRequest.current\)load\(failedRequest.current.append\)/)
  assert.match(s,/state==='ready'\|\|rows.length>0/)
- assert.match(s,/const choose=row=>\{if\(state!=='ready'/)
+ assert.match(s,/const choose=(async )?row=>\{if\(state!=='ready'/)
  assert.match(s,/disabled=\{state!=='ready'\|\|historyReview\|\|busy/)
  assert.match(s,/onClick=\{\(\)=>load\(true\)\}/)
 })
