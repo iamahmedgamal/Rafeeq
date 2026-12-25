@@ -67,11 +67,19 @@ test('a company known to the tree but absent from every day makes every day inco
 test('the expected list is written outside the days it judges, and names every operator the fetcher reads', () => {
   const known = expectedBusOperators()
   assert.ok(known.includes('Go Bus') && known.includes('Blue Bus') && known.includes('High Jet'), known.join(', '))
-  const script = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
-  // 25 Dec 2026: the function takes the stored baseline too, so the share half is measured against a fixed
-  // reference instead of the widest day in the window. The operator half - the reason this test exists - is
-  // unchanged.
-  assert.match(script, /export function markBusDayComplete\(sets, expected = expectedBusOperators\(\), baseline = null, \{ minAssets = BUS_ASSETS_FLOOR, network = null \} = \{\}\)/)
+  // Behaviour, not the signature's text: the rule takes the stored baseline (so the share half is measured against a
+  // fixed reference, not the widest day in the window) and, since 25 Dec 2026, the operator network. A test that reads
+  // the signature breaks on the first legitimate change and teaches people to edit the text instead of the behaviour
+  // (Ahmed, 25 Dec 2026).
+  const day = set(200, ['Go Bus', SJ, 'Blue Bus', 'High Jet'])
+  const sets = { '2026-12-21': JSON.parse(JSON.stringify(day)) }
+  const baseline = { rows: 200, assets: 4, day: '2026-12-21', provisional: false }
+  markBusDayComplete(sets, ['Go Bus', SJ, 'Blue Bus', 'High Jet'], baseline, { minAssets: 0 })
+  assert.equal(sets['2026-12-21'].complete, true, 'four companies and the baseline share are enough to be whole')
+  const network = { 'Go Bus': 2, [SJ]: 1, 'Blue Bus': 1, 'High Jet': 1 }
+  const short = { '2026-12-21': JSON.parse(JSON.stringify(day)) }
+  markBusDayComplete(short, ['Go Bus', SJ, 'Blue Bus', 'High Jet'], baseline, { minAssets: 0, network })
+  assert.equal(short['2026-12-21'].complete, false, 'Go Bus below its own station count is a sample, not a whole day')
 })
 
 test('the window is every operator on any day, sorted, and nothing else', () => {
@@ -94,6 +102,8 @@ test('the fetcher uses this rule and not a second copy of it', () => {
   // nothing that day.
   assert.match(src, /markBusDayComplete\(block\.sets, expectedBusOperators\(\)\.filter/)
   assert.equal((src.match(/>= widestBus \* COMPLETE_SHARE/g) || []).length, 0, 'the old share-only flag is gone')
-  const migration = readFileSync(new URL('../scripts/add-train-files-to-sets.mjs', import.meta.url), 'utf8')
-  assert.match(migration, /markBusDayComplete\(busSets, undefined, baselineOf\(index, 'buses'\)\)/)
+  // The migration script and the recompute script both hand the rule the network now; what that means in behaviour is
+  // the assertion above - a day short on one operator stays a sample. The call sites themselves are covered by
+  // tests/transportFlagCallSitesPassNetwork20261225.test.mjs, and the writer's own refusal to claim completeness
+  // without a network by tests/transportNoNetworkNoComplete20261225.test.mjs.
 })

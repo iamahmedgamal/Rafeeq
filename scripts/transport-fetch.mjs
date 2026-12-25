@@ -297,6 +297,27 @@ export function prunePastDays(index, today = todayCairo()) {
     for (const [day, entry] of Object.entries(meta.sets.trainsByDate)) if (day >= today) kept[day] = entry;
     meta.sets.trainsByDate = kept;
   }
+  // The train header for one day, in one place: the buses header and this one have to name the same day (Ahmed,
+  // 25 Dec 2026 - the index carried trains for 26 Dec and buses for 25 Dec), so both the first pass and the
+  // reconciliation below go through here.
+  // Built from the dated set's own files, never from trains.sets[day].origins: those entries carry the sha256 of the
+  // read that first wrote them, and the header must describe the bytes the index ships now (checked against the file
+  // by check-transport-snapshot).
+  const setTrainHeader = (day) => {
+    const set = meta.sets?.trainsByDate?.[day] || {};
+    const header = (set.files || []).map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }));
+    index.trains.origins = header.filter(o => o && o.file);
+    // trains.total means every row the file carries, summed over its dated sets - the same meaning buses.total has
+    // (check-transport-snapshot enforces it). The header names one day's files; the total is not that day's count.
+    const dated = Object.values(meta.sets?.trainsByDate || {});
+    index.trains.total = dated.length
+      ? dated.reduce((n, d) => n + (Number(d?.rows) || 0), 0)
+      : (Number(set.rows) || index.trains.origins.reduce((n, o) => n + (Number(o.rows) || 0), 0));
+    if (meta.sets?.trains) {
+      meta.sets.trains = { travelDate: day, fetchedAt: set.fetchedAt || "", fetchedFrom: set.fetchedFrom || "", fetchedTo: set.fetchedTo || "", ...(set.fetchedAtIso ? { fetchedAtIso: set.fetchedAtIso } : {}) };
+    }
+    if (index.trains.note) index.trains.note = `قطارات ${day}: ${index.trains.total} صفًّا على ${index.trains.origins.length} نقطة قيام، قراءة ${set.fetchedAt || ''} من obs.enr.gov.eg.`;
+  };
   if (index.trains && typeof index.trains === "object") {
     const dates = keep(index.trains.dates || []);
     if (Array.isArray(index.trains.dates)) index.trains.dates = dates;
@@ -313,18 +334,7 @@ export function prunePastDays(index, today = todayCairo()) {
       index.trains.total = 0;
       if (meta.sets?.trains) meta.sets.trains = { travelDate: "", fetchedAt: "", fetchedFrom: "", fetchedTo: "" };
     } else {
-      const day = kept[kept.length - 1];
-      const set = meta.sets.trainsByDate[day] || {};
-      // Built from the dated set's own files, never from trains.sets[day].origins: those entries carry the sha256 of the
-      // read that first wrote them, and the header must describe the bytes the index ships now (checked against the file
-      // by check-transport-snapshot).
-      const header = (set.files || []).map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }));
-      index.trains.origins = header.filter(o => o && o.file);
-      index.trains.total = Number(set.rows) || index.trains.origins.reduce((n, o) => n + (Number(o.rows) || 0), 0);
-      if (meta.sets.trains) {
-        meta.sets.trains = { travelDate: day, fetchedAt: set.fetchedAt || "", fetchedFrom: set.fetchedFrom || "", fetchedTo: set.fetchedTo || "", ...(set.fetchedAtIso ? { fetchedAtIso: set.fetchedAtIso } : {}) };
-      }
-      if (index.trains.note) index.trains.note = `قطارات ${day}: ${index.trains.total} صفًّا على ${index.trains.origins.length} نقطة قيام، قراءة ${set.fetchedAt || ''} من obs.enr.gov.eg.`;
+      setTrainHeader(kept[kept.length - 1]);
     }
   }
   refreshIndexNotes(index);
@@ -341,6 +351,12 @@ export function prunePastDays(index, today = todayCairo()) {
       const own = buses.sets[widest[0]] || {};
       meta.sets.buses = { travelDate: widest[0], fetchedAt: own.fetchedAt || "", fetchedFrom: own.fetchedFrom || "", fetchedTo: own.fetchedTo || "" };
     }
+  }
+  // One day in the file, not two: when the trains carry the day the buses header names, the train header moves to it,
+  // so a reader that compares the two headers never sees 26 and 25 in the same index (Ahmed, 25 Dec 2026). The
+  // assertion that they are equal lives in scripts/check-transport-live.mjs.
+  if (index.trains && typeof index.trains === "object" && meta.sets?.buses?.travelDate && meta.sets?.trainsByDate?.[meta.sets.buses.travelDate]) {
+    if (meta.sets?.trains?.travelDate !== meta.sets.buses.travelDate) setTrainHeader(meta.sets.buses.travelDate);
   }
   return index;
 }

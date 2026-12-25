@@ -62,6 +62,16 @@ export function compareServedIndex(committedBytes, servedBytes) {
       problems.push(`busesBaseline.day ${servedBaseline.day ?? '(none)'} served, ${committedBaseline.day ?? '(none)'} committed`)
     }
   }
+  // One day in one file: the bus header and the train header name the same day. They disagreed on 25 Dec 2026
+  // (trains 26 Dec, buses 25 Dec) and nothing noticed, so a reader comparing the two headers saw two days in one index
+  // (Ahmed, 25 Dec 2026).
+  for (const [label, doc] of [['served', served], ['committed', committed]]) {
+    const busDay = String(doc?.meta?.sets?.buses?.travelDate ?? '')
+    const trainDay = String(doc?.meta?.sets?.trains?.travelDate ?? '')
+    if (busDay && trainDay && busDay !== trainDay) {
+      problems.push(`${label}: buses travelDate ${busDay} but trains travelDate ${trainDay}`)
+    }
+  }
   if (String(served?.meta?.readFinishedAt ?? '') !== String(committed?.meta?.readFinishedAt ?? '')) {
     problems.push(`meta.readFinishedAt ${served?.meta?.readFinishedAt ?? '(none)'} served, ${committed?.meta?.readFinishedAt ?? '(none)'} committed`)
   }
