@@ -31,7 +31,7 @@ test('missing dates are named, never a dash, and no empty parentheses print', ()
 
 test('audio screen: restore asks, empty adds are disabled with a reason, hour 0 stays 0', () => {
   const audio = src('AdminAudio.jsx')
-  assert.match(audio, /window\.confirm\(at\('استعادة القوالب الافتراضية؟/, 'restoring templates wipes the draft silently')
+  assert.match(audio, /confirmAction\(\{message: at\('استعادة القوالب الافتراضية؟/, 'restoring templates wipes the draft silently')
   assert.match(audio, /disabled=\{!newTplTitle\.trim\(\)\|\|!newTplBody\.trim\(\)\}/, 'add-template is a silent dead button when empty')
   assert.match(audio, /disabled=\{!newDhikrText\.trim\(\)\}/, 'add-dhikr is a silent dead button when empty')
   assert.doesNotMatch(audio, /Number\(newTplHour\)\|\|8/, 'a midnight template silently becomes 08:00')

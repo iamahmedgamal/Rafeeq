@@ -13,7 +13,7 @@ test('coverage map does not claim website prices and toggle is accessible', () =
 
 test('audio draft deletes confirm first and keep 44px touch', () => {
   const src = read('../src/admin/AdminAudio.jsx')
-  assert.equal((src.match(/window\.confirm\(at\('تحذف/g) || []).length, 2)
+  assert.equal((src.match(/confirmAction\(\{message: at\('تحذف/g) || []).length, 2)
   assert.ok(!src.includes("onClick={()=>setSmartTemplates(p=>p.filter"))
   assert.ok(!src.includes("onClick={()=>setCustomAdhkar(p=>p.filter"))
 })

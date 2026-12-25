@@ -6,6 +6,7 @@ import { apiUrl } from '../utils/apiBase'
 import { arDateTime } from '../utils/dateFormat.js'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
 import ConfirmModal from '../components/ui/ConfirmModal'
+import { confirmAction } from './confirmAction'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -175,7 +176,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging, l
       <Card className="mt-4" title={at('التحكم في مكافأة نقاط الدعوة')} subtitle={at('قيم إعدادات المصدر للتسجيلات الجديدة فقط، مش إعادة حساب المكافآت القديمة أو إثبات صرفها.')}>
         {awardState!=='ready'&&<p role={awardState==='loading'?'status':'alert'} className="mb-3 text-sm">{at('{msg}. الحفظ مقفول لحد قراءة الإعدادات من الخادم.',{msg:at(sourceMessage(awardState))})}</p>}
         {awardState==='ready'&&!validAwards&&<p role="status" className="mb-3 text-xs">{at('قيمة غير مسجلة أو غير صالحة. اكتب عددًا صحيحًا غير سالب لكل طرف قبل الحفظ، مش قيمة افتراضية محسوبة.')}</p>}
-        <Button disabled={awardSaving||!!awardReview||awardState==='loading'} onClick={()=>{if(!awardsDirty||window.confirm(at('إعادة التحميل هتستبدل مسودة نقاط الدعوة غير المحفوظة. تكمل؟')))setAwardReload(x=>x+1)}}>{at('إعادة تحميل إعدادات الدعوة')}</Button>
+        <Button disabled={awardSaving||!!awardReview||awardState==='loading'} onClick={async()=>{if(!awardsDirty||await confirmAction({message: at('إعادة التحميل هتستبدل مسودة نقاط الدعوة غير المحفوظة. تكمل؟')}))setAwardReload(x=>x+1)}}>{at('إعادة تحميل إعدادات الدعوة')}</Button>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 items-end">
           <Field label={at('نقاط صاحب الكود (الداعي)')}><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||!!awardReview||awardState!=='ready'} value={awardForm.referralInviter} onChange={e=>setAwardForm(f=>({...f,referralInviter:e.target.value}))} /></Field>
           <Field label={at('نقاط الصديق الجديد (المدعو)')}><input type="number" className={inputCls} min="0" step="1" disabled={awardSaving||!!awardReview||awardState!=='ready'} value={awardForm.referralInvitee} onChange={e=>setAwardForm(f=>({...f,referralInvitee:e.target.value}))} /></Field>
@@ -294,9 +295,9 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
     })
     return () => { active = false; controller.abort() }
   }, [reloadRelease])
-  const syncFromManifest = () => {
-    if (!manifest || settingsState !== 'ready') return
-    if (releaseDirty && !window.confirm(at('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟'))) return
+  const syncFromManifest = async () => {
+    if (!manifest || settingsState !== 'ready') return false
+    if (releaseDirty && !(await confirmAction({message: at('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟')}))) return false
     const mfNotes = Array.isArray(manifest.notes) ? manifest.notes.join('\n') : (manifest.notes || '')
     // The fingerprint is part of the published release, not an optional extra: a release record saved without it is
     // one the device cannot verify. The sync copies what the server actually serves, and leaves the field alone when
@@ -311,6 +312,7 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
       releaseNotesAr: mfNotes || p.releaseNotesAr
     }))
     setMsg?.(mfSha ? at('تمت قراءة الإصدار والجديد والبصمة من آخر إصدار منشور ✓') : at('تمت قراءة الإصدار والجديد من آخر إصدار منشور ✓ (الإصدار المنشور مش مسجّل ببصمة، فخانة البصمة اتسابت زي ما هي)'))
+    return true
   }
   const set = (k, v) => setR(p => ({ ...p, [k]: v }))
   const sample = useMemo(() => releaseSample(d, r.minSupportedBuild), [d, r.minSupportedBuild])
@@ -344,8 +346,9 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
     if (!Number.isSafeInteger(publishedNum) || !Number.isSafeInteger(stored)) return
     if (stored >= publishedNum) return
     autoMarried.current = true
-    syncFromManifest()
-    setAutoMarriedNote(at('رقم البناء المخزّن ({stored}) كان أقدم من المنشور ({published})، فاتزوّج معاه أوتوماتيك. راجعه واحفظ.',{stored,published:publishedNum}))
+    // The sync can now ask a question (the draft is dirty), so the note that says it happened waits for the answer:
+    // a sentence that claims a merge the person cancelled is worse than no sentence.
+    void (async () => { if (await syncFromManifest()) setAutoMarriedNote(at('رقم البناء المخزّن ({stored}) كان أقدم من المنشور ({published})، فاتزوّج معاه أوتوماتيك. راجعه واحفظ.',{stored,published:publishedNum})) })()
   }, [saveState, publishedRelease, r.latestBuild])
   const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null, lang)
   const sourceLabel = at(sourceMessage(sample.state))
@@ -383,7 +386,7 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
     <div dir={adminDir(lang)}>
       <ConfirmModal lang={lang} cancelText={at('إلغاء')} open={!!releaseReview} title={at('مراجعة إعدادات الإصدار')} confirmText={at('تأكيد حفظ إعدادات الإصدار')} confirmDisabled={saving||!!releaseError} cancelDisabled={saving} error={releaseError} onCancel={()=>{if(!saving){setReleaseReview(null);setReleaseError('')}}} onConfirm={confirmRelease} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">v{releaseReview?.after.latestVersion} · {at('بناء')} {releaseReview?.after.latestBuild}</bdi><bdi className="block">{releaseReview?.after.apkUrl}</bdi><span className="block">{at('طريقة التحديث: {mode} · أقل بناء: {min}',{mode:at(RELEASE_MODE_LABELS[releaseReview?.after.updateMode] || 'غير محددة'),min:releaseReview?.after.minSupportedBuild})}</span><span className="block">{at('عرض الجديد: {v}',{v:at(releaseReview?.after.showWhatsNew?'نعم':'لا')})}</span><bdi className="block">{at('بصمة الملف: {sha}',{sha:releaseReview?.after.apkSha256||at('غير مسجلة')})}</bdi><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesAr}</span><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesEn}</span><span className="block">{at('الحفظ يغير إعدادات التحديث فقط، مش نشر ملف APK أو إرسال إشعار. أي تغيير متزامن في حقول الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.')}</span></span>}/>
       <PageHeader title={at('الإصدارات والتحديثات')} subtitle={at('تحكم في طريقة ظهور التحديث للمستخدمين: اختياري، إجباري، أو بدون إشعار، وفي شاشة «الجديد في رفيق».')}
-        equalActions actions={<><Button disabled={saving||sending||!!releaseReview||settingsState==='loading'} onClick={()=>{if(!releaseDirty||window.confirm(at('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟')))setReloadRelease(x=>x+1)}}>{at('إعادة قراءة إعدادات الإصدار')}</Button><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving||!!releaseReview}>{at('🔄 قراءة من الإصدار المنشور')}</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!releaseReview||!!formError}><Megaphone size={14} />{sending ? at('جاري الإرسال…') : at('إشعار الكل بالتحديث')}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!releaseReview||!!formError}><Save size={14} />{saving ? at('جاري الحفظ…') : at('حفظ')}</Button></>} />
+        equalActions actions={<><Button disabled={saving||sending||!!releaseReview||settingsState==='loading'} onClick={async()=>{if(!releaseDirty||await confirmAction({message: at('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟')}))setReloadRelease(x=>x+1)}}>{at('إعادة قراءة إعدادات الإصدار')}</Button><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving||!!releaseReview}>{at('🔄 قراءة من الإصدار المنشور')}</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!releaseReview||!!formError}><Megaphone size={14} />{sending ? at('جاري الإرسال…') : at('إشعار الكل بالتحديث')}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!releaseReview||!!formError}><Save size={14} />{saving ? at('جاري الحفظ…') : at('حفظ')}</Button></>} />
       {settingsState === 'loading' && <p role="status" className="mb-3 text-sm">{at('جاري تحميل إعدادات الإصدار من الخادم. الحفظ متوقف لحد تأكيد القراءة.')}</p>}
       {settingsState !== 'loading' && settingsState !== 'ready' && <div role="alert" className="mb-3 text-sm text-rose-700 dark:text-rose-300">{at('إعدادات الإصدار ما اتحمّلتش: {msg}. الحفظ متوقف، مش هنكتب قيماً افتراضية.',{msg:at(sourceMessage(settingsState))})}<Button onClick={() => setReloadRelease(value => value + 1)}>{at('إعادة قراءة إعدادات الإصدار')}</Button></div>}
       {settingsState === 'ready' && formError && saveState && <div role="alert" className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
