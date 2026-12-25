@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
+import { confirmAction } from './confirmAction'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { arDate, arDateTime, dmyToIso, isoToDmy, HIJRI_MONTHS_AR } from '../utils/dateFormat.js'
@@ -93,7 +94,7 @@ export default function AdminHijri({lang='ar'}={}) {
     if (busy) return
     // The amber line under the form already states the unread revision, so the click path adds no second copy.
     if (gate) { if (gate !== REVISION_UNREAD) setError(at(gate)); return }
-    if (replacing && !window.confirm(at('فيه بيان منشور للشهر ده. الحفظ اليدوي هيحل محله.'))) return
+    if (replacing && !(await confirmAction({message: at('فيه بيان منشور للشهر ده. الحفظ اليدوي هيحل محله.')}))) return
     setBusy(true); setError(''); setMessage('')
     const result = await adminApi('/api/account', { action: 'hijri_month_save', hy: Number(form.hy), hm: Number(form.hm), start: startIso, source: form.source.trim(), baseRevision: revision })
     setBusy(false)
@@ -107,7 +108,7 @@ export default function AdminHijri({lang='ar'}={}) {
 
   const revert = async () => {
     if (busy || !selected || selected.sourceKind !== 'manual') return
-    if (!window.confirm(at('الرجوع لبيان دار الإفتاء؟ التحديد اليدوي للشهر ده هيتشال.'))) return
+    if (!(await confirmAction({message: at('الرجوع لبيان دار الإفتاء؟ التحديد اليدوي للشهر ده هيتشال.')}))) return
     setBusy(true); setError(''); setMessage('')
     const result = await adminApi('/api/account', { action: 'hijri_month_revert', hy: Number(form.hy), hm: Number(form.hm), baseRevision: revision })
     setBusy(false)
@@ -118,7 +119,7 @@ export default function AdminHijri({lang='ar'}={}) {
 
   const toggleWatch = async () => {
     if (busy || !watch) return
-    if (watch.enabled !== false && !window.confirm(at('إيقاف الفحص الليلي؟ بيان دار الإفتاء مش هيتقرا لوحده لحد ما تشغّله تاني، والشهر ممكن يفضل مش محدد.'))) return
+    if (watch.enabled !== false && !(await confirmAction({message: at('إيقاف الفحص الليلي؟ بيان دار الإفتاء مش هيتقرا لوحده لحد ما تشغّله تاني، والشهر ممكن يفضل مش محدد.')}))) return
     setBusy(true); setError('')
     const result = await adminApi('/api/account', { action: 'hijri_watch_toggle', enabled: watch.enabled === false })
     setBusy(false)

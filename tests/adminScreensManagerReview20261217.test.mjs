@@ -40,8 +40,8 @@ test('audio screen: restore asks, empty adds are disabled with a reason, hour 0 
 
 test('hijri watcher stop and manual revert ask first', () => {
   const hijri = src('AdminHijri.jsx')
-  assert.match(hijri, /window\.confirm\(at\('إيقاف الفحص الليلي؟/, 'stopping the nightly watcher needs no confirmation')
-  assert.match(hijri, /window\.confirm\(at\('الرجوع لبيان دار الإفتاء؟/, 'reverting a manual month needs no confirmation')
+  assert.match(hijri, /confirmAction\(\{message: at\('إيقاف الفحص الليلي؟/, 'stopping the nightly watcher needs no confirmation')
+  assert.match(hijri, /confirmAction\(\{message: at\('الرجوع لبيان دار الإفتاء؟/, 'reverting a manual month needs no confirmation')
 })
 
 test('guide and coverage describe the screens as they are', () => {
