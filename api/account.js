@@ -190,8 +190,11 @@ function auditWrite(root, fields, nowIso) {
 }
 function publicRequest(data) {
   if (!data) return null
-  const { uid, email, name, requestedAt, scheduledFor, state, source, attempts, lastError, remindedAt, executedAt, executedBy, cancelledAt, lastAttemptAt } = data
-  return { uid, email, name: typeof name === 'string' ? name.slice(0, 80) : '', requestedAt, scheduledFor, state, source, attempts: attempts || 0, lastError: lastError || '', remindedAt: remindedAt || '', executedAt: executedAt || '', executedBy: executedBy || '', cancelledAt: cancelledAt || '', lastAttemptAt: lastAttemptAt || '' }
+  // executedAt/executedBy used to be returned here. They are never written: a successful execution deletes the request
+  // document in the same commit, so these two fields were always empty - a field that looks like information and is
+  // not (25 Dec 2026). The app learns the account is gone from its sign-in failing, not from this record.
+  const { uid, email, name, requestedAt, scheduledFor, state, source, attempts, lastError, remindedAt, cancelledAt, lastAttemptAt } = data
+  return { uid, email, name: typeof name === 'string' ? name.slice(0, 80) : '', requestedAt, scheduledFor, state, source, attempts: attempts || 0, lastError: lastError || '', remindedAt: remindedAt || '', cancelledAt: cancelledAt || '', lastAttemptAt: lastAttemptAt || '' }
 }
 
 // Data first, Auth last; every write is idempotent so a retry continues where a partial run stopped.
