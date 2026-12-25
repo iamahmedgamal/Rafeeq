@@ -22,7 +22,10 @@ import { expectedBusOperators } from './busOperators.mjs'
 import { syncDayCopies } from './dayRecords.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const INDEX = path.join(root, 'public', 'data', 'transport-prices.index.json')
+// --index lets a test point the script at a fixture: the rule it applies has to be provable without writing the
+// published index (25 Dec 2026).
+const indexArg = process.argv.indexOf('--index')
+const INDEX = indexArg > -1 ? path.resolve(process.argv[indexArg + 1]) : path.join(root, 'public', 'data', 'transport-prices.index.json')
 const write = process.argv.includes('--write')
 
 const index = JSON.parse(readFileSync(INDEX, 'utf8'))
@@ -36,7 +39,11 @@ const before = Object.fromEntries(Object.entries(sets).map(([day, set]) => [day,
 // The list a day is judged against comes from scripts/busOperators.mjs, not from the days being judged: a company
 // missing from every day of the window would otherwise never appear here at all.
 const expected = [...new Set([...expectedBusOperators(), ...busOperatorsInWindow(sets)])]
-setBaseline(index, 'buses', markBusDayComplete(sets, undefined, baselineOf(index, 'buses')).baseline)
+// The network travels with the call, exactly as the writer does it (transport-fetch.mjs). Without it the per-operator
+// rule is skipped and the day is judged by the row share alone, which is how this script marked 26 Dec 2026 complete
+// with Go Bus at 47 origins of 57 and Super Jet at 41 of 56 (25 Dec 2026).
+const network = index?.meta?.busesNetwork?.operators || null
+setBaseline(index, 'buses', markBusDayComplete(sets, undefined, baselineOf(index, 'buses'), { network }).baseline)
 
 const rows = []
 let changed = 0

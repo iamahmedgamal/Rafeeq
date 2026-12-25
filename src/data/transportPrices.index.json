@@ -673,14 +673,14 @@
     "2026-12-26": {
      "travelDate": "2026-12-26",
      "fetchedAt": "2026-12-25",
-     "fetchedAtIso": "2026-12-25T12:10:02.793Z",
+     "fetchedAtIso": "2026-12-25T12:34:41.609Z",
      "fetchedFrom": "2026-12-25",
      "fetchedTo": "2026-12-25",
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "2026-12-25T10:37:23.555Z",
      "complete": false,
-     "rows": 783,
-     "total": 783,
+     "rows": 784,
+     "total": 784,
      "origins": [
       {
        "origin": "المطار",
@@ -1021,9 +1021,9 @@
       {
        "origin": "اسيوط الهلالي",
        "file": "bus-1226-go-bus-01.json",
-       "rows": 13,
+       "rows": 14,
        "operator": "Go Bus",
-       "sha256": "2beebcce77d76244c4ba5bce480702c209c6ca880a161c0d55fcbcb6e72ca601"
+       "sha256": "499d695fbe1213f2c6069766fbcaeacf88b28eac611835aa4596d188d940f165"
       },
       {
        "origin": "مرسى مطروح",
@@ -1968,8 +1968,8 @@
      "done": true
     },
     "gobus": {
-     "rows": 0,
-     "at": "2026-12-25T12:10:02.793Z",
+     "rows": 14,
+     "at": "2026-12-25T12:34:41.609Z",
      "done": false
     },
     "highjet": {
@@ -1986,7 +1986,7 @@
   },
   "readFinishedAt": "2026-12-25T10:37:23.555Z",
   "busesBaseline": {
-   "rows": 783,
+   "rows": 784,
    "assets": 95,
    "origins": [
     "المطار",
@@ -2930,7 +2930,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1453,
+  "total": 1454,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -3572,14 +3572,14 @@
    "2026-12-26": {
     "travelDate": "2026-12-26",
     "fetchedAt": "2026-12-25",
-    "fetchedAtIso": "2026-12-25T12:10:02.793Z",
+    "fetchedAtIso": "2026-12-25T12:34:41.609Z",
     "fetchedFrom": "2026-12-25",
     "fetchedTo": "2026-12-25",
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "2026-12-25T10:37:23.555Z",
     "complete": false,
-    "rows": 783,
-    "total": 783,
+    "rows": 784,
+    "total": 784,
     "origins": [
      {
       "origin": "المطار",
@@ -3920,9 +3920,9 @@
      {
       "origin": "اسيوط الهلالي",
       "file": "bus-1226-go-bus-01.json",
-      "rows": 13,
+      "rows": 14,
       "operator": "Go Bus",
-      "sha256": "2beebcce77d76244c4ba5bce480702c209c6ca880a161c0d55fcbcb6e72ca601"
+      "sha256": "499d695fbe1213f2c6069766fbcaeacf88b28eac611835aa4596d188d940f165"
      },
      {
       "origin": "مرسى مطروح",
