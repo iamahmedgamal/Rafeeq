@@ -680,6 +680,6 @@ export default async function handler(req, res) {
     })
   } catch (e) {
     console.error('[sync-schools]', e)
-    return res.status(500).json({ error: 'Sync error' })
+    return res.status(500).json({ error: 'sync_schools_failed', code: 'sync_schools_failed' })
   }
 }
