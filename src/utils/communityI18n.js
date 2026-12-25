@@ -391,6 +391,10 @@ export const EN_COMMUNITY = {
   'اسأل مجرب': "Ask someone who's tried it",
   // 23 Dec 2026: the app's feed added this; the web dictionary did not have it.
   'تحميل المزيد من التعليقات': 'Load more comments',
+  // 25 Dec 2026: the app carries these and the web dictionary did not (mirror test, main: native is the
+  // reference). The English is copied from the app verbatim, not retranslated here.
+  "جارٍ تحميل التعليقات…": "Loading comments…",
+  "جارٍ تحميل المحفوظات…": "Loading saved posts…",
 }
 
 export function communityText(lang, ar, values = {}) {

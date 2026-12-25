@@ -686,6 +686,29 @@ export const EN_WORSHIP_CHROME = {
   // 23 Dec 2026: the app's mushaf long-press (a2d35ab7). The English is the app's own entry, copied verbatim.
   "تحديد الآية محتاج بيانات الآيات — بننزّلها دلوقتي، وبعدها الضغطة هتشتغل.": "Selecting a verse needs the verse data - downloading it now, and the press will work after that.",
   "تحديد الآية محتاج بيانات الآيات، ومش قادرين ننزّلها دلوقتي.": "Selecting a verse needs the verse data, and it cannot be downloaded right now.",
+  // 25 Dec 2026: the worship screen shows this string, and the app resolves it through HomeProfileChrome - the English
+  // here is the app's own, copied verbatim, so the worship surface does not show Arabic beside English.
+  "فاضل على الأذان": "Time to the adhan",
+  // 25 Dec 2026: the app carries these and the web dictionary did not (mirror test, main: native is the
+  // reference). The English is copied from the app verbatim, not retranslated here.
+  "آخر محاولة لبناء منبهات الصلاة فشلت — التطبيق هيجرّب تاني لما تفتحه. لو المنبهات مش شغالة، اتأكد من إذن المنبهات الدقيقة.": "The last attempt to build the prayer alarms failed - the app will try again when you open it. If the alarms are not working, check the exact-alarm permission.",
+  "تغيير": "Change",
+  "المواقيت محتاجة نت عشان تتحمّل. وصّل النت وافتح رفيق مرة واحدة وهتتحمّل لوحدها.": "Prayer times need internet to load. Connect and open Rafeeq once and they will load by themselves.",
+  "جارٍ تحديث المواقيت...": "Updating prayer times...",
+  "جارٍ تحميل صفحة {page} من مصحف المدينة...": "Loading page {page} of the Madinah Mushaf...",
+  "بيتحمّل {done} من {total} صفحة": "Downloading page {done} of {total}",
+  "{total} صفحة أوفلاين · المحفوظ عندك {saved}": "{total} pages offline · {saved} saved on your device",
+  "{total} صفحة أوفلاين · حوالي {size} ميجا مرة واحدة": "{total} pages offline · about {size} MB once",
+  "جارٍ تحميل تفسير الصفحة {page}...": "Loading the tafsir for page {page}...",
+  "مقدرناش نجيب التفسير دلوقتي. اتصل بالنت مرة واحدة وهنحفظه تلقائي.": "Could not fetch the tafsir right now — connect to the internet once so it can be saved automatically.",
+  "من القاهرة": "From Cairo",
+  "جارٍ التشغيل… قد ياخد لحظات · اضغط للإلغاء": "Starting… may take a moment · tap to cancel",
+  "جارٍ التشغيل… اضغط للإلغاء": "Starting… tap to cancel",
+  "القارئ ده بيقرا آية آية بس. اختار قارئ تاني لو عايز السورة كاملة.": "This reciter is available ayah by ayah only. Choose another reciter for a whole-surah recitation.",
+  "{n}%": "{n}%",
+  "جارٍ تحميل تفسير الصفحة": "Loading the page commentary",
+  "جارٍ تحميل صفحة": "Loading page",
+  "وصلت لآخر صفحة في المصحف — تقبّل الله ختمتك": "You've reached the last page of the mushaf — may Allah accept your completion",
 }
 
 export function worshipText(lang, ar, values = {}) {

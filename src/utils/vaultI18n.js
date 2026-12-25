@@ -349,6 +349,20 @@ export const EN_VAULT = {
   'خليها بالرقم السري بس': 'Keep PIN-only protection',
   'مقدرتش أحفظ الرقم السري الجديد. جرّب تاني.': 'Could not save the new PIN. Try again.',
   // 23 Dec 2026: the app's vault screen, added by the native pass.
+  // 25 Dec 2026: the app carries these and the web dictionary did not (mirror test, main: native is the
+  // reference). The English is copied from the app verbatim, not retranslated here.
+  "سؤال الأمان": "Security question",
+  "اختار سؤال واكتب إجابته. الإجابة دي هي الباب الوحيد للخزنة لو نسيت الرقم — مفيش استرجاع من غيرها، ومفيش حد يقدر يرجعها لك.": "Pick a question and write its answer. This answer is the only way back into the vault if you forget the PIN. There is no recovery without it, and nobody can restore it for you.",
+  "إجابتك": "Your answer",
+  "الإجابة قصيرة — 4 حروف على الأقل": "The answer is too short — at least 4 characters",
+  "المستندات المحفوظة في حسابك هتفضل مشفّرة بالقفل اللي اتخزنت بيه. القفل الجديد مش هيفتحها، والدعم مش بيقدر يفتحها بنفسه — الاسترجاع بالحساب هو الطريق الوحيد لو كان مفعّل. تعمل قفل جديد رغم كده؟": "The documents already saved in this account stay encrypted under the lock they were saved with. The new lock will not open them, and support cannot open them itself - account recovery is the only way back, if it is turned on. Start a new lock anyway?",
+  "جارٍ التحقق…": "Checking…",
+  "جارٍ الحفظ...": "Saving...",
+  "جارٍ التحقق والاستيراد…": "Checking and importing…",
+  "ما قدرناش نوصل لنسخة درايف دلوقتي. اتأكد من الاتصال وجرّب تاني.": "We could not reach your Drive copy right now. Check your connection and try again.",
+  "• احفظ صور بطاقتك وجوازك وأوراقك المهمة مشفّرة على جهازك.": "• Keep photos of your ID, passport and important papers encrypted on your device.",
+  "• مفيش حاجة بتترفع على السيرفر إلا لو فعّلت نسخة درايف بنفسك.": "• Nothing is uploaded to a server unless you turn on your own Drive copy.",
+  "• الاسترجاع بحساب جوجل اختياري بعد الفتح؛ من غيره نسيان الرقم يعني عدم فتح المستندات.": "• Google recovery is optional after unlocking; without it a forgotten PIN means the documents cannot be opened.",
 }
 
 export function vaultText(lang, ar, values = {}) {
