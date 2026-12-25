@@ -110,6 +110,21 @@ const TEXTS = {
   schools_sync_log_failed: { ar: 'تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.', en: 'The sync log could not be saved, so the sync did not run.' },
   schools_sync_partial: { ar: 'المزامنة وقفت في النص. اللي اتكتب اتكتب، والباقي زي ما هو. شغّلها تاني وهي كمّلت من غير تكرار.', en: 'The sync stopped partway. What was written stays; run it again and it continues without repeating.' },
   schools_count_doc_missing_after_sync: { ar: 'السجلات اتكتبت، ومستند العدد ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', en: 'The records were written but the count document was not. Run the sync again to write it.' },
+  // Community write paths: each of these answers "nothing was saved", which is the part a person needs to know.
+  community_state_unconfirmed: { ar: 'تعذر تأكيد حالة المجتمع.', en: 'Could not confirm the community state.' },
+  post_publish_failed: { ar: 'تعذر نشر المشاركة، حاول مرة أخرى.', en: 'The post could not be published. Try again.' },
+  reward_policy_invalid: { ar: 'سياسة المكافآت غير صالحة. مفيش تغيير اتحفظ.', en: 'The rewards policy is not valid. Nothing was saved.' },
+  member_posts_unread: { ar: 'تعذّر التأكد إن الملف له منشورات. مفيش حذف.', en: 'Could not check whether the profile has posts, so nothing was deleted.' },
+  member_profile_unconfirmed: { ar: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.', en: "Could not confirm the member's details. Nothing was saved." },
+  subscription_unconfirmed: { ar: 'تعذر تأكيد الاشتراك الحالي.', en: 'Could not confirm the current subscription.' },
+  review_state_unconfirmed: { ar: 'تعذر تأكيد حالة المراجعة. مفيش تغيير اتحفظ.', en: 'Could not confirm the review state. Nothing was saved.' },
+  notifications_unread: { ar: 'تعذر قراءة الإشعارات.', en: 'Could not read the notifications.' },
+  // Promo and subscription reads: a screen that cannot read the current state must not look like a refusal.
+  pending_subscriptions_unread: { ar: 'تعذر قراءة الاشتراكات المعلقة.', en: 'Could not read the pending subscriptions.' },
+  purchase_record_unread: { ar: 'تعذر قراءة سجل الشراء.', en: 'Could not read the purchase record.' },
+  subscription_unread: { ar: 'تعذر قراءة الاشتراك الحالي.', en: 'Could not read the current subscription.' },
+  current_prices_unread: { ar: 'تعذر قراءة الأسعار الحالية.', en: 'Could not read the current prices.' },
+  user_subscription_unread: { ar: 'تعذر قراءة اشتراك المستخدم.', en: "Could not read the member's subscription." },
 }
 
 // fallbackText is what an older server sent as `error`. It is used only when the Arabic interface is showing: an

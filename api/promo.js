@@ -236,7 +236,7 @@ export default async function handler(req, res) {
         where: { fieldFilter: { field: { fieldPath: 'ackPending' }, op: 'EQUAL', value: { booleanValue: true } } },
         limit: 50
       } }) })
-      if (!pending.ok) return res.status(503).json({ error: 'تعذر قراءة الاشتراكات المعلقة.' })
+      if (!pending.ok) return res.status(503).json({ error: 'تعذر قراءة الاشتراكات المعلقة.', code: 'pending_subscriptions_unread' })
       const rows = await pending.json()
       const nowMs = Date.now(), nowIso = new Date(nowMs).toISOString(), THREE_DAYS = 3 * 864e5
       let acked = 0, revoked = 0, kept = 0, needsOwnerReview = 0, commitFailed = 0
@@ -368,13 +368,13 @@ export default async function handler(req, res) {
       const linkedToken = ent.linkedToken ? cleanPlayToken(ent.linkedToken) : ''
       const linkedId = linkedToken ? playTokenId(linkedToken) : ''
       const linkedRes = linkedId ? await fetch(`${base}/playPurchases/${linkedId}`, { headers: fsHeaders }) : null
-      if (linkedRes && !linkedRes.ok && linkedRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة سجل الشراء' })
+      if (linkedRes && !linkedRes.ok && linkedRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة سجل الشراء', code: 'purchase_record_unread' })
       const linkedDoc = linkedRes && linkedRes.ok ? await linkedRes.json() : null
       const linkedOwner = linkedDoc ? fromFsDoc(linkedDoc) : null
       // The same rule for the token this one replaced.
       if (!mayClaimPlayToken({ tokenOwner: linkedOwner, uid: user.uid })) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
-      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي', code: 'subscription_unread' })
       const subDoc = subRes.ok ? await subRes.json() : null
       const curSub = subDoc ? fromFsDoc(subDoc) : null
       const expiresAt = mergedExpiry(ent.expiresAt, curSub)
@@ -483,7 +483,7 @@ export default async function handler(req, res) {
       if (redCheck.ok) return res.status(400).json({ error: 'لقد استخدمت هذا الكود من قبل' })
 
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
-      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي', code: 'subscription_unread' })
       const subDoc = subRes.ok ? await subRes.json() : null
       const curSub = subDoc ? fromFsDoc(subDoc) : null
       // The create path caps a code at 365 days (promoDaysGuard), but redemption must not trust the
@@ -655,7 +655,7 @@ export default async function handler(req, res) {
       const reason = String(req.body?.reason ?? '').trim().slice(0, 300) || cleaned.reason || ''
       if (amountsMoved && reason.length < 5) return res.status(400).json({ error: 'تغيير أي سعر محتاج سبب مكتوب (5 حروف على الأقل) بيتسجل في سجل التدقيق.' })
       const curRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
-      if (!curRes.ok && curRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الأسعار الحالية' })
+      if (!curRes.ok && curRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الأسعار الحالية', code: 'current_prices_unread' })
       const curRaw = curRes.ok ? await curRes.json() : null
       const cur = curRaw ? fromFsDoc(curRaw) : {}
       if (pricingMovedSinceRead(cur, req.body?.expected, patch)) {
@@ -750,7 +750,7 @@ export default async function handler(req, res) {
       const extendError = promoDaysGuard(daysNum, req.body?.ownerConfirmedLong, 'التمديد')
       if (extendError) return res.status(400).json({ error: extendError, maxDays: PROMO_MAX_DAYS })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
-      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك' })
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك', code: 'subscription_unread' })
       const raw = subRes.ok ? await subRes.json() : null
       const cur = raw ? fromFsDoc(raw) : {}
       const now = Date.now()
@@ -847,7 +847,7 @@ export default async function handler(req, res) {
       if (refunding || undoingRefund) {
         if (!isSafeId(cur.uid)) return res.status(400).json({ error: 'الطلب مش مربوط بحساب، فمش ممكن نعدّل اشتراكه.' })
         const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(cur.uid)}`, { headers: fsHeaders })
-        if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة اشتراك المستخدم' })
+        if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة اشتراك المستخدم', code: 'user_subscription_unread' })
         const subRaw = subRes.ok ? await subRes.json() : null
         const sub = subRaw ? fromFsDoc(subRaw) : {}
         const plan = undoingRefund ? reinstatePlan({ payment: cur, subscription: sub, nowIso }) : refundPlan({ payment: cur, subscription: sub, nowIso })
@@ -914,7 +914,7 @@ export default async function handler(req, res) {
       const nowIso = new Date().toISOString()
       const docPath = `projects/${sa.project_id}/databases/(default)/documents`
       const curRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
-      if (!curRes.ok && curRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      if (!curRes.ok && curRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي', code: 'subscription_unread' })
       const cur = curRes.ok ? fromFsDoc(await curRes.json()) : {}
       const response = await fetch(`${base}:commit`, {
         method: 'POST', headers: fsHeaders,

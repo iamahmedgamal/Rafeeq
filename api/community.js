@@ -508,7 +508,7 @@ export default async function handler(req, res) {
     const readRewardDoc=async path=>{const r=await fetch(base+'/'+path,{headers:fsHeaders});if(r.status===404)return null;if(!r.ok)throw Error('تعذر تأكيد بيانات المكافآت.');return r.json()}
     if (['create_post','edit_own_post','create_comment','vote','best_answer'].includes(action)) {
       const published=await fetch(`${base}/settings/liveControl`,{headers:fsHeaders})
-      if(!published.ok&&published.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المجتمع.'})
+      if(!published.ok&&published.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المجتمع.', code:'community_state_unconfirmed'})
       if(published.ok&&liveSection(fromFsDoc(await published.json()),'community').state!=='active'){
         return res.status(403).json({error:'المشاركة في المجتمع متوقفة حاليًا.'})
       }
@@ -790,7 +790,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!r.ok) {
         const errTxt = await r.text().catch(() => '')
         console.error('create_post commit failed:', r.status, errTxt.slice(0, 300))
-        return res.status(500).json({ error: 'تعذر نشر المشاركة، حاول مرة أخرى.' })
+        return res.status(500).json({ error: 'تعذر نشر المشاركة، حاول مرة أخرى.', code: 'post_publish_failed' })
       }
       await notifyMentions(sa, base, fsHeaders, `${cleanTitle} ${cleanBody}`, postFields.authorName, user.uid, postId)
       return res.status(200).json({ ok: true, post: postFields, points: nextPoints, badges: nextBadges })
@@ -1041,7 +1041,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         partialUpdateWrite(docName(commentPath), { isAccepted: unselect !== true }, { updateTime: cDoc.updateTime })
       ]
       const authoritativePolicy=await readRewardDoc('rewardPolicies/bestAnswer')
-      if(authoritativePolicy&&!validBestAnswerPolicy(fromFsDoc(authoritativePolicy)))return res.status(503).json({error:'سياسة المكافآت غير صالحة. مفيش تغيير اتحفظ.'})
+      if(authoritativePolicy&&!validBestAnswerPolicy(fromFsDoc(authoritativePolicy)))return res.status(503).json({error:'سياسة المكافآت غير صالحة. مفيش تغيير اتحفظ.', code:'reward_policy_invalid'})
       const rewardSettings={bestAnswerPolicy:authoritativePolicy?fromFsDoc(authoritativePolicy):{enabled:false,bonus:15}}
       const existingReward=await readRewardDoc('qualifiedAwards/'+awardKey('bestAnswer',postId))
       const rewardPlan=authoritativePolicy||fromFsDoc(existingReward||{}).policyVersion===1?await planBestAnswerReward({root,read:readRewardDoc,postId,postRaw:postDoc,nextCommentId:nextAcceptedId,nextCommentRaw:unselect===true?null:cDoc,withdraw:unselect===true,actor:user.uid,eligible:post.uid===user.uid&&isTrustedReporter(curProf,now),settings:rewardSettings,at:nowIso}):{handled:false,writes:[]}
@@ -1254,7 +1254,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const collectionCounts = async () => { try { return { posts: await countOf('communityPosts'), profiles: await countOf('communityProfiles') } } catch { return null } }
       let authoredPosts = 0
       if (kind === 'profile') {
-        try { authoredPosts = await countOf('communityPosts', [{ fieldPath: 'uid', op: 'EQUAL', value: { stringValue: id } }]) } catch { return res.status(503).json({ error: 'تعذّر التأكد إن الملف له منشورات. مفيش حذف.' }) }
+        try { authoredPosts = await countOf('communityPosts', [{ fieldPath: 'uid', op: 'EQUAL', value: { stringValue: id } }]) } catch { return res.status(503).json({ error: 'تعذّر التأكد إن الملف له منشورات. مفيش حذف.', code: 'member_posts_unread' }) }
       }
       const countsBefore = await collectionCounts()
       const plan = purgePlan({ kind, before, authoredPosts, counts: countsBefore })
@@ -1306,7 +1306,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const { targetUid, displayName, username, avatarId, frameId, emoteId, points, manualBadges, customTag, nameColor, pointsReason } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
       const pRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
-      if (!pRes.ok && pRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.' })
+      if (!pRes.ok && pRes.status !== 404) return res.status(503).json({ error: 'تعذر تأكيد بيانات العضو. مفيش تغيير اتحفظ.', code: 'member_profile_unconfirmed' })
       const currentRaw = pRes.ok ? await pRes.json() : null
       const cur = currentRaw ? fromFsDoc(currentRaw) : { uid: targetUid, points: 0, badges: [] }
       // Points and badges are the fields a member cannot give themselves, so staff cannot either: a staffer with the
@@ -1443,7 +1443,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (!staff.uid || staff.uid === targetUid) return res.status(403).json({ error: 'مينفعش تمنح Pro لنفسك. اختار حساب تاني.' })
       const d = Math.max(1, Math.min(365, Math.floor(Number(days) || 30)))
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
-      if(!subRes.ok&&subRes.status!==404)return res.status(503).json({error:'تعذر تأكيد الاشتراك الحالي'})
+      if(!subRes.ok&&subRes.status!==404)return res.status(503).json({error:'تعذر تأكيد الاشتراك الحالي', code:'subscription_unconfirmed'})
       const subRaw=subRes.ok?await subRes.json():null,cur=subRaw?fromFsDoc(subRaw):{}
       if(Object.hasOwn(req.body,'expectedSubscription')&&JSON.stringify(Object.keys({...cur,...(req.body.expectedSubscription||{})}).sort().map(key=>[key,cur[key]??null]))!==JSON.stringify(Object.keys({...cur,...(req.body.expectedSubscription||{})}).sort().map(key=>[key,req.body.expectedSubscription?.[key]??null])))return res.status(409).json({error:'الاشتراك اتغيّر بعد المراجعة'})
       const profileRaw=await readRewardDoc('communityProfiles/'+targetUid)
@@ -1523,7 +1523,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // Filter candidates must use the atomic review decision, not the older status-only action.
       const reviewCheck=await fetch(`${base}/communityModerationLogs/review_${encodeURIComponent(targetType==='comment'?commentId:postId)}`,{headers:fsHeaders})
       if(reviewCheck.ok){const review=fromFsDoc(await reviewCheck.json());if(review.source==='automatic_filter'&&review.status==='pending')return res.status(409).json({error:'النص معلق في قائمة المراجعة. افتح المراجعة واحفظ قرار النشر من هناك.'})}
-      else if(reviewCheck.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المراجعة. مفيش تغيير اتحفظ.'})
+      else if(reviewCheck.status!==404)return res.status(503).json({error:'تعذر تأكيد حالة المراجعة. مفيش تغيير اتحفظ.', code:'review_state_unconfirmed'})
       // Only the status changes; title/body/author stay intact.
       const moderationRaw=await readRewardDoc(targetPath)
       if(!moderationRaw)return res.status(404).json({error:'العنصر غير موجود'})
@@ -1567,7 +1567,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const ownerEmail = user && user.emailVerified ? String(user.email || '').toLowerCase() : ''
       if (!(await isOwnerEmail(ownerEmail, e => readOwnerGrant(e, { base, headers: fsHeaders })))) return res.status(403).json({ error: 'للمالك فقط' })
       const qRes = await fetch(`${base}:runQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'messages' }], where: { fieldFilter: { field: { fieldPath: 'postId' }, op: 'GREATER_THAN', value: { stringValue: '' } } }, limit: 300 } }) })
-      if (!qRes.ok) return res.status(502).json({ error: 'تعذر قراءة الإشعارات' })
+      if (!qRes.ok) return res.status(502).json({ error: 'تعذر قراءة الإشعارات', code: 'notifications_unread' })
       const rows = (await qRes.json()).map(row => row?.document).filter(Boolean)
       const state = new Map()
       const gone = async path => {
