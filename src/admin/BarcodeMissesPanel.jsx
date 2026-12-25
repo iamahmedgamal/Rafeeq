@@ -8,6 +8,7 @@ import { adminDir, adminText } from './adminI18n.js'
 import { missLabel } from './barcodeMissLabel'
 import { readDocumentNow } from '../utils/confirmedWrite'
 import { thanksOutcome } from './barcodeThanks'
+import { confirmAction } from './confirmAction'
 
 export const THANKS_TITLE = 'شكراً من رفيق'
 export const thanksBody = name => `ضفنا المنتج اللي بلّغت عنه${name ? ' (' + name + ')' : ''} في رفيق. شكراً على مساعدتك.`
@@ -37,7 +38,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
   const thank = async () => {
     const list = watchers[row.gtin] || []
     if (!list.length || busy) return
-    if (!window.confirm(at('إرسال إشعار شكر إلى {n} مستخدم عن {gtin}؟ بعدها يتحذف طلب الإشعار.',{n:list.length,gtin:row.gtin}))) return
+    if (!(await confirmAction({message: at('إرسال إشعار شكر إلى {n} مستخدم عن {gtin}؟ بعدها يتحذف طلب الإشعار.',{n:list.length,gtin:row.gtin})}))) return
     setBusy(row.gtin); setMsg('')
     try {
       const uids = [...new Set(list.map(w => w.uid))]
@@ -70,7 +71,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
   }
   const done = async () => {
     if (busy || (watchers[row.gtin] || []).length) return
-    if (!window.confirm(at('حذف بلاغ الباركود {gtin} نهائي؟ الصف هيتشال من السجل ومفيش تراجع. لو عايز تحتفظ بيه، استخدم «شطبه».',{gtin:row.gtin}))) return
+    if (!(await confirmAction({message: at('حذف بلاغ الباركود {gtin} نهائي؟ الصف هيتشال من السجل ومفيش تراجع. لو عايز تحتفظ بيه، استخدم «شطبه».',{gtin:row.gtin})}))) return
     setBusy(row.gtin)
     try {
       const ref = doc(db, 'barcodeMisses', row.id)
