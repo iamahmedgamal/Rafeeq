@@ -347,6 +347,20 @@ export const EN_PRO_TRAVEL_CHROME = {
   // 23 Dec 2026: the app's abroad lane (the native pass) added these.
   'آخر تحديث: {date}': 'Last updated: {date}',
   'جنيه، أسعار العملات': 'EGP, exchange rates',
+  // 25 Dec 2026: the app carries these and the web dictionary did not (mirror test, main: native is the
+  // reference). The English is copied from the app verbatim, not retranslated here.
+  "رفيق Pro اتفعّل لحد {date}.": "Rafeeq Pro was activated successfully until {date}",
+  "باقة {package} اتفعّلت لحد {date}.": "The {package} plan was activated successfully until {date}",
+  "الطلب بيتبعت للمراجعة، والتفعيل يدوي بعد تأكيد التحويل — هيوصلك إشعار أول ما يتفعّل.": "The request goes for review, and activation is manual once the transfer is confirmed — you get a notification the moment it is active.",
+  "جارٍ التحقق من حالة الاشتراك...": "Checking subscription status...",
+  "جارٍ تحميل رصيدك والمكافآت…": "Loading your balance and rewards…",
+  "جارٍ تحميل المتجر…": "Loading the store…",
+  "جارٍ تحميل الترتيب…": "Loading the leaderboard…",
+  "جارٍ التحقق من الباقة...": "Checking your plan...",
+  "جارٍ تحميل الباقات من جوجل بلاي...": "Loading plans from Google Play...",
+  "جارٍ التفعيل...": "Activating...",
+  "جارٍ إرسال الإثبات...": "Sending the proof...",
+  "جارٍ تحميل الباقات...": "Loading the plans...",
 }
 
 export function proTravelText(lang, ar, values = {}) {

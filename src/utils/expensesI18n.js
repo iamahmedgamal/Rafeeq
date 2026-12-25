@@ -25,7 +25,7 @@ export const EN_EXPENSES = {
   "نوفمبر": "November",
   "ديسمبر": "December",
   "أكل وشرب": "Food & drink",
-  "مواصلات": "Transport",
+  "\u0645\u0648\u0627\u0635\u0644\u0627\u062a": "Transit",
   "تسوق": "Shopping",
   "البيت": "Home",
   "صحة": "Health",
@@ -322,6 +322,12 @@ export const EN_EXPENSES = {
   "+ حفظ إجمالي الشهر ده في السجل": "+ Save this month's total to the history",
   "الفترة: {start} إلى {end} (آخر يوم مش داخل)": "Period: {start} to {end} (end exclusive)",
   "السجل مش مقروء، عشان ما يتمسحش. افتح شاشة المصاريف وصلّحه الأول.": "The log cannot be read, so it was not overwritten. Open the expenses screen and fix it first.",
+  // 25 Dec 2026: the app carries these and the web dictionary did not (mirror test, main: native is the
+  // reference). The English is copied from the app verbatim, not retranslated here.
+  "الفترة": "Period",
+  "جارٍ تجهيز الكارت…": "Preparing the card…",
+  "جارٍ تجهيز الملف...": "Preparing the file…",
+  "جارٍ الاستماع...": "Listening...",
 }
 
 export function expensesText(lang, ar, values = {}) {

@@ -74,7 +74,11 @@ function unwrapped(label, text) {
     const s = (m[1] ?? m[2]).replace(/\\(.)/g, '$1')
     if (!(s in EN_WORSHIP_CHROME)) continue
     const before = clean.slice(Math.max(0, m.index - 80), m.index)
-    if (/(wt\(|WorshipChrome\.tr\(|worshipText\([^)]*,\s*)\s*$/.test(before)) continue
+    // 25 Dec 2026: the app resolves some of these strings through another surface's dictionary - WorshipScreen.kt
+    // shows «فاضل على الأذان» via HomeProfileChrome.tr(...), the same act through a different table. The rule this
+    // test guards is unchanged (a literal must go through a translation lookup); the recogniser learns the second
+    // lookup the app actually uses, and only that one.
+    if (/(wt\(|WorshipChrome\.tr\(|HomeProfileChrome\.tr\(|worshipText\([^)]*,\s*)\s*$/.test(before)) continue
     if (allowed === null || allowed?.includes(s)) continue
     out.push(`${label}: ${s}`)
   }
