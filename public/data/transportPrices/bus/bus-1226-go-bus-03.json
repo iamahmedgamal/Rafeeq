@@ -1,44 +1,65 @@
 [
  {
-  "id": "gobus-670-63-2026-12-26-EliteBusinessClassV",
+  "id": "gobus-85-146-2026-12-26-GoMini",
   "operator": "Go Bus",
-  "origin": "ستودا",
-  "destination": "قنا",
-  "originAr": "ستودا",
-  "destinationAr": "قنا",
+  "origin": "رمسيس",
+  "destination": "اسيوط الهلالي",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
   "stopsAr": [
-   "ستودا",
-   "قنا"
+   "رمسيس",
+   "اسيوط الهلالي"
   ],
-  "serviceClass": "elitebusinessclassv",
-  "earliestDeparture": "19:00",
+  "serviceClass": "gomini",
+  "earliestDeparture": "00:15",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
-  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=670&to=63&tripDate=26/12/2026",
-  "startFrom": 920,
-  "departureCount": 1,
-  "seatsAvailable": 29
+  "priceFetchedAtIso": "2026-12-25T08:59:43.046Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=85&to=146&tripDate=26/12/2026",
+  "startFrom": 390,
+  "departureCount": 2,
+  "seatsAvailable": 8
  },
  {
-  "id": "gobus-670-57-2026-12-26-EliteBusinessClassV",
+  "id": "gobus-85-146-2026-12-26-GoMini",
   "operator": "Go Bus",
-  "origin": "ستودا",
-  "destination": "الاقصر",
-  "originAr": "ستودا",
-  "destinationAr": "الاقصر",
+  "origin": "رمسيس",
+  "destination": "اسيوط الهلالي",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
   "stopsAr": [
-   "ستودا",
-   "الاقصر"
+   "رمسيس",
+   "اسيوط الهلالي"
   ],
-  "serviceClass": "elitebusinessclassv",
-  "earliestDeparture": "19:00",
+  "serviceClass": "gomini",
+  "earliestDeparture": "01:15",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
-  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=670&to=57&tripDate=26/12/2026",
-  "startFrom": 1100,
+  "priceFetchedAtIso": "2026-12-25T08:59:43.046Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=85&to=146&tripDate=26/12/2026",
+  "startFrom": 440,
+  "departureCount": 5,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-85-146-2026-12-26-GoMini-Tawfeer",
+  "operator": "Go Bus",
+  "origin": "رمسيس",
+  "destination": "اسيوط الهلالي",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
+  "stopsAr": [
+   "رمسيس",
+   "اسيوط الهلالي"
+  ],
+  "serviceClass": "gomini-tawfeer",
+  "earliestDeparture": "09:00",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T08:59:43.046Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=85&to=146&tripDate=26/12/2026",
+  "startFrom": 440,
   "departureCount": 1,
-  "seatsAvailable": 29
+  "seatsAvailable": 11
  }
 ]

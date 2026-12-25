@@ -1,23 +1,23 @@
 [
  {
-  "id": "gobus-145-68-2026-12-26-GoMini-Tawfeer",
+  "id": "gobus-23-10-2026-12-26-SuperGoD",
   "operator": "Go Bus",
-  "origin": "ميامى",
-  "destination": "مرسى مطروح",
-  "originAr": "ميامى",
-  "destinationAr": "مرسى مطروح",
+  "origin": "مرسى علم",
+  "destination": "سفاجا",
+  "originAr": "مرسى علم",
+  "destinationAr": "سفاجا",
   "stopsAr": [
-   "ميامى",
-   "مرسى مطروح"
+   "مرسى علم",
+   "سفاجا"
   ],
-  "serviceClass": "gomini-tawfeer",
-  "earliestDeparture": "06:30",
+  "serviceClass": "supergod",
+  "earliestDeparture": "12:30",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
-  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=145&to=68&tripDate=26/12/2026",
-  "startFrom": 310,
+  "priceFetchedAtIso": "2026-12-25T08:59:43.046Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=23&to=10&tripDate=26/12/2026",
+  "startFrom": 285,
   "departureCount": 1,
-  "seatsAvailable": 13
+  "seatsAvailable": 56
  }
 ]
