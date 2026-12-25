@@ -537,6 +537,9 @@ export async function fetchGoBus(date, budget, onProgress = null) {
   const rows = [];
   const unanswered = [];
   let done = 0;
+  // Pairs asked once each. `done` counts requests, and the retry pass asks the failed ones again: reporting "2662 of
+  // 6104" for a 3,192-pair network (25 Dec 2026) counted the retries as if they were new pairs.
+  let pairsAsked = 0;
   const takeRows = (a, b, json) => {
     const trips = extractGoBusTrips(json);
     if (!trips.length) return 0;
@@ -572,6 +575,7 @@ export async function fetchGoBus(date, budget, onProgress = null) {
       if (a.id === b.id) continue;
       if (budget && done >= budget) break;
       const r = await ask(a, b);
+      pairsAsked += 1;
       // A pair that did not answer is not a pair with no trips. It is counted here and retried once below; what is
       // still missing after that ends the run with a failure that names it.
       if (!r.ok) { unanswered.push({ a, b, status: r.status, error: r.error || "" }); continue; }
@@ -591,7 +595,7 @@ export async function fetchGoBus(date, budget, onProgress = null) {
   if (unanswered.length) {
     const named = unanswered.slice(0, 20).map((m) => `${m.a.nameAr}→${m.b.nameAr} (HTTP ${m.status}${m.error ? `, ${m.error}` : ""})`);
     const more = unanswered.length > named.length ? ` و${unanswered.length - named.length} غيرها` : "";
-    throw new Unanswered(`gobus: ${unanswered.length} من ${done} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered);
+    throw new Unanswered(`gobus: ${unanswered.length} من ${pairsAsked} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered);
   }
   return { rows, coverage: null };
 }
