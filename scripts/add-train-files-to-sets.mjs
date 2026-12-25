@@ -84,7 +84,9 @@ for (const rel of INDEXES) {
   // window present on the day. Two copies of that rule would drift, and this script runs rarely enough that a drift
   // would be found by a user rather than by us.
   const busSets = index?.buses?.sets && typeof index.buses.sets === 'object' ? index.buses.sets : {}
-  setBaseline(index, 'buses', markBusDayComplete(busSets, undefined, baselineOf(index, 'buses')).baseline)
+  // The network goes with the call, as the writer does it (transport-fetch.mjs). Without it the per-operator rule is
+  // skipped and only the row share decides, which is how a short day gets flagged whole (25 Dec 2026).
+  setBaseline(index, 'buses', markBusDayComplete(busSets, undefined, baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null }).baseline)
   if (checkOnly) continue
   // Both copies of every day are written from one record, never one at a time (scripts/dayRecords.mjs).
   syncDayCopies(index)
