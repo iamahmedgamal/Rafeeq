@@ -991,9 +991,24 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
     // No stored baseline yet: the floor keeps the fallback from measuring a day against a window that no longer holds
     // the full one (scripts/dayBaseline.mjs).
     minAssets: BUS_ASSETS_FLOOR,
-    // An operator whose own answer says it runs nothing that day is not a missing asset: it left the expected list, so
-    // the asset floor cannot sit above the number of operators the day was actually expected to hold.
-    assetsFloor: (reference) => Math.min(Number(reference.assets) || 0, wanted.length),
+    // The floor is the reference's own asset count, minus the origins of an operator whose own answer says it runs
+    // nothing that day. It is NOT `min(assets, wanted.length)`: that collapsed to the number of operators (four) and
+    // left the 90% row share as the only protection in production (25 Dec 2026).
+    //
+    // While the reference is provisional it carries the station-network floor in `assets` and a single day's detail in
+    // `operators`, so the larger of the two is the floor: the network (123 sellable stations) is bigger than any day
+    // read so far (89 origins), and taking the day's own count would quietly restore the dead floor. Once a complete
+    // day confirms the reference, that day's own per-operator detail is the floor.
+    assetsFloor: (reference) => {
+      const perOperator = reference.operators
+      const counted = perOperator
+        ? Object.entries(perOperator)
+            .filter(([operator]) => wanted.includes(operator))
+            .reduce((n, [, count]) => n + (Number(count) || 0), 0)
+        : 0
+      if (!counted) return Number(reference.assets) || 0
+      return reference.provisional ? Math.max(counted, Number(reference.assets) || 0) : counted
+    },
     covered: (set) => {
       const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
       return wanted.length > 0 && wanted.every((operator) => have.has(operator));
