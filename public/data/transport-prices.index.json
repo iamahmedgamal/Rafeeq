@@ -679,8 +679,8 @@
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 496,
-     "total": 496,
+     "rows": 501,
+     "total": 501,
      "origins": [
       {
        "origin": "المطار",
@@ -1066,6 +1066,20 @@
        "rows": 2,
        "operator": "Go Bus",
        "sha256": "17cc3e966831cedcd047d3496a4a269fc0cf2ac04b282cc9a1305c20896ea069"
+      },
+      {
+       "origin": "نزهة بيتش _ راس سدر",
+       "file": "bus-1226-go-bus-15.json",
+       "rows": 4,
+       "operator": "Go Bus",
+       "sha256": "81387699bf2fd3ff9a6e42bde0601ed6b111a84fa2c64f4b62152a8a8b2a7477"
+      },
+      {
+       "origin": "نويبع",
+       "file": "bus-1226-go-bus-16.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "32694a30316762d848bff160229b963e6588b7cd73b92f3b5ab66b5c8844bf56"
       }
      ]
     }
@@ -1401,7 +1415,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 91,
+     "rows": 96,
      "at": "2026-12-25T03:54:18.545Z",
      "done": false
     }
@@ -1946,7 +1960,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1166,
+  "total": 1171,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -2594,8 +2608,8 @@
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 496,
-    "total": 496,
+    "rows": 501,
+    "total": 501,
     "origins": [
      {
       "origin": "المطار",
@@ -2981,6 +2995,20 @@
       "rows": 2,
       "operator": "Go Bus",
       "sha256": "17cc3e966831cedcd047d3496a4a269fc0cf2ac04b282cc9a1305c20896ea069"
+     },
+     {
+      "origin": "نزهة بيتش _ راس سدر",
+      "file": "bus-1226-go-bus-15.json",
+      "rows": 4,
+      "operator": "Go Bus",
+      "sha256": "81387699bf2fd3ff9a6e42bde0601ed6b111a84fa2c64f4b62152a8a8b2a7477"
+     },
+     {
+      "origin": "نويبع",
+      "file": "bus-1226-go-bus-16.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "32694a30316762d848bff160229b963e6588b7cd73b92f3b5ab66b5c8844bf56"
      }
     ]
    }
