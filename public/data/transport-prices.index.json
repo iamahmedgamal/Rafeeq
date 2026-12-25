@@ -679,8 +679,8 @@
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 491,
-     "total": 491,
+     "rows": 496,
+     "total": 496,
      "origins": [
       {
        "origin": "المطار",
@@ -1052,6 +1052,20 @@
        "rows": 3,
        "operator": "Go Bus",
        "sha256": "0ca1e688f33db4f628f7d89872cfc01332989f2648f74584f404a4adfb689bc8"
+      },
+      {
+       "origin": "ماونتن فيو 1 (دايره كامب)",
+       "file": "bus-1226-go-bus-13.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "7a6e240248f9997320f6cab0046415f66de6b0584fa0ce5234d37932b98d79eb"
+      },
+      {
+       "origin": "قنا",
+       "file": "bus-1226-go-bus-14.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "17cc3e966831cedcd047d3496a4a269fc0cf2ac04b282cc9a1305c20896ea069"
       }
      ]
     }
@@ -1387,7 +1401,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 86,
+     "rows": 91,
      "at": "2026-12-25T03:54:18.545Z",
      "done": false
     }
@@ -1932,7 +1946,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1161,
+  "total": 1166,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -2580,8 +2594,8 @@
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 491,
-    "total": 491,
+    "rows": 496,
+    "total": 496,
     "origins": [
      {
       "origin": "المطار",
@@ -2953,6 +2967,20 @@
       "rows": 3,
       "operator": "Go Bus",
       "sha256": "0ca1e688f33db4f628f7d89872cfc01332989f2648f74584f404a4adfb689bc8"
+     },
+     {
+      "origin": "ماونتن فيو 1 (دايره كامب)",
+      "file": "bus-1226-go-bus-13.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "7a6e240248f9997320f6cab0046415f66de6b0584fa0ce5234d37932b98d79eb"
+     },
+     {
+      "origin": "قنا",
+      "file": "bus-1226-go-bus-14.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "17cc3e966831cedcd047d3496a4a269fc0cf2ac04b282cc9a1305c20896ea069"
      }
     ]
    }
