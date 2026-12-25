@@ -185,11 +185,13 @@ export async function patchFields(base, path, obj, headers, { mustExist = true }
   return fetch(`${base}/${path}?${qs}`, { method: 'PATCH', headers, body: JSON.stringify({ fields: buildMasked(obj).fields }) })
 }
 
-// Generic error reply: details go to the server log, never to the client.
+// Generic error reply: details go to the server log, never to the client. The reply carries a code as well as the
+// words (25 Dec 2026): a 500 with prose only left the screen with nothing to translate, so an English interface showed
+// a generic line and the person could not tell a refusal from a dependency that broke. server_error is that code.
 export function serverError(res, e) {
-  if (e && e.status === 400) return res.status(400).json({ error: 'بيانات غير صالحة' })
+  if (e && e.status === 400) return res.status(400).json({ error: 'بيانات غير صالحة', code: 'invalid_uid' })
   console.error('[api]', e)
-  return res.status(500).json({ error: 'حصل خطأ في الخادم، حاول مرة أخرى' })
+  return res.status(500).json({ error: 'حصل خطأ في الخادم، حاول مرة أخرى', code: 'server_error' })
 }
 
 // One FCM v1 message shape for every server push: high priority on Android, posted to the app's
