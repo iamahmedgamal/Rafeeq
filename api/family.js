@@ -179,7 +179,7 @@ export default async function handler(req, res) {
           ]
         })
       })
-      if (!wr.ok) return res.status(500).json({ error: 'تعذر إنشاء كود الدعوة' })
+      if (!wr.ok) return res.status(500).json({ error: 'تعذر إنشاء كود الدعوة', code: 'family_invite_code_failed' })
       return res.status(200).json({ ok: true, code, expiresAt })
     }
 

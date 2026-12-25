@@ -340,7 +340,7 @@ export default async function handler(req, res) {
       const repId = `ai_${me.uid}_${crypto.createHash('sha256').update(excerpt).digest('hex').slice(0, 16)}`
       const r = await fetch(`${base}/userReports?documentId=${encodeURIComponent(repId)}`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: toFsDoc({ reporterUid: me.uid, postId: 'ai_answer', commentId: '', reason: 'ai:' + reason, status: 'open', createdAt: new Date().toISOString(), answerExcerpt: excerpt }) }) }).catch(() => null)
       // A repeat report of the same answer answers 409; the user still sees it as sent.
-      if (!r || (!r.ok && r.status !== 409)) return res.status(503).json({ error: 'تعذر إرسال الإبلاغ، جرّب بعد شوية' })
+      if (!r || (!r.ok && r.status !== 409)) return res.status(503).json({ error: 'تعذر إرسال الإبلاغ، جرّب بعد شوية', code: 'ai_report_failed' })
       return res.status(200).json({ ok: true })
     }
 
@@ -415,7 +415,7 @@ export default async function handler(req, res) {
         if (response.ok && liveSection(fromFsDoc(await response.json()), 'ask').state !== 'active') {
           return res.status(403).json({ error: 'المساعد الذكي غير متاح حاليًا.', reason: 'section_disabled' })
         }
-      } catch { return res.status(503).json({ error: 'تعذر تأكيد حالة المساعد. حاول تاني بعد شوية.' }) }
+      } catch { return res.status(503).json({ error: 'تعذر تأكيد حالة المساعد. حاول تاني بعد شوية.', code: 'ai_status_unconfirmed' }) }
     }
     if (cfg.aiEnabled === false) return res.status(403).json({ error: 'المساعد الذكي متوقف حالياً من الإدارة.', reason: 'section_disabled' })
     const user = sa ? await verifyUserToken(req).catch(() => null) : null

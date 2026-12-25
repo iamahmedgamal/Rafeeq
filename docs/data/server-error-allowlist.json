@@ -278,6 +278,9 @@
       "api/transit.js:62",
       "server/_officesCatalog.js:170",
       "server/_suggestionsApi.js:22"
+    ],
+    "تعذر قراءة أجهزة الإشعارات.": [
+      "api/notify.js:193"
     ]
   },
   "client_message_sites": {

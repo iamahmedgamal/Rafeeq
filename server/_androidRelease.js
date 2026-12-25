@@ -224,5 +224,5 @@ export async function handleAndroidRelease(res, store = {}, { fetcher = fetch, w
   }
   void deadline
   res.setHeader('Cache-Control','no-store')
-  return res.status(503).json({error:'Published Android release could not be verified',...(state.failure?{reason:state.failure}:{})})
+  return res.status(503).json({error:'تعذر التحقق من إصدار أندرويد المنشور.', code:'android_release_unverified', ...(state.failure?{reason:state.failure}:{})})
 }

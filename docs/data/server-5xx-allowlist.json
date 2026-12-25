@@ -1,15 +1,4 @@
 {
   "__measured_on": "2026-12-25",
-  "__note": "5xx responses that still answer without a code, counted per file on 25 Dec 2026. The number may only go down: converting one means adding a code with a serverErrorText entry and lowering the count. Guarded by tests/serverFiveHundredCodes20261225.test.mjs.",
-  "api/ai.js": 2,
-  "api/family.js": 1,
-  "api/notify.js": 2,
-  "server/_adminStats.js": 1,
-  "server/_androidRelease.js": 1,
-  "server/_authDirectory.js": 2,
-  "server/_customerExport.js": 2,
-  "server/_notificationTemplatesApi.js": 3,
-  "server/_ownerGrantHandler.js": 1,
-  "server/_publishedSettings.js": 2,
-  "server/_statsSnapshot.js": 2
+  "__note": "5xx responses that still answer without a code, counted per file on 25 Dec 2026. The number may only go down: converting one means adding a code with a serverErrorText entry and lowering the count. Guarded by tests/serverFiveHundredCodes20261225.test.mjs."
 }

@@ -14,7 +14,7 @@ export async function handleNotificationTemplates(req, res) {
   if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
   if (action === 'notification_templates_read') {
     const { available, templates, revision } = await readNotificationTemplates({ fresh: true })
-    if (!available) return res.status(503).json({ error: 'نصوص الرسائل مش متاحة من الخادم دلوقتي.' })
+    if (!available) return res.status(503).json({ error: 'نصوص الرسائل مش متاحة من الخادم دلوقتي.', code: 'notification_templates_unavailable' })
     return res.status(200).json({ ok: true, templates, revision })
   }
   const { templates, confirmed, baseRevision = null } = req.body || {}
@@ -22,8 +22,8 @@ export async function handleNotificationTemplates(req, res) {
   const normalized = normalizeNotificationTemplates(templates)
   if (!normalized.ok) return res.status(400).json({ error: normalized.error })
   const saved = await saveNotificationTemplates(normalized.templates, baseRevision, { actor: staff.email || '' })
-  if (saved.unavailable) return res.status(503).json({ error: 'حفظ النصوص مش متاح حاليًا.' })
+  if (saved.unavailable) return res.status(503).json({ error: 'حفظ النصوص مش متاح حاليًا.', code: 'notification_templates_save_unavailable' })
   if (saved.conflict) return res.status(409).json({ error: 'فيه نسخة أحدث من النصوص. حدّث الصفحة وراجعها قبل الحفظ.' })
-  if (!saved.ok) return res.status(503).json({ error: 'الحفظ ما اتأكدش. جرّب تاني.' })
+  if (!saved.ok) return res.status(503).json({ error: 'الحفظ ما اتأكدش. جرّب تاني.', code: 'notification_templates_save_unconfirmed' })
   return res.status(200).json({ ok: true, templates: normalized.templates, revision: saved.revision })
 }
