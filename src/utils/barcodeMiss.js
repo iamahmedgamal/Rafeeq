@@ -2,8 +2,11 @@
 // else about the product (2026-12-24: the owner took the product name and the app version out of the web
 // report, so the policy's account of what is sent is the whole of it). The document id is the
 // SHA-256 of the code, so every device that reports the same code writes the same single document
-// (create-only in firestore.rules). The document itself holds no uid and no device id; the server records
-// the sending account in its own rate-limit row, which the policy names.
+// (create-only in firestore.rules). The document itself holds no uid and no device id, but the server does know
+// the sending account from the token: it rate-limits per account and answers rate_limited past the daily cap, and
+// the report arrives on its own from the app when a barcode is unknown (native, SuggestionSource.kt:120-150,
+// SuggestionSheet.kt:265-289). The policy says exactly that; it used to say the counter was on the device only,
+// which was never true (corrected 25 Dec 2026).
 export const BARCODE_MISS_KEY = 'rfq_bc_miss_sent'
 export const REPORT_NAME_MAX = 80
 export const BARCODE_MISS_MAX_REMEMBERED = 200
