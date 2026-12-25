@@ -23,7 +23,15 @@ export const BUS_ASSETS_FLOOR = 123
 
 export function baselineOf(index, kind) {
   const stored = index?.meta?.[BASELINE_KEY[kind]]
-  return stored && Number(stored.rows) > 0 ? stored : null
+  if (!stored || !(Number(stored.rows) > 0)) return null
+  // A baseline is a REFERENCE FOR THE RULE THAT WROTE IT. 25 Dec 2026: the index carried a baseline seeded under the
+  // old "widest day" rule (89 assets); the new rule read it back and passed both days as complete, because the floor
+  // became that old baseline's own count instead of the operators' networks. The stored baseline is ignored when the
+  // index publishes a network and the baseline carries no per-operator detail - i.e. it was written by a rule that
+  // did not know about operators. Dropping the stale baseline (done that day) is the migration; this guard is what
+  // stops the next one from being seeded and trusted in the same breath.
+  if (kind === 'buses' && index?.meta?.busesNetwork?.operators && !stored.operators) return null
+  return stored
 }
 
 export function setBaseline(index, kind, baseline) {
