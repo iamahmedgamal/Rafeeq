@@ -112,7 +112,12 @@ export function keepNewest(index, { buses = 0, trains = 0, today = todayCairo() 
   // December's, so the app asked for files that were not there and the train screen came back empty. The header now
   // describes the newest day the bundle actually carries, with that day's own read stamps.
   if (out.trains && trainDates.length) {
-    const day = trainDates[trainDates.length - 1]
+    // One day in the bundle, not two (Ahmed, 25 Dec 2026): the train header names the day the bus header names when the
+    // bundle carries it, and only falls back to the newest day otherwise. Before this, every build rewrote the train
+    // header to the newest day while the bus header stayed on the baseline day, so the same index said 26 Dec for the
+    // trains and 25 Dec for the buses - the fix in transport-fetch was undone by the next sync.
+    const busDay = String(out?.meta?.sets?.buses?.travelDate || '')
+    const day = busDay && trainDates.includes(busDay) ? busDay : trainDates[trainDates.length - 1]
     const set = trainsSet[day] || {}
     // From the dated set's own files, never from trains.sets[day].origins: those entries carry the sha256 of the read that
     // first wrote them, and the header has to describe the bytes the index ships.
