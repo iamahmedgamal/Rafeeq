@@ -1,4 +1,5 @@
 import {requireMetricCount} from './metricCounts'
+import { confirmAction } from './confirmAction'
 import CatalogExactLookup from './CatalogExactLookup'
 import {productLookupRecord,productLookupLabel} from './productLookup.js'
 import ProductReview from './ProductReview'
@@ -52,7 +53,9 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
   const [indexDone,setIndexDone]=useState(false)
   const dirty=JSON.stringify(draft)!==JSON.stringify(draftBase)||!!batchText.trim()||JSON.stringify(candidateCriteria)!==JSON.stringify(criteria?.required||['campaign'])
   useAdminDraftProtection(dirty,busy)
-  const abandon=()=>!busy&&(!dirty||window.confirm(at('فيه مسودة منتج أو دفعة غير محفوظة. تتجاهلها؟')))
+  // Async and returning a real boolean (25 Dec 2026): the dashboard's dialog replaces window.confirm, whose buttons
+  // come from the browser's language. busy still answers no without asking.
+  const abandon=async()=>{if(busy)return false;if(!dirty)return true;return await confirmAction({message: at('فيه مسودة منتج أو دفعة غير محفوظة. تتجاهلها؟')})}
   const pageProducts=async(after=null)=>{
     const page=await getDocsFromServer(query(collection(db,'products'),orderBy(documentId()),...(after?[startAfter(after)]:[]),limit(51)))
     return {next:page.size>50?page.docs[49]:null,rows:page.docs.slice(0,50).map(row=>({...row.data(),id:row.id}))}
@@ -136,7 +139,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
     }finally{if(epoch===imageEpoch.current){imageRequest.current=null;setImageBusy(false)}}
   }
   const openSuggestion = async row => {
-    if(!abandon())return
+    if(!(await abandon()))return
     setBusy(true);setMessage('')
     try {
       const id = row.productId || row.gtin
@@ -182,7 +185,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
   })
   const suggestions = (result.pending?.value || []).filter(row=>row.status==='pending')
   return <div className="space-y-4" dir={adminDir(lang)}>
-    <PageHeader title={at('دليل المنتجات')} subtitle={at('انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر.')} actions={<Button disabled={busy||pendingBusy||listBusy} onClick={()=>{if(abandon()){pick();setBatchText('');setBatchPreview(null);refresh();loadCriteria()}}}>{at('تحديث')}</Button>}/>
+    <PageHeader title={at('دليل المنتجات')} subtitle={at('انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر.')} actions={<Button disabled={busy||pendingBusy||listBusy} onClick={async()=>{if(await abandon()){pick();setBatchText('');setBatchPreview(null);refresh();loadCriteria()}}}>{at('تحديث')}</Button>}/>
     <p role="status" className="text-sm">{at('منشور من اللوحة (تعديلات فوق الدليل المدمج): {published} · قيد المراجعة: {pending}',{published:result.publishedCount?.value??at(sourceMessage(result.publishedCount?.state||'loading')),pending:result.pendingCount?.value??at(sourceMessage(result.pendingCount?.state||'loading'))})}</p>
     {result.publishedCount?.value===0&&<p className="rounded-xl border border-line p-3 text-sm dark:border-night-line">{at('مفيش تعديلات منشورة من اللوحة لسه. ده مش معناه إن الدليل فاضي: الدليل المدمج في التطبيق شغال زي ما هو. لو عايز تضيف أو تصحح سجل، افتح سجل جديد أو راجع اقتراح من الرادار، سجّل المصدر وتاريخ المراجعة، وانشر من هنا.')}</p>}
     <Card title={at('استيراد دفعة للمراجعة')}>
@@ -212,10 +215,10 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
     </Card>
     <Card title={at('السجلات')}>
       <p className="text-xs leading-6">{at('50 سجل بالهوية في الصفحة، مش ترتيب الأحدث. الصفحة الحالية {page}، {loaded} العدد المنشور فوق مستقل عن الصفحة. التحديث بيرجع لأول صفحة، ومش معناه إنك شفت كل الدليل.',{page:pageNumber,loaded:readLanded(result.products?.state)?at('محمّل فيها {count} سجل فقط.',{count:products.length}):at('وعدد السجلات المحمّلة فيها مش معروف لأن القراءة ما اكتملتش.')})}</p>
-      <CatalogExactLookup lang={lang} key={JSON.stringify(draft)} collectionName="products" disabled={busy||listBusy||imageBusy||preview} renderResult={row=>{const value=productLookupRecord(row);return <><p className="break-words text-sm font-bold">{at(productLookupLabel(row.data))}</p>{value?<Button disabled={busy||listBusy} onClick={()=>{if(abandon())pick(value)}}>{at('فتح المنتج للمراجعة')}</Button>:<p className="text-xs text-amber-800 dark:text-amber-200">{at('السجل بصيغة غير مدعومة للمحرر. لم يتم تغييره أو إضافة قيم بديلة.')}</p>}</>}}/>
+      <CatalogExactLookup lang={lang} key={JSON.stringify(draft)} collectionName="products" disabled={busy||listBusy||imageBusy||preview} renderResult={row=>{const value=productLookupRecord(row);return <><p className="break-words text-sm font-bold">{at(productLookupLabel(row.data))}</p>{value?<Button disabled={busy||listBusy} onClick={async()=>{if(await abandon())pick(value)}}>{at('فتح المنتج للمراجعة')}</Button>:<p className="text-xs text-amber-800 dark:text-amber-200">{at('السجل بصيغة غير مدعومة للمحرر. لم يتم تغييره أو إضافة قيم بديلة.')}</p>}</>}}/>
 
       <p role="status" className="text-sm">{result.products ? at(sourceMessage(result.products.state)):at('لسه ما اتقرأتش: المنتجات.')}</p>
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(abandon())pick()}} disabled={busy}>{at('إضافة منتج')}</Button>{orderedProducts.map(row=><Button key={row.id} onClick={()=>{if(abandon())pick(productLookupRecord({id:row.id,data:row}))}} disabled={busy||!productLookupRecord({id:row.id,data:row})}><span dir="auto">{at(productLookupLabel(row))}{!productLookupRecord({id:row.id,data:row})?at(' · صيغة غير مدعومة'):!row.listed?at(' · غير منشور'):currentProductClassification(row,criteria)==='unknown'?at(' · محتاج مراجعة'):''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2"><Button onClick={async()=>{if(await abandon())pick()}} disabled={busy}>{at('إضافة منتج')}</Button>{orderedProducts.map(row=><Button key={row.id} onClick={async()=>{if(await abandon())pick(productLookupRecord({id:row.id,data:row}))}} disabled={busy||!productLookupRecord({id:row.id,data:row})}><span dir="auto">{at(productLookupLabel(row))}{!productLookupRecord({id:row.id,data:row})?at(' · صيغة غير مدعومة'):!row.listed?at(' · غير منشور'):currentProductClassification(row,criteria)==='unknown'?at(' · محتاج مراجعة'):''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
         {cursor&&<Button disabled={busy||listBusy} onClick={async()=>{if(listLock.current)return;listLock.current=true;const epoch=listEpoch.current;setListBusy(true);try{const page=await pageProducts(cursor);if(epoch!==listEpoch.current)return;setCursor(page.next);setPageNumber(n=>n+1);setResult(current=>({...current,products:{state:page.rows.length?'ready':'empty',value:page.rows}}));setMessage('')}catch{setMessage(at('الصفحة التالية ما اتحمّلتش. الصفحة الحالية ومؤشرها محفوظين، جرّب تاني.'))}finally{listLock.current=false;setListBusy(false)}}}>{at('الصفحة التالية (50 سجل)')}</Button>}
         <Button disabled={busy||indexDone} onClick={runIndex}>{indexDone?at('الفهرسة اكتملت'):indexCursor?at('كمّل فهرسة السجلات'):at('فهرس السجلات القديمة')}</Button>
       </div>
