@@ -227,7 +227,7 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
       return res.status(401).json({ error: 'Unauthorized', code: `cron_${reason}` })
     }
     const sa = serviceAccount()
-    if (!sa) return res.status(503).json({ error: 'not configured' })
+    if (!sa) return res.status(503).json({ error: 'إحصائيات الدخول مش متاحة على الخادم ده.', code: 'stats_snapshot_unavailable' })
     try {
       const ctx = await firestoreContext(sa, accessToken)
       let previous = null
@@ -278,7 +278,7 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
     const who = await staff(req, ['analytics', 'settings'])
     if (!who.ok) return res.status(who.status).json({ error: who.error })
     const sa = serviceAccount()
-    if (!sa) return res.status(503).json({ error: 'not configured' })
+    if (!sa) return res.status(503).json({ error: 'إحصائيات الدخول مش متاحة على الخادم ده.', code: 'stats_snapshot_unavailable' })
     try {
       const ctx = await firestoreContext(sa, accessToken)
       // Counted on open, never read from the stored snapshot: a stored number shown as current is how this dashboard

@@ -137,7 +137,7 @@ export default async function handler(req, res) {
 
   const sa = getServiceAccount()
   // Nothing was sent, so nothing may answer 200: the sender has to see that the server is not configured.
-  if (!sa) return res.status(503).json({ ok: false, sent: 0, reason: 'service_account_missing', error: 'الإرسال متوقف: إعدادات الإشعارات ناقصة على السيرفر.' })
+  if (!sa) return res.status(503).json({ ok: false, sent: 0, reason: 'service_account_missing', error: 'الإرسال متوقف: إعدادات الإشعارات ناقصة على السيرفر.', code: 'notify_not_configured' })
   // A claimed key that is never given back turns the next attempt into a silent «already sent» while nothing went
   // out. Every exit that sends nothing gives it back, including the two that leave by throwing (independent review,
   // 23 Dec): the staff-ticket 403 below, and anything that fails between the claim and the first send.
@@ -190,7 +190,7 @@ export default async function handler(req, res) {
           // sending to whoever happened to be read and reporting success.
           if (!tokens.size) {
             await release()
-            return res.status(502).json({ ok: false, sent: 0, reason: 'tokens_unavailable' })
+            return res.status(502).json({ ok: false, sent: 0, reason: 'tokens_unavailable', error: 'تعذر قراءة أجهزة الإشعارات.', code: 'notify_tokens_unavailable' })
           }
           break
         }

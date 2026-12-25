@@ -217,7 +217,7 @@ export function createExportHandler({ checkStaff = requireStaff, serviceAccount 
     const staff = await checkStaff(req)
     if (!staff.ok || staff.role !== 'owner') return res.status(staff.ok ? 403 : staff.status).json({ error: 'التصدير الكامل متاح لمالك رفيق بس.' })
     const sa = serviceAccount()
-    if (!sa) return res.status(503).json({ error: 'خدمة التصدير مش متاحة.' })
+    if (!sa) return res.status(503).json({ error: 'خدمة التصدير مش متاحة.', code: 'customer_export_unavailable' })
     const access = authorizeExport(staff, req.headers.authorization?.slice(7) || '', sa.project_id, now())
     if (access !== 200) return res.status(access).json({ error: 'أعد تأكيد دخولك بحساب Google قبل التصدير.' })
     const body = req.body || {}
@@ -248,7 +248,7 @@ export function createExportHandler({ checkStaff = requireStaff, serviceAccount 
         exclusions: body.cursor ? undefined : EXPORT_EXCLUSIONS })
     } catch {
       try { await audit?.('failed') } catch { /* never release export data when the audit write fails */ }
-      return res.status(503).json({ error: 'دفعة التصدير ما اتجهزتش. اتأكد من الاتصال وحاول تاني.' })
+      return res.status(503).json({ error: 'دفعة التصدير ما اتجهزتش. اتأكد من الاتصال وحاول تاني.', code: 'customer_export_batch_failed' })
     }
   }
 }

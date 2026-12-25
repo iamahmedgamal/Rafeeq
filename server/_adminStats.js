@@ -70,7 +70,7 @@ export async function handleAuthStats(req, res) {
   const staff = await requireStaff(req, ['analytics', 'settings'])
   if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
   const sa = getServiceAccount()
-  if (!sa) return res.status(503).json({ error: 'خدمة إحصائيات الدخول غير مهيأة.', configured: false })
+  if (!sa) return res.status(503).json({ error: 'خدمة إحصائيات الدخول غير مهيأة.', code: 'auth_stats_unconfigured', configured: false })
   try {
     const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/identitytoolkit', 'https://www.googleapis.com/auth/cloud-platform'])
     const { users, truncated } = await listAllAccounts(sa.project_id, token)

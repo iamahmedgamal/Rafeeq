@@ -10,7 +10,7 @@ export async function handleOwnerGrant(req, res, { requireStaffFn = requireStaff
   const staff = await requireStaffFn(req)
   if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
   const sa = serviceAccount()
-  if (!sa) return res.status(503).json({ error: 'خدمة المنح مش متاحة.' })
+  if (!sa) return res.status(503).json({ error: 'خدمة المنح مش متاحة.', code: 'owner_grant_unavailable' })
   const root = `projects/${sa.project_id}/databases/(default)/documents`
   const base = 'https://firestore.googleapis.com/v1/' + root
   const token = await accessToken(sa, ['https://www.googleapis.com/auth/datastore'])

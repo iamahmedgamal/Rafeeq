@@ -293,7 +293,7 @@ export async function handlePublishedSettings(req,res) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()
-  if(!account)return res.status(503).json({error:'حفظ الإعدادات مش متاح حاليًا.'})
+  if(!account)return res.status(503).json({error:'حفظ الإعدادات مش متاح حاليًا.', code:'settings_save_unavailable'})
   // Which step failed. The catch used to swallow the cause, so a 503 from any stage looked the same.
   let stage='token'
   try{
@@ -360,6 +360,6 @@ export async function handlePublishedSettings(req,res) {
   }catch(e){
     const stageWord={token:'الاتصال بـ Google',restore:'قراءة النسخة',read:'قراءة الإعدادات الحالية',commit:'الكتابة'}[stage]||stage
     console.error('published_settings_failed',stage,String(e?.message||e))
-    return res.status(503).json({error:`تعذر حفظ الإعدادات. (المرحلة: ${stageWord})`,stage})
+    return res.status(503).json({error:`تعذر حفظ الإعدادات. (المرحلة: ${stageWord})`, code:'settings_save_failed', stage})
   }
 }

@@ -64,8 +64,16 @@ test('a 5xx answer carries a code the screen can translate', () => {
     stale.map(([f, n]) => `${f} ${n} -> ${found[f] || 0}`).join(', '))
 })
 
-test('the allowlist covers every file that still has one', () => {
+// The goal is an empty allowlist, so this cannot assert that entries exist. What it does assert is that the scan
+// still sees the server: a guard that quietly stopped matching files would pass every test above.
+test('the guard is still reading the server, and the allowlist is empty', () => {
   assert.equal(allow.__measured_on, '2026-12-25')
   const total = Object.entries(allow).filter(([k]) => !k.startsWith('__')).reduce((a, [, n]) => a + n, 0)
-  assert.ok(total > 0 && total < 200, 'the ratchet total looks wrong: ' + total)
+  assert.equal(total, 0, 'uncoded 5xx came back: ' + total)
+  let seen = 0
+  for (const f of [...files('api'), ...files('server')]) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8')
+    if (/res\.status\(5?0?[0-9]\)/.test(src)) seen += 1
+  }
+  assert.ok(seen > 20, 'the scan found too few files to trust: ' + seen)
 })

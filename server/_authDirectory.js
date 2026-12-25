@@ -14,7 +14,7 @@ export function createAuthDirectoryHandler({checkStaff=requireStaff,serviceAccou
   res.setHeader('Cache-Control','private, no-store, max-age=0');res.setHeader('CDN-Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff')
   const staff=await checkStaff(req)
   if(!staff.ok||staff.role!=='owner')return res.status(staff.ok?403:staff.status).json({error:'دليل حسابات الدخول متاح للمالك بس.'})
-  const sa=serviceAccount();if(!sa)return res.status(503).json({error:'خدمة دليل الدخول غير متاحة.'})
+  const sa=serviceAccount();if(!sa)return res.status(503).json({error:'خدمة دليل الدخول غير متاحة.', code:'auth_directory_unavailable'})
   const access=authorizeExport(staff,req.headers.authorization?.slice(7)||'',sa.project_id,now())
   if(access!==200)return res.status(access).json({error:'أكد دخولك بجوجل من جديد لقراءة حسابات الدخول.'})
   const body=req.body||{},lookup=body.uid??''
@@ -31,7 +31,7 @@ export function createAuthDirectoryHandler({checkStaff=requireStaff,serviceAccou
    if(new Set(rows.map(r=>r.uid)).size!==rows.length)throw Error('duplicate')
    const cursor=!lookup&&data.nextPageToken?cursorOf({...state,position:data.nextPageToken},sa.private_key):null
    return res.status(200).json({ok:true,rows,cursor,readAt:new Date(now()).toISOString()})
-  }catch{return res.status(503).json({error:'دفعة حسابات الدخول ما اتأكدتش. النتائج السابقة محفوظة؛ أعد نفس المحاولة.'})}
+  }catch{return res.status(503).json({error:'دفعة حسابات الدخول ما اتأكدتش. النتائج السابقة محفوظة؛ أعد نفس المحاولة.', code:'auth_directory_batch_unconfirmed'})}
  }
 }
 export const handleAuthDirectory=createAuthDirectoryHandler()

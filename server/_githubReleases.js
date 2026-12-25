@@ -31,12 +31,18 @@ export function createGithubReleases({ fetcher = globalThis.fetch, now = () => D
     const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'rafeeq-dashboard' }
     const t = token()
     if (t) headers.Authorization = `Bearer ${t}`
-    let response = null
-    try {
-      response = await fetcher(API, { headers })
-    } catch {
-      response = null
+    // One retry before the answer becomes a refusal: the first call after a deploy met a transient upstream failure
+    // and the card showed "not available" for a minute (25 Dec 2026). A second attempt costs nothing when the first
+    // one worked, and it turns a blip into a slow answer instead of an empty card.
+    const attempt = async () => {
+      try {
+        return await fetcher(API, { headers })
+      } catch {
+        return null
+      }
     }
+    let response = await attempt()
+    if (!response || !response.ok) response = await attempt()
     if (!response || !response.ok) {
       // A refusal with a copy in hand is a stale answer, not a failure: the card still names a release.
       if (cached) return { releases: cached.releases, cached: true, stale: true, upstream: response ? response.status : 0 }
