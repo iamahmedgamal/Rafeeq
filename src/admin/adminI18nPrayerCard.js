@@ -14,7 +14,7 @@ export const ADMIN_EN_PRAYER_CARD = {
   'إصدارات خلفية الكارت': 'Card background versions',
   'ارفع صورة': 'Upload an image',
   'ارفع صورة من جهازك': 'Upload an image from your device',
-  'استرجاع': 'Restore',
+  'استرجاع': 'Revert',
   'استرجاع إصدار خلفية الكارت': 'Restore card background version',
   'الإصدار مش موجود في السجل المحمّل.': 'The version is not in the loaded log.',
   'الاسترجاع بيحفظ الإصدار القديم كإصدار جديد. سجل الإصدارات مش بيتحذف.': 'Restoring saves the old version as a new version. Version history is not deleted.',
