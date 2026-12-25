@@ -673,14 +673,14 @@
     "2026-12-26": {
      "travelDate": "2026-12-26",
      "fetchedAt": "2026-12-25",
-     "fetchedAtIso": "2026-12-25T17:20:10.048Z",
+     "fetchedAtIso": "2026-12-25T17:45:50.460Z",
      "fetchedFrom": "2026-12-25",
      "fetchedTo": "2026-12-25",
      "readStartedAt": "2026-12-25T03:54:18.545Z",
      "readFinishedAt": "2026-12-25T10:37:23.555Z",
      "complete": false,
-     "rows": 831,
-     "total": 831,
+     "rows": 833,
+     "total": 833,
      "origins": [
       {
        "origin": "المطار",
@@ -1019,39 +1019,39 @@
        "sha256": "99adcc5c7aee3e3ac53b796d8fa160ac30abaf65d1ff56034e5eebb46329c260"
       },
       {
-       "origin": "المنيا",
+       "origin": "بورسعيد",
        "file": "bus-1226-go-bus-01.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "3f388aef3ab2fd6179f47cf4198a6dc1257673cfdef83e4a8c9ce67bfe99d4fe"
+      },
+      {
+       "origin": "القصير",
+       "file": "bus-1226-go-bus-02.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "172e7afff2d195211d74b0b5bf82c97c97e7fbaba00a17d4a6184cc2aef3fbfc"
+      },
+      {
+       "origin": "المنيا",
+       "file": "bus-1226-go-bus-03.json",
        "rows": 9,
        "operator": "Go Bus",
        "sha256": "cd1f0f09985ead2001e277a79afbbd938bf3760648b847083914c216a3a5b25d"
       },
       {
-       "origin": "القصير",
-       "file": "bus-1226-go-bus-02.json",
-       "rows": 5,
-       "operator": "Go Bus",
-       "sha256": "07d8e0bdc79959b946daf67ce359c10bf374383e95220a4a6f73f6702ade0192"
-      },
-      {
        "origin": "دمياط",
-       "file": "bus-1226-go-bus-03.json",
+       "file": "bus-1226-go-bus-04.json",
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "44670e17b2ff19e1020e2b253ed7752bf620bc79dfb4cedc63ff01dee4c73b48"
       },
       {
        "origin": "قرية الجونة",
-       "file": "bus-1226-go-bus-04.json",
+       "file": "bus-1226-go-bus-05.json",
        "rows": 29,
        "operator": "Go Bus",
        "sha256": "a372addf0993ca0f2b4d367ecb67039f6519b0539894924f3b3c3ec5e22be18a"
-      },
-      {
-       "origin": "بورسعيد",
-       "file": "bus-1226-go-bus-05.json",
-       "rows": 3,
-       "operator": "Go Bus",
-       "sha256": "3f388aef3ab2fd6179f47cf4198a6dc1257673cfdef83e4a8c9ce67bfe99d4fe"
       },
       {
        "origin": "اسيوط الهلالي",
@@ -2003,8 +2003,8 @@
      "done": true
     },
     "gobus": {
-     "rows": 14,
-     "at": "2026-12-25T17:20:10.048Z",
+     "rows": 3,
+     "at": "2026-12-25T17:45:50.460Z",
      "done": false
     },
     "highjet": {
@@ -2031,7 +2031,7 @@
    "readAt": "2026-12-25T11:03:33.914Z"
   },
   "busesBaseline": {
-   "rows": 831,
+   "rows": 833,
    "assets": 100,
    "origins": [
     "المطار",
@@ -2082,8 +2082,8 @@
     "القاهرة",
     "الإسكندرية",
     "الغردقة",
-    "المنيا",
     "القصير",
+    "المنيا",
     "دمياط",
     "قرية الجونة",
     "بورسعيد",
@@ -2970,7 +2970,7 @@
    "2026-12-25",
    "2026-12-26"
   ],
-  "total": 1501,
+  "total": 1503,
   "sets": {
    "2026-12-25": {
     "travelDate": "2026-12-25",
@@ -3612,14 +3612,14 @@
    "2026-12-26": {
     "travelDate": "2026-12-26",
     "fetchedAt": "2026-12-25",
-    "fetchedAtIso": "2026-12-25T17:20:10.048Z",
+    "fetchedAtIso": "2026-12-25T17:45:50.460Z",
     "fetchedFrom": "2026-12-25",
     "fetchedTo": "2026-12-25",
     "readStartedAt": "2026-12-25T03:54:18.545Z",
     "readFinishedAt": "2026-12-25T10:37:23.555Z",
     "complete": false,
-    "rows": 831,
-    "total": 831,
+    "rows": 833,
+    "total": 833,
     "origins": [
      {
       "origin": "المطار",
@@ -3958,39 +3958,39 @@
       "sha256": "99adcc5c7aee3e3ac53b796d8fa160ac30abaf65d1ff56034e5eebb46329c260"
      },
      {
-      "origin": "المنيا",
+      "origin": "بورسعيد",
       "file": "bus-1226-go-bus-01.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "3f388aef3ab2fd6179f47cf4198a6dc1257673cfdef83e4a8c9ce67bfe99d4fe"
+     },
+     {
+      "origin": "القصير",
+      "file": "bus-1226-go-bus-02.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "172e7afff2d195211d74b0b5bf82c97c97e7fbaba00a17d4a6184cc2aef3fbfc"
+     },
+     {
+      "origin": "المنيا",
+      "file": "bus-1226-go-bus-03.json",
       "rows": 9,
       "operator": "Go Bus",
       "sha256": "cd1f0f09985ead2001e277a79afbbd938bf3760648b847083914c216a3a5b25d"
      },
      {
-      "origin": "القصير",
-      "file": "bus-1226-go-bus-02.json",
-      "rows": 5,
-      "operator": "Go Bus",
-      "sha256": "07d8e0bdc79959b946daf67ce359c10bf374383e95220a4a6f73f6702ade0192"
-     },
-     {
       "origin": "دمياط",
-      "file": "bus-1226-go-bus-03.json",
+      "file": "bus-1226-go-bus-04.json",
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "44670e17b2ff19e1020e2b253ed7752bf620bc79dfb4cedc63ff01dee4c73b48"
      },
      {
       "origin": "قرية الجونة",
-      "file": "bus-1226-go-bus-04.json",
+      "file": "bus-1226-go-bus-05.json",
       "rows": 29,
       "operator": "Go Bus",
       "sha256": "a372addf0993ca0f2b4d367ecb67039f6519b0539894924f3b3c3ec5e22be18a"
-     },
-     {
-      "origin": "بورسعيد",
-      "file": "bus-1226-go-bus-05.json",
-      "rows": 3,
-      "operator": "Go Bus",
-      "sha256": "3f388aef3ab2fd6179f47cf4198a6dc1257673cfdef83e4a8c9ce67bfe99d4fe"
      },
      {
       "origin": "اسيوط الهلالي",
