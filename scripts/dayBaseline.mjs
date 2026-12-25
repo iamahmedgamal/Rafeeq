@@ -37,12 +37,30 @@ export function rowsOf(set, rowsKey = 'total') {
   return Number(set?.[rowsKey]) || 0
 }
 
+/**
+ * What a day is made of, as names and counts rather than one number.
+ *
+ * `assets` alone said how many origins a day held and nothing about which ones, so the morning message could only
+ * print a count and an operator whose own answer says it runs nothing that day could not be told apart from a missing
+ * one (25 Dec 2026). The list is what both of those need.
+ */
+export function assetsDetailOf(set) {
+  const list = Array.isArray(set?.origins) ? set.origins : Array.isArray(set?.files) ? set.files : []
+  const origins = list.map(o => String(o?.origin || o?.name || o?.originAr || '')).filter(Boolean)
+  const operators = {}
+  for (const o of list) {
+    const name = String(o?.operator || '')
+    if (name) operators[name] = (operators[name] || 0) + 1
+  }
+  return { assets: list.length, origins, operators }
+}
+
 export function baselineFromWindow(days, rowsKey = 'total') {
   let best = null
   for (const [day, set] of Object.entries(days || {})) {
     const rows = rowsOf(set, rowsKey)
-    const assets = assetsOf(set)
-    if (!best || rows > best.rows || (rows === best.rows && assets > best.assets)) best = { rows, assets, day }
+    const detail = assetsDetailOf(set)
+    if (!best || rows > best.rows || (rows === best.rows && detail.assets > best.assets)) best = { rows, day, ...detail }
   }
   return best && best.rows > 0 ? { ...best, provisional: true } : null
 }
@@ -69,14 +87,14 @@ export function markDaysComplete({ days, baseline = null, rowsKey = 'total', cov
     if (passes && (wider || advanced.provisional)) {
       advanced = {
         rows: Math.max(rows, Number(advanced?.rows) || 0),
-        assets: Math.max(assets, Number(advanced?.assets) || 0),
+        ...assetsDetailOf(set),
         day,
         provisional: false,
       }
     } else if (advanced?.provisional && wider) {
       // Until a real complete day confirms the reference, it follows the widest day seen - that is what "the widest
       // day so far" means, and freezing it on the first day of a fresh index would name the wrong day for weeks.
-      advanced = { rows, assets, day, provisional: true }
+      advanced = { rows, ...assetsDetailOf(set), day, provisional: true }
     }
   }
   const floor = advanced ? assetsFloor(advanced) : 0

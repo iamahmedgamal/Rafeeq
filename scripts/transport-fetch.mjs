@@ -948,9 +948,16 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
     days: sets,
     baseline,
     rowsKey: "total",
-    // An operator whose own answer says it runs nothing that day is not a missing asset: it left the expected list, so
-    // the asset floor cannot sit above the number of operators the day was actually expected to hold.
-    assetsFloor: (reference) => Math.min(Number(reference.assets) || 0, wanted.length),
+    // The floor is the reference's own asset count, minus the origins of an operator whose own answer says it runs
+    // nothing that day. It is NOT `min(assets, wanted.length)`: that collapsed to the number of operators (four) and
+    // left the 90% row share as the only protection in production (25 Dec 2026).
+    assetsFloor: (reference) => {
+      const perOperator = reference.operators
+      if (!perOperator) return Number(reference.assets) || 0
+      return Object.entries(perOperator)
+        .filter(([operator]) => wanted.includes(operator))
+        .reduce((n, [, count]) => n + (Number(count) || 0), 0)
+    },
     covered: (set) => {
       const have = new Set((set?.origins || []).map((origin) => origin?.operator).filter(Boolean));
       return wanted.length > 0 && wanted.every((operator) => have.has(operator));

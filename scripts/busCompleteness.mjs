@@ -18,19 +18,22 @@ export function busCompletenessProblems(sets = {}, { require = false, baseline =
   // moved on 25 Dec 2026 and let a 670-row day pass as whole: the message has to name the same reference the flag was
   // computed from, or the morning report and the flag disagree (scripts/dayBaseline.mjs).
   const reference = baseline && Number(baseline.rows) > 0
-    ? { rows: Number(baseline.rows), origins: Number(baseline.assets) || 0, day: baseline.day || 'the baseline day', set: null }
+    ? { rows: Number(baseline.rows), origins: Number(baseline.assets) || 0, day: baseline.day || 'the baseline day', set: null, names: Array.isArray(baseline.origins) ? baseline.origins : [] }
     : (() => {
         const widest = entries.reduce((best, entry) => ((Number(entry[1]?.total) || 0) > (Number(best[1]?.total) || 0) ? entry : best), entries[0])
         return { rows: Number(widest[1]?.total) || 0, origins: (widest[1]?.origins || []).length, day: widest[0], set: widest[1] }
       })()
+  // The names to check against: the baseline's own list when it carries one, otherwise the widest day's origins.
   const widestOrigins = new Set(((reference.set?.origins) || []).map(keyOf))
+  const referenceNames = reference.names || [...widestOrigins].map(nameOf)
   const widestRows = reference.rows
   const out = []
   for (const [date, set] of entries) {
     if (typeof set?.complete !== 'boolean') { out.push(`the bus set for ${date} does not say whether it is complete`); continue }
     if (set.complete === true) continue
     const held = new Set((set?.origins || []).map(keyOf))
-    const missing = [...widestOrigins].filter(key => !held.has(key)).map(nameOf)
+    const heldNames = new Set((set?.origins || []).map(o => String(o?.origin || o?.name || o?.originAr || '')).filter(Boolean))
+    const missing = referenceNames.filter(name => !heldNames.has(name))
     const againstOrigins = reference.set ? `${widestOrigins.size} on ${reference.day}` : `${reference.origins} origins on ${reference.day}`
     const rows = Number(set?.total) || 0
     out.push(`the bus set for ${date} is short: ${rows} rows over ${held.size} origins against ${widestRows} rows over ${againstOrigins}; ${missing.length} origin(s) did not come back${missing.length ? `: ${missing.join(', ')}` : ''}`)

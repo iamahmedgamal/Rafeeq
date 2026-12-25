@@ -60,3 +60,49 @@ test('the morning message measures against the same reference as the flag', () =
   assert.match(problems[0], /670 rows over 89 origins against 1424 rows/)
   assert.match(problems[0], /2026-12-24/)
 })
+
+// 25 Dec 2026 (main): the floor was `min(reference.assets, wanted.length)` - and `wanted` counts OPERATORS (four), so
+// the floor collapsed to 4 and the 90% row share became the only protection in production. These two cases drive the
+// production path (`markBusDayComplete`, not `markDaysComplete` with its defaults) and move the share itself, so a
+// guard that is dead shows up as a test that passes when it should fail.
+import { markBusDayComplete } from '../scripts/transport-fetch.mjs'
+import { COMPLETE_SHARE } from '../scripts/dayBaseline.mjs'
+
+const operators = ['Go Bus', 'Blue Bus', 'High Jet', 'Super Jet (Arab Union for Land Transport)']
+const busDay = (perOperator) => {
+  const origins = []
+  for (const [operator, count] of Object.entries(perOperator)) for (let i = 0; i < count; i++) origins.push({ operator, origin: `${operator}-${i}`, rows: 10 })
+  return { total: origins.length * 10, origins }
+}
+
+test('the asset floor is the reference assets, not the number of operators', () => {
+  // A baseline of 100 origins over four operators, then a day that kept every row but lost 40 origins: the row share
+  // alone would pass it, the floor must not.
+  const baseline = { rows: 1000, assets: 100, day: '2026-12-24', origins: Array.from({ length: 100 }, (_, i) => `o${i}`), operators: { 'Go Bus': 40, 'Blue Bus': 40, 'High Jet': 10, 'Super Jet (Arab Union for Land Transport)': 10 } }
+  const sets = { '2026-12-25': busDay({ 'Go Bus': 40, 'Blue Bus': 20, 'High Jet': 10, 'Super Jet (Arab Union for Land Transport)': 10 }) }
+  // The rows are 95% of the baseline - the share alone would pass this day. Only the asset floor can refuse it.
+  sets['2026-12-25'].total = 950
+  markBusDayComplete(sets, operators, baseline)
+  assert.equal(sets['2026-12-25'].complete, false, '60 origins cleared the floor of 100 assets')
+})
+
+test('the share decides, and it sits exactly where it says it does', () => {
+  const baseline = { rows: 1000, assets: 100, day: '2026-12-24', origins: Array.from({ length: 100 }, (_, i) => `o${i}`), operators: { 'Go Bus': 100 } }
+  const at = fraction => {
+    const sets = { '2026-12-25': busDay({ 'Go Bus': 100 }) }
+    sets['2026-12-25'].total = Math.round(1000 * fraction)
+    markBusDayComplete(sets, ['Go Bus'], baseline)
+    return sets['2026-12-25'].complete
+  }
+  assert.equal(at(COMPLETE_SHARE - 0.05), false, 'a day under the share passed')
+  assert.equal(at(COMPLETE_SHARE + 0.05), true, 'a day over the share was refused')
+})
+
+test('the message names the origins that did not come back', () => {
+  const baseline = { rows: 1000, assets: 3, day: '2026-12-24', origins: ['دهب', 'الرويسات', 'الأقصر'], operators: { 'Go Bus': 3 } }
+  const sets = { '2026-12-25': { total: 10, complete: false, origins: [{ operator: 'Go Bus', origin: 'دهب', rows: 10 }] } }
+  const problems = busCompletenessProblems(sets, { require: true, baseline })
+  assert.match(problems[0], /الرويسات/)
+  assert.match(problems[0], /الأقصر/)
+  assert.doesNotMatch(problems[0], /0 origin\(s\) did not come back/)
+})
