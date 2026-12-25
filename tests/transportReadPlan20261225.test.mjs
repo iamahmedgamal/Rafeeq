@@ -28,8 +28,8 @@ test('a full day is not re-read, and the extras are capped at two, newest first'
   assert.deepEqual(planned, ['2026-12-27', '2026-12-26', '2026-12-24'], 'the newest short days first, the full one skipped')
 })
 
-test('with no stored baseline the floor is 100 origins, not the widest day in a two-day window', () => {
-  assert.equal(BUS_ASSETS_FLOOR, 100)
+test('with no stored baseline the floor is the station network (123), not the widest day in a two-day window', () => {
+  assert.equal(BUS_ASSETS_FLOOR, 123)
   const idx = index({ '2026-12-25': day(89), '2026-12-26': day(66) })
   // 89 was the widest day in the window, and it is still short: the plan re-reads both.
   assert.deepEqual(planReadDays({ tomorrow: '2026-12-27', index: idx }), ['2026-12-27', '2026-12-26', '2026-12-25'])

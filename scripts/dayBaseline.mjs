@@ -14,11 +14,12 @@ export const COMPLETE_SHARE = 0.9
 
 export const BASELINE_KEY = { buses: 'busesBaseline', trains: 'trainsBaseline' }
 
-// The floor the bus side falls back to when the index carries no baseline at all. 100 is the number of origins a full
-// read has produced every time it has been measured (24 Dec 2026: 1,424 rows over 100 origins), and the window holds
-// two days - so "the widest day in the window" was 89 origins on 25 Dec and would have called a day complete that was
-// missing eleven. A floor is a weaker reference than a stored baseline and it is replaced by one on the next write.
-export const BUS_ASSETS_FLOOR = 100
+// The floor the bus side falls back to when the index carries no baseline at all: the size of the SELLABLE STATION
+// NETWORK, not the widest day ever read. 25 Dec 2026 (main, from the operators' own sources): Go Bus publishes 57
+// stations, Super Jet 56, High Jet 7 and Blue Bus 3 - 123 in all - while the best day the index ever held was 100
+// origins. A baseline seeded from a day would therefore be a sample, and every day under it would read incomplete for
+// ever. A stored baseline replaces this on the next write.
+export const BUS_ASSETS_FLOOR = 123
 
 export function baselineOf(index, kind) {
   const stored = index?.meta?.[BASELINE_KEY[kind]]
