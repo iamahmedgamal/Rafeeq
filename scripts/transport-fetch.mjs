@@ -378,6 +378,19 @@ async function getJson(url, tokenEnv) {
 class Refused extends Error {}
 
 /**
+ * A source that answered, but not for every station pair it asked about. Distinct from Refused: the operator did not
+ * shut us out, so the rest of the day is still worth reading and the other operators still run - but the day is not
+ * complete and the run must not report success for it. The message names the pairs, because "26 pairs did not answer"
+ * with no names is a number nobody can act on (25 Dec 2026: 26 Go Bus origins came back empty and the step exited 0).
+ */
+class Unanswered extends Error {
+  constructor(message, pairs = []) {
+    super(message)
+    this.pairs = pairs
+  }
+}
+
+/**
  * A seat count from an answer, or null when the answer did not send one. `Number(null)` is 0 and `Number("")` is 0,
  * so a plain `Number.isFinite(Number(x))` turns "no number" into "zero seats left" - a zero read as fact.
  * A real 0 from the source stays 0: it means the operator reports no chair left on that departure, which is a fact
@@ -512,7 +525,7 @@ export function gobusStations(net) {
   return [...new Map(stations.map((s) => [s.id, s])).values()];
 }
 
-async function fetchGoBus(date, budget, onProgress = null) {
+export async function fetchGoBus(date, budget, onProgress = null) {
   const src = SOURCES.gobus;
   const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
   if (!net.ok || !net.json) throw new Error(`gobus network: no usable answer (HTTP ${net.status})`);
@@ -522,19 +535,13 @@ async function fetchGoBus(date, budget, onProgress = null) {
   const fromStations = uniq.filter((s) => s.from);
   const toStations = uniq.filter((s) => s.to);
   const rows = [];
+  const unanswered = [];
   let done = 0;
-  for (const a of fromStations) {
-    for (const b of toStations) {
-      if (a.id === b.id) continue;
-      if (budget && done >= budget) break;
-      const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips");
-      done += 1;
-      await sleep(PACE_MS);
-      if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
-      const trips = extractGoBusTrips(r.json);
-      if (!trips.length) continue;
-      for (const t of trips) {
-        rows.push({
+  const takeRows = (a, b, json) => {
+    const trips = extractGoBusTrips(json);
+    if (!trips.length) return 0;
+    for (const t of trips) {
+      rows.push({
           id: `gobus-${a.id}-${b.id}-${date}-${t.className || "class"}`.replace(/\s+/g, ""),
           operator: src.name,
           origin: a.nameEn,
@@ -550,8 +557,41 @@ async function fetchGoBus(date, budget, onProgress = null) {
           priceFetchedAt: READ_AT,
           sourceUrl: src.trips(a.id, b.id, date),
         });
-      }
     }
+    return trips.length;
+  };
+  const ask = async (a, b) => {
+    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips");
+    done += 1;
+    await sleep(PACE_MS);
+    if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
+    return r;
+  };
+  for (const a of fromStations) {
+    for (const b of toStations) {
+      if (a.id === b.id) continue;
+      if (budget && done >= budget) break;
+      const r = await ask(a, b);
+      // A pair that did not answer is not a pair with no trips. It is counted here and retried once below; what is
+      // still missing after that ends the run with a failure that names it.
+      if (!r.ok) { unanswered.push({ a, b, status: r.status, error: r.error || "" }); continue; }
+      takeRows(a, b, r.json);
+    }
+  }
+  if (unanswered.length) {
+    const retry = [];
+    for (const miss of unanswered) {
+      const r = await ask(miss.a, miss.b);
+      if (r.ok) takeRows(miss.a, miss.b, r.json);
+      else retry.push({ ...miss, status: r.status, error: r.error || "" });
+    }
+    unanswered.length = 0;
+    unanswered.push(...retry);
+  }
+  if (unanswered.length) {
+    const named = unanswered.slice(0, 20).map((m) => `${m.a.nameAr}→${m.b.nameAr} (HTTP ${m.status}${m.error ? `, ${m.error}` : ""})`);
+    const more = unanswered.length > named.length ? ` و${unanswered.length - named.length} غيرها` : "";
+    throw new Unanswered(`gobus: ${unanswered.length} من ${done} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered);
   }
   return { rows, coverage: null };
 }
@@ -1267,6 +1307,8 @@ async function main() {
   // The first refusal ends the whole run: no retry, no next operator, no trains. Losing one source is bad; getting the
   // reader blocked for the rest of the day is worse, and a day read as a sample is still a day we can read again.
   let stopped = null;
+  // Sources that answered only part of their pairs; the run ends failed if this is not empty.
+  const unanswered = [];
   const collected = [];
 
   /** Write everything read so far, in both shapes. Called after every operator: a run killed at the sixth hour keeps
@@ -1408,7 +1450,11 @@ async function main() {
       // the shortfall rather than pretending the source had nothing.
       const read = collected.find((c) => c.key === key)
       report.sources[key] = { rows: read ? read.rows.length : 0, refused: err instanceof Refused, error: String(err.message || err) };
+      if (err instanceof Unanswered) report.sources[key].unanswered = err.pairs.length;
       if (read && read.rows.length) await flush(key);
+      // An unanswered pair does not stop the other operators - the day is still worth as much as it can get - but it
+      // is remembered here so the job ends failed instead of reporting a short day as a finished one.
+      if (err instanceof Unanswered) unanswered.push({ source: key, error: String(err.message || err) });
       if (err instanceof Refused) {
         stopped = { source: key, error: String(err.message || err) };
         break;
@@ -1453,7 +1499,13 @@ async function main() {
   }
   console.log(JSON.stringify(report, null, 2));
   // A stopped run is a failed run: the job must not report success for a day it read half of.
-  if (stopped) process.exitCode = 1;
+  if (stopped) process.exitCode = 1
+  // Same rule for a source that answered only part of its pairs: the rows that did come back are published, and the
+  // run still ends red with the names in the log.
+  if (unanswered.length) {
+    for (const u of unanswered) console.error(`::error::${u.source} answered only part of its station pairs: ${u.error}`)
+    process.exitCode = 1
+  };
 }
 
 // Run only when executed, so a test can import the pure parts above without starting a network read.
