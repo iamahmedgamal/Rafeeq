@@ -18,7 +18,7 @@ export function nameList(list, cap = 12) {
 }
 
 // One call per mirror test: each direction is its own assertion, so a failure says which side is behind and by which keys.
-export function assertMirror(assert, pairs, dict, { nativeOnlyAllowed = new Set(), webOnlyAllowed = new Set() } = {}) {
+export function assertMirror(assert, pairs, dict, { nativeOnlyAllowed = new Set(), webOnlyAllowed = new Set(), valueDriftAllowed = new Set() } = {}) {
   const drift = mirrorDrift(pairs, dict)
   // A string only a web screen uses is not a native gap: the screens behind it (ProGate, RewardsCenter, the community
   // suggestions) have no counterpart in the app, and `native-english-coverage.py --check` reports zero missing lookups
@@ -33,7 +33,16 @@ export function assertMirror(assert, pairs, dict, { nativeOnlyAllowed = new Set(
   const unexpectedNative = drift.missingInWeb.filter(key => !nativeOnlyAllowed.has(key))
   assert.deepEqual(unexpectedNative, [],
     `the native side has ${unexpectedNative.length} key(s) the web dictionary does not: ${nameList(unexpectedNative)}`)
-  assert.deepEqual(drift.valueDrift, [],
-    `${drift.valueDrift.length} shared key(s) carry different English: ${nameList(drift.valueDrift)}`)
+  // 25 Dec 2026 (main): the web follows the app's RELEASE branch, and a branch is ahead of native main by definition.
+  // The exception is named per key, never by count, so any other drift still fails. It also deletes itself: the day
+  // the app carries the web's English, this fails and asks for the exception to be removed, so it cannot outlive the
+  // reason it was written for.
+  const unexpectedDrift = drift.valueDrift.filter(key => !valueDriftAllowed.has(key))
+  assert.deepEqual(unexpectedDrift, [],
+    `${unexpectedDrift.length} shared key(s) carry different English: ${nameList(unexpectedDrift)}`)
+  const nativeMap = new Map(pairs)
+  const caughtUp = [...valueDriftAllowed].filter(key => !nativeMap.has(key) || nativeMap.get(key) === dict[key])
+  assert.deepEqual(caughtUp, [],
+    `remove the exception - the app carries the web's English now: ${nameList(caughtUp)}`)
   return drift
 }
