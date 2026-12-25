@@ -3,6 +3,7 @@
 // because the refusal travelled up as text. api/account.js now sends `code` beside `error`: the code is what this
 // map translates, and the old text stays only for builds already installed on a phone, which read `error` raw.
 const TEXTS = {
+  unavailable: { ar: 'الخدمة مش متاحة دلوقتي. جرّب تاني بعد شوية.', en: 'The service is unavailable right now. Try again shortly.' },
   service_unavailable: { ar: 'الخدمة غير متاحة على هذا الخادم', en: 'The service is not available on this server' },
   sign_in_required: { ar: 'لازم تسجيل الدخول الأول', en: 'Sign in first' },
   unknown_action: { ar: 'الطلب مش معروف', en: 'Unknown request' },
