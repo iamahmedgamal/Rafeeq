@@ -109,5 +109,9 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
     .map(m => [unesc(m[1]), unesc(m[2])])
     // A count is not a guard: the two dictionaries are compared entry by entry, in both directions, and a missing
   // key is named (23 Dec 2026).
-  assertMirror(assert, pairs, EN_WORSHIP_CHROME)
+  // 25 Dec 2026 (main's decision): the web carries the English of the app's RELEASE branch
+  // (build-482/transit-icons), and native main is still on the old line. Named per key, and this fails once
+  // native main carries the same English, so the exception is deleted the day the branch merges.
+  const RELEASE_BRANCH_DRIFT = new Set(['{done} من {total} {unit}', 'بعد {hours}{minutes}د'])
+  assertMirror(assert, pairs, EN_WORSHIP_CHROME, { valueDriftAllowed: RELEASE_BRANCH_DRIFT })
 })
