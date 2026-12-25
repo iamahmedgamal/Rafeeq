@@ -1,128 +1,128 @@
 [
  {
-  "id": "gobus-378-98-2026-12-26-GoMini",
+  "id": "gobus-202-8-2026-12-26-GoMini",
   "operator": "Go Bus",
-  "origin": "بورسعيد وسط البلد",
-  "destination": "السادس من اكتوبر",
-  "originAr": "بورسعيد وسط البلد",
-  "destinationAr": "السادس من اكتوبر",
+  "origin": "سوما باي",
+  "destination": "عبد المنعم رياض",
+  "originAr": "سوما باي",
+  "destinationAr": "عبد المنعم رياض",
   "stopsAr": [
-   "بورسعيد وسط البلد",
-   "السادس من اكتوبر"
+   "سوما باي",
+   "عبد المنعم رياض"
   ],
   "serviceClass": "gomini",
-  "earliestDeparture": "05:15",
+  "earliestDeparture": "13:30",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=378&to=98&tripDate=26/12/2026",
-  "startFrom": 300,
-  "departureCount": 11,
-  "seatsAvailable": 9
- },
- {
-  "id": "gobus-378-1-2026-12-26-GoMini",
-  "operator": "Go Bus",
-  "origin": "بورسعيد وسط البلد",
-  "destination": "الغردقة",
-  "originAr": "بورسعيد وسط البلد",
-  "destinationAr": "الغردقة",
-  "stopsAr": [
-   "بورسعيد وسط البلد",
-   "الغردقة"
-  ],
-  "serviceClass": "gomini",
-  "earliestDeparture": "02:00",
-  "priceTravelDate": "2026-12-26",
-  "priceFetchedAt": "2026-12-25",
-  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=378&to=1&tripDate=26/12/2026",
-  "startFrom": 830,
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=202&to=8&tripDate=26/12/2026",
+  "startFrom": 770,
   "departureCount": 1,
-  "seatsAvailable": 12
+  "seatsAvailable": 11
  },
  {
-  "id": "gobus-378-51-2026-12-26-GoMini",
+  "id": "gobus-202-8-2026-12-26-SuperGoD",
   "operator": "Go Bus",
-  "origin": "بورسعيد وسط البلد",
-  "destination": "محطة جوباص شرم",
-  "originAr": "بورسعيد وسط البلد",
-  "destinationAr": "محطة جوباص شرم",
+  "origin": "سوما باي",
+  "destination": "عبد المنعم رياض",
+  "originAr": "سوما باي",
+  "destinationAr": "عبد المنعم رياض",
   "stopsAr": [
-   "بورسعيد وسط البلد",
-   "محطة جوباص شرم"
+   "سوما باي",
+   "عبد المنعم رياض"
   ],
-  "serviceClass": "gomini",
-  "earliestDeparture": "01:45",
+  "serviceClass": "supergod",
+  "earliestDeparture": "14:00",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=378&to=51&tripDate=26/12/2026",
-  "startFrom": 830,
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=202&to=8&tripDate=26/12/2026",
+  "startFrom": 800,
   "departureCount": 1,
-  "seatsAvailable": 10
+  "seatsAvailable": 44
  },
  {
-  "id": "gobus-378-59-2026-12-26-GoMini",
+  "id": "gobus-202-87-2026-12-26-SuperGoD",
   "operator": "Go Bus",
-  "origin": "بورسعيد وسط البلد",
-  "destination": "عرب سات - نبق",
-  "originAr": "بورسعيد وسط البلد",
-  "destinationAr": "عرب سات - نبق",
+  "origin": "سوما باي",
+  "destination": "التجمع الخامس",
+  "originAr": "سوما باي",
+  "destinationAr": "التجمع الخامس",
   "stopsAr": [
-   "بورسعيد وسط البلد",
-   "عرب سات - نبق"
+   "سوما باي",
+   "التجمع الخامس"
   ],
-  "serviceClass": "gomini",
-  "earliestDeparture": "01:45",
+  "serviceClass": "supergod",
+  "earliestDeparture": "14:00",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=378&to=59&tripDate=26/12/2026",
-  "startFrom": 830,
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=202&to=87&tripDate=26/12/2026",
+  "startFrom": 800,
   "departureCount": 1,
-  "seatsAvailable": 10
+  "seatsAvailable": 44
  },
  {
-  "id": "gobus-378-64-2026-12-26-GoMini",
+  "id": "gobus-202-27-2026-12-26-GoMini",
   "operator": "Go Bus",
-  "origin": "بورسعيد وسط البلد",
-  "destination": "سيدي جابر _ سموحة",
-  "originAr": "بورسعيد وسط البلد",
-  "destinationAr": "سيدي جابر _ سموحة",
+  "origin": "سوما باي",
+  "destination": "محطة مدينه نصر",
+  "originAr": "سوما باي",
+  "destinationAr": "محطة مدينه نصر",
   "stopsAr": [
-   "بورسعيد وسط البلد",
-   "سيدي جابر _ سموحة"
+   "سوما باي",
+   "محطة مدينه نصر"
   ],
   "serviceClass": "gomini",
-  "earliestDeparture": "06:00",
+  "earliestDeparture": "13:30",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=378&to=64&tripDate=26/12/2026",
-  "startFrom": 330,
-  "departureCount": 3,
-  "seatsAvailable": 7
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=202&to=27&tripDate=26/12/2026",
+  "startFrom": 770,
+  "departureCount": 1,
+  "seatsAvailable": 11
  },
  {
-  "id": "gobus-378-145-2026-12-26-GoMini",
+  "id": "gobus-202-27-2026-12-26-SuperGoD",
   "operator": "Go Bus",
-  "origin": "بورسعيد وسط البلد",
-  "destination": "ميامى",
-  "originAr": "بورسعيد وسط البلد",
-  "destinationAr": "ميامى",
+  "origin": "سوما باي",
+  "destination": "محطة مدينه نصر",
+  "originAr": "سوما باي",
+  "destinationAr": "محطة مدينه نصر",
   "stopsAr": [
-   "بورسعيد وسط البلد",
-   "ميامى"
+   "سوما باي",
+   "محطة مدينه نصر"
   ],
-  "serviceClass": "gomini",
-  "earliestDeparture": "06:00",
+  "serviceClass": "supergod",
+  "earliestDeparture": "14:00",
   "priceTravelDate": "2026-12-26",
   "priceFetchedAt": "2026-12-25",
   "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
-  "sourceUrl": "https://go-bus.com/api/getTrips?from=378&to=145&tripDate=26/12/2026",
-  "startFrom": 330,
-  "departureCount": 3,
-  "seatsAvailable": 7
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=202&to=27&tripDate=26/12/2026",
+  "startFrom": 800,
+  "departureCount": 1,
+  "seatsAvailable": 44
+ },
+ {
+  "id": "gobus-202-43-2026-12-26-GoMini",
+  "operator": "Go Bus",
+  "origin": "سوما باي",
+  "destination": "مدينتي",
+  "originAr": "سوما باي",
+  "destinationAr": "مدينتي",
+  "stopsAr": [
+   "سوما باي",
+   "مدينتي"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "13:30",
+  "priceTravelDate": "2026-12-26",
+  "priceFetchedAt": "2026-12-25",
+  "priceFetchedAtIso": "2026-12-25T03:54:18.545Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=202&to=43&tripDate=26/12/2026",
+  "startFrom": 770,
+  "departureCount": 1,
+  "seatsAvailable": 11
  }
 ]
