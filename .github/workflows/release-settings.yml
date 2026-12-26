@@ -1,0 +1,101 @@
+name: release-settings
+
+# Writes the six fields /api/account?action=app_update serves into settings/app, from the release
+# receipt that already sits beside the APK (26 Dec 2026).
+#
+# The receipt in iamahmedgamal/Rafeeq-eg is what the app reads to learn a release exists, and
+# settings/app is what decides how it is presented. Those two are written by different hands, and a
+# native release that published its APK without this step left every phone on the old build with
+# nothing telling it the new one was there. One dispatch, one release: the receipt is the input, so
+# the numbers cannot disagree with the file the phones download.
+#
+# It reads the published receipt, refuses one the app would refuse, fetches the APK link for real,
+# then writes settings/app with an audit row. Dispatch only; it publishes no bytes.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version as tagged on Rafeeq-eg (v<version>)'
+        type: string
+        required: true
+      update_mode:
+        description: 'How the app presents the update'
+        type: choice
+        options: [mandatory, optional, silent]
+        default: mandatory
+      floor:
+        description: 'minSupportedBuild (0 until the Play build catches up)'
+        type: string
+        default: '0'
+
+permissions:
+  contents: read
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Read the published receipt and prove the app would accept it
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v${VERSION}/android-release.json"
+          curl -fsSL --max-time 30 "$url" -o "$RUNNER_TEMP/android-release.json"
+          cat "$RUNNER_TEMP/android-release.json"
+          echo
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            import { releaseManifestProblems, apkLinkProblem } from './scripts/android-release-manifest.mjs'
+            const m = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/android-release.json', 'utf8'))
+            const problems = releaseManifestProblems(m, { version: process.env.VERSION, size: m.size, repo: 'iamahmedgamal/Rafeeq-eg' })
+            if (problems.length) {
+              console.error('::error::the published receipt is not a release the app would accept: ' + problems.join(', '))
+              process.exit(1)
+            }
+            const link = await apkLinkProblem(m)
+            if (link) {
+              console.error('::error::the APK link does not serve the receipt bytes (' + link + '), so nothing was written')
+              process.exit(1)
+            }
+            console.log('receipt accepted: build ' + m.build + ', ' + m.size + ' bytes, link serves them')
+          "
+
+      - name: Write settings/app
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          UPDATE_MODE: ${{ inputs.update_mode }}
+          MIN_SUPPORTED_BUILD: ${{ inputs.floor }}
+        run: node scripts/write-release-settings.mjs "$RUNNER_TEMP/android-release.json" iamahmedgamal/Rafeeq-eg
+
+      # The write is not the answer; the answer is what the endpoint serves. Polled, because the read is cached for
+      # sixty seconds and a first read right after the write can still be the old document.
+      - name: Read back what the endpoint serves
+        env:
+          MODE: ${{ inputs.update_mode }}
+        run: |
+          set -euo pipefail
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            const want = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/android-release.json', 'utf8'))
+            const mode = process.env.MODE
+            for (let i = 0; i < 6; i++) {
+              const r = await fetch('https://rafeeq-eg.pages.dev/api/account?action=app_update&v=' + Date.now() + i)
+              const body = await r.text()
+              console.log(body)
+              let j = null
+              try { j = JSON.parse(body) } catch {}
+              if (j && j.release && j.release.build === want.build && j.release.apkSha256 === want.apkSha256 && j.updateMode === mode) {
+                console.log('app_update serves build ' + j.release.build + ' with mode ' + j.updateMode + ' and the receipt digest')
+                process.exit(0)
+              }
+              await new Promise(r => setTimeout(r, 15000))
+            }
+            console.error('::error::app_update did not answer with the fields that were written')
+            process.exit(1)
+          "
