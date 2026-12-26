@@ -376,5 +376,236 @@
   "startFrom": 430,
   "departureCount": 1,
   "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-87-606-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "مكتب الأحياء",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "مكتب الأحياء",
+  "stopsAr": [
+   "التجمع الخامس",
+   "مكتب الأحياء"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "04:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=606&tripDate=27/12/2026",
+  "startFrom": 850,
+  "departureCount": 2,
+  "seatsAvailable": 24
+ },
+ {
+  "id": "gobus-87-3-2026-12-27-Royal",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "الرويسات",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "الرويسات",
+  "stopsAr": [
+   "التجمع الخامس",
+   "الرويسات"
+  ],
+  "serviceClass": "royal",
+  "earliestDeparture": "03:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=3&tripDate=27/12/2026",
+  "startFrom": 1000,
+  "departureCount": 1,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-87-3-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "الرويسات",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "الرويسات",
+  "stopsAr": [
+   "التجمع الخامس",
+   "الرويسات"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "04:01",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=3&tripDate=27/12/2026",
+  "startFrom": 900,
+  "departureCount": 1,
+  "seatsAvailable": 19
+ },
+ {
+  "id": "gobus-87-3-2026-12-27-AeroFirstClass",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "الرويسات",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "الرويسات",
+  "stopsAr": [
+   "التجمع الخامس",
+   "الرويسات"
+  ],
+  "serviceClass": "aerofirstclass",
+  "earliestDeparture": "06:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=3&tripDate=27/12/2026",
+  "startFrom": 1000,
+  "departureCount": 1,
+  "seatsAvailable": 22
+ },
+ {
+  "id": "gobus-87-51-2026-12-27-Royal",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "محطة جوباص شرم",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "التجمع الخامس",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "royal",
+  "earliestDeparture": "03:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=51&tripDate=27/12/2026",
+  "startFrom": 1000,
+  "departureCount": 1,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-87-51-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "محطة جوباص شرم",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "التجمع الخامس",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "04:01",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=51&tripDate=27/12/2026",
+  "startFrom": 900,
+  "departureCount": 1,
+  "seatsAvailable": 19
+ },
+ {
+  "id": "gobus-87-51-2026-12-27-AeroFirstClass",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "محطة جوباص شرم",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "التجمع الخامس",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "aerofirstclass",
+  "earliestDeparture": "06:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=51&tripDate=27/12/2026",
+  "startFrom": 1000,
+  "departureCount": 1,
+  "seatsAvailable": 22
+ },
+ {
+  "id": "gobus-87-51-2026-12-27-BusinessClassDD",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "محطة جوباص شرم",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "التجمع الخامس",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "14:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=51&tripDate=27/12/2026",
+  "startFrom": 750,
+  "departureCount": 1,
+  "seatsAvailable": 46
+ },
+ {
+  "id": "gobus-87-21-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "مكادى",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "مكادى",
+  "stopsAr": [
+   "التجمع الخامس",
+   "مكادى"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "03:15",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=21&tripDate=27/12/2026",
+  "startFrom": 660,
+  "departureCount": 1,
+  "seatsAvailable": 28
+ },
+ {
+  "id": "gobus-87-197-2026-12-27-GoMini-Tawfeer",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "مطارما باي_ راس سدر",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "مطارما باي_ راس سدر",
+  "stopsAr": [
+   "التجمع الخامس",
+   "مطارما باي_ راس سدر"
+  ],
+  "serviceClass": "gomini-tawfeer",
+  "earliestDeparture": "09:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=197&tripDate=27/12/2026",
+  "startFrom": 455,
+  "departureCount": 1,
+  "seatsAvailable": 6
+ },
+ {
+  "id": "gobus-87-366-2026-12-27-GoMini-Tawfeer",
+  "operator": "Go Bus",
+  "origin": "التجمع الخامس",
+  "destination": "تافيرا_ راس سدر",
+  "originAr": "التجمع الخامس",
+  "destinationAr": "تافيرا_ راس سدر",
+  "stopsAr": [
+   "التجمع الخامس",
+   "تافيرا_ راس سدر"
+  ],
+  "serviceClass": "gomini-tawfeer",
+  "earliestDeparture": "09:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=87&to=366&tripDate=27/12/2026",
+  "startFrom": 470,
+  "departureCount": 1,
+  "seatsAvailable": 6
  }
 ]

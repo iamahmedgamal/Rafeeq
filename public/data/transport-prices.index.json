@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 721,
-     "total": 721,
+     "rows": 791,
+     "total": 791,
      "origins": [
       {
        "origin": "qulalli",
@@ -1098,23 +1098,23 @@
       {
        "origin": "عبد المنعم رياض",
        "file": "bus-1227-go-bus-01.json",
-       "rows": 38,
+       "rows": 54,
        "operator": "Go Bus",
-       "sha256": "a16826d03013e480f734b678a1d984c575eb9b8a9be397e1e72305d245773d37"
+       "sha256": "19d728509d7e410ad8b469986569e18a8718c524db98461ad22e9bdd87748c90"
       },
       {
        "origin": "الجيزة",
        "file": "bus-1227-go-bus-02.json",
-       "rows": 12,
+       "rows": 28,
        "operator": "Go Bus",
-       "sha256": "46216f520f2eb784cbf264d29ed2ca6377175ab912e884f3787fd3f22080ed62"
+       "sha256": "709f4daf36cbbcec893df50490a668d8abed35d68a0f8f81d2cba671386d0b65"
       },
       {
        "origin": "التجمع الخامس",
        "file": "bus-1227-go-bus-03.json",
-       "rows": 18,
+       "rows": 29,
        "operator": "Go Bus",
-       "sha256": "c8a6bd810f30875febd738ded5eda0628af0459622da29d8d7f0b09c1e6eac1d"
+       "sha256": "90b0f39b2ee1708b36a5dc98db971fe7a3683877919a359a1a4d63dee9b5ccd8"
       },
       {
        "origin": "محطة مدينه نصر",
@@ -1360,6 +1360,20 @@
        "rows": 7,
        "operator": "Go Bus",
        "sha256": "465d2becf023dd25e5d720ec72d47a8eb2d5769d5ea6a7f6e1f6d73c46c374c3"
+      },
+      {
+       "origin": "بورسعيد",
+       "file": "bus-1227-go-bus-39.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "ecf8242609b3b774956995bc3c6927373a51749541d28b651820935d7b803308"
+      },
+      {
+       "origin": "قرية الجونة",
+       "file": "bus-1227-go-bus-40.json",
+       "rows": 26,
+       "operator": "Go Bus",
+       "sha256": "0258ac57245df5a9a414d44ea76da60c09619b8d093ac25312f7ea76fed8de73"
       }
      ]
     }
@@ -1982,7 +1996,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 295,
+     "rows": 365,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2949,7 +2963,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1560,
+  "total": 1630,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3674,8 +3688,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 721,
-    "total": 721,
+    "rows": 791,
+    "total": 791,
     "origins": [
      {
       "origin": "qulalli",
@@ -4016,23 +4030,23 @@
      {
       "origin": "عبد المنعم رياض",
       "file": "bus-1227-go-bus-01.json",
-      "rows": 38,
+      "rows": 54,
       "operator": "Go Bus",
-      "sha256": "a16826d03013e480f734b678a1d984c575eb9b8a9be397e1e72305d245773d37"
+      "sha256": "19d728509d7e410ad8b469986569e18a8718c524db98461ad22e9bdd87748c90"
      },
      {
       "origin": "الجيزة",
       "file": "bus-1227-go-bus-02.json",
-      "rows": 12,
+      "rows": 28,
       "operator": "Go Bus",
-      "sha256": "46216f520f2eb784cbf264d29ed2ca6377175ab912e884f3787fd3f22080ed62"
+      "sha256": "709f4daf36cbbcec893df50490a668d8abed35d68a0f8f81d2cba671386d0b65"
      },
      {
       "origin": "التجمع الخامس",
       "file": "bus-1227-go-bus-03.json",
-      "rows": 18,
+      "rows": 29,
       "operator": "Go Bus",
-      "sha256": "c8a6bd810f30875febd738ded5eda0628af0459622da29d8d7f0b09c1e6eac1d"
+      "sha256": "90b0f39b2ee1708b36a5dc98db971fe7a3683877919a359a1a4d63dee9b5ccd8"
      },
      {
       "origin": "محطة مدينه نصر",
@@ -4278,6 +4292,20 @@
       "rows": 7,
       "operator": "Go Bus",
       "sha256": "465d2becf023dd25e5d720ec72d47a8eb2d5769d5ea6a7f6e1f6d73c46c374c3"
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-1227-go-bus-39.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "ecf8242609b3b774956995bc3c6927373a51749541d28b651820935d7b803308"
+     },
+     {
+      "origin": "قرية الجونة",
+      "file": "bus-1227-go-bus-40.json",
+      "rows": 26,
+      "operator": "Go Bus",
+      "sha256": "0258ac57245df5a9a414d44ea76da60c09619b8d093ac25312f7ea76fed8de73"
      }
     ]
    }

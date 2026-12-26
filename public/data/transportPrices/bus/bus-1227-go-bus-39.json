@@ -1,0 +1,23 @@
+[
+ {
+  "id": "gobus-78-98-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "بورسعيد",
+  "destination": "السادس من اكتوبر",
+  "originAr": "بورسعيد",
+  "destinationAr": "السادس من اكتوبر",
+  "stopsAr": [
+   "بورسعيد",
+   "السادس من اكتوبر"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "07:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=78&to=98&tripDate=27/12/2026",
+  "startFrom": 250,
+  "departureCount": 3,
+  "seatsAvailable": 38
+ }
+]

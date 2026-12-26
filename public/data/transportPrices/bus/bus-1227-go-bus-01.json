@@ -796,5 +796,341 @@
   "startFrom": 850,
   "departureCount": 2,
   "seatsAvailable": 22
+ },
+ {
+  "id": "gobus-8-51-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محطة جوباص شرم",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "00:35",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=51&tripDate=27/12/2026",
+  "startFrom": 900,
+  "departureCount": 3,
+  "seatsAvailable": 12
+ },
+ {
+  "id": "gobus-8-51-2026-12-27-Royal",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محطة جوباص شرم",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "royal",
+  "earliestDeparture": "01:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=51&tripDate=27/12/2026",
+  "startFrom": 1000,
+  "departureCount": 1,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-8-51-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محطة جوباص شرم",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "03:05",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=51&tripDate=27/12/2026",
+  "startFrom": 550,
+  "departureCount": 7,
+  "seatsAvailable": 41
+ },
+ {
+  "id": "gobus-8-51-2026-12-27-AeroFirstClass",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محطة جوباص شرم",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "aerofirstclass",
+  "earliestDeparture": "04:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=51&tripDate=27/12/2026",
+  "startFrom": 1000,
+  "departureCount": 1,
+  "seatsAvailable": 22
+ },
+ {
+  "id": "gobus-8-51-2026-12-27-BusinessClassDD",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محطة جوباص شرم",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "13:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=51&tripDate=27/12/2026",
+  "startFrom": 750,
+  "departureCount": 2,
+  "seatsAvailable": 46
+ },
+ {
+  "id": "gobus-8-59-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "عرب سات - نبق",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "عرب سات - نبق",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "عرب سات - نبق"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "00:15",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=59&tripDate=27/12/2026",
+  "startFrom": 735,
+  "departureCount": 7,
+  "seatsAvailable": 6
+ },
+ {
+  "id": "gobus-8-59-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "عرب سات - نبق",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "عرب سات - نبق",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "عرب سات - نبق"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "03:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=59&tripDate=27/12/2026",
+  "startFrom": 730,
+  "departureCount": 3,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-8-59-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "عرب سات - نبق",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "عرب سات - نبق",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "عرب سات - نبق"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "05:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=59&tripDate=27/12/2026",
+  "startFrom": 720,
+  "departureCount": 2,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-8-64-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "سيدي جابر _ سموحة",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "سيدي جابر _ سموحة",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "سيدي جابر _ سموحة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "02:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=64&tripDate=27/12/2026",
+  "startFrom": 390,
+  "departureCount": 7,
+  "seatsAvailable": 10
+ },
+ {
+  "id": "gobus-8-64-2026-12-27-GoMini-Tawfeer",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "سيدي جابر _ سموحة",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "سيدي جابر _ سموحة",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "سيدي جابر _ سموحة"
+  ],
+  "serviceClass": "gomini-tawfeer",
+  "earliestDeparture": "08:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=64&tripDate=27/12/2026",
+  "startFrom": 380,
+  "departureCount": 2,
+  "seatsAvailable": 9
+ },
+ {
+  "id": "gobus-8-18-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محرم بك",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محرم بك"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "00:50",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=18&tripDate=27/12/2026",
+  "startFrom": 260,
+  "departureCount": 2,
+  "seatsAvailable": 42
+ },
+ {
+  "id": "gobus-8-18-2026-12-27-BusinessClassDD",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محرم بك",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محرم بك"
+  ],
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "04:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=18&tripDate=27/12/2026",
+  "startFrom": 350,
+  "departureCount": 1,
+  "seatsAvailable": 42
+ },
+ {
+  "id": "gobus-8-18-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محرم بك",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محرم بك"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "06:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=18&tripDate=27/12/2026",
+  "startFrom": 375,
+  "departureCount": 2,
+  "seatsAvailable": 27
+ },
+ {
+  "id": "gobus-8-18-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "محرم بك",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "محرم بك"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "09:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=18&tripDate=27/12/2026",
+  "startFrom": 280,
+  "departureCount": 2,
+  "seatsAvailable": 28
+ },
+ {
+  "id": "gobus-8-635-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "الكيلو 21",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "الكيلو 21",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "الكيلو 21"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "00:50",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=635&tripDate=27/12/2026",
+  "startFrom": 260,
+  "departureCount": 2,
+  "seatsAvailable": 42
+ },
+ {
+  "id": "gobus-8-635-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "عبد المنعم رياض",
+  "destination": "الكيلو 21",
+  "originAr": "عبد المنعم رياض",
+  "destinationAr": "الكيلو 21",
+  "stopsAr": [
+   "عبد المنعم رياض",
+   "الكيلو 21"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "09:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=8&to=635&tripDate=27/12/2026",
+  "startFrom": 280,
+  "departureCount": 2,
+  "seatsAvailable": 28
  }
 ]
