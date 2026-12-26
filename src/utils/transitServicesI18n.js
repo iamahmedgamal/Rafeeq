@@ -7,6 +7,7 @@
 // Entries: 1046 (generated from one source for both surfaces).
 // Native mirror: i18n/TransitServicesChrome.kt.
 export const EN_TRANSIT_SERVICES_CHROME = {
+  'هيئة النقل العام · نشرة {year} · صفحة {page}': 'Cairo Transport Authority · {year} edition · page {page}',
   "إعادة المحاولة": "Retry",
   "آخر قراية للأسعار دي كانت قبل {hours} ساعة، فالأرقام مش النهاردة. راجعها قبل ما تعتمد عليها.": "These prices were last read {hours} hours ago, so the numbers are not today\u2019s. Check them before you rely on them.",
   "{to}: {fare} ج.م لراكب واحد، قيام {dep}": "{to}: EGP {fare} per passenger, departure {dep}",

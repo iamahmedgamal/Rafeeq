@@ -26,6 +26,7 @@
     "transit:generate": "node scripts/gen-transit-pages.mjs",
     "generate:pages": "npm run seo && npm run sources:generate && npm run transit:generate",
     "audit:data": "node scripts/audit-data.mjs",
+    "audit:provenance": "node scripts/audit-provenance.mjs",
     "audit:data:check": "npm run check:audit",
     "brand:generate": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-06.json",
     "brand:check": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-06.json --check",

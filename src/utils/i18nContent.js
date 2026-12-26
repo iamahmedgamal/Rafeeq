@@ -1187,6 +1187,7 @@ const EN_UI = {
   'الأوراق المطلوبة مش مكتوبة في الصفحة الرسمية اللي قريناها.': 'The required documents are not written on the official page we read.',
   'واسأل الجهة قبل ما تقدم.': 'and ask the authority before applying.',
   'واسأل الجهة قبل ما تبدأ.': 'and ask the authority before starting.',
+  'هيئة النقل العام · نشرة {year} · صفحة {page}': 'Cairo Transport Authority · {year} edition · page {page}',
   'اختيار المركز والموعد بيتوقف على نوع حجز وافد؛ الخيار المميز بيعرض اختيار المركز والتاريخ. القائمة للمراجعة، ومش عرض مواعيد متاحة أو أسعار كشف.  بيانات الدليل مش ضمان تشغيل أو قرار لياقة، ومحتاجة تأكيد قبل الزيارة. أرقام التليفون الناقصة ما اتعملتش روابط.': 'Choosing the centre and appointment depends on the visitor booking type; the highlighted option shows centre and date selection. The list is for review, not an offer of available appointments or screening prices. Directory data is not a guarantee of operation or a fitness decision and needs confirmation before visiting. Incomplete phone numbers were not made into links.',
 }
 

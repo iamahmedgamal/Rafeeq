@@ -7,7 +7,13 @@ import {
   UNDATED_PAGE_GROUP_NOTE,
   UNDATED_PAGE_GENERIC_NOTE,
   UNDATED_PAGE_ROW_MARKER,
+  CTA_DOCUMENT_KEY,
+  CTA_DOCUMENT_NOTE,
+  CTA_DOCUMENT_ROW_MARKER,
+  CTA_DOCUMENT_GROUP_NOTE,
   busProvenanceKey,
+  busProvenanceNote,
+  isCtaDocumentRow,
   busProvenanceRowText,
   groupBusRuns,
 } from '../src/utils/provenance.js'
@@ -25,11 +31,23 @@ test('a run never mixes provenances, so no dated card sits under an undated note
   assert.equal(runs.reduce((n, r) => n + r.rows.length, 0), allBuses.length)
 })
 
-test('every card under a group note is an undated page and nothing else', () => {
+test('every card under a group note carries that note\'s own marker', () => {
   const runs = groupBusRuns(allBuses).filter((r) => r.groupNote)
   assert.equal(runs.length > 0, true, 'no run carries a group note')
   for (const run of runs) {
-    assert.equal(run.key, UNDATED_PAGE_KEY)
+    assert.ok([UNDATED_PAGE_KEY, CTA_DOCUMENT_KEY].includes(run.key), `run ${run.key} carries a group note`)
+    assert.equal(run.rows.length > 1, true)
+    if (run.key === CTA_DOCUMENT_KEY) {
+      // The transport authority's document is not a neighbourhood page: its run says so, and no card
+      // under it may borrow the Giza sentence.
+      assert.equal(run.groupNote, CTA_DOCUMENT_GROUP_NOTE)
+      for (const row of run.rows) {
+        assert.equal(isCtaDocumentRow(row), true, `${row.id} is under the document note without being a CTA row`)
+        assert.equal(busProvenanceNote(row), CTA_DOCUMENT_NOTE)
+        assert.equal(busProvenanceRowText(row, true), CTA_DOCUMENT_ROW_MARKER)
+      }
+      continue
+    }
     // A run that is entirely Giza pages may name them; a run that also holds a Cairo page may not.
     assert.equal(
       run.groupNote,
@@ -37,7 +55,6 @@ test('every card under a group note is an undated page and nothing else', () => 
         ? UNDATED_PAGE_GROUP_NOTE
         : UNDATED_PAGE_GENERIC_NOTE,
     )
-    assert.equal(run.rows.length > 1, true)
     for (const row of run.rows) {
       assert.equal(row.sourceDateUnrecorded, true, `${row.id} is under an undated note without the flag`)
       assert.equal(row.sourceDocumentDate ?? null, null, `${row.id} carries a document date under an undated note`)
@@ -58,11 +75,13 @@ test('every undated card either sits under a group note or carries the full sent
       .flatMap((r) => r.rows.map((row) => row.id)),
   )
   for (const row of undated) {
+    const cta = isCtaDocumentRow(row)
+    const marker = cta ? CTA_DOCUMENT_ROW_MARKER : UNDATED_PAGE_ROW_MARKER
     if (covered.has(row.id)) {
-      assert.equal(busProvenanceRowText(row, true), UNDATED_PAGE_ROW_MARKER)
+      assert.equal(busProvenanceRowText(row, true), marker)
     } else {
-      assert.notEqual(busProvenanceRowText(row, false), UNDATED_PAGE_ROW_MARKER)
-      assert.match(busProvenanceRowText(row, false), /من غير تاريخ نشر/)
+      assert.notEqual(busProvenanceRowText(row, false), marker)
+      assert.match(busProvenanceRowText(row, false), cta ? /وثيقة هيئة النقل العام/ : /من غير تاريخ نشر/)
     }
   }
   // No card without the flag is ever covered by the undated note.
@@ -79,13 +98,15 @@ test('the group note names Giza only for a run that is entirely Giza pages', () 
   // The other 70 undated rows are CTA rows from the undated bus document, and no run that holds one
   // of them may name a governorate it does not belong to.
   assert.equal(undated.length - gizaOnly.length, 70)
-  for (const run of groupBusRuns(allBuses).filter((r) => r.groupNote)) {
+  for (const run of groupBusRuns(allBuses).filter((r) => r.groupNote && r.key === UNDATED_PAGE_KEY)) {
     const allGiza = run.rows.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة ('))
     assert.equal(run.groupNote, allGiza ? UNDATED_PAGE_GROUP_NOTE : UNDATED_PAGE_GENERIC_NOTE)
   }
+  // A CTA row is a document, not a neighbourhood page: a run of them says whose document it is.
   const other = { id: 'x1', no: '9', type: 'خط هيئة النقل العام', sourceDateUnrecorded: true, currentOperationConfirmed: false }
   const runs = groupBusRuns([other, { ...other, id: 'x2' }])
-  assert.equal(runs[0].groupNote, UNDATED_PAGE_GENERIC_NOTE)
+  assert.equal(runs[0].key, CTA_DOCUMENT_KEY)
+  assert.equal(runs[0].groupNote, CTA_DOCUMENT_GROUP_NOTE)
 })
 
 test('a mixed run puts the full sentence back on the card', () => {

@@ -1,4 +1,4 @@
-import { CTA_PRINTED_ROUTES } from '../data/ctaPrintedRoutes.js'
+import { CTA_PRINTED_ROUTES, CTA_PRINTED_ROUTE_SOURCE } from '../data/ctaPrintedRoutes.js'
 import { busBadgeNumber } from './busBadge.js'
 
 // The join between a catalog bus row (PUBLIC_BUSES in src/data/transit.js) and the printed Cairo route
@@ -32,6 +32,11 @@ const PRINTED_BY_NUMBER = (() => {
   return map
 })()
 
+// The edition the printed block names. The document prints no date on any page; the only date it carries
+// is its own file metadata (27 December 2021), which is recorded as metadata and not as a publication
+// date. The reader is told the edition so a 2021 route is never read as today's, and the page it came from.
+const PRINTED_EDITION = String(CTA_PRINTED_ROUTE_SOURCE?.fileMetadataCreatedAt || '').slice(0, 4) || null
+
 const CTA_TYPE = /هيئة النقل العام|نقل عام|CTA/
 
 export function isCtaBusRow(row) {
@@ -39,10 +44,22 @@ export function isCtaBusRow(row) {
   return CTA_TYPE.test(String(row.type || '')) || /bus\.pdf/i.test(String(row.source || ''))
 }
 
+// A number that matches is not a join. 26 Dec 2026 (main): «صفين ١٠١٨ و١١٢٢ مش يتربطوا بالوثيقة رغم إن الرقم بيتطابق —
+// لأن المسار مختلف تمامًا. الرقم مش دليل.» These two catalogue rows print «1018» and «1122», the document prints the
+// same numbers, and the two lines have nothing in common: 1018 goes Giza → Fifth Settlement in the catalogue and
+// Tagammu III → Ahmed Helmy in the document. Putting the document's page under that number would tell a reader the
+// authority published a route it did not publish, so these rows carry no document block at all. The list is explicit
+// on purpose: a heuristic on how much the paths differ would drop sixty-five rows that only differ in spelling.
+export const CTA_PRINTED_DIFFERENT_LINE = Object.freeze({
+  pubbus_074: '1018: the document prints Tagammu III → Ahmed Helmy, the catalogue row is Giza → Fifth Settlement',
+  pubbus_077: '1122 (مكيف): the document prints Tagammu III → El Marg, the catalogue row is El Matlob → the New Capital',
+})
+
 // The printed row for a catalog row, or null. A row whose number the document does not print gets null
 // rather than a near match: an approximate join would put another line's path under this one's number.
 export function printedRouteForBusRow(row) {
   if (!isCtaBusRow(row)) return null
+  if (row?.id && CTA_PRINTED_DIFFERENT_LINE[row.id]) return null
   const key = digits(row.no)
   if (!key) return null
   const candidates = PRINTED_BY_NUMBER.get(key) || []
@@ -58,6 +75,8 @@ export function printedRouteForBusRow(row) {
   return {
     id: pick.id,
     page: pick.page,
+    edition: PRINTED_EDITION,
+    documentUrl: CTA_PRINTED_ROUTE_SOURCE?.url || null,
     printedNumber: pick.no,
     path,
     segments: correctedPath ? correctedPath.split(/\s*[-–—]\s*/).filter(Boolean) : pick.segments,

@@ -63,7 +63,10 @@ test('how much of the catalog the document reaches, so a change in either file s
   // 202 became 201 on 2026-12-07: cta_910 was merged into cta_912, so line 910 is no longer a row of
   // its own and no longer joins. The printed document still prints 910; the catalogue now answers it
   // with the row that carries both editions.
-  assert.equal(numbers.size, 201, `joined ${numbers.size} distinct CTA numbers, expected 201`)
+  // 201 became 200 on 26 Dec 2026 (main): «صفين ١٠١٨ و١١٢٢ مش يتربطوا بالوثيقة رغم إن الرقم بيتطابق — لأن المسار
+  // مختلف تمامًا. الرقم مش دليل.» 1122 still joins through the row the document really prints; 1018 does not join at
+  // all, so one distinct number leaves the table.
+  assert.equal(numbers.size, 200, `joined ${numbers.size} distinct CTA numbers, expected 200`)
   // Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
   assert.ok(joined.length >= 201)
 })

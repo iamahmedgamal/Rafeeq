@@ -68,6 +68,9 @@ export function BusPrintedRoute({ row }) {
   if (!printed) return null
   return (
     <div data-testid="bus-printed" className="space-y-1 rounded-xl border border-softgray bg-paper px-2 py-1.5 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
+      <p data-testid="bus-printed-document" className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        {ts('هيئة النقل العام · نشرة {year} · صفحة {page}', { year: printed.edition, page: printed.page })}
+      </p>
       {printed.pathDiffersFromCatalog
         ? <p>{printed.path}</p>
         : <p className="text-slate-500 dark:text-slate-400">{ts('المسار المطبوع مطابق للمسار أعلاه.')}</p>}
