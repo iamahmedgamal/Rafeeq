@@ -286,6 +286,8 @@ export const ADMIN_EN_SHELL = {
   'تأكيد': 'Confirm',
   // Header / attention bar / banners
   '{n} تذكرة مفتوحة': '{n} open tickets',
+  '{n} تذكرة مفتوحة في آخر عينة محملة': '{n} open tickets in the last loaded sample',
+  'آخر قراءة لعينة التذاكر: {date}': 'Last ticket sample read: {date}',
   '{n} دفع معلّق من آخر {size} طلب': '{n} pending payments from the latest {size} requests',
   'العناصر المستنية': 'the waiting items',
   'إخفاء': 'Hide',

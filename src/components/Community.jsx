@@ -507,7 +507,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     if (scope.busy || bookmarkWrites.current.has(postId)) return
     bookmarkWrites.current.add(postId); hasBookmarks.current = true
     try {
-      const res = await withRequestDeadline(signal => callApi({ action: 'bookmark', postId }, signal))
+      const res = await withRequestDeadline(signal => callApi({ action: 'bookmark', postId, bookmarked: !bookmarkedIds.includes(postId) }, signal))
       if (!res || savedState.current !== scope) return
       if (!res.bookmarked) setSavedPosts(prev => prev.filter(p => p.id !== postId))
       else setSavedPosts(prev => mergeSavedPosts(prev, posts.filter(p => p.id === postId)))

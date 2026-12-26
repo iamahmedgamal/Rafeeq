@@ -18,7 +18,7 @@ function block(name) {
 
 test('admin_update_user compares points and badges with the stored profile', () => {
   const body = block('admin_update_user')
-  assert.match(body, /const pointsChanged = points !== undefined && \(Number\(points\) \|\| 0\) !== \(Number\(cur\.points\) \|\| 0\)/)
+  assert.match(body, /const pointsChanged = points !== undefined && requestedPoints !== \(Number\(cur\.points\) \|\| 0\)/)
   assert.match(body, /const badgesChanged = manualBadges !== undefined/)
   assert.match(body, /if \(\(pointsChanged \|\| badgesChanged\) && \(!staff\.uid \|\| staff\.uid === targetUid\)\)/)
 })

@@ -3,7 +3,6 @@
 export function canUseCommunityAdmin(session) {
   if (session?.role === 'owner' || session?.role === 'superadmin') return true
   const permissions = session?.perms || {}
-  if (permissions.tickets !== true) return false
   if (permissions.community === true) return true
-  return session?.role === 'community_mod' && !Object.hasOwn(permissions, 'community')
+  return permissions.tickets === true && session?.role === 'community_mod' && !Object.hasOwn(permissions, 'community')
 }

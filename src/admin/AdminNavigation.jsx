@@ -51,7 +51,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
     const on = tab === k
     return (
       <li key={k}>
-        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? at('العدد: {n}', { n: badge }) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} data-active={on ? 'true' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
+        <button type="button" title={k==='tickets'&&badge>0?`${l} · ${at('{n} تذكرة مفتوحة في آخر عينة محملة',{n:badge})}`:l} aria-label={l} aria-description={badge > 0 ? (k==='tickets'?at('{n} تذكرة مفتوحة في آخر عينة محملة',{n:badge}):at('العدد: {n}', { n: badge })) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} data-active={on ? 'true' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
           <Icon size={16} aria-hidden="true" className={'shrink-0 ' + (on ? 'text-brand-light' : 'text-white/50')} />
           {!sidebarCollapsed && <span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}
           {!sidebarCollapsed && badge > 0 && <span className="rounded bg-brass px-1.5 py-0.5 text-xs font-bold text-nile rf-num">{badge}</span>}

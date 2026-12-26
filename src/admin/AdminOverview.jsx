@@ -5,11 +5,13 @@ import { arDateTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince,latestPublishedRelease,newestBuildTag,isVersionLabel} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
+import {overviewCacheFor,shouldAutoLoadOverview} from './overviewCache.js'
+import {overviewSourceOutcome,overviewQuotaStatus,recordOverviewQuota,runOverviewFamilies} from './overviewQuota.js'
 import { versionSplit, UNKNOWN_VERSION_LABEL } from './versionSplit.js'
 import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,canRefresh,afterRefresh} from './refreshPolicy.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
-import { db } from '../firebase'
+import { auth, db } from '../firebase'
 import { Activity, AlertTriangle, Download, History, LifeBuoy, RefreshCw, Smartphone, MessageCircle, Users } from 'lucide-react'
 import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
@@ -47,7 +49,10 @@ const QUEUES = [
   { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة', waits: 'مراجعة خط أو محطة' }
 ]
 
-export default function AdminOverview({ canCleanNotifications = false, allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
+// Keep only a short-lived in-memory snapshot for the signed-in account/scope. No durable storage of user rows.
+let overviewCache = null
+
+export default function AdminOverview({ quotaGate, canCleanNotifications = false, allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   const at = (ar, vars) => adminText(lang, ar, vars)
   // waitText() in refreshPolicy.js composes its Arabic with the minute count inside it, so it cannot be
   // looked up as a dictionary key. This mirrors its arithmetic exactly (ceil to minutes, one minute is
@@ -56,47 +61,55 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // Declared before anything that reads it: `status()` and the foot lines below call into this, and as a const
   // further down it sat in the temporal dead zone for every render that took the not-yet-loaded branch.
   const sources = d.sources || {}
+  const cacheKey=auth.currentUser?.uid ? JSON.stringify([auth.currentUser.uid,[...allowedTabs].sort(),canReadAuthStats]) : ''
+  const [initialCache] = useState(()=>{
+    overviewCache=overviewCacheFor(overviewCache,cacheKey)
+    return overviewCache
+  })
+  const [autoLoadedAt,setAutoLoadedAt]=useState(initialCache?.at||0)
   const metricNow = useMetricClock()
   const [range, setRange] = useState('7')
   const [chartView, setChartView] = useState('first')
-  const [events, setEvents] = useState(null)
+  const [events, setEvents] = useState(initialCache?.events??null)
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
-  const [queueCounts, setQueueCounts] = useState({})
+  const [queueCounts, setQueueCounts] = useState(initialCache?.queueCounts??{})
   // One count, not a listener (see overviewTicketCount.js): the number has to be real without opening the
   // tickets tab first, and opening the overview must not start a stream over the tickets collection.
-  const [ticketCount,setTicketCount]=useState({state:'not_requested',value:null})
-  const [familyStates,setFamilyStates]=useState({})
+  const [ticketCount,setTicketCount]=useState(initialCache?.ticketCount??{state:'not_requested',value:null})
+  const [familyStates,setFamilyStates]=useState(initialCache?.familyStates??{})
   const locks=useRef(new Set()),mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
   // Scoped to a boolean, not to the allowedTabs array: a new array on every render must not re-run the count.
   const canReadTickets=allowedTabs.includes('tickets')
   useEffect(()=>{
-    if(!canReadTickets)return
+    if(!canReadTickets||initialCache?.ticketCount?.state==='ready')return
+    if(!overviewQuotaStatus(sharedQuota.current).ok){setTicketCount({state:'quota',value:null});return}
     let alive=true
     setTicketCount(old=>old.value==null?{state:'loading',value:null}:old)
     readAdminSource(async()=>requireMetricCount((await getCountFromServer(query(collection(db,'tickets'),where('status','==','open')))).data().count))
-      .then(result=>{if(alive)setTicketCount({state:result.state,value:result.value})})
+      .then(result=>{if(result.state==='quota'&&overviewQuotaStatus(sharedQuota.current).ok)recordOverviewQuota(sharedQuota.current);if(alive)setTicketCount({state:result.state,value:result.value})})
       .catch(()=>{if(alive)setTicketCount({state:'error',value:null})})
     return()=>{alive=false}
   },[canReadTickets])
-  const [downloads,setDownloads]=useState({state:'not_requested',value:null})
-  const [publishedTags,setPublishedTags]=useState(null)
+  const [downloads,setDownloads]=useState(initialCache?.downloads??{state:'not_requested',value:null})
+  const [publishedTags,setPublishedTags]=useState(initialCache?.publishedTags??null)
   // The published release and the newest build, read from the same GitHub list as the downloads. A stored release
   // record is kept for the build number and the download link, but the version a person is compared against comes
   // from the releases themselves.
-  const [publishedRelease,setPublishedRelease]=useState(null)
-  const [newestBuild,setNewestBuild]=useState(null)
-  const [androidRelease,setAndroidRelease]=useState(null)
+  const [publishedRelease,setPublishedRelease]=useState(initialCache?.publishedRelease??null)
+  const [newestBuild,setNewestBuild]=useState(initialCache?.newestBuild??null)
+  const [androidRelease,setAndroidRelease]=useState(initialCache?.androidRelease??null)
   // The strip under this card falls back to the stored release record and, failing that, says why (25 Dec 2026).
-  const [releaseState,setReleaseState]=useState('loading')
-  const [storedRelease,setStoredRelease]=useState(null)
-  const [eventStatus,setEventStatus]=useState('not_requested')
-  const [eventsStale,setEventsStale]=useState(false)
+  const [releaseState,setReleaseState]=useState(initialCache?.releaseState??'loading')
+  const [storedRelease,setStoredRelease]=useState(initialCache?.storedRelease??null)
+  const [eventStatus,setEventStatus]=useState(initialCache?.eventStatus??'not_requested')
+  const [eventsStale,setEventsStale]=useState(initialCache?.eventsStale??false)
   const [gateNote,setGateNote]=useState('')
-  const gate=useRef({}),quotaSeen=useRef(false)
-  const guard=key=>{const g=canRefresh(gate.current[key]);if(!g.ok){setGateNote(g.reason==='quota'?at('وصلنا لحد الاستخدام. المحاولة الجاية {wait}. المعروض آخر بيانات محفوظة.',{wait:waitLabel(g.waitMs)}):at('استنى {wait} قبل التحديث تاني.',{wait:waitLabel(g.waitMs)}));return false}setGateNote('');return true}
-  const note=(key,outcome)=>{gate.current[key]=afterRefresh(gate.current[key],outcome)}
+  const gate=useRef({}),quotaSeen=useRef(false),fallbackQuota=useRef({})
+  const sharedQuota=quotaGate||fallbackQuota
+  const guard=key=>{const shared=overviewQuotaStatus(sharedQuota.current);const g=shared.ok?canRefresh(gate.current[key]):shared;if(!g.ok){setGateNote(g.reason==='quota'?at('وصلنا لحد الاستخدام. المحاولة الجاية {wait}. المعروض آخر بيانات محفوظة.',{wait:waitLabel(g.waitMs)}):at('استنى {wait} قبل التحديث تاني.',{wait:waitLabel(g.waitMs)}));return false}setGateNote('');return true}
+  const note=(key,outcome)=>{gate.current[key]=afterRefresh(gate.current[key],outcome);if(outcome==='quota'&&overviewQuotaStatus(sharedQuota.current).ok)recordOverviewQuota(sharedQuota.current)}
   // Default window starts at the launch cutoff: pre-launch days are zero because nothing existed
   // yet, and padding the chart with them says "no activity" where the truth is "not launched".
   const days=range==='launch'?Math.max(1,Math.ceil((metricNow-LAUNCH_CUTOFF_MS)/DAY)+1):Number(range),users=d.users||[]
@@ -104,16 +117,17 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   const loadFamily=async id=>{
     const family=overviewFamily(id)
     if(!family||locks.current.size>0||sourceBusy)return
+    if(!overviewQuotaStatus(sharedQuota.current).ok){quotaSeen.current=true;return {state:'quota',value:null}}
     if(id==='auth'&&(!canReadAuthStats||!(await confirmAction({message: at('قراءة Auth قد تمسح حتى 20000 حساب وتعدّ طلبات الحذف. تبدأ القراءة المستقلة دي؟')}))))return
     locks.current.add(id);setFamilyStates(old=>({...old,[id]:{state:'loading',asOf:null}}))
     let result
     try{
-      if(family.sources.length){await onRefresh(family.sources);result={state:'settled',value:null}}
+      if(family.sources.length){result=await onRefresh(family.sources)||{state:'not_requested',value:null}}
       else if(id==='events'){
         if(!Array.isArray(events))setEvents(undefined);setEventStatus('loading')
         result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(EVENTS_SAMPLE_LARGE)));return snapshot.docs.map(row=>row.data())})
         note('events',result.value?'ok':result.state==='quota'?'quota':'error')
-        if(mounted.current){if(result.value){setEvents(result.value);setEventsStale(false)}else if(Array.isArray(events))setEventsStale(true);else setEvents(result.value);setEventStatus(result.state)}
+        if(mounted.current){if(result.value){setEvents(result.value);setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LARGE)}else if(Array.isArray(events))setEventsStale(true);else setEvents(result.value);setEventStatus(result.state)}
       }else if(id==='auth'){
         setAuthStats(null);setAuthErr('')
         result=await readAdminSource(async()=>{const value=await adminApi('/api/account',{action:'auth_stats'},10000);if(!value.ok)throw value;if(!validAuthMetricSummary(value))throw {code:'invalid-response'};return value})
@@ -125,7 +139,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           return [item.tab,await readAdminSource(async()=>requireMetricCount((await getCountFromServer(records)).data().count))]
         }))
         if(mounted.current)setQueueCounts(Object.fromEntries(rows))
-        result={state:'settled',value:null}
+        result=overviewSourceOutcome(Object.fromEntries(rows))
       }else if(id==='release'){
         setAndroidRelease(null);setDownloads({state:'loading',value:null})
         const [releaseResult,downloadResult]=await Promise.all([
@@ -147,7 +161,8 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         result={state:'settled',value:null}
       }
     }catch{result={state:'error',value:null}}
-    finally{if(result?.state==='quota')quotaSeen.current=true;locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
+    finally{if(result?.state==='quota'){quotaSeen.current=true;if(overviewQuotaStatus(sharedQuota.current).ok)recordOverviewQuota(sharedQuota.current)}locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
+    return result
   }
 
   // What the home screen reads on its own. The home numbers are the reason the console is opened, so this
@@ -157,56 +172,37 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // their own sections read their own pages.
   const AUTO_FAMILIES=['users','counts','queues','release']
   const autoBusy=useRef(false)
-  const [eventsCap,setEventsCap]=useState(EVENTS_SAMPLE_LIGHT)
+  const [eventsCap,setEventsCap]=useState(initialCache?.eventsCap??EVENTS_SAMPLE_LIGHT)
   const runAutoLoad=async()=>{
     if(autoBusy.current||!guard('overview'))return
     autoBusy.current=true;quotaSeen.current=false
     try{
-      for(const id of AUTO_FAMILIES){
-        try{
-          const done=await withDeadline(loadFamily(id))
-          if(done&&done.timedOut&&mounted.current){
-            // The family never settled. Name it instead of leaving it as «not requested» behind a stalled sibling.
-            locks.current.delete(id)
-            setFamilyStates(old=>({...old,[id]:{state:'timeout',asOf:Date.now()}}))
-          }
-        }catch{}
-      }
+      const cycle=await runOverviewFamilies(AUTO_FAMILIES,id=>withDeadline(loadFamily(id)),()=>quotaSeen.current||!overviewQuotaStatus(sharedQuota.current).ok,id=>{
+        if(mounted.current){
+          // A stalled family must not hold later cards at 'not requested'.
+          locks.current.delete(id)
+          setFamilyStates(old=>({...old,[id]:{state:'timeout',asOf:Date.now()}}))
+        }
+      })
+      if(cycle.state==='quota')quotaSeen.current=true
       if(quotaSeen.current){note('overview','quota');setGateNote(at('وصلنا لحد الاستخدام. توقفت القراءة وهنعيد المحاولة {wait}. المعروض آخر بيانات محفوظة.',{wait:waitLabel(30*60e3)}));if(Array.isArray(events))setEventsStale(true);return}
-      const cacheKey='rfq_overview_events_v1'
-      let cached=null
-      try{const raw=sessionStorage.getItem(cacheKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.events)&&Date.now()-parsed.at<5*60*1000)cached=parsed}}catch{}
-      if(cached){if(mounted.current){setEvents(cached.events);setEventStatus('settled');setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}note('overview','ok');return}
       setEventStatus('loading')
       const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(EVENTS_SAMPLE_LIGHT)));return snapshot.docs.map(row=>row.data())})
-      if(light.value)try{sessionStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),events:light.value}))}catch{}
       note('overview',light.value?'ok':light.state==='quota'?'quota':'error')
       if(mounted.current){if(light.value){setEvents(light.value);setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}else if(Array.isArray(events))setEventsStale(true);else setEvents(light.value);setEventStatus(light.state)}
-    }finally{autoBusy.current=false}
+    }finally{autoBusy.current=false;if(mounted.current)setAutoLoadedAt(Date.now())}
   }
-  // The numbers load once per browser session: a staff member opening the dashboard should not meet four empty
-  // cards, and moving between tabs must not read again. تحديث still forces a fresh read whenever it is pressed.
-  //
-  // The page opens while the parent is still reading its own sources, and sourceBusy makes every family below
-  // return before it asks a source for anything. A run started in that window delivered nothing and still wrote
-  // the session flag, so the screen stayed on four «لسه ما اتقرأش» cards for the rest of the session. The run now
-  // waits for the parent to go quiet, and the flag is written only after it actually ran: a run that never
-  // happened is not a run.
+  // Returning from another tab restores the previous data instead of suppressing a fresh load over empty state.
+  // Only an actual completed run can leave a snapshot, and the account and permission scope must match.
   useEffect(()=>{
-    const key='rfq_overview_autoload_v1'
-    let seen=false
-    try{seen=sessionStorage.getItem(key)==='1'}catch{}
-    if(seen)return
-    if(sourceBusy||autoBusy.current)return
-    let cancelled=false
-    ;(async()=>{
-      await runAutoLoad()
-      if(cancelled||!mounted.current)return
-      try{sessionStorage.setItem(key,'1')}catch{}
-    })()
-    return()=>{cancelled=true}
+    if(!cacheKey||!autoLoadedAt)return
+    overviewCache={key:cacheKey,at:autoLoadedAt,events,eventsCap,ticketCount,queueCounts,familyStates,downloads,publishedTags,publishedRelease,newestBuild,androidRelease,releaseState,storedRelease,eventStatus,eventsStale}
+  },[cacheKey,autoLoadedAt,events,eventsCap,ticketCount,queueCounts,familyStates,downloads,publishedTags,publishedRelease,newestBuild,androidRelease,releaseState,storedRelease,eventStatus,eventsStale])
+  useEffect(()=>{
+    if(!shouldAutoLoadOverview(sourceBusy,autoBusy.current,autoLoadedAt))return
+    void runAutoLoad()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[sourceBusy])
+  },[sourceBusy,autoLoadedAt])
 
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
   // The client sample can only be trusted as far as its rows say they are production: rows with no env predate the stamp.
@@ -505,8 +501,8 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
         }}>
           <summary className="inline-flex min-h-11 cursor-pointer select-none items-center rounded-xl border border-line px-3 py-3.5 -my-3.5 font-bold dark:border-night-line sm:min-h-0">{at('أدوات')}</summary>
           <div className="mt-2 grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night-2 sm:grid-cols-2 xl:grid-cols-3 [&_button]:min-h-11 [&_button]:whitespace-normal">
-        <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{at('عينة أحداث أكبر ({n})', { n: fmtNum(EVENTS_SAMPLE_LARGE) })}</Button>
-        {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>{at('طرق الدخول من Auth')}</Button>}
+        <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={()=>{if(guard('events'))void loadFamily('events')}}>{at('عينة أحداث أكبر ({n})', { n: fmtNum(EVENTS_SAMPLE_LARGE) })}</Button>
+        {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>{if(guard('auth'))void loadFamily('auth')}}>{at('طرق الدخول من Auth')}</Button>}
         {canCleanNotifications && <Button size="sm" disabled={cleaning||autoBusy.current||sourceBusy} onClick={async()=>{if(cleaning||!(await confirmAction({message: at('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)')})))return;setCleaning(true);try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?(at('اتفحص {scanned} · يتيم {orphans} · اتمسح {removed}',{scanned:r.scanned,orphans:r.orphans,removed:r.removed})+(r.more?at(' · فيه كمان، شغّلها تاني'):'')):(r.error||at('تعذر التنظيف')))}catch(e){window.alert(failureText(e, lang, at('تعذر التنظيف')))}finally{setCleaning(false)}}}>{cleaning?at('جاري التنظيف…'):at('تنظيف إشعارات البوستات المحذوفة')}</Button>}
           </div>
         </details>

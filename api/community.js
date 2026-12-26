@@ -1,3 +1,5 @@
+import { setCommunityBookmark } from '../server/_communityBookmark.js'
+import { parseAdminPoints, validAdminPointsReason } from '../src/utils/adminPoints.js'
 import {moderationSettingsSnapshot,moderationSettingsDraft} from '../src/admin/moderationSettings.js'
 import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
@@ -24,6 +26,7 @@ import crypto from 'node:crypto'
 import { newCommunityProfile } from '../server/_communityProfile.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
+import { moderationCapabilities } from '../server/_communityCapabilities.js'
 import { isOwnerEmail, readOwnerGrant } from '../server/_ownerGrants.js'
 import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from '../src/utils/profanityFilter.js'
@@ -497,6 +500,11 @@ export default async function handler(req, res) {
   if (!user.email || user.isAnonymous || !user.emailVerified) return res.status(403).json({ error: 'المشاركة متاحة للحسابات المسجلة بجوجل فقط' })
 
   const { action } = req.body || {}
+  if(action==='moderation_capabilities'){
+    res.setHeader('Cache-Control','no-store')
+    const result=await moderationCapabilities(req,requireStaff)
+    return res.status(result.status).json(result.body)
+  }
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
   const now = Date.now()
   const nowIso = new Date(now).toISOString()
@@ -672,21 +680,10 @@ export default async function handler(req, res) {
     }
 
     if (action === 'bookmark') {
-      const { postId } = req.body || {}
+      const { postId, bookmarked } = req.body || {}
       if (!isSafeId(postId)) return res.status(400).json({ error: 'postId مطلوب' })
-      const bmId = `${user.uid}_${postId}`
-      const bmRef = `${base}/communityBookmarks/${encodeURIComponent(bmId)}`
-      const existing = await fetch(bmRef, { headers: fsHeaders })
-      if (existing.ok) {
-        await fetch(bmRef, { method: 'DELETE', headers: fsHeaders })
-        return res.status(200).json({ ok: true, bookmarked: false })
-      }
-      await fetch(bmRef, {
-        method: 'PATCH',
-        headers: fsHeaders,
-        body: JSON.stringify({ fields: { uid: toFsValue(user.uid), postId: toFsValue(postId), createdAt: toFsValue(nowIso) } })
-      })
-      return res.status(200).json({ ok: true, bookmarked: true })
+      const result=await setCommunityBookmark({base,headers:fsHeaders,uid:user.uid,postId,bookmarked,nowIso})
+      return res.status(result.status).json(result.body)
     }
 
     function todayIso() { return new Date().toISOString().slice(0, 10) }
@@ -1313,7 +1310,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // users permission could otherwise award their own account 10,000,000 points (independent review). The test is a
       // comparison with what is stored, not the presence of the field, because the panel posts the whole row and a
       // staffer editing only their own name must not be refused. Fail-closed on a missing staff uid, like admin_grant_pro.
-      const pointsChanged = points !== undefined && (Number(points) || 0) !== (Number(cur.points) || 0)
+      const requestedPoints = points === undefined ? undefined : parseAdminPoints(points)
+      if (points !== undefined && requestedPoints === null) return res.status(400).json({ error: 'points_out_of_range', code: 'points_out_of_range' })
+      const pointsChanged = points !== undefined && requestedPoints !== (Number(cur.points) || 0)
       const badgesChanged = manualBadges !== undefined
         && JSON.stringify((Array.isArray(manualBadges) ? manualBadges : []).map(String).sort())
           !== JSON.stringify((cur.manualBadges || []).map(String).sort())
@@ -1331,9 +1330,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const nextFrame = frameId !== undefined ? String(frameId).trim().slice(0, 40) : (cur.frameId || 'default')
       const nextEmote = emoteId !== undefined ? String(emoteId).trim().slice(0, 40) : (cur.emoteId || 'none')
       const prevPts = Number(cur.points) || 0
-      const nextPts = points !== undefined ? Math.max(0, Math.min(1e7, Number(points) || 0)) : prevPts
+      const nextPts = points !== undefined ? requestedPoints : prevPts
       const ptsDelta = nextPts - prevPts
-      if (ptsDelta !== 0 && String(pointsReason || '').trim().length < 3) return res.status(400).json({ error: 'يجب ذكر سبب التعديل الإداري للنقاط' })
+      if (ptsDelta !== 0 && !validAdminPointsReason(pointsReason)) return res.status(400).json({ error: 'يجب ذكر سبب التعديل الإداري للنقاط' })
       // A manual grant is for a badge nothing can earn. Asking for one the award rule grants, for رفيق برو, or for an id
       // that does not exist is refused rather than dropped, so the person clicking it is told why instead of seeing a save
       // that quietly did nothing. Existing ids are left untouched when the field is not part of the edit.

@@ -11,10 +11,14 @@ import { execFileSync } from 'node:child_process'
 const root = new URL('../', import.meta.url)
 const read = p => fs.readFileSync(new URL(p, root), 'utf8')
 
-test('the midnight step moves only the two scalars, and says what it changed', () => {
+test('the midnight step moves the two scalars, re-points the headers, and says what it changed', () => {
   const script = read('scripts/refresh-index-scalars.mjs')
   assert.match(script, /refreshIndexNotes/)
-  assert.match(script, /const changed = Object\.keys\(before\)\.some/)
+  // 26 Dec 2026, the web supplement: the step also re-points the compatibility headers at the day each section opens
+  // (alignOpeningHeaders), which is the same day the two scalars name. The change detector widened with it, from the
+  // four scalars to the whole document, because a header that moved is a change worth writing and reporting.
+  assert.match(script, /alignOpeningHeaders\(index\)/)
+  assert.match(script, /const changed = original !== JSON\.stringify\(index\)/)
   // No network, no fetch: the sets and their sha256 lines are never rewritten.
   assert.doesNotMatch(script, /fetch\(|https?:\/\//)
 })

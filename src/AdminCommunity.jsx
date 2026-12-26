@@ -1,3 +1,4 @@
+import {parseAdminPoints} from './utils/adminPoints'
 import { arDateTime as arDate } from './utils/dateFormat'
 import {filterReviewSnapshot} from './admin/filterReviewSnapshot'
 import {memberRecordedDate} from './admin/communityMemberDate'
@@ -31,7 +32,7 @@ const codeLabel = (map, code, at) => at(map[code] || code)
 // tell which chip on the phone screen they are about to change.
 const badgeNames = (ids, at) => { const list = Array.isArray(ids) ? ids : []; return list.length ? list.map(id => BADGE_DEFS[id] ? `${at(BADGE_DEFS[id].label)} (${id})` : id).join(' · ') : at('مفيش') }
 
-export default function AdminCommunity({ onInspectUser, canGrantPro = false, lang = 'ar' }) {
+export default function AdminCommunity({ onInspectUser, canGrantPro = false, canReadAccounts = false, canEditMembers = false, canDmMembers = false, canManageSettings = false, lang = 'ar' }) {
   const at=(ar,vars)=>adminText(lang,ar,vars)
   const fmtDate=v=>{if(lang!=='en')return arDate(v);if(v===null||v===undefined||v==='')return '';const d=v instanceof Date?v:new Date(v);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short'}).format(d):''}
   const [sub, setSub] = useState(() => takePendingCommunitySub() || 'posts')
@@ -110,12 +111,12 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
   const profileLock=useRef(false),profileOpenLock=useRef(false)
   function memberDraftKeys(){
     if(!editUser?.baseline)return []
-    const points=Number(editUser.points)
+    const points=parseAdminPoints(editUser.points)
     const after={...profileForm(editUser),points,customTag:editUser.customTag?.label?editUser.customTag:null}
     return Object.keys(profilePatch(editUser.baseline,after,editUser.profile).after)
   }
   const profileForm=profile=>({displayName:profile.displayName||'',username:profile.username||'',avatarId:profile.avatarId||'av_1',points:profile.points??0,manualBadges:profile.manualBadges||[],customTag:profile.customTag||null,nameColor:profile.nameColor||''})
-  const openMemberEditor=async uid=>{if(profileOpenLock.current)return;profileOpenLock.current=true;try{const accountUid=auth.currentUser?.uid,[snapshot,acct]=await Promise.all([getDoc(doc(db,'communityProfiles',uid)),getDoc(doc(db,'users',uid))]);if(!snapshot.exists()||accountUid!==auth.currentUser?.uid)throw Error();const profile=snapshot.data(),form=profileForm(profile);setEditUser({...form,uid,profile,baseline:form,accountUid});if(acct.exists())setUsersMap(old=>({...old,[uid]:acct.data()}));setProfileError('')}catch{setMsg(at('ملف العضو ما اتأكدش من الخادم. مفيش مسودة قديمة اتفتحت.'))}finally{profileOpenLock.current=false}}
+  const openMemberEditor=async uid=>{if(!canEditMembers||profileOpenLock.current)return;profileOpenLock.current=true;try{const accountUid=auth.currentUser?.uid,[snapshot,acct]=await Promise.all([getDoc(doc(db,'communityProfiles',uid)),canReadAccounts?getDoc(doc(db,'users',uid)):Promise.resolve(null)]);if(!snapshot.exists()||accountUid!==auth.currentUser?.uid)throw Error();const profile=snapshot.data(),form=profileForm(profile);setEditUser({...form,uid,profile,baseline:form,accountUid});if(acct?.exists())setUsersMap(old=>({...old,[uid]:acct.data()}));setProfileError('')}catch{setMsg(at('ملف العضو ما اتأكدش من الخادم. مفيش مسودة قديمة اتفتحت.'))}finally{profileOpenLock.current=false}}
   const [dmReview,setDmReview]=useState(null),[dmSaving,setDmSaving]=useState(false),[dmError,setDmError]=useState('')
   const [radarStagingId,setRadarStagingId]=useState('')
   const dmLock=useRef(false)
@@ -181,6 +182,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
   }
   // Account records (the email column) for the members on screen only. The old open read 150 of them to show 50.
   const readAccounts=async rows=>{
+    if(!canReadAccounts)return
     const uids=[...new Set(rows.map(r=>r.uid||r.id).filter(Boolean))]
     const found={}
     let failed=false
@@ -198,7 +200,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
       if(key==='posts'&&(force||subStale('posts'))){await resetPostScope(postScopeRef.current);markLoaded('posts');return}
       if(key==='reports'&&(force||subStale('reports'))){await readReportsFirst();markLoaded('reports');return}
       if(key==='users'&&(force||subStale('users'))){await readProfiles(profileScopeRef.current);markLoaded('users');return}
-      if(key==='moderation'){await readLists(force);if(force||subStale('moderation')){await readReviews(reviewScopeRef.current);markLoaded('moderation')}}
+      if(key==='moderation'){if(canManageSettings)await readLists(force);if(force||subStale('moderation')){await readReviews(reviewScopeRef.current);markLoaded('moderation')}}
     }catch(e){
       // Each reader above reports its own failure on its own card; this catch is the backstop for one that throws
       // before it can, and it used to leave no trace anywhere (independent review, 23 Dec).
@@ -382,8 +384,8 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
 
   const saveUserEdit = () => {
     if(!editUser||profileSaving)return
-    const points=Number(editUser.points)
-    if(String(editUser.points).trim()===''||!Number.isFinite(points)||points<0||points>1e7){setMsg(at('النقاط لازم تكون رقم من 0 إلى 10000000 ، من غير تحويل قيمة غير صحيحة لصفر.'));return}
+    const points=parseAdminPoints(editUser.points)
+    if(points===null){setMsg(at('النقاط لازم تكون رقم من 0 إلى 10000000 ، من غير تحويل قيمة غير صحيحة لصفر.'));return}
     const after={...profileForm(editUser),points,customTag:editUser.customTag?.label?editUser.customTag:null}
     const patch=profilePatch(editUser.baseline,after,editUser.profile)
     if(!Object.keys(patch.after).length){setMsg(at('مفيش تغيير في الملف للحفظ.'));return}
@@ -512,7 +514,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
               )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <button type="button" onClick={() => onInspectUser?.(p.uid)} className="min-h-11 sm:min-h-9 font-bold text-brand hover:underline" dir="auto">{p.authorName}</button> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500" title={p.room}>{({services:at('خلّص ورقك'),transit:at('مواصلاتك')})[p.room]||p.room}</span> · <span title={p.status} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-night">{({active:at('منشور'),published:at('منشور'),hold:at('معلّق للمراجعة'),hidden:at('مخفي'),deleted:at('محذوف'),deleted_by_user:at('حذفه المستخدم'),pending:at('معلّق للمراجعة')})[p.status]||(p.status?<bdi dir="ltr">{p.status}</bdi>:at('غير مسجلة'))}</span>
+                  <button type="button" disabled={!onInspectUser} onClick={() => onInspectUser?.(p.uid)} className="min-h-11 sm:min-h-9 font-bold text-brand hover:underline" dir="auto">{p.authorName}</button> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500" title={p.room}>{({services:at('خلّص ورقك'),transit:at('مواصلاتك')})[p.room]||p.room}</span> · <span title={p.status} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-night">{({active:at('منشور'),published:at('منشور'),hold:at('معلّق للمراجعة'),hidden:at('مخفي'),deleted:at('محذوف'),deleted_by_user:at('حذفه المستخدم'),pending:at('معلّق للمراجعة')})[p.status]||(p.status?<bdi dir="ltr">{p.status}</bdi>:at('غير مسجلة'))}</span>
                   {p.pinned && <span className="ms-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">{at('منشور مثبت')}</span>}
                   {p.locked && <span className="ms-1 rounded bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700">{at('مغلق')}</span>}
                   <button disabled={controlSaving} onClick={() => planControl(p,'pinned')} className="min-h-11 sm:min-h-9 rounded-lg bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">{p.pinned ? at('إلغاء التثبيت') : at('تثبيت')}</button>
@@ -607,11 +609,11 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1">
-                    <button onClick={() => openMemberEditor(uid)} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">{at('تعديل كامل / VIP')}</button>
+                    {canEditMembers&&<button onClick={() => openMemberEditor(uid)} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">{at('تعديل كامل / VIP')}</button>}
                     {/* Granting Pro is the owner's alone (api/community.js admin_grant_pro refuses anyone else), so the
                         button is not shown to a staffer who cannot use it. */}
                     {canGrantPro && <button disabled={grantSaving} onClick={() => planGrant(uid)} className="min-h-11 sm:min-h-9 rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">{at('تفعيل Pro 30 يوم')}</button>}
-                    <button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="min-h-11 sm:min-h-9 rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">{at('رسالة للعضو')}</button>
+                    {canDmMembers&&<button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="min-h-11 sm:min-h-9 rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">{at('رسالة للعضو')}</button>}
                     <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">{at('مشاركاته')}{Number.isFinite(pr.postsCount)?` (${pr.postsCount})`:''}</button>
                     {pr.banned || pr.mutedUntil ? (
                       <button disabled={memberSaving} onClick={() => planMember(uid,'unban','')} className="min-h-11 sm:min-h-9 rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">{at('فك الحظر')}</button>
@@ -638,7 +640,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
 
       {sub === 'moderation' && (
         <div className="space-y-3">
-          <div className={card + ' space-y-2.5 text-xs'}>
+          {canManageSettings&&<div className={card + ' space-y-2.5 text-xs'}>
             <h3 className="font-bold text-sm">{at('ألفاظ التشابه المحتمل للمراجعة (افصل بفاصلة)')}</h3>
             <p className="text-slate-500">{at('الألفاظ الإضافية بتدخل فلتر المراجعة دائماً، مش بتعمل عقوبة. استخدم القائمة البيضاء لاستثناء الألفاظ المسموحة.')}</p>
             <textarea aria-label={at('ألفاظ مراجعة المجتمع')} disabled={listsSaving||!!listsReview||!listsBaseline} rows={3} className={inp} value={blockedText} onChange={e => setBlockedText(e.target.value)} />
@@ -649,7 +651,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
             <p className="mt-1 text-xs text-slate-500">{at('أسماء الإدارة والدعم ورفيق الأساسية محمية دائماً، ومعاها الأسماء المكررة والمتسلسلة جداً. الحجز يمنع المطالبة الجديدة، مش بيسحب أسماء حسابات موجودة. الإدارة تقدر تخصّص اسماً محجوزاً من ملف المستخدم.')}</p>
             {!listsBaseline&&listsReadError&&<p role="alert" className="font-bold text-rose-600">{listsReadError}<button type="button" onClick={()=>readLists(true)} className="ms-2 inline-flex min-h-11 items-center underline sm:min-h-9">{at('إعادة المحاولة')}</button></p>}
             <button disabled={listsSaving||!!listsReview||!listsBaseline} onClick={planModerationWords} className="min-h-11 sm:min-h-9 rounded-xl bg-brand px-4 py-2 font-bold text-white">{at('حفظ القوائم')}</button>
-          </div>
+          </div>}
           <div className={card + ' space-y-2 text-xs'}>
             <h3 className="font-bold text-sm">{loadedAt.moderation?at('نصوص محتاجة مراجعة وسجل الفلتر، المعروض ({count})',{count:modLogs.length}):at('نصوص محتاجة مراجعة وسجل الفلتر')}</h3>
             <p className="text-slate-500">{at('التشابه اللفظي مش مخالفة مؤكدة. النصوص المقترحة مش ظاهرة للناس، وتعديلات المنشورات ما بتبدلش النسخة المنشورة إلا بعد الموافقة. القرار يدوي، من غير حظر أو إنذار عقابي أو نقاط تلقائية.')}</p>
@@ -706,7 +708,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, lan
             <div className="rounded-2xl border border-amber-400 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/30">
               <p className="mb-1 font-bold">{at('تصحيح العدّادات')}</p>
               <p className="mb-2 text-xs">{at('العدّادات هي اللي الشارات بتتكسب منها، والتصحيح بيعيد حسابها. مفيش رقم بيتحفظ قبل ما تشوف قبل وبعد، والشارات معاهم.')}</p>
-              <button type="button" disabled={counterSaving} onClick={()=>openCounterFix(editUser.uid)} className="min-h-11 sm:min-h-9 rounded-xl border border-amber-600 px-3 py-1.5 font-bold text-amber-800 dark:text-amber-200">{at('مراجعة تصحيح العدّادات')}</button>
+              {canManageSettings&&<button type="button" disabled={counterSaving} onClick={()=>openCounterFix(editUser.uid)} className="min-h-11 sm:min-h-9 rounded-xl border border-amber-600 px-3 py-1.5 font-bold text-amber-800 dark:text-amber-200">{at('مراجعة تصحيح العدّادات')}</button>}
             </div>
 
             <div>

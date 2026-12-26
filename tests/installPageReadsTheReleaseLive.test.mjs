@@ -26,8 +26,8 @@ test('it reads the same endpoint the button uses, and validates the answer befor
 })
 
 test('a failed or invalid read is labelled, never passed off as the latest version', () => {
-  assert.match(reader, /آخر نسخة معروفة وقت بناء الصفحة/)
-  assert.match(reader, /the last version known when this page was built/)
+  assert.match(reader, /تعذّر التحقق من إصدار الموقع الحالي/)
+  assert.match(reader, /no version or file fingerprint is confirmed/)
   assert.match(reader, /return markFallback\(\)/, 'an invalid payload takes the fallback path')
 })
 
@@ -41,6 +41,6 @@ test('the page keeps a working download when the read never happens', () => {
 
 test('the verification section follows the file that is actually served', () => {
   assert.match(reader, /d\.apkSha256/, 'the served hash is read')
-  assert.match(reader, /code\.textContent = hash/, 'the printed hash is replaced')
-  assert.match(reader, /removeChild\(sections\[i\]\)/, 'no hash beats a hash for another build')
+  assert.match(reader, /hashRow\(d\.apkSha256\)/, 'the printed hash is rebuilt from the receipt')
+  assert.match(reader, /verification\.hidden = true/, 'no visible hash beats a hash for another build')
 })

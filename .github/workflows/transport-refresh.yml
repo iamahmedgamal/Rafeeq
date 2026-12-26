@@ -99,7 +99,8 @@ jobs:
           set -euo pipefail
           git config user.name "rafeeq transport"
           git config user.email "transport@rafeeq.local"
-          git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json
+          node scripts/gen-transport-set-dates.mjs
+          git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
           if git diff --cached --quiet; then
             echo "The snapshot did not change; nothing to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"

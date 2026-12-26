@@ -106,7 +106,9 @@ test('each list is read when its sub-tab opens and cached for five minutes', () 
     assert.ok(src.includes(`key==='${k}'&&(force||subStale('${k}'))`), `${k} reads only when stale`)
     assert.ok(src.includes(loader), `${k} has its own loader`)
   }
-  assert.ok(src.includes("key==='moderation'){await readLists(force);if(force||subStale('moderation'))"), 'moderation reads its lists and its log only when stale')
+  // 26 Dec 2026, web supplement: the moderation lists sit behind their own permission now, so they are read only
+  // when the actor may manage settings AND the five-minute cache is stale. The log still never reads eagerly.
+  assert.ok(src.includes("key==='moderation'){if(canManageSettings)await readLists(force);if(force||subStale('moderation'))"), 'moderation reads its lists and its log only when stale')
   assert.match(src, /useEffect\(\(\) => \{ if\(sub&&sub!=='posts'\)openSub\(sub\) \}, \[sub\]\)/, 'switching sub-tab opens that list')
 })
 
@@ -116,5 +118,7 @@ test('account records are read for the members on screen only', () => {
   assert.match(src, /where\(documentId\(\),'in',uids\.slice\(i,i\+30\)\)/, 'accounts are read in chunks of 30 ids')
   assert.match(src, /void readAccounts\(page\)/, 'the members page reads accounts for its own rows')
   assert.ok(!/getDocs\(query\(collection\(db, ?'users'\), ?limit\(150\)\)\)/.test(src), 'the eager 150-record read is gone')
-  assert.match(src, /\[snapshot,acct\]=await Promise\.all\(\[getDoc\(doc\(db,'communityProfiles',uid\)\),getDoc\(doc\(db,'users',uid\)\)\]/, 'the member editor reads its own account record')
+  // 26 Dec 2026, web supplement: the same guarantee, one gate further - the editor reads its own account record only
+  // when the actor may read accounts.
+  assert.match(src, /\[snapshot,acct\]=await Promise\.all\(\[getDoc\(doc\(db,'communityProfiles',uid\)\),canReadAccounts\?getDoc\(doc\(db,'users',uid\)\):Promise\.resolve\(null\)\]/, 'the member editor reads its own account record')
 })

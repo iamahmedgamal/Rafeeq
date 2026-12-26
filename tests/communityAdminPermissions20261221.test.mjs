@@ -66,16 +66,11 @@ test('the community box reaches moderation and not member records, messages or s
   }
 })
 
-test('a community box without tickets reaches the endpoint the screen hides, and that divergence is written down', async () => {
-  // The screen (src/utils/communityAdminAccess.js) asks for tickets before it looks at the role or the box, so it hides
-  // this record. The server lets it through on the community box alone. The comment in server/_auth.js says so instead
-  // of claiming the two audiences match; this test fails if either side changes without the sentence changing too.
+test('a community box without tickets reaches the endpoint and dashboard', async () => {
   const fetcher = boundary({ 'boxonly@example.test': { role: 'admin', perms: { community: true } } })
-  await allowed('admin_ban', fetcher, 'boxonly@example.test')
-  const auth = readFileSync(new URL('../server/_auth.js', import.meta.url), 'utf8')
-  assert.match(auth, /a record holding the community box\s*\n?\s*\/\/ outright passes through/, 'the comment names the divergence')
-  const screen = readFileSync(new URL('../src/utils/communityAdminAccess.js', import.meta.url), 'utf8')
-  assert.match(screen, /permissions\.tickets !== true\) return false/, 'the screen still asks for tickets first')
+  await allowed('admin_moderate', fetcher, 'boxonly@example.test')
+  const {canUseCommunityAdmin}=await import('../src/utils/communityAdminAccess.js')
+  assert.equal(canUseCommunityAdmin({role:'admin',perms:{community:true}}),true)
 })
 
 test('the users box reaches member records, and only member records', async () => {

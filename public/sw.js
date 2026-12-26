@@ -52,7 +52,12 @@ self.addEventListener('fetch', e => {
     return
   }
 
-  if (url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname === '/version.json') return
+  // Release/build probes and legal/deletion pages must be network-owned even on an offline app host.
+  // CacheStorage does not automatically honour Cache-Control: no-store. Returning here prevents an
+  // old policy/deletion page (or the app shell) from masquerading as the current public document.
+  const networkOnly = url.pathname === '/version.json' || url.pathname === '/build-info.json' ||
+    /^\/(?:en\/)?(?:privacy(?:-play(?:-en)?)?|delete-account(?:-play)?)(?:\.html)?\/?$/.test(url.pathname)
+  if (url.origin !== location.origin || url.pathname.startsWith('/api/') || networkOnly) return
 
   // Vite hashes build assets, so a cache hit already matches the requested content.
   if (url.pathname.startsWith('/assets/')) {

@@ -25,11 +25,12 @@ jobs:
         env:
           SNAPSHOT_SECRET: ${{ secrets.SNAPSHOT_SECRET }}
         run: |
+          set -euo pipefail
           if [ -z "$SNAPSHOT_SECRET" ]; then
             echo "SNAPSHOT_SECRET is not set on this repository; the snapshot cannot be rebuilt."
             exit 1
           fi
-          code=$(curl -sS -o /tmp/snapshot.json -w '%{http_code}' \
+          code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/snapshot.json -w '%{http_code}' \
             -X POST https://rafeeq-eg.pages.dev/api/account \
             -H 'content-type: application/json' \
             -H "authorization: Bearer $SNAPSHOT_SECRET" \
@@ -37,3 +38,5 @@ jobs:
           cat /tmp/snapshot.json || true
           echo "HTTP $code"
           test "$code" = "200"
+          # A quota/no-data skip is HTTP 200 but did not refresh data. Only recent is an intentional no-op.
+          jq -e '.ok == true and ((.skipped == "recent") or ((.skipped == null) and (.updated | type == "array" and length > 0)))' /tmp/snapshot.json >/dev/null

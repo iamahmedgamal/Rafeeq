@@ -65,8 +65,14 @@ test('the queue figure counts sections and says so', () => {
   assert.match(overview, /const queueCard = queueCardState\(\{ queueTotal: queue\.length, measured: measuredQueues\.length, needs: measuredQueues\.filter\(value => value > 0\)\.length \}, lang\)/, 'the card reads its state from queueCardState')
 })
 
-test('the overview still reads once per session, and adds no read', () => {
-  assert.match(overview, /rfq_overview_autoload_v1/, 'the once-per-session load is still there')
+test('the overview reads once per mount, and the cache cannot cross accounts', () => {
+  // 26 Dec 2026, web supplement (Ahmed's decision, relayed 26 Dec): the sessionStorage flag became an in-memory cache
+  // with a five-minute life, so a reload pays one read instead of none. The two things this test exists for still
+  // hold: a second autoload in the same mount is refused, and the cache key carries the account id, so one account
+  // never inherits another account's data after a switch.
+  assert.match(overview, /if\(!shouldAutoLoadOverview\(sourceBusy,autoBusy\.current,autoLoadedAt\)\)return/, 'the autoload has no guard')
+  assert.match(overview, /const cacheKey=auth\.currentUser\?\.uid \? JSON\.stringify\(\[auth\.currentUser\.uid,/, 'the cache key does not carry the account id')
+  assert.match(overview, /overviewCacheFor\(overviewCache,cacheKey\)/, 'the cached snapshot is not matched against the key')
   assert.equal(/onSnapshot/.test(overview), false, 'no live listener was added')
 })
 

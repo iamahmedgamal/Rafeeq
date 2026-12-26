@@ -22,6 +22,7 @@ import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import { siteTextForLang } from '../utils/siteMarketingGuard'
 import './site.css'
 import { apiUrl } from '../utils/apiBase.js'
+import { isWebsiteReleaseReceipt } from './releaseReceipt.js'
 import { applyLangDoc, getSavedLang, setSavedLang } from '../utils/i18nData.js'
 
 // One hour of landing settings on the device: the two documents behind the download card and the support
@@ -217,8 +218,8 @@ export default function SiteLanding() {
 
   useEffect(() => {
     const controller=new AbortController()
-    fetch(apiUrl('/api/account?action=android_release'),{signal:controller.signal}).then(response=>response.ok?response.json():null).then(data=>{
-      if(data?.packageName==='eg.rafeeq.app'&&/^\d+\.\d+\.\d+$/.test(data.version)&&Number.isSafeInteger(data.build)&&data.build>0&&isValidHttpsUrl(data.apkUrl))setAndroidRelease(data)
+    if (SHOW_DIRECT_APK) fetch(apiUrl('/api/account?action=android_release'),{signal:controller.signal}).then(response=>response.ok?response.json():null).then(data=>{
+      if(isWebsiteReleaseReceipt(data))setAndroidRelease(data)
     }).catch(()=>{})
     // The landing page is the public front door and it is opened far more often than these two settings change,
     // so a visitor within the hour is answered from the device copy instead of two reads from the free tier.

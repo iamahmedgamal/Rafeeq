@@ -481,7 +481,7 @@ export const ADMIN_EN = {
   "تختار الفترة من فوق (من الإطلاق / 7 أيام / 30 يوم / 90 يوم). الأرقام بتتحمّل لوحدها أول مرة تفتح فيها اللوحة في الجلسة، وزرار «تحديث» بيجيب قراءة جديدة في أي وقت.": "Pick the period at the top (since launch / 7 days / 30 days / 90 days). Numbers load on their own the first time you open the dashboard in a session, and the Refresh button fetches fresh data any time.",
   "لو كارت مكتوب فيه «لسه ما اتحمّلش» يبقى القراءة ما وصلتش، ولو مكتوب «الحساب معندوش صلاحية» يبقى دورك مش مسموح له بالمصدر ده.": "If a card says \"Not loaded yet\", the data has not loaded yet; if it says \"This account has no permission\", your role does not have access to that data source.",
   "تذاكر المستخدمين وردودها.": "User tickets and their replies.",
-  "تفتح تذكرة، ترد، تحوّلها، أو تقفلها. الرقم اللي على الشريط جنب الاسم هو عدد التذاكر المفتوحة.": "Open a ticket, reply, reassign it, or close it. The number in the sidebar next to the name is the open ticket count.",
+  "تفتح تذكرة، ترد، تحوّلها، أو تقفلها. الرقم اللي جنب الاسم هو عدد التذاكر المفتوحة في آخر عينة محملة، مش كل التذاكر.": "Open a ticket, reply, reassign it, or close it. The number next to the name is the open ticket count in the last loaded sample, not all tickets.",
   "كل اللي المستخدمين بيبعتوه عن بيانات رفيق نفسها: منتج ناقص، تعديل على خط أو خدمة، معلومة غلط، اقتراح عام، وباركود مش موجود.": "Everything users send about Rafeeq data itself: a missing product, a line or service edit, wrong information, a general suggestion, and a missing barcode.",
   // «ناقص في الداتا»: a question «اسأل رفيق» could not answer from the data. The row says what the assistant looked
   // in and what it answered, and a station stays a candidate until a reviewer types its coordinates.

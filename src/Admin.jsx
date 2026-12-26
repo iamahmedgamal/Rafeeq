@@ -1,3 +1,4 @@
+import {parseAdminPoints} from './utils/adminPoints'
 import ConnectionNotice from './admin/ConnectionNotice'
 import { serverErrorText } from './admin/serverErrorText'
 import AdminSuggestions from './admin/AdminSuggestions'
@@ -12,6 +13,7 @@ import { arDateTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
 import {adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
+import {overviewSourceOutcome,overviewQuotaStatus,recordOverviewQuota,purgeLegacyOverviewEvents} from './admin/overviewQuota.js'
 import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
 import {computeSubscriptionStatus} from './utils/proLogic.js'
 import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
@@ -233,7 +235,7 @@ const exportCsv=(filename,headers,rows)=>{
 }
 
 export default function Admin(){
-  useEffect(()=>{invalidateRefCache();return()=>invalidateRefCache()},[])
+  useEffect(()=>{invalidateRefCache();try{purgeLegacyOverviewEvents(window.sessionStorage)}catch{};return()=>invalidateRefCache()},[])
   const session=useAuthRole()
   const key=JSON.stringify([session.user?.uid,session.role,session.perms])
   return <AdminSession key={key} s={session}/>
@@ -250,7 +252,7 @@ function AdminSession({s}){
   const rollingBackNavigation=useRef(false)
   const [d,setD]=useState({services:[],tickets:[],msgs:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false,ticketsLoaded:false})
   const [staticLoading,setStaticLoading]=useState(true)
-  const loadRevision=useRef(0),dataSnapshot=useRef(d),activeLoad=useRef(false),queuedLoad=useRef([])
+  const loadRevision=useRef(0),dataSnapshot=useRef(d),activeLoad=useRef(false),queuedLoad=useRef([]),overviewQuota=useRef({})
   // Paging per source: where the last page ended, whether the source is exhausted, and when it was last read.
   // The panel used to read 1,000 users, 300 profiles and 300 subscriptions to draw one table.
   const pageRef=useRef({})
@@ -485,7 +487,7 @@ function AdminSession({s}){
   const closeUserPanel=()=>{
     if(saving||pendingAction.current)return
     if(u360Edit&&u360FormBaseline.current){
-      const after={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360?.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)}
+      const after={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360?.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:parseAdminPoints(u360Edit.points),manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)}
       if(Object.keys(profilePatch(u360FormBaseline.current,after,user360?.cp||{}).after).length&&!window.confirm(at('فيه تعديلات في ملف المستخدم لسه متحفظتش. تتجاهل المسودة وتقفل؟')))return
     }
     setUser360(null);u360Target.current=null;u360OpenEpoch.current++
@@ -655,6 +657,7 @@ function AdminSession({s}){
   const settingsLoadGuard=useRef({});settingsLoadGuard.current={review:settingsReview,dirty:settingsDirty}
   const loadStatic=async(reconnect=false,explicit,force=!!explicit)=>{
     const wanted=explicit||adminSourcesForTab(selectedTab)
+    if(!overviewQuotaStatus(overviewQuota.current).ok){setMsg(at('المصدر وصل لحد الاستخدام، مش بيانات فاضية. بلاش تكرار التحديث؛ ميعاد الرجوع غير مؤكد.'));return {state:'quota',value:null}}
     if(activeLoad.current){queuedLoad.current.push({wanted,force});return}
     activeLoad.current=true
     try{
@@ -779,6 +782,8 @@ function AdminSession({s}){
     // Do not reconnect Firestore: reconnecting replays unrelated listeners and costs reads.
     void reconnect
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
+    const outcome=overviewSourceOutcome(result)
+    if(outcome.state==='quota')recordOverviewQuota(overviewQuota.current)
     if(revision!==loadRevision.current){activeLoad.current=false;return}
     const previous=dataSnapshot.current,retained=(key,value)=>result[key]||{state:previous.sources?.[key]||'not_requested',value}
     const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),eventsAll=retained('eventsAll',previous.st?.eventsAll),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),subs=retained('subs',previous.subs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts),subsCount=retained('subsCount',previous.st?.subsCount)
@@ -804,6 +809,7 @@ function AdminSession({s}){
     dataSnapshot.current=nextData;setD(nextData)
     activeLoad.current=false
     setStaticLoading(false)
+    return outcome
     }finally{
       activeLoad.current=false;setStaticLoading(false)
       const next=queuedLoad.current.shift();if(next)await loadStatic(false,next.wanted,next.force)
@@ -820,7 +826,7 @@ function AdminSession({s}){
   useEffect(()=>{
     if(!role||!pageVisible)return
     const unsubs=[]
-    if(selectedTab==='tickets'&&can(s,'tickets'))unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache)setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
+    if(selectedTab==='tickets'&&can(s,'tickets'))unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache)setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true,ticketsReadAt:Date.now()}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
     // The messages tab renders the notify tools and the audience list; nothing reads a message list, so no listener is
     // opened here. A listener that fed no screen only cost a read per visit, and its empty error handler hid that.
     // Presence is not polled globally. Its figure remains unavailable until a bounded source is requested.
@@ -950,7 +956,7 @@ function AdminSession({s}){
   if(!role)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><p className="text-sm leading-7 text-slate-300">{at('هذا الحساب')} <span dir="ltr" className="font-semibold text-brand-light">{user.email}</span> {at('غير مصرّح له بالدخول.')}</p><button className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-night-line text-sm font-semibold text-slate-300 transition-colors hover:bg-night-line/40" onClick={()=>signOut(auth)}>{at('تسجيل الخروج')}</button></div>)
 
   const top=role==='owner'||role==='superadmin'
-  const openCount=d.tickets.filter(x=>x.status==='open').length
+  const openCount=d.tickets.filter(x=>x.status==='open').length // last confirmed ticket sample, not the full collection
   // Navigation: [key, label, group]. Every page from earlier versions is still here.
   // Six sections, one purpose each: what happened (overview), who is here (users), what the app shows
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
@@ -1174,7 +1180,7 @@ function AdminSession({s}){
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-3 px-3 py-4 lg:px-6">
         <ConnectionNotice lang={lang}/>
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
-          <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400" />{openCount>0?at('{n} تذكرة مفتوحة',{n:openCount}):''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE}):''}</span>
+          <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400" />{openCount>0?<span title={d.ticketsReadAt?at('آخر قراءة لعينة التذاكر: {date}',{date:arDateTime(new Date(d.ticketsReadAt),{lang})}):undefined}>{at('{n} تذكرة مفتوحة في آخر عينة محملة',{n:openCount})}</span>:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?at('{n} دفع معلّق من آخر {size} طلب',{n:pendingPays,size:PAGE_SIZE}):''}</span>
           <div className="flex shrink-0 gap-1.5">
             {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand hover:bg-mint-wash dark:text-brand-light dark:hover:bg-white/5">{at('التذاكر')}</button>}
             {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand hover:bg-mint-wash dark:text-brand-light dark:hover:bg-white/5">{at('الدفع')}</button>}
@@ -1218,7 +1224,7 @@ function AdminSession({s}){
             <div><label className="mb-1 block text-xs font-bold text-slate-500">{at('الاسم الظاهر')}</label><input aria-label={at('الاسم الظاهر')} className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder={at('الاسم الظاهر')}/></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">{at('اسم المستخدم (@username)')}</label><input aria-label={at('اسم المستخدم (@username)')} className={inp} dir="ltr" value={u360Edit.username} maxLength={64} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder={at('مثال: ahmed_gamal')}/><p className="mt-1 text-xs text-slate-500">{at('للإدارة: من 1 إلى 64 حرف إنجليزي أو رقم أو شرطة سفلية. الحجز فريد ومش بيتقص تلقائياً.')}</p></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">{at('لقب مخصص (Tag)')}</label><input aria-label={at('لقب مخصص (Tag)')} className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder={at('مثال: مؤسس، خبير معتمد')} maxLength={30}/></div>
-            <div><label className="mb-1 block text-xs font-bold text-slate-500">{at('نقاط المجتمع')}</label><input aria-label={at('نقاط المجتمع')} type="number" min="0" className={inp} value={user360.cp?(u360Edit.points??0):''} placeholder={user360.cp?'':at('مش معروفة — مفيش ملف مجتمع')} onChange={e=>setU360Edit({...u360Edit,points:Number(e.target.value)||0})}/></div>
+            <div><label className="mb-1 block text-xs font-bold text-slate-500">{at('نقاط المجتمع')}</label><input aria-label={at('نقاط المجتمع')} type="number" min="0" className={inp} value={user360.cp?(u360Edit.points??0):''} placeholder={user360.cp?'':at('مش معروفة — مفيش ملف مجتمع')} onChange={e=>setU360Edit({...u360Edit,points:e.target.value})}/></div>
             <div className="sm:col-span-2"><label className="mb-1 block text-xs font-bold text-slate-500">{at('إطار الصورة')}</label><select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>{AVATAR_FRAMES.map(fr=><option key={fr.id} value={fr.id}>{at(fr.label)}</option>)}</select></div>
           </div>
           <div>
@@ -1285,7 +1291,8 @@ function AdminSession({s}){
           </div>}
           <button type="button" disabled={saving} onClick={()=>run(async()=>{
             setU360SaveStatus('')
-            const targetUid=user360.u.uid,afterForm={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)},patch=profilePatch(u360FormBaseline.current||{},afterForm,user360.cp||{})
+            if(parseAdminPoints(u360Edit.points)===null)throw Error(at('النقاط لازم تكون رقم من 0 إلى 10000000 ، من غير تحويل قيمة غير صحيحة لصفر.'))
+            const targetUid=user360.u.uid,afterForm={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:parseAdminPoints(u360Edit.points),manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)},patch=profilePatch(u360FormBaseline.current||{},afterForm,user360.cp||{})
             if(!Object.keys(patch.after).length)return at('مفيش تعديل في الملف للحفظ.')
             if(!window.confirm(at('مراجعة تعديل ملف المستخدم: {uid}',{uid:targetUid})+'\n'+at('الحقول المتغيرة فقط. أي تغيير متزامن يوقف الحفظ.')+'\n'+JSON.stringify({before:patch.expected,after:patch.after},null,2)))return at('اتلغى حفظ الملف، المسودة محفوظة.')
             const result=await adminApi('/api/community',{action:'admin_update_user',targetUid,...patch.after,expectedProfile:patch.expected,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم'})
@@ -1357,7 +1364,7 @@ function AdminSession({s}){
           {queueIntent&&<div role="status" data-testid="queue-intent" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span>{at('جاي من طابور الرئيسية: «{label}». السيرفر عدّ {count}، والقسم ده بيقرا صفحته لوحده، فالمعروض هنا ممكن يكون أقل لحد ما تحمّل.',{label:at(queueIntent.label),count:queueIntent.count==null?at('العناصر المستنية'):queueIntent.count})}</span><button type="button" onClick={()=>{clearQueueIntent();setIntentTick(x=>x+1)}} className="min-h-11 shrink-0 rounded-lg border border-amber-400 px-3 py-1 dark:border-amber-700 sm:min-h-9">{at('إخفاء')}</button></div>}
           {tab==='home'||!GATED_TABS.has(tab)||openedTabs.has(tab)?(<>
           {tab==='home'&&<div className="space-y-3">
-            <AdminOverview canCleanNotifications={role==='owner'} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
+            <AdminOverview quotaGate={overviewQuota} canCleanNotifications={role==='owner'} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex min-h-11 w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
                 <span>{at('تصدير البيانات وإدارة الإحصائيات')}</span>
@@ -1380,7 +1387,7 @@ function AdminSession({s}){
           {tab==='promos'&&<AdminPromos lang={lang} canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')} canReadCodes={can(s,'payments')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk lang={lang} onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='suggestions'&&(can(s,'catalog')||can(s,'services'))&&<AdminSuggestions lang={lang} canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
-          {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'} lang={lang}/>}
+          {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={can(s,'users')&&(can(s,'tickets')||can(s,'outbound'))?openUser360:undefined} canReadAccounts={can(s,'tickets')||can(s,'outbound')} canEditMembers={can(s,'users')} canDmMembers={can(s,'outbound')} canManageSettings={can(s,'settings')} canGrantPro={role==='owner'} lang={lang}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-3"><AdminAudience lang={lang} canReadTickets={can(s,'tickets')}/><NotifyTools setMsg={setMsg} lang={lang}/></div>}
           {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg} lang={lang}/>}
           {tab==='users'&&<AdminUsers lang={lang} d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}

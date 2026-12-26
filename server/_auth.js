@@ -8,7 +8,7 @@ const DOCS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/
 // perm = null → لازم يكون مالك أو superadmin.
 // بيرجّع كمان uid بتاع الحساب نفسه: قرار على حساب معيّن لازم يقدر يقارن الفاعل بالهدف،
 // والصلاحية لوحدها مش هوية.
-export async function requireStaff(req, perm = null, { fetcher = globalThis.fetch, communityMod = false } = {}) {
+export async function requireStaff(req, perm = null, { fetcher = globalThis.fetch, communityMod = false, strictRead = false } = {}) {
   const h = req.headers.authorization || ''
   const token = h.startsWith('Bearer ') ? h.slice(7) : ''
   if (!token) return { ok: false, status: 401, error: 'Unauthorized' }
@@ -18,6 +18,7 @@ export async function requireStaff(req, perm = null, { fetcher = globalThis.fetc
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idToken: token })
     })
+    if (strictRead && r.status >= 500) return {ok:false,status:503,error:'Auth check unavailable'}
     const j = await r.json()
     const u = j.users && j.users[0]
     if (!u || !u.email || !u.emailVerified) return { ok: false, status: 401, error: 'Unauthorized' }
@@ -31,7 +32,7 @@ export async function requireStaff(req, perm = null, { fetcher = globalThis.fetc
     const d = await fetcher(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, {
       headers: { Authorization: `Bearer ${token}` }
     })
-    if (!d.ok) return { ok: false, status: 403, error: 'Forbidden' }
+    if (!d.ok) return { ok: false, status: strictRead && ![403,404].includes(d.status) ? 503 : 403, error: 'Forbidden' }
     const f = (await d.json()).fields || {}
     const role = f.role && f.role.stringValue
     if (role === 'superadmin') return { ok: true, email, uid, role }
@@ -42,12 +43,8 @@ export async function requireStaff(req, perm = null, { fetcher = globalThis.fetc
     // action that needs one permission names one permission.
     // communityMod mirrors the community screen's own audience (src/utils/communityAdminAccess.js): a community_mod
     // record reaches a community action without the box, and a stored box keeps its explicit restriction.
-    // The screen's rule for a community_mod record (src/utils/communityAdminAccess.js) is: the tickets box first, then
-    // the role, and a stored community box wins over both. The server asks the role the same two questions. It is not
-    // the identical audience, and this comment says so instead of claiming a match: a record holding the community box
-    // outright passes through `perms.some(has)` below whether or not it holds tickets, so the server reaches a record
-    // the screen hides for want of tickets. The box is an explicit grant written by an owner, which is why that case is
-    // left open rather than closed here (21 Dec 2026, tests/communityAdminPermissions20261221.test.mjs pins it).
+    // Explicit community grants are independent of tickets; legacy community_mod requires tickets
+    // and an absent community override. Dashboard now mirrors this existing authorization.
     const communityRole = communityMod && perms.includes('community') && role === 'community_mod' && has('tickets') && !Object.hasOwn(boxes, 'community')
     const allowed = perms.some(has) || communityRole
     return allowed ? { ok: true, email, uid, role } : { ok: false, status: 403, error: 'Forbidden' }

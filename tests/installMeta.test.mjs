@@ -35,8 +35,8 @@ test('the install page names the published release and no other build', () => {
   const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }), { directApk: true })
   assert.ok(html.includes(`href="${version.apkUrl}"`), 'download button does not point at version.json apkUrl')
   assert.ok(!html.includes('إصدار الموقع'), 'the page still names the site build beside the release')
-  assert.ok(html.includes(`آخر إصدار منشور للتحميل: ${RELEASE.version}`), 'the download block does not name the published release')
-  assert.ok(html.includes(`حمّل رفيق ${RELEASE.version}`), 'button label does not name the published release')
+  assert.ok(html.includes(`آخر نسخة معروفة وقت بناء الصفحة: ${RELEASE.version}`), 'the download block does not name the published release')
+  assert.ok(html.includes('>حمّل رفيق</a>'), 'mutable fallback button must not claim a version')
   assert.ok(html.includes(sizeLabel(RELEASE.size)) && html.includes(dateLabel(RELEASE.publishedAt)))
   assert.doesNotMatch(html, /<!--APK_/, 'a placeholder survived rendering')
 })
@@ -201,8 +201,8 @@ test('the built install page, when a build is present, agrees with version.json'
   if (SHOW_DIRECT_APK) {
     assert.ok(html.includes(`href="${version.apkUrl}"`), 'built page points somewhere other than version.json apkUrl')
     // The published APK may lag behind the site's own version. Compare label to published metadata.
-    const published = html.match(/آخر إصدار منشور للتحميل: (\d+\.\d+\.\d+)/)
-    if (published) assert.ok(html.includes(`حمّل رفيق ${published[1]}`))
+    const published = html.match(/آخر نسخة معروفة وقت بناء الصفحة: (\d+\.\d+\.\d+)/)
+    if (published) assert.ok(html.includes('>حمّل رفيق</a>'))
     else {
       assert.ok(html.includes('آخر إصدار منشور للتحميل مش متاح'))
       assert.doesNotMatch(html, /حمّل رفيق \d+\./)
@@ -243,10 +243,10 @@ test('both install pages are rendered: the English twin too, and in English', as
     assert.ok(html.includes(`href="${version.apkUrl}"`), rel + ' download button does not point at the APK')
   }
   const en = fs.readFileSync(path.join(dir, 'en/install.html'), 'utf8')
-  assert.ok(en.includes('Latest published release: 2.10.56'), 'the English page names the release in English')
-  assert.ok(en.includes('Download Rafeeq 2.10.56'), 'the English button carries an English label')
+  assert.ok(en.includes('Last release known when this page was built: 2.10.56'), 'the English page names the release in English')
+  assert.ok(en.includes('>Download Rafeeq</a>'), 'the English fallback button has a generic English label')
   assert.doesNotMatch(en, /ميجابايت|آخر إصدار منشور/, 'Arabic release copy on the English page')
   const ar = fs.readFileSync(path.join(dir, 'install.html'), 'utf8')
-  assert.ok(ar.includes('آخر إصدار منشور للتحميل: 2.10.56'), 'the Arabic page still names the release in Arabic')
+  assert.ok(ar.includes('آخر نسخة معروفة وقت بناء الصفحة: 2.10.56'), 'the Arabic page still names the release in Arabic')
   fs.rmSync(dir, { recursive: true, force: true })
 })

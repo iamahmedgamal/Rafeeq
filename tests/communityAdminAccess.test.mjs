@@ -13,7 +13,7 @@ test('existing community moderators keep their intended history audience without
 test('an explicit history restriction wins over the legacy role compatibility path',()=>{
   for(const value of [false,null,0,'true'])assert.equal(canUseCommunityAdmin({role:'community_mod',perms:{tickets:true,community:value}}),false)
   assert.equal(canUseCommunityAdmin({role:'admin',perms:{tickets:true,community:true}}),true)
-  assert.equal(canUseCommunityAdmin({role:'admin',perms:{community:true}}),false)
+  assert.equal(canUseCommunityAdmin({role:'admin',perms:{community:true}}),true)
   assert.equal(canUseCommunityAdmin({role:'owner'}),true)
   assert.equal(canUseCommunityAdmin({role:'superadmin',perms:{community:false}}),true)
 })

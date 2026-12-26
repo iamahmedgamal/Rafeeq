@@ -10,7 +10,10 @@ test('v1.4.2: Admin.jsx includes custom Pro duration, proThemes, metroLine4Enabl
   const admin = read('src/Admin.jsx');
   assert.match(admin, /u360Days/);
   assert.match(admin, /tab==='schools'/);
-  assert.match(admin, /onInspectUser=\{openUser360\}/);
+  // 26 Dec 2026, web supplement: the community tab no longer opens User 360 for whoever holds the community permission.
+  // The button is passed only when the actor can read users AND one of the screens User 360 reads, which is the rule the
+  // supplement exists to enforce; the reachability this line guards is unchanged.
+  assert.match(admin, /onInspectUser=\{can\(s,'users'\)&&\(can\(s,'tickets'\)\|\|can\(s,'outbound'\)\)\?openUser360:undefined\}/);
   assert.match(admin, /proThemes/);
   assert.match(admin, /metroLine4Enabled/);
   assert.match(admin, /admin_verify/);

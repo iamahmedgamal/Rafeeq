@@ -1,24 +1,57 @@
-// The install page reads the published release when the page opens, from the same endpoint the download button and
-// the app's own update check use (/api/account?action=android_release). The version, the build and the size written
-// into the page at build time are only what was published when the site was last built, so a release that lands after
-// that build used to leave the page naming an older version than the file the button hands over (19 Dec 2026: the page
-// said 2.10.56 while releases/latest served 2.11.1). The built text stays as the fallback, and when the read fails the
-// page says so in words instead of pretending the number is the latest.
+// Build-time metadata describes a snapshot, not the file a mutable latest alias now returns.
+// Only a verified receipt for the canonical versioned website artifact enables live labels/hash.
 (function () {
   var en = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0
   var line = document.querySelector('.apk-release')
   var button = document.querySelector('a.apk-dl')
+  var fallbackHref = button ? button.getAttribute('href') : ''
+  var verification = document.querySelector('[data-apk-verification]')
+  var sizeNote = document.querySelector('.apk-size-note')
+  var root = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/'
+  var signer = '8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73'
   var valid = function (d) {
-    return !!d && d.packageName === 'eg.rafeeq.app' && /^\d+\.\d+\.\d+$/.test(String(d.version || '')) &&
-      Number.isSafeInteger(d.build) && d.build > 0 && typeof d.apkUrl === 'string' && /^https:\/\//.test(d.apkUrl)
+    return !!d && d.packageName === 'eg.rafeeq.app' && typeof d.version === 'string' && /^\d+\.\d+\.\d+$/.test(d.version) &&
+      Number.isSafeInteger(d.build) && d.build > 0 && d.apkUrl === root + 'v' + d.version + '/rafeeq.apk' &&
+      typeof d.apkSha256 === 'string' && /^[0-9a-f]{64}$/.test(d.apkSha256) && d.signer === signer
   }
   var mb = function (bytes) { var v = Number(bytes) / 1e6; return isFinite(v) && v > 0 ? v.toFixed(1) : '' }
+  var clearVerification = function () {
+    if (verification) {
+      verification.hidden = true
+      verification.textContent = ''
+    }
+    if (sizeNote) { sizeNote.hidden = true; sizeNote.textContent = '' }
+  }
   var markFallback = function () {
+    // Do not attach an old digest, size or version label to a mutable download URL.
+    clearVerification()
+    if (button) { button.setAttribute('href', fallbackHref); button.textContent = en ? 'Download Rafeeq' : 'حمّل رفيق' }
     if (!line) return
-    var note = en
-      ? ' (the last version known when this page was built; the button downloads the newest published file)'
-      : ' (آخر نسخة معروفة وقت بناء الصفحة، والزرار بينزّل أحدث ملف منشور)'
-    if (line.textContent.indexOf(note) === -1) line.textContent += note
+    line.textContent = en
+      ? 'The current website release could not be verified. The download link is the official release link; no version or file fingerprint is confirmed.'
+      : 'تعذّر التحقق من إصدار الموقع الحالي. ده رابط التحميل الرسمي، لكن رقم الإصدار وبصمة الملف مش متأكدين دلوقتي.'
+  }
+  var append = function (tag, text, parent) {
+    var element = document.createElement(tag)
+    element.textContent = text
+    parent.appendChild(element)
+    return element
+  }
+  var showVerification = function (d) {
+    if (!verification) return
+    verification.textContent = ''
+    append('h2', en ? 'Check the file' : 'التأكد من الملف', verification)
+    append('p', en ? 'SHA-256 of the exact versioned file linked above:' : 'بصمة SHA-256 للملف المحدد في رابط الإصدار اللي فوق:', verification)
+    var hashRow = function (value) {
+      var row = append('p', '', verification); row.className = 'hash'
+      var copy = append('button', en ? 'Copy' : 'نسخ', row); copy.type = 'button'; copy.className = 'copy'; copy.setAttribute('data-copy', value)
+      var code = append('code', value, row); code.dir = 'ltr'
+    }
+    hashRow(d.apkSha256)
+    append('p', en ? 'Expected signing certificate fingerprint:' : 'بصمة شهادة توقيع التطبيق المتوقعة:', verification)
+    hashRow(d.signer)
+    append('p', en ? 'If the fingerprint differs, stop installation and contact support.' : 'لو البصمة مختلفة، وقف التثبيت وتواصل مع الدعم.', verification)
+    verification.hidden = false
   }
   // The store link is WRITTEN into the page's own markup, so a reader with no JavaScript - a slow connection, a
   // browser that blocks scripts, a data-saving mode - still has a way in (26 Dec 2026, main: a page that does not work
@@ -45,6 +78,9 @@
       })
       .catch(function () {})
   }
+  // Play-only build prunes the whole APK block. Never request or expose APK data there.
+  if (!button) return
+  clearVerification()
   if (!window.fetch) return markFallback()
   fetch('/api/account?action=android_release', { headers: { accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : null })
@@ -54,31 +90,13 @@
       var build = en ? 'build ' + d.build : 'بناء ' + d.build
       var sizeText = size ? (en ? size + ' MB' : size + ' ميجابايت') : ''
       if (line) {
-        line.textContent = (en ? 'Latest published release: ' : 'آخر إصدار منشور للتحميل: ') + d.version +
-          ' · ' + build + (sizeText ? ' · ' + sizeText : '')
+        var prefix = d.stale === true ? (en ? 'Last verified release (may not be the newest): ' : 'آخر إصدار متحقق منه (ممكن يكون فيه إصدار أحدث): ') : (en ? 'Latest published release: ' : 'آخر إصدار منشور للتحميل: ')
+        line.textContent = prefix + d.version + ' · ' + build + (sizeText ? ' · ' + sizeText : '')
       }
-      if (button) {
-        button.textContent = (en ? 'Download Rafeeq ' : 'حمّل رفيق ') + d.version + (sizeText ? ' · ' + sizeText : '')
-        button.setAttribute('href', d.apkUrl)
-      }
-      // The verification section names the file this page hands over. If the served release is a different file from
-      // the one the page was built around, a stale hash would tell the reader their correct download is tampered with -
-      // so the hash is replaced with the served one, and when the endpoint carries no hash the section is removed
-      // rather than left pointing at another build.
-      var hash = String(d.apkSha256 || '')
-      var sections = document.querySelectorAll('section')
-      for (var i = 0; i < sections.length; i++) {
-        var code = sections[i].querySelector('code[dir="ltr"]')
-        if (!code) continue
-        if (/^[0-9a-f]{64}$/.test(hash)) {
-          code.textContent = hash
-          var copy = sections[i].querySelector('button.copy')
-          if (copy) copy.setAttribute('data-copy', hash)
-        } else {
-          sections[i].parentNode.removeChild(sections[i])
-        }
-        break
-      }
+      button.setAttribute('href', d.apkUrl)
+      button.textContent = (en ? 'Download Rafeeq ' : 'حمّل رفيق ') + d.version + (sizeText ? ' · ' + sizeText : '')
+      if (sizeNote && sizeText) { sizeNote.textContent = ' (' + (en ? 'the file is about ' : 'الملف حوالي ') + sizeText + ')'; sizeNote.hidden = false }
+      showVerification(d)
     })
     .catch(markFallback)
 })()

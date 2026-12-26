@@ -5,15 +5,22 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { shouldAutoLoadOverview } from '../src/admin/overviewCache.js'
 
+// 26 Dec 2026, web supplement: the guard moved out of the effect body into shouldAutoLoadOverview() and the
+// once-per-session flag became the autoLoadedAt state, set in the run's finally. The two checks are the same
+// two halves of the same fix, asserted against the code that now ships instead of the inline guard it replaced.
 const overview = readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
 
 test('the autoload waits for the parent to stop loading instead of being dropped', () => {
-  assert.ok(overview.includes('if(sourceBusy||autoBusy.current)return'), 'the autoload does not wait for sourceBusy to clear')
-  assert.match(overview, /\},\[sourceBusy\]\)/, 'the autoload effect does not re-run when sourceBusy changes')
+  assert.equal(shouldAutoLoadOverview(true, false, 0), false, 'the autoload does not wait for sourceBusy to clear')
+  assert.equal(shouldAutoLoadOverview(false, false, 0), true, 'the autoload is suppressed even when nothing blocks it')
+  assert.ok(overview.includes('if(!shouldAutoLoadOverview(sourceBusy,autoBusy.current,autoLoadedAt))return'), 'the effect does not consult the guard')
+  assert.match(overview, /\},\[sourceBusy,autoLoadedAt\]\)/, 'the autoload effect does not re-run when sourceBusy changes')
 })
 
 test('the session flag is written after the run, never before it', () => {
-  assert.match(overview, /await runAutoLoad\(\)[\s\S]{0,200}setItem\(key,'1'\)/, 'the flag is not written after the run')
-  assert.ok(!/if\(seen\)return\s*\n\s*try\{sessionStorage\.setItem\(key,'1'\)\}/.test(overview), 'the flag is still written before the run')
+  assert.equal(shouldAutoLoadOverview(false, false, Date.now()), false, 'a second autoload runs in the same session')
+  assert.match(overview, /\}finally\{autoBusy\.current=false;if\(mounted\.current\)setAutoLoadedAt\(Date\.now\(\)\)\}/, 'the flag is not written after the run')
+  assert.doesNotMatch(overview, /setAutoLoadedAt\(Date\.now\(\)\)[\s\S]{0,80}runAutoLoad/, 'the flag is still written before the run')
 })
