@@ -1,0 +1,23 @@
+[
+ {
+  "id": "gobus-164-9-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "كانكون",
+  "destination": "مكتب نادي السكة",
+  "originAr": "كانكون",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "كانكون",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "12:40",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=164&to=9&tripDate=27/12/2026",
+  "startFrom": 440,
+  "departureCount": 1,
+  "seatsAvailable": 13
+ }
+]
