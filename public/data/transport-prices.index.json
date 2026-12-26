@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 510,
-     "total": 510,
+     "rows": 521,
+     "total": 521,
      "origins": [
       {
        "origin": "المطار",
@@ -1063,16 +1063,16 @@
       {
        "origin": "ستودا",
        "file": "bus-1227-go-bus-03.json",
-       "rows": 2,
+       "rows": 5,
        "operator": "Go Bus",
-       "sha256": "88cbebf7fc323689c4657eb13a0bb69f42b71c1736d6f8331b706e4edbb8772c"
+       "sha256": "6ae57fe47ebaafb224e0e2167e84750382ccd5b1024219283ef7f7fd45490b95"
       },
       {
        "origin": "مكتب نادي السكة",
        "file": "bus-1227-go-bus-04.json",
-       "rows": 2,
+       "rows": 8,
        "operator": "Go Bus",
-       "sha256": "89097a473041f60950613129ff87f0b21aae417abe5e9ffcca6a4287c223360c"
+       "sha256": "2d4735c4fb1a3440289d46936d04e6dfb00f42aab206f9032bf2720c534eef9e"
       },
       {
        "origin": "مدينتي",
@@ -1157,6 +1157,13 @@
        "rows": 7,
        "operator": "Go Bus",
        "sha256": "f82a3f2c7d39c6b0c5a6683b9009fca6037cd1b2f893ad5c0c2aa3f55ba0caaa"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-1227-go-bus-17.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "ea1ee1d5627dcf670c5af75f5659d9dcc7cf7e48fbd7bf313ebba3d23a7701cd"
       }
      ]
     }
@@ -1492,7 +1499,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 107,
+     "rows": 118,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2161,7 +2168,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1349,
+  "total": 1360,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2886,8 +2893,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 510,
-    "total": 510,
+    "rows": 521,
+    "total": 521,
     "origins": [
      {
       "origin": "المطار",
@@ -3193,16 +3200,16 @@
      {
       "origin": "ستودا",
       "file": "bus-1227-go-bus-03.json",
-      "rows": 2,
+      "rows": 5,
       "operator": "Go Bus",
-      "sha256": "88cbebf7fc323689c4657eb13a0bb69f42b71c1736d6f8331b706e4edbb8772c"
+      "sha256": "6ae57fe47ebaafb224e0e2167e84750382ccd5b1024219283ef7f7fd45490b95"
      },
      {
       "origin": "مكتب نادي السكة",
       "file": "bus-1227-go-bus-04.json",
-      "rows": 2,
+      "rows": 8,
       "operator": "Go Bus",
-      "sha256": "89097a473041f60950613129ff87f0b21aae417abe5e9ffcca6a4287c223360c"
+      "sha256": "2d4735c4fb1a3440289d46936d04e6dfb00f42aab206f9032bf2720c534eef9e"
      },
      {
       "origin": "مدينتي",
@@ -3287,6 +3294,13 @@
       "rows": 7,
       "operator": "Go Bus",
       "sha256": "f82a3f2c7d39c6b0c5a6683b9009fca6037cd1b2f893ad5c0c2aa3f55ba0caaa"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-1227-go-bus-17.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "ea1ee1d5627dcf670c5af75f5659d9dcc7cf7e48fbd7bf313ebba3d23a7701cd"
      }
     ]
    }
