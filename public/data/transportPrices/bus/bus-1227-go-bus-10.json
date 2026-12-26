@@ -1,0 +1,23 @@
+[
+ {
+  "id": "gobus-76-1-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "القللى",
+  "destination": "الغردقة",
+  "originAr": "القللى",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "القللى",
+   "الغردقة"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "00:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=76&to=1&tripDate=27/12/2026",
+  "startFrom": 600,
+  "departureCount": 4,
+  "seatsAvailable": 28
+ }
+]

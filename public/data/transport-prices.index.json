@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 538,
-     "total": 538,
+     "rows": 566,
+     "total": 566,
      "origins": [
       {
        "origin": "qulalli",
@@ -1129,6 +1129,41 @@
        "rows": 2,
        "operator": "Go Bus",
        "sha256": "8b795f22ab575996a54414158b05973d558c9a2f18ae618af769a147924ca2d2"
+      },
+      {
+       "origin": "رمسيس",
+       "file": "bus-1227-go-bus-06.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "ccc680c702ab5e479425f5f879aa737fd7f52ce41f17d2a3749bb5716ecbc6e5"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-1227-go-bus-07.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "5ffbd99f8f013a780c3a837dcef03186f5c160762df10b6e746b0e5a9db78e63"
+      },
+      {
+       "origin": "مكتب نادي السكة",
+       "file": "bus-1227-go-bus-08.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "f9d27d65a273e2b5913a56799f979b8dfc90f884d03931a4d49a7a28487f0d21"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-1227-go-bus-09.json",
+       "rows": 10,
+       "operator": "Go Bus",
+       "sha256": "a7c5e5ed418af59303f5f51e31129fdc4ab644a48e8c96d4185a9828e5f13a66"
+      },
+      {
+       "origin": "القللى",
+       "file": "bus-1227-go-bus-10.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "00469542fd7b3f177be40f3ba38e608b7dbb2694c907016f0d77554a53f1c383"
       }
      ]
     }
@@ -1751,7 +1786,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 112,
+     "rows": 140,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2718,7 +2753,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1377,
+  "total": 1405,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3443,8 +3478,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 538,
-    "total": 538,
+    "rows": 566,
+    "total": 566,
     "origins": [
      {
       "origin": "qulalli",
@@ -3816,6 +3851,41 @@
       "rows": 2,
       "operator": "Go Bus",
       "sha256": "8b795f22ab575996a54414158b05973d558c9a2f18ae618af769a147924ca2d2"
+     },
+     {
+      "origin": "رمسيس",
+      "file": "bus-1227-go-bus-06.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "ccc680c702ab5e479425f5f879aa737fd7f52ce41f17d2a3749bb5716ecbc6e5"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-1227-go-bus-07.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "5ffbd99f8f013a780c3a837dcef03186f5c160762df10b6e746b0e5a9db78e63"
+     },
+     {
+      "origin": "مكتب نادي السكة",
+      "file": "bus-1227-go-bus-08.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "f9d27d65a273e2b5913a56799f979b8dfc90f884d03931a4d49a7a28487f0d21"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-1227-go-bus-09.json",
+      "rows": 10,
+      "operator": "Go Bus",
+      "sha256": "a7c5e5ed418af59303f5f51e31129fdc4ab644a48e8c96d4185a9828e5f13a66"
+     },
+     {
+      "origin": "القللى",
+      "file": "bus-1227-go-bus-10.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "00469542fd7b3f177be40f3ba38e608b7dbb2694c907016f0d77554a53f1c383"
      }
     ]
    }
