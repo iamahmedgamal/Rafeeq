@@ -1,3 +1,5 @@
+import { openingHeader } from './dayRecords.mjs'
+
 // Re-point compatibility headers only; never edit a dated set, baseline, or chunk bytes.
 // The scalar names the actual day the section opens, after refreshIndexNotes.
 export function alignOpeningHeaders(index) {
@@ -13,12 +15,8 @@ export function alignOpeningHeaders(index) {
   if (!train || train.travelDate !== trainDay || !train.fetchedAt || !Array.isArray(train.files) || !train.files.length || train.files.some(f => !f.name || !f.sha256 || !Number.isFinite(f.rows))) {
     throw new Error('Opening train day has no verified held set/files: ' + trainDay)
   }
-  const header = (day, own) => ({
-    travelDate: day, fetchedAt: own.fetchedAt,
-    fetchedFrom: own.fetchedFrom || '', fetchedTo: own.fetchedTo || ''
-  })
-  sets.buses = header(busDay, bus)
-  sets.trains = { ...header(trainDay, train), ...(train.fetchedAtIso ? { fetchedAtIso: train.fetchedAtIso } : {}) }
+  sets.buses = openingHeader(busDay, bus)
+  sets.trains = { ...openingHeader(trainDay, train), ...(train.fetchedAtIso ? { fetchedAtIso: train.fetchedAtIso } : {}) }
   index.trains.origins = train.files.map(f => ({ origin: f.originAr || f.origin, file: f.name, rows: f.rows, sha256: f.sha256 }))
   return index
 }

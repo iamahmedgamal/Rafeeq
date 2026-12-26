@@ -57,3 +57,13 @@ test('the midnight step is idempotent: a second run on the same file changes not
   assert.ok(afterFirst.equals(fs.readFileSync(file)), 'the file changed on the second run')
   fs.rmSync(dir, { recursive: true, force: true })
 })
+
+test('the meta note does not promise the newest day and then name another one', () => {
+  // 26 Dec 2026: meta.trainsNote said «والهيدر بيوصف أحدث يوم محمول (2026-12-26)» while the 27th was held. The day is
+  // the day the section opens on and it is correct; the words were the bug. They describe the rule now.
+  const x = index()
+  refreshIndexNotes(x)
+  const note = x.meta.trainsNote
+  assert.ok(note.includes(x.meta.travelDateTrains), 'the note does not name the day the section opens on')
+  assert.doesNotMatch(note, /أحدث يوم محمول \(\d{4}-\d{2}-\d{2}\)/, 'the note claims the newest held day and names a day')
+})

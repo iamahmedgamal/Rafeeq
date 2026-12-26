@@ -167,18 +167,25 @@ export function defaultTravelDay(days, today = todayCairo()) {
 
 // Header and scalar describe the same opening day; completeness keeps its separate baseline.
 // Only the held set's own read date is used; missing data is empty, never another day's timestamp.
+// The header shape for a day that is held: travelDate plus that day's own read dates, and never this run's. Built here
+// so the write path (syncBusOpeningHeader) and the open-day re-point (alignOpeningHeaders) cannot say the same field
+// two different ways - they differed in the fetchedAt fallback until 26 Dec 2026.
+export function openingHeader(day, own = {}) {
+  return {
+    travelDate: day,
+    fetchedAt: own.fetchedAt || '',
+    fetchedFrom: own.fetchedFrom || '',
+    fetchedTo: own.fetchedTo || '',
+  }
+}
+
 export function syncBusOpeningHeader(index, today = todayCairo()) {
   const meta = index.meta = index.meta || {}
   const sets = meta.sets = meta.sets || {}
   const held = index.buses?.sets || {}
   const day = defaultTravelDay(Object.keys(held).filter(key => held[key]), today)
   const own = held[day] || {}
-  sets.buses = {
-    travelDate: day,
-    fetchedAt: own.fetchedAt || '',
-    fetchedFrom: own.fetchedFrom || '',
-    fetchedTo: own.fetchedTo || '',
-  }
+  sets.buses = openingHeader(day, own)
   meta.travelDateBuses = day
   meta.fetchedAtBuses = sets.buses.fetchedAt
   return day

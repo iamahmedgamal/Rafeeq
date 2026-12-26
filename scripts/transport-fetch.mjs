@@ -201,8 +201,12 @@ export function refreshIndexNotes(index, today = todayCairo()) {
   const heldDays = new Set([...busDays, ...trainDays]);
   const DAY_SCOPED_NOTES = { bus1212Note: "2026-12-12", busCoverage1212Note: "2026-12-12" };
   for (const [key, day] of Object.entries(DAY_SCOPED_NOTES)) if (!heldDays.has(day)) delete meta[key];
+  // 26 Dec 2026: this sentence said «والهيدر بيوصف أحدث يوم محمول» and then named meta.travelDateTrains, which is the
+  // day the section OPENS on - the 26th while the 27th was held, so it promised the newest day and named the older
+  // one. The day is right (the section opens on today when today is held, and openingHeaders re-points the header at
+  // it); the words were wrong. They describe the rule now instead of claiming a day they do not name.
   meta.trainsNote =
-    `قطارات: ${trainText}. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيوصف أحدث يوم محمول (${meta.travelDateTrains}).`;
+    `قطارات: ${trainText}. كل سِت بيسمّي ملفاته وصفوفه، والهيدر بيشير لليوم اللي القسم بيفتح عليه (${meta.travelDateTrains}): النهاردة لو محمول، وإلا أحدث يوم محمول.`;
   // 23 Dec 2026: the refresh can stop without an error - a missed dispatch, a dead scheduler - and until now the only
   // sign was a day that stayed the same. This is the sign in the product: the moment the last read finished, taken from
   // the sets themselves (never typed), so a screen can say "these numbers are 27 hours old" instead of showing an old
