@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 685,
-     "total": 685,
+     "rows": 694,
+     "total": 694,
      "origins": [
       {
        "origin": "qulalli",
@@ -1290,6 +1290,27 @@
        "rows": 5,
        "operator": "Go Bus",
        "sha256": "91ae5d67f26202ca62e81b4fa0b19d4f6ccda2e9e1009bfb149c0b5f738f38a3"
+      },
+      {
+       "origin": "مطارما باي_ راس سدر",
+       "file": "bus-1227-go-bus-29.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "29efcdba0b1351cfdf7bd377ffd3fdeb0a8499772da9933bd622b9d7dd7db53a"
+      },
+      {
+       "origin": "تافيرا_ راس سدر",
+       "file": "bus-1227-go-bus-30.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "54b79b8dae0823127da836a0dcfb4a04782f21302143bcc3c58b5de5b7201c82"
+      },
+      {
+       "origin": "راس سدر",
+       "file": "bus-1227-go-bus-31.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "6a6287431fb2ec338a597af44cf06767404465c5dcf7af1ba7c41c57319a46ec"
       }
      ]
     }
@@ -1912,7 +1933,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 259,
+     "rows": 268,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2879,7 +2900,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1524,
+  "total": 1533,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3604,8 +3625,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 685,
-    "total": 685,
+    "rows": 694,
+    "total": 694,
     "origins": [
      {
       "origin": "qulalli",
@@ -4138,6 +4159,27 @@
       "rows": 5,
       "operator": "Go Bus",
       "sha256": "91ae5d67f26202ca62e81b4fa0b19d4f6ccda2e9e1009bfb149c0b5f738f38a3"
+     },
+     {
+      "origin": "مطارما باي_ راس سدر",
+      "file": "bus-1227-go-bus-29.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "29efcdba0b1351cfdf7bd377ffd3fdeb0a8499772da9933bd622b9d7dd7db53a"
+     },
+     {
+      "origin": "تافيرا_ راس سدر",
+      "file": "bus-1227-go-bus-30.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "54b79b8dae0823127da836a0dcfb4a04782f21302143bcc3c58b5de5b7201c82"
+     },
+     {
+      "origin": "راس سدر",
+      "file": "bus-1227-go-bus-31.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "6a6287431fb2ec338a597af44cf06767404465c5dcf7af1ba7c41c57319a46ec"
      }
     ]
    }
