@@ -7,7 +7,12 @@ test('suggestion captures target once instead of binding hidden id to changing v
  assert.match(s,/name="productId" value=\{suggestTarget\?\.productId\|\|''\}/)
  assert.match(s,/defaultValue=\{suggestTarget\?\.name\|\|''\}/)
  assert.match(s,/defaultValue=\{suggestTarget\?\.gtin\|\|''\}/)
- assert.match(s,/required=\{!suggestTarget\?\.sourceOptional\}/)
+ // The source field is optional only if the user supplies a valid barcode:
+ // the server validates the either/or rule instead of HTML forcing a link.
+ assert.doesNotMatch(s,/name="source"[^>]*required=/)
+ assert.match(s,/اكتب رابط HTTPS أو باركود صحيح/)
+ const server=readFileSync(new URL('../server/_products.js', import.meta.url),'utf8')
+ assert.match(server,/\(!source && !gtin\)/)
  assert.match(s,/productId:suggestTarget\?\.productId\|\|''/)
  assert.doesNotMatch(s,/value=\{visible.length===1\?visible\[0\].id/)
 })

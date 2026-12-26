@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
+import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, Empty, inputCls } from './ui'
@@ -9,22 +9,21 @@ import { confirmAction } from './confirmAction'
 import { BarcodeMissRow } from './BarcodeMissesPanel'
 import {
   REJECT_REASONS, STATION_STATES, SUGGESTION_STATUSES, SUGGESTION_TYPES, TARGET_KIND_LABELS,
-  stationCoordinateProblem, suggestionPoints, suggestionSubject
+  stationCoordinateProblem, suggestionPoints
 } from '../utils/suggestions.js'
+import { LEGACY_SUGGESTIONS, SUGGESTION_STATUS_KEYS, suggestionPagePlan, legacySuggestion, visibleSuggestionRows, mergeSuggestionPages } from '../utils/suggestionQueuePage.js'
 
 // Everything people send us about Rafeeq's own data, in one queue: a missing product, a barcode the app could not
 // place, a correction to a line or a service, a wrong fact, or an idea. Five kinds, one screen — the reviewer should
 // not have to remember which screen a row is on.
 //
-// Reads happen on the buttons only: the newest 50 rows of each source, filtered on screen. A queue this size does not
-// need a live subscription, and a subscription would keep a phone awake for rows nobody is looking at. A suggestion's
+// Reads are bounded by status before the cap, with a cursor loaded only when requested. No live listener. A suggestion's
 // decision is a server call (api/suggestions.js): it writes the status, the source and — on acceptance — the points,
 // so this screen never claims an award the ledger does not have. A barcode row keeps its own two actions, because what
 // it asks for is a product in the bundle and a thank-you, not a verdict with a source.
 
-const PAGE = 50
 const KIND_LABELS = { ...SUGGESTION_TYPES, barcode: 'باركود مش موجود' }
-const STATUS_KEYS = ['pending', 'accepted', 'rejected', 'discarded']
+const STATUS_KEYS = [...SUGGESTION_STATUS_KEYS, LEGACY_SUGGESTIONS]
 
 const timeOf = value => {
   const date = value?.toDate ? value.toDate() : typeof value === 'string' ? new Date(value) : null
@@ -49,6 +48,8 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
   const [award, setAward] = useState(null)
   const [seed, setSeed] = useState([])
   const [loadError, setLoadError] = useState('')
+  const [cursors, setCursors] = useState({})
+  const [failedAppend, setFailedAppend] = useState(false)
 
   const loadAward = async () => {
     try {
@@ -59,48 +60,54 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     } catch { setAward(null); setMsg(at('قيمة نقاط القبول ما اتقرأتش، فمش معروضة هنا. القبول لسه بيسجّل نقاطه من إعدادات الخادم.')) }
   }
 
-  const load = async () => {
-    setBusy('load'); setMsg(''); setLoadError('')
-    loadAward()
+  const load = async ({ append = false, selectedStatus = status, refreshAward = false } = {}) => {
+    if (busy) return
+    setBusy('load'); setMsg(''); setLoadError(''); setFailedAppend(append)
+    if (!append) { setRows(null); setCursors({}) }
+    if (refreshAward) loadAward()
     try {
-      const [suggestions, misses] = await Promise.all([
-        getDocsFromServer(query(collection(db, 'suggestions'), orderBy('createdAt', 'desc'), limit(PAGE))),
-        getDocsFromServer(query(collection(db, 'barcodeMisses'), orderBy('ts', 'desc'), limit(PAGE)))
-      ])
-      const list = [
-        ...suggestions.docs.map(d => ({ source: 'suggestion', id: d.id, kind: d.data().type, status: d.data().status || 'pending', at: timeOf(d.data().createdAt), row: { id: d.id, ...d.data() } })),
-        ...misses.docs.map(d => ({ source: 'barcode', id: d.id, kind: 'barcode', status: 'pending', at: timeOf(d.data().ts), row: { id: d.id, ...d.data() } }))
-      ].sort((a, b) => b.at - a.at)
-      // The same request from several people is one row for the reviewer: the newest one is drawn, with how many
-      // people asked for it. Two rows saying «جبنة رومي الأسرة ناقصة» are not two decisions, they are one request
-      // that five people made.
-      const groups = new Map()
-      for (const item of list) {
-        if (item.source !== 'suggestion') continue
-        const key = [item.row.type, item.row.target?.kind || '', suggestionSubject(item.row), item.status].join('|')
-        const group = groups.get(key)
-        if (group) { group.count += 1; group.uids.add(String(item.row.uid || '')) } else groups.set(key, { count: 1, uids: new Set([String(item.row.uid || '')]) })
-        item.groupKey = key
-      }
-      const seen = new Set()
-      const merged = list.filter(item => {
-        if (item.source !== 'suggestion') return true
-        if (seen.has(item.groupKey)) return false
-        seen.add(item.groupKey)
-        item.same = groups.get(item.groupKey)?.count || 1
-        item.samePeople = groups.get(item.groupKey)?.uids.size || 1
-        return true
-      })
-      setRows(merged)
+      const plan = suggestionPagePlan(selectedStatus, append ? cursors : {})
+      const pages = await Promise.all(plan.map(async item => {
+        // An equality filter on status is applied before limit. Explicit ID
+        // ordering uses the existing single-field status index, and the same
+        // cursor also reaches old rows missing createdAt. Sort loaded rows by
+        // date for display, without claiming that pages are globally newest.
+        const constraints = [
+          ...(item.status !== null ? [where('status', '==', item.status)] : []),
+          orderBy(documentId()),
+          ...(item.cursor ? [startAfter(item.cursor)] : []),
+          limit(item.limit),
+        ]
+        const snap = await getDocsFromServer(query(collection(db, item.collection), ...constraints))
+        const docs = snap.docs
+        const list = docs.flatMap(d => {
+          const row = { id: d.id, ...d.data() }
+          if (item.source === 'barcode') return [{ source: 'barcode', id: d.id, kind: 'barcode', status: 'pending', at: timeOf(row.ts), row }]
+          if (selectedStatus === LEGACY_SUGGESTIONS && !legacySuggestion(row)) return []
+          return [{ source: 'suggestion', id: d.id, kind: row.type, status: row.status || 'pending', at: timeOf(row.createdAt), row }]
+        })
+        return { source: item.source, list, next: { last: docs.at(-1) || item.cursor, more: docs.length === item.limit } }
+      }))
+      setCursors(previous => ({
+        ...(append ? previous : {}),
+        ...Object.fromEntries(pages.map(page => [page.source, page.next])),
+      }))
+      setRows(previous => mergeSuggestionPages(append ? previous : [], pages.flatMap(page => page.list)))
       import('../data/productsSeed').then(m => setSeed(m.EGYPT_PRODUCTS_SEED || [])).catch(() => {})
     } catch {
-      setLoadError(at('الطابور ما اتحمّلش. راجع الصلاحيات والاتصال.'))
+      setLoadError(at(append ? 'الصفحة التالية ما اتحمّلتش. السجلات المحمّلة محفوظة.' : 'الطابور ما اتحمّلش. راجع الصلاحيات والاتصال.'))
     }
     setBusy('')
   }
 
-  // Muse: the queue loads by itself when the screen opens, like the rest of the dashboard.
-  useEffect(() => { load() }, [])
+  // First bounded page, no listener; each status/page change is an explicit user action.
+  useEffect(() => { load({ refreshAward: true }) }, [])
+  const selectStatus = key => {
+    if (key === status || busy) return
+    setStatus(key)
+    setKind('all')
+    load({ selectedStatus: key })
+  }
 
   const draftOf = id => drafts[id] || {}
   const setDraft = (id, patch) => setDrafts(all => ({ ...all, [id]: { ...(all[id] || {}), ...patch } }))
@@ -130,9 +137,9 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     if (!result.ok) { setMsg(result.error || at('القرار ما اتحفظش.')); setBusy(''); return }
     // The server's answer is the record: the row leaves the pending queue with the decision it actually took, and an
     // acceptance says how many points the ledger now holds.
-    setRows(list => (list || []).map(item => item.id === row.id
+    setRows(list => mergeSuggestionPages([], (list || []).map(item => item.source === 'suggestion' && item.id === row.id
       ? { ...item, status: decision, row: { ...item.row, status: decision, review: { decision, source, reasonCode, note }, points: result.points ? { awarded: result.points } : item.row.points } }
-      : item))
+      : item)))
     setMsg(decision === 'accepted'
       ? (result.points ? at('اتقبل. اتسجل {n} نقطة في دفتر النقاط واتبعتت رسالة لصاحبه.',{n:result.points}) : at('اتقبل. صاحبه مش حساب مسجّل، فمفيش نقاط اتسجلت.'))
       : at('اترفض، والداتا المعروضة زي ما هي.'))
@@ -148,44 +155,45 @@ export default function AdminSuggestions({ canClearWatchers = false, lang='ar' }
     setBusy(item.id); setMsg('')
     const result = await adminApi('/api/suggestions', { action: 'discard', collection, id: item.id, reason })
     if (!result.ok) { setMsg(result.error || at('الشطب ما اتحفظش.')); setBusy(''); return }
-    setRows(list => (list || []).map(row => row.id === item.id ? { ...row, status: 'discarded', row: { ...row.row, status: 'discarded', discardReason: reason } } : row))
+    setRows(list => mergeSuggestionPages([], (list || []).map(row => row.source === item.source && row.id === item.id ? { ...row, status: 'discarded', row: { ...row.row, status: 'discarded', discardReason: reason } } : row)))
     setMsg(at('اتشطب. الصف لسه محفوظ وبيظهر في فلتر «مشطوب».'))
     setBusy('')
   }
-  const dropBarcode = row => setRows(list => (list || []).filter(item => item.id !== row.id))
-  const pending = (rows || []).filter(item => item.status === 'pending').length
-  // 22 Dec 2026: the status chips counted every row while the list below honoured the kind filter too, so with
-  // «باركود مش موجود» picked the chip read (4) over a list of 3. Each axis now counts within the other axis's
-  // current choice, so a chip's number is the number of rows you get when you press it.
-  const inKind = (rows || []).filter(item => kind === 'all' || item.kind === kind)
-  const inStatus = (rows || []).filter(item => status === 'all' || item.status === status)
-  const shown = (rows || []).filter(item => (status === 'all' || item.status === status) && (kind === 'all' || item.kind === kind))
+  const dropBarcode = row => setRows(list => (list || []).filter(item => item.source !== 'barcode' || item.id !== row.id))
+  const inStatus = visibleSuggestionRows(rows, status, 'all')
+  const shown = visibleSuggestionRows(rows, status, kind)
+  const hasMore = Object.values(cursors).some(cursor => cursor.more)
+  const filtered = kind !== 'all'
 
   return <Card dir={adminDir(lang)}
-    title={<>{at('اقتراحات وبلاغات المستخدمين')}{rows && <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">{at('{n} في الانتظار',{n:pending})}</span>}</>}
-    actions={<Button size="sm" onClick={load} disabled={!!busy}>{at('تحديث')}</Button>}
+    title={<>{at('اقتراحات وبلاغات المستخدمين')}{rows && <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">{at('{n} ظاهر من الصفوف المحمّلة',{n:shown.length})}</span>}</>}
+    actions={<Button size="sm" onClick={() => load({ refreshAward: true })} disabled={!!busy}>{at('تحديث')}</Button>}
   >
     {msg && <p role="status" className="mb-3 text-sm">{msg}</p>}
     {/* Muse, 21 Dec 2026: a failed load put one sentence in a corner of an otherwise empty screen, so the screen read as
         blank rather than as failed. The answer sits in the middle of the space it is about, with its retry beside it. */}
-    {loadError && <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-12 text-center"><p role="alert" className="text-sm font-bold leading-6 text-rose-600 dark:text-rose-300">{loadError}</p><Button size="sm" onClick={load} disabled={!!busy}>{at('حاول تاني')}</Button></div>}
+    {loadError && <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-12 text-center"><p role="alert" className="text-sm font-bold leading-6 text-rose-600 dark:text-rose-300">{loadError}</p><Button size="sm" onClick={() => load({ append: failedAppend })} disabled={!!busy}>{at('حاول تاني')}</Button></div>}
     {!rows && !loadError && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{at('بيحمّل الطابور…')}</p>}
     {rows && <>
+      <p className="mb-2 text-xs leading-5 text-slate-600 dark:text-slate-300">{at(status === LEGACY_SUGGESTIONS ? "بحث يدوي عن سجلات قديمة بدون حالة: كل صفحة تفحص 50 سجل، والصفوف المطابقة فقط بتظهر." : "المحمّل من الحالة المختارة بس. كل صفحة بحد أقصى 50 من كل مصدر، والترتيب حسب التاريخ داخل المحمّل.")}</p>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
-        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-brand dark:text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(SUGGESTION_STATUSES[key])} ({inKind.filter(item => item.status === key).length})</button>)}
+        {STATUS_KEYS.map(key => <button key={key} type="button" disabled={!!busy} onClick={() => selectStatus(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-brand dark:text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{at(key === LEGACY_SUGGESTIONS ? 'سجلات قديمة بدون حالة' : SUGGESTION_STATUSES[key])}{status === key ? ` (${inStatus.length})` : ''}</button>)}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-11 sm:min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? at('كل الأنواع') : at(KIND_LABELS[key])} ({key === 'all' ? inStatus.length : inStatus.filter(item => item.kind === key).length})</button>)}
       </div>
     </>}
-    {rows && !shown.length && <Empty title={at(kind !== 'all' ? 'مفيش صفوف بالنوع والحالة دول في المحمّل' : status === 'pending' ? 'مفيش اقتراحات مستنية' : 'مفيش صفوف بالحالة دي في المحمّل')} body={kind !== 'all' ? at('جرّب «كل الأنواع» أو حدّث الطابور؛ المحمّل أحدث 50 من كل مصدر بس.') : status === 'pending' ? at('اللي في المحمّل اتراجع. المحمّل أحدث 50 من كل مصدر بس.') : ''} />}
+    {rows && !shown.length && <Empty
+      title={at(filtered ? 'مفيش صفوف بالنوع والحالة دول في المحمّل' : 'مفيش صفوف بالحالة دي في المحمّل')}
+      body={at(hasMore ? 'ممكن تكون فيه صفوف في صفحات تانية. حمّل الصفحة التالية.' : filtered ? 'جرّب كل الأنواع. الرقم يخص الصفوف المحمّلة فقط.' : 'وصلت لنهاية الصفحات المحمّلة للحالة دي. السجلات القديمة بدون حالة في اختيار منفصل.')} />}
+    {rows && hasMore && <Button size="sm" onClick={() => load({ append: true })} disabled={!!busy}>{at('تحميل الصفحة التالية من الاقتراحات')}</Button>}
     <ul className="space-y-2">
       {shown.map(item => {
-        if (item.source === 'barcode') return <BarcodeMissRow key={item.id} row={item.row} seed={seed} canClearWatchers={canClearWatchers} onDone={dropBarcode} lang={lang} />
+        if (item.source === 'barcode') return <BarcodeMissRow key={`barcode:${item.id}`} row={item.row} seed={seed} canClearWatchers={canClearWatchers} onDone={dropBarcode} lang={lang} />
         const row = item.row
         const draft = draftOf(row.id)
         const isPending = (row.status || 'pending') === 'pending'
-        return <li key={row.id} className="rounded-xl border border-line p-3 text-sm dark:border-night-line">
+        return <li key={`suggestion:${row.id}`} className="rounded-xl border border-line p-3 text-sm dark:border-night-line">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{KIND_LABELS[row.type] ? at(KIND_LABELS[row.type]) : at('اقتراح')}</span>
             {row.target?.label && <b className="min-w-0 break-words">{row.target.label}</b>}

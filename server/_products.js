@@ -5,6 +5,7 @@ import { liveSection } from '../src/utils/liveControl.js'
 import { isValidProductImage, normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence, productSearchText, productBrowseKey, PRODUCT_SEARCH_MAX, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { productReviewBatch } from '../src/utils/productReviewBatch.js'
+import { productReviewIntentProblem, productReviewIntentNote } from '../src/utils/productReviewIntent.js'
 
 // Public read path for clients that cannot use the Firestore query directly.
 export async function handlePublicProducts(req,res) {
@@ -176,6 +177,9 @@ export async function handleProducts(req, res) {
         return fail(400, 'اكتب اسم المنتج ومعاه رابط مصدر HTTPS أو باركود صحيح.')
       }
       if (value.productId && !isSafeId(value.productId)) return fail(400, 'مرجع المنتج غير صالح.')
+      const intentProblem = productReviewIntentProblem(value?.reviewIntent, value?.alternativeTo)
+      if (intentProblem) return fail(400, intentProblem)
+      const reviewNote = productReviewIntentNote(value?.reviewIntent, value?.alternativeTo)
       const day = now.slice(0, 10)
       const itemKey = gtin || name.toLowerCase()
       const digest = createHash('sha256').update(JSON.stringify([actor.uid, day, itemKey])).digest('hex')
@@ -187,7 +191,7 @@ export async function handleProducts(req, res) {
       }
       const write = partialUpdateWrite(`${root}/radarQueue/${candidate}`, {
         mode:'products', productCandidate:true, status:'pending', title:name, sourceUrl:source,
-        gtin, ...(imageUrl?{imageUrl}:{}), productId:value.productId || '', submittedByUid:actor.uid,
+        gtin, ...(imageUrl?{imageUrl}:{}), ...(reviewNote ? { notes: reviewNote } : {}), productId:value.productId || '', submittedByUid:actor.uid,
         submittedAt:now
       }, { exists:false })
       write.updateTransforms = [{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}]

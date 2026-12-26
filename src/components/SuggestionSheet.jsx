@@ -3,11 +3,13 @@ import { createPortal } from 'react-dom'
 import { Lightbulb, X } from 'lucide-react'
 import { doc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
-import { confirmDocument } from '../utils/confirmedWrite'
-import { SUGGESTION_LIMITS, SUGGESTION_TYPES, SUGGESTION_TYPE_KEYS, suggestionDocId, suggestionProblem } from '../utils/suggestions.js'
+import { PRODUCT_REVIEW_INTENTS, ALTERNATIVE_TO_MAX, productReviewIntentProblem, productReviewIntentNote } from '../utils/productReviewIntent.js'
+import { MANUAL_TARGET_KINDS, manualSuggestionTarget, correctionText, createOnlySuggestion } from '../utils/suggestionIntake.js'
+import { SUGGESTION_LIMITS, SUGGESTION_TYPES, SUGGESTION_TYPE_KEYS, TARGET_KIND_LABELS, suggestionDocId, suggestionProblem } from '../utils/suggestions.js'
 
 // The stored value stays Arabic - it is what the row carries and what the dashboard reads - and only the chip is said
 // in the reader's language. The four chips were the last Arabic text on an English sheet (22 Dec 2026).
+const TARGET_LABELS_EN = { product: 'Product', route: 'Transit line', service: 'Service', school: 'School', app: 'The app' }
 const TYPE_LABELS_EN = { product: 'Missing product', edit: 'Correction to existing data', error: 'Wrong information', general: 'General suggestion' }
 
 // What a person sends us about Rafeeq's own data: a product we are missing, a correction to a line or a service, a
@@ -23,6 +25,11 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
   const [text, setText] = useState('')
   const [productName, setProductName] = useState('')
   const [gtin, setGtin] = useState('')
+  const [productIntent, setProductIntent] = useState('unsure')
+  const [alternativeTo, setAlternativeTo] = useState('')
+  const [targetKind, setTargetKind] = useState('app')
+  const [targetLabel, setTargetLabel] = useState('')
+  const [evidence, setEvidence] = useState('')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const [done, setDone] = useState(false)
@@ -30,10 +37,35 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
 
   const subject = String(target.label || '').trim()
   const isProduct = type === 'product'
+  const isCorrection = type === 'edit' || type === 'error'
+  const needsTarget = isCorrection && !String(target.id || '').trim()
+  const selectedTarget = needsTarget ? manualSuggestionTarget(targetKind, targetLabel) : target
 
   const submit = async () => {
     if (busy) return
-    const problem = suggestionProblem({ type, text, target, name: '', payload: isProduct ? { name: productName, gtin } : undefined })
+    if (isCorrection && text.replace(/\s+/g, ' ').trim().length < SUGGESTION_LIMITS.textMin) {
+      setMsg(tr('اكتب الاقتراح في سطر واضح', 'Write the suggestion in one clear line')); return
+    }
+    if (isProduct && !productName.trim() && !gtin.trim()) {
+      setMsg(tr('اكتب اسم المنتج أو الباركود', 'Enter the product name or barcode')); return
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setMsg(tr('النت مش متصل. اللي كتبته لسه هنا، جرّب لما يرجع.', 'You are offline. Your text is still here; try again when connected.')); return
+    }
+    if (isProduct) {
+      const intentProblem = productReviewIntentProblem(productIntent, alternativeTo)
+      if (intentProblem) {
+        setMsg(intentProblem === 'اختار نوع مراجعة المنتج' ? tr(intentProblem, 'Choose the product review type') : tr(intentProblem, 'Enter the product this is an alternative for'))
+        return
+      }
+      if (text.replace(/\s+/g, ' ').trim().length < SUGGESTION_LIMITS.textMin) {
+        setMsg(tr('اكتب الاقتراح في سطر واضح', 'Write the suggestion in one clear line')); return
+      }
+    }
+    const body = isProduct ? productReviewIntentNote(productIntent, alternativeTo) + ' — ' + correctionText(text, evidence)
+      : isCorrection ? correctionText(text, evidence) : text.replace(/\s+/g, ' ').trim()
+    const targetFor = isProduct ? { kind: 'product', id: gtin.trim() || '', label: productName.trim() } : selectedTarget
+    const problem = suggestionProblem({ type, text: body, target: targetFor, name: '', payload: isProduct ? { name: productName, gtin } : undefined })
     if (problem) { setMsg(problem); return }
     setBusy(true); setMsg('')
     try {
@@ -42,13 +74,6 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
         setMsg(tr('سجّل دخولك بحساب Google الأول عشان الاقتراح يتحسب لصاحب حساب.', 'Sign in with Google first so the suggestion belongs to an account.'))
         return
       }
-      const body = text.replace(/\s+/g, ' ').trim()
-      // A product suggestion is about the product, even when it was started from the support tab: the target carries
-      // the barcode and the name the person typed, so the row groups with every other request for the same product
-      // instead of arriving as a nameless idea about the app.
-      const targetFor = isProduct
-        ? { kind: 'product', id: gtin.trim() || '', label: productName.trim() }
-        : target
       const payload = {
         type,
         text: body,
@@ -64,21 +89,16 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
         }
       }
       const ref = doc(db, 'suggestions', suggestionDocId({ uid: user.uid, type, target: targetFor, payload: payload.payload, text: body }))
-      // The id is derived from the sender and the words, so the same suggestion can be sent twice. The row may already
-      // carry the admin's review: status, review fields and the points awarded for it. A second send reads the row first
-      // and leaves an existing one exactly as it is - the person still sees it as sent - instead of writing the whole
-      // document back to `pending` and erasing that review (22 Dec 2026).
-      const existing = await getDocFromServer(ref)
-      if (!existing.exists()) {
-        await setDoc(ref, payload, { merge: true })
-        if (!(await confirmDocument({ getDocFromServer }, ref))) throw new Error('not-confirmed')
-      }
-      setDone(true)
-      onSent()
-    } catch (error) {
-      setMsg(error?.code === 'permission-denied'
-        ? tr('الاقتراح ده وصلنا قبل كده النهاردة.', 'This suggestion already reached us today.')
-        : tr('الاقتراح ما وصلش للسيرفر. اللي كتبته لسه عندك، جرّب تاني.', 'It did not reach the server. Your words are still here — try again.'))
+      const outcome = await createOnlySuggestion({
+        create: () => setDoc(ref, payload),
+        existingOnServer: async () => (await getDocFromServer(ref)).exists(),
+      })
+      if (outcome === 'sent') { setDone(true); onSent() }
+      else if (outcome === 'already') { setMsg(tr('الاقتراح ده وصلنا قبل كده النهاردة.', 'This suggestion already reached us today.')); onSent() }
+      else if (outcome === 'pending') setMsg(tr('لسه ماجاش تأكيد من السيرفر. ممكن الاقتراح يوصل لما النت يرجع؛ اللي كتبته لسه هنا.', 'The server has not confirmed delivery yet. It may arrive when you reconnect; your text is still here.'))
+      else setMsg(tr('الاقتراح ما وصلش للسيرفر. اللي كتبته لسه عندك، جرّب تاني.', 'It did not reach the server. Your words are still here — try again.'))
+    } catch {
+      setMsg(tr('الاقتراح ما وصلش للسيرفر. اللي كتبته لسه عندك، جرّب تاني.', 'It did not reach the server. Your words are still here — try again.'))
     } finally {
       setBusy(false)
     }
@@ -116,13 +136,43 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
           </button>)}
         </div>
 
+        {needsTarget && <div className="mt-3 space-y-2">
+          <label className="block text-xs font-bold">{tr('حدّد الاقتراح عن إيه', 'What is the suggestion about?')}
+            <select className={box + ' mt-1'} value={targetKind} onChange={e => setTargetKind(e.target.value)}>
+              {MANUAL_TARGET_KINDS.map(k => <option key={k} value={k}>{tr(TARGET_KIND_LABELS[k], TARGET_LABELS_EN[k])}</option>)}
+            </select>
+          </label>
+          <input className={box} maxLength={SUGGESTION_LIMITS.targetLabelMax}
+            aria-label={tr('اسم الخدمة أو الخط أو الحاجة اللي بتتكلم عنها', 'Name of the service, route, or item you mean')}
+            placeholder={tr('اسم الخدمة أو الخط أو الحاجة اللي بتتكلم عنها', 'Name of the service, route, or item you mean')}
+            value={targetLabel} onChange={e => setTargetLabel(e.target.value)} />
+        </div>}
+
+        {isProduct && <div className="mt-3 space-y-2">
+          <label className="block text-xs font-bold">{tr('نوع طلب المراجعة', 'Review request type')}
+            <select className={box + ' mt-1'} value={productIntent} onChange={e => setProductIntent(e.target.value)}>
+              {Object.entries(PRODUCT_REVIEW_INTENTS).map(([key, label]) => <option key={key} value={key}>{tr(label.ar, label.en)}</option>)}
+            </select>
+          </label>
+          {productIntent === 'alternative' && <input className={box} maxLength={ALTERNATIVE_TO_MAX}
+            aria-label={tr('بديل عن أي منتج؟', 'Alternative for which product?')}
+            placeholder={tr('بديل عن أي منتج؟', 'Alternative for which product?')}
+            value={alternativeTo} onChange={e => setAlternativeTo(e.target.value)} />}
+        </div>}
         {isProduct && <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <input className={box} maxLength={SUGGESTION_LIMITS.payloadValueMax} placeholder={tr('اسم المنتج', 'Product name')} value={productName} onChange={e => setProductName(e.target.value)} />
           <input className={box} dir="ltr" maxLength={14} placeholder={tr('الباركود (اختياري)', 'Barcode (optional)')} value={gtin} onChange={e => setGtin(e.target.value.replace(/[^0-9]/g, ''))} />
         </div>}
 
-        <textarea className={box + ' mt-3'} rows={4} maxLength={SUGGESTION_LIMITS.textMax} placeholder={isProduct ? tr('إيه المنتج اللي ناقص؟ ولو تعرف البديل اكتبه.', 'Which product is missing? Add the alternative if you know one.') : tr('اكتب الاقتراح بالتفصيل', 'Write the suggestion')} value={text} onChange={e => setText(e.target.value)} />
+        <textarea className={box + ' mt-3'} rows={4} maxLength={SUGGESTION_LIMITS.textMax} placeholder={isProduct ? tr('إيه المنتج اللي ناقص؟ ولو تعرف البديل اكتبه.', 'Which product is missing? Add the alternative if you know one.') : isCorrection ? tr('إيه المعلومة الغلط؟ والصحيح إيه؟', 'What is incorrect, and what is the correct information?') : tr('اكتب الاقتراح بالتفصيل', 'Write the suggestion')} value={text} onChange={e => setText(e.target.value)} />
 
+        {(isCorrection || isProduct) && <>
+          <textarea rows={2} maxLength={SUGGESTION_LIMITS.sourceMax} className={box + ' mt-2'}
+            aria-label={tr('مصدر أو تاريخ ومكان التجربة (اختياري)', 'Source or date and place of your experience (optional)')}
+            placeholder={tr('مصدر أو تاريخ ومكان التجربة (اختياري)', 'Source or date and place of your experience (optional)')}
+            value={evidence} onChange={e => setEvidence(e.target.value)} />
+          <p className="text-xs text-slate-500">{tr('ماتكتبش رقم قومي أو تليفون أو أي بيانات شخصية.', 'Do not include a national ID, phone number, or personal data.')}</p>
+        </>}
         {msg && <p role="alert" className="mt-2 rounded-xl bg-rose-50 p-2.5 text-xs font-semibold text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">{msg}</p>}
 
         <button type="button" disabled={busy} onClick={submit} className="mt-3 w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">

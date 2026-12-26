@@ -1842,6 +1842,8 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "كل الأوراق والخطوات والرسوم في مكان واحد — علّم على اللي جهّزته.": "All documents, steps and fees in one place — tick off what you've prepared.",
   "بطاقة لأول مرة — أقل من 15 سنة": "First ID card — under 15",
   "بطاقة لأول مرة — 15 سنة وأكتر": "First ID card — 15 and over",
+  "بطاقة لأول مرة — 15 سنة فأكثر": "First ID card — age 15 and over",
+  "أول بطاقة رقم قومي من سن 15 سنة فأكثر.": "First national ID cards are issued from age 15.",
   "تجديد بطاقة منتهية": "Renew an expired card",
   "تغيير بيانات (مهنة، حالة اجتماعية، عنوان)": "Change data (job, marital status, address)",
   "بطاقة تالفة": "Damaged card",

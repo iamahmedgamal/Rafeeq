@@ -1,5 +1,15 @@
 // English for Cairo bus fares + suggestions queue.
 export const ADMIN_EN_FARES_SUGGESTIONS = {
+  'سجلات قديمة بدون حالة': 'Legacy records without a status',
+  '{n} ظاهر من الصفوف المحمّلة': '{n} visible from loaded records',
+  'بحث يدوي عن سجلات قديمة بدون حالة: كل صفحة تفحص 50 سجل، والصفوف المطابقة فقط بتظهر.': 'Manual scan for legacy records without a status: each page checks 50 records and shows matches only.',
+  'المحمّل من الحالة المختارة بس. كل صفحة بحد أقصى 50 من كل مصدر، والترتيب حسب التاريخ داخل المحمّل.': 'Loaded records are for the selected status only. Each page has at most 50 from each source; dates sort within loaded records.',
+  'ممكن تكون فيه صفوف في صفحات تانية. حمّل الصفحة التالية.': 'There may be rows on other pages. Load the next page.',
+  'جرّب كل الأنواع. الرقم يخص الصفوف المحمّلة فقط.': 'Try all types. The number covers loaded records only.',
+  'وصلت لنهاية الصفحات المحمّلة للحالة دي. السجلات القديمة بدون حالة في اختيار منفصل.': 'You reached the end of the loaded pages for this status. Legacy records without a status have a separate option.',
+  'تحميل الصفحة التالية من الاقتراحات': 'Load next suggestion page',
+  'الصفحة التالية ما اتحمّلتش. السجلات المحمّلة محفوظة.': 'The next page did not load. Loaded records are kept.',
+
   'من الـAI': 'From the AI',
   'من مستخدم': 'From a user',
   'بيحمّل الطابور…': 'Loading the queue…',

@@ -112,6 +112,7 @@ import {ADHKAR_CATS} from './data/worship'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
+const AdminPlayAnalytics=lazy(()=>import('./admin/AdminPlayAnalytics'))
 
 // Dashboard avatar uploads are refused before any full read/decode: file size and MIME type first, then the
 // dimensions parsed from a bounded header slice (PNG IHDR / JPEG SOF / WebP VP8*). A header we cannot parse
@@ -973,6 +974,7 @@ function AdminSession({s}){
     ['deletions','طلبات حذف الحساب','today',top],
     ['users','المستخدمون','users',can(s,'outbound')||can(s,'tickets')],
     ['referrals','الدعوات','users',can(s,'analytics')||can(s,'settings')],
+    ['playAnalytics','أداء Google Play','users',role==='owner'],
     ['msgs','الإشعارات والحملات','users',can(s,'outbound')],
     ['notifs','قوالب الرسائل','users',can(s,'settings')],
     ['staff','المشرفون والصلاحيات','users',top],
@@ -1033,7 +1035,7 @@ function AdminSession({s}){
   // no way to tell the heading from the entry (21 Dec 2026, the dashboard review's item 2). The group is named for what
   // it holds - accounts - and the screen keeps its own name.
   const NAV_SECTIONS=[[at('شغل اليوم'),['today']],[at('الحسابات'),['users']],[at('المحتوى'),['content']],[at('التحكم'),['control']]]
-  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,suggestions:Lightbulb,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,prayerCard:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
+  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,suggestions:Lightbulb,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,playAnalytics:Activity,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,prayerCard:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
 
 
 
@@ -1392,6 +1394,7 @@ function AdminSession({s}){
           {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg} lang={lang}/>}
           {tab==='users'&&<AdminUsers lang={lang} d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
           {tab==='ai'&&(can(s,'ai')||can(s,'settings'))&&<AdminAI lang={lang} users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai ?? 'not_requested'} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag(at('جاري الفحص…'));const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?at('يعمل — {model}',{model:r.model||'Gemini'}):at('لا يعمل — {reason}{hint}',{reason:r.reason||r.error||at('سبب غير معروف'),hint:r.reason==='no_key'?at(' (أضف GEMINI_API_KEY في Vercel)'):''}))}}/>}
+          {tab==='playAnalytics'&&role==='owner'&&<AdminPlayAnalytics lang={lang}/>}
           {tab==='referrals'&&<AdminReferrals lang={lang} d={d} openUser360={openUser360} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg} lang={lang}/>}
           {tab==='prices'&&can(s,'services')&&<AdminPrices lang={lang}/>}

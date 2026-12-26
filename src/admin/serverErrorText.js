@@ -3,8 +3,12 @@
 // because the refusal travelled up as text. api/account.js now sends `code` beside `error`: the code is what this
 // map translates, and the old text stays only for builds already installed on a phone, which read `error` raw.
 const TEXTS = {
+  source_unavailable: { ar: 'المصدر مش متاح دلوقتي؛ جرّب تاني.', en: 'The source is unavailable right now; try again.' },
   service_unavailable: { ar: 'الخدمة غير متاحة على هذا الخادم', en: 'The service is not available on this server' },
   sign_in_required: { ar: 'لازم تسجيل الدخول الأول', en: 'Sign in first' },
+  forbidden: { ar: 'معندكش صلاحية للطلب ده.', en: 'You do not have permission for this request.' },
+  invalid_version: { ar: 'رقم إصدار Google Play مش صالح.', en: 'Invalid Google Play version code.' },
+  play_unavailable: { ar: 'تعذر جلب تقارير Google Play دلوقتي.', en: 'Google Play reports are unavailable right now.' },
   unknown_action: { ar: 'الطلب مش معروف', en: 'Unknown request' },
   confirmation_required: { ar: 'الطلب محتاج تأكيد صريح', en: 'The request needs explicit confirmation' },
   invalid_uid: { ar: 'بيانات غير صالحة', en: 'Invalid details' },

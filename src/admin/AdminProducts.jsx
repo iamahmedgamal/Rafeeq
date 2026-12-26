@@ -208,6 +208,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       <p role="status" className="text-sm">{result.pending ? at(sourceMessage(result.pending.state)) || (!suggestions.length?at('مفيش اقتراحات مستنية المراجعة ضمن النتائج.'):''):at('لسه ما اتقرأتش: اقتراحات الرادار.')}</p>
       <ul className="space-y-2">{suggestions.map(row=><li key={row.id} className="flex flex-wrap items-center gap-2 text-sm">
         <span className="min-w-0 break-words font-bold">{row.title}</span>
+        {row.notes&&<p className="basis-full whitespace-pre-wrap break-words text-xs text-slate-600 dark:text-slate-300" dir="auto">{row.notes}</p>}
         {row.sourceUrl&&<a className="inline-flex min-h-11 items-center text-brand underline dark:text-mint" href={row.sourceUrl} target="_blank" rel="noreferrer">{at('مصدر الاقتراح')}</a>}
         <Button disabled={busy} onClick={()=>openSuggestion(row)}>{at('مراجعة الاقتراح')}</Button>
       </li>)}</ul>

@@ -1,4 +1,5 @@
 import PublicProductHistory from './PublicProductHistory'
+import { PRODUCT_REVIEW_INTENTS, ALTERNATIVE_TO_MAX, productReviewIntentProblem } from '../utils/productReviewIntent.js'
 import { productsSearchAssistantText as psa } from '../utils/productsSearchAssistantI18n'
 import { arCount, PRODUCT_RECORD_FORMS } from '../utils/arPlural'
 import ProductSheet from './ProductSheet'
@@ -443,6 +444,11 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     event.preventDefault()
     if(suggestLock.current||suggestImageBusy||suggestRequest.current)return
     const data = new FormData(event.currentTarget)
+    const intentProblem = productReviewIntentProblem(data.get('reviewIntent'), data.get('alternativeTo') || '')
+    if (intentProblem) {
+      setStatus(intentProblem === 'اختار نوع مراجعة المنتج' ? tr(intentProblem, 'Choose the product review type') : tr(intentProblem, 'Enter the product this is an alternative for'))
+      return
+    }
     const user = auth.currentUser
     if (!user?.emailVerified) { setStatus(tr('سجّل الدخول بحساب ببريد مؤكد عشان تبعت الاقتراح.', 'Sign in with a verified email to submit.')); return }
     suggestLock.current=true;setBusy(true); setStatus('')
@@ -588,8 +594,16 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     {showSuggest&&<form onSubmit={suggest} onChange={()=>setSuggestDirty(true)} className="grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-line p-3 dark:border-night-line">
       <p className="text-xs break-words">{suggestTarget?.productId?tr('تصحيح للسجل: ','Correction for record: ')+suggestTarget.productId:tr('اقتراح للمراجعة، مش تعديل مباشر على سجل منشور.','Suggestion for review, not a direct edit to a published record.')}{tr(' تغيير البحث لا يغير هدف المسودة المفتوحة.',' Changing search does not change this draft target.')}</p>
       <input type="hidden" name="productId" value={suggestTarget?.productId||''}/>
+      <label className="min-w-0">{tr('نوع طلب المراجعة', 'Review request type')}
+        <select name="reviewIntent" defaultValue="unsure" className={input}>
+          {Object.entries(PRODUCT_REVIEW_INTENTS).map(([key, label]) => <option key={key} value={key}>{tr(label.ar, label.en)}</option>)}
+        </select>
+      </label>
+      <label className="min-w-0">{tr('لو اخترت بديل، بديل عن أي منتج؟', 'If suggesting an alternative, alternative for which product?')}
+        <input name="alternativeTo" className={input} maxLength={ALTERNATIVE_TO_MAX} />
+      </label>
       <label className="min-w-0">{tr(tx('products-name-label'),'Product name')}<input className={input} name="name" maxLength={100} required defaultValue={suggestTarget?.name||''}/></label>
-      <label className="min-w-0">{tr(tx('products-source-optional'),'Source (optional with barcode)')}<input className={input} name="source" type="url" maxLength={500} required={!suggestTarget?.sourceOptional} dir="ltr"/><span className="mt-1 block text-xs leading-4 text-slate-500 dark:text-slate-400">{tr('مفيش لينك؟ ارفع صورة المنتج تحت أو اكتب وصف قصير، والاقتراح بيروح للمراجعة زي أي اقتراح تاني.','No link? Add a product photo below or a short description; the suggestion goes to review like any other.')}</span></label>
+      <label className="min-w-0">{tr(tx('products-source-optional'),'Source (optional with barcode)')}<input className={input} name="source" type="url" maxLength={500} dir="ltr"/><span className="mt-1 block text-xs leading-4 text-slate-500 dark:text-slate-400">{tr('اكتب رابط HTTPS أو باركود صحيح. الصورة بتساعد في المراجعة، لكنها مش بديل عن الرابط أو الباركود.','Enter an HTTPS link or a valid barcode. A photo helps reviewers, but is not a substitute for the link or barcode.')}</span></label>
       <label className="min-w-0">{tr(tx('products-barcode-optional'),'Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={suggestTarget?.gtin||''} dir="ltr"/></label>
       <label className="grid min-w-0 gap-1 text-sm">{tr(tx('products-image-optional'),'Product photo or brand logo (optional)')}
         <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={busy} className="min-w-0 w-full max-w-full text-xs" onChange={uploadSuggestImage}/>

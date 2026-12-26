@@ -44,11 +44,12 @@ test('the note says the four forms are the ministry page, and that faster press 
   assert.doesNotMatch(card.note, /(?:^|\D)(?:515|800)(?:\D|$)/, 'an unpublished press price is written into the note')
 })
 
-// The age is not on the sector page: it stands on the Cairo governorate news item, and the case says so instead of
-// letting the chip's «من 15 سنة» read as the authority's condition.
-test('the first-issue age keeps the governorate page it came from, and stays out of the title', () => {
+// The minimum age is verified independently; the condition belongs in the title and an informational note,
+ // rather than an impossible selectable under-15 case or an unsupported fee/document change.
+test('the first-issue age carries verified official sources and the 15+ title', () => {
   const first = VARIANTS['id-card'].find(v => v.id === 'first')
-  assert.doesNotMatch(first.name, /\d/, 'a news-sourced age rides in the title the reader trusts')
+  assert.equal(first.name, 'بطاقة لأول مرة — 15 سنة فأكثر')
   assert.match(first.note, /15 سنة/)
-  assert.match(first.note, /مش من صفحة القطاع/)
+  assert(first.sources.some(s => s.url.includes('cairo.gov.eg/')))
+  assert(first.sources.some(s => s.url.includes('fra.gov.eg/')))
 })

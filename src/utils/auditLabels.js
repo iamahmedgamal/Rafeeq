@@ -2,6 +2,7 @@
 // is, so the log read «price_update» next to the admin's email. Every action answers in Arabic here, and an id
 // nobody has labelled yet still answers in Arabic instead of leaking the raw token.
 export const AUDIT_ACTION_LABELS = {
+  play_analytics: 'قراءة تقارير Google Play',
   accept_invite: 'قبول دعوة',
   admin_ai_stats: 'إحصاءات المساعد',
   admin_ban: 'حظر مستخدم',

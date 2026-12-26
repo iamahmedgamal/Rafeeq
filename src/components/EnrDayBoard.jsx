@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom'
 import { Clock, ExternalLink, Ticket } from 'lucide-react'
 import { ActiveFiltersChip } from './ui/ActiveFiltersChip'
 import { fetchEnrSeats } from '../utils/enrSeats.js'
+import { enrJourneyKey, enrTripKey, createEnrRequestGuard } from '../utils/enrJourneyScope.js'
 import { enrStationId } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
 import { trainNoteFor } from '../utils/siteContent'
@@ -61,19 +62,19 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   const date = dateProp ?? dateState
   const klass = klassProp
   const [busy, setBusy] = useState(false)
-  const [result, setResult] = useState(null)
+  const [resultState, setResult] = useState(null)
   const [stops, setStops] = useState({})
-  const [stopsTrain, setStopsTrain] = useState(null)
+  const [stopsSelection, setStopsSelection] = useState(null)
   // Which sold train has its live seat check open. One at a time: two open checks on one screen are two answers to
   // the same question, and the brief puts the seat check inside the card it belongs to.
   const [seats, setSeats] = useState({})
   // The day's own timetable, so the screen can show every train the railway runs today and not only the
   // ones still on sale. Cached per date in enrDay, and it also warms the stop lists.
-  const [timetable, setTimetable] = useState(null)
+  const [timetableState, setTimetable] = useState(null)
   // A failed timetable is not an empty day: the retry asks the railway again instead of leaving the screen on
   // the booking answer for good.
   const [timetableTry, setTimetableTry] = useState(0)
-  const run = useRef(0)
+  const requests = useRef(createEnrRequestGuard())
 
   const fromStation = enrStationId(fromNameValue)
   const toStation = enrStationId(toNameValue)
@@ -82,24 +83,33 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   // One route, one day, one answer: the board asks about the route the tab's search box holds and nothing else
   // can narrow or block it from outside.
   const canAsk = Boolean(fromStation && toStation && !sameStation && date && !pastDate)
+  const journeyKey = enrJourneyKey(fromStation?.id ?? fromNameValue, toStation?.id ?? toNameValue, date)
+  // Route/date are part of every visible result, even before the route-change effect runs.
+  const result = resultState?.journeyKey === journeyKey ? resultState.answer : null
+  const timetable = timetableState?.date === date && canAsk ? timetableState.answer : null
+  const stopsTrain = stopsSelection?.journeyKey === journeyKey ? stopsSelection.train : null
+  const setStopsTrain = train => setStopsSelection(train ? {journeyKey, train} : null)
 
   // The day's timetable is read beside the booking answer, not instead of it: it is what lets the screen
   // show the trains the booking engine has stopped selling today.
   useEffect(() => {
     if (!canAsk) { setTimetable(null); return }
     let live = true
-    fetchEnrTimetable(date).then(answer => { if (live) setTimetable(answer) }).catch(() => { if (live) setTimetable({ state: 'error', trips: [] }) })
+    fetchEnrTimetable(date).then(answer => { if (live) setTimetable({ date, answer }) }).catch(() => { if (live) setTimetable({ date, answer: { state: 'error', trips: [] } }) })
     return () => { live = false }
   }, [date, canAsk, timetableTry])
 
   const ask = async () => {
     if (!canAsk) return
-    const mine = ++run.current
+    const mine = requests.current.begin()
     setBusy(true)
     setResult(null)
+    setStops({})
+    setSeats({})
+    setStopsTrain(null)
     const answer = await fetchEnrDay({ from: fromNameValue, to: toNameValue, date })
-    if (mine !== run.current) return
-    setResult(answer)
+    if (!requests.current.accepts(mine)) return
+    setResult({ journeyKey, answer })
     setBusy(false)
   }
 
@@ -107,8 +117,11 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   // the route or a whole day changes. A half-typed date is never sent to the railway.
   useEffect(() => {
     if (canAsk) ask()
+    else { requests.current.invalidate(); setBusy(false); setResult(null); setStops({}); setSeats({}); setStopsTrain(null) }
+    // Invalidate the old request even if the next route is invalid or the board unmounts.
+    return () => { requests.current.invalidate() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fromNameValue, toNameValue, date, searchTick])
+  }, [fromNameValue, toNameValue, date, searchTick, canAsk])
 
   const classesPresent = useMemo(() => {
     if (result?.state !== 'ok') return []
@@ -175,15 +188,17 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   const seatsText = seats => (lang === 'en' ? (seats === 1 ? '1 seat' : `${seats} seats`) : enrSeatsLabel(seats))
   // A route the person picks is their own answer to a station nothing could match, and the answer they were
   // looking at belongs to the route before it.
-  const clearBoard = () => { setResult(null); setStops({}) }
+  const clearBoard = () => { requests.current.invalidate(); setBusy(false); setResult(null); setStops({}); setSeats({}); setStopsTrain(null) }
   const stopsFor = async train => {
-    const key = `${train.no}|${train.departIso}`
+    const key = enrTripKey(journeyKey, train)
     if (stops[key]?.state && stops[key].state !== 'error') return
+    const mine = requests.current.snapshot()
     setStops(current => ({ ...current, [key]: { state: 'loading' } }))
     const [timetable, names] = await Promise.all([
       fetchEnrTimetable(date),
       loadEnrStationNames().catch(() => null),
     ])
+    if (!requests.current.accepts(mine)) return
     if (timetable.state !== 'ok') {
       setStops(current => ({ ...current, [key]: { state: 'error' } }))
       return
@@ -294,7 +309,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
       {nothingOnSale && <p data-testid="enr-day-none-on-sale" className="text-sm font-bold leading-6 text-slate-700 dark:text-slate-200">{trEn('مفيش رحلات معروضة للبيع دلوقتي على الموقع الرسمي، ودي رحلات اليوم من جدول السكة الحديد.', lang)}</p>}
       {soldRows.map(row => (train => {
         const shown = klass ? train.classes.filter(row => row.name === klass) : train.classes
-        const key = `${train.no}|${train.departIso}`
+        const key = enrTripKey(journeyKey, train)
         const entry = stops[key]
         return <article key={key} data-testid="enr-day-train" className="rounded-2xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night">
           {/* The times are the biggest thing on the card: that is the question a passenger has. The number and
@@ -330,8 +345,10 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
           </button>
           <button type="button" data-testid="enr-day-seatcheck" disabled={seats[key]?.busy} onClick={async () => {
             if (seats[key]?.busy) return
+            const mine = requests.current.snapshot()
             setSeats(cur => ({ ...cur, [key]: { busy: true } }))
             const answer = await fetchEnrSeats({ from: fromNameValue, to: toNameValue, trainNumber: train.no, date })
+            if (!requests.current.accepts(mine)) return
             setSeats(cur => ({ ...cur, [key]: { busy: false, answer } }))
           }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl bg-brand/10 px-2 text-xs font-bold text-brand-ink dark:bg-mint/10 dark:text-mint min-[420px]:ms-2 min-[420px]:w-[calc(50%-0.25rem)]">
             <Ticket size={14} aria-hidden="true"/> {trEn(seats[key]?.busy ? ts('بنسأل الموقع الرسمي…') : ts('اتأكد من المقاعد دلوقتي'), lang)}
@@ -398,7 +415,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
           </div>
           <button type="button" onClick={() => setStopsTrain(null)} aria-label={trEn('إغلاق', lang)} className="grid min-h-11 min-w-11 place-items-center rounded-xl bg-slate-100 px-2.5 py-1 text-sm dark:bg-night">×</button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">{stopsBody(stops[`${stopsTrain.no}|${stopsTrain.departIso}`], stopsTrain)}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">{stopsBody(stops[enrTripKey(journeyKey, stopsTrain)], stopsTrain)}</div>
       </div>
     </div>, document.body)}
 

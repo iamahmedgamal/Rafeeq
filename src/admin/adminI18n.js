@@ -195,7 +195,8 @@ export const ADMIN_EN = {
   // Navigation sections (all 41)
   'نظرة عامة': 'Overview', 'الدعم الفني': 'Support', 'اقتراحات المستخدمين': 'User suggestions',
   'المجتمع': 'Community', 'الاشتراكات والمدفوعات': 'Subscriptions & payments', 'طلبات حذف الحساب': 'Account deletion requests',
-  'الدعوات': 'Referrals', 'الإشعارات والحملات': 'Notifications & campaigns', 'قوالب الرسائل': 'Message templates',
+  'قراءة تقارير Google Play': 'Read Google Play reports',
+  'الدعوات': 'Referrals', 'أداء Google Play': 'Google Play performance', 'الإشعارات والحملات': 'Notifications & campaigns', 'قوالب الرسائل': 'Message templates',
   'الحسابات': 'Accounts',
   'المشرفون والصلاحيات': 'Admins & permissions', 'الخدمات الحكومية': 'Government services', 'أسعار الخدمات': 'Service fees',
   // 21 Dec 2026: the attention card names what is left below its four queues, and the versions card stops claiming to
@@ -508,7 +509,9 @@ export const ADMIN_EN = {
   "الحسابات والدعوات والرسائل والصلاحيات.": "Accounts, referrals, messages and permissions.",
   "قايمة الحسابات المسجلة وبياناتها الأساسية.": "The list of registered accounts and their basic data.",
   "تدوّر وتفلتر، وتشوف تفاصيل الحساب وآخر ظهور.": "Search and filter, and see account details and last activity.",
-  "سجل الدعوات وحالة كل سجل، ونقاط الدعوة.": "The referral log, each record status, and referral points.",
+"تقارير أداء Google Play المجمّعة: التنزيلات والأجهزة والتقييمات والأعطال والمبيعات والأرباح، حسب البيانات المتاحة.": "Aggregate Google Play performance reports: installs, devices, ratings, crashes, sales and earnings, where available.",
+  "تختار الفترة وتحدّث التقارير يدويًا أو تستورد CSV من Play Console. البيانات للقراءة فقط، ومفيش بيانات فردية للمستخدمين.": "Choose a date range and refresh reports manually or import a CSV from Play Console. Read-only data; no individual user details.",
+    "سجل الدعوات وحالة كل سجل، ونقاط الدعوة.": "The referral log, each record status, and referral points.",
   "تتابع السجل وتظبط نقاط الداعي والمدعو للتسجيلات الجديدة. السجل نفسه للقراءة.": "Follow the log and set inviter and invitee points for new sign-ups. The log itself is read-only.",
   "الحملات اللي بتتبعت للمستخدمين.": "Campaigns sent to users.",
   "تجهّز حملة، تحدد الجمهور، وتراجعها قبل الإرسال.": "Prepare a campaign, choose the audience, and review it before sending.",

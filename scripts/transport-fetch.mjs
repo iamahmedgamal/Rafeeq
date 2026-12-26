@@ -30,7 +30,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
 import { expectedBusOperators } from './busOperators.mjs'
-import { defaultTravelDay, syncDayCopies } from './dayRecords.mjs'
+import { defaultTravelDay, syncDayCopies, syncBusOpeningHeader } from './dayRecords.mjs'
 import { COMPLETE_SHARE as DAY_COMPLETE_SHARE, BUS_ASSETS_FLOOR, markDaysComplete, baselineOf, setBaseline } from './dayBaseline.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -173,26 +173,14 @@ const todayCairo = () => CAIRO_DAY.format(new Date());
  * beside a file that has moved, is the same defect as a sha256 taken from another copy - so it is generated from the
  * sets on every write instead of being remembered (Ahmed, 20 Dec 2026).
  */
-export function refreshIndexNotes(index) {
+export function refreshIndexNotes(index, today = todayCairo()) {
   const busDays = [...(index?.buses?.dates || [])].sort();
   const trainDays = Object.keys(index?.meta?.sets?.trainsByDate || {}).sort();
   const busText = busDays.length ? busDays.join(", ") : "none";
   const trainText = trainDays.length ? trainDays.join(", ") : "none";
-  const newestBus = busDays.length ? index.buses.sets[busDays[busDays.length - 1]] : null;
   const newestTrain = trainDays.length ? index.meta.sets.trainsByDate[trainDays[trainDays.length - 1]] : null;
   const meta = (index.meta = index.meta || {});
-  // 21 Dec 2026: two fields described the same day and disagreed - meta.sets.buses.travelDate named the widest day
-  // while this older scalar named the newest, and the app reads the older one (TransportPrices.kt).
-  //
-  // 22 Dec 2026: copying the scalar from the header fixed the disagreement and broke the default, because the header
-  // then named the widest day. Since 26 Dec 2026 the header names the day the section opens on too (see the one rule in
-  // writeWebShape), so the scalar and the header answer the same question with the same function. The sentence below
-  // promises "the default is today when the index holds today", and defaultTravelDay is what keeps that promise.
-  const busHeader = index?.meta?.sets?.buses || newestBus || {};
-  const today = todayCairo();
-  const busDefault = defaultTravelDay(busDays, today) || busHeader.travelDate || "";
-  meta.travelDateBuses = busDefault;
-  meta.fetchedAtBuses = (index?.buses?.sets?.[busDefault] || busHeader).fetchedAt || "";
+  syncBusOpeningHeader(index, today);
   // 22 Dec 2026, the same rule for trains: the scalar is the day the section opens on, so it is today when the index
   // holds today and the newest day otherwise. It used to be the newest train day unconditionally, which made the two
   // scalars name different days in the same file - 22 for buses, 23 for trains - and every reader that trusts the
@@ -229,7 +217,7 @@ export function refreshIndexNotes(index) {
   if (index.buses && index.buses.note) {
     index.buses.note =
       `one bus set per travel date (${busText}), each carrying its own origins and files; a row never appears under a ` +
-      "date it was not read for. The scalar pair names the newest set, so the screen opens on a day the file carries. " +
+      "date it was not read for. The scalar pair names the opening day: today if held, otherwise the newest held day. " +
       "A same-day read before 10:00 is partial (measured on 2026-12-16: a 07:15 read returned no trips, a 09:43 re-read " +
       "of the same 75 origin-destination pairs returned trips on 38 of them).";
   }
@@ -341,27 +329,14 @@ export function prunePastDays(index, today = todayCairo()) {
       setTrainHeader(kept[kept.length - 1]);
     }
   }
-  refreshIndexNotes(index);
-  // The bus header names the day the completeness flag is measured against, the same rule mergeWebSet and dayRecords
-  // use (25 Dec 2026, scripts/dayBaseline.mjs). Without a baseline the widest day stands in.
-  if (buses?.dates?.length && meta.sets) {
-    const storedDay = meta.busesBaseline?.day;
-    const widest = storedDay && buses.sets[storedDay]
-      ? [storedDay, Number(buses.sets[storedDay]?.total) || 0]
-      : Object.entries(buses.sets)
-        .map(([day, set]) => [day, Number(set?.total) || 0])
-        .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
-    if (widest) {
-      const own = buses.sets[widest[0]] || {};
-      meta.sets.buses = { travelDate: widest[0], fetchedAt: own.fetchedAt || "", fetchedFrom: own.fetchedFrom || "", fetchedTo: own.fetchedTo || "" };
-    }
-  }
+  syncBusOpeningHeader(index, today);
   // One day in the file, not two: when the trains carry the day the buses header names, the train header moves to it,
   // so a reader that compares the two headers never sees 26 and 25 in the same index (Ahmed, 25 Dec 2026). The
   // assertion that they are equal lives in scripts/check-transport-live.mjs.
   if (index.trains && typeof index.trains === "object" && meta.sets?.buses?.travelDate && meta.sets?.trainsByDate?.[meta.sets.buses.travelDate]) {
     if (meta.sets?.trains?.travelDate !== meta.sets.buses.travelDate) setTrainHeader(meta.sets.buses.travelDate);
   }
+  refreshIndexNotes(index, today);
   return index;
 }
 // When this run started reading. A set carries both ends of its read, because "when did we see this" is a moment and
@@ -1189,21 +1164,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   for (const [day, entry] of Object.entries(index.meta.sets.busesByDate)) {
     if (entry && typeof entry === 'object' && !block.sets[day]) entry.complete = false;
   }
-  // One rule for this header, and one place that applies it: it names the day the section OPENS on, which is the same
-  // day meta.travelDateBuses names (refreshIndexNotes sets that scalar from defaultTravelDay), because the app opens
-  // the section on the scalar and a header naming another day is a second answer to one question.
-  //
-  // It used to name the widest day, then the baseline day, while the scalar named today: three rules over one field
-  // between 21 and 26 December 2026, and scripts/openingHeaders.mjs re-pointed it afterwards on every open-day run, so
-  // the widest/baseline version only ever existed mid-run. `complete` is still measured against the baseline day
-  // (scripts/dayBaseline.mjs); that is a different question and it keeps its own field.
-  const opening = defaultTravelDay(Object.keys(block.sets)) || index.meta?.busesBaseline?.day;
-  // The header carries the day's OWN read date, never this run's: the check refuses a snapshot fetched after the day
-  // it names, and naming a fresh read date on an old day is exactly that.
-  if (opening && block.sets[opening]) {
-    const own = block.sets[opening] || {};
-    index.meta.sets.buses = { travelDate: opening, fetchedAt: own.fetchedAt || readAt, fetchedFrom: own.fetchedFrom || readAt, fetchedTo: own.fetchedTo || readAt };
-  }
+  syncBusOpeningHeader(index);
   return index;
 }
 

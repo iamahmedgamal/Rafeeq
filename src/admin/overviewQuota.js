@@ -34,7 +34,7 @@ export function purgeLegacyOverviewEvents(storage) {
       // 26 Dec 2026: the removed session cache wrote one bare key, 'rfq_overview_events_v1', with no colon and no
       // suffix, so a prefix test for 'rfq_overview_events_v2:' matched nothing and every entry it left stayed in
       // storage for good. Both names are cleared now; the v2 form keeps its colon in case a later build wrote one.
-      if (key?.startsWith('rfq_overview_events_v1') || key?.startsWith('rfq_overview_events_v2:')) storage.removeItem(key)
+      if (key === 'rfq_overview_events_v1' || key?.startsWith('rfq_overview_events_v2:')) storage.removeItem(key)
     }
   } catch {} // private/blocked browser storage must not block the console
 }

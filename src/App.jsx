@@ -15,6 +15,7 @@ import ConfirmHost from './components/ConfirmHost'
 import { askConfirm } from './utils/askConfirm'
 import { returnToGuest } from './utils/guestReturn'
 import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/serviceRequestCases'
+import {enforceNationalIdEligibility, ID_ELIGIBILITY_NOTICE} from './utils/nationalIdEligibility.js'
 import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
 import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
@@ -238,7 +239,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const VARIANTS0=useMemo(()=>mergeServiceRequestCases(mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),itemsBase),[appContent,itemsBase])
   useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
-  const VARIANTS=useMemo(()=>mergeBundledRequestCases(overlayVariants(VARIANTS0,research),SERVICE_REQUEST_CASES),[VARIANTS0,research])
+  const VARIANTS=useMemo(()=>enforceNationalIdEligibility(mergeBundledRequestCases(overlayVariants(VARIANTS0,research),SERVICE_REQUEST_CASES)),[VARIANTS0,research])
   const allItems=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields),[itemsBase,VARIANTS0,research,cloudFields])
   const items=useMemo(()=>allItems,[allItems])
   const byId=id=>items.find(x=>x.id===id)
@@ -372,9 +373,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Your case':ts('1. اختار حالتك')}</p>
         <div className="flex flex-wrap gap-1.5 px-1 pb-0.5">
           {!BUILTIN_VARIANTS[cur.id]?.length&&<button type="button" aria-pressed={!v} onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(v?'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300':'border-brand bg-brand/10 text-brand dark:text-mint')}>{ts('الدليل الأساسي للخدمة')}</button>}
-          {vs.map(x=>{const isAct=!!(v&&v.id===x.id);return <button key={x.id} type="button" aria-pressed={isAct} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(isAct?'border-brand bg-brand/10 text-brand dark:text-mint':'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{x.name}{submissionChannel(cur,x).online&&<span className="ms-1 text-[12px] font-normal opacity-80">{ts('· بتتعمل أونلاين')}</span>}</button>})}
+          {vs.map(x=>{const isAct=!!(v&&v.id===x.id);return <button key={x.id} type="button" aria-pressed={isAct} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(isAct?'border-brand bg-brand/10 text-brand dark:text-mint':'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{cur.id==='id-card'&&x.id==='first'?ts(x.name):x.name}{submissionChannel(cur,x).online&&<span className="ms-1 text-[12px] font-normal opacity-80">{ts('· بتتعمل أونلاين')}</span>}</button>})}
         </div>
       </section>}
+      {cur.id==='id-card'&&<p data-testid="national-id-eligibility" className="px-1 text-xs text-slate-600 dark:text-slate-300">{ts(ID_ELIGIBILITY_NOTICE)}</p>}
       {needCase&&<p data-testid="service-pick-case" data-age-split={ageSplitCase?'':'no'} className="rounded-2xl bg-paper px-3 py-2.5 text-xs font-bold leading-6 text-nile dark:bg-night dark:text-slate-200">{ageSplitCase?(lang==='en'?'Pick your age first, above: under 15, or 15 and over. The papers and the fee follow from it.':ts('اختار سنك فوق الأول: أقل من 15 سنة، أو 15 سنة وأكتر. الأوراق والرسوم بتتغير على حسب السن.')):(lang==='en'?'Pick your case above first, then the fee and the papers that belong to it.':ts('اختار حالتك فوق الأول، وبعدها تشوف الرسوم والأوراق اللي تخصها.'))}</p>}
       {!needCase&&<>
           {(()=>{

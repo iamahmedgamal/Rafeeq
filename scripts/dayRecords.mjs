@@ -101,28 +101,7 @@ export function syncDayCopies(index) {
       block.dates = kept.sort()
     }
     block.total = Object.values(nextSets).reduce((sum, record) => sum + num(record.rows), 0)
-    // The HEADER follows the widest day, newest first on a tie. Recomputing a day's rows here without refreshing the
-    // header is how the 22 December index came to name a 1,409-row day while the 21st held 1,412: the header was set
-    // when the two days were level, and a later pass lowered one of them. A header written once and never re-derived is
-    // a claim about the file that the file has moved away from.
-    //
-    // The scalar `meta.travelDateBuses` is NOT this field and does not follow it: it names the day the section opens
-    // on, which is today when the index holds today, and refreshIndexNotes in transport-fetch.mjs is its one writer.
-    // Until 22 December the scalar was copied from this header, and that is what made the section open on tomorrow.
-    if (type === 'bus' && Object.keys(nextSets).length) {
-      // ONE rule for the day a section opens on, the app's own: defaultTravelDay - today when the index holds today,
-      // otherwise the newest day it carries. The header used to name the baseline's day (the widest), so on 25 Dec 2026
-      // the bus header said 26 December while the trains section and the app opened on the 25th: one question, two
-      // answers, and a person looking at two screens saw two different days (main, 25 Dec 2026).
-      const openDay = defaultTravelDay(Object.keys(nextSets))
-      const own = nextSets[openDay] || {}
-      index.meta.sets.buses = {
-        travelDate: openDay,
-        fetchedAt: own.fetchedAt || '',
-        fetchedFrom: own.fetchedFrom || '',
-        fetchedTo: own.fetchedTo || '',
-      }
-    }
+    if (type === 'bus') syncBusOpeningHeader(index)
   }
   return index
 }
@@ -184,6 +163,25 @@ export function defaultTravelDay(days, today = todayCairo()) {
   const list = [...(days || [])].map(String).filter(Boolean).sort()
   if (!list.length) return ''
   return list.includes(today) ? today : list[list.length - 1]
+}
+
+// Header and scalar describe the same opening day; completeness keeps its separate baseline.
+// Only the held set's own read date is used; missing data is empty, never another day's timestamp.
+export function syncBusOpeningHeader(index, today = todayCairo()) {
+  const meta = index.meta = index.meta || {}
+  const sets = meta.sets = meta.sets || {}
+  const held = index.buses?.sets || {}
+  const day = defaultTravelDay(Object.keys(held).filter(key => held[key]), today)
+  const own = held[day] || {}
+  sets.buses = {
+    travelDate: day,
+    fetchedAt: own.fetchedAt || '',
+    fetchedFrom: own.fetchedFrom || '',
+    fetchedTo: own.fetchedTo || '',
+  }
+  meta.travelDateBuses = day
+  meta.fetchedAtBuses = sets.buses.fetchedAt
+  return day
 }
 
 // Which days the app bundle keeps when it can afford n of them: the newest day the index holds, plus today when the

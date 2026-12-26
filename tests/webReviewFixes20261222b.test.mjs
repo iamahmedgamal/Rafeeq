@@ -81,9 +81,12 @@ test('dismissing the mushaf progress belongs to one download, not the session', 
 })
 
 test('re-sending a suggestion leaves an existing row, and its review, alone', () => {
-  assert.match(suggestions, /const existing = await getDocFromServer\(ref\)/)
-  assert.match(suggestions, /if \(!existing\.exists\(\)\) \{\s*\n\s*await setDoc\(ref, payload, \{ merge: true \}\)/)
-  assert.doesNotMatch(suggestions, /await setDoc\(ref, payload\)\n/)
+  assert.match(suggestions, /createOnlySuggestion\(\{\s*create: \(\) => setDoc\(ref, payload\),\s*existingOnServer: async \(\) => \(await getDocFromServer\(ref\)\).exists\(\)/)
+  assert.doesNotMatch(suggestions, /setDoc\(ref, payload, \{ merge: true \}\)/)
+  const intake = read('../src/utils/suggestionIntake.js')
+  assert.match(intake, /bounded\(Promise.resolve\(\).then\(create\)/)
+  assert.match(intake, /permission-denied.*already-exists/)
+  assert.match(intake, /exists === true \? 'already' : 'failed'/)
 })
 
 // P0 of the second review: the fingerprint stored the vault key itself in IndexedDB, which handed any script on the

@@ -1,3 +1,4 @@
+import { isRetiredNationalIdCase } from './nationalIdEligibility.js'
 // مفاتيح أوراق المشوار: نفس المفتاح اللي الشاشة بتخزّن بيه الورقة اللي معاه، ونفس اللي بيتقرا منه
 // «ناقص إيه» في «مشاويري». الاتنين لازم يفضلوا على نفس الصيغة، عشان ورقة متعلّمة في الخدمة تفضل
 // متعلّمة في المشوار — عشان كده الصيغة هنا في مكان واحد بدل ما تتكرر.
@@ -19,7 +20,7 @@ export function tripRows(trips, findService, variantsOf) {
     .map(row => ({
       ...row,
       variant: (variantsOf(row.service) || []).find(variant => variant.id === row.trip.v) ||
-        (row.trip.v?.startsWith('custom-')
+        (row.trip.v?.startsWith('custom-') || isRetiredNationalIdCase(row.service.id, {id: row.trip.v})
           ? { id: row.trip.v, removedVariant: true, name: 'حالة إضافية لم تعد متاحة، راجع الخدمة', docs: [], steps: [], fees: [{ label: 'رسوم الحالة المحذوفة غير معروفة', price: 'غير مؤكد', state: 'unconfirmed' }] }
           : undefined)
     }))

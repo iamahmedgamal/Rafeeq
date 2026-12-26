@@ -87,7 +87,10 @@ test('the row carries no client clock: the server stamps createdAt', () => {
   // The old rows are still readable: the queue sorts on the client and reads both a Timestamp and an ISO string.
   const screen = read('src/admin/AdminSuggestions.jsx')
   assert.match(screen, /typeof value === 'string' \? new Date\(value\)/, 'the queue no longer reads the old string rows')
-  assert.match(screen, /sort\(\(a, b\) => b\.at - a\.at\)/, 'the queue trusts the server order instead of sorting both kinds itself')
+  // Pagination keeps both sources sorted together by timestamp after loading each bounded page.
+  assert.match(screen, /mergeSuggestionPages\(/, 'the queue must call its shared page merge')
+  const queue = read('src/utils/suggestionQueuePage.js')
+  assert.match(queue, /sort\(\(a, b\) => b\.at - a\.at\)/, 'the queue trusts the server order instead of sorting both kinds itself')
 })
 
 test('the server timestamp goes as one commit: the fields, then the transform', async () => {
