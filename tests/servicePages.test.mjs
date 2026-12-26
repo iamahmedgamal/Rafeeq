@@ -77,7 +77,7 @@ test('the id-card page no longer repeats an unofficial press price removed from 
   // The ministry tariff replaced the no-tariff verdict, so the page prints the form prices it publishes.
   // Re-pinned 19 Dec 2026: four again. The 305 same-day row is printed on the page (the first scan missed it because
   // that line spells the currency «جنية»), so it is back on the card and on the page.
-  for (const row of ['استمارة عادية', 'استمارة مستعجلة', 'استمارة فورية', 'استمارة عاجلة']) {
+  for (const row of ['الاستمارة العادية', 'الاستمارة المستعجلة', 'استمارة رقم قومى فورية', 'استمارة رقم قومى عاجلة فى نفس اليوم']) {
     assert.ok(html.includes(row), 'the published tariff row is missing: ' + row)
   }
   assert.ok(!html.includes('مفيش تعريفة رسمية منشورة'), 'the old no-tariff verdict is still on the page')

@@ -452,7 +452,7 @@ export const BUILTIN=[
     ],
     "fees": [
       {
-        "label": "استمارة عادية — الاستلام بعد 15 يوم",
+        "label": "الاستمارة العادية — الاستلام بعد 15 يوم",
         "price": "50 ج.م",
         "state": "current",
         "source": "https://cso.moi.gov.eg/about",
@@ -460,7 +460,7 @@ export const BUILTIN=[
         "sourceDate": "2026-12-19"
       },
       {
-        "label": "استمارة مستعجلة — الاستلام بعد 72 ساعة",
+        "label": "الاستمارة المستعجلة — الاستلام بعد 72 ساعة",
         "price": "125 ج.م",
         "state": "current",
         "source": "https://cso.moi.gov.eg/about",
@@ -468,7 +468,7 @@ export const BUILTIN=[
         "sourceDate": "2026-12-19"
       },
       {
-        "label": "استمارة فورية — الاستلام بعد 24 ساعة",
+        "label": "استمارة رقم قومى فورية — الاستلام بعد 24 ساعة",
         "price": "175 ج.م",
         "state": "current",
         "source": "https://cso.moi.gov.eg/about",
@@ -476,7 +476,7 @@ export const BUILTIN=[
         "sourceDate": "2026-12-19"
       },
       {
-        "label": "استمارة عاجلة — الاستلام في نفس اليوم",
+        "label": "استمارة رقم قومى عاجلة فى نفس اليوم",
         "price": "305 ج.م",
         "state": "current",
         "source": "https://cso.moi.gov.eg/about",
