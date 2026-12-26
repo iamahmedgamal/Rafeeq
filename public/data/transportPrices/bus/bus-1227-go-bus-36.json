@@ -1,0 +1,44 @@
+[
+ {
+  "id": "gobus-105-8-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "ملوي",
+  "destination": "عبد المنعم رياض",
+  "originAr": "ملوي",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "ملوي",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "10:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=105&to=8&tripDate=27/12/2026",
+  "startFrom": 325,
+  "departureCount": 2,
+  "seatsAvailable": 47
+ },
+ {
+  "id": "gobus-105-8-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "ملوي",
+  "destination": "عبد المنعم رياض",
+  "originAr": "ملوي",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "ملوي",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "14:15",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=105&to=8&tripDate=27/12/2026",
+  "startFrom": 375,
+  "departureCount": 1,
+  "seatsAvailable": 30
+ }
+]
