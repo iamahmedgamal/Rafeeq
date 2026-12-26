@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 479,
-     "total": 479,
+     "rows": 485,
+     "total": 485,
      "origins": [
       {
        "origin": "المطار",
@@ -1115,6 +1115,20 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "46ba8486a61694fc4bb271566c2833293a99c74772d73661e0f6a56c958955a3"
+      },
+      {
+       "origin": "جراند اوشن",
+       "file": "bus-1227-go-bus-11.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "b5452fbc460809a9d6d2419f213df9db74be7118c9e95504181c99102584f75c"
+      },
+      {
+       "origin": "الاقصر",
+       "file": "bus-1227-go-bus-12.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "64c4163e5eaf2299c8839d21dcb1dafcd1f16e90f1064631874bb46c1898eebb"
       }
      ]
     }
@@ -1450,7 +1464,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 76,
+     "rows": 82,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2119,7 +2133,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1318,
+  "total": 1324,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2844,8 +2858,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 479,
-    "total": 479,
+    "rows": 485,
+    "total": 485,
     "origins": [
      {
       "origin": "المطار",
@@ -3203,6 +3217,20 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "46ba8486a61694fc4bb271566c2833293a99c74772d73661e0f6a56c958955a3"
+     },
+     {
+      "origin": "جراند اوشن",
+      "file": "bus-1227-go-bus-11.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "b5452fbc460809a9d6d2419f213df9db74be7118c9e95504181c99102584f75c"
+     },
+     {
+      "origin": "الاقصر",
+      "file": "bus-1227-go-bus-12.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "64c4163e5eaf2299c8839d21dcb1dafcd1f16e90f1064631874bb46c1898eebb"
      }
     ]
    }
