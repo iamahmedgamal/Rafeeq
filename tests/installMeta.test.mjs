@@ -107,7 +107,26 @@ test('one constant takes the direct APK off the page and leaves the store button
     assert.ok(!off.includes('DIRECT_APK_START') && !off.includes('DIRECT_APK_END'), rel + ' ships a marker')
     assert.ok(!/الخطوات|The steps/.test(off), rel + ' still carries the APK install steps')
     assert.ok(off.includes('play-store'), rel + ' lost the store button with the APK')
+    // 26 Dec 2026 (Ahmed): «حد مش عارف يثبّت من بلاي لازم يلاقي حد يكلمه». The address has to sit outside the block
+    // the switch removes, or the page that needs it most is the one that loses it.
+    assert.ok(off.includes('rafeeqapp.eg@gmail.com'), rel + ' leaves a reader with a problem nobody to write to')
   }
+})
+
+// 26 Dec 2026 (Ahmed): «صفحة بتقول حاجة والتطبيق بيعمل حاجة تانية أسوأ من صفحة قصيرة». A title promising an APK file
+// on a page that hands out none is that page, and it is the line a search result and a share card show.
+test('the head follows the switch, so the title stops promising a file the page no longer hands over', async () => {
+  const { playOnlyHead } = await import('../scripts/install-meta.mjs')
+  for (const [rel, lang, title] of [['install.html', 'ar', 'تثبيت رفيق على أندرويد | رفيق'], ['en/install.html', 'en', 'Install Rafeeq on Android | Rafeeq']]) {
+    const off = playOnlyHead(fs.readFileSync('public/' + rel, 'utf8'), lang)
+    assert.ok(off.includes(`<title>${title}</title>`), rel + ' title does not follow the switch')
+    assert.doesNotMatch(off.match(/<title>[^<]*<\/title>/)[0], /APK/i, rel + ' title still promises an APK file')
+    assert.doesNotMatch(off.match(/<meta name="description" content="[^"]*"/)[0], /APK/i, rel + ' description still promises an APK file')
+    assert.doesNotMatch(off, /من الموقع مباشرة|directly from the site/, rel + ' description still sends the reader to a download on the page')
+    assert.ok(off.includes('<meta property="og:title" content="' + title + '">'), rel + ' share card still promises an APK file')
+  }
+  // A page whose head changed shape fails the build instead of shipping the old title.
+  assert.throws(() => playOnlyHead('<main>no head</main>', 'ar'), /carries no title/)
 })
 
 // The store button is only a link when the dashboard publishes Rafeeq's own listing, and it is the published value
@@ -119,6 +138,27 @@ test('the store button appears only for the published listing, and only Rafeeq\'
   assert.match(reader, /playStoreEnabled === false/, 'a switched-off listing is ignored')
   assert.match(reader, /url\.searchParams\.get\('id'\) === 'eg\.rafeeq\.app'/, 'any Play address is accepted, not only Rafeeq\'s')
   assert.match(reader, /playBox\.removeAttribute\('hidden'\)/, 'the button is revealed once the listing is published')
+})
+
+// The wiring, not only the function: the build calls applyInstallMeta with no options, and whatever it writes is what
+// ships. Removing the head swap from that path has to turn this red.
+test('a build with the switch off writes a Play-only page, head included', async () => {
+  if (SHOW_DIRECT_APK) return
+  const os = await import('node:os')
+  const path = await import('node:path')
+  const { applyInstallMeta } = await import('../scripts/install-meta.mjs')
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'install-play-'))
+  fs.mkdirSync(path.join(dir, 'en'), { recursive: true })
+  for (const rel of ['install.html', 'en/install.html']) fs.copyFileSync('public/' + rel, path.join(dir, rel))
+  const stub = async () => ({ ok: true, json: async () => ({ tag_name: 'v2.12.0', assets: [{ name: 'rafeeq.apk', size: 17625074 }], published_at: '2026-12-26T08:00:00Z' }) })
+  await applyInstallMeta(dir, version, stub)
+  for (const rel of ['install.html', 'en/install.html']) {
+    const html = fs.readFileSync(path.join(dir, rel), 'utf8')
+    assert.doesNotMatch(html.match(/<title>[^<]*<\/title>/)[0], /APK/i, rel + ' shipped the APK title with the switch off')
+    assert.ok(!html.includes('apk-dl'), rel + ' shipped the direct-download link with the switch off')
+    assert.ok(html.includes('rafeeqapp.eg@gmail.com'), rel + ' shipped with nobody to write to')
+  }
+  fs.rmSync(dir, { recursive: true, force: true })
 })
 
 test('a version.json without a version or a URL fails loudly', () => {
@@ -153,6 +193,8 @@ test('the built install page, when a build is present, agrees with version.json'
     assert.ok(!html.includes('apk-dl'), 'built page still carries the direct-download link with the switch off')
     assert.ok(!/آخر إصدار منشور للتحميل|حمّل رفيق \d/.test(html), 'built page still offers an APK release with the switch off')
     assert.ok(html.includes('play-store'), 'the switch took the store button off the page as well')
+    assert.doesNotMatch(html.match(/<title>[^<]*<\/title>/)[0], /APK/i, 'built page title still promises an APK file')
+    assert.ok(html.includes('rafeeqapp.eg@gmail.com'), 'built page gives a reader with a problem nobody to write to')
   }
   assert.doesNotMatch(html, /<!--APK_/, 'built page still carries a placeholder')
 })

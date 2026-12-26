@@ -150,12 +150,45 @@ export function installMeta({ version, apkUrl, release } = {}, lang = 'ar') {
       + `<p>${copy.mismatch}</p></section>`
     : ''
   return {
+    lang: en ? 'en' : 'ar',
     url: apkUrl,
     release: releaseLine,
     label,
     sizeNote: size ? ` (${copy.file} ${size})` : '',
     hash
   }
+}
+
+// 26 Dec 2026 (Ahmed): «خلي بقى الويبسايت لجوجل بلاي بس» و«شيل لينك الـAPK من الصفحة». With the APK off the page, the
+// head must stop promising a file the page no longer hands over, and it has to follow the same switch instead of a
+// hand-edited page, so the day the APK comes back the old head comes back with it.
+const PLAY_ONLY_HEAD = {
+  ar: {
+    title: 'تثبيت رفيق على أندرويد | رفيق',
+    description: 'نزّل رفيق من جوجل بلاي — تطبيق مصري للمصالح الحكومية والمواصلات ومواقيت الصلاة والمصحف.'
+  },
+  en: {
+    title: 'Install Rafeeq on Android | Rafeeq',
+    description: 'Get Rafeeq from Google Play: an Egyptian app for government papers, transit, prayer times and the Mushaf.'
+  }
+}
+
+// Throws when a page no longer carries the head it is meant to swap, so a page that changed shape fails the build
+// instead of shipping a title about a file that is not there.
+export function playOnlyHead(html, lang = 'ar') {
+  const copy = PLAY_ONLY_HEAD[lang] || PLAY_ONLY_HEAD.ar
+  let out = String(html)
+  const swaps = [
+    [/<title>[^<]*<\/title>/, `<title>${copy.title}</title>`, 'title'],
+    [/(<meta property="og:title" content=")[^"]*(")/, `$1${copy.title}$2`, 'og:title'],
+    [/(<meta name="description" content=")[^"]*(")/, `$1${copy.description}$2`, 'description'],
+    [/(<meta property="og:description" content=")[^"]*(")/, `$1${copy.description}$2`, 'og:description']
+  ]
+  for (const [re, to, name] of swaps) {
+    if (!re.test(out)) throw new Error(`install page head carries no ${name}, so the Play-only title cannot be set`)
+    out = out.replace(re, to)
+  }
+  return out
 }
 
 // Every marked block goes, not only the first one: the download line sits under the store button and the APK steps
@@ -177,7 +210,7 @@ export function renderInstallPage(html, meta, { directApk = SHOW_DIRECT_APK } = 
     .split(APK_SIZE_NOTE_TOKEN).join(meta.sizeNote)
     .split(APK_HASH_TOKEN).join(meta.hash || '')
   // The markers never ship: they either bracket the block that stays or the block they held is gone.
-  const kept = directApk ? out : stripDirectApk(out)
+  const kept = directApk ? out : playOnlyHead(stripDirectApk(out), meta.lang)
   const leftover = TOKENS.filter(token => kept.includes(token))
   if (leftover.length) throw new Error(`install page still carries unresolved placeholders: ${leftover.join(', ')}`)
   return kept
