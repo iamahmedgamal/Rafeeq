@@ -1,15 +1,15 @@
 {
   "_comment": "The dates of the transport sets this tree ships. Written by scripts/gen-transport-set-dates.mjs from src/data/transportPrices.index.json on every test run (npm pretest) and checked against the index by tests/transportSetDates.test.mjs, so a test never pins a date the set no longer holds.",
   "bus": {
-    "travelDate": "2026-12-25",
-    "readFrom": "2026-12-24",
-    "readTo": "2026-12-24",
-    "key": "2026-12-25|2026-12-24|2026-12-24"
+    "travelDate": "2026-12-26",
+    "readFrom": "2026-12-25",
+    "readTo": "2026-12-25",
+    "key": "2026-12-26|2026-12-25|2026-12-25"
   },
   "train": {
-    "travelDate": "2026-12-25",
-    "readFrom": "2026-12-24",
-    "readTo": "2026-12-24",
-    "key": "2026-12-25|2026-12-24|2026-12-24"
+    "travelDate": "2026-12-27",
+    "readFrom": "2026-12-26",
+    "readTo": "2026-12-26",
+    "key": "2026-12-27|2026-12-26|2026-12-26"
   }
 }
