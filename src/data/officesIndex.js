@@ -1,7 +1,7 @@
 // عدد صفوف كل قسم، من غير تحميل صفوفه. الشاشة بتعرض الأعداد فورًا وتحمّل الصفوف عند الفتح.
 export const OFFICE_COUNTS = {
   "ambulance": 14,
-  "civil": 73,
+  "civil": 70,
   "courts": 356,
   "directorate": 84,
   "electricity": 377,
@@ -21,7 +21,7 @@ export const OFFICE_COUNTS = {
   "rta": 395,
   "school": 477,
   "tax": 347,
-  "traffic": 182,
+  "traffic": 180,
   "water": 153
 }
-export const OFFICE_TOTAL = 5374
+export const OFFICE_TOTAL = 5369

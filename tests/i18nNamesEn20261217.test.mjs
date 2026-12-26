@@ -27,7 +27,9 @@ test('every office row gets an English descriptor and keeps its Arabic name', as
   // 24 Dec 2026: the offices merge added the coordinate pass's 930 rows to the directory, so the register
   // moves with it: 4,444 -> 5,374. The rule this test guards did not change - every row still needs an
   // English category and an English display name, and the loop below still checks all of them.
-  assert.equal(offices.length, 5374)
+  // 5,374 became 5,369 on 26 Dec 2026: the coordinate audit rejected five rows (3 civil, 2 traffic) and they were
+  // deleted rather than kept with a pin nobody could vouch for. The directory is the sum of the section files.
+  assert.equal(offices.length, 5369)
   for (const o of offices) {
     assert.ok(EN_OFFICE_CATS[o.cat], `untranslated office category: ${o.cat}`)
     const shown = officeDisplayName(o, 'en')

@@ -122,7 +122,9 @@ test('offices directory: the official coordinate exports are part of the directo
   }
   // Exactly the exports carry a coordinate: no directory row picked one up from anywhere else.
   assert.equal(R.filter(r => 'lat' in r).length, 970)
-  assert.equal(R.length, 5374)
+  // 5,374 became 5,369 on 26 Dec 2026: the coordinate audit rejected five rows (3 civil, 2 traffic) and they were
+  // deleted rather than kept with a pin nobody could vouch for. The directory is the sum of the section files.
+  assert.equal(R.length, 5369)
 })
 
 test('offices directory: the water offices are one row each, and the official coordinate moved onto the old row', async () => {
