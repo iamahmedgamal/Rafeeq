@@ -439,5 +439,257 @@
   "startFrom": 395,
   "departureCount": 1,
   "seatsAvailable": 40
+ },
+ {
+  "id": "superjet-own-6-120-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "المنيا",
+  "originAr": "الجيزة",
+  "destinationAr": "المنيا",
+  "stopsAr": [
+   "الجيزة",
+   "المنيا"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=120&date=2026-12-27",
+  "startFrom": 225,
+  "departureCount": 10,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-6-178-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "سمالوط",
+  "originAr": "الجيزة",
+  "destinationAr": "سمالوط",
+  "stopsAr": [
+   "الجيزة",
+   "سمالوط"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=178&date=2026-12-27",
+  "startFrom": 225,
+  "departureCount": 10,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-6-184-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "ملوي",
+  "originAr": "الجيزة",
+  "destinationAr": "ملوي",
+  "stopsAr": [
+   "الجيزة",
+   "ملوي"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=184&date=2026-12-27",
+  "startFrom": 250,
+  "departureCount": 10,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-6-209-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "ابو قرقاص",
+  "originAr": "الجيزة",
+  "destinationAr": "ابو قرقاص",
+  "stopsAr": [
+   "الجيزة",
+   "ابو قرقاص"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=209&date=2026-12-27",
+  "startFrom": 250,
+  "departureCount": 10,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-6-125-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "قنا",
+  "originAr": "الجيزة",
+  "destinationAr": "قنا",
+  "stopsAr": [
+   "الجيزة",
+   "قنا"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=125&date=2026-12-27",
+  "startFrom": 485,
+  "departureCount": 4,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-6-210-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "قفط",
+  "originAr": "الجيزة",
+  "destinationAr": "قفط",
+  "stopsAr": [
+   "الجيزة",
+   "قفط"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=210&date=2026-12-27",
+  "startFrom": 500,
+  "departureCount": 3,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-6-171-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "اسيوط",
+  "originAr": "الجيزة",
+  "destinationAr": "اسيوط",
+  "stopsAr": [
+   "الجيزة",
+   "اسيوط"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "01:25",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=171&date=2026-12-27",
+  "startFrom": 330,
+  "departureCount": 8,
+  "seatsAvailable": 49
+ },
+ {
+  "id": "superjet-own-6-174-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "سفاجا",
+  "originAr": "الجيزة",
+  "destinationAr": "سفاجا",
+  "stopsAr": [
+   "الجيزة",
+   "سفاجا"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "00:40",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=174&date=2026-12-27",
+  "startFrom": 505,
+  "departureCount": 2,
+  "seatsAvailable": 46
+ },
+ {
+  "id": "superjet-own-6-216-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "الطور",
+  "originAr": "الجيزة",
+  "destinationAr": "الطور",
+  "stopsAr": [
+   "الجيزة",
+   "الطور"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "01:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=216&date=2026-12-27",
+  "startFrom": 410,
+  "departureCount": 2,
+  "seatsAvailable": 46
+ },
+ {
+  "id": "superjet-own-6-217-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "ارمنت",
+  "originAr": "الجيزة",
+  "destinationAr": "ارمنت",
+  "stopsAr": [
+   "الجيزة",
+   "ارمنت"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "22:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=217&date=2026-12-27",
+  "startFrom": 510,
+  "departureCount": 1,
+  "seatsAvailable": 46
+ },
+ {
+  "id": "superjet-own-6-218-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "اسنا",
+  "originAr": "الجيزة",
+  "destinationAr": "اسنا",
+  "stopsAr": [
+   "الجيزة",
+   "اسنا"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "22:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=218&date=2026-12-27",
+  "startFrom": 510,
+  "departureCount": 1,
+  "seatsAvailable": 46
+ },
+ {
+  "id": "superjet-own-6-126-5stars-2026-12-27",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "الجيزة",
+  "destination": "اسوان",
+  "originAr": "الجيزة",
+  "destinationAr": "اسوان",
+  "stopsAr": [
+   "الجيزة",
+   "اسوان"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "21:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=6&station_to_id=126&date=2026-12-27",
+  "startFrom": 695,
+  "departureCount": 1,
+  "seatsAvailable": 41
  }
 ]
