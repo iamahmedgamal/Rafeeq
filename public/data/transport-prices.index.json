@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 436,
-     "total": 436,
+     "rows": 466,
+     "total": 466,
      "origins": [
       {
        "origin": "المطار",
@@ -1080,6 +1080,20 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "c31d1988efa390f1e9fa77f9cdd84e7704c414c5468b822a57991812de6695b5"
+      },
+      {
+       "origin": "السادس من اكتوبر",
+       "file": "bus-1227-go-bus-06.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "cda6eb1229a4cbe3416e08958ec98d00004ffaf34ddc2860093b41a7eeea93c4"
+      },
+      {
+       "origin": "الرويسات",
+       "file": "bus-1227-go-bus-07.json",
+       "rows": 23,
+       "operator": "Go Bus",
+       "sha256": "3c985f45869e7340b2cd9f05b0bba19c98dcd8cb38b643ff1263784ef8ccaff7"
       }
      ]
     }
@@ -1415,7 +1429,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 33,
+     "rows": 63,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2084,7 +2098,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1275,
+  "total": 1305,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2809,8 +2823,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 436,
-    "total": 436,
+    "rows": 466,
+    "total": 466,
     "origins": [
      {
       "origin": "المطار",
@@ -3133,6 +3147,20 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "c31d1988efa390f1e9fa77f9cdd84e7704c414c5468b822a57991812de6695b5"
+     },
+     {
+      "origin": "السادس من اكتوبر",
+      "file": "bus-1227-go-bus-06.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "cda6eb1229a4cbe3416e08958ec98d00004ffaf34ddc2860093b41a7eeea93c4"
+     },
+     {
+      "origin": "الرويسات",
+      "file": "bus-1227-go-bus-07.json",
+      "rows": 23,
+      "operator": "Go Bus",
+      "sha256": "3c985f45869e7340b2cd9f05b0bba19c98dcd8cb38b643ff1263784ef8ccaff7"
      }
     ]
    }
