@@ -27,6 +27,18 @@ on:
         description: 'minSupportedBuild (0 until the Play build catches up)'
         type: string
         default: '0'
+      # The two settings that decide where the website sends someone who wants the app. They were dashboard-only, so a
+      # decision the owner made could only be carried out by a staff login; the site already honours them (the landing
+      # button and the install page's store button), and this writer publishes them in the same dispatch as a release.
+      play_store_enabled:
+        description: 'Where the website sends a person who wants the app'
+        type: choice
+        options: [unchanged, true, false]
+        default: unchanged
+      play_store_url:
+        description: 'Rafeeq Play listing (only read when play_store_enabled is true)'
+        type: string
+        default: 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
 
 permissions:
   contents: read
@@ -75,6 +87,14 @@ jobs:
 
       # The write is not the answer; the answer is what the endpoint serves. Polled, because the read is cached for
       # sixty seconds and a first read right after the write can still be the old document.
+      - name: Write the site's Play switch
+        if: inputs.play_store_enabled != 'unchanged'
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          node scripts/write-site-switches.mjs --play-enabled '${{ inputs.play_store_enabled }}' --play-url '${{ inputs.play_store_url }}'
+
       - name: Read back what the endpoint serves
         env:
           MODE: ${{ inputs.update_mode }}
