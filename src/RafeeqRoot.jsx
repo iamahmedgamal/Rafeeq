@@ -9,6 +9,7 @@ import { liveConfiguration, liveSection } from './utils/liveControl'
 import SiteLanding from './site/SiteLanding'
 import { isPanelHost, adminGate, PANEL_OFFICIAL_ORIGIN } from './utils/panelHosts'
 import { isLocalHost } from './previewReadonly'
+import { hasProjectPath } from './admin/projectRegistry'
 
 // Public landing-only build: the app, dashboard and directory chunks (and the data tables they import) are not built at all.
 const PANEL = typeof location !== 'undefined' && isPanelHost(location.hostname)
@@ -147,7 +148,8 @@ export default function RafeeqRoot() {
   const native = window.Capacitor?.isNativePlatform?.()
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
   const gate = adminGate({ hash, hostname: location.hostname, playBuild: PLAY_BUILD, adminPreview: preview, localHost: isLocalHost(location.hostname) })
-  const admin = gate === 'console'
+  const reviewLocal = import.meta.env.VITE_UNIFIED_ADMIN_REVIEW==='1' && !PLAY_BUILD && !LANDING_ONLY && !native && !preview && isLocalHost(location.hostname) && (hasProjectPath(location.pathname) || (location.pathname==='/' && import.meta.env.VITE_DASHBOARD_ONLY==='1'))
+  const admin = gate === 'console' || reviewLocal
   if (gate === 'wrong-host') return <AdminWrongHost/>
   if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
   if (!admin && !native && !preview) {

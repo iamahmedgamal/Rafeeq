@@ -14,6 +14,8 @@ import './index.css'
 import './motion/motion.css'
 import {installChunkReload} from './utils/chunkReload'
 import {isPanelHost} from './utils/panelHosts'
+import {isLocalHost} from './previewReadonly'
+import {hasProjectPath} from './admin/projectRegistry'
 import {init as initMotion} from './motion/motion.js'
 installChunkReload()
 // The native alarm scheduler keeps the prayer plan; this is the one place it is handed over, so every screen that
@@ -51,5 +53,9 @@ if(import.meta.env.VITE_LANDING_ONLY!=='1'&&!onPanelHost&&!isCapNative&&'service
 const root=createRoot(document.getElementById('root'))
 const paint=()=>root.render(<RafeeqRoot/>)
 paint()
-if(typeof requestIdleCallback==='function')requestIdleCallback(wireAdhanPlan);else setTimeout(wireAdhanPlan,0)
-syncEgyptMonths().then(result=>{if(result.updated)paint()}).catch(()=>{})
+// The review-only administration entry does not start unrelated app/prayer requests before authentication.
+const projectReview=import.meta.env.VITE_UNIFIED_ADMIN_REVIEW==='1'&&new URLSearchParams(location.search).get('admin_preview')!=='1'&&!isCapNative&&import.meta.env.VITE_PLAY_BUILD!=='1'&&import.meta.env.VITE_LANDING_ONLY!=='1'&&(onPanelHost||(isLocalHost(location.hostname)&&(hasProjectPath(location.pathname)||location.hash==='#admin'||(location.pathname==='/'&&import.meta.env.VITE_DASHBOARD_ONLY==='1'))))
+if(!projectReview){
+  if(typeof requestIdleCallback==='function')requestIdleCallback(wireAdhanPlan);else setTimeout(wireAdhanPlan,0)
+  syncEgyptMonths().then(result=>{if(result.updated)paint()}).catch(()=>{})
+}

@@ -57,6 +57,8 @@ import SectionFinder from './admin/SectionFinder'
 import { canUseCommunityAdmin } from './utils/communityAdminAccess'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
+import ProjectWorkspace, {ProjectSelector} from './admin/ProjectWorkspace'
+import {DEFAULT_PROJECT} from './admin/projectRegistry'
 import './admin/dashboard.css'
 import {getAdminLang,saveAdminLang,adminText,adminDir} from './admin/adminI18n'
 import { summarizePayments } from './admin/paymentMetrics'
@@ -239,10 +241,22 @@ export default function Admin(){
   useEffect(()=>{invalidateRefCache();try{purgeLegacyOverviewEvents(window.sessionStorage)}catch{};return()=>invalidateRefCache()},[])
   const session=useAuthRole()
   const key=JSON.stringify([session.user?.uid,session.role,session.perms])
+  if(import.meta.env.VITE_UNIFIED_ADMIN_REVIEW==='1')return <ReviewProjectRouter key={key} session={session}/>
   return <AdminSession key={key} s={session}/>
 }
 
-function AdminSession({s}){
+// Preview-only project navigation. A completed local or hosted sign-in identifies Rafeeq roles
+// only. Other apps have no connector, token forwarding or data access in this review.
+function ReviewProjectRouter({session}){
+  const [lang,setLangState]=useState(getAdminLang)
+  const setLang=value=>{saveAdminLang(value);setLangState(value)}
+  const navigate=path=>{if(allowAdminNavigation())window.location.assign(path)}
+  const signIn=()=>signInWithPopup(auth,new GoogleAuthProvider())
+  return <ProjectWorkspace session={session} pathname={location.pathname} lang={lang} setLang={setLang} signIn={signIn} signOut={()=>signOut(auth)} retry={session.retry} navigate={navigate}
+    renderRafeeq={close=><AdminSession s={session} projectNavigation={{navigate,close:()=>{if(allowAdminNavigation())close()}}}/>}/>
+}
+
+function AdminSession({s,projectNavigation}){
   const {user,role,loading}=s
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
   // A queue row counts records on the server; the section it opens loads its own page. Without this strip the reader
@@ -1170,6 +1184,10 @@ function AdminSession({s}){
           and nothing is written. */}
       {PREVIEW_READONLY&&<div data-testid="preview-readonly-banner" role="status" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-amber-300 px-4 py-2 text-center text-[13px] font-bold leading-6 text-amber-950"><span>{at('نسخة معاينة — القراءة فقط، مفيش حفظ.')}</span><span className="font-normal">{at('كل الأزرار زي العادي، وأي تأكيد مش بيكتب على البيانات الحقيقية.')}</span></div>}
       <header className="sticky top-0 z-30 flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-white px-4 py-1.5 dark:border-night-line dark:bg-night lg:flex-nowrap lg:px-6">
+        {projectNavigation&&<div className="flex min-w-0 flex-wrap items-center gap-2">
+          <ProjectSelector project={DEFAULT_PROJECT} session={s} lang={lang} navigate={projectNavigation.navigate}/>
+          <button type="button" className="min-h-11 rounded-md border border-line px-2 text-xs font-semibold dark:border-night-line" onClick={projectNavigation.close}>{lang==='en'?'Project overview':'المشروع'}</button>
+        </div>}
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night min-h-11 min-w-11" aria-label={at('القائمة')}><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-expanded={!sidebarCollapsed} aria-label={at(sidebarCollapsed?'توسيع القائمة':'طي القائمة')}>{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
         <div className="order-last w-full min-w-0 basis-full lg:order-none lg:w-auto lg:basis-auto lg:flex-1" aria-label={curNav[1]}><p className="hidden text-[12px] font-semibold text-brand dark:text-brand-light lg:block">{curSection}</p><h1 className="block break-words text-balance text-[15px] font-bold leading-snug text-nile sm:text-base dark:text-white">{curNav[1]}</h1></div>

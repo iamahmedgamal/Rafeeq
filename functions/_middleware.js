@@ -1,3 +1,6 @@
+import {isPanelHost} from '../src/utils/panelHosts.js'
+import {hasProjectPath} from '../src/admin/projectRegistry.js'
+
 // Cloudflare Pages middleware: give unknown URLs a real 404 instead of a 200 SPA shell.
 // Real routes, assets, API paths and files with an extension fall through untouched.
 
@@ -465,6 +468,18 @@ async function handle(context) {
   // own. The shell is the app's own index.html - withEnglishShell() in onRequest rewrites its language, title,
   // canonical and share card - and the React landing takes its language from the path. public/en/index.html is no
   // longer generated, so nothing else can answer this address with a different page.
+  // No public-site route expansion. Server opt-in must match VITE_UNIFIED_ADMIN_REVIEW in the review build.
+  if (context.env?.UNIFIED_ADMIN_REVIEW === '1' && isPanelHost(url.hostname) && hasProjectPath(path)) {
+    const shell = await context.env.ASSETS.fetch(new URL('/index.html', url));
+    if (shell.ok) {
+      const headers = new Headers(shell.headers);
+      headers.set('cache-control','no-store');
+      headers.set('x-robots-tag','noindex');
+      return new Response(shell.body,{status:shell.status,headers});
+    }
+    return shell;
+  }
+
   if (path === "/en") {
     const shell = await context.env.ASSETS.fetch(new URL("/index.html", url));
     if (shell.ok) return shell;
