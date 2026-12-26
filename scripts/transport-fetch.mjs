@@ -242,8 +242,13 @@ export function refreshIndexNotes(index) {
     index.trains.total = trainSum;
     if (index.trains.note) {
       index.trains.note =
-        `قطارات: ${trainText} — ${trainSum} صفًّا في الملف. أحدث يوم ${meta.travelDateTrains}: ` +
-        `${Number(newestTrain?.rows) || 0} صفًّا على ${(index.trains.origins || []).length} نقطة قيام، قراءة ${newestTrain?.fetchedAt || ""}.`;
+        // 26 Dec 2026: the day in this sentence and the three numbers after it came from two different days. The
+        // label used meta.travelDateTrains (the day the section OPENS, which is today whenever today is held) while
+        // the rows, the origin count and the read date came from newestTrain (the NEWEST day). When the two days
+        // differ the sentence read «أحدث يوم 26: 19913 صفًّا» about the 27th's 19,913 rows and the 26th's 19,879. One
+        // day owns the whole clause now: the newest day, because that is what «أحدث يوم» says.
+        `قطارات: ${trainText} — ${trainSum} صفًّا في الملف. أحدث يوم ${newestTrain?.travelDate || ""}: ` +
+        `${Number(newestTrain?.rows) || 0} صفًّا على ${Array.isArray(newestTrain?.files) && newestTrain.files.length ? newestTrain.files.length : (index.trains.origins || []).length} نقطة قيام، قراءة ${newestTrain?.fetchedAt || ""}.`;
     }
   }
   // Notes that described the content of the file as it was on the day someone wrote them. Each is now derived from the

@@ -43,8 +43,14 @@ export async function requireStaff(req, perm = null, { fetcher = globalThis.fetc
     // action that needs one permission names one permission.
     // communityMod mirrors the community screen's own audience (src/utils/communityAdminAccess.js): a community_mod
     // record reaches a community action without the box, and a stored box keeps its explicit restriction.
-    // Explicit community grants are independent of tickets; legacy community_mod requires tickets
-    // and an absent community override. Dashboard now mirrors this existing authorization.
+    // Two rules, and since 26 Dec 2026 both sides apply the same two:
+    //   1. an explicit community box written by an owner is a grant on its own - it reaches the action with or
+    //      without the tickets box (perms.some(has) below, and the screen's `permissions.community === true`);
+    //   2. a legacy community_mod record reaches it only with tickets AND no community override on the record.
+    // Until 26 Dec the screen applied rule 2 first and hid the whole panel from a box-holder with no tickets, while
+    // this server already let that record through. The screen was changed to mirror this file (26 Dec 2026,
+    // src/utils/communityAdminAccess.js, tests/communityAdminPermissions20261221.test.mjs), so the two audiences are
+    // now the same one. This comment is the record of that: it was a mismatch, and it was closed on the screen side.
     const communityRole = communityMod && perms.includes('community') && role === 'community_mod' && has('tickets') && !Object.hasOwn(boxes, 'community')
     const allowed = perms.some(has) || communityRole
     return allowed ? { ok: true, email, uid, role } : { ok: false, status: 403, error: 'Forbidden' }

@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { alignOpeningHeaders } from './openingHeaders.mjs'
+import { alignOpeningHeaders } from '../scripts/openingHeaders.mjs'
+
+// 26 Dec 2026: this file lived in scripts/, and `npm test` is `node --test tests/*.test.mjs` (package.json), so the
+// seven tests below never ran in the suite or in CI - a guard nobody executed. Moved here unchanged.
 
 const D1 = '2026-12-25', D2 = '2026-12-26'
 const clone = x => JSON.parse(JSON.stringify(x))
