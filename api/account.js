@@ -349,6 +349,10 @@ export async function executeDeletion({ sa, uid, email, fetcher, accessToken, no
 
 export function createAccountHandler({fetcher=globalThis.fetch,serviceAccount=getServiceAccount,verifyToken=verifyUserToken,accessToken=getGoogleAccessToken,requireStaffFn=requireStaff,cronSecret=()=>process.env.CRON_SECRET,nowFn=()=>new Date()}={}){
 const fetch=fetcher
+// Built once per instance, not once per request: the reader keeps a ten-minute copy in its closure, and a factory
+// created inside the handler threw that copy away on every call, so the in-memory layer never answered anything and
+// only the CDN's s-maxage stood between the dashboard and GitHub's rate limit (W07, 26 Dec 2026).
+const githubReleases = createGithubReleases({ fetcher, now: () => nowFn().getTime() })
 return async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -357,7 +361,6 @@ return async function handler(req, res) {
   // built here, above its first use - reading it from the block below threw a ReferenceError and the endpoint answered
   // 500 to every device, which is worse than the 503 it replaced.
   const releaseAccess = packAccess(serviceAccount, accessToken)
-  const githubReleases = createGithubReleases({ fetcher, now: () => nowFn().getTime() })
   // ?refresh=1 asks for a synchronous lookup instead of the stored copy. The endpoint honours it only when the copy is
   // older than ten minutes, so it cannot be used to hammer GitHub (24 Dec 2026).
   if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res, releaseAccess || {}, { force: req.query?.refresh === '1' })

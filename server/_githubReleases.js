@@ -9,13 +9,16 @@
 // ten-minute-old list is better than a card saying the data is not available.
 const API = 'https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100'
 const TTL_MS = 10 * 60 * 1000
-const KEEP = ['tag_name', 'name', 'draft', 'prerelease', 'published_at', 'created_at', 'html_url', 'assets', 'body']
+// `draft` is deliberately not carried: a draft release is not published, and this endpoint answers a public, cached
+// request - serving one would put notes, asset names and download links nobody has released in front of anyone who
+// asks (W07, 26 Dec 2026). The filter below drops them before they reach the list, so there is no field to read.
+const KEEP = ['tag_name', 'name', 'prerelease', 'published_at', 'created_at', 'html_url', 'assets', 'body']
 
 // The list, trimmed to the fields the dashboard reads. A release carries an APK's download_url, size and digest, and
 // the card sums download_count over them; nothing else is needed on the screen.
 export function trimReleases(list) {
   if (!Array.isArray(list)) return []
-  return list.filter(row => row && typeof row === 'object').map(row => {
+  return list.filter(row => row && typeof row === 'object' && row.draft !== true).map(row => {
     const out = {}
     for (const key of KEEP) if (row[key] !== undefined) out[key] = row[key]
     if (Array.isArray(row.assets)) out.assets = row.assets.map(a => ({ name: a?.name, size: a?.size, state: a?.state, digest: a?.digest, download_count: a?.download_count, browser_download_url: a?.browser_download_url }))
