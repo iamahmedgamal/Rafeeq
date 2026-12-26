@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 568,
-     "total": 568,
+     "rows": 571,
+     "total": 571,
      "origins": [
       {
        "origin": "المطار",
@@ -1119,9 +1119,9 @@
       {
        "origin": "جراند اوشن",
        "file": "bus-1227-go-bus-11.json",
-       "rows": 5,
+       "rows": 8,
        "operator": "Go Bus",
-       "sha256": "b5452fbc460809a9d6d2419f213df9db74be7118c9e95504181c99102584f75c"
+       "sha256": "009660bdd537fc9b61ce08e488f44eeb8ac67a17551b32d0c68bdfa128644793"
       },
       {
        "origin": "الاقصر",
@@ -1520,7 +1520,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 165,
+     "rows": 168,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2189,7 +2189,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1407,
+  "total": 1410,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2914,8 +2914,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 568,
-    "total": 568,
+    "rows": 571,
+    "total": 571,
     "origins": [
      {
       "origin": "المطار",
@@ -3277,9 +3277,9 @@
      {
       "origin": "جراند اوشن",
       "file": "bus-1227-go-bus-11.json",
-      "rows": 5,
+      "rows": 8,
       "operator": "Go Bus",
-      "sha256": "b5452fbc460809a9d6d2419f213df9db74be7118c9e95504181c99102584f75c"
+      "sha256": "009660bdd537fc9b61ce08e488f44eeb8ac67a17551b32d0c68bdfa128644793"
      },
      {
       "origin": "الاقصر",

@@ -103,5 +103,68 @@
   "startFrom": 430,
   "departureCount": 1,
   "seatsAvailable": 13
+ },
+ {
+  "id": "gobus-188-8-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "جراند اوشن",
+  "destination": "عبد المنعم رياض",
+  "originAr": "جراند اوشن",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "جراند اوشن",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "13:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=188&to=8&tripDate=27/12/2026",
+  "startFrom": 385,
+  "departureCount": 1,
+  "seatsAvailable": 38
+ },
+ {
+  "id": "gobus-188-8-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "جراند اوشن",
+  "destination": "عبد المنعم رياض",
+  "originAr": "جراند اوشن",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "جراند اوشن",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "13:44",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=188&to=8&tripDate=27/12/2026",
+  "startFrom": 430,
+  "departureCount": 1,
+  "seatsAvailable": 13
+ },
+ {
+  "id": "gobus-188-15-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "جراند اوشن",
+  "destination": "الجيزة",
+  "originAr": "جراند اوشن",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "جراند اوشن",
+   "الجيزة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "13:44",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=188&to=15&tripDate=27/12/2026",
+  "startFrom": 430,
+  "departureCount": 1,
+  "seatsAvailable": 13
  }
 ]
