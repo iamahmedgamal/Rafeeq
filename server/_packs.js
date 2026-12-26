@@ -538,6 +538,42 @@ export async function handlePackPreview(req, res, access) {
   return res.status(200).json({ ok: true, cap: PACK_ROW_CAP, collections: PACK_COLLECTIONS.map(name => ({ name, rows: counts[name] })), documents, gate, dropped })
 }
 
+/**
+ * The settings documents a publish renders from, and whether one of them could not be read at all.
+ *
+ * W01 (26 Dec 2026): a failed read was answered the same way as an absent document, so a Firestore outage dropped the
+ * class from the manifest and returned 200 - every device was told the pack does not exist, and nothing anywhere said
+ * there was an outage. Only a 404 is "no document"; anything else is a failure the publish must refuse on.
+ */
+export async function readPackDocuments(access, scope) {
+  const documents = {}
+  for (const kind of PACK_DOCUMENTS) {
+    if (scope && !scope.includes(kind)) continue
+    let doc
+    try { doc = await access.readDoc('settings/' + kind) } catch { return { documents, failed: true } }
+    if (doc && doc.ok === false) {
+      if (doc.status === 404) continue
+      return { documents, failed: true }
+    }
+    if (doc && doc.ok === true && doc.data) documents[kind] = doc.data
+  }
+  return { documents, failed: false }
+}
+
+/**
+ * The version a write has to hold to, from the read that came before it.
+ *
+ * W02 (26 Dec 2026): `writeDoc` wrote with no precondition, so two publishes that read the same tree both wrote, and
+ * the second erased the first with a manifest built from a state that no longer existed - silent data loss. `null`
+ * means "we read it and it was not there", which makes the write a create; a string is the document's own updateTime.
+ */
+export function writePrecondition(readResult) {
+  if (!readResult || typeof readResult !== 'object') return undefined
+  if (readResult.ok === true) return typeof readResult.updateTime === 'string' && readResult.updateTime ? readResult.updateTime : undefined
+  if (readResult.status === 404) return null
+  return undefined
+}
+
 // Staff only. Renders the classes the caller names (or every class) from the live collections and stores each one
 // keyed by its own content hash, then points the manifest at them. Two properties this has to keep:
 //  - unchanged content writes nothing, not even a new publishedAt: a manifest that moves while no pack moves makes
@@ -577,12 +613,9 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   // read up to the cap only, so publishing it would store a slice that looks whole. Refuse, and say to run it again.
   const readGate = packReadGate(counts, Object.fromEntries(collectionScope.map(name => [name, collections[name].length])))
   if (!readGate.ok) return res.status(409).json({ error: 'pack_too_large', cap: PACK_ROW_CAP, over: [], unread: [], changed: readGate.changed })
-  const documents = {}
-  for (const kind of PACK_DOCUMENTS) {
-    if (scope && !scope.includes(kind)) continue
-    const doc = await access.readDoc('settings/' + kind)
-    if (doc && doc.ok === true && doc.data) documents[kind] = doc.data
-  }
+  const documentsRead = await readPackDocuments(access, scope)
+  if (documentsRead.failed) return readFailure(res)
+  const documents = documentsRead.documents
   const { manifest: rendered, writes, dropped } = renderPacks({ collections, documents, now, only: scope })
   const plan = publishPlan({ storedPacks, rendered: rendered.packs, scope })
   // Nothing moved: no pack document is rewritten and the manifest keeps the publishedAt it already had, so no device
@@ -602,7 +635,13 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   const stampedIndex = writes.find(write => write.path === PACK_INDEX_PATH)
   if (stampedIndex && dropped.length) stampedIndex.data = { ...stampedIndex.data, dropped: dropped.slice(0, 200) }
   for (const write of writes) {
-    const result = await access.writeDoc(write.path, write.data)
+    // The version this write replaces, read right before it: a second publish that read the same tree fails here
+    // instead of overwriting the first one's work (W02, 26 Dec 2026).
+    let current
+    try { current = await access.readDoc(write.path) } catch { return readFailure(res) }
+    if (current && current.ok === false && current.status !== 404) return readFailure(res)
+    const result = await access.writeDoc(write.path, write.data, { updateTime: writePrecondition(current) })
+    if (result && result.conflict) return res.status(409).json({ error: 'pack_conflict', code: 'packs_conflict' })
     if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', code: 'packs_write_failed' })
   }
   return res.status(200).json({ ok: true, manifest: stamped, written: writes.length, dropped })
@@ -625,12 +664,21 @@ export function createFirestoreAccess(sa, { fetchImpl = (...args) => globalThis.
     const res = await fetchImpl(`${base}/${path}`, { headers: await headers(), signal: AbortSignal.timeout(6000) })
     if (res.status === 404) return { ok: false, status: 404 }
     if (!res.ok) return { ok: false, status: res.status }
-    return { ok: true, status: 200, data: fromFsDoc(await res.json()) }
+    const raw = await res.json()
+    // updateTime is the document's own version. A write quotes it back to prove it is replacing the state it read.
+    return { ok: true, status: 200, data: fromFsDoc(raw), updateTime: typeof raw?.updateTime === 'string' ? raw.updateTime : undefined }
   }
 
-  async function writeDoc(path, data) {
-    const res = await fetchImpl(`${base}/${path}`, { method: 'PATCH', headers: await headers(), body: JSON.stringify({ fields: toFsDoc(data) }) })
-    return { ok: res.ok, status: res.status }
+  async function writeDoc(path, data, { updateTime } = {}) {
+    let url = `${base}/${path}`
+    // The precondition, as Firestore's own REST takes it: the version that was read, or "this document does not
+    // exist" for a create. Without it a lost race overwrites the winner instead of failing.
+    if (updateTime === null) url += '?currentDocument.exists=false'
+    else if (typeof updateTime === 'string' && updateTime) url += '?currentDocument.updateTime=' + encodeURIComponent(updateTime)
+    const res = await fetchImpl(url, { method: 'PATCH', headers: await headers(), body: JSON.stringify({ fields: toFsDoc(data) }) })
+    // FAILED_PRECONDITION comes back as 400 from the REST API; 409 and 412 are what a proxy in front of it answers.
+    const conflict = res.status === 400 || res.status === 409 || res.status === 412
+    return { ok: res.ok, status: res.status, ...(res.ok ? {} : { conflict }) }
   }
 
   // An aggregate count costs one document read per thousand rows, so asking «how many» before publishing is cheap.
