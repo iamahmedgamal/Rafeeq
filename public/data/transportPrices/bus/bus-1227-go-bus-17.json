@@ -1,0 +1,65 @@
+[
+ {
+  "id": "gobus-18-63-2026-12-27-BusinessClassDD",
+  "operator": "Go Bus",
+  "origin": "محرم بك",
+  "destination": "قنا",
+  "originAr": "محرم بك",
+  "destinationAr": "قنا",
+  "stopsAr": [
+   "محرم بك",
+   "قنا"
+  ],
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "18:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=18&to=63&tripDate=27/12/2026",
+  "startFrom": 1090,
+  "departureCount": 1,
+  "seatsAvailable": 14
+ },
+ {
+  "id": "gobus-18-57-2026-12-27-BusinessClassDD",
+  "operator": "Go Bus",
+  "origin": "محرم بك",
+  "destination": "الاقصر",
+  "originAr": "محرم بك",
+  "destinationAr": "الاقصر",
+  "stopsAr": [
+   "محرم بك",
+   "الاقصر"
+  ],
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "18:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=18&to=57&tripDate=27/12/2026",
+  "startFrom": 1100,
+  "departureCount": 1,
+  "seatsAvailable": 14
+ },
+ {
+  "id": "gobus-18-36-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "محرم بك",
+  "destination": "اسيوط المعلمين",
+  "originAr": "محرم بك",
+  "destinationAr": "اسيوط المعلمين",
+  "stopsAr": [
+   "محرم بك",
+   "اسيوط المعلمين"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "10:35",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=18&to=36&tripDate=27/12/2026",
+  "startFrom": 720,
+  "departureCount": 1,
+  "seatsAvailable": 42
+ }
+]

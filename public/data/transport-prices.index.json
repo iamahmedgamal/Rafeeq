@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 599,
-     "total": 599,
+     "rows": 642,
+     "total": 642,
      "origins": [
       {
        "origin": "qulalli",
@@ -1192,6 +1192,41 @@
        "rows": 15,
        "operator": "Go Bus",
        "sha256": "5f3b134b51daf733c0dce5235976c2ae8db9365f29c6618c7e0a15c67824b0a4"
+      },
+      {
+       "origin": "عرب سات - نبق",
+       "file": "bus-1227-go-bus-15.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "f915e7aabf9b0c2bf779e851dcad5be5a76a0886f2ec9af3ddcb74fc5ef69a8e"
+      },
+      {
+       "origin": "سيدي جابر _ سموحة",
+       "file": "bus-1227-go-bus-16.json",
+       "rows": 16,
+       "operator": "Go Bus",
+       "sha256": "5e45e06b9e0b3d32dea4a6016025eaa950cba3afa14f97a24a8eb7ab0c87c78a"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-1227-go-bus-17.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "cf72285f79f1a6796176646a7911f7b6b28729dbfce11b828ac8378564341d92"
+      },
+      {
+       "origin": "الكيلو 21",
+       "file": "bus-1227-go-bus-18.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "0addf243e268505052209d027ee63f61f8feaf98bcc3c2070a13041c649cbfcb"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-1227-go-bus-19.json",
+       "rows": 13,
+       "operator": "Go Bus",
+       "sha256": "e0136a710c03e4c14123c4477966c0558d36140048ed93bd7135b18c36b1d73c"
       }
      ]
     }
@@ -1814,7 +1849,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 173,
+     "rows": 216,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2781,7 +2816,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1438,
+  "total": 1481,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3506,8 +3541,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 599,
-    "total": 599,
+    "rows": 642,
+    "total": 642,
     "origins": [
      {
       "origin": "qulalli",
@@ -3942,6 +3977,41 @@
       "rows": 15,
       "operator": "Go Bus",
       "sha256": "5f3b134b51daf733c0dce5235976c2ae8db9365f29c6618c7e0a15c67824b0a4"
+     },
+     {
+      "origin": "عرب سات - نبق",
+      "file": "bus-1227-go-bus-15.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "f915e7aabf9b0c2bf779e851dcad5be5a76a0886f2ec9af3ddcb74fc5ef69a8e"
+     },
+     {
+      "origin": "سيدي جابر _ سموحة",
+      "file": "bus-1227-go-bus-16.json",
+      "rows": 16,
+      "operator": "Go Bus",
+      "sha256": "5e45e06b9e0b3d32dea4a6016025eaa950cba3afa14f97a24a8eb7ab0c87c78a"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-1227-go-bus-17.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "cf72285f79f1a6796176646a7911f7b6b28729dbfce11b828ac8378564341d92"
+     },
+     {
+      "origin": "الكيلو 21",
+      "file": "bus-1227-go-bus-18.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "0addf243e268505052209d027ee63f61f8feaf98bcc3c2070a13041c649cbfcb"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-1227-go-bus-19.json",
+      "rows": 13,
+      "operator": "Go Bus",
+      "sha256": "e0136a710c03e4c14123c4477966c0558d36140048ed93bd7135b18c36b1d73c"
      }
     ]
    }

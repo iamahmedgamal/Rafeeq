@@ -1,0 +1,107 @@
+[
+ {
+  "id": "gobus-635-98-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "الكيلو 21",
+  "destination": "السادس من اكتوبر",
+  "originAr": "الكيلو 21",
+  "destinationAr": "السادس من اكتوبر",
+  "stopsAr": [
+   "الكيلو 21",
+   "السادس من اكتوبر"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "11:05",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=98&tripDate=27/12/2026",
+  "startFrom": 310,
+  "departureCount": 1,
+  "seatsAvailable": 48
+ },
+ {
+  "id": "gobus-635-1-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "الكيلو 21",
+  "destination": "الغردقة",
+  "originAr": "الكيلو 21",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "الكيلو 21",
+   "الغردقة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "02:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=1&tripDate=27/12/2026",
+  "startFrom": 830,
+  "departureCount": 1,
+  "seatsAvailable": 11
+ },
+ {
+  "id": "gobus-635-51-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "الكيلو 21",
+  "destination": "محطة جوباص شرم",
+  "originAr": "الكيلو 21",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "الكيلو 21",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "01:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=51&tripDate=27/12/2026",
+  "startFrom": 750,
+  "departureCount": 1,
+  "seatsAvailable": 43
+ },
+ {
+  "id": "gobus-635-68-2026-12-27-GoMini-Tawfeer",
+  "operator": "Go Bus",
+  "origin": "الكيلو 21",
+  "destination": "مرسى مطروح",
+  "originAr": "الكيلو 21",
+  "destinationAr": "مرسى مطروح",
+  "stopsAr": [
+   "الكيلو 21",
+   "مرسى مطروح"
+  ],
+  "serviceClass": "gomini-tawfeer",
+  "earliestDeparture": "08:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=68&tripDate=27/12/2026",
+  "startFrom": 310,
+  "departureCount": 1,
+  "seatsAvailable": 10
+ },
+ {
+  "id": "gobus-635-7-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "الكيلو 21",
+  "destination": "قرية الجونة",
+  "originAr": "الكيلو 21",
+  "destinationAr": "قرية الجونة",
+  "stopsAr": [
+   "الكيلو 21",
+   "قرية الجونة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "02:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=635&to=7&tripDate=27/12/2026",
+  "startFrom": 830,
+  "departureCount": 1,
+  "seatsAvailable": 11
+ }
+]

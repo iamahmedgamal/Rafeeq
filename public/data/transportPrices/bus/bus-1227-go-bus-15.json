@@ -1,0 +1,128 @@
+[
+ {
+  "id": "gobus-59-9-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عرب سات - نبق",
+  "destination": "مكتب نادي السكة",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "01:15",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=59&to=9&tripDate=27/12/2026",
+  "startFrom": 735,
+  "departureCount": 9,
+  "seatsAvailable": 4
+ },
+ {
+  "id": "gobus-59-9-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عرب سات - نبق",
+  "destination": "مكتب نادي السكة",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "12:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=59&to=9&tripDate=27/12/2026",
+  "startFrom": 720,
+  "departureCount": 1,
+  "seatsAvailable": 9
+ },
+ {
+  "id": "gobus-59-43-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عرب سات - نبق",
+  "destination": "مدينتي",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "مدينتي",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "مدينتي"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "01:15",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=59&to=43&tripDate=27/12/2026",
+  "startFrom": 735,
+  "departureCount": 9,
+  "seatsAvailable": 4
+ },
+ {
+  "id": "gobus-59-43-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عرب سات - نبق",
+  "destination": "مدينتي",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "مدينتي",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "مدينتي"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "18:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=59&to=43&tripDate=27/12/2026",
+  "startFrom": 720,
+  "departureCount": 1,
+  "seatsAvailable": 12
+ },
+ {
+  "id": "gobus-59-76-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عرب سات - نبق",
+  "destination": "القللى",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "القللى",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "القللى"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "09:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=59&to=76&tripDate=27/12/2026",
+  "startFrom": 730,
+  "departureCount": 1,
+  "seatsAvailable": 12
+ },
+ {
+  "id": "gobus-59-378-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "عرب سات - نبق",
+  "destination": "بورسعيد وسط البلد",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "بورسعيد وسط البلد",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "بورسعيد وسط البلد"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "14:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=59&to=378&tripDate=27/12/2026",
+  "startFrom": 770,
+  "departureCount": 1,
+  "seatsAvailable": 12
+ }
+]
