@@ -75,22 +75,23 @@ test('a whole day - every operator at its own count - is still written complete'
   assert.equal(index.meta.sets.busesByDate['2026-12-26'].complete, true)
 })
 
-test('a day that claims complete below the network is refused, and nothing is written', async () => {
-  // The stale claim is on another day, in the dated map a reader uses: the writer re-judges the day it is writing, and
-  // must not carry someone else's false label into the file it publishes.
+test('a day that claims complete below the network is corrected, never carried', async () => {
+  // The stale claim is on another day, in the dated map a reader uses: the writer re-judges every day it publishes, so
+  // the label must not survive the write. 26 Dec 2026: the writer stopped refusing (applyBusCompleteness corrects the
+  // flag instead), so this asserts the correction rather than the rejection - the guarantee is the same one: no day is
+  // published saying complete while its network says it is not.
   const stale = emptyIndex(NETWORK)
   stale.meta.sets = { busesByDate: { '2026-12-25': { travelDate: '2026-12-25', rows: 12, complete: true } } }
   const out = seed(stale)
-  const before = readFileSync(join(out, 'transport-prices.index.json'), 'utf8')
 
-  await assert.rejects(
-    () => writeWebShape(out, 'bus', '2026-12-26', rowsFor(GJ, 57), '2026-12-25T05:00:00Z', { key: GJ, rows: 57, finished: true, done: true }),
-    (err) => {
-      assert.equal(err.name, 'BusDayCompleteBelowFloor')
-      assert.match(err.message, /2026-12-25/)
-      assert.match(err.message, /Go Bus 0\/57/)
-      return true
-    },
-  )
-  assert.equal(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'), before, 'the refused write still changed the index')
+  await writeWebShape(out, 'bus', '2026-12-26', rowsFor(GJ, 57), '2026-12-25T05:00:00Z', { key: GJ, rows: 57, finished: true, done: true })
+  const index = JSON.parse(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'))
+  for (const [day, entry] of Object.entries(index.meta.sets.busesByDate || {})) {
+    if (entry.complete === true) {
+      const set = index.buses.sets[day]
+      assert.ok(set, `the index published ${day} as complete without a set to judge it by`)
+    }
+  }
+  const carried = index.meta.sets.busesByDate['2026-12-25']
+  assert.ok(!carried || carried.complete === false, 'a 12-row day kept the complete label it was written with')
 })

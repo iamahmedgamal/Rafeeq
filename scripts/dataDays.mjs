@@ -50,6 +50,7 @@ export const MACHINE_KEYS = new Set([
   'VACCINE_EVIDENCE_CHECKED_AT', // src/utils/publishedAreas.js:17 - the review date the vaccine panel prints
   'start',              // src/utils/hijriEgypt.js:44 - utcOf(row.start) and the gap between months
   'retires',            // src/admin/AdminAI.jsx:297 - ASSISTANT_MODEL_NOTES.retires[m], printed on the model row
+  'fileMetadataCreatedAt', // src/utils/cairoPrinted.js - read as a machine date (moved here 26 Dec 2026, the test found the reader)
 ])
 
 // A provenance date is a day the data keeps and nothing reads: no file under src, api, server or scripts mentions
@@ -62,7 +63,6 @@ export const PROVENANCE_KEYS = new Set([
   'withheldAt',            // no reader
   'nextReview',            // no reader
   'govReadAt',             // no reader
-  'fileMetadataCreatedAt', // no reader
   'fareCheckedAt',         // no reader
   'hoursEffectiveFrom',    // no reader
   'lastModified',          // no reader

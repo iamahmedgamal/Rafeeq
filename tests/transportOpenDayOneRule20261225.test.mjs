@@ -5,14 +5,18 @@
 // screens saw two different days. The header now takes its day from defaultTravelDay, the same function the app uses.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { syncDayCopies, defaultTravelDay } from '../scripts/dayRecords.mjs'
+import { syncDayCopies, defaultTravelDay, todayCairo } from '../scripts/dayRecords.mjs'
 
 const dayRecord = (date, rows) => ({ travelDate: date, fetchedAt: date, fetchedFrom: date, fetchedTo: date, complete: false, total: rows, rows, origins: [] })
 
+// 26 Dec 2026: this fixture named the 25th as today, so it passed on the day it was written and failed the next one.
+// It is built from todayCairo() now: the index holds today and one wider day after it, and the header must name today.
+const TODAY = todayCairo()
+const WIDEST = new Date(Date.parse(TODAY + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10)
 function indexWithBaseline() {
   return {
-    meta: { busesBaseline: { rows: 735, assets: 91, day: '2026-12-26', provisional: true }, sets: {} },
-    buses: { dates: ['2026-12-25', '2026-12-26'], total: 1405, sets: { '2026-12-25': dayRecord('2026-12-25', 670), '2026-12-26': dayRecord('2026-12-26', 735) } },
+    meta: { busesBaseline: { rows: 735, assets: 91, day: WIDEST, provisional: true }, sets: {} },
+    buses: { dates: [TODAY, WIDEST], total: 1405, sets: { [TODAY]: dayRecord(TODAY, 670), [WIDEST]: dayRecord(WIDEST, 735) } },
     trains: { dates: [], sets: {} },
   }
 }
@@ -23,6 +27,6 @@ test('the bus header opens on the day the app opens on, not on the widest day', 
   const days = Object.keys(index.buses.sets)
   assert.equal(index.meta.sets.buses.travelDate, defaultTravelDay(days))
   // Today is in the index, so that is today's date, and it is NOT the day the baseline names.
-  assert.equal(index.meta.sets.buses.travelDate, days.includes('2026-12-25') ? '2026-12-25' : defaultTravelDay(days))
-  assert.notEqual(index.meta.sets.buses.travelDate, '2026-12-26', 'the header went back to naming the widest day')
+  assert.equal(index.meta.sets.buses.travelDate, TODAY)
+  assert.notEqual(index.meta.sets.buses.travelDate, WIDEST, 'the header went back to naming the widest day')
 })

@@ -23,13 +23,17 @@ test('both build commands run the same gate before they build', () => {
   }
 })
 
-test('the audit report is regenerated before it is checked, so a data change cannot block its own deploy', () => {
+test('the audit report is checked before it is regenerated, so the check still sees the drift', () => {
+  // 26 Dec 2026, reversed on Ahmed's ruling: ddac33e put audit:data first, so check:audit compared the freshly
+  // rewritten report with itself and passed every time. The check exists to find drift between the committed report and
+  // the data; a step that rewrites the report before the check hides exactly that. check first, then regenerate for the
+  // build output.
   for (const hook of ['prebuild', 'prebuild:site']) {
     const order = scripts[hook].split('&&').map(part => part.trim())
     const regenerate = order.findIndex(part => part === 'npm run audit:data')
     const check = order.findIndex(part => part === 'npm run check:audit')
     assert.ok(regenerate >= 0, hook + ' does not regenerate the data audit report')
     assert.ok(check >= 0, hook + ' does not check the data audit report')
-    assert.ok(regenerate < check, hook + ' checks the report before it regenerates it, so a data change fails its own build')
+    assert.ok(check < regenerate, hook + ' regenerates the report before checking it, so the check cannot see the drift')
   }
 })

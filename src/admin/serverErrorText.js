@@ -70,6 +70,7 @@ const TEXTS = {
   background_invalid: { ar: 'الخلفية غير صالحة.', en: 'That background is not valid.' },
   commit_refused: { ar: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش حاجة اتغيرت.', en: 'The file changed or the save did not complete. Nothing was changed.' },
   conflict: { ar: 'حصل تعارض لحظي مع تحديث تاني على الخط. جرّب تاني.', en: 'Someone else updated this line at the same moment. Try again.' },
+  packs_conflict: { ar: 'حد تاني عدّل نفس الملف في نفس اللحظة. اتأكد من آخر نسخة وحدّث تاني.', en: 'Someone else changed the same file at the same moment. Check the latest copy and save again.' },
   counters_moved: { ar: 'الأرقام اتغيّرت من حد تاني. حمّل الصفحة تاني وجرّب.', en: 'Someone else changed the numbers. Reload and try again.' },
   daily_gold_unavailable: { ar: 'أسعار الذهب مش متاحة دلوقتي.', en: 'Gold prices are not available right now.' },
   display_name_length: { ar: 'اسم العرض لازم يكون من ١ لـ٤٠ حرف.', en: 'A display name must be 1 to 40 characters.' },

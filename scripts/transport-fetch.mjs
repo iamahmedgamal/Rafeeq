@@ -1177,6 +1177,14 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     if (set?.readStartedAt) entry.readStartedAt = set.readStartedAt;
     if (set?.readFinishedAt) entry.readFinishedAt = set.readFinishedAt;
   }
+  // A day the dated map names but the sets do not carry has no origins to judge: it says false, explicitly, rather
+  // than keeping the label it was written with. applyBusCompleteness has cleared these since 25 Dec 2026, but the write
+  // path did not, so a stale complete:true survived the write until the run ended (26 Dec 2026, found by
+  // tests/transportCompleteRefusedBelowFloor20261225.test.mjs: the refusal became a correction, and the correction has
+  // to cover the days the write does not touch).
+  for (const [day, entry] of Object.entries(index.meta.sets.busesByDate)) {
+    if (entry && typeof entry === 'object' && !block.sets[day]) entry.complete = false;
+  }
   // The header names the day the flag is measured against - the baseline day - not the widest day in the window: a
   // header naming one day while `complete` measures another is two sources of truth for one question (25 Dec 2026,
   // scripts/dayBaseline.mjs). Without a baseline yet the widest day stands in, as before.

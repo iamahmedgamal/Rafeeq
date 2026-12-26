@@ -79,7 +79,10 @@ test('the read checkpoints after every operator and the job has its own ceiling'
   assert.match(fetcher, /await flush\("enr"\)/, 'the trains are not written when they finish')
   assert.match(fetcher, /sourcesAlreadyRead\(webIndex, args\.date\)/, 'a run does not look for what is already read')
   const workflow = read('.github/workflows/transport-refresh.yml')
-  assert.match(workflow, /timeout-minutes: 180/)
+  // 26 Dec 2026: the 180-minute cap was cancelling reads that were working (run 51916394547 stopped at exactly
+  // three hours with 615 of the day read), so the job's own ceiling is 300. The read is still capped, and still not
+  // capped by a row limit: the assertion below is unchanged.
+  assert.match(workflow, /timeout-minutes: 300/)
   assert.doesNotMatch(workflow, /--limit/, 'the job must not cap the read: a narrow day is refused')
 })
 
