@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 490,
-     "total": 490,
+     "rows": 491,
+     "total": 491,
      "origins": [
       {
        "origin": "المطار",
@@ -1136,6 +1136,13 @@
        "rows": 5,
        "operator": "Go Bus",
        "sha256": "83337c5a0dd5f9e39047fdb83253c04cff05349ba7ff9ec94a9d3b10fd498533"
+      },
+      {
+       "origin": "سهل حشيش",
+       "file": "bus-1227-go-bus-14.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "d9a23d0f1aa8082aaacd42c47188b461167327dd271c166abd88e9595fc36e02"
       }
      ]
     }
@@ -1471,7 +1478,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 87,
+     "rows": 88,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2140,7 +2147,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1329,
+  "total": 1330,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2865,8 +2872,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 490,
-    "total": 490,
+    "rows": 491,
+    "total": 491,
     "origins": [
      {
       "origin": "المطار",
@@ -3245,6 +3252,13 @@
       "rows": 5,
       "operator": "Go Bus",
       "sha256": "83337c5a0dd5f9e39047fdb83253c04cff05349ba7ff9ec94a9d3b10fd498533"
+     },
+     {
+      "origin": "سهل حشيش",
+      "file": "bus-1227-go-bus-14.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "d9a23d0f1aa8082aaacd42c47188b461167327dd271c166abd88e9595fc36e02"
      }
     ]
    }
