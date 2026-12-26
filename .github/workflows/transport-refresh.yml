@@ -49,7 +49,14 @@ jobs:
     runs-on: ubuntu-latest
     # A cap of its own, so a read that stalls is a failure that says so instead of a job GitHub kills at six hours
     # after the last checkpoint. The read checkpoints after every operator, so what finished is already written.
-    timeout-minutes: 180
+    #
+    # 180 became 300 on 26 Dec 2026, because 180 killed a read that was working. The run dispatched at 07:36:14Z was
+    # cancelled at 10:36:35Z - 180 minutes and 21 seconds later - and the log says only «The operation was canceled».
+    # That is this cap, not a person: at pace 2000 over 3,192 pairs the pacing alone is 106 minutes, the requests add
+    # about 20 more, and the retry pass over the pairs Go Bus answered 500 to is another 80+. The comment that promised
+    # «~5,900 pairs at this pace still fits inside the 180-minute cap» was arithmetic about a smaller network.
+    # 300 minutes covers the measured worst case and still leaves the six-hour runner limit far away.
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
