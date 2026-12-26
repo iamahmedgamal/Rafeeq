@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 566,
-     "total": 566,
+     "rows": 599,
+     "total": 599,
      "origins": [
       {
        "origin": "qulalli",
@@ -1161,9 +1161,37 @@
       {
        "origin": "القللى",
        "file": "bus-1227-go-bus-10.json",
-       "rows": 1,
+       "rows": 3,
        "operator": "Go Bus",
-       "sha256": "00469542fd7b3f177be40f3ba38e608b7dbb2694c907016f0d77554a53f1c383"
+       "sha256": "63246370ddf648008622cec717dde01976b809c65e73bce7802f7e73b5ec1f5a"
+      },
+      {
+       "origin": "السادس من اكتوبر",
+       "file": "bus-1227-go-bus-11.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "e8b177ac303b68d78373b74799a051a3dcd3721ed2a143ff58567446293f6554"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1227-go-bus-12.json",
+       "rows": 10,
+       "operator": "Go Bus",
+       "sha256": "c5558e4e1e4e0a42f1f6a800b98c623e8b8bfb32ca2887450b4040aaa5f3789b"
+      },
+      {
+       "origin": "مكتب الأحياء",
+       "file": "bus-1227-go-bus-13.json",
+       "rows": 3,
+       "operator": "Go Bus",
+       "sha256": "d5078dbefc341b059260735106f91844fd97d1c125a145f3808a4e571b2e3488"
+      },
+      {
+       "origin": "الرويسات",
+       "file": "bus-1227-go-bus-14.json",
+       "rows": 15,
+       "operator": "Go Bus",
+       "sha256": "5f3b134b51daf733c0dce5235976c2ae8db9365f29c6618c7e0a15c67824b0a4"
       }
      ]
     }
@@ -1786,7 +1814,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 140,
+     "rows": 173,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2753,7 +2781,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1405,
+  "total": 1438,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3478,8 +3506,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 566,
-    "total": 566,
+    "rows": 599,
+    "total": 599,
     "origins": [
      {
       "origin": "qulalli",
@@ -3883,9 +3911,37 @@
      {
       "origin": "القللى",
       "file": "bus-1227-go-bus-10.json",
-      "rows": 1,
+      "rows": 3,
       "operator": "Go Bus",
-      "sha256": "00469542fd7b3f177be40f3ba38e608b7dbb2694c907016f0d77554a53f1c383"
+      "sha256": "63246370ddf648008622cec717dde01976b809c65e73bce7802f7e73b5ec1f5a"
+     },
+     {
+      "origin": "السادس من اكتوبر",
+      "file": "bus-1227-go-bus-11.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "e8b177ac303b68d78373b74799a051a3dcd3721ed2a143ff58567446293f6554"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1227-go-bus-12.json",
+      "rows": 10,
+      "operator": "Go Bus",
+      "sha256": "c5558e4e1e4e0a42f1f6a800b98c623e8b8bfb32ca2887450b4040aaa5f3789b"
+     },
+     {
+      "origin": "مكتب الأحياء",
+      "file": "bus-1227-go-bus-13.json",
+      "rows": 3,
+      "operator": "Go Bus",
+      "sha256": "d5078dbefc341b059260735106f91844fd97d1c125a145f3808a4e571b2e3488"
+     },
+     {
+      "origin": "الرويسات",
+      "file": "bus-1227-go-bus-14.json",
+      "rows": 15,
+      "operator": "Go Bus",
+      "sha256": "5f3b134b51daf733c0dce5235976c2ae8db9365f29c6618c7e0a15c67824b0a4"
      }
     ]
    }

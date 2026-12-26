@@ -1,0 +1,65 @@
+[
+ {
+  "id": "gobus-606-27-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "مكتب الأحياء",
+  "destination": "محطة مدينه نصر",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "00:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=606&to=27&tripDate=27/12/2026",
+  "startFrom": 600,
+  "departureCount": 7,
+  "seatsAvailable": 38
+ },
+ {
+  "id": "gobus-606-27-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "مكتب الأحياء",
+  "destination": "محطة مدينه نصر",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "03:35",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=606&to=27&tripDate=27/12/2026",
+  "startFrom": 850,
+  "departureCount": 1,
+  "seatsAvailable": 17
+ },
+ {
+  "id": "gobus-606-27-2026-12-27-BusinessClassDD",
+  "operator": "Go Bus",
+  "origin": "مكتب الأحياء",
+  "destination": "محطة مدينه نصر",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "14:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=606&to=27&tripDate=27/12/2026",
+  "startFrom": 700,
+  "departureCount": 2,
+  "seatsAvailable": 45
+ }
+]

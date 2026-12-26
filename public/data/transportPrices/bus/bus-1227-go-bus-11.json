@@ -1,0 +1,65 @@
+[
+ {
+  "id": "gobus-98-57-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "السادس من اكتوبر",
+  "destination": "الاقصر",
+  "originAr": "السادس من اكتوبر",
+  "destinationAr": "الاقصر",
+  "stopsAr": [
+   "السادس من اكتوبر",
+   "الاقصر"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "22:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=98&to=57&tripDate=27/12/2026",
+  "startFrom": 650,
+  "departureCount": 1,
+  "seatsAvailable": 39
+ },
+ {
+  "id": "gobus-98-36-2026-12-27-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "السادس من اكتوبر",
+  "destination": "اسيوط المعلمين",
+  "originAr": "السادس من اكتوبر",
+  "destinationAr": "اسيوط المعلمين",
+  "stopsAr": [
+   "السادس من اكتوبر",
+   "اسيوط المعلمين"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "05:15",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=98&to=36&tripDate=27/12/2026",
+  "startFrom": 400,
+  "departureCount": 3,
+  "seatsAvailable": 43
+ },
+ {
+  "id": "gobus-98-36-2026-12-27-BusinessClassDD",
+  "operator": "Go Bus",
+  "origin": "السادس من اكتوبر",
+  "destination": "اسيوط المعلمين",
+  "originAr": "السادس من اكتوبر",
+  "destinationAr": "اسيوط المعلمين",
+  "stopsAr": [
+   "السادس من اكتوبر",
+   "اسيوط المعلمين"
+  ],
+  "serviceClass": "businessclassdd",
+  "earliestDeparture": "23:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=98&to=36&tripDate=27/12/2026",
+  "startFrom": 600,
+  "departureCount": 1,
+  "seatsAvailable": 55
+ }
+]
