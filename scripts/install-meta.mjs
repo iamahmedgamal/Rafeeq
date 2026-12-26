@@ -169,7 +169,7 @@ export function stripDirectApk(html) {
 }
 
 // Throws when a placeholder survives, so a broken substitution fails the build instead of shipping a token.
-export function renderInstallPage(html, meta) {
+export function renderInstallPage(html, meta, { directApk = SHOW_DIRECT_APK } = {}) {
   const out = String(html)
     .split(APK_URL_TOKEN).join(meta.url)
     .split(APK_RELEASE_TOKEN).join(meta.release || '')
@@ -177,7 +177,7 @@ export function renderInstallPage(html, meta) {
     .split(APK_SIZE_NOTE_TOKEN).join(meta.sizeNote)
     .split(APK_HASH_TOKEN).join(meta.hash || '')
   // The markers never ship: they either bracket the block that stays or the block they held is gone.
-  const kept = SHOW_DIRECT_APK ? out : stripDirectApk(out)
+  const kept = directApk ? out : stripDirectApk(out)
   const leftover = TOKENS.filter(token => kept.includes(token))
   if (leftover.length) throw new Error(`install page still carries unresolved placeholders: ${leftover.join(', ')}`)
   return kept
@@ -189,13 +189,13 @@ export function renderInstallPage(html, meta) {
 export const INSTALL_PAGES = [['install.html', 'ar'], ['en/install.html', 'en']]
 
 // Called from the build once dist exists. Returns what it wrote, or null when this build has no install page.
-export async function applyInstallMeta(distDir, version, fetchImpl = fetch) {
+export async function applyInstallMeta(distDir, version, fetchImpl = fetch, { directApk = SHOW_DIRECT_APK } = {}) {
   const pages = INSTALL_PAGES.map(([rel, lang]) => [join(distDir, rel), lang]).filter(([file]) => existsSync(file))
   if (!pages.length) return null
   const release = await latestRelease(fetchImpl)
   if (!release) console.warn('[install-meta] no published release could be read; the download block will not name a version, size or date')
   for (const [file, lang] of pages) {
-    const html = renderInstallPage(readFileSync(file, 'utf8'), installMeta({ version: version?.version, apkUrl: version?.apkUrl, release }, lang))
+    const html = renderInstallPage(readFileSync(file, 'utf8'), installMeta({ version: version?.version, apkUrl: version?.apkUrl, release }, lang), { directApk })
     writeFileSync(file, html)
   }
   return { version: version.version, releaseVersion: release?.version ?? null, size: release?.size ?? null, publishedAt: release?.publishedAt ?? null, sha256: release?.sha256 ?? null, pages: pages.map(([file]) => file) }

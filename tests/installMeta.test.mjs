@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { TOKENS, installMeta, renderInstallPage, sizeLabel, dateLabel } from '../scripts/install-meta.mjs'
+import { SHOW_DIRECT_APK } from '../src/config.js'
 
 // The install page is the download page: it may only name the build public/version.json publishes.
 const version = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
@@ -31,7 +32,7 @@ test('the steps point at the button on this page, not at a page the reader is no
 // reads as a contradiction. The site's version still lives in public/version.json, which /version.json
 // serves. Before this the page carried two numbers with two labels, on the 06/12/2026 ruling.
 test('the install page names the published release and no other build', () => {
-  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }))
+  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }), { directApk: true })
   assert.ok(html.includes(`href="${version.apkUrl}"`), 'download button does not point at version.json apkUrl')
   assert.ok(!html.includes('إصدار الموقع'), 'the page still names the site build beside the release')
   assert.ok(html.includes(`آخر إصدار منشور للتحميل: ${RELEASE.version}`), 'the download block does not name the published release')
@@ -48,7 +49,7 @@ test('a missing release leaves the size, date and download version out instead o
 })
 
 test('the page shows the digest the release job published, so the file can be checked', () => {
-  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: { ...RELEASE, sha256: SHA, signer: SIGNER } }))
+  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: { ...RELEASE, sha256: SHA, signer: SIGNER } }), { directApk: true })
   assert.ok(html.includes(SHA), 'the published SHA-256 is not on the page')
   assert.ok(html.includes(SIGNER), 'the signing fingerprint is not on the page')
   assert.match(html, /التأكد من الملف/, 'the verification section has no heading')
@@ -56,13 +57,13 @@ test('the page shows the digest the release job published, so the file can be ch
 })
 
 test('a release without a published digest drops the section instead of showing an empty one', () => {
-  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }))
+  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }), { directApk: true })
   assert.doesNotMatch(html, /التأكد من الملف/, 'the page shows a verification section with nothing to verify')
   assert.doesNotMatch(html, /<!--APK_/, 'a placeholder survived rendering')
 })
 
 test('a malformed digest is dropped, not printed', () => {
-  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: { ...RELEASE, sha256: 'not-a-hash' } }))
+  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: { ...RELEASE, sha256: 'not-a-hash' } }), { directApk: true })
   assert.doesNotMatch(html, /not-a-hash/, 'a value that is not a SHA-256 reached the page')
 })
 
@@ -135,15 +136,24 @@ test('the built install page, when a build is present, agrees with version.json'
   const sourceAt = Math.max(fs.statSync('public/version.json').mtimeMs, fs.statSync('public/install.html').mtimeMs)
   if (builtAt < sourceAt) return
   const html = fs.readFileSync(dist, 'utf8')
-  assert.ok(html.includes(`href="${version.apkUrl}"`), 'built page points somewhere other than version.json apkUrl')
-  // The published APK may lag behind the site's own version. Compare label to published metadata.
-  const published = html.match(/آخر إصدار منشور للتحميل: (\d+\.\d+\.\d+)/)
-  if (published) assert.ok(html.includes(`حمّل رفيق ${published[1]}`))
-  else {
-    assert.ok(html.includes('آخر إصدار منشور للتحميل مش متاح'))
-    assert.doesNotMatch(html, /حمّل رفيق \d+\./)
+  // 26 Dec 2026 (Ahmed): «خلي بقى الويبسايت لجوجل بلاي بس» و«شيل لينك الـAPK من الصفحة». The built page has two
+  // legal shapes and this test judges whichever one the switch publishes, at the same strength.
+  if (SHOW_DIRECT_APK) {
+    assert.ok(html.includes(`href="${version.apkUrl}"`), 'built page points somewhere other than version.json apkUrl')
+    // The published APK may lag behind the site's own version. Compare label to published metadata.
+    const published = html.match(/آخر إصدار منشور للتحميل: (\d+\.\d+\.\d+)/)
+    if (published) assert.ok(html.includes(`حمّل رفيق ${published[1]}`))
+    else {
+      assert.ok(html.includes('آخر إصدار منشور للتحميل مش متاح'))
+      assert.doesNotMatch(html, /حمّل رفيق \d+\./)
+    }
+    assert.match(html, /أندرويد 7 أو أحدث/)
+  } else {
+    assert.ok(!html.includes(version.apkUrl), 'built page still links the APK with the switch off')
+    assert.ok(!html.includes('apk-dl'), 'built page still carries the direct-download link with the switch off')
+    assert.ok(!/آخر إصدار منشور للتحميل|حمّل رفيق \d/.test(html), 'built page still offers an APK release with the switch off')
+    assert.ok(html.includes('play-store'), 'the switch took the store button off the page as well')
   }
-  assert.match(html, /أندرويد 7 أو أحدث/)
   assert.doesNotMatch(html, /<!--APK_/, 'built page still carries a placeholder')
 })
 
@@ -163,7 +173,7 @@ test('both install pages are rendered: the English twin too, and in English', as
       ? { tag_name: 'v2.10.56', assets: [{ name: 'rafeeq.apk', size: 18828615 }], published_at: '2026-12-06T18:08:00Z' }
       : {}
   })
-  const wrote = await applyInstallMeta(dir, version, stub)
+  const wrote = await applyInstallMeta(dir, version, stub, { directApk: true })
   assert.equal(wrote.pages.length, 2, 'the build fills both install pages')
   for (const rel of ['install.html', 'en/install.html']) {
     const html = fs.readFileSync(path.join(dir, rel), 'utf8')
