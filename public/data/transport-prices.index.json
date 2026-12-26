@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 491,
-     "total": 491,
+     "rows": 510,
+     "total": 510,
      "origins": [
       {
        "origin": "المطار",
@@ -1143,6 +1143,20 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "d9a23d0f1aa8082aaacd42c47188b461167327dd271c166abd88e9595fc36e02"
+      },
+      {
+       "origin": "قرية الجونة",
+       "file": "bus-1227-go-bus-15.json",
+       "rows": 12,
+       "operator": "Go Bus",
+       "sha256": "1d4647cba84d8bcf8a290a0f10f1960ffacfe3853a7f75339e744daae370ebd8"
+      },
+      {
+       "origin": "الجيزة",
+       "file": "bus-1227-go-bus-16.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "f82a3f2c7d39c6b0c5a6683b9009fca6037cd1b2f893ad5c0c2aa3f55ba0caaa"
       }
      ]
     }
@@ -1478,7 +1492,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 88,
+     "rows": 107,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2147,7 +2161,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1330,
+  "total": 1349,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2872,8 +2886,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 491,
-    "total": 491,
+    "rows": 510,
+    "total": 510,
     "origins": [
      {
       "origin": "المطار",
@@ -3259,6 +3273,20 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "d9a23d0f1aa8082aaacd42c47188b461167327dd271c166abd88e9595fc36e02"
+     },
+     {
+      "origin": "قرية الجونة",
+      "file": "bus-1227-go-bus-15.json",
+      "rows": 12,
+      "operator": "Go Bus",
+      "sha256": "1d4647cba84d8bcf8a290a0f10f1960ffacfe3853a7f75339e744daae370ebd8"
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-1227-go-bus-16.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "f82a3f2c7d39c6b0c5a6683b9009fca6037cd1b2f893ad5c0c2aa3f55ba0caaa"
      }
     ]
    }
