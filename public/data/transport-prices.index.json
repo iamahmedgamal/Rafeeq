@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 466,
-     "total": 466,
+     "rows": 478,
+     "total": 478,
      "origins": [
       {
        "origin": "المطار",
@@ -1094,6 +1094,20 @@
        "rows": 23,
        "operator": "Go Bus",
        "sha256": "3c985f45869e7340b2cd9f05b0bba19c98dcd8cb38b643ff1263784ef8ccaff7"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-1227-go-bus-08.json",
+       "rows": 4,
+       "operator": "Go Bus",
+       "sha256": "9d196a60ae0068a8ce279baf2d1e3fd2b31d2548ddf035f8685ef53c72f5c5fa"
+      },
+      {
+       "origin": "مرسى مطروح",
+       "file": "bus-1227-go-bus-09.json",
+       "rows": 8,
+       "operator": "Go Bus",
+       "sha256": "83d9307c033144428e898b4e529093c9d327486ccf134a723e74bd02950abc1f"
       }
      ]
     }
@@ -1429,7 +1443,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 63,
+     "rows": 75,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2098,7 +2112,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1305,
+  "total": 1317,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2823,8 +2837,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 466,
-    "total": 466,
+    "rows": 478,
+    "total": 478,
     "origins": [
      {
       "origin": "المطار",
@@ -3161,6 +3175,20 @@
       "rows": 23,
       "operator": "Go Bus",
       "sha256": "3c985f45869e7340b2cd9f05b0bba19c98dcd8cb38b643ff1263784ef8ccaff7"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-1227-go-bus-08.json",
+      "rows": 4,
+      "operator": "Go Bus",
+      "sha256": "9d196a60ae0068a8ce279baf2d1e3fd2b31d2548ddf035f8685ef53c72f5c5fa"
+     },
+     {
+      "origin": "مرسى مطروح",
+      "file": "bus-1227-go-bus-09.json",
+      "rows": 8,
+      "operator": "Go Bus",
+      "sha256": "83d9307c033144428e898b4e529093c9d327486ccf134a723e74bd02950abc1f"
      }
     ]
    }
