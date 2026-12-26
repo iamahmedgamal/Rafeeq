@@ -1,0 +1,44 @@
+[
+ {
+  "id": "gobus-670-40-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "ستودا",
+  "destination": "دهب",
+  "originAr": "ستودا",
+  "destinationAr": "دهب",
+  "stopsAr": [
+   "ستودا",
+   "دهب"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "01:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=670&to=40&tripDate=27/12/2026",
+  "startFrom": 690,
+  "departureCount": 1,
+  "seatsAvailable": 8
+ },
+ {
+  "id": "gobus-670-40-2026-12-27-EliteBusinessClassM",
+  "operator": "Go Bus",
+  "origin": "ستودا",
+  "destination": "دهب",
+  "originAr": "ستودا",
+  "destinationAr": "دهب",
+  "stopsAr": [
+   "ستودا",
+   "دهب"
+  ],
+  "serviceClass": "elitebusinessclassm",
+  "earliestDeparture": "11:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=670&to=40&tripDate=27/12/2026",
+  "startFrom": 1100,
+  "departureCount": 1,
+  "seatsAvailable": 30
+ }
+]
