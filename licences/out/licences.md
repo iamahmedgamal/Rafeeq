@@ -1,4 +1,4 @@
-# Licences and credits — Rafeeq 2.12.0 (build 490)
+# Licences and credits — Rafeeq 2.12.0 (build 493)
 
 Generated from licences.json. Do not edit by hand.
 
