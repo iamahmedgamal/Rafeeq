@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 592,
-     "total": 592,
+     "rows": 603,
+     "total": 603,
      "origins": [
       {
        "origin": "المطار",
@@ -1220,6 +1220,34 @@
        "rows": 9,
        "operator": "Go Bus",
        "sha256": "41f0d63d9fc6fb26ec4d7fd5a78bed6178f793bb78dae0f0f603e03ed0d9c32e"
+      },
+      {
+       "origin": "qulalli",
+       "file": "bus-1227-high-jet-01.json",
+       "rows": 3,
+       "operator": "High Jet",
+       "sha256": "e5c3e1768fbb13b54e668652fb6e147784e6b6b17cf6517934d9b83d0b115699"
+      },
+      {
+       "origin": "ahmed helmi",
+       "file": "bus-1227-high-jet-02.json",
+       "rows": 3,
+       "operator": "High Jet",
+       "sha256": "6660952615e6a1312634ee8436e35d791576b8d2d2243ac3fd863aebd5764287"
+      },
+      {
+       "origin": "nasr city",
+       "file": "bus-1227-high-jet-03.json",
+       "rows": 3,
+       "operator": "High Jet",
+       "sha256": "b8320b919e191d839fd7fe8eed618f79c7da02cb6b97ffcac2bb1784faab955f"
+      },
+      {
+       "origin": "ghareb",
+       "file": "bus-1227-high-jet-04.json",
+       "rows": 2,
+       "operator": "High Jet",
+       "sha256": "9378f0c67a2ffd705cc728b63eafbab5fa017492481c545c05dadd67f18b8fba"
       }
      ]
     }
@@ -1558,6 +1586,11 @@
      "rows": 189,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
+    },
+    "highjet": {
+     "rows": 11,
+     "at": "2026-12-26T04:08:54.659Z",
+     "done": true
     }
    }
   },
@@ -2224,7 +2257,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1431,
+  "total": 1442,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2949,8 +2982,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 592,
-    "total": 592,
+    "rows": 603,
+    "total": 603,
     "origins": [
      {
       "origin": "المطار",
@@ -3413,6 +3446,34 @@
       "rows": 9,
       "operator": "Go Bus",
       "sha256": "41f0d63d9fc6fb26ec4d7fd5a78bed6178f793bb78dae0f0f603e03ed0d9c32e"
+     },
+     {
+      "origin": "qulalli",
+      "file": "bus-1227-high-jet-01.json",
+      "rows": 3,
+      "operator": "High Jet",
+      "sha256": "e5c3e1768fbb13b54e668652fb6e147784e6b6b17cf6517934d9b83d0b115699"
+     },
+     {
+      "origin": "ahmed helmi",
+      "file": "bus-1227-high-jet-02.json",
+      "rows": 3,
+      "operator": "High Jet",
+      "sha256": "6660952615e6a1312634ee8436e35d791576b8d2d2243ac3fd863aebd5764287"
+     },
+     {
+      "origin": "nasr city",
+      "file": "bus-1227-high-jet-03.json",
+      "rows": 3,
+      "operator": "High Jet",
+      "sha256": "b8320b919e191d839fd7fe8eed618f79c7da02cb6b97ffcac2bb1784faab955f"
+     },
+     {
+      "origin": "ghareb",
+      "file": "bus-1227-high-jet-04.json",
+      "rows": 2,
+      "operator": "High Jet",
+      "sha256": "9378f0c67a2ffd705cc728b63eafbab5fa017492481c545c05dadd67f18b8fba"
      }
     ]
    }
