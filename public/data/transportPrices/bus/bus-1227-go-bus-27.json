@@ -1,0 +1,23 @@
+[
+ {
+  "id": "gobus-146-10-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "اسيوط الهلالي",
+  "destination": "سفاجا",
+  "originAr": "اسيوط الهلالي",
+  "destinationAr": "سفاجا",
+  "stopsAr": [
+   "اسيوط الهلالي",
+   "سفاجا"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "04:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T10:57:19.874Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=146&to=10&tripDate=27/12/2026",
+  "startFrom": 550,
+  "departureCount": 6,
+  "seatsAvailable": 8
+ }
+]

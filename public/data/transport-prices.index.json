@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 679,
-     "total": 679,
+     "rows": 685,
+     "total": 685,
      "origins": [
       {
        "origin": "qulalli",
@@ -1276,6 +1276,20 @@
        "rows": 13,
        "operator": "Go Bus",
        "sha256": "2fd379c4ee3ee17654407f93332cd854e47a1b66d7b91ad250514c01f7d47097"
+      },
+      {
+       "origin": "اسيوط الهلالي",
+       "file": "bus-1227-go-bus-27.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "af48796e371564d735cfcee88be6f911dd5fd7c8598c88bd70049062d7179aab"
+      },
+      {
+       "origin": "مكادى",
+       "file": "bus-1227-go-bus-28.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "91ae5d67f26202ca62e81b4fa0b19d4f6ccda2e9e1009bfb149c0b5f738f38a3"
       }
      ]
     }
@@ -1898,7 +1912,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 253,
+     "rows": 259,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2865,7 +2879,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1518,
+  "total": 1524,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3590,8 +3604,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 679,
-    "total": 679,
+    "rows": 685,
+    "total": 685,
     "origins": [
      {
       "origin": "qulalli",
@@ -4110,6 +4124,20 @@
       "rows": 13,
       "operator": "Go Bus",
       "sha256": "2fd379c4ee3ee17654407f93332cd854e47a1b66d7b91ad250514c01f7d47097"
+     },
+     {
+      "origin": "اسيوط الهلالي",
+      "file": "bus-1227-go-bus-27.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "af48796e371564d735cfcee88be6f911dd5fd7c8598c88bd70049062d7179aab"
+     },
+     {
+      "origin": "مكادى",
+      "file": "bus-1227-go-bus-28.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "91ae5d67f26202ca62e81b4fa0b19d4f6ccda2e9e1009bfb149c0b5f738f38a3"
      }
     ]
    }
