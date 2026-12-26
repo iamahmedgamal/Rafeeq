@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 454,
-     "total": 454,
+     "rows": 493,
+     "total": 493,
      "origins": [
       {
        "origin": "عبد المنعم رياض",
@@ -1087,6 +1087,41 @@
        "rows": 7,
        "operator": "Super Jet (Arab Union for Land Transport)",
        "sha256": "e8d83c07048f50a43f7920b76aa67e62ac71f03ed0562c2acb1687c71c4acefd"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1227-super-jet-arab-union-for-land-transport-16.json",
+       "rows": 9,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "e2481752dfe6fc925396ff5c0c6086b65c982ac2ccabda5d47f02cbd1d9f93e3"
+      },
+      {
+       "origin": "شرم - الرويسات",
+       "file": "bus-1227-super-jet-arab-union-for-land-transport-17.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "cf23d1e19218cb1fcf9fbaba63f9045e986ead87a86e47d97ad6684b090b3710"
+      },
+      {
+       "origin": "الاقــصر",
+       "file": "bus-1227-super-jet-arab-union-for-land-transport-18.json",
+       "rows": 5,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "722ca910c8cc8a95a3f8ac5dbae251831e773002f0c0f14b426e9d10dd020ec6"
+      },
+      {
+       "origin": "سوهاج",
+       "file": "bus-1227-super-jet-arab-union-for-land-transport-19.json",
+       "rows": 12,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "fa97eeda968f6502ddb74bc209ccef562f1aedc2f03c747583b9a5cbea23c09b"
+      },
+      {
+       "origin": "جرجا",
+       "file": "bus-1227-super-jet-arab-union-for-land-transport-20.json",
+       "rows": 8,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "31321583571cb9a0bb9eab24aaec777679a96e7ada75d2c9e263ccae91011044"
       }
      ]
     }
@@ -1704,7 +1739,7 @@
    },
    "2026-12-27": {
     "superjet": {
-     "rows": 242,
+     "rows": 281,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2676,7 +2711,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1293,
+  "total": 1332,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3401,8 +3436,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 454,
-    "total": 454,
+    "rows": 493,
+    "total": 493,
     "origins": [
      {
       "origin": "عبد المنعم رياض",
@@ -3732,6 +3767,41 @@
       "rows": 7,
       "operator": "Super Jet (Arab Union for Land Transport)",
       "sha256": "e8d83c07048f50a43f7920b76aa67e62ac71f03ed0562c2acb1687c71c4acefd"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1227-super-jet-arab-union-for-land-transport-16.json",
+      "rows": 9,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "e2481752dfe6fc925396ff5c0c6086b65c982ac2ccabda5d47f02cbd1d9f93e3"
+     },
+     {
+      "origin": "شرم - الرويسات",
+      "file": "bus-1227-super-jet-arab-union-for-land-transport-17.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "cf23d1e19218cb1fcf9fbaba63f9045e986ead87a86e47d97ad6684b090b3710"
+     },
+     {
+      "origin": "الاقــصر",
+      "file": "bus-1227-super-jet-arab-union-for-land-transport-18.json",
+      "rows": 5,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "722ca910c8cc8a95a3f8ac5dbae251831e773002f0c0f14b426e9d10dd020ec6"
+     },
+     {
+      "origin": "سوهاج",
+      "file": "bus-1227-super-jet-arab-union-for-land-transport-19.json",
+      "rows": 12,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "fa97eeda968f6502ddb74bc209ccef562f1aedc2f03c747583b9a5cbea23c09b"
+     },
+     {
+      "origin": "جرجا",
+      "file": "bus-1227-super-jet-arab-union-for-land-transport-20.json",
+      "rows": 8,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "31321583571cb9a0bb9eab24aaec777679a96e7ada75d2c9e263ccae91011044"
      }
     ]
    }
