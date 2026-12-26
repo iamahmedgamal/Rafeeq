@@ -41,7 +41,9 @@ test('permission failures, zero and timeouts are not fabricated quota; later fam
   assert.equal(overviewSourceOutcome(undefined).state,'not_requested')
 })
 test('legacy private event cache is discarded without parsing raw values or touching unrelated keys',()=>{
-  const keys=['keep','rfq_overview_events_v2:a','rfq_overview_events_v2:b','unrelated']
+  // 'rfq_overview_events_v1' is the key the removed writer actually used (one bare key, no colon); the v2 form is
+  // here so a future writer that does use a colon is still cleared.
+  const keys=['keep','rfq_overview_events_v1','rfq_overview_events_v2:a','rfq_overview_events_v2:b','unrelated']
   const storage={get length(){return keys.length},key:i=>keys[i],removeItem:k=>keys.splice(keys.indexOf(k),1),getItem(){throw Error('must not read old raw payload')}}
   purgeLegacyOverviewEvents(storage)
   assert.deepEqual(keys,['keep','unrelated'])

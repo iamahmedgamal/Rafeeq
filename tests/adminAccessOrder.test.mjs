@@ -66,7 +66,7 @@ test('the queue figure counts sections and says so', () => {
 })
 
 test('the overview reads once per mount, and the cache cannot cross accounts', () => {
-  // 26 Dec 2026, web supplement (Ahmed's decision, relayed 26 Dec): the sessionStorage flag became an in-memory cache
+  // 26 Dec 2026, web supplement (main's decision on the package): the sessionStorage flag became an in-memory cache
   // with a five-minute life, so a reload pays one read instead of none. The two things this test exists for still
   // hold: a second autoload in the same mount is refused, and the cache key carries the account id, so one account
   // never inherits another account's data after a switch.

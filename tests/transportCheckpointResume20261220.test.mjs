@@ -4,6 +4,7 @@
 // operator and the next run must continue where the last one stopped instead of starting over. A run killed at the
 // six-hour ceiling used to lose the whole day's read, because the files were only written at the very end.
 import test from 'node:test'
+import { defaultTravelDay } from '../scripts/dayRecords.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { mergeWebSet, sourcesAlreadyRead, webChunkName } from '../scripts/transport-fetch.mjs'
@@ -48,16 +49,20 @@ test('the day is merged, not replaced: the last operator does not erase the ones
   assert.equal(index.buses.sets['2026-12-20'].origins.length, 2)
 })
 
-test('the header names the widest day, and a newer narrower day does not take it', () => {
+test('the header names the day the section opens on, and width does not move it', () => {
+  // 26 Dec 2026: one rule for meta.sets.buses.travelDate. It names the day the section opens on, from the same
+  // defaultTravelDay() that sets meta.travelDateBuses, instead of the widest day (the rule before this) or the
+  // baseline day (the rule in between). Width is a different question and it keeps its own field.
   const index = { meta: {}, buses: { dates: [], total: 0, sets: {} }, trains: { total: 0, origins: [] } }
   mergeWebSet(index, 'bus', '2026-12-19', [origin('gobus', 'الجيزة', 900), origin('superjet', 'الجيزة', 372)], '2026-12-19')
   mergeWebSet(index, 'bus', '2026-12-20', [origin('gobus', 'الجيزة', 40)], '2026-12-20')
-  assert.equal(index.meta.sets.buses.travelDate, '2026-12-19', 'a one-operator day became the day the screen opens on')
-  // The header carries the widest day's own read date: the check refuses a snapshot fetched after the day it names.
-  assert.equal(index.meta.sets.buses.fetchedAt, '2026-12-19')
-  // Once the new day is wider (40 + 1300 > 1272), it takes the header.
-  mergeWebSet(index, 'bus', '2026-12-20', [origin('superjet', 'الجيزة', 1300)], '2026-12-20')
-  assert.equal(index.meta.sets.buses.travelDate, '2026-12-20')
+  assert.equal(index.meta.sets.buses.travelDate, defaultTravelDay(Object.keys(index.buses.sets)))
+  assert.equal(index.meta.sets.buses.travelDate, '2026-12-20', 'the newest held day is the day the section opens on')
+  // The header carries that day's own read date: the check refuses a snapshot fetched after the day it names.
+  assert.equal(index.meta.sets.buses.fetchedAt, '2026-12-20')
+  // A wider older day does not take the header back: width is not the question this field answers.
+  mergeWebSet(index, 'bus', '2026-12-19', [origin('superjet', 'الجيزة', 5000)], '2026-12-19')
+  assert.equal(index.meta.sets.buses.travelDate, '2026-12-20', 'a wider older day took the header')
   assert.equal(index.meta.sets.buses.fetchedAt, '2026-12-20')
 })
 

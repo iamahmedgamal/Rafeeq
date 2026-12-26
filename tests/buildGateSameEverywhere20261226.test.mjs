@@ -24,10 +24,10 @@ test('both build commands run the same gate before they build', () => {
 })
 
 test('the audit report is checked before it is regenerated, so the check still sees the drift', () => {
-  // 26 Dec 2026, reversed on Ahmed's ruling: ddac33e put audit:data first, so check:audit compared the freshly
-  // rewritten report with itself and passed every time. The check exists to find drift between the committed report and
-  // the data; a step that rewrites the report before the check hides exactly that. check first, then regenerate for the
-  // build output.
+  // 26 Dec 2026: ddac33e put audit:data first, so check:audit compared the freshly rewritten report with itself and
+  // passed every time. The check exists to find drift between the committed report and the data; a step that rewrites
+  // the report before the check hides exactly that. The order was changed during the work for that reason, not on an
+  // instruction from the owner: check first, then regenerate for the build output.
   for (const hook of ['prebuild', 'prebuild:site']) {
     const order = scripts[hook].split('&&').map(part => part.trim())
     const regenerate = order.findIndex(part => part === 'npm run audit:data')

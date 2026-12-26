@@ -86,10 +86,17 @@ test('a day that claims complete below the network is corrected, never carried',
 
   await writeWebShape(out, 'bus', '2026-12-26', rowsFor(GJ, 57), '2026-12-25T05:00:00Z', { key: GJ, rows: 57, finished: true, done: true })
   const index = JSON.parse(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'))
+  // 26 Dec 2026: this loop only asserted that a set existed, so a day published complete with half of an operator
+  // passed. It checks the rule now: every operator the network names has at least its own count of origins in that
+  // day's set, which is the same floor markBusDayComplete uses.
   for (const [day, entry] of Object.entries(index.meta.sets.busesByDate || {})) {
-    if (entry.complete === true) {
-      const set = index.buses.sets[day]
-      assert.ok(set, `the index published ${day} as complete without a set to judge it by`)
+    if (entry.complete !== true) continue
+    const set = index.buses.sets[day]
+    assert.ok(set, `the index published ${day} as complete without a set to judge it by`)
+    const origins = set.origins || []
+    for (const [operator, need] of Object.entries(NETWORK)) {
+      const have = origins.filter(origin => String(origin).startsWith(operator + '-')).length
+      assert.ok(have >= need, `${day} is published complete with ${operator} at ${have}/${need}`)
     }
   }
   const carried = index.meta.sets.busesByDate['2026-12-25']

@@ -184,11 +184,10 @@ export function refreshIndexNotes(index) {
   // 21 Dec 2026: two fields described the same day and disagreed - meta.sets.buses.travelDate named the widest day
   // while this older scalar named the newest, and the app reads the older one (TransportPrices.kt).
   //
-  // 22 Dec 2026: copying the scalar from the header fixed the disagreement and broke the default. The header names the
-  // WIDEST day, so on the 22nd - with the 22nd and the 23rd both held - the scalar named the 23rd, and the native app
-  // opened the section on tomorrow. The two fields answer different questions and must be allowed to differ: the header
-  // says which day the header's file list belongs to, the scalar says which day the section opens on. The sentence
-  // below already promises "the default is today when the index holds today", so the scalar follows that rule.
+  // 22 Dec 2026: copying the scalar from the header fixed the disagreement and broke the default, because the header
+  // then named the widest day. Since 26 Dec 2026 the header names the day the section opens on too (see the one rule in
+  // writeWebShape), so the scalar and the header answer the same question with the same function. The sentence below
+  // promises "the default is today when the index holds today", and defaultTravelDay is what keeps that promise.
   const busHeader = index?.meta?.sets?.buses || newestBus || {};
   const today = todayCairo();
   const busDefault = defaultTravelDay(busDays, today) || busHeader.travelDate || "";
@@ -1190,20 +1189,20 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   for (const [day, entry] of Object.entries(index.meta.sets.busesByDate)) {
     if (entry && typeof entry === 'object' && !block.sets[day]) entry.complete = false;
   }
-  // The header names the day the flag is measured against - the baseline day - not the widest day in the window: a
-  // header naming one day while `complete` measures another is two sources of truth for one question (25 Dec 2026,
-  // scripts/dayBaseline.mjs). Without a baseline yet the widest day stands in, as before.
-  const storedDay = index.meta?.busesBaseline?.day;
-  const widest = storedDay && block.sets[storedDay]
-    ? [storedDay, Number(block.sets[storedDay]?.total) || 0]
-    : Object.entries(block.sets)
-      .map(([day, set]) => [day, Number(set?.total) || 0])
-      .sort((a, b) => (b[1] - a[1]) || String(b[0]).localeCompare(String(a[0])))[0];
+  // One rule for this header, and one place that applies it: it names the day the section OPENS on, which is the same
+  // day meta.travelDateBuses names (refreshIndexNotes sets that scalar from defaultTravelDay), because the app opens
+  // the section on the scalar and a header naming another day is a second answer to one question.
+  //
+  // It used to name the widest day, then the baseline day, while the scalar named today: three rules over one field
+  // between 21 and 26 December 2026, and scripts/openingHeaders.mjs re-pointed it afterwards on every open-day run, so
+  // the widest/baseline version only ever existed mid-run. `complete` is still measured against the baseline day
+  // (scripts/dayBaseline.mjs); that is a different question and it keeps its own field.
+  const opening = defaultTravelDay(Object.keys(block.sets)) || index.meta?.busesBaseline?.day;
   // The header carries the day's OWN read date, never this run's: the check refuses a snapshot fetched after the day
   // it names, and naming a fresh read date on an old day is exactly that.
-  if (widest) {
-    const own = block.sets[widest[0]] || {};
-    index.meta.sets.buses = { travelDate: widest[0], fetchedAt: own.fetchedAt || readAt, fetchedFrom: own.fetchedFrom || readAt, fetchedTo: own.fetchedTo || readAt };
+  if (opening && block.sets[opening]) {
+    const own = block.sets[opening] || {};
+    index.meta.sets.buses = { travelDate: opening, fetchedAt: own.fetchedAt || readAt, fetchedFrom: own.fetchedFrom || readAt, fetchedTo: own.fetchedTo || readAt };
   }
   return index;
 }
