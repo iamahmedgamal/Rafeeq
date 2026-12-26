@@ -35,6 +35,25 @@ test('the hero names the app and its promise, with a clear download', () => {
   assert.ok(landing.includes('SHOW_DIRECT_APK && dlUrl'), 'the APK line reads the one switch')
 })
 
+// 26 Dec 2026 (main): «الصفحة الرئيسية هي اللي الناس بتوصلها الأول... من غير JS مفيش أي طريق للتطبيق». The shell the
+// server sends has to carry the store link itself - a slow connection, a blocked script or a data-saving browser must
+// still find a way in, exactly like /install.
+test('the front page carries the store link in the markup, before any script runs', () => {
+  const shell = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const PLAY = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+  // Both shells: the one shown while the bundle loads, and the one shown when scripts are off.
+  const written = shell.match(/<a href="https:\/\/play\.google\.com\/store\/apps\/details\?id=eg\.rafeeq\.app"[^>]*>/g) || []
+  assert.equal(written.length, 2, 'the store link is missing from the loading shell or the no-script shell')
+  assert.ok(shell.includes('<noscript>'), 'the no-script shell is gone')
+  const noScript = shell.slice(shell.indexOf('<noscript>'), shell.indexOf('</noscript>'))
+  assert.ok(noScript.includes(PLAY), 'a reader with no JavaScript still has no way into the app')
+  const loading = shell.slice(shell.indexOf('id="app-fallback"'), shell.indexOf('<noscript>'))
+  assert.ok(loading.includes(PLAY), 'a reader whose bundle is slow still has no way into the app')
+  for (const part of [noScript, loading]) assert.doesNotMatch(part, /\bhidden\b/, 'the way in is hidden until a script runs')
+  const dist = ['dist-site/index.html', 'dist/index.html'].find(f => existsSync(f))
+  if (dist) assert.ok(readFileSync(dist, 'utf8').includes(PLAY), 'the built home page dropped the written store link')
+})
+
 test('the five sections are introduced, and no stale screenshot is shown', () => {
   for (const title of ['صلاتك ومصحفك', 'خلّص ورقك', 'مواصلاتك', 'اسأل مجرب', 'مصروفاتك'])
     assert.ok(landing.includes(title), title)
