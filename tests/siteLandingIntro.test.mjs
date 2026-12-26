@@ -24,7 +24,14 @@ test('the hero names the app and its promise, with a clear download', () => {
   // download - so what it looks for is the store button as the primary and the APK note behind the switch.
   assert.ok(landing.includes('<PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />'), 'the store button is the hero CTA')
   assert.ok(landing.includes('{playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}'), 'and the APK line follows it, behind the switch, when the store button is there')
-  assert.ok(landing.includes('className="rs-cta rs-cta-lg" href={dlUrl}'), 'with no published listing the APK button is the way in')
+  // W08 (26 Dec 2026): the two CTA fallbacks handed out the APK whatever the switch said, and the badge vanished when
+  // the settings read failed. The listing is live now, so the front page always has a way in, and the APK only ever
+  // renders behind the one switch.
+  assert.ok(landing.includes('const playHref = playStoreUrl || PLAY_LISTING_URL'), 'a settings read that fails still leaves the listing as the way in')
+  const apkButtons = landing.match(/dlUrl \? <a/g) || []
+  const guarded = landing.match(/SHOW_DIRECT_APK && dlUrl \? <a/g) || []
+  assert.ok(guarded.length >= 2, 'the APK button is gone from both CTAs')
+  assert.equal(apkButtons.length, guarded.length, 'an APK button renders without asking the switch')
   assert.ok(landing.includes('SHOW_DIRECT_APK && dlUrl'), 'the APK line reads the one switch')
 })
 

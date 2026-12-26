@@ -10,6 +10,7 @@ import { doc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firesto
 import { auth, db } from '../firebase'
 import { downloadOnce, eventDocId, eventMeta, forgetDownloadClick } from '../utils/eventMeta.js'
 import { APK_URL, SHOW_DIRECT_APK } from '../config'
+import { PLAY_LISTING_URL } from '../utils/playListing'
 import { landingFaqFor } from './helpFaq.js'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
@@ -315,12 +316,11 @@ export default function SiteLanding() {
 
   const playTop = tx('احصل عليه على', 'GET IT ON')
   const playName = tx('Google Play', 'Google Play')
-  // Ahmed, 23 Dec 2026: the store button is the way in, and the direct APK is the alternative underneath it.
-  // Checked the same evening before shipping it: play.google.com/store/apps/details?id=eg.rafeeq.app answers 404,
-  // and the dashboard's published settings still say playStoreEnabled:false. A badge here would be a link to nothing,
-  // so the badge waits for the dashboard to publish the listing and the APK button is the way in until then. The day
-  // the listing is public the badge appears on its own, with no build.
-  const playHref = playStoreUrl
+  // Ahmed, 23 Dec 2026: the store button is the way in, and the direct APK is the alternative underneath it. The
+  // listing answered 404 that evening, so the badge waited for the dashboard to publish one.
+  // 26 Dec 2026: the listing is live and the site is Play only, so the badge no longer depends on the settings
+  // arriving: a settings read that fails must not leave the front page with no way into the app at all.
+  const playHref = playStoreUrl || PLAY_LISTING_URL
   // The nav and the phone bar hand out one link: the store while it is the way in, the APK when the switch says the
   // store is the only way and there is no listing to hand out.
   const download = { href: playHref || (SHOW_DIRECT_APK ? dlUrl : ''), label: playHref ? tx('نزّل من جوجل بلاي', 'Get it on Google Play') : dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: playHref ? undefined : trackDl }
@@ -376,7 +376,7 @@ export default function SiteLanding() {
             <div className="rs-cta-row">
               {playHref
                 ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
-                : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
+                : SHOW_DIRECT_APK && dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
               {showMockups && <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>}
             </div>
             {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
@@ -493,7 +493,7 @@ export default function SiteLanding() {
           <div className="rs-cta-row rs-cta-center">
             {playHref
               ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
-              : dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
+              : SHOW_DIRECT_APK && dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
           </div>
           {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
         </div>
