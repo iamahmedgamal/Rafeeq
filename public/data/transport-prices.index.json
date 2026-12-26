@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "2026-12-26T05:47:39.964Z",
      "complete": false,
-     "rows": 655,
-     "total": 655,
+     "rows": 679,
+     "total": 679,
      "origins": [
       {
        "origin": "qulalli",
@@ -1255,6 +1255,27 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "7395a097a4093cfd67e7a8b5d48a755d745c959250754b6a0cadea4659fe175a"
+      },
+      {
+       "origin": "ماونتن فيو 1 (دايره كامب)",
+       "file": "bus-1227-go-bus-24.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "0577b66c5f4a847521160a411d442552da1b082c470819a2fb05e7504d48cd15"
+      },
+      {
+       "origin": "قنا",
+       "file": "bus-1227-go-bus-25.json",
+       "rows": 4,
+       "operator": "Go Bus",
+       "sha256": "e3db947e379b008914635bfdb7dbab08629dfed3a7a8350d2d2f504321892761"
+      },
+      {
+       "origin": "الاقصر",
+       "file": "bus-1227-go-bus-26.json",
+       "rows": 13,
+       "operator": "Go Bus",
+       "sha256": "2fd379c4ee3ee17654407f93332cd854e47a1b66d7b91ad250514c01f7d47097"
       }
      ]
     }
@@ -1877,7 +1898,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 229,
+     "rows": 253,
      "at": "2026-12-26T10:57:19.874Z",
      "done": false
     },
@@ -2844,7 +2865,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1494,
+  "total": 1518,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -3569,8 +3590,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "2026-12-26T05:47:39.964Z",
     "complete": false,
-    "rows": 655,
-    "total": 655,
+    "rows": 679,
+    "total": 679,
     "origins": [
      {
       "origin": "qulalli",
@@ -4068,6 +4089,27 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "7395a097a4093cfd67e7a8b5d48a755d745c959250754b6a0cadea4659fe175a"
+     },
+     {
+      "origin": "ماونتن فيو 1 (دايره كامب)",
+      "file": "bus-1227-go-bus-24.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "0577b66c5f4a847521160a411d442552da1b082c470819a2fb05e7504d48cd15"
+     },
+     {
+      "origin": "قنا",
+      "file": "bus-1227-go-bus-25.json",
+      "rows": 4,
+      "operator": "Go Bus",
+      "sha256": "e3db947e379b008914635bfdb7dbab08629dfed3a7a8350d2d2f504321892761"
+     },
+     {
+      "origin": "الاقصر",
+      "file": "bus-1227-go-bus-26.json",
+      "rows": 13,
+      "operator": "Go Bus",
+      "sha256": "2fd379c4ee3ee17654407f93332cd854e47a1b66d7b91ad250514c01f7d47097"
      }
     ]
    }
