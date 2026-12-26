@@ -81,8 +81,9 @@ test('a stranger learns what the app is before the download, and where it comes 
   // the dashboard still publishes playStoreEnabled:false), so the store button ships hidden and install-release.js
   // reveals it only when the settings carry Rafeeq's own listing. A page that linked there today would send every
   // reader to a page that does not exist.
-  assert.match(page, /<p class="play-primary" hidden><a class="btn play-store" rel="noopener">/, 'the store button is on the page, and stays hidden until the listing is public')
-  assert.doesNotMatch(page, /play\.google\.com/, 'the page carries a store link of its own instead of the published one')
+  // 26 Dec 2026 (Ahmed): «الصفحة اللي مش بتشتغل من غير JS هي صفحة معطلة». The link is written into the markup now, so
+  // the test that used to demand a hidden button demands a working one.
+  assert.match(page, /<p class="play-primary"><a class="btn play-store" rel="noopener" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=eg\.rafeeq\.app">/, 'the store link is not written into the page')
   assert.ok(page.includes('<!--DIRECT_APK_START-->'), 'the APK block is marked so one constant can take it off the page')
   // The install page is not a dead end, and it is not a way into the app either: it offers the download
   // button it exists for and the privacy policy a stranger checks before installing. Nothing on it points
@@ -132,12 +133,31 @@ test('the head follows the switch, so the title stops promising a file the page 
 // The store button is only a link when the dashboard publishes Rafeeq's own listing, and it is the published value
 // that decides - not a sentence in the page. Checked 23 Dec 2026: the listing answers 404 today, so this is what keeps
 // a dead link off both install pages until it is public.
-test('the store button appears only for the published listing, and only Rafeeq\'s own', () => {
+test('the store link is written into the page, and the reader only ever updates its address', () => {
   const reader = fs.readFileSync('public/install-release.js', 'utf8')
   assert.match(reader, /action=site_settings/, 'the reader never asks the dashboard')
-  assert.match(reader, /playStoreEnabled === false/, 'a switched-off listing is ignored')
   assert.match(reader, /url\.searchParams\.get\('id'\) === 'eg\.rafeeq\.app'/, 'any Play address is accepted, not only Rafeeq\'s')
-  assert.match(reader, /playBox\.removeAttribute\('hidden'\)/, 'the button is revealed once the listing is published')
+  // A reader that has not answered yet, or that fails, must not take the way in away: the written link stays.
+  assert.doesNotMatch(reader, /removeAttribute\('hidden'\)|style\.display|setAttribute\('hidden'/, 'the reader can still hide the only way into the app')
+})
+
+// 26 Dec 2026 (Ahmed): «أي حد بيفتح الصفحة بشبكة بطيئة أو متصفح بيحجب سكربتات هيلاقي صفحة فاضية مفيهاش طريق تثبيت».
+// This is that reader: the page as it is served, with no script ever run.
+test('the page offers a way in with no JavaScript at all', () => {
+  const PLAY = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+  for (const rel of ['install.html', 'en/install.html']) {
+    const html = fs.readFileSync('public/' + rel, 'utf8')
+    const written = html.match(/<p class="play-primary"([^>]*)><a class="btn play-store"[^>]*href="([^"]+)"/)
+    assert.ok(written, rel + ' carries no store link in its own markup')
+    assert.ok(!/hidden/.test(written[1]), rel + ' hides the only way into the app until a script runs')
+    assert.equal(written[2], PLAY, rel + ' does not point at Rafeeq\'s own listing')
+    assert.doesNotMatch(written[2], /[?&](hl|gl)=/, rel + ' pins a language or a market instead of letting Google choose')
+  }
+  const dist = fs.existsSync('dist-site/install.html') ? 'dist-site/install.html' : 'dist/install.html'
+  if (fs.existsSync(dist)) {
+    const html = fs.readFileSync(dist, 'utf8')
+    assert.match(html, /<p class="play-primary"><a class="btn play-store" rel="noopener" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=eg\.rafeeq\.app">/, 'the built page does not carry the written store link')
+  }
 })
 
 // The wiring, not only the function: the build calls applyInstallMeta with no options, and whatever it writes is what

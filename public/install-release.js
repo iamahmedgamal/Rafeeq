@@ -20,11 +20,10 @@
       : ' (آخر نسخة معروفة وقت بناء الصفحة، والزرار بينزّل أحدث ملف منشور)'
     if (line.textContent.indexOf(note) === -1) line.textContent += note
   }
-  // The store button is the way in once the listing is public, and the APK is the alternative under it. Checked
-  // 23 Dec 2026: play.google.com/store/apps/details?id=eg.rafeeq.app answers 404 and the dashboard's published
-  // settings say playStoreEnabled:false, so the button ships hidden and the dashboard decides - a page that linked
-  // there today would send every reader to a page that does not exist. It appears, with that exact listing, the
-  // moment the setting publishes one.
+  // The store link is WRITTEN into the page's own markup, so a reader with no JavaScript - a slow connection, a
+  // browser that blocks scripts, a data-saving mode - still has a way in (26 Dec 2026, main: a page that does not work
+  // without JS is a broken page). This only updates the address: if the published settings name another Rafeeq
+  // listing, that one replaces the written link, and a fetch that fails leaves the written link exactly as it is.
   var playBox = document.querySelector('.play-primary')
   var playLink = playBox ? playBox.querySelector('a') : null
   var playListing = function (value) {
@@ -39,9 +38,10 @@
       .then(function (r) { return r.ok ? r.json() : null })
       .then(function (payload) {
         var settings = payload && payload.settings ? payload.settings : {}
-        if (settings.playStoreEnabled === false || !playListing(settings.playStoreUrl)) return
+        // Only Rafeeq's own listing is ever accepted: a settings row that names another app must not turn this button
+        // into a link to someone else's.
+        if (!playListing(settings.playStoreUrl)) return
         playLink.setAttribute('href', settings.playStoreUrl)
-        playBox.removeAttribute('hidden')
       })
       .catch(function () {})
   }
