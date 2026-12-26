@@ -756,8 +756,8 @@
      "readStartedAt": "2026-12-26T04:08:54.660Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 433,
-     "total": 433,
+     "rows": 436,
+     "total": 436,
      "origins": [
       {
        "origin": "المطار",
@@ -1066,6 +1066,20 @@
        "rows": 2,
        "operator": "Go Bus",
        "sha256": "88cbebf7fc323689c4657eb13a0bb69f42b71c1736d6f8331b706e4edbb8772c"
+      },
+      {
+       "origin": "مكتب نادي السكة",
+       "file": "bus-1227-go-bus-04.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "89097a473041f60950613129ff87f0b21aae417abe5e9ffcca6a4287c223360c"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-1227-go-bus-05.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "c31d1988efa390f1e9fa77f9cdd84e7704c414c5468b822a57991812de6695b5"
       }
      ]
     }
@@ -1401,7 +1415,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 30,
+     "rows": 33,
      "at": "2026-12-26T04:08:54.659Z",
      "done": false
     }
@@ -2070,7 +2084,7 @@
    "2026-12-26",
    "2026-12-27"
   ],
-  "total": 1272,
+  "total": 1275,
   "sets": {
    "2026-12-26": {
     "travelDate": "2026-12-26",
@@ -2795,8 +2809,8 @@
     "readStartedAt": "2026-12-26T04:08:54.660Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 433,
-    "total": 433,
+    "rows": 436,
+    "total": 436,
     "origins": [
      {
       "origin": "المطار",
@@ -3105,6 +3119,20 @@
       "rows": 2,
       "operator": "Go Bus",
       "sha256": "88cbebf7fc323689c4657eb13a0bb69f42b71c1736d6f8331b706e4edbb8772c"
+     },
+     {
+      "origin": "مكتب نادي السكة",
+      "file": "bus-1227-go-bus-04.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "89097a473041f60950613129ff87f0b21aae417abe5e9ffcca6a4287c223360c"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-1227-go-bus-05.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "c31d1988efa390f1e9fa77f9cdd84e7704c414c5468b822a57991812de6695b5"
      }
     ]
    }

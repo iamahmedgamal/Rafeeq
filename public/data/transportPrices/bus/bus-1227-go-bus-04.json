@@ -1,0 +1,44 @@
+[
+ {
+  "id": "gobus-9-1-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "مكتب نادي السكة",
+  "destination": "الغردقة",
+  "originAr": "مكتب نادي السكة",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "مكتب نادي السكة",
+   "الغردقة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "01:00",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=9&to=1&tripDate=27/12/2026",
+  "startFrom": 770,
+  "departureCount": 5,
+  "seatsAvailable": 7
+ },
+ {
+  "id": "gobus-9-3-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "مكتب نادي السكة",
+  "destination": "الرويسات",
+  "originAr": "مكتب نادي السكة",
+  "destinationAr": "الرويسات",
+  "stopsAr": [
+   "مكتب نادي السكة",
+   "الرويسات"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "00:45",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=9&to=3&tripDate=27/12/2026",
+  "startFrom": 720,
+  "departureCount": 10,
+  "seatsAvailable": 6
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "gobus-43-145-2026-12-27-GoMini",
+  "operator": "Go Bus",
+  "origin": "مدينتي",
+  "destination": "ميامى",
+  "originAr": "مدينتي",
+  "destinationAr": "ميامى",
+  "stopsAr": [
+   "مدينتي",
+   "ميامى"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "05:30",
+  "priceTravelDate": "2026-12-27",
+  "priceFetchedAt": "2026-12-26",
+  "priceFetchedAtIso": "2026-12-26T04:08:54.659Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=43&to=145&tripDate=27/12/2026",
+  "startFrom": 465,
+  "departureCount": 4,
+  "seatsAvailable": 8
+ }
+]
