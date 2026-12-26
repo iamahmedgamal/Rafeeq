@@ -429,7 +429,7 @@ async function getJsonOrStop(url, tokenEnv, label) {
 
 // ---------------------------------------------------------------- Super Jet (the company's own API)
 
-async function fetchSuperJet(date, budget, onProgress = null) {
+export async function fetchSuperJet(date, budget, onProgress = null) {
   const src = SOURCES.superjet;
   const cities = await getJsonOrStop(src.cities, src.tokenEnv, "superjet cities");
   if (!cities.ok || !cities.json || !Array.isArray(cities.json.data)) {
@@ -494,7 +494,10 @@ async function fetchSuperJet(date, budget, onProgress = null) {
       });
     }
   }
-  return { rows, coverage: { cities: network, operator: src.operator } };
+  // The operator's own sellable stations, counted from the list it publishes: 56 on 26 Dec 2026. Until this, Super
+  // Jet's network was only ever a number someone had written once (meta.busesNetwork carried it, no read produced it),
+  // so the day was judged against a station count nothing in the pipeline could confirm or update.
+  return { rows, coverage: { cities: network, operator: src.operator }, network: { [src.name]: stationOf.size } };
 }
 
 function canonicalClass(raw) {
@@ -659,9 +662,16 @@ const HIGHJET_FARE_SHARE = 0.1;
 
 const highjetSlug = name => String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-async function fetchHighJet(date) {
+export async function fetchHighJet(date) {
   const src = SOURCES.highjet;
   const routes = await getJsonOrStop(src.routes, src.tokenEnv, "highjet routes");
+  // The operator's own station list. `stops` sat in this config since the reader was written and nothing read it; the
+  // network count came from the stop names that happened to appear on routes instead. A station the operator sells
+  // that no route lists would have been invisible to that count (26 Dec 2026: both answers give 7 today, and the list
+  // is the one that says so on purpose). The routes answer still names the stops a trip points at - stops.php uses a
+  // different id space and cannot do that - so this read is for the count alone, and a stops answer that does not
+  // arrive falls back to the route names rather than failing the day over a yardstick.
+  const stops = await getJsonOrStop(src.stops, src.tokenEnv, "highjet stops");
   const trips = await getJsonOrStop(src.trips(null, null, date), src.tokenEnv, "highjet trips");
   if (!trips.ok || !trips.json) return { rows: [], coverage: null };
   // route_stop_id -> its name and place on the route, and each route's stops in order.
@@ -673,11 +683,16 @@ async function fetchHighJet(date) {
     routeStops.set(String(route.id), ordered);
     for (const s of list) stopOf.set(String(s.route_stop_id), String(s.stop_name));
   }
+  const stopList = stops.ok && stops.json
+    ? (Array.isArray(stops.json) ? stops.json : stops.json.data || stops.json.stops || [])
+    : [];
+  const listedStops = new Set(stopList.map(s => s && s.stop_id).filter(v => v != null).map(String));
+  const networkSize = listedStops.size || new Set([...stopOf.values()]).size;
   const list = Array.isArray(trips.json) ? trips.json : trips.json.data || trips.json.trips || [];
   // An answer with no trips for the day is the operator saying it runs nothing that day. That is a fact to record, not a
   // read failure to hide behind the rows of an older day (Ahmed, 20 Dec 2026).
   if (!list.length) {
-    return { rows: [], coverage: null, absent: { why: "the operator published no trips for this day", evidence: src.trips(null, null, date) } };
+    return { rows: [], coverage: null, network: { [src.name]: networkSize }, absent: { why: "the operator published no trips for this day", evidence: src.trips(null, null, date) } };
   }
   const byPair = new Map();
   let bandsWithoutFare = 0;
@@ -744,7 +759,7 @@ async function fetchHighJet(date) {
   // The operator's own station count, from the routes it publishes: the completeness rule judges it against this, and
   // without it High Jet was in nobody's arithmetic - a day could lose the whole company and still read complete
   // (main, 25 Dec 2026). Distinct names, because one stop can carry several route_stop_ids.
-  return { rows, coverage: null, bandsWithoutFare, tripsWithNoBand, network: { [src.name]: new Set([...stopOf.values()]).size } };
+  return { rows, coverage: null, bandsWithoutFare, tripsWithNoBand, network: { [src.name]: networkSize } };
 }
 
 // ---------------------------------------------------------------- Blue Bus (Distribusion)
@@ -1021,7 +1036,15 @@ function warnNoNetwork(set) {
   console.error(`::warning::the bus day ${day || '(unknown)'} has no operator network (meta.busesNetwork.operators), so it is written complete:false: without the network the flag would fall back to the row share alone`)
 }
 
-export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = BUS_ASSETS_FLOOR, network = null, networkRequired = false } = {}) {
+export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = null, network = null, networkRequired = false } = {}) {
+  // The floor a day is measured against is the operators' own network, summed from meta.busesNetwork - which every
+  // reader now fills from the operator's own station list (Go Bus 57, Super Jet 56, High Jet 7, Blue Bus 3 = 123 on
+  // 26 Dec 2026). BUS_ASSETS_FLOOR stays as the last resort for an index that has never read a network at all, and an
+  // explicit minAssets still wins, because a caller that pins the floor is testing the rule, not the network.
+  const networkTotal = network && typeof network === "object"
+    ? Object.values(network).reduce((n, value) => n + (Number(value) || 0), 0)
+    : 0;
+  const floor = minAssets != null ? Number(minAssets) : (networkTotal || BUS_ASSETS_FLOOR);
   const wanted = [...new Set([...expected, ...busOperatorsInWindow(sets)])];
   const { baseline: advanced } = markDaysComplete({
     days: sets,
@@ -1029,7 +1052,7 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
     rowsKey: "total",
     // No stored baseline yet: the floor keeps the fallback from measuring a day against a window that no longer holds
     // the full one (scripts/dayBaseline.mjs).
-    minAssets,
+    minAssets: floor,
     // The floor is the reference's own asset count, minus the origins of an operator whose own answer says it runs
     // nothing that day. It is NOT `min(assets, wanted.length)`: that collapsed to the number of operators (four) and
     // left the 90% row share as the only protection in production (25 Dec 2026).

@@ -14,8 +14,9 @@ export const COMPLETE_SHARE = 0.9
 
 export const BASELINE_KEY = { buses: 'busesBaseline', trains: 'trainsBaseline' }
 
-// The floor the bus side falls back to when the index carries no baseline at all: the size of the SELLABLE STATION
-// NETWORK, not the widest day ever read. 25 Dec 2026 (main, from the operators' own sources): Go Bus publishes 57
+// The floor the bus side falls back to when the index carries neither a baseline NOR a network: the size of the
+// SELLABLE STATION NETWORK, not the widest day ever read. Every reader now writes the network it counted from the
+// operator's own station list (meta.busesNetwork), so this number is the last resort, not the reference. 25 Dec 2026 (main, from the operators' own sources): Go Bus publishes 57
 // stations, Super Jet 56, High Jet 7 and Blue Bus 3 - 123 in all - while the best day the index ever held was 100
 // origins. A baseline seeded from a day would therefore be a sample, and every day under it would read incomplete for
 // ever. A stored baseline replaces this on the next write.

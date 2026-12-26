@@ -7,11 +7,16 @@ import { BUS_ASSETS_FLOOR } from './dayBaseline.mjs'
 
 export const MAX_EXTRA_DAYS = 2
 
-/** The assets a day has to reach to count as read: the stored baseline's, or the floor when there is none yet. */
+/**
+ * The assets a day has to reach to count as read: the stored baseline's, then the network the readers counted from the
+ * operators' own station lists, then the floor for an index that has neither yet.
+ */
 export function assetsTarget(index) {
   const stored = Number(index?.meta?.busesBaseline?.assets)
   if (stored > 0) return stored
-  return Math.max(BUS_ASSETS_FLOOR, ...Object.values(index?.buses?.sets || {}).map(set => Number(set?.origins?.length) || 0))
+  const network = Number(index?.meta?.busesNetwork?.total)
+  const floor = network > 0 ? network : BUS_ASSETS_FLOOR
+  return Math.max(floor, ...Object.values(index?.buses?.sets || {}).map(set => Number(set?.origins?.length) || 0))
 }
 
 export function assetsOf(set) {
