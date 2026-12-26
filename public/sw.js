@@ -1,4 +1,4 @@
-const APP_CACHE = 'rafeeq-v2_481-app'
+const APP_CACHE = 'rafeeq-v2_490-app'
 // Must match MUSHAF_CACHE_NAME in src/utils/mushafCache.js
 const MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'
 

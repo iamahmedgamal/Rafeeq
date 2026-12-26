@@ -5,7 +5,7 @@ import { isRafeeqPlayListing } from './playListing.js'
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.12.0'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
 export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 481
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 490
 export const APP_RELEASE_NOTES = "خطوط ميكروباص بين المواقف، شعارات منتجات أكتر، مواقع ضرائب، وتحسينات في الأسعار والشكل. أسعار الأتوبيسات والقطارات محدّثة لليوم."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
