@@ -121,6 +121,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الشروط والأحكام بتذكر الشروط والمستندات، ومفيش فيها قسم رسوم ولا مبلغ.",
         "source": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8 ديسمبر 2026: شروط ومستندات بس، من غير أي مبلغ منشور."
       },
@@ -130,6 +131,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسم حسب جدول قانون المرور — المبلغ المحصل بيظهر في الوحدة. الجدول على بوابة المرور، اتقرأ 8 ديسمبر 2026.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الجدول، بند «عن بدل الفاقد أو التالف» تحت رسوم رخص النقل السريع: 200 مليم."
       }
@@ -268,6 +270,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -668,6 +671,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "مفيش تعريفة منشورة للرخصة، والرسم بيتحدد في وحدة المرور حسب الحالة.",
         "source": "https://psm.gov.eg/Services/381?serviceName=%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AE%D8%A7%D8%B5%D8%A9-%D8%A3%D9%88-%D8%AF%D8%B1%D8%A7%D8%AC%D8%A9-%D9%86%D8%A7%D8%B1%D9%8A%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "دليل الخدمات العامة بيطلب اختيار المحافظة والمنطقة الأول، ومش بينشر جدول رسوم للرخصة."
       },
@@ -740,6 +744,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -1006,6 +1011,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "مفيش تعريفة منشورة للتجديد، والرسم بيتحدد في وحدة المرور حسب الحالة.",
         "source": "https://psm.gov.eg/services/384",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "دليل الخدمات العامة بيطلب اختيار المحافظة والمنطقة الأول، ومش بينشر جدول رسوم للتجديد."
       },
@@ -1447,6 +1453,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم حسب نوع الشهادة، والرسم بيتحدد في مكتب التجنيد.",
         "source": "https://seglat.mod.gov.eg/Application.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -1498,6 +1505,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://cso.moi.gov.eg/questions",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -1547,6 +1555,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "مفيش مبلغ منشور على صفحة التجنيد، والرسم بيتحدد في مكتب التجنيد.",
         "source": "https://tagned.mod.gov.eg/18militaryServiceTravelPermissionC.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -1632,6 +1641,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -1686,6 +1696,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D8%AA%D8%A7%D9%84%D9%81-%D8%A3%D9%88-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%86",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -1931,6 +1942,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://www.moi.gov.eg/home/directoryservices",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -2227,6 +2239,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحتا السداد والتظلم مش بتنشروا مبلغ: لا رسم شهادة ولا رسم تظلم. المستندات المطلوبة في صفحتي التظلم «لا يوجد»، والتظلم بيتنظر ويتفحص خلال مهلة منشورة بالساعات (اثنتين وسبعين ساعة عمل)، ولو اتقبل بيتعفى صاحبه من مقابل خدمة التظلم. مصاريف توصيل الشهادة بتظهر أثناء إنشاء الطلب.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "قراءة 8 ديسمبر 2026 في المتصفح: صفحة السداد شروطها بتتكلم عن توصيل الشهادة ومصاريفه اللي بتظهر وقت الطلب، ومفيش فيها قسم رسوم. وصفحتا التظلم (https://digital.gov.eg/categories/terms/تظلم-على-مخالفات-رخص-القيادة وhttps://digital.gov.eg/categories/terms/تظلم-على-مخالفات-رخص-مركبات) شروطهما بقت منشورة بسبعة بنود بعد ما كانت فاضية في 7 ديسمبر 2026، ومستنداتهما «لا يوجد»، ومفيش فيهما رسم تظلم ولا مبلغ شهادة منشور."
       }
@@ -2309,6 +2322,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://eservices.eehc.gov.eg/",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -2356,6 +2370,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "مفيش رسم منشور على صفحة المستخرج، والرسم بيظهر جوه الطلب.",
         "source": "https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "صفحة قطاع الأحمد المدنية (cso.moi.gov.eg/about) اتقرأت 19 ديسمبر 2026: فيها ١٤ سطر رسوم، منها «(40) جنيه لقيد الزواج» وهو تسجيل الواقعة مش المستخرج، ومفيش 70 جنيه ولا رسم للمستخرج عليها. الرقم 70 اللي في ملف التعريفة ملوش صفحة تنشره على العنوان ده."
       }
@@ -2674,6 +2689,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://eehc.gov.eg/cMSeehc/services/all.pdf",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -3066,6 +3082,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "بيان 9 ديسمبر 2026 مش ذاكر سعر الكيروسين، ومفيش رقم منشور نعرضه؛ اسأل المحطة.",
         "source": "https://www.maspero.eg/economy/2026/12/10/1012843/%d9%84%d8%ac%d9%86%d8%a9-%d8%aa%d8%b3%d8%b9%d9%8a%d8%b1-%d8%a7%d9%84%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d8%aa%d8%b1%d9%88%d9%84%d9%8a%d8%a9-%d8%aa%d9%82%d8%b1%d8%b1-%d8%aa%d8%ad%d8%b1%d9%8a%d9%83-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%88%d8%a7%d9%84%d8%b3%d9%88%d9%84%d8%a7%d8%b1",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "news"
       },
       {
@@ -3168,6 +3185,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الصفحة الرسمية بتقول القيمة بتختلف حسب الموديل وسعر السيارة الوارد من مصلحة الضرائب.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficGuide/Pages/fees-for-licenses-extraction-for-private-car.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official"
       },
       {
@@ -3176,6 +3194,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الصفحة الرسمية بتقول القيمة بتختلف حسب الموديل وسعر السيارة الوارد من مصلحة الضرائب.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficGuide/Pages/fees-for-licenses-extraction-for-private-car.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official"
       },
       {
@@ -3251,6 +3270,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D8%AA%D8%A7%D9%84%D9%81-%D8%A3%D9%88-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%86",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -3363,6 +3383,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -3490,6 +3511,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الصفحات الرسمية اللي راجعناها مش بتنشر رسم الفحص الفني، والرسم بيتحدد في وحدة المرور.",
         "source": "https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official"
       }
     ],
@@ -3550,6 +3572,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://dsp.hcww.com.eg/",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -3625,6 +3648,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "دي صفحة إعلان تشغيل السجل المدني الذكي، مش خدمة برسم؛ مفيش رسم منشور.",
         "source": "https://cso.moi.gov.eg/news1",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: خبر تشغيل السجل المدني الذكي، من غير أي مبلغ."
       }
@@ -3684,6 +3708,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "دي صفحة تعريفية بوحدات المرور وخدماتها، مش خدمة برسم؛ مفيش رسم منشور.",
         "source": "https://traffic.moi.gov.eg/Arabic/Pages/default.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: صفحة تعريفية من غير أي مبلغ."
       }
@@ -3756,6 +3781,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "دي صفحة تعريفية بمكاتب الجوازات والاختصاص المكاني، مش خدمة برسم؛ مفيش رسم منشور.",
         "source": "https://moi.gov.eg/passports/home/index",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: نبذة عن الإدارة ومكاتبها، من غير أي مبلغ."
       }
@@ -3788,6 +3814,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الرسوم مش منشورة على الموقع الرسمي.",
         "source": "https://eta.gov.eg/ar/node/1381",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -3840,6 +3867,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الصفحة بتقول إن رسوم النماذج بتتسدد في الجهة المنقول إليها المركبة، ومفيش مبلغ منشور.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8 ديسمبر 2026: الرسوم محالة على سداد رسوم النماذج في الجهة المنقول إليها المركبة، من غير مبلغ."
       },
@@ -3849,6 +3877,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الجدول مش فيه بند لنقل القيد أو الملكية؛ صفحة الخدمة بتتكلم عن رسوم النماذج بس. الجدول اتقرأ 8 ديسمبر 2026.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "اتفحص ضد جدول الرسوم والضرائب 8 ديسمبر 2026: مفيش بند لنقل القيد أو الملكية."
       }
@@ -3911,6 +3940,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة تفاصيل الخدمة على بوابة مرور مصر بتقول «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية»، ومفيش مبلغ منشور.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8 ديسمبر 2026: الرسوم محالة على قانون المرور ولائحته، من غير مبلغ. جدول الرسوم والضرائب على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx) فيه بند «رسم فاقد أو تالف لرخصة تسيير أية مركبة من مركبات النقل السريع» بـ400 مليم، والجدول منشور من غير تاريخ والمبلغ المحصل في الوحدة ممكن يختلف؛ اتقرأ 8 ديسمبر 2026."
       }
@@ -3987,6 +4017,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "قوائم مركز خدمات مصر مش منشورة برسم، والرسم بيتحدد في الفرع وقت التقديم.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%82%D8%B3%D9%8A%D9%85%D8%A9-%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4165,6 +4196,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الصفحة بتحدد أساس الضرائب: السعة اللترية للملاكي، وعدد الركاب للأجرة والأتوبيس، والوزن للنقل؛ ومفيش مبلغ منشور.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8 ديسمبر 2026: أساس الحساب مذكور، والمبلغ نفسه مش منشور."
       }
@@ -4224,6 +4256,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الصفحة بتقول «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية»، ومفيش مبلغ منشور.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8 ديسمبر 2026: الرسوم محالة على القانون، من غير مبلغ."
       },
@@ -4233,6 +4266,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الجدول مش فيه بند لشهادة بيانات مركبة. الجدول اتقرأ 8 ديسمبر 2026.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "اتفحص ضد جدول الرسوم والضرائب 8 ديسمبر 2026: مفيش بند لشهادة البيانات."
       }
@@ -4285,6 +4319,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%B4%D9%8A%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%AF%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4335,6 +4370,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%A7%D8%A6%D8%AA%D9%85%D8%A7%D9%86%D9%8A",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4436,6 +4472,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9-%D9%85%D9%87%D9%86%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4492,6 +4529,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%A9-%D9%81%D9%8A-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%82%D9%8A%D8%AF",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4538,6 +4576,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82-%D9%85%D9%86-%D8%B5%D8%AD%D8%A9-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4583,6 +4622,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D9%8A",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4628,6 +4668,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%AA%D8%B5%D8%B1%D9%81%D8%A7%D8%AA-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4674,6 +4715,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة حجز الميعاد فيها شرط واحد ومستنداتها «لا يوجد»، ومفيش فيها رسم للحجز. الرسم بيفضل على التوثيق نفسه في المكتب.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AD%D8%AC%D8%B2-%D9%85%D9%8A%D8%B9%D8%A7%D8%AF-%D8%AA%D9%88%D8%AB%D9%8A%D9%82",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 7 ديسمبر 2026: مفيش قسم رسوم ولا مبلغ منشور."
       }
@@ -4726,6 +4768,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4777,6 +4820,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B7%D9%84%D8%A7%D9%82",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4824,6 +4868,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4875,6 +4920,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A5%D9%82%D8%A7%D9%85%D8%A9-%D8%AF%D8%B9%D9%88%D9%89-%D9%85%D8%AF%D9%86%D9%8A%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4920,6 +4966,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "غير مؤكد.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%B1%D9%88%D9%84-%D8%AF%D8%B9%D9%88%D9%89",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026، ومفيش مبلغ منشور عليها."
       }
@@ -4971,6 +5018,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5019,6 +5067,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5063,6 +5112,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D9%86%D8%B4%D8%A3%D8%A9-%D9%85%D8%B3%D8%AC%D9%84-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AF%D8%B1%D8%AC%D9%87-%D8%AF%D8%A7%D8%AE%D9%84-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%D9%89",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5108,6 +5158,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D8%AD%D8%B5-%D8%A3%D9%85%D9%86%D9%8A",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5154,6 +5205,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D9%85%D8%AD%D8%A7%D9%85%D9%8A",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5200,6 +5252,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%83%D8%A7%D8%B1%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5244,6 +5297,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%81%D8%AA%D9%88%D9%89",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5291,6 +5345,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ. الرابط ده رجّع 404 النهاردة 19 ديسمبر 2026، فالصفحة اللي كان عليها الصف مش موجودة."
       }
@@ -5337,6 +5392,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D9%85%D9%86%D8%A7%D8%AD%D9%84-%D9%88-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%87%D8%A7",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5424,6 +5480,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D9%85%D8%B2%D8%A7%D8%B1%D8%B9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5567,6 +5624,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D8%A5%D8%AD%D9%84%D8%A7%D9%84-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -5748,6 +5806,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الخدمة موسمية والمبلغ بيتحدد سنوياً من وزارة الأوقاف. مفيش قيمة صك منشورة، لا على صفحة الخدمة ولا على منصة الأوقاف نفسها: قسم «بيانات الصكوك والأسعار» موجود من غير أرقام، والشراء بيتم عبر منصة مصر الرقمية وإنستاباي وفوري والبنوك.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B5%D9%83-%D8%A7%D9%84%D8%A3%D8%B6%D8%AD%D9%8A%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "اتقرأت 9 ديسمبر 2026: صفحة الخدمة على مصر الرقمية بتقول «خدمة موسمية ويتم تحديد المبلغ للصك الواحد عن طريق وزارة الأوقاف سنويا» من غير رقم، وصفحات منصة الأوقاف (sukkuk وsukkuk/282 وsukkuk/283) مفيهاش سعر منشور، والشراء عبر مصر الرقمية وإنستاباي وفوري والبنوك."
       }
@@ -5793,6 +5852,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "الخدمة موسمية والمبلغ بيتحدد سنوياً من وزارة الأوقاف. مفيش قيمة صك منشورة، لا على صفحة الخدمة ولا على منصة الأوقاف نفسها: قسم «بيانات الصكوك والأسعار» موجود من غير أرقام، والشراء بيتم عبر منصة مصر الرقمية وإنستاباي وفوري والبنوك.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B5%D9%83-%D8%A7%D9%84%D8%A5%D8%B7%D8%B9%D8%A7%D9%85",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "اتقرأت 9 ديسمبر 2026: صفحة الخدمة على مصر الرقمية بتقول «خدمة موسمية ويتم تحديد المبلغ للصك الواحد عن طريق وزارة الأوقاف سنويا» من غير رقم، وصفحات منصة الأوقاف (sukkuk وsukkuk/282 وsukkuk/283) مفيهاش سعر منشور، والشراء عبر مصر الرقمية وإنستاباي وفوري والبنوك."
       }
@@ -5837,7 +5897,7 @@ export const BUILTIN=[
         "price": "",
         "state": "no_fee_by_nature",
         "verdictText": "مفيش رسم بطبيعته: الخدمة تبرع مباشر من غير مبلغ محدد، مش رسم مش منشور.",
-        "source": "https://digital.gov.eg/categories/terms/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AC%D8%AF",
+        "source": "https://digital.gov.eg/categories/terms/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AC%D8%AF", "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "صفحة الخدمة على مصر الرقمية اتقرأت 19 ديسمبر 2026: «أحد خدمات التبرع المباشر بدون تحديد مبلغ معين»، ومفيش قسم رسوم."
       }
@@ -5882,7 +5942,7 @@ export const BUILTIN=[
         "price": "",
         "state": "no_fee_by_nature",
         "verdictText": "مفيش رسم بطبيعته: الخدمة تبرع مباشر من غير مبلغ محدد، مش رسم مش منشور.",
-        "source": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D9%86%D8%B0%D9%88%D8%B1",
+        "source": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D9%86%D8%B0%D9%88%D8%B1", "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "صفحة الخدمة على مصر الرقمية اتقرأت 19 ديسمبر 2026: «أحد خدمات التبرع المباشر بدون تحديد مبلغ معين»، ومفيش قسم رسوم."
       }
@@ -5928,6 +5988,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AD%D8%AC%D8%B2-%D8%AF%D9%88%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6010,6 +6071,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B9%D9%82%D8%AF",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6056,6 +6118,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%88%D9%86%D9%8A%D8%A7%D8%AA",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6138,6 +6201,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AD%D8%AC%D8%B2-%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6184,6 +6248,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6228,6 +6293,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6272,6 +6338,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6318,6 +6385,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على مصر الرقمية فيها وصف الخدمة وشروطها ومستنداتها، ومفيش فيها قسم رسوم ولا مبلغ منشور.",
         "source": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط ومستندات بس، من غير أي مبلغ."
       }
@@ -6383,6 +6451,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على بوابة GAFI بتوصف التأسيس وشروطه، ومفيش فيها رسم تأسيس منشور.",
         "source": "https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=3",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط، من غير أي مبلغ."
       }
@@ -6466,6 +6535,7 @@ export const BUILTIN=[
         "state": "not_published",
         "verdictText": "صفحة الخدمة على بوابة GAFI بتوصف التأسيس وشروطه، ومفيش فيها رسم تأسيس منشور.",
         "source": "https://portal.gafi.gov.eg/services/eServices/departmentService?DSID=6",
+        "sourceCheckedAt": "2026-12-27",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 9 ديسمبر 2026: وصف وشروط، من غير أي مبلغ."
       }
