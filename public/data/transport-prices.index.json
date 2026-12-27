@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 610,
-     "total": 610,
+     "rows": 613,
+     "total": 613,
      "origins": [
       {
        "origin": "المطار",
@@ -986,9 +986,9 @@
       {
        "origin": "بورسعيد وسط البلد",
        "file": "bus-1228-go-bus-19.json",
-       "rows": 10,
+       "rows": 11,
        "operator": "Go Bus",
-       "sha256": "d8bc83f4788c7b64fca666d4c3fc08316154d26c520917241256e8e4fbccf4f9"
+       "sha256": "5d06670d079875727f464a50357c120b2da599a87c4533016a1661eaa66b1e25"
       },
       {
        "origin": "قرية الجونة",
@@ -1038,6 +1038,13 @@
        "rows": 5,
        "operator": "Go Bus",
        "sha256": "243bf65b04364a393e526ff20e44a5722fc686080b044ec0bb6050c9db861928"
+      },
+      {
+       "origin": "بورسعيد",
+       "file": "bus-1228-go-bus-27.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "fa4ded28d7b7ad646b5a13f634e47956e5737f5eecacb10bffc1cf3ac0250b3b"
       }
      ]
     }
@@ -1373,7 +1380,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 207,
+     "rows": 210,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -2042,7 +2049,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1225,
+  "total": 1228,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2578,8 +2585,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 610,
-    "total": 610,
+    "rows": 613,
+    "total": 613,
     "origins": [
      {
       "origin": "المطار",
@@ -2997,9 +3004,9 @@
      {
       "origin": "بورسعيد وسط البلد",
       "file": "bus-1228-go-bus-19.json",
-      "rows": 10,
+      "rows": 11,
       "operator": "Go Bus",
-      "sha256": "d8bc83f4788c7b64fca666d4c3fc08316154d26c520917241256e8e4fbccf4f9"
+      "sha256": "5d06670d079875727f464a50357c120b2da599a87c4533016a1661eaa66b1e25"
      },
      {
       "origin": "قرية الجونة",
@@ -3049,6 +3056,13 @@
       "rows": 5,
       "operator": "Go Bus",
       "sha256": "243bf65b04364a393e526ff20e44a5722fc686080b044ec0bb6050c9db861928"
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-1228-go-bus-27.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "fa4ded28d7b7ad646b5a13f634e47956e5737f5eecacb10bffc1cf3ac0250b3b"
      }
     ]
    }

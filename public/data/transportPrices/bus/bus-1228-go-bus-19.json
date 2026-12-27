@@ -208,5 +208,26 @@
   "startFrom": 290,
   "departureCount": 2,
   "seatsAvailable": 13
+ },
+ {
+  "id": "gobus-378-7-2026-12-28-GoMini",
+  "operator": "Go Bus",
+  "origin": "بورسعيد وسط البلد",
+  "destination": "قرية الجونة",
+  "originAr": "بورسعيد وسط البلد",
+  "destinationAr": "قرية الجونة",
+  "stopsAr": [
+   "بورسعيد وسط البلد",
+   "قرية الجونة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "02:00",
+  "priceTravelDate": "2026-12-28",
+  "priceFetchedAt": "2026-12-27",
+  "priceFetchedAtIso": "2026-12-27T09:38:01.144Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=378&to=7&tripDate=28/12/2026",
+  "startFrom": 830,
+  "departureCount": 1,
+  "seatsAvailable": 9
  }
 ]
