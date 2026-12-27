@@ -8,7 +8,6 @@
 // الآيات من القرآن بنصها ورقمها ورابطها، وواحدة من كل خمس بطاقات تقريبًا. الباقي من بيانات رفيق نفسها.
 // أي بطاقة جديدة تتضاف هنا لازم يكون معاها صفحة مصدر وتاريخ قراءة، ومفيش رقم من غير صف في البيانات.
 import { BUILTIN } from './services.js'
-import { arDate } from '../utils/dateFormat.js'
 import { SERVICE_RESEARCH } from './serviceResearch.js'
 
 const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩'
@@ -79,7 +78,9 @@ const feeCards = feeRows.map((row, position) => {
     kind: 'information',
     source: row.source,
     sourceName: authority(row.service),
-    attribution: `${authority(row.service)} · قراءة ${arDate(row.readOn)}`,
+    // 27 Dec 2026: the read date was appended here, so every fee card carried «· قراءة 8 ديسمبر 2026» on the card face -
+    // a line about our own reading, in the field that names the source. The date has its own field (verifiedOn below).
+    attribution: authority(row.service),
     verifiedOn: row.readOn
   }
 })
@@ -113,7 +114,8 @@ for (const service of BUILTIN) {
     kind: 'information',
     source: service.sourceUrl,
     sourceName: authority(service),
-    attribution: `${authority(service)} · قراءة ${arDate(service.checkedAt)}`,
+    // Same rule as the fee cards: the attribution names the authority, and the read date stays in verifiedOn.
+    attribution: authority(service),
     verifiedOn: service.checkedAt
   })
 }
@@ -150,7 +152,10 @@ const QURAN_CARDS = [
   { id: 'quran-87-14', title: 'الفلاح', body: 'قَدْ أَفْلَحَ مَن تَزَكَّىٰ', attribution: 'الأعلى · الآية 14', source: 'https://quran.com/87/14', checkedAt: QURAN_LATE_READ.checkedAt },
   { id: 'quran-92-5', title: 'العطاء والتقوى', body: 'فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ', attribution: 'الليل · الآية 5', source: 'https://quran.com/92/5', checkedAt: QURAN_LATE_READ.checkedAt },
   { id: 'quran-5-35', title: 'الوسيلة', body: 'يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَٱبْتَغُوٓا۟ إِلَيْهِ ٱلْوَسِيلَةَ وَجَٰهِدُوا۟ فِى سَبِيلِهِۦ لَعَلَّكُمْ تُفْلِحُونَ', attribution: 'المائدة · الآية 35', source: 'https://quran.com/5/35', checkedAt: QURAN_LATE_READ.checkedAt },
-].map(card => ({ ...card, kind: 'devotional', attribution: `${card.attribution} · قراءة ${arDate(card.checkedAt || QURAN_READ_ON)}`, verifiedOn: card.checkedAt || QURAN_READ_ON }))
+  // 27 Dec 2026: this map appended «· قراءة <date>» to every devotional card's attribution, which is the line a person
+  // read under the verse («قراءة 8 ديسمبر 2026»). The attribution names the source - «الرعد · الآية 28» - and the read
+  // date is verifiedOn, which the card already carries.
+].map(card => ({ ...card, kind: 'devotional', attribution: card.attribution, verifiedOn: card.checkedAt || QURAN_READ_ON }))
 
 // الترتيب: بيانات التطبيق، وآية كل خمس بطاقات. البطاقة بتتغيّر كل يوم بترتيب ثابت على التقويم
 // (شوف dailyCardOn في src/utils/dailyCards.js)، والدورة طول الديك.

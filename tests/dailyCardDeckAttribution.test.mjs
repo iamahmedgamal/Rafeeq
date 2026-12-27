@@ -8,12 +8,13 @@ import { arDate } from '../src/utils/dateFormat.js'
 const isQuran = card => /^https:\/\/quran\.com\//.test(card.source)
 const READ_DATE = /قراءة (.+)$/
 
-test('every card shows the day its page was read', () => {
+test('every card carries the day its page was read, and the attribution names only the source', () => {
+  // 27 Dec 2026: the deck appended «· قراءة <date>» to the attribution, so the card face printed the day we read a page
+  // under a field that names the source («الرعد · الآية 28»). The date is verifiedOn, which every card still carries.
   assert.ok(DAILY_CARD_DECK.length > 0, 'the deck is empty')
   for (const card of DAILY_CARD_DECK) {
-    const found = card.attribution.match(READ_DATE)
-    assert.ok(found, `${card.id} does not end with the day its page was read: ${card.attribution}`)
-    assert.equal(found[1], arDate(card.verifiedOn), `${card.id} shows a read date that is not the date it was verified`)
+    assert.match(String(card.verifiedOn || ''), /^\d{4}-\d{2}-\d{2}$/, `${card.id} has no read date`)
+    assert.ok(!READ_DATE.test(card.attribution), `${card.id} prints the read date in the attribution: ${card.attribution}`)
   }
 })
 
@@ -24,7 +25,7 @@ test('a verse card keeps its surah and ayah next to the read date', () => {
     const [, surah, ayah] = card.id.match(/^quran-(\d{1,3})-(\d{1,3})$/) || []
     assert.ok(surah && ayah, `${card.id} is not a verse id`)
     assert.ok(card.attribution.split(' · ')[0].length > 2, `${card.id} lost the surah name: ${card.attribution}`)
-    assert.ok(card.attribution.endsWith(`· الآية ${ayah} · قراءة ${arDate(card.verifiedOn)}`), `${card.id} lost its locator: ${card.attribution}`)
+    assert.ok(card.attribution.endsWith(`· الآية ${ayah}`), `${card.id} lost its locator: ${card.attribution}`)
     assert.equal(card.source, `https://quran.com/${surah}/${ayah}`, `${card.id} links to another verse`)
   }
 })

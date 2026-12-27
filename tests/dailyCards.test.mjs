@@ -55,7 +55,10 @@ test('every deck card names a published page and the date it was read, and no ca
       assert.doesNotMatch(card.body, /[0-9\u0660-\u0669]/, `${card.id} carries a figure with no source beside it`)
     } else {
       // A fee or a paper from the app data: the card itself has to show the page and the date it was read.
-      assert.ok(card.attribution.includes(`قراءة ${arDate(card.verifiedOn)}`), `${card.id} does not carry its read date`)
+      // 27 Dec 2026: the read date left the attribution - that field names the source only - and stays on the card as
+      // verifiedOn, which is what this line checks now.
+      assert.match(String(card.verifiedOn || ''), /^\d{4}-\d{2}-\d{2}$/, `${card.id} does not carry its read date`)
+      assert.ok(!card.attribution.includes('قراءة'), `${card.id} prints the read date in the attribution`)
       assert.doesNotMatch(card.body, /[\u0660-\u0669]/, `${card.id} writes its figure in Arabic-Indic digits`)
     }
   }
@@ -167,7 +170,8 @@ test('every fee card carries the figure and the read date of one data row, never
     const shown = card.body.includes('=') ? (card.body.match(/=\s*(\d+(?:\.\d+)?)/) || [])[1] : (card.body.match(/\d+(?:\.\d+)?/) || [])[0]
     const row = rows.find(row => row.source === card.source && row.readOn === card.verifiedOn && row.fee === shown)
     assert.ok(row, `${card.id} publishes a figure or a read date that no data row carries`)
-    assert.ok(card.attribution.includes(`قراءة ${arDate(row.readOn)}`), `${card.id} does not say when the page was read`)
+    assert.equal(card.verifiedOn, row.readOn, `${card.id} does not say when the page was read`)
+    assert.ok(!card.attribution.includes('قراءة'), `${card.id} prints the read date in the attribution`)
     // الرقم يا إما صف واحد منشور، يا إما جمع مكتوب بعناصره. الجمع ما ينفعش يتنكر في شكل «المعلن على صفحة الجهة».
     if (card.body.includes('+')) {
       assert.ok(row.parts, `${card.id} adds figures that the data does not carry as published parts`)
@@ -195,7 +199,8 @@ test('every required-papers card quotes the page and the papers the data lists f
   for (const card of docs) {
     const services = byPage.get(`${card.source}|${card.verifiedOn}`) || []
     assert.ok(services.length, `${card.id} points at a page and a read date the data does not carry`)
-    assert.ok(card.attribution.includes(`قراءة ${arDate(card.verifiedOn)}`), `${card.id} does not say when the page was read`)
+    assert.match(String(card.verifiedOn || ''), /^\d{4}-\d{2}-\d{2}$/, `${card.id} does not say when the page was read`)
+    assert.ok(!card.attribution.includes('قراءة'), `${card.id} prints the read date in the attribution`)
     // 9 ديسمبر 2026: الورقة بتتطبع سطر لوحدها برقمها، والنص بيقف عند آخر جملة أو فاصلة كاملة
     // («القايمة تبقى سطور مرقّمة حقيقية، والنص مايتقصش في نص جملة»).
     const parts = card.body.split('\n').filter(part => part !== 'وغيرها على الصفحة.')
