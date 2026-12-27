@@ -45,8 +45,15 @@ test('the refresh job carries data only, and publishes to main only behind the c
   // minutes, so "main moved" was true every night and the day's data never reached the site. The publish now rebases
   // onto main, re-runs the snapshot check on the rebased tree, and only then pushes; a conflict is the one stop.
   assert.doesNotMatch(workflow, /merge-base --is-ancestor/, 'the gate gives up whenever main has moved, which is every night')
-  assert.match(workflow, /git rebase origin\/main/, 'the publish does not rebase onto main')
-  assert.match(workflow, /git rebase --abort/, 'a conflicted rebase is left in place instead of being aborted')
+  // 27 Dec 2026: this asserted a rebase of the snapshot's commits onto main, and that rebase is what killed the 28 Dec
+  // publish - it conflicted on public/data/transport-prices.index.json, a generated file main had regenerated under the
+  // run (ab7b317c), and the day was lost after a 94-minute read. A generated file conflicts on bytes, not on facts, so
+  // the publish now puts the tree this run read on top of current main as one commit, regenerates the derived files on
+  // that tree, and refuses to drop a day main already serves. The substance this test has always held is unchanged:
+  // the publish is gated, it re-checks the tree it is about to push, and it never forces.
+  assert.match(workflow, /git reset --soft origin\/main/, 'the publish does not put the snapshot on top of current main')
+  assert.match(workflow, /gen-transport-set-dates\.mjs/, 'the publish does not regenerate the derived day list it pushes')
+  assert.match(workflow, /which main publishes today/, 'the publish does not refuse to drop a day main already serves')
   const publishStep = workflow.slice(workflow.indexOf('- name: Publish to main'))
   assert.ok(publishStep.length > 0, 'there is no publish step')
   assert.match(publishStep, /git push origin HEAD:main/, 'the publish step does not push to main')
