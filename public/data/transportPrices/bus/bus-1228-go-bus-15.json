@@ -1,0 +1,23 @@
+[
+ {
+  "id": "gobus-47-40-2026-12-28-SuperGoD",
+  "operator": "Go Bus",
+  "origin": "راس سدر",
+  "destination": "دهب",
+  "originAr": "راس سدر",
+  "destinationAr": "دهب",
+  "stopsAr": [
+   "راس سدر",
+   "دهب"
+  ],
+  "serviceClass": "supergod",
+  "earliestDeparture": "08:30",
+  "priceTravelDate": "2026-12-28",
+  "priceFetchedAt": "2026-12-27",
+  "priceFetchedAtIso": "2026-12-27T09:38:01.144Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=47&to=40&tripDate=28/12/2026",
+  "startFrom": 495,
+  "departureCount": 1,
+  "seatsAvailable": 55
+ }
+]
