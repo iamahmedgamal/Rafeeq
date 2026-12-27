@@ -26,6 +26,18 @@ test('a hadith day points at a hadith the bank already holds', () => {
   }
 })
 
+test('a verse day carries the verse itself, not only a reference', () => {
+  const verseDays = calendar.days.filter(day => day.kind === 'ayah')
+  for (const day of verseDays) {
+    assert.ok(Number.isInteger(day.surah) && day.surah >= 1 && day.surah <= 114, `${day.date}: no surah number`)
+    assert.ok(Number.isInteger(day.ayah) && day.ayah >= 1, `${day.date}: no ayah number`)
+    assert.ok(String(day.body || '').trim().length > 5, `${day.date}: no verse text`)
+    assert.match(String(day.body), /[\u0600-\u06FF]/, `${day.date}: the body is not Arabic`)
+    assert.equal(day.verifiedOn, '2026-12-27', `${day.date}: the text has no read date`)
+    assert.ok(String(day.ref).endsWith(`: ${day.ayah}`), `${day.date}: the reference and the stored ayah disagree`)
+  }
+})
+
 test('a verse day names its surah and ayah, and every day has a theme', () => {
   const verseDays = calendar.days.filter(day => day.kind === 'ayah')
   assert.ok(verseDays.length > 200)
