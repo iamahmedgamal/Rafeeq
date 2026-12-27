@@ -24,6 +24,7 @@ export const CARD_FREE_SKINS = Object.freeze({
 export const skinColors = (id, isPro) => (Object.hasOwn(CARD_FREE_SKINS, id) ? CARD_FREE_SKINS[id].colors : isPro && Object.hasOwn(CARD_SKINS, id) ? CARD_SKINS[id].colors : null)
 export const CARD_KINDS = Object.freeze({
   devotional:['دعاء وذكر','Supplication'],
+  hadith:['حديث','Hadith'],
   information:['معلومات وخدمات','Information'],
   family:['أسرة','Family'],
   community:['مجتمع','Community'],
@@ -64,7 +65,8 @@ export function studioCardCopy(template) {
   const signature=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase()
   const body=template.body.trim()
   if(signature(template.title)===signature(body))return {title:'',body}
-  return {title:template.kind==='devotional'?'':template.title,body}
+  // 27 Dec 2026: a hadith card is the saying and its source, like a verse card, so it carries no title either.
+  return {title:template.kind==='devotional'||template.kind==='hadith'?'':template.title,body}
 }
 
 export function cardsStudio(raw) {

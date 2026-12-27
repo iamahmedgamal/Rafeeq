@@ -24,6 +24,7 @@ function ensureQuranFont(sample) {
 }
 const kindColors = {
   devotional:['#092E2D','#176457','#FFF9E9','#D9BC7F'],
+  hadith:['#092E2D','#176457','#FFF9E9','#D9BC7F'],
   information:['#F9FCF9','#D4ECE1','#123F46','#168B78'],
   family:['#FFF9EB','#EDDCC2','#263D37','#85613D'],
   community:['#183A45','#27576A','#F5FBFA','#A9E1D0'],
@@ -116,6 +117,10 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   const kind=studioCardKind(template)
   const [w,h]=CARD_FORMATS[format]||CARD_FORMATS.square
   const devotional=kind==='devotional'
+  // 27 ديسمبر 2026: الحديث نص شرعي على البطاقة، فبياخد نفس الإطار والتمركز وقاعدة سطر المصدر،
+  // بس مش نص قرآني: بيتكتب بخط العلامة مش بالخط القرآني، ومش محتاج الخط القرآني يتحمّل عشان يرسم.
+  const hadith=kind==='hadith'
+  const scripture=devotional||hadith
   // الخط القرآني لازم يكون محمّل قبل ما الكانفس يرسم حرف واحد، وإلا الصورة تطلع بمربعات فاضية.
   if(devotional&&!(await ensureQuranFont(template.body))) return null
   const logo=await officialLogo()
@@ -148,7 +153,7 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   ctx.strokeStyle=surfaceAccent
   ctx.lineWidth=2
   ctx.globalAlpha=.32
-  if(devotional){
+  if(scripture){
     ctx.strokeRect(36,36,w-72,h-72)
     ctx.strokeRect(47,47,w-94,h-94)
     for(const x of [95,w-95]){
@@ -177,7 +182,7 @@ export async function generateStudioCardPng(template, format='square', { skin=''
 
   const copy=studioCardCopy({...template,kind})
   const rtl=textDirection(copy.title||copy.body)==='rtl'
-  const centered=devotional||kind==='family'||kind==='promo'
+  const centered=scripture||kind==='family'||kind==='promo'
   const margin=w*.12
   const textWidth=w-2*margin
   const x=centered?w/2:rtl?w-margin:margin
@@ -189,11 +194,12 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   // قياس أول بالمقاسات الأساسية: النص محتاج قد إيه، عشان الخط يكبر بنسبة الفرق (fit-to-fill).
   const naturalHeading=copy.title?block(ctx,copy.title,textWidth,target,62,700):null
   const naturalGap=naturalHeading?24:0
-  const naturalBody=block(ctx,copy.body,textWidth,target-(naturalHeading?.height||0)-naturalGap,devotional?86:44,devotional?700:500,devotional?quranFont:font)
-  const fill=cardTypeFill({natural:(naturalHeading?.height||0)+naturalGap+naturalBody.height,target,devotional})
+  const bodySize=devotional?86:hadith?68:44
+  const naturalBody=block(ctx,copy.body,textWidth,target-(naturalHeading?.height||0)-naturalGap,bodySize,devotional?700:500,devotional?quranFont:font)
+  const fill=cardTypeFill({natural:(naturalHeading?.height||0)+naturalGap+naturalBody.height,target,devotional:scripture})
   const heading=copy.title?block(ctx,copy.title,textWidth,Math.round(target*.5),Math.round(62*fill),700):null
   const gap=heading?24:0
-  const body=block(ctx,copy.body,textWidth,target-(heading?.height||0)-gap,devotional?86:Math.round(44*fill),devotional?700:500,devotional?quranFont:font)
+  const body=block(ctx,copy.body,textWidth,target-(heading?.height||0)-gap,devotional?86:hadith?bodySize:Math.round(44*fill),devotional?700:500,devotional?quranFont:font)
   const height=(heading?.height||0)+gap+body.height
   // والنص بيتوسّط في المساحة، فالفراغ فوق قد اللي تحت.
   const top=cardTextTop({available,height})
@@ -201,19 +207,19 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   if(heading)drawBlock(ctx,heading,x,top,textWidth)
   drawBlock(ctx,body,x,top+(heading?.height||0)+gap,textWidth)
 
-  const host=!devotional&&template.source?new URL(template.source).hostname:''
+  const host=!scripture&&template.source?new URL(template.source).hostname:''
   const source=template.attribution||(host===SITE_HOST?'':host)
   // The devotional frame runs to 36px from the edge, so the footer as drawn for the other kinds put the logo badge
   // on top of the frame's bottom line: the badge's lower edge landed 2px below it and the card looked cut at the
   // corner. Lifting the footer inside the frame keeps the badge clear of the line without touching the frame itself.
-  const footerLift=devotional?26:0
+  const footerLift=scripture?26:0
   if(source){
-    const sourceSize=cardSourceSize(body.size,devotional)
+    const sourceSize=cardSourceSize(body.size,scripture)
     // The gradient runs start -> end down the card, so the ink is chosen against the colour it will actually sit on.
-    const sourceY=devotional?Math.min(h-134-footerLift,top+height+Math.round(sourceSize*.95)):h-134
+    const sourceY=scripture?Math.min(h-134-footerLift,top+height+Math.round(sourceSize*.95)):h-134
     const t=Math.max(0,Math.min(1,sourceY/h))
     const bgAtSource=`#${hexToRgb(surfaceStart).map((v,i)=>Math.round(v+(hexToRgb(surfaceEnd)[i]-v)*t).toString(16).padStart(2,'0')).join('')}`
-    ctx.fillStyle=devotional?readableSourceInk(bgAtSource,['#FFF9E9','#F4E4BC','#FFFFFF',surfaceInk]):surfaceInk
+    ctx.fillStyle=scripture?readableSourceInk(bgAtSource,['#FFF9E9','#F4E4BC','#FFFFFF',surfaceInk]):surfaceInk
     ctx.direction=textDirection(source)
     ctx.font=`500 ${sourceSize}px ${font}`
     ctx.fillText(toLatinDigits(source),x,sourceY,textWidth)
