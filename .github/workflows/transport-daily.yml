@@ -53,8 +53,12 @@ on:
   # night both dispatches fail to fire. It cannot duplicate a good night: the read skips a day the index already
   # holds unless it is forced (scripts/refresh-transport-prices.mjs), and the commit step exits when nothing changed.
   # It is not a return to trusting the scheduler, and the dispatches stay the primary trigger.
-  schedule:
-    - cron: '45 4 * * *'
+  # PAUSED 27 Dec 2026 after the Go Bus block (every pair answered HTTP 500 from 13:13Z, at 400ms and at 3000ms
+  # spacing alike). Nothing may touch Go Bus until the 06:00Z probe measures whether the block lifted; this cron
+  # fires at 04:45Z, before the probe, and would spend the whole network against a closed door. Restore the line
+  # below once the probe reports, and not before.
+  # schedule:
+  #   - cron: '45 4 * * *'
   workflow_dispatch:
 
 permissions:
