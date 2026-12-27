@@ -100,6 +100,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const [open, setOpen] = useState(false)
   const [view, setView] = useState('chat')
   const [q, setQ] = useState('')
+  const [deleting, setDeleting] = useState(false)
   const [busy, setBusy] = useState(false)
   const [waited, setWaited] = useState(0)
   const [meta, setMeta] = useState(null)
@@ -158,7 +159,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
 
   const ask = async (textOverride, { retry = false } = {}) => {
     const query = maskPrivateQuestion((textOverride ?? q).trim())
-    if (!query || busy) return
+    if (!query || busy || deleting) return
     setQ('')
     const base = retry ? messages.filter(m => !m.error) : [...messages, { role: 'user', text: query }]
     setMessages(base)
@@ -218,24 +219,35 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     persist(myChat, next)
   }
 
-  const startNew = () => { runRef.current += 1; abortRef.current?.abort(); setChatId(newId()); setMessages([welcome]); setView('chat'); setTimeout(() => inputRef.current?.focus(), 50) }
-  const openChat = c => { setChatId(c.id); setMessages([welcome, ...c.messages]); setView('chat') }
+  const startNew = () => { runRef.current += 1; abortRef.current?.abort(); setBusy(false); setChatId(newId()); setMessages([welcome]); setView('chat'); setTimeout(() => inputRef.current?.focus(), 50) }
+  const openChat = c => { runRef.current += 1; abortRef.current?.abort(); setBusy(false); setChatId(c.id); setMessages([welcome, ...c.messages]); setView('chat') }
   const clearHistory = async () => {
-    if (!confirm(isEn ? 'Delete all saved conversations?' : 'تمسح كل المحادثات المحفوظة؟')) return
+    if (busy || deleting || !confirm(isEn ? 'Delete all saved conversations?' : 'تمسح كل المحادثات المحفوظة؟')) return
+    setDeleting(true)
     setNotice('')
     try {
-      const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
-      // A guest's chats live only on this device, so deleting them needs no server round-trip:
-      // requiring a token here left a signed-out user unable to delete their own history at all.
-      if (!tok) { saveChats([]); setChats([]); startNew(); setNotice(isEn ? 'Saved conversations deleted.' : 'اتمسحت المحادثات المحفوظة.'); return }
-      const response = await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
-      if (!response.ok) throw new Error('server')
-      const data=await response.json().catch(()=>null)
-      if (!data?.ok) throw new Error('not-confirmed')
-      saveChats([]); setChats([]); startNew()
+      const user = auth.currentUser
+      if (user) {
+        const tok = await user.getIdToken()
+        if (!tok || user !== auth.currentUser) throw new Error('auth')
+        const response = await fetch(apiUrl('/api/ai'), { method: 'POST', signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS), headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
+        if (!response.ok) throw new Error('server')
+        const data = await response.json()
+        if (data?.ok !== true || user !== auth.currentUser) throw new Error('not-confirmed')
+        // Each explicit request deletes up to 30 rows. Keep the retry control available.
+        if (data.hasMore !== false) {
+          setNotice(isEn ? 'Deletion is incomplete. Select Delete all again to continue.' : 'المسح لسه مخلصش. اضغط «مسح الكل» تاني عشان تكمّل.')
+          return
+        }
+      }
+      localStorage.removeItem(STORE_KEY)
+      if (localStorage.getItem(STORE_KEY) !== null) throw new Error('storage')
+      setChats([]); startNew()
       setNotice(isEn ? 'Saved conversations deleted.' : 'اتمسحت المحادثات المحفوظة.')
     } catch {
-      setNotice(isEn ? 'Could not delete saved conversations. Your local history was kept.' : 'ماقدرتش أمسح المحادثات من السيرفر. سيبت النسخة المحلية زي ما هي.')
+      setNotice(isEn ? 'Could not confirm deletion. Please try again.' : 'ماقدرتش أتأكد إن المحادثات اتمسحت. جرّب تاني.')
+    } finally {
+      setDeleting(false)
     }
   }
   const [reportIdx, setReportIdx] = useState(-1)
@@ -269,15 +281,15 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                 <p className="truncate text-xs text-slate-500 dark:text-slate-400">{busy ? waitLabel(lang, waited, tx) : meta ? (isEn ? `${meta.remaining} of ${meta.limit} smart answers left today` : `فاضل ${meta.remaining} من ${meta.limit} إجابة ذكية النهارده`) : (isEn ? 'Smart assistant' : tx('ai-smart-label'))}</p>
               </div>
               <button type="button" onClick={() => setView(v => (v === 'history' ? 'chat' : 'history'))} className="rf-icon-btn" aria-label={isEn ? 'Conversations' : tx('ai-conversations')}><History size={18} /></button>
-              <button type="button" onClick={startNew} className="rf-icon-btn" aria-label={isEn ? 'New chat' : tx('ai-new-chat')}><Plus size={19} /></button>
+              <button type="button" disabled={deleting} onClick={startNew} className="rf-icon-btn" aria-label={isEn ? 'New chat' : tx('ai-new-chat')}><Plus size={19} /></button>
               <button type="button" onClick={() => setOpen(false)} className="rf-icon-btn" aria-label={isEn ? 'Close' : tx('ai-close')}><X size={19} /></button>
             </header>
 
             {view === 'history' ? (
               <div className="flex-1 overflow-y-auto overscroll-contain">
                 {notice&&<p role="status" className="mx-4 mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{notice}</p>}
-                <div className="flex items-center justify-between px-4 pb-1 pt-4"><p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'Your conversations' : tx('ai-your-chats')}</p>{chats.length > 0 && <button onClick={clearHistory} className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><Trash2 size={13} />{isEn ? 'Delete all' : 'مسح الكل'}</button>}</div>
-                {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : tx('ai-chat'))}</p><p className="mt-0.5 text-xs text-slate-500">{arDateTime(c.updatedAt)} · {c.messages.length} {isEn ? 'messages' : tx('ai-message')}</p></button></li>)}</ul>
+                <div className="flex items-center justify-between px-4 pb-1 pt-4"><p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'Your conversations' : tx('ai-your-chats')}</p>{chats.length > 0 && <button disabled={busy || deleting} onClick={clearHistory} className="inline-flex min-h-11 shrink-0 items-center gap-1 px-2 text-xs font-semibold text-rose-700 disabled:opacity-60 dark:text-rose-300"><Trash2 size={13} />{deleting ? (isEn ? 'Deleting…' : 'بنمسح…') : busy ? (isEn ? 'Waiting for reply…' : 'مستنيين الرد…') : (isEn ? 'Delete all' : 'مسح الكل')}</button>}</div>
+                {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button disabled={deleting} onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : tx('ai-chat'))}</p><p className="mt-0.5 text-xs text-slate-500">{arDateTime(c.updatedAt)} · {c.messages.length} {isEn ? 'messages' : tx('ai-message')}</p></button></li>)}</ul>
                   : <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
                     <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><History size={20}/></span>
                     <p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'No saved conversations yet.' : tx('ai-no-chats')}</p>
@@ -327,7 +339,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                 <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : tx('ai-input-placeholder')} maxLength={400}
                   className="max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-[21px] border border-line bg-paper px-4 py-2.5 text-[14px] leading-6 text-ink outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
-                <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : tx('ai-send')} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
+                <button type="submit" disabled={busy || deleting || !q.trim()} aria-label={isEn ? 'Send' : tx('ai-send')} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
               </form>
               <p className="mt-1.5 text-center text-xs text-slate-500 dark:text-slate-400">{isEn ? "Chats are saved to improve Rafeeq. Don't share ID numbers or private data." : 'المحادثات بتتحفظ لتحسين رفيق. متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
             </div>
