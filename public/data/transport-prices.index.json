@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 518,
-     "total": 518,
+     "rows": 531,
+     "total": 531,
      "origins": [
       {
        "origin": "المطار",
@@ -874,9 +874,9 @@
       {
        "origin": "ستودا",
        "file": "bus-1228-go-bus-03.json",
-       "rows": 2,
+       "rows": 15,
        "operator": "Go Bus",
-       "sha256": "f222645d07e9f177e61e87652e7d1828d87d14ff50256c0ca2908cf7e4b10d11"
+       "sha256": "10c908302ff54d3280fada104a8021caadcc3109ee5d9c4c79f8c4b2f3cc5b82"
       },
       {
        "origin": "جسر السويس",
@@ -1338,7 +1338,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 115,
+     "rows": 128,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -2007,7 +2007,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1133,
+  "total": 1146,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2543,8 +2543,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 518,
-    "total": 518,
+    "rows": 531,
+    "total": 531,
     "origins": [
      {
       "origin": "المطار",
@@ -2850,9 +2850,9 @@
      {
       "origin": "ستودا",
       "file": "bus-1228-go-bus-03.json",
-      "rows": 2,
+      "rows": 15,
       "operator": "Go Bus",
-      "sha256": "f222645d07e9f177e61e87652e7d1828d87d14ff50256c0ca2908cf7e4b10d11"
+      "sha256": "10c908302ff54d3280fada104a8021caadcc3109ee5d9c4c79f8c4b2f3cc5b82"
      },
      {
       "origin": "جسر السويس",
