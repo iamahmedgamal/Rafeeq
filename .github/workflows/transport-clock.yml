@@ -1,0 +1,163 @@
+# The clock the transport pipeline was missing.
+#
+# Why this file exists: nothing in this repository runs on a schedule. `transport-daily.yml` and
+# `transport-open-day.yml` both start with `workflow_dispatch:` only, and the dispatch arrives from a wake that
+# lives outside the repository. On 27 December 2026 that wake delivered the daily read at 09:30Z instead of
+# 03:30Z - six hours late - and until it did, the published index still opened on 27 December while 28 December
+# was simply absent. That is the failure this file removes: a tick inside the repository, every twenty minutes,
+# that starts the work when the work is due.
+#
+# It never reads the sources and never writes the index. It reads the published index, decides whether a day is
+# missing or behind, and starts the existing workflow that knows how to do the work. So:
+#   - nothing about the read, the gate, the merge or the publish changes;
+#   - rolling this back is deleting this one file;
+#   - a late GitHub tick costs at most one tick, because the next tick makes the same decision from the data.
+#
+# The wake that dispatches today stays as a second, independent trigger. Two triggers that both lead to the same
+# idempotent decision are the backstop; one trigger alone is what failed this morning.
+name: transport clock
+
+on:
+  schedule:
+    # Every twenty minutes. GitHub's scheduler can run late; that is exactly why the decision is made from the
+    # published index instead of from the hour: a tick that arrives at 05:10 instead of 04:50 still sees the same
+    # missing day and still starts the same run.
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Start both jobs now, without waiting for the guard to find something missing'
+        type: boolean
+        default: false
+
+permissions:
+  actions: write   # to start transport-daily / transport-open-day
+  contents: read
+
+# One tick at a time. A tick takes seconds, so this never blocks the reads themselves - those keep their own
+# `transport-refresh` lock in the workflows this file starts.
+concurrency:
+  group: transport-clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Decide from the published index
+        id: decide
+        env:
+          FORCE: ${{ inputs.force }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --input-type=module -e '
+          import { appendFileSync } from "node:fs";
+          const FORCE = process.env.FORCE === "true";
+          const INDEX = "https://rafeeq-eg.pages.dev/data/transport-prices.index.json";
+
+          const cairo = (d = new Date()) =>
+            new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+          const addDays = (key, n) => {
+            const [y, m, d] = key.split("-").map(Number);
+            return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+          };
+          const hourZ = new Date().getUTCHours() + new Date().getUTCMinutes() / 60;
+
+          const today = cairo();
+          const travel = addDays(today, 1);          // every read is for tomorrow (ENR only sells a train that still has seats)
+          const buses = (idx) => idx?.meta?.sets?.busesByDate || {};
+          const trains = (idx) => idx?.meta?.sets?.trainsByDate || {};
+          const rows = (rec) => Number(rec?.rows ?? rec?.total ?? 0);
+
+          let idx = null;
+          try {
+            // A cache-buster keeps a CDN copy from deciding whether a day is missing.
+            const r = await fetch(INDEX + "?t=" + Date.now(), { headers: { "cache-control": "no-cache" } });
+            if (r.ok) idx = await r.json();
+          } catch { idx = null; }
+
+          const reasons = [];
+          let startDaily = false;
+          let startOpenDay = false;
+
+          if (FORCE) { startDaily = true; startOpenDay = true; reasons.push("forced"); }
+
+          if (!idx) {
+            reasons.push("the published index could not be read; not starting a read blind");
+          } else {
+            const bus = buses(idx)[travel] || null;
+            const train = trains(idx)[travel] || null;
+            const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
+
+            // 1. The day is not published at all. 02:30Z is not a guess: the four reads in transport-daily's own
+            //    header show the best day (670 rows over 89 origins) coming from a read that started at 02:30Z, and a
+            //    read at 00:35Z returning 532 over 67. Earlier is not better here, it is thinner. 02:30Z plus the
+            //    measured ninety minutes still publishes before 05:00Z, which is before Cairo's morning.
+            if (!published && hourZ >= 2.5) { startDaily = true; reasons.push(`${travel} is not published`); }
+
+            // 2. The day is there but a side is empty: a real read, worth one more attempt.
+            if (published && (!rows(train) || !rows(bus))) { startDaily = true; reasons.push(`${travel} is published with an empty side`); }
+
+            // 3. The bus side is short and the morning window is still open. One retry an hour at most, judged by
+            //    the read own finish time, so a tick every twenty minutes cannot re-read the same day three times.
+            if (published && bus?.complete !== true && hourZ >= 2 && hourZ <= 6.5) {
+              const finished = Date.parse(bus?.readFinishedAt || bus?.fetchedAtIso || bus?.fetchedAt || "") || 0;
+              if (Date.now() - finished > 60 * 60 * 1000) { startDaily = true; reasons.push(`${travel} bus side is short and older than an hour`); }
+            }
+
+            // 4. The day the sections open on is behind the day it is in Cairo. `transport-open-day` rewrites only
+            //    those two scalars, so starting it is cheap and running it twice changes nothing.
+            const opensOn = idx?.meta?.travelDateBuses || "";
+            if (opensOn && opensOn !== today) { startOpenDay = true; reasons.push(`sections open on ${opensOn}, Cairo is ${today}`); }
+
+            // 5. The deadline. At 07:00Z the morning is over; a day that is still missing is a red run, so it is
+            //    visible on the Actions tab the same morning instead of being found by a person opening the app.
+            if (!published && hourZ >= 7) {
+              console.error(`::error::${travel} was still not published at ${new Date().toISOString()}. The clock has been ticking; the read is what failed.`);
+              process.exit(1);
+            }
+          }
+
+          const out = process.env.GITHUB_OUTPUT;
+          const set = (k, v) => appendFileSync(out, `${k}=${v}\n`);
+          set("daily", startDaily ? "true" : "false");
+          set("openday", startOpenDay ? "true" : "false");
+          set("travel", travel);
+          set("today", today);
+          console.log(JSON.stringify({ today, travel, startDaily, startOpenDay, reasons }, null, 2));
+          '
+
+      - name: Is a run already on its way
+        id: busy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          busy() {
+            gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --limit 20 --json status \
+              --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting")] | length'
+          }
+          daily=$(busy transport-daily.yml)
+          openday=$(busy transport-open-day.yml)
+          echo "daily=$daily" >> "$GITHUB_OUTPUT"
+          echo "openday=$openday" >> "$GITHUB_OUTPUT"
+          echo "in flight: transport-daily=$daily transport-open-day=$openday"
+
+      - name: Start the daily read
+        # A read that is already queued or running will publish this day; a second one would only re-read it.
+        if: steps.decide.outputs.daily == 'true' && steps.busy.outputs.daily == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run transport-daily.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Start the open-day rewrite
+        if: steps.decide.outputs.openday == 'true' && steps.busy.outputs.openday == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run transport-open-day.yml --repo "$GITHUB_REPOSITORY" --ref main

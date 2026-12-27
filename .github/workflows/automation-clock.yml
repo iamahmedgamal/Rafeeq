@@ -1,0 +1,128 @@
+# One clock for the jobs that are already written but never run on their own.
+#
+# Every job below exists and is tested; none of them has a caller. They are started by a person pressing a button in
+# the dashboard or by a workflow_dispatch, and the result is the same in all four cases: something the project says it
+# does, that only happens when somebody remembers.
+#
+#   run_deletions   the queue the public deletion page promises runs seven days after the request
+#   data_watchdog   the data audit, which only runs when a build is made
+#   system_health   the settings check, which reports a snapshot from the last build
+#   daily_gold      the daily gold brief
+#   stats_snapshot  the dashboard's summary strip, frozen at whatever the last manual run left there
+#
+# One secret switches the whole file on: CRON_SECRET, which these routes already accept and which the Cloudflare
+# Pages project already holds. Without it every step says so and does nothing - it never reports work it did not do.
+#
+# Each job keeps its own cadence inside the run, so the file is one schedule and five decisions:
+#   deletions      every tick (the route claims each row, so a second call finds nothing due)
+#   watchdog       every six hours
+#   health         every six hours
+#   gold           once a day, 05:00Z
+#   stats          every two hours (the route refuses a rebuild closer than thirty minutes to the last one)
+name: automation clock
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automation-clock
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: What is due this tick
+        id: gate
+        run: |
+          set -euo pipefail
+          node --input-type=module -e '
+          import { appendFileSync } from "node:fs";
+          const now = new Date();
+          const h = now.getUTCHours();
+          const m = now.getUTCMinutes();
+          const forced = process.env.FORCED === "true";
+          const set = (k, v) => appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+          set("deletions", "true");
+          set("watchdog", forced || h % 6 === 0 ? "true" : "false");
+          set("health", forced || h % 6 === 0 ? "true" : "false");
+          set("gold", forced || (h === 5 && m < 30) ? "true" : "false");
+          set("stats", forced || h % 2 === 0 ? "true" : "false");
+          console.log(JSON.stringify({ h, m }));
+          '
+        env:
+          FORCED: ${{ inputs.force }}
+
+      - name: Advance the deletion queue
+        if: steps.gate.outputs.deletions == 'true'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the deletion queue was not advanced"; exit 0; fi
+          code=$(curl --connect-timeout 15 --max-time 300 -sS -o /tmp/del.json -w '%{http_code}' -X POST \
+            https://rafeeq-eg.pages.dev/api/account -H 'content-type: application/json' \
+            -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_deletions"}')
+          cat /tmp/del.json || true; echo "HTTP $code"
+          test "$code" = "200"
+          jq -e '.failed == 0' /tmp/del.json >/dev/null || { echo "::error::a deletion failed and needs a person"; exit 1; }
+
+      - name: Run the data watchdog
+        if: steps.gate.outputs.watchdog == 'true'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the watchdog did not run"; exit 0; fi
+          code=$(curl --connect-timeout 15 --max-time 120 -sS -o /tmp/wd.json -w '%{http_code}' -X POST \
+            https://rafeeq-eg.pages.dev/api/automation -H 'content-type: application/json' \
+            -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_job","jobId":"data_watchdog"}')
+          cat /tmp/wd.json || true; echo "HTTP $code"
+          test "$code" = "200"
+
+      - name: Check the system settings
+        if: steps.gate.outputs.health == 'true'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the health check did not run"; exit 0; fi
+          code=$(curl --connect-timeout 15 --max-time 120 -sS -o /tmp/hl.json -w '%{http_code}' -X POST \
+            https://rafeeq-eg.pages.dev/api/automation -H 'content-type: application/json' \
+            -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_job","jobId":"system_health"}')
+          cat /tmp/hl.json || true; echo "HTTP $code"
+          test "$code" = "200"
+
+      - name: The daily gold brief
+        if: steps.gate.outputs.gold == 'true'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the gold brief was not built"; exit 0; fi
+          code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/gold.json -w '%{http_code}' \
+            "https://rafeeq-eg.pages.dev/api/notify?action=daily_gold" \
+            -H "authorization: Bearer $CRON_SECRET")
+          cat /tmp/gold.json || true; echo "HTTP $code"
+          test "$code" = "200"
+
+      - name: Rebuild the dashboard snapshot
+        if: steps.gate.outputs.stats == 'true'
+        env:
+          SNAPSHOT_SECRET: ${{ secrets.SNAPSHOT_SECRET }}
+        run: |
+          set -euo pipefail
+          # SNAPSHOT_SECRET is the secret the existing manual workflow already uses, so this step needs nothing new.
+          if [ -z "${SNAPSHOT_SECRET:-}" ]; then echo "::warning::no SNAPSHOT_SECRET: the dashboard snapshot was not rebuilt"; exit 0; fi
+          code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/st.json -w '%{http_code}' -X POST \
+            https://rafeeq-eg.pages.dev/api/account -H 'content-type: application/json' \
+            -H "authorization: Bearer $SNAPSHOT_SECRET" -d '{"action":"stats_snapshot"}')
+          cat /tmp/st.json || true; echo "HTTP $code"
+          test "$code" = "200"
+          jq -e '.ok == true and ((.skipped == "recent") or ((.skipped == null) and (.updated | type == "array" and length > 0)))' /tmp/st.json >/dev/null

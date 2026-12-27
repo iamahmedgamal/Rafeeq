@@ -243,23 +243,15 @@ jobs:
         run: node scripts/check-transport-snapshot.mjs --bus-complete --day "${{ steps.dates.outputs.travel }}"
 
       - name: Say it out loud when the run failed
-        # A failed scheduled run notifies nobody by default beyond the repository owner's email, and this job can fail
-        # at 03:00 while everyone is asleep. The issue is the record that the day was lost, with the run that shows why.
+        # A red run is the record, not a public post. This repository is public: an issue opened here is an
+        # announcement to anyone reading it, and Ahmed's rule is that nothing about the project is published on a
+        # failure (27 Dec 2026). The step stays so the reason is in the run's own log, next to the failing step,
+        # and the surfaces that must not lie - the dashboard banner and the "last updated" line in the app - read
+        # the published index and say the day is behind without needing a message from here.
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           day="${{ steps.dates.outputs.travel }}"
           [ -n "$day" ] || day="unknown day"
-          title="transport daily failed for $day"
-          # The body states what the published index holds, not what the run intended: on 23 Dec 2026 a run that stopped
-          # at the merge step announced that 24 December was not published while the day was in the index and being served.
-          git fetch -q origin main || true
-          body="$(node scripts/transport-failure-note.mjs "$day" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
-          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $title" --json number --jq '.[0].number // empty')
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
-          fi
+          echo "::error::transport daily failed for $day. The published index was not touched by this run; the last good snapshot is still what the site and the app serve."
+          node scripts/transport-failure-note.mjs "$day" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true

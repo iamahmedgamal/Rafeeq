@@ -4,7 +4,7 @@ import {CONTENT_KINDS,normalizeAppContent,upsertContentItem,removeContentItem,me
 import {ORPHAN_SECTIONS,orphanForm,orphanItem,orphanSection} from '../src/admin/orphanContentSections.js'
 import {NILE_BUS} from '../src/data/nileBus.js'
 import {VACCINE_EVIDENCE} from '../src/data/vaccineEvidence.js'
-import {HOLIDAYS_2026_REST,HOLIDAYS_2027} from '../src/data/egyptHolidays.js'
+import {HOLIDAYS_UPCOMING} from '../src/data/egyptHolidays.js'
 import {OFFICIAL_SOURCE_DEFAULTS,SOCIAL_PROFILE_DEFAULTS} from '../src/data/publishedAreaDefaults.js'
 import {INDEPENDENCE_TEXT_AR,INDEPENDENCE_TEXT_EN,INDEPENDENCE_SHORT_AR,INDEPENDENCE_SHORT_EN,INDEPENDENCE_CHECK_AR,INDEPENDENCE_CHECK_EN} from '../src/utils/independenceText.js'
 
@@ -14,7 +14,9 @@ import {INDEPENDENCE_TEXT_AR,INDEPENDENCE_TEXT_EN,INDEPENDENCE_SHORT_AR,INDEPEND
 const published=items=>normalizeAppContent(JSON.parse(JSON.stringify({schemaVersion:1,items}))).items
 const write=(kind,rowId,values,source)=>{const section=orphanSection(kind);const form={...orphanForm(section,rowId,[]),...values,...(source||{})};const next=upsertContentItem([],orphanItem(section,rowId,form));return {section,form,next}}
 const BANNER={textAr:INDEPENDENCE_TEXT_AR,textEn:INDEPENDENCE_TEXT_EN,shortAr:INDEPENDENCE_SHORT_AR,shortEn:INDEPENDENCE_SHORT_EN,checkAr:INDEPENDENCE_CHECK_AR,checkEn:INDEPENDENCE_CHECK_EN}
-const HOLIDAYS=[...HOLIDAYS_2026_REST,...HOLIDAYS_2027]
+// 27 Dec 2026: the app reads one list now - the hand-made rows plus the generated 2028-2032 fixed dates - so the
+// section and this test both read HOLIDAYS_UPCOMING instead of the two hand-made tables.
+const HOLIDAYS=HOLIDAYS_UPCOMING
 const NEWS={sourceUrl:'https://www.cairo.gov.eg/ar/pages/nile-bus',sourceDate:'2026-12-01'}
 const DECREE={sourceUrl:'https://www.cabinet.gov.eg/news/holidays',sourceDate:'2026-12-01'}
 const EDA={sourceUrl:'https://www.edaegypt.gov.eg/media/par-rotarix_.pdf',sourceDate:'2026-12-01'}

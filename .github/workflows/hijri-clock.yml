@@ -1,0 +1,93 @@
+# The backstop for the Hijri month file.
+#
+# The announcement watcher itself is a Cloudflare Worker cron (`workers/hijri-watch`, every twenty minutes across
+# the Cairo sighting night). That is one deployment, on one platform, started by hand (`workflow-deploy.yml` is
+# workflow_dispatch only), and nothing checks that it is still running. If it stops, every phone keeps the
+# calculated calendar and the app says «(تقدير)» for every month from then on - correctly labelled, but never the
+# authority's date again. That is the silent failure this file removes.
+#
+# It does two things, in this order:
+#   1. FIXES, when it is allowed to: inside the same sighting window the Worker watches, it asks our own route to
+#      look at Dar al-Ifta. The route is the same one the Worker calls and it enforces its own twenty-minute gap, so
+#      a duplicate look from here costs one request and changes nothing. This step needs CRON_SECRET; with no
+#      secret in the repository it is skipped, and the backstop is the check below.
+#   2. CHECKS the published month file: a month that has not been recorded for over five weeks means the watcher
+#      stopped, and the run goes red so it is seen the same day. Five weeks because a normal month is 29-30 days and
+#      an announcement may land a day or two into it; beyond that there is no innocent explanation.
+#
+# It never writes a date it did not read, and it never touches Cloudflare. Rolling it back is deleting this file.
+name: hijri clock
+
+on:
+  schedule:
+    # Every thirty minutes. Outside the sighting window the only work is one small GET.
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hijri-clock
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ask the route to look, inside the sighting window
+        id: nudge
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          API_BASE: https://rafeeq-eg.pages.dev
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET:-}" ]; then
+            echo "::notice::No CRON_SECRET in this repository: the nudge is skipped, the check below still runs."
+            exit 0
+          fi
+          node --input-type=module -e '
+          const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+          const pick = t => Number((parts.find(p => p.type === t) || {}).value);
+          const minutes = pick("hour") * 60 + pick("minute");
+          // 17:30 to 02:00 Cairo: after maghrib on the sighting night, until a little after midnight.
+          const inside = minutes >= 17 * 60 + 30 || minutes <= 2 * 60;
+          if (!inside) { console.log("outside the sighting window; not asking the authority anything"); process.exit(0); }
+          const r = await fetch(process.env.API_BASE + "/api/account?action=hijri_watch_cron", {
+            method: "POST",
+            headers: { authorization: "Bearer " + process.env.CRON_SECRET, "content-type": "application/json" },
+            body: "{}"
+          });
+          const body = await r.text();
+          console.log("route answered", r.status, body.slice(0, 400));
+          if (!r.ok) { console.error("::error::the hijri route refused the nudge"); process.exit(1); }
+          let parsed = null;
+          try { parsed = JSON.parse(body); } catch { /* a body that is not JSON is answered by the status above */ }
+          if (parsed && parsed.missed) { console.error("::warning::the route reports a night that closed with no statement"); }
+          '
+
+      - name: Check the published month file is still being fed
+        run: |
+          set -euo pipefail
+          node --input-type=module -e '
+          const URL = "https://rafeeq-eg.pages.dev/api/account?action=hijri_months";
+          const r = await fetch(URL + "&t=" + Date.now(), { headers: { accept: "application/json", "cache-control": "no-cache" } });
+          if (!r.ok) { console.error("::error::the published month file did not answer: " + r.status); process.exit(1); }
+          const doc = await r.json();
+          const rows = Array.isArray(doc?.rows) ? doc.rows : [];
+          if (!rows.length) { console.error("::error::the published month file holds no rows at all"); process.exit(1); }
+          const newest = rows.map(x => String(x.start || "")).filter(Boolean).sort().pop();
+          const days = Math.floor((Date.now() - Date.parse(newest + "T00:00:00Z")) / 86400000);
+          const kinds = rows.reduce((acc, x) => { const k = x.sourceKind || "none"; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
+          console.log(JSON.stringify({ rows: rows.length, newest, daysSinceNewest: days, kinds, updatedAt: doc.updatedAt || "" }, null, 2));
+          if (!Number.isFinite(days)) { console.error("::error::no readable start date in the published month file"); process.exit(1); }
+          if (days > 35) {
+            console.error("::error::the newest announced month start is " + days + " days old (" + newest + "). A month has gone by with nothing recorded: the watcher is not feeding the file.");
+            process.exit(1);
+          }
+          '

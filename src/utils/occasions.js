@@ -8,7 +8,7 @@
 //
 // The national (Gregorian) rows are not duplicated: they are the Labour Ministry's list already in
 // data/egyptHolidays.js, read from that one table so the card and the daily line cannot disagree.
-import { HOLIDAYS_2026_REST, HOLIDAYS_2027 } from '../data/egyptHolidays.js'
+import { HOLIDAYS_UPCOMING } from '../data/egyptHolidays.js'
 import { normalizeStartRows } from './hijriEgypt.js'
 
 const DAY = 86400000
@@ -53,7 +53,7 @@ export function occasionsOn(hijriDateStr) {
 // The national occasion on one Gregorian day, or null. `rows` lets the caller pass the published (dashboard-
 // editable) list; with none it reads the bundled one, which is the whole table today.
 export function nationalOccasionOn(dateKey, rows = null) {
-  const list = Array.isArray(rows) ? rows : [...HOLIDAYS_2026_REST, ...HOLIDAYS_2027]
+  const list = Array.isArray(rows) ? rows : HOLIDAYS_UPCOMING
   return list.find(row => row && row.date === dateKey) || null
 }
 

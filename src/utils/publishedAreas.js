@@ -1,6 +1,6 @@
 import { INDEPENDENCE_TEXT_AR, INDEPENDENCE_TEXT_EN, INDEPENDENCE_SHORT_AR, INDEPENDENCE_SHORT_EN, INDEPENDENCE_CHECK_AR, INDEPENDENCE_CHECK_EN } from './independenceText'
 import { NILE_BUS } from '../data/nileBus'
-import { HOLIDAYS_2026_REST, HOLIDAYS_2027, HOLIDAYS_LEFT_OUT } from '../data/egyptHolidays'
+import { HOLIDAYS_UPCOMING, HOLIDAYS_LEFT_OUT } from '../data/egyptHolidays'
 import { VACCINE_EVIDENCE, OPTIONAL_VACCINE_EVIDENCE_KEYS, VACCINE_EVIDENCE_CHECKED_AT } from '../data/vaccineEvidence'
 import { mergeIndependenceOverrides, mergeNileBusOverrides, mergeHolidayOverrides, mergeVaccineEvidenceOverrides, mergeOfficialSourceOverrides, mergeSocialLinkOverrides, normalizeAppContent } from './appContent'
 import { usePublishedConfig } from './publishedConfig'
@@ -13,5 +13,5 @@ export function usePublishedIndependence() {
 export function usePublishedSources() { return mergeOfficialSourceOverrides(OFFICIAL_SOURCE_DEFAULTS, useItems()) }
 export function usePublishedProfiles() { return mergeSocialLinkOverrides(SOCIAL_PROFILE_DEFAULTS, useItems()) }
 export function usePublishedNileBus() { return mergeNileBusOverrides(NILE_BUS, useItems()) }
-export function usePublishedHolidays() { return {holidays:mergeHolidayOverrides([...HOLIDAYS_2026_REST,...HOLIDAYS_2027],useItems()),holidaysLeftOut:HOLIDAYS_LEFT_OUT} }
+export function usePublishedHolidays() { return {holidays:mergeHolidayOverrides(HOLIDAYS_UPCOMING,useItems()),holidaysLeftOut:HOLIDAYS_LEFT_OUT} }
 export function usePublishedVaccineEvidence() { return {vaccineEvidence:mergeVaccineEvidenceOverrides(VACCINE_EVIDENCE,useItems()),vaccineKeys:OPTIONAL_VACCINE_EVIDENCE_KEYS,vaccineCheckedAt:VACCINE_EVIDENCE_CHECKED_AT} }

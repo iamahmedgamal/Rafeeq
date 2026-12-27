@@ -47,6 +47,9 @@ const MACHINE = new Map([
   ['src/data/ctaPrintedRoutes.js', 2],
   ['src/data/dailyCardDeck.js', 1],
   ['src/data/egyptHolidays.js', 8],
+  // 27 Dec 2026: the generated national holidays for 2028-2032 add 42 machine dates in a new file, each row
+  // a date the generator wrote. The hand-made table above it keeps its own count.
+  ['src/data/egyptHolidaysGenerated.js', 42],
   ['src/data/embassyChecks.js', 1],
   ['src/data/enrDatedReads.js', 3],
   ['src/data/enrSampleFares.js', 8],

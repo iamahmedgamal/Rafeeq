@@ -11,11 +11,11 @@
 //   independence banner and the social links are our own copy, and those take no source.
 import {NILE_BUS} from '../data/nileBus.js'
 import {VACCINE_EVIDENCE} from '../data/vaccineEvidence.js'
-import {HOLIDAYS_2026_REST,HOLIDAYS_2027} from '../data/egyptHolidays.js'
+import {HOLIDAYS_UPCOMING} from '../data/egyptHolidays.js'
 import {OFFICIAL_SOURCE_DEFAULTS,SOCIAL_PROFILE_DEFAULTS} from '../data/publishedAreaDefaults.js'
 import {INDEPENDENCE_TEXT_AR,INDEPENDENCE_TEXT_EN,INDEPENDENCE_SHORT_AR,INDEPENDENCE_SHORT_EN,INDEPENDENCE_CHECK_AR,INDEPENDENCE_CHECK_EN} from '../utils/independenceText.js'
 
-const HOLIDAY_ROWS=[...HOLIDAYS_2026_REST,...HOLIDAYS_2027]
+const HOLIDAY_ROWS=HOLIDAYS_UPCOMING
 const sourceSlug=domain=>'os-'+String(domain).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')
 export const ORPHAN_SOURCE_HINTS={officialSource:'رابط الجهة اللي بتأكد الاسم الرسمي.',nileBusRoute:'رابط صحفي أو رسمي يثبت المواعيد.',nileBusNotice:'رابط يثبت الملاحظة.',vaccineEvidenceNote:'لازم يكون من edaegypt.gov.eg.',holidayRow:'لازم يكون من موقع حكومي .gov.eg.'}
 export const ORPHAN_SECTIONS=[
