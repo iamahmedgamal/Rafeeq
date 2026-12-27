@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 585,
-     "total": 585,
+     "rows": 590,
+     "total": 590,
      "origins": [
       {
        "origin": "المطار",
@@ -930,9 +930,9 @@
       {
        "origin": "سفاجا",
        "file": "bus-1228-go-bus-11.json",
-       "rows": 4,
+       "rows": 9,
        "operator": "Go Bus",
-       "sha256": "72df7d526e80cb092d9d5f28ce57ae34cf58fe81a4ecbbb3e02eb9bf51a2d325"
+       "sha256": "ace9befddf59df2d6be13e84d7657f1b3ff4728f0f177227c6732e9e716b874b"
       },
       {
        "origin": "ماونتن فيو 1 (دايره كامب)",
@@ -1352,7 +1352,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 182,
+     "rows": 187,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -2021,7 +2021,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1200,
+  "total": 1205,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2557,8 +2557,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 585,
-    "total": 585,
+    "rows": 590,
+    "total": 590,
     "origins": [
      {
       "origin": "المطار",
@@ -2920,9 +2920,9 @@
      {
       "origin": "سفاجا",
       "file": "bus-1228-go-bus-11.json",
-      "rows": 4,
+      "rows": 9,
       "operator": "Go Bus",
-      "sha256": "72df7d526e80cb092d9d5f28ce57ae34cf58fe81a4ecbbb3e02eb9bf51a2d325"
+      "sha256": "ace9befddf59df2d6be13e84d7657f1b3ff4728f0f177227c6732e9e716b874b"
      },
      {
       "origin": "ماونتن فيو 1 (دايره كامب)",
