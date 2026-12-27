@@ -45,11 +45,16 @@
 name: transport daily
 
 on:
-  # No schedule: this repo's scheduler delivers hours late. The 00:30 UTC run of 23 December 2026 arrived at
-  # 06:24 UTC - five hours and fifty-four minutes late - which put the day's data on the site around 10:00 Cairo,
-  # after people had opened the app. The dispatch is now made on time from outside (a wake at 03:30Z and 22:35Z
-  # that runs this workflow by workflow_dispatch), so a delayed schedule would only add a duplicate run for the
-  # same night. workflow_dispatch stays: it is how the dispatch arrives. The wake fires at 03:30Z and 22:35Z.
+  # The dispatch is the clock: a wake outside this repository runs the workflow by workflow_dispatch at 22:35Z and
+  # 03:30Z, because this repo's scheduler delivers hours late (the 00:30 UTC run of 23 December 2026 arrived at
+  # 06:24 UTC, five hours and fifty-four minutes late, and the day reached the site around 10:00 Cairo).
+  #
+  # 27 Dec 2026 (Ahmed, through main): the app must work without us, so the schedule below is a second belt for the
+  # night both dispatches fail to fire. It cannot duplicate a good night: the read skips a day the index already
+  # holds unless it is forced (scripts/refresh-transport-prices.mjs), and the commit step exits when nothing changed.
+  # It is not a return to trusting the scheduler, and the dispatches stay the primary trigger.
+  schedule:
+    - cron: '45 4 * * *'
   workflow_dispatch:
 
 permissions:

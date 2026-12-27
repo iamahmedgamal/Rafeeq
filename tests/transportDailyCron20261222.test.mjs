@@ -10,13 +10,19 @@ const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 const daily = read('.github/workflows/transport-daily.yml')
 const steps = daily.split('\n').filter(line => !line.trim().startsWith('#')).join('\n')
 
-test('the night job runs by hand, on time, and not on a clock this repo cannot keep', () => {
-  // 23 Dec 2026: the schedule that this test used to require delivered its 00:30 UTC run at 06:24 UTC - five hours and
+test('the night job runs by dispatch, and keeps a belt behind it', () => {
+  // 23 Dec 2026: the schedule this test used to require delivered its 00:30 UTC run at 06:24 UTC - five hours and
   // fifty-four minutes late - so the day's data landed around 10:00 Cairo, after people had opened the app. The
-  // dispatch is now made on time from outside (a wake at 00:35Z that calls this workflow), and a delayed schedule would
-  // only add a second run for the same night. So: dispatch only, and no other trigger.
-  assert.doesNotMatch(daily, /^\s{2}schedule:/m, 'a schedule is back on a workflow this repo dispatches on time')
-  assert.match(daily, /workflow_dispatch:/, 'nothing can start it')
+  // dispatch is made on time from outside (wakes at 22:35Z and 03:30Z that call this workflow), and for a year that
+  // was the only trigger: a schedule would have added a second run for the same night.
+  //
+  // 27 Dec 2026 (Ahmed, through main): the app has to work without us. A schedule is back, deliberately, as a belt
+  // behind the dispatches rather than as the clock: it fires at 04:45Z, after the 03:30Z dispatch would have finished,
+  // and a night that was already dispatched cannot be read twice because the read skips a day the index already holds
+  // unless it is forced. What this test still forbids is a trigger nobody asked for.
+  assert.match(daily, /^\s{2}schedule:/m, 'the belt behind the dispatch is gone')
+  assert.match(daily, /cron: '45 4 \* \* \*'/, 'the belt does not fire after the dispatch window')
+  assert.match(daily, /workflow_dispatch:/, 'nothing can start it by hand')
   assert.doesNotMatch(daily, /^\s{2}(push|pull_request|release):/m, 'it also fires on an event nobody asked for')
 })
 
