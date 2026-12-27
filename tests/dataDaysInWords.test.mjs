@@ -107,7 +107,10 @@ const MACHINE = new Map([
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
   ['src/data/serviceRequestCases.js', 58],
   ['src/data/serviceResearch.js', 218],
-  ['src/data/services.js', 279],
+  // 27 Dec 2026: every fee row with no price now carries `sourceCheckedAt` — the day its page was read — and the
+  // national ID card carries two channel lists whose rows carry `sourceDate`: 279 -> 354. These are machine dates on
+  // evidence, not reader text; the reader-text backlog above is unchanged.
+  ['src/data/services.js', 354],
   ['src/data/serviceSourceMap.js', 109],
   ['src/data/superjetSample.js', 1],
   ['src/data/superjetSample24.js', 2],
