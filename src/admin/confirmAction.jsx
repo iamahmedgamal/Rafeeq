@@ -13,19 +13,13 @@
 import { useEffect, useState } from 'react'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import { adminDir } from './adminI18n.js'
-import { registerConfirmHost } from './confirmHost'
+import { mountConfirmHost } from './confirmHost'
 
 export { confirmAction } from './confirmHost'
 
 export function ConfirmActionHost({ lang = 'ar' }) {
   const [pending, setPending] = useState(null)
-  useEffect(() => registerConfirmHost(options => new Promise(resolve => setPending({ options, resolve }))), [])
-  const settle = answer => {
-    setPending(current => {
-      if (current) current.resolve(answer)
-      return null
-    })
-  }
+  useEffect(() => mountConfirmHost(setPending), [])
   const options = pending?.options || {}
   return (
     <ConfirmModal
@@ -37,8 +31,8 @@ export function ConfirmActionHost({ lang = 'ar' }) {
       confirmText={options.confirmText}
       cancelText={options.cancelText}
       danger={options.danger}
-      onConfirm={() => settle(true)}
-      onCancel={() => settle(false)}
+      onConfirm={() => pending?.settle(true)}
+      onCancel={() => pending?.settle(false)}
     />
   )
 }
