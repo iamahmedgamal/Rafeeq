@@ -361,17 +361,42 @@ const FLUSH_EVERY = 300;
 // A set holding less than this share of the widest day is a partial read, and nothing opens on it by default.
 const COMPLETE_SHARE = DAY_COMPLETE_SHARE;
 
-/** One HTTP GET. Returns {ok, status, json}. A refusal is reported, never retried. */
-async function getJson(url, tokenEnv) {
+// A network failure is asked again; a refusal is not. 27 Dec 2026: one network blip on the Go Bus network call (one
+// attempt, 25s timeout, no retry) took the whole operator out of the day - `gobus network: no usable answer (HTTP 0)` -
+// and the day was published without it, because a day with no earlier snapshot has no floor to fall under.
+const NETWORK_ATTEMPTS = 3;
+const NETWORK_BACKOFF_MS = 1_000;
+
+/**
+ * One HTTP GET. Returns {ok, status, json}. A refusal is reported, never retried; a network failure (fetch threw,
+ * timed out, or the body was not JSON) is asked up to NETWORK_ATTEMPTS times with a doubling wait between them.
+ * A dead network therefore costs at most three attempts per URL, and the source-level calls fail before any pair loop
+ * starts, so a run cannot crawl through thousands of pairs on a network that is gone.
+ */
+export async function getJson(url, tokenEnv, options = {}) {
+  const attempts = Number(options.attempts) > 0 ? Number(options.attempts) : NETWORK_ATTEMPTS;
+  const backoffMs = Number.isFinite(Number(options.backoffMs)) ? Number(options.backoffMs) : NETWORK_BACKOFF_MS;
   const headers = { Accept: "application/json", "User-Agent": "RafeeqSnapshot/1.0 (+transport prices)" };
   if (tokenEnv && process.env[tokenEnv]) headers.Authorization = `Bearer ${process.env[tokenEnv]}`;
-  try {
-    const res = await fetch(url, { headers, signal: AbortSignal.timeout(25_000) });
+  let last = { ok: false, status: 0, json: null };
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let res;
+    try {
+      res = await fetch(url, { headers, signal: AbortSignal.timeout(25_000) });
+    } catch (err) {
+      last = { ok: false, status: 0, json: null, error: String(err && err.message ? err.message : err) };
+      if (attempt < attempts && backoffMs > 0) await sleep(backoffMs * 2 ** (attempt - 1));
+      continue;
+    }
     if (!res.ok) return { ok: false, status: res.status, json: null };
-    return { ok: true, status: res.status, json: await res.json() };
-  } catch (err) {
-    return { ok: false, status: 0, json: null, error: String(err && err.message ? err.message : err) };
+    try {
+      return { ok: true, status: res.status, json: await res.json() };
+    } catch (err) {
+      last = { ok: false, status: 0, json: null, error: String(err && err.message ? err.message : err) };
+      if (attempt < attempts && backoffMs > 0) await sleep(backoffMs * 2 ** (attempt - 1));
+    }
   }
+  return last;
 }
 
 class Refused extends Error {}
