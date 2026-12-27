@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 590,
-     "total": 590,
+     "rows": 595,
+     "total": 595,
      "origins": [
       {
        "origin": "المطار",
@@ -1017,6 +1017,13 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "cb1c24c1c903aee278b2fc71b1dbe214cae7c3ad89aed989f8c1e4f8c775cf87"
+      },
+      {
+       "origin": "اسيوط الهلالي",
+       "file": "bus-1228-go-bus-24.json",
+       "rows": 5,
+       "operator": "Go Bus",
+       "sha256": "f45fbe2f369ba82ca1b8c0d257f25bf9f809b818f8677ef130127c2ec2b0e382"
       }
      ]
     }
@@ -1352,7 +1359,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 187,
+     "rows": 192,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -2021,7 +2028,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1205,
+  "total": 1210,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2557,8 +2564,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 590,
-    "total": 590,
+    "rows": 595,
+    "total": 595,
     "origins": [
      {
       "origin": "المطار",
@@ -3007,6 +3014,13 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "cb1c24c1c903aee278b2fc71b1dbe214cae7c3ad89aed989f8c1e4f8c775cf87"
+     },
+     {
+      "origin": "اسيوط الهلالي",
+      "file": "bus-1228-go-bus-24.json",
+      "rows": 5,
+      "operator": "Go Bus",
+      "sha256": "f45fbe2f369ba82ca1b8c0d257f25bf9f809b818f8677ef130127c2ec2b0e382"
      }
     ]
    }
