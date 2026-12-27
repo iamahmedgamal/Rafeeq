@@ -1,8 +1,7 @@
 // Home + profile English dictionary (Ahmed, 17 Dec 2026), keyed by the Arabic source string;
 // templates use {name} placeholders filled by homeProfileText after lookup. An untranslated
 // string stays visibly Arabic and fails the coverage test. Native mirror: i18n/HomeProfileChrome.kt.
-// Entries: 701 (synced with the native dictionary 18 Dec 2026; the tomorrow spelling is
-// unified as «غدًا», so that one key differs from native until the native lane renames it).
+// Entries: 741 including the three home reorder controls, 27 Dec 2026.
 export const EN_HOME_PROFILE = {
   "الرئيسية": "Home",
   "شعار رفيق": "Rafeeq logo",
