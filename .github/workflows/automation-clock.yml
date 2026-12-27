@@ -40,6 +40,8 @@ jobs:
     steps:
       - name: What is due this tick
         id: gate
+        env:
+          FORCED: ${{ inputs.force }}
         run: |
           set -euo pipefail
           node --input-type=module -e '
@@ -56,8 +58,13 @@ jobs:
           set("stats", forced || h % 2 === 0 ? "true" : "false");
           console.log(JSON.stringify({ h, m }));
           '
-        env:
-          FORCED: ${{ inputs.force }}
+
+      # The card bank's health (main, 27 Dec 2026): does every day ahead have a card whose words we hold? The bank
+      # was rebuilt for a full year, so the question is coverage, and a day inside the year with no row - or a verse
+      # with no text, or a hadith number the verified bank does not hold - is a real gap. A day before the bank's
+      # year is the bundled deck's job and the report says so instead of counting it.
+      - name: Card bank health
+        run: node scripts/check-card-bank.mjs
 
       - name: Advance the deletion queue
         if: steps.gate.outputs.deletions == 'true'
