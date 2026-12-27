@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 531,
-     "total": 531,
+     "rows": 563,
+     "total": 563,
      "origins": [
       {
        "origin": "المطار",
@@ -888,16 +888,16 @@
       {
        "origin": "مدينتي",
        "file": "bus-1228-go-bus-05.json",
-       "rows": 2,
+       "rows": 4,
        "operator": "Go Bus",
-       "sha256": "9b0a692c4a5b4b7b21297c01025e10d3d843f960f303ce4066080e777b211ca1"
+       "sha256": "a1ed13967259133d954f23b0b2d1211f3f70e6f1cafe30e40d5ddfd429a38533"
       },
       {
        "origin": "السادس من اكتوبر",
        "file": "bus-1228-go-bus-06.json",
-       "rows": 9,
+       "rows": 14,
        "operator": "Go Bus",
-       "sha256": "40490ae8d15214ce2219c0dda651ebb247b551390f9660cc137f280a2b7188e4"
+       "sha256": "d0c25083a35a23ee33fd08961327dae4c81b111cb6417b66f7e8475153ab14b2"
       },
       {
        "origin": "محطة جوباص شرم",
@@ -1003,6 +1003,13 @@
        "rows": 6,
        "operator": "Go Bus",
        "sha256": "88ad0639350458e4afc3e00b086870e9a6b41e2a1941e9876e327e5abe6b8d68"
+      },
+      {
+       "origin": "الغردقة",
+       "file": "bus-1228-go-bus-22.json",
+       "rows": 25,
+       "operator": "Go Bus",
+       "sha256": "4184e299098ae2b772eb25b7e998fc85747d826969ed1b54d07819b6f6cd0661"
       }
      ]
     }
@@ -1338,7 +1345,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 128,
+     "rows": 160,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -2007,7 +2014,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1146,
+  "total": 1178,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2543,8 +2550,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 531,
-    "total": 531,
+    "rows": 563,
+    "total": 563,
     "origins": [
      {
       "origin": "المطار",
@@ -2864,16 +2871,16 @@
      {
       "origin": "مدينتي",
       "file": "bus-1228-go-bus-05.json",
-      "rows": 2,
+      "rows": 4,
       "operator": "Go Bus",
-      "sha256": "9b0a692c4a5b4b7b21297c01025e10d3d843f960f303ce4066080e777b211ca1"
+      "sha256": "a1ed13967259133d954f23b0b2d1211f3f70e6f1cafe30e40d5ddfd429a38533"
      },
      {
       "origin": "السادس من اكتوبر",
       "file": "bus-1228-go-bus-06.json",
-      "rows": 9,
+      "rows": 14,
       "operator": "Go Bus",
-      "sha256": "40490ae8d15214ce2219c0dda651ebb247b551390f9660cc137f280a2b7188e4"
+      "sha256": "d0c25083a35a23ee33fd08961327dae4c81b111cb6417b66f7e8475153ab14b2"
      },
      {
       "origin": "محطة جوباص شرم",
@@ -2979,6 +2986,13 @@
       "rows": 6,
       "operator": "Go Bus",
       "sha256": "88ad0639350458e4afc3e00b086870e9a6b41e2a1941e9876e327e5abe6b8d68"
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1228-go-bus-22.json",
+      "rows": 25,
+      "operator": "Go Bus",
+      "sha256": "4184e299098ae2b772eb25b7e998fc85747d826969ed1b54d07819b6f6cd0661"
      }
     ]
    }
