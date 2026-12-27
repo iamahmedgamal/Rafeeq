@@ -80,6 +80,17 @@ export function missingSuggestion({ uid = '', question = '', answer = '', search
   }
 }
 
+export function suggestionCreatedAtMs(row) {
+  const value = row?.createdAt
+  if (value?.toDate) return value.toDate().getTime()
+  // Rows written before the server transform carry an ISO string; a few carry epoch milliseconds. A defence, not a
+  // second source of truth: the write path stamps a server timestamp, and the four old rows still need moving.
+  if (typeof value === 'string') { const at = Date.parse(value); return Number.isFinite(at) ? at : 0 }
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0
+  if (value?.seconds) return value.seconds * 1000
+  return 0
+}
+
 export const SUGGESTION_STATUSES = Object.freeze({ pending: 'مستني المراجعة', accepted: 'مقبول', rejected: 'مرفوض', discarded: 'مشطوب' })
 
 export const REJECT_REASONS = Object.freeze({
