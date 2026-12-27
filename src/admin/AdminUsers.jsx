@@ -53,7 +53,7 @@ const byLastSeen = (a, b) => {
   return right - left
 }
 
-export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging, lang='ar' }) {
+export default function AdminUsers({ canReadSubscriptions = false, d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging, lang='ar' }) {
   const at=(ar,vars)=>adminText(lang,ar,vars)
   const metricNow = useMetricClock()
   const [q, setQ] = useUiState('users.q', '')
@@ -78,10 +78,10 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const subs = useMemo(() => new Map((d.subs || []).map(s => [s.uid, s])), [d.subs])
   // A person's records are looked up by id for the people on screen. Until that lookup answered for a row, the row
   // says unread; «no record» is printed only when the server answered and there is none.
-  const recordsRead = useMemo(() => new Set(d.recordUids || []), [d.recordUids])
+  const recordsRead = useMemo(() => new Set(canReadSubscriptions ? d.recordUids || [] : []), [d.recordUids, canReadSubscriptions])
   const rows = useMemo(() => (d.users || []).map(u => {
     const cp = profiles.get(u.uid) || {}
-    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, recordsRead: recordsRead.has(u.uid), pro: computeSubscriptionStatus(subs.get(u.uid)), points: cp.points==null||!Number.isFinite(Number(cp.points))?null:Number(cp.points), referrals: cp.referralsCount==null||!Number.isFinite(Number(cp.referralsCount))?null:Number(cp.referralsCount), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
+    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: recordsRead.has(u.uid) ? subs.get(u.uid) || null : null, recordsRead: recordsRead.has(u.uid), pro: computeSubscriptionStatus(recordsRead.has(u.uid) ? subs.get(u.uid) : null), points: cp.points==null||!Number.isFinite(Number(cp.points))?null:Number(cp.points), referrals: cp.referralsCount==null||!Number.isFinite(Number(cp.referralsCount))?null:Number(cp.referralsCount), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
   }).sort(byLastSeen), [d.users, profiles, subs, recordsRead])
 
   const usersPage = (pageInfo && pageInfo('users')) || {}

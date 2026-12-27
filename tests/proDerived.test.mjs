@@ -15,7 +15,7 @@ test('no dashboard screen decides Pro from the stored profile flag', () => {
   // a stored flag that disagrees with the record is reported, not silently trusted
   assert.match(admin, /const user360FlagStale=Boolean\(/)
   // the users table, its Pro filter and its Pro count all read the subscription
-  assert.match(users, /pro: computeSubscriptionStatus\(subs\.get\(u\.uid\)\)/)
+  assert.match(users, /pro: computeSubscriptionStatus\(recordsRead\.has\(u\.uid\) \? subs\.get\(u\.uid\) : null\)/)
   assert.match(users, /seg === 'pro' && !r\.pro\.isPro/)
   assert.match(users, /اشتراكات Pro فعّالة/)
   assert.match(users, /Number\.isFinite\(d\.st\?\.subsCount\) \? d\.st\.subsCount : null/,'the users tab prints the same server count as the overview, not a count of the page')
