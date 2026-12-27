@@ -14,3 +14,26 @@ export function confirmAction(options) {
   // No host mounted (a screen rendered outside the admin shell): ask the browser rather than skip the confirmation.
   return Promise.resolve(typeof window !== 'undefined' && typeof window.confirm === 'function' && window.confirm(opts.message || '') === true)
 }
+
+// Keep the visible question authoritative. Never transfer a click to another operation.
+export function mountConfirmHost(render) {
+  let pending = null
+  const unregister = registerConfirmHost(options => new Promise(resolve => {
+    if (pending) { resolve(false); return }
+    const question = {
+      options,
+      settle(answer) {
+        if (pending !== question) return
+        pending = null
+        resolve(answer === true)
+        render(null)
+      }
+    }
+    pending = question
+    render(question)
+  }))
+  return () => {
+    unregister()
+    pending?.settle(false)
+  }
+}

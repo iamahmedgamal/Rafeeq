@@ -111,9 +111,9 @@ export function logDownloadClick(version) {
     // A click with no version cannot be tied to a release, and the counter only counts releases: nothing is written.
     if (!v) return
     // Once per browser per version, across sessions: a person who clicks twice intended one download.
-    if (!downloadOnce(globalThis.localStorage, v)) return
     const uid = auth.currentUser?.uid
     if (!uid) return
+    if (!downloadOnce(globalThis.localStorage, v)) return
     const meta = eventMeta({ storage: globalThis.localStorage, userAgent: globalThis.navigator?.userAgent })
     // The id is fixed by the account and the version, so the same click from a second tab or a retry lands on the
     // same row instead of adding a second one (firestore.rules accepts no other id).
@@ -354,7 +354,7 @@ export default function SiteLanding() {
             <span className="rs-nav-download">
               <DownloadLink {...download} />
             </span>
-            <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle" aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
+            <button type="button" aria-label={tx('القائمة', 'Menu')} ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle" aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
           </div>
         </div>
         <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="rs-mobile-nav">
@@ -439,7 +439,7 @@ export default function SiteLanding() {
             <p className="rs-lead">{tx('اسحب يمين وشمال وشوف الشاشات الأساسية قبل ما تنزّل.', 'Swipe through the main screens before you download.')}</p>
           </header>
         </div>
-        <div className="rs-gallery" role="list" aria-label={tx('شاشات التطبيق', 'App screens')}>
+        <div className="rs-gallery" tabIndex={0} role="list" aria-label={tx('شاشات التطبيق', 'App screens')}>
           {SCREENS.map(([src, label]) => (
             <figure className="rs-gallery-item rs-reveal" role="listitem" key={src}>
               <Phone src={src} alt={label} />
@@ -479,8 +479,8 @@ export default function SiteLanding() {
           <div className="rs-faq">
             {FAQ.map(([q, a], i) => (
               <div key={i+q} className="rs-faq-item rs-reveal">
-                <button onClick={() => setFaq(open => open.includes(i) ? [] : [i])} aria-expanded={faq.includes(i)} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
-                <p id={`faq-answer-${i}`} hidden={!faq.includes(i)} className="rs-faq-a">{a}</p>
+                <button onClick={() => setFaq(open => open.includes(q) ? [] : [q])} aria-expanded={faq.includes(q)} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
+                <p id={`faq-answer-${i}`} hidden={!faq.includes(q)} className="rs-faq-a">{a}</p>
               </div>))}
           </div>
         </div>

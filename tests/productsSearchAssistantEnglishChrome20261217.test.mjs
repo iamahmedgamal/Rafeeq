@@ -232,6 +232,11 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
   // key is named (23 Dec 2026).
   // The boycott guide's own rows: the app shows the verdict, not the guide's explanatory lines (23 Dec 2026).
   const WEB_ONLY_GUIDE = new Set([
+    // Web keeps local history until the final server page. Native clears the device first.
+    'المسح لسه مخلصش. اضغط «مسح الكل» تاني عشان تكمّل.',
+    'ماقدرتش أتأكد إن المحادثات اتمسحت. جرّب تاني.',
+    'بنمسح…',
+    'مستنيين الرد…',
     'تصنيف غير مؤكد',
     'عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ',
     'مش في قائمة المقاطعة — غير مؤكد {count}',

@@ -8,7 +8,11 @@ const ARABIC = /[\u0600-\u06FF]/
 test('home+profile dictionary complete and clean', () => {
   // 701 -> 738: the 21 Dec English pass translated 37 more home/profile strings (App.jsx, Goals.jsx, the report
   // card). The pin moves with the work, so a later silent shrink is still red.
-  assert.equal(Object.keys(EN_HOME_PROFILE).length, 738)
+  // Three new home controls: explicit reorder entry, selection and destination guidance.
+  assert.equal(Object.keys(EN_HOME_PROFILE).length, 741)
+  assert.equal(homeProfileText('en', 'رتّب'), 'Reorder')
+  assert.equal(homeProfileText('en', 'اختار قسم، وبعدها اضغط على مكانه الجديد. أو اضغط مطوّل واسحبه.'), 'Tap a section, then its new position. You can also hold and drag.')
+  assert.equal(homeProfileText('en', 'اضغط على المكان الجديد، أو على نفس القسم عشان تلغي.'), 'Tap the new position, or tap the same section to cancel.')
   for (const [ar, en] of Object.entries(EN_HOME_PROFILE)) {
     assert.ok(!ARABIC.test(en), `Arabic leaked into English value for: ${ar}`)
     assert.ok(en.trim(), `empty English for: ${ar}`)

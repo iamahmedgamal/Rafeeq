@@ -1,8 +1,7 @@
 // Home + profile English dictionary (Ahmed, 17 Dec 2026), keyed by the Arabic source string;
 // templates use {name} placeholders filled by homeProfileText after lookup. An untranslated
 // string stays visibly Arabic and fails the coverage test. Native mirror: i18n/HomeProfileChrome.kt.
-// Entries: 701 (synced with the native dictionary 18 Dec 2026; the tomorrow spelling is
-// unified as «غدًا», so that one key differs from native until the native lane renames it).
+// Entries: 741 including the three home reorder controls, 27 Dec 2026.
 export const EN_HOME_PROFILE = {
   "الرئيسية": "Home",
   "شعار رفيق": "Rafeeq logo",
@@ -69,6 +68,9 @@ export const EN_HOME_PROFILE = {
   "عملات ودهب وتأشيرات وسفارات": "Currencies, gold, visas and embassies",
   "وفّر لهدفك وتابع تقدّمك": "Save for your goal and track your progress",
   "النجدة": "Emergency help",
+  "رتّب": "Reorder",
+  "اختار قسم، وبعدها اضغط على مكانه الجديد. أو اضغط مطوّل واسحبه.": "Tap a section, then its new position. You can also hold and drag.",
+  "اضغط على المكان الجديد، أو على نفس القسم عشان تلغي.": "Tap the new position, or tap the same section to cancel.",
   "ترتيبي": "My order",
   "أقسام رفيق": "Rafeeq sections",
   "موقعك الحالي": "Your current location",

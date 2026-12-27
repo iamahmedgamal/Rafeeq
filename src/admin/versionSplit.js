@@ -46,12 +46,17 @@ export function versionSplit(userCounts, topN = 6, publishedTags = null, publish
   }
   const ordered = [...merged.entries()].map(([name, value]) => ({ label: name, value })).sort((a, b) => b.value - a.value)
   const top = ordered.slice(0, topN)
-  const named = top.reduce((a, r) => a + r.value, 0)
+  // The explanation refers to this row by name, even when its count is small.
+  const hiddenUnknown = ordered.slice(topN).find(row => row.label === UNKNOWN_VERSION_LABEL)
+  if (hiddenUnknown) top.push(hiddenUnknown)
+  const visible = top.reduce((a, r) => a + r.value, 0)
+  const named = ordered.reduce((sum, row) => sum + row.value, 0)
+  const unknown = merged.get(UNKNOWN_VERSION_LABEL) || 0
   const read = Number.isFinite(userCounts?.withVer)
   const withVer = read ? userCounts.withVer : named
   // The denominator can never be smaller than what the card lists above it.
   const denom = Math.max(withVer, named)
-  const rest = denom - named
+  const rest = denom - visible
   // The numerator for the «older than» sentence: every record in the merged list whose label is a real version below
   // the published one. Unknown labels answer null to isOlderThan and are left out, so the sentence and the row that
   // explains them cannot contradict each other.
@@ -65,6 +70,8 @@ export function versionSplit(userCounts, topN = 6, publishedTags = null, publish
     items: rest > 0 ? [...top, { label: 'غير ذلك', value: rest }] : top,
     denom,
     named,
+    unknown,
+    unclassified: denom - named,
     withVer: read ? withVer : null,
     gap: read ? Math.max(0, named - withVer) : 0,
     read

@@ -13,9 +13,9 @@ const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
 
 test('the landing FAQ keeps one answer open, not a set', () => {
   assert.match(landing, /const \[faq, setFaq\] = useState\(\[\]\)/, 'the FAQ starts closed rather than with two answers open')
-  assert.match(landing, /onClick=\{\(\) => setFaq\(open => open\.includes\(i\) \? \[\] : \[i\]\)\}/,
+  assert.match(landing, /onClick=\{\(\) => setFaq\(open => open\.includes\((i|q)\) \? \[\] : \[\1\]\)\}/,
     'opening an answer replaces whatever was open: one at a time')
-  assert.doesNotMatch(landing, /setFaq\(open => open\.includes\(i\) \? open\.filter/, 'no multi-open toggle left behind')
+  assert.doesNotMatch(landing, /setFaq\(open => open\.includes\(\w+\) \? open\.filter/, 'no multi-open toggle left behind')
 })
 
 test('the dashboard title sits on its own full-width line under the icons on narrow screens', () => {

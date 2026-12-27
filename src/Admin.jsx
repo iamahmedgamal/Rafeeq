@@ -12,7 +12,7 @@ import { readQueueIntent, clearQueueIntent, consumeReadIntent } from './admin/qu
 import { arDateTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
-import {adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
+import {adminSourcesForTab,selectAdminReaders,mayReadTab,replaceRecordChunk} from './admin/readBudget'
 import {overviewSourceOutcome,overviewQuotaStatus,recordOverviewQuota,purgeLegacyOverviewEvents} from './admin/overviewQuota.js'
 import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
 import {computeSubscriptionStatus} from './utils/proLogic.js'
@@ -303,9 +303,17 @@ function AdminSession({s}){
   // people, looked up by id. They used to be the first 50 documents of each collection, which are not the people on
   // the screen: a user whose subscription sat outside that page was printed as «مفيش سجل اشتراك». A uid is only marked
   // as read after its records came back, so «no record» means the server answered and there is none.
+  // The four sections that read a page of documents on a cold open. Keep this in step with TAB_SOURCES in
+  // admin/readBudget.js: a section added there with more than the settings doc belongs here too, and a section
+  // that reads only settings must not be gated. tests/adminReadGateScope.test.mjs fails if they drift.
+  const GATED_TABS=new Set(['users','ai','referrals','releases'])
+  const OPENED_KEY='admin_opened_tabs:'+JSON.stringify([user?.uid,role,s.perms])
+  const [openedTabs,setOpenedTabs]=useState(()=>{try{return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))}catch{return new Set()}})
+  const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);try{sessionStorage.setItem(OPENED_KEY,JSON.stringify([...next]))}catch{};return next})
+  const tabReady=mayReadTab(selectedTab,GATED_TABS,openedTabs)
   const recordBusy=useRef(false)
   const readUserRecords=async()=>{
-    if(recordBusy.current)return
+    if(!tabReady||recordBusy.current||!overviewQuotaStatus(overviewQuota.current).ok)return
     const known=new Set(dataSnapshot.current.recordUids||[])
     const need=[...new Set((dataSnapshot.current.users||[]).map(u=>u.uid).filter(uid=>uid&&!known.has(uid)))]
     if(!need.length)return
@@ -318,9 +326,8 @@ function AdminSession({s}){
           // A member without the payments permission cannot read a subscription, so the Pro column stays empty for them
           // instead of asking a question the rules refuse.
           const [p,subSnap]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),can(s,'payments')?getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk))):Promise.resolve({docs:[]})])
-          const byUid=(rows,fresh)=>[...new Map([...(rows||[]),...fresh].map(row=>[row.uid,row])).values()]
           const prev=dataSnapshot.current
-          dataSnapshot.current={...prev,cProfs:byUid(prev.cProfs,p.docs.map(x=>({uid:x.id,...x.data()}))),subs:byUid(prev.subs,subSnap.docs.map(x=>({uid:x.id,...x.data()}))),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
+          dataSnapshot.current={...prev,cProfs:replaceRecordChunk(prev.cProfs,chunk,p.docs),subs:replaceRecordChunk(prev.subs,chunk,subSnap.docs),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
           answered+=1
           setD(dataSnapshot.current)
         }catch(e){
@@ -343,7 +350,7 @@ function AdminSession({s}){
     }
   }
   dataSnapshot.current=d
-  useEffect(()=>{if(selectedTab==='users'&&d.usersLoaded)void readUserRecords()},[selectedTab,d.users,d.usersLoaded]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(()=>{if(selectedTab==='users'&&d.usersLoaded)void readUserRecords()},[selectedTab,d.users,d.usersLoaded,tabReady]) // eslint-disable-line react-hooks/exhaustive-deps
   // «تحديث» re-reads the people and then their records, so the records are marked unread first.
   const reloadUsers=()=>{dataSnapshot.current={...dataSnapshot.current,recordUids:[],recordsError:''};return loadStatic(false,['users','usersTotal','subsCount'])}
   const [settingsReady,setSettingsReady]=useState(false)
@@ -819,9 +826,9 @@ function AdminSession({s}){
 
   useEffect(()=>()=>{loadRevision.current++;queuedLoad.current=[]},[])
   useEffect(()=>{
-    if(!role)return
+    if(!role||!tabReady)return
     loadStatic()
-  },[role,selectedTab])
+  },[role,selectedTab,tabReady])
   const [pageVisible,setPageVisible]=useState(()=>document.visibilityState!=='hidden')
   useEffect(()=>{const changed=()=>setPageVisible(document.visibilityState!=='hidden');document.addEventListener('visibilitychange',changed);return()=>document.removeEventListener('visibilitychange',changed)},[])
   useEffect(()=>{
@@ -1025,10 +1032,6 @@ function AdminSession({s}){
   // the owner cannot see is a control he does not have. Nothing is hidden here; a screen that should not exist is
   // deleted from the code instead of being half-present.
   const NAV_HIDDEN=[]
-  // The four sections that read a page of documents on a cold open. Keep this in step with TAB_SOURCES in
-  // admin/readBudget.js: a section added there with more than the settings doc belongs here too, and a section
-  // that reads only settings must not be gated. tests/adminReadGateScope.test.mjs fails if they drift.
-  const GATED_TABS=new Set(['users','ai','referrals','releases'])
   const tabs=NAV.map(([k,l,g])=>[k,l,(NAV_GROUPS.find(x=>x[0]===g)||[])[1]||''])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   // The people group and the users screen inside it carried the same word, so the sidebar read «المستخدمون» twice with
@@ -1135,9 +1138,6 @@ function AdminSession({s}){
     const frame=requestAnimationFrame(()=>window.scrollTo({top:scrollMemory.current[tab]||0}))
     return()=>cancelAnimationFrame(frame)
   },[tab])
-  const OPENED_KEY='admin_opened_tabs'
-  const [openedTabs,setOpenedTabs]=useState(()=>{try{return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))}catch{return new Set()}})
-  const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);try{sessionStorage.setItem(OPENED_KEY,JSON.stringify([...next]))}catch{};return next})
   // A card that carries a read intent opens its section in one click: the click was the person opening it, and the gate
   // exists so that ten tabs nobody looked at do not read ten pages. Consumed once, so a later visit asks as usual.
   useEffect(()=>{ if(consumeReadIntent(tab)) openTab(tab) },[tab])
@@ -1392,7 +1392,7 @@ function AdminSession({s}){
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={can(s,'users')&&(can(s,'tickets')||can(s,'outbound'))?openUser360:undefined} canReadAccounts={can(s,'tickets')||can(s,'outbound')} canEditMembers={can(s,'users')} canDmMembers={can(s,'outbound')} canManageSettings={can(s,'settings')} canGrantPro={role==='owner'} lang={lang}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-3"><AdminAudience lang={lang} canReadTickets={can(s,'tickets')}/><NotifyTools setMsg={setMsg} lang={lang}/></div>}
           {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg} lang={lang}/>}
-          {tab==='users'&&<AdminUsers lang={lang} d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
+          {tab==='users'&&<AdminUsers canReadSubscriptions={can(s,'payments')} lang={lang} d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
           {tab==='ai'&&(can(s,'ai')||can(s,'settings'))&&<AdminAI lang={lang} users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai ?? 'not_requested'} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag(at('جاري الفحص…'));const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?at('يعمل — {model}',{model:r.model||'Gemini'}):at('لا يعمل — {reason}{hint}',{reason:r.reason||r.error||at('سبب غير معروف'),hint:r.reason==='no_key'?at(' (أضف GEMINI_API_KEY في Vercel)'):''}))}}/>}
           {tab==='playAnalytics'&&role==='owner'&&<AdminPlayAnalytics lang={lang}/>}
           {tab==='referrals'&&<AdminReferrals lang={lang} d={d} openUser360={openUser360} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging}/>}
