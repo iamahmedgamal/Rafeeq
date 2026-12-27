@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 463,
-     "total": 463,
+     "rows": 476,
+     "total": 476,
      "origins": [
       {
        "origin": "المطار",
@@ -905,6 +905,27 @@
        "rows": 7,
        "operator": "Go Bus",
        "sha256": "6ca0f2cfea17ee3b7a9b9a4f35f1f0b25c990082024c992a5d858a95f6192808"
+      },
+      {
+       "origin": "سيدي جابر _ سموحة",
+       "file": "bus-1228-go-bus-08.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "307c8fba60d10c3c34f8b1fc9c0bff25e51b461ead6d8b08cb80878adbc3b54e"
+      },
+      {
+       "origin": "محرم بك",
+       "file": "bus-1228-go-bus-09.json",
+       "rows": 11,
+       "operator": "Go Bus",
+       "sha256": "ea2ba2909812564c147ea684871a3d8d0ef94eec0d2573f1f0ff11462ca72818"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-1228-go-bus-10.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "3326296ac322d9ea6a9c1e383dc2f2d575823f1dbbd689605627c8d45c7ff0ee"
       }
      ]
     }
@@ -1240,7 +1261,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 60,
+     "rows": 73,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -1909,7 +1930,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1078,
+  "total": 1091,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2445,8 +2466,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 463,
-    "total": 463,
+    "rows": 476,
+    "total": 476,
     "origins": [
      {
       "origin": "المطار",
@@ -2783,6 +2804,27 @@
       "rows": 7,
       "operator": "Go Bus",
       "sha256": "6ca0f2cfea17ee3b7a9b9a4f35f1f0b25c990082024c992a5d858a95f6192808"
+     },
+     {
+      "origin": "سيدي جابر _ سموحة",
+      "file": "bus-1228-go-bus-08.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "307c8fba60d10c3c34f8b1fc9c0bff25e51b461ead6d8b08cb80878adbc3b54e"
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-1228-go-bus-09.json",
+      "rows": 11,
+      "operator": "Go Bus",
+      "sha256": "ea2ba2909812564c147ea684871a3d8d0ef94eec0d2573f1f0ff11462ca72818"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-1228-go-bus-10.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "3326296ac322d9ea6a9c1e383dc2f2d575823f1dbbd689605627c8d45c7ff0ee"
      }
     ]
    }
