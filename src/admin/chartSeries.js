@@ -15,9 +15,7 @@ export const cachedSeriesInfo = (storage = typeof localStorage === 'undefined' ?
   try {
     const raw = storage?.getItem(SUMMARY_CACHE_KEY)
     const parsed = raw ? readCache(raw) : null
-    if (parsed?.series) return { rows: parsed.series, prod: parsed.seriesEnv === 'prod', asOf: parsed.asOf || null }
-    // No series and the server said the read failed: the caller shows that instead of treating it as "never stored".
-    return parsed?.seriesUnreadable ? { rows: null, prod: false, asOf: parsed.asOf || null, unreadable: true } : null
+    return summarySeriesInfo(parsed)
   } catch { return null }
 }
 
@@ -34,3 +32,9 @@ export const seriesPoints = (rows, key) => (Array.isArray(rows) ? rows.map(row =
 export const MIN_LINE_DAYS = 5
 export const daysWithData = (rows, key) => (Array.isArray(rows) ? rows.filter(row => Number.isFinite(row?.[key]) && row[key] > 0).length : 0)
 export const canDrawLine = (rows, key) => daysWithData(rows, key) >= MIN_LINE_DAYS
+
+export function summarySeriesInfo(parsed) {
+    if (parsed?.series) return { rows: parsed.series, prod: parsed.seriesEnv === 'prod', asOf: parsed.asOf || null }
+    // No series and the server said the read failed: the caller shows that instead of treating it as "never stored".
+    return parsed?.seriesUnreadable ? { rows: null, prod: false, asOf: parsed.asOf || null, unreadable: true } : null
+}
