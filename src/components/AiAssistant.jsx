@@ -23,7 +23,13 @@ const MAX_LOCAL_CHATS = 15
 
 const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
 const loadChats = () => { try { const v = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); return Array.isArray(v) ? v : [] } catch { return [] } }
-const saveChats = list => { try { localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, MAX_LOCAL_CHATS))) } catch {} }
+const saveChats = list => {
+  try {
+    const value = JSON.stringify(list.slice(0, MAX_LOCAL_CHATS))
+    localStorage.setItem(STORE_KEY, value)
+    return localStorage.getItem(STORE_KEY) === value
+  } catch { return false }
+}
 
 // Turns the last turns into the compact history the server expects (no welcome text, no errors).
 export function historyForServer(messages) {
@@ -104,6 +110,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const [busy, setBusy] = useState(false)
   const [waited, setWaited] = useState(0)
   const [meta, setMeta] = useState(null)
+  const [unsaved, setUnsaved] = useState(false)
   const [chats, setChats] = useState(loadChats)
   const [chatId, setChatId] = useState(() => newId())
   const [messages, setMessages] = useState([welcome])
@@ -150,11 +157,10 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const persist = (id, msgs) => {
     const real = msgs.filter(m => !m.welcome)
     if (!real.length) return
-    setChats(prev => {
-      const title = (real.find(m => m.role === 'user')?.text || '').slice(0, 60)
-      const next = [{ id, title, updatedAt: Date.now(), messages: real.slice(-40) }, ...prev.filter(c => c.id !== id)]
-      saveChats(next); return next
-    })
+    const title = (real.find(m => m.role === 'user')?.text || '').slice(0, 60)
+    const next = [{ id, title, updatedAt: Date.now(), messages: real.slice(-40) }, ...chats.filter(c => c.id !== id)].slice(0, MAX_LOCAL_CHATS)
+    setChats(next)
+    setUnsaved(!saveChats(next))
   }
 
   const ask = async (textOverride, { retry = false } = {}) => {
@@ -192,6 +198,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
         body: JSON.stringify({ action: 'ask', question: query, conversationId: chatId, history: historyForServer(base.slice(0, -1)), service: servicePromptContext(matched) })
       })
       const j = await r.json().catch(() => ({}))
+      if (myRun !== runRef.current || chatIdRef.current !== myChat) return
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
       if(j?.reason==='section_disabled')next=[...base,{role:'assistant',text:isEn?'The assistant is unavailable right now.':tx('ai-unavailable')}]
       else if (j?.answer) next = [...base, { role: 'assistant', text: tidyAnswer(j.answer), mode: 'ai' }]
@@ -242,7 +249,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
       }
       localStorage.removeItem(STORE_KEY)
       if (localStorage.getItem(STORE_KEY) !== null) throw new Error('storage')
-      setChats([]); startNew()
+      setUnsaved(false); setChats([]); startNew()
       setNotice(isEn ? 'Saved conversations deleted.' : 'اتمسحت المحادثات المحفوظة.')
     } catch {
       setNotice(isEn ? 'Could not confirm deletion. Please try again.' : 'ماقدرتش أتأكد إن المحادثات اتمسحت. جرّب تاني.')
@@ -285,6 +292,10 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
               <button type="button" onClick={() => setOpen(false)} className="rf-icon-btn" aria-label={isEn ? 'Close' : tx('ai-close')}><X size={19} /></button>
             </header>
 
+            {unsaved && <div role="alert" className="flex shrink-0 items-center gap-2 bg-amber-50 px-4 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+              <span>{isEn ? 'Could not confirm that chats were saved on this device. Retry saving.' : 'ماقدرناش نتأكد إن المحادثات اتحفظت على الجهاز. جرّب الحفظ تاني.'}</span>
+              <button type="button" disabled={deleting || busy} className="min-h-11 shrink-0 px-2 font-bold underline" onClick={() => setUnsaved(!saveChats(chats))}>{isEn ? 'Try again' : tx('ai-retry')}</button>
+            </div>}
             {view === 'history' ? (
               <div className="flex-1 overflow-y-auto overscroll-contain">
                 {notice&&<p role="status" className="mx-4 mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{notice}</p>}

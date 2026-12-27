@@ -18,7 +18,7 @@ function fixture(user, result, failStorage = false) {
     },
     runRef: { current: 3 }, abortRef: { current: { abort() { state.aborted = true } } },
     newId: () => 'new', welcome: {}, setTimeout: noop, setChatId: noop, setMessages: noop,
-    setChats: noop, setView: noop, setBusy: x => { state.busy = x },
+    setUnsaved: noop, setChats: noop, setView: noop, setBusy: x => { state.busy = x },
     setNotice: x => { state.notice = x }, setDeleting: x => { state.deleting = x }
   }
   return { state, env, ...runInNewContext(handlers + '\n;({clearHistory,startNew,openChat})', env) }
@@ -70,4 +70,27 @@ test('guest and confirmed final page clear locally, storage errors remain visibl
   const blocked = fixture(null, null, true)
   await blocked.clearHistory()
   assert.match(blocked.state.notice, /Could not/)
+})
+
+test('saving detects quota errors and silent failures before retrying locally', () => {
+  let value = null
+  const storage = { getItem: () => value, setItem() { throw Error('quota') } }
+  const code = source.slice(source.indexOf('const saveChats ='), source.indexOf('// Turns the last turns'))
+  const save = runInNewContext(code+'\n;saveChats', {localStorage:storage,STORE_KEY:'fixture',MAX_LOCAL_CHATS:2})
+  const chats = [{id:1},{id:2},{id:3}]
+  assert.equal(save(chats),false)
+  storage.setItem = () => {}
+  assert.equal(save(chats),false)
+  storage.setItem = (_,next) => { value = next }
+  assert.equal(save(chats),true)
+  assert.deepEqual(JSON.parse(value),chats.slice(0,2))
+})
+
+test('website keeps an accessible menu and does not consume a download before auth', () => {
+  const page = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url),'utf8')
+  const log = page.slice(page.indexOf('export function logDownloadClick'))
+  assert.ok(log.indexOf('if (!uid) return') >= 0 && log.indexOf('if (!uid) return') < log.indexOf('if (!downloadOnce('))
+  assert.match(page,/aria-label=\{tx\('القائمة', 'Menu'\)\} ref=\{menuButton\}/)
+  assert.ok(page.includes('aria-expanded={faq.includes(q)}'))
+  assert.ok(page.includes('className="rs-gallery" tabIndex={0}'))
 })

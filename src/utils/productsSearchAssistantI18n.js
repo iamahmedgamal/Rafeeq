@@ -4,9 +4,10 @@
 // keywords, stopwords, or matching regexes, which stay Arabic so matching keeps working.
 // Keyed by the Arabic source string; an untranslated string stays visibly Arabic and fails the
 // coverage test. Templates use {name} placeholders filled after lookup.
-// Entries: 295 (generated from one source for both surfaces).
+// Entries: 296 (generated from one source for both surfaces).
 // Native mirror: i18n/ProductsSearchAssistantChrome.kt.
 export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
+  "ماقدرناش نتأكد إن المحادثات اتحفظت على الجهاز. جرّب الحفظ تاني.": "Could not confirm that chats were saved on this device. Retry saving.",
   "ماقدرناش نتأكد إن المحادثات اتمسحت من الجهاز. جرّب تاني.": "Could not confirm deletion on this device. Try again.",
   "المحادثات اتمسحت من الجهاز. عشان تتأكد إن مسحها من حسابك اكتمل، اضغط «مسح الكل» تاني.": "Chats cleared on this device. Tap Delete all again to confirm removal from your account.",
   "المسح لسه مخلصش. اضغط «مسح الكل» تاني عشان تكمّل.": "Deletion is incomplete. Select Delete all again to continue.",
