@@ -8,7 +8,7 @@ import { liveLineForDay } from '../utils/liveLine'
 import { activePrayerCardBackground, prayerCardBackgrounds } from '../utils/prayerCardBackground'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import PrayerCardFace from './PrayerCardFace'
-import { arDateTime, hijriWords, weekdayAr, remainingAr, remainingClock, arDate, todayIso } from '../utils/dateFormat'
+import { arDateTime, hijriWords, weekdayAr, remainingAr, remainingClock, arDate, todayIso, hijriApiToWordsEn } from '../utils/dateFormat'
 import { applyLiveCards, isBannedLabel, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -111,7 +111,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       const prayerLoc=prayerLocation(savedCity,pos,prefCountryW==='EG'?'':prefCountryW,prefCountryW==='EG'?'':prayerCountryCityPreference())
       const coords=Number.isFinite(prayerLoc.latitude)&&Number.isFinite(prayerLoc.longitude)
         ?{lat:prayerLoc.latitude,lng:prayerLoc.longitude,...(prayerLoc.cityName?{city:prayerLoc.cityName}:{})}
-        :fallbackCoords?{lat:fallbackCoords[0],lng:fallbackCoords[1],city:prayerCityLabel(fallbackCity)}:null
+        :fallbackCoords?{lat:fallbackCoords[0],lng:fallbackCoords[1],city:prayerCityLabel(fallbackCity,lang)}:null
       fetchLocalWeather(coords).then(w=>{if(live)setWeather(w||null)}).catch(()=>{})
       if(!worshipActive||!live)return
       const cleared=await clearObsoleteGpsPrayerNotifications()
@@ -262,7 +262,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const prayerPlace=pt?.locationIsGps
     ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
         pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:homeProfileText(lang, "حسب موقع الجهاز"))
-    : prayerCityLabel(pt?.city||pt?.gov)
+    : prayerCityLabel(pt?.city||pt?.gov,lang)
 
   // The fasting line reads the same resolved day as the date above it, and an unsettled day is passed as
   // unsettled so it can only say that the month edge is near.
@@ -297,13 +297,20 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // Home dates follow the prayer location; with no cached schedule they follow the phone's own zone, never Cairo.
   const homeZone=pt?.timezone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'')
   const todayStr=`${weekdayAr(new Date(),homeZone)} ${arDate(todayIso(new Date(),homeZone))}`
+  // The date line follows the shell's language: the English UI printed «الاثنين 28 ديسمبر 2026» (28 Dec 2026). The
+  // Arabic form above stays the one the hero has always used; this is the same day in the other script.
+  const todayStrEn=new Date().toLocaleDateString('en-GB',{...(homeZone?{timeZone:homeZone}:{}),weekday:'long',day:'numeric',month:'long',year:'numeric'})
   // One Hijri calendar everywhere: Egypt's announced month row for the day when the place is in Egypt, the
   // provider's own date everywhere else, resolved in one place so the header and the prayer card cannot print
   // two different days. The device's Umm al-Qura calendar is the first-run case only, before any schedule has
   // ever loaded. The announced table can also run out before the next month is published: the date still shows
   // and says which kind of date it is, «(تقدير)» being a calculated day and not Dar al-Ifta's statement.
-  const hijriTodayText=hijriLineForDay({ dateKey: todayKey, calendarDay: todayCalendarDay, snapshot: pt })
-    ||hijriHomeLabel(hijriWords(new Date(),homeZone),false)
+  // Same resolved day in both shells; the English one prints it in Latin script («19 Rajab 1448») instead of
+  // «١٩ رجب ١٤٤٨» (28 Dec 2026).
+  const hijriTodayText=lang==='en'
+    ? (hijriApiToWordsEn(dayHijri({dateKey:todayKey,calendarDay:todayCalendarDay,snapshot:pt}).date)||hijriHomeLabel(hijriWords(new Date(),homeZone),false))
+    : (hijriLineForDay({ dateKey: todayKey, calendarDay: todayCalendarDay, snapshot: pt })
+      ||hijriHomeLabel(hijriWords(new Date(),homeZone),false))
   // The thin line's two ends, and whether there is a line at all: with neither value nothing is drawn under
   // the card rather than an empty row.
   const stripPlace=worshipActive?prayerPlace:''
@@ -334,7 +341,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     <section className="rf-home-intro space-y-2.5">
       <div className="px-0.5">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>
+          <p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{lang==='en'?todayStrEn:todayStr}</p>
           <div className="flex min-w-0 items-center gap-2">
             {/* 9 Dec, at 320: 126dp of date in a 115dp box, cut mid-word. It wraps to two lines; the badge and the words are unchanged. */}
             <p data-testid="home-hijri-date" className="min-h-[18px] text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriTodayText}</p>
@@ -353,7 +360,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         «الجيزة» comes out of that green foot, and the place, its temperature and the dollar sit on one thin line
         under the card instead - so the card ends on its own surface now and the line carries both ends. */}
     <div className="space-y-2">
-      {worshipActive&&<PrayerCardFace lang={lang} photo={prayerCardBg?.src||''} np={np} npDay={npDay} prayerClock={prayerClock} prayerPeriod={prayerPeriod} clockText={clockText} remainingLabel={remainingAr(Math.ceil((remainingMs||0)/60000))} prayerProgress={prayerProgress} liveLine={liveLine} tap={TAP} align={align} emptyText={t('tapForPrayer')} locDenied={locDenied} onOpen={()=>{setWorshipSub('prayers');openPortal('worship')}}/>}
+      {worshipActive&&<PrayerCardFace lang={lang} photo={prayerCardBg?.src||''} np={lang==='en'&&np?{...np,label:np.key||np.label}:np} npDay={npDay} prayerClock={prayerClock} prayerPeriod={prayerPeriod} clockText={clockText} remainingLabel={remainingAr(Math.ceil((remainingMs||0)/60000))} prayerProgress={prayerProgress} liveLine={liveLine} tap={TAP} align={align} emptyText={t('tapForPrayer')} locDenied={locDenied} onOpen={()=>{setWorshipSub('prayers');openPortal('worship')}}/>}
       {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One
           thin line under the card holds both ends of it now - the place and its temperature at one end, the dollar
           at the other - and each end is its own tap, so nothing on this line is decoration. The ward line («وردك»)

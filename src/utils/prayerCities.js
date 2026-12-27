@@ -69,11 +69,18 @@ export function prayerTownGov(city) {
   return PRAYER_TOWNS.find(([key])=>key===city)?.[2] || ''
 }
 
-export function prayerCityLabel(city) {
+export function prayerCityLabel(city, lang = 'ar') {
   const gov = PRAYER_CITIES.find(([name])=>name===city)
-  if (gov) return gov[1]
+  // The English shell gets the governorate's own English name, which sits in the first column of the same row; a town
+  // takes its governorate's English name, and nothing is invented when neither is known (28 Dec 2026).
+  if (gov) return lang === 'en' ? gov[0] : gov[1]
   const town = PRAYER_TOWNS.find(([key])=>key===city)
-  return town ? town[1] : (city || '')
+  if (!town) return city || ''
+  if (lang === 'en') {
+    const parent = PRAYER_CITIES.find(([name])=>name===town[2])
+    return parent ? parent[0] : town[1]
+  }
+  return town[1]
 }
 
 // Governorate capital coordinates. Aladhan's name lookup returned a non-Egypt timezone for

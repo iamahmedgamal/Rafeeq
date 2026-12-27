@@ -518,7 +518,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       </details>
     </div>}
         <div className="grid grid-cols-2 gap-2">
-      <button className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-2 py-2 text-center text-xs font-bold leading-tight text-white" type="button" onClick={()=>{setScanChoices(null);setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><span className="min-w-0"><Camera className="me-1 inline align-[-2px]" size={15} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</span></button>
+      <button className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-2 py-2 text-center text-xs font-bold leading-tight text-white" type="button" onClick={()=>{setScanChoices(null);setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><span className="min-w-0"><Camera className="me-1 inline align-[-2px]" size={15} aria-hidden="true"/>{camera?(en?'Close camera':tx('products-close-camera')):(en?'Scan a product barcode':tx('products-scan-barcode'))}</span></button>
       <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
       <button className="rf-tap min-h-11 w-full rounded-xl border border-line px-2 py-2 text-center text-xs font-bold leading-tight text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>{psa(lang, "اختار صورة باركود")}</button>
     </div>

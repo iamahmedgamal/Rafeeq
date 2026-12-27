@@ -75,6 +75,17 @@ export function weekdayAr(value = new Date(), timeZone = defaultZone()) {
 export const HIJRI_MONTHS_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة']
 
 // Aladhan "DD-MM-YYYY" Hijri string → «23 جمادى الآخرة 1448». Passes the input through when unparseable.
+export const HIJRI_MONTHS_EN = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhira', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhu al-Qidah', 'Dhu al-Hijjah']
+
+// The same day in Latin script for the English UI: «19 Rajab 1448». It reads the same Aladhan string the Arabic
+// helper reads, so both shells print the day the app resolved and only the script differs (28 Dec 2026).
+export function hijriApiToWordsEn(str = '') {
+  const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(str || '').trim())
+  if (!m) return String(str || '')
+  const name = HIJRI_MONTHS_EN[Number(m[2]) - 1]
+  return name ? `${Number(m[1])} ${name} ${m[3]}` : String(str || '')
+}
+
 export function hijriApiToWords(str = '') {
   const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(str || '').trim())
   if (!m) return String(str || '')
