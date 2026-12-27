@@ -143,6 +143,13 @@ if (RUNNING && args.date < new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/
 const OUT = args.out ? args.out : join(REPO, "app/src/main/assets/data");
 const PACE_MS = Number(args.pace ?? 250);
 const LIMIT = Number(args.limit ?? 0);
+// A targeted pass: read only these origins (Arabic name, English name or station id) instead of the whole network.
+// The full Go Bus network is 3,192 pairs and about an hour at 400ms; a day that came back 25 origins short needs
+// those 25 origins and their lines, not another hour of everything. Empty means the whole network, as before.
+const ORIGINS_WANTED = String(args.origins || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 // The moment of the read, with its time and offset - not a date and not the travel date. `priceFetchedAt` answers
 // "which day did we see this", `priceTravelDate` answers "which day is it for", and a single field cannot do both: the
 // 21 December rows carried 2026-12-21 as their fetch time, which is a day that had not happened yet.
@@ -552,14 +559,26 @@ export function gobusStations(net) {
   return [...new Map(stations.map((s) => [s.id, s])).values()];
 }
 
-export async function fetchGoBus(date, budget, onProgress = null) {
+/**
+ * The stations a targeted read is limited to. Pure, so a test can pin it: an origin is named by its Arabic name, its
+ * English name or its id, and a name that matches nothing leaves an empty list rather than falling back to the whole
+ * network - a targeted pass that silently read everything would look like it worked and take the hour anyway.
+ */
+export function filterGoBusOrigins(stations, origins) {
+  const wanted = (origins || []).map((s) => String(s).trim()).filter(Boolean);
+  if (!wanted.length) return stations;
+  const set = new Set(wanted);
+  return stations.filter((s) => set.has(s.nameAr) || set.has(s.nameEn) || set.has(String(s.id)));
+}
+
+export async function fetchGoBus(date, budget, onProgress = null, origins = []) {
   const src = SOURCES.gobus;
   const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
   if (!net.ok || !net.json) throw new Error(`gobus network: no usable answer (HTTP ${net.status})`);
   const uniq = gobusStations(net.json);
 
   // Only the stations the operator sells from and to: the rest are listed in its network and answer nothing.
-  const fromStations = uniq.filter((s) => s.from);
+  const fromStations = filterGoBusOrigins(uniq.filter((s) => s.from), origins);
   const toStations = uniq.filter((s) => s.to);
   const rows = [];
   const unanswered = [];
@@ -1626,7 +1645,7 @@ async function main() {
       };
       let out;
       if (key === "superjet") out = await fetchSuperJet(args.date, LIMIT, onProgress);
-      else if (key === "gobus") out = await fetchGoBus(args.date, LIMIT, onProgress);
+      else if (key === "gobus") out = await fetchGoBus(args.date, LIMIT, onProgress, ORIGINS_WANTED);
       else if (key === "highjet") out = await fetchHighJet(args.date, onProgress);
       else if (key === "bluebus") out = await fetchBlueBus(args.date, onProgress);
       else out = { rows: [], coverage: null };

@@ -94,6 +94,10 @@ let stderr = ''
 /** Read one day. Returns the fetcher's exit code. */
 async function readDay(day) {
   const args = [fetcher, '--date', day, '--out', appOut, '--web-out', path.join(root, 'public', 'data'), '--pace', arg('pace', '250')]
+  // A targeted pass forwards the operator and origin filters, so a short day can be topped up without re-reading
+  // every operator's whole network. Absent means the normal full read.
+  if (arg('operators', '')) args.push('--operators', arg('operators', ''))
+  if (arg('origins', '')) args.push('--origins', arg('origins', ''))
   if (flag('trains')) args.push('--trains')
   if (arg('limit', '')) args.push('--limit', arg('limit', ''))
   // --force re-reads a day the index already holds, including the operators it holds a mark for.

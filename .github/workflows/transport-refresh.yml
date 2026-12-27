@@ -36,6 +36,16 @@ on:
         description: 'Read a day the index already holds'
         type: boolean
         default: false
+      # A targeted top-up: read only these operators and origins, for a day that came back short. Empty is the
+      # normal full read. The writer keeps the other operators' rows, so a top-up never costs the day what it has.
+      operators:
+        description: 'Comma-separated operators (e.g. gobus); empty means all'
+        default: ''
+        required: false
+      origins:
+        description: 'Comma-separated Go Bus origins to read; empty means the whole network'
+        default: ''
+        required: false
 
 permissions:
   contents: write
@@ -72,12 +82,16 @@ jobs:
         env:
           RUN_PACE: ${{ inputs.pace }}
           RUN_DATE: ${{ inputs.date }}
+          RUN_OPERATORS: ${{ inputs.operators }}
+          RUN_ORIGINS: ${{ inputs.origins }}
           RUN_FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
           args=(--pace "${RUN_PACE:-400}")
           if [ -n "${RUN_DATE:-}" ]; then args+=(--date "$RUN_DATE"); fi
           if [ "${RUN_FORCE:-false}" = "true" ]; then args+=(--force); fi
+          if [ -n "${RUN_OPERATORS:-}" ]; then args+=(--operators "$RUN_OPERATORS"); fi
+          if [ -n "${RUN_ORIGINS:-}" ]; then args+=(--origins "$RUN_ORIGINS"); fi
           node scripts/refresh-transport-prices.mjs "${args[@]}"
 
       - name: Check the snapshot before it is committed
