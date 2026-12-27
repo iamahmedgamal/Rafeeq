@@ -154,6 +154,9 @@ const ORIGINS_WANTED = String(args.origins || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
+// core | tail: what a limited Go Bus pass means. `core` (the default) is the day's own yardstick; `tail` is the
+// weekly read of the stations beyond it, which never decides `complete` (main, 27 Dec 2026).
+const READ_KIND = String(args["read-kind"] || "core").trim() === "tail" ? "tail" : "core";
 // The moment of the read, with its time and offset - not a date and not the travel date. `priceFetchedAt` answers
 // "which day did we see this", `priceTravelDate` answers "which day is it for", and a single field cannot do both: the
 // 21 December rows carried 2026-12-21 as their fetch time, which is a day that had not happened yet.
@@ -587,7 +590,10 @@ export function filterGoBusOrigins(stations, origins) {
   return stations.filter((s) => set.has(s.nameAr) || set.has(s.nameEn) || set.has(String(s.id)));
 }
 
-export async function fetchGoBus(date, budget, onProgress = null, origins = []) {
+// `readKind` says what a limited pass MEANS (main, 27 Dec 2026): a `core` pass is the stations the day is judged on,
+// a `tail` pass is the stations beyond them, read weekly as an improvement. Both are subsets of the same network, so
+// without this the tail would silently become the yardstick and a day could look whole with its core unread.
+export async function fetchGoBus(date, budget, onProgress = null, origins = [], readKind = "core") {
   const src = SOURCES.gobus;
   const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
   if (!net.ok || !net.json) throw new Error(`gobus network: no usable answer (HTTP ${net.status})`);
@@ -674,9 +680,20 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = []) 
   }
   // The station NAMES, not only the count: the day is judged per operator against the list that operator publishes,
   // and a station no operator serves is `not_served` rather than missing (main, 27 Dec 2026).
+  // A pass limited to a subset of origins is the CORE read (main, 27 Dec 2026): the stations the day is judged on.
+  // Its count is reported as `networkCore`, never as `network`, so a core read cannot overwrite the operator's real
+  // network - and the completeness rule judges the day against the core it asked for, not against the tail it did
+  // not. Without the filter the whole network is the core, exactly as before.
+  const limited = Array.isArray(origins) && origins.length > 0;
+  const counts = { [src.name]: fromStations.length };
+  const names = { [src.name]: fromStations.map((station) => station.nameAr) };
+  const tail = limited && readKind === "tail";
+  // A tail row is real data and stays in the day, but it is marked so the completeness rule can ignore it: coverage
+  // counts the core, and a tail station standing in for an unread core station would hide a real gap.
+  if (tail) for (const row of rows) row.tail = true;
   return { rows, coverage: null, answeredOrigins: [...answeredOrigins],
-    network: { [src.name]: fromStations.length },
-    networkNames: { [src.name]: fromStations.map((station) => station.nameAr) } };
+    ...(limited ? (tail ? { networkTail: counts, networkTailNames: names } : { networkCore: counts, networkCoreNames: names })
+      : { network: counts, networkNames: names }) };
 }
 
 /** GoBus answers a list of trips; class + fare + departure are read from the fields the app's normalizer reads. */
@@ -1091,13 +1108,18 @@ function warnNoNetwork(set) {
   console.error(`::warning::the bus day ${day || '(unknown)'} has no operator network (meta.busesNetwork.operators), so it is written complete:false: without the network the flag would fall back to the row share alone`)
 }
 
-export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = null, network = null, networkRequired = false } = {}) {
+export function markBusDayComplete(sets, expected = expectedBusOperators(), baseline = null, { minAssets = null, network = null, networkCore = null, networkRequired = false } = {}) {
   // The floor a day is measured against is the operators' own network, summed from meta.busesNetwork - which every
   // reader now fills from the operator's own station list (Go Bus 57, Super Jet 56, High Jet 7, Blue Bus 3 = 123 on
   // 26 Dec 2026). BUS_ASSETS_FLOOR stays as the last resort for an index that has never read a network at all, and an
   // explicit minAssets still wins, because a caller that pins the floor is testing the rule, not the network.
-  const networkTotal = network && typeof network === "object"
-    ? Object.values(network).reduce((n, value) => n + (Number(value) || 0), 0)
+  // The core, when one is recorded, is the yardstick for BOTH tests: the row floor and the per-operator coverage.
+  // Judging the floor on the whole network while judging coverage on the core would leave every core-only day short of
+  // a floor built from stations that day never meant to read (main, 27 Dec 2026: the day is complete when the core is).
+  const coreRecorded = !!(networkCore && typeof networkCore === "object" && Object.keys(networkCore).length);
+  const judgedNetwork = coreRecorded ? networkCore : network;
+  const networkTotal = judgedNetwork && typeof judgedNetwork === "object"
+    ? Object.values(judgedNetwork).reduce((n, value) => n + (Number(value) || 0), 0)
     : 0;
   const floor = minAssets != null ? Number(minAssets) : (networkTotal || BUS_ASSETS_FLOOR);
   const wanted = [...new Set([...expected, ...busOperatorsInWindow(sets)])];
@@ -1124,6 +1146,9 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
             .reduce((n, [, count]) => n + (Number(count) || 0), 0)
         : 0
       if (!counted) return Number(reference.assets) || 0
+      // A provisional reference carries the station-network floor in `assets`; under a core read that number belongs to
+      // stations the day does not read, so the reference's own per-operator count is the floor.
+      if (coreRecorded) return counted
       return reference.provisional ? Math.max(counted, Number(reference.assets) || 0) : counted
     },
     covered: (set) => {
@@ -1145,10 +1170,15 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
       const counts = {};
       for (const origin of set?.origins || []) {
         const operator = origin?.operator;
-        if (!operator || carried.has(origin?.origin)) continue;
+        // A tail row is an improvement, not coverage: counting it would let a station outside the core stand in for a
+        // core station the day never read.
+        if (!operator || origin?.tail === true || carried.has(origin?.origin)) continue;
         counts[operator] = (counts[operator] || 0) + 1;
       }
-      return Object.entries(network).every(([operator, n]) => !wanted.includes(operator) || (counts[operator] || 0) >= (Number(n) || 0));
+      // The core is what the day is judged on (main, 27 Dec 2026): the 100 baseline origins, not the operator's whole
+      // published network. The tail beyond them is read weekly and is an improvement, never a gap - so a station the
+      // core does not carry cannot hold the flag false for ever, and a missing core station still does.
+      return Object.entries(judgedNetwork).every(([operator, n]) => !wanted.includes(operator) || (counts[operator] || 0) >= (Number(n) || 0));
     },
   });
   return { sets, baseline: advanced };
@@ -1217,7 +1247,7 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   // operator's own network said "complete" for a day missing part of a company, and only the later recompute caught it
   // (25 Dec 2026: Go Bus at 42 of 57 origins, the index written complete:true). One rule, applied where it is written.
   setBaseline(index, 'buses', markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)),
-    baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null, networkRequired: true }).baseline);
+    baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null, networkCore: index?.meta?.busesNetwork?.core || null, networkRequired: true }).baseline);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(readMoment ? { fetchedAtIso: readMoment } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
@@ -1262,8 +1292,9 @@ export function applyBusCompleteness(index, date, completenessOptions = {}) {
     .map(([key]) => (SOURCES[key] || {}).name)
     .filter(Boolean));
   const network = completenessOptions.network || index?.meta?.busesNetwork?.operators || null;
+  const networkCore = completenessOptions.networkCore || index?.meta?.busesNetwork?.core || null;
   setBaseline(index, 'buses', markBusDayComplete(sets,
-    expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses'), { ...completenessOptions, network }).baseline);
+    expectedBusOperators().filter(operator => !absentHere.has(operator)), baselineOf(index, 'buses'), { ...completenessOptions, network, networkCore }).baseline);
   // Every day the index carries is re-judged on every write, not only the day being read: a day written under an older
   // rule would otherwise keep a label nothing recomputes, and the next read writes tomorrow, never that day again
   // (25 Dec 2026: 25 December holds 89 origins and says complete:true, and no future run would ever touch it).
@@ -1523,6 +1554,16 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     if (mark.networkNames && typeof mark.networkNames === "object") {
       index.meta.busesNetwork.names = { ...(index.meta.busesNetwork.names || {}), ...mark.networkNames };
     }
+    // The core a day is judged on, when this pass read a subset. Kept apart from `operators`, which stays the
+    // operator's own published network: a core read must never make the network look smaller than it is.
+    if (mark.networkCore && typeof mark.networkCore === "object") {
+      index.meta.busesNetwork.core = { ...(index.meta.busesNetwork.core || {}), ...mark.networkCore };
+    }
+    // The tail read weekly: recorded so the next tail pass knows what it covered, and deliberately NOT `core` or
+    // `operators` - it is the stations beyond the core, and the day is not judged on it.
+    if (mark.networkTail && typeof mark.networkTail === "object") {
+      index.meta.busesNetwork.tail = { ...(index.meta.busesNetwork.tail || {}), ...mark.networkTail };
+    }
     index.meta.busesNetwork.readAt = readAt;
     index.meta.busesNetwork.total = Object.values(index.meta.busesNetwork.operators).reduce((n, v) => n + (Number(v) || 0), 0);
   }
@@ -1678,7 +1719,7 @@ async function main() {
       };
       let out;
       if (key === "superjet") out = await fetchSuperJet(args.date, LIMIT, onProgress);
-      else if (key === "gobus") out = await fetchGoBus(args.date, LIMIT, onProgress, ORIGINS_WANTED);
+      else if (key === "gobus") out = await fetchGoBus(args.date, LIMIT, onProgress, ORIGINS_WANTED, READ_KIND);
       else if (key === "highjet") out = await fetchHighJet(args.date, onProgress);
       else if (key === "bluebus") out = await fetchBlueBus(args.date, onProgress);
       else out = { rows: [], coverage: null };

@@ -1,0 +1,32 @@
+# The weekly tail: the Go Bus stations beyond the day's core.
+#
+# main, 27 Dec 2026: «الذيل (محطات Go Bus الزيادة عن الـ١٠٠) يتقرا أسبوعيًا ويتعلّم «تحسين» مش فجوة. ميخليش اليوم ناقص،
+# وميخفيش نقص حقيقي في النواة.» The core - the 100 baseline origins - is read every night by transport-daily.yml and is
+# what decides `complete`. This clock reads the rest of the operator's network once a week: its rows are marked `tail`,
+# they are kept in the day, and the completeness rule ignores them, so a tail station can never stand in for an unread
+# core station.
+#
+# It runs the same pipeline as the nightly rather than a copy of it: the checkout, the gate, the bundle sync and the
+# commit all live in transport-daily.yml, and a second copy of them is a second thing that can drift.
+name: Transport weekly tail
+
+on:
+  # PAUSED 27 Dec 2026, the same day the nightly's cron was paused: every Go Bus pair answered HTTP 500 from 13:13Z, at
+  # 400ms and at 3000ms spacing alike, and a clock that touches Go Bus waits until the 06:00Z probe says the block
+  # lifted. Restore the line below with the nightly's cron, and not before.
+  # schedule:
+  #   - cron: '0 6 * * 6'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  tail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the tail read
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run transport-daily.yml --repo "${{ github.repository }}" -f read=tail

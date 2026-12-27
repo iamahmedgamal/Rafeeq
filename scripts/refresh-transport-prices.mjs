@@ -7,7 +7,7 @@
 // A refusal from any operator stops that source for the run and is reported, never retried; the check step
 // (scripts/check-transport-snapshot.mjs) then decides whether what came back is publishable.
 //
-// Usage: node scripts/refresh-transport-prices.mjs [--date YYYY-MM-DD] [--dry-run] [--limit N] [--pace MS]
+// Usage: node scripts/refresh-transport-prices.mjs [--date YYYY-MM-DD] [--dry-run] [--limit N] [--pace MS] [--origins a,b] [--read-kind core|tail]
 import { existsSync, readFileSync } from 'node:fs'
 import { execFileSync, spawn } from 'node:child_process'
 import os from 'node:os'
@@ -98,6 +98,9 @@ async function readDay(day) {
   // every operator's whole network. Absent means the normal full read.
   if (arg('operators', '')) args.push('--operators', arg('operators', ''))
   if (arg('origins', '')) args.push('--origins', arg('origins', ''))
+  // core | tail: the nightly read is the core the day is judged on; the weekly tail pass says so, and its rows are
+  // marked so they can never stand in for a core station (main, 27 Dec 2026).
+  if (arg('read-kind', '')) args.push('--read-kind', arg('read-kind', ''))
   if (flag('trains')) args.push('--trains')
   if (arg('limit', '')) args.push('--limit', arg('limit', ''))
   // --force re-reads a day the index already holds, including the operators it holds a mark for.

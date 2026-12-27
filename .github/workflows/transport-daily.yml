@@ -60,6 +60,15 @@ on:
   # schedule:
   #   - cron: '45 4 * * *'
   workflow_dispatch:
+    inputs:
+      # core (default): the 100 baseline origins - the nightly read, the one that decides `complete`.
+      # tail: the Go Bus stations beyond the core, read once a week by transport-weekly-tail.yml. Its rows are marked
+      # `tail` and never count as coverage, so a tail station can never stand in for a core station (main, 27 Dec 2026).
+      read:
+        description: 'core (the nightly 100) or tail (the weekly extra stations)'
+        type: choice
+        options: ['core', 'tail']
+        default: 'core'
 
 permissions:
   contents: write
@@ -113,12 +122,43 @@ jobs:
           cat "$GITHUB_OUTPUT"
 
       - name: Read the trains for tomorrow
+        # Not in a tail pass: the tail is about the bus stations beyond the core, and the trains are read every night
+        # by the core run.
+        if: (inputs.read || 'core') != 'tail'
         run: |
           set -euo pipefail
           python3 recipes/trains_set_from_enr.py --repo . \
             --travel-date "${{ steps.dates.outputs.travel }}" \
             --pass-date "${{ steps.dates.outputs.pass }}" \
             --cache /tmp/enr-cache.jsonl --workers 20
+
+      - name: The day's core
+        id: core
+        # The stations the night is judged on: the 100 baseline origins the index already publishes, passed as a filter
+        # so the Go Bus pass reads those and not the operator's whole 3,192-pair network (main, 27 Dec 2026:
+        # «النواة اليومية = الـ١٠٠ نقطة قيام الأساسية… دي اللي بتتحكم على complete»). The tail beyond them is read once a
+        # week by transport-weekly-tail.yml and is an improvement, never a gap.
+        #
+        # An empty list falls back to the whole network, which is the old behaviour: a day with no baseline yet is read
+        # in full rather than not at all.
+        env:
+          READ: ${{ inputs.read || 'core' }}
+        run: |
+          set -euo pipefail
+          echo "kind=$READ" >> "$GITHUB_OUTPUT"
+          if [ "$READ" = "tail" ]; then
+            # The stations beyond the core: Go Bus's own network minus the baseline origins. A handful, read weekly.
+            node scripts/transport-tail-origins.mjs > /tmp/tail.txt
+            echo "origins=$(cat /tmp/tail.txt)" >> "$GITHUB_OUTPUT"
+          else
+            node -e "
+            const j = require('./public/data/transport-prices.index.json');
+            const core = (j?.meta?.busesBaseline?.origins || []).map(s => String(s).trim()).filter(Boolean);
+            console.log('origins=' + core.join(','));
+            console.error('core origins: ' + core.length);
+            " >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
 
       - name: Read the buses for tomorrow
         # A refusal from an operator stops the read and exits non-zero, so this step fails instead of reporting a day it
@@ -132,7 +172,9 @@ jobs:
         # Pace is therefore NOT the variable that explains a short day: the 24th was whole at this rate.
         run: |
           set -euo pipefail
-          node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}"
+          node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}" \
+            --origins "${{ steps.core.outputs.origins }}" \
+            --read-kind "${{ steps.core.outputs.kind }}"
 
       - name: Merge the train set into the index
         # Runs even when the read ended red: a source that answered only part of its pairs still read real rows, and the
