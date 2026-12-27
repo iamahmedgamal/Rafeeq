@@ -143,6 +143,10 @@ if (RUNNING && args.date < new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/
 const OUT = args.out ? args.out : join(REPO, "app/src/main/assets/data");
 const PACE_MS = Number(args.pace ?? 250);
 const LIMIT = Number(args.limit ?? 0);
+// Go Bus's breaker: after this many pairs, a refusal rate above the second number stops the pass instead of grinding
+// through the rest of the network at a backoff per pair.
+const GOBUS_BREAKER_SAMPLE = 100;
+const GOBUS_BREAKER_RATE = 0.5;
 // A targeted pass: read only these origins (Arabic name, English name or station id) instead of the whole network.
 // The full Go Bus network is 3,192 pairs and about an hour at 400ms; a day that came back 25 origins short needs
 // those 25 origins and their lines, not another hour of everything. Empty means the whole network, as before.
@@ -395,7 +399,18 @@ export async function getJson(url, tokenEnv, options = {}) {
       if (attempt < attempts && backoffMs > 0) await sleep(backoffMs * 2 ** (attempt - 1));
       continue;
     }
-    if (!res.ok) return { ok: false, status: res.status, json: null };
+    if (!res.ok) {
+      // A 5xx is the operator saying "not now", not "never": it is retried with the same backoff as a network failure.
+      // 27 Dec 2026: a targeted Go Bus pass answered HTTP 500 to 1,205 of its 1,512 pairs, and a refusal retried zero
+      // times is a day lost to a rate limit rather than to a real gap. 401/403/429 still stop the source at once
+      // (getJsonOrStop), because those are the operator shutting the door, not a moment of load.
+      last = { ok: false, status: res.status, json: null };
+      if (res.status >= 500 && attempt < attempts && backoffMs > 0) {
+        await sleep(backoffMs * 2 ** (attempt - 1));
+        continue;
+      }
+      return last;
+    }
     try {
       return { ok: true, status: res.status, json: await res.json() };
     } catch (err) {
@@ -434,8 +449,8 @@ function seatsOrNull(v) {
 }
 
 
-async function getJsonOrStop(url, tokenEnv, label) {
-  const r = await getJson(url, tokenEnv);
+async function getJsonOrStop(url, tokenEnv, label, options = {}) {
+  const r = await getJson(url, tokenEnv, options);
   if (!r.ok && (r.status === 401 || r.status === 403 || r.status === 429)) {
     throw new Refused(`${label}: HTTP ${r.status} — stopping this source, no retry`);
   }
@@ -614,8 +629,10 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = []) 
     }
     return trips.length;
   };
+  let refusedSoFar = 0;
   const ask = async (a, b) => {
-    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips");
+    // 2s, 4s, 8s between attempts on the same pair: the source's own rate limit, answered at its own pace.
+    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: 2000 });
     done += 1;
     await sleep(PACE_MS);
     if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
@@ -627,7 +644,13 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = []) 
       if (budget && done >= budget) break;
       const r = await ask(a, b);
       pairsAsked += 1;
-      if (r.ok) answeredOrigins.add(a.nameAr);
+      if (r.ok) answeredOrigins.add(a.nameAr); else refusedSoFar += 1;
+      // A circuit breaker on the source's own answer (main, 27 Dec 2026): past a sample of pairs, when more than half
+      // are refused, this is the operator limiting us, not a gap in the data - and grinding through 1,500 pairs at a
+      // backoff of 2/4/8 seconds each is four hours of knocking on a door that is closed. Stop, and say the rate.
+      if (pairsAsked >= GOBUS_BREAKER_SAMPLE && refusedSoFar / pairsAsked > GOBUS_BREAKER_RATE) {
+        throw new Refused(`gobus: ${refusedSoFar} من ${pairsAsked} زوج مرفوض (${Math.round((100 * refusedSoFar) / pairsAsked)}%) في أول ${pairsAsked} زوج — المصدر بيحدّنا، فوقفنا بدل ما نكمّل`);
+      }
       // A pair that did not answer is not a pair with no trips. It is counted here and retried once below; what is
       // still missing after that ends the run with a failure that names it.
       if (!r.ok) { unanswered.push({ a, b, status: r.status, error: r.error || "" }); continue; }
