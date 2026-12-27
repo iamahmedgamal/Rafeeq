@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 232,
-     "total": 232,
+     "rows": 242,
+     "total": 242,
      "origins": [
       {
        "origin": "المطار",
@@ -660,6 +660,20 @@
        "rows": 13,
        "operator": "Super Jet (Arab Union for Land Transport)",
        "sha256": "605c2c23126da7cc959d53a1a06da655505d9e30ed543e5723733a5a62fef2e4"
+      },
+      {
+       "origin": "مرسي مطروح",
+       "file": "bus-1228-super-jet-arab-union-for-land-transport-14.json",
+       "rows": 3,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "afad60479cc601b7661d33b8d822fbe7fe85973fcadfff0369c3a5fc91de6419"
+      },
+      {
+       "origin": "بورسعيد",
+       "file": "bus-1228-super-jet-arab-union-for-land-transport-15.json",
+       "rows": 7,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "c61aad77ad371fc5fdce9f52cc9a9479ca62c3dd629d6e84d75ec87c74885f4f"
       }
      ]
     }
@@ -990,7 +1004,7 @@
    },
    "2026-12-28": {
     "superjet": {
-     "rows": 232,
+     "rows": 242,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -1659,7 +1673,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 847,
+  "total": 857,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2195,8 +2209,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 232,
-    "total": 232,
+    "rows": 242,
+    "total": 242,
     "origins": [
      {
       "origin": "المطار",
@@ -2288,6 +2302,20 @@
       "rows": 13,
       "operator": "Super Jet (Arab Union for Land Transport)",
       "sha256": "605c2c23126da7cc959d53a1a06da655505d9e30ed543e5723733a5a62fef2e4"
+     },
+     {
+      "origin": "مرسي مطروح",
+      "file": "bus-1228-super-jet-arab-union-for-land-transport-14.json",
+      "rows": 3,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "afad60479cc601b7661d33b8d822fbe7fe85973fcadfff0369c3a5fc91de6419"
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-1228-super-jet-arab-union-for-land-transport-15.json",
+      "rows": 7,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "c61aad77ad371fc5fdce9f52cc9a9479ca62c3dd629d6e84d75ec87c74885f4f"
      }
     ]
    }
