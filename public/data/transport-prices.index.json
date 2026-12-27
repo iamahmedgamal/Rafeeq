@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 563,
-     "total": 563,
+     "rows": 585,
+     "total": 585,
      "origins": [
       {
        "origin": "المطار",
@@ -909,9 +909,9 @@
       {
        "origin": "سيدي جابر _ سموحة",
        "file": "bus-1228-go-bus-08.json",
-       "rows": 1,
+       "rows": 22,
        "operator": "Go Bus",
-       "sha256": "307c8fba60d10c3c34f8b1fc9c0bff25e51b461ead6d8b08cb80878adbc3b54e"
+       "sha256": "e758bd4bc2fc3f4be5050002fecf21fa962a3f80cd0438fcad92f19b3431bbf0"
       },
       {
        "origin": "محرم بك",
@@ -1010,6 +1010,13 @@
        "rows": 25,
        "operator": "Go Bus",
        "sha256": "4184e299098ae2b772eb25b7e998fc85747d826969ed1b54d07819b6f6cd0661"
+      },
+      {
+       "origin": "عرب سات - نبق",
+       "file": "bus-1228-go-bus-23.json",
+       "rows": 1,
+       "operator": "Go Bus",
+       "sha256": "cb1c24c1c903aee278b2fc71b1dbe214cae7c3ad89aed989f8c1e4f8c775cf87"
       }
      ]
     }
@@ -1345,7 +1352,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 160,
+     "rows": 182,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -2014,7 +2021,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1178,
+  "total": 1200,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2550,8 +2557,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 563,
-    "total": 563,
+    "rows": 585,
+    "total": 585,
     "origins": [
      {
       "origin": "المطار",
@@ -2892,9 +2899,9 @@
      {
       "origin": "سيدي جابر _ سموحة",
       "file": "bus-1228-go-bus-08.json",
-      "rows": 1,
+      "rows": 22,
       "operator": "Go Bus",
-      "sha256": "307c8fba60d10c3c34f8b1fc9c0bff25e51b461ead6d8b08cb80878adbc3b54e"
+      "sha256": "e758bd4bc2fc3f4be5050002fecf21fa962a3f80cd0438fcad92f19b3431bbf0"
      },
      {
       "origin": "محرم بك",
@@ -2993,6 +3000,13 @@
       "rows": 25,
       "operator": "Go Bus",
       "sha256": "4184e299098ae2b772eb25b7e998fc85747d826969ed1b54d07819b6f6cd0661"
+     },
+     {
+      "origin": "عرب سات - نبق",
+      "file": "bus-1228-go-bus-23.json",
+      "rows": 1,
+      "operator": "Go Bus",
+      "sha256": "cb1c24c1c903aee278b2fc71b1dbe214cae7c3ad89aed989f8c1e4f8c775cf87"
      }
     ]
    }
