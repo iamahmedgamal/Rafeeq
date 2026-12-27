@@ -95,10 +95,10 @@ jobs:
             const train = trains(idx)[travel] || null;
             const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
 
-            // 1. The day is not published at all. 02:30Z is not a guess: the four reads in transport-daily's own
+            // 1. The day is not published at all. 02:30Z is not a guess: the four reads in the transport-daily header
             //    header show the best day (670 rows over 89 origins) coming from a read that started at 02:30Z, and a
             //    read at 00:35Z returning 532 over 67. Earlier is not better here, it is thinner. 02:30Z plus the
-            //    measured ninety minutes still publishes before 05:00Z, which is before Cairo's morning.
+            //    measured ninety minutes still publishes before 05:00Z, which is before the Cairo morning.
             if (!published && hourZ >= 2.5) { startDaily = true; reasons.push(`${travel} is not published`); }
 
             // 2. The day is there but a side is empty: a real read, worth one more attempt.
