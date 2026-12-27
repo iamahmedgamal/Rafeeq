@@ -2163,8 +2163,8 @@ export const PAPER_LOOKED_LINE = 'دوّرنا على الجهة اللي بتص
 // A verdict is a claim about an authority, so it travels with the page it was read on and the line it read there
 // (Main, 19 Dec). A row that records neither prints the sentence above exactly as it always read: the two clauses
 // below appear only when the row holds the page, so no row can claim a search it did not write down.
-export const PAPER_LOOKED_SOURCE_LINE = 'الصفحة اللي قريناها: {url}'
-export const PAPER_LOOKED_EVIDENCE_LINE = 'اللي اتقرا منها: {evidence}'
+export const PAPER_LOOKED_SOURCE_LINE = 'الصفحة اللي راجعناها: {url}'
+export const PAPER_LOOKED_EVIDENCE_LINE = 'اللي قريناه منها: {evidence}'
 
 // The sentence alone. The page prints this and then the source as its own tappable link, because a reader on a
 // phone has to be able to open the page a verdict was read on, not copy an address out of a paragraph.
