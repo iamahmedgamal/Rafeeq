@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 495,
-     "total": 495,
+     "rows": 518,
+     "total": 518,
      "origins": [
       {
        "origin": "المطار",
@@ -982,6 +982,27 @@
        "rows": 1,
        "operator": "Go Bus",
        "sha256": "e05f8a21e2785850f43f8fcea7bb0ad16114299ee307dc441794df34e3c973cb"
+      },
+      {
+       "origin": "بورسعيد وسط البلد",
+       "file": "bus-1228-go-bus-19.json",
+       "rows": 10,
+       "operator": "Go Bus",
+       "sha256": "d8bc83f4788c7b64fca666d4c3fc08316154d26c520917241256e8e4fbccf4f9"
+      },
+      {
+       "origin": "قرية الجونة",
+       "file": "bus-1228-go-bus-20.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "a700d5c3e197f016f0943b44e7f5db30afed7652df5ff80eac1843649b458d51"
+      },
+      {
+       "origin": "الجيزة",
+       "file": "bus-1228-go-bus-21.json",
+       "rows": 6,
+       "operator": "Go Bus",
+       "sha256": "88ad0639350458e4afc3e00b086870e9a6b41e2a1941e9876e327e5abe6b8d68"
       }
      ]
     }
@@ -1317,7 +1338,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 92,
+     "rows": 115,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -1986,7 +2007,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1110,
+  "total": 1133,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2522,8 +2543,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 495,
-    "total": 495,
+    "rows": 518,
+    "total": 518,
     "origins": [
      {
       "origin": "المطار",
@@ -2937,6 +2958,27 @@
       "rows": 1,
       "operator": "Go Bus",
       "sha256": "e05f8a21e2785850f43f8fcea7bb0ad16114299ee307dc441794df34e3c973cb"
+     },
+     {
+      "origin": "بورسعيد وسط البلد",
+      "file": "bus-1228-go-bus-19.json",
+      "rows": 10,
+      "operator": "Go Bus",
+      "sha256": "d8bc83f4788c7b64fca666d4c3fc08316154d26c520917241256e8e4fbccf4f9"
+     },
+     {
+      "origin": "قرية الجونة",
+      "file": "bus-1228-go-bus-20.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "a700d5c3e197f016f0943b44e7f5db30afed7652df5ff80eac1843649b458d51"
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-1228-go-bus-21.json",
+      "rows": 6,
+      "operator": "Go Bus",
+      "sha256": "88ad0639350458e4afc3e00b086870e9a6b41e2a1941e9876e327e5abe6b8d68"
      }
     ]
    }
