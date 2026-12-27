@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { versionJsonFromReceipt } from '../scripts/write-version-json.mjs'
 import { androidReleaseDoc, releaseSettingsFields, buildAndroidReleaseManifest, apkUrlFor, apkLinkProblem, RELEASE_SETTING_KEYS } from '../scripts/android-release-manifest.mjs'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
@@ -103,4 +104,21 @@ test('the release writer describes the same release to both endpoints', () => {
   const writer = fs.readFileSync(new URL('../scripts/write-release-settings.mjs', import.meta.url), 'utf8')
   assert.match(writer, /settings\/androidRelease/, 'the writer does not commit settings/androidRelease')
   assert.match(writer, /androidReleaseDoc\(manifest, publishedAt\)/, 'the writer does not build the document from the manifest')
+})
+
+test('the web stamp follows the receipt, and leaves the copy a person writes alone', () => {
+  // 27 Dec 2026: /version.json still said build 493 after 531 was published, so a web copy would have been offered the
+  // build it was already running. The stamp is written from the release receipt by the same job that writes settings/app.
+  const base = { version: '2.12.0', build: 493, apkUrl: 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk', bundleUrl: '', notes: 'نص المالك' }
+  const out = versionJsonFromReceipt(base, { version: '2.12.0', build: 531, apkUrl: 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.12.0/rafeeq.apk', notes: 'engineering note' })
+  assert.equal(out.build, 531)
+  assert.equal(out.version, '2.12.0')
+  assert.equal(out.apkUrl, 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.12.0/rafeeq.apk')
+  assert.equal(out.notes, 'نص المالك', 'the receipt overwrote the notes a person writes')
+  assert.equal(out.bundleUrl, '', 'the receipt touched a field it does not own')
+  const shipped = JSON.parse(fs.readFileSync(new URL('../public/version.json', import.meta.url), 'utf8'))
+  assert.ok(Number(shipped.build) > 493, 'the shipped web stamp still names the previous build')
+  const workflow = fs.readFileSync(new URL('../.github/workflows/release-settings.yml', import.meta.url), 'utf8')
+  assert.match(workflow, /write-version-json\.mjs/, 'the release job does not move the web stamp')
+  assert.match(workflow, /contents: write/, 'the job cannot commit the stamp it writes')
 })

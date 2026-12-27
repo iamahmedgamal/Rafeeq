@@ -41,7 +41,8 @@ on:
         default: 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
 
 permissions:
-  contents: read
+  # The web stamp below is committed from this job; everything else it does is a Firestore write.
+  contents: write
 
 jobs:
   write:
@@ -119,3 +120,17 @@ jobs:
             console.error('::error::app_update did not answer with the fields that were written')
             process.exit(1)
           "
+
+      # The site's own stamp follows the release it ships with. /version.json's build was a number a person edited, and
+      # after build 531 was published it still said 493, so a browser copy would have offered an update to the build it
+      # was already running. It comes from the same receipt as settings/app now, so publishing moves it in the same run.
+      - name: Move the web stamp to the published build
+        run: |
+          set -euo pipefail
+          node scripts/write-version-json.mjs "$RUNNER_TEMP/android-release.json"
+          if git diff --quiet -- public/version.json; then echo "version.json already names this release"; exit 0; fi
+          git config user.name "rafeeq-release-settings"
+          git config user.email "rafeeqapp.eg@gmail.com"
+          git add public/version.json
+          git commit -m "release: the web stamp names the published build"
+          git push origin HEAD:main
