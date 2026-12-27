@@ -1,0 +1,30 @@
+# The trains, on their own clock.
+#
+# main, 27 Dec 2026: «القطارات من ENR مش Go Bus… افصلها عن الكلوك الموقوف — خلي قطارات ENR على كلوك يومي مستقل مايتوقفش
+# مع Go Bus.» The nightly clock was paused on 27 Dec because Go Bus answered HTTP 500 to every pair - and that pause
+# took the trains with it, for a source they never ask. A train read has to happen every night regardless of what a bus
+# operator is doing.
+#
+# It runs the same pipeline as the nightly (read, gate, bundle sync, publish) through its own `read=trains` input, so
+# there is no second copy of the publish steps to drift. A night the nightly already read is skipped by the reader
+# itself - a day the index holds is not read twice unless it is forced - so the two clocks cannot cost a double read.
+name: Transport trains daily
+
+on:
+  schedule:
+    # 05:00 UTC: after the nightly's 04:45Z belt, so a night that ran normally costs this clock nothing.
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  trains:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the trains read
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run transport-daily.yml --repo "${{ github.repository }}" -f read=trains

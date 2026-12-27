@@ -65,9 +65,9 @@ on:
       # tail: the Go Bus stations beyond the core, read once a week by transport-weekly-tail.yml. Its rows are marked
       # `tail` and never count as coverage, so a tail station can never stand in for a core station (main, 27 Dec 2026).
       read:
-        description: 'core (the nightly 100) or tail (the weekly extra stations)'
+        description: 'core (the nightly 100), tail (the weekly extra stations) or trains (ENR only)'
         type: choice
-        options: ['core', 'tail']
+        options: ['core', 'tail', 'trains']
         default: 'core'
 
 permissions:
@@ -134,6 +134,8 @@ jobs:
 
       - name: The day's core
         id: core
+        # Not in a trains-only pass: that read never touches a bus.
+        if: (inputs.read || 'core') != 'trains'
         # The stations the night is judged on: the 100 baseline origins the index already publishes, passed as a filter
         # so the Go Bus pass reads those and not the operator's whole 3,192-pair network (main, 27 Dec 2026:
         # «النواة اليومية = الـ١٠٠ نقطة قيام الأساسية… دي اللي بتتحكم على complete»). The tail beyond them is read once a
@@ -161,6 +163,10 @@ jobs:
           cat "$GITHUB_OUTPUT"
 
       - name: Read the buses for tomorrow
+        # Skipped in a trains-only pass (read=trains): the ENR read has its own clock, transport-trains-daily.yml, and it
+        # must keep running when the buses are paused - the 27 Dec Go Bus block stopped the whole nightly, trains too,
+        # for a source the trains never ask (main, 27 Dec 2026).
+        if: (inputs.read || 'core') != 'trains'
         # A refusal from an operator stops the read and exits non-zero, so this step fails instead of reporting a day it
         # only half read. What was read is checkpointed to transport-data before the failure.
         #
