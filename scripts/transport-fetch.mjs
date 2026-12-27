@@ -512,7 +512,8 @@ export async function fetchSuperJet(date, budget, onProgress = null) {
   // The operator's own sellable stations, counted from the list it publishes: 56 on 26 Dec 2026. Until this, Super
   // Jet's network was only ever a number someone had written once (meta.busesNetwork carried it, no read produced it),
   // so the day was judged against a station count nothing in the pipeline could confirm or update.
-  return { rows, coverage: { cities: network, operator: src.operator }, network: { [src.name]: stationOf.size } };
+  return { rows, coverage: { cities: network, operator: src.operator }, network: { [src.name]: stationOf.size },
+    networkNames: { [src.name]: [...new Set([...stationOf.keys()].map((key) => String(key).split('|').pop()))] } };
 }
 
 function canonicalClass(raw) {
@@ -648,7 +649,11 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = []) 
     const more = unanswered.length > named.length ? ` و${unanswered.length - named.length} غيرها` : "";
     throw new Unanswered(`gobus: ${unanswered.length} من ${pairsAsked} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered);
   }
-  return { rows, coverage: null, answeredOrigins: [...answeredOrigins], network: { [src.name]: fromStations.length } };
+  // The station NAMES, not only the count: the day is judged per operator against the list that operator publishes,
+  // and a station no operator serves is `not_served` rather than missing (main, 27 Dec 2026).
+  return { rows, coverage: null, answeredOrigins: [...answeredOrigins],
+    network: { [src.name]: fromStations.length },
+    networkNames: { [src.name]: fromStations.map((station) => station.nameAr) } };
 }
 
 /** GoBus answers a list of trips; class + fare + departure are read from the fields the app's normalizer reads. */
@@ -1490,6 +1495,11 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   if (mode === "bus" && mark?.network && typeof mark.network === "object") {
     index.meta.busesNetwork = index.meta.busesNetwork || { operators: {} };
     index.meta.busesNetwork.operators = { ...(index.meta.busesNetwork.operators || {}), ...mark.network };
+    // The names behind those counts, so a day can be judged against the list each operator publishes and a station
+    // nobody serves can be marked not_served instead of counted as missing.
+    if (mark.networkNames && typeof mark.networkNames === "object") {
+      index.meta.busesNetwork.names = { ...(index.meta.busesNetwork.names || {}), ...mark.networkNames };
+    }
     index.meta.busesNetwork.readAt = readAt;
     index.meta.busesNetwork.total = Object.values(index.meta.busesNetwork.operators).reduce((n, v) => n + (Number(v) || 0), 0);
   }
