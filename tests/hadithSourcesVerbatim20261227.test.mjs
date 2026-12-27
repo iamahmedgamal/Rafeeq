@@ -7,13 +7,16 @@ import bank from '../src/data/hadithSources.json' with { type: 'json' }
 import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
 
 const strip = value => String(value).replace(/[\u200e\u200f]/g, '')
+// The collection writes its chains with full harakat, and two copies of the same word can carry them in a different
+// order; the chain is what is being checked for, not the vowelling.
+const bare = value => String(value).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
 
 test('every banked hadith keeps the collection text and the exact span its card shows', () => {
   assert.ok(bank.entries.length > 0, 'the bank is not empty')
   for (const entry of bank.entries) {
     const [start, end] = entry.span
     assert.equal(strip(entry.fullText.slice(start, end)), strip(entry.body), `${entry.number}: the body is not the collection's words at its span`)
-    assert.ok(/حَدَّثَنَا|عَنْ/.test(entry.fullText), `${entry.number}: the full hadith (with its isnad) must be stored, not just the matn`)
+    assert.ok(/حدثنا|عن/.test(bare(entry.fullText)), `${entry.number}: the full hadith (with its isnad) must be stored, not just the matn`)
     assert.ok(entry.body.length < entry.fullText.length, `${entry.number}: the card carries the matn, not the chain`)
   }
 })
