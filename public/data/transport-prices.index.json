@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 201,
-     "total": 201,
+     "rows": 232,
+     "total": 232,
      "origins": [
       {
        "origin": "المطار",
@@ -643,9 +643,23 @@
       {
        "origin": "محرم بك",
        "file": "bus-1228-super-jet-arab-union-for-land-transport-11.json",
-       "rows": 14,
+       "rows": 24,
        "operator": "Super Jet (Arab Union for Land Transport)",
-       "sha256": "f67cb0e8f0a927405bedf62a35bce80626b280532ea7bf69f0e9b52e296dd691"
+       "sha256": "50a0783b5ad8d2e62cbc9afaf9e44dbeb7842939f8e6e99a12d9cfbbf4b7601a"
+      },
+      {
+       "origin": "ميامى",
+       "file": "bus-1228-super-jet-arab-union-for-land-transport-12.json",
+       "rows": 8,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "2ccd5e31450f387a8e62e1db13797c7be905b60d5d90e8501f1b21d97b1767a5"
+      },
+      {
+       "origin": "العامريه",
+       "file": "bus-1228-super-jet-arab-union-for-land-transport-13.json",
+       "rows": 13,
+       "operator": "Super Jet (Arab Union for Land Transport)",
+       "sha256": "605c2c23126da7cc959d53a1a06da655505d9e30ed543e5723733a5a62fef2e4"
       }
      ]
     }
@@ -976,7 +990,7 @@
    },
    "2026-12-28": {
     "superjet": {
-     "rows": 201,
+     "rows": 232,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -1645,7 +1659,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 816,
+  "total": 847,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2181,8 +2195,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 201,
-    "total": 201,
+    "rows": 232,
+    "total": 232,
     "origins": [
      {
       "origin": "المطار",
@@ -2257,9 +2271,23 @@
      {
       "origin": "محرم بك",
       "file": "bus-1228-super-jet-arab-union-for-land-transport-11.json",
-      "rows": 14,
+      "rows": 24,
       "operator": "Super Jet (Arab Union for Land Transport)",
-      "sha256": "f67cb0e8f0a927405bedf62a35bce80626b280532ea7bf69f0e9b52e296dd691"
+      "sha256": "50a0783b5ad8d2e62cbc9afaf9e44dbeb7842939f8e6e99a12d9cfbbf4b7601a"
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-1228-super-jet-arab-union-for-land-transport-12.json",
+      "rows": 8,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "2ccd5e31450f387a8e62e1db13797c7be905b60d5d90e8501f1b21d97b1767a5"
+     },
+     {
+      "origin": "العامريه",
+      "file": "bus-1228-super-jet-arab-union-for-land-transport-13.json",
+      "rows": 13,
+      "operator": "Super Jet (Arab Union for Land Transport)",
+      "sha256": "605c2c23126da7cc959d53a1a06da655505d9e30ed543e5723733a5a62fef2e4"
      }
     ]
    }
