@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 403,
-     "total": 403,
+     "rows": 438,
+     "total": 438,
      "origins": [
       {
        "origin": "المطار",
@@ -856,6 +856,27 @@
        "rows": 4,
        "operator": "Super Jet (Arab Union for Land Transport)",
        "sha256": "62376e4b50babaa8579e32f25e62a8054cd21984d50a9140b49074dde15c1be0"
+      },
+      {
+       "origin": "عبد المنعم رياض",
+       "file": "bus-1228-go-bus-01.json",
+       "rows": 14,
+       "operator": "Go Bus",
+       "sha256": "ee190f45b7b951b10a4481c3b491ed3e8d8b111baf79042ed1c0304fac45d14e"
+      },
+      {
+       "origin": "التجمع الخامس",
+       "file": "bus-1228-go-bus-02.json",
+       "rows": 19,
+       "operator": "Go Bus",
+       "sha256": "08cb2a67a9bdfb21b964fe665bf067f526e6ca0d5000958009f87420b1e18015"
+      },
+      {
+       "origin": "ستودا",
+       "file": "bus-1228-go-bus-03.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "f222645d07e9f177e61e87652e7d1828d87d14ff50256c0ca2908cf7e4b10d11"
       }
      ]
     }
@@ -1189,6 +1210,11 @@
      "rows": 403,
      "at": "2026-12-27T09:38:01.144Z",
      "done": true
+    },
+    "gobus": {
+     "rows": 35,
+     "at": "2026-12-27T09:38:01.144Z",
+     "done": false
     }
    }
   },
@@ -1855,7 +1881,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1018,
+  "total": 1053,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2391,8 +2417,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 403,
-    "total": 403,
+    "rows": 438,
+    "total": 438,
     "origins": [
      {
       "origin": "المطار",
@@ -2680,6 +2706,27 @@
       "rows": 4,
       "operator": "Super Jet (Arab Union for Land Transport)",
       "sha256": "62376e4b50babaa8579e32f25e62a8054cd21984d50a9140b49074dde15c1be0"
+     },
+     {
+      "origin": "عبد المنعم رياض",
+      "file": "bus-1228-go-bus-01.json",
+      "rows": 14,
+      "operator": "Go Bus",
+      "sha256": "ee190f45b7b951b10a4481c3b491ed3e8d8b111baf79042ed1c0304fac45d14e"
+     },
+     {
+      "origin": "التجمع الخامس",
+      "file": "bus-1228-go-bus-02.json",
+      "rows": 19,
+      "operator": "Go Bus",
+      "sha256": "08cb2a67a9bdfb21b964fe665bf067f526e6ca0d5000958009f87420b1e18015"
+     },
+     {
+      "origin": "ستودا",
+      "file": "bus-1228-go-bus-03.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "f222645d07e9f177e61e87652e7d1828d87d14ff50256c0ca2908cf7e4b10d11"
      }
     ]
    }
