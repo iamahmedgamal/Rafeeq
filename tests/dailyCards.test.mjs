@@ -18,7 +18,7 @@ const memory = () => {
 }
 const shift = (day, by) => new Date(Date.parse(day + 'T00:00:00Z') + by * 86400000).toISOString().slice(0, 10)
 
-test('the daily rotation carries only shareable cards, while the catalogue keeps every sourced card', () => {
+test('the rotation and the gallery carry only shareable cards, and the fee/paperwork cards stay in the deck as data', () => {
   // أحمد، 10 ديسمبر 2026: «بطاقة اليوم مش أخبار». البطاقة اللي الناس بتحفظها وبتنزّلها ستوري آية أو دعاء أو
   // نصيحة عامة. بطاقات الرسوم والأوراق الحكومية بتفضل في الكتالوج (المعرض والبحث) وبتخرج من الدورة،
   // فمفيش يوم بيطبع «الحد الأدنى لأجر الاشتراك» ولا «الأوراق المطلوبة».
@@ -32,10 +32,12 @@ test('the daily rotation carries only shareable cards, while the catalogue keeps
   const seen = new Set()
   for (let i = 0; i < pool.length * 5; i += 1) seen.add(dailyCardOn(null, shift('2026-12-01', i)).id)
   assert.deepEqual([...seen].sort(), pool.map(card => card.id).sort(), 'كل بطاقة في الدورة بتطلع، ومفيش بطاقة من برة الدورة')
-  // الكتالوج نفسه ما بينقصش: بطاقات الرسوم والأوراق لسه بتتفتح من المعرض والبحث.
+  // 27 Dec 2026 (Ahmed, via main): «كروت الرسوم والأوراق تختفي من المعرض كمان» — the gallery offers verses,
+  // duas, advice and hadith only. The fee/paperwork cards stay in the deck as service reference, not as a card
+  // to swipe through, so the library is now exactly the rotation.
   const catalogue = dailyCardLibrary(null)
-  assert.equal(catalogue.length, DAILY_CARD_DECK.length, 'the catalogue keeps every card')
-  assert.ok(catalogue.filter(card => /^(fee|doc)-/.test(card.id)).length >= 100, 'the data cards stay in the catalogue')
+  assert.equal(catalogue.length, DAILY_CARD_ROTATION.length, 'the gallery library is the rotation, nothing else')
+  assert.equal(catalogue.filter(card => /^(fee|doc)-/.test(card.id)).length, 0, 'no fee or paperwork card is offered as a card')
 })
 
 test('every deck card names a published page and the date it was read, and no card carries a bare figure', () => {
@@ -82,11 +84,11 @@ test('a published pin still wins inside its own window, and a draft cannot be pi
   assert.equal(normalizeDailyCards({ ...daily, pin: 'draft' }, templates), null)
 })
 
-test('the gallery library is the deck plus published cards, and never a draft', () => {
+test('the gallery library is the rotation plus published cards, and never a draft', () => {
   const templates = [...STARTER_CARDS, { ...STARTER_CARDS[1], id: 'hidden', published: false }]
   const library = dailyCardLibrary({ templates })
-  assert.equal(library.length, DAILY_CARD_DECK.length + STARTER_CARDS.length)
-  assert.ok(library.some(row => row.id === DAILY_CARD_DECK[0].id))
+  assert.equal(library.length, DAILY_CARD_ROTATION.length + STARTER_CARDS.length)
+  assert.ok(library.some(row => row.id === DAILY_CARD_ROTATION[0].id))
   assert.ok(!library.some(row => row.id === 'hidden'))
   assert.equal(new Set(library.map(row => row.id)).size, library.length, 'no card is listed twice')
 })
@@ -136,7 +138,7 @@ test('the deck stays bundled and never becomes the published cardTemplates docum
   // The deck is frozen in the APK and merged at render time, never published as templates. The 20-card ceiling used to
   // keep it out by size; the ceiling is 200 now, so src/utils/cardsStudio.js refuses the deck's own ids instead.
   assert.equal(cardsStudio({ schemaVersion: 1, templates: DAILY_CARD_DECK }), null, 'the deck is not a publishable document')
-  assert.equal(dailyCardLibrary({ templates: [] }).length, DAILY_CARD_DECK.length, 'the deck still renders with an empty published doc')
+  assert.equal(dailyCardLibrary({ templates: [] }).length, DAILY_CARD_ROTATION.length, 'the deck still renders with an empty published doc')
   const admin = fs.readFileSync(new URL('../src/admin/AdminCardsStudio.jsx', import.meta.url), 'utf8')
   assert.ok(!/dailyCardLibrary|DAILY_CARD_DECK/.test(admin), 'the studio edits published cards only, never the bundled deck')
   const gallery = fs.readFileSync(new URL('../src/components/CardsGallery.jsx', import.meta.url), 'utf8')

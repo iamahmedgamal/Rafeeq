@@ -1,4 +1,4 @@
-import { DAILY_CARD_DECK, DAILY_CARD_ROTATION } from '../data/dailyCardDeck.js'
+import { DAILY_CARD_DECK, DAILY_CARD_ROTATION, dailyRotationEligible } from '../data/dailyCardDeck.js'
 import { pickRotationCard, rotationPool } from './dailyCardRotation.js'
 export { readDailyCardLog, recordDailyCard, dailyCardHistory, DAILY_CARD_LOG_KEY, DAILY_CARD_LOG_LIMIT } from './dailyCardLog.js'
 
@@ -81,10 +81,12 @@ export function dailyCardOn(config, day, personal=[]) {
 }
 
 // كل اللي المستخدم يقدر يفتحه: الديك المحمّل الأول، وبعده البطاقات اللي متشيرة من لوحة التحكم.
+// 27 ديسمبر 2026 (قرار أحمد عبر main): المعرض يعرض آيات وأدعية وحِكم وأحاديث بس. كروت الرسوم والأوراق
+// مرجع للخدمات، فمش بتتعرض كبطاقة يوم — لا في الدوران (من 10 ديسمبر) ولا في المعرض (من النهاردة).
 export function dailyCardLibrary(config) {
   const published=(config?.templates||[]).filter(row=>row.published)
   const ids=new Set(DAILY_CARD_DECK.map(row=>row.id))
-  return [...DAILY_CARD_DECK,...published.filter(row=>!ids.has(row.id))]
+  return [...DAILY_CARD_DECK,...published.filter(row=>!ids.has(row.id))].filter(dailyRotationEligible)
 }
 
 // البطاقة اللي المعرض بيفتحها: المكتبة الحالية الأول، وبعدها البطاقة اللي السجل حفظها بنصها.
