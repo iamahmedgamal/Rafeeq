@@ -131,7 +131,10 @@ test('a long operator checkpoints while it is still reading, not only when it fi
   const script = read('scripts/transport-fetch.mjs')
   assert.match(script, /const FLUSH_EVERY = 300/)
   for (const fn of ['fetchSuperJet', 'fetchGoBus', 'fetchEnr']) {
-    assert.match(script, new RegExp(`async function ${fn}\\(date, budget, onProgress = null\\)`), `${fn} cannot report progress`)
+    // The signature grew past `onProgress` - a targeted read passes `origins` (26 Dec 2026) and a read kind (27 Dec
+    // 2026) after it - and the rule this asserts is only that the third parameter is the progress hook. Requiring the
+    // parenthesis right after it made a widened signature read as "cannot report progress".
+    assert.match(script, new RegExp(`async function ${fn}\\(date, budget, onProgress = null[,)]`), `${fn} cannot report progress`)
   }
   // Every pair loop that can run long hands its rows over at the boundary.
   const handovers = script.match(/if \(onProgress && done % FLUSH_EVERY === 0\) await onProgress\(rows\)/g) || []

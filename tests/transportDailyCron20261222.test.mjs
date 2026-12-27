@@ -20,8 +20,20 @@ test('the night job runs by dispatch, and keeps a belt behind it', () => {
   // behind the dispatches rather than as the clock: it fires at 04:45Z, after the 03:30Z dispatch would have finished,
   // and a night that was already dispatched cannot be read twice because the read skips a day the index already holds
   // unless it is forced. What this test still forbids is a trigger nobody asked for.
-  assert.match(daily, /^\s{2}schedule:/m, 'the belt behind the dispatch is gone')
-  assert.match(daily, /cron: '45 4 \* \* \*'/, 'the belt does not fire after the dispatch window')
+  // 27 Dec 2026 (Ahmed, through main): the belt is PAUSED, not gone. Every Go Bus pair answered HTTP 500 from 13:13Z
+  // at 400ms and at 3000ms alike, and the belt fires at 04:45Z - before the 06:00Z probe that measures whether the
+  // block lifted - so it would have spent the whole network against a closed door. The pause is therefore allowed only
+  // in the shape it was taken: the schedule commented out, dated, with the reason and the condition to restore it. An
+  // unexplained missing schedule still fails this test.
+  const paused = /^\s*#\s*schedule:/m.test(daily)
+  if (paused) {
+    assert.match(daily, /# PAUSED 27 Dec 2026/, 'the belt is paused with no date on it')
+    assert.match(daily, /#\s*-\s*cron: '45 4 \* \* \*'/, 'the paused belt no longer names the cron it will restore')
+    assert.match(daily, /probe/i, 'the paused belt does not say what it is waiting for')
+  } else {
+    assert.match(daily, /^\s{2}schedule:/m, 'the belt behind the dispatch is gone')
+    assert.match(daily, /cron: '45 4 \* \* \*'/, 'the belt does not fire after the dispatch window')
+  }
   assert.match(daily, /workflow_dispatch:/, 'nothing can start it by hand')
   assert.doesNotMatch(daily, /^\s{2}(push|pull_request|release):/m, 'it also fires on an event nobody asked for')
 })

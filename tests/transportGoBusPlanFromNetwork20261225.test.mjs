@@ -15,7 +15,10 @@ const gobus = source.slice(source.indexOf('export async function fetchGoBus'), s
 
 test('the Go Bus origins come from the network read in the same run', () => {
   assert.match(gobus, /const uniq = gobusStations\(net\.json\)/, 'the reader does not parse the network it read')
-  assert.match(gobus, /const fromStations = uniq\.filter\(\(s\) => s\.from\)/, 'the origins are not the network\'s sellable-from stations')
+  // The plan is still the network read in this run. Since 26 Dec 2026 a targeted pass narrows it with
+  // filterGoBusOrigins(...) around the same uniq.filter((s) => s.from) - the filter picks FROM the network, it never
+  // replaces it, and the assert's substance (no hand-written list, the source is the answer) is unchanged.
+  assert.match(gobus, /const fromStations = (?:filterGoBusOrigins\()?uniq\.filter\(\(s\) => s\.from\)/, 'the origins are not the network\'s sellable-from stations')
   assert.match(gobus, /const toStations = uniq\.filter\(\(s\) => s\.to\)/, 'the destinations are not the network\'s sellable-to stations')
 })
 

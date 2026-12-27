@@ -39,8 +39,12 @@ test('a pair that never answers fails the read and is named', async () => {
   assert.ok(error, 'the read resolved as if the day were complete')
   assert.match(String(error.message), /محطة ألف→محطة باء/, 'the failing pair is not named in the error')
   assert.match(String(error.message), /HTTP 503/)
-  // It was asked twice before it was declared unanswered: one retry, not a silent skip.
-  assert.equal(s.seen.filter(u => u.includes('from=1&to=2')).length, 2)
+  // It was asked six times before it was declared unanswered, and that number is the retry policy, not a leftover:
+  // 27 Dec 2026 (Ahmed, through main) «retry بـbackoff على ٥٠٠ (٢ ثانية → ٤ → ٨، ٣ محاولات للزوج)» - three attempts
+  // inside the pair's own ask, and the pair that is still unanswered is asked once more in the pass after the loop,
+  // which is three more. The rule the assert protects is that a silent skip never happens; the old 2 was the old
+  // policy (one retry, no backoff inside the ask).
+  assert.equal(s.seen.filter(u => u.includes('from=1&to=2')).length, 6)
 })
 
 test('a pair that answers on the retry is not a failure', async () => {
