@@ -51,7 +51,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
     const next=[entry,...expenses]
     persistExpenses(next)
     setSmartInput('')
-    setVoiceMsg(et('تم تسجيل {amount} ج.م في ({label}) ✓',{amount:parsed.amount,label:et(parsed.categoryLabel)}))
+    setVoiceMsg(et('اتسجّل {amount} ج.م في ({label}) ✓',{amount:parsed.amount,label:et(parsed.categoryLabel)}))
   }
 
   const startVoiceExpense=async()=>{
@@ -88,7 +88,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
         setVoiceBusy(false)
         if(transcript){setSmartInput(transcript);addSmartExpense(transcript)}
       }
-      rec.onerror=e=>{setVoiceBusy(false);setVoiceMsg(et('تعذر التقاط الصوت{detail} — جرّب مرة تانية أو اكتب المبلغ.',{detail:e&&e.error?' ('+e.error+')':''}))}
+      rec.onerror=e=>{setVoiceBusy(false);setVoiceMsg(et('ما قدرناش نلقط الصوت{detail} — جرّب تاني أو اكتب المبلغ.',{detail:e&&e.error?' ('+e.error+')':''}))}
       rec.onend=()=>setVoiceBusy(false)
       rec.start()
     }catch{
@@ -155,7 +155,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
         return <div className="space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
             <span>{et('المصروف الفعلي')} · <strong className="text-brand">{grandTotal} {et('ج.م')}</strong></span>
-            {rem!=null&&<span className={rem>=0?'text-emerald':'text-rose-600'}>{rem>=0?et('متبقي من الميزانية: {amount} ج.م',{amount:rem}):et('تجاوزت الميزانية بـ {amount} ج.م',{amount:Math.abs(rem)})}</span>}
+            {rem!=null&&<span className={rem>=0?'text-emerald':'text-rose-600'}>{rem>=0?et('فاضل من الميزانية: {amount} ج.م',{amount:rem}):et('عدّيت الميزانية بـ {amount} ج.م',{amount:Math.abs(rem)})}</span>}
           </div>
           <p>{et('الدخل المسجل')} · {budget.income} {et('ج.م')}</p>
           <label className="flex items-center gap-2"><input type="checkbox" checked={budgetAlert} onChange={event=>{setBudgetAlert(event.target.checked);try{localStorage.setItem('rfq_budget_alert',event.target.checked?'1':'0')}catch{}}}/>{et('ورّيني تنبيه الميزانية هنا')}</label>
@@ -174,7 +174,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="font-extrabold text-brand">{ex.kind==='income'?'+':'−'}{ex.amount} {et('ج.م')}</span>
-                    <button type="button" aria-label={et('حذف الحركة: {note}',{note:ex.note})} onClick={()=>{persistExpenses(deleteExpense(expenses,ex.id));import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[ex])).catch(()=>{})}} className="text-rose-500 font-bold">✕</button>
+                    <button type="button" aria-label={et('حذف العملية: {note}',{note:ex.note})} onClick={()=>{persistExpenses(deleteExpense(expenses,ex.id));import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[ex])).catch(()=>{})}} className="text-rose-500 font-bold">✕</button>
                   </div>
                 </div>
               ))}
@@ -242,7 +242,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
             detailsTitle:et('تفاصيل المصروفات'),
             stepsTitle:et('المتبقي من الميزانية'),
             docs:billRows,
-            steps:monthlyLimit!=null?[et('المتبقي من ميزانية الشهر ({limit} ج.م): {remaining} ج.م',{limit:monthlyLimit,remaining:Math.max(0,monthlyLimit-total)})]:[]
+            steps:monthlyLimit!=null?[et('فاضل من ميزانية الشهر ({limit} ج.م): {remaining} ج.م',{limit:monthlyLimit,remaining:Math.max(0,monthlyLimit-total)})]:[]
           })
           await shareOrDownloadPngBlob(blob,'rafeeq-monthly-budget.png',et('ملخص ميزانية وفواتير البيت — رفيق'))
         }} className="rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"><Camera size={14} className="me-1 inline-block align-[-2px]" aria-hidden="true"/> {et('بطاقة الفواتير والميزانية (صورة)')}</button>

@@ -376,7 +376,7 @@ export const seatCountsLine = ({ free, taken, unknown, total } = {}, lang = 'ar'
   const parts = []
   if (has(free)) parts.push(en ? `${free} ${free === 1 ? 'seat' : 'seats'} left` : (free === 1 ? 'فاضل مقعد واحد' : `فاضل ${free} مقعد`))
   if (has(taken)) parts.push(en ? `${taken} booked` : `${taken} محجوز`)
-  if (unclear) parts.push(en ? `${unknown} seats in an unclear state` : `${unknown} مقعد حالتهم مش واضحة`)
+  if (unclear) parts.push(en ? `${unknown} seats in an unclear state` : `حالة ${unknown} مقعد مش واضحة`)
   const of = has(total) && total > 0 ? (en ? ` of ${total}` : ` من ${total}`) : ''
   return parts.join(' · ') + of
 }

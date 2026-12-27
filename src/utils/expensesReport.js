@@ -35,7 +35,7 @@ export function expensesReportHtml(rows, period) {
     : et('مفيش مصروفات مسجلة في الفترة السابقة للمقارنة')
   return `<!doctype html><html dir="${en ? 'ltr' : 'rtl'}" lang="${en ? 'en' : 'ar'}"><head><meta charset="utf-8"/><title>${escapeHtml(et('تقرير مصروفات رفيق'))}</title>
 <style>body{font-family:Arial,sans-serif;padding:24px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #c4d6d2;padding:6px 8px;text-align:start}th{background:#eff4f2}</style></head>
-<body><h2>${escapeHtml(et('تقرير مصروفاتي'))}</h2><p>${escapeHtml(et('الفترة: {start} إلى {end} (النهاية غير شاملة)', { start: period?.start || '', end: period?.end || '' }))}</p>
+<body><h2>${escapeHtml(et('تقرير مصروفاتي'))}</h2><p>${escapeHtml(et('الفترة: من {start} لحد {end} (من غير يوم النهاية)', { start: period?.start || '', end: period?.end || '' }))}</p>
 <p>${escapeHtml(et('عدد المصروفات: {count} · الإجمالي: {total} جنيه', { count: d.count, total: money(d.total) }))}</p><p>${escapeHtml(diff)}</p>
 <h3>${escapeHtml(et('حسب الفئة'))}</h3><table><tr><th>${escapeHtml(et('الفئة'))}</th><th>${escapeHtml(et('الإجمالي (جنيه)'))}</th></tr>${d.cats.map(c => th(et(c.label), money(c.total))).join('')}</table>
 <h3>${escapeHtml(et('أكبر المصروفات'))}</h3><table><tr><th>${escapeHtml(et('التاريخ والفئة'))}</th><th>${escapeHtml(et('المبلغ (جنيه)'))}</th></tr>${d.top.map(r => th(`${r.date} · ${et(catOf(r.category).label)}${r.note ? ' · ' + r.note : ''}`, money(r.amount))).join('')}</table>

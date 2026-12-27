@@ -257,8 +257,8 @@ test('the intercity note and the push prompts are not Arabic on an English scree
   // The Super Jet note: one dictionary sentence per shape, no Arabic template literal left in the screen.
   assert.doesNotMatch(transit, /const txt=n\.k==='quote'\?`/)
   assert.match(transit, /n\.k==='quote'\?ts\('في موقع الحجز الرسمي يوم \{travelDate\}/)
-  assert.match(transit, /n\.k==='multi'\?ts\('بحث موقع الحجز الرسمي ليوم \{travelDate\}/)
-  for (const key of ['{lo} ج.م', '{to}: نتيجة فاضية', '{to}: مش مسجلة كمدينة في الموقع']) {
+  assert.match(transit, /n\.k==='multi'\?ts\('البحث في موقع الحجز الرسمي ليوم \{travelDate\}/)
+  for (const key of ['{lo} ج.م', '{to}: مفيش نتائج', '{to}: مش مسجلة كمدينة في الموقع']) {
     assert.ok(i18n.includes(`'${key}'`), `no English entry for ${key}`)
   }
   const app = read('../src/App.jsx')

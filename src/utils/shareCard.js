@@ -62,7 +62,7 @@ export function buildRouteShareCard(route = {}) {
   const from = cleanLine(route?.from, 60)
   const to = cleanLine(route?.to, 60)
   if (!from || !to) return ''
-  return `لقيتلك مسار من ${from} لـ ${to} في رفيق: ${SHARE_SITE}`
+  return `لقيت لك مسار من ${from} لـ ${to} في رفيق: ${SHARE_SITE}`
 }
 
 export function whatsappShareUrl(text) {

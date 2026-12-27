@@ -45,8 +45,8 @@ export function officeSliceText({ state, loaded, total, searching, more, bundle 
   if (state === 'failed') return 'فشلت قراءة دليل المكاتب من الخادم، والمعروض من النسخة المدمجة في التطبيق'
   if (state === 'empty') return 'دليل المكاتب على الخادم لسه ما اتعبّاش، والمعروض من النسخة المدمجة في التطبيق'
   const source = bundle ? 'المعروض من النسخة المدمجة' : 'المعروض من الخادم'
-  const slice = `${loaded} مكتب في الشريحة دي${more ? ' · فيه دفعة تانية' : ''}`
-  const server = Number.isFinite(total) ? `${total} مكتب على الخادم` : ''
+  const slice = `${loaded} مكتب في الدفعة دي${more ? ' · فيه دفعة تانية' : ''}`
+  const server = Number.isFinite(total) ? `إجمالي المكاتب على السيرفر: ${total}` : ''
   const search = searching ? ' · البحث في الشريحة المحمّلة بس' : ''
   return [source, server, slice].filter(Boolean).join(' · ') + search
 }

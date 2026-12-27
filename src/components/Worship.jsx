@@ -2019,7 +2019,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <div className="mb-1.5 flex items-center justify-end gap-2 text-xs text-slate-500">
                   <span>{item.ref}</span>
                 </div>
-                <button type="button" onClick={() => { if (!done) { haptic(8); setDhikrCounts(c => stepDhikr(c, item)) } }} aria-label={done ? wt("تم") : wt("باقي {rem} من {count} — اضغط للتسبيح", {rem: (rem), count: (item.count)})} className="block w-full text-right">
+                <button type="button" onClick={() => { if (!done) { haptic(8); setDhikrCounts(c => stepDhikr(c, item)) } }} aria-label={done ? wt("تم") : wt("فاضل {rem} من {count} — اضغط للتسبيح", {rem: (rem), count: (item.count)})} className="block w-full text-right">
                   <p className="mb-3 text-sm leading-8">{item.text}</p>
                   {item.note&&<p className="mt-0.5 mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{item.note}</p>}
                 </button>

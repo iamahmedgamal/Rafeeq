@@ -251,7 +251,7 @@ export function barcodeReportCountLabel(count) {
   if (value <= 0) return ''
   if (value === 1) return 'بلاغ واحد'
   if (value === 2) return 'بلاغين'
-  return `${value} بلاغات`
+  return `عدد البلاغات: ${value}`
 }
 
 // The reviewer's line for a row: the type, then what it is about.

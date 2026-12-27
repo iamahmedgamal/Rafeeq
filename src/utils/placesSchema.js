@@ -81,10 +81,10 @@ export function getPlaceFreshness(place = {}, now = new Date()) {
   }
   const daysOld = Math.max(0, Math.floor((now.getTime() - refMs) / 86400000))
   if (place.verificationStatus === 'stale' || daysOld > 180) {
-    return { status: 'stale', label: `يحتاج مراجعة (${daysOld} يوم)`, daysOld, tone: 'coral' }
+    return { status: 'stale', label: `محتاج مراجعة (${daysOld} يوم)`, daysOld, tone: 'coral' }
   }
   if (daysOld > 90) {
-    return { status: 'aging', label: `مراجعة قريبة (${daysOld} يوم)`, daysOld, tone: 'gold' }
+    return { status: 'aging', label: `اتراجع من قريب (${daysOld} يوم)`, daysOld, tone: 'gold' }
   }
   return { status: 'fresh', label: 'محدّث وموثق', daysOld, tone: 'emerald' }
 }

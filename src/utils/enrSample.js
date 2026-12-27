@@ -66,8 +66,8 @@ export function enrSampleDateLine(legs){
   const trips=[...new Set(pairs.map(p=>p.tripDate))]
   const reads=[...new Set(pairs.map(p=>p.observedOn))]
   return pairs.length===1
-    ? `رحلة ${arDate(trips[0])}، اتراجعت ${arDate(reads[0])}.`
-    : `رحلات ${join(trips)}، اتراجعت ${join(reads)}.`
+    ? `رحلة يوم ${arDate(trips[0])} · اتراجعت ${arDate(reads[0])}.`
+    : `مواعيد الرحلات: ${join(trips)} · المراجعة: ${join(reads)}.`
 }
 
 // The same span, phrased for the source sentence that describes the whole sample set. Derived from
@@ -75,7 +75,7 @@ export function enrSampleDateLine(legs){
 export function enrSampleSetSpan(rows){
   const pairs=enrSampleDatePairs(rows||ENR_SAMPLE_FARES_SOURCED.map(r=>({tripDate:r.tripDate,observedOn:r.datasetReadOn})))
   if(!pairs.length)return ''
-  const span=p=>`يوم ${arDate(p.observedOn)} لرحلة ${arDate(p.tripDate)}`
+  const span=p=>`قراءة يوم ${arDate(p.observedOn)} لرحلة ${arDate(p.tripDate)}`
   return pairs.length===1?span(pairs[0]):pairs.map(span).join('، و')
 }
 

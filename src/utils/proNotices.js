@@ -15,7 +15,7 @@ export function proExpiryReminders(expiresAt, policy = {}, opts = {}) {
   const out = []
   // Muse 16 Dec: «باقي N يوم على انتهاء Pro» on two notices only, seven days out and one day out.
   if (opts.optIn && final > 0) {
-    for (const days of [7, final]) if (!out.some(([d]) => d === days)) out.push([days, `باقي ${days} على انتهاء Pro. راجع حالة التجديد من حسابك.`])
+    for (const days of [7, final]) if (!out.some(([d]) => d === days)) out.push([days, `فاضل ${days} على انتهاء Pro. راجع حالة التجديد من حسابك.`])
   }
   return out.sort(([a], [b]) => b - a)
     .map(([days, body]) => ({ key: 'pro:' + end + ':-' + days, at: new Date(end - days * day), title: 'اشتراك Pro قرب يخلص', body, extra: { targetTab: 'profile' } }))

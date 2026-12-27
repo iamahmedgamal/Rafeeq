@@ -78,7 +78,7 @@ function dialCardinals(shown) {
 function turnWords(diff, en) {
   const n = Math.round(Math.abs(diff))
   if (n <= ALIGNED_WITHIN) return en ? 'Hold still: the qibla is straight ahead.' : wt("ثبّت الموبايل، القبلة قدامك.")
-  if (n <= 12) return en ? `A little ${diff > 0 ? 'right' : 'left'}: ${n}°.` : wt("قرّب شوية {dir} {n}°.", {dir: (diff > 0 ? wt("يمين") : wt("شمال")), n: (n)})
+  if (n <= 12) return en ? `A little ${diff > 0 ? 'right' : 'left'}: ${n}°.` : wt("لفّ شوية {dir} {n}°.", {dir: (diff > 0 ? wt("يمين") : wt("شمال")), n: (n)})
   return en ? `Turn ${diff > 0 ? 'right' : 'left'} about ${n}°.` : wt("لفّ {dir} حوالي {n}°.", {dir: (diff > 0 ? wt("يمين") : wt("شمال")), n: (n)})
 }
 

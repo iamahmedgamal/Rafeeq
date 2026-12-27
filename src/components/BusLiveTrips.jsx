@@ -274,7 +274,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                         <span className="absolute bottom-1 left-1/2 -translate-x-1/2 text-xs text-slate-400">{ts('مقدمة الأتوبيس')}</span>
                       </div>
                       <p className="font-bold">{seatCountsLine(seatAnswer.counts, lang)}</p>
-                      <p className="text-slate-500 dark:text-slate-400">{ts('اتقرأ {time} — المقاعد بتتغير، حدّث قبل ما تنزل.', { time: clockLabel(seatAnswer.readAt) })}</p>
+                      <p className="text-slate-500 dark:text-slate-400">{ts('آخر قراءة: {time} — المقاعد بتتغير، حدّث قبل ما تنزل.', { time: clockLabel(seatAnswer.readAt) })}</p>
                       <button type="button" onClick={() => askSeats(trip)} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-3 font-bold text-brand dark:border-night-line dark:text-mint">{ts('حدّث الخريطة')}</button>
                     </> : <div className="space-y-1">
                       <p className="font-bold">{ts('التوافر مش متأكد')}</p>

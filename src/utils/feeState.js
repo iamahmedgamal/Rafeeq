@@ -11,7 +11,7 @@
 // a current price without the date it was read is the failure this whole state system exists to stop). The read
 // date is ours, the update stamp is the authority's, and a statement date is neither, so each gets its own wording.
 const CURRENT_LINE = {
-  update: d => `السعر ده منشور على صفحة الجهة نفسها، والصفحة منزّلة تاريخ تحديث ${d}.`,
+  update: d => `السعر ده منشور على صفحة الجهة نفسها، ومكتوب فيها تاريخ تحديث ${d}.`,
   statement: d => `السعر ده منشور في بيان أو مستند بتاريخ ${d}، مش تاريخ تحديث الصفحة.`
 }
 const CURRENT_NO_DATE = 'السعر ده منشور على صفحة الجهة نفسها، ومفيش تاريخ مسجل عندنا نعرضه معاه.'
@@ -100,8 +100,8 @@ function printedReadDate(row, opts) {
 const pageUpdatedOf = row => (row && row.sourceDateKind === 'update' ? printedSourceDate(row) : null)
 const withPage = (read, page) => page ? `قرأناه في ${read}، والصفحة محدّثة بتاريخ ${page.text}.` : `قرأناه في ${read}.`
 const staleLine = (read, page) => (page
-  ? `قرأناه في ${read}، والصفحة محدّثة بتاريخ ${page.text}، والصفحة مش مفتوحة عندنا دلوقتي نتأكد منه تاني.`
-  : `قرأناه في ${read}، والصفحة مش مفتوحة عندنا دلوقتي نتأكد منه تاني.`)
+  ? `قرأناه في ${read}، والصفحة محدّثة بتاريخ ${page.text}، بس مش متاحة عندنا دلوقتي عشان نتأكد من الرقم تاني.`
+  : `قرأناه في ${read}، بس الصفحة مش متاحة عندنا دلوقتي عشان نتأكد من الرقم تاني.`)
 const ARCHIVED_LINE = d => `الرقم من نسخة محفوظة من صفحة الجهة بتاريخ ${d}، مش من الصفحة الحية.`
 
 // A row that carries a written note instead of a figure still needs one of the five badges, so a reader can tell
