@@ -567,8 +567,8 @@
      "readStartedAt": "2026-12-27T09:38:01.144Z",
      "readFinishedAt": "",
      "complete": false,
-     "rows": 438,
-     "total": 438,
+     "rows": 447,
+     "total": 447,
      "origins": [
       {
        "origin": "المطار",
@@ -877,6 +877,20 @@
        "rows": 2,
        "operator": "Go Bus",
        "sha256": "f222645d07e9f177e61e87652e7d1828d87d14ff50256c0ca2908cf7e4b10d11"
+      },
+      {
+       "origin": "جسر السويس",
+       "file": "bus-1228-go-bus-04.json",
+       "rows": 7,
+       "operator": "Go Bus",
+       "sha256": "fa2b252d809379e3b5918fce29046a9a5182055918cf1d18111852857b7e63fd"
+      },
+      {
+       "origin": "مدينتي",
+       "file": "bus-1228-go-bus-05.json",
+       "rows": 2,
+       "operator": "Go Bus",
+       "sha256": "9b0a692c4a5b4b7b21297c01025e10d3d843f960f303ce4066080e777b211ca1"
       }
      ]
     }
@@ -1212,7 +1226,7 @@
      "done": true
     },
     "gobus": {
-     "rows": 35,
+     "rows": 44,
      "at": "2026-12-27T09:38:01.144Z",
      "done": false
     }
@@ -1881,7 +1895,7 @@
    "2026-12-27",
    "2026-12-28"
   ],
-  "total": 1053,
+  "total": 1062,
   "sets": {
    "2026-12-27": {
     "travelDate": "2026-12-27",
@@ -2417,8 +2431,8 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "",
     "complete": false,
-    "rows": 438,
-    "total": 438,
+    "rows": 447,
+    "total": 447,
     "origins": [
      {
       "origin": "المطار",
@@ -2727,6 +2741,20 @@
       "rows": 2,
       "operator": "Go Bus",
       "sha256": "f222645d07e9f177e61e87652e7d1828d87d14ff50256c0ca2908cf7e4b10d11"
+     },
+     {
+      "origin": "جسر السويس",
+      "file": "bus-1228-go-bus-04.json",
+      "rows": 7,
+      "operator": "Go Bus",
+      "sha256": "fa2b252d809379e3b5918fce29046a9a5182055918cf1d18111852857b7e63fd"
+     },
+     {
+      "origin": "مدينتي",
+      "file": "bus-1228-go-bus-05.json",
+      "rows": 2,
+      "operator": "Go Bus",
+      "sha256": "9b0a692c4a5b4b7b21297c01025e10d3d843f960f303ce4066080e777b211ca1"
      }
     ]
    }

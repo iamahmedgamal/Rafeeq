@@ -1,0 +1,44 @@
+[
+ {
+  "id": "gobus-43-1-2026-12-28-GoMini",
+  "operator": "Go Bus",
+  "origin": "مدينتي",
+  "destination": "الغردقة",
+  "originAr": "مدينتي",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "مدينتي",
+   "الغردقة"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "00:10",
+  "priceTravelDate": "2026-12-28",
+  "priceFetchedAt": "2026-12-27",
+  "priceFetchedAtIso": "2026-12-27T09:38:01.144Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=43&to=1&tripDate=28/12/2026",
+  "startFrom": 770,
+  "departureCount": 7,
+  "seatsAvailable": 8
+ },
+ {
+  "id": "gobus-43-3-2026-12-28-GoMini",
+  "operator": "Go Bus",
+  "origin": "مدينتي",
+  "destination": "الرويسات",
+  "originAr": "مدينتي",
+  "destinationAr": "الرويسات",
+  "stopsAr": [
+   "مدينتي",
+   "الرويسات"
+  ],
+  "serviceClass": "gomini",
+  "earliestDeparture": "01:50",
+  "priceTravelDate": "2026-12-28",
+  "priceFetchedAt": "2026-12-27",
+  "priceFetchedAtIso": "2026-12-27T09:38:01.144Z",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=43&to=3&tripDate=28/12/2026",
+  "startFrom": 720,
+  "departureCount": 10,
+  "seatsAvailable": 1
+ }
+]
