@@ -6,10 +6,11 @@
 // only their display translates through this dictionary; user notes/custom categories are
 // never looked up as chrome. Currency ج.م shows as EGP. Templates use {name} placeholders;
 // expensesText fills them after lookup.
-// Entries: 230 (native mirror: i18n/ExpensesChrome.kt, generated from the same source).
+// Entries: 231 (native mirror: i18n/ExpensesChrome.kt, generated from the same source).
 import { getSavedLang } from './i18nData.js'
 
 export const EN_EXPENSES = {
+  "المصروفات اتغيّرت. افتح الشاشة تاني وراجعها قبل الحفظ.": "Expenses changed. Reopen this screen and review them before saving.",
   "ج.م": "EGP",
   "جنيه": "EGP",
   "يناير": "January",

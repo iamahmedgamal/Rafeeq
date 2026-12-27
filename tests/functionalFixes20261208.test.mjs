@@ -19,8 +19,9 @@ test('transit expense rejects invalid values and never silently truncates histor
 test('assistant waits for a confirmed server deletion and surfaces copy/delete failure', () => {
   const src=read('src/components/AiAssistant.jsx')
   assert.match(src,/if \(!response\.ok\) throw/)
-  assert.match(src,/if \(!data\?\.ok\) throw/)
-  assert.match(src,/Your local history was kept/)
+  assert.match(src,/if \(data\?\.ok !== true \|\| user !== auth\.currentUser\) throw/)
+  assert.match(src,/if \(data\.hasMore !== false\)/)
+  assert.match(src,/Could not confirm deletion/)
   assert.match(src,/Could not copy this answer/)
   assert.match(src,/notice&&<p role="status"/)
 })
