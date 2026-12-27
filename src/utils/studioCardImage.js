@@ -32,6 +32,41 @@ const kindColors = {
 }
 const textDirection=value=>/\p{Script=Arabic}/u.test(value.match(/\p{L}/u)?.[0]||'')?'rtl':'ltr'
 
+// 27 Dec 2026 (Ahmed, through main): the source under a verse was 22px on a 1080px card and read as a smudge on a
+// phone. The line that says where the words come from has to be readable, so its size follows the verse's own size
+// and its ink is picked by measured contrast, not by taste.
+const hexToRgb = hex => {
+  const h = String(hex || '').replace('#', '')
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h
+  return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16))
+}
+const luminance = rgb => {
+  const [r, g, b] = rgb.map(v => {
+    const c = v / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+// WCAG 2.1 contrast ratio between two hex colours: 1 means invisible, 21 is black on white.
+export function contrastRatio(a, b) {
+  const la = luminance(hexToRgb(a))
+  const lb = luminance(hexToRgb(b))
+  const [light, dark] = la > lb ? [la, lb] : [lb, la]
+  return (light + 0.05) / (dark + 0.05)
+}
+// The first candidate ink that clears 4.5:1 on this background, or the best one when none does. A card is shared
+// outside the app, so a line nobody can read is a line that is not there.
+export function readableSourceInk(background, candidates) {
+  const scored = candidates.map(ink => ({ ink, ratio: contrastRatio(ink, background) }))
+  const ok = scored.find(entry => entry.ratio >= 4.5)
+  return ok ? ok.ink : scored.sort((x, y) => y.ratio - x.ratio)[0].ink
+}
+// The source line's size: at least 60% of the verse's own size, never below 36px on a 1080px card, never above 60.
+export function cardSourceSize(bodySize, devotional) {
+  if (!devotional) return 24
+  return Math.max(36, Math.min(60, Math.round(Number(bodySize || 0) * 0.6)))
+}
+
 export function studioCardKind(template) {
   if (Object.hasOwn(CARD_KINDS,template.kind)) return template.kind
   return /^https:\/\/quran\.com\//.test(template.source||'')?'devotional':'information'
@@ -173,10 +208,15 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   // corner. Lifting the footer inside the frame keeps the badge clear of the line without touching the frame itself.
   const footerLift=devotional?26:0
   if(source){
-    ctx.fillStyle=surfaceInk
+    const sourceSize=cardSourceSize(body.size,devotional)
+    // The gradient runs start -> end down the card, so the ink is chosen against the colour it will actually sit on.
+    const sourceY=devotional?Math.min(h-134-footerLift,top+height+Math.round(sourceSize*.95)):h-134
+    const t=Math.max(0,Math.min(1,sourceY/h))
+    const bgAtSource=`#${hexToRgb(surfaceStart).map((v,i)=>Math.round(v+(hexToRgb(surfaceEnd)[i]-v)*t).toString(16).padStart(2,'0')).join('')}`
+    ctx.fillStyle=devotional?readableSourceInk(bgAtSource,['#FFF9E9','#F4E4BC','#FFFFFF',surfaceInk]):surfaceInk
     ctx.direction=textDirection(source)
-    ctx.font=`500 22px ${font}`
-    ctx.fillText(toLatinDigits(source),x,devotional?Math.min(h-134-footerLift,top+height+33):h-134,textWidth)
+    ctx.font=`500 ${sourceSize}px ${font}`
+    ctx.fillText(toLatinDigits(source),x,sourceY,textWidth)
   }
   ctx.strokeStyle=surfaceAccent
   ctx.globalAlpha=.48
