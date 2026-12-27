@@ -127,9 +127,20 @@ async function readDay(day) {
 }
 
 let exitCode = 0
+// A day the index already publishes is not read again, and that rule has to cover the TRAINS too (27 Dec 2026: the new
+// trains clock dispatched at 13:51Z, the skip only looked at the bus sets, so it re-read 2026-12-28 - a day published at
+// 11:22Z - and ENR answers fewer rows the second time, because the departures that sold out are gone. The chunks were
+// rewritten shorter than the set that describes them and the snapshot gate stopped the publish: main kept the good day,
+// and the run was a wasted hour of someone else's server.
+const trainsOnly = flag('trains')
+const alreadyRead = (day) => trainsOnly
+  ? !!(index?.trains?.sets?.[day] || index?.meta?.sets?.trainsByDate?.[day])
+  : !!(index?.buses?.sets?.[day] && assetsOf(index.buses.sets[day]) >= assetsTarget(index))
 for (const day of planned) {
-  if (!flag('force') && index?.buses?.sets?.[day] && assetsOf(index.buses.sets[day]) >= assetsTarget(index)) {
-    console.log(`::notice::${day} is already read (${assetsOf(index.buses.sets[day])} origins, the target is ${assetsTarget(index)}); nothing to fetch.`)
+  if (!flag('force') && alreadyRead(day)) {
+    console.log(trainsOnly
+      ? `::notice::${day} already carries a train set; nothing to fetch (force to re-read).`
+      : `::notice::${day} is already read (${assetsOf(index.buses.sets[day])} origins, the target is ${assetsTarget(index)}); nothing to fetch.`)
     continue
   }
   if (planned.length > 1) console.log(`::notice::reading ${day}`)
