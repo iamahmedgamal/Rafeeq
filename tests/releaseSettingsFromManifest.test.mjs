@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { releaseSettingsFields, buildAndroidReleaseManifest, apkUrlFor, apkLinkProblem, RELEASE_SETTING_KEYS } from '../scripts/android-release-manifest.mjs'
+import { androidReleaseDoc, releaseSettingsFields, buildAndroidReleaseManifest, apkUrlFor, apkLinkProblem, RELEASE_SETTING_KEYS } from '../scripts/android-release-manifest.mjs'
 import { createHash } from 'node:crypto'
+import fs from 'node:fs'
 
 // 21 Dec 2026: settings/app carried 2.10.56/398 while the published release was 2.12.0/462, so app_update told devices
 // about a release that was two versions old. The six fields are now derived from the manifest the release publishes, so
@@ -80,4 +81,26 @@ test('a link that does not serve them is named, never assumed', async () => {
   assert.equal(await apkLinkProblem(linked(), async () => new Response(Buffer.from('signed apk bytez'), { status: 200 })), 'apk-url-digest-mismatch')
   const unreachable = async () => { throw new Error('getaddrinfo ENOTFOUND') }
   assert.match(await apkLinkProblem(linked(), unreachable), /^apk-url-unreachable/)
+})
+
+test('the release writer describes the same release to both endpoints', () => {
+  // 27 Dec 2026: android_release kept serving build 493 under a download link that already served 531, because only its
+  // own background refresh wrote that document and the refresh never landed. The writer now writes both documents from
+  // one manifest, so this test pins the second document's shape and the fact that the writer commits it.
+  const manifest = { version: '2.12.0', build: 531, signer: 'a'.repeat(64), apkSha256: 'b'.repeat(64), size: 17690808,
+    apkUrl: 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.12.0/rafeeq.apk',
+    commitSha: 'c'.repeat(40), workflowRunId: '52066276561' }
+  const doc = androidReleaseDoc(manifest, '2026-12-27T08:30:00Z')
+  assert.equal(doc.version, '2.12.0')
+  assert.equal(doc.build, 531)
+  assert.equal(doc.apkSha256, 'b'.repeat(64))
+  assert.equal(doc.size, 17690808)
+  assert.equal(doc.apkUrl, manifest.apkUrl)
+  assert.equal(doc.signer, 'a'.repeat(64))
+  assert.equal(doc.verifiedAt, '2026-12-27T08:30:00Z')
+  assert.throws(() => androidReleaseDoc({ ...manifest, signer: 'short' }, 'x'), /signer/)
+  assert.throws(() => androidReleaseDoc({ ...manifest, size: 0 }, 'x'), /size/)
+  const writer = fs.readFileSync(new URL('../scripts/write-release-settings.mjs', import.meta.url), 'utf8')
+  assert.match(writer, /settings\/androidRelease/, 'the writer does not commit settings/androidRelease')
+  assert.match(writer, /androidReleaseDoc\(manifest, publishedAt\)/, 'the writer does not build the document from the manifest')
 })

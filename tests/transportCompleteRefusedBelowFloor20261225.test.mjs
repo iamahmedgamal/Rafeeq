@@ -11,6 +11,10 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { writeWebShape } from '../scripts/transport-fetch.mjs'
+import { todayCairo } from '../scripts/dayRecords.mjs'
+// 27 Dec 2026: this fixture named the 26th as the day being written, and the 26th became a past day overnight, so
+// prunePastDays dropped the set the test then read. The day is today now, which is the day a writer is ever given.
+const DAY = todayCairo()
 
 const SJ = 'Super Jet (Arab Union for Land Transport)'
 const GJ = 'Go Bus'
@@ -19,7 +23,7 @@ const BB = 'Blue Bus'
 // The operators' own sellable-station counts, as meta.busesNetwork carries them.
 const NETWORK = { [SJ]: 56, [GJ]: 57, [HJ]: 7, [BB]: 3 }
 
-const rowsFor = (operator, count, date = '2026-12-26') =>
+const rowsFor = (operator, count, date = DAY) =>
   Array.from({ length: count }, (_, i) => ({
     id: `${operator}-${i}-${date}`,
     operator,
@@ -54,13 +58,13 @@ test('the writer judges a day against the operator network it publishes, not onl
   const out = seed(emptyIndex(NETWORK))
   const plan = [[SJ, 63], [GJ, 50], [HJ, 7], [BB, 3]]
   for (const [operator, count] of plan) {
-    await writeWebShape(out, 'bus', '2026-12-26', rowsFor(operator, count), '2026-12-25T05:00:00Z', { key: operator, rows: count, finished: true, done: true })
+    await writeWebShape(out, 'bus', DAY, rowsFor(operator, count), '2026-12-25T05:00:00Z', { key: operator, rows: count, finished: true, done: true })
   }
   const index = JSON.parse(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'))
-  const day = index.buses.sets['2026-12-26']
+  const day = index.buses.sets[DAY]
   assert.equal(day.origins.length, 123)
   assert.equal(day.complete, false, 'Go Bus at 50 of 57 was published as a whole day')
-  assert.equal(index.meta.sets.busesByDate['2026-12-26'].complete, false, 'the dated copy kept the false claim')
+  assert.equal(index.meta.sets.busesByDate[DAY].complete, false, 'the dated copy kept the false claim')
 })
 
 test('a whole day - every operator at its own count - is still written complete', async () => {
@@ -68,11 +72,11 @@ test('a whole day - every operator at its own count - is still written complete'
   const out = seed(emptyIndex(NETWORK))
   const plan = [[SJ, 56], [GJ, 57], [HJ, 7], [BB, 3]]
   for (const [operator, count] of plan) {
-    await writeWebShape(out, 'bus', '2026-12-26', rowsFor(operator, count), '2026-12-25T05:00:00Z', { key: operator, rows: count, finished: true, done: true })
+    await writeWebShape(out, 'bus', DAY, rowsFor(operator, count), '2026-12-25T05:00:00Z', { key: operator, rows: count, finished: true, done: true })
   }
   const index = JSON.parse(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'))
-  assert.equal(index.buses.sets['2026-12-26'].complete, true)
-  assert.equal(index.meta.sets.busesByDate['2026-12-26'].complete, true)
+  assert.equal(index.buses.sets[DAY].complete, true)
+  assert.equal(index.meta.sets.busesByDate[DAY].complete, true)
 })
 
 test('a day that claims complete below the network is corrected, never carried', async () => {
@@ -84,7 +88,7 @@ test('a day that claims complete below the network is corrected, never carried',
   stale.meta.sets = { busesByDate: { '2026-12-25': { travelDate: '2026-12-25', rows: 12, complete: true } } }
   const out = seed(stale)
 
-  await writeWebShape(out, 'bus', '2026-12-26', rowsFor(GJ, 57), '2026-12-25T05:00:00Z', { key: GJ, rows: 57, finished: true, done: true })
+  await writeWebShape(out, 'bus', DAY, rowsFor(GJ, 57), '2026-12-25T05:00:00Z', { key: GJ, rows: 57, finished: true, done: true })
   const index = JSON.parse(readFileSync(join(out, 'transport-prices.index.json'), 'utf8'))
   // 26 Dec 2026: this loop only asserted that a set existed, so a day published complete with half of an operator
   // passed. It checks the rule now: every operator the network names has at least its own count of origins in that

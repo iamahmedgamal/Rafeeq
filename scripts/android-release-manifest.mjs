@@ -112,6 +112,35 @@ export function buildAndroidReleaseManifest({ version, build, notes, apkSha256, 
 
 // The conditions src/utils/updater.js applies before it offers an update, applied to the
 // file itself. Returns the list of failures; empty means the app will accept it.
+// The document /api/account?action=android_release serves. It used to be written only by that endpoint's own background
+// refresh, which reads the receipt back from GitHub's CDN; on 27 Dec 2026 the receipt and the APK were both replaced and
+// the refresh never landed, so the endpoint kept serving build 493 with stale:true while the download link it named was
+// already serving 531. The release writer now writes this document in the same commit as settings/app, from the same
+// manifest, so the two endpoints cannot describe different releases.
+export function androidReleaseDoc(manifest, verifiedAt) {
+  if (!manifest || typeof manifest !== 'object') throw new Error('no release manifest')
+  if (!/^\d+\.\d+\.\d+$/.test(String(manifest.version || ''))) throw new Error('release version is not semver')
+  const build = Number(manifest.build)
+  if (!Number.isSafeInteger(build) || build <= 0) throw new Error('release build is not a positive integer')
+  if (!/^[a-f0-9]{64}$/.test(String(manifest.apkSha256 || ''))) throw new Error('release sha256 is not 64 lowercase hex')
+  if (!/^[a-f0-9]{64}$/.test(String(manifest.signer || ''))) throw new Error('release signer is not a certificate digest')
+  if (!Number.isSafeInteger(Number(manifest.size)) || Number(manifest.size) <= 0) throw new Error('release size is not a positive integer')
+  if (!/^https:\/\/github\.com\//.test(String(manifest.apkUrl || ''))) throw new Error('release apkUrl is not a github download')
+  return {
+    version: manifest.version,
+    build,
+    packageName: manifest.packageName || PACKAGE_NAME,
+    signer: manifest.signer,
+    apkSha256: manifest.apkSha256,
+    size: Number(manifest.size),
+    apkUrl: manifest.apkUrl,
+    ...(/^[a-f0-9]{40}$/.test(String(manifest.commitSha || '')) ? { commitSha: manifest.commitSha } : {}),
+    ...(/^\d{1,20}$/.test(String(manifest.workflowRunId || '')) ? { workflowRunId: String(manifest.workflowRunId) } : {}),
+    ...(typeof manifest.notes === 'string' ? { notes: manifest.notes.slice(0, 4000) } : {}),
+    verifiedAt,
+  }
+}
+
 export function releaseManifestProblems(manifest, { version, size, repo }) {
   const problems = []
   const data = manifest || {}

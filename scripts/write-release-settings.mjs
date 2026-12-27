@@ -9,7 +9,7 @@
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { getServiceAccount, getGoogleAccessToken, partialUpdateWrite } from '../server/_firebaseAdmin.js'
-import { releaseSettingsFields, floorProblem, apkLinkProblem } from './android-release-manifest.mjs'
+import { releaseSettingsFields, floorProblem, apkLinkProblem, androidReleaseDoc } from './android-release-manifest.mjs'
 
 const args = process.argv.slice(2)
 const dryRun = args.includes('--dry-run')
@@ -121,7 +121,13 @@ const res = await fetch(`https://firestore.googleapis.com/v1/${root}:commit`, {
   headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
   body: JSON.stringify({ writes: [
     partialUpdateWrite(`${root}/settings/app`, fields),
-    partialUpdateWrite(`${root}/auditLog/${randomUUID()}`, { action: 'publish_settings', detail: 'app', ts: publishedAt, by: 'script:write-release-settings' }, { exists: false })
+    // 27 Dec 2026: android_release is served from this document, and until now only that endpoint's own background refresh
+    // wrote it - from the receipt as GitHub's CDN returned it. When the receipt and the APK were replaced together, the
+    // refresh never landed and the endpoint kept serving the old build under a link that already served the new one. Both
+    // documents come from the same manifest now, in one commit.
+    partialUpdateWrite(`${root}/settings/androidRelease`, androidReleaseDoc(manifest, publishedAt)),
+    partialUpdateWrite(`${root}/auditLog/${randomUUID()}`, { action: 'publish_settings', detail: 'app', ts: publishedAt, by: 'script:write-release-settings' }, { exists: false }),
+    partialUpdateWrite(`${root}/auditLog/${randomUUID()}`, { action: 'publish_settings', detail: 'androidRelease', ts: publishedAt, by: 'script:write-release-settings' }, { exists: false })
   ] }),
 })
 if (!res.ok) {

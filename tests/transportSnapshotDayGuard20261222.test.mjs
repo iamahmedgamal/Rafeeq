@@ -42,7 +42,12 @@ test('a contradictory index makes the snapshot check exit red, not green', () =>
   }
   assert.equal(code, 1, 'the check passed an index whose train default names another day than the buses default')
   // Which kind is named first depends on the day the check runs on: the guard reports the first contradiction it meets,
-  // and after midnight the buses are the ones holding today. The rule is what is asserted - the check exits red and says
-  // the default names a day other than today's own set - not which of the two kinds speaks first (23 Dec 2026).
-  assert.match(stderr, /(buses|trains): the index holds today/)
+  // and after midnight the buses are the ones holding today. The rule is what is asserted - the check exits red and
+  // says the default names a day other than today's own set - not which of the two kinds speaks first (23 Dec 2026).
+  //
+  // 27 Dec 2026: the contradiction this fixture builds is the bus header naming a day other than the one the section
+  // opens on, and since the header is derived from the opening day in one place the snapshot check now reports that
+  // first, before the day guard runs. The check is still red for the same reason; the sentence moved. The day guard's
+  // own wording is covered by the test above, which calls it directly.
+  assert.match(stderr, /(buses|trains): the index holds today|meta\.sets\.(buses|trains) names \d{4}-\d{2}-\d{2} while the (bus|train) section opens on \d{4}-\d{2}-\d{2}/)
 })
