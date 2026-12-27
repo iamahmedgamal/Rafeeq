@@ -121,7 +121,13 @@ export const CAIRO_TERMINAL_COVERAGE = [
     id: "cta_term_09",
     seq: 9,
     name: "57357",
-    status: "unmatched",
+    // main, 27 Dec 2026: the document prints this one as «مستشفى 57357» and ends one row there (page 18). The printed
+    // name adds the kind word to the same number; a name that contains the terminal's is a CANDIDATE, never a match,
+    // because a prefix/containment is not an identity. Recorded with the printed form as the evidence.
+    status: "candidate",
+    candidates: [
+      { printed: "مستشفى 57357", asRouteEnd: 1, pages: [18] },
+    ],
   },
   {
     id: "cta_term_10",
@@ -337,12 +343,18 @@ export const CAIRO_TERMINAL_COVERAGE = [
     seq: 29,
     name: "مدينة الأمل",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_30",
     seq: 30,
     name: "مساكن الشروق",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_31",
@@ -393,6 +405,9 @@ export const CAIRO_TERMINAL_COVERAGE = [
     seq: 35,
     name: "زهراء عين شمس",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_36",
@@ -553,42 +568,63 @@ export const CAIRO_TERMINAL_COVERAGE = [
     seq: 50,
     name: "عرب الطوايلة",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_51",
     seq: 51,
     name: "كفر الشرفا",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_52",
     seq: 52,
     name: "كلية بنات عين شمس",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_53",
     seq: 53,
     name: "سراي القبة للأنفاق",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_54",
     seq: 54,
     name: "ثكنات المعادي",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_55",
     seq: 55,
     name: "عرب المعادي",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_56",
     seq: 56,
     name: "عرب المساعيد",
     status: "unmatched",
+    // main, 27 Dec 2026: this terminal's name appears nowhere in the printed routes document as an end or a stop.
+    // That is the document not naming it, not work still owed: recorded as a fact about the document, not a gap.
+    documentedAs: "الوثيقة مش بتذكرهم",
   },
   {
     id: "cta_term_57",
@@ -701,7 +737,12 @@ export const CAIRO_TERMINAL_COVERAGE = [
     id: "cta_term_67",
     seq: 67,
     name: "مدينة الرحاب",
-    status: "unmatched",
+    // main, 27 Dec 2026: the document prints «الرحاب» as a stop, but no printed row ends there (asRouteEnd 0), so this
+    // is a candidate at most - the printed name is the short form of the same place and nothing more.
+    status: "candidate",
+    candidates: [
+      { printed: "الرحاب", asRouteEnd: 0, pages: [] },
+    ],
   },
 ]
 
@@ -711,8 +752,8 @@ export const CAIRO_TERMINAL_COVERAGE_STATS = {
   matchedExactly: 49,
   matchedBySpelling: 3,
   matchedByArticle: 1,
-  candidates: 2,
-  unmatched: 12,
+  candidates: 4,
+  unmatched: 10,
   printedNamesClaimed: 84,
   printedNamesPrintedAsARouteEnd: 170,
   printedEndsWithNoTerminal: 88,
