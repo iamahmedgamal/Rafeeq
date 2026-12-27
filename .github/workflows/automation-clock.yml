@@ -38,6 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # 27 December 2026: the job had no checkout, so every step that reads a repo file ran in an empty workspace.
+      # The card bank health step died on `Cannot find module` on every tick and the steps after it were skipped.
+      - uses: actions/checkout@v4
       - name: What is due this tick
         id: gate
         env:
