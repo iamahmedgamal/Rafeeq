@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import { BUILTIN } from '../src/data/services.js'
 
 const card = BUILTIN.find(r => r.id === 'id-card')
-const priced = card.fees.filter(f => /[0-9\u0660-\u0669]/.test(f.price))
+// The in-office rows only: since 27 Dec 2026 the card also carries the ministry page's online list, which prices the
+// same three forms for a different channel (main: «تطبع القايمتين بالحرف مفصولين بقناة»). This test is about the
+// counter tariff and its four waiting times.
+const priced = card.fees.filter(f => /[0-9\u0660-\u0669]/.test(f.price) && !/أونلاين/.test(f.label))
 
 test('the national ID card carries the ministry tariff, not a "no published tariff" line', () => {
   assert.ok(!card.fees.some(f => /مفيش تعريفة/.test(f.verdictText || '')), 'the old no-tariff verdict is gone')
@@ -16,7 +19,7 @@ test('the national ID card carries the ministry tariff, not a "no published tari
     assert.equal(f.source, 'https://cso.moi.gov.eg/about', f.label + ': the row opens the ministry page')
     assert.equal(f.sourceKind, 'official')
     assert.equal(f.sourceDate, card.feesReadAt, f.label + ': the row carries the day the page was read')
-    assert.equal(f.sourceDate, '2026-12-19', f.label + ': the tariff was re-read on 19 Dec')
+    assert.equal(f.sourceDate, '2026-12-27', f.label + ': the tariff was re-read on 27 Dec, for the two channel lists')
   }
 })
 

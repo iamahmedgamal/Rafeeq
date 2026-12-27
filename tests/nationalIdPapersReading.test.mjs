@@ -11,9 +11,15 @@ const card = BUILTIN.find(r => r.id === 'id-card')
 // The reader is choosing between four prices that buy four different waiting times. Two chips reading «مستعجل» and
 // «عاجل» with only an amount between them left the time, which is the whole difference, behind a tap.
 test('the four national ID prices reach the screen with the delivery time each one buys', () => {
+  // Re-pinned 27 Dec 2026 (main): the card now carries the ministry page's two channel lists verbatim - four in-office
+  // rows and three online ones - so the chips are the in-office four (App.jsx filters channel!=='online' out of the
+  // chip row) and the online prices print as their own list. What this test measures is unchanged: four prices, each
+  // with the waiting time it buys, and no chip without one.
   const opts = normalizeOptions(card, null, card.fees)
-  assert.equal(opts.length, 4)
-  const rows = opts.map(o => `${o.label} ${o.fee} ${o.duration}`)
+  const chips = opts.filter(o => o.channel !== 'online')
+  assert.equal(chips.length, 4)
+  assert.equal(opts.filter(o => o.channel === 'online').length, 3, 'the online list is its own channel, not a fifth chip')
+  const rows = chips.map(o => `${o.label} ${o.fee} ${o.duration}`)
   for (const eta of ['15 يوم', '72 ساعة', '24 ساعة', 'نفس اليوم']) {
     assert.ok(rows.some(r => r.includes(eta)), 'a price reaches the screen without its delivery time: ' + eta)
   }
