@@ -294,6 +294,24 @@ jobs:
           node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}" \
             --travel-date "${{ steps.dates.outputs.travel }}"
 
+      - name: Keep the train set even when the bus read fails
+        # The two halves are committed separately (main, 28 Dec 2026: «القطرات والباصات كوميتين منفصلين … اللي نجح
+        # بيتحفظ، واللي فشل بيتسجل»). On 28 Dec the trains read finished and the buses then hit a Go Bus refusal, and
+        # because the only commit sits behind the snapshot gate the finished train read was thrown away with the failed
+        # half. This commit carries the train set and the index entry the merge wrote, and it does not wait for the gate:
+        # it is a checkpoint of a half that succeeded, not a publish.
+        if: always() && steps.trains.outcome == 'success'
+        run: |
+          set -euo pipefail
+          git add public/data/transportPrices/train public/data/transport-prices.index.json
+          if git diff --cached --quiet; then
+            echo "The train set did not change; nothing to commit."
+            exit 0
+          fi
+          git commit -m "transport: train set for ${{ steps.dates.outputs.travel }} (read ${{ steps.dates.outputs.pass }})"
+          git push --force origin HEAD:refs/heads/transport-data
+          echo "::notice::Kept the train set on transport-data."
+
       - name: Count the attempt and name the origins that did not answer
         # `always()`: a read that died before it merged is still an attempt, and a day that keeps failing has to reach
         # the cap instead of being retried forever. The count is what stops one silent operator (Porto South Beach went

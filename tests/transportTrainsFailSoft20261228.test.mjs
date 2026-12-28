@@ -125,3 +125,16 @@ test('the workflow lets a failed train read pass to the buses, and carries its s
   const gate = workflow.slice(workflow.indexOf('node scripts/check-transport-snapshot.mjs --against HEAD'))
   assert.match(gate.slice(0, 400), /--require-trains/, 'and the publish gate is told which day it is judging')
 })
+
+test('a finished train read is committed on its own, before the bus half can throw it away', () => {
+  const workflow = readFileSync(path.join(ROOT, '.github/workflows/transport-daily.yml'), 'utf8')
+  const at = workflow.indexOf('- name: Keep the train set even when the bus read fails')
+  assert.ok(at > -1, 'the train set has its own commit step')
+  const step = workflow.slice(at, workflow.indexOf('- name: Count the attempt', at))
+  assert.match(step, /if: always\(\) && steps\.trains\.outcome == 'success'/, 'it is kept when the train read finished')
+  assert.ok(!step.includes('steps.check.outcome'), 'and it does not wait for the gate the failed bus half blocks')
+  assert.match(step, /git add public\/data\/transportPrices\/train/, 'it carries the train set itself')
+  assert.match(step, /refs\/heads\/transport-data/, 'to the checkpoint branch, not to main')
+  const busCommit = workflow.indexOf('- name: Commit the snapshot to the transport-data branch')
+  assert.ok(at < busCommit, 'it runs before the snapshot commit, which only a green gate reaches')
+})
