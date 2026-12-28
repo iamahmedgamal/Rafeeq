@@ -744,6 +744,21 @@ const HIGHJET_FARE_SHARE = 0.1;
 
 const highjetSlug = name => String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/**
+ * The seats a High Jet trip publishes, or null when the answer carries none.
+ *
+ * 28 Dec 2026: trips.php answers `available_seats` (a live probe that day returned 45 on a scheduled Cairo-Hurghada
+ * trip), and the reader wrote `seatsAvailable: null` on every High Jet row because the field it looked for was never
+ * there. The row said "unknown" about a number the operator had just published.
+ */
+export function highJetSeats(trip) {
+  const raw = trip?.available_seats
+  // Number(null) is 0 and Number('') is 0, so a missing field would read as a sold-out bus. Absence is checked first.
+  if (raw === null || raw === undefined || raw === '') return null
+  const n = Number(raw)
+  return Number.isFinite(n) && n >= 0 ? n : null
+}
+
 export async function fetchHighJet(date) {
   const src = SOURCES.highjet;
   const routes = await getJsonOrStop(src.routes, src.tokenEnv, "highjet routes");
@@ -779,18 +794,31 @@ export async function fetchHighJet(date) {
   const byPair = new Map();
   let bandsWithoutFare = 0;
   let tripsWithNoBand = 0;
-  const add = (from, to, fare, time) => {
+  const add = (from, to, fare, time, seats = null) => {
     if (!from || !to || from === to || !(fare > 0)) return;
     const key = `${from}|${to}`;
-    const agg = byPair.get(key) || { fare: Infinity, count: 0, earliest: "" };
+    const agg = byPair.get(key) || { fare: Infinity, count: 0, earliest: "", seats: 0, seatTrips: 0 };
     agg.fare = Math.min(agg.fare, fare);
     agg.count += 1;
+    // A row covers every departure on that pair, so its seat figure is the sum over those departures - the number of
+    // seats actually on sale for the pair. A pair with one departure carries that departure's own number.
+    if (Number.isFinite(seats)) { agg.seats += seats; agg.seatTrips += 1; }
     if (/^\d{2}:\d{2}/.test(time) && (!agg.earliest || time.slice(0, 5) < agg.earliest)) agg.earliest = time.slice(0, 5);
     byPair.set(key, agg);
   };
   for (const t of list) {
     if (!t || typeof t !== "object") continue;
     const time = String(t.departure_time ?? "");
+    // One trip publishes several fare bands for the same pair; its seats belong to the pair once, not once per band.
+    const tripSeats = highJetSeats(t);
+    const pairsThisTrip = new Set();
+    const addTrip = (from, to, fare, when) => {
+      if (!from || !to || from === to || !(fare > 0)) return;
+      const key = `${from}|${to}`;
+      const first = !pairsThisTrip.has(key);
+      pairsThisTrip.add(key);
+      add(from, to, fare, when, first ? tripSeats : null);
+    };
     const base = Number(t.base_price ?? 0);
     const floor = base > 0 ? base * HIGHJET_FARE_SHARE : 0;
     let used = 0;
@@ -803,14 +831,14 @@ export async function fetchHighJet(date) {
       const boards = (band.boarding_route_stop_ids || []).map(id => stopOf.get(String(id))).filter(Boolean);
       const alights = (band.alighting_route_stop_ids || []).map(id => stopOf.get(String(id))).filter(Boolean);
       if (!boards.length || !alights.length) continue;
-      for (const b of boards) for (const a of alights) add(b, a, price, time);
+      for (const b of boards) for (const a of alights) addTrip(b, a, price, time);
       used += 1;
     }
     // A trip whose bands carry no usable fare still has a published base_price for its whole route: first stop to last.
     if (!used && base > 0) {
       const ordered = routeStops.get(String(t.route_id)) || [];
       if (ordered.length >= 2) {
-        add(String(ordered[0].stop_name), String(ordered[ordered.length - 1].stop_name), base, time);
+        addTrip(String(ordered[0].stop_name), String(ordered[ordered.length - 1].stop_name), base, time);
         tripsWithNoBand += 1;
       }
     }
@@ -828,7 +856,7 @@ export async function fetchHighJet(date) {
       destination: to,
       destinationAr: to,
       stopsAr: [from, to],
-      seatsAvailable: null,
+      seatsAvailable: agg.seatTrips > 0 ? agg.seats : null,
       serviceClass: null,
       startFrom: agg.fare,
       departureCount: agg.count,
