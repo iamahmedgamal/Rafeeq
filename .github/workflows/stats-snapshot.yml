@@ -1,0 +1,45 @@
+# Stopped 2026-12-06: Ahmed ruled that nothing builds or runs on GitHub - the Actions
+# allowance is his and it was being spent by scheduled and event triggers. Local scripts
+# replace this. Do not re-add a trigger without his say-so.
+name: stats snapshot
+
+# The dashboard's summary strip reads a cached payload that only a POST to /api/account with
+# action=stats_snapshot rebuilds. Nothing scheduled that call, so the numbers on the panel were
+# frozen at whatever the last manual run left there. A person runs this when the panel needs
+# rebuilding: the "runs it hourly" line that used to sit here described a cron this file no longer
+# has (stopped 2026-12-06, see the header), and the trigger below is workflow_dispatch only.
+# The server still refuses a rebuild closer than 30 minutes to the last one
+# (server/_statsSnapshot.js, MIN_RUN_GAP_MS), so running it twice in a row rebuilds nothing the
+# second time.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the dashboard snapshot
+        env:
+          SNAPSHOT_SECRET: ${{ secrets.SNAPSHOT_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SNAPSHOT_SECRET" ]; then
+            echo "SNAPSHOT_SECRET is not set on this repository; the snapshot cannot be rebuilt."
+            exit 1
+          fi
+          # Length and a short sha256, never the value: GitHub cannot show a secret back, so this is the only way to
+          # tell a stale paste from a wrong value (28 Dec 2026).
+          echo "::notice::SNAPSHOT_SECRET length=${#SNAPSHOT_SECRET} sha256=$(printf %s "$SNAPSHOT_SECRET" | sha256sum | cut -c1-12)"
+          code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/snapshot.json -w '%{http_code}' \
+            -X POST https://rafeeq-eg.pages.dev/api/account \
+            -H 'content-type: application/json' \
+            -H "authorization: Bearer $SNAPSHOT_SECRET" \
+            -d '{"action":"stats_snapshot"}')
+          cat /tmp/snapshot.json || true
+          echo "HTTP $code"
+          test "$code" = "200"
+          # A quota/no-data skip is HTTP 200 but did not refresh data. Only recent is an intentional no-op.
+          jq -e '.ok == true and ((.skipped == "recent") or ((.skipped == null) and (.updated | type == "array" and length > 0)))' /tmp/snapshot.json >/dev/null
