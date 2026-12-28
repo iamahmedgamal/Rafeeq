@@ -10,7 +10,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { fetchGoBus } from '../scripts/transport-fetch.mjs'
 
-// Eleven stations, so 110 pairs: the breaker's sample is 100 and every pair refuses, which is the shape of 28 Dec.
+// Eleven stations, so 110 pairs: every pair refuses, which is the shape of 28 Dec. The breaker's sample is 20 since
+// 28 Dec 2026 (main: «القاطع ياخد عيّنة ٢٠ زوج بدل ١٠٠»), so the pass stops sooner and the retry rounds are what carry
+// the run past it - which is exactly what these two cases hold.
 const NETWORK = [{ TripRegion_Code: 'r1', Stations: Array.from({ length: 11 }, (_, i) => ({
   Code: String(i + 1), NameA: `محطة ${i + 1}`, NameE: `Station ${i + 1}`,
   IsShowFromWeb_Cust_From: true, IsShowFromWeb_Cust_To: true,
@@ -40,17 +42,18 @@ test('a refused window retries inside the same run instead of ending it', async 
   s.restore()
   assert.ok(error, 'a read where every pair refuses still reports a refusal')
   assert.match(String(error.message), /بعد إعادة المحاولة/, 'and says the retries were spent')
-  assert.ok(s.asked.length > 200, `the deferred pairs were asked again (asked ${s.asked.length}); a pass that stops at 100 is the old behaviour`)
+  assert.ok(s.asked.length > 100, `the deferred pairs were asked again (asked ${s.asked.length}); a pass that stops at the 20-pair sample is not a retry`)
 })
 
 test('a window that opens on a later round is taken, and the read is not a refusal', async () => {
   process.env.GOBUS_RETRY_WAITS_MIN = '0,0,0'
   process.env.TRANSPORT_PACE_MS = '0'
   // The first pass refuses; from the retry rounds on, every pair answers.
-  const s = stub((n) => (n <= 100 ? { status: 429 } : { body: TRIPS }))
+  // The window opens after the breaker has already tripped (sample 20): 40 asks in, every pair answers.
+  const s = stub((n) => (n <= 40 ? { status: 429 } : { body: TRIPS }))
   let error = null
   try { await fetchGoBus('2026-12-29', 0, null) } catch (e) { error = e }
   s.restore()
   assert.equal(error, null, `a window that opened should finish the read, not report one: ${error && error.message}`)
-  assert.ok(s.asked.length > 100, 'and it did ask again')
+  assert.ok(s.asked.length > 40, 'and it did ask again')
 })

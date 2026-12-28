@@ -147,7 +147,17 @@ const paceMs = () => Number(args.pace ?? process.env.TRANSPORT_PACE_MS ?? 250);
 const LIMIT = Number(args.limit ?? 0);
 // Go Bus's breaker: after this many pairs, a refusal rate above the second number stops the pass instead of grinding
 // through the rest of the network at a backoff per pair.
-const GOBUS_BREAKER_SAMPLE = 100;
+// 20, not 100 (main, 28 Dec 2026): at ~7.5 s per refused pair a 100-pair sample is twelve minutes spent before the
+// breaker is even allowed to decide, and the whole point of it is to stop early.
+const GOBUS_BREAKER_SAMPLE = 20;
+// The probe before the network. Go Bus answers 200 with an empty list for a date it has not published yet, so a run
+// that walks all 3,192 pairs learns nothing for twenty-eight minutes. Twenty pairs spread over twenty origins decide it
+// in about ten seconds: no trips anywhere means nothing to read yet, and the day is marked as missing the operator
+// instead of spending the night on it (main, 28 Dec 2026: «النبضة تقرر بسرعة»).
+const GOBUS_PROBE_PAIRS = 20;
+// Only a network worth walking gets a probe. Below this many origins the whole pass is cheaper than deciding whether
+// to do it, and a two-station stub in a test should see exactly the requests it always saw.
+const GOBUS_PROBE_MIN_ORIGINS = 10;
 const GOBUS_BREAKER_RATE = 0.5;
 // A refusal is a window, not a verdict (main, 28 Dec 2026: «الرفض يتعاد مش يوقف … رن بيموت على شباك بيضيّع اليوم كله»).
 // Measured the same evening: the pair Go Bus had just refused answered HTTP 200 in 0.82 s ten minutes later. So the
@@ -610,6 +620,30 @@ export function filterGoBusOrigins(stations, origins) {
 // `readKind` says what a limited pass MEANS (main, 27 Dec 2026): a `core` pass is the stations the day is judged on,
 // a `tail` pass is the stations beyond them, read weekly as an improvement. Both are subsets of the same network, so
 // without this the tail would silently become the yardstick and a day could look whole with its core unread.
+/**
+ * What a probe of the network says about the day.
+ *
+ * Go Bus answers 200 with an empty list for a date it has not published yet, and a run that walks all 3,192 pairs for
+ * that answer spends twenty-eight minutes learning nothing (28 Dec 2026: 142 rows over 2 of 57 origins). The probe asks
+ * one pair per origin; if not one of them carries a trip, there is nothing to read yet, and the day is marked as
+ * missing the operator rather than read again. A probe that finds even one trip says nothing and the read goes on, so a
+ * thin-but-real day is never thrown away.
+ */
+export function gobusProbeVerdict({ probePairs = 0, answered = 0, refused = 0, trips = 0 } = {}) {
+  if (!probePairs) return { stop: false };
+  if (Number(trips) > 0) return { stop: false };
+  // Every pair refused is the operator shutting the door, and that has to reach the caller as a refusal - it is not a
+  // day the operator has nothing for, and it must not be recorded as one.
+  if (Number(answered) === 0) return { stop: false };
+  return {
+    stop: true,
+    absent: {
+      why: "Go Bus published no trips for this day yet",
+      evidence: { probePairs, answered, refused, trips: 0 },
+    },
+  };
+}
+
 export async function fetchGoBus(date, budget, onProgress = null, origins = [], readKind = "core") {
   const src = SOURCES.gobus;
   const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
@@ -621,6 +655,35 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   const toStations = uniq.filter((s) => s.to);
   const rows = [];
   const unanswered = [];
+  // The probe: one pair per origin, across the first GOBUS_PROBE_PAIRS origins. It asks at the same pace as the read, so
+  // it cannot be the thing that gets the run blocked, and it answers one question - has this operator published
+  // anything for this date at all?
+  if (fromStations.length >= GOBUS_PROBE_MIN_ORIGINS) {
+    const probe = [];
+    for (const a of fromStations) {
+      const b = toStations.find((x) => x.id !== a.id);
+      if (b) probe.push([a, b]);
+      if (probe.length >= GOBUS_PROBE_PAIRS) break;
+    }
+    let trips = 0, answered = 0, refused = 0;
+    for (const [a, b] of probe) {
+      // getJson, not getJsonOrStop: a 429 here is one answer to the probe, not the end of the read - the pass below
+      // decides what a refusal means, and it is the thing that has to report it.
+      const r = await getJson(src.trips(a.id, b.id, date), src.tokenEnv, { attempts: 1 });
+      await sleep(paceMs());
+      if (!r.ok) { refused += 1; continue; }
+      answered += 1;
+      trips += extractGoBusTrips(r.json).length;
+    }
+    const verdict = gobusProbeVerdict({ probePairs: probe.length, answered, refused, trips });
+    if (verdict.stop) {
+      // Nothing published for this date yet. Not a refusal we caused and not an empty day: the operator has no
+      // inventory to give, which is a fact about the source that the day is judged against.
+      return { rows: [], coverage: null, answeredOrigins: [],
+        pairs: { asked: probe.length, refused, breaker: false, probe: true },
+        absent: verdict.absent };
+    }
+  }
   // The stations that answered at all, even with no trips: a station that answered "nothing" is a fact, and a station
   // whose pairs all failed is a gap. The writer keeps the previous rows of the second kind and replaces the first
   // (main, 25 Dec 2026: a failed read must not cost a day the rows it already had).
@@ -751,6 +814,10 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   // counts the core, and a tail station standing in for an unread core station would hide a real gap.
   if (tail) for (const row of rows) row.tail = true;
   return { rows, coverage: null, answeredOrigins: [...answeredOrigins],
+    // What the pass actually did, in the run's own summary: pairs asked, pairs refused, and whether the breaker ended
+    // it. Without this a closed source and an empty one print the same line - `refused: false` - which is what sent
+    // 28 Dec 2026 looking for a slowdown in our own code (main, 28 Dec 2026).
+    pairs: { asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false },
     ...(limited ? (tail ? { networkTail: counts, networkTailNames: names } : { networkCore: counts, networkCoreNames: names })
       : { network: counts, networkNames: names }) };
 }
@@ -1842,11 +1909,12 @@ async function main() {
       if (out.absent) entry.absent = out.absent;
       // Which stations answered at all: the writer keeps the previous rows of the ones that did not.
       if (Array.isArray(out.answeredOrigins)) entry.answered = out.answeredOrigins;
+      const pairs = out.pairs ? { pairs: out.pairs } : {};
       report.sources[key] = out.rows.length
-        ? { rows: out.rows.length, refused: false, ...(out.bandsWithoutFare ? { bandsWithoutFare: out.bandsWithoutFare } : {}), ...(out.tripsWithNoBand ? { tripsWithNoBand: out.tripsWithNoBand } : {}) }
+        ? { rows: out.rows.length, refused: false, ...pairs, ...(out.bandsWithoutFare ? { bandsWithoutFare: out.bandsWithoutFare } : {}), ...(out.tripsWithNoBand ? { tripsWithNoBand: out.tripsWithNoBand } : {}) }
         : out.absent
-          ? { rows: 0, refused: false, absent: true, why: out.absent.why, evidence: out.absent.evidence, note: `${src.name} published no trips for this day; the day is marked as missing it` }
-          : { rows: 0, refused: false, keptPrevious: true, note: `${src.name}: the source answered with no rows; the rows already in the index are left as they are` };
+          ? { rows: 0, refused: false, absent: true, ...pairs, why: out.absent.why, evidence: out.absent.evidence, note: `${src.name} published no trips for this day; the day is marked as missing it` }
+          : { rows: 0, refused: false, ...pairs, keptPrevious: true, note: `${src.name}: the source answered with no rows; the rows already in the index are left as they are` };
       if (out.coverage) {
         // A failed coverage write must never cost the rows: it is a side file, not the snapshot.
         try {
