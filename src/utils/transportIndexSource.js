@@ -6,6 +6,18 @@
 // bundled index, because a person opening the section offline must still see yesterday's prices with their date
 // on screen, not an error.
 export const TRANSPORT_INDEX_URL = '/data/transport-prices.index.json'
+// The build stamp goes in the URL so the edge can never answer this build with another build's data. On 28 Dec 2026
+// /data/transport-prices.index.json came back as an older copy during a deploy - three read-date fields were null while
+// the committed file carried the corrected ones - and a browser asking with `cache: 'no-store'` does not stop an edge
+// cache in front of it. A URL that changes with the build makes a stale answer impossible, whatever the edge holds.
+export const TRANSPORT_BUILD_STAMP = (() => {
+  try {
+    const env = typeof import.meta !== 'undefined' ? import.meta.env : undefined
+    return String((env && env.VITE_RAFEEQ_WEB_BUILD) || '')
+  } catch { return '' }
+})()
+export const versionedIndexUrl = (url = TRANSPORT_INDEX_URL, stamp = TRANSPORT_BUILD_STAMP) =>
+  stamp ? `${url}?v=${encodeURIComponent(stamp)}` : url
 // A phone on a slow network must not sit on an empty screen, and the app must not swallow whatever a wrong URL
 // answers: ten seconds and five megabytes, then the copy we already have.
 export const TRANSPORT_FETCH_TIMEOUT_MS = 10000
@@ -22,7 +34,7 @@ export function parseTransportIndex(text) {
   } catch { return null }
 }
 
-export async function loadTransportIndex({ fetchImpl, storage, url = TRANSPORT_INDEX_URL, bundled,
+export async function loadTransportIndex({ fetchImpl, storage, url = versionedIndexUrl(), bundled,
   timeoutMs = TRANSPORT_FETCH_TIMEOUT_MS, maxBytes = TRANSPORT_MAX_BYTES } = {}) {
   const cached = () => {
     try {
