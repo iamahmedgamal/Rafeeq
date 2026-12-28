@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { RefreshCw, FileUp, Activity } from 'lucide-react'
 import { Button, Card, PageHeader, Empty, inputCls } from './ui'
 import { adminApi } from './api'
 import { MAX_FILE, METRICS, decodeReport, parsePlayReport } from './playAnalyticsData'
+import PlaySection from './PlaySection'
+import { buildPlaySection } from './playSection'
 
 const KINDS={installs:['التثبيتات والإزالات','Installs & uninstalls'],store:['أداء صفحة المتجر','Store listing performance'],ratings:['التقييمات','Ratings'],sales:['المبيعات التقديرية','Estimated sales'],earnings:['الأرباح المسجلة','Earnings ledger'],crash:['الأعطال','Crash rate'],anr:['عدم الاستجابة','ANR rate'],startup:['بدء التشغيل','Slow start']}
 const f=(n,unit,scope)=>n===null||n===undefined?'—':unit==='ratio'?(n*100).toLocaleString('en-US',{maximumFractionDigits:3})+'%':unit==='money'?n.toLocaleString('en-US',{maximumFractionDigits:6})+' '+scope:unit==='stars'?n.toLocaleString('en-US',{maximumFractionDigits:2})+' / 5':n.toLocaleString('en-US',{maximumFractionDigits:0})
@@ -38,6 +40,7 @@ function timeline(rows,metrics,range){
 export default function AdminPlayAnalytics({lang='ar',request=adminApi}){
  const t=(ar,en)=>lang==='en'?en:ar
  const [reports,setReports]=useState([]),[selected,setSelected]=useState(''),[scope,setScope]=useState(''),[range,setRange]=useState('30')
+ const [rafeeqUsers,setRafeeqUsers]=useState(null)
  const [status,setStatus]=useState('idle'),[errors,setErrors]=useState([]),[importError,setImportError]=useState(''),[version,setVersion]=useState(''),[syncInfo,setSyncInfo]=useState(null)
  const busy=useRef(false),fileBusy=useRef(false),fileRef=useRef(null)
  const active=reports.find(r=>id(r)===selected)||null
@@ -78,6 +81,19 @@ export default function AdminPlayAnalytics({lang='ar',request=adminApi}){
    setStatus(r.failed?.length?'partial':'ready')
   }catch{setStatus('error')}finally{busy.current=false}
  }
+ const autoLoaded=useRef(false)
+ // The section shows live console figures, so the reports are read when the screen opens instead of
+ // waiting for a click. A failed read leaves the last state; it never produces a number of its own.
+ useEffect(()=>{if(autoLoaded.current)return;autoLoaded.current=true;refresh()},[]) // eslint-disable-line react-hooks/exhaustive-deps
+ // «من عندنا» is the one figure that is not from Play, so it comes from our own account summary.
+ useEffect(()=>{
+  let alive=true
+  ;(async()=>{
+   try{const v=await request('/api/account',{action:'auth_stats'},10000);if(alive&&v&&v.ok&&Number.isFinite(v.total))setRafeeqUsers(v.total)}catch{}
+  })()
+  return()=>{alive=false}
+ },[]) // eslint-disable-line react-hooks/exhaustive-deps
+ const playModel=useMemo(()=>buildPlaySection({reports,loadedAt:syncInfo&&syncInfo.loadedAt,status,rafeeqUsers,lang}),[reports,syncInfo,status,rafeeqUsers,lang])
  const stateText={idle:t('مفيش مزامنة لسه.','Not synced yet.'),loading:t('جاري جلب التقارير…','Fetching reports…'),not_configured:t('اتصال Google Play مش متضبط. تقدر تستورد ملفات CSV دلوقتي.','Google Play connection not configured. CSV import is available now.'),empty:t('الاتصال شغال لكن مفيش تقارير متاحة.','Connected; no reports available.'),error:t('تعذر جلب التقارير. أي بيانات سابقة لسه قديمة.','Reports unavailable. Any previous results are stale.'),partial:t('بعض المصادر لم تُحمّل. راجع القائمة قبل المقارنة.','Some sources failed. Check availability before comparing.'),ready:t('تم تحميل التقارير المتاحة.','Available reports loaded.')}
  return <div className="space-y-4" data-testid="play-analytics">
   <PageHeader subtitle={t('أرقام Google Play الرسمية فقط، منفصلة عن مستخدمي رفيق ودفع InstaPay وPayPal. مش بنعرض هويات اللي نزّلوا التطبيق.','Official Google Play aggregates only, separate from Rafeeq users and InstaPay/PayPal. Individual downloader identities are not available.')} actions={<>
@@ -85,6 +101,7 @@ export default function AdminPlayAnalytics({lang='ar',request=adminApi}){
    <Button onClick={()=>fileRef.current?.click()}><FileUp size={15}/>{t('استيراد CSV','Import CSV')}</Button>
    <input ref={fileRef} type="file" accept=".csv,text/csv" className="sr-only" onChange={importFile} aria-label={t('استيراد تقرير Google Play','Import Google Play report')}/>
   </>}/>
+  <PlaySection lang={lang} model={playModel}/>
   <Card title={t('المصدر وحالة المزامنة','Source and sync status')} subtitle={t('تقارير الإحصائيات قد تتأخر 3–7 أيام. المبيعات تقديرية؛ الأرباح شهرية وليست إيداعًا بنكيًا.','Statistics can lag 3–7 days. Sales are estimated; monthly earnings are not a bank payout.')}>
    <div className="grid gap-3 sm:grid-cols-2">
     <div><p role="status" className="font-semibold text-sm text-nile dark:text-white">{stateText[status]}</p>
