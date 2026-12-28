@@ -1259,7 +1259,11 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   setBaseline(index, 'buses', markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)),
     baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null, networkCore: index?.meta?.busesNetwork?.core || null, networkRequired: true }).baseline);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
-  index.meta.sets.busesByDate[date] = { travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(readMoment ? { fetchedAtIso: readMoment } : {}) };
+  // The per-date record keeps what it already carried. It used to be replaced wholesale, so a writer that ran after
+  // another one dropped `origins`, `total` and `assembledAt` from it - on 28 Dec 2026 a Horus publish turned the day's
+  // meta record from 99 origins into none, and while the app reads buses.sets and kept working, every reader of this
+  // map lost the day's stations. Nothing is removed here; the fields are restated from the set below.
+  index.meta.sets.busesByDate[date] = { ...(index.meta.sets.busesByDate[date] || {}), travelDate: date, fetchedAt: asReadDay(readAt), fetchedFrom: asReadDay(readAt), fetchedTo: asReadDay(readAt), ...(readMoment ? { fetchedAtIso: readMoment } : {}) };
   // The per-date block carries the same two facts the set carries: how many rows the day holds and whether it is the
   // whole day or a sample. A reader of meta.sets.busesByDate (the native parser reads this map, not buses.sets) could
   // otherwise not tell a partial day from a thin one, and the default landed on the newest date whatever it held.
@@ -1269,6 +1273,11 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
     const entry = (index.meta.sets.busesByDate[day] = index.meta.sets.busesByDate[day] || { travelDate: day });
     entry.rows = Number(set?.total) || 0;
     entry.complete = set?.complete === true;
+    // The same three facts the set carries and a reader of this map needs: which stations the day holds, how many rows,
+    // and when it was assembled. Restated from the set, so they can never drift from it.
+    if (Array.isArray(set?.origins)) entry.origins = set.origins;
+    if (Number.isFinite(Number(set?.total))) entry.total = Number(set.total);
+    if (set?.assembledAt) entry.assembledAt = set.assembledAt;
     if (set?.readStartedAt) entry.readStartedAt = set.readStartedAt;
     if (set?.readFinishedAt) entry.readFinishedAt = set.readFinishedAt;
   }
