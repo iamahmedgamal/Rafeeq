@@ -68,7 +68,7 @@ export function fittedLabels(dots, opts = {}) {
  * the record is not the same as a day with no activity.
  */
 export function lineGeometry(data, opts = {}) {
-  const { height = 168, width = CHART_W, padX = 4 } = opts
+  const { height = 168, width = CHART_W, padX = 4, labelText = null } = opts
   const rows = (Array.isArray(data) ? data : [])
     .filter(d => d && typeof d.x !== 'undefined' && Number.isFinite(d.y))
   const max = Math.max(1, ...rows.map(d => d.y))
@@ -82,7 +82,12 @@ export function lineGeometry(data, opts = {}) {
   const plotH = height - padT - padB
   const step = rows.length > 1 ? plotW / (rows.length - 1) : 0
   const y = v => padT + plotH * (1 - v / max)
-  const half = text.labelW / 2 + 2
+  // The first and last label are centred on their dot, so half of a label hangs past it. Clamping by the
+  // tick width let the newest date — the one that matters most — run off the card edge. Measure the label
+  // text the caller actually prints and clamp by that.
+  const labelChars = labelText ? rows.reduce((max, d) => Math.max(max, String(labelText(d) || '').length), 0) : 0
+  const dateLabelW = labelChars ? Math.round(labelChars * fontSize * 0.58) : 0
+  const half = Math.max(text.labelW, dateLabelW) / 2 + 2
   const clampX = v => Math.min(Math.max(v, half), CHART_W - padX - half)
   const dots = rows.map((d, i) => {
     const x = rows.length > 1 ? padL + i * step : padL + plotW / 2
@@ -92,6 +97,7 @@ export function lineGeometry(data, opts = {}) {
     empty: false,
     fontSize,
     text,
+    dateLabelW,
     points: dots.map(d => `${round(d.x)},${round(d.y)}`).join(' '),
     dots,
     max,

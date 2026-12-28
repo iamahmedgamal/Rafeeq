@@ -19,10 +19,15 @@ export function LineChart({ data, height = 168, label = '', valueLabel = '', emp
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const g = useMemo(() => lineGeometry(data, { height, width }), [data, height, width])
+  const dateLabel = d => arDateTime(d.key, { time: false, year: false, lang }) || String(d.key)
+  const g = useMemo(() => lineGeometry(data, { height, width, labelText: dateLabel }), [data, height, width, lang]) // eslint-disable-line react-hooks/exhaustive-deps
+  const dateLabelWidth = useMemo(() => Math.max((g.text && g.text.labelW) || 0, g.dateLabelW || 0), [g])
   const [hover, setHover] = useState(null)
   if (g.empty) return <Empty title={emptyText} />
-  const shown = fittedLabels(g.dots, { labelWidth: g.text ? g.text.labelW : 0 })
+  // The fitter was told how wide a tick number is, but the labels under the line are dates («17 ديسمبر»),
+  // which are three times wider — so on a short range the last two dates printed on top of each other.
+  // Measure the date labels instead, and keep the tick width as the floor.
+  const shown = fittedLabels(g.dots, { labelWidth: dateLabelWidth })
   const total = g.dots.reduce((s, d) => s + d.value, 0)
   return (
     <figure ref={box} className="relative" aria-label={label}>
@@ -41,7 +46,7 @@ export function LineChart({ data, height = 168, label = '', valueLabel = '', emp
           </g>
         ))}
         {shown.map(i => (
-          <text key={'l' + g.dots[i].key} x={g.dots[i].labelX} y={g.height - 6} textAnchor='middle' fontSize={g.fontSize} className='fill-slate-400'>{arDateTime(g.dots[i].key, { time: false, year: false, lang }) || String(g.dots[i].key)}</text>
+          <text key={'l' + g.dots[i].key} x={g.dots[i].labelX} y={g.height - 6} textAnchor='middle' fontSize={g.fontSize} className='fill-slate-400'>{dateLabel(g.dots[i])}</text>
         ))}
       </svg>
       {hover !== null && (
