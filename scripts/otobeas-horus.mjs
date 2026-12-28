@@ -19,9 +19,10 @@
 //    The discriminator is therefore: a value that varies between departures of one class is availability, a value that
 //    is constant per class is capacity. It is per company, not a rule for the marketplace.
 //
-//    Horus's seats are still not published: nothing on Horus's side can confirm the subtraction (its own site has no
-//    booking, which is why this read exists), so every row carries seatsAvailable null and the screen says the
-//    availability is not confirmed. The price is measured and does show.
+//    The subtraction was then confirmed from outside, on the marketplace's own trip card, which prints the number a
+//    person sees before choosing a seat: Cairo -> Hurghada Premium showed "52 seats available of 56" against 56 - 4,
+//    and Hurghada -> Cairo Smart showed "37 seats available of 49" against 49 - 12. Both matched, so Horus's seats are
+//    published as seats - booked_seats and HORUS_SEATS_CONFIRMED is true.
 //
 // A trip is not one departure time: each trip carries its own boarding points, each with its own clock. The trip's
 // top-level `boarding_timeStamp` belongs to the first boarding point, and printing it beside a station the user did not
@@ -35,11 +36,12 @@
 export const OTOBEAS_HORUS_COMPANY_ID = 56
 
 /**
- * Whether Horus's availability has been confirmed against something Horus itself shows. It has not: Horus publishes no
- * booking of its own, so `seats - booked_seats` has no second source to agree with. While this is false every row
- * carries `seatsAvailable: null`, which the screen prints as "availability not confirmed" - never 0, never a number.
+ * Whether `seats - booked_seats` is confirmed as Horus's availability by something outside this code. It is: on 28 Dec
+ * 2026 the marketplace's own trip card printed "52 seats available of 56" for the Cairo -> Hurghada Premium trip and
+ * "37 seats available of 49" for the Hurghada -> Cairo Smart trip, against 56 - 4 and 49 - 12. While this were false
+ * every row would carry `seatsAvailable: null`, which the screen prints as availability not confirmed.
  */
-export const HORUS_SEATS_CONFIRMED = false
+export const HORUS_SEATS_CONFIRMED = true
 
 /** What every Horus row says about where it came from. The screen prints this; it is not an internal note. */
 export const OTOBEAS_SOURCE =
