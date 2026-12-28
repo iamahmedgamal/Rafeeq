@@ -303,13 +303,21 @@ jobs:
         if: always() && steps.trains.outcome == 'success'
         run: |
           set -euo pipefail
+          # The commit is built ON TOP of the branch, not by force-pushing this run's whole tree: on 28 Dec 2026 that
+          # push was rejected - «refusing to allow a GitHub App to create or update workflow .github/workflows/
+          # transport-daily.yml without workflows permission» - because main's workflow file had moved on and the tree
+          # carried it. A checkpoint has no business writing workflows, so the index is taken from the branch and only
+          # the data paths are replaced.
+          git fetch origin transport-data
+          git read-tree origin/transport-data
           git add public/data/transportPrices/train public/data/transport-prices.index.json
-          if git diff --cached --quiet; then
+          tree=$(git write-tree)
+          if [ "$tree" = "$(git rev-parse origin/transport-data^{tree})" ]; then
             echo "The train set did not change; nothing to commit."
             exit 0
           fi
-          git commit -m "transport: train set for ${{ steps.dates.outputs.travel }} (read ${{ steps.dates.outputs.pass }})"
-          git push --force origin HEAD:refs/heads/transport-data
+          commit=$(git commit-tree "$tree" -p origin/transport-data -m "transport: train set for ${{ steps.dates.outputs.travel }} (read ${{ steps.dates.outputs.pass }})")
+          git push origin "$commit:refs/heads/transport-data"
           echo "::notice::Kept the train set on transport-data."
 
       - name: Count the attempt and name the origins that did not answer
@@ -362,15 +370,20 @@ jobs:
           # The committed test fixture is generated from the index and travels in the same commit, so nobody has to
           # run a generator to make the tests pass on a fresh clone (25 Dec 2026).
           node scripts/gen-transport-set-dates.mjs
+          # Built on top of the branch, and only the data paths: a force-push of this run's whole tree carries main's
+          # workflow files onto transport-data, which the App token may not write («without workflows permission»,
+          # 28 Dec 2026). The branch stays one reviewable snapshot because each commit replaces the same data paths.
+          git fetch origin transport-data
+          git read-tree origin/transport-data
           git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
-          if git diff --cached --quiet; then
+          tree=$(git write-tree)
+          if [ "$tree" = "$(git rev-parse origin/transport-data^{tree})" ]; then
             echo "The snapshot did not change; nothing to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)"
-          # This one branch stays a single reviewable snapshot instead of a pile of daily commits.
-          git push --force origin HEAD:refs/heads/transport-data
+          commit=$(git commit-tree "$tree" -p origin/transport-data -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)")
+          git push origin "$commit:refs/heads/transport-data"
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "::notice::Committed to transport-data."
 

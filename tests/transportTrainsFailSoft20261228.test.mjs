@@ -138,3 +138,19 @@ test('a finished train read is committed on its own, before the bus half can thr
   const busCommit = workflow.indexOf('- name: Commit the snapshot to the transport-data branch')
   assert.ok(at < busCommit, 'it runs before the snapshot commit, which only a green gate reaches')
 })
+
+test('a checkpoint commit is built on the branch and never force-pushes this run\'s whole tree', () => {
+  // 28 Dec 2026, run 52324535503: `git push --force origin HEAD:refs/heads/transport-data` was rejected with
+  // «refusing to allow a GitHub App to create or update workflow .github/workflows/transport-daily.yml without
+  // `workflows` permission», because main's workflow file had moved on and the tree carried it. A data checkpoint has no
+  // business writing workflows, so every commit that lands on transport-data is built from that branch's own tree.
+  const workflow = readFileSync(path.join(ROOT, '.github/workflows/transport-daily.yml'), 'utf8')
+  assert.ok(!/git push --force origin HEAD:refs\/heads\/transport-data/.test(workflow), 'no force push of the run tree')
+  for (const anchor of ['- name: Keep the train set even when the bus read fails', '- name: Commit the snapshot to the transport-data branch']) {
+    const at = workflow.indexOf(anchor)
+    const step = workflow.slice(at, workflow.indexOf('- name:', at + 10))
+    assert.match(step, /git read-tree origin\/transport-data/, `${anchor} starts from the branch's own tree`)
+    assert.match(step, /git commit-tree "\$tree" -p origin\/transport-data/, `${anchor} commits on top of the branch`)
+    assert.match(step, /git push origin "\$commit:refs\/heads\/transport-data"/, `${anchor} pushes that commit`)
+  }
+})
