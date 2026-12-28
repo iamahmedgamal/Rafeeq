@@ -1038,7 +1038,11 @@ function AdminSession({s}){
   // The people group and the users screen inside it carried the same word, so the sidebar read «المستخدمون» twice with
   // no way to tell the heading from the entry (21 Dec 2026, the dashboard review's item 2). The group is named for what
   // it holds - accounts - and the screen keeps its own name.
-  const NAV_SECTIONS=[[at('شغل اليوم'),['today']],[at('الحسابات'),['users']],[at('المحتوى'),['content']],[at('التحكم'),['control']]]
+  // The headings the sidebar actually draws. NAV_GROUPS above carries the same four names for the tab labels, and on
+  // 28 Dec 2026 the rename landed there and not here: the code held «النهاردة» while the screen still read «شغل اليوم»,
+  // which is the difference between a label in the tree and a label on the screen. Both structures carry the approved
+  // names now, and tests/adminNavGroups.test.mjs holds them together.
+  const NAV_SECTIONS=[[at('النهاردة'),['today']],[at('الحسابات'),['users']],[at('المحتوى'),['content']],[at('إعدادات وضبط'),['control']]]
   const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,suggestions:Lightbulb,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,playAnalytics:Activity,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,prayerCard:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
 
 
