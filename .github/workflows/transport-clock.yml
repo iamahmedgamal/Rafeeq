@@ -136,8 +136,8 @@ jobs:
                 const ageHours = readAt ? (Date.now() - readAt) / 3600000 : Infinity;
                 if (ageHours > 20) {
                   const tried = attemptsFor(day);
-                  if (tried >= MAX_ATTEMPTS) acceptedShort.push({ day, why: `tomorrow's read is ${Math.round(ageHours)}h old and the cap is spent` });
-                  else owed.push({ day, why: `tomorrow's read is ${Math.round(ageHours)}h old` });
+                  if (tried >= MAX_ATTEMPTS) acceptedShort.push({ day, why: `the read for tomorrow is ${Math.round(ageHours)}h old and the cap is spent` });
+                  else owed.push({ day, why: `the read for tomorrow is ${Math.round(ageHours)}h old` });
                 }
               }
             }
@@ -150,7 +150,7 @@ jobs:
             }
 
             // The earliest owed day is the one to read. Nothing is read before 02:30Z: the source has not
-            // accumulated a day before that, and the four reads in transport-daily's header are the measurement
+            // accumulated a day before that, and the four reads in the transport-daily header are the measurement
             // (00:35Z gave 532 rows over 67 origins; the read that started 02:30Z gave 670 over 89).
             const first = owed[0] || null;
             if (first && hourZ >= 2.5) { pick = first.day; reasons.push(`${first.day} is owed: ${first.why}`); }
