@@ -1511,8 +1511,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Telegram FZ-LLC (Dubai) / Pavel Durov',
     tier: 'not-boycotted-verified',
     source: 'https://www.telegram.org/faq',
-    checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Telegram FZ-LLC is a Dubai free-zone registration; the company was founded in Russia and operates worldwide. Registration is not origin (R-17), so on origin and operations Telegram is not Emirati. The verdict stays NO. Basis named 19 December 2026 (R-17): Telegram was launched in 2013 by the Russian Durov brothers and its base is Dubai; a registration or head office is not a nationality, so R-18 does not apply. Source read: telegram.org/press and AP, 19 December 2026. Verdict unchanged.',
+    checkedAt: '2026-12-28',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 17 December 2026 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Telegram FZ-LLC is a Dubai free-zone registration; the company was founded in Russia and operates worldwide. Registration is not origin (R-17), so on origin and operations Telegram is not Emirati. The verdict stays NO. Basis named 19 December 2026 (R-17): Telegram was launched in 2013 by the Russian Durov brothers and its base is Dubai; a registration or head office is not a nationality, so R-18 does not apply. Source read: telegram.org/press and AP, 19 December 2026. Verdict unchanged. 28 December 2026 (audit): the R-17 reasoning moved from this note into tier_basis, because the basis field read «Dubai-based company» and a reader could take Dubai for the nationality. Verdict unchanged: NO.',
     tierSource: 'lane-A pass 3'
   },
   {

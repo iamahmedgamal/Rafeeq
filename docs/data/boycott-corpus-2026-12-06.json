@@ -5158,12 +5158,13 @@
    "owner": "Telegram FZ-LLC (Dubai) / Pavel Durov",
    "action": "correct",
    "sources": [
-    "https://www.telegram.org/faq"
+    "https://www.telegram.org/faq",
+    "https://telegram.org/press"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Telegram FZ-LLC is a Dubai free-zone registration; the company was founded in Russia and operates worldwide. Registration is not origin (R-17), so on origin and operations Telegram is not Emirati. The verdict stays NO. Basis named 19 December 2026 (R-17): Telegram was launched in 2013 by the Russian Durov brothers and its base is Dubai; a registration or head office is not a nationality, so R-18 does not apply. Source read: telegram.org/press and AP, 19 December 2026. Verdict unchanged.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Telegram FZ-LLC is a Dubai free-zone registration; the company was founded in Russia and operates worldwide. Registration is not origin (R-17), so on origin and operations Telegram is not Emirati. The verdict stays NO. Basis named 19 December 2026 (R-17): Telegram was launched in 2013 by the Russian Durov brothers and its base is Dubai; a registration or head office is not a nationality, so R-18 does not apply. Source read: telegram.org/press and AP, 19 December 2026. Verdict unchanged. 28 December 2026 (audit): the R-17 reasoning moved from this note into tier_basis, because the basis field read «Dubai-based company» and a reader could take Dubai for the nationality. Verdict unchanged: NO.",
    "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Dubai-based company founded by Pavel Durov (telegram.org/faq). Israeli registry search 'Telegram' read live: all candidates are name-collisions (Text-Time Communication 515237139, Gilat Telecom Global 520041674, Telran Immediate Messages 514003631).",
-   "checkedAt": "2026-12-07",
+   "tier_basis": "NO, and the basis is R-17 rather than the address. Telegram FZ-LLC is a Dubai free-zone registration, and a registration is not a nationality: under R-17 the nationality of a company is its origin and its operations. Telegram was founded in Russia in 2013 by the Durov brothers, its operations are worldwide, and no Emirati owner or shareholder is recorded, so R-18 (an Emirati company is boycotted) and R-19 (any Emirati share counts) do not reach it. The Israeli angle was checked too: an Israeli registry search for Telegram returns only name-collisions (Text-Time Communication 515237139, Gilat Telecom Global 520041674, Telran Immediate Messages 514003631). Sources read 28 December 2026: telegram.org/faq and telegram.org/press for the founding and the base, the registry search for the negative.",
+   "checkedAt": "2026-12-28",
    "aliases": [
     "Telegram",
     "تيليجرام"
