@@ -167,12 +167,12 @@ export default async function handler(req, res) {
     if (body.length < MIN_BODY) return res.status(400).json({ ok: false, sent: 0, reason: 'body_too_short', code: 'body_too_short', error: `نص الإشعار قصير جدًا (الحد الأدنى ${MIN_BODY} حرف). اكتب جملة تقول للناس إيه الجديد.` })
     // A broadcast names itself. Falling back to «رفيق» made a campaign that says nothing arrive as a message from the
     // app with no content of its own.
-    if (all && !String(req.body?.title || '').trim()) return res.status(400).json({ ok: false, sent: 0, reason: 'title_required', code: 'title_required', error: 'الحملة لكل الأجهزة لازم يكون ليها عنوان.' })
+    if (all && !String(req.body?.title || '').trim()) return res.status(400).json({ ok: false, sent: 0, reason: 'title_required', code: 'title_required' })
     // A broadcast is an explicit choice, not a default: the caller says all AND confirms it.
-    if (all && req.body?.confirmAll !== true) return res.status(400).json({ ok: false, sent: 0, reason: 'broadcast_needs_confirmation', code: 'broadcast_needs_confirmation', error: 'الإرسال لكل الأجهزة لازم يتأكد صراحة (confirmAll).' })
+    if (all && req.body?.confirmAll !== true) return res.status(400).json({ ok: false, sent: 0, reason: 'broadcast_needs_confirmation', code: 'broadcast_needs_confirmation' })
     // The preview handshake: what goes out has to be what was previewed.
     const expected = previewHashOf({ title, body, targetTab, all: !!all, uids })
-    if (String(req.body?.previewHash || '') !== expected) return res.status(400).json({ ok: false, sent: 0, reason: 'preview_required', code: 'preview_required', error: 'الإشعار لازم يتعرض في معاينة قبل الإرسال. اعرض المعاينة وابعت نفس العنوان والنص.', previewHash: expected })
+    if (String(req.body?.previewHash || '') !== expected) return res.status(400).json({ ok: false, sent: 0, reason: 'preview_required', code: 'preview_required', previewHash: expected })
     if (!all && (!Array.isArray(uids) || !uids.length)) return res.status(400).json({ ok: false, sent: 0, reason: 'no_targets', error: 'مفيش مستخدمين محددين.' })
 
     const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`

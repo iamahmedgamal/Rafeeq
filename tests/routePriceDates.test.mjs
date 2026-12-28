@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TRAINS, INTERCITY_BUSES } from '../src/data/transit.js'
-import { routePriceLabel, routePriceValid, hasRoutePrice } from '../src/utils/routePrice.js'
+import { routePriceLabel, routePriceDatesNote, routePriceValid, hasRoutePrice } from '../src/utils/routePrice.js'
 
 test('a route row with a starting price must carry a travel date and a fetch date', () => {
   for (const r of [...INTERCITY_BUSES, ...TRAINS]) {
@@ -11,13 +11,36 @@ test('a route row with a starting price must carry a travel date and a fetch dat
   }
 })
 
-test('the label shows both dates and says the price is not fixed; no label without dates', () => {
+// 28 Dec, decision relayed from Ahmed: the timetable is a fixed table, so a read date next to every row is noise -
+// the timestamp that matters is live seats. The amount stays on the row; the dates are stated once per day/operator
+// above the table. The rule that survives unchanged: a row without a date still prints no number at all.
+test('the row label prints the amount only, and no date rides along with it', () => {
   const ok = { startFrom: 280, priceTravelDate: '2026-12-05', priceFetchedAt: '2026-11-30', priceClass: 'سوبر جو' }
   const l = routePriceLabel(ok)
-  assert.match(l, /من 280 ج/); assert.match(l, /5 ديسمبر 2026/); assert.match(l, /30 نوفمبر 2026/); assert.match(l, /مش سعر ثابت/)
+  assert.match(l, /من 280 ج/)
+  assert.match(l, /سوبر جو/)
+  assert.doesNotMatch(l, /اتقرا/, 'the per-row label must not carry the read date')
+  assert.doesNotMatch(l, /ديسمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر/, 'no date at all on the row: the day is stated once above the table')
   assert.equal(routePriceLabel({ startFrom: 280 }), '')
   assert.equal(routePriceLabel({ startFrom: 280, priceTravelDate: '2026-12-05' }), '')
   assert.equal(routePriceLabel({ startFrom: 0, priceTravelDate: '2026-12-05', priceFetchedAt: '2026-11-30' }), '')
+})
+
+test('the dates moved into their own note, and that note is gated the same way', () => {
+  const ok = { startFrom: 280, priceTravelDate: '2026-12-05', priceFetchedAt: '2026-11-30' }
+  const n = routePriceDatesNote(ok)
+  assert.match(n, /5 ديسمبر 2026/); assert.match(n, /30 نوفمبر 2026/); assert.match(n, /مش سعر ثابت/)
+  assert.equal(routePriceDatesNote({ startFrom: 280 }), '')
+  assert.equal(routePriceDatesNote({ startFrom: 280, priceTravelDate: '2026-12-05' }), '')
+})
+
+test('the prices table states the dates once, and the card that has no such line keeps them under the amount', async () => {
+  const { readFileSync } = await import('node:fs')
+  const table = readFileSync('src/components/TransportPrices.jsx', 'utf8')
+  assert.match(table, /\{routePriceLabel\(r\)\}/, 'the table still prints the row amount')
+  assert.ok(!table.includes('routePriceDatesNote'), 'the table must not repeat a read date on every row: the amber day line above it carries them')
+  const card = readFileSync('src/components/Transit.jsx', 'utf8')
+  assert.match(card, /data-testid="route-start-price-dates"/, 'a card with no day-level line keeps the dates under its amount')
 })
 
 test('no undated price anywhere: shown fares carry a date; undated intercity numbers are gated off in the UI', async () => {

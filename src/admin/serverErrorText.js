@@ -38,6 +38,12 @@ const TEXTS = {
   ai_conversations_delete_failed: { ar: 'ماقدرناش نمسح المحادثات من السيرفر دلوقتي. جرّب تاني.', en: 'Could not delete the saved conversations on the server. Try again.' },
   community_account_state_unavailable: { ar: 'تعذر التحقق من حالة الحساب.', en: 'Could not check the account state.' },
   community_account_banned: { ar: 'تم إيقاف هذا الحساب من المجتمع.', en: 'This account is suspended from the community.' },
+  // 28 Dec 2026: the campaign guards answer with codes now. The Arabic words left api/notify.js: an English panel was
+  // printing them, and the rule is that the server names the refusal and the screen says it.
+  body_too_short: { ar: 'نص الإشعار قصير جدًا. اكتب جملة كاملة تقول للناس إيه الجديد.', en: 'The notification text is too short. Write a full sentence that tells people what is new.' },
+  title_required: { ar: 'الحملة لكل الأجهزة لازم يكون ليها عنوان.', en: 'A campaign to every device needs its own title.' },
+  broadcast_needs_confirmation: { ar: 'الإرسال لكل الأجهزة لازم يتأكد صراحة (confirmAll).', en: 'Sending to every device has to be confirmed explicitly (confirmAll).' },
+  preview_required: { ar: 'الإشعار لازم يتعرض في معاينة قبل الإرسال. اعرض المعاينة وابعت نفس العنوان والنص.', en: 'The notification has to be previewed before it is sent. Show the preview, then send the same title and text.' },
   idempotency_key_required: { ar: 'كل إرسال لازم يكون معاه مفتاح يمنع التكرار.', en: 'Every send needs a key that prevents duplicates.' },
   idempotency_key_invalid: { ar: 'مفتاح منع التكرار غير صالح.', en: 'That duplicate-prevention key is not valid.' },
   idempotency_unavailable: { ar: 'مش عرفنا نسجل هوية الإرسال، فمفيش إرسال.', en: 'The send could not be recorded, so nothing was sent.' },

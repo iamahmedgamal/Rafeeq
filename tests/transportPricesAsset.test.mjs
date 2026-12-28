@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
-import { routePriceValid, routePriceLabel } from '../src/utils/routePrice.js'
+import { routePriceValid, routePriceLabel, routePriceDatesNote } from '../src/utils/routePrice.js'
 
 const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
 const load = (mode, list) => list.flatMap(o => JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${o.file}`, 'utf8')))
@@ -86,7 +86,11 @@ test('every transport price row carries startFrom with travel and fetch dates, a
   assert.ok(d.buses.length >= 409, 'buses: ' + d.buses.length)
   for (const r of [...d.trains, ...d.buses]) {
     assert.ok(routePriceValid(r), r.id)
-    assert.ok(routePriceLabel(r).includes('مش سعر ثابت'), r.id)
+    // 28 Dec: the row prints its amount, and the dates it belongs to live in the note (stated once per day on the
+    // prices table, under the amount on a card that has no day line). Both halves must still be there.
+    assert.match(routePriceLabel(r), /^أرخص سعر ظاهر: من \d+ ج/, r.id)
+    assert.ok(routePriceDatesNote(r).includes('مش سعر ثابت'), r.id)
+    assert.ok(routePriceDatesNote(r).includes('اتقرا يوم'), r.id)
     assert.match(r.sourceUrl, /^https:\/\//, r.id)
   }
 })

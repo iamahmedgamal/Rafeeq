@@ -1,6 +1,6 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
 import { previewHashOf } from '../utils/notifyPreview.js'
-import { errorText } from './serverErrorText'
+import { errorText, serverErrorText } from './serverErrorText'
 import {PAGE_SIZE,pageFootText} from './pagedSources'
 import FootLine from './FootLine'
 import { apiUrl } from '../utils/apiBase'
@@ -378,7 +378,7 @@ export function AdminReleases({ d, setMsg, lang = 'ar' }) {
     try {
       const push = { all: true, title: `تحديث رفيق ${r.latestVersion || ''}`.trim(), body }
       const res = await adminApi('/api/notify', { ...push, confirmAll: true, previewHash: previewHashOf(push), idempotencyKey: `release-${String(r.latestVersion || 'x').replace(/[^A-Za-z0-9_.:-]/g, '')}-${Date.now()}` })
-      setMsg?.(res.ok ? notificationAcceptance(res, lang) : at('تعذر الإرسال: ') + (res.error || at('استجابة غير صالحة.')))
+      setMsg?.(res.ok ? notificationAcceptance(res, lang) : at('تعذر الإرسال: ') + (res.code ? serverErrorText(lang, res.code, res.error) : (res.error || at('استجابة غير صالحة.'))))
       if (res.ok) audit('announce_release', `${r.latestVersion} → ${res.sent || 0}`)
       return
     } catch { setMsg?.(at('تعذر الإرسال: ') + at('استجابة غير صالحة.')) }
@@ -465,7 +465,7 @@ export function NotifyTools({ setMsg, lang = 'ar' }) {
       if (!auth.currentUser?.uid) { setMsg?.(at('مفيش حساب مسجّل دخوله هنا، فمفيش جهاز يتبعتله الإشعار التجريبي.')); return }
       const push = { uids: [auth.currentUser.uid], title: at('إشعار تجريبي من لوحة التحكم'), body: at('لو وصلك ده، الإشعارات من السيرفر شغالة على جهازك.') }
       const res = await adminApi('/api/notify', { ...push, previewHash: previewHashOf(push), idempotencyKey: `test-${auth.currentUser.uid}-${Date.now()}` })
-      setMsg?.(res.ok ? notificationAcceptance(res, lang) : at('تعذر الإرسال: ') + (res.error || at('استجابة غير صالحة.')))
+      setMsg?.(res.ok ? notificationAcceptance(res, lang) : at('تعذر الإرسال: ') + (res.code ? serverErrorText(lang, res.code, res.error) : (res.error || at('استجابة غير صالحة.'))))
     } catch { setMsg?.(at('تعذر الإرسال: ') + at('استجابة غير صالحة.')) }
     finally { setBusy(false) }
   }

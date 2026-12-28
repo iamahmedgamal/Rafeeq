@@ -38,7 +38,13 @@ only and nothing in the app should claim it as the official map.
 The 2026-12-06 defect: every row carried its own correct dates, and `routePriceLabel` printed them per row, so the
 row label was honest. The section header above it printed the top-level scalar dates, which were the bus values, so
 the same screen said 2026-12-07 over rows dated 2026-12-02. A review that checked either level alone passed it.
-When a screen prints a date, check the row label and the section header against each other.
+When a screen prints a date, check the row level and the section header against each other.
+
+Where the dates sit now (28 Dec, decision from Ahmed): the row prints its amount only — «أرخص سعر ظاهر: من X ج» — and
+the dates are stated once per day and operator, in the amber line above the prices table and the «day is incomplete»
+banner. `routePriceDatesNote` still returns the dates, and a surface with no day-level line of its own (the intercity
+card) prints that note under the amount, because a number with no day and no read time reads as a fixed fare. The gate
+is unchanged: a row missing either date prints no amount at all.
 
 ## Seats are a snapshot, never "available now"
 

@@ -7,10 +7,21 @@ export const hasRoutePrice = r => r && r.startFrom != null
 export function routePriceValid(r) {
   return hasRoutePrice(r) && Number.isFinite(Number(r.startFrom)) && Number(r.startFrom) > 0 && ISO.test(String(r.priceTravelDate || '')) && ISO.test(String(r.priceFetchedAt || ''))
 }
+// 28 Dec, decision from Ahmed via the main agent: the timetable is a fixed table, so a read date printed next to
+// every row is noise - the useful live timestamp belongs to seats, which move in minutes. The read date is stated
+// once per day/operator (the amber line above the prices table and the "day is incomplete" banner), and stays in
+// the data as priceFetchedAt. The row keeps its amount only.
 export function routePriceLabel(r) {
   if (!routePriceValid(r)) return ''
   const cls = r.priceClass ? ` (${r.priceClass})` : ''
-  return `أرخص سعر ظاهر: من ${Number(r.startFrom)} ج${cls} لرحلة يوم ${arDate(r.priceTravelDate)}، اتقرا يوم ${arDate(r.priceFetchedAt)}. مش سعر ثابت، بيتغير حسب اليوم والدرجة.`
+  return `أرخص سعر ظاهر: من ${Number(r.startFrom)} ج${cls}`
+}
+
+// The dates that used to sit inside the label. A surface that has no day-level line of its own still prints this
+// under the amount, because a number with no day and no read time would look like a fixed fare.
+export function routePriceDatesNote(r) {
+  if (!routePriceValid(r)) return ''
+  return `لرحلة يوم ${arDate(r.priceTravelDate)}، اتقرا يوم ${arDate(r.priceFetchedAt)}. مش سعر ثابت، بيتغير حسب اليوم والدرجة.`
 }
 
 // Item 46 (video): the transport price list had no way to look at prices as prices - a person had to read every row

@@ -49,7 +49,7 @@ import {SUPERJET_SAMPLE_24} from '../data/superjetSample24'
 import BusLiveTrips from './BusLiveTrips'
 import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
 import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
-import {routePriceLabel} from '../utils/routePrice'
+import {routePriceLabel,routePriceDatesNote} from '../utils/routePrice'
 import {haptic} from '../utils/haptics'
 import { arabicCount, countIn, LINE_COUNT, STATION_COUNT, RECORD_COUNT, TRIP_COUNT } from '../utils/arabicCount'
 import { dmyAge } from '../utils/readAge'
@@ -938,7 +938,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{ts('سعر الرحلة مش أجرة الخط: ده سعر قيام يوم')} <bdi dir="auto">{arDate(tp.travelDate, lang)}</bdi> {ts('من بحث الشركة الرسمي، بيتغير ويتشال أول ما اليوم يعدّي.')}</p>
             </div>})()}
             <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
-            {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
+            {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}{routePriceDatesNote(item)&&<span data-testid="route-start-price-dates" className="block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">{routePriceDatesNote(item)}</span>}</span>}
             {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">{ts('بيانات الخط مش من جهة رسمية — راجع الشركة قبل ما تتحرك.')}</span>}
           </div>
