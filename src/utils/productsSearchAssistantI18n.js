@@ -96,7 +96,7 @@ export const EN_PRODUCTS_SEARCH_ASSISTANT_CHROME = {
   "احتفظ بفاتورة الشراء.": "Keep the purchase receipt.",
   "حاول تحل المشكلة وديًا مع مكان الشراء الأول.": "Try to settle the problem amicably with the place of purchase first.",
   "لو ما اتحلتش، روح لأقرب جمعية لحماية المستهلك.": "If that does not settle it, go to the nearest consumer protection association.",
-  "بعدها قدّم شكوى لجهاز حماية المستهلك (الخط الساخن {hotline}) وارفق صورة من الفاتورة.": "Then file a complaint with the Consumer Protection Agency (hotline {hotline}) and attach a photo of the receipt.",
+  "بعدها قدّم شكوى لجهاز حماية المستهلك (الخط الساخن {hotline}) وأرفق صورة من الفاتورة.": "Then file a complaint with the Consumer Protection Agency (hotline {hotline}) and attach a photo of the receipt.",
   "التغطية جزئية، والتصنيف غير المؤكد مش حكم بالمقاطعة أو عدمها.": "Coverage is partial, and an unconfirmed classification is not a ruling for or against a boycott.",
   "الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. ": "The guide shows products that have sources, the date each was reviewed, and the alternatives available in every record. ",
   "عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ": "A product not appearing as boycotted does not mean it is not boycotted. ",

@@ -91,7 +91,7 @@ test('a current price prints the date it holds and names which kind of date it i
   assert.ok(statement.includes('10/3/2026'), 'the statement date is printed')
   assert.ok(statement.includes('مش تاريخ تحديث الصفحة'), 'a statement date is named as a statement')
   assert.ok(update.includes('6/10/2026'), 'the update date is printed')
-  assert.ok(update.includes('منزّلة تاريخ تحديث'), 'an update date is named as the page stamp')
+  assert.ok(update.includes('مكتوب فيها تاريخ تحديث'), 'an update date is named as the page stamp')
   assert.ok(!update.includes('مش تاريخ تحديث الصفحة'), 'an update date is not called a statement')
   assert.ok(!none.includes('بتاريخ تحديث ظاهر'), 'no row claims a visible update date it does not have')
   assert.ok(none.includes(FEE_STATES.current.line), 'a current row with no date says it has none')

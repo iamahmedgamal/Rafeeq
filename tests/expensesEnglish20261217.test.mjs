@@ -102,8 +102,8 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(expensesText('en', 'ج.م'), 'EGP')
   assert.equal(expensesText('ar', 'ج.م'), 'ج.م')
   assert.equal(expensesText('en', 'أكل وشرب'), 'Food & drink')
-  assert.equal(expensesText('en', 'متبقي من الميزانية: {amount} ج.م', { amount: 250 }), 'Budget remaining: 250 EGP')
-  assert.equal(expensesText('ar', 'متبقي من الميزانية: {amount} ج.م', { amount: 250 }), 'متبقي من الميزانية: 250 ج.م')
+  assert.equal(expensesText('en', 'فاضل من الميزانية: {amount} ج.م', { amount: 250 }), 'Budget remaining: 250 EGP')
+  assert.equal(expensesText('ar', 'فاضل من الميزانية: {amount} ج.م', { amount: 250 }), 'فاضل من الميزانية: 250 ج.م')
 })
 
 test('native mirror carries the same entries as the web dictionary', { skip: NATIVE_MISSING && SKIP_NATIVE }, () => {

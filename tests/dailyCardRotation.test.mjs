@@ -159,7 +159,7 @@ test('ورد الختمة: عدد الأيام المعلّمة في آخر 7 أ
   const done = { '2026-12-09': true, '2026-12-08': true, '2026-12-03': true, '2026-11-30': true }
   const card = khatmahCard(done, '2026-12-09')
   assert.equal(card.id, 'me-khatmah-week')
-  assert.match(card.body, /علّمت 3 من آخر 7 أيام/, 'تلات أيام في آخر 7 بس، واللي قبل كده ما بيتحسبش')
+  assert.match(card.body, /علّمت ورد الختمة في 3 من آخر 7 أيام/, 'تلات أيام في آخر 7 بس، واللي قبل كده ما بيتحسبش')
   assert.equal(khatmahCard({ '2026-11-30': true }, '2026-12-09'), null, 'مفيش ورد الأسبوع ده مفيش بطاقة')
   assert.equal(khatmahCard({ '2026-12-09': false }, '2026-12-09'), null, 'اليوم اللي اتشال ما بيتحسبش')
 })

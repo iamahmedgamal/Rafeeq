@@ -30,7 +30,7 @@ test('one read prints one pair', () => {
     { tripDate: '2026-11-23', observedOn: '2026-11-21' },
     { tripDate: '2026-11-23', observedOn: '2026-11-21' },
   ])
-  assert.match(line, /رحلة 23 نوفمبر 2026/)
+  assert.match(line, /رحلة يوم 23 نوفمبر 2026/)
   assert.match(line, /اتراجعت 21 نوفمبر 2026/)
 })
 
@@ -39,20 +39,20 @@ test('a block that mixes reads names every pair it shows', () => {
     { tripDate: '2026-11-23', observedOn: '2026-11-21' },
     { tripDate: '2026-12-02', observedOn: '2026-11-30' },
   ])
-  assert.match(line, /رحلات /)
+  assert.match(line, /مواعيد الرحلات/)
   assert.match(line, /23 نوفمبر 2026 و 2 ديسمبر 2026/)
   assert.match(line, /21 نوفمبر 2026 و 30 نوفمبر 2026/)
 })
 
 test('the source sentence for the whole set renders exactly what the scalars rendered', () => {
   const span = enrSampleSetSpan()
-  assert.equal(span, `يوم ${arDate(ENR_SAMPLE.observedOn)} لرحلة ${arDate(ENR_SAMPLE.tripDate)}`)
+  assert.equal(span, `قراءة يوم ${arDate(ENR_SAMPLE.observedOn)} لرحلة ${arDate(ENR_SAMPLE.tripDate)}`)
   const mixed = enrSampleSetSpan([
     { tripDate: '2026-11-23', observedOn: '2026-11-21' },
     { tripDate: '2026-12-02', observedOn: '2026-11-30' },
   ])
-  assert.match(mixed, /يوم 21 نوفمبر 2026 لرحلة 23 نوفمبر 2026/)
-  assert.match(mixed, /يوم 30 نوفمبر 2026 لرحلة 2 ديسمبر 2026/)
+  assert.match(mixed, /قراءة يوم 21 نوفمبر 2026 لرحلة 23 نوفمبر 2026/)
+  assert.match(mixed, /قراءة يوم 30 نوفمبر 2026 لرحلة 2 ديسمبر 2026/)
 })
 
 test('legs without dates claim nothing', () => {

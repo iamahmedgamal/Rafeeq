@@ -38,7 +38,7 @@ export function vaultDocLine(days, lang = getSavedLang()) {
   if (days < 0) return englishUiText('منتهي الصلاحية — يُنصح بالتجديد', lang)
   return lang === 'en'
     ? `${days} ${days === 1 ? 'day' : 'days'} left`
-    : `متبقي ${arabicCount(days, DAY_COUNT, { dropDigitForOneTwo: true })} على الانتهاء`
+    : `فاضل ${arabicCount(days, DAY_COUNT, { dropDigitForOneTwo: true })} على الانتهاء`
 }
 
 export function nearestMetroLine({ locating = false, station = null, lang = getSavedLang() } = {}) {

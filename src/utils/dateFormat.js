@@ -44,7 +44,7 @@ export function dateFieldError(text, { min, max } = {}) {
   const iso = dmyToIso(typed)
   if (!iso) return wt("تاريخ غير صحيح — اكتب يوم/شهر/سنة")
   if (min && iso < min) return wt("التاريخ لازم يكون من {date} أو بعده", {date: (isoToDmy(min))})
-  if (max && iso > max) return wt("التاريخ لازم يكون حتى {date}", {date: (isoToDmy(max))})
+  if (max && iso > max) return wt("التاريخ لازم يكون {date} أو قبله", {date: (isoToDmy(max))})
   return ''
 }
 
@@ -115,8 +115,8 @@ export function remainingClock(ms){
 export function remainingAr(totalMinutes){
   const t=Math.max(0,Math.floor(Number(totalMinutes)||0))
   const h=Math.floor(t/60),m=t%60
-  if(!h)return wt("متبقي {m} د", {m: (m)})
-  return m?wt("متبقي {h} س و {m} د", {h: (h), m: (m)}):wt("متبقي {h} س", {h: (h)})
+  if(!h)return wt("فاضل {m} د", {m: (m)})
+  return m?wt("فاضل {h} س و{m} د", {h: (h), m: (m)}):wt("فاضل {h} س", {h: (h)})
 }
 
 function isoParts(value) {

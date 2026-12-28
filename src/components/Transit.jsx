@@ -669,7 +669,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               </div>
               {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="min-h-11 rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{ts('+ سجل التكلفة')}</button>}
             </div>
-            {lrtSolved.otherFareUnpublished&&<p data-testid="lrt-interchange-note" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('{stations} تبادلية مع المونوريل، وتعريفة المونوريل مش معلنة على صفحة رسمية — السعر فوق تذكرة {operator} لوحده، ولو كملت بالمونوريل دي تذكرة تانية.', {stations: lrtSolved.interchangeStations.join(ts('، ')), operator: ts(lrtSolved.operatorLabel)})}</p>}
+            {lrtSolved.otherFareUnpublished&&<p data-testid="lrt-interchange-note" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{ts('{stations} تبادلية مع المونوريل، وتعريفة المونوريل مش معلنة على صفحة رسمية — السعر اللي فوق لتذكرة {operator} لوحدها، ولو كمّلت بالمونوريل دي تذكرة تانية.', {stations: lrtSolved.interchangeStations.join(ts('، ')), operator: ts(lrtSolved.operatorLabel)})}</p>}
           </div>
         )}
       </div>
@@ -947,8 +947,8 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             // inside a screen that switches language, so an English reader got the whole paragraph in Arabic (22 Dec).
             const money=(lo,hi)=>lo===hi?ts('{lo} ج.م',{lo}):ts('{lo} إلى {hi} ج.م',{lo,hi})
             const txt=n.k==='quote'?ts('في موقع الحجز الرسمي يوم {travelDate} (اتقرا {readOn}): {price} لراكب واحد ({rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.',{travelDate:arDate(m.travelDate, lang),readOn:dmyAge(m.observedOn),price:money(n.lo,n.hi),rides:n.rides})
-              :n.k==='multi'?ts('بحث موقع الحجز الرسمي ليوم {travelDate} (اتقرا {readOn}) لكل وجهة لوحدها من نقطة القيام المعروفة: {parts}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.',{travelDate:arDate(m.travelDate, lang),readOn:dmyAge(m.observedOn),parts:n.parts.map(([to,st,fare,dep])=>st==='quote'?ts('{to}: {fare} ج.م لراكب واحد، قيام {dep}',{to,fare,dep}):st==='catalog'?ts('{to}: مش مسجلة كمدينة في الموقع',{to}):ts('{to}: نتيجة فاضية',{to})).join(' · ')})
-              :n.k==='empty'?ts('بحث موقع الحجز الرسمي ليوم {travelDate} (اتقرا {readOn}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.', {travelDate: arDate(m.travelDate, lang), readOn: dmyAge(m.observedOn)})
+              :n.k==='multi'?ts('البحث في موقع الحجز الرسمي ليوم {travelDate} (تاريخ القراءة: {readOn}) لكل وجهة على حدة من نقطة القيام المعروفة: {parts}. عدم ظهور نتائج مش دليل إن الخط موقوف، والسعر عينة يوم واحد.',{travelDate:arDate(m.travelDate, lang),readOn:dmyAge(m.observedOn),parts:n.parts.map(([to,st,fare,dep])=>st==='quote'?ts('{to}: {fare} ج.م لراكب واحد، قيام {dep}',{to,fare,dep}):st==='catalog'?ts('{to}: مش مسجلة كمدينة في الموقع',{to}):ts('{to}: مفيش نتائج',{to})).join(' · ')})
+              :n.k==='empty'?ts('البحث في موقع الحجز الرسمي ليوم {travelDate} (تاريخ القراءة: {readOn}) ما رجّعش نتائج للخط ده. ده مش دليل إن الخط موقوف. راجع الموقع لتاريخ رحلتك.', {travelDate: arDate(m.travelDate, lang), readOn: dmyAge(m.observedOn)})
               :ts('المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة ({readOn})، فمفيش سعر مؤكد من هناك.', {readOn: dmyAge(m.observedOn)})
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-xs leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">

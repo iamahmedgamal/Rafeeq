@@ -1875,9 +1875,9 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "لا توجد خطوط مجتمعية مضافة بعد": "No community routes have been added yet",
   "كن أول من يضيف خط مواصلات ليساعد غيره.": "Be the first to share a route to help other riders.",
   "ضيف خط": "Add a route",
-  "عدد القطارات المعروضة للبيع: {count}": "{count} trains on sale",
-  "عدد القطارات في الجدول بس: {count}": "{count} trains in the timetable only",
-  "عدد القطارات المخفية بسبب الفلتر: {count}": "{count} trains hidden by the filter",
+  "{count} قطارًا للبيع": "{count} trains on sale",
+  "{count} قطارًا في الجدول بس": "{count} trains in the timetable only",
+  "{count} قطارًا مخفي بالفلتر": "{count} trains hidden by the filter",
   // 23 Dec 2026: the native live-seat and departures screens added these and the web dictionary did not have them, so
   // an English reader on those screens got Arabic. Keyed by the Kotlin literal, byte for byte.
   'بكرة': 'Tomorrow',

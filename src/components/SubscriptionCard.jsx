@@ -43,7 +43,7 @@ const fmtDate = (iso, lang = 'ar') => {
 }
 
 // The date is part of the good news, so it is only said when the server sent one.
-const untilOf = (iso, lang = 'ar') => (Number.isFinite(Date.parse(String(iso || ''))) ? ` ${pt('حتى {date}', { date: fmtDate(iso, lang) })}` : '')
+const untilOf = (iso, lang = 'ar') => (Number.isFinite(Date.parse(String(iso || ''))) ? ` ${pt('لحد {date}', { date: fmtDate(iso, lang) })}` : '')
 
 function compressReceiptImage(file) {
   return new Promise((resolve) => {
@@ -92,7 +92,7 @@ async function readReceipt(file, lang = 'ar') {
   if (!data) throw new Error(en ? 'The receipt could not be read. Try another photo or a PDF.' : 'الإيصال ما اتقراش. جرّب صورة تانية أو PDF.')
   if (!isReceiptImage(data)) {
     const kb = Math.round(data.length / 1024)
-    throw new Error(en ? `After shrinking it the receipt is still ${kb} KB, over the ${Math.round(MAX_RECEIPT_BYTES / 1024)} KB limit. Crop the part that shows the transfer and try again.` : `بعد الضغط الإيصال لسه ${kb} كيلو، أكبر من السقف ${Math.round(MAX_RECEIPT_BYTES / 1024)} كيلو. اقصّ الجزء اللي فيه التحويل وجرّب تاني.`)
+    throw new Error(en ? `After shrinking it the receipt is still ${kb} KB, over the ${Math.round(MAX_RECEIPT_BYTES / 1024)} KB limit. Crop the part that shows the transfer and try again.` : `بعد الضغط، حجم الإيصال لسه ${kb} كيلو، أكبر من الحد المسموح ${Math.round(MAX_RECEIPT_BYTES / 1024)} كيلو. قصّ الجزء اللي فيه التحويل وجرّب تاني.`)
   }
   return data
 }
@@ -365,7 +365,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
 
       setPayerAccount('')
       setReceiptData('')
-      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus, lang }) : `${pt('اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وحالة الطلب بتظهر في «باقات Pro» أول ما تفتح التطبيق.', { requestId: j.requestId })}` })
+      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus, lang }) : `${pt('طلب الدفع ({requestId}) اتسجل للمراجعة. المراجعة يدوية، وحالة الطلب بتظهر في «باقات Pro» أول ما تفتح التطبيق.', { requestId: j.requestId })}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The payment request was not saved. Try again.':'طلب الدفع ما اتسجلش. جرّب تاني.') })
     } finally {
@@ -427,7 +427,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
               {startsAt && <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ البداية')}</span><span className="font-bold">{fmtDate(startsAt, lang)}</span></div>}
               <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ الانتهاء')}</span><span className="font-bold">{fmtDate(expiresAt, lang)}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">{pt('المدة المتبقية')}</span><span className="inline-flex items-center gap-1 font-bold text-brand tabular-nums"><Clock size={13} /> {pt('{days} يوم', { days: daysRemaining })}</span></div>
-              {isExpiringSoon && <button type="button" onClick={() => rootRef.current?.querySelector('[data-pro-plans]')?.scrollIntoView({ block: 'start', behavior: 'smooth' })} className="mt-2 flex w-full items-center gap-1.5 rounded-xl bg-brass/15 p-2 text-start text-xs font-bold text-[#B45309] dark:text-brass"><AlertTriangle size={14} /> {lang==='en' ? `Your subscription ends in ${daysRemaining} days. Renew or extend from the plans below.` : `اشتراكك قرب ينتهي خلال ${daysRemaining} أيام. جدّد أو مدّد من الباقات اللي تحت.`}</button>}
+              {isExpiringSoon && <button type="button" onClick={() => rootRef.current?.querySelector('[data-pro-plans]')?.scrollIntoView({ block: 'start', behavior: 'smooth' })} className="mt-2 flex w-full items-center gap-1.5 rounded-xl bg-brass/15 p-2 text-start text-xs font-bold text-[#B45309] dark:text-brass"><AlertTriangle size={14} /> {lang==='en' ? `Your subscription ends in ${daysRemaining} days. Renew or extend from the plans below.` : `اشتراكك قرب ينتهي. الأيام المتبقية: ${daysRemaining}. جدّد أو مدّد من الباقات اللي تحت.`}</button>}
             </div>
           )}
 
