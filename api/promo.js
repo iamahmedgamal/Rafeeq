@@ -199,6 +199,26 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrev
   return { ok: failed === 0, failed }
 }
 
+// The Play service account, or a refusal that names the variable.
+//
+// 28 Dec 2026: both Play paths fell back to the Firebase service account when PLAY_SERVICE_ACCOUNT_JSON was absent -
+// `process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(...) : sa`. That fallback is silent and it is only correct if
+// somebody granted that Firebase account a Play Console role, which is not how the account was created. When it is not,
+// Google answers 401/403 to a token that was never allowed, the screen says "unavailable", and a person who has already
+// paid in Play does not get Pro. A missing key is a configuration fact and it says so, by name.
+const PLAY_SA_ENV = 'PLAY_SERVICE_ACCOUNT_JSON'
+function playServiceAccountOrRefuse(res) {
+  const raw = process.env[PLAY_SA_ENV]
+  const parsed = (() => { try { return raw ? JSON.parse(raw) : null } catch { return null } })()
+  if (parsed && typeof parsed.client_email === 'string' && typeof parsed.private_key === 'string') return parsed
+  res.status(503).json({
+    error: 'التحقق من شراء جوجل بلاي مش متظبّط على السيرفر.',
+    code: 'not_configured',
+    envVar: PLAY_SA_ENV
+  })
+  return null
+}
+
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -228,7 +248,8 @@ export default async function handler(req, res) {
         console.warn('[cron] play_ack_retry auth refused', { reason })
         return res.status(401).json({ error: 'auth', code: `cron_${reason}` })
       }
-      const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
+      const playSa = playServiceAccountOrRefuse(res)
+      if (!playSa) return
       const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
       const docRoot = `projects/${sa.project_id}/databases/(default)/documents`
       const pending = await fetch(`${base}:runQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredQuery: {
@@ -328,7 +349,8 @@ export default async function handler(req, res) {
       if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول', code: 'login_required' })
       const purchaseToken = cleanPlayToken(req.body.purchaseToken)
       if (!purchaseToken) return res.status(400).json({ error: 'بيانات الشراء غير صحيحة' })
-      const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
+      const playSa = playServiceAccountOrRefuse(res)
+      if (!playSa) return
       const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
       const got = await fetchPlaySubscription(purchaseToken, playAccess)
       if (got.error) return res.status(got.error === 404 || got.error === 410 ? 404 : 503).json({ error: 'تعذر التأكد من الاشتراك من جوجل بلاي. جرّب بعد شوية.' })
