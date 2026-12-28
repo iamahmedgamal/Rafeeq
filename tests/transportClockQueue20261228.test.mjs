@@ -30,7 +30,9 @@ test('a day that keeps failing is accepted short after three attempts instead of
 test("tomorrow is read again once its read is older than twenty hours", () => {
   assert.match(clock, /if \(i === 1\) \{/)
   assert.match(clock, /if \(ageHours > 20\)/)
-  assert.match(clock, /tomorrow's read is \$\{Math\.round\(ageHours\)\}h old/)
+  // The message lost its apostrophe on 28 Dec 2026: `tomorrow's` inside a single-quoted `node -e` script ended the
+  // shell's quoting and every tick died on `bad substitution`. What it says is unchanged.
+  assert.match(clock, /the read for tomorrow is \$\{Math\.round\(ageHours\)\}h old/)
 })
 
 test('the attempt counter runs on a failed read too, before the gate', () => {

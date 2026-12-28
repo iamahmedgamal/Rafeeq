@@ -39,13 +39,72 @@ const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Afr
 const dayState = day => (day.complete ? 'complete' : 'partial')
 const dayIsToday = (day, today) => Boolean(today) && day.date === today
 
-// A refresh that stops is the failure worth naming, for buses and trains alike. The index carries more than one day,
-// so an old day inside it is normal; what proves the refresh is alive is the NEWEST day it carries. True means the
-// newest day has passed, i.e. nothing has been read since, and that is the state the check exists to catch.
-export const refreshStopped = (dates, today) => {
+// When a refresh is late enough to say so.
+//
+// The rule used to be "the newest day in the file is older than today", which is a false alarm every single night: at
+// 00:05 the newest day is still yesterday's, because the read that writes today's starts at 02:35 Cairo and lands
+// around 04:00. Every person opening the app after midnight was told the update had stopped while it was working
+// exactly as designed (28 Dec 2026).
+//
+// So the question is not "which date does the newest day carry" but "has the read that should have happened,
+// happened". The nightly read is expected at 02:35 Cairo; a read is late when that moment has passed, the newest
+// finished read is older than it, and the grace window has run out on top of it - the read itself takes about ninety
+// minutes, so three hours covers a slow night without hiding a stopped one.
+export const EXPECTED_READ_CAIRO = { hour: 2, minute: 35 }
+export const REFRESH_GRACE_HOURS = 3
+
+// The UTC instant of a Cairo wall-clock time, DST included. Intl gives the offset at an instant; the second pass
+// settles the hour either side of a DST edge.
+const cairoOffsetMinutes = (date) => {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Africa/Cairo', hour12: false,
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'
+  }).formatToParts(date).map(p => [p.type, p.value]))
+  const asUtc = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day),
+    Number(parts.hour) % 24, Number(parts.minute), Number(parts.second))
+  return (asUtc - date.getTime()) / 60000
+}
+const cairoWallClock = (day, { hour, minute }) => {
+  const guess = Date.parse(`${day}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00Z`)
+  if (!Number.isFinite(guess)) return NaN
+  const first = guess - cairoOffsetMinutes(new Date(guess)) * 60000
+  return first - (cairoOffsetMinutes(new Date(first)) - cairoOffsetMinutes(new Date(guess))) * 60000
+}
+const cairoDayOf = (instant) => new Date(instant).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+const dayBefore = (day) => new Date(Date.parse(`${day}T12:00:00Z`) - 86400000).toISOString().slice(0, 10)
+
+// The read that is due right now: today's 02:35 Cairo if it has passed, otherwise yesterday's.
+const dueRead = (now, expected = EXPECTED_READ_CAIRO) => {
+  const today = cairoWallClock(cairoDayOf(now), expected)
+  if (Number.isFinite(today) && today <= now) return today
+  return cairoWallClock(dayBefore(cairoDayOf(now)), expected)
+}
+
+/**
+ * Is the refresh stopped? True only when the read that was due has not landed and its grace window is spent.
+ *
+ * `lastRunAt` is the index's `meta.readFinishedAt`. A caller with no read time at all still gets the old date rule,
+ * which is the weaker one: it cannot tell "late tonight" from "stopped last week".
+ */
+export const refreshStopped = (dates, options = {}) => {
+  const opts = typeof options === 'string' ? { today: options } : (options || {})
+  const now = Number(opts.now) || Date.now()
+  const stamp = Date.parse(str(opts.lastRunAt))
+  if (Number.isFinite(stamp)) {
+    const graceHours = Number.isFinite(Number(opts.graceHours)) ? Number(opts.graceHours) : REFRESH_GRACE_HOURS
+    const due = dueRead(now)
+    if (!Number.isFinite(due)) return false
+    const graceOver = now > due + graceHours * 3600000
+    return graceOver && stamp < due
+  }
+  const today = str(opts.today) || todayCairo()
   const newest = (dates || []).map(str).filter(Boolean).sort().at(-1) || ''
   return !newest || newest < today
 }
+
+/** The index's own answer: a refresh is stopped when the read that was due has not landed and its grace is spent. */
+export const indexRefreshStopped = (index, now = Date.now()) =>
+  refreshStopped(index?.buses?.dates || [], { lastRunAt: index?.meta?.readFinishedAt || '', now })
 
 // The bus side is not one set any more: it is one set per travel date, and the picker chooses the
 // date before the origin. This reads them in the index's own order and never invents a set.
@@ -111,6 +170,10 @@ export function readAgeHours (index, now = Date.now()) {
   return Number.isFinite(hours) ? hours : null
 }
 
+// The warning on the screen: the newest read in the file is more than 26 hours old, one missed nightly read plus slack
+// (23 Dec 2026). It keys on the read's own timestamp and never on the calendar, so a file whose newest day is
+// yesterday's - the normal state between midnight and 04:00 - is not called stale. Measured 28 Dec 2026 23:26 Cairo:
+// readFinishedAt 2026-12-28T08:21:41Z, 13.1 hours old, not stale.
 export function readIsStale (index, now = Date.now()) {
   const hours = readAgeHours(index, now)
   return hours !== null && hours > STALE_READ_HOURS
