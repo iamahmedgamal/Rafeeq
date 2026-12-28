@@ -69,6 +69,17 @@ on:
         type: choice
         options: ['core', 'tail', 'trains']
         default: 'core'
+      # 28 Dec 2026: a day that is short on the day itself is re-read by hand, and the nightly run always reads
+      # tomorrow - so a manual run needs to name the day it is repairing. Empty keeps the nightly rule (tomorrow).
+      date:
+        description: 'the travel day to read (YYYY-MM-DD); empty means tomorrow in Cairo'
+        type: string
+        default: ''
+      # A repair of one operator's side does not need to spend the other operators' pairs. Empty reads them all.
+      operators:
+        description: 'comma-separated operator keys (gobus,superjet,highjet,bluebus); empty means all of them'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -113,18 +124,23 @@ jobs:
           set -euo pipefail
           node -e "
           import(process.cwd() + '/scripts/transport-date.mjs').then(m => {
-            const travel = m.cairoTomorrow()
+            const asked = process.env.ASKED_DAY || ''
+            if (asked && !/^\d{4}-\d{2}-\d{2}$/.test(asked)) throw new Error('the date input must be YYYY-MM-DD: ' + asked)
+            const travel = asked || m.cairoTomorrow()
             const pass = m.cairoTomorrow(new Date(Date.now() - 24 * 60 * 60 * 1000))
             console.log('travel=' + travel)
             console.log('pass=' + pass)
           })
           " >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
+        env:
+          ASKED_DAY: ${{ inputs.date || '' }}
 
       - name: Read the trains for tomorrow
         # Not in a tail pass: the tail is about the bus stations beyond the core, and the trains are read every night
-        # by the core run.
-        if: (inputs.read || 'core') != 'tail'
+        # by the core run. Not in an operator-filtered repair either: that run is fixing one bus source, and reading
+        # ENR for it would spend a source nobody asked it to touch (28 Dec 2026).
+        if: (inputs.read || 'core') != 'tail' && inputs.operators == ''
         run: |
           set -euo pipefail
           python3 recipes/trains_set_from_enr.py --repo . \
@@ -180,7 +196,8 @@ jobs:
           set -euo pipefail
           node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}" \
             --origins "${{ steps.core.outputs.origins }}" \
-            --read-kind "${{ steps.core.outputs.kind }}"
+            --read-kind "${{ steps.core.outputs.kind }}" \
+            ${{ inputs.operators && format('--operators {0}', inputs.operators) || '' }}
 
       - name: Merge the train set into the index
         # Runs even when the read ended red: a source that answered only part of its pairs still read real rows, and the
