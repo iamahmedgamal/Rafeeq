@@ -42,6 +42,14 @@ export function isIgnored(path) {
 }
 
 /**
+ * The files among `files` that a build reads.
+ *
+ * Next to `isIgnored` on purpose: `deploy check` kept its own copy of the ignore rule and drifted from it, so a docs
+ * commit read as "1 file(s) the build reads" on 28 Dec 2026. Anything that asks "would a build read this?" asks here.
+ */
+export const buildInputs = (files = []) => (Array.isArray(files) ? files : []).filter(file => !isIgnored(file))
+
+/**
  * The decision, with no network and no git: given the files that changed since the last build, should this build run?
  * `files === null` means the list could not be read, which is not the same as "nothing changed".
  */
