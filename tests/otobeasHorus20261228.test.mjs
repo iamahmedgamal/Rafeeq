@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { horusRows, otobeasCompanyTrips, OTOBEAS_SOURCE } from '../scripts/otobeas-horus.mjs'
+import { horusRows, otobeasCompanyTrips, OTOBEAS_SOURCE, HORUS_SEATS_CONFIRMED } from '../scripts/otobeas-horus.mjs'
 
 // Shaped from the real answer for Cairo -> Hurghada on 2026-12-29, read 28 Dec 2026: Horus lists two trips, each
 // with its own boarding points and its own clock, and the marketplace repeats a trip once per destination sub-route.
@@ -55,9 +55,14 @@ test('each boarding point carries its own clock, not the trip\'s first one', () 
   assert.deepEqual(ramses.stopsAr, ['رمسيس', 'الغردقة'], 'the row names the stop the person actually boards at')
 })
 
-test('seats are the marketplace\'s available count, never seats minus booked', () => {
-  const premium = horusRows(payload, { date: '2026-12-29' }).find(r => r.serviceClass === 'Premium')
-  assert.equal(premium.seatsAvailable, 56, 'details.bus.seats is the availability measured against Super Jet\'s own API')
+test('Horus seats are not published until the subtraction has a second source', () => {
+  // 56 with booked_seats 4 is a 60-seat coach, not 56 seats for sale: `seats` is constant per class for Horus while it
+  // varies per departure for Super Jet, and only the varying one is availability. The subtraction is what Horus's
+  // availability will be, but nothing on Horus's side can confirm it yet, so no row prints a number.
+  assert.equal(HORUS_SEATS_CONFIRMED, false)
+  for (const row of horusRows(payload, { date: '2026-12-29' })) {
+    assert.equal(row.seatsAvailable, null, 'an unconfirmed count must reach the screen as null, which reads "not confirmed"')
+  }
 })
 
 test('the price is the cheapest of the row and the row says it came from a marketplace', () => {

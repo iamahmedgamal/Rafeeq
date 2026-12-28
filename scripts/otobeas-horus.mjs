@@ -9,10 +9,19 @@
 //
 // 1. Otobeas is a RESALE MARKETPLACE, not the operator. Every row says so in `source`, and the screen must print it.
 //    A marketplace price is not the company's price even when the two happen to be equal.
-// 2. `details.bus.seats` is the AVAILABLE seat count, not the capacity. Measured: Super Jet's own API reported 32, 38
-//    and 46 seats left on three 29 Dec trips, and Otobeas reported 32, 38 and 46 for the same three. `booked_seats` is
-//    a separate counter (bookings taken through Otobeas) and is 0 on almost every row, so `seats - booked_seats` is
-//    NOT the availability and must never be computed here.
+// 2. `details.bus.seats` does NOT mean the same thing for every company on the marketplace, so it is never printed as
+//    availability here. Measured on 28 Dec 2026:
+//      - Super Jet: seats 44, 38, 47, 49 on different trips, every one with booked_seats 0. A capacity cannot differ
+//        between two departures of the same class, so for Super Jet `seats` is what is left.
+//      - Horus: seats 56 for every Premium trip and 49 for every Smart trip, on both 28 and 29 Dec, with booked_seats
+//        4, 2 and 12 on three of them. Constant per class with a separate booked counter is a capacity, so Horus's
+//        availability is seats - booked_seats.
+//    The discriminator is therefore: a value that varies between departures of one class is availability, a value that
+//    is constant per class is capacity. It is per company, not a rule for the marketplace.
+//
+//    Horus's seats are still not published: nothing on Horus's side can confirm the subtraction (its own site has no
+//    booking, which is why this read exists), so every row carries seatsAvailable null and the screen says the
+//    availability is not confirmed. The price is measured and does show.
 //
 // A trip is not one departure time: each trip carries its own boarding points, each with its own clock. The trip's
 // top-level `boarding_timeStamp` belongs to the first boarding point, and printing it beside a station the user did not
@@ -24,6 +33,13 @@
 
 /** The company Otobeas lists Horus under. Matched by id so a renamed display name cannot silently drop the rows. */
 export const OTOBEAS_HORUS_COMPANY_ID = 56
+
+/**
+ * Whether Horus's availability has been confirmed against something Horus itself shows. It has not: Horus publishes no
+ * booking of its own, so `seats - booked_seats` has no second source to agree with. While this is false every row
+ * carries `seatsAvailable: null`, which the screen prints as "availability not confirmed" - never 0, never a number.
+ */
+export const HORUS_SEATS_CONFIRMED = false
 
 /** What every Horus row says about where it came from. The screen prints this; it is not an internal note. */
 export const OTOBEAS_SOURCE =
@@ -71,7 +87,11 @@ export function horusRows (payload, { date, readAtIso = null, sourceUrl = null }
     const destination = text(trip?.to?.city?.city_name)
     const serviceClass = text(trip?.details?.class?.name) || null
     const price = Number.isFinite(trip?.price) ? trip.price : null
+    // Kept for the day this is confirmed: for Horus `seats` is the coach's capacity and `booked_seats` the seats the
+    // marketplace has sold, so the subtraction is the availability - but it has no second source to agree with yet.
     const seats = int(trip?.details?.bus?.seats)
+    const booked = int(trip?.details?.bus?.booked_seats)
+    const available = seats !== null && booked !== null && booked <= seats ? seats - booked : null
     const fetched = text(trip?.fetched_at)
     if (fetched && (!fetchedAtIso || fetched < fetchedAtIso)) fetchedAtIso = fetched
     if (!destination || price === null) continue
@@ -91,7 +111,7 @@ export function horusRows (payload, { date, readAtIso = null, sourceUrl = null }
       }
       row.prices.push(price)
       row.times.push(time)
-      if (seats !== null) row.seats.push(seats)
+      if (available !== null) row.seats.push(available)
       row.trips.add(text(trip?.trip_key) || `${time}-${price}`)
       groups.set(key, row)
     }
@@ -109,7 +129,7 @@ export function horusRows (payload, { date, readAtIso = null, sourceUrl = null }
       destinationAr: row.destination,
       stopsAr: [row.origin, row.destination],
       serviceClass: row.serviceClass,
-      seatsAvailable: row.seats.length ? Math.max(...row.seats) : null,
+      seatsAvailable: HORUS_SEATS_CONFIRMED && row.seats.length ? Math.max(...row.seats) : null,
       startFrom: Math.min(...row.prices),
       departureCount: row.trips.size,
       earliestDeparture: `${date}T${times[0]}`,
