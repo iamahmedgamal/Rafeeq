@@ -182,6 +182,22 @@ jobs:
             echo "::notice::resumed from the transport-data checkpoint"
           fi
 
+      - name: Too late in the day to start a whole read
+        id: late
+        # 23:30 Cairo is the user's line: a day that cannot be completed by then is not published short. A read started
+        # after 21:30Z has no chance of finishing before it, so it is refused here instead of spending two hours to
+        # arrive at the same answer. A RESUMED run is exempt: it is finishing a day already in the checkpoint, which is
+        # minutes of work, not hours.
+        env:
+          RESUMED: ${{ steps.resume.outputs.resume }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%H%M)
+          if [ "$now" -ge 2130 ] && [ "${RESUMED:-false}" != "true" ]; then
+            echo "::error::it is ${now}Z (after 21:30Z = 23:30 Cairo): a full read cannot finish today, and a short day is not published. The checkpoint stays where it is and tomorrow's run resumes from it."
+            exit 1
+          fi
+          echo "::notice::started at ${now}Z"
       - name: Who is committing
         # Before the reads, not after: the bus read checkpoints its progress with a commit after every operator.
         run: |
@@ -194,6 +210,9 @@ jobs:
         # by the core run. Not in an operator-filtered repair either: that run is fixing one bus source, and reading
         # ENR for it would spend a source nobody asked it to touch (28 Dec 2026).
         if: (inputs.read || 'core') != 'tail' && inputs.operators == ''
+        # A hung step is not a slow step. On 28 Dec 2026 the trains step sat for 28 minutes on a read that takes 6,
+        # and the day was already lost before the buses were reached - nothing failed, so nothing was counted.
+        timeout-minutes: 30
         run: |
           set -euo pipefail
           python3 recipes/trains_set_from_enr.py --repo . \
@@ -245,6 +264,9 @@ jobs:
         # 1200 (run 51492008967) and took 151 minutes - 84% of the cap - for a day that was still short at 89 origins.
         # A slower read is not a better one here, and a run that overruns loses the whole day instead of shortening it.
         # Pace is therefore NOT the variable that explains a short day: the 24th was whole at this rate.
+        # 90 minutes measured, and the job's own ceiling is 180: a bus read that hangs must fail here, by name, instead
+        # of eating the whole run and reporting nothing.
+        timeout-minutes: 150
         run: |
           set -euo pipefail
           node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}" \
