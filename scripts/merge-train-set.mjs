@@ -42,6 +42,23 @@ if (!existsSync(setFile)) {
   const index = JSON.parse(readFileSync(indexFile, 'utf8'))
   index.meta = index.meta || {}
   index.meta.trainReads = index.meta.trainReads || {}
+  const previous = index.meta.trainReads[missingDay]
+  const heldSet = index?.trains?.sets?.[missingDay]
+  // A failed re-read does not un-merge a set that is already there (main, 29 Dec 2026: «يوم كامل وset مدمج مايتكتبش
+  // عليه missing - الفشل يتسجل في lastAttempt والحالة تفضل merged»). 29 December: the day carried 39 files and 14,204
+  // rows with `state: merged`, a later read of the same day produced no set, and this branch wrote `missing` over it -
+  // and the gate refuses a day recorded as missing even when its set is complete, so a good train half became a day
+  // that could not publish. The attempt is still written down, in its own field.
+  if (previous?.state === 'merged' && heldSet) {
+    previous.lastAttempt = {
+      state: 'missing',
+      at: new Date().toISOString(),
+      why: 'the train read wrote no set: the step failed or ran out of its own time',
+    }
+    writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n', 'utf8')
+    console.log(JSON.stringify({ merged: null, trainRead: 'kept', day: missingDay, previous: 'merged' }))
+    process.exit(0)
+  }
   index.meta.trainReads[missingDay] = {
     state: 'missing',
     at: new Date().toISOString(),

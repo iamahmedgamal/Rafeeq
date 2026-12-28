@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { busSets, refreshStopped } from '../src/utils/transportPriceDates.js'
+import { busSets, refreshStopped, indexRefreshStopped } from '../src/utils/transportPriceDates.js'
 
 const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
 const sets = busSets(idx)
@@ -16,9 +16,10 @@ test('buses are one dated set per travel date, each carrying its own origins', (
   // 22 Dec 2026: the index carries more than one day, so a day inside it that has passed is normal and is not a
   // failure. What is a failure is an index whose NEWEST day has passed: that means the refresh stopped. The check
   // asks that one question instead of demanding every day be today or later.
-  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
   const days = sets.map(s => s.date)
-  assert.equal(refreshStopped(days, today), false, `the newest bus day is ${days.slice().sort().at(-1)}, before today ${today}: the refresh has stopped`)
+  // The same midnight correction as the trains (29 Dec 2026): the index answers from its own readFinishedAt instead of
+  // comparing its newest day with today, which is a false alarm every night until the 02:35 Cairo read lands.
+  assert.equal(indexRefreshStopped(idx), false, `the last finished read is ${idx?.meta?.readFinishedAt}: the refresh has stopped`)
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)

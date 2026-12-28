@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { arabicName, journeyStops } from '../scripts/transport-fetch.mjs'
 import { cairoTomorrow } from '../scripts/transport-date.mjs'
-import { priceSets, refreshStopped } from '../src/utils/transportPriceDates.js'
+import { priceSets, refreshStopped, indexRefreshStopped } from '../src/utils/transportPriceDates.js'
 
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8')
 const nameOf = new Map([['1', 'القاهرة'], ['2', 'الجيزة'], ['3', 'أسيوط'], ['4', 'سوهاج']])
@@ -87,10 +87,12 @@ test('the patched snapshot carries the dated train sets the index keeps, and eve
   const byDate = index?.meta?.sets?.trainsByDate || {}
   // 22 Dec 2026: the index carries more than one day, so a day inside it that has passed is normal. What proves the
   // refresh is alive is the NEWEST day it carries; that one in the past means nothing has been read since.
-  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
   const days = Object.keys(byDate).sort()
   assert.ok(days.length >= 1, 'no dated train sets')
-  assert.equal(refreshStopped(days, today), false, `the newest train day is ${days.at(-1)}, before today ${today}: the refresh has stopped`)
+  // 29 Dec 2026: the rule used to be "the newest day is older than today", which fires every night between midnight
+  // and the 02:35 Cairo read - this test went red at 00:50 with the newest day 28 and today 29, on a healthy file. The
+  // question is whether the read that was due has happened, so the index answers from its own readFinishedAt.
+  assert.equal(indexRefreshStopped(index), false, `the last finished read is ${index?.meta?.readFinishedAt}: the refresh has stopped`)
   // The day is the newest one the index carries, not a hardcoded 21 December: on 22 December the index dropped the
   // 21st (a passed day goes with its files) and this test failed on a missing key rather than on anything wrong with
   // the trains. Its rows were 19924 that day; what matters is that the set has rows and that they are train rows.

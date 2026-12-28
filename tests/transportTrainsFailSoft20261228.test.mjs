@@ -183,3 +183,31 @@ test('a read the gate refused is still checkpointed, and main is still the gate\
   assert.match(publishCondition, /steps\.check\.outcome == 'success'/, 'publishing still needs the gate')
   assert.match(publishCondition, /steps\.snapshot\.outputs\.changed == 'true'/, 'and something to publish')
 })
+
+test('a failed re-read does not write missing over a set that is already merged', () => {
+  // 29 Dec 2026: 2026-12-29 carried 39 train files and 14,204 rows with `state: merged`; a later read of the same day
+  // produced no set and the merge wrote `missing` over it. The gate refuses a day recorded as missing even when its
+  // set is complete, so a good train half became a day that could not publish (main: «يوم كامل وset مدمج مايتكتبش عليه
+  // missing — الفشل يتسجل في lastAttempt والحالة تفضل merged»).
+  const index = emptyIndex()
+  index.trains.sets = { [DAY]: { travelDate: DAY, rows: 14204, files: [{ name: 'train-1229-01.json' }], complete: true } }
+  index.meta.sets.trainsByDate[DAY] = index.trains.sets[DAY]
+  index.meta.trainReads = { [DAY]: { state: 'merged', at: '2026-12-28T17:19:10.000Z', rows: 14204 } }
+  const { dir, file } = tree(index)
+  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY], { cwd: dir })
+  assert.equal(code, 0)
+  assert.equal(JSON.parse(out).trainRead, 'kept')
+  const after = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(after.meta.trainReads[DAY].state, 'merged', 'the merged set is still merged')
+  assert.equal(after.meta.trainReads[DAY].rows, 14204)
+  assert.equal(after.meta.trainReads[DAY].lastAttempt.state, 'missing', 'and the failed attempt is written down')
+  assert.ok(after.meta.trainReads[DAY].lastAttempt.at, 'with its time')
+})
+
+test('with nothing merged before, a missing set is still recorded as missing', () => {
+  const { dir, file } = tree(emptyIndex())
+  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY], { cwd: dir })
+  assert.equal(code, 0)
+  assert.equal(JSON.parse(out).trainRead, 'missing')
+  assert.equal(JSON.parse(readFileSync(file, 'utf8')).meta.trainReads[DAY].state, 'missing')
+})
