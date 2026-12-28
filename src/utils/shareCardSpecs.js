@@ -35,7 +35,7 @@ export function pricesCardSpec({ title = 'الأسعار النهاردة', rows
   return {
     tag: 'الأسعار',
     title: clean(title),
-    subtitle: [clean(asOf) && `آخر تحديث ${clean(asOf)}`, clean(source) && `المصدر: ${clean(source)}`].filter(Boolean).join(' · '),
+    subtitle: [clean(asOf) && `آخر تحديث: ${clean(asOf)}`, clean(source) && `المصدر: ${clean(source)}`].filter(Boolean).join(' · '),
     rows: list,
     footnote: 'أسعار استرشادية وبتتغير خلال اليوم.',
   }
@@ -154,7 +154,7 @@ export function appPricesCardSpec({ rates = null, gold = null, goldStale = false
   return {
     tag: 'الأسعار',
     title: 'الدولار واليورو والدهب النهاردة',
-    subtitle: [cairoStamp(oldest) && `آخر تحديث ${cairoStamp(oldest)}`, (goldStale || fxStale) && 'آخر بيانات متاحة', goldCount > 0 && 'الدهب: آي صاغة عبر دليلك'].filter(Boolean).join(' · '),
+    subtitle: [cairoStamp(oldest) && `آخر تحديث: ${cairoStamp(oldest)}`, (goldStale || fxStale) && 'آخر بيانات متاحة', goldCount > 0 && 'الدهب: آي صاغة عبر دليلك'].filter(Boolean).join(' · '),
     rows,
     footnote: note.length ? note : 'أسعار استرشادية وبتتغير خلال اليوم.',
   }

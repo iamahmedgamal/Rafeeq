@@ -132,7 +132,7 @@ export function parseBrandRows(text) {
     const row = brandOverlayRow(raw)
     const key = row && canonicalBrandKey(row.brand)
     if (!row) errors.push(`الصف ${index + 1}: بيانات ناقصة أو غير صالحة (${raw?.brand || 'بدون اسم'}). الشرائح الخضرا لازم يبقى ليها ملاحظة بالأساس (30 حرف على الأقل) والمصدر https.`)
-    else if (seen.has(key)) errors.push(`الصف ${index + 1}: العلامة ${row.brand} مكررة في نفس اللصق.`)
+    else if (seen.has(key)) errors.push(`الصف ${index + 1}: العلامة ${row.brand} مكررة في البيانات اللي لصقتها.`)
     else { seen.add(key); rows.push(row) }
   })
   return { rows, errors }

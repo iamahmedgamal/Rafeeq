@@ -106,7 +106,7 @@ export function liveLineForDay({
   if (tomorrowResolved) {
     const [occasion] = occasionsOn(tomorrowHijri)
     if (occasion && occasion.tomorrow) {
-      const line = `غدًا ${occasion.tomorrow}`
+      const line = `بكرة ${occasion.tomorrow}`
       return {
         key: `tomorrow-${occasion.key}-${dateKey}`,
         kind: occasion.kind,

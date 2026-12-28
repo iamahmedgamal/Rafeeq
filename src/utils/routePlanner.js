@@ -732,8 +732,8 @@ function legSentence(leg, index, previous) {
     if (leg.transfer) {
       const walk = Number.isFinite(leg.minutes) && leg.minutes >= 5 ? ` (مشي ${minutesText(leg.minutes)})` : ''
       const sameName = foldRouteText(leg.from) === foldRouteText(leg.to)
-      bits.push(sameName ? `غيّر في ${leg.to}${walk}` : `وانزل من ${leg.from} وامشي ${minutesText(leg.minutes)} ${toPrefix(leg.to)}`)
-    } else bits.push(`وانزل مشي ${minutesText(leg.minutes)}`)
+      bits.push(sameName ? `بدّل في ${leg.to}${walk}` : `وانزل من ${leg.from} وامشي ${minutesText(leg.minutes)} ${toPrefix(leg.to)}`)
+    } else bits.push(`وانزل وامشي ${minutesText(leg.minutes)}`)
     return bits.join(' ')
   } else {
     bits.push(`من ${leg.from} ${toPrefix(leg.to)}`)
@@ -753,7 +753,7 @@ function fareSentence(fares, legs) {
     // الرقم من صفحة، والصفحة بتقول تاريخ تحديثها — الاتنين مع بعض، لأن رقم من غير صفحة وراه مرفوض.
     if (known.some(f => f.network === 'metro')) {
       const readOn = arDate(METRO_FARE_SOURCE.checkedAt)
-      parts.push(`شرائح المترو من صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: ${METRO_FARE_SOURCE.sourceStamp}، اتقرأت ${readOn})`)
+      parts.push(`شرائح أسعار المترو من صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: ${METRO_FARE_SOURCE.sourceStamp}، تاريخ القراءة: ${readOn})`)
     }
   }
   for (const f of unknown) parts.push(`أجرة ${f.label} مش منشورة`)
@@ -781,7 +781,7 @@ function planToAnswer(plan, { fromLabel, toLabel } = {}) {
   const fareLine = fareSentence(fares, legs)
   const totalLine = totalMinutes
     ? `المشوار كله حوالي ${minutesText(totalMinutes)}${fareLine ? '، و' + fareLine : ''}.`
-    : `الزمن مش معروف بالكامل${fareLine ? '، و' + fareLine : ''}.`
+    : `مدة المشوار مش معروفة بالكامل${fareLine ? '، و' + fareLine : ''}.`
   return {
     status: 'ok',
     from: fromLabel, to: toLabel,
@@ -957,7 +957,7 @@ function notOpenAnswer(resolved, query) {
   return {
     status: 'not-open',
     query,
-    sentence: `«${latinDigits(shown)}» محطاتها على ${where} لسه ما اتفتحتش، فمش هنقدر نحسب مسار عليها.${hubText}`,
+    sentence: `محطات «${latinDigits(shown)}» على ${where} لسه ما اتفتحتش، فمش هنقدر نحسب مسار عليها.${hubText}`,
     unknowns: ['المحطات مخططة ومعلنة بس مش في الخدمة، فمش بتدخل حساب المسار.']
   }
 }
@@ -982,7 +982,7 @@ function ambiguousAnswer(resolved) {
     status: 'ambiguous',
     query: resolved.query,
     candidates: resolved.candidates.map(n => ({ name: n.name, network: n.network })),
-    sentence: `الاسم ده ينفع أكتر من حاجة: ${list.join('، ')}. تقصد أنهي واحدة؟`,
+    sentence: `الاسم ده له أكتر من احتمال: ${list.join('، ')}. تقصد أنهي واحدة؟`,
     unknowns: ['اختار اللي يناسبك وأنا أحدد المسار على الأرجح — المسار الغلط أسوأ من السؤال.']
   }
 }
@@ -1262,7 +1262,7 @@ function noRouteAnswer(fromResolved, toResolved, parsed) {
   if (fromNode) bits.push(`«${fromNode.name}» بيوصلها: ${servingModes(fromNode).slice(0, 4).join('، ') || 'مفيش وسيلة مسجلة'}`)
   if (toNode) bits.push(`«${toNode.name}» بيوصلها: ${servingModes(toNode).slice(0, 4).join('، ') || 'مفيش وسيلة مسجلة'}`)
   const km = kmBetween(fromNode, toNode)
-  const distanceText = Number.isFinite(km) ? ` بينهم ${km.toFixed(1)} كم على الخط المستقيم، ومفيش خط نعرفه بيربطهم.` : ''
+  const distanceText = Number.isFinite(km) ? ` المسافة بينهم ${km.toFixed(1)} كم في خط مستقيم، ومفيش خط معروف عندنا بيربطهم.` : ''
   return {
     status: 'no-route',
     from: parsed.from, to: parsed.to,
@@ -1290,7 +1290,7 @@ function cheapestComparison(parsed, railAnswer) {
   const busFare = firstFareNumber(bus.legs[0].fareText)
   const railFare = railAnswer.totalFare
   if (busFare >= railFare) {
-    return { ...railAnswer, cheapest: true, sentence: `أرخص حاجة لقيتها: ${railAnswer.sentence} وفيه كمان أتوبيس ${bus.legs[0].line} بـ${busFare} ج.م بس مفيش مواعيد منشورة.` }
+    return { ...railAnswer, cheapest: true, sentence: `أرخص حاجة لقيتها: ${railAnswer.sentence}، وفيه كمان أتوبيس ${bus.legs[0].line} بـ${busFare} ج.م، بس مفيش مواعيد منشورة.` }
   }
   return {
     ...bus, cheapest: true,

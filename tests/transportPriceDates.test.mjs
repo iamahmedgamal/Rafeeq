@@ -245,8 +245,8 @@ test('a short day is called short on the day itself too, and "today" is a separa
 
 test('the screen shows both labels at once and keeps the departures sentence for whole days only', () => {
   const src = readFileSync(new URL('../src/components/TransportPrices.jsx', import.meta.url), 'utf8')
-  assert.ok(src.includes("d.state==='partial'?(d.today?ts('{date} (النهاردة) (ناقصة)'"), 'a short today says both: today and short')
-  assert.ok(src.includes("ts('{date} (ناقصة)'"), 'a short day that is not today still says short')
+  assert.ok(src.includes("d.state==='partial'?(d.today?ts('{date} (النهارده) (البيانات ناقصة)'"), 'a short today says both: today and short')
+  assert.ok(src.includes("ts('{date} (البيانات ناقصة)'"), 'a short day that is not today still says short')
   assert.ok(src.includes('dates.state===\'complete\'&&dates.today&&<p data-testid="transport-running-day"'), 'the departures sentence is for a day read whole, today')
   assert.ok(!/dates\.state==='running'/.test(src), 'no day is called running any more')
   assert.ok(src.includes('مش كل الرحلات اتقرت'), 'the short-day line does not claim it was read on the travel day itself')

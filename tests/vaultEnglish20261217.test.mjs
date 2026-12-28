@@ -128,13 +128,13 @@ test('dictionary is complete, clean English, placeholders preserved', () => {
   assert.equal(vaultText('en', 'بطاقة الرقم القومي (وجه وظهر)'), 'National ID card (front and back)')
   assert.equal(vaultText('en', 'طباعة / حفظ كـ PDF'), 'Print / save as PDF')
   assert.equal(
-    vaultText('en', 'محاولات خاطئة كتير. استنى {seconds} ثانية وجرّب تاني.', { seconds: 30 }),
-    'Too many wrong attempts. Wait 30 seconds and try again.')
+    vaultText('en', 'محاولات غلط كتير. استنى {seconds} ثانية وجرّب تاني.', { seconds: 30 }),
+    'Too many wrong tries. Wait 30 seconds and try again.')
   assert.equal(
-    vaultText('ar', 'النسخة فيها {count} مستند، وباقتك بتفتح {limit}.', { count: 9, limit: 1 }),
-    'النسخة فيها 9 مستند، وباقتك بتفتح 1.')
+    vaultText('ar', 'النسخة فيها {count} مستند، وباقتك بتسمح بـ {limit}.', { count: 9, limit: 1 }),
+    'النسخة فيها 9 مستند، وباقتك بتسمح بـ 1.')
   assert.equal(
-    vaultText('en', 'النسخة فيها {count} مستند، وباقتك بتفتح {limit}.', { count: 9, limit: 1 }),
+    vaultText('en', 'النسخة فيها {count} مستند، وباقتك بتسمح بـ {limit}.', { count: 9, limit: 1 }),
     'The backup has 9 documents, and your plan opens 1.')
 })
 

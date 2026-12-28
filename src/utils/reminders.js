@@ -15,7 +15,7 @@ export function syncBlocked(group) { return lastBlock[group] || null }
 
 // The reminders line, built from the sync result instead of a guess about it.
 export function reminderSyncMessage({ count = 0, blocked = null, native = false, countText = '' }) {
-  if (count > 0) return native ? `تمت جدولة ${countText} على الجهاز.` : `هتوصلك ${countText} وانت فاتح التطبيق.`
+  if (count > 0) return native ? `اتسجلت مواعيد ${countText} على الجهاز.` : `هتوصلك ${countText} وإنت فاتح التطبيق.`
   if (blocked === 'denied' || blocked === 'prompt') return 'الإشعارات مش مسموحة، فمفيش تذكير اتجدول. اسمح بيها من «أذونات التطبيق» وأنا هجدولها.'
   return 'مفيش مواعيد مسجلة للتذكير. أضف موعد دواء أو تطعيم.'
 }

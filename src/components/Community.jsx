@@ -526,7 +526,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     if (busy || postWrite.current) return
     const bLen = newBody.trim().length
     if (bLen < 4) {
-      setMsg(communityText(lang,'اكتب تفاصيل واضحة للمشاركة (4 أحرف على الأقل — الحالي {n}).',{n:bLen}))
+      setMsg(communityText(lang,'اكتب تفاصيل واضحة للمشاركة (4 حروف على الأقل — كتبت {n}).',{n:bLen}))
       return
     }
     if (PRIVATE_DIGITS.test(newBody + ' ' + newTitle)) {
@@ -1143,7 +1143,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                     <button onClick={() => setReportTarget({ targetType: 'comment', postId: p.id, commentId: rc.id, targetUid: rc.uid })} className="text-slate-400"><Flag size={11} /></button>
                                   </div>
                                 </div>
-                                {rc.replyToUsername && <p className="text-xs font-bold text-brand dark:text-mint">{communityText(lang,'↩ رداً على @{username}',{username:rc.replyToUsername})}</p>}
+                                {rc.replyToUsername && <p className="text-xs font-bold text-brand dark:text-mint">{communityText(lang,'↩ بتردّ على @{username}',{username:rc.replyToUsername})}</p>}
                                 <CommunityTime row={rc} lang={lang}/>
                             <p className="break-words [overflow-wrap:anywhere] leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(rc.replyToUsername ? String(rc.body || '').replace(new RegExp(`(^|\\s)@${rc.replyToUsername}\\b`, 'gi'), '').trim() : rc.body, openUserByUsername)}</p>
                                 <div className="flex items-center gap-2">

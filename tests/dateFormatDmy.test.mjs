@@ -29,7 +29,7 @@ test('a date that cannot exist is named on the field, not silently kept', async 
   assert.equal(dateFieldError('05/03/2026'), '')
   assert.match(dateFieldError('31/02/2026'), /غير صحيح/)
   assert.match(dateFieldError('99/99/9999'), /غير صحيح/)
-  assert.match(dateFieldError('05/03/2030', { max: '2026-12-08' }), /حتى 08\/12\/2026/)
+  assert.match(dateFieldError('05/03/2030', { max: '2026-12-08' }), /08\/12\/2026 أو قبله/)
   assert.match(dateFieldError('05/03/2020', { min: '2026-12-08' }), /من 08\/12\/2026/)
 })
 

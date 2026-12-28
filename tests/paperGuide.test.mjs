@@ -258,6 +258,6 @@ test('a paper with no fee of its own still shows what the service that asks for 
     looked: { checkedAt: '2026-12-19', reason: 'الجدول مفيهوش رسم على المستند ده.', url: 'https://traffic.moi.gov.eg/fees', evidence: '«رسوم اخرى»' },
   }])
   assert.match(html, /data-testid="paper-service-fees"/, 'the service fee was not shown beside the gap')
-  assert.match(html, /الورقة نفسها ملهاش رسم منشور/, 'the page does not say which of the two fees it is showing')
+  assert.match(html, /الورقة نفسها مفيش رسم منشور ليها/, 'the page does not say which of the two fees it is showing')
   assert.match(html, /175/, 'no figure from the service table is printed')
 })

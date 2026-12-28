@@ -134,7 +134,7 @@ export default function NotificationHealth() {
       {v?.status !== 'unsupported' && native && v?.hasDeviceInfo && (v.blockedChannels > 0 || !exactOk || !batteryOk || v.aggressiveOem) && (
         <ul className="mt-2 divide-y divide-line dark:divide-night-line">
           {native && v?.hasDeviceInfo && v.blockedChannels > 0 && (
-            <Row ok={false} icon={Settings2} title={`قنوات إشعارات مقفولة (${blocked})`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو التذكيرات)." action="افتح" onAction={openNotificationSettings} />
+            <Row ok={false} icon={Settings2} title={`قنوات الإشعارات مقفولة (${blocked})`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو التذكيرات)." action="افتح" onAction={openNotificationSettings} />
           )}
           {native && v?.hasDeviceInfo && (
             <Row ok={exactOk} warn icon={AlarmClock} title={englishUiText("المنبهات والتذكيرات")}
