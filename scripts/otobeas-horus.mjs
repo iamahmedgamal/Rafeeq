@@ -43,6 +43,9 @@ export const OTOBEAS_HORUS_COMPANY_ID = 56
  */
 export const HORUS_SEATS_CONFIRMED = true
 
+/** Horus's own site: the page a person can open for the company the row belongs to. */
+export const HORUS_PAGE = 'https://horustrans.com/'
+
 /** What every Horus row says about where it came from. The screen prints this; it is not an internal note. */
 export const OTOBEAS_SOURCE =
   'https://connect.otobeas.com/api/v1/ticket/customer/search (Otobeas resale marketplace, not the operator)'
@@ -138,7 +141,12 @@ export function horusRows (payload, { date, readAtIso = null, sourceUrl = null }
       priceTravelDate: date,
       priceFetchedAt: (fetchedAtIso || readAtIso || '').slice(0, 10) || null,
       priceFetchedAtIso: fetchedAtIso || readAtIso,
-      sourceUrl: sourceUrl || OTOBEAS_SOURCE,
+      // The link is the operator's own page; the marketplace query is what the row was actually read from, and it goes
+      // where the Blue Bus distributor query goes - `dataSource` - instead of being presented as the source. A row whose
+      // `sourceUrl` is an `/api/v1/...` endpoint is a link nobody can open (28 Dec 2026: the check that pins this went
+      // red on the first Horus day).
+      sourceUrl: HORUS_PAGE,
+      dataSource: sourceUrl || OTOBEAS_SOURCE,
       source: OTOBEAS_SOURCE
     })
   }

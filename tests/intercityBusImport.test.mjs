@@ -64,7 +64,14 @@ test('every imported row carries the Arabic names its own operator published', (
   // through.
   // Blue Bus joined the index with the 20 December read, so the roster the three days carry is these three.
   // High Jet joined on 20 Dec 2026, when its reader was fixed (its trips answer names no stops; the route endpoint does).
-  assert.deepEqual(operators, ['Blue Bus', 'Go Bus', 'High Jet', 'Super Jet (Arab Union for Land Transport)'])
+  // Horus joined on 28 Dec 2026, read from the Otobeas marketplace because it publishes no booking API of its own
+  // (scripts/otobeas-horus.mjs). Its rows carry the operator's own page as `sourceUrl` and the marketplace query as
+  // `dataSource`, which is the same split the Blue Bus rows use for their distributor.
+  assert.deepEqual(operators, ['Blue Bus', 'Go Bus', 'High Jet', 'Horus', 'Super Jet (Arab Union for Land Transport)'])
+  for (const r of imported.filter(row => row.operator === 'Horus')) {
+    assert.match(r.sourceUrl, /^https:\/\/horustrans\.com\//, r.id)
+    assert.match(String(r.dataSource || ''), /otobeas\.com/, r.id)
+  }
 })
 
 test('a class the operator never published is absent, not an empty or made-up label', () => {
