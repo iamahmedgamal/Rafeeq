@@ -1,0 +1,35 @@
+# The backstop: the site is serving today and tomorrow, or this run is red.
+#
+# 28 Dec 2026 (Ahmed, through main): the transport must work for years without anyone opening anything. The nightly
+# clock is the first belt; this is the second, and it does one thing only - it reads the index the site actually serves
+# and fails when a day is missing. It never repairs: a guard that fixes what it finds is a guard nobody hears.
+#
+# It runs twice a day, after the nightly read has had time to finish and publish, and again in the evening so a day
+# that never arrived is caught the same day rather than the next morning.
+name: transport guard
+
+on:
+  schedule:
+    - cron: '20 6 * * *'
+    - cron: '20 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: transport-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # No secret, no service account, nothing to configure: the check reads a public file and compares two dates.
+      - name: Today and tomorrow are served
+        run: node scripts/check-transport-days.mjs

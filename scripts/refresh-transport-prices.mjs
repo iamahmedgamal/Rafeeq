@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { cairoTomorrow } from './transport-date.mjs'
 import { BUS_ASSETS_FLOOR } from './dayBaseline.mjs'
 import { planReadDays, assetsOf, assetsTarget } from './readPlan.mjs'
+import { mergeMainDaysIntoSnapshot } from './merge-main-days.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const fetcher = path.join(root, 'scripts/transport-fetch.mjs')
@@ -70,6 +71,14 @@ if (!flag('trains')) {
 }
 const checkpointFile = path.join(os.tmpdir(), `rafeeq-transport-checkpoint-${process.pid}.json`)
 const commitCheckpoint = () => {
+  // 28 Dec 2026 (main): a checkpoint keeps every day main publishes. The read prunes a day that has passed, and the
+  // publish step refuses a snapshot that drops one, so without this a repair for today could never be published.
+  try {
+    const kept = mergeMainDaysIntoSnapshot({ root })
+    if (kept.added?.length) console.log(`::notice::checkpoint keeps ${kept.added.length} day(s) main publishes: ${kept.added.join(', ')}`)
+  } catch (error) {
+    console.error(`::warning::could not keep main's days in the checkpoint: ${String(error?.message || error)}`)
+  }
   try {
     execFileSync('git', ['config', 'user.name'], { cwd: root, stdio: 'ignore' })
   } catch {

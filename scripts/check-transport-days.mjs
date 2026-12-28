@@ -1,0 +1,70 @@
+// The backstop that has no repair in it: does the site actually serve today and tomorrow?
+//
+// 28 Dec 2026 (Ahmed, through main): the transport has to run for years without anyone opening anything, so there are
+// two belts — the nightly clock, and this. It reads the index the site serves, the one a person's phone reads, and it
+// fails loudly when tomorrow is missing or a day between today and tomorrow has vanished. It never repairs anything:
+// a guard that quietly fixes what it finds is a guard nobody hears, and the repair already has a path of its own.
+//
+// The check is a pure function of the index and the two dates, so the number in the report is the number tested.
+export const DAY_MS = 86400000
+
+export function cairoToday(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+}
+
+export function addDays(day, n) {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
+}
+
+/**
+ * What the index is missing for the days that matter. `days` is what the check looked at; `problems` is what it found,
+ * each with the kind of gap so the message can name it instead of saying "something is wrong".
+ */
+export function transportDayGaps(index, { today, days = 2 } = {}) {
+  const wanted = Array.from({ length: days }, (_, i) => addDays(today, i))
+  const problems = []
+  for (const kind of ['buses', 'trains']) {
+    const sets = index?.[kind]?.sets || {}
+    const dates = Array.isArray(index?.[kind]?.dates) ? index[kind].dates : Object.keys(sets)
+    for (const day of wanted) {
+      if (!sets[day]) { problems.push({ kind, day, why: 'no set for this day' }); continue }
+      const rows = Number(sets[day].rows) || 0
+      if (rows <= 0) problems.push({ kind, day, why: 'the set has no rows' })
+      if (!dates.includes(day)) problems.push({ kind, day, why: 'the set exists but the index does not list the day' })
+    }
+    // A day that has already passed and is still listed is not a gap; a hole between today and tomorrow is.
+    for (const day of dates) {
+      if (day > wanted[wanted.length - 1] || day < today) continue
+      if (!wanted.includes(day)) problems.push({ kind, day, why: 'the index lists a day the check did not ask for' })
+    }
+  }
+  return { today, wanted, problems, checked: wanted.length * 2 }
+}
+
+const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href
+if (isMain) {
+  const url = process.env.TRANSPORT_INDEX_URL || 'https://rafeeq-eg.pages.dev/data/transport-prices.index.json'
+  const today = cairoToday()
+  let index
+  try {
+    const response = await fetch(url, { headers: { 'cache-control': 'no-cache' } })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    index = await response.json()
+  } catch (error) {
+    console.error(`::error::the transport index could not be read from ${url} (${error?.message || error}), so nothing can be said about today or tomorrow.`)
+    process.exit(1)
+  }
+  const { wanted, problems } = transportDayGaps(index, { today, days: 2 })
+  for (const problem of problems) console.error(`::error::${problem.kind} ${problem.day}: ${problem.why}`)
+  const summary = ['buses', 'trains'].map((kind) => {
+    const sets = index?.[kind]?.sets || {}
+    return `${kind}: ${wanted.map((day) => `${day}=${Number(sets[day]?.rows) || 0}`).join(' · ')}`
+  })
+  console.log(`transport guard · Cairo today ${today} · ${summary.join(' | ')}`)
+  if (problems.length) {
+    console.error(`::error::${problems.length} gap(s): the site is not serving ${wanted.join(' and ')}. Nothing was repaired here - run the read and say so.`)
+    process.exit(1)
+  }
+  console.log(`transport guard: ${wanted.join(' and ')} are both served, buses and trains.`)
+}

@@ -57,8 +57,11 @@ on:
   # spacing alike). Nothing may touch Go Bus until the 06:00Z probe measures whether the block lifted; this cron
   # fires at 04:45Z, before the probe, and would spend the whole network against a closed door. Restore the line
   # below once the probe reports, and not before.
-  # schedule:
-  #   - cron: '45 4 * * *'
+  schedule:
+    # 28 Dec 2026 (Ahmed, through main): the app has to run for years without anyone opening anything, so the clock is
+    # back on. The block that paused it lifted the same morning: Go Bus answered 51 of its 52 stations. A missed tick is
+    # noise, not an incident - the guard workflow is what notices a day that never arrived.
+    - cron: '45 4 * * *'
   workflow_dispatch:
     inputs:
       # core (default): the 100 baseline origins - the nightly read, the one that decides `complete`.
@@ -274,6 +277,10 @@ jobs:
           # derived files regenerated here, and nothing else from those commits carried over.
           git reset --soft origin/main
           git reset
+          # 28 Dec 2026 (main): the read prunes a day that has passed, so a repair for today arrived without
+          # yesterday and the check below refused it. The snapshot now keeps every day main publishes before the
+          # check runs, and the day this run read is the only one that changes.
+          node scripts/merge-main-days.mjs
           node scripts/gen-transport-set-dates.mjs
           git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
           # A publish must never cost a day main already serves. Compare the days, not the bytes: the index is
