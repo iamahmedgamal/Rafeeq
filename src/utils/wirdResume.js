@@ -1,4 +1,6 @@
 import { wt } from './worshipI18n.js'
+import { surahForPage } from './mushafCache.js'
+import { SURAHS } from '../data/worship.js'
 // «كمّل وردك» — resume the Quran reading or the last listened ayah.
 //
 // Everything here lives on the device only (localStorage); nothing is sent
@@ -120,6 +122,21 @@ export function markWirdRead(entry) {
 // A reader who used an older build has no READ_KEY yet: their saved page and
 // bookmarks still count as a position, but a bare page 1 with no bookmarks
 // does not (that is just the section's default).
+/**
+ * The surah a page belongs to, derived from the page itself.
+ *
+ * 28 Dec 2026: the resume point trusted a stored surah number, and the seed carried `{ page: 50, surahNum: 2 }` - page
+ * 50 is Al Imran (3), not Al-Baqarah. A stored number can be old, written by a build with a different page map, or just
+ * wrong, and the reader then sees the wrong surah name beside a page they can count. The page is the fact; the name is
+ * read from it every time.
+ */
+export function surahNameForPage(page) {
+  const n = Number(page)
+  if (!Number.isFinite(n) || n < 1) return ''
+  const row = SURAHS[surahForPage(n) - 1]
+  return row ? String(row[1] || '') : ''
+}
+
 export function readWirdResume() {
   const store = storage()
   if (!store) return null
@@ -133,8 +150,11 @@ export function readWirdResume() {
   if (!page && audio) page = audio.page
   if (!page && storedPage && (storedPage > 1 || bookmarks.length)) page = storedPage
   if (!page) return null
-  const surahName = cleanText(readPage && read?.surahName ? read.surahName : surah?.name)
-  const surahNum = Number(read?.surahNum) || Number(surah?.num) || 0
+  // Derived from the page, never from what was stored beside it: a stale number is exactly how page 50 came to be
+  // labelled Al-Baqarah. `surahNameForPage` is the single source for both fields, so they cannot disagree.
+  const derivedName = surahNameForPage(page)
+  const surahNum = derivedName ? surahForPage(page) : 0
+  const surahName = cleanText(derivedName)
   return {
     page,
     surahNum: Number.isFinite(surahNum) ? surahNum : 0,
@@ -158,7 +178,7 @@ function stripSurahPrefix(name) {
 // Short label used where the page number is not already on screen, e.g. «صفحة 42 · سورة البقرة».
 export function wirdResumeLabel(resume) {
   if (!resume?.page) return ''
-  const surah = stripSurahPrefix(cleanText(resume.surahName, 40))
+  const surah = stripSurahPrefix(cleanText(surahNameForPage(resume.page) || resume.surahName, 40))
   return surah ? wt("صفحة {page} · سورة {surah}", {page: (resume.page), surah: (surah)}) : wt("صفحة {n}", {n: (resume.page)})
 }
 // The home shortcut prints the page in its own badge, so the line under the title carries the surah alone: one
@@ -166,6 +186,6 @@ export function wirdResumeLabel(resume) {
 // says what the card is for instead of repeating the number a second time.
 export function wirdSurahLabel(resume) {
   if (!resume?.page) return ''
-  const surah = stripSurahPrefix(cleanText(resume.surahName, 40))
+  const surah = stripSurahPrefix(cleanText(surahNameForPage(resume.page) || resume.surahName, 40))
   return surah ? wt("سورة {name}", {name: (surah)}) : wt("تابع من حيث وقفت")
 }
