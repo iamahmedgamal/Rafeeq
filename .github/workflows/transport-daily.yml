@@ -212,6 +212,13 @@ jobs:
           set -euo pipefail
           node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}"
 
+      - name: Record the days that never arrived
+        # Before the gate, so the gate checks the file that is actually published. The index drops a day that has
+        # passed, which is right, and which also makes "pruned" and "never published" look the same from outside -
+        # the reason a screen can show yesterday's prices as if they were today's. This writes the difference into
+        # meta.missedDays, where the prune cannot reach it, and only counts a day once it is behind us in Cairo.
+        run: node scripts/mark-missed-days.mjs --write
+
       - name: Check the snapshot before anything is published
         id: check
         if: always()

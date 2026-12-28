@@ -55,9 +55,6 @@ jobs:
           const forced = process.env.FORCED === "true";
           const set = (k, v) => appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
           set("deletions", "true");
-          set("watchdog", forced || h % 6 === 0 ? "true" : "false");
-          set("health", forced || h % 6 === 0 ? "true" : "false");
-          set("gold", forced || (h === 5 && m < 30) ? "true" : "false");
           set("stats", forced || h % 2 === 0 ? "true" : "false");
           console.log(JSON.stringify({ h, m }));
           '
@@ -79,44 +76,18 @@ jobs:
           FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
         run: node scripts/advance-deletions.mjs
 
-      - name: Run the data watchdog
-        if: steps.gate.outputs.watchdog == 'true'
-        env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: |
-          set -euo pipefail
-          if [ -z "${CRON_SECRET:-}" ]; then echo "::error::no CRON_SECRET: the watchdog did not run: the secret is not in this repository, so the step cannot do its work"; exit 1; fi
-          code=$(curl --connect-timeout 15 --max-time 120 -sS -o /tmp/wd.json -w '%{http_code}' -X POST \
-            https://rafeeq-eg.pages.dev/api/automation -H 'content-type: application/json' \
-            -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_job","jobId":"data_watchdog"}')
-          cat /tmp/wd.json || true; echo "HTTP $code"
-          test "$code" = "200"
-
-      - name: Check the system settings
-        if: steps.gate.outputs.health == 'true'
-        env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: |
-          set -euo pipefail
-          if [ -z "${CRON_SECRET:-}" ]; then echo "::error::no CRON_SECRET: the health check did not run: the secret is not in this repository, so the step cannot do its work"; exit 1; fi
-          code=$(curl --connect-timeout 15 --max-time 120 -sS -o /tmp/hl.json -w '%{http_code}' -X POST \
-            https://rafeeq-eg.pages.dev/api/automation -H 'content-type: application/json' \
-            -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_job","jobId":"system_health"}')
-          cat /tmp/hl.json || true; echo "HTTP $code"
-          test "$code" = "200"
-
-      - name: The daily gold brief
-        if: steps.gate.outputs.gold == 'true'
-        env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: |
-          set -euo pipefail
-          if [ -z "${CRON_SECRET:-}" ]; then echo "::error::no CRON_SECRET: the gold brief was not built: the secret is not in this repository, so the step cannot do its work"; exit 1; fi
-          code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/gold.json -w '%{http_code}' \
-            "https://rafeeq-eg.pages.dev/api/notify?action=daily_gold" \
-            -H "authorization: Bearer $CRON_SECRET")
-          cat /tmp/gold.json || true; echo "HTTP $code"
-          test "$code" = "200"
+      # The three steps that used to sit here called routes guarded by CRON_SECRET, and this repository does not
+      # have that secret and will not get it (main, 28 Dec 2026: the secret is shared with Cloudflare, and Cloudflare
+      # is not ours to touch). They printed an error and failed the run every time, which is the same as a green run:
+      # a red that is always red stops being read.
+      #
+      # Removed rather than left red, and what covers them now:
+      #   data watchdog - the audit runs at build time (scripts/audit-data.mjs) and its report ships with the build;
+      #                   a red build is the signal, and it happens on the commit that introduced the problem.
+      #   system health - it checks that the Firebase service account is configured. The deletion step above already
+      #                   fails when it is not, so the same fact is covered by a step that does real work.
+      #   daily gold    - needs Firebase messaging. When it comes back it must run here with FCM_SERVICE_ACCOUNT_JSON
+      #                   (the secret the deletion step already uses), not with CRON_SECRET.
 
       - name: Rebuild the dashboard snapshot
         if: steps.gate.outputs.stats == 'true'

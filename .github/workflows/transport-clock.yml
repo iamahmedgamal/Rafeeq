@@ -1,32 +1,37 @@
-# The clock the transport pipeline was missing.
+# The clock that does not chase a minute.
 #
-# Why this file exists: nothing in this repository runs on a schedule. `transport-daily.yml` and
-# `transport-open-day.yml` both start with `workflow_dispatch:` only, and the dispatch arrives from a wake that
-# lives outside the repository. On 27 December 2026 that wake delivered the daily read at 09:30Z instead of
-# 03:30Z - six hours late - and until it did, the published index still opened on 27 December while 28 December
-# was simply absent. That is the failure this file removes: a tick inside the repository, every twenty minutes,
-# that starts the work when the work is due.
+# What was wrong with the first version of this file: it decided from the hour. A tick that arrived at 02:30Z started
+# the read, a tick that arrived at 08:50Z only complained, and GitHub's scheduler here delivers a `*/20` cron roughly
+# every three to four hours (measured: 21:34Z, 01:37Z, 08:50Z on 27-28 December). So the file spent most of its life
+# either asleep or complaining, and the day it was complaining about was never read by it.
 #
-# It never reads the sources and never writes the index. It reads the published index, decides whether a day is
-# missing or behind, and starts the existing workflow that knows how to do the work. So:
-#   - nothing about the read, the gate, the merge or the publish changes;
-#   - rolling this back is deleting this one file;
-#   - a late GitHub tick costs at most one tick, because the next tick makes the same decision from the data.
+# What it does now: the unit of work is a DAY, not a run. Every tick reads the published index, lists the travel days
+# that still need a read (D+1 to D+3 that are missing, or whose bus side is not complete), and starts the read for the
+# EARLIEST one, naming that day explicitly. That makes every outcome a late publish instead of a lost day:
 #
-# The wake that dispatches today stays as a second, independent trigger. Two triggers that both lead to the same
-# idempotent decision are the backstop; one trigger alone is what failed this morning.
+#   - a tick at 02:30Z reads D+1, as before;
+#   - a tick at 08:50Z reads D+1 late, instead of only failing;
+#   - a tick three days after the last good one sees D+1, D+2 and D+3 all pending, reads the earliest, and the next
+#     tick takes the next one. The machine can be off for days and the queue drains itself.
+#
+# It is idempotent because the queue is computed from the published data every time: a day that is published and
+# complete is never in the list, so a repeated tick reads nothing. `transport-daily` also skips a day the index
+# already holds, so a duplicate dispatch costs a checkout and a decision, not a ninety-minute read.
+#
+# The alarm moved with it: a day is late when the day itself has started and it is still not published, not when a
+# particular clock hour has passed. A four-hour delay is then noise, and a whole day that never arrived is an incident.
+#
+# It still never reads a source and never writes the index. Rolling it back is deleting this file, and the workflow's
+# own `schedule` (04:45Z) stays as the second belt.
 name: transport clock
 
 on:
   schedule:
-    # Every twenty minutes. GitHub's scheduler can run late; that is exactly why the decision is made from the
-    # published index instead of from the hour: a tick that arrives at 05:10 instead of 04:50 still sees the same
-    # missing day and still starts the same run.
     - cron: '*/20 * * * *'
   workflow_dispatch:
     inputs:
       force:
-        description: 'Start both jobs now, without waiting for the guard to find something missing'
+        description: 'Start the read for the earliest pending day even if the guard finds nothing'
         type: boolean
         default: false
 
@@ -34,8 +39,6 @@ permissions:
   actions: write   # to start transport-daily / transport-open-day
   contents: read
 
-# One tick at a time. A tick takes seconds, so this never blocks the reads themselves - those keep their own
-# `transport-refresh` lock in the workflows this file starts.
 concurrency:
   group: transport-clock
   cancel-in-progress: false
@@ -49,17 +52,23 @@ jobs:
         with:
           node-version: 20
 
-      - name: Decide from the published index
+      - name: Which days are still owed
         id: decide
         env:
           FORCE: ${{ inputs.force }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           node --input-type=module -e '
           import { appendFileSync } from "node:fs";
           const FORCE = process.env.FORCE === "true";
           const INDEX = "https://rafeeq-eg.pages.dev/data/transport-prices.index.json";
+          // How far ahead the queue reaches. 1 is the nightly rule: exactly one open day, tomorrow, is owed.
+          // It is 1 and not 3 on purpose, and this is the measurement that has to come first: no read has ever been
+          // made for D+2, so nobody knows whether the operators answer for a day that far out. A read for a day the
+          // source does not publish yet costs ninety minutes and can publish an empty day, which is worse than a
+          // missing one. Raise this to 3 only after one measured read for D+2 returns rows; the queue code below
+          // already handles any horizon, so the change is this number.
+          const HORIZON = Number(process.env.TRANSPORT_HORIZON || 1);
 
           const cairo = (d = new Date()) =>
             new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -70,67 +79,75 @@ jobs:
           const hourZ = new Date().getUTCHours() + new Date().getUTCMinutes() / 60;
 
           const today = cairo();
-          const travel = addDays(today, 1);          // every read is for tomorrow (ENR only sells a train that still has seats)
-          const buses = (idx) => idx?.meta?.sets?.busesByDate || {};
-          const trains = (idx) => idx?.meta?.sets?.trainsByDate || {};
           const rows = (rec) => Number(rec?.rows ?? rec?.total ?? 0);
 
           let idx = null;
           try {
-            // A cache-buster keeps a CDN copy from deciding whether a day is missing.
             const r = await fetch(INDEX + "?t=" + Date.now(), { headers: { "cache-control": "no-cache" } });
             if (r.ok) idx = await r.json();
           } catch { idx = null; }
 
           const reasons = [];
-          let startDaily = false;
+          let late = false;
           let startOpenDay = false;
-
-          if (FORCE) { startDaily = true; startOpenDay = true; reasons.push("forced"); }
+          let pick = "";
 
           if (!idx) {
             reasons.push("the published index could not be read; not starting a read blind");
           } else {
-            const bus = buses(idx)[travel] || null;
-            const train = trains(idx)[travel] || null;
-            const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
+            const buses = idx?.meta?.sets?.busesByDate || {};
+            const trains = idx?.meta?.sets?.trainsByDate || {};
 
-            // 1. The day is not published at all. 02:30Z is not a guess: the four reads in the transport-daily header
-            //    header show the best day (670 rows over 89 origins) coming from a read that started at 02:30Z, and a
-            //    read at 00:35Z returning 532 over 67. Earlier is not better here, it is thinner. 02:30Z plus the
-            //    measured ninety minutes still publishes before 05:00Z, which is before the Cairo morning.
-            if (!published && hourZ >= 2.5) { startDaily = true; reasons.push(`${travel} is not published`); }
-
-            // 2. The day is there but a side is empty: a real read, worth one more attempt.
-            if (published && (!rows(train) || !rows(bus))) { startDaily = true; reasons.push(`${travel} is published with an empty side`); }
-
-            // 3. The bus side is short and the morning window is still open. One retry an hour at most, judged by
-            //    the read own finish time, so a tick every twenty minutes cannot re-read the same day three times.
-            if (published && bus?.complete !== true && hourZ >= 2 && hourZ <= 6.5) {
-              const finished = Date.parse(bus?.readFinishedAt || bus?.fetchedAtIso || bus?.fetchedAt || "") || 0;
-              if (Date.now() - finished > 60 * 60 * 1000) { startDaily = true; reasons.push(`${travel} bus side is short and older than an hour`); }
+            // The queue. A day is owed when it is not published at all, or published with an unread bus side.
+            const owed = [];
+            for (let i = 1; i <= HORIZON; i++) {
+              const day = addDays(today, i);
+              const bus = buses[day] || null;
+              const train = trains[day] || null;
+              const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
+              if (!published) { owed.push({ day, why: "not published" }); continue; }
+              if (bus.complete !== true) owed.push({ day, why: "bus side is short" });
             }
 
-            // 4. The day the sections open on is behind the day it is in Cairo. `transport-open-day` rewrites only
-            //    those two scalars, so starting it is cheap and running it twice changes nothing.
+            // The earliest owed day is the one to read. Nothing is read before 02:30Z: the source has not
+            // accumulated a day before that, and the four reads in transport-daily's header are the measurement
+            // (00:35Z gave 532 rows over 67 origins; the read that started 02:30Z gave 670 over 89).
+            const first = owed[0] || null;
+            if (first && hourZ >= 2.5) { pick = first.day; reasons.push(`${first.day} is owed: ${first.why}`); }
+            if (first && hourZ < 2.5) reasons.push(`${first.day} is owed but it is before 02:30Z`);
+            if (!first) reasons.push("every day in the horizon is published and complete");
+            if (FORCE && !pick) { pick = addDays(today, 1); reasons.push("forced"); }
+
+            // Late is about the day, not the hour: a day that has started and is still missing is an incident.
+            // Tomorrow is also late once the morning has passed, which is the rule the first version used.
+            for (const item of owed) {
+              if (item.day <= today) { late = true; reasons.push(`${item.day} has started and is still not published`); }
+            }
+            const tomorrow = addDays(today, 1);
+            if (hourZ >= 7 && owed.some((x) => x.day === tomorrow)) {
+              late = true;
+              reasons.push(`${tomorrow} was still not published at ${new Date().toISOString()}`);
+            }
+
+            // A day that was never published is not computed here. The index keeps only the days it still serves
+            // (a past day is pruned), so "absent" and "pruned" look identical from outside and this file would report
+            // a gap every single day. The record lives in the index itself: meta.missedDays, written by
+            // scripts/mark-missed-days.mjs in the publish path, where the day that disappeared is still known.
+
+            // The day the sections open on is behind the day it is in Cairo. `transport-open-day` rewrites only
+            // those two scalars, so starting it is cheap and running it twice changes nothing.
             const opensOn = idx?.meta?.travelDateBuses || "";
             if (opensOn && opensOn !== today) { startOpenDay = true; reasons.push(`sections open on ${opensOn}, Cairo is ${today}`); }
-
-            // 5. The deadline. At 07:00Z the morning is over; a day that is still missing is a red run, so it is
-            //    visible on the Actions tab the same morning instead of being found by a person opening the app.
-            if (!published && hourZ >= 7) {
-              console.error(`::error::${travel} was still not published at ${new Date().toISOString()}. The clock has been ticking; the read is what failed.`);
-              process.exit(1);
-            }
           }
 
           const out = process.env.GITHUB_OUTPUT;
           const set = (k, v) => appendFileSync(out, `${k}=${v}\n`);
-          set("daily", startDaily ? "true" : "false");
+          set("daily", pick ? "true" : "false");
+          set("day", pick);
           set("openday", startOpenDay ? "true" : "false");
-          set("travel", travel);
+          set("late", late ? "true" : "false");
           set("today", today);
-          console.log(JSON.stringify({ today, travel, startDaily, startOpenDay, reasons }, null, 2));
+          console.log(JSON.stringify({ today, pick, startOpenDay, late, reasons }, null, 2));
           '
 
       - name: Is a run already on its way
@@ -149,15 +166,24 @@ jobs:
           echo "openday=$openday" >> "$GITHUB_OUTPUT"
           echo "in flight: transport-daily=$daily transport-open-day=$openday"
 
-      - name: Start the daily read
-        # A read that is already queued or running will publish this day; a second one would only re-read it.
+      - name: Read the day that is owed
+        # The day is named, not left to the workflow's default: the default is always tomorrow, and tomorrow may
+        # already be published while an earlier day in the queue is not.
         if: steps.decide.outputs.daily == 'true' && steps.busy.outputs.daily == '0'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run transport-daily.yml --repo "$GITHUB_REPOSITORY" --ref main
+        run: gh workflow run transport-daily.yml --repo "$GITHUB_REPOSITORY" --ref main -f date='${{ steps.decide.outputs.day }}'
 
       - name: Start the open-day rewrite
         if: steps.decide.outputs.openday == 'true' && steps.busy.outputs.openday == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run transport-open-day.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Say which day is late
+        # After the dispatch, never before it: a red run here means a day that people are owed is still missing, and
+        # the run above it may already be reading that day.
+        if: steps.decide.outputs.late == 'true'
+        run: |
+          echo "::error::a travel day is still not published (see the decision log above). The clock has been ticking; the read is what failed."
+          exit 1
