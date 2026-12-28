@@ -32,7 +32,12 @@ test('the operator file is regenerated from the bundle in both paths, not left s
 
 test('the nightly run commits the bundle it just synced', () => {
   const daily = read('transport-daily.yml')
-  const add = (daily.match(/git add [^\n]*/) || [])[0] || ''
+  // The train set has its own commit since 28 Dec 2026 (main: «القطرات والباصات كوميتين منفصلين»), and it comes first,
+  // so this looks inside the snapshot commit instead of taking the first `git add` in the file. What the test holds is
+  // unchanged: the commit that publishes a synced bundle stages the bundle, both indexes and the operator file.
+  const stepAt = daily.indexOf('- name: Commit the snapshot to the transport-data branch')
+  const commitStep = daily.slice(stepAt, daily.indexOf('- name: Publish to main', stepAt))
+  const add = (commitStep.match(/git add [^\n]*/) || [])[0] || ''
   assert.ok(add.includes('src/data/transportPrices'), 'the nightly commit stages the app bundle')
   assert.ok(add.includes('src/data/transportPrices.index.json'), 'the nightly commit stages the bundle index')
   assert.ok(add.includes('public/data/transport-prices.index.json'), 'and the published index')

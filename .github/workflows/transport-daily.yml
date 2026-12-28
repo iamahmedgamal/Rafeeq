@@ -318,8 +318,7 @@ jobs:
         # through two whole reads with no row) from locking the queue: after three attempts the day is accepted short
         # and the clock moves to the next one.
         if: always()
-        # The train read's own outcome travels with the count: a day read end to end with no train set is not complete,
-        # and the record says which half was missing instead of leaving a silence.
+        # The train read's outcome travels with the count: no train set means the day is not complete.
         run: node scripts/track-read-attempts.mjs --day "${{ steps.dates.outputs.travel }}" \
           --trains-state "${{ (inputs.read || 'core') != 'tail' && inputs.operators == '' && (steps.trains.outcome == 'success' && 'merged' || 'missing') || '' }}" --write
 

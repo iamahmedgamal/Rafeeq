@@ -47,7 +47,13 @@ test('every sellable station in the network is in the plan, and the unsellable o
   assert.deepEqual(to.sort(), ['التحرير', 'الغردقة', 'رمسيس'].sort())
 })
 
-test('the reader paces itself and stops at the first refusal instead of pushing on', () => {
-  assert.match(gobus, /await sleep\(PACE_MS\)/, 'no pace between requests')
-  assert.match(gobus, /getJsonOrStop\(src\.trips/, 'a refused pair does not stop the run')
+test('the reader paces itself, and a refused pair is deferred and asked again instead of ending the read', () => {
+  // 28 Dec 2026 changed the second half of this test by decision, not by drift: the breaker used to throw and end the
+  // read on a refusal, and the same pair answered HTTP 200 in 0.82 s ten minutes later. main: «الرفض يتعاد مش يوقف …
+  // رن بيموت على شباك بيضيّع اليوم كله». The pace is still held here; the deferral has its own test in
+  // tests/transportRefusalRetriesInRun20261228.test.mjs, which runs the pass against a refusing source.
+  assert.match(gobus, /await sleep\(paceMs\(\)\)/, 'no pace between requests')
+  assert.match(gobus, /getJsonOrStop\(src\.trips/, 'the pair still goes through the stopping reader')
+  assert.match(gobus, /deferStatuses: \[429, 503\]/, 'a window is handed back to the pass instead of ending it')
+  assert.match(gobus, /gobusRetryWaits\(\)/, 'and the deferred pairs come back on a clock')
 })

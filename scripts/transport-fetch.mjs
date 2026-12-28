@@ -141,12 +141,25 @@ if (RUNNING && args.date < new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/
   process.exit(2);
 }
 const OUT = args.out ? args.out : join(REPO, "app/src/main/assets/data");
-const PACE_MS = Number(args.pace ?? 250);
+// Read per request, not once: the workflow passes --pace 400 and a test sets TRANSPORT_PACE_MS=0, so neither has to
+// win at module-load time.
+const paceMs = () => Number(args.pace ?? process.env.TRANSPORT_PACE_MS ?? 250);
 const LIMIT = Number(args.limit ?? 0);
 // Go Bus's breaker: after this many pairs, a refusal rate above the second number stops the pass instead of grinding
 // through the rest of the network at a backoff per pair.
 const GOBUS_BREAKER_SAMPLE = 100;
 const GOBUS_BREAKER_RATE = 0.5;
+// A refusal is a window, not a verdict (main, 28 Dec 2026: «الرفض يتعاد مش يوقف … رن بيموت على شباك بيضيّع اليوم كله»).
+// Measured the same evening: the pair Go Bus had just refused answered HTTP 200 in 0.82 s ten minutes later. So the
+// breaker stops ASKING for the moment instead of ending the read: the rest of the operator's pass is deferred, and the
+// deferred pairs come back after 5, 15 and 30 minutes inside the same run.
+// Read when the pass runs, not when the module loads: the waits are a knob a test can set to zero, and a module-level
+// constant would make that test sleep for fifty minutes.
+const gobusRetryWaits = () => String(process.env.GOBUS_RETRY_WAITS_MIN || "5,15,30")
+  .split(",").map((m) => Number(m)).filter((m) => Number.isFinite(m) && m >= 0);
+// The retries must not outlive the day: past this much of the run the remaining pairs stay refused and the day is
+// recorded short, instead of the run sleeping through the 23:30 Cairo ceiling.
+const gobusRetryBudgetMs = () => Number(process.env.GOBUS_RETRY_BUDGET_MS || 100 * 60 * 1000);
 // A targeted pass: read only these origins (Arabic name, English name or station id) instead of the whole network.
 // The full Go Bus network is 3,192 pairs and about an hour at 400ms; a day that came back 25 origins short needs
 // those 25 origins and their lines, not another hour of everything. Empty means the whole network, as before.
@@ -454,7 +467,11 @@ function seatsOrNull(v) {
 
 async function getJsonOrStop(url, tokenEnv, label, options = {}) {
   const r = await getJson(url, tokenEnv, options);
-  if (!r.ok && (r.status === 401 || r.status === 403 || r.status === 429)) {
+  // 401 and 403 are a shut door: the token is wrong or we are blocked, and asking again changes nothing. 429 and 503
+  // are a window, so an operator that reads them pair by pair (Go Bus) can hand them back instead of stopping the
+  // whole pass on the first one (main, 28 Dec 2026: «الرفض يتعاد مش يوقف»).
+  const deferred = Array.isArray(options.deferStatuses) && options.deferStatuses.includes(r.status);
+  if (!r.ok && !deferred && (r.status === 401 || r.status === 403 || r.status === 429)) {
     throw new Refused(`${label}: HTTP ${r.status} — stopping this source, no retry`);
   }
   return r;
@@ -488,7 +505,7 @@ export async function fetchSuperJet(date, budget, onProgress = null) {
     if (budget && done >= budget) break;
     const r = await getJsonOrStop(src.trips(from, to, date), src.tokenEnv, "superjet trips");
     done += 1;
-    await sleep(PACE_MS);
+    await sleep(paceMs());
     if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
     if (!r.ok || !r.json || !Array.isArray(r.json.data)) continue;
     const trips = r.json.data.filter((t) => t && t.tripTime && String(t.tripTime).startsWith(date));
@@ -636,11 +653,14 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     return trips.length;
   };
   let refusedSoFar = 0;
+  // Set when the breaker stops the pass: the pairs still to ask are not asked, and the ones already refused are retried
+  // on a clock instead of being written off.
+  let breakerTripped = false;
   const ask = async (a, b) => {
     // 2s, 4s, 8s between attempts on the same pair: the source's own rate limit, answered at its own pace.
-    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: 2000 });
+    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: 2000, deferStatuses: [429, 503] });
     done += 1;
-    await sleep(PACE_MS);
+    await sleep(paceMs());
     if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
     return r;
   };
@@ -651,7 +671,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   // block, and the operator's own answer is what decides.
   let width = Math.max(1, Math.min(4, Number(process.env.GOBUS_CONCURRENCY || 2) || 2));
   const rateLimited = (r) => r && !r.ok && (r.status === 429 || r.status === 403 || r.status === 503);
-  for (const a of fromStations) {
+  pass: for (const a of fromStations) {
     const targets = toStations.filter((b) => b.id !== a.id);
     for (let at = 0; at < targets.length; at += width) {
       if (budget && done >= budget) break;
@@ -663,8 +683,11 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
       // A circuit breaker on the source's own answer (main, 27 Dec 2026): past a sample of pairs, when more than half
       // are refused, this is the operator limiting us, not a gap in the data - and grinding through 1,500 pairs at a
       // backoff of 2/4/8 seconds each is four hours of knocking on a door that is closed. Stop, and say the rate.
+      // The breaker stops this pass, and only this pass. It used to throw here, which ended the whole read on a window:
+      // on 28 Dec 2026 that is exactly what turned a fifteen-minute rate limit into a lost day, twice.
       if (pairsAsked >= GOBUS_BREAKER_SAMPLE && refusedSoFar / pairsAsked > GOBUS_BREAKER_RATE) {
-        throw new Refused(`gobus: ${refusedSoFar} من ${pairsAsked} زوج مرفوض (${Math.round((100 * refusedSoFar) / pairsAsked)}%) في أول ${pairsAsked} زوج — المصدر بيحدّنا، فوقفنا بدل ما نكمّل`);
+        breakerTripped = true;
+        break pass;
       }
       // A pair that did not answer is not a pair with no trips. It is counted here and retried once below; what is
       // still missing after that ends the run with a failure that names it.
@@ -682,6 +705,32 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     }
     unanswered.length = 0;
     unanswered.push(...retry);
+  }
+  // The deferred pairs, asked again on a clock. Each round is judged on its own answers: a round still refused at the
+  // breaker's rate ends the retries, because knocking on a closed door for another half hour is the four-hour read the
+  // breaker exists to stop. Everything that answers is taken, so a window that opens mid-run still saves the day.
+  if (breakerTripped && unanswered.length) {
+    for (const waitMin of gobusRetryWaits()) {
+      if (Date.now() - Date.parse(READ_STARTED_AT) > gobusRetryBudgetMs()) break;
+      if (waitMin > 0) await sleep(waitMin * 60 * 1000);
+      const still = [];
+      let asked = 0, refusedNow = 0;
+      for (const miss of unanswered) {
+        const r = await ask(miss.a, miss.b);
+        asked += 1;
+        if (r.ok) { answeredOrigins.add(miss.a.nameAr); takeRows(miss.a, miss.b, r.json); }
+        else { refusedNow += 1; still.push({ ...miss, status: r.status, error: r.error || "" }); }
+      }
+      unanswered.length = 0;
+      unanswered.push(...still);
+      if (!unanswered.length) break;
+      if (asked >= GOBUS_BREAKER_SAMPLE && refusedNow / asked > GOBUS_BREAKER_RATE) break;
+    }
+  }
+  if (unanswered.length && breakerTripped) {
+    // Still the source's answer, not our failure, so it stays `Refused`: that is what the caller records as a refusal
+    // and what the attempt counter refuses to charge (main, 28 Dec 2026: «الرفض من المصدر مايستهلكش محاولة»).
+    throw new Refused(`gobus: ${unanswered.length} من ${pairsAsked} زوج مرفوض بعد إعادة المحاولة (${gobusRetryWaits().join("/")} دقيقة) — المصدر بيحدّنا، فوقفنا بدل ما نكمّل`);
   }
   if (unanswered.length) {
     const named = unanswered.slice(0, 20).map((m) => `${m.a.nameAr}→${m.b.nameAr} (HTTP ${m.status}${m.error ? `, ${m.error}` : ""})`);
@@ -882,7 +931,7 @@ async function fetchBlueBus(date) {
     for (const b of codes) {
       if (a === b) continue;
       const r = await getJsonOrStop(src.trips(a, b, date), src.tokenEnv, "bluebus trips");
-      await sleep(PACE_MS);
+      await sleep(paceMs());
       if (!r.ok || !r.json || !Array.isArray(r.json.data)) continue;
       const byClass = new Map();
       for (const c of r.json.data) {
@@ -954,7 +1003,7 @@ async function fetchEnr(date, budget, onProgress = null) {
       if (budget && done >= budget) break;
       const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "enr trips");
       done += 1;
-      await sleep(PACE_MS);
+      await sleep(paceMs());
       if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
       if (!r.ok || !r.json) continue;
       const trips = Array.isArray(r.json) ? r.json : r.json.data || r.json.trips || [];
