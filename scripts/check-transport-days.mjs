@@ -18,6 +18,18 @@ export function addDays(day, n) {
 }
 
 /**
+ * The rows a set carries, whichever field its kind uses.
+ *
+ * A train set carries `rows`; a bus set carries `total` (scripts/dayBaseline.mjs rowsOf, busCompleteness.mjs). Reading
+ * only `rows` made this guard report "the set has no rows" for 2026-12-28 while the set held 996 of them over 103
+ * origins, and printed `2026-12-28=0` in the same line - a brand-new guard failing on its own field name (28 Dec 2026,
+ * its first ever run).
+ */
+export function dayRowCount(set) {
+  return Number(set?.rows ?? set?.total) || 0
+}
+
+/**
  * What the index is missing for the days that matter. `days` is what the check looked at; `problems` is what it found,
  * each with the kind of gap so the message can name it instead of saying "something is wrong".
  */
@@ -29,10 +41,7 @@ export function transportDayGaps(index, { today, days = 2 } = {}) {
     const dates = Array.isArray(index?.[kind]?.dates) ? index[kind].dates : Object.keys(sets)
     for (const day of wanted) {
       if (!sets[day]) { problems.push({ kind, day, why: 'no set for this day' }); continue }
-      // `rows` is the trains' field; a bus set carries `total` (scripts/dayBaseline.mjs rowsOf, busCompleteness.mjs).
-      // Reading only `rows` made this guard report "the set has no rows" for 2026-12-28 while the set held 996 of them
-      // over 103 origins - a brand-new guard failing on its own field name (28 Dec 2026, its first ever run).
-      const rows = Number(sets[day].rows ?? sets[day].total) || 0
+      const rows = dayRowCount(sets[day])
       if (rows <= 0) problems.push({ kind, day, why: 'the set has no rows' })
       if (!dates.includes(day)) problems.push({ kind, day, why: 'the set exists but the index does not list the day' })
     }
@@ -62,7 +71,7 @@ if (isMain) {
   for (const problem of problems) console.error(`::error::${problem.kind} ${problem.day}: ${problem.why}`)
   const summary = ['buses', 'trains'].map((kind) => {
     const sets = index?.[kind]?.sets || {}
-    return `${kind}: ${wanted.map((day) => `${day}=${Number(sets[day]?.rows) || 0}`).join(' · ')}`
+    return `${kind}: ${wanted.map((day) => `${day}=${dayRowCount(sets[day])}`).join(' · ')}`
   })
   console.log(`transport guard · Cairo today ${today} · ${summary.join(' | ')}`)
   if (problems.length) {

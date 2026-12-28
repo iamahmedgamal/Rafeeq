@@ -4,7 +4,7 @@
 // and only a train set carries `rows`. A backstop that fails on its own field name is a backstop nobody can read.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { transportDayGaps } from '../scripts/check-transport-days.mjs'
+import { transportDayGaps, dayRowCount } from '../scripts/check-transport-days.mjs'
 
 const busSet = { total: 996, complete: false, origins: [{ operator: 'Go Bus', origin: 'x' }] }
 const trainSet = { rows: 19922, total: 19922, files: [{ name: 'train-1228-01.json' }] }
@@ -26,4 +26,11 @@ test('a set with a zero count is still called out, whichever field carries it', 
   const index = { buses: { dates: ['2026-12-28'], sets: { '2026-12-28': { total: 0, origins: [] } } }, trains: { dates: [], sets: {} } }
   const { problems } = transportDayGaps(index, { today: '2026-12-28', days: 1 })
   assert.ok(problems.some(p => p.kind === 'buses' && p.why === 'the set has no rows'))
+})
+
+test('the summary line counts a bus day from total, so it cannot print 0 for a served day', () => {
+  assert.equal(dayRowCount(busSet), 996)
+  assert.equal(dayRowCount(trainSet), 19922)
+  assert.equal(dayRowCount(null), 0)
+  assert.equal(dayRowCount({ total: 0 }), 0)
 })
