@@ -16,7 +16,7 @@ const source = readFileSync(new URL('../api/promo.js', import.meta.url), 'utf8')
 
 test('no Play path falls back to the Firebase account', () => {
   assert.doesNotMatch(source, /PLAY_SERVICE_ACCOUNT_JSON \? JSON\.parse\(process\.env\.PLAY_SERVICE_ACCOUNT_JSON\) : sa/)
-  assert.equal((source.match(/playServiceAccountOrRefuse\(res\)/g) || []).length, 2, 'both Play paths use the refusal')
+  assert.equal((source.match(/= playServiceAccountOrRefuse\(res\)/g) || []).length, 2, 'both Play paths use the refusal')
 })
 
 test('the refusal names the variable and its own code', () => {

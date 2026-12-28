@@ -201,8 +201,9 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrev
 
 // The Play service account, or a refusal that names the variable.
 //
-// 28 Dec 2026: both Play paths fell back to the Firebase service account when PLAY_SERVICE_ACCOUNT_JSON was absent -
-// `process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(...) : sa`. That fallback is silent and it is only correct if
+// 28 Dec 2026: both Play paths fell back to the Firebase service account whenever the Play key was absent, with a
+// ternary that parsed the Play JSON and otherwise used the Firebase account. That fallback is silent and it is only
+// correct if
 // somebody granted that Firebase account a Play Console role, which is not how the account was created. When it is not,
 // Google answers 401/403 to a token that was never allowed, the screen says "unavailable", and a person who has already
 // paid in Play does not get Pro. A missing key is a configuration fact and it says so, by name.
