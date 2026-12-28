@@ -128,7 +128,10 @@ for (const file of walk('src', /\.jsx$/)) {
   visit(ast)
 }
 if (!webOnly) {
-  const analyzer = path.join(nativeRoot, 'scripts/native-english-coverage.py')
+  // The analyzer travels with this repository, not with the app: a gate that only exists in the repository it audits can
+  // be changed by the change it is supposed to catch. The app's copy is the fallback for a tree that has not synced.
+  const local = path.join(import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname), 'native-english-coverage.py')
+  const analyzer = fs.existsSync(local) ? local : path.join(nativeRoot, 'scripts/native-english-coverage.py')
   payload.native = JSON.parse(execFileSync('python3', [analyzer, '--root', nativeRoot], {encoding:'utf8', maxBuffer:8*1024*1024}))
 }
 payload.web.rawJsx = Object.fromEntries(Object.entries(rawWeb).map(([bucket, rows]) => [bucket, { count: rows.length, rows }]))
