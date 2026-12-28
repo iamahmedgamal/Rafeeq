@@ -36,7 +36,7 @@ test('draft guard speaks the dashboard language', () => {
 
 test('chart axis dates follow the dashboard language', () => {
   assert.match(read('src/AdminCharts.jsx'), /arDate\(d, \{ lang, time: false, year: false \}\)/)
-  assert.match(read('src/admin/LineChart.jsx'), /arDateTime\(g\.dots\[i\]\.key, \{ time: false, year: false, lang \}\)/)
+  assert.match(read('src/admin/LineChart.jsx'), /arDateTime\(d\.key, \{ time: false, year: false, lang \}\)/)
   const overview = read('src/admin/AdminOverview.jsx')
   assert.equal((overview.match(/<LineChart lang=\{lang\}/g) || []).length, 4)
 })

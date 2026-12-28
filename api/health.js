@@ -1,6 +1,7 @@
 import { applyCors } from '../server/_cors.js'
 import { cachedAnalytics } from '../server/_playAnalytics.js'
 import { playReleases } from '../server/_playReleases.js'
+import { playReviews } from '../server/_playReviews.js'
 import { requireStaff } from '../server/_auth.js'
 
 export default async function handler(req, res) {
@@ -35,6 +36,20 @@ export default async function handler(req, res) {
       const code = e.code === 'forbidden' ? 'forbidden' : e.code === 'not_configured' ? 'not_configured' : 'play_unavailable'
       // The missing variable is named, so the screen can say what to configure instead of "unavailable".
       return res.status(code === 'not_configured' ? 503 : code === 'forbidden' ? 403 : 503).json({ code, error: code, ...(e.envVar ? { envVar: e.envVar } : {}) })
+    }
+  }
+  if (req.method === 'POST' && req.body?.action === 'play_reviews') {
+    const actor = await requireStaff(req, null, { strictRead: true })
+    if (!actor.ok) {
+      const code = actor.status === 401 ? 'sign_in_required' : actor.status === 403 ? 'forbidden' : 'source_unavailable'
+      return res.status(actor.status).json({ code, error: code })
+    }
+    if (actor.role !== 'owner') return res.status(403).json({ code: 'forbidden', error: 'forbidden' })
+    res.setHeader('Cache-Control', 'private, no-store')
+    try { return res.status(200).json(await playReviews()) }
+    catch (e) {
+      const code = e.code === 'forbidden' ? 'forbidden' : e.code === 'not_configured' ? 'not_configured' : 'play_unavailable'
+      return res.status(503).json({ code, error: code, envVar: e.envVar || null })
     }
   }
   let a = await requireStaff(req, 'analytics')
