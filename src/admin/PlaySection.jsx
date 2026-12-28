@@ -59,7 +59,7 @@ export default function PlaySection({ lang = 'ar', model }) {
       <div className="grid gap-3 lg:grid-cols-2">
         <Card
           title={t('الجمهور المثبت يوم بيوم', 'Installed audience by day')}
-          subtitle={audience ? `${model.audienceFrom} → ${model.audienceTo}` : t('مش متاح', 'Not available')}
+          subtitle={audience ? model.audienceRange : t('مش متاح', 'Not available')}
         >
           {audience
             ? <LineChart data={audience} lang={lang} label={t('الجمهور المثبت يوم بيوم', 'Installed audience by day')} valueLabel={t('جهاز', 'devices')} />
@@ -122,7 +122,7 @@ function ReleaseState({ lang = 'ar', t, releases, snapshot }) {
         {rows.map(r => (
           <li key={r.version + r.status} className="flex items-center justify-between gap-2 border-b border-line pb-2 last:border-0 dark:border-night-line">
             <span className="rf-num font-bold text-nile dark:text-white" dir="ltr">{r.version}</span>
-            <span className="text-slate-600 dark:text-slate-300">{r.status}</span>
+            <span className="text-slate-600 dark:text-slate-300">{r.status}{r.track ? <span className="ms-1.5 text-xs text-slate-500 dark:text-slate-400">· {r.track}</span> : null}</span>
           </li>
         ))}
       </ul>

@@ -95,6 +95,9 @@ export function playStamp(iso, lang = 'ar') {
 const AR_MONTH = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' }
 
 const pct = v => (v === null ? null : (v * 100).toFixed(1) + '%')
+// ISO dates inside an Arabic line need an LTR island, or the range reads backwards.
+const ltr = text => (text ? '\u2066' + text + '\u2067' : '')
+export const rangeLabel = (from, to) => (from && to ? ltr(`${from} → ${to}`) : '')
 
 // The four figures Play reports directly, plus the two store-listing ones. Each carries the window it
 // was summed over so the number can never be read as an all-time total.
@@ -115,7 +118,7 @@ export function buildPlaySection({ reports, loadedAt, status = 'idle', rafeeqUse
       key: 'installs',
       label: METRICS.installs[lang === 'en' ? 'en' : 'ar'],
       value: sumOf(installsWindow.rows, 'installs'),
-      foot: installsWindow.to ? `${installsWindow.from} → ${installsWindow.to}` : '',
+      foot: installsWindow.to ? (lang === 'en' ? `last ${PLAY_WINDOW_DAYS} days` : `آخر ${PLAY_WINDOW_DAYS} يوم`) : '',
     },
     {
       key: 'active',
@@ -127,13 +130,13 @@ export function buildPlaySection({ reports, loadedAt, status = 'idle', rafeeqUse
       key: 'visitors',
       label: METRICS.visitors[lang === 'en' ? 'en' : 'ar'],
       value: sumOf(storeWindow.rows, 'visitors'),
-      foot: storeWindow.to ? `${storeWindow.from} → ${storeWindow.to}` : '',
+      foot: storeWindow.to ? (lang === 'en' ? `last ${PLAY_WINDOW_DAYS} days` : `آخر ${PLAY_WINDOW_DAYS} يوم`) : '',
     },
     {
       key: 'acquisitions',
       label: METRICS.acquisitions[lang === 'en' ? 'en' : 'ar'],
       value: sumOf(storeWindow.rows, 'acquisitions'),
-      foot: storeWindow.to ? `${storeWindow.from} → ${storeWindow.to}` : '',
+      foot: storeWindow.to ? (lang === 'en' ? `last ${PLAY_WINDOW_DAYS} days` : `آخر ${PLAY_WINDOW_DAYS} يوم`) : '',
     },
     {
       key: 'conversion',
@@ -179,6 +182,7 @@ export function buildPlaySection({ reports, loadedAt, status = 'idle', rafeeqUse
     audience: audience.length ? audience : null,
     audienceFrom: installsWindow.from,
     audienceTo: installsWindow.to,
+    audienceRange: rangeLabel(installsWindow.from, installsWindow.to),
     countries,
     countryScope: scopeOf(installs),
     rating,
