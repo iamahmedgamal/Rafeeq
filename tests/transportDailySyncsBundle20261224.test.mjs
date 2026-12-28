@@ -37,11 +37,15 @@ test('the nightly run commits the bundle it just synced', () => {
   // unchanged: the commit that publishes a synced bundle stages the bundle, both indexes and the operator file.
   const stepAt = daily.indexOf('- name: Commit the snapshot to the transport-data branch')
   const commitStep = daily.slice(stepAt, daily.indexOf('- name: Publish to main', stepAt))
-  const add = (commitStep.match(/git add [^\n]*/) || [])[0] || ''
-  assert.ok(add.includes('src/data/transportPrices'), 'the nightly commit stages the app bundle')
-  assert.ok(add.includes('src/data/transportPrices.index.json'), 'the nightly commit stages the bundle index')
-  assert.ok(add.includes('public/data/transport-prices.index.json'), 'and the published index')
-  assert.ok(add.includes('src/data/transportOperators.json'), 'and the operator file generated from it')
+  // Since 28 Dec 2026 the step keeps the read on a red gate too, so it names the paths it stages in a variable and the
+  // green branch is the one that carries the bundle (main: «القراءة اللي حصلت تتحفظ دايمًا»). The substance is
+  // unchanged: the commit that publishes a synced bundle stages the bundle, both indexes and the operator file.
+  const greenPaths = (commitStep.match(/paths="[^"]*"/g) || []).find(line => line.includes('src/data/transportPrices')) || ''
+  assert.ok(greenPaths.includes('src/data/transportPrices'), 'the nightly commit stages the app bundle')
+  assert.ok(greenPaths.includes('src/data/transportPrices.index.json'), 'the nightly commit stages the bundle index')
+  assert.ok(greenPaths.includes('public/data/transport-prices.index.json'), 'and the published index')
+  assert.ok(greenPaths.includes('src/data/transportOperators.json'), 'and the operator file generated from it')
+  assert.match(commitStep, /git add \$paths/, 'and it stages them')
   const syncAt = daily.indexOf(SYNC)
   const commitAt = daily.indexOf('git add public/data/transport-prices.index.json')
   assert.ok(syncAt > -1 && commitAt > syncAt, 'the bundle is synced before it is committed')

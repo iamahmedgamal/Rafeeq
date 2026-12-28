@@ -390,28 +390,46 @@ jobs:
 
       - name: Commit the snapshot to the transport-data branch
         id: snapshot
-        # Only a snapshot the gate passed is committed: the red run is about the read, not about publishing a broken set.
-        if: always() && steps.check.outcome == 'success'
+        # The read that happened is always kept; the gate only decides whether it is published (main, 28 Dec 2026:
+        # «القراءة اللي حصلت تتحفظ دايمًا، والقرار إنها تنشر ولا لأ يفضل على main لوحده»). On 28 Dec the gate refused a
+        # short day and the bus rows the run HAD read - 157 rows over 5 origins - were never committed, so the next run
+        # resumed from 45 origins instead of 50 and read the same stations again. The train half had its own commit and
+        # was saved; the bus half had none and was lost.
+        #
+        # So this step runs whatever the gate said. On a green gate it commits the snapshot and everything derived from
+        # it, exactly as before. On a red gate it commits only what the read itself wrote - the index and the day's
+        # chunk files - because the bundle copy, the operator file and the generated fixture belong to a publish, and a
+        # publish is what the gate refused. Nothing here reaches main: «Publish to main» below still needs a green gate.
+        if: always()
+        env:
+          CHECK: ${{ steps.check.outcome }}
         run: |
           set -euo pipefail
-          # public/data and the bundle it feeds are committed together: a bundle synced but not committed is a working
-          # tree nobody publishes, and an index published without its bundle is the drift this step exists to stop.
-          # The committed test fixture is generated from the index and travels in the same commit, so nobody has to
-          # run a generator to make the tests pass on a fresh clone (25 Dec 2026).
-          node scripts/gen-transport-set-dates.mjs
+          if [ "$CHECK" = "success" ]; then
+            # public/data and the bundle it feeds are committed together: a bundle synced but not committed is a working
+            # tree nobody publishes, and an index published without its bundle is the drift this step exists to stop.
+            # The committed test fixture is generated from the index and travels in the same commit, so nobody has to
+            # run a generator to make the tests pass on a fresh clone (25 Dec 2026).
+            node scripts/gen-transport-set-dates.mjs
+            paths="public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json"
+            message="transport: the daily snapshot, read $(date -u +%Y-%m-%d)"
+          else
+            paths="public/data/transport-prices.index.json public/data/transportPrices"
+            message="transport: the read of $(date -u +%Y-%m-%d), kept after the gate refused the day"
+          fi
           # Built on top of the branch, and only the data paths: a force-push of this run's whole tree carries main's
           # workflow files onto transport-data, which the App token may not write («without workflows permission»,
           # 28 Dec 2026). The branch stays one reviewable snapshot because each commit replaces the same data paths.
           git fetch origin transport-data
           git read-tree origin/transport-data
-          git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
+          git add $paths
           tree=$(git write-tree)
           if [ "$tree" = "$(git rev-parse origin/transport-data^{tree})" ]; then
             echo "The snapshot did not change; nothing to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          commit=$(git commit-tree "$tree" -p origin/transport-data -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)")
+          commit=$(git commit-tree "$tree" -p origin/transport-data -m "$message")
           git push origin "$commit:refs/heads/transport-data"
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "::notice::Committed to transport-data."

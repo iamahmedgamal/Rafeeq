@@ -162,3 +162,24 @@ test('a checkpoint commit is built on the branch and never force-pushes this run
     assert.match(step, /git push origin "\$commit:refs\/heads\/transport-data"/, `${anchor} pushes that commit`)
   }
 })
+
+test('a read the gate refused is still checkpointed, and main is still the gate\'s decision', () => {
+  // 28 Dec 2026, run 52345020771: the gate refused a short day, and the 157 bus rows the run had read were never
+  // committed - the train half had its own commit and was saved, the bus half had none and was lost. Main's rule the
+  // same evening: «القراءة اللي حصلت تتحفظ دايمًا، والقرار إنها تنشر ولا لأ يفضل على main لوحده».
+  const workflow = readFileSync(path.join(ROOT, '.github/workflows/transport-daily.yml'), 'utf8')
+  const at = workflow.indexOf('- name: Commit the snapshot to the transport-data branch')
+  const step = workflow.slice(at, workflow.indexOf('- name: Publish to main', at))
+  const condition = step.split('\n').find((line) => /^\s*if:/.test(line))
+  assert.equal(condition.trim(), 'if: always()', 'the read is kept whatever the gate said')
+  assert.ok(!condition.includes('steps.check.outcome'), 'the gate decides publishing, not keeping')
+  assert.match(step, /if \[ "\$CHECK" = "success" \]/, 'the green path keeps the bundle and the fixture with the index')
+  const redLine = step.split('\n').find((line) => line.includes('paths="public/data/transport-prices.index.json public/data/transportPrices"'))
+  assert.ok(redLine, 'the red path names the paths the read itself wrote')
+  assert.ok(!redLine.includes('src/data'), 'no bundle copy is committed from a red gate')
+  assert.ok(!redLine.includes('tests/fixtures'), 'and no fixture generated from a day the gate refused')
+  const publish = workflow.slice(workflow.indexOf('- name: Publish to main'))
+  const publishCondition = publish.split('\n').find((line) => /^\s*if:/.test(line))
+  assert.match(publishCondition, /steps\.check\.outcome == 'success'/, 'publishing still needs the gate')
+  assert.match(publishCondition, /steps\.snapshot\.outputs\.changed == 'true'/, 'and something to publish')
+})
