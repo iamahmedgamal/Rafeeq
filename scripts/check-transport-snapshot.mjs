@@ -137,6 +137,23 @@ for (const problem of busCompletenessProblems(busSets, { require: REQUIRE_BUS_CO
   else fail(problem)
 }
 
+// The trains' half of the same rule (main, 28 Dec 2026: «اليوم مايتعلّمش كامل غير لما القطرين والباصات يخلصوا الاتنين …
+// غياب ملف القطرات = اليوم ناقص»). A day the nightly read is publishing has to carry a train set that finished; a day
+// with no set, or with a set the read recorded as `missing`, is not publishable as a whole day. Off by default because
+// the pre-publish gate keeps the rules the snapshot was checked under, and only the daily pipeline asks for it.
+const REQUIRE_TRAINS = (() => { const at = process.argv.indexOf('--require-trains'); return at > -1 ? String(process.argv[at + 1] || '') : '' })()
+if (REQUIRE_TRAINS) {
+  const set = index?.meta?.sets?.trainsByDate?.[REQUIRE_TRAINS] || null
+  const read = index?.meta?.trainReads?.[REQUIRE_TRAINS] || null
+  if (!set) {
+    fail(`the day ${REQUIRE_TRAINS} has no train set: the train read did not finish, and a day with one half missing is not published whole`)
+  } else if (read?.state === 'missing') {
+    fail(`the train read for ${REQUIRE_TRAINS} is recorded as missing at ${read.at || 'an unrecorded time'}, so the day is not whole`)
+  } else if (set.complete === false) {
+    fail(`the train set for ${REQUIRE_TRAINS} says complete:false: the trains did not finish, and the day is published whole or not at all`)
+  }
+}
+
 const summedSets = Object.values(busSets).reduce((n, set) => n + (Number(set?.total) || 0), 0)
 if (Number.isFinite(index?.buses?.total) && summedSets !== index.buses.total) fail(`buses.total says ${index.buses.total} rows and the sets add up to ${summedSets}`)
 if (busOrigins.size && Array.isArray(index?.buses?.origins) && index.buses.origins.length) {

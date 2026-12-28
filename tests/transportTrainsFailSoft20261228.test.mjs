@@ -1,0 +1,127 @@
+// 28 Dec 2026: the trains step sat for 24 minutes on run 52314713390 and, because it runs before the buses, the bus day
+// was never read at all. main's ruling the same evening:
+//   «(ب) — `continue-on-error` على القطرات … بس اليوم مايتعلّمش «كامل» غير لما القطرين والباصات يخلصوا الاتنين.
+//    غياب ملف القطرات = اليوم ناقص … والفشل يتسجل في عدّاد المحاولة … لو الملف غايب، الحالة `missing` مش `empty`.»
+// and the measured reason it is slow and not hung: ENR answered one pair in 11.5 s (HTTP 200, 293,662 bytes) and the
+// 28th carried 1,243 pairs, so 20 workers is ~12 minutes nominal and more than 24 on a slow night.
+//
+// What this file holds: a failed train read costs the trains and never the day, the absence is written down as
+// `missing` (a different sentence from `empty`), the attempt record carries it, and the pre-publish gate refuses to
+// publish that day as whole.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+
+const ROOT = new URL('..', import.meta.url).pathname
+const MERGE = path.join(ROOT, 'scripts/merge-train-set.mjs')
+const ATTEMPTS = path.join(ROOT, 'scripts/track-read-attempts.mjs')
+const CHECK = path.join(ROOT, 'scripts/check-transport-snapshot.mjs')
+const DAY = '2026-12-29'
+
+const emptyIndex = () => ({
+  buses: { dates: [], total: 0, origins: [] },
+  trains: { dates: [], total: 0 },
+  meta: { sets: { busesByDate: {}, trainsByDate: {} }, busesBaseline: { origins: [] } },
+})
+
+const tree = (index) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'trains-soft-'))
+  mkdirSync(path.join(dir, 'public/data/transportPrices/bus'), { recursive: true })
+  mkdirSync(path.join(dir, 'public/data/transportPrices/train'), { recursive: true })
+  const file = path.join(dir, 'public/data/transport-prices.index.json')
+  writeFileSync(file, JSON.stringify(index, null, 1))
+  return { dir, file }
+}
+
+const run = (args, opts = {}) => {
+  try {
+    const out = execFileSync('node', args, { encoding: 'utf8', stdio: 'pipe', ...opts })
+    return { code: 0, out, err: '' }
+  } catch (error) {
+    return { code: error.status, out: String(error.stdout || ''), err: String(error.stderr || '') }
+  }
+}
+
+test('a missing train set is recorded as missing, not merged as an empty set', () => {
+  const { dir, file } = tree(emptyIndex())
+  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY], { cwd: dir })
+  assert.equal(code, 0, 'a missing set no longer fails the step that runs before the buses')
+  assert.equal(JSON.parse(out).trainRead, 'missing')
+  const after = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(after.meta.trainReads[DAY].state, 'missing')
+  assert.equal(after.meta.sets.trainsByDate[DAY], undefined, 'a day whose set was never written is not given a stub set')
+  assert.ok(!JSON.stringify(after.meta.trainReads[DAY]).includes('"rows"'), 'missing is not a row count of zero')
+  assert.equal(after.trains.total, 0, 'nothing anywhere claims a train count for a read that never finished')
+})
+
+test('a missing set with no day named is still refused: an unnamed day cannot be recorded', () => {
+  const { dir } = tree(emptyIndex())
+  const { code, err } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json'], { cwd: dir })
+  assert.notEqual(code, 0)
+  assert.match(err, /no --travel-date names the day/)
+})
+
+test('the pre-publish gate refuses a day with no train set, and names the day', () => {
+  const { dir, file } = tree(emptyIndex())
+  const { code, err } = run([CHECK, '--require-trains', DAY], { cwd: dir, env: { ...process.env, TRANSPORT_INDEX: file } })
+  assert.notEqual(code, 0)
+  assert.match(err, new RegExp(`the day ${DAY} has no train set`))
+  assert.match(err, /not published whole/)
+})
+
+test('the same index without the flag does not raise the train rule: it is the pipeline that asks for it', () => {
+  const { dir, file } = tree(emptyIndex())
+  const { err } = run([CHECK], { cwd: dir, env: { ...process.env, TRANSPORT_INDEX: file } })
+  assert.ok(!err.includes('has no train set'), 'the manual gate keeps the rules the snapshot was checked under')
+})
+
+test('the gate refuses a day the read itself recorded as missing, even when a set exists', () => {
+  const index = emptyIndex()
+  index.meta.sets.trainsByDate[DAY] = { travelDate: DAY, rows: 0, files: [], complete: true }
+  index.meta.trainReads = { [DAY]: { state: 'missing', at: '2026-12-28T14:25:00.000Z' } }
+  const { dir, file } = tree(index)
+  const { code, err } = run([CHECK, '--require-trains', DAY], { cwd: dir, env: { ...process.env, TRANSPORT_INDEX: file } })
+  assert.notEqual(code, 0)
+  assert.match(err, /recorded as missing/)
+})
+
+test('a bus day read whole is still not complete when the train read failed', () => {
+  const index = emptyIndex()
+  index.buses = { dates: [DAY], total: 414, origins: [{ origin: 'نزهة' }] }
+  index.meta.busesBaseline = { origins: ['نزهة'] }
+  index.meta.sets.busesByDate[DAY] = { rows: 414, complete: true, origins: [{ origin: 'نزهة' }] }
+  const { dir, file } = tree(index)
+  const { code, out } = run([ATTEMPTS, '--file', 'public/data/transport-prices.index.json', '--day', DAY, '--trains-state', 'missing', '--write'], { cwd: dir })
+  assert.equal(code, 0)
+  assert.equal(JSON.parse(out).trains, 'missing')
+  const record = JSON.parse(readFileSync(file, 'utf8')).meta.readAttempts[DAY]
+  assert.equal(record.trains.state, 'missing', 'the failure is written beside the count, not left as silence')
+  assert.equal(record.complete, false, 'both halves or the day is not whole')
+  assert.equal(record.rows, 414, 'the bus rows it did read are still its own count')
+})
+
+test('a run that never asked for trains does not claim they are missing', () => {
+  const index = emptyIndex()
+  index.meta.sets.busesByDate[DAY] = { rows: 414, complete: true, origins: [] }
+  const { dir, file } = tree(index)
+  run([ATTEMPTS, '--file', 'public/data/transport-prices.index.json', '--day', DAY, '--write'], { cwd: dir })
+  const record = JSON.parse(readFileSync(file, 'utf8')).meta.readAttempts[DAY]
+  assert.equal(record.trains, undefined)
+  assert.equal(record.complete, true, 'an operator-filtered repair is judged on the half it was asked to read')
+})
+
+test('the workflow lets a failed train read pass to the buses, and carries its state to the count and the gate', () => {
+  const workflow = readFileSync(path.join(ROOT, '.github/workflows/transport-daily.yml'), 'utf8')
+  const trains = workflow.slice(workflow.indexOf('- name: Read the trains for tomorrow'))
+  const trainsStep = trains.slice(0, trains.indexOf('- name: The day'))
+  assert.match(trainsStep, /id: trains/)
+  assert.match(trainsStep, /continue-on-error: true/, 'a slow source must not stop the buses in the same run')
+  assert.match(trainsStep, /timeout-minutes: 30/, 'and it still has its own ceiling')
+  const attempts = workflow.slice(workflow.indexOf('node scripts/track-read-attempts.mjs'))
+  assert.match(attempts.slice(0, 400), /--trains-state/, 'the count is told what the train read did')
+  const gate = workflow.slice(workflow.indexOf('node scripts/check-transport-snapshot.mjs --against HEAD'))
+  assert.match(gate.slice(0, 400), /--require-trains/, 'and the publish gate is told which day it is judging')
+})

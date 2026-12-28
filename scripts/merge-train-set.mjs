@@ -26,10 +26,30 @@ const cairoToday = () => cairoTomorrow(new Date(Date.now() - 24 * 60 * 60 * 1000
 const setFile = arg('set-file', '/tmp/train-set.json')
 const indexFile = arg('index', 'public/data/transport-prices.index.json')
 const today = arg('today', cairoToday())
+// The day the set is for, passed in: it is the only way to name a day whose set was never written.
+const travelDate = arg('travel-date', '')
 
 if (!existsSync(setFile)) {
-  console.error(`${setFile} is missing: the train read writes it, and a set that was not measured is not merged`)
-  process.exit(1)
+  // A missing set is not an empty one (main, 28 Dec 2026: «غياب ملف القطرات = اليوم ناقص»). Exiting 1 here killed the
+  // merge, the gate and the publish for a bus day that had been read whole, so one slow source took the whole night.
+  // Now the absence is written down by name: trainsByDate is left untouched (a retry can still merge a set for the same
+  // day), and nothing anywhere claims zero trains - the state is `missing`, which is a different sentence from `empty`.
+  const missingDay = String(travelDate || '')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(missingDay)) {
+    console.error(`${setFile} is missing and no --travel-date names the day it was for`)
+    process.exit(1)
+  }
+  const index = JSON.parse(readFileSync(indexFile, 'utf8'))
+  index.meta = index.meta || {}
+  index.meta.trainReads = index.meta.trainReads || {}
+  index.meta.trainReads[missingDay] = {
+    state: 'missing',
+    at: new Date().toISOString(),
+    why: 'the train read wrote no set: the step failed or ran out of its own time',
+  }
+  writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n', 'utf8')
+  console.log(JSON.stringify({ merged: null, trainRead: 'missing', day: missingDay }))
+  process.exit(0)
 }
 const summary = JSON.parse(readFileSync(setFile, 'utf8'))
 const day = String(summary?.travelDate || '')
@@ -72,6 +92,11 @@ index.meta.sets.trainsByDate[day] = summary
 const dates = new Set(Array.isArray(index.trains.dates) ? index.trains.dates : [])
 dates.add(day)
 index.trains.dates = [...dates].sort()
+
+// The read that produced this set finished, so the day's train state is `merged` and not `missing`. Written beside the
+// set, not inside it: the set is the read's own summary and nothing here edits it.
+index.meta.trainReads = index.meta.trainReads || {}
+index.meta.trainReads[day] = { state: 'merged', at: new Date().toISOString(), rows: Number(summary.rows) || 0 }
 
 syncDayCopies(index)
 prunePastDays(index, today)

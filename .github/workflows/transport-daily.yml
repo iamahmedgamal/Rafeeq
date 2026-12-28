@@ -206,12 +206,21 @@ jobs:
           git config user.email "transport@rafeeq.local"
 
       - name: Read the trains for tomorrow
+        id: trains
         # Not in a tail pass: the tail is about the bus stations beyond the core, and the trains are read every night
         # by the core run. Not in an operator-filtered repair either: that run is fixing one bus source, and reading
         # ENR for it would spend a source nobody asked it to touch (28 Dec 2026).
         if: (inputs.read || 'core') != 'tail' && inputs.operators == ''
         # A hung step is not a slow step. On 28 Dec 2026 the trains step sat for 28 minutes on a read that takes 6,
         # and the day was already lost before the buses were reached - nothing failed, so nothing was counted.
+        #
+        # Measured 28 Dec 2026 16:49Z: ENR answered one pair in 11.5 s (HTTP 200, 293,662 bytes) and the 28th carried
+        # 1,243 pairs, so 20 workers is about 12 minutes nominal and more than 24 on a slow night. That is a slow
+        # source, not a hung one, and it must not decide whether the buses are read. `continue-on-error` here means
+        # exactly that and nothing more (main, 28 Dec 2026: «مش هنوقف الخط التاني»): the step is still recorded as
+        # failed, the merge still writes the day's train state as `missing`, the attempt record carries it, and the
+        # pre-publish gate refuses to publish the day as whole - so a failed train read costs the trains, never the day.
+        continue-on-error: true
         timeout-minutes: 30
         run: |
           set -euo pipefail
@@ -282,7 +291,8 @@ jobs:
         # own builders; nothing here types a date or a count.
         run: |
           set -euo pipefail
-          node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}"
+          node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}" \
+            --travel-date "${{ steps.dates.outputs.travel }}"
 
       - name: Count the attempt and name the origins that did not answer
         # `always()`: a read that died before it merged is still an attempt, and a day that keeps failing has to reach
@@ -290,7 +300,10 @@ jobs:
         # through two whole reads with no row) from locking the queue: after three attempts the day is accepted short
         # and the clock moves to the next one.
         if: always()
-        run: node scripts/track-read-attempts.mjs --day "${{ steps.dates.outputs.travel }}" --write
+        # The train read's own outcome travels with the count: a day read end to end with no train set is not complete,
+        # and the record says which half was missing instead of leaving a silence.
+        run: node scripts/track-read-attempts.mjs --day "${{ steps.dates.outputs.travel }}" \
+          --trains-state "${{ (inputs.read || 'core') != 'tail' && inputs.operators == '' && (steps.trains.outcome == 'success' && 'merged' || 'missing') || '' }}" --write
 
       - name: Record the days that never arrived
         # Before the gate, so the gate checks the file that is actually published. The index drops a day that has
@@ -305,7 +318,8 @@ jobs:
         if: always()
         # The gate. It verifies every named file against its sha256, every row count, the dates, the two copies of each
         # day, and the window each set claims. A snapshot that fails here is never committed and never published.
-        run: node scripts/check-transport-snapshot.mjs --against HEAD
+        run: node scripts/check-transport-snapshot.mjs --against HEAD \
+          ${{ ((inputs.read || 'core') != 'tail' && inputs.operators == '') && format('--require-trains {0}', steps.dates.outputs.travel) || '' }}
 
       - name: Copy the published days into the app bundle
         if: always() && steps.check.outcome == 'success'

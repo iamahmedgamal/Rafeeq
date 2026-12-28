@@ -23,7 +23,10 @@ const arg = (name, fallback) => {
 }
 const file = arg('--file', 'public/data/transport-prices.index.json')
 const write = process.argv.includes('--write')
-const keep = Number(arg('--keep', 14))   // how many day entries to keep in the map
+const keep = Number(arg('--keep', 14))
+// What the train read did this run: `merged`, `missing` or empty when the run never asked for trains (a buses-only or
+// an operator-filtered repair). Recorded beside the bus count so a day cannot be called whole while one half never ran.
+const trainsState = String(arg('--trains-state', '') || '')   // how many day entries to keep in the map
 
 const index = JSON.parse(fs.readFileSync(file, 'utf8'))
 const meta = index.meta || (index.meta = {})
@@ -66,8 +69,10 @@ const next = {
   baselineSize,
   missing: missing.slice(0, 40),
   missingCount: missing.length,
-  complete: record?.complete === true,
-  rows: Number(record?.rows ?? record?.total ?? 0)
+  // The day is whole only when both halves finished: a bus day read end to end with no train set is not complete.
+  complete: record?.complete === true && trainsState !== 'missing',
+  rows: Number(record?.rows ?? record?.total ?? 0),
+  ...(trainsState ? { trains: { state: trainsState, at: new Date().toISOString() } } : {})
 }
 
 // Keep the map small: the newest days only.
@@ -89,5 +94,6 @@ console.log(JSON.stringify({
   rows: next.rows,
   missingCount: next.missingCount,
   missingSample: next.missing.slice(0, 8),
+  trains: trainsState || null,
   written: write
 }))
