@@ -111,6 +111,51 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Resume from the last checkpoint
+        id: resume
+        # A read cut at the job's ceiling keeps everything it read on transport-data, and the next run used to start from
+        # main and re-read every operator from zero: on 28 Dec 2026 the 2026-12-29 read was still on Go Bus when the
+        # 180-minute cap arrived, and the run after it would have spent the same ninety minutes again to reach the same
+        # place. The fetcher already skips a source the index says it finished (sourcesAlreadyRead), so the resume point
+        # is the checkpoint itself: put the day's files back and the operators that answered are not asked again.
+        #
+        # Only a day that is unfinished and still the day this run is for is resumed. A checkpoint for another day, or
+        # one already complete, is left alone.
+        env:
+          TRAVEL: ${{ steps.dates.outputs.travel }}
+        run: |
+          set -euo pipefail
+          if ! git fetch -q origin transport-data 2>/dev/null; then
+            echo "no transport-data branch; nothing to resume"
+            echo "resume=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          verdict=$(node --input-type=module -e "
+            import { execFileSync } from 'node:child_process'
+            const day = process.env.TRAVEL
+            let raw = ''
+            try {
+              raw = execFileSync('git', ['show', 'origin/transport-data:public/data/transport-prices.index.json'], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 })
+            } catch { console.log('skip no-checkpoint-index'); process.exit(0) }
+            let set = null
+            try { set = JSON.parse(raw)?.buses?.sets?.[day] || null } catch { set = null }
+            if (!set) { console.log('skip not-in-checkpoint'); process.exit(0) }
+            if (set.complete === true) { console.log('skip checkpoint-complete'); process.exit(0) }
+            if (!set.readStartedAt) { console.log('skip no-read-start'); process.exit(0) }
+            console.log('resume ' + (set.rows || 0) + ' rows over ' + (set.origins || []).length + ' origins, read started ' + set.readStartedAt)
+          ")
+          echo "$verdict"
+          case "$verdict" in
+            resume*) echo "resume=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "resume=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+          if grep -q '^resume=true' "$GITHUB_OUTPUT"; then
+            # The checkpoint is a whole snapshot of the same tree, so the day's files come back together with the
+            # operator files derived from them. main's other days are re-merged at publish time (merge-main-days.mjs).
+            git checkout origin/transport-data -- public/data src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
+            echo "::notice::resumed from the transport-data checkpoint"
+          fi
+
       - name: Who is committing
         # Before the reads, not after: the bus read checkpoints its progress with a commit after every operator.
         run: |

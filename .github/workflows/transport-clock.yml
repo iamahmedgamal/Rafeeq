@@ -192,6 +192,11 @@ jobs:
 
       - name: Is a run already on its way
         id: busy
+        # A read that is running is not a read that failed. On 28 Dec 2026 the clock went red at 08:50Z saying 2026-12-29
+        # was not published while that day's read had started at 08:31Z and was checkpointing every sixteen minutes: a
+        # false red teaches everyone to ignore red. So the question this step answers is not only "is a run in flight"
+        # but "is anything still moving", and the second answer comes from the checkpoint branch's own last commit -
+        # a run can be queued behind the concurrency group, and a job can be alive while GitHub reports it late.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -204,7 +209,18 @@ jobs:
           openday=$(busy transport-open-day.yml)
           echo "daily=$daily" >> "$GITHUB_OUTPUT"
           echo "openday=$openday" >> "$GITHUB_OUTPUT"
-          echo "in flight: transport-daily=$daily transport-open-day=$openday"
+          # Minutes since the last checkpoint commit. The read commits one after every operator, so a read that is
+          # alive is a read that has touched this branch recently, whatever the run list says.
+          age=$(gh api "repos/$GITHUB_REPOSITORY/commits/transport-data" --jq '.commit.committer.date' 2>/dev/null || echo "")
+          minutes=""
+          if [ -n "$age" ]; then
+            minutes=$(node -e "const t=Date.parse(process.argv[1]);console.log(Number.isFinite(t)?Math.round((Date.now()-t)/60000):'')" "$age")
+          fi
+          echo "checkpointAgeMinutes=$minutes" >> "$GITHUB_OUTPUT"
+          reading=0
+          if [ "$daily" != "0" ] || { [ -n "$minutes" ] && [ "$minutes" -lt 30 ]; }; then reading=1; fi
+          echo "reading=$reading" >> "$GITHUB_OUTPUT"
+          echo "in flight: transport-daily=$daily transport-open-day=$openday | last checkpoint ${minutes:-unknown} min ago | reading=$reading"
 
       - name: Read the day that is owed
         # The day is named, not left to the workflow's default: the default is always tomorrow, and tomorrow may
@@ -223,7 +239,16 @@ jobs:
       - name: Say which day is late
         # After the dispatch, never before it: a red run here means a day that people are owed is still missing, and
         # the run above it may already be reading that day.
-        if: steps.decide.outputs.late == 'true'
+        #
+        # Red is for "nothing is reading and the day is still missing". While a read is in flight - a daily run in the
+        # queue or running, or a checkpoint committed in the last half hour - the clock says so and stands down: the
+        # day is late, but the thing that would fix it is already working, and a red run for that is noise.
+        if: steps.decide.outputs.late == 'true' && steps.busy.outputs.reading != '1'
         run: |
           echo "::error::a travel day is still not published (see the decision log above). The clock has been ticking; the read is what failed."
           exit 1
+
+      - name: Say a read is still running
+        if: steps.decide.outputs.late == 'true' && steps.busy.outputs.reading == '1'
+        run: |
+          echo "::notice::a travel day is late, but a read is in flight (daily runs in flight: ${{ steps.busy.outputs.daily }}, last checkpoint ${{ steps.busy.outputs.checkpointAgeMinutes }} min ago). Not red: the read is what is working, not what failed."

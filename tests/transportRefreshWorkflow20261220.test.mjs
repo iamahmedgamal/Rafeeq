@@ -84,16 +84,24 @@ test('the refresh script refuses to invent a read when there is no fetcher', () 
   assert.ok(existsSync(new URL('../scripts/check-transport-snapshot.mjs', import.meta.url)))
 })
 
-test('a blocked read stops the run instead of carrying on', () => {
+test('a blocked source stops that source, and the run still reads the rest', () => {
   // Ahmed, 20 Dec 2026: the first 429/403 stops the run on the spot, what was read is kept as a partial set, and the
   // job fails rather than reporting a day it read half of. Losing a source is bad; getting the reader blocked is worse.
+  //
+  // Changed by main on 28 Dec 2026: "٤٢٩ على مشغّل مايوقفش باقي المشغّلين" - a refusal is one operator's answer, not
+  // the run's. What it read stays, the remaining operators are still asked, the trains are still read, and the run
+  // still ends red so the refusal is visible. The assertions below follow the newer rule; the substance of the old one
+  // (a refusal is never retried, and the job never reports success for a half-read day) is kept.
   const workflow = read('.github/workflows/transport-refresh.yml')
   const script = read('scripts/transport-fetch.mjs')
   // The pace is a knob with a floor, not a hardcoded 250: the pairs are another company's server.
   assert.match(workflow, /pace:/, 'the workflow cannot set the pace')
   assert.match(workflow, /--pace "\$\{RUN_PACE:-400\}"/, 'the run does not pass the pace it was given')
   assert.match(script, /let stopped = null/, 'a refusal has nowhere to be recorded')
-  assert.match(script, /the trains were not read/, 'a refused run still reads the trains')
+  // The refusal is recorded and the loop moves on: no `break`, and the trains are no longer skipped because a bus
+  // source was refused (main, 28 Dec 2026).
+  assert.match(script, /stopped = \{ source: key, error: String\(err\.message \|\| err\) \};\s*\n\s*continue;/, 'a refusal still ends the whole run')
+  assert.doesNotMatch(script, /the trains were not read/, 'the trains are still skipped when a bus source is refused')
   assert.match(script, /if \(stopped\) process\.exitCode = 1/, 'a stopped run reports success')
   // A real zero from the source is a fact about the seat, not a missing number.
   assert.match(script, /A real 0 from the source stays 0/, 'the zero rule is not written down beside the code')

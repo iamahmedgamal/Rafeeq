@@ -644,13 +644,22 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
     return r;
   };
+  // Two pairs at a time by default (main, 28 Dec 2026: "وازي جوه حدود كل مشغّل ... ابدأ بـ٢ وراقب ٤٢٩"). The pace
+  // between requests is unchanged - `ask` still sleeps PACE_MS after each one - so this halves the wall clock without
+  // raising the request rate a single source sees per second by more than the width of the window. The first refusal
+  // that looks like rate limiting drops it back to one for the rest of the run: a faster read is never worth a longer
+  // block, and the operator's own answer is what decides.
+  let width = Math.max(1, Math.min(4, Number(process.env.GOBUS_CONCURRENCY || 2) || 2));
+  const rateLimited = (r) => r && !r.ok && (r.status === 429 || r.status === 403 || r.status === 503);
   for (const a of fromStations) {
-    for (const b of toStations) {
-      if (a.id === b.id) continue;
+    const targets = toStations.filter((b) => b.id !== a.id);
+    for (let at = 0; at < targets.length; at += width) {
       if (budget && done >= budget) break;
-      const r = await ask(a, b);
+      const slice = targets.slice(at, at + width);
+      const answers = await Promise.all(slice.map(async (b) => ({ b, r: await ask(a, b) })));
+      for (const { b, r } of answers) {
       pairsAsked += 1;
-      if (r.ok) answeredOrigins.add(a.nameAr); else refusedSoFar += 1;
+      if (r.ok) answeredOrigins.add(a.nameAr); else { refusedSoFar += 1; if (rateLimited(r) && width > 1) width = 1; }
       // A circuit breaker on the source's own answer (main, 27 Dec 2026): past a sample of pairs, when more than half
       // are refused, this is the operator limiting us, not a gap in the data - and grinding through 1,500 pairs at a
       // backoff of 2/4/8 seconds each is four hours of knocking on a door that is closed. Stop, and say the rate.
@@ -661,6 +670,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
       // still missing after that ends the run with a failure that names it.
       if (!r.ok) { unanswered.push({ a, b, status: r.status, error: r.error || "" }); continue; }
       takeRows(a, b, r.json);
+      }
     }
   }
   if (unanswered.length) {
@@ -1765,15 +1775,16 @@ async function main() {
       // is remembered here so the job ends failed instead of reporting a short day as a finished one.
       if (err instanceof Unanswered) unanswered.push({ source: key, error: String(err.message || err) });
       if (err instanceof Refused) {
+        // A refusal is one operator's answer, not the run's (main, 28 Dec 2026: "٤٢٩ على مشغّل مايوقفش باقي
+        // المشغّلين"). The rows already read stay, the remaining operators are still asked, and the run ends red so
+        // the refusal is visible - but a rate limit at one company must not cost the day every other company.
         stopped = { source: key, error: String(err.message || err) };
-        break;
+        continue;
       }
     }
   }
 
-  if (wantTrains && stopped) {
-    report.sources.enr = { skipped: `the run stopped on a refusal at ${stopped.source}; the trains were not read` };
-  } else if (wantTrains && !already.enr) {
+  if (wantTrains && !already.enr) {
     try {
       const trainEntry = { key: "enr", operator: SOURCES.enr.operator, rows: [], train: true, done: false };
       collected.push(trainEntry);
