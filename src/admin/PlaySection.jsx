@@ -1,6 +1,8 @@
 import { Download, Info, Smartphone, Star, TrendingUp, Users } from 'lucide-react'
 import { BarList, Card, Empty, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
+import { ageLabel, snapshotAge } from './playSnapshot'
+import { playStamp } from './playSectionModel'
 
 // The Play section: the console's own numbers, read from the reports the screen just fetched.
 // Layout follows the approved mock-up — six stat cards, one thin «من عندنا» strip (never a card,
@@ -22,7 +24,7 @@ export default function PlaySection({ lang = 'ar', model }) {
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">
           {model.asOf
-            ? <>{t('آخر سحب', 'Last read')} <span dir="ltr" className="rf-num font-semibold text-nile dark:text-white">{model.asOf}</span></>
+            ? <>{t('آخر سحب', 'Last read')} <span className="rf-num font-semibold text-nile dark:text-white">{model.asOf}</span></>
             : t('لسه ما اتحمّلش', 'Not loaded yet')}
         </p>
       </div>
@@ -75,14 +77,7 @@ export default function PlaySection({ lang = 'ar', model }) {
 
       <div className="grid gap-3 lg:grid-cols-2">
         <Card title={t('الإصدارات وحالتها', 'Releases and their state')} subtitle={t('من Play Console', 'From Play Console')}>
-          {model.releases.length
-            ? <ul className="space-y-2 text-[13px]">{model.releases.map(r => (
-                <li key={r.version} className="flex items-center justify-between gap-2 border-b border-line pb-2 last:border-0 dark:border-night-line">
-                  <span className="rf-num font-bold text-nile dark:text-white" dir="ltr">{r.version}</span>
-                  <span className="text-slate-600 dark:text-slate-300">{r.status}</span>
-                </li>
-              ))}</ul>
-            : <Empty title={t('مش متاح', 'Not available')} body={t('Play Developer Reporting API مايوفّرش حالة المراجعة أو الإصدار. الرقمين اللي في الكونسول (اللي في المراجعة واللي لايف) بيتقروا من Play Console بس، ومش بيتخزّنوا هنا عشان ما يبقوش رقم قديم.', 'The Play Developer Reporting API does not expose review or release state. The console\u2019s in-review and live figures are console-only and are not stored here, so they cannot go stale.')} />}
+          <ReleaseState lang={lang} t={t} releases={model.releases} snapshot={model.snapshot} />
         </Card>
         <Card title={t('التقييمات والمراجعات', 'Ratings and reviews')} subtitle={t('Ratings & reviews · من أول يوم', 'Ratings & reviews · since day one')}>
           {model.rating.state === 'value'
@@ -108,5 +103,34 @@ export default function PlaySection({ lang = 'ar', model }) {
         </ul>
       </Card>
     </section>
+  )
+}
+
+// Live when the API can read the tracks; otherwise the last console read, with its age on the card and
+// greyed once it is more than a day old. An old figure that says how old it is beats «مش متاح» on the
+// question the user actually asks.
+function ReleaseState({ lang = 'ar', t, releases, snapshot }) {
+  const live = Array.isArray(releases) && releases.length ? releases : null
+  const age = snapshot ? snapshotAge(snapshot) : null
+  const rows = live || (snapshot ? snapshot.releases : [])
+  if (!rows.length) {
+    return <Empty title={t('مش متاح', 'Not available')} body={t('Play Developer Reporting API مايوفّرش حالة المراجعة أو الإصدار، ومفيش لقطة محفوظة من الكونسول لسه.', 'The Play Developer Reporting API does not expose review or release state, and no console snapshot has been saved yet.')} />
+  }
+  return (
+    <div className="space-y-2">
+      <ul className={age && age.stale ? 'space-y-2 text-[13px] opacity-60' : 'space-y-2 text-[13px]'}>
+        {rows.map(r => (
+          <li key={r.version + r.status} className="flex items-center justify-between gap-2 border-b border-line pb-2 last:border-0 dark:border-night-line">
+            <span className="rf-num font-bold text-nile dark:text-white" dir="ltr">{r.version}</span>
+            <span className="text-slate-600 dark:text-slate-300">{r.status}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs text-slate-500 dark:text-slate-400">
+        {live
+          ? t('مقروءة من Play Console الآن', 'Read from Play Console now')
+          : <>{t('آخر قراءة من الكونسول', 'Last console read')} <span className="rf-num">{playStamp(snapshot.readAt, lang)}</span> · <span className={age && age.stale ? 'font-bold text-amber-700 dark:text-amber-300' : 'font-semibold'}>{ageLabel(age, lang)}</span>{age && age.stale ? t(' · الرقم قديم، راجع الكونسول', ' · stale, check the console') : ''}</>}
+      </p>
+    </div>
   )
 }

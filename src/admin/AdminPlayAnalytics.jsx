@@ -4,7 +4,8 @@ import { Button, Card, PageHeader, Empty, inputCls } from './ui'
 import { adminApi } from './api'
 import { MAX_FILE, METRICS, decodeReport, parsePlayReport } from './playAnalyticsData'
 import PlaySection from './PlaySection'
-import { buildPlaySection } from './playSection'
+import { buildPlaySection } from './playSectionModel'
+import { readSnapshot, writeSnapshot } from './playSnapshot'
 
 const KINDS={installs:['التثبيتات والإزالات','Installs & uninstalls'],store:['أداء صفحة المتجر','Store listing performance'],ratings:['التقييمات','Ratings'],sales:['المبيعات التقديرية','Estimated sales'],earnings:['الأرباح المسجلة','Earnings ledger'],crash:['الأعطال','Crash rate'],anr:['عدم الاستجابة','ANR rate'],startup:['بدء التشغيل','Slow start']}
 const f=(n,unit,scope)=>n===null||n===undefined?'—':unit==='ratio'?(n*100).toLocaleString('en-US',{maximumFractionDigits:3})+'%':unit==='money'?n.toLocaleString('en-US',{maximumFractionDigits:6})+' '+scope:unit==='stars'?n.toLocaleString('en-US',{maximumFractionDigits:2})+' / 5':n.toLocaleString('en-US',{maximumFractionDigits:0})
@@ -41,6 +42,7 @@ export default function AdminPlayAnalytics({lang='ar',request=adminApi}){
  const t=(ar,en)=>lang==='en'?en:ar
  const [reports,setReports]=useState([]),[selected,setSelected]=useState(''),[scope,setScope]=useState(''),[range,setRange]=useState('30')
  const [rafeeqUsers,setRafeeqUsers]=useState(null)
+ const [releaseSnapshot,setReleaseSnapshot]=useState(null)
  const [status,setStatus]=useState('idle'),[errors,setErrors]=useState([]),[importError,setImportError]=useState(''),[version,setVersion]=useState(''),[syncInfo,setSyncInfo]=useState(null)
  const busy=useRef(false),fileBusy=useRef(false),fileRef=useRef(null)
  const active=reports.find(r=>id(r)===selected)||null
@@ -78,10 +80,13 @@ export default function AdminPlayAnalytics({lang='ar',request=adminApi}){
    const next=Array.isArray(r.reports)?r.reports:[]
    if(!next.length){setStatus(r.failed?.length?'error':'empty');setErrors(r.failed||[]);return}
    addReports(next,true);setErrors(r.failed||[]);setSyncInfo({loadedAt:r.loadedAt,cached:r.cached,version:version||'all'})
+   if(Array.isArray(r.releases)&&r.releases.length)setReleaseSnapshot(writeSnapshot(r.releases,r.loadedAt||new Date().toISOString()))
    setStatus(r.failed?.length?'partial':'ready')
   }catch{setStatus('error')}finally{busy.current=false}
  }
  const autoLoaded=useRef(false)
+ // Release state has no API behind it, so the last console read comes back with its own timestamp.
+ useEffect(()=>{setReleaseSnapshot(readSnapshot())},[])
  // The section shows live console figures, so the reports are read when the screen opens instead of
  // waiting for a click. A failed read leaves the last state; it never produces a number of its own.
  useEffect(()=>{if(autoLoaded.current)return;autoLoaded.current=true;refresh()},[]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -93,7 +98,7 @@ export default function AdminPlayAnalytics({lang='ar',request=adminApi}){
   })()
   return()=>{alive=false}
  },[]) // eslint-disable-line react-hooks/exhaustive-deps
- const playModel=useMemo(()=>buildPlaySection({reports,loadedAt:syncInfo&&syncInfo.loadedAt,status,rafeeqUsers,lang}),[reports,syncInfo,status,rafeeqUsers,lang])
+ const playModel=useMemo(()=>buildPlaySection({reports,loadedAt:syncInfo&&syncInfo.loadedAt,status,rafeeqUsers,snapshot:releaseSnapshot,lang}),[reports,syncInfo,status,rafeeqUsers,releaseSnapshot,lang])
  const stateText={idle:t('مفيش مزامنة لسه.','Not synced yet.'),loading:t('جاري جلب التقارير…','Fetching reports…'),not_configured:t('اتصال Google Play مش متضبط. تقدر تستورد ملفات CSV دلوقتي.','Google Play connection not configured. CSV import is available now.'),empty:t('الاتصال شغال لكن مفيش تقارير متاحة.','Connected; no reports available.'),error:t('تعذر جلب التقارير. أي بيانات سابقة لسه قديمة.','Reports unavailable. Any previous results are stale.'),partial:t('بعض المصادر لم تُحمّل. راجع القائمة قبل المقارنة.','Some sources failed. Check availability before comparing.'),ready:t('تم تحميل التقارير المتاحة.','Available reports loaded.')}
  return <div className="space-y-4" data-testid="play-analytics">
   <PageHeader subtitle={t('أرقام Google Play الرسمية فقط، منفصلة عن مستخدمي رفيق ودفع InstaPay وPayPal. مش بنعرض هويات اللي نزّلوا التطبيق.','Official Google Play aggregates only, separate from Rafeeq users and InstaPay/PayPal. Individual downloader identities are not available.')} actions={<>

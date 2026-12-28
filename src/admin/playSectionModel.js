@@ -9,9 +9,15 @@ const COUNTRY = /^(?:country|country\/region):\s*/i
 const num = v => (Number.isFinite(v) ? v : null)
 const day = v => (typeof v === 'string' && DAY.test(v) ? v : '')
 
+const hasWorldwide = report => ((report.rows || []).some(row => row.scope === 'all reported') ? 1 : 0)
+
+// The newest report wins, but a worldwide row beats a country-split file of the same day: the headline
+// figures have to be the ones that are not a single market.
 export function reportFor(reports, kind) {
   const list = (Array.isArray(reports) ? reports : []).filter(r => r && r.kind === kind && Array.isArray(r.rows))
-  return list.sort((a, b) => String(a.through || '').localeCompare(String(b.through || ''))).at(-1) || null
+  return list
+    .sort((a, b) => String(a.through || '').localeCompare(String(b.through || '')) || hasWorldwide(a) - hasWorldwide(b))
+    .at(-1) || null
 }
 
 // One scope only. Summing countries into a "total" is exactly the invented figure this screen avoids,
@@ -92,7 +98,7 @@ const pct = v => (v === null ? null : (v * 100).toFixed(1) + '%')
 
 // The four figures Play reports directly, plus the two store-listing ones. Each carries the window it
 // was summed over so the number can never be read as an all-time total.
-export function buildPlaySection({ reports, loadedAt, status = 'idle', rafeeqUsers = null, releases = null, lang = 'ar' } = {}) {
+export function buildPlaySection({ reports, loadedAt, status = 'idle', rafeeqUsers = null, releases = null, snapshot = null, lang = 'ar' } = {}) {
   const installs = reportFor(reports, 'installs')
   const store = reportFor(reports, 'store')
   const ratings = reportFor(reports, 'ratings')
@@ -147,7 +153,13 @@ export function buildPlaySection({ reports, loadedAt, status = 'idle', rafeeqUse
     .map(row => ({ x: row.date, y: num(row.metrics?.active) }))
     .filter(point => point.y !== null)
 
-  const countries = countryBreakdown(installs)
+  // A country split can arrive in its own report file, so every installs report is read for it.
+  const countries = (Array.isArray(reports) ? reports : []).filter(r => r && r.kind === 'installs').flatMap(countryBreakdown).reduce((acc, row) => {
+    const found = acc.find(x => x.label === row.label)
+    if (found) found.value += row.value
+    else acc.push({ ...row })
+    return acc
+  }, []).sort((a, b) => b.value - a.value)
 
   const unavailable = []
   if (!installs) unavailable.push({ title: 'التثبيتات والأجهزة النشطة', why: 'تقرير التثبيتات مش محمّل. اضغط «تحديث يدوي» أو استورد CSV الأصلي من Play Console.' })
@@ -171,6 +183,7 @@ export function buildPlaySection({ reports, loadedAt, status = 'idle', rafeeqUse
     countryScope: scopeOf(installs),
     rating,
     releases: Array.isArray(releases) ? releases : [],
+    snapshot: snapshot || null,
     rafeeqUsers: Number.isFinite(rafeeqUsers) ? rafeeqUsers : null,
     unavailable,
   }
