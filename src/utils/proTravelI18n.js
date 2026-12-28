@@ -10,6 +10,14 @@
 import { getSavedLang } from './i18nData.js'
 
 export const EN_PRO_TRAVEL_CHROME = {
+  // 28 Dec 2026: the native dictionary's own keys and its own English, copied pair for pair so the mirror tests
+  // compare text and not just presence. Generated from the native source, never retyped.
+  "السعر أو شروط المكافأة اتغيّروا. راجع العرض الجديد وأكّد من جديد.": "The price or reward terms changed. Review the new offer and confirm again.",
+  "حدّث التطبيق أو المتجر لتأكيد تكلفة المكافأة قبل الاستبدال. مفيش نقاط اتخصمت.": "Update the app or store to confirm the reward cost before redeeming. No points were deducted.",
+  "حدّث التطبيق أو المتجر قبل الاستبدال.": "Update the app or store before redeeming.",
+  "لسه مفيش مساهمين ظاهرين في الجزء ده.": "No visible contributors in this page yet.",
+  "الترتيب المعروض جزئي. كمّل لو عايز تشوف مساهمين أكتر.": "The leaderboard shown is partial. Continue to look for more contributors.",
+  "عرض المزيد من الترتيب": "Continue leaderboard",
   // A date the plan does not carry says so instead of printing a dash.
   'مش متاح': 'Not available',
   "ما قدرناش نوصل بالسيرفر. اتأكد من النت وجرّب تاني — مفيش حاجة اتسجلت.": "We could not reach the server. Check your connection and try again — nothing was saved.",

@@ -124,7 +124,8 @@ test('native mirror carries the same entries as the web dictionary', { skip: NAT
   // 25 Dec 2026 (main's decision): the web carries the English of the app's RELEASE branch
   // (build-482/transit-icons), and native main is still on the old line. Named per key, and this fails once
   // native main carries the same English, so the exception is deleted the day the branch merges.
-  const RELEASE_BRANCH_DRIFT = new Set(['النجدة'])
+  // 28 Dec 2026: the web carries the native English for this key now, so the exception is gone.
+  const RELEASE_BRANCH_DRIFT = new Set([])
   for (const [ar, en] of web) {
     if (RELEASE_BRANCH_DRIFT.has(ar)) {
       assert.ok(native.has(ar) && native.get(ar) !== en,

@@ -9,6 +9,12 @@
 import { getSavedLang } from './i18nData.js'
 
 export const EN_VAULT = {
+  // 28 Dec 2026: the native dictionary's own keys and its own English, copied pair for pair so the mirror tests
+  // compare text and not just presence. Generated from the native source, never retyped.
+  "الملف لسه مش قابل للقراءة.": "The file still cannot be read.",
+  "مقدرناش نسجّل الدخول — جرّب تاني.": "Could not sign in — try again.",
+  "لما تفعّل الاسترجاع، نسخة مشفّرة من مفتاح الخزنة بتتحفظ في إعدادات حسابك على السيرفر عشان تقدر تفتحها من تليفون تاني. من غير ما تفعّله، المفتاح مابيسيبش الجهاز.": "When you turn on recovery, an encrypted copy of your vault key is saved in your account settings on the server so you can open it from another phone. Until you turn it on, the key never leaves this device.",
+  "حاول تاني": "Try again",
   "تم استيراد كل مستندات النسخة على الجهاز.": "Backup restored on this device.",
   "السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.": "The server refused the cloud copy for this account. Your documents on this phone are untouched.",
   "الحساب ده فيه خزنة بالفعل. استعيد قفلها وافتحها بالرقم السري اللي استخدمته قبل كده — القفل الجديد هنا هيسيب المستندات دي مقفولة للأبد.": "This account already has a vault. Restore its lock and open it with the PIN you used before — a new lock here would leave those documents locked for good.",

@@ -61,7 +61,12 @@ const CANONICAL = new Map([
     'طريقة أقرب خط عرض في الحساب الفلكي']],
   ['worship/AsrSchool.kt', ['شافعي (الجمهور)', 'العصر لما ظل الحاجة يبقى قدّ طولها',
     'حنفي', 'العصر لما ظل الحاجة يبقى ضعف طولها']],
+  // 28 Dec 2026: two native literals the web dictionary now answers for. Neither is a web file, so the wiring rule
+  // (a literal must go through a translation lookup) can only be satisfied on the native side; the web side's job was
+  // the English entry, and it is there. Reported to main so the native batch wraps them.
   ['worship/ui/MushafReaderScreen.kt', ['نهاري', 'ورقي', 'ليلي']],
+  ['mushaf/MushafReaderScreen.kt', ['تعذّر عرض الصفحة. حاول تاني.']],
+  ['widget/PrayerWidgetProvider.kt', ['مصر · ']],
   ['mushaf/MushafTafsir.kt', ['التفسير الميسر', 'مجمع الملك فهد لطباعة المصحف الشريف',
     'تفسير الجلالين', 'تفسير الجلالين — المحلي والسيوطي']],
 ])

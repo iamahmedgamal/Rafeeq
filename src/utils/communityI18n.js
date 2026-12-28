@@ -8,6 +8,22 @@
 import { getSavedLang } from './i18nData.js'
 
 export const EN_COMMUNITY = {
+  // 28 Dec 2026: the moderation chrome the native side grew (hide content, the review hold on a post, the sort label).
+  // Every key here is the native source's own Arabic string, character for character, so the mirror test compares text.
+  "مشاركة المنشور": "Share post",
+  "اتعدّل": "Edited",
+  "الترتيب": "Sort",
+  "حساب رفيق الرسمي": "Official Rafeeq account",
+  "إخفاء المحتوى": "Hide content",
+  "جارٍ الإخفاء...": "Hiding…",
+  "اتخفى المحتوى من المجتمع.": "Content hidden from the community.",
+  "تعذّر إخفاء المحتوى. حدّث المجتمع وحاول تاني.": "Could not hide content. Refresh the community and try again.",
+  "أدوات الإشراف متاحة · الإخفاء فقط": "Moderation tools available · hide only",
+  "المحتوى هيختفي من المجتمع. المراجعة والاسترجاع من لوحة التحكم.": "This content will be hidden from the community. Review and restoration are handled in the dashboard.",
+  "النص اتحفظ للمراجعة ومش منشور دلوقتي.": "Your text was saved for review and is not published yet.",
+  "النص اتحفظ للمراجعة بسبب تشابه لفظي محتمل، ومش منشور دلوقتي. مفيش مخالفة مؤكدة أو حظر تلقائي. تجنّب توجيه الإهانة.": "Your text was saved for review because of a possible wording match and is not published yet. No violation or automatic ban has been established. Avoid personal insults.",
+  "التعليق من حرفين لـ1000 حرف.": "Comments must be 2–1,000 characters.",
+  "العنوان بحد أقصى 120 حرف، والنص من 4 إلى 1500 حرف.": "Up to 120 characters for the title; 4–1,500 for the text.",
   "أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟": "Easiest way to get a replacement ID card from Giza?",
   "أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟": "Which transit line is fastest from Maadi to Tahrir in the morning?",
   "حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟": "Has anyone renewed a car licence without going to the traffic office?",
