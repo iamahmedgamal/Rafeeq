@@ -33,7 +33,8 @@ export default async function handler(req, res) {
       // A refused read is reported as itself: no permission is not the same as Google being down, and
       // the screen falls back to the last console read either way.
       const code = e.code === 'forbidden' ? 'forbidden' : e.code === 'not_configured' ? 'not_configured' : 'play_unavailable'
-      return res.status(code === 'not_configured' ? 503 : code === 'forbidden' ? 403 : 503).json({ code, error: code })
+      // The missing variable is named, so the screen can say what to configure instead of "unavailable".
+      return res.status(code === 'not_configured' ? 503 : code === 'forbidden' ? 403 : 503).json({ code, error: code, ...(e.envVar ? { envVar: e.envVar } : {}) })
     }
   }
   let a = await requireStaff(req, 'analytics')

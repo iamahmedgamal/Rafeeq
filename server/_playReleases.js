@@ -8,7 +8,7 @@
 // does not expose the review state of a submitted release through this API, so «هل بسه لسه بيراجع؟»
 // still needs the console read kept beside it, with its own timestamp.
 import { PACKAGE_ID } from '../src/admin/playAnalyticsData.js'
-import { getGoogleAccessToken, getServiceAccount } from './_firebaseAdmin.js'
+import { getGoogleAccessToken } from './_firebaseAdmin.js'
 
 export const PLAY_RELEASES_SCOPE = 'https://www.googleapis.com/auth/androidpublisher'
 const ENDPOINT = 'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/' + PACKAGE_ID
@@ -54,11 +54,18 @@ async function call(fetcher, url, options, token) {
   return response
 }
 
-// Purchases use a Play-specific key when one is configured (api/promo.js does the same), so releases
-// read the same identity rather than the general Firebase one.
-function playServiceAccount() {
+// Releases read the Play identity and nothing else.
+//
+// There used to be a fallback to the general Firebase service account, and it was worse than no fallback: that account
+// cannot be granted Play Console access, so the call it made always came back 401/403 and the screen said "forbidden" -
+// a permission problem that does not exist, hiding the real one, which is that no Play service account was configured.
+// Main, 28 Dec 2026: a false "forbidden" is the same defect as a false zero. Missing configuration now says so, and
+// names the variable that is missing.
+export const PLAY_RELEASES_ENV = 'PLAY_SERVICE_ACCOUNT_JSON'
+
+function playServiceAccount(env = process.env) {
   try {
-    const raw = process.env.PLAY_SERVICE_ACCOUNT_JSON
+    const raw = env.PLAY_SERVICE_ACCOUNT_JSON
     if (!raw) return null
     const sa = JSON.parse(raw)
     return sa && typeof sa.client_email === 'string' && typeof sa.private_key === 'string' ? sa : null
@@ -67,9 +74,9 @@ function playServiceAccount() {
   }
 }
 
-export async function playReleases({ fetcher = globalThis.fetch, serviceAccount = getServiceAccount, accessToken = getGoogleAccessToken } = {}) {
-  const sa = playServiceAccount() || (typeof serviceAccount === 'function' ? serviceAccount() : serviceAccount)
-  if (!sa) throw eCode('not_configured')
+export async function playReleases({ fetcher = globalThis.fetch, env = process.env, accessToken = getGoogleAccessToken } = {}) {
+  const sa = playServiceAccount(env)
+  if (!sa) throw Object.assign(eCode('not_configured'), { envVar: PLAY_RELEASES_ENV })
   const token = await accessToken(sa, [PLAY_RELEASES_SCOPE])
   const edit = await call(fetcher, `${ENDPOINT}/edits`, { method: 'POST' }, token)
   if (edit.status === 401 || edit.status === 403) throw eCode('forbidden')
@@ -80,7 +87,9 @@ export async function playReleases({ fetcher = globalThis.fetch, serviceAccount 
     const tracks = await call(fetcher, `${ENDPOINT}/edits/${encodeURIComponent(id)}/tracks`, { method: 'GET' }, token)
     if (tracks.status === 401 || tracks.status === 403) throw eCode('forbidden')
     if (!tracks.ok) throw eCode('play_unavailable')
-    return { ok: true, releases: releasesFromTracks(await tracks.json()), reviewState: false, readAt: new Date().toISOString() }
+    // `identity` names the credential that answered. It can only ever be 'play' now - the Firebase fallback is gone -
+    // and it stays in the response so a reader never has to guess which account a number came from.
+    return { ok: true, identity: 'play', releases: releasesFromTracks(await tracks.json()), reviewState: false, readAt: new Date().toISOString() }
   } finally {
     // The edit is dropped either way: an abandoned edit expires on its own, but leaving one behind for
     // every page view is not something to hand Google.
