@@ -1292,7 +1292,8 @@
        "sha256": "0c10b3f4f7d55e34dd0a232e05444aa1b55f7def7dc0849a056d4a551b0f2ef4"
       }
      ],
-     "total": 996
+     "total": 996,
+     "assembledAt": "2026-12-28T08:30:00Z"
     }
    },
    "trainsByDate": {
@@ -4160,7 +4161,8 @@
       "sha256": "0c10b3f4f7d55e34dd0a232e05444aa1b55f7def7dc0849a056d4a551b0f2ef4"
      }
     ],
-    "complete": false
+    "complete": false,
+    "assembledAt": "2026-12-28T08:30:00Z"
    }
   },
   "note": "one bus set per travel date (2026-12-27, 2026-12-28), each carrying its own origins and files; a row never appears under a date it was not read for. The scalar pair names the opening day: today if held, otherwise the newest held day. A same-day read before 10:00 is partial (measured on 2026-12-16: a 07:15 read returned no trips, a 09:43 re-read of the same 75 origin-destination pairs returned trips on 38 of them)."

@@ -33,3 +33,13 @@ test('a day written for the first time still gets both fields', () => {
   assert.equal(index.meta.sets.busesByDate[day].origins.length, 2)
   assert.equal(index.meta.sets.busesByDate[day].total, 5)
 })
+
+test('the assembly moment survives a later write to the same day', () => {
+  // 28 Dec 2026: a Horus publish rebuilt the set without assembledAt, and the day lost the moment it was put together.
+  const index = baseIndex()
+  const horus = [{ origin: 'الجيزة', file: 'bus-1228-horus-01.json', rows: 4, operator: 'Horus', sha256: 'c'.repeat(64) }]
+  mergeWebSet(index, 'bus', day, [...origins, ...horus], '2026-12-28T11:45:00.000Z', { replaceOperator: 'Horus' })
+  assert.equal(index.buses.sets[day].assembledAt, '2026-12-28T08:21:41.276Z', 'the set lost its assembly moment')
+  assert.equal(index.meta.sets.busesByDate[day].assembledAt, '2026-12-28T08:21:41.276Z')
+  assert.equal(index.buses.sets[day].total, 9, 'and the row count still adds up')
+})

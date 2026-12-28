@@ -1227,7 +1227,13 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   // day 23 carried the start (readAt is READ_AT, the moment the process started), so the same field meant two things
   // on two days. The finish when there is one - at a checkpoint there is not, and the start is the best that is known.
   const readMoment = asReadMoment(readFinishedAt || readAt)
+  // `assembledAt` is the field that got lost on 28 Dec 2026: a Horus publish rebuilt the set without it, so the day
+  // lost the moment it was put together even though it had one. It is carried from the previous set explicitly rather
+  // than by spreading the whole object - the rest of the set is decided by this write, and copying it wholesale let a
+  // stale row count through (found by tests/transportCheckpointResume20261220.test.mjs: total stayed 2 while the day
+  // held 3). One field that a reader uses, carried on purpose.
   block.sets[date] = {
+    ...(previous?.assembledAt ? { assembledAt: previous.assembledAt } : {}),
     travelDate: date,
     // The DAY of the read, with the moment beside it: every date field in the index is a date, because the screen
     // prints it and readRange refuses a read stamped on or after the day it is for (which is what an instant in this
