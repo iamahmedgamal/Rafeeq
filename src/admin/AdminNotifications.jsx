@@ -1,3 +1,4 @@
+import MobileDraft from './MobileDraft'
 // The copy a person reads in their inbox, edited from the panel instead of from a release.
 //
 // Nothing here sends anything. A change lands on the next message of that kind, and the code string stays the floor:
@@ -113,6 +114,7 @@ export function NotificationsView({
                   </div>
                   <p className="mt-1 font-semibold">{preview.title}</p>
                   <p className="text-sm">{preview.body}</p>
+                  <MobileDraft lang={lang} message={preview}/>
                 </div>
               )
             })}

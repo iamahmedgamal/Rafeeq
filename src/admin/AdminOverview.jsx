@@ -1,3 +1,6 @@
+import ReviewDesk from './ReviewDesk'
+import { takeOpeningRead } from './operationsBrief.js'
+import { REFRESH_COOLDOWN_MS } from './refreshPolicy.js'
 import GovernmentQuality from './GovernmentQuality'
 import ActivityTimeline from './ActivityTimeline'
 import ManualPresence from './ManualPresence'
@@ -81,14 +84,17 @@ export default function AdminOverview({ quotaGate, canCleanNotifications = false
   const locks=useRef(new Set()),mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
   // Scoped to a boolean, not to the allowedTabs array: a new array on every render must not re-run the count.
+  const openingTicket = useRef(null)
   const canReadTickets=allowedTabs.includes('tickets')
   useEffect(()=>{
-    if(!canReadTickets||initialCache?.ticketCount?.state==='ready')return
+    if(!canReadTickets){openingTicket.current=null;return}
+    if(initialCache?.ticketCount?.state==='ready')return
     if(!overviewQuotaStatus(sharedQuota.current).ok){setTicketCount({state:'quota',value:null});return}
     let alive=true
     setTicketCount(old=>old.value==null?{state:'loading',value:null}:old)
-    readAdminSource(async()=>requireMetricCount((await getCountFromServer(query(collection(db,'tickets'),where('status','==','open')))).data().count))
-      .then(result=>{if(result.state==='quota'&&overviewQuotaStatus(sharedQuota.current).ok)recordOverviewQuota(sharedQuota.current);if(alive)setTicketCount({state:result.state,value:result.value})})
+    const request=openingTicket.current?.request || readAdminSource(async()=>requireMetricCount((await getCountFromServer(query(collection(db,'tickets'),where('status','==','open')))).data().count))
+    openingTicket.current={request,at:Date.now()}
+    request.then(result=>{if(result.state==='quota'&&overviewQuotaStatus(sharedQuota.current).ok)recordOverviewQuota(sharedQuota.current);if(alive)setTicketCount({state:result.state,value:result.value})})
       .catch(()=>{if(alive)setTicketCount({state:'error',value:null})})
     return()=>{alive=false}
   },[canReadTickets])
@@ -135,10 +141,19 @@ export default function AdminOverview({ quotaGate, canCleanNotifications = false
       }else if(id==='queues'){
         if(mounted.current)setQueueCounts({})
         const rows=await Promise.all(QUEUES.filter(row=>allowedTabs.includes(row.tab)).map(async item=>{
+          if(item.tab==='tickets'){
+            const first=takeOpeningRead(openingTicket,Date.now(),REFRESH_COOLDOWN_MS)
+            if(first)return [item.tab,await first]
+          }
           const records=item.all?query(collection(db,item.collection)):query(collection(db,item.collection),item.statuses?where('status','in',item.statuses):where('status','==',item.status))
           return [item.tab,await readAdminSource(async()=>requireMetricCount((await getCountFromServer(records)).data().count))]
         }))
-        if(mounted.current)setQueueCounts(Object.fromEntries(rows))
+        if(mounted.current){
+          const measured=Object.fromEntries(rows)
+          setQueueCounts(measured)
+          // Replace the fallback as well: an old zero must not hide a failed refresh.
+          if(measured.tickets)setTicketCount(measured.tickets)
+        }
         result=overviewSourceOutcome(Object.fromEntries(rows))
       }else if(id==='release'){
         setAndroidRelease(null);setDownloads({state:'loading',value:null})
@@ -469,7 +484,19 @@ export default function AdminOverview({ quotaGate, canCleanNotifications = false
                   </button>
                 </li>
               })}
-            {queueLeftOut > 0 && <li className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400">{at('و{n} قسم كمان في السايدبار', { n: fmtNum(queueLeftOut) })}</li>}
+            {queueLeftOut > 0 && <li className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400">{at('و{n} قسم كمان في السايدبار', { n: fmtNum(queueLeftOut) })}
+              <details>
+                <summary className="min-h-11 cursor-pointer py-3 font-bold text-nile dark:text-mint">{at('افتح قائمة المراجعة')}</summary>
+                {queueSorted.slice(QUEUE_SHOWN).map(item => {
+                  const value = queueCount(item)
+                  const state = overviewQueueRowCount(queueCounts,ticketCount,item.tab)?.state
+                  return <button type="button" key={item.tab} className="flex min-h-11 w-full flex-wrap items-center justify-between gap-2 border-t border-line text-start text-sm text-nile dark:border-night-line dark:text-white"
+                    onClick={()=>{markQueueIntent({tab:item.tab,label:item.label,count:value??null});setTab(item.tab)}}>
+                    <span>{at(item.label)}</span><strong>{value==null?at(sourceMessage(queueStateLabel(state,familyStates.queues?.state))):fmtNum(value)}</strong>
+                  </button>
+                })}
+              </details>
+            </li>}
             </ul>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"><p className="text-[13px] text-slate-500 dark:text-slate-400">{at('مفيش حاجة محتاجة انتباهك دلوقتي.')}</p>{allowedTabs.includes('tickets')&&<button type="button" onClick={()=>setTab('tickets')} className="min-h-11 sm:min-h-9 shrink-0 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">{at('افتح قائمة المراجعة')}</button>}</div>
@@ -535,6 +562,12 @@ export default function AdminOverview({ quotaGate, canCleanNotifications = false
               (userCounts not loaded, or no version rows) took the whole home section down on 2026-12-11. */}
               {versionCompare && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{at('جلسات الويب (native false) مش محسوبة هنا{latest}.', { latest: versionCompare.webLatest != null ? at(': على آخر إصدار {n} جلسة', { n: fmtNum(versionCompare.webLatest) }) : '' })}</p>}</Card>
       </div>
+
+      <ReviewDesk lang={lang} allowedTabs={allowedTabs} series={storedSeries} now={metricNow}
+        canReadAuthStats={canReadAuthStats} quota={!overviewQuotaStatus(sharedQuota.current).ok}
+        loadedEvents={Array.isArray(events)&&!eventsStale?events.length:null}
+        loadedUsers={d.usersLoaded?users.length:null}
+        queues={queue.map(item=>({label:at(item.label),count:queueCount(item)}))}/>
 
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="overview-details"><summary className="inline-flex min-h-11 cursor-pointer items-center py-3.5 -my-3.5 font-bold sm:min-h-0">{at('تفاصيل إضافية')}</summary>
       <div className="mt-4">

@@ -1,3 +1,5 @@
+import SourceWatch from './admin/SourceWatch'
+import { recordProbe } from './admin/operationsBrief.js'
 import {requireMetricCount} from './admin/metricCounts'
 import {auditActionLabel} from './utils/auditLabels.js'
 import { withDeadline } from './admin/queueState'
@@ -39,6 +41,8 @@ export default function AdminHealth({lang='ar'}){
   const at=(ar,vars)=>adminText(lang,ar,vars)
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
   const [retrying,setRetrying]=useState('')
+  const [probeHistory,setProbeHistory]=useState({})
+  const rememberProbe=row=>setProbeHistory(old=>recordProbe(old,row.name,row.ok,row.checkedAt))
   const [logState,setLogState]=useState('loading'),[logCursor,setLogCursor]=useState(null),[logMore,setLogMore]=useState(false),[logError,setLogError]=useState('')
   const logLock=useRef(false),logScopeRef=useRef('dated'),logRevision=useRef(0),logRetry=useRef({append:false,scope:'dated'})
   const [logScope,setLogScope]=useState('dated'),[logSearch,setLogSearch]=useState('')
@@ -91,23 +95,24 @@ export default function AdminHealth({lang='ar'}){
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='audit-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
   const run=async()=>{
+    if(busy||retrying)return
     setBusy(true);const out=[]
     try{
     const tok='Bearer '+await auth.currentUser.getIdToken()
     // Every row keeps the moment it was asked: a probe run ten minutes ago is not evidence about now, and the row
     // has to say which one it is. A full run stamps the set once, so the card can print "last full check".
-    const probe=async(name,fn)=>{const t0=Date.now();const at0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,checkedAt:at0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,checkedAt:at0,note:e.message||at('فشل')})}setChecks([...out])}
+    const probe=async(name,fn)=>{const t0=Date.now();const at0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,checkedAt:at0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,checkedAt:at0,note:e.message||at('فشل')})}rememberProbe(out[out.length-1]);setChecks([...out])}
     const probes=PROBES(tok,at)
     for(const [name,fn] of probes)await probe(name,fn)
     }catch{setChecks([{name:at('جلسة المشرف'),ok:false,ms:0,checkedAt:Date.now(),note:at('سجّل الدخول تاني وحاول مرة تانية.')}])}
     finally{setBusy(false)}
   }
-  const probeOne=async(name,fn)=>{const t0=Date.now();const at0=Date.now();let row;try{const note=await fn();row={name,ok:true,ms:Date.now()-t0,checkedAt:at0,note}}catch(e){row={name,ok:false,ms:Date.now()-t0,checkedAt:at0,note:e.message||at('فشل')}}setChecks(previous=>previous.map(c=>c.name===name?row:c))}
+  const probeOne=async(name,fn)=>{const t0=Date.now();const at0=Date.now();let row;try{const note=await fn();row={name,ok:true,ms:Date.now()-t0,checkedAt:at0,note}}catch(e){row={name,ok:false,ms:Date.now()-t0,checkedAt:at0,note:e.message||at('فشل')}}rememberProbe(row);setChecks(previous=>previous.map(c=>c.name===name?row:c))}
   const rerun=async name=>{
     if(busy||retrying)return
     setRetrying(name)
     try{const tok='Bearer '+await auth.currentUser.getIdToken();const entry=PROBES(tok,at).find(([n])=>at(n)===name);if(entry)await probeOne(entry[0],entry[1]);else await run()}
-    catch{setChecks(previous=>previous.map(c=>c.name===name?{...c,ok:false,ms:0,checkedAt:Date.now(),note:at('سجّل الدخول تاني وحاول مرة تانية.')}:c))}
+    catch{setChecks(previous=>previous.map(c=>at(c.name)===name?{...c,ok:false,ms:0,checkedAt:Date.now(),note:at('سجّل الدخول تاني وحاول مرة تانية.')}:c))}
     finally{setRetrying('')}
   }
   const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
@@ -123,7 +128,7 @@ export default function AdminHealth({lang='ar'}){
   const rows=BUILTIN.map(service=>({id:service.id,name:service.name,...serviceReviewStatus(service)})).sort((a,b)=>b.days-a.days)
   return <div className="space-y-3" dir={adminDir(lang)}>
     <div className={card+' space-y-2'}>
-      <div className="flex items-center justify-between"><h2 className="font-bold">{at('التكاملات والسجل')}</h2><button type="button" disabled={busy} onClick={run} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9">{at(busy?'بيفحص...':'افحص الآن')}</button></div>
+      <div className="flex items-center justify-between"><h2 className="font-bold">{at('التكاملات والسجل')}</h2><button type="button" disabled={busy||!!retrying} onClick={run} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-70 disabled:cursor-not-allowed sm:min-h-9">{at(busy?'بيفحص...':'افحص الآن')}</button></div>
       {/* One row per integration: the state is a chip, the detail is a separate line, and the moment of the check is
           printed. A failing integration is a different card, not the same sentence in another colour, because a red
           word inside a green row is read as a note rather than as a fault. */}
@@ -143,6 +148,7 @@ export default function AdminHealth({lang='ar'}){
       </div>)}
       {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">{at('اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.')}</p>}
     </div>
+    <SourceWatch lang={lang} translate={at} services={BUILTIN} rows={rows} history={probeHistory}/>
     <Card title={at('حالة مراجعة المدفوعات')} actions={<Button onClick={checkAgedPayments} disabled={agedPayments.state==='loading'}>{at(agedPayments.state==='loading'?'بيتحمّل…':'تحديث')}</Button>}>
       <AgedPaymentsStatus lang={lang} state={agedPayments.state} value={agedPayments.value} unannounced={agedUnannounced}/>
     </Card>

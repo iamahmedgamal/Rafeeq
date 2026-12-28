@@ -1,3 +1,4 @@
+import MobileDraft from './MobileDraft'
 import {readSettingsVersionPage} from './settingsVersionPages'
 import { versionPublishedAt, versionIdText, versionStamp } from './versionRowText'
 import { useEffect, useRef, useState } from 'react'
@@ -216,6 +217,7 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
       {version===null&&<p role="status" className="mt-2 text-xs text-slate-600 dark:text-slate-300">{at('بتحديث نسخة السيرفر… النشر هيتفتح بعد ما النسخة توصل.')}</p>}
       {kind==='entitlements'&&version!==null&&<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{at('الحدود اللي فوق مسودة على الجهاز. اللي شغال للمستخدمين دلوقتي هو المنشور على الخادم، وده بيتغيّر لما تنشر بس.')}</p>}
       {previewCurrent&&<div className="mt-3 rounded-xl bg-paper p-3 text-sm dark:bg-night" aria-label={at('معاينة المسودة')}>
+        {kind==='liveControl' && readState==='ready' && <MobileDraft lang={lang} banner={draft.banner} cards={draft.cards} labelFor={(id,locale)=>adminText(locale, labels[id])}/>}
         {kind==='entitlements'?(Object.keys(fields).some(key=>!HIDDEN_LIMIT_KEYS.includes(key)&&shownLimit(draft[key])!==null)?<ul>{Object.keys(fields).filter(key=>!HIDDEN_LIMIT_KEYS.includes(key)&&shownLimit(draft[key])!==null).map(key=><li key={key}>{at(fields[key])} · {shownLimit(draft[key])}</li>)}</ul>:<p>{at('الإصدار ده مش مسجل فيه أي حد من حدود الاشتراك.')}</p>):<><p>{lang==='en'?(draft.banner.textEn||draft.banner.text):(draft.banner.text||draft.banner.textEn)}</p><ol className="mt-2 grid gap-2 sm:grid-cols-2">{draft.cards.filter(row=>row.state ? row.state!=='hidden' : !row.hidden).map(row=><li key={row.id} className="rounded-lg border border-line p-2"><b>{(lang==='en'?(row.titleEn||row.title):row.title)||at(labels[row.id])}</b><p>{row.state==='maintenance' ? (lang==='en'?(row.maintenanceEn||row.maintenance):row.maintenance)||at('القسم تحت الصيانة') : (lang==='en'?(row.descriptionEn||row.description):row.description)}</p></li>)}</ol></>}
       </div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}

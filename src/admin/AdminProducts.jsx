@@ -1,3 +1,4 @@
+import { batchCollisions } from './operationsBrief.js'
 import {requireMetricCount} from './metricCounts'
 import { confirmAction } from './confirmAction'
 import CatalogExactLookup from './CatalogExactLookup'
@@ -163,10 +164,17 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
   const reviewEvidence=normalized&&criteria&&normalized.classification!=='unknown'?productEvidence({...draft.evidence,campaign:{reason:normalized.reason,source:normalized.campaignSource,date:normalized.verifiedAt}},criteria.required):{}
   const inspectBatch=()=>{
     try{
-      const rows=productReviewBatch(JSON.parse(batchText))
+      const input=JSON.parse(batchText)
+      const duplicates=batchCollisions(input)
+      if(duplicates.length){
+        setBatchPreview(null)
+        setMessage(at('نفس الباركود متكرر في الصفوف {rows}. راجعهم قبل الحفظ.',{rows:duplicates.map(indices=>indices.join(', ')).join(' / ')}))
+        return
+      }
+      const rows=productReviewBatch(input)
       if(rows){setBatchPreview(rows);setMessage('');return}
     }catch{}
-    setBatchPreview(null);setMessage(at('راجع صيغة JSON وعناوين المصادر. الحد 12 سجل.'))
+    setBatchPreview(null);setMessage(at('راجع صيغة JSON وعناوين المصادر. الحد 60 سجل.'))
   }
   const stageBatch=async()=>{
     if(!batchPreview||busy)return
