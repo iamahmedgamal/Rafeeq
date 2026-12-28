@@ -1,3 +1,5 @@
+import { tourFor, tourMeta, tourPath } from '../src/site/featureTours.js'
+
 // Cloudflare Pages middleware: give unknown URLs a real 404 instead of a 200 SPA shell.
 // Real routes, assets, API paths and files with an extension fall through untouched.
 
@@ -427,6 +429,29 @@ async function withEnglishShell(response) {
   }
 }
 
+// Only exact, listed tours reach the app shell. A shared link gets its own
+// bilingual search and social metadata before the client script executes.
+async function featurePage(shell, tour, lang) {
+  if (!shell.ok || !/^text\/html\b/i.test(shell.headers.get('content-type') || '') || shell.headers.has('content-encoding')) return shell
+  const html = await shell.clone().text()
+  const origin = html.match(/<link rel="canonical" href="(https:\/\/[^"/]+)\//)?.[1]
+  if (!origin || !/id=["']root["']/.test(html)) return shell
+  const { title, description } = tourMeta(tour, lang)
+  const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+  const url = origin + tourPath(tour, lang)
+  const out = html
+    .replace(/<title>[^<]*<\/title>/, () => '<title>' + escape(title) + '</title>')
+    .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, (_, tag) => tag + escape(title))
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, (_, tag) => tag + escape(description))
+    .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, (_, tag) => tag + url)
+    .replace(/(<link rel="alternate" hreflang="(en|ar|x-default)" href=")[^"]*/g, (_, tag, code) => tag + origin + tourPath(tour, code))
+    .replace(/(<h1[^>]*>)[^<]*<\/h1>/, (_, tag) => tag + escape(title) + '</h1><p>' + escape(description) + '</p>')
+  const headers = new Headers(shell.headers)
+  headers.delete('content-length')
+  headers.delete('etag')
+  return new Response(out, { status: shell.status, headers })
+}
+
 function noStore(response) {
   try {
     if (!response) return response;
@@ -468,6 +493,13 @@ async function handle(context) {
   if (path === "/en") {
     const shell = await context.env.ASSETS.fetch(new URL("/index.html", url));
     if (shell.ok) return shell;
+  }
+
+  const tour = tourFor(path);
+  if (tour) {
+    const shell = await context.env.ASSETS.fetch(new URL("/index.html", url));
+    const en = path.startsWith("/en/");
+    return featurePage(en ? await withEnglishShell(shell) : shell, tour, en ? 'en' : 'ar');
   }
 
   if (/^\/admin(\/|$)/i.test(path)) {

@@ -21,6 +21,9 @@ import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import { siteTextForLang } from '../utils/siteMarketingGuard'
 import './site.css'
+import { TourPreview, TourLinks, InstallContext } from './TourPreview'
+import { tourFor, tourMeta, tourPath } from './featureTours.js'
+import { siteUrl } from './siteOrigin.js'
 import { apiUrl } from '../utils/apiBase.js'
 import { isWebsiteReleaseReceipt } from './releaseReceipt.js'
 import { applyLangDoc, getSavedLang, setSavedLang } from '../utils/i18nData.js'
@@ -153,8 +156,9 @@ export default function SiteLanding() {
   // still decides inside the app, but on this page the URL wins, so a shared link and the page it opens always agree.
   // The toggle moves the address instead of only swapping words (19 Dec 2026, the owner's acceptance list).
   const [lang, setLang] = useState(pathLang)
+  const [route, setRoute] = useState(() => tourFor(globalThis.location?.pathname))
   useEffect(() => {
-    const sync = () => setLang(pathLang())
+    const sync = () => { setLang(pathLang()); setRoute(tourFor(location.pathname)) }
     addEventListener('popstate', sync)
     return () => removeEventListener('popstate', sync)
   }, [])
@@ -164,6 +168,10 @@ export default function SiteLanding() {
     setLang(setSavedLang(next))
     try {
       const url = next === 'en' ? '/en/' : '/'
+      if (route) {
+        history.pushState({ lang: next }, '', tourPath(route, next))
+        return
+      }
       if (location.pathname !== url) history.pushState({ lang: next }, '', url)
     } catch {}
   }
@@ -171,6 +179,8 @@ export default function SiteLanding() {
   const tx = (ar, e) => (en ? e : ar)
   const live=usePublishedConfig('liveControl',liveConfiguration)
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
+  const activeSections = ['worship','services','transit','expenses','products'].filter(id => liveSection(live,id,lang).state === 'active')
+  const tour = route && activeSections.includes(route.section) ? route : null
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowFaq: true, landingShowSupport: true })
   // Muse 17 Dec: «ادعم رفيق» stays on the public site. It is switched by landingShowSupport alone, and its two
   // destinations are site fields (supportInstapayUrl / supportPaypalUrl). The dashboard's price document is never
@@ -247,8 +257,23 @@ export default function SiteLanding() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', en
       ? 'Rafeeq — with you at every step. An Egyptian app for your prayer and Mushaf, your papers, your transit, your spending, and asking someone who tried. Downloading Rafeeq and using its basic features are free, with no account needed. Unofficial.'
       : 'رفيق — معاك في كل خطوة. تطبيق مصري لصلاتك ومصحفك، خلّص ورقك، مواصلاتك، مصروفاتك، واسأل مجرب. تحميله واستخدامه الأساسي مجانًا، ومن غير حساب، وغير رسمي.')
+    if (tour) {
+      const meta = tourMeta(tour, lang)
+      document.title = meta.title
+      document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
+    }
+    const canonical = siteUrl(tourPath(tour, lang))
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical)
+    document.querySelectorAll('link[hreflang]').forEach(link => {
+      link.setAttribute('href', siteUrl(tourPath(tour,link.getAttribute('hreflang'))))
+    })
+    for (const key of ['title', 'description']) {
+      const value = key === 'title' ? document.title : document.querySelector('meta[name="description"]')?.content
+      if (value) document.querySelectorAll('meta[property="og:'+key+'"],meta[name="twitter:'+key+'"]').forEach(tag=>tag.setAttribute('content',value))
+    }
     return () => { root.lang = previousLang; root.dir = previousDir }
-  }, [lang, en])
+  }, [lang, en, tour])
 
   useEffect(() => {
     // no dep array: late-rendered reveals (e.g. dashboard FAQs after settings load) get observed too
@@ -342,7 +367,7 @@ export default function SiteLanding() {
 
       <header className="rs-nav" onKeyDown={closeMenuOnEscape}>
         <div className="rs-wrap rs-nav-inner">
-          <a href="#top" className="rs-logo" aria-label={tx('رفيق', 'Rafeeq')}>
+          <a href={route ? tourPath(null, lang) : '#top'} className="rs-logo" aria-label={tx('رفيق', 'Rafeeq')}>
             <img src="/icon.svg" width="38" height="38" alt="" />
             <span>{tx('رفيق', 'Rafeeq')}</span>
           </a>
@@ -369,11 +394,11 @@ export default function SiteLanding() {
           <path d="M-40 470 C 240 470, 300 300, 560 300 S 920 150, 1080 120" fill="none" />
           <circle cx="1080" cy="120" r="9" />
         </svg>
-        <div className={'rs-wrap rs-hero-grid'+(showMockups?'':' rs-hero-centered')}>
+        <div className={'rs-wrap rs-hero-grid'+(showMockups || activeSections.length ? '' : ' rs-hero-centered')}>
           <div className="rs-hero-copy">
             <span className="rs-pill"><img src="/brand/rafeeq-symbol-white.svg" width="16" height="16" alt="" />{copy.landingBadge || tx('تطبيق مصري لأندرويد','An Egyptian app for Android')}</span>
-            <h1 className="rs-h1">{copy.landingTitle || <>{titleLine1}{' '}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
-            <p className="rs-sub">{copy.landingSubtitle || landingCopyDefault('landingSubtitle', lang)}</p>
+            <h1 className="rs-h1">{tour ? tour[lang][1] : copy.landingTitle || <>{titleLine1}{' '}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
+            <p className="rs-sub">{tour ? tour[lang][2] : copy.landingSubtitle || landingCopyDefault('landingSubtitle', lang)}</p>
             <div className="rs-cta-row">
               {playHref
                 ? <PlayBadge href={playHref} top={playTop} name={playName} size="rs-play-lg" />
@@ -386,6 +411,7 @@ export default function SiteLanding() {
               {[[Check, tx('تحميل مجاني', 'Free download')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
           </div>
+          {!showMockups && <TourPreview key={lang + (tour?.slug || '')} tx={tx} lang={lang} initial={tour} active={activeSections} />}
           {showMockups && <>
             <div className="rs-hero-mobile-shot" aria-hidden="true"><Phone src={SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
             <div className="rs-hero-art" aria-hidden="true">
@@ -415,6 +441,7 @@ export default function SiteLanding() {
             <p className="rs-eyebrow">{tx('جوّه التطبيق', 'Inside the app')}</p>
             <h2 className="rs-h2">{tx('اللي بتحتاجه كل يوم، في مكان واحد', 'What you need every day, in one place')}</h2>
           </header>
+          <TourLinks tx={tx} lang={lang} active={activeSections} />
           <div className="rs-features">
             {FEATURES.map((feature, index) => (
               <article key={feature.id} className={'rs-feature rs-reveal' + (index % 2 ? ' rs-feature-flip' : '') + (showMockups && feature.shot ? '' : ' rs-feature-solo')}>
@@ -497,6 +524,7 @@ export default function SiteLanding() {
               : SHOW_DIRECT_APK && dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
           </div>
           {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
+          <InstallContext tx={tx} lang={lang} />
         </div>
       </section>
 

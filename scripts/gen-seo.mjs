@@ -8,6 +8,7 @@ import { countForms } from '../src/utils/arabicCount.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
 import { feeStateOf, closestStateForNote } from '../src/utils/feeState.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { tours, tourPath } from '../src/site/featureTours.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
 import { arDate } from '../src/utils/dateFormat.js'
 import { INSTAPAY, PAYPAL } from '../src/config.js'
@@ -511,6 +512,8 @@ for (const [gov, rows] of govGroups) {
 // Pages serves the extensionless path with 200 and 308s the .html form, so the sitemap
 // must list the URL that answers 200.
 urls.push('/privacy', '/terms', '/install', '/delete-account', '/en/delete-account')
+
+for (const tour of tours) urls.push(tourPath(tour, 'ar'), tourPath(tour, 'en'))
 
 // No <lastmod>: every page is regenerated on each build, so a lastmod that always says
 // "today" is an unreliable signal and Google may ignore it.
