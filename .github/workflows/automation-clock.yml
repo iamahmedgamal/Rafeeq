@@ -69,19 +69,15 @@ jobs:
       - name: Card bank health
         run: node scripts/check-card-bank.mjs
 
+      # 28 Dec 2026 (main): this step used to call an endpoint guarded by a CRON_SECRET this repository does not have.
+      # It printed a warning and exited 0, so a recorded deletion sat at "requested" for good while the run looked
+      # green. It now runs the queue in Actions with the Firebase service account the automation already holds, and
+      # the same handler the endpoint uses, so there is one deletion path. Any missing condition fails the run.
       - name: Advance the deletion queue
         if: steps.gate.outputs.deletions == 'true'
         env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: |
-          set -euo pipefail
-          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the deletion queue was not advanced"; exit 0; fi
-          code=$(curl --connect-timeout 15 --max-time 300 -sS -o /tmp/del.json -w '%{http_code}' -X POST \
-            https://rafeeq-eg.pages.dev/api/account -H 'content-type: application/json' \
-            -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_deletions"}')
-          cat /tmp/del.json || true; echo "HTTP $code"
-          test "$code" = "200"
-          jq -e '.failed == 0' /tmp/del.json >/dev/null || { echo "::error::a deletion failed and needs a person"; exit 1; }
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/advance-deletions.mjs
 
       - name: Run the data watchdog
         if: steps.gate.outputs.watchdog == 'true'
@@ -89,7 +85,7 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           set -euo pipefail
-          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the watchdog did not run"; exit 0; fi
+          if [ -z "${CRON_SECRET:-}" ]; then echo "::error::no CRON_SECRET: the watchdog did not run: the secret is not in this repository, so the step cannot do its work"; exit 1; fi
           code=$(curl --connect-timeout 15 --max-time 120 -sS -o /tmp/wd.json -w '%{http_code}' -X POST \
             https://rafeeq-eg.pages.dev/api/automation -H 'content-type: application/json' \
             -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_job","jobId":"data_watchdog"}')
@@ -102,7 +98,7 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           set -euo pipefail
-          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the health check did not run"; exit 0; fi
+          if [ -z "${CRON_SECRET:-}" ]; then echo "::error::no CRON_SECRET: the health check did not run: the secret is not in this repository, so the step cannot do its work"; exit 1; fi
           code=$(curl --connect-timeout 15 --max-time 120 -sS -o /tmp/hl.json -w '%{http_code}' -X POST \
             https://rafeeq-eg.pages.dev/api/automation -H 'content-type: application/json' \
             -H "authorization: Bearer $CRON_SECRET" -d '{"action":"run_job","jobId":"system_health"}')
@@ -115,7 +111,7 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           set -euo pipefail
-          if [ -z "${CRON_SECRET:-}" ]; then echo "::warning::no CRON_SECRET: the gold brief was not built"; exit 0; fi
+          if [ -z "${CRON_SECRET:-}" ]; then echo "::error::no CRON_SECRET: the gold brief was not built: the secret is not in this repository, so the step cannot do its work"; exit 1; fi
           code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/gold.json -w '%{http_code}' \
             "https://rafeeq-eg.pages.dev/api/notify?action=daily_gold" \
             -H "authorization: Bearer $CRON_SECRET")
@@ -129,7 +125,7 @@ jobs:
         run: |
           set -euo pipefail
           # SNAPSHOT_SECRET is the secret the existing manual workflow already uses, so this step needs nothing new.
-          if [ -z "${SNAPSHOT_SECRET:-}" ]; then echo "::warning::no SNAPSHOT_SECRET: the dashboard snapshot was not rebuilt"; exit 0; fi
+          if [ -z "${SNAPSHOT_SECRET:-}" ]; then echo "::error::no SNAPSHOT_SECRET: the dashboard snapshot cannot be rebuilt"; exit 1; fi
           code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/st.json -w '%{http_code}' -X POST \
             https://rafeeq-eg.pages.dev/api/account -H 'content-type: application/json' \
             -H "authorization: Bearer $SNAPSHOT_SECRET" -d '{"action":"stats_snapshot"}')
