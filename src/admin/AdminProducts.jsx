@@ -19,7 +19,7 @@ import { arDate } from '../utils/dateFormat.js'
 import { orderByPriority, orderLine, ATTENTION_ORDER } from './listOrder'
 import { adminText, adminDir } from './adminI18n'
 
-const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج HTTPS',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو قائمة الحملات المراجعة',campaignSource:'مصدر الحملة HTTPS',reason:'السبب أو نطاق المراجعة'}
+const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج HTTPS',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو قائمة الحملات المراجعة',campaignSource:'رابط مصدر الحملة',reason:'السبب أو نطاق المراجعة'}
 // A count in a sentence is a claim about a read: it prints only when the read landed.
 const readLanded=state=>state==='ready'||state==='empty'
 const CLASSIFICATION_LABELS={unknown:'معندناش معلومات كفاية',reviewed:'غير مدرج ضمن الحملات المراجعة',listed:'مدرج ضمن حملة موثقة'}

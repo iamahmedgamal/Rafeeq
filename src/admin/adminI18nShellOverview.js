@@ -447,7 +447,7 @@ export const ADMIN_EN_SHELL = {
   'تأكيد حذف منشور المستخدم: {title}': 'Confirm deleting the user post: {title}',
   'بدون عنوان': 'Untitled',
   'الهوية: {id}': 'Identity: {id}',
-  'الكاتب: {uid}': 'Author: {uid}',
+  'الكاتب (رقم الحساب): {uid}': 'Author: {uid}',
   'الحالة: {status}': 'Status: {status}',
   'غير مسجلة': 'Not recorded',
   'هيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.': 'It will disappear from the community, and the admin log stays saved. Cancelling changes nothing.',

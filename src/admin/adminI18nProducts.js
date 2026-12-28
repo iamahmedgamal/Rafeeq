@@ -103,7 +103,7 @@ export const ADMIN_EN_PRODUCTS = {
   "مصدر بيانات المنتج HTTPS": "Product data source (HTTPS)",
   "تاريخ التحقق": "Verification date",
   "الحملة أو قائمة الحملات المراجعة": "Campaign or reviewed campaign list",
-  "مصدر الحملة HTTPS": "Campaign source (HTTPS)",
+  "رابط مصدر الحملة": "Campaign source (HTTPS)",
   "السبب أو نطاق المراجعة": "Reason or review scope",
   "معندناش معلومات كفاية": "Not enough information",
   "منتج بدون اسم نصي": "Product with no text name",

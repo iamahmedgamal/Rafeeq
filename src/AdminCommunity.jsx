@@ -644,7 +644,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false, can
             <h3 className="font-bold text-sm">{at('ألفاظ التشابه المحتمل للمراجعة (افصل بفاصلة)')}</h3>
             <p className="text-slate-500">{at('الألفاظ الإضافية بتدخل فلتر المراجعة دائماً، مش بتعمل عقوبة. استخدم القائمة البيضاء لاستثناء الألفاظ المسموحة.')}</p>
             <textarea aria-label={at('ألفاظ مراجعة المجتمع')} disabled={listsSaving||!!listsReview||!listsBaseline} rows={3} className={inp} value={blockedText} onChange={e => setBlockedText(e.target.value)} />
-            <h3 className="font-bold text-sm">{at('القائمة البيضاء / الاستثناءات (White List)')}</h3>
+            <h3 className="font-bold text-sm">{at('الاستثناءات')}</h3>
             <textarea aria-label={at('استثناءات مراجعة المجتمع')} disabled={listsSaving||!!listsReview||!listsBaseline} rows={2} className={inp} placeholder={at('كلمات مسموحة حتى لو تشابهت...')} value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
             <h3 className="font-bold text-sm">{at('اليوزرات المحجوزة للإدارة فقط (Reserved Usernames)')}</h3>
             <textarea aria-label={at('أسماء المجتمع المحجوزة')} disabled={listsSaving||!!listsReview||!listsBaseline} rows={4} className={inp} dir="ltr" placeholder={at('أسماء إضافية محجوزة...')} value={reservedText} onChange={e => setReservedText(e.target.value)} />

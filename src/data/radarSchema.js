@@ -16,13 +16,13 @@ export const RADAR_CATEGORIES = [
 export const RADAR_WORKFLOW_STEPS = ['detected', 'needs_verification', 'approved', 'published']
 
 export const RADAR_REVIEW_STATUSES = {
-  detected: { label: 'مرصود (Detected)', tone: 'gold' },
+  detected: { label: 'مرصود', tone: 'gold' },
   pending: { label: 'بانتظار المراجعة', tone: 'gold' },
-  needs_verification: { label: 'يحتاج تحقق إضافي (Needs Verification)', tone: 'coral' },
-  approved: { label: 'معتمد (Approved)', tone: 'emerald' },
-  published: { label: 'منشور بالتطبيق (Published)', tone: 'emerald' },
-  rolled_back: { label: 'تم التراجع عنه (Rolled Back)', tone: 'neutral' },
-  rejected: { label: 'مرفوض (Rejected)', tone: 'neutral' }
+  needs_verification: { label: 'محتاج مراجعة', tone: 'coral' },
+  approved: { label: 'معتمد', tone: 'emerald' },
+  published: { label: 'منشور في التطبيق', tone: 'emerald' },
+  rolled_back: { label: 'اترجّع', tone: 'neutral' },
+  rejected: { label: 'مرفوض', tone: 'neutral' }
 }
 
 export function canTransitionRadarStatus(current = 'pending', next = 'approved') {

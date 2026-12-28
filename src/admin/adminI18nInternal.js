@@ -81,7 +81,7 @@ export const ADMIN_EN_INTERNAL = {
   'المخزّن {stored} أقدم من آخر بناء منشور {published}.': 'Stored {stored} is older than latest published build {published}.',
   'البوّابة اللي التطبيق بيقارن بيها هي بناء المنشور من release API. الرقم المخزّن بديل بيتستخدم لو قراءة المنشور فشلت — ولو فضل أقدم، المستخدمين بين الاتنين مش هيتعرض عليهم التحديث في الحالة دي.': 'The gate the app compares against is the published build from the release API. The stored number is a fallback used if reading the published fails — and if it stays older, users between the two will not be offered the update in that case.',
   'حدّث المخزّن لبناة المنشور': 'Update stored to published build',
-  'أحدث رقم بناء OTA المنشور': 'Latest published OTA build number',
+  'أحدث إصدار منشور للتحديث': 'Latest published OTA build number',
   'بديل بيتقارن بيه التطبيق لو قراءة المنشور فشلت. بيتغير لما تحفظ الإعدادات.': 'Fallback the app compares against if reading published fails. Changes when you save settings.',
   'مثال: 175': 'Example: 175',
   'مصادر تعريفات المرافق': 'Utility tariff sources',
