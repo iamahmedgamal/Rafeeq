@@ -14150,13 +14150,18 @@
     "https://www.linkedin.com/posts/rmbvpe_privateequity-developmentfinance-egypteconomy-activity-7423967456647405568-0skr",
     "https://rekomndplus.com/en/blogs/dutch-fund-rnaf-iii-acquires-spinneys-egypt-for-53-million-and-plans-to-double-its-branches",
     "https://enterpriseam.com/egypt/2025/11/19/mid-market-investment-firm-rmbv-said-to-buy-spinneys-egypt-for-egp-2-5-bn/",
-    "https://bloom-gate.com/%D8%A3%D8%B3%D9%88%D8%A7%D9%82/%D8%AC%D9%87%D8%A7%D8%B2-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9-%D9%8A%D9%88%D8%A7%D9%81%D9%82-%D8%B9%D9%84%D9%89-%D8%A8%D9%8A%D8%B9-%D9%85%D8%AA%D8%A7%D8%AC/"
+    "https://bloom-gate.com/%D8%A3%D8%B3%D9%88%D8%A7%D9%82/%D8%AC%D9%87%D8%A7%D8%B2-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9-%D9%8A%D9%88%D8%A7%D9%81%D9%82-%D8%B9%D9%84%D9%89-%D8%A8%D9%8A%D8%B9-%D9%85%D8%AA%D8%A7%D8%AC/",
+    "https://www.preqin.com/data/profile/fund-manager/riyada-managers-b-v-/425813",
+    "https://www.privateequityinternational.com/institution-profiles/rmbv.html",
+    "https://www.privateequityinternational.com/ex-abraaj-team-reaches-first-close-after-nearly-three-years-in-market/",
+    "https://www.zonebourse.com/insider/AHMED-BADRELDIN-A0PBH2/",
+    "https://shbabbek.com/show/229389"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
-   "tier_basis": "NO, corrected from YES on 2026-12-05. Spinneys Egypt is owned by RMBV's North Africa Fund III, which completed the purchase of TRG's entire stake for about EGP 2.5bn, around $53m. Completion rests on two records: RMBV's own post of 2 February 2026 describes Spinneys Egypt as 'our portfolio company', and reporting on the deal states that the fund 'has completed the full acquisition of Spinneys Egypt after purchasing the entire stake of TRG'. RMBV is a Netherlands-based mid-market investment firm. The previous YES rested on TRG, a New York investor, still owning the company while the sale awaited Egyptian Competition Authority clearance; the ECA approved the sale on 6 December 2025 and it has since closed, so that basis is gone. Dutch fund ownership is not boycotted under the criteria, and no Israeli entity, no BDS listing and no boycotted-company stake was found for Spinneys Egypt or for RMBV.",
-   "checkedAt": "2026-12-05",
-   "note": "Verdict corrected YES to NO (BX364-SPINNEYS, 2026-12-05). The row had been YES because the seller TRG still owned the company while the RMBV sale awaited clearance. The ECA approved the sale on 6 December 2025 and it has closed: RMBV calls Spinneys Egypt its portfolio company in a post dated 2 February 2026, and reporting states the acquisition completed. A stale YES is a wrong answer a user acts on, so this is its own patch rather than part of the basis repair.",
+   "tier_basis": "NO, corrected from YES on 2026-12-05. Spinneys Egypt is owned by RMBV's North Africa Fund III, which completed the purchase of TRG's entire stake for about EGP 2.5bn, around $53m. Completion rests on two records: RMBV's own post of 2 February 2026 describes Spinneys Egypt as 'our portfolio company', and reporting on the deal states that the fund 'has completed the full acquisition of Spinneys Egypt after purchasing the entire stake of TRG'. RMBV is Riyada Managers B.V., a Netherlands-registered mid-market investment firm whose operations are Cairo and Tunis and whose team came out of Abraaj and became independent: Preqin lists Riyada Managers B.V. as a private equity firm located in Cairo, established 2010, an independent firm (preqin.com, read 28 December 2026); Private Equity International describes RMBV as founded in 2010 and Cairo- and Tunis-based, and reports it as a team of former Abraaj executives that became an independent manager (privateequityinternational.com, read 28 December 2026); Zonebourse records that Ahmed Badreldin founded Riyada Managers BV in 2011 and holds the title of Managing Partner (zonebourse.com, read 28 December 2026). Under R-17 nationality is origin and operations, not the country of registration, and both point at Egypt, so R-18 and R-19 (Emirati nationality, and any Emirati share) do not reach this owner. The previous YES rested on TRG, a New York investor, still owning the company while the sale awaited Egyptian Competition Authority clearance; the ECA approved the sale on 6 December 2025 and it has since closed, so that basis is gone. Dutch fund ownership is not boycotted under the criteria, and no Israeli entity, no BDS listing and no boycotted-company stake was found for Spinneys Egypt or for RMBV.",
+   "checkedAt": "2026-12-28",
+   "note": "Verdict corrected YES to NO (BX364-SPINNEYS, 2026-12-05). The row had been YES because the seller TRG still owned the company while the RMBV sale awaited clearance. The ECA approved the sale on 6 December 2025 and it has closed: RMBV calls Spinneys Egypt its portfolio company in a post dated 2 February 2026, and reporting states the acquisition completed. A stale YES is a wrong answer a user acts on, so this is its own patch rather than part of the basis repair. 28 December 2026 (audit): the tier stays not-boycotted-verified and the verdict stays NO, but the basis is now the owner s own structure rather than the fact of the sale. RMBV is Riyada Managers B.V. - Dutch registration, Cairo and Tunis operations, a team out of Abraaj that became independent, Managing Partner Ahmed Badreldin (Preqin, Private Equity International, Zonebourse, read 28 December 2026). The one boycott claim found is Egyptian press from 13 November 2023 that placed Spinneys inside the boycott campaign because it was Emirati through Abraaj and then Dubai Commercial Bank (shbabbek.com/show/229389, read 28 December 2026): that ownership is gone - Abraaj exited, the current owner is the Dutch fund - so the claim is recorded here as a historical basis that the sale superseded, not deleted. No approved boycott list we rely on names Spinneys Egypt, and no 2025 or 2026 record places it on one. What the tier does not claim: this is not proof that nobody boycotts it, it is a measured absence from the lists we hold plus a current owner that the rules do not boycott.",
    "app_key": "spinneys",
    "app_alias_to_add": "Spinneys Egypt",
    "tierSource": "transcript",
@@ -23981,7 +23986,9 @@
   {
    "id": "BX237-003",
    "name": "Huggies (Egypt)",
-   "aliases": ["هجيز"],
+   "aliases": [
+    "هجيز"
+   ],
    "bo": "yes",
    "owner": "Kimberly-Clark (USA)",
    "action": "retire",
@@ -24290,7 +24297,9 @@
   {
    "id": "BX239-003",
    "name": "Durex (Egypt)",
-   "aliases": ["دوريكس"],
+   "aliases": [
+    "دوريكس"
+   ],
    "bo": "yes",
    "owner": "Reckitt Benckiser (UK)",
    "action": "retire",
@@ -24495,7 +24504,10 @@
   {
    "id": "BX240-002",
    "name": "Kellogg's (cereals, Egypt)",
-   "aliases": ["Kellogg's", "كلوقز"],
+   "aliases": [
+    "Kellogg's",
+    "كلوقز"
+   ],
    "bo": "yes",
    "owner": "Kellanova (Kellogg joint venture in Egypt)",
    "action": "retire",
@@ -24562,7 +24574,10 @@
   {
    "id": "BX240-005",
    "name": "Johnson's Baby (Egypt)",
-   "aliases": ["Johnson's Baby", "جونسون"],
+   "aliases": [
+    "Johnson's Baby",
+    "جونسون"
+   ],
    "bo": "yes",
    "owner": "Kenvue (USA)",
    "action": "retire",
@@ -25491,8 +25506,11 @@
   {
    "id": "BX245-004",
    "name": "Centrum (Egypt)",
-   "aliases": ["Centrum",
-    "سنتروم", "سينتروم"],
+   "aliases": [
+    "Centrum",
+    "سنتروم",
+    "سينتروم"
+   ],
    "bo": "yes",
    "owner": "Haleon (UK)",
    "action": "retire",
@@ -25645,7 +25663,10 @@
   {
    "id": "BX245-009",
    "name": "Lenor (Egypt)",
-   "aliases": ["Lenor", "لاينور"],
+   "aliases": [
+    "Lenor",
+    "لاينور"
+   ],
    "bo": "yes",
    "owner": "Procter & Gamble (USA)",
    "action": "retire",
@@ -46406,7 +46427,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pepsico202510-kexhibit21.htm"
    },
-   "aliases": ["فورنو"],
+   "aliases": [
+    "فورنو"
+   ],
    "tierSource": "transcript",
    "display": "Chipsy Forno",
    "sourceGrade": "filing",
@@ -47564,7 +47587,10 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/"
    },
-   "aliases": ["ميلكى واى", "ميلكي واي"],
+   "aliases": [
+    "ميلكى واى",
+    "ميلكي واي"
+   ],
    "tierSource": "transcript",
    "display": "Milky Way",
    "sources_before": [
@@ -48837,7 +48863,9 @@
     "old_checkedAt": "2026-11-30",
     "old_source": "https://en.wikipedia.org/wiki/White_Castle_(restaurant)"
    },
-   "aliases": ["وايت كاسل"],
+   "aliases": [
+    "وايت كاسل"
+   ],
    "tierSource": "transcript",
    "display": "White Castle",
    "sourceGrade": "company-own-page + encyclopedia entry",
@@ -48920,7 +48948,10 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/"
    },
-   "aliases": ["Mars Wrigley", "ريجلز"],
+   "aliases": [
+    "Mars Wrigley",
+    "ريجلز"
+   ],
    "tierSource": "inferred-from-note",
    "display": "Wrigley",
    "rulingSource": "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/",
@@ -52769,7 +52800,9 @@
    "id": "BX601-018",
    "name": "Bavaria Smalt",
    "display": "Bavaria Smalt",
-   "aliases": ["بافاريا"],
+   "aliases": [
+    "بافاريا"
+   ],
    "bo": "yes",
    "owner": "Bavaria / Royal Swinkels Family Brewers (Lieshout, Netherlands)",
    "action": "add",
@@ -53364,7 +53397,9 @@
    "id": "BX601-047",
    "name": "LAKANTO",
    "display": "LAKANTO",
-   "aliases": ["لاكانتو"],
+   "aliases": [
+    "لاكانتو"
+   ],
    "bo": "yes",
    "owner": "Lakanto (USA)",
    "action": "add",
@@ -53764,7 +53799,10 @@
    "id": "BX601-066",
    "name": "Kimo Cono",
    "display": "Kimo Cono",
-   "aliases": ["Froneri", "كيمو كونو"],
+   "aliases": [
+    "Froneri",
+    "كيمو كونو"
+   ],
    "bo": "yes",
    "owner": "Froneri (Nestlé / R&R joint venture) — Kimo Cono is its Egyptian brand",
    "action": "add",
@@ -53931,7 +53969,9 @@
    "id": "BX601-074",
    "name": "LOS PINOS",
    "display": "LOS PINOS",
-   "aliases": ["لوس بينوس"],
+   "aliases": [
+    "لوس بينوس"
+   ],
    "bo": "yes",
    "owner": "Venus Group Food Stuff Trading (UAE)",
    "action": "add",
@@ -55890,7 +55930,10 @@
    "id": "BX541-175",
    "name": "Big Ramy",
    "display": "Big Ramy",
-   "aliases": ["بيج رامي", "بيغ رامي"],
+   "aliases": [
+    "بيج رامي",
+    "بيغ رامي"
+   ],
    "bo": "yes",
    "owner": "Nature's Rule (Abu Dhabi, UAE) - Big Ramy Labs Egypt",
    "action": "add",
@@ -56274,7 +56317,9 @@
    "id": "BX541-029",
    "name": "Cantu",
    "display": "Cantu",
-   "aliases": ["كانتو"],
+   "aliases": [
+    "كانتو"
+   ],
    "bo": "yes",
    "owner": "Arthēa (Parfums de Coeur, Ltd.), White Plains, New York, USA",
    "action": "add",
@@ -57520,7 +57565,9 @@
    "id": "BX541-039",
    "name": "Hipro",
    "display": "Hipro",
-   "aliases": ["هاي برو"],
+   "aliases": [
+    "هاي برو"
+   ],
    "bo": "yes",
    "owner": "Danone Egypt (Danone S.A., France)",
    "action": "add",
@@ -58690,7 +58737,9 @@
    "id": "BX541-107",
    "name": "Cr7",
    "display": "Cr7",
-   "aliases": ["سي ار سفن"],
+   "aliases": [
+    "سي ار سفن"
+   ],
    "bo": "yes",
    "owner": "Herbalife Ltd. (USA) - CR7 Drive with Cristiano Ronaldo",
    "action": "add",
@@ -71962,8 +72011,11 @@
   {
    "id": "BX740-009",
    "name": "Queen (aloe vera drink, Romania)",
-   "aliases": ["Queen",
-    "كوين", "Queen's"],
+   "aliases": [
+    "Queen",
+    "كوين",
+    "Queen's"
+   ],
    "bo": "no",
    "action": "add",
    "owner": "Calipso S.R.L. (Romania) — Queen is its aloe-vera drink line",
@@ -72001,145 +72053,145 @@
    "sourceGrade": "register",
    "sourceGradeBasis": "A trademark register names the proprietor and the mark; confidence medium-high, producer site not read"
   },
-{
-    "id": "BX740-018",
-    "name": "OKF",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://okf.kr/okf"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The company's own site names OKF Corporation as a multi-beverage manufacturer exporting to 180 countries, on a .kr domain. Korean ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
-    "tierSource": "https://okf.kr/okf",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-018",
+   "name": "OKF",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://okf.kr/okf"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The company's own site names OKF Corporation as a multi-beverage manufacturer exporting to 180 countries, on a .kr domain. Korean ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "tierSource": "https://okf.kr/okf",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-023",
-    "name": "Gourmet Bakery",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://gourmetegypt.com/company-overview"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The company's own About page says the business began in 2006 supplying Cairo hotels and describes its food operation in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
-    "tierSource": "https://gourmetegypt.com/company-overview",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-023",
+   "name": "Gourmet Bakery",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://gourmetegypt.com/company-overview"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The company's own About page says the business began in 2006 supplying Cairo hotels and describes its food operation in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "tierSource": "https://gourmetegypt.com/company-overview",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-028",
-    "name": "MoGu MoGu",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://www.sappe.com/en/mogu-mogu-en/"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The producer's own site carries Mogu Mogu as its nata-de-coco drink and its corporate page describes Sappe as the Thai manufacturer. Thai ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
-    "tierSource": "https://www.sappe.com/en/mogu-mogu-en/",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-028",
+   "name": "MoGu MoGu",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://www.sappe.com/en/mogu-mogu-en/"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The producer's own site carries Mogu Mogu as its nata-de-coco drink and its corporate page describes Sappe as the Thai manufacturer. Thai ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "tierSource": "https://www.sappe.com/en/mogu-mogu-en/",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-026",
-    "name": "Espresso Lab",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://espressolab-eg.com/"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The brand's own site is Espresso Lab Egypt, a specialty coffee house serving Cairo. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
-    "tierSource": "https://espressolab-eg.com/",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-026",
+   "name": "Espresso Lab",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://espressolab-eg.com/"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The brand's own site is Espresso Lab Egypt, a specialty coffee house serving Cairo. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "tierSource": "https://espressolab-eg.com/",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-020",
-    "name": "Mr Bite",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The EUIPO trademark record for MR.BITE names TOREN GIDA SANAYI VE TICARET ANONIM SIRKETI as the proprietor, and an Egyptian retailer lists the pack as «Toren Mr Bite». Turkish ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this ch",
-    "tierSource": "https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-020",
+   "name": "Mr Bite",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The EUIPO trademark record for MR.BITE names TOREN GIDA SANAYI VE TICARET ANONIM SIRKETI as the proprietor, and an Egyptian retailer lists the pack as «Toren Mr Bite». Turkish ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this ch",
+   "tierSource": "https://www.trademarkelite.com/europe/trademark/trademark-detail/018696458/MR-BITE",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-017",
-    "name": "Mae Ploy",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. A published trade-fair catalogue lists «MAEPLOY SWEET CHILI SAUCE» under Theppadungporn Coconut Co., Ltd. of Thailand. Thai ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
-    "tierSource": "https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-017",
+   "name": "Mae Ploy",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. A published trade-fair catalogue lists «MAEPLOY SWEET CHILI SAUCE» under Theppadungporn Coconut Co., Ltd. of Thailand. Thai ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "tierSource": "https://www.sialparis.com/en/exhibitors-2026/product/MAEPLOY-SWEET-CHILI-SAUCE-THEPPADUNGPORN-COCONUT-Co-Ltd",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-019",
-    "name": "Fresco",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://advancedfoodeg.com/pages/brands.html"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The producer's own brands page carries Fresco as its meat brand (cold cuts, frozen meat, poultry) alongside Abu Ali, under AFI — Advanced Food Industries, established 1994 in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was f",
-    "tierSource": "https://advancedfoodeg.com/pages/brands.html",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-019",
+   "name": "Fresco",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://advancedfoodeg.com/pages/brands.html"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The producer's own brands page carries Fresco as its meat brand (cold cuts, frozen meat, poultry) alongside Abu Ali, under AFI — Advanced Food Industries, established 1994 in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was f",
+   "tierSource": "https://advancedfoodeg.com/pages/brands.html",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-024",
-    "name": "Sila",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://silaoils.com/about-us/"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The company's own About page says Sila for Edible Oils was established in 1992 and describes it as one of the FMCG pioneers in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
-    "tierSource": "https://silaoils.com/about-us/",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-024",
+   "name": "Sila",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://silaoils.com/about-us/"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The company's own About page says Sila for Edible Oils was established in 1992 and describes it as one of the FMCG pioneers in Egypt. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "tierSource": "https://silaoils.com/about-us/",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-016",
-    "name": "Ahmad",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://ahmedfood.com.pk/about-us/"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The company's own About page is the Pakistani food manufacturer Ahmed Foods, and the Egyptian retailer listing for the same pickle line carries the brand as Ahmed Foods. Pakistani ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in thi",
-    "tierSource": "https://ahmedfood.com.pk/about-us/",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-016",
+   "name": "Ahmad",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://ahmedfood.com.pk/about-us/"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The company's own About page is the Pakistani food manufacturer Ahmed Foods, and the Egyptian retailer listing for the same pickle line carries the brand as Ahmed Foods. Pakistani ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in thi",
+   "tierSource": "https://ahmedfood.com.pk/about-us/",
+   "checkedAt": "2026-12-21"
   },
-{
-    "id": "BX740-025",
-    "name": "Wiaak",
-    "aliases": [],
-    "bo": "no",
-    "action": "add",
-    "sources": [
-      "https://www.jonas.com.eg/en/brand/2?title=2"
-    ],
-    "tier": "not-boycotted-verified",
-    "tier_basis": "NO. The maker's own site carries Wiaak as its chocolate-coated biscuit brand under Jonas for Food Industries, on an Egyptian domain. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
-    "tierSource": "https://www.jonas.com.eg/en/brand/2?title=2",
-    "checkedAt": "2026-12-21"
+  {
+   "id": "BX740-025",
+   "name": "Wiaak",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "sources": [
+    "https://www.jonas.com.eg/en/brand/2?title=2"
+   ],
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The maker's own site carries Wiaak as its chocolate-coated biscuit brand under Jonas for Food Industries, on an Egyptian domain. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found in this check.",
+   "tierSource": "https://www.jonas.com.eg/en/brand/2?title=2",
+   "checkedAt": "2026-12-21"
   }
  ],
  "batch": "BX522",
