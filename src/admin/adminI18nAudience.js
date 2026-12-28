@@ -6,6 +6,7 @@
 // title 'رفيق', the audit action 'إرسال رسالة' and its detail) and are not keys here; the stored
 // kind/category/targetTab codes are translated only at display in the review modal.
 export const ADMIN_EN_AUDIENCE = {
+  'إشعار للمتصفح المدعوم': 'Notification for a supported browser',
   "وقت الظهور (اختياري)": "Show at (optional)",
   "وقت ظهور الإشعار": "When the announcement appears",
   "المجدول بيظهر في صندوق الوارد داخل التطبيق في وقته، من غير Push: خدمة الإشعارات مالهاش طابور، فالصف بيتكتب دلوقتي والتطبيق بيعرضه لما الوقت يوصل.": "A scheduled row appears in the in-app inbox at its time, with no push: the notification service has no queue, so the row is written now and the app shows it when the time arrives.",

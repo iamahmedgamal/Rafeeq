@@ -909,11 +909,11 @@ function AdminSession({s}){
     const url=apk.trim()
     if(!/^https:\/\//.test(url))return at('رابط الـAPK لازم يبدأ بـhttps.')
     if(!url.endsWith(`/v${version}/rafeeq.apk`))return at('رابط الـAPK لازم يكون ملف الإصدار {version} نفسه، مش إصدار تاني.',{version})
-    if(!/^[a-f0-9]{64}$/.test(apkSha256.trim().toLowerCase()))return at('بصمة الملف (SHA-256) لازم تكون 64 حرفاً سداسياً.')
+    if(!/^[a-f0-9]{64}$/.test(apkSha256.trim().toLowerCase()))return at('بصمة الملف لازم تكون 64 حرفاً سداسياً.')
     if(!['optional','mandatory','silent'].includes(updateMode))return at('وضع التحديث لازم يكون optional أو mandatory أو silent.')
     const floor=Number(minSupportedBuild||0)
     if(!Number.isSafeInteger(floor)||floor<0)return at('الأرضية لازم تكون صفر أو رقماً صحيحاً.')
-    if(floor>build)return at('الأرضية {floor} فوق البناء {build} نفسه.',{floor,build})
+    if(floor>build)return at('أقل إصدار مسموح {floor} أعلى من الإصدار المنشور {build}.',{floor,build})
     if(publishedRelease&&Number(publishedRelease.build)>0&&floor>Number(publishedRelease.build))return at('الأرضية {floor} فوق البناء اللي القناة بتخدّمه ({served})، فأي جهاز تحته هيتقاله حدّث ومفيش نسخة ينقلها.',{floor,served:publishedRelease.build})
     return ''
   }

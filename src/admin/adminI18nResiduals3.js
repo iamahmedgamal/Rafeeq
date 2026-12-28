@@ -1,5 +1,7 @@
 // English entries for wired at() keys + brand validation fields/messages.
 export const ADMIN_EN_RESIDUALS3 = {
+  ' · الجهاز ماردّش': ' · the device did not answer',
+  'الجهاز ماردّش': 'The device did not answer',
   'طريقة التسجيل': 'Registration method',
   'معرّف طريقة التسجيل': 'Registration method ID',
   'نظام جهاز آخر دخول': 'Last sign-in device system',

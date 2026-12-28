@@ -52,6 +52,10 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+  'الجهاز ماردّش': 'The device did not answer',
+  'رقم الحساب المستهدف:': 'Target account number:',
+  'بصمة الملف': 'File fingerprint',
+  'أقل إصدار مسموح {floor} أعلى من الإصدار المنشور {build}.': 'The lowest allowed build {floor} is above the published build {build}.',
   // 28 Dec 2026: the campaign floor and the honest deletion wording (main's decisions of the same day).
   "نص الرسالة قصير جدًا ({min} حرف على الأقل). اكتب جملة تقول للناس إيه الجديد.": "The message is too short ({min} characters at least). Write a sentence that tells people what is new.",
   "الحملة لكل الأجهزة لازم يكون ليها عنوان.": "A campaign to every device needs a title of its own.",

@@ -53,7 +53,7 @@ export default function PlayPurchasesSection({ lang = 'ar' }) {
           <span className="min-w-0 break-all"><bdi dir="ltr">{row.uid}</bdi> · <bdi dir="ltr">{row.playProductId}</bdi></span>
           <span className="text-slate-500 dark:text-slate-400">
             {row.playTest ? at('اختبار') : at('حقيقية')} · {row.status || at('بدون حالة')} · <bdi>{day(row.expiresAt) || at('بدون تاريخ')}</bdi>
-            {row.ackPending ? at(' · الـack معلّق') : ''}
+            {row.ackPending ? at(' · الجهاز ماردّش') : ''}
             {row.needsOwnerReview ? at(' · محتاج مراجعتك') : ''}
           </span>
         </div>

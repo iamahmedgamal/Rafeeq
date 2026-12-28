@@ -1,5 +1,8 @@
 // English for deletion queue, auth directory, service request cases.
 export const ADMIN_EN_DELETION_AUTH_CASES = {
+  'رقم الحساب: {short}': 'Account number: {short}',
+  'رقم الحساب': 'Account number',
+  'رقم الحساب:': 'Account number:',
   ' · آخر خطأ: {error}': ' · Last error: {error}',
   ' · محاولات: {n}': ' · Attempts: {n}',
   'أسماء أصحاب الطلبات ما اتقرأتش، فاللي ظاهر «بدون اسم» مش معناه إن الحساب مالوش اسم. حدّث القائمة.': 'Requester names were not read, so shown No name does not mean account has no name. Refresh list.',
