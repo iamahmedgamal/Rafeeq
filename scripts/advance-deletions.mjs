@@ -67,6 +67,16 @@ const counts = {
   skipped: Number(payload?.skipped) || 0,
 }
 console.log(`deletion queue: executed ${counts.executed} · failed ${counts.failed} · reminded ${counts.reminded} · skipped ${counts.skipped}`)
+// The queue's own state, printed on every run: how many requests exist, how many are waiting, how many are due now and
+// the oldest one's date. A run that says only "executed 0" cannot answer "is anybody waiting", which is the question
+// that matters when a person has been promised deletion after seven days.
+const seen = Number(payload?.seen) || 0
+const dueNow = Number(payload?.dueNow) || 0
+const states = payload?.states && typeof payload.states === 'object' ? payload.states : {}
+const oldest = String(payload?.oldestWaiting || '')
+console.log(`deletion queue state: seen ${seen} · due now ${dueNow} · oldest waiting ${oldest || '(none)'} · states ${JSON.stringify(states)}`)
 // A failed deletion is a person's request that did not happen. It stays visible in the dashboard, and it fails this run
 // so somebody looks at it today rather than at the next silent green tick.
 if (counts.failed > 0) fail(`${counts.failed} deletion request(s) failed and need a person: open the dashboard's deletion queue.`)
+// Work that was due and did not happen is a failure, not a quiet tick. An empty queue is a success and says so above.
+if (dueNow > 0 && counts.executed === 0) fail(`${dueNow} deletion request(s) were due and none was executed: the queue did not advance.`)

@@ -571,11 +571,19 @@ return async function handler(req, res) {
       // cron never called, which is the only way to answer "is the queue alive" without reading Cloudflare's logs or
       // asking for an account. `by` says who called it - 'cron' or the staff address that pressed the button - and the
       // counts say what it saw and what it did (account deletion review, 24 Dec 2026).
+      // What the queue actually holds, not only what this tick did with it. 28 Dec 2026: the step answered
+      // "executed 0" and nothing else, so an empty queue and a queue nobody could see looked identical in the log, and
+      // the person asking "how many requests are waiting" had no answer from the automation at all.
+      const byState = {}
+      for (const row of rows) byState[row.state || 'unknown'] = (byState[row.state || 'unknown'] || 0) + 1
+      const waiting = rows.filter(row => row.state === 'requested')
+      const dueNow = waiting.filter(row => Date.parse(row.scheduledFor) <= now.getTime()).length
+      const oldestWaiting = waiting.map(row => String(row.scheduledFor || '')).filter(Boolean).sort()[0] || ''
       await commitAll(base, headers, [auditWrite(root, {
         by: auth.by, action: 'deletion_cron_run',
         seen: rows.length, executed: out.executed, failed: out.failed, reminded: out.reminded, skipped: out.skipped
       }, nowFn().toISOString())], fetcher).catch(() => {})
-      return res.status(out.failed ? 500 : 200).json({ ok: !out.failed, ...out })
+      return res.status(out.failed ? 500 : 200).json({ ok: !out.failed, ...out, seen: rows.length, states: byState, dueNow, oldestWaiting })
     }
 
     if (action.startsWith('admin_')) {
