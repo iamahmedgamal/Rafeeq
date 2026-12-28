@@ -1438,7 +1438,12 @@ export async function recordSourceMark(webOut, date, key, mark) {
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   index.meta.sources = index.meta.sources || {};
   index.meta.sources[date] = index.meta.sources[date] || {};
-  index.meta.sources[date][key] = { rows: 0, at: mark.at || READ_AT, done: true, ...(mark.absent ? { absent: mark.absent } : {}) };
+  // A refusal is recorded as itself, and it is NOT done: the operator answered by closing the door, so a resumed run
+  // must ask it again. Before 28 Dec 2026 a refusal left no trace in the index at all, so the next run could not tell
+  // "Go Bus said no" from "nobody asked", and the attempt counter charged the day for the source's answer.
+  index.meta.sources[date][key] = mark.refused
+    ? { rows: 0, at: mark.at || READ_AT, done: false, refused: mark.refused }
+    : { rows: 0, at: mark.at || READ_AT, done: true, ...(mark.absent ? { absent: mark.absent } : {}) };
   applyBusCompleteness(index, date);
   prunePastDays(index);
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
@@ -1821,6 +1826,14 @@ async function main() {
         // A refusal is one operator's answer, not the run's (main, 28 Dec 2026: "٤٢٩ على مشغّل مايوقفش باقي
         // المشغّلين"). The rows already read stay, the remaining operators are still asked, and the run ends red so
         // the refusal is visible - but a rate limit at one company must not cost the day every other company.
+        // The index carries the refusal, so the attempt counter can tell the source's answer from our own failure.
+        if (!report.dryRun) {
+          try {
+            await recordSourceMark(args.webOut, args.date, key, { refused: { why: String(err.message || err), at: new Date().toISOString() } });
+          } catch (markErr) {
+            report.sources[key].markError = String(markErr.message || markErr);
+          }
+        }
         stopped = { source: key, error: String(err.message || err) };
         continue;
       }

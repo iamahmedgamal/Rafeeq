@@ -50,8 +50,18 @@ const record = buses[day] || null
 const present = new Set((record?.origins || []).map((o) => String(o?.origin || '').trim()).filter(Boolean))
 const missing = baseline.filter((name) => !present.has(String(name).trim()))
 
+// A refusal is the source's answer, not our failure. main, 28 Dec 2026: «الرفض من المصدر مايستهلكش محاولة» - a day
+// that Go Bus closed the door on must not be accepted short because of it, and the reason is written where a person
+// reading the index can find it.
+const refusedBy = Object.entries(meta?.sources?.[day] || {})
+  .filter(([, mark]) => mark && mark.refused)
+  .map(([key, mark]) => ({ operator: key, why: String(mark.refused?.why || ''), at: String(mark.refused?.at || mark.at || '') }))
+const refused = refusedBy.length > 0
+
 const next = {
-  attempts: count + 1,
+  // Not incremented on a refusal: the day is still owed, and it is owed to the source, not to us.
+  attempts: refused ? count : count + 1,
+  ...(refused ? { lastRefusal: refusedBy[0] } : {}),
   lastAt: new Date().toISOString(),
   baselineSize,
   missing: missing.slice(0, 40),
