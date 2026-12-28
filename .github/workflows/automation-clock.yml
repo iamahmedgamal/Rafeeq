@@ -90,24 +90,11 @@ jobs:
       #   daily gold    - needs Firebase messaging. When it comes back it must run here with FCM_SERVICE_ACCOUNT_JSON
       #                   (the secret the deletion step already uses), not with CRON_SECRET.
 
-      - name: Rebuild the dashboard snapshot
-        if: steps.gate.outputs.stats == 'true'
-        env:
-          SNAPSHOT_SECRET: ${{ secrets.SNAPSHOT_SECRET }}
-        run: |
-          set -euo pipefail
-          # The secret is the one Ahmed copied into this repository's secrets on 28 Dec 2026; the Worker cron that was
-          # going to replace it is not deployed (no Cloudflare token in this repository), so this is the only path that
-          # rebuilds the dashboard's numbers, and it must stay a real step that fails loudly when the secret is absent.
-          if [ -z "${SNAPSHOT_SECRET:-}" ]; then echo "::error::no SNAPSHOT_SECRET: the dashboard snapshot cannot be rebuilt"; exit 1; fi
-          # GitHub never hands a secret's value or its length back, so a mismatch cannot be told from a stale paste by
-          # looking at the settings page. The length and a short sha256 of the value are safe to print and settle it:
-          # a trailing newline makes the length one more than the value on the server, and two pastes of the same
-          # value share the hash (28 Dec 2026: three runs answered `cron_mismatch` and nothing said why).
-          echo "::notice::SNAPSHOT_SECRET length=${#SNAPSHOT_SECRET} sha256=$(printf %s "$SNAPSHOT_SECRET" | sha256sum | cut -c1-12)"
-          code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/st.json -w '%{http_code}' -X POST \
-            https://rafeeq-eg.pages.dev/api/account -H 'content-type: application/json' \
-            -H "authorization: Bearer $SNAPSHOT_SECRET" -d '{"action":"stats_snapshot"}')
-          cat /tmp/st.json || true; echo "HTTP $code"
-          test "$code" = "200"
-          jq -e '.ok == true and ((.skipped == "recent") or ((.skipped == null) and (.updated | type == "array" and length > 0)))' /tmp/st.json >/dev/null
+      # stats snapshot disabled 2026-12-28: SNAPSHOT_SECRET mismatch, see todo-01MAYMKB1M8NESK4RJA4KSDVVS
+      #
+      # The step that POSTed action=stats_snapshot is gone, not made non-fatal (main, 28 Dec 2026: «رن أحمر كل ساعة على
+      # حاجة إحنا عارفين إنها مش شغالة = ضجيج بيخفي الفشل الحقيقي»). The secret in this repository does not match the one
+      # the Pages project compares against, so every tick ended red on a 401 `cron_mismatch` and the steps after it never
+      # ran - a red run that says nothing about the work it did do. Nothing here rebuilds the snapshot now; the manual
+      # workflow .github/workflows/stats-snapshot.yml is still the way to try it by hand. When the secret is settled,
+      # this comes back as the fatal step it was.

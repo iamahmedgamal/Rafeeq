@@ -39,7 +39,7 @@ export function busDayGaps(set, names = {}) {
   return { served: served.size, held: held.size, missing, notServed };
 }
 
-export function busCompletenessProblems(sets = {}, { require = false, baseline = null, requireDay = '' } = {}) {
+export function busCompletenessProblems(sets = {}, { require = false, baseline = null, requireDay = '', network = null } = {}) {
   if (!require) return []
   const entries = Object.entries(sets || {})
   if (!entries.length) return []
@@ -69,9 +69,34 @@ export function busCompletenessProblems(sets = {}, { require = false, baseline =
     const held = new Set((set?.origins || []).map(keyOf))
     const heldNames = new Set((set?.origins || []).map(o => String(o?.origin || o?.name || o?.originAr || '')).filter(Boolean))
     const missing = referenceNames.filter(name => !heldNames.has(name))
-    const againstOrigins = reference.set ? `${widestOrigins.size} on ${reference.day}` : `${reference.origins} origins on ${reference.day}`
     const rows = Number(set?.total) || 0
-    out.push(`${warnOnly(date) ? 'WARNING ' : ''}the bus set for ${date} is short: ${rows} rows over ${held.size} origins against ${widestRows} rows over ${againstOrigins}; ${missing.length} origin(s) did not come back${missing.length ? `: ${missing.join(', ')}` : ''}`)
+    const prefix = warnOnly(date) ? 'WARNING ' : ''
+    // A day can be flagged incomplete for a reason the station list cannot name. 28 Dec 2026: the baseline was set FROM
+    // 2026-12-28, so the day was compared with itself - `996 rows over 103 origins against 996 rows over 103 origins on
+    // 2026-12-28; 0 origin(s) did not come back` - and the line said "short" while naming nothing that was missing. The
+    // real reason was per operator: the flag asks every operator for its own sellable-station count, and Go Bus was at
+    // 51 of 57. So the message says which of the three it is, and never calls a day short without naming what is short.
+    const referenceIsSelf = reference.day === date
+    const perOperator = network && network.operators ? network.operators : null
+    const heldByOperator = {}
+    for (const origin of set?.origins || []) {
+      const operator = origin?.operator
+      if (operator) heldByOperator[operator] = (heldByOperator[operator] || 0) + 1
+    }
+    const operatorShort = perOperator
+      ? Object.entries(perOperator)
+          .filter(([operator, count]) => (heldByOperator[operator] || 0) < Number(count))
+          .map(([operator, count]) => `${operator} ${heldByOperator[operator] || 0} of ${count}`)
+      : []
+    if (missing.length) {
+      const againstOrigins = reference.set ? `${widestOrigins.size} on ${reference.day}` : `${reference.origins} origins on ${reference.day}`
+      const against = referenceIsSelf ? 'against the baseline it set' : `against ${widestRows} rows over ${againstOrigins}`
+      out.push(`${prefix}the bus set for ${date} is short: ${rows} rows over ${held.size} origins ${against}; ${missing.length} origin(s) did not come back: ${missing.join(', ')}`)
+    } else if (operatorShort.length) {
+      out.push(`${prefix}the bus set for ${date} is short per operator: ${operatorShort.join(', ')} — every station in the baseline came back (${rows} rows over ${held.size} origins)`)
+    } else {
+      out.push(`${prefix}the bus set for ${date} says it is not complete, but every station came back (${rows} rows over ${held.size} origins) and every operator met its network; the flag disagrees with the list it is measured against`)
+    }
   }
   return out
 }
