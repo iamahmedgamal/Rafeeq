@@ -29,7 +29,10 @@ export function transportDayGaps(index, { today, days = 2 } = {}) {
     const dates = Array.isArray(index?.[kind]?.dates) ? index[kind].dates : Object.keys(sets)
     for (const day of wanted) {
       if (!sets[day]) { problems.push({ kind, day, why: 'no set for this day' }); continue }
-      const rows = Number(sets[day].rows) || 0
+      // `rows` is the trains' field; a bus set carries `total` (scripts/dayBaseline.mjs rowsOf, busCompleteness.mjs).
+      // Reading only `rows` made this guard report "the set has no rows" for 2026-12-28 while the set held 996 of them
+      // over 103 origins - a brand-new guard failing on its own field name (28 Dec 2026, its first ever run).
+      const rows = Number(sets[day].rows ?? sets[day].total) || 0
       if (rows <= 0) problems.push({ kind, day, why: 'the set has no rows' })
       if (!dates.includes(day)) problems.push({ kind, day, why: 'the set exists but the index does not list the day' })
     }
