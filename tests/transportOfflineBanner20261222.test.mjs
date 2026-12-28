@@ -10,7 +10,7 @@ const src = fs.readFileSync(new URL('../src/components/TransportPrices.jsx', imp
 
 test('the offline line names the day it is showing', () => {
   assert.match(src, /data-testid="transport-index-source"/)
-  assert.match(src, /أوفلاين · بيانات يوم \{day\}/)
+  assert.match(src, /بدون اتصال · بيانات يوم \{day\}/)
   assert.match(src, /أي رقم مقاعد بيتقرا لايف أو مبيظهرش خالص/)
 })
 

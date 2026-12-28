@@ -129,7 +129,7 @@ export default function AdhanPicker({ prefs, onChange, onMessage, lang = 'ar', p
         <button
           type="button"
           onClick={() => play(sound)}
-          aria-label={playing === sound.id ? (en ? `Stop the preview of ${label(sound)}` : `إيقاف معاينة ${label(sound)}`) : (en ? `Listen to ${label(sound)}` : `اسمع ${label(sound)}`)}
+          aria-label={playing === sound.id ? (en ? `Stop the preview of ${label(sound)}` : `وقّف معاينة ${label(sound)}`) : (en ? `Listen to ${label(sound)}` : `اسمع ${label(sound)}`)}
           className="flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"
         >
           {busy === sound.id ? <Loader2 size={13} className="animate-spin" /> : playing === sound.id ? <Square size={12} /> : <Volume2 size={13} />}
@@ -204,7 +204,7 @@ export default function AdhanPicker({ prefs, onChange, onMessage, lang = 'ar', p
       <p className="rounded-2xl bg-paper px-3 py-2.5 text-xs leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
         {en
           ? `The adhan plays from an audio service in the app: it shows in the notification shade and on the lock screen with a stop button. A preview is cut to ${PREVIEW_SECONDS} seconds.`
-          : `الأذان بيشتغل من خدمة صوت في التطبيق، بيبان في شريط الإشعارات وعلى شاشة القفل وفيه زرار إيقاف. المعاينة بتتقص على ${PREVIEW_SECONDS} ثانية.`}
+          : `الأذان بيشتغل من خدمة صوت في التطبيق، وبيظهر في شريط الإشعارات وعلى شاشة القفل، وفيه زرار إيقاف. المعاينة بحد أقصى ${PREVIEW_SECONDS} ثانية.`}
       </p>
     </div>
   )

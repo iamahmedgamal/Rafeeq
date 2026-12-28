@@ -36,7 +36,7 @@ test('receipt-only Pro form sends no transaction-number field and keeps a requir
   assert.match(src, /if \(!receiptData\)/)
   // The size verdict comes after the shrink, not before it: a phone photo is 2-4 MB and has to be accepted.
   assert.match(src, /const data = await compressReceiptImage\(file\)/)
-  assert.match(src, /بعد الضغط الإيصال لسه/)
+  assert.match(src, /بعد الضغط، حجم الإيصال لسه/)
   assert.doesNotMatch(src, /file\.size > 1000000/)
   assert.match(promo, /if \(!cleanReceipt\).*ارفق صورة إيصال أو PDF صالح/)
   assert.doesNotMatch(promo, /اكتب رقم عملية صحيح من الإيصال/)

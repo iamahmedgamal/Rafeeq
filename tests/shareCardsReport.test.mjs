@@ -16,7 +16,7 @@ test('prayer card: only valid times, no personal fields', () => {
 })
 test('prices card: drops incomplete rows, shows as-of and source', () => {
   const s = pricesCardSpec({ rows: [{ label: 'دولار', value: '48.50 ج.م' }, { label: 'ذهب عيار 21', value: '' }, { label: '', value: '1' }], asOf: '5:30 م', source: 'البنك' })
-  assert.equal(s.rows.length, 1); assert.match(s.subtitle, /آخر تحديث 5:30 م/); assert.match(s.subtitle, /المصدر: البنك/)
+  assert.equal(s.rows.length, 1); assert.match(s.subtitle, /آخر تحديث: 5:30 م/); assert.match(s.subtitle, /المصدر: البنك/)
 })
 test('steps card numbers rows', () => {
   const s = stepsCardSpec({ title: 'استخراج بطاقة', steps: ['ا', ' ', 'ب'] })
@@ -42,7 +42,7 @@ test('appPricesCardSpec: fx + gold pound + 24/21/18, in order, units per the app
   const s = appPricesCardSpec({ rates: fx(), gold: { rows: [goldRow('gold-21k', 4520), goldRow('gold-pound', 36160), goldRow('gold-18k', 3874), goldRow('gold-24k', 5166)] } })
   assert.deepEqual(s.rows.map(r => r.label), ['دولار أمريكي', 'يورو', 'الجنيه الدهب (للجنيه)', 'عيار 24 (للجرام)', 'عيار 21 (للجرام)', 'عيار 18 (للجرام)'])
   assert.equal(s.rows[0].value, '48.50 ج.م'); assert.equal(s.rows[2].value, '36,160 ج.م')
-  assert.ok(s.rows.length <= 9); assert.match(s.subtitle, /آي صاغة/); assert.match(s.subtitle, /آخر تحديث 26\/11 4:05 م/)
+  assert.ok(s.rows.length <= 9); assert.match(s.subtitle, /آي صاغة/); assert.match(s.subtitle, /آخر تحديث: 26\/11 4:05 م/)
   assert.equal(s.footnote.length, 2)
 })
 test('appPricesCardSpec: skips missing, non-iSagha, invalid and wrong-unit values; oldest timestamp wins; stale flagged', () => {

@@ -419,7 +419,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         const shownTitle=CATS.includes(d.title)?vt(d.title):d.title
         // Ahmed/Muse approved wording (16 Dec) kept inside the English template, with the English entries Muse
         // approved on 17 Dec: the three date forms and the title go through vt() so both languages render.
-        const msg=off===0?vt('«{title}» بيخلص النهاردة. جدّده قبل ما يقف.',{title:shownTitle}):off===1?vt('«{title}» بيخلص بكرة. جدّده قبل ما يقف.',{title:shownTitle}):vt('«{title}» بيخلص خلال {days} يوم. جدّده قبل ما يقف.',{title:shownTitle,days:off})
+        const msg=off===0?vt('«{title}» صلاحيته بتنتهي النهارده. جدّده قبل ما تنتهي.',{title:shownTitle}):off===1?vt('«{title}» صلاحيته بتنتهي بكرة. جدّده قبل ما تنتهي.',{title:shownTitle}):vt('«{title}» صلاحيته بتنتهي خلال {days} يوم. جدّده قبل ما تنتهي.',{title:shownTitle,days:off})
         const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id-card','جواز السفر':'passport','رخصة القيادة':'driving','رخصة السيارة':'car-license-renewal','شهادة الميلاد':'birth-cert'}
         const serviceId=svcMap[d.cat]||''
         items.push({key:`v_${d.id}_${off}`,at,title:vt('صلاحية مستندك بتخلص'),body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
@@ -439,7 +439,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     setErr('')
     const st=readJSON(ATTEMPTS_KEY,{fails:0,lastFail:0})
     const wait=lockoutRemainingMs(st)
-    if(wait>0){setErr(vt('محاولات خاطئة كتير. استنى {seconds} ثانية وجرّب تاني.',{seconds:Math.ceil(wait/1000)}));return}
+    if(wait>0){setErr(vt('محاولات غلط كتير. استنى {seconds} ثانية وجرّب تاني.',{seconds:Math.ceil(wait/1000)}));return}
     setBusy(true)
     try{
       let k=null,upgraded=false
@@ -827,12 +827,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     </div>
     {keptCopy&&<div className="rounded-2xl border border-line bg-paper p-3 text-start text-xs leading-6 dark:border-night-line dark:bg-night-2">
       <p>{vt('فيه نسخة أقدم من الخزنة لسه محفوظة على التليفون ({date}). مشفّرة بنفس الرقم السري، والحساب ده بس اللي يقدر يفتحها.',{date:arDate(new Date(keptCopy.at),lang)})}</p>
-      <p className="text-slate-500 dark:text-slate-400">{vt('بتتشال لوحدها بعد {days} أيام و{opens} مستندات مفتوحة ({opened} لحد دلوقتي).',{days:keptCopy.needsDays,opens:keptCopy.needsOpens,opened:keptCopy.opened})}</p>
+      <p className="text-slate-500 dark:text-slate-400">{vt('بتتشال لوحدها بعد {days} أيام وفتح {opens} مستندات ({opened} لحد دلوقتي).',{days:keptCopy.needsDays,opens:keptCopy.needsOpens,opened:keptCopy.opened})}</p>
       <button type="button" onClick={async()=>{if(!window.confirm(vt('تمسح النسخة القديمة دلوقتي؟')))return;await dropLegacyCopy(scope);setKeptCopy(null)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold text-red-600 dark:border-night-line"><Trash2 size={14}/>{vt('امسح النسخة القديمة')}</button>
     </div>}
     {cloudNotice&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{vt(cloudNotice)}</div>}
     {staleDocs&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{vt('القايمة ممكن تكون مش محدّثة بعد آخر سينك.')}<button type="button" onClick={()=>{if(key)void reloadDocsWhenFree(key)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line">{vt('حدّث القايمة')}</button></div>}
-    {cloudConflicts>0&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{vt('{count} مستند اتغيّروا على جهاز تاني. التليفون ده محتفظ بنسخته، ومفيش حاجة اتكتب عليها.',{count:cloudConflicts})}</div>}
+    {cloudConflicts>0&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{vt('في {count} مستند اتغيّر على جهاز تاني. التليفون ده محتفظ بنسخته، ومفيش حاجة اتكتب عليها.',{count:cloudConflicts})}</div>}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">{vt('الخزنة المحلية')}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{vt('مشفّرة على التليفون · النسخة السحابية اختيارية وبتفضل مشفّرة')}</p></div>
@@ -858,7 +858,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           </div>
         </details>
         {restoreFile&&<div className="w-full space-y-2 rounded-xl border border-line p-3 text-xs">
-          <p className="break-words">{vt('النسخة: {name}. الاستيراد لخزنة فارغة فقط. اقفل صفحات رفيق القديمة المفتوحة قبل الاستيراد. الملف هيتراجع بالكامل قبل حفظ أي مستند، ومش بيتبعت لأي سيرفر.',{name:restoreFile.name})}</p>
+          <p className="break-words">{vt('النسخة: {name}. الاستيراد متاح لخزنة فاضية بس. اقفل صفحات رفيق القديمة المفتوحة قبل الاستيراد. هنراجع الملف كله قبل حفظ أي مستند، ومش هنرفعه على أي سيرفر.',{name:restoreFile.name})}</p>
           <p>{vt('لو النسخة مشفرة، اكتب رقمها السري الأصلي هنا على جهازك. النسخة غير المشفرة لا تحتاج رقمًا، ولو خزنتك مقفولة بالفعل هتحتفظ بقفلها الحالي. النسخة المشفرة بتستخدم قفل النسخة الأصلي.')}</p>
           <label className="block" htmlFor="vault-backup-pin">{vt('الرقم السري الأصلي للنسخة المشفرة')}</label>
           <input id="vault-backup-pin" aria-label={vt('الرقم السري الأصلي للنسخة')} type="password" autoComplete="off" disabled={restoreBusy} value={restorePin} onChange={e=>setRestorePin(e.target.value)} className="min-w-0 w-full rounded-xl border border-line p-2 dark:bg-night"/>
@@ -884,7 +884,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <div className="space-y-2">
         <details className="rounded-xl border border-dashed border-brand bg-emerald/10 px-4 py-2.5 text-brand-ink">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold">
-            <Plus size={15}/>{imgs.length?vt('إضافة صورة أخرى (تم اختيار {count})',{count:imgs.length}):vt('أضف صورة')}
+            <Plus size={15}/>{imgs.length?vt('ضيف صورة تانية (اتحدد {count})',{count:imgs.length}):vt('أضف صورة')}
           </summary>
           <div className="mt-2 flex flex-wrap gap-2">
             <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-white px-3 font-bold dark:border-night-line dark:bg-night-2">{vt('الكاميرا')}
@@ -916,7 +916,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const list=d.images||[d.front,d.back].filter(Boolean)
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-start justify-between gap-2">
-          <div><p className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{CATS.includes(d.title)?vt(d.title):d.title}</p><p className="text-xs text-slate-500">{vt('{cat} · {count} صورة',{cat:vt(d.cat),count:list.length})}{d.expiry?vt(' · ينتهي {date}',{date:arDate(d.expiry,lang)}):''}</p></div>
+          <div><p className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{CATS.includes(d.title)?vt(d.title):d.title}</p><p className="text-xs text-slate-500">{vt('{cat} · {count} صورة',{cat:vt(d.cat),count:list.length})}{d.expiry?vt(' · بينتهي {date}',{date:arDate(d.expiry,lang)}):''}</p></div>
           <button onClick={async()=>{if(await askConfirm({message:vt('حذف المستند من الجهاز؟'),confirmText:vt('حذف'),danger:true}))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
         {locked&&<div className="space-y-1">

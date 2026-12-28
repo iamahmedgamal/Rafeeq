@@ -24,7 +24,7 @@ const stampOf = row => {
 }
 const personal = (id, title, body, verifiedOn, palette) => ({
   id, title, body, kind: 'personal', source: '', sourceName: 'بياناتك',
-  attribution: `من بياناتك على الجهاز · قراءة ${verifiedOn}`, verifiedOn, palette
+  attribution: `من بياناتك على الجهاز · تاريخ القراءة: ${verifiedOn}`, verifiedOn, palette
 })
 
 // آخر شهر محفوظ في سجل المصاريف: الشهر اللي المستخدم سجّله بنفسه.
@@ -82,7 +82,7 @@ export function tripPapersCard(rows, docHave, today) {
   const list = names.slice(0, 3).join('، ')
   const more = names.length > 3 ? ` و${names.length - 3} كمان` : ''
   const where = services.length === 1 ? `مشوار ${services[0]}` : `${trips.length} مشاوير محفوظة`
-  return personal('me-trip-papers', 'ورق ناقص في مشوارك', `${where}: ناقص ${list}${more}. علّم اللي معاك في «مشاويري» والناقص بيقل.`, on, 'nile')
+  return personal('me-trip-papers', 'ورق ناقص في مشوارك', `${where}: ناقص ${list}${more}. علّم اللي معاك في «مشاويري»، وقايمة الناقص هتقل.`, on, 'nile')
 }
 
 // فواتير آخر شهر سجّله: الكهربا والمياه والغاز من نفس صف السجل اللي له تاريخ. مفيش صف مفيش بطاقة،
@@ -97,7 +97,7 @@ export function billCard(history) {
   if (!parts.length) return null
   const month = clean(row.month) || 'آخر شهر'
   // النقطتين بعد أرقام لاتينية في سطر عربي بيبان بينهم فراغ مهما عزلنا، فبين الشهر والأرقام شرطة.
-  return personal('me-bill-month', 'فواتير آخر شهر سجّلته', `${month} — ${parts.join(' · ')} ج.م من صف سجل حاسبتك.`, on, 'night')
+  return personal('me-bill-month', 'فواتير آخر شهر سجّلته', `${month} — ${parts.join(' · ')} ج.م من بند في سجل حاسبتك.`, on, 'night')
 }
 
 // ورد الختمة: كم يوم علّم إنه خلّص في آخر 7 أيام. الأيام محفوظة بتاريخها، فالحساب منها مش من تخمين.
@@ -111,7 +111,7 @@ export function khatmahCard(done, today) {
   })
   if (!week.length) return null
   const marked = week.length === 1 ? 'يوم واحد' : week.length === 2 ? 'يومين' : String(week.length)
-  return personal('me-khatmah-week', 'ورد الختمة', `علّمت ${marked} من آخر 7 أيام على ورد الختمة.`, from, 'sand')
+  return personal('me-khatmah-week', 'ورد الختمة', `علّمت ورد الختمة في ${marked} من آخر 7 أيام.`, from, 'sand')
 }
 
 export function personalCards(data = {}, today) {

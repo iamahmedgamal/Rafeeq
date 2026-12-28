@@ -153,7 +153,7 @@ export function validNotificationTemplate(key, value) {
   // its own is a quoted one — «{text}» is Muse's final body for the community notices, and the reader sees a
   // quotation rather than a token. Anything else with no words left is still refused.
   const wordsLeft = body.replace(/\{[a-zA-Z0-9_]+\}/g, '').replace(/[\s«»:.,،؛\-]/g, '')
-  if (!wordsLeft && !/^«\{\w+\}»$/.test(body)) return { ok: false, error: `${tpl.label}: النص كله متغيرات، لازم تفضل فيه جملة.` }
+  if (!wordsLeft && !/^«\{\w+\}»$/.test(body)) return { ok: false, error: `${tpl.label}: النص كله متغيرات، لازم يكون فيه جملة مكتوبة.` }
   const known = new Set(Object.keys(tpl.params))
   const unknown = [...templateTokens(title), ...templateTokens(body)].filter(token => !known.has(token))
   if (unknown.length) return { ok: false, error: `${tpl.label}: ${unknown.map(t => `{${t}}`).join(' ')} مش متغير معروف.` }

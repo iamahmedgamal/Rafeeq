@@ -33,7 +33,7 @@ export default function BrandMark({ brand, size = 'h-16 w-28' }) {
       : 'rf-logo-plate'
     : 'border border-line bg-paper dark:border-white/15 dark:bg-white/10'
   const text = hasArtwork ? '' : 'text-slate-600 dark:text-white'
-  return <span style={!paired && logo?.background ? { backgroundColor: logo.background } : undefined} className={`${plate} ${text} flex ${size} max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl p-0.5`} aria-label={hasArtwork ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
+  return <span style={!paired && logo?.background ? { backgroundColor: logo.background } : undefined} className={`${plate} ${text} flex ${size} max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl p-0.5`} aria-label={hasArtwork ? undefined : `اسم ${brand}، مفيش شعار تم مراجعته`}>
     {hasArtwork
       ? <img src={logo.srcLight || logo.src} alt={brandAlt(brand)} className="rf-brand-art max-h-full max-w-full object-contain" loading="lazy" decoding="async"/>
       : <span className="text-center text-base font-extrabold" dir="auto" data-testid="brand-letter-mark">{brandInitials(brand)}</span>}

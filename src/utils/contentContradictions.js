@@ -49,7 +49,7 @@ export function contentContradictions(items = []) {
       const stated = written.map(Number)
       const field = structured.map(value => Number(value.replace(/[^\d.]/g, ''))).filter(Number.isFinite)
       if (field.length && stated.some(value => !field.includes(value))) {
-        issues.push({ code: 'price-text-disagrees', ...id, detail: `النص بيقول ${written.join('، ')} والحقل فيه ${structured.join('، ')}.` })
+        issues.push({ code: 'price-text-disagrees', ...id, detail: `النص فيه ${written.join('، ')}، لكن الحقل فيه ${structured.join('، ')}.` })
       }
     }
 
@@ -57,7 +57,7 @@ export function contentContradictions(items = []) {
     for (const [field, phrases] of Object.entries(ABSENCE)) {
       if (!patch[field] || typeof patch[field] !== 'string') continue
       const claim = phrases.find(pattern => pattern.test(text))
-      if (claim) issues.push({ code: 'claims-missing-but-present', ...id, field, detail: `الصف بيقول إن ${field} مش موجود وهو مكتوب فيه.` })
+      if (claim) issues.push({ code: 'claims-missing-but-present', ...id, field, detail: `الصف بيقول إن ${field} مش موجود، مع إنه مكتوب فيه.` })
     }
 
     // Unknown state that still holds a value.
