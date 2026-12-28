@@ -34,13 +34,18 @@ test('the dates moved into their own note, and that note is gated the same way',
   assert.equal(routePriceDatesNote({ startFrom: 280, priceTravelDate: '2026-12-05' }), '')
 })
 
-test('the prices table states the dates once, and the card that has no such line keeps them under the amount', async () => {
+// 28 Dec, second call from Ahmed through the main agent: no padding beside any number, anywhere. The dates print in
+// exactly one place - the amber day line above the prices table - so neither the table row nor the intercity card may
+// carry them. A surface that wants the dates asks the day line; nothing prints them per row.
+test('the dates print in one place only: no row and no card repeats them', async () => {
   const { readFileSync } = await import('node:fs')
   const table = readFileSync('src/components/TransportPrices.jsx', 'utf8')
   assert.match(table, /\{routePriceLabel\(r\)\}/, 'the table still prints the row amount')
   assert.ok(!table.includes('routePriceDatesNote'), 'the table must not repeat a read date on every row: the amber day line above it carries them')
   const card = readFileSync('src/components/Transit.jsx', 'utf8')
-  assert.match(card, /data-testid="route-start-price-dates"/, 'a card with no day-level line keeps the dates under its amount')
+  assert.ok(!card.includes('routePriceDatesNote'), 'the intercity card must not print the dates under its amount either')
+  assert.ok(!card.includes('route-start-price-dates'), 'the card date line is gone')
+  assert.ok(card.includes("data-testid=\"route-start-price\""), 'the card still prints the amount')
 })
 
 test('no undated price anywhere: shown fares carry a date; undated intercity numbers are gated off in the UI', async () => {
