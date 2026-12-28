@@ -164,6 +164,7 @@ const TEXTS = {
   ai_report_failed: { ar: 'تعذر إرسال الإبلاغ، جرّب بعد شوية.', en: 'The report could not be sent. Try again in a moment.' },
   ai_status_unconfirmed: { ar: 'تعذر تأكيد حالة المساعد. حاول تاني بعد شوية.', en: 'The assistant state could not be confirmed. Try again in a moment.' },
   family_invite_code_failed: { ar: 'تعذر إنشاء كود الدعوة.', en: 'The invite code could not be created.' },
+  not_configured: { ar: 'التحقق من شراء جوجل بلاي مش متظبّط على السيرفر — ناقص مفتاح حساب الخدمة.', en: 'Play purchase verification is not configured on the server: the service-account key is missing.' },
   notify_not_configured: { ar: 'الإرسال متوقف: إعدادات الإشعارات ناقصة على السيرفر.', en: 'Sending is stopped: the notification settings are missing on the server.' },
   notify_tokens_unavailable: { ar: 'تعذر قراءة أجهزة الإشعارات.', en: 'The notification devices could not be read.' },
   // Promo and subscription reads: a screen that cannot read the current state must not look like a refusal.

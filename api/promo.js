@@ -212,11 +212,9 @@ function playServiceAccountOrRefuse(res) {
   const raw = process.env[PLAY_SA_ENV]
   const parsed = (() => { try { return raw ? JSON.parse(raw) : null } catch { return null } })()
   if (parsed && typeof parsed.client_email === 'string' && typeof parsed.private_key === 'string') return parsed
-  res.status(503).json({
-    error: 'التحقق من شراء جوجل بلاي مش متظبّط على السيرفر.',
-    code: 'not_configured',
-    envVar: PLAY_SA_ENV
-  })
+  // A code, not prose: the client owns the wording (tests/serverErrorCodesAreTranslated20261217), and the variable is
+  // named so the screen can say which one is missing instead of "unavailable".
+  res.status(503).json({ error: 'not_configured', code: 'not_configured', envVar: PLAY_SA_ENV })
   return null
 }
 
