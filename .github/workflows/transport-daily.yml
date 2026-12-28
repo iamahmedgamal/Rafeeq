@@ -111,8 +111,34 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Which day this run is for
+        id: dates
+        # D+1 and D in Cairo, from the module the reads themselves use, so a DST edge cannot land the run on the wrong
+        # day. ENR only sells a train that still has seats, so a day read on the day itself has lost every departure
+        # that sold out: every run reads tomorrow.
+        run: |
+          set -euo pipefail
+          node -e "
+          import(process.cwd() + '/scripts/transport-date.mjs').then(m => {
+            const asked = process.env.ASKED_DAY || ''
+            if (asked && !/^\d{4}-\d{2}-\d{2}$/.test(asked)) throw new Error('the date input must be YYYY-MM-DD: ' + asked)
+            const travel = asked || m.cairoTomorrow()
+            const pass = m.cairoTomorrow(new Date(Date.now() - 24 * 60 * 60 * 1000))
+            console.log('travel=' + travel)
+            console.log('pass=' + pass)
+          })
+          " >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+        env:
+          ASKED_DAY: ${{ inputs.date || '' }}
+
       - name: Resume from the last checkpoint
         id: resume
+        # THIS STEP READS `steps.dates.outputs.travel`, so it must come AFTER «Which day this run is for». It did not:
+        # on 28 Dec 2026 it ran first, `travel` was an empty string, the lookup was `buses.sets['']`, and every run
+        # since the resume was written answered `skip not-in-checkpoint` while the checkpoint held the day in full.
+        # Three reads of 2026-12-29 started from zero because of a step order, and the log line looked like a missing
+        # checkpoint rather than a missing day.
         # A read cut at the job's ceiling keeps everything it read on transport-data, and the next run used to start from
         # main and re-read every operator from zero: on 28 Dec 2026 the 2026-12-29 read was still on Go Bus when the
         # 180-minute cap arrived, and the run after it would have spent the same ninety minutes again to reach the same
@@ -162,27 +188,6 @@ jobs:
           set -euo pipefail
           git config user.name "rafeeq transport"
           git config user.email "transport@rafeeq.local"
-
-      - name: Which day this run is for
-        id: dates
-        # D+1 and D in Cairo, from the module the reads themselves use, so a DST edge cannot land the run on the wrong
-        # day. ENR only sells a train that still has seats, so a day read on the day itself has lost every departure
-        # that sold out: every run reads tomorrow.
-        run: |
-          set -euo pipefail
-          node -e "
-          import(process.cwd() + '/scripts/transport-date.mjs').then(m => {
-            const asked = process.env.ASKED_DAY || ''
-            if (asked && !/^\d{4}-\d{2}-\d{2}$/.test(asked)) throw new Error('the date input must be YYYY-MM-DD: ' + asked)
-            const travel = asked || m.cairoTomorrow()
-            const pass = m.cairoTomorrow(new Date(Date.now() - 24 * 60 * 60 * 1000))
-            console.log('travel=' + travel)
-            console.log('pass=' + pass)
-          })
-          " >> "$GITHUB_OUTPUT"
-          cat "$GITHUB_OUTPUT"
-        env:
-          ASKED_DAY: ${{ inputs.date || '' }}
 
       - name: Read the trains for tomorrow
         # Not in a tail pass: the tail is about the bus stations beyond the core, and the trains are read every night
