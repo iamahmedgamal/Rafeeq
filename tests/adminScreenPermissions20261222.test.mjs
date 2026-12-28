@@ -15,7 +15,10 @@ const bundled = read('../src/admin/AdminBundledBusCorrection.jsx')
 // document readers behind it stay null.
 
 test('each checked screen carries its gate in NAV', () => {
-  assert.match(admin, /\['radar','مراجعة البيانات','content',can\(s,'services'\)\]/)
+  // The label moved on 28 Dec 2026: Ahmed asked for names that say what the screen does («الأقسام مثلاً أو الفتح، مش
+  // عارف إيه الكلام ده كله»), so the tab reads «بيانات محتاجة مراجعة». What this test is about is unchanged - radar is
+  // in the content group and its gate is the services permission, not the label it is drawn with.
+  assert.match(admin, /\['radar','بيانات محتاجة مراجعة','content',can\(s,'services'\)\]/)
   assert.match(admin, /\['transit','المواصلات','content',can\(s,'catalog'\)\]/)
   assert.match(admin, /\['ai','المساعد الذكي','control',can\(s,'ai'\)\|\|can\(s,'settings'\)\]/)
 })

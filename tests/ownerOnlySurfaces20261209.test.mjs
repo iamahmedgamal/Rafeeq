@@ -13,7 +13,9 @@ const staff = fs.readFileSync('src/admin/AdminStaff.jsx', 'utf8')
 
 test('the staff tab and screen are shown to the owner and the superadmin, the pair the rules let read the list', () => {
   assert.ok(admin.includes("const top=role==='owner'||role==='superadmin'"), 'top is the owner and the superadmin')
-  assert.match(admin, /\['staff','المشرفون والصلاحيات','(?:people|users)',top\]/, 'staff tab follows that pair')
+  // Renamed 28 Dec 2026 at Ahmed's request (names must say what the screen does); the pair that may see it is what this
+  // asserts, and that is untouched.
+  assert.match(admin, /\['staff','مين بيقدر يدخل وإيه','(?:people|users)',top\]/, 'staff tab follows that pair')
   assert.ok(admin.includes("{tab==='staff'&&top&&<AdminStaff actorRole={role} lang={lang}/>}"), 'staff screen follows that pair')
 })
 

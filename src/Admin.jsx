@@ -982,17 +982,17 @@ function AdminSession({s}){
     ['deletions','طلبات حذف الحساب','today',top],
     ['users','المستخدمون','users',can(s,'outbound')||can(s,'tickets')],
     ['referrals','الدعوات','users',can(s,'analytics')||can(s,'settings')],
-    ['playAnalytics','أداء Google Play','users',role==='owner'],
-    ['msgs','الإشعارات والحملات','users',can(s,'outbound')],
+    ['playAnalytics','أرقام التطبيق على جوجل بلاي','users',role==='owner'],
+    ['msgs','الإشعارات اللي بتتبعت','users',can(s,'outbound')],
     ['notifs','قوالب الرسائل','users',can(s,'settings')],
-    ['staff','المشرفون والصلاحيات','users',top],
+    ['staff','مين بيقدر يدخل وإيه','users',top],
     ['services','الخدمات الحكومية','content',true],
     ['prices','أسعار الخدمات','content',can(s,'services')],
     ['cairoBusFares','أسعار أتوبيس النقل العام','content',can(s,'settings')],
     ['brands','قائمة المقاطعة','content',can(s,'settings')],
     ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
     ['rewards','متجر المكافآت','content',role==='owner'],
-    ['radar','مراجعة البيانات','content',can(s,'services')],
+    ['radar','بيانات محتاجة مراجعة','content',can(s,'services')],
     ['data','إدارة الدليل','content',can(s,'catalog')],
     ['transit','المواصلات','content',can(s,'catalog')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
@@ -1002,19 +1002,19 @@ function AdminSession({s}){
     // Two separate screens with two clear names, no merge and no tab strip: Muse's decision (16 December 2026) is
     // that the fix for «الموقع» drawn twice is two clear names, not one row with tabs inside it.
     ['website','إعدادات الموقع','content',can(s,'settings')],
-    ['cards','بطاقات رفيق','content',can(s,'settings')],
-    ['prayerCard','خلفية كارت الصلاة','content',can(s,'settings')],
+    ['cards','كروت رفيق','content',can(s,'settings')],
+    ['prayerCard','صورة كارت الصلاة','content',can(s,'settings')],
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
-    ['live','تحكم عن بُعد','control',can(s,'settings')],
+    ['live','مفاتيح بتغيّر التطبيق فورًا','control',can(s,'settings')],
     ['set','الإعدادات العامة','control',can(s,'settings')],
     ['ai','المساعد الذكي','control',can(s,'ai')||can(s,'settings')],
-    ['releases','الإصدارات','control',can(s,'settings')],
-    ['packs','تجهيز الباكدجات','control',can(s,'settings')||can(s,'catalog')],
+    ['releases','إصدارات التطبيق','control',can(s,'settings')],
+    ['packs','تجهيز حزم البيانات','control',can(s,'settings')||can(s,'catalog')],
     ['automation','المهام المجدولة','control',can(s,'services')||can(s,'settings')],
     ['hijri','التقويم الهجري','control',can(s,'settings')],
-    ['export','تصدير بيانات العملاء','control',role==='owner'],
+    ['export','تنزيل بيانات العملاء','control',role==='owner'],
     ['entitlements','الباقات والحدود','control',can(s,'settings')],
     ['health','التكاملات والسجل','control',top],
     ['guide','دليل الاستخدام','control',true]
@@ -1027,7 +1027,7 @@ function AdminSession({s}){
   useEffect(()=>{if(!NAV.some(([key])=>key===selectedTab))setTab('home')},[selectedTab,navKeyList]) // eslint-disable-line react-hooks/exhaustive-deps
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
-  const NAV_GROUPS=[['today',at('شغل اليوم')],['users',at('المستخدمون')],['content',at('المحتوى')],['control',at('التحكم')]]
+  const NAV_GROUPS=[['today',at('النهاردة')],['users',at('المستخدمون')],['content',at('المحتوى')],['control',at('إعدادات وضبط')]]
   // Every section has a permanent entry in its group. Three of them (health, entitlements, guide) used to be drawn
   // nowhere and reachable only by search or a link inside another screen, which reads as a missing feature: a control
   // the owner cannot see is a control he does not have. Nothing is hidden here; a screen that should not exist is
