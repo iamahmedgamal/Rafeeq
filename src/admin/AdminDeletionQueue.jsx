@@ -112,11 +112,11 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
   }
   return (
     <div className="space-y-4" dir={adminDir(lang)}>
-      <PageHeader title={at('طلبات حذف الحساب')} subtitle={at('الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد. اللي بيفضل من السجلات المالية بعد التنفيذ: المبلغ والتاريخ والمنتج بس — من غير رقم إيصال ومن غير أي معرّف للحساب.')} actions={<Button onClick={load} disabled={loading||!!busy}>{at(loading?'بيتحمّل…':'تحديث من السيرفر')}</Button>} />
+      <PageHeader title={at('طلبات حذف الحساب')} subtitle={at('الطلب بيتنفّذ في ميعاده بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد. اللي بيفضل من السجلات المالية بعد التنفيذ: المبلغ والتاريخ والمنتج بس — من غير رقم إيصال ومن غير أي معرّف للحساب.')} actions={<Button onClick={load} disabled={loading||!!busy}>{at(loading?'بيتحمّل…':'تحديث من السيرفر')}</Button>} />
       {error && <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-12 text-center"><div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold leading-6 text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-200">{error}</div><Button size="sm" onClick={load} disabled={loading}>{at('حاول تاني')}</Button></div>}
       {rows === null && !error && <Skeleton className="h-32 w-full" />}
       {rows?.length > 0 && <Card title={at('الطلبات حسب الحالة')} subtitle={at('من قراءة السيرفر الحالية')}><BarList items={[...Object.entries(STATE_AR).map(([state, label]) => ({ label: at(label), value: rows.filter(r => r.state === state).length })), { label: at('حالة غير معروفة'), value: rows.filter(r => !STATE_AR[r.state]).length }].filter(r => r.value > 0)} total={rows.length} scaleToTotal /></Card>}
-      {rows?.length === 0 && <Empty title={at('مفيش طلبات حذف مسجلة')} body={at('الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.')} />}
+      {rows?.length === 0 && <Empty title={at('مفيش طلبات حذف مسجلة')} body={at('الطلب بيتنفّذ في ميعاده بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.')} />}
       {namesPending > 0 && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{at('بيتقرأ اسم صاحب الطلب…')}</p>}
       {namesFailed && <p role="alert" className="text-xs font-bold text-amber-800 dark:text-amber-200">{at('أسماء أصحاب الطلبات ما اتقرأتش، فاللي ظاهر «بدون اسم» مش معناه إن الحساب مالوش اسم. حدّث القائمة.')}</p>}
       {rows?.map(r => (
