@@ -1,4 +1,5 @@
 import {parseAdminPoints} from './utils/adminPoints'
+import { previewHashOf } from './utils/notifyPreview.js'
 import ConnectionNotice from './admin/ConnectionNotice'
 import { serverErrorText } from './admin/serverErrorText'
 import AdminSuggestions from './admin/AdminSuggestions'
@@ -1287,7 +1288,7 @@ function AdminSession({s}){
                 return deliverDirectMessage({lang,commit:async()=>{
                   await runTransaction(db,async transaction=>writeDirectMessage({transaction,messageRef,auditRef,message,actor:user.email,timestamp:serverTimestamp()}))
                   if(u360Target.current===message.uid){setU360MsgTitle('');setU360MsgBody('')}
-                },notify:()=>adminApi('/api/notify',{uids:[message.uid],title:'رسالة من رفيق',body:'افتح رفيق لقراءة الرسالة.',idempotencyKey:`dm-${message.uid}-${message.id||message.createdAtMs||Date.now()}`})})
+                },notify:()=>{const push={uids:[message.uid],title:'رسالة من رفيق',body:'افتح رفيق لقراءة الرسالة.'};return adminApi('/api/notify',{...push,previewHash:previewHashOf(push),idempotencyKey:`dm-${message.uid}-${message.id||message.createdAtMs||Date.now()}`})}})
               })}>{at('إرسال')}</Button>
             </div>
           </div>}

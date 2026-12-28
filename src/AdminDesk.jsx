@@ -1,4 +1,5 @@
 import { arDateTime } from './utils/dateFormat.js'
+import { previewHashOf } from './utils/notifyPreview.js'
 import {uniqueTickets} from './admin/ticketCounts.js'
 import {ticketKindLabel} from './utils/ticketLabels.js'
 import {TICKET_THREAD_PAGE,ticketThreadPage,mergeTicketThread} from './admin/ticketThreadPages'
@@ -143,7 +144,8 @@ export default function AdminDesk({onOpenUser,lang='ar'}){
       setDraft('');setReplyReview(null)
       if(!approved.uid)return at('تم حفظ الرد في المحادثة.')
       // Push title/body are customer-facing, so they stay Arabic regardless of dashboard language.
-      const notification=await adminApi('/api/notify',{uids:[approved.uid],title:'رد جديد من فريق رفيق',body:'افتح الدعم الفني لقراءة الرد.',targetTab:'support',idempotencyKey:`reply-${approved.id}`})
+      const push={uids:[approved.uid],title:'رد جديد من فريق رفيق',body:'افتح الدعم الفني لقراءة الرد.',targetTab:'support'}
+      const notification=await adminApi('/api/notify',{...push,previewHash:previewHashOf(push),idempotencyKey:`reply-${approved.id}`})
       return notification.ok&&notification.sent>0?at('تم حفظ الرد وإرسال إشعار.'):at('تم حفظ الرد. إشعار الموبايل ما اتأكدش.')
     })
   }

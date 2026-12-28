@@ -8,6 +8,25 @@ export const config = { maxDuration: 60 }
 
 export const MAX_TITLE = 80
 export const MAX_BODY = 400
+// 28 Dec 2026 (main, on Ahmed's rule): a campaign is a message, not a ping. A body shorter than a sentence is refused,
+// a broadcast must name itself instead of falling back to the app's own name, and every send carries the preview the
+// sender was shown - the hash of exactly what goes out. A notification nobody read first is the one that embarrasses
+// the app on thousands of phones at once.
+export const MIN_BODY = 12
+export function previewHashOf({ title, body, targetTab = '', all = false, uids = [] }) {
+  const targets = all ? 'all' : [...new Set((Array.isArray(uids) ? uids : []).map(String))].sort().join(',')
+  const text = [String(title || ''), String(body || ''), String(targetTab || ''), targets].join('\n')
+  // Small, dependency-free, and the same function on both sides: the client computes it to build the request, the
+  // server recomputes it to prove the request is the one that was previewed. Not a security primitive - a handshake.
+  let h1 = 0x811c9dc5
+  let h2 = 0x01000193
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text.charCodeAt(i)
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0
+    h2 = Math.imul(h2 + c, 0x85ebca6b) >>> 0
+  }
+  return `p${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`
+}
 export const SEND_CONCURRENCY = 25
 export const MAX_BROADCAST_TOKENS = 5000
 export const NOTIFY_TABS = ['home', 'bills', 'vault', 'inbox', 'support', 'community', 'services', 'worship', 'transit', 'abroad']
@@ -145,6 +164,15 @@ export default async function handler(req, res) {
   let sendStarted = false
   try {
     if (!body) return res.status(400).json({ ok: false, sent: 0, reason: 'empty_body', error: 'نص الإشعار فاضي.' })
+    if (body.length < MIN_BODY) return res.status(400).json({ ok: false, sent: 0, reason: 'body_too_short', code: 'body_too_short', error: `نص الإشعار قصير جدًا (الحد الأدنى ${MIN_BODY} حرف). اكتب جملة تقول للناس إيه الجديد.` })
+    // A broadcast names itself. Falling back to «رفيق» made a campaign that says nothing arrive as a message from the
+    // app with no content of its own.
+    if (all && !String(req.body?.title || '').trim()) return res.status(400).json({ ok: false, sent: 0, reason: 'title_required', code: 'title_required', error: 'الحملة لكل الأجهزة لازم يكون ليها عنوان.' })
+    // A broadcast is an explicit choice, not a default: the caller says all AND confirms it.
+    if (all && req.body?.confirmAll !== true) return res.status(400).json({ ok: false, sent: 0, reason: 'broadcast_needs_confirmation', code: 'broadcast_needs_confirmation', error: 'الإرسال لكل الأجهزة لازم يتأكد صراحة (confirmAll).' })
+    // The preview handshake: what goes out has to be what was previewed.
+    const expected = previewHashOf({ title, body, targetTab, all: !!all, uids })
+    if (String(req.body?.previewHash || '') !== expected) return res.status(400).json({ ok: false, sent: 0, reason: 'preview_required', code: 'preview_required', error: 'الإشعار لازم يتعرض في معاينة قبل الإرسال. اعرض المعاينة وابعت نفس العنوان والنص.', previewHash: expected })
     if (!all && (!Array.isArray(uids) || !uids.length)) return res.status(400).json({ ok: false, sent: 0, reason: 'no_targets', error: 'مفيش مستخدمين محددين.' })
 
     const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`

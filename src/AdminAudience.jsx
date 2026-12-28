@@ -1,4 +1,5 @@
 import {CAMPAIGN_HISTORY_PAGE,campaignHistoryPage,mergeCampaignHistory} from './admin/campaignHistory'
+import { MIN_NOTIFY_BODY, previewHashOf } from './utils/notifyPreview.js'
 import { arDateTime } from './utils/dateFormat.js'
 import { toDate, providerOf, DAY } from './admin/analytics'
 import { useMetricClock } from './admin/useMetricClock'
@@ -122,6 +123,10 @@ export default function AdminAudience({ canReadTickets, lang='ar' }){
 
   const planSend=()=>{
     if(!m.body.trim()){setSt(at('اكتب نص الرسالة.'));return}
+    // 28 Dec 2026 (main): a campaign is a message, not a ping. The same floor the server enforces is enforced here, so
+    // the sender sees it before the review instead of getting a refusal after it.
+    if(m.body.trim().length<MIN_NOTIFY_BODY){setSt(at('نص الرسالة قصير جدًا ({min} حرف على الأقل). اكتب جملة تقول للناس إيه الجديد.',{min:MIN_NOTIFY_BODY}));return}
+    if(mode==='all'&&!m.title.trim()){setSt(at('الحملة لكل الأجهزة لازم يكون ليها عنوان.'));return}
     if(mode!=='all'&&audienceError){setSt(at('جمهور قديم محفوظ للمراجعة فقط. أعد قراءة ناجحة قبل الإرسال.'));return}
     if(mode==='all'&&m.push&&pushCountState!=='ready'){setSt(pushCountState==='error'?at('عدد سجلات ربط الإشعارات مش مقروء من الخادم، فمش هنأكد وصول Push. جرّب تحديث الحالة.'):at('استنى ما نقرا عدد سجلات ربط الإشعارات قبل المراجعة.'));return}
     if(audienceBusy){setSt(at('استنى اكتمال قراءة الجمهور قبل المراجعة.'));return}
@@ -159,7 +164,10 @@ export default function AdminAudience({ canReadTickets, lang='ar' }){
           if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
           // The campaign id names each batch, so the server refuses a second send of the same batch: a reload, a second
           // admin, or a retry after a timeout cannot push the same campaign to every device twice.
-          const response=await adminApi('/api/notify',{...batch,title:d.title,body:d.body,targetTab:plan.targetTab,idempotencyKey:`${plan.id}-${index}`})
+          // What goes out is what was reviewed: the server recomputes this hash from the request and refuses a
+          // message that changed after the preview, and a broadcast only leaves with an explicit confirmation.
+          const push={...batch,title:d.title,body:d.body,targetTab:plan.targetTab}
+          const response=await adminApi('/api/notify',{...push,confirmAll:!!plan.all,previewHash:previewHashOf(push),idempotencyKey:`${plan.id}-${index}`})
           if(response.duplicate){repeated=true;continue}
           if(!response.ok||response.skipped){incomplete=true;continue}
           sent+=Number(response.sent)||0

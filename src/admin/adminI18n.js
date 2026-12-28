@@ -52,6 +52,12 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+  // 28 Dec 2026: the campaign floor and the honest deletion wording (main's decisions of the same day).
+  "نص الرسالة قصير جدًا ({min} حرف على الأقل). اكتب جملة تقول للناس إيه الجديد.": "The message is too short ({min} characters at least). Write a sentence that tells people what is new.",
+  "الحملة لكل الأجهزة لازم يكون ليها عنوان.": "A campaign to every device needs a title of its own.",
+  "الطلب بيتنفّذ في ميعاده بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد.": "The request runs on its due date, 7 days after it was recorded. You can cancel before then; there is no early execution and no approval step, because the request itself is the confirmation.",
+  "الطلب بيتنفّذ في ميعاده بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد. اللي بيفضل من السجلات المالية بعد التنفيذ: المبلغ والتاريخ والمنتج بس — من غير رقم إيصال ومن غير أي معرّف للحساب.": "The request runs on its due date, 7 days after it was recorded. You can cancel before then; there is no early execution and no approval step, because the request itself is the confirmation. What stays from the financial records after execution: the amount, the date and the product only - no receipt number and no account identifier.",
+
   'الفلتر على {provider} — {rows} من {loaded} صف محمّل. مفيش حساب بالطريقة دي في اللي اتحمّل لحد دلوقتي.': 'The filter is on {provider} - {rows} of {loaded} loaded rows. No account with that method is in what has been loaded so far.',
   'اعرض كل طرق التسجيل': 'Show every sign-in method',
 
