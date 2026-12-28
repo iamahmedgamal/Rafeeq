@@ -126,14 +126,22 @@ test('the workflow lets a failed train read pass to the buses, and carries its s
   assert.match(gate.slice(0, 400), /--require-trains/, 'and the publish gate is told which day it is judging')
 })
 
-test('a finished train read is committed on its own, before the bus half can throw it away', () => {
+test('a train read that ran out of its own time still keeps what the merge wrote', () => {
+  // 28 Dec 2026, run 52332122203: the read step spent its whole 30 minutes and was killed, so it wrote no set. Its
+  // `conclusion` reads success because of `continue-on-error`; its `outcome` is `failure`. The commit below used to be
+  // conditioned on `steps.trains.outcome == 'success'`, so it skipped in exactly the case it exists for, and the
+  // `missing` marker the merge had just written to the index died with the runner. A retry then inherited a tree whose
+  // train files existed with nothing pointing at them.
   const workflow = readFileSync(path.join(ROOT, '.github/workflows/transport-daily.yml'), 'utf8')
-  const at = workflow.indexOf('- name: Keep the train set even when the bus read fails')
+  const at = workflow.indexOf('- name: Keep the train set whatever the reads did')
   assert.ok(at > -1, 'the train set has its own commit step')
   const step = workflow.slice(at, workflow.indexOf('- name: Count the attempt', at))
-  assert.match(step, /if: always\(\) && steps\.trains\.outcome == 'success'/, 'it is kept when the train read finished')
-  assert.ok(!step.includes('steps.check.outcome'), 'and it does not wait for the gate the failed bus half blocks')
-  assert.match(step, /git add public\/data\/transportPrices\/train/, 'it carries the train set itself')
+  const condition = step.split('\n').find((line) => /^\s*if:/.test(line))
+  assert.equal(condition.trim(), 'if: always()', 'it runs whatever either read reported, because both states are worth keeping')
+  assert.ok(!condition.includes('steps.trains.outcome'), 'a read that failed after writing is not a read to throw away')
+  assert.ok(!condition.includes('steps.check.outcome'), 'and it does not wait for the gate the failed bus half blocks')
+  assert.match(step, /git add public\/data\/transportPrices\/train public\/data\/transport-prices\.index\.json/,
+    'it carries the train files and the index entry the merge wrote, including the missing marker')
   assert.match(step, /refs\/heads\/transport-data/, 'to the checkpoint branch, not to main')
   const busCommit = workflow.indexOf('- name: Commit the snapshot to the transport-data branch')
   assert.ok(at < busCommit, 'it runs before the snapshot commit, which only a green gate reaches')
@@ -146,7 +154,7 @@ test('a checkpoint commit is built on the branch and never force-pushes this run
   // business writing workflows, so every commit that lands on transport-data is built from that branch's own tree.
   const workflow = readFileSync(path.join(ROOT, '.github/workflows/transport-daily.yml'), 'utf8')
   assert.ok(!/git push --force origin HEAD:refs\/heads\/transport-data/.test(workflow), 'no force push of the run tree')
-  for (const anchor of ['- name: Keep the train set even when the bus read fails', '- name: Commit the snapshot to the transport-data branch']) {
+  for (const anchor of ['- name: Keep the train set whatever the reads did', '- name: Commit the snapshot to the transport-data branch']) {
     const at = workflow.indexOf(anchor)
     const step = workflow.slice(at, workflow.indexOf('- name:', at + 10))
     assert.match(step, /git read-tree origin\/transport-data/, `${anchor} starts from the branch's own tree`)

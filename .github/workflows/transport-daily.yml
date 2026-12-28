@@ -294,13 +294,21 @@ jobs:
           node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}" \
             --travel-date "${{ steps.dates.outputs.travel }}"
 
-      - name: Keep the train set even when the bus read fails
+      - name: Keep the train set whatever the reads did
         # The two halves are committed separately (main, 28 Dec 2026: «القطرات والباصات كوميتين منفصلين … اللي نجح
         # بيتحفظ، واللي فشل بيتسجل»). On 28 Dec the trains read finished and the buses then hit a Go Bus refusal, and
         # because the only commit sits behind the snapshot gate the finished train read was thrown away with the failed
         # half. This commit carries the train set and the index entry the merge wrote, and it does not wait for the gate:
-        # it is a checkpoint of a half that succeeded, not a publish.
-        if: always() && steps.trains.outcome == 'success'
+        # it is a checkpoint of a half that was read, not a publish.
+        #
+        # `always()` and nothing else (28 Dec 2026, run 52332122203): the condition here used to be
+        # `steps.trains.outcome == 'success'`, and with `continue-on-error` on the read a train step that ran out of its
+        # own 30 minutes reports `conclusion: success` in the UI while its `outcome` is `failure` - so the one case this
+        # commit exists for, a train half that died mid-read, was the case where it skipped. What the merge wrote is
+        # kept either way: a real set, or the `missing` marker it writes when the read produced none, which the gate
+        # reads by name instead of inferring absence from silence. A retry that merges a set overwrites the marker
+        # (scripts/merge-train-set.mjs), so nothing is stuck. The step no-ops when the tree did not change.
+        if: always()
         run: |
           set -euo pipefail
           # The commit is built ON TOP of the branch, not by force-pushing this run's whole tree: on 28 Dec 2026 that
