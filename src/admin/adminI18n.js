@@ -52,9 +52,11 @@ export function saveAdminLang(lang) {
   try { localStorage.setItem(ADMIN_LANG_KEY, lang === 'en' ? 'en' : 'ar') } catch { /* private mode: choice lasts the session */ }
 }
 export const ADMIN_EN = {
+"إعدادات التطبيق والمفاتيح بتغيّر التطبيق فورًا، مقسّمة على أربع تابات: التطبيق والتحديثات، المظهر والأقسام، الذكاء والأدوات، المجتمع والهاشتاجات.": "App settings and the switches that change the app now, across four tabs: app and updates, appearance and sections, intelligence and tools, community and hashtags.",
   'الجهاز ماردّش': 'The device did not answer',
   'رقم الحساب المستهدف:': 'Target account number:',
   'بصمة الملف': 'File fingerprint',
+  'بصمة الملف لازم تكون 64 حرفاً سداسياً.': 'The file fingerprint must be 64 hex characters.',
   'أقل إصدار مسموح {floor} أعلى من الإصدار المنشور {build}.': 'The lowest allowed build {floor} is above the published build {build}.',
   // 28 Dec 2026: the campaign floor and the honest deletion wording (main's decisions of the same day).
   "نص الرسالة قصير جدًا ({min} حرف على الأقل). اكتب جملة تقول للناس إيه الجديد.": "The message is too short ({min} characters at least). Write a sentence that tells people what is new.",
@@ -533,6 +535,7 @@ export const ADMIN_EN = {
   "قايمة الحسابات المسجلة وبياناتها الأساسية.": "The list of registered accounts and their basic data.",
   "تدوّر وتفلتر، وتشوف تفاصيل الحساب وآخر ظهور.": "Search and filter, and see account details and last activity.",
 "تقارير أداء Google Play المجمّعة: التنزيلات والأجهزة والتقييمات والأعطال والمبيعات والأرباح، حسب البيانات المتاحة.": "Aggregate Google Play performance reports: installs, devices, ratings, crashes, sales and earnings, where available.",
+"تقارير أرقام التطبيق على جوجل بلاي المجمّعة: التنزيلات والأجهزة والتقييمات والأعطال والمبيعات والأرباح، حسب البيانات المتاحة.": "Aggregate Google Play numbers reports: installs, devices, ratings, crashes, sales and earnings, where available.",
   "تختار الفترة وتحدّث التقارير يدويًا أو تستورد CSV من Play Console. البيانات للقراءة فقط، ومفيش بيانات فردية للمستخدمين.": "Choose a date range and refresh reports manually or import a CSV from Play Console. Read-only data; no individual user details.",
     "سجل الدعوات وحالة كل سجل، ونقاط الدعوة.": "The referral log, each record status, and referral points.",
   "تتابع السجل وتظبط نقاط الداعي والمدعو للتسجيلات الجديدة. السجل نفسه للقراءة.": "Follow the log and set inviter and invitee points for new sign-ups. The log itself is read-only.",

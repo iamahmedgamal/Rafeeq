@@ -56,8 +56,8 @@ test('the four card states are explained once, in the guide', () => {
 })
 
 test('the releases line describes the review step and says saving publishes nothing', () => {
-  const start = guideSrc.indexOf("screen: 'الإصدارات'")
-  assert.ok(start > 0, 'the guide has no line for الإصدارات')
+  const start = guideSrc.indexOf("screen: 'إصدارات التطبيق'")
+  assert.ok(start > 0, 'the guide has no line for إصدارات التطبيق')
   const row = guideSrc.slice(start, guideSrc.indexOf("screen: '", start + 10))
   assert.match(row, /مراجعة/, 'the releases line does not mention the review step')
   assert.match(row, /مش بينشر/, 'the releases line does not say that saving publishes nothing')

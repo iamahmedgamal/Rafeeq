@@ -18,7 +18,11 @@ test('«كمّل وردك» prints its number once: the badge, not the line unde
   assert.equal(hub.includes('wirdResumeLabel'), false, 'the card no longer uses the label that repeats the page')
   assert.equal(wirdSurahLabel({ page: 294, surahName: 'الكهف' }), 'سورة الكهف')
   assert.equal(wirdSurahLabel({ page: 294, surahName: 'سورة الكهف' }), 'سورة الكهف', 'the prefix is not doubled')
-  assert.equal(wirdSurahLabel({ page: 294, surahName: '' }), 'تابع من حيث وقفت', 'with no surah the line says what the card is, not the number again')
+  // 28 Dec 2026: the surah is derived from the page now, so a stored name of '' beside a real page no longer means
+  // "unknown" - page 294 IS Al-Kahf, and the label reads it there. The fallback belongs to the case with no page at
+  // all, which the line below still checks.
+  assert.equal(wirdSurahLabel({ page: 294, surahName: '' }), 'سورة الكهف', 'the page names the surah even when nothing was stored')
+  assert.equal(wirdSurahLabel({ page: 0, surahName: 'الكهف' }), '', 'no page, no line')
   assert.equal(wirdSurahLabel(null), '')
   for (const label of [wirdSurahLabel({ page: 294, surahName: 'الكهف' }), wirdSurahLabel({ page: 294, surahName: '' })]) {
     assert.equal(label.includes('294'), false, 'no number on the line: the badge already shows it')
