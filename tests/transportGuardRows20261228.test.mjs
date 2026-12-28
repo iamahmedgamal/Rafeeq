@@ -4,6 +4,7 @@
 // and only a train set carries `rows`. A backstop that fails on its own field name is a backstop nobody can read.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { transportDayGaps, dayRowCount } from '../scripts/check-transport-days.mjs'
 
 const busSet = { total: 996, complete: false, origins: [{ operator: 'Go Bus', origin: 'x' }] }
@@ -33,4 +34,10 @@ test('the summary line counts a bus day from total, so it cannot print 0 for a s
   assert.equal(dayRowCount(trainSet), 19922)
   assert.equal(dayRowCount(null), 0)
   assert.equal(dayRowCount({ total: 0 }), 0)
+})
+
+test('the failure names the days with a gap, not every day it looked at', () => {
+  const source = readFileSync(new URL('../scripts/check-transport-days.mjs', import.meta.url), 'utf8')
+  assert.match(source, /const gapped = \[\.\.\.new Set\(problems\.map\(problem => problem\.day\)\)\]\.sort\(\)/)
+  assert.match(source, /the site is not serving \$\{gapped\.join\(' and '\)\}/)
 })

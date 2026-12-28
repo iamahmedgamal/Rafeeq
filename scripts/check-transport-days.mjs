@@ -75,7 +75,10 @@ if (isMain) {
   })
   console.log(`transport guard · Cairo today ${today} · ${summary.join(' | ')}`)
   if (problems.length) {
-    console.error(`::error::${problems.length} gap(s): the site is not serving ${wanted.join(' and ')}. Nothing was repaired here - run the read and say so.`)
+    // The days it names are the days that have a gap, not every day it looked at: the first run said "the site is not
+    // serving 2026-12-28 and 2026-12-29" while 2026-12-28 was being served with 996 rows over 103 origins.
+    const gapped = [...new Set(problems.map(problem => problem.day))].sort()
+    console.error(`::error::${problems.length} gap(s): the site is not serving ${gapped.join(' and ')}. Nothing was repaired here - run the read and say so.`)
     process.exit(1)
   }
   console.log(`transport guard: ${wanted.join(' and ')} are both served, buses and trains.`)
