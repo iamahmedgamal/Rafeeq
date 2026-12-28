@@ -1,0 +1,83 @@
+// How many times a travel day has been read, and which origins still did not answer.
+//
+// The deadlock this file exists for: a day is only `complete` when every baseline origin has rows. One origin that
+// never answers - Porto South Beach went through two whole reads without a row - keeps the day `complete:false`
+// forever, so the clock keeps calling it owed and re-reads it every tick. A single silent operator would then lock
+// the queue and starve every day behind it, which is worse than a day that arrives late.
+//
+// So each day carries a count. After MAX_ATTEMPTS the day is accepted short: it stays published with
+// `complete:false`, the origins that never answered are written beside it, and the clock stops calling it owed. The
+// app then shows the day with the "short" state instead of showing nothing, and the next day reads normally.
+//
+// The count resets when the baseline itself changes - a new origin in `meta.busesBaseline.origins` means the day has
+// never been read against the full list, so it earns a fresh cycle. That is the only thing that re-opens a day.
+//
+// Run: node scripts/track-read-attempts.mjs --day 2026-12-29 [--write]
+import fs from 'node:fs'
+
+export const MAX_ATTEMPTS = 3
+
+const arg = (name, fallback) => {
+  const i = process.argv.indexOf(name)
+  return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback
+}
+const file = arg('--file', 'public/data/transport-prices.index.json')
+const write = process.argv.includes('--write')
+const keep = Number(arg('--keep', 14))   // how many day entries to keep in the map
+
+const index = JSON.parse(fs.readFileSync(file, 'utf8'))
+const meta = index.meta || (index.meta = {})
+const buses = meta?.sets?.busesByDate || {}
+const baseline = Array.isArray(meta?.busesBaseline?.origins) ? meta.busesBaseline.origins : []
+const day = arg('--day', Object.keys(buses).sort().pop() || '')
+
+if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+  console.log(JSON.stringify({ ok: false, reason: 'no day to track', day }))
+  process.exit(0)
+}
+
+const attempts = (meta.readAttempts && typeof meta.readAttempts === 'object' && !Array.isArray(meta.readAttempts)) ? meta.readAttempts : {}
+const previous = attempts[day] && typeof attempts[day] === 'object' ? attempts[day] : null
+const baselineSize = baseline.length
+
+// A baseline that changed since the last read is a different question, so the day starts a new cycle.
+const reset = previous && Number(previous.baselineSize) !== baselineSize
+const count = reset ? 0 : Number(previous?.attempts || 0)
+
+// Which baseline origins have no rows on that day. A day that is not in the index has answered nothing at all, so
+// every baseline origin is missing - that is the honest reading of "the read did not land".
+const record = buses[day] || null
+const present = new Set((record?.origins || []).map((o) => String(o?.origin || '').trim()).filter(Boolean))
+const missing = baseline.filter((name) => !present.has(String(name).trim()))
+
+const next = {
+  attempts: count + 1,
+  lastAt: new Date().toISOString(),
+  baselineSize,
+  missing: missing.slice(0, 40),
+  missingCount: missing.length,
+  complete: record?.complete === true,
+  rows: Number(record?.rows ?? record?.total ?? 0)
+}
+
+// Keep the map small: the newest days only.
+const ordered = Object.keys(attempts).filter((d) => d !== day).sort().slice(-keep)
+const kept = {}
+for (const d of ordered) kept[d] = attempts[d]
+kept[day] = next
+meta.readAttempts = kept
+
+if (write) fs.writeFileSync(file, JSON.stringify(index, null, 1) + '\n')
+
+console.log(JSON.stringify({
+  day,
+  reset,
+  attempts: next.attempts,
+  maxAttempts: MAX_ATTEMPTS,
+  acceptedShort: next.attempts >= MAX_ATTEMPTS,
+  complete: next.complete,
+  rows: next.rows,
+  missingCount: next.missingCount,
+  missingSample: next.missing.slice(0, 8),
+  written: write
+}))

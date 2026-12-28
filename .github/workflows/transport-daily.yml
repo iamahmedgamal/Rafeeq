@@ -212,11 +212,20 @@ jobs:
           set -euo pipefail
           node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}"
 
+      - name: Count the attempt and name the origins that did not answer
+        # `always()`: a read that died before it merged is still an attempt, and a day that keeps failing has to reach
+        # the cap instead of being retried forever. The count is what stops one silent operator (Porto South Beach went
+        # through two whole reads with no row) from locking the queue: after three attempts the day is accepted short
+        # and the clock moves to the next one.
+        if: always()
+        run: node scripts/track-read-attempts.mjs --day "${{ steps.dates.outputs.travel }}" --write
+
       - name: Record the days that never arrived
         # Before the gate, so the gate checks the file that is actually published. The index drops a day that has
         # passed, which is right, and which also makes "pruned" and "never published" look the same from outside -
         # the reason a screen can show yesterday's prices as if they were today's. This writes the difference into
         # meta.missedDays, where the prune cannot reach it, and only counts a day once it is behind us in Cairo.
+        if: always()
         run: node scripts/mark-missed-days.mjs --write
 
       - name: Check the snapshot before anything is published

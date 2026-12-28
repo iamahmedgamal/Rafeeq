@@ -62,13 +62,16 @@ jobs:
           import { appendFileSync } from "node:fs";
           const FORCE = process.env.FORCE === "true";
           const INDEX = "https://rafeeq-eg.pages.dev/data/transport-prices.index.json";
-          // How far ahead the queue reaches. 1 is the nightly rule: exactly one open day, tomorrow, is owed.
-          // It is 1 and not 3 on purpose, and this is the measurement that has to come first: no read has ever been
-          // made for D+2, so nobody knows whether the operators answer for a day that far out. A read for a day the
-          // source does not publish yet costs ninety minutes and can publish an empty day, which is worse than a
-          // missing one. Raise this to 3 only after one measured read for D+2 returns rows; the queue code below
-          // already handles any horizon, so the change is this number.
-          const HORIZON = Number(process.env.TRANSPORT_HORIZON || 1);
+          // How far ahead the queue reaches, and why it is 3: measured on 28 December 2026, both operators answer
+          // past D+5 with real dated trips (Go Bus 26 trips for 2027-01-02, High Jet 2), so a read for D+2 is not a
+          // ninety-minute walk into an empty day. Three days is the buffer: the machine can be off for two days and
+          // every day still gets read before it becomes today.
+          //
+          // It costs no extra reads in steady state - each day is read once, just earlier - and the extra day of
+          // margin is what makes an outage cost nothing. What it does need is the freshness rule below: a day read
+          // three days early has prices three days old by the time people use it, so tomorrow is always read again
+          // when its own read is older than a night.
+          const HORIZON = Number(process.env.TRANSPORT_HORIZON || 3);
 
           const cairo = (d = new Date()) =>
             new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -99,14 +102,51 @@ jobs:
             const trains = idx?.meta?.sets?.trainsByDate || {};
 
             // The queue. A day is owed when it is not published at all, or published with an unread bus side.
+            //
+            // The cap is what stops one silent operator from locking the queue: a day that has been read MAX_ATTEMPTS
+            // times and is still short is accepted as it stands (published, complete:false, the origins that never
+            // answered recorded beside it by scripts/track-read-attempts.mjs). Without it, a single origin that never
+            // answers keeps the day owed forever and every day behind it waits - Porto South Beach went through two
+            // whole reads without a row.
+            const MAX_ATTEMPTS = 3;
+            const attemptsFor = (day) => Number(idx?.meta?.readAttempts?.[day]?.attempts || 0);
             const owed = [];
+            const acceptedShort = [];
             for (let i = 1; i <= HORIZON; i++) {
               const day = addDays(today, i);
               const bus = buses[day] || null;
               const train = trains[day] || null;
               const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
-              if (!published) { owed.push({ day, why: "not published" }); continue; }
-              if (bus.complete !== true) owed.push({ day, why: "bus side is short" });
+              if (!published) {
+                if (attemptsFor(day) >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: "never published after the cap" }); continue; }
+                owed.push({ day, why: "not published" });
+                continue;
+              }
+              if (bus.complete !== true) {
+                const tried = attemptsFor(day);
+                if (tried >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: `short after ${tried} attempts` }); continue; }
+                owed.push({ day, why: `bus side is short (attempt ${tried + 1} of ${MAX_ATTEMPTS})` });
+                continue;
+              }
+              // Tomorrow is read again even when it is already published and complete: it was read as D+2 or D+3
+              // days ago to fill the buffer, and a fare read three days early is a fare that may have moved. Every
+              // other day keeps the read it has.
+              if (i === 1) {
+                const readAt = Date.parse(bus.readFinishedAt || bus.fetchedAtIso || bus.fetchedAt || "") || 0;
+                const ageHours = readAt ? (Date.now() - readAt) / 3600000 : Infinity;
+                if (ageHours > 20) {
+                  const tried = attemptsFor(day);
+                  if (tried >= MAX_ATTEMPTS) acceptedShort.push({ day, why: `tomorrow's read is ${Math.round(ageHours)}h old and the cap is spent` });
+                  else owed.push({ day, why: `tomorrow's read is ${Math.round(ageHours)}h old` });
+                }
+              }
+            }
+            for (const item of acceptedShort) reasons.push(`${item.day} is accepted short: ${item.why}`);
+            // A day that never published at all is not "accepted short", it is missing, and the app has nothing to
+            // show for it. That one stays red until a person looks, however many attempts it took to get there.
+            if (acceptedShort.some((x) => x.why === "never published after the cap")) {
+              late = true;
+              reasons.push("a day never published and the attempt cap is spent");
             }
 
             // The earliest owed day is the one to read. Nothing is read before 02:30Z: the source has not

@@ -12,10 +12,36 @@ import path from 'node:path'
 const clock = readFileSync('.github/workflows/transport-clock.yml', 'utf8')
 const daily = readFileSync('.github/workflows/transport-daily.yml', 'utf8')
 
-test('the horizon is one day and says why', () => {
-  assert.match(clock, /const HORIZON = Number\(process\.env\.TRANSPORT_HORIZON \|\| 1\)/)
-  assert.ok(!/TRANSPORT_HORIZON \|\| 3/.test(clock), 'the horizon must not default to three days')
-  assert.match(clock, /no read has ever been\s*\n?\s*\/\/ made for D\+2|no read has ever been/, 'the reason must be in the file')
+// 28 Dec, second measurement: Go Bus answered D+1, D+2, D+3 and D+5 with 26 trips each and High Jet with 2, every row
+// dated to the day asked for - so the horizon moved from 1 to 3 on evidence, not on a hunch. Two rules came with it: a
+// day that never completes stops being retried after three attempts, and tomorrow is re-read once its read is 20h old.
+test('the horizon is three days, because the source answered for D+2 and D+3', () => {
+  assert.match(clock, /const HORIZON = Number\(process\.env\.TRANSPORT_HORIZON \|\| 3\)/)
+  assert.match(clock, /Go Bus answered|answered D\+1|D\+5/, 'the measurement that moved it must be in the file')
+})
+
+test('a day that keeps failing is accepted short after three attempts instead of locking the queue', () => {
+  assert.match(clock, /const MAX_ATTEMPTS = 3/)
+  assert.match(clock, /const attemptsFor = \(day\) => Number\(idx\?\.meta\?\.readAttempts\?\.\[day\]\?\.attempts \|\| 0\)/)
+  assert.match(clock, /if \(tried >= MAX_ATTEMPTS\) \{ acceptedShort\.push/)
+  assert.match(clock, /never published after the cap/, 'a day that never published stays red, it is not accepted short')
+})
+
+test("tomorrow is read again once its read is older than twenty hours", () => {
+  assert.match(clock, /if \(i === 1\) \{/)
+  assert.match(clock, /if \(ageHours > 20\)/)
+  assert.match(clock, /tomorrow's read is \$\{Math\.round\(ageHours\)\}h old/)
+})
+
+test('the attempt counter runs on a failed read too, before the gate', () => {
+  const step = daily.indexOf('Count the attempt and name the origins that did not answer')
+  const missed = daily.indexOf('Record the days that never arrived')
+  const gate = daily.indexOf('Check the snapshot before anything is published')
+  assert.ok(step > -1 && missed > step && gate > missed, 'both steps run before the gate, attempts first')
+  assert.match(daily.slice(step, step + 700), /if: always\(\)/)
+  assert.match(daily.slice(step, step + 700), /track-read-attempts\.mjs --day/)
+  assert.match(daily.slice(missed, missed + 900), /mark-missed-days\.mjs --write/)
+  assert.match(daily.slice(missed, missed + 900), /if: always\(\)/)
 })
 
 test('the clock reads the earliest owed day and names it in the dispatch', () => {
