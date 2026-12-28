@@ -33,14 +33,19 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
   // the Ramadan and Dhul-Hijjah windows. A day in the middle of an unannounced month says nothing special.
   if(unresolved&&(isUnsettledBoundary(hijriDateStr)||hDay<=2||hDay>=28))
     return{title:wt("راجع إعلان دار الإفتاء"),detail:wt("بداية الشهر لم تُحسم بعد؛ تأكد من الإعلان قبل ما تقرر الصيام."),kind:'boundary'}
-  if(hMonth===9)return{title:wt("بكرة أول يوم رمضان"),detail:wt("جهّز سحورك، وتقبل الله صيامكم وقيامكم."),kind:'ramadan'}
+  // 28 Dec 2026: this line fired on EVERY day of Ramadan, because the condition was the month and not the day.
+  // The reminder is said the night before, so it belongs to the night whose tomorrow is 1 Ramadan - and nowhere else.
+  // A person opening the site on 14 Ramadan was being told «بكرة أول يوم رمضان».
+  if(hMonth===9&&hDay===1)return{title:wt("بكرة أول يوم رمضان"),detail:wt("جهّز سحورك، وتقبل الله صيامكم وقيامكم."),kind:'ramadan'}
   // Arafah only on a day Egypt's own announcement resolves: a fast on the wrong day is harmless, a fast on
   // Eid is a sin, and an unresolved Dhul-Hijjah day could be either.
   if(hMonth===12&&hDay===9&&!unresolved)return{title:wt("صيام يوم عرفة"),detail:wt("يكفّر سنة قبله وسنة بعده بإذن الله."),kind:'arafah'}
   // Eid days never carry a fasting suggestion: the first two of Shawwal (three while unresolved, since two
   // days of disagreement would otherwise leave a could-be-Eid day uncovered), and 10-13 of Dhul-Hijjah.
   if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay>=1&&(hDay<=2||(unresolved&&hDay<=3))))return null
-  if(hMonth===1&&hDay===10)return{title:wt("صيام يوم عاشوراء"),detail:wt("يكفّر السنة الماضية، ويُستحب صيام الحادي عشر معه."),kind:'ashura'}
+  // «تاسوعاء أو الحادي عشر» was shortened on the site to «الحادي عشر» alone; both are recommended with Ashura, and
+  // dropping one of them is a claim about the Sunnah the page has no business making (main, 28 Dec 2026).
+  if(hMonth===1&&hDay===10)return{title:wt("صيام يوم عاشوراء"),detail:wt("يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه."),kind:'ashura'}
   if(hMonth===1&&hDay===9)return{title:wt("تاسوعاء (وغدًا عاشوراء)"),detail:wt("فرصة لصيام يومي تاسوعاء وعاشوراء."),kind:'ashura'}
   if([13,14,15].includes(hDay))return{title:wt("الأيام البيض (يوم {day} من الشهر الهجري)", {day: (hDay)}),detail:wt("صيام ثلاثة أيام من كل شهر كصيام الدهر."),kind:'white'}
   if(hDay===12)return{title:wt("غدًا بداية الأيام البيض (يوم 13 من الشهر الهجري)"),detail:wt("ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري."),kind:'white'}
@@ -54,6 +59,12 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
 // a person opening the app on a Monday should know the day is a fast without having to remember last night's
 // notice — so the day itself gets its own line here, and only here.
 export function fastingForDay(hijriDateStr='',now=new Date(),timezone,opts={}){
+  // Ramadan first, and about the day the person is living: a day in Ramadan is a fast whatever else falls on it, and
+  // the card used to print «بكرة أول يوم رمضان» on all thirty of them. A day nobody has settled still speaks about the
+  // announcement instead, so that check stays ahead of this one.
+  const ramadanDay=String(hijriDateStr||'').split('-').map(Number)
+  const rDay=ramadanDay[0]||0,rMonth=ramadanDay[1]||0
+  if(rMonth===9&&opts?.unresolved!==true)return{title:rDay===1?wt("أول يوم رمضان"):wt("اليوم {day} من رمضان",{day:rDay}),detail:wt("تقبل الله صيامك وقيامك."),kind:'ramadan',today:true}
   const settled=getFastingReminder(hijriDateStr,now,timezone,opts)
   if(settled)return settled
   // An unresolved day could be Eid: no fast suggestion on a day nobody has settled.
