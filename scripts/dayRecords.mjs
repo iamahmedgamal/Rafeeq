@@ -16,8 +16,8 @@
 // (operator + stop + file), a train day lists `files` (file + station names + sha256). Duplicating the list under the
 // other name would double a 100-entry array inside the index for no reader.
 export const DAY_KEYS = {
-  bus: ['travelDate', 'fetchedAt', 'fetchedAtIso', 'fetchedFrom', 'fetchedTo', 'readStartedAt', 'readFinishedAt', 'complete', 'rows', 'total', 'origins'],
-  train: ['travelDate', 'fetchedAt', 'fetchedAtIso', 'fetchedFrom', 'fetchedTo', 'readStartedAt', 'readFinishedAt', 'complete', 'rows', 'total', 'files'],
+  bus: ['travelDate', 'fetchedAt', 'fetchedAtIso', 'fetchedFrom', 'fetchedTo', 'readStartedAt', 'readFinishedAt', 'assembledAt', 'complete', 'rows', 'total', 'origins'],
+  train: ['travelDate', 'fetchedAt', 'fetchedAtIso', 'fetchedFrom', 'fetchedTo', 'readStartedAt', 'readFinishedAt', 'assembledAt', 'complete', 'rows', 'total', 'files'],
 }
 
 const LIST_KEY = { bus: 'origins', train: 'files' }
@@ -42,6 +42,10 @@ export function canonicalDayRecord(type, day, source = {}) {
     fetchedTo: str(s.fetchedTo),
     readStartedAt: str(s.readStartedAt),
     readFinishedAt: str(s.readFinishedAt),
+    // When the day was put together into the tree, which is NOT when it was read. 28 Dec 2026: the day was assembled
+    // by hand from a checkpoint and the assembly moment was written over `fetchedAt`, so the day advertised itself a
+    // day newer than most of its rows. The two facts are separate fields now, and only the read window is shown.
+    assembledAt: str(s.assembledAt),
     complete: s.complete === true,
     rows,
     total: rows,
@@ -177,6 +181,58 @@ export function openingHeader(day, own = {}) {
     fetchedFrom: own.fetchedFrom || '',
     fetchedTo: own.fetchedTo || '',
   }
+}
+
+// A day's read window is MEASURED from the sources map, never stamped by whoever assembled the day. Each operator's
+// mark carries the instant it actually answered for that day; the oldest and the newest of those instants are the whole
+// truth about the day's age. 28 Dec 2026: a day assembled by hand from a checkpoint carried readStartedAt 27 Dec while
+// 566 of its rows had been read on the 28th, and meta.readStartedAt was null because the run-end step never ran.
+export function dayReadWindow(index, day) {
+  const marks = Object.values((index?.meta?.sources || {})[day] || {})
+    .map(mark => str(mark && mark.at))
+    .filter(at => Number.isFinite(Date.parse(at)))
+    .sort()
+  if (!marks.length) return null
+  return { oldest: marks[0], newest: marks[marks.length - 1], marks }
+}
+
+// The window a day record should carry, written from the sources. `fetchedAt` is the day of the OLDEST read, because a
+// reader asking "how old is this price" is asking about the oldest row on the screen, not about the newest.
+export function applyDayReadWindow(index, day, { assembledAt = '' } = {}) {
+  const win = dayReadWindow(index, day)
+  const set = index?.buses?.sets?.[day]
+  if (!win || !set) return null
+  // `at` on a source mark is when that operator's read STARTED; the finish of the run is the day's own readFinishedAt.
+  // Taking the newest of the two is the only way to keep a measured finish: deriving the window from the starts alone
+  // collapsed 28 December to a single instant, which the snapshot check refuses as a copied timestamp.
+  const previousFinish = Number.isFinite(Date.parse(str(set.readFinishedAt))) ? str(set.readFinishedAt) : ''
+  const newest = previousFinish && previousFinish > win.newest ? previousFinish : win.newest
+  set.readStartedAt = win.oldest
+  set.readFinishedAt = newest
+  set.fetchedAt = win.oldest.slice(0, 10)
+  set.fetchedFrom = win.oldest.slice(0, 10)
+  set.fetchedTo = newest.slice(0, 10)
+  if (assembledAt) set.assembledAt = assembledAt
+  return { ...win, newest }
+}
+
+// Every bus day at once, then the two index-level stamps that are read from them, then both copies of each day.
+export function refreshIndexReadWindows(index, options = {}) {
+  const windows = {}
+  for (const day of Object.keys(index?.buses?.sets || {})) {
+    const win = applyDayReadWindow(index, day, options)
+    if (win) windows[day] = win
+  }
+  const meta = (index.meta = index.meta || {})
+  const oldest = Object.values(windows).map(w => w.oldest).sort()
+  const newest = Object.values(windows).map(w => w.newest).sort()
+  if (oldest.length) {
+    meta.readStartedAt = oldest[0]
+    meta.readFinishedAt = newest[newest.length - 1]
+  }
+  syncDayCopies(index)
+  syncBusOpeningHeader(index)
+  return windows
 }
 
 export function syncBusOpeningHeader(index, today = todayCairo()) {

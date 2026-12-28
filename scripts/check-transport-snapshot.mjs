@@ -76,6 +76,21 @@ if (!existsSync(busDir)) fail(`${DIR}/bus is missing`)
 else {
   for (const [date, set] of Object.entries(busSets)) {
     if (sameInstant(set)) fail(`the bus set for ${date} says it was read from ${set.readStartedAt} to the same instant, so the window is a copied timestamp and not a measured read`)
+    // 28 Dec 2026: a day assembled by hand from a checkpoint carried the assembly moment in `fetchedAt`, a window that
+    // pointed only at the previous day, and null at the index level - three fields, three stories about one day. The
+    // window is measured from the sources map, so the check reads it from there too: the oldest mark is the start, no
+    // mark may sit outside the window, and the read DATE is the day of the oldest read, never the assembly day.
+    const marks = Object.values(index?.meta?.sources?.[date] || {})
+      .map(mark => String((mark && mark.at) || ''))
+      .filter(at => Number.isFinite(Date.parse(at)))
+      .sort()
+    if (marks.length) {
+      if (String(set?.readStartedAt || '') !== marks[0]) fail(`the bus set for ${date} says it was read from ${set?.readStartedAt || '(nothing)'} but its oldest source answered at ${marks[0]}`)
+      const newest = marks[marks.length - 1]
+      if (!(Date.parse(String(set?.readFinishedAt || '')) >= Date.parse(newest))) fail(`the bus set for ${date} says it finished reading at ${set?.readFinishedAt || '(nothing)'}, before its newest source answered at ${newest}`)
+      const readDay = marks[0].slice(0, 10)
+      if (String(set?.fetchedAt || '') !== readDay) fail(`the bus set for ${date} dates its read ${set?.fetchedAt || '(nothing)'} but its oldest source answered on ${readDay}: the read date is the age of the oldest row, not the day the file was assembled`)
+    }
     let setRows = 0
     for (const entry of Array.isArray(set?.origins) ? set.origins : []) {
       const file = String(entry?.file || '')
