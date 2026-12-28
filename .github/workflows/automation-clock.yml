@@ -100,6 +100,11 @@ jobs:
           # going to replace it is not deployed (no Cloudflare token in this repository), so this is the only path that
           # rebuilds the dashboard's numbers, and it must stay a real step that fails loudly when the secret is absent.
           if [ -z "${SNAPSHOT_SECRET:-}" ]; then echo "::error::no SNAPSHOT_SECRET: the dashboard snapshot cannot be rebuilt"; exit 1; fi
+          # GitHub never hands a secret's value or its length back, so a mismatch cannot be told from a stale paste by
+          # looking at the settings page. The length and a short sha256 of the value are safe to print and settle it:
+          # a trailing newline makes the length one more than the value on the server, and two pastes of the same
+          # value share the hash (28 Dec 2026: three runs answered `cron_mismatch` and nothing said why).
+          echo "::notice::SNAPSHOT_SECRET length=${#SNAPSHOT_SECRET} sha256=$(printf %s "$SNAPSHOT_SECRET" | sha256sum | cut -c1-12)"
           code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/st.json -w '%{http_code}' -X POST \
             https://rafeeq-eg.pages.dev/api/account -H 'content-type: application/json' \
             -H "authorization: Bearer $SNAPSHOT_SECRET" -d '{"action":"stats_snapshot"}')
