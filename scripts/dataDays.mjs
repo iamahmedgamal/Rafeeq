@@ -51,6 +51,8 @@ export const MACHINE_KEYS = new Set([
   'start',              // src/utils/hijriEgypt.js:44 - utcOf(row.start) and the gap between months
   'retires',            // src/admin/AdminAI.jsx:297 - ASSISTANT_MODEL_NOTES.retires[m], printed on the model row
   'fileMetadataCreatedAt', // src/utils/cairoPrinted.js - read as a machine date (moved here 26 Dec 2026, the test found the reader)
+  'verifiedOn',         // src/utils/dailyCardRotation.js:95 - arDate(card.verifiedOn) prints the read date on the card
+  'DAILY_CARD_BANK_START', // src/utils/dailyCards.js:72 - ordinal(DAILY_CARD_BANK_START) is the bank's first day
 ])
 
 // A provenance date is a day the data keeps and nothing reads: no file under src, api, server or scripts mentions

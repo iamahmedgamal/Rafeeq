@@ -49,7 +49,7 @@ export const STARTER_CARDS = [
 
 // سقف عدد البطاقات في المستند الواحد. اترفع من 20 لـ200 عشان البطاقة اليومية تفضل تزيد كل يوم من غير ما
 // المستند يتقفل؛ بعد كده الحد الفعلي هو حد مستند فايرستور نفسه (1 ميجابايت)، واختبار السعة بيقيس الحجم.
-export const CARD_TEMPLATE_LIMIT=200
+export const CARD_TEMPLATE_LIMIT=400
 // The bundled deck is frozen in the APK and merged at render time; it is never the published document. The ceiling
 // alone used to keep it out (129 cards against a 20-card cap), and raising the cap took that away, so the deck's own
 // ids are refused here instead: a published document may not carry a single one of them.

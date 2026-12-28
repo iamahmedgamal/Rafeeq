@@ -1,5 +1,6 @@
 import { DAILY_CARD_DECK, DAILY_CARD_ROTATION, dailyRotationEligible } from '../data/dailyCardDeck.js'
-import { pickRotationCard, rotationPool } from './dailyCardRotation.js'
+import { DAILY_CARD_BANK, DAILY_CARD_BANK_START } from '../data/dailyCardBank.js'
+import { PERSONAL_EVERY, pickRotationCard, rotationPool } from './dailyCardRotation.js'
 export { readDailyCardLog, recordDailyCard, dailyCardHistory, DAILY_CARD_LOG_KEY, DAILY_CARD_LOG_LIMIT } from './dailyCardLog.js'
 
 const dayMs=86400000
@@ -58,6 +59,24 @@ const ROTATION_POOL=rotationPool(DAILY_CARD_ROTATION)
 // المستخدم، فبنتعامل معاه كأنه مش موجود ونكمّل بالدورة بدل ما نعرضه.
 const hasCopy=row=>!!row&&String(row.title||'').trim()!==''&&String(row.body||'').trim()!==''
 
+// 28 Dec 2026 (main, on Ahmed's rule that a card changes without an app update): a year of cards, one per day, and the
+// dashboard's copy of it first.
+//
+// The bank is a calendar, not a rotation: day D takes the card at its own place in the bank, so 365 days give 365
+// different cards and the order is the order that was built and verified. The published bank - the dashboard document
+// - is read first and wins whole when it can carry a year; the bundled bank is the fallback, so a device with no
+// dashboard document still shows a different card every day instead of the same twenty-four verses.
+const BANK_START=ordinal(DAILY_CARD_BANK_START)
+const BANK_MIN_DAYS=365
+export function dailyCardBankFor(config){
+  const published=(config?.templates||[]).filter(row=>row.published&&hasCopy(row)&&dailyRotationEligible(row))
+  if(published.length>=BANK_MIN_DAYS)return published
+  return DAILY_CARD_BANK.length>=BANK_MIN_DAYS?DAILY_CARD_BANK:null
+}
+
+// يوم من كل ١٤ يوم لبطاقة المستخدم نفسها (ورق ناقص، مصروف الشهر، هدف قريب)، والباقي للبنك. نفس القاعدة اللي
+// كانت في الدورة، بس محسوبة على مكان اليوم في البنك عشان ما تزحفش ترتيب الأيام.
+
 // آخر سكة: الديك المحمّل نفسه. بطاقة حقيقية بمصدرها وتاريخ قراءتها، ومحسوبة من رقم اليوم، فاليوم بيفضل
 // له بطاقته هو — مش بطاقة عامة بتتكرر ولا شاشة فاضية.
 function dayCardFallback(day){
@@ -76,7 +95,16 @@ export function dailyCardOn(config, day, personal=[]) {
     if(hasCopy(match))return match
   }
   // الاختيار التلقائي لما مفيش تثبيت ساري، أو لما التثبيت ناقص النص. ومهما حصل، اليوم ما بيطلعش فاضي:
-  // الدورة الأول، وبعدها بطاقة اليوم من الديك.
+  // البنك الأول (سنة كاملة، بطاقة مختلفة كل يوم)، وبعدها الدورة، وبعدها بطاقة اليوم من الديك.
+  const bank=dailyCardBankFor(config)
+  if(bank){
+    const offset=index-BANK_START
+    const mine=(personal||[]).filter(Boolean)
+    if(mine.length&&((offset%PERSONAL_EVERY)+PERSONAL_EVERY)%PERSONAL_EVERY===PERSONAL_EVERY-1){
+      return mine[Math.floor(offset/PERSONAL_EVERY)%mine.length]
+    }
+    return bank[((offset%bank.length)+bank.length)%bank.length]
+  }
   return pickRotationCard(day,ROTATION_POOL,personal)||dayCardFallback(day)
 }
 

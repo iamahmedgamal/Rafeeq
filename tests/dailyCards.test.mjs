@@ -3,6 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DAILY_CARD_DECK, DAILY_CARD_ROTATION } from '../src/data/dailyCardDeck.js'
+import { DAILY_CARD_BANK, DAILY_CARD_BANK_START } from '../src/data/dailyCardBank.js'
 import { cairoDay, dailyCardById, dailyCardLibrary, dailyCardOn, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
 import { dailyCardHistory, readDailyCardLog, recordDailyCard } from '../src/utils/dailyCardLog.js'
 import { rotationPool } from '../src/utils/dailyCardRotation.js'
@@ -29,9 +30,18 @@ test('the rotation and the gallery carry only shareable cards, and the fee/paper
     assert.ok(!/^(fee|doc)-/.test(card.id), `${card.id} is a data card and must not rotate`)
     assert.notEqual(card.kind, 'information', `${card.id} is an information card and must not rotate`)
   }
+  // 28 Dec 2026 (main): the daily card is a calendar now, not a rotation - a year of cards, one per day, and the
+  // dashboard's copy of the year first with the bundled bank as the fallback. So the days ahead walk the bank, and a
+  // card from outside the bank never appears.
+  const bank = DAILY_CARD_BANK
+  const bankIds = new Set(bank.map(card => card.id))
   const seen = new Set()
-  for (let i = 0; i < pool.length * 5; i += 1) seen.add(dailyCardOn(null, shift('2026-12-01', i)).id)
-  assert.deepEqual([...seen].sort(), pool.map(card => card.id).sort(), 'كل بطاقة في الدورة بتطلع، ومفيش بطاقة من برة الدورة')
+  for (let i = 0; i < bank.length; i += 1) seen.add(dailyCardOn(null, shift(DAILY_CARD_BANK_START, i)).id)
+  assert.deepEqual([...seen].sort(), [...bankIds].sort(), 'كل بطاقة في البنك بتطلع، ومفيش بطاقة من برة البنك')
+  for (const card of bank) {
+    assert.ok(!/^(fee|doc)-/.test(card.id), `${card.id} is a data card and must not rotate`)
+    assert.notEqual(card.kind, 'information', `${card.id} is an information card and must not rotate`)
+  }
   // 27 Dec 2026 (Ahmed, via main): «كروت الرسوم والأوراق تختفي من المعرض كمان» — the gallery offers verses,
   // duas, advice and hadith only. The fee/paperwork cards stay in the deck as service reference, not as a card
   // to swipe through, so the library is now exactly the rotation.

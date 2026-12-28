@@ -17,8 +17,8 @@ test('a gap inside the year is named, and a day before it is not a gap', () => {
   const trimmed = { ...calendar, days: calendar.days.filter((row) => row.date !== '2027-03-04') }
   const report = cardBankHealth({ calendar: trimmed, hadith, from: '2027-03-01', days: 7 })
   assert.deepEqual(report.missing.map((gap) => gap.date), ['2027-03-04'])
-  const early = cardBankHealth({ calendar, hadith, from: '2026-12-30', days: 4 })
-  assert.deepEqual(early.beforeBank.map((gap) => gap.date), ['2026-12-30', '2026-12-31'])
+  const early = cardBankHealth({ calendar, hadith, from: '2026-12-26', days: 4 })
+  assert.deepEqual(early.beforeBank.map((gap) => gap.date), ['2026-12-26', '2026-12-27'])
   assert.equal(early.covered, 2)
 })
 
