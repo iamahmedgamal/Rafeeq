@@ -9,6 +9,7 @@
 // Every way this can be unable to work is an error, not a warning: a missing or malformed service account, a refusal
 // from the handler, or a request that failed to execute all exit non-zero and fail the run.
 import { createAccountHandler } from '../api/account.js'
+import { createAccountAdminHandler } from '../server/_accountAdminLookup.js'
 
 const fail = (message) => {
   console.error(`::error::${message}`)
@@ -33,6 +34,23 @@ for (const field of ['project_id', 'client_email', 'private_key']) {
 // runs through exactly the code an authenticated cron call runs through.
 const CRON = `actions-${process.pid}-${Date.now()}`
 const handler = createAccountHandler({ serviceAccount: () => sa, cronSecret: () => CRON })
+
+// Proving a deletion end to end needs the same two questions asked before and after: does this account still exist in
+// Auth, and is anything of it left in Firestore. The lookup route answers both with counts and writes its own audit row,
+// so this reuses it instead of reading a database directly. It runs only when a uid is given, and the uid is somebody
+// else's test account - never the owner's.
+const proofUid = String(process.env.DELETION_PROOF_UID || '').trim()
+const lookup = createAccountAdminHandler({ serviceAccount: () => sa, cronSecret: () => CRON })
+async function accountState(uid, when) {
+  let status = 0
+  let payload = null
+  const res = { status(code) { status = code; return res }, json(body) { payload = body; return res }, end() { return res }, setHeader() { return res }, getHeader() { return undefined } }
+  await lookup({ method: 'GET', headers: { authorization: `Bearer ${CRON}` }, query: { action: 'account_admin_lookup', uid } }, res)
+  if (status !== 200) fail(`the account lookup refused (HTTP ${status}) ${when} the run: ${JSON.stringify(payload)}`)
+  console.log(`account ${uid} ${when}: ${JSON.stringify(payload)}`)
+  return payload
+}
+const before = proofUid ? await accountState(proofUid, 'before') : null
 
 let status = 0
 let payload = null
@@ -80,3 +98,13 @@ console.log(`deletion queue state: seen ${seen} · due now ${dueNow} · oldest w
 if (counts.failed > 0) fail(`${counts.failed} deletion request(s) failed and need a person: open the dashboard's deletion queue.`)
 // Work that was due and did not happen is a failure, not a quiet tick. An empty queue is a success and says so above.
 if (dueNow > 0 && counts.executed === 0) fail(`${dueNow} deletion request(s) were due and none was executed: the queue did not advance.`)
+
+// The proof, when a uid is given: the account must be gone from Auth, its Firestore documents must be gone, and the
+// deletion must have its audit row. A 200 from the queue is not proof, which is the whole reason this exists.
+if (proofUid) {
+  const after = await accountState(proofUid, 'after')
+  if (after?.authExists !== false) fail(`the account ${proofUid} still exists in Firebase Auth after the run: the deletion did not happen.`)
+  if (Number(after?.firestoreDocCount) !== 0) fail(`the account ${proofUid} still has ${after?.firestoreDocCount} Firestore document(s) after the run.`)
+  if (!after?.audit?.executed) fail(`the account ${proofUid} has no deletion_executed audit row: the run did not record the deletion.`)
+  console.log(`proof: ${proofUid} went from authExists=${before?.authExists} / docs=${before?.firestoreDocCount} to authExists=${after.authExists} / docs=${after.firestoreDocCount} · deletion_executed=${after.audit.executed}`)
+}

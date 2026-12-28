@@ -25,3 +25,16 @@ test('due work that did not execute fails the run, while an empty queue stays gr
   assert.match(script, /if \(dueNow > 0 && counts\.executed === 0\) fail\(/, 'a due request that did not run must fail the step')
   assert.ok(!/if \(counts\.executed === 0\) fail\(/.test(script), 'an empty queue must not fail the step')
 })
+
+test('the proof asks the lookup route and reads the fields it actually answers with', () => {
+  const proof = readFileSync('scripts/advance-deletions.mjs', 'utf8')
+  const lookup = readFileSync('server/_accountAdminLookup.js', 'utf8')
+  // The route answers {authExists, firestoreDocCount, audit}; a script reading a field the route does not send would
+  // fail every run for the wrong reason, or pass one that deleted nothing.
+  assert.match(lookup, /json\(\{ authExists: exists, firestoreDocCount: \(planned\.names \|\| \[\]\)\.length, audit \}\)/)
+  assert.match(proof, /after\?\.audit\?\.executed/, 'the proof must read the audit flag the route sends')
+  assert.ok(!proof.includes('deletionAudit'), 'no field the route does not send')
+  assert.match(proof, /if \(after\?\.authExists !== false\) fail\(/, 'a surviving Auth user fails the run')
+  assert.match(proof, /if \(Number\(after\?\.firestoreDocCount\) !== 0\) fail\(/, 'leftover Firestore documents fail the run')
+  assert.match(proof, /DELETION_PROOF_UID/, 'the proof only runs for a uid somebody names')
+})
