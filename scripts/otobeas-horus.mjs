@@ -1,0 +1,124 @@
+// Horus rows, read from the Otobeas resale marketplace because Horus publishes no booking API of its own.
+//
+// Horus's own site is a marketing page and its booking happens inside the Otobeas apps (com.otobeas.horus). Otobeas
+// answers a plain public GET with no session, no token and no CSRF:
+//
+//   https://connect.otobeas.com/api/v1/ticket/customer/search?from=<cityId>&to=<cityId>&travelDate=<yyyy-mm-dd>&search_type=
+//
+// Two things here are not negotiable, and both come from measuring Otobeas against Super Jet's own API on 28 Dec 2026:
+//
+// 1. Otobeas is a RESALE MARKETPLACE, not the operator. Every row says so in `source`, and the screen must print it.
+//    A marketplace price is not the company's price even when the two happen to be equal.
+// 2. `details.bus.seats` is the AVAILABLE seat count, not the capacity. Measured: Super Jet's own API reported 32, 38
+//    and 46 seats left on three 29 Dec trips, and Otobeas reported 32, 38 and 46 for the same three. `booked_seats` is
+//    a separate counter (bookings taken through Otobeas) and is 0 on almost every row, so `seats - booked_seats` is
+//    NOT the availability and must never be computed here.
+//
+// A trip is not one departure time: each trip carries its own boarding points, each with its own clock. The trip's
+// top-level `boarding_timeStamp` belongs to the first boarding point, and printing it beside a station the user did not
+// choose is how a person ends up at the wrong stop an hour early. So a row is built per boarding point, with that
+// point's own time.
+//
+// The same trip arrives once per destination sub-route, so the raw list repeats: 52 Super Jet entries on 29 Dec were
+// 15 trips. `trip_key` is the identity, and rows are counted after deduplicating on it.
+
+/** The company Otobeas lists Horus under. Matched by id so a renamed display name cannot silently drop the rows. */
+export const OTOBEAS_HORUS_COMPANY_ID = 56
+
+/** What every Horus row says about where it came from. The screen prints this; it is not an internal note. */
+export const OTOBEAS_SOURCE =
+  'https://connect.otobeas.com/api/v1/ticket/customer/search (Otobeas resale marketplace, not the operator)'
+
+const text = value => (typeof value === 'string' ? value.trim() : '')
+const int = value => (Number.isSafeInteger(value) && value >= 0 ? value : null)
+
+const hhmm = timestamp => {
+  const match = /^\d{4}-\d{2}-\d{2}[ T](\d{2}):(\d{2})/.exec(String(timestamp || ''))
+  return match ? `${match[1]}:${match[2]}` : null
+}
+
+/** The unique trips of one company from a search answer, in the order they first appeared. */
+export function otobeasCompanyTrips (payload, companyId = OTOBEAS_HORUS_COMPANY_ID) {
+  const rows = payload?.data
+  const trips = []
+  for (const block of Array.isArray(rows) ? rows : []) {
+    for (const trip of Array.isArray(block?.trips) ? block.trips : []) {
+      if (trip?.company?.id !== companyId) continue
+      trips.push(trip)
+    }
+  }
+  const seen = new Set()
+  return trips.filter(trip => {
+    const key = text(trip?.trip_key) || text(trip?.trip_mongo_id) || text(trip?.id)
+    if (!key || seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+/**
+ * One row per (boarding point, destination, class) for the given day.
+ *
+ * `readAtIso` is when this script read Otobeas, and `fetchedAtIso` is Otobeas's own `fetched_at`, which is when the
+ * marketplace read the operator. They are kept apart because they can be hours different, and the older one is the
+ * one that says how fresh the price is.
+ */
+export function horusRows (payload, { date, readAtIso = null, sourceUrl = null } = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) return []
+  const groups = new Map()
+  let fetchedAtIso = null
+  for (const trip of otobeasCompanyTrips(payload)) {
+    const destination = text(trip?.to?.city?.city_name)
+    const serviceClass = text(trip?.details?.class?.name) || null
+    const price = Number.isFinite(trip?.price) ? trip.price : null
+    const seats = int(trip?.details?.bus?.seats)
+    const fetched = text(trip?.fetched_at)
+    if (fetched && (!fetchedAtIso || fetched < fetchedAtIso)) fetchedAtIso = fetched
+    if (!destination || price === null) continue
+    for (const stop of Array.isArray(trip?.boarding_list) ? trip.boarding_list : []) {
+      const origin = text(stop?.boarding_point?.name)
+      const time = hhmm(stop?.date?.timestamp)
+      if (!origin || !time) continue
+      const key = `${origin}\u0000${destination}\u0000${serviceClass || ''}`
+      const row = groups.get(key) || {
+        origin,
+        destination,
+        serviceClass,
+        prices: [],
+        times: [],
+        seats: [],
+        trips: new Set()
+      }
+      row.prices.push(price)
+      row.times.push(time)
+      if (seats !== null) row.seats.push(seats)
+      row.trips.add(text(trip?.trip_key) || `${time}-${price}`)
+      groups.set(key, row)
+    }
+  }
+  const slug = value => value.replace(/\s+/g, '')
+  const rows = []
+  for (const row of groups.values()) {
+    const times = [...row.times].sort()
+    rows.push({
+      id: `horus-otobeas-${slug(row.origin)}-${slug(row.destination)}-${slug(row.serviceClass || 'class')}-${date}`,
+      operator: 'Horus',
+      origin: row.origin,
+      destination: row.destination,
+      originAr: row.origin,
+      destinationAr: row.destination,
+      stopsAr: [row.origin, row.destination],
+      serviceClass: row.serviceClass,
+      seatsAvailable: row.seats.length ? Math.max(...row.seats) : null,
+      startFrom: Math.min(...row.prices),
+      departureCount: row.trips.size,
+      earliestDeparture: `${date}T${times[0]}`,
+      priceTravelDate: date,
+      priceFetchedAt: (fetchedAtIso || readAtIso || '').slice(0, 10) || null,
+      priceFetchedAtIso: fetchedAtIso || readAtIso,
+      sourceUrl: sourceUrl || OTOBEAS_SOURCE,
+      source: OTOBEAS_SOURCE
+    })
+  }
+  return rows.sort((a, b) => a.id.localeCompare(b.id))
+}
