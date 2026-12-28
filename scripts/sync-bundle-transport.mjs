@@ -288,6 +288,28 @@ if (RUNNING) {
         : Number(full?.meta?.sets?.trainsByDate?.[date]?.rows) || 0
       const ok = missing === 0 && claim.index === onDisk && claim.index === asPublished
       if (!ok) mismatch += 1
+      // Per operator, not only per day: on 28 Dec 2026 the bundle carried Go Bus at 210 rows while the published index
+      // held 566, and the day totals were the one number anybody compared, so the difference rode along. A person reads
+      // one operator's rows, so the gate compares those.
+      if (mode === 'bus') {
+        const operatorRows = indexLike => {
+          const out = {}
+          for (const o of (indexLike?.buses?.sets?.[date]?.origins || [])) {
+            const key = String(o?.operator || '')
+            out[key] = (out[key] || 0) + (Number(o?.rows) || 0)
+          }
+          return out
+        }
+        const mineOps = operatorRows(published)
+        const publishedOps = operatorRows(full)
+        const diffs = [...new Set([...Object.keys(mineOps), ...Object.keys(publishedOps)])]
+          .filter(key => (mineOps[key] || 0) !== (publishedOps[key] || 0))
+          .map(key => `${key}: bundle ${mineOps[key] || 0}, published ${publishedOps[key] || 0}`)
+        if (diffs.length) {
+          mismatch += 1
+          console.error(`::error::${date} operator rows disagree between the bundle and the published index: ${diffs.join(' | ')}`)
+        }
+      }
       table.push({ kind: mode, date, indexRows: claim.index, fileRows: onDisk, filesMissing: missing, publishedRows: asPublished, complete: claim.complete, ok })
     }
   }
