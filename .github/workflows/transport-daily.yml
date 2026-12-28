@@ -116,14 +116,35 @@ jobs:
         # D+1 and D in Cairo, from the module the reads themselves use, so a DST edge cannot land the run on the wrong
         # day. ENR only sells a train that still has seats, so a day read on the day itself has lost every departure
         # that sold out: every run reads tomorrow.
+        #
+        # Except when a day never finished. The read is always "tomorrow", so a short day was only ever recovered as an
+        # EXTRA day, after tomorrow had been read - and the job's 180 minutes are spent by then. 28 Dec 2026: 2026-12-29
+        # sat at 50 of 103 origins, and the next run would have planned [30, 29] and read 29 second and partially again.
+        # Main's ruling the same evening: «٢٩ كامل أهم من ٣٠ في يومه». So an unnamed day is chosen by
+        # scripts/readPlan.mjs chooseDay(): the newest day older than tomorrow that is not complete, whose read
+        # started, and that still has attempts left. The named `date` input always wins over it.
         run: |
           set -euo pipefail
+          # Best effort: the checkpoint lives on its own branch, and a run with no branch to read falls back to
+          # tomorrow. The resume step fetches it again, and that is the fetch that must not fail.
+          git fetch -q origin transport-data 2>/dev/null || true
           node -e "
-          import(process.cwd() + '/scripts/transport-date.mjs').then(m => {
+          import(process.cwd() + '/scripts/transport-date.mjs').then(async (m) => {
+            const { execFileSync } = await import('node:child_process')
             const asked = process.env.ASKED_DAY || ''
             if (asked && !/^\d{4}-\d{2}-\d{2}$/.test(asked)) throw new Error('the date input must be YYYY-MM-DD: ' + asked)
-            const travel = asked || m.cairoTomorrow()
+            const tomorrow = m.cairoTomorrow()
             const pass = m.cairoTomorrow(new Date(Date.now() - 24 * 60 * 60 * 1000))
+            let travel = asked
+            if (!travel) {
+              const { chooseDay } = await import(process.cwd() + '/scripts/readPlan.mjs')
+              let index = null
+              try {
+                index = JSON.parse(execFileSync('git', ['show', 'origin/transport-data:public/data/transport-prices.index.json'], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 }))
+              } catch { index = null }
+              travel = chooseDay({ tomorrow, index })
+              if (travel !== tomorrow) console.log('::notice::finishing the short day ' + travel + ' before ' + tomorrow)
+            }
             console.log('travel=' + travel)
             console.log('pass=' + pass)
           })
