@@ -341,7 +341,7 @@ jobs:
           # 28 Dec 2026 (main): the read prunes a day that has passed, so a repair for today arrived without
           # yesterday and the check below refused it. The snapshot now keeps every day main publishes before the
           # check runs, and the day this run read is the only one that changes.
-          node scripts/merge-main-days.mjs
+          node scripts/merge-main-days.mjs --day "${{ steps.dates.outputs.travel }}"
           node scripts/gen-transport-set-dates.mjs
           git add public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
           # A publish must never cost a day main already serves. Compare the days, not the bytes: the index is

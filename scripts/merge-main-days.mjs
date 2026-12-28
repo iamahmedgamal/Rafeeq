@@ -14,18 +14,39 @@ import path from 'node:path'
 
 const KINDS = ['buses', 'trains']
 
-/** The merged document: main's days, with every day the snapshot already carries winning over main's copy. */
-export function mergeDays(mainIndex, snapshot) {
+/**
+ * The merged document: main's days, with the day this run read winning over main's copy.
+ *
+ * `readDay` is the day the read was for. Every other day main carries stays exactly as main has it, because the only
+ * day a run may change is the one it read. Without `readDay` the merge only fills days the snapshot is missing, which
+ * is what it did before 28 Dec 2026 - see the note on `restored` below.
+ */
+export function mergeDays(mainIndex, snapshot, { readDay = '' } = {}) {
   const out = JSON.parse(JSON.stringify(snapshot))
   const added = []
+  const restored = []
+  const rowsOf = (set) => Number(set?.rows ?? set?.total) || 0
   for (const kind of KINDS) {
     const mainSets = mainIndex?.[kind]?.sets || {}
     out[kind] = out[kind] || {}
     out[kind].sets = out[kind].sets || {}
     for (const [day, set] of Object.entries(mainSets)) {
-      if (out[kind].sets[day]) continue
-      out[kind].sets[day] = set
-      added.push(`${kind} ${day}`)
+      const ours = out[kind].sets[day]
+      if (!ours) {
+        out[kind].sets[day] = set
+        added.push(`${kind} ${day}`)
+        continue
+      }
+      // 28 Dec 2026: the day was not missing, it was there with nothing in it. The read prunes a day that has passed
+      // and the sync rebuilds the bundle from the day's own files, so 27 came back as an empty record and 28 came back
+      // without the rows a writer had put straight into the index. `added` never fired for either, and the publish was
+      // refused for a day that had lost its rows rather than its key. A day main publishes keeps main's numbers unless
+      // it is the day this run read.
+      if (readDay && day === readDay) continue
+      if (readDay && rowsOf(set) > rowsOf(ours)) {
+        out[kind].sets[day] = set
+        restored.push(`${kind} ${day} (${rowsOf(ours)} -> ${rowsOf(set)})`)
+      }
     }
     const days = Object.keys(out[kind].sets).sort()
     out[kind].dates = days
@@ -41,14 +62,17 @@ export function mergeDays(mainIndex, snapshot) {
       const key = kind === 'buses' ? 'busesByDate' : 'trainsByDate'
       out.meta.sets[key] = out.meta.sets[key] || {}
       for (const [day, entry] of Object.entries(mainMeta)) {
-        if (!out.meta.sets[key][day]) out.meta.sets[key][day] = entry
+        // A restored day brings its record with it: leaving the snapshot's own empty entry in place would say one
+        // thing in the set and another in meta, which is the drift this block exists to stop.
+        const restoredHere = restored.some((line) => line.startsWith(`${kind} ${day} `))
+        if (!out.meta.sets[key][day] || restoredHere) out.meta.sets[key][day] = entry
       }
     }
   }
-  return { index: out, added }
+  return { index: out, added, restored }
 }
 
-export function mergeMainDaysIntoSnapshot({ root, read = readFileSync, write = writeFileSync, git = execFileSync } = {}) {
+export function mergeMainDaysIntoSnapshot({ root, readDay = '', read = readFileSync, write = writeFileSync, git = execFileSync } = {}) {
   const indexPath = path.join(root, 'public/data/transport-prices.index.json')
   let snapshot
   try {
@@ -63,17 +87,22 @@ export function mergeMainDaysIntoSnapshot({ root, read = readFileSync, write = w
     // No origin/main in this checkout: nothing to keep, and saying so is better than failing a read over it.
     return { added: [], skipped: 'origin/main is not fetched in this checkout' }
   }
-  const { index, added } = mergeDays(mainIndex, snapshot)
-  if (!added.length) return { added: [] }
+  const { index, added, restored } = mergeDays(mainIndex, snapshot, { readDay })
+  if (!added.length && !restored.length) return { added: [], restored: [] }
   write(indexPath, JSON.stringify(index, null, 1) + '\n')
-  return { added }
+  return { added, restored }
 }
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href
 if (isMain) {
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
-  const result = mergeMainDaysIntoSnapshot({ root })
+  const at = process.argv.indexOf('--day')
+  const readDay = at > -1 && process.argv[at + 1] ? String(process.argv[at + 1]) : ''
+  const result = mergeMainDaysIntoSnapshot({ root, readDay })
   if (result.skipped) console.log(`::notice::${result.skipped}`)
-  else if (!result.added.length) console.log('every day main publishes is already in the snapshot')
-  else console.log(`kept ${result.added.length} day(s) main publishes: ${result.added.join(', ')}`)
+  else if (!result.added.length && !result.restored.length) console.log('every day main publishes is already in the snapshot')
+  else {
+    if (result.added.length) console.log(`kept ${result.added.length} day(s) main publishes: ${result.added.join(', ')}`)
+    if (result.restored.length) console.log(`restored ${result.restored.length} day(s) that had lost their rows: ${result.restored.join(', ')}`)
+  }
 }

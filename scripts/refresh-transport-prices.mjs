@@ -74,7 +74,7 @@ const commitCheckpoint = () => {
   // 28 Dec 2026 (main): a checkpoint keeps every day main publishes. The read prunes a day that has passed, and the
   // publish step refuses a snapshot that drops one, so without this a repair for today could never be published.
   try {
-    const kept = mergeMainDaysIntoSnapshot({ root })
+    const kept = mergeMainDaysIntoSnapshot({ root, readDay: args.date })
     if (kept.added?.length) console.log(`::notice::checkpoint keeps ${kept.added.length} day(s) main publishes: ${kept.added.join(', ')}`)
   } catch (error) {
     console.error(`::warning::could not keep main's days in the checkpoint: ${String(error?.message || error)}`)
