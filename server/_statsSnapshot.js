@@ -221,11 +221,21 @@ export async function writeStoredSummary(ctx, summary, fetcher = fetch) {
 
 export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getServiceAccount, accessToken = getGoogleAccessToken, staff = requireStaff, now = Date.now, env = () => process.env, listAccounts = listAllAccounts } = {}) {
   async function handleStatsSnapshot(req, res) {
-    if (!secretMatches(req.headers?.authorization, env().SNAPSHOT_SECRET)) {
-      const reason = secretMatchReason(req.headers?.authorization, env().SNAPSHOT_SECRET)
-      console.warn('[cron] snapshot auth refused', { reason, action: 'stats_snapshot' })
+    // Two names can open this endpoint: SNAPSHOT_SECRET, which the GitHub workflow used to carry, and CRON_SECRET,
+    // which the Cloudflare Worker already holds for its other cron route. The snapshot is rebuilt by that Worker on its
+    // own hourly trigger now (main, 28 Dec 2026), so the secret the Worker already has is the one that must work here,
+    // and the GitHub side needs no copy at all. Both comparisons are the same constant-time one, and what is logged is
+    // the NAME that matched, never the value.
+    const auth = req.headers?.authorization
+    const viaSnapshot = secretMatchReason(auth, env().SNAPSHOT_SECRET) === 'ok'
+    const viaCron = !viaSnapshot && secretMatchReason(auth, env().CRON_SECRET) === 'ok'
+    if (!viaSnapshot && !viaCron) {
+      const reason = secretMatchReason(auth, env().SNAPSHOT_SECRET)
+      const cronReason = secretMatchReason(auth, env().CRON_SECRET)
+      console.warn('[cron] snapshot auth refused', { reason, cronReason, action: 'stats_snapshot' })
       return res.status(401).json({ error: 'Unauthorized', code: `cron_${reason}` })
     }
+    console.log('[cron] snapshot auth accepted', { via: viaSnapshot ? 'snapshot_secret' : 'cron_secret', action: 'stats_snapshot' })
     const sa = serviceAccount()
     if (!sa) return res.status(503).json({ error: 'إحصائيات الدخول مش متاحة على الخادم ده.', code: 'stats_snapshot_unavailable' })
     try {

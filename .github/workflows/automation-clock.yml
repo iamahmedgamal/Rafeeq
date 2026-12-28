@@ -8,7 +8,8 @@
 #   data_watchdog   the data audit, which only runs when a build is made
 #   system_health   the settings check, which reports a snapshot from the last build
 #   daily_gold      the daily gold brief
-#   stats_snapshot  the dashboard's summary strip, frozen at whatever the last manual run left there
+#   stats_snapshot  NOT here any more: the dashboard's summary strip is rebuilt by the Cloudflare Worker on its own
+#                   hourly trigger (workers/hijri-watch, cron `0 * * * *`), so it needs no secret on this side.
 #
 # One secret switches the whole file on: CRON_SECRET, which these routes already accept and which the Cloudflare
 # Pages project already holds. Without it every step says so and does nothing - it never reports work it did not do.
@@ -89,17 +90,3 @@ jobs:
       #   daily gold    - needs Firebase messaging. When it comes back it must run here with FCM_SERVICE_ACCOUNT_JSON
       #                   (the secret the deletion step already uses), not with CRON_SECRET.
 
-      - name: Rebuild the dashboard snapshot
-        if: steps.gate.outputs.stats == 'true'
-        env:
-          SNAPSHOT_SECRET: ${{ secrets.SNAPSHOT_SECRET }}
-        run: |
-          set -euo pipefail
-          # SNAPSHOT_SECRET is the secret the existing manual workflow already uses, so this step needs nothing new.
-          if [ -z "${SNAPSHOT_SECRET:-}" ]; then echo "::error::no SNAPSHOT_SECRET: the dashboard snapshot cannot be rebuilt"; exit 1; fi
-          code=$(curl --connect-timeout 15 --max-time 180 -sS -o /tmp/st.json -w '%{http_code}' -X POST \
-            https://rafeeq-eg.pages.dev/api/account -H 'content-type: application/json' \
-            -H "authorization: Bearer $SNAPSHOT_SECRET" -d '{"action":"stats_snapshot"}')
-          cat /tmp/st.json || true; echo "HTTP $code"
-          test "$code" = "200"
-          jq -e '.ok == true and ((.skipped == "recent") or ((.skipped == null) and (.updated | type == "array" and length > 0)))' /tmp/st.json >/dev/null

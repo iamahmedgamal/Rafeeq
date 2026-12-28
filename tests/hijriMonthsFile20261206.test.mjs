@@ -98,7 +98,11 @@ test('the trigger is a Worker cron, not GitHub Actions, and it only asks our own
   assert.ok(worker.includes('/api/account?action=hijri_watch_cron'), 'calls our route')
   const code = worker.split('\n').filter(line => !line.trim().startsWith('//')).join('\n')
   assert.ok(!/dar-alifta/.test(code), 'the Worker never reads the authority itself')
-  assert.ok(/crons = \["\*\/20 15-23 \* \* \*"\]/.test(config), 'twenty minutes across the Cairo night band')
+  // 28 Dec 2026: the same Worker took a second cron, `0 * * * *`, for the dashboard snapshot (main's ruling: the build
+  // lives on Cloudflare next to the numbers, and the night band is the wrong schedule for it). What this test holds is
+  // unchanged - the sighting check is a Worker cron on the twenty-minute night band - so the array is matched with the
+  // night entry in it rather than as the only entry.
+  assert.ok(/crons = \[[^\]]*"\*\/20 15-23 \* \* \*"/.test(config), 'twenty minutes across the Cairo night band')
   assert.ok(worker.includes('result.missed'), 'a missed night fails the run')
   assert.throws(() => readFileSync(new URL('../.github/workflows/hijri-watch.yml', import.meta.url), 'utf8'), 'no Actions workflow')
 })
