@@ -39,3 +39,37 @@ test('the publish step refuses before it pushes', () => {
   assert.ok(check > -1, 'the contiguity check runs in the publish step')
   assert.ok(push === -1 || check < push, 'and before the push')
 })
+
+// The merge that keeps main's days has to bring their chunk files too.
+//
+// 29 Dec 2026, run 52438453400: the checkpoint had pruned 27 and 28 (published days), the publish step put their index
+// entries back from main, and the snapshot re-check refused the publish with 262 problems - every bus-1227-*.json
+// "does not parse" because the file was not in the tree. An index that names files nobody has is worse than a gap.
+import { filesOfDays } from '../scripts/merge-main-days.mjs'
+
+test('the files of a day that came back are named with their paths', () => {
+  const index = {
+    buses: { sets: { '2026-12-27': { origins: [{ file: 'bus-1227-go-bus-01.json' }, { file: 'bus-1227-blue-bus-01.json' }] } } },
+    trains: { sets: { '2026-12-27': { files: [{ name: 'train-1227-01.json' }] } } },
+  }
+  const files = filesOfDays(index, ['buses 2026-12-27', 'trains 2026-12-27'])
+  assert.deepEqual(files, [
+    'public/data/transportPrices/bus/bus-1227-blue-bus-01.json',
+    'public/data/transportPrices/bus/bus-1227-go-bus-01.json',
+    'public/data/transportPrices/train/train-1227-01.json',
+  ])
+})
+
+test('a day the index does not carry names no files', () => {
+  assert.deepEqual(filesOfDays({ buses: { sets: {} } }, ['buses 2026-12-27']), [])
+})
+
+test('the publish step checks those files out of main before the re-check', () => {
+  const yml = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
+  const publish = yml.slice(yml.indexOf('- name: Publish to main'))
+  const merge = publish.indexOf('merge-main-days.mjs')
+  const restore = publish.indexOf('git checkout origin/main --')
+  const recheck = publish.indexOf('check-transport-snapshot.mjs')
+  assert.ok(merge > -1 && restore > merge, 'the files come back right after the merge')
+  assert.ok(recheck === -1 || restore < recheck, 'and before the snapshot is checked again')
+})

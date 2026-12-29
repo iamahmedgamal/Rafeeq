@@ -72,6 +72,27 @@ export function mergeDays(mainIndex, snapshot, { readDay = '' } = {}) {
   return { index: out, added, restored }
 }
 
+/**
+ * The chunk files the named days point at, as repository paths. `buses 2026-12-27` and `trains 2026-12-27` are the
+ * shapes `added`/`restored` use; the file names live on the set itself.
+ */
+export function filesOfDays(index, entries = []) {
+  const out = new Set()
+  for (const entry of entries) {
+    const [kind, day] = String(entry).split(' ')
+    const set = index?.[kind]?.sets?.[day]
+    if (!set) continue
+    for (const origin of Array.isArray(set.origins) ? set.origins : []) {
+      if (origin && origin.file) out.add(`public/data/transportPrices/${kind === 'trains' ? 'train' : 'bus'}/${origin.file}`)
+    }
+    for (const file of Array.isArray(set.files) ? set.files : []) {
+      const name = typeof file === 'string' ? file : file && file.name
+      if (name) out.add(`public/data/transportPrices/${kind === 'trains' ? 'train' : 'bus'}/${name}`)
+    }
+  }
+  return [...out].sort()
+}
+
 export function mergeMainDaysIntoSnapshot({ root, readDay = '', read = readFileSync, write = writeFileSync, git = execFileSync } = {}) {
   const indexPath = path.join(root, 'public/data/transport-prices.index.json')
   let snapshot
@@ -90,7 +111,10 @@ export function mergeMainDaysIntoSnapshot({ root, readDay = '', read = readFileS
   const { index, added, restored } = mergeDays(mainIndex, snapshot, { readDay })
   if (!added.length && !restored.length) return { added: [], restored: [] }
   write(indexPath, JSON.stringify(index, null, 1) + '\n')
-  return { added, restored }
+  // The files those days point at come with them. On 29 Dec 2026 the merge put main's 27 and 28 back into the index
+  // while their chunk files had been pruned from the tree, and the snapshot check refused the publish with 262
+  // problems - an index that names files nobody has is worse than a missing day.
+  return { added, restored, files: filesOfDays(index, [...added, ...restored]) }
 }
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href
@@ -104,5 +128,9 @@ if (isMain) {
   else {
     if (result.added.length) console.log(`kept ${result.added.length} day(s) main publishes: ${result.added.join(', ')}`)
     if (result.restored.length) console.log(`restored ${result.restored.length} day(s) that had lost their rows: ${result.restored.join(', ')}`)
+    if (result.files && result.files.length) {
+      console.log(`::notice::${result.files.length} chunk file(s) belong to those days and come back with them`)
+      writeFileSync('/tmp/keep-files.txt', result.files.join('\n') + '\n')
+    }
   }
 }
