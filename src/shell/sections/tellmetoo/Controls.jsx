@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react'
 import { useAction, useFetched } from './hooks'
-import { Loading, Panel, Problem } from './parts'
+import { Confirm, Loading, Panel, Problem } from './parts'
 import { NoticePlace, placeOf } from './Notices'
-import { THEMES, cairoClock, cairoTime, count, lines, noticeLink } from './words'
+import { THEMES, cairoClock, cairoTime, count, lines, noticeLink, versionName } from './words'
 
 // A feature is flipped at once. Closing sending or sign-ups stops the whole app for people, so that asks first.
 function Switch({ on, title, about, warn, readOnly, save }) {
@@ -106,6 +106,41 @@ function Banner({ now: notice, readOnly, save }) {
   )
 }
 
+// Older versions stop at a screen that asks for the update. Only a version somebody already has can be asked for, or
+// everyone would be locked out with nothing to update to.
+function Update({ desk, settings, readOnly, save }) {
+  const { data, failed, reload } = useFetched(useCallback(() => desk.versions(), [desk]))
+  const [least, setLeast] = useState(settings.minAndroid)
+  const [form, setForm] = useState({ ar: settings.updateText?.ar || '', en: settings.updateText?.en || '' })
+  const { busy, error, run } = useAction()
+  const items = data?.items || []
+  const ar = form.ar.trim()
+  const en = form.en.trim()
+  const same = least === settings.minAndroid && ar === (settings.updateText?.ar || '') && en === (settings.updateText?.en || '')
+  const half = Boolean(ar) !== Boolean(en)
+  const stopped = items.filter(item => item.version < least).reduce((sum, item) => sum + item.people, 0)
+  const put = () => run(() => save({ minAndroid: least, updateText: ar ? { ar, en } : null }), 'اتحفظ')
+  return (
+    <Panel title="تحديث إجباري لأندرويد">
+      <p className="tmt-soft">النسخ الأقدم من اللي تختارها هتقف على شاشة بتطلب التحديث.</p>
+      <Problem retry={reload}>{failed}</Problem>
+      <form className="tmt-form" onSubmit={event => event.preventDefault()}>
+        <label className="tmt-wide">أقل نسخة تشتغل<select value={least} disabled={!data} onChange={event => setLeast(Number(event.target.value))}>
+          <option value={0}>كل النسخ شغالة</option>
+          {least > 0 && !items.some(item => item.version === least) && <option value={least}>{least}</option>}
+          {items.map(item => <option key={item.version} value={item.version}>{versionName(item.version, items)} (عند {count(item.people)})</option>)}
+        </select></label>
+        {data && !items.length && <p className="tmt-wide tmt-soft">لسه محدش داخل من تطبيق أندرويد.</p>}
+        <label className="tmt-wide">الرسالة بالعربي، لو عايز كلام غير الأصلي<input dir="rtl" maxLength={200} value={form.ar} onChange={event => setForm({ ...form, ar: event.target.value })} /></label>
+        <label className="tmt-wide">وبالإنجليزي<input dir="ltr" maxLength={200} value={form.en} onChange={event => setForm({ ...form, en: event.target.value })} /></label>
+        {half && <p className="tmt-wide">اكتبها باللغتين، عشان كل واحد يشوفها بلغته.</p>}
+        <div className="tmt-actions tmt-wide"><Confirm key={`${least}${ar}${en}`} danger label="احفظ" warn={least ? `${count(stopped)} حساب هيقف لحد ما يحدّث. اتأكد إن النسخة الجديدة نزلت للناس.` : 'كل النسخ هتفضل شغالة.'} disabled={busy || readOnly || same || half} onYes={put} /></div>
+        <Problem>{error}</Problem>
+      </form>
+    </Panel>
+  )
+}
+
 function Words({ title, about, words, readOnly, save }) {
   const [text, setText] = useState(words.join('\n'))
   const { busy, error, run } = useAction()
@@ -137,6 +172,10 @@ const FEATURES = [
   ['reactions', 'التفاعل بالإيموجي', 'ضحك وتصفيق وغيره على الردود المنشورة.'],
   ['polls', 'الاستطلاعات', 'سؤال باختيارات أو صور، والتصويت مجهول.'],
   ['support', 'رسايل الدعم', 'الناس تكتبلك من الإعدادات، وترد عليهم من صفحة الدعم.'],
+  ['crashes', 'تقارير الأعطال', 'التطبيق يبعتلك لو وقع، من غير بيانات اليوزر.'],
+  ['gifts', 'الهدايا والعملات', 'لسه بتتعمل. هتفضل مقفولة لحد ما الدفع يتفعّل.'],
+  ['boosts', 'الظهور المدفوع في Explore', 'لسه بيتعمل. هيفضل مقفول لحد ما الدفع يتفعّل.'],
+  ['photoCheck', 'مراجعة الصور', 'برنامج ببلاش بيبص على الصور المنشورة، واللي يشك فيها بتستخبى لحد قرارك.'],
   ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
 ]
 const HABITS = [
@@ -171,12 +210,14 @@ export default function Controls({ desk, readOnly }) {
           <Panel title="حدود">
             <Amount key={`m${settings.maxMessage}`} title="أطول رسالة" about="عدد الحروف في الرسالة الواحدة." value={settings.maxMessage} low={50} high={500} {...shared('maxMessage')} />
             <Amount key={`v${settings.voiceSeconds}`} title="أطول رد صوتي" about="بالثواني." value={settings.voiceSeconds} low={5} high={60} {...shared('voiceSeconds')} />
+            {'handleMin' in settings && <><Amount key={`hm${settings.handleMin}`} title="أقصر لينك" about="للحسابات الجديدة. اللي عنده أقصر بيفضل شغال." value={settings.handleMin} low={3} high={10} {...shared('handleMin')} />
+            <Amount key={`hx${settings.handleMax}`} title="أطول لينك" about="للحسابات الجديدة." value={settings.handleMax} low={12} high={24} {...shared('handleMax')} /></>}
             <Amount key={`d${settings.sendsPerDay}`} title="رسايل الجهاز في اليوم" about="بعدها الجهاز بيستنى لبكرة." value={settings.sendsPerDay} low={5} high={500} {...shared('sendsPerDay')} />
             <Amount key={`s${settings.autoStrikes}`} title="محاولات كلام ممنوع" about="لو جهاز وصل للعدد ده في يوم، بيقف يوم كامل." value={settings.autoStrikes} low={2} high={50} {...shared('autoStrikes')} />
             <Amount key={`r${settings.autoReporters}`} title="ناس بلّغت عن نفس الجهاز" about="لو وصلوا للعدد ده في شهر، بيقف أسبوع." value={settings.autoReporters} low={2} high={50} {...shared('autoReporters')} />
-            <Amount key={`a${settings.minAndroid}`} title="أقل نسخة أندرويد" about="النسخ الأقدم بتطلب تحديث قبل ما تفتح. 0 يعني كله شغال." value={settings.minAndroid} low={0} high={1000000} {...shared('minAndroid')} />
           </Panel>
         </div>
+        {'updateText' in settings && <Update key={`u${settings.minAndroid}${JSON.stringify(settings.updateText)}`} desk={desk} settings={settings} readOnly={readOnly} save={async changes => set(await desk.saveSettings(changes))} />}
         <Both key={`h${JSON.stringify(settings.headline)}`} title="الجملة الرئيسية" about="الكلام الكبير في أول شاشة في الموقع والتطبيق." preview={Poster} max={60} put="انشر الجملة" take="رجّع الأصلية" now={settings.headline} {...shared('headline')} />
         <div className="tmt-stack">
         <Banner key={`n${JSON.stringify(settings.notice)}`} now={settings.notice} {...shared('notice')} />
@@ -184,6 +225,7 @@ export default function Controls({ desk, readOnly }) {
         </div>
         <div className="tmt-stack">
         <Words key={`b${settings.blockWords.join('|')}`} title="كلمات بتمنع الرسالة" about="الرسالة اللي فيها كلمة من دول مش بتتبعت أصلًا. دي زيادة على القايمة الموجودة في السيرفر." words={settings.blockWords} {...shared('blockWords')} />
+        {settings.reservedNames && <Words key={`r${settings.reservedNames.join('|')}`} title="أسامي محدش ياخدها" about="زي اسم شركة أو حد مشهور. أسامي زي official وsupport وtellmetoo واللي شبههم محجوزة لوحدها، وإنت تقدر تدّيها لحد من صفحته." words={settings.reservedNames} {...shared('reservedNames')} />}
         <Words key={`f${settings.filterWords.join('|')}`} title="كلمات محتاجة مراجعة" about="الرسالة بتقف في المراجعة لحد ما تقرر. لو المراجعة مقفولة، بتروح للمتفلتر." words={settings.filterWords} {...shared('filterWords')} />
         </div>
       </div>

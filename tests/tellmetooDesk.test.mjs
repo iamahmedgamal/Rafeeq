@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
-import { appById, mayOpenApp, onlyApp } from '../src/shell/apps.js'
+import { appById, mayKnock, mayOpenApp, onlyApp } from '../src/shell/apps.js'
 import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace, noticeLink, version, cairoClock, cairoTime, pairs, returning } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
@@ -86,6 +86,10 @@ test('TellMeToo’s mailbox opens TellMeToo and nothing else', () => {
   assert.equal(mayOpenApp(appById('tellmetoo'), staff('tellmetoo.app@gmail.com', false)), false)
   assert.equal(mayOpenApp(appById('tellmetoo'), staff('x@example.com')), false)
   assert.equal(onlyApp(staff('x@example.com', true, 'owner')), null)
+  // A moderator is on TellMeToo's own list, so a verified sign-in may ask at that address and at no other.
+  assert.equal(mayKnock(appById('tellmetoo'), staff('x@example.com')), true)
+  assert.equal(mayKnock(appById('tellmetoo'), staff('x@example.com', false)), false)
+  for (const id of ['rafeeq', 'cvlineo', 'readvoxa', 'kaffini']) assert.equal(mayKnock(appById(id), staff('x@example.com')), false)
 })
 
 test('a comparison needs something to compare with, and phones are grouped by the app that opened the link', () => {
@@ -124,4 +128,17 @@ test('people who came back are counted only over weeks that have ended', () => {
   assert.deepEqual(returning(cohorts), [{ week: 0, share: 100 }, { week: 1, share: 40 }])
   assert.deepEqual(returning([{ joined: 5, weeks: [5] }]), [])
   assert.equal(detail('3 > 11, holdFlagged: off, voiceSeconds: 20'), 'من 3 لـ11، قفل مراجعة الشتيمة، ثواني الرد الصوتي بقى 20')
+})
+
+test('new refusals are explained, a picture is sent as it is, and the log says who acted as the app', async () => {
+  const unknown = explain({ code: 'something_new' })
+  for (const code of ['not_allowed', 'owner_only', 'bad_email', 'is_owner', 'bad_parts', 'bad_group', 'no_such_version', 'bad_support', 'closed_already', 'official_exists', 'bad_picture', 'too_large', 'handle_taken', 'bad_link', 'bad_time']) assert.notEqual(explain({ code }), unknown, code)
+  let seen
+  const blob = new Blob(['x'], { type: 'image/jpeg' })
+  await make({ fetcher: async (url, init) => { seen = { url, init }; return new Response('{"ok":true}') } }).setAvatar('u-1', blob)
+  assert.equal(seen.url, 'https://t.example/api/desk/users/u-1/avatar')
+  assert.equal(seen.init.headers['Content-Type'], 'image/jpeg')
+  assert.equal(seen.init.body, blob)
+  assert.equal(detail('ask'), 'سأل')
+  assert.equal(detail('handleMin: 6, reservedNames'), 'أقصر لينك بقى 6، أسامي محجوزة')
 })

@@ -79,6 +79,9 @@ export function useFetched(load) {
   return { ...state, reload, set }
 }
 
+// What the signed-in person may open. The owner may open everything; the server checks again on every call.
+export const May = createContext(() => true)
+
 // The short line at the bottom of the screen that says a change went through.
 export const Say = createContext(() => {})
 

@@ -35,6 +35,19 @@ export const ACTIONS = {
   streak: 'غيّر ستريك',
   poll_close: 'قفل استطلاع',
   poll_remove: 'مسح استطلاع',
+  note_add: 'كتب ملاحظة',
+  note_remove: 'مسح من الملاحظات',
+  user_view: 'فتح صفحة حساب',
+  crash_fixed: 'علّم عطل إنه اتصلح',
+  crash_open: 'رجّع عطل',
+  team_save: 'ضاف أو غيّر مشرف',
+  team_remove: 'شال مشرف',
+  avatar_set: 'غيّر صورة حساب',
+  handle_take: 'سحب لينك من صاحبه',
+  official_make: 'عمل حساب التطبيق',
+  official_act: 'اتصرف باسم التطبيق',
+  pic_keep: 'رجّع صورة بعد المراجعة',
+  pic_remove: 'مسح صورة',
   support_answer: 'رد على رسالة دعم',
   support_close: 'قفل رسالة دعم',
   question_add: 'ضاف أسئلة',
@@ -44,13 +57,14 @@ export const ACTIONS = {
 
 // The log stores short English keys; anything not listed is shown as it is.
 const DETAILS = {
-  ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'التوثيق', plus_until: 'Plus', notice: 'الإعلان', question: 'سؤال اليوم', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
+  ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'العلامة', plus_until: 'Plus', notice: 'الإعلان', question: 'سؤال اليوم', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
   'signups: on': 'فتح التسجيل', 'signups: off': 'قفل التسجيل', 'sending: on': 'فتح الإرسال', 'sending: off': 'قفل الإرسال', 'pictures: on': 'فتح رفع الصور', 'pictures: off': 'قفل رفع الصور',
   refused: 'حاول يبعت كلام ممنوع كذا مرة في يوم', reports: 'كذا حد بلّغ عنه', bio: 'النبذة', named_only: 'الأسئلة بالاسم بس', headline: 'الجملة الرئيسية', themes: 'ألوان الصفحات',
+  updateText: 'رسالة التحديث', acts: 'التصرف باسم التطبيق', reservedNames: 'أسامي محجوزة', sexual: 'عُري', violent: 'عنف', hate: 'كراهية', ask: 'سأل', like: 'لايك', reply: 'رد', follow: 'متابعة', react: 'تفاعل', polls: 'استطلاع', note: 'ملاحظة', warning: 'تنبيه',
   1: 'بقى مقترح', 0: 'رجع عادي', '-1': 'اتخفى',
 }
-const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم', voice: 'الرد بالصوت', streak: 'الستريك', streakAds: 'رجوع الستريك بإعلان', holdFlagged: 'مراجعة الشتيمة', badges: 'الأوسمة', polls: 'الاستطلاعات', support: 'رسايل الدعم', visitors: 'عدد الزوار', invites: 'الدعوات', reactions: 'التفاعل بالإيموجي' }
-const NUMBERS = { minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم', voiceSeconds: 'ثواني الرد الصوتي', streakMaxDays: 'أيام رجوع الستريك', plusFreezes: 'أيام حماية Plus', inviteFreezes: 'أيام حماية الدعوة', invitePlusDays: 'أيام Plus للدعوة' }
+const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم', voice: 'الرد بالصوت', streak: 'الستريك', streakAds: 'رجوع الستريك بإعلان', holdFlagged: 'مراجعة الشتيمة', badges: 'الأوسمة', polls: 'الاستطلاعات', support: 'رسايل الدعم', crashes: 'تقارير الأعطال', photoCheck: 'مراجعة الصور', gifts: 'الهدايا', boosts: 'الظهور المدفوع', visitors: 'عدد الزوار', invites: 'الدعوات', reactions: 'التفاعل بالإيموجي' }
+const NUMBERS = { minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم', voiceSeconds: 'ثواني الرد الصوتي', streakMaxDays: 'أيام رجوع الستريك', plusFreezes: 'أيام حماية Plus', inviteFreezes: 'أيام حماية الدعوة', invitePlusDays: 'أيام Plus للدعوة', handleMin: 'أقصر لينك', handleMax: 'أطول لينك' }
 const spoken = part => {
   const [, from, to] = part.match(/^(\d+) > (\d+)$/) || []
   if (to) return `من ${from} لـ${to}`
@@ -60,6 +74,25 @@ const spoken = part => {
   return NUMBERS[key] ? `${NUMBERS[key]} بقى ${value}` : part
 }
 export const detail = text => text.split(', ').map(spoken).join('، ')
+
+// What a moderator can be given, in the server's names.
+export const PARTS = {
+  numbers: ['الأرقام', 'الرئيسية والأرقام والاستخدام.'],
+  people: ['الناس', 'يشوف الحسابات وبياناتها، ويعدّلها ويوقفها.'],
+  content: ['المحتوى', 'الردود المنشورة والاستطلاعات وبنك الأسئلة.'],
+  safety: ['الأمان', 'البلاغات والمراجعة والمحظورين. بيشوف كلام الرسايل المبلّغ عنها.'],
+  support: ['الدعم', 'يرد على رسايل الناس.'],
+  notices: ['الإشعارات', 'يبعت إشعارات للناس.'],
+  app: ['التحكم', 'يفتح ويقفل المميزات، ويشوف الأعطال.'],
+}
+
+// Groups a notification can go to, in the server's names.
+export const CROWDS = {
+  away7: 'غايبين من أسبوع', away30: 'غايبين من شهر', new: 'سجّلوا آخر أسبوع', unanswered: 'عندهم رسايل ما ردوش عليها', silent: 'لسه ما وصلهمش رسايل',
+  android: 'على تطبيق أندرويد', plus: 'مشتركين Plus', free: 'من غير Plus',
+}
+
+export const versionName = (code, names) => names.find(item => item.version === code)?.name || String(code)
 
 export const THEMES = { yellow: ['أصفر', '#ffc815'], red: ['أحمر', '#ff6b4a'], green: ['أخضر', '#2dbe7e'], blue: ['أزرق', '#7db2ff'], pink: ['بمبي', '#ff9dc5'] }
 

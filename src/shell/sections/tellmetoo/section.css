@@ -180,6 +180,31 @@
 .tmt-write label{font-weight:600}
 .tmt-write label textarea{margin-top:4px;font-weight:400}
 
+/* Crashes, moderators, log filters */
+.tmt-crash{padding:14px 0;border-bottom:1px solid var(--rule)}
+.tmt-crash:last-child{border:0}
+.tmt-crash>p{overflow-wrap:anywhere}
+.tmt-crash footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:4px;font-size:13.5px;color:var(--soft)}
+.tmt-crash summary{width:fit-content;margin-top:6px;font-size:13.5px;cursor:pointer}
+.tmt-crash pre{max-height:260px;margin-top:8px;padding:12px;background:var(--ground);border-radius:6px;font-size:12.5px;line-height:1.6;text-align:left;overflow:auto}
+.tmt-parts{display:grid;gap:12px;margin:0;padding:0;border:0}
+.tmt-parts legend{margin-bottom:10px;font-weight:600}
+.tmt-parts small{display:block;font-size:13px;color:var(--soft)}
+.tmt-filters{justify-content:flex-start;gap:10px 22px}
+
+/* Pictures waiting for a look: covered until someone asks to see one */
+.tmt-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-items:start;gap:16px}
+.tmt-hidden{margin-block:12px;background:var(--ground);border-radius:8px}
+.tmt-hidden summary{padding:12px 14px;font-weight:600;cursor:pointer}
+.tmt-hidden img{display:block;width:100%;max-height:380px;object-fit:contain}
+.tmt .tmt-mark[data-kind=official]{background:var(--ink);color:var(--y)}
+.tmt-form label select{display:block;width:100%;margin-top:4px;font-weight:400}
+.tmt-file{position:relative;padding:9px 18px;border:1px solid var(--ink);border-radius:6px;font-weight:600;cursor:pointer}
+.tmt-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tmt-file:focus-within{outline:3px solid var(--y);outline-offset:2px}
+.tmt-file[aria-disabled]{opacity:.45}
+.tmt :is(.tmt-check,.tmt-choice) small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+
 /* Polls */
 .tmt-polls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
 .tmt-votes{display:grid;gap:8px;margin-block:12px 10px!important}
@@ -271,6 +296,7 @@ li .tmt-text{font-size:16px!important}
 .tmt-form label :is(input,textarea){margin-top:4px;font-weight:400}
 .tmt-form :is(.tmt-wide,.tmt-error){grid-column:1/-1}
 .tmt .tmt-check{display:flex;align-items:center;gap:10px;font-weight:400}
+.tmt :is(.tmt-check,.tmt-choice) input{flex:none}
 .tmt .tmt-check input{width:19px;height:19px;margin:0;accent-color:var(--ink)}
 .tmt .tmt-gap{margin-top:20px}
 .tmt p+.tmt-actions{margin-top:8px}

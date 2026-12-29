@@ -52,6 +52,11 @@ function runsApp(app, staff) {
 // Someone who is only an app's admin has nothing at the root, so every address brings them to their app.
 export const onlyApp = staff => (staff?.role ? null : SHELL_APPS.find(app => runsApp(app, staff)) || null)
 
+// An app whose own server keeps its list of moderators and refuses everyone else on every call. Any verified sign-in may
+// knock at its address; the section itself says when the server said no. It never shows in the rail for them.
+const KEEPS_ITS_LIST = ['tellmetoo']
+export const mayKnock = (app, staff) => Boolean(app) && KEEPS_ITS_LIST.includes(app.id) && staff?.user?.emailVerified === true
+
 export function mayOpenApp(app, staff) {
   if (!app || !staff) return false
   if (runsApp(app, staff)) return true

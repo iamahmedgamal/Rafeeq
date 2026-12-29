@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { useAction } from './hooks'
 import { ago, count } from './words'
 
+// The app's own mark, as it is drawn on the site.
+export const Logo = () => <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 10H70L88 28V72H46L26 91V72H12Z" /><path d="M70 10V28H88Z" fill="#fff" /><path d="M40.5 31a9.8 9.8 0 1 1 13.8 8.9c-3 1.5-4.3 3.2-4.3 6.4v1.6" fill="none" stroke="#ffc815" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="50" cy="58.5" r="4.6" fill="#ffc815" /></svg>
+
 export const Loading = () => <div className="tmt-loading" role="status" aria-label="بيحمّل"><i /><i /><i /></div>
 
 // A suspended account's picture stops being served, and an old report can point at one that was taken down.
@@ -19,6 +22,8 @@ export const Face = ({ user, big }) => <span className="tmt-mini" data-big={big 
 export const Marks = ({ user }) => (
   <>
     {user.verified && <i className="tmt-mark" data-kind="verified">موثّق</i>}
+    {user.official && <i className="tmt-mark" data-kind="official">حساب التطبيق</i>}
+    {user.staff && <i className="tmt-mark" data-kind="official">من الفريق</i>}
     {user.plus && <i className="tmt-mark" data-kind="plus">Plus</i>}
     {user.status === 'suspended' && <i className="tmt-mark" data-kind="stopped">موقوف</i>}
     {user.explore === 1 && <i className="tmt-mark">مقترح</i>}
@@ -40,14 +45,18 @@ export const Panel = ({ title, more, wide, children }) => <section className="tm
 export function Answer({ item, desk, readOnly, onOpen, onGone }) {
   const { busy, error, run } = useAction()
   const take = async () => { if (await run(() => desk.unpublish(item.id), 'الرد اتشال من الصفحة')) onGone() }
+  const [bare, setBare] = useState(false)
+  // An answer that was only a picture leaves the page with it.
+  const strip = async () => { const done = await run(() => desk.dropPicture(item.id), 'الصورة اتمسحت'); if (done?.gone) onGone(); else if (done) setBare(true) }
   return (
     <li className="tmt-answer">
       {item.by && <button type="button" className="tmt-by-line" onClick={() => onOpen(item.by.id)}><Face user={item.by} /><Name user={item.by} /><Marks user={item.by} /></button>}
       <p className="tmt-asked" dir="auto">{item.text}</p>
       {item.reply && <p className="tmt-replied" dir="auto">{item.reply}</p>}
-      <Picture className="tmt-shot" src={item.pic} alt="الصورة اللي رد بيها" />
+      <Picture className="tmt-shot" src={bare ? null : item.pic} alt="الصورة اللي رد بيها" />
       {item.voice && <audio className="tmt-voice" controls preload="none" src={item.voice} aria-label={`رد صوتي، ${count(item.secs)} ثانية`} />}
       <footer><span>لايكات: {count(item.likes)}</span><span>{ago(item.at)}</span>
+        {onGone && item.pic && !bare && <Confirm plain label="امسح الصورة" warn="الصورة هتتمسح نهائي، والكلام هيفضل مكانه." disabled={busy || readOnly} onYes={strip} />}
         {onGone && <Confirm plain label="شيله من الصفحة" warn="هيختفي من صفحته قدام الناس، وهيفضل موجود عنده في رسايله." disabled={busy || readOnly} onYes={take} />}
       </footer>
       <Problem>{error}</Problem>

@@ -92,7 +92,7 @@ export default function Reports({ desk, origin, readOnly, summary, onClosed, onU
   }, [desk, status]))
 
   // The server counts apart from the list; when the whole queue is on screen, the queue itself is the truer number.
-  const open = status === 'open' && list.items && !list.next ? list.items.length : summary?.reports.open
+  const open = status === 'open' && list.items && !list.next ? list.items.length : summary?.reports?.open
   const rows = status === 'open' ? urgentFirst(list.items || []) : list.items || []
   // A decision removes its row, and the next one takes its place without another press.
   const at = Math.max(0, rows.findIndex(row => row.id === picked))

@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useContext, useState } from 'react'
 import { INK, Legend, Lines, Ring } from './charts'
-import { useAction, useFetched, usePaged } from './hooks'
+import { May, useAction, useFetched, usePaged } from './hooks'
 import { Answer, Confirm, Empty, Face, Loading, Marks, Name, Paged, Panel, Picture, Problem, Tabs } from './parts'
 import Polls from './Polls'
+import { shrink } from './shrink'
 import { LogRows } from './Log'
 import { Report } from './Reports'
 import { PLUS_DAYS, STOP_DAYS, THEMES, ago, count, country, percent, plusEnd, version, when } from './words'
@@ -10,15 +11,21 @@ import { PLUS_DAYS, STOP_DAYS, THEMES, ago, count, country, percent, plusEnd, ve
 function Edit({ user, desk, readOnly, onSaved }) {
   const [form, setForm] = useState({ handle: user.handle, name: user.name, prompt: user.prompt, bio: user.bio, paused: user.paused, namedOnly: !!user.namedOnly })
   const { busy, error, run } = useAction()
+  const [holder, setHolder] = useState(null)
+  const may = useContext(May)
   const changes = Object.fromEntries(Object.entries(form).filter(([key, value]) => value !== (key === 'namedOnly' ? !!user[key] : user[key])))
   const dirty = Object.keys(changes).length > 0
   const set = key => event => setForm(old => ({ ...old, [key]: event.target.value }))
 
   const save = async event => {
     event.preventDefault()
+    // Somebody else may have the link. Then the choice to take it is made knowing whose it is.
+    const other = changes.handle && may('owner') ? (await desk.users(changes.handle).catch(() => null))?.items.find(item => item.handle === changes.handle) : null
+    if (other) { setHolder(other); return }
     const saved = await run(() => desk.editUser(user.id, changes), 'التعديل اتحفظ')
     if (saved) onSaved(saved)
   }
+  const take = async () => { const saved = await run(() => desk.editUser(user.id, { ...changes, take: true }), 'اللينك اتنقل'); if (saved) onSaved(saved) }
   return (
     <form className="tmt-form" onSubmit={save}>
       <label>الاسم<input value={form.name} maxLength={40} onChange={set('name')} /></label>
@@ -28,9 +35,55 @@ function Edit({ user, desk, readOnly, onSaved }) {
       <label className="tmt-check tmt-wide"><input type="checkbox" checked={form.paused} onChange={event => setForm(old => ({ ...old, paused: event.target.checked }))} /> الصفحة مش بتستقبل رسايل دلوقتي</label>
       <label className="tmt-check tmt-wide"><input type="checkbox" checked={form.namedOnly} onChange={event => setForm(old => ({ ...old, namedOnly: event.target.checked }))} /> يستقبل من ناس بأساميها بس، من غير مجهولين</label>
       {form.handle !== user.handle && <p className="tmt-wide">لينكه القديم هيبطل يشتغل، حتى اللي حطه في الستوري.</p>}
-      <button className="tmt-solid" disabled={busy || readOnly || !dirty}>{busy ? 'ثانية…' : 'احفظ التعديل'}</button>
+      {holder && holder.handle === form.handle
+        ? (
+          <div className="tmt-confirm tmt-wide">
+            <p>اللينك ده مع {holder.name}. لو سحبته، هياخد لينك جديد لوحده وهيوصله إشعار، ورسايله وردوده زي ما هي. اللي هيفتح اللينك القديم هيروح لـ{form.name}.</p>
+            <button type="button" className="tmt-ban" disabled={busy || readOnly} onClick={take}>أيوه، اسحبه</button>
+            <button type="button" className="tmt-plain" onClick={() => setHolder(null)}>لأ، ارجع</button>
+          </div>
+        )
+        : <button className="tmt-solid" disabled={busy || readOnly || !dirty}>{busy ? 'ثانية…' : 'احفظ التعديل'}</button>}
       <Problem>{error}</Problem>
     </form>
+  )
+}
+
+function Photo({ user, desk, readOnly, onSaved }) {
+  const { busy, error, run } = useAction()
+  const put = async event => {
+    const [file] = event.target.files
+    event.target.value = ''
+    if (!file) return
+    const saved = await run(async () => desk.setAvatar(user.id, await shrink(file)), 'الصورة اتغيّرت')
+    if (saved) onSaved(saved)
+  }
+  return (
+    <>
+      {user.avatar ? <Picture className="tmt-portrait" src={user.avatar} alt="صورة البروفايل" /> : <p>مش حاطط صورة.</p>}
+      <div className="tmt-actions tmt-gap">
+        <label className="tmt-file" aria-disabled={busy || readOnly || undefined}>{user.avatar ? 'حط صورة تانية' : 'حطله صورة'}<input type="file" accept="image/*" disabled={busy || readOnly} onChange={put} /></label>
+        {user.avatar && <Confirm label="امسح الصورة" warn="هتتمسح نهائي، ويقدر يحط غيرها." disabled={busy || readOnly} onYes={async () => { const saved = await run(() => desk.editUser(user.id, { avatar: null }), 'الصورة اتمسحت'); if (saved) onSaved(saved) }} />}
+      </div>
+      <Problem>{error}</Problem>
+    </>
+  )
+}
+
+const MARKS = [[null, 'من غير علامة'], ['verified', 'موثّق', 'اتأكدت إن ده هو فعلًا.'], ['staff', 'من فريق التطبيق', 'علامة مختلفة، عشان الناس تعرف إنه من الإدارة ومش حد بينتحل اسمها.']]
+function Standing({ user, desk, readOnly, onSaved }) {
+  const { busy, error, run } = useAction()
+  const change = async (changes, done) => { const saved = await run(() => desk.editUser(user.id, changes), done); if (saved) onSaved(saved) }
+  if (user.mark === 'official') return <p>ده حساب التطبيق نفسه، وعلامته ثابتة. اللي يقدر يتصرف باسمه بتختاره من صفحة كل واحد في الفريق.</p>
+  return (
+    <>
+      <fieldset className="tmt-choice" disabled={busy || readOnly}>
+        <legend>العلامة اللي جنب اسمه</legend>
+        {MARKS.map(([mark, label, about]) => <label key={label}><input type="radio" name="mark" checked={(user.mark || null) === mark} onChange={() => change({ mark }, 'العلامة اتغيّرت')} /><span>{label}{about && <small>{about}</small>}</span></label>)}
+      </fieldset>
+      <label className="tmt-check tmt-gap"><input type="checkbox" checked={user.actAs} disabled={busy || readOnly} onChange={() => change({ actAs: !user.actAs }, user.actAs ? 'مش هيقدر يتصرف باسم التطبيق' : 'يقدر يتصرف باسم التطبيق')} /><span>يقدر يسأل ويرد ويعمل لايك باسم حساب التطبيق<small>هيشوف رسايل الحساب ده كمان. كل حاجة بيعملها باسمه بتتسجّل في السجل.</small></span></label>
+      <Problem>{error}</Problem>
+    </>
   )
 }
 
@@ -42,12 +95,12 @@ function Badges({ user, desk, readOnly, onSaved }) {
   const plus = user.plusUntil * 1000 > Date.now()
   return (
     <>
-      <p>{user.verified ? 'موثّق، والعلامة ظاهرة جنب اسمه.' : 'مش موثّق.'}</p>
+      {!('mark' in user) && <><p>{user.verified ? 'موثّق، والعلامة ظاهرة جنب اسمه.' : 'مش موثّق.'}</p>
       <div className="tmt-actions">
         {user.verified
           ? <Confirm label="شيل التوثيق" warn="العلامة هتختفي من جنب اسمه." disabled={off} onYes={() => change({ verified: false }, 'التوثيق اتشال')} />
           : <Confirm label="وثّق الحساب" warn="العلامة معناها إنك اتأكدت إن ده هو فعلًا." disabled={off} onYes={() => change({ verified: true }, 'الحساب اتوثّق')} />}
-      </div>
+      </div></>}
       <p className="tmt-gap">{plus ? `معاه Plus لحد ${when(user.plusUntil)}.` : 'مش معاه Plus.'}</p>
       <div className="tmt-actions">
         <select aria-label="مدة Plus" value={days} disabled={off} onChange={event => setDays(Number(event.target.value))}>{PLUS_DAYS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
@@ -265,14 +318,14 @@ function Summary({ user, desk, readOnly, onChanged, setTab }) {
 
 // Only what anyone with the link can already read. Private messages never reach the dashboard unless reported.
 function Published({ user, desk, readOnly, onChanged }) {
+  const may = useContext(May)
   const list = usePaged(useCallback(cursor => desk.published(user.id, cursor), [desk, user.id]))
   return (
     <>
     <Paged list={list} empty="مش ناشر أي رد.">
-      <ul className="tmt-wall tmt-panel">{list.items?.map(item => <Answer key={item.id} item={item} desk={desk} readOnly={readOnly} onGone={() => { list.remove(item.id); onChanged() }} />)}</ul>
+      <ul className="tmt-wall tmt-panel">{list.items?.map(item => <Answer key={item.id} item={item} desk={desk} readOnly={readOnly} onGone={may('content') ? () => { list.remove(item.id); onChanged() } : undefined} />)}</ul>
     </Paged>
-    <h3>استطلاعاته</h3>
-    <Polls desk={desk} readOnly={readOnly} uid={user.id} />
+    {may('content') && <><h3>استطلاعاته</h3><Polls desk={desk} readOnly={readOnly} uid={user.id} /></>}
     </>
   )
 }
@@ -328,6 +381,7 @@ const known = ['summary', 'answers', 'waiting', 'follows', 'devices', 'reports',
 export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack, onChanged, onOpen, onNotify }) {
   const { data: user, failed, reload, set } = useFetched(useCallback(() => desk.user(id), [desk, id]))
   const { busy, error, run } = useAction()
+  const may = useContext(May)
   const back = <button type="button" className="tmt-plain" onClick={onBack}>رجوع للناس</button>
   if (!user) return <>{back}{failed ? <Problem retry={reload}>{failed}</Problem> : <Loading />}</>
 
@@ -336,7 +390,7 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
   const change = async (changes, done) => { const fresh = await run(() => desk.editUser(id, changes), done); if (fresh) saved(fresh) }
   const at = known.includes(tab) ? tab : 'summary'
   const shared = { user, desk, readOnly }
-  const badge = { ...user, plus: user.plusUntil * 1000 > Date.now() }
+  const badge = { ...user, official: user.mark === 'official', staff: user.mark === 'staff', plus: user.plusUntil * 1000 > Date.now() }
   const tiles = [['رسايل وصلته', count(user.messages.total)], ['رد على', percent(user.messages.replied, user.messages.total)], ['ناشر', count(user.messages.published)], ['لايكات', count(user.messages.likes)], ['بيتابعوه', count(user.followers)], ['زيارات في 30 يوم', count(user.visits)], ['اتبلّغ عن صفحته', count(user.reports.about)]]
   return (
     <div className="tmt-person">
@@ -354,12 +408,12 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
           {suspended
             ? <button type="button" className="tmt-solid" disabled={busy || readOnly} onClick={() => change({ status: 'active' }, 'الحساب رجع')}>رجّع الحساب</button>
             : <Suspend disabled={busy || readOnly} onYes={how => change(how, 'الحساب اتوقف')} />}
-          {!suspended && <button type="button" className="tmt-line" onClick={() => onNotify(user.handle)}>ابعتله إشعار</button>}
+          {!suspended && may('notices') && <button type="button" className="tmt-line" onClick={() => onNotify(user.handle)}>ابعتله إشعار</button>}
         </div>
         <Problem>{error}</Problem>
       </header>
       <dl className="tmt-tiles tmt-short">{tiles.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
-      <Tabs label="أقسام الحساب" value={at} onChange={setTab} tabs={[['summary', 'ملخص'], ['answers', 'اللي ناشره', user.messages.published], ['waiting', 'مستني رد', user.messages.total - user.messages.replied], ['follows', 'المتابعة', user.followers], ['devices', 'الأجهزة', user.sessions], ['reports', 'البلاغات والسجل', user.reports.about + user.reports.made], ['manage', 'تعديل وتحكم']]} />
+      <Tabs label="أقسام الحساب" value={at} onChange={setTab} tabs={[['summary', 'ملخص'], ['answers', 'اللي ناشره', user.messages.published], ['waiting', 'مستني رد', user.messages.total - user.messages.replied], ['follows', 'المتابعة', user.followers], ['devices', 'الأجهزة', user.sessions], ...(may('safety') || may('owner') ? [['reports', 'البلاغات والسجل', user.reports.about + user.reports.made]] : []), ['manage', 'تعديل وتحكم']]} />
       <div className="tmt-tabbed" key={at}>
         {at === 'summary' && <Summary {...shared} onChanged={reload} setTab={setTab} />}
         {at === 'answers' && <Published {...shared} onChanged={reload} />}
@@ -368,22 +422,28 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
         {at === 'devices' && <Devices {...shared} onOpen={onOpen} onChanged={reload} />}
         {at === 'reports' && (
           <div className="tmt-board">
-            <Panel title="بلاغات عنه أو منه"><UserReports {...shared} origin={origin} onClosed={() => { reload(); onChanged() }} /></Panel>
-            <Panel title="اللي الإدارة عملته"><History user={user} desk={desk} /></Panel>
+            {may('safety') && <Panel title="بلاغات عنه أو منه"><UserReports {...shared} origin={origin} onClosed={() => { reload(); onChanged() }} /></Panel>}
+            {may('owner') && <Panel title="اللي الإدارة عملته"><History user={user} desk={desk} /></Panel>}
           </div>
         )}
         {at === 'manage' && (
           <div className="tmt-board">
             <Panel title="البيانات"><Edit key={`${user.handle}|${user.name}|${user.prompt}|${user.bio}|${user.paused}|${user.namedOnly}`} {...shared} onSaved={saved} /></Panel>
-            <Panel title="التوثيق وPlus"><Badges {...shared} onSaved={saved} /></Panel>
+            <div className="tmt-stack">
+            {'mark' in user && <Panel title="صورته"><Photo {...shared} onSaved={saved} /></Panel>}
+            {may('owner') && <Panel title={'mark' in user ? 'Plus' : 'التوثيق وPlus'}><Badges {...shared} onSaved={saved} /></Panel>}
+            </div>
+            <div className="tmt-stack">
+            {'mark' in user && may('owner') && <Panel title="العلامة والصلاحية"><Standing {...shared} onSaved={saved} /></Panel>}
             {user.streak && <Panel title="الستريك"><Streak key={`${user.streak.days}|${user.streak.gap?.days}`} {...shared} onSaved={saved} /></Panel>}
-            <Panel wide={Boolean(user.streak)} title="Explore"><Explore {...shared} onSaved={saved} /></Panel>
-            <Panel title="حذف">
+            </div>
+            <Panel wide title="Explore"><Explore {...shared} onSaved={saved} /></Panel>
+            {((user.avatar && !('mark' in user)) || may('owner')) && <Panel title="حذف">
               <div className="tmt-actions">
-                {user.avatar && <Confirm label="شيل صورته" warn="الصورة هتتمسح، ويقدر يحط غيرها." disabled={busy || readOnly} onYes={() => change({ avatar: null }, 'الصورة اتشالت')} />}
-                <Remove user={user} desk={desk} disabled={busy || readOnly} onGone={() => { onChanged(); onBack() }} />
+                {user.avatar && !('mark' in user) && <Confirm label="شيل صورته" warn="الصورة هتتمسح، ويقدر يحط غيرها." disabled={busy || readOnly} onYes={() => change({ avatar: null }, 'الصورة اتشالت')} />}
+                {may('owner') && <Remove user={user} desk={desk} disabled={busy || readOnly} onGone={() => { onChanged(); onBack() }} />}
               </div>
-            </Panel>
+            </Panel>}
           </div>
         )}
       </div>
