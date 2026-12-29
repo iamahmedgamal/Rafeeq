@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
-import { ago, detail, lines, merge, urgentFirst } from '../src/shell/sections/tellmetoo/words.js'
+import { ago, detail, lines, merge, plusEnd, urgentFirst } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -41,7 +41,6 @@ test('a child at risk is read first and the rest keep their order', () => {
 })
 
 test('once the server has an address, the browser is allowed to call it', () => {
-  if (!ORIGIN) return
   const policy = fs.readFileSync(new URL('../public/_headers', import.meta.url), 'utf8').match(/connect-src ([^;]+)/)[1]
   assert.ok(policy.split(' ').includes(ORIGIN), `${ORIGIN} is missing from connect-src`)
 })
@@ -58,4 +57,14 @@ test('searches and cursors are escaped, and empty ones are left out', async () =
 test('word lists drop blanks and repeats, and the log speaks Arabic', () => {
   assert.deepEqual(lines(' a \n\na\nb c'), ['a', 'b c'])
   assert.equal(detail('name, sending: off, new_thing'), 'الاسم، قفل الإرسال، new_thing')
+})
+
+test('more Plus is added after what is left, and a refused person can read their own account number', async () => {
+  const day = 86400
+  assert.equal(plusEnd(null, 30, 1000 * day * 1000), 1030 * day)
+  assert.equal(plusEnd(990 * day, 30, 1000 * day * 1000), 1030 * day)
+  assert.equal(plusEnd(1010 * day, 30, 1000 * day * 1000), 1040 * day)
+  const token = `x.${Buffer.from('{"sub":"uid-1"}').toString('base64url')}.y`
+  assert.equal(await make({ getToken: async () => token }).myId(), 'uid-1')
+  assert.equal(await make({ getToken: async () => null }).myId(), '')
 })

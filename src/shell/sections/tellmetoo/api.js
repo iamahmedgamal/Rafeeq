@@ -1,10 +1,9 @@
 // TellMeToo's own server, called straight from this page. Nothing passes through Rafeeq's API: a reported message is
 // private text, and the only two places it should ever be are TellMeToo's database and the moderator's screen.
 //
-// ORIGIN stays empty until TellMeToo is deployed; while it is empty the section shows the written state page. The day
-// it is filled in, the same origin has to be added to connect-src in public/_headers or the browser refuses the call
+// The same origin has to be in connect-src in public/_headers or the browser refuses the call
 // (tests/tellmetooDesk.test.mjs fails if the two disagree).
-export const ORIGIN = ''
+export const ORIGIN = 'https://tellmetoo.ahmedgamalhq.workers.dev'
 
 const LOCAL = import.meta.env?.DEV ? import.meta.env.VITE_TELLMETOO_ORIGIN : ''
 export const apiOrigin = LOCAL || ORIGIN
@@ -50,7 +49,16 @@ export function createDesk({ origin, getToken, readOnly = false, fetcher = (...a
     if (!response.ok || !data) throw failure(data?.error || 'try_later')
     return data
   }
+  // TellMeToo's own list of staff is by account number, so someone who is refused needs to be able to read theirs.
+  const myId = async () => {
+    try {
+      return JSON.parse(atob((await getToken()).split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || ''
+    } catch {
+      return ''
+    }
+  }
   return {
+    myId,
     summary: () => call('GET', '/summary'),
     // A child at risk may be waiting behind fifty older reports, so those are asked for by name.
     urgent: () => call('GET', '/reports?status=open&reason=minor'),

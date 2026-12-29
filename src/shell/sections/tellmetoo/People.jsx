@@ -3,7 +3,7 @@ import { explain } from './api'
 import { usePaged, useAction } from './hooks'
 import { Confirm, Paged, Problem } from './parts'
 import { Report } from './Reports'
-import { ago, count, when } from './words'
+import { PLUS_DAYS, ago, count, plusEnd, when } from './words'
 
 const STATES = [['', 'الكل'], ['active', 'شغالين'], ['suspended', 'موقوفين']]
 const THEMES = { yellow: 'أصفر', red: 'أحمر', green: 'أخضر', blue: 'أزرق', pink: 'بمبي' }
@@ -30,6 +30,31 @@ function Edit({ user, desk, readOnly, onSaved }) {
       <button className="tmt-solid" disabled={busy || readOnly || !dirty}>{busy ? 'ثانية…' : 'احفظ التعديل'}</button>
       <Problem>{error}</Problem>
     </form>
+  )
+}
+
+function Marks({ user, desk, readOnly, onSaved }) {
+  const [days, setDays] = useState(30)
+  const { busy, error, run } = useAction()
+  const off = busy || readOnly
+  const change = async changes => { const saved = await run(() => desk.editUser(user.id, changes)); if (saved) onSaved(saved) }
+  const plus = user.plusUntil * 1000 > Date.now()
+  return (
+    <>
+      <p>{user.verified ? 'موثّق، والعلامة ظاهرة جنب اسمه.' : 'مش موثّق.'}</p>
+      <div className="tmt-actions">
+        {user.verified
+          ? <Confirm label="شيل التوثيق" warn="العلامة هتختفي من جنب اسمه." disabled={off} onYes={() => change({ verified: false })} />
+          : <Confirm label="وثّق الحساب" warn="العلامة معناها إنك اتأكدت إن ده هو فعلًا." disabled={off} onYes={() => change({ verified: true })} />}
+      </div>
+      <p className="tmt-gap">{plus ? `معاه Plus لحد ${when(user.plusUntil)}.` : 'مش معاه Plus.'}</p>
+      <div className="tmt-actions">
+        <select aria-label="مدة Plus" value={days} disabled={off} onChange={event => setDays(Number(event.target.value))}>{PLUS_DAYS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+        <button type="button" className="tmt-line" disabled={off} onClick={() => change({ plusUntil: plusEnd(user.plusUntil, days) })}>{plus ? 'زوّد المدة' : 'اديله Plus'}</button>
+        {plus && <Confirm label="شيل Plus" warn="هيخسر المدة اللي فاضلة كلها." disabled={off} onYes={() => change({ plusUntil: null })} />}
+      </div>
+      <Problem>{error}</Problem>
+    </>
   )
 }
 
@@ -162,11 +187,15 @@ function Person({ id, desk, readOnly, onBack, onChanged, onOpen }) {
   return (
     <div className="tmt-person">
       {back}
+      {user.avatar && <img className="tmt-face" src={user.avatar} alt="صورة البروفايل" />}
       <h3>{user.name} <bdi dir="ltr">/{user.handle}</bdi>{suspended && <em>موقوف</em>}</h3>
       <dl className="tmt-facts">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
 
       <h4>تعديل</h4>
       <Edit key={`${user.handle}|${user.name}|${user.prompt}|${user.paused}`} user={user} desk={desk} readOnly={readOnly} onSaved={saved => { setUser(saved); onChanged() }} />
+
+      <h4>التوثيق وPlus</h4>
+      <Marks user={user} desk={desk} readOnly={readOnly} onSaved={setUser} />
 
       <h4>الحساب</h4>
       <div className="tmt-actions">
@@ -174,6 +203,7 @@ function Person({ id, desk, readOnly, onBack, onChanged, onOpen }) {
           ? <button type="button" className="tmt-solid" disabled={busy || readOnly} onClick={() => set('active')}>رجّع الحساب</button>
           : <Confirm danger label="وقّف الحساب" warn="صفحته هتتقفل وهيخرج من حسابه، ومش هيعرف يدخل بنفس حساب جوجل لحد ما ترجّعه." disabled={busy || readOnly} onYes={() => set('suspended')} />}
         <Confirm label="خرّجه من كل الأجهزة" warn="هيحتاج يدخل بجوجل تاني على كل جهاز." disabled={busy || readOnly || !user.sessions} onYes={signOut} />
+        {user.avatar && <Confirm label="شيل صورته" warn="الصورة هتتمسح، ويقدر يحط غيرها." disabled={busy || readOnly} onYes={async () => { const saved = await run(() => desk.editUser(id, { avatar: null })); if (saved) setUser(saved) }} />}
         <Remove user={user} desk={desk} disabled={busy || readOnly} onGone={() => { onChanged(); onBack() }} />
       </div>
       <Problem>{error}</Problem>

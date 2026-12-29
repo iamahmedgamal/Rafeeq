@@ -49,6 +49,7 @@ export function Report({ report, desk, readOnly, onClosed, onUser }) {
 
       {report.kind === 'page' ? (
         <div className="tmt-text" dir="auto">
+          {report.avatar && <img className="tmt-face" src={report.avatar} alt="صورة الصفحة وقت البلاغ" />}
           <p>{report.name}</p>
           {report.prompt && <p className="tmt-prompt">{report.prompt}</p>}
         </div>

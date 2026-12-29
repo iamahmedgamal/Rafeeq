@@ -18,7 +18,10 @@ export default function Desk({ origin, getToken, readOnly }) {
   const [summary, setSummary] = useState(null)
   const [failed, setFailed] = useState('')
 
-  const refresh = useCallback(() => desk.summary().then(data => { setSummary(data); setFailed('') }, problem => setFailed(explain(problem))), [desk])
+  const refresh = useCallback(() => desk.summary().then(data => { setSummary(data); setFailed('') }, async problem => {
+    const id = problem.code === 'not_staff' ? await desk.myId() : ''
+    setFailed(id ? <>{explain(problem)} رقم حسابك: <bdi dir="ltr">{id}</bdi></> : explain(problem))
+  }), [desk])
   useEffect(() => {
     refresh()
     window.addEventListener('focus', refresh)

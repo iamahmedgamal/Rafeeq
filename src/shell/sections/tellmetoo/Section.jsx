@@ -1,11 +1,9 @@
-// TellMeToo: the moderation desk. Until its server is deployed there is nothing to read, so the page says what exists
-// instead of showing zeros that look like statistics.
-import state from '../../state/tellmetoo'
+// TellMeToo's dashboard. Everything on it comes live from TellMeToo's own server.
 import { apiOrigin } from './api'
 import Desk from './Desk'
 import './section.css'
 
-export default function TellMeTooSection({ onBack, getToken, readOnly }) {
+export default function TellMeTooSection({ getToken, readOnly }) {
   return (
     <article className="tmt">
       <header className="tmt-head">
@@ -13,22 +11,10 @@ export default function TellMeTooSection({ onBack, getToken, readOnly }) {
           <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 12H86V88H42L14 60Z" /><path d="M14 60H42V88Z" fill="#fff" /></svg>
           TellMeToo
         </h1>
-        <p>{state.summary}</p>
+        <p>لينك لكل واحد، والناس تبعتله رسايل من غير ما تقول هي مين.</p>
       </header>
 
-      {apiOrigin ? (
-        <Desk origin={apiOrigin} getToken={getToken} readOnly={readOnly} />
-      ) : (
-        <section className="tmt-state">
-          <h2>{state.missing}</h2>
-          <p>{state.next}</p>
-          <dl>
-            {state.has.map(item => <div key={item.k}><dt>{item.k}</dt><dd>{item.v}</dd></div>)}
-          </dl>
-          <p className="tmt-quiet">آخر تحديث للكلام ده {state.updated}</p>
-          <button type="button" className="tmt-line" onClick={onBack}>رجوع لرفيق</button>
-        </section>
-      )}
+      <Desk origin={apiOrigin} getToken={getToken} readOnly={readOnly} />
     </article>
   )
 }
