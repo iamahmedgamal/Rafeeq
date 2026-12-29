@@ -2105,7 +2105,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}), ...(c.answered ? { answered: c.answered } : {}), ...(c.network ? { network: c.network } : {}) });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}), ...(c.answered ? { answered: c.answered } : {}), ...(c.network ? { network: c.network } : {}), ...(c.networkCore ? { networkCore: c.networkCore } : {}), ...(c.networkTail ? { networkTail: c.networkTail } : {}), ...(c.networkNames ? { networkNames: c.networkNames } : {}) });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
@@ -2162,6 +2162,17 @@ async function main() {
       if (out.absent) entry.absent = out.absent;
       // Which stations answered at all: the writer keeps the previous rows of the ones that did not.
       if (Array.isArray(out.answeredOrigins)) entry.answered = out.answeredOrigins;
+      // What this pass was asked for, carried to the writer: a core read reports `networkCore`, a tail read
+      // `networkTail`, and a full read `network`. Without this line the writer's own `mark.networkCore` branch could
+      // never fire - the fetcher computes the core counts and drops them on the floor, so the index kept no core and
+      // every day was judged against the operator's WHOLE published network (measured 29 Dec 2026: Super Jet carries 41
+      // origins in the baseline and was required to reach 56, so no bus day could ever be complete).
+      if (out.networkCore && typeof out.networkCore === 'object') entry.networkCore = out.networkCore;
+      if (out.networkCoreNames && typeof out.networkCoreNames === 'object') entry.networkNames = out.networkCoreNames;
+      if (out.networkTail && typeof out.networkTail === 'object') entry.networkTail = out.networkTail;
+      if (out.networkTailNames && typeof out.networkTailNames === 'object') entry.networkNames = { ...(entry.networkNames || {}), ...out.networkTailNames };
+      if (out.network && typeof out.network === 'object') entry.network = out.network;
+      if (out.networkNames && typeof out.networkNames === 'object') entry.networkNames = { ...(entry.networkNames || {}), ...out.networkNames };
       const pairs = out.pairs ? { pairs: out.pairs } : {};
       report.sources[key] = out.rows.length
         ? { rows: out.rows.length, refused: false, ...pairs, ...(out.bandsWithoutFare ? { bandsWithoutFare: out.bandsWithoutFare } : {}), ...(out.tripsWithNoBand ? { tripsWithNoBand: out.tripsWithNoBand } : {}) }
