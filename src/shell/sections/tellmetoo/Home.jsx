@@ -21,11 +21,12 @@ export function Change({ now, before }) {
 
 // What is waiting for a person, worst first. When nothing is, it says so.
 function needs(summary, go) {
-  const { reports, held, space, switches, paused } = summary
+  const { reports, held, support, space, switches, paused } = summary
   const list = []
   if (reports.minor > 0) list.push(['bad', `${count(reports.minor)} بلاغ فيه خطر على طفل`, 'راجعه دلوقتي', () => go('reports')])
   if (reports.open > (reports.minor || 0)) list.push(['do', `${count(reports.open - (reports.minor || 0))} بلاغ مستني قرار`, `أقدمهم ${ago(reports.oldest)}`, () => go('reports')])
   if (held?.open > 0) list.push(['do', `${count(held.open)} رسالة مستنية مراجعة`, `أقدمهم ${ago(held.oldest)}`, () => go('held')])
+  if (support?.open > 0) list.push(['do', `${count(support.open)} مستني رد من الدعم`, `أقدمهم ${ago(support.oldest)}`, () => go('support')])
   for (const part of space ? fullness(space) : []) if (part.percent >= 80) list.push(['bad', `${part.name} واصلة ${count(part.percent)}% من المساحة`, 'لو اتملت التطبيق هيقف', () => go('daily')])
   if (switches && !switches.sending) list.push(['do', 'إرسال الرسايل مقفول', 'محدش يقدر يبعت', () => go('controls')])
   if (switches && !switches.signups) list.push(['do', 'التسجيل مقفول', 'مفيش حسابات جديدة', () => go('controls')])

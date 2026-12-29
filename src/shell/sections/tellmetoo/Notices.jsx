@@ -6,6 +6,17 @@ import { ago, cairoClock, cairoTime, count, noticeLink, percent, when } from './
 const PLACES = [['', 'صفحة الإشعارات'], ['/explore', 'Explore'], ['/settings', 'الإعدادات'], ['page', 'صفحة حد'], ['answer', 'رد منشور']]
 const ASKS = { page: ['لينك الصفحة', 'mona.s'], answer: ['لينك الرد', 'tellmetoo.pages.dev/a/120'] }
 
+// A saved path, back as the choice that made it.
+export const placeOf = link => (!link ? { place: '', where: '' } : PLACES.some(([id]) => id === link) ? { place: link, where: '' } : link.startsWith('/a/') ? { place: 'answer', where: link } : { place: 'page', where: link })
+// `link` is what the choice comes to: undefined while what was typed is not a place in the app.
+export const NoticePlace = ({ value: { place, where }, onChange, link, none }) => (
+  <>
+    <label>لما يدوس عليه يفتح<select value={place} onChange={event => onChange({ place: event.target.value, where: '' })}>{PLACES.map(([id, label]) => <option key={id} value={id}>{(!id && none) || label}</option>)}</select></label>
+    {ASKS[place] && <label>{ASKS[place][0]}<input dir="ltr" spellCheck={false} placeholder={ASKS[place][1]} value={where} onChange={event => onChange({ place, where: event.target.value })} /></label>}
+    {where.trim() && link === undefined && <p className="tmt-wide tmt-red">اللينك ده مش بتاع {place === 'page' ? 'صفحة' : 'رد'} على TellMeToo.</p>}
+  </>
+)
+
 // Whoever is picked stays on screen as a person, not as typed text, so a notification cannot go to the wrong page.
 function Pick({ desk, start, user, onPick }) {
   const [typed, setTyped] = useState(start)
@@ -62,9 +73,7 @@ function Compose({ desk, readOnly, start, onSent }) {
         {to === 'one' && <Pick desk={desk} start={start} user={user} onPick={setUser} />}
         <label className="tmt-wide">العنوان<input dir="auto" maxLength={50} value={form.title} onChange={set('title')} /></label>
         <label className="tmt-wide">الكلام<textarea dir="auto" rows={3} maxLength={200} value={form.text} onChange={set('text')} /></label>
-        <label>لما يدوس عليه يفتح<select value={form.place} onChange={event => setForm(old => ({ ...old, place: event.target.value, where: '' }))}>{PLACES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-        {ASKS[form.place] && <label>{ASKS[form.place][0]}<input dir="ltr" spellCheck={false} placeholder={ASKS[form.place][1]} value={form.where} onChange={set('where')} /></label>}
-        {form.where.trim() && link === undefined && <p className="tmt-wide tmt-red">اللينك ده مش بتاع {form.place === 'page' ? 'صفحة' : 'رد'} على TellMeToo.</p>}
+        <NoticePlace value={form} onChange={spot => setForm(old => ({ ...old, ...spot }))} link={link} />
         <div className="tmt-wide"><Tabs label="إمتى" tabs={[[false, 'دلوقتي'], [true, 'في ميعاد']]} value={later} onChange={setLater} /></div>
         {later && <label>الميعاد، بتوقيت القاهرة<input type="datetime-local" dir="ltr" min={cairoClock(Date.now() / 1000)} max={cairoClock(Date.now() / 1000 + 60 * 86400)} value={typed} onChange={event => setTyped(event.target.value)} /></label>}
         {early && <p className="tmt-wide tmt-red">الميعاد ده عدّى.</p>}

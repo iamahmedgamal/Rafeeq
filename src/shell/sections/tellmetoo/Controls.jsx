@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react'
 import { useAction, useFetched } from './hooks'
 import { Loading, Panel, Problem } from './parts'
-import { THEMES, count, lines } from './words'
+import { NoticePlace, placeOf } from './Notices'
+import { THEMES, cairoClock, cairoTime, count, lines, noticeLink } from './words'
 
 // A feature is flipped at once. Closing sending or sign-ups stops the whole app for people, so that asks first.
 function Switch({ on, title, about, warn, readOnly, save }) {
@@ -74,6 +75,37 @@ function Both({ title, about, preview: Preview, now: notice, max, put, take, rea
   )
 }
 
+// The strip at the top of the app. It can open a place inside it, and go away by itself.
+function Banner({ now: notice, readOnly, save }) {
+  const [form, setForm] = useState({ ar: notice?.ar || '', en: notice?.en || '' })
+  const [spot, setSpot] = useState(placeOf(notice?.link))
+  const [until, setUntil] = useState(notice?.until ? cairoClock(notice.until) : '')
+  const { busy, error, run } = useAction()
+  const link = spot.place ? noticeLink(spot.place, spot.where) : null
+  const end = until ? cairoTime(until) : null
+  const next = { ar: form.ar.trim(), en: form.en.trim(), link, until: end }
+  const same = notice && ['ar', 'en', 'link', 'until'].every(key => (notice[key] ?? null) === next[key])
+  const over = Boolean(notice?.until && notice.until * 1000 <= Date.now())
+  const late = end !== null && end * 1000 <= Date.now()
+  return (
+    <Panel title="إعلان لكل الناس">
+      <p className="tmt-soft">شريط فوق في الموقع والتطبيق لحد ما تشيله أو ميعاده يخلص.{over && ' الإعلان ده ميعاده خلص ومش ظاهر دلوقتي.'}</p>
+      <form className="tmt-form" onSubmit={event => { event.preventDefault(); run(() => save(next), 'الإعلان اتنشر') }}>
+        <label className="tmt-wide">بالعربي<input dir="rtl" maxLength={200} value={form.ar} onChange={event => setForm({ ...form, ar: event.target.value })} /></label>
+        <label className="tmt-wide">بالإنجليزي<input dir="ltr" maxLength={200} value={form.en} onChange={event => setForm({ ...form, en: event.target.value })} /></label>
+        <NoticePlace none="مش بيفتح حاجة" value={spot} onChange={setSpot} link={link} />
+        <label>يختفي امتى، بتوقيت القاهرة<input type="datetime-local" dir="ltr" value={until} onChange={event => setUntil(event.target.value)} /></label>
+        {until ? late && <p className="tmt-wide tmt-red">الميعاد ده عدّى.</p> : <p className="tmt-wide tmt-soft">سيب الميعاد فاضي عشان يفضل لحد ما تشيله.</p>}
+        <div className="tmt-actions tmt-wide">
+          <button className="tmt-solid" disabled={busy || readOnly || same || late || link === undefined || !next.ar || !next.en}>انشر الإعلان</button>
+          {notice && <button type="button" className="tmt-line" disabled={busy || readOnly} onClick={() => run(() => save(null), 'الإعلان اتشال')}>شيل الإعلان</button>}
+        </div>
+        <Problem>{error}</Problem>
+      </form>
+    </Panel>
+  )
+}
+
 function Words({ title, about, words, readOnly, save }) {
   const [text, setText] = useState(words.join('\n'))
   const { busy, error, run } = useAction()
@@ -104,6 +136,7 @@ const FEATURES = [
   ['voice', 'الرد بالصوت', 'لمشتركين Plus.'],
   ['reactions', 'التفاعل بالإيموجي', 'ضحك وتصفيق وغيره على الردود المنشورة.'],
   ['polls', 'الاستطلاعات', 'سؤال باختيارات أو صور، والتصويت مجهول.'],
+  ['support', 'رسايل الدعم', 'الناس تكتبلك من الإعدادات، وترد عليهم من صفحة الدعم.'],
   ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
 ]
 const HABITS = [
@@ -146,7 +179,7 @@ export default function Controls({ desk, readOnly }) {
         </div>
         <Both key={`h${JSON.stringify(settings.headline)}`} title="الجملة الرئيسية" about="الكلام الكبير في أول شاشة في الموقع والتطبيق." preview={Poster} max={60} put="انشر الجملة" take="رجّع الأصلية" now={settings.headline} {...shared('headline')} />
         <div className="tmt-stack">
-        <Both key={`n${JSON.stringify(settings.notice)}`} title="إعلان لكل الناس" about="بيظهر فوق في الموقع والتطبيق لحد ما تشيله." max={200} put="انشر الإعلان" take="شيل الإعلان" now={settings.notice} {...shared('notice')} />
+        <Banner key={`n${JSON.stringify(settings.notice)}`} now={settings.notice} {...shared('notice')} />
         <Both key={`q${JSON.stringify(settings.question)}`} title="سؤال مقترح للصفحات" about="التطبيق بيقترح على صاحب الصفحة سؤال يكتبه للناس. لو كتبت سؤال هنا، هيظهر هو الأول لحد ما تشيله." max={100} put="انشر السؤال" take="شيله" now={settings.question} {...shared('question')} />
         </div>
         <div className="tmt-stack">

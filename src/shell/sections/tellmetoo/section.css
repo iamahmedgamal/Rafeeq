@@ -171,6 +171,15 @@
 .tmt-replied{font-size:17px;font-weight:600}
 .tmt-shot{display:block;max-width:100%;max-height:260px;margin:10px 0;border-radius:6px}
 
+/* Support */
+.tmt-chat{display:grid;gap:10px;max-height:46vh;margin-block:14px!important;overflow-y:auto}
+.tmt-chat li{justify-self:start;max-width:min(85%,560px);padding:10px 14px;background:var(--ground);border-radius:8px}
+.tmt-chat li[data-staff]{justify-self:end;background:var(--wash)}
+.tmt-chat p{white-space:pre-wrap;overflow-wrap:anywhere}
+.tmt-chat small{font-size:12.5px;color:var(--soft)}
+.tmt-write label{font-weight:600}
+.tmt-write label textarea{margin-top:4px;font-weight:400}
+
 /* Polls */
 .tmt-polls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
 .tmt-votes{display:grid;gap:8px;margin-block:12px 10px!important}

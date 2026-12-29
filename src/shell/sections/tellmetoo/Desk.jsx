@@ -15,12 +15,13 @@ import Notices from './Notices'
 import Questions from './Questions'
 import Held from './Held'
 import Usage from './Usage'
+import Support from './Support'
 
 // In the order they are needed: what is happening, who is here, what is wrong, and how the app is set.
 const GROUPS = [
   ['المتابعة', [['home', 'الرئيسية'], ['daily', 'الأرقام'], ['usage', 'الاستخدام']]],
   ['المحتوى', [['people', 'الناس'], ['answers', 'المنشور'], ['questions', 'بنك الأسئلة']]],
-  ['الأمان', [['reports', 'البلاغات'], ['held', 'المراجعة'], ['bans', 'المحظورين']]],
+  ['الأمان', [['reports', 'البلاغات'], ['held', 'المراجعة'], ['bans', 'المحظورين'], ['support', 'الدعم']]],
   ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['log', 'السجل']]],
 ]
 const PAGES = GROUPS.flatMap(([, pages]) => pages)
@@ -69,10 +70,10 @@ export default function Desk({ origin, site, getToken, readOnly }) {
   }, [refresh])
 
   const { page } = place
-  const waiting = { reports: summary?.reports.open, held: summary?.held?.open }
+  const waiting = { reports: summary?.reports.open, held: summary?.held?.open, support: summary?.support?.open }
   const nav = useRef(null)
   // On a phone the row of pages is wider than the screen, and the open one can be past its edge.
-  useEffect(() => { nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [page, waiting.reports, waiting.held])
+  useEffect(() => { nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [page, waiting.reports, waiting.held, waiting.support])
   const shared = { desk, readOnly }
   const findUser = handle => go('people', { find: handle })
   return (
@@ -101,6 +102,7 @@ export default function Desk({ origin, site, getToken, readOnly }) {
           {page === 'reports' && <Reports {...shared} origin={site} summary={summary} onClosed={refresh} onUser={findUser} />}
           {page === 'held' && <Held {...shared} onOpen={id => go('people', { id })} onChanged={refresh} />}
           {page === 'questions' && <Questions {...shared} />}
+          {page === 'support' && <Support {...shared} summary={summary} onOpen={id => go('people', { id })} onChanged={refresh} />}
           {page === 'usage' && <Usage desk={desk} />}
           {page === 'bans' && <Bans {...shared} onUser={findUser} onOpen={id => go('people', { id })} />}
           {page === 'notices' && <Notices {...shared} key={place.find} start={place.find} onOpen={id => go('people', { id })} />}

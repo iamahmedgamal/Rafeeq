@@ -35,6 +35,8 @@ export const ACTIONS = {
   streak: 'غيّر ستريك',
   poll_close: 'قفل استطلاع',
   poll_remove: 'مسح استطلاع',
+  support_answer: 'رد على رسالة دعم',
+  support_close: 'قفل رسالة دعم',
   question_add: 'ضاف أسئلة',
   question_edit: 'عدّل سؤال',
   question_remove: 'مسح سؤال',
@@ -47,7 +49,7 @@ const DETAILS = {
   refused: 'حاول يبعت كلام ممنوع كذا مرة في يوم', reports: 'كذا حد بلّغ عنه', bio: 'النبذة', named_only: 'الأسئلة بالاسم بس', headline: 'الجملة الرئيسية', themes: 'ألوان الصفحات',
   1: 'بقى مقترح', 0: 'رجع عادي', '-1': 'اتخفى',
 }
-const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم', voice: 'الرد بالصوت', streak: 'الستريك', streakAds: 'رجوع الستريك بإعلان', holdFlagged: 'مراجعة الشتيمة', badges: 'الأوسمة', polls: 'الاستطلاعات', visitors: 'عدد الزوار', invites: 'الدعوات', reactions: 'التفاعل بالإيموجي' }
+const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم', voice: 'الرد بالصوت', streak: 'الستريك', streakAds: 'رجوع الستريك بإعلان', holdFlagged: 'مراجعة الشتيمة', badges: 'الأوسمة', polls: 'الاستطلاعات', support: 'رسايل الدعم', visitors: 'عدد الزوار', invites: 'الدعوات', reactions: 'التفاعل بالإيموجي' }
 const NUMBERS = { minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم', voiceSeconds: 'ثواني الرد الصوتي', streakMaxDays: 'أيام رجوع الستريك', plusFreezes: 'أيام حماية Plus', inviteFreezes: 'أيام حماية الدعوة', invitePlusDays: 'أيام Plus للدعوة' }
 const spoken = part => {
   const [, from, to] = part.match(/^(\d+) > (\d+)$/) || []
