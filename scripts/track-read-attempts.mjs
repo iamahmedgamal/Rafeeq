@@ -99,6 +99,12 @@ if (write) {
   writeState(state, stateFile)
 }
 
+// `acceptedShort` is a fact about the CLOCK, not about the day: .github/workflows/transport-clock.yml is what reads the
+// count and refuses to dispatch a day at or over the cap (`attemptsForDay(day) >= MAX_ATTEMPTS` -> "never published
+// after the cap"). Nothing in the read path consults it, so a dispatch sent straight at the workflow - which is how the
+// 29 December runs were started while the clock's own cron was stalled - reads the day again and the number keeps
+// climbing past its cap (29 Dec 2026: attempts 7, cap 3). The field is kept because the clock's message uses that word;
+// whoever dispatches by hand is the one bypassing it.
 console.log(JSON.stringify({
   day,
   reset,
