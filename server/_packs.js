@@ -580,9 +580,28 @@ export function writePrecondition(readResult) {
 //    every device ask for a version it already has.
 //  - a publish that names its classes reads only those collections. Every admin save asks for one, and the free tier
 //    is a hard limit, so an auto-publish has to cost one collection rather than the whole catalogue.
-export async function handlePublishPacks(req, res, access, { now = () => new Date().toISOString() } = {}) {
+// Two doors, one room.
+//
+// The dashboard door checks a staff session; the automation door (scripts/publish-packs.mjs, run from a workflow with the
+// service account the rest of the API already uses) has no session to check, and a publish that needs the owner to be
+// sitting in front of a screen is not automation (main, 29 Dec 2026: «مش هنقعد إحنا نجرى وراه»). The body is written
+// once, below, and both doors lead to it - a second copy of the versioning, the cap gate and the conflict precondition
+// would drift from this one within a week.
+export async function handlePublishPacks(req, res, access, options = {}) {
   const auth = await requireStaff(req, ['settings', 'catalog'])
   if (!auth || auth.ok !== true) return res.status(auth?.status || 403).json({ error: auth?.error || 'Forbidden' })
+  return publishPacksCore(req, res, access, { ...options, actor: auth.email })
+}
+
+// The same publish, for a caller that carries its own authority: the script has the service account, which is a stronger
+// claim than a session. `only` names the classes to publish; nothing else about the publish changes.
+export async function publishPacksWithAccess(access, { only = null, now = () => new Date().toISOString(), actor = 'automation' } = {}) {
+  const res = { status: code => ({ json: body => ({ status: code, body }) }) }
+  const req = { body: { only } }
+  return publishPacksCore(req, res, access, { now, actor })
+}
+
+async function publishPacksCore(req, res, access, { now = () => new Date().toISOString(), actor = '' } = {}) {
   if (!access || !access.readCollection || !access.readDoc || !access.writeDoc) return readFailure(res)
   const requested = req?.body?.only
   const scope = packScope(requested)
@@ -629,7 +648,7 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   // did not read.
   const indexWrite = writes.find(write => write.path === PACK_INDEX_PATH)
   if (indexWrite) indexWrite.data = { schemaVersion: 1, publishedAt: manifest.publishedAt, packs: manifest.packs }
-  const stamped = stampPublisher(manifest, writes, auth.email)
+  const stamped = stampPublisher(manifest, writes, actor)
   // The dropped rows are kept on the stored index beside the publisher: a screen that says "these rows were not
   // published" is only worth reading if the server kept the same list.
   const stampedIndex = writes.find(write => write.path === PACK_INDEX_PATH)

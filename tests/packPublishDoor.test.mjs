@@ -94,7 +94,11 @@ test('the publisher is stamped on the stored index and on the response, never in
 
 test('the publish action records the staff email it authenticated, and the screen posts to it', () => {
   const server = readFileSync(new URL('../server/_packs.js', import.meta.url), 'utf8')
-  assert.match(server, /stampPublisher\(manifest, writes, auth\.email\)/)
+  // 29 Dec 2026: the body moved behind one function so the automation door could publish without a session. The
+  // substance is unchanged - the staff door hands the authenticated email to the stamp - and the assertion follows it
+  // instead of the line it used to sit on.
+  assert.match(server, /actor: auth\.email/)
+  assert.match(server, /stampPublisher\(manifest, writes, actor\)/)
   assert.match(server, /manifest: stamped/)
   const screen = readFileSync(new URL('../src/admin/AdminPacks.jsx', import.meta.url), 'utf8')
   assert.match(screen, /action: 'publish_packs'/)

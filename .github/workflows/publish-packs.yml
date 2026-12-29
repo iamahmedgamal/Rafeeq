@@ -1,0 +1,53 @@
+# Publish the data packs without a session.
+#
+# 29 Dec 2026 (main, from Ahmed): «مش هنقعد إحنا نجرى وراه». A publish that needs the owner in front of the dashboard is
+# not automation, and every data change then waits for the owner. The dashboard door stays for a person who wants to see
+# what changed; this is the door for everything that should happen on its own.
+#
+# The credential is the one the rest of the API already uses (secrets.FCM_SERVICE_ACCOUNT_JSON, handed to
+# server/_firebaseAdmin.js as FIREBASE_SERVICE_ACCOUNT). No new secret, and the publish body is the same function the
+# dashboard calls - scripts/publish-packs.mjs -> publishPacksWithAccess -> publishPacksCore.
+#
+# It writes only what moved: a publish whose content is unchanged writes nothing and leaves publishedAt where it was, so
+# running it after every save costs nothing and no device downloads a pack that says what it already had.
+name: publish packs
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Pack classes to publish, comma separated. Empty publishes everything.'
+        type: string
+        default: ''
+      dry_run:
+        description: 'Read everything a publish reads, write nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-packs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Publish
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          ONLY: ${{ inputs.only }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${ONLY:-}" ]; then args+=(--only "$ONLY"); fi
+          if [ "${DRY_RUN:-false}" = "true" ]; then args+=(--dry-run); fi
+          node scripts/publish-packs.mjs "${args[@]}"
