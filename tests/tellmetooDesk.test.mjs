@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
-import { ago, detail, lines, merge, plusEnd, readPlace, urgentFirst, writePlace } from '../src/shell/sections/tellmetoo/words.js'
+import { appById, mayOpenApp, onlyApp } from '../src/shell/apps.js'
+import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -70,8 +71,28 @@ test('more Plus is added after what is left, and a refused person can read their
 })
 
 test('the address after # opens the same page and person again', () => {
-  const known = ['reports', 'people', 'log']
-  for (const place of [{ page: 'people', id: '3f-2a', find: '' }, { page: 'people', id: '', find: 'منى س' }, { page: 'people', id: '3f', find: 'a?b/c' }, { page: 'log', id: '', find: '' }])
+  const known = ['home', 'people', 'log']
+  for (const place of [{ page: 'people', id: '3f-2a', tab: 'devices', find: '' }, { page: 'people', id: '', tab: '', find: 'منى س' }, { page: 'people', id: '3f', tab: '', find: 'a?b/c' }, { page: 'log', id: '', tab: '', find: '' }])
     assert.deepEqual(readPlace(writePlace(place), known), place)
   for (const bad of ['', '#', '#nope', '#people/a b', '#people?%E0%A4%A']) assert.ok(known.includes(readPlace(bad, known).page))
+})
+
+test('TellMeToo’s mailbox opens TellMeToo and nothing else', () => {
+  const staff = (email, emailVerified = true, role = null) => ({ role, perms: {}, user: { email, emailVerified } })
+  const box = staff('TellMeToo.app@gmail.com')
+  assert.equal(mayOpenApp(appById('tellmetoo'), box), true)
+  for (const id of ['rafeeq', 'cvlineo', 'readvoxa', 'kaffini']) assert.equal(mayOpenApp(appById(id), box), false)
+  assert.equal(onlyApp(box).id, 'tellmetoo')
+  assert.equal(mayOpenApp(appById('tellmetoo'), staff('tellmetoo.app@gmail.com', false)), false)
+  assert.equal(mayOpenApp(appById('tellmetoo'), staff('x@example.com')), false)
+  assert.equal(onlyApp(staff('x@example.com', true, 'owner')), null)
+})
+
+test('a comparison needs something to compare with, and phones are grouped by the app that opened the link', () => {
+  assert.equal(change(5, 0), null)
+  assert.deepEqual(change(15, 10), { percent: 50, way: 'up' })
+  assert.deepEqual(change(5, 10), { percent: -50, way: 'down' })
+  assert.deepEqual(openedIn([{ device: 'iPhone, Instagram', n: 2 }, { device: 'Android, Instagram', n: 3 }, { device: 'Android, Chrome', n: 1 }, { device: '', n: 9 }]).map(row => row.n), [9, 5, 1])
+  assert.equal(csv([['messages', 'رسايل']], [{ day: '2026-12-29', messages: 4 }]), '\ufeffاليوم,رسايل\r\n2026-12-29,4')
+  assert.equal(detail('likes: off, maxMessage: 300, -1'), 'قفل اللايكات، أطول رسالة بقى 300، اتخفى')
 })

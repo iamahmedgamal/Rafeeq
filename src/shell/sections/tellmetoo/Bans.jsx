@@ -27,7 +27,7 @@ export default function Bans({ desk, readOnly, onUser }) {
     <>
       <p className="tmt-quiet">دول ناس بعتت من غير اسم، فمفيش اسم نعرضه. اللي وقف أوتوماتيك بيرجع لوحده في ميعاده. الحسابات الموقوفة هتلاقيها في الناس.</p>
       <Paged list={list} empty="مفيش حد محظور.">
-        <ul>{list.items?.map(ban => <Ban key={ban.id} ban={ban} desk={desk} readOnly={readOnly} onUser={onUser} onGone={() => list.remove(ban.id)} />)}</ul>
+        <ul className="tmt-panel">{list.items?.map(ban => <Ban key={ban.id} ban={ban} desk={desk} readOnly={readOnly} onUser={onUser} onGone={() => list.remove(ban.id)} />)}</ul>
       </Paged>
     </>
   )

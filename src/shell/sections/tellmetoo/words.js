@@ -14,6 +14,9 @@ export const ACTIONS = {
   avatar_remove: 'شال صورة بروفايل',
   user_suspend: 'وقّف حساب',
   user_restore: 'رجّع حساب',
+  explore: 'غيّر ظهوره في Explore',
+  warn: 'بعت تنبيه لحساب',
+  device_signout: 'خرّج جهاز من حساب',
   user_signout: 'خرّج حساب من كل الأجهزة',
   unpublish: 'شال رد من صفحة',
   user_delete: 'مسح حساب',
@@ -26,11 +29,45 @@ export const ACTIONS = {
 const DETAILS = {
   ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'التوثيق', plus_until: 'Plus', notice: 'الإعلان', question: 'سؤال اليوم', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
   'signups: on': 'فتح التسجيل', 'signups: off': 'قفل التسجيل', 'sending: on': 'فتح الإرسال', 'sending: off': 'قفل الإرسال', 'pictures: on': 'فتح رفع الصور', 'pictures: off': 'قفل رفع الصور',
-  refused: 'حاول يبعت كلام ممنوع 5 مرات في يوم', reports: '3 أشخاص بلّغوا عنه',
+  refused: 'حاول يبعت كلام ممنوع كذا مرة في يوم', reports: 'كذا حد بلّغ عنه', bio: 'النبذة', headline: 'الجملة الرئيسية', themes: 'ألوان الصفحات',
+  1: 'بقى مقترح', 0: 'رجع عادي', '-1': 'اتخفى',
 }
-export const detail = text => text.split(', ').map(part => DETAILS[part] || part).join('، ')
+const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم' }
+const NUMBERS = { minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم' }
+const spoken = part => {
+  if (Object.hasOwn(DETAILS, part)) return DETAILS[part]
+  const [, key, value] = part.match(/^(\w+): (on|off|\d+)$/) || []
+  if (SWITCHED[key]) return `${value === 'on' ? 'فتح' : 'قفل'} ${SWITCHED[key]}`
+  return NUMBERS[key] ? `${NUMBERS[key]} بقى ${value}` : part
+}
+export const detail = text => text.split(', ').map(spoken).join('، ')
 
-const country = new Intl.DisplayNames(['ar'], { type: 'region' })
+export const THEMES = { yellow: ['أصفر', '#ffc815'], red: ['أحمر', '#ff6b4a'], green: ['أخضر', '#2dbe7e'], blue: ['أزرق', '#7db2ff'], pink: ['بمبي', '#ff9dc5'] }
+
+// 'iPhone, Instagram' is how the server names a device: the phone, then the app the link was opened in.
+const INSIDE = { Instagram: 'إنستجرام', Facebook: 'فيسبوك', Snapchat: 'سناب شات' }
+export function openedIn(devices) {
+  const sum = new Map()
+  for (const { device, n } of devices) {
+    const inside = device.split(', ')[1]
+    const label = INSIDE[inside] || (device ? 'المتصفح' : 'مش معروف')
+    sum.set(label, (sum.get(label) || 0) + n)
+  }
+  return [...sum].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n)
+}
+export const countries = rows => rows.map(row => ({ label: row.country ? country.of(row.country) : 'مش معروف', n: row.n }))
+
+// Against the same length of time just before. With nothing before, a percentage would be made up.
+export function change(now, before) {
+  if (!before) return null
+  const percent = Math.round(((now - before) / before) * 100)
+  return { percent, way: percent > 0 ? 'up' : percent < 0 ? 'down' : 'same' }
+}
+export const percent = (part, all) => (all ? `${Math.round((part / all) * 100)}%` : '—')
+
+export const csv = (fields, days) => ['\ufeff' + ['اليوم', ...fields.map(([, label]) => label)].join(','), ...days.map(day => [day.day, ...fields.map(([field]) => day[field])].join(','))].join('\r\n')
+
+export const country = new Intl.DisplayNames(['ar'], { type: 'region' })
 export const place = sender => [sender.city, sender.country && country.of(sender.country)].filter(Boolean).join('، ')
 
 export const count = n => Number(n || 0).toLocaleString('ar-EG-u-nu-latn')
@@ -45,14 +82,14 @@ export const when = at => (at ? clock.format(at * 1000) : '—')
 const shortDay = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 export const dayName = value => shortDay.format(new Date(`${value}T00:00:00Z`))
 
-// '#people/3f2a…', '#people?mona.s', '#log'. An unknown page falls back to the reports.
+// '#people/3f2a…', '#people/3f2a…/devices', '#people?mona.s', '#log'. An unknown page falls back to the first one.
 export function readPlace(hash, known) {
-  const [, page, , id = '', , find = ''] = String(hash).match(/^#(\w+)(\/([\w-]+))?(\?(.*))?$/) || []
+  const [, page, , id = '', , tab = '', , find = ''] = String(hash).match(/^#(\w+)(\/([\w-]+)(\/(\w+))?)?(\?(.*))?$/) || []
   let text = ''
   try { text = decodeURIComponent(find) } catch { /* a hand-typed address */ }
-  return known.includes(page) ? { page, id, find: text } : { page: known[0], id: '', find: '' }
+  return known.includes(page) ? { page, id, tab, find: text } : { page: known[0], id: '', tab: '', find: '' }
 }
-export const writePlace = ({ page, id, find }) => `#${page}${id ? `/${id}` : ''}${find ? `?${encodeURIComponent(find)}` : ''}`
+export const writePlace = ({ page, id, tab, find }) => `#${page}${id ? `/${id}${tab ? `/${tab}` : ''}` : ''}${find ? `?${encodeURIComponent(find)}` : ''}`
 
 export const megabytes = bytes => (bytes / 1e6).toLocaleString('ar-EG-u-nu-latn', { maximumFractionDigits: 1 })
 export const fullness = space => [['الصور', space.pictures], ['الحسابات والرسايل', space.data]].map(([name, used]) => ({ name, used, percent: Math.round((used / space.limit) * 100) }))

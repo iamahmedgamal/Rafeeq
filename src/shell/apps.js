@@ -39,8 +39,23 @@ export function pathForApp(id) {
 // Which apps a signed-in staff member may open. Being on the Rafeeq team opens the Rafeeq console and nothing
 // else: the other apps are separate products with separate data, so each one is a grant of its own
 // (`app:tellmetoo`, `app:cvlineo`, …) on the staff record. The owner owns all of them.
+//
+// An app's own mailbox can also run that one app without being on the Rafeeq team. It only opens the page: the app's
+// server keeps its own list and checks the sign-in again, and Rafeeq's data stays closed to it.
+const APP_ADMINS = { tellmetoo: ['tellmetoo.app@gmail.com'] }
+
+function runsApp(app, staff) {
+  const user = staff?.user
+  return user?.emailVerified === true && (APP_ADMINS[app.id] || []).includes(String(user.email).toLowerCase())
+}
+
+// Someone who is only an app's admin has nothing at the root, so every address brings them to their app.
+export const onlyApp = staff => (staff?.role ? null : SHELL_APPS.find(app => runsApp(app, staff)) || null)
+
 export function mayOpenApp(app, staff) {
-  if (!app || !staff || !staff.role) return false
+  if (!app || !staff) return false
+  if (runsApp(app, staff)) return true
+  if (!staff.role) return false
   if (app.id === DEFAULT_APP_ID) return true
   if (staff.role === 'owner') return true
   return staff.perms?.[`app:${app.id}`] === true

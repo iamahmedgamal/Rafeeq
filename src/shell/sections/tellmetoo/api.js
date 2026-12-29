@@ -7,6 +7,8 @@ export const ORIGIN = 'https://tellmetoo.ahmedgamalhq.workers.dev'
 
 const LOCAL = import.meta.env?.DEV ? import.meta.env.VITE_TELLMETOO_ORIGIN : ''
 export const apiOrigin = LOCAL || ORIGIN
+// Where people see their pages. Links go here; calls go to the server above.
+export const siteOrigin = LOCAL || 'https://tellmetoo.pages.dev'
 
 const WORDS = {
   sign_in: 'الجلسة خلصت. اعمل تحديث للصفحة وادخل تاني.',
@@ -19,6 +21,11 @@ const WORDS = {
   bad_prompt: 'السؤال أقصاه 100 حرف.',
   bad_words: 'الكلمات أقصاها 300، والكلمة أقصاها 40 حرف.',
   bad_notice: 'الإعلان أقصاه 200 حرف في كل لغة.',
+  bad_bio: 'النبذة أقصاها 160 حرف.',
+  bad_note: 'اكتب من حرف لـ500 حرف.',
+  bad_headline: 'الجملة أقصاها 60 حرف في كل لغة.',
+  bad_themes: 'لازم يفضل لون واحد على الأقل.',
+  bad_number: 'الرقم بره الحدود المسموحة.',
   bad_question: 'السؤال أقصاه 100 حرف في كل لغة.',
   confirm_handle: 'اللينك اللي كتبته مش مطابق.',
   not_found: 'مش موجود. ممكن يكون اتمسح.',
@@ -66,19 +73,26 @@ export function createDesk({ origin, getToken, readOnly = false, fetcher = (...a
     reports: (status, cursor) => call('GET', `/reports?${query({ status, cursor })}`),
     decide: (id, decision, network) => call('POST', `/reports/${id}`, network ? { decision, network } : { decision }),
     reportsOf: (uid, status, cursor) => call('GET', `/reports?${query({ status, uid, cursor })}`),
-    users: (q, status, cursor) => call('GET', `/users?${query({ q, status, cursor })}`),
+    users: (q, status, sort, cursor) => call('GET', `/users?${query({ q, status, sort, cursor })}`),
     user: id => call('GET', `/users/${encodeURIComponent(id)}`),
     editUser: (id, changes) => call('PATCH', `/users/${encodeURIComponent(id)}`, changes),
     signOutUser: id => call('POST', `/users/${encodeURIComponent(id)}/signout`, {}),
     deleteUser: (id, confirm) => call('DELETE', `/users/${encodeURIComponent(id)}`, { confirm }),
     follows: (id, side, cursor) => call('GET', `/users/${encodeURIComponent(id)}/${side}?${query({ cursor })}`),
     published: (id, cursor) => call('GET', `/users/${encodeURIComponent(id)}/published?${query({ cursor })}`),
+    activity: id => call('GET', `/users/${encodeURIComponent(id)}/activity`),
+    devices: id => call('GET', `/users/${encodeURIComponent(id)}/devices`),
+    endDevice: (id, device) => call('DELETE', `/users/${encodeURIComponent(id)}/devices/${device}`),
+    notes: id => call('GET', `/users/${encodeURIComponent(id)}/notes`),
+    addNote: (id, kind, text) => call('POST', `/users/${encodeURIComponent(id)}/notes`, { kind, text }),
+    dropNote: note => call('DELETE', `/notes/${note}`),
+    overview: days => call('GET', `/overview?days=${days}`),
+    answers: (sort, pics, cursor) => call('GET', `/answers?${query({ sort, pics: pics ? 1 : 0, cursor })}`),
     unpublish: id => call('POST', `/messages/${id}/unpublish`, {}),
     bans: cursor => call('GET', `/bans?${query({ cursor })}`),
     unban: id => call('DELETE', `/bans/${encodeURIComponent(id)}`),
     settings: () => call('GET', '/settings'),
     saveSettings: changes => call('PATCH', '/settings', changes),
-    daily: days => call('GET', `/daily?days=${days}`),
-    log: cursor => call('GET', `/log?${query({ cursor })}`),
+    log: (cursor, uid) => call('GET', `/log?${query({ cursor, uid })}`),
   }
 }

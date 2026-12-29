@@ -56,6 +56,27 @@ export function usePaged(load) {
   return { items, next, error, busy, reload, more, remove }
 }
 
+// One answer from the server. `load` must be stable (useCallback). While a new one is on its way the old one stays on
+// screen, marked stale, so nothing jumps.
+export function useFetched(load) {
+  const [state, setState] = useState({ data: null, failed: '', stale: false })
+  const turn = useRef(0)
+  const reload = useCallback(() => {
+    const mine = ++turn.current
+    setState(old => ({ ...old, failed: '', stale: true }))
+    return load().then(
+      data => { if (mine === turn.current) setState({ data, failed: '', stale: false }) },
+      problem => { if (mine === turn.current) setState(old => ({ ...old, failed: explain(problem), stale: false })) },
+    )
+  }, [load])
+  useEffect(() => {
+    reload()
+    return () => { turn.current++ }
+  }, [reload])
+  const set = useCallback(data => { turn.current++; setState({ data, failed: '', stale: false }) }, [])
+  return { ...state, reload, set }
+}
+
 // The short line at the bottom of the screen that says a change went through.
 export const Say = createContext(() => {})
 

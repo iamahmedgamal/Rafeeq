@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useAction } from './hooks'
+import { ago, count } from './words'
 
 export const Loading = () => <div className="tmt-loading" role="status" aria-label="بيحمّل"><i /><i /><i /></div>
 
@@ -12,6 +14,46 @@ export const Who = ({ handle, onUser }) => onUser
   ? <button type="button" className="tmt-who" onClick={() => onUser(handle)}><bdi dir="ltr">/{handle}</bdi></button>
   : <bdi dir="ltr">/{handle}</bdi>
 
+// The first letter stands in for a picture nobody uploaded.
+export const Face = ({ user, big }) => <span className="tmt-mini" data-big={big || undefined} aria-hidden="true">{[...user.name][0]}<Picture className="" src={user.avatar} alt="" /></span>
+export const Marks = ({ user }) => (
+  <>
+    {user.verified && <i className="tmt-mark" data-kind="verified">موثّق</i>}
+    {user.plus && <i className="tmt-mark" data-kind="plus">Plus</i>}
+    {user.status === 'suspended' && <i className="tmt-mark" data-kind="stopped">موقوف</i>}
+    {user.explore === 1 && <i className="tmt-mark">مقترح</i>}
+    {user.explore === -1 && <i className="tmt-mark">مخفي من Explore</i>}
+  </>
+)
+export const Name = ({ user }) => <span className="tmt-name"><b>{user.name}</b><bdi dir="ltr">/{user.handle}</bdi></span>
+
+export const Tabs = ({ label, tabs, value, onChange }) => (
+  <div className="tmt-tabs" role="group" aria-label={label}>{tabs.map(([id, text, n]) => <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>{text}{n > 0 && <em>{count(n)}</em>}</button>)}</div>
+)
+
+// Every empty list says so through here. Rafeeq's own EmptyState belongs to its app and a section may not import it.
+export const Empty = ({ text }) => <p className="tmt-quiet">{text}</p>
+
+export const Panel = ({ title, more, wide, children }) => <section className="tmt-panel" data-wide={wide || undefined}>{title && <header><h3>{title}</h3>{more}</header>}{children}</section>
+
+// A published answer, wherever it is listed. Private messages never reach the dashboard unless reported.
+export function Answer({ item, desk, readOnly, onOpen, onGone }) {
+  const { busy, error, run } = useAction()
+  const take = async () => { if (await run(() => desk.unpublish(item.id), 'الرد اتشال من الصفحة')) onGone() }
+  return (
+    <li className="tmt-answer">
+      {item.by && <button type="button" className="tmt-by-line" onClick={() => onOpen(item.by.id)}><Face user={item.by} /><Name user={item.by} /><Marks user={item.by} /></button>}
+      <p className="tmt-asked" dir="auto">{item.text}</p>
+      {item.reply && <p className="tmt-replied" dir="auto">{item.reply}</p>}
+      <Picture className="tmt-shot" src={item.pic} alt="الصورة اللي رد بيها" />
+      <footer><span>لايكات: {count(item.likes)}</span><span>{ago(item.at)}</span>
+        {onGone && <Confirm plain label="شيله من الصفحة" warn="هيختفي من صفحته قدام الناس، وهيفضل موجود عنده في رسايله." disabled={busy || readOnly} onYes={take} />}
+      </footer>
+      <Problem>{error}</Problem>
+    </li>
+  )
+}
+
 export const Problem = ({ children, retry }) => children ? (
   <p className="tmt-error" role="alert">{children}{retry && <> <button type="button" className="tmt-plain" onClick={retry}>جرّب تاني</button></>}</p>
 ) : null
@@ -22,7 +64,7 @@ export function Paged({ list, empty, children }) {
     <>
       <Problem retry={list.reload}>{list.error}</Problem>
       {!list.items && !list.error && <Loading />}
-      {list.items && !list.items.length && !list.error && <p className="tmt-quiet">{empty}</p>}
+      {list.items && !list.items.length && !list.error && <Empty text={empty} />}
       {list.items?.length > 0 && children}
       {list.next && <button type="button" className="tmt-line tmt-more" disabled={list.busy} onClick={list.more}>{list.busy ? 'ثانية…' : 'هات اللي بعدهم'}</button>}
     </>
@@ -30,9 +72,9 @@ export function Paged({ list, empty, children }) {
 }
 
 // Anything that hurts someone or cannot be undone takes a second press, with what will happen written above it.
-export function Confirm({ label, warn, yes, danger, quiet, disabled, onYes, children }) {
+export function Confirm({ label, warn, yes, danger, quiet, plain, disabled, onYes, children }) {
   const [asking, setAsking] = useState(false)
-  if (!asking) return <button type="button" className={danger && !quiet ? 'tmt-solid' : 'tmt-line'} disabled={disabled} onClick={() => setAsking(true)}>{label}</button>
+  if (!asking) return <button type="button" className={plain ? 'tmt-plain' : danger && !quiet ? 'tmt-solid' : 'tmt-line'} disabled={disabled} onClick={() => setAsking(true)}>{label}</button>
   return (
     <div className="tmt-confirm">
       <p>{warn}</p>
