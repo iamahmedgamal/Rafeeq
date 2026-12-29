@@ -88,10 +88,19 @@ export function busCompletenessProblems(sets = {}, { require = false, baseline =
           .filter(([operator, count]) => (heldByOperator[operator] || 0) < Number(count))
           .map(([operator, count]) => `${operator} ${heldByOperator[operator] || 0} of ${count}`)
       : []
-    if (missing.length) {
-      const againstOrigins = reference.set ? `${widestOrigins.size} on ${reference.day}` : `${reference.origins} origins on ${reference.day}`
+    // 29 Dec 2026: the baseline carries an asset COUNT as well as, sometimes, the names. A day holding 89 of its 100
+    // assets has not had "every station come back", but with no names to compare the list was empty and the line below
+    // said exactly that - a red with a sentence that contradicts its own numbers. So a day below the reference's asset
+    // count is short by count, and the message says how many and against what.
+    const referenceAssets = Number(reference.origins) || referenceNames.length
+    const shortByCount = !missing.length && referenceAssets > 0 && held.size < referenceAssets
+    if (missing.length || shortByCount) {
+      const againstOrigins = reference.set ? `${widestOrigins.size} on ${reference.day}` : `${Number(reference.origins) || referenceAssets || 0} origins on ${reference.day}`
       const against = referenceIsSelf ? 'against the baseline it set' : `against ${widestRows} rows over ${againstOrigins}`
-      out.push(`${prefix}the bus set for ${date} is short: ${rows} rows over ${held.size} origins ${against}; ${missing.length} origin(s) did not come back: ${missing.join(', ')}`)
+      const what = missing.length
+        ? `${missing.length} origin(s) did not come back: ${missing.join(', ')}`
+        : `${referenceAssets - held.size} of the baseline's ${referenceAssets} stations did not come back`
+      out.push(`${prefix}the bus set for ${date} is short: ${rows} rows over ${held.size} origins ${against}; ${what}`)
     } else if (operatorShort.length) {
       out.push(`${prefix}the bus set for ${date} is short per operator: ${operatorShort.join(', ')} — every station in the baseline came back (${rows} rows over ${held.size} origins)`)
     } else {

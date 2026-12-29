@@ -29,8 +29,12 @@ test('eight characters is enough and no more', () => {
 // itself (Ahmed, 17 Dec 2026). Mutation-checked: removing the slice from the summary line turns this red.
 test('the folded uid row carries the eight characters before it is opened', () => {
   const src = fs.readFileSync(new URL('../src/admin/AdminDeletionQueue.jsx', import.meta.url), 'utf8')
-  const summary = src.split('\n').find(l => l.includes('<summary') && l.includes('UID'))
+  // Found by the value it carries, not by the label above it: the label moved from «معرّف الحساب (UID) للتشخيص» to
+  // «رقم الحساب» when the admin screens went Arabic-first, and this test went red on a rename it had no business
+  // testing. What it is about is the eight characters being in the summary itself, which is what the row shows closed.
+  const summary = src.split('\n').find(l => l.includes('<summary') && l.includes('r.uid'))
   assert.ok(summary, 'no uid summary line found')
   assert.match(summary, /String\(r\.uid\)\.slice\(0, 8\)/, 'the summary must show eight characters of the uid')
   assert.ok(!/at\('معرّف الحساب \(UID\) للتشخيص'\)/.test(summary), 'the summary must not be the bare label again')
+  assert.ok(!/at\('رقم الحساب'\)/.test(summary), 'nor the bare Arabic label, with the number left inside the fold')
 })
