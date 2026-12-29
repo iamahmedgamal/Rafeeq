@@ -2735,7 +2735,16 @@
    }
   },
   "dataThrough": "2026-12-30",
-  "todayCairo": "2026-12-29"
+  "todayCairo": "2026-12-29",
+  "guard": {
+   "ok": false,
+   "failedAt": "2026-12-29T15:12:56.115Z",
+   "gaps": [
+    "buses 2026-12-30: no set for this day",
+    "trains 2026-12-29: no set for this day",
+    "2 gap(s): the site is not serving 2026-12-29 and 2026-12-30. Nothing was repaired here - run the read and say so."
+   ]
+  }
  },
  "trains": {
   "total": 59683,
