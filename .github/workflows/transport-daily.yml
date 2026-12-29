@@ -181,6 +181,8 @@ jobs:
         # one already complete, is left alone.
         env:
           TRAVEL: ${{ steps.dates.outputs.travel }}
+        env:
+          TRAVEL: ${{ steps.dates.outputs.travel }}
         run: |
           set -euo pipefail
           if ! git fetch -q origin transport-data 2>/dev/null; then
@@ -212,6 +214,13 @@ jobs:
             # operator files derived from them. main's other days are re-merged at publish time (merge-main-days.mjs).
             git checkout origin/transport-data -- public/data src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
             echo "::notice::resumed from the transport-data checkpoint"
+            # 29 Dec 2026: main's days are put back HERE, not only at publish time. The checkpoint is a snapshot of ONE
+            # read, so resuming from it dropped 27, 28 and both train sets from the working tree - and the publish, the
+            # only other place that re-merges main's days, sits behind the gate that those missing days then fail. That
+            # is a loop with no exit: the branch stayed one day old, every run resumed from it, and every gate refused.
+            # The merge also prints the chunk files those days point at, and they come back with them.
+            node scripts/merge-main-days.mjs --day "$TRAVEL"
+            if [ -s /tmp/keep-files.txt ]; then xargs -a /tmp/keep-files.txt git checkout origin/main -- ; fi
             # A day built from one read yesterday and another today holds two read dates in one set, and the gate
             # refuses it for exactly that. So the rows from yesterday's read go, files and index together, and the
             # read that follows asks those operators again (main, 29 Dec 2026: «الصفوف اللي مصدرها اتقرا فى يوم تانى
@@ -497,6 +506,10 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # The same rule the checkpoint keeps, on the branch's own commit: a day main publishes never disappears from
+          # transport-data. It is the resume that dropped them, and this is what stops the next one from doing it again.
+          git show origin/main:public/data/transport-prices.index.json > /tmp/branch-main-index.json
+          node scripts/publish-keeps-days.mjs --main /tmp/branch-main-index.json --snapshot public/data/transport-prices.index.json
           commit=$(git commit-tree "$tree" -p origin/transport-data -m "$message")
           git push origin "$commit:refs/heads/transport-data"
           echo "changed=true" >> "$GITHUB_OUTPUT"
