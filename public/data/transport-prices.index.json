@@ -2744,6 +2744,13 @@
     "trains 2026-12-29: no set for this day",
     "2 gap(s): the site is not serving 2026-12-29 and 2026-12-30. Nothing was repaired here - run the read and say so."
    ]
+  },
+  "unreadableDays": {
+   "2026-12-27": {
+    "missing": 23,
+    "why": "the source answers an empty list for a travel date that has passed, so these origins cannot be read again",
+    "measuredAt": "2026-12-29T16:39:13.356Z"
+   }
   }
  },
  "trains": {
