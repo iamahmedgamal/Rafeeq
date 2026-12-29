@@ -4,8 +4,9 @@
    of its own. Radii are small and uneven on purpose (2px on a mark, 3px on a card, none on a rail row): a single
    radius on everything is the tell of a generated screen, and Ahmed named that.
 
-   The rail is a fixed 76px column that opens its names as an overlay. It never widens the layout, so the console
-   beside it never shifts under a pointer — and --rf-admin-inset tells that console how far to keep its own fixed
+   The rail is a 76px column that opens its names as an overlay on hover, so the console beside it never shifts under
+   a pointer. Pinned open it takes its full 252px of the layout: an overlay that stays would hide the edge of every
+   page under it. --rf-admin-inset tells that console how far to keep its own fixed
    sidebar away, which is what stopped the console sidebar from covering the rail.
 
    Font: Alexandria, the one family this repository ships. Each app's own page sets its own font from its own brand
@@ -28,6 +29,8 @@
 }
 
 /* ---------- rail ---------- */
+.rfq-shell:has(.rfq-shell-rail[data-pinned="open"]){--rf-admin-inset:252px}
+.rfq-shell-rail[data-pinned="open"]{width:252px;flex-basis:252px}
 .rfq-shell-rail{
   position:relative;
   width:76px;
@@ -52,6 +55,7 @@
   width:252px;
   box-shadow:8px 0 20px rgba(27,31,34,.10);
 }
+.rfq-shell-rail[data-pinned="open"] .rfq-shell-rail-inner{box-shadow:none}
 .rfq-shell-rail-head{padding:18px 10px 8px}
 .rfq-shell-pin{
   display:flex;
@@ -155,8 +159,8 @@
 
 /* ---------- narrow screens ---------- */
 @media (max-width:820px){
-  .rfq-shell{display:block;--rf-admin-inset:0px}
-  .rfq-shell-rail{width:100%;height:auto;position:static}
+  .rfq-shell,.rfq-shell:has(.rfq-shell-rail[data-pinned="open"]){display:block;--rf-admin-inset:0px}
+  .rfq-shell-rail,.rfq-shell-rail[data-pinned="open"]{width:100%;height:auto;position:static}
   .rfq-shell-rail-inner{position:static;width:100%;border-inline-end:0;border-bottom:1px solid var(--shell-line)}
   .rfq-shell-rail[data-pinned="open"] .rfq-shell-rail-inner,
   .rfq-shell-rail:hover .rfq-shell-rail-inner,

@@ -1,6 +1,6 @@
-// The app rail. It is 76px wide and never wider, so the console beside it always has the same room and never has to
-// move when a pointer crosses the rail. Names and states open as an overlay on hover, on keyboard focus, or when the
-// rail is pinned — and the pin is remembered, because a person who opened it once means it.
+// The app rail. Collapsed it is 76px wide, and names and states open over the page on hover or keyboard focus, so the
+// console never moves when a pointer crosses the rail. Pinned open it takes its full width and the page moves over —
+// and the pin is remembered, because a person who opened it once means it.
 //
 // The rail is also why the console's own fixed sidebar is inset by --rf-admin-inset: the console pins itself to the
 // viewport edge, so without that offset it landed on top of the rail and the rail stopped working inside Rafeeq.
