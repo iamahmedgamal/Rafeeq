@@ -164,13 +164,23 @@ const GOBUS_PROBE_PAIRS = 20;
 // Only a network worth walking gets a probe. Below this many origins the whole pass is cheaper than deciding whether
 // to do it, and a two-station stub in a test should see exactly the requests it always saw.
 const GOBUS_PROBE_MIN_ORIGINS = 10;
-const GOBUS_BREAKER_RATE = 0.5;
+// 0.8, not 0.5 (main, 29 Dec 2026): the breaker opened on 12 refusals out of the first 20 pairs, and every one of
+// those twelve answered on the deferred round - the source was under load for a minute, not closed. The pass had already
+// stopped, so 40 of Go Bus's 57 origins were never asked and the day came back with 458 rows instead of ~996. A breaker
+// is for a shut door, and a shut door refuses nearly everything: 1,205 of 1,512 pairs on 27 Dec 2026. Three in five is
+// a bad minute.
+const GOBUS_BREAKER_RATE = 0.8;
 // A refusal is a window, not a verdict (main, 28 Dec 2026: «الرفض يتعاد مش يوقف … رن بيموت على شباك بيضيّع اليوم كله»).
 // Measured the same evening: the pair Go Bus had just refused answered HTTP 200 in 0.82 s ten minutes later. So the
 // breaker stops ASKING for the moment instead of ending the read: the rest of the operator's pass is deferred, and the
 // deferred pairs come back after 5, 15 and 30 minutes inside the same run.
 // Read when the pass runs, not when the module loads: the waits are a knob a test can set to zero, and a module-level
 // constant would make that test sleep for fifty minutes.
+// 2s, 8s, 30s on a 500 (main, 29 Dec 2026): the ladder that was measured the same day against go-bus.com's own 500s was
+// 2/6/15, and a pair that came back 200 on the next ask after 500 twice proves the source is only under load - the third
+// wait is what carries a pair past a bad minute. A test sets it to 0/0/0, so it is read per request like the pace.
+const gobusBackoff = () => String(process.env.GOBUS_BACKOFF_MS || "2000,8000,30000")
+  .split(",").map((m) => Number(m)).filter((m) => Number.isFinite(m) && m >= 0);
 const gobusRetryWaits = () => String(process.env.GOBUS_RETRY_WAITS_MIN || "5,15,30")
   .split(",").map((m) => Number(m)).filter((m) => Number.isFinite(m) && m >= 0);
 // The retries must not outlive the day: past this much of the run the remaining pairs stay refused and the day is
@@ -777,7 +787,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     // 2s, 6s, 15s: the ladder measured on 29 Dec 2026 against go-bus.com's own 500s, where a pair that answered 500
     // twice answered 200 with nineteen rows on the next ask, and a pair that answered 500 three times was still 500
     // an hour later. Three attempts is where a pair stops being "not yet" and becomes an answer we have to name.
-    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: [2000, 6000, 15000], deferStatuses: [429, 503] });
+    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: gobusBackoff(), deferStatuses: [429, 503] });
     done += 1;
     await sleep(paceMs());
     if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);

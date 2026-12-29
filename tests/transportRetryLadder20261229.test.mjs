@@ -51,7 +51,11 @@ test('the ladder is the list, not a doubling from one number', async () => {
   } finally { globalThis.fetch = realFetch }
 })
 
+// 29 Dec 2026 (main): «على ٥٠٠ تحديدًا، إعادة محاولة محدودة بـbackoff (٣ محاولات: ٢ ثانية · ٨ ثانية · ٣٠ ثانية) قبل ما
+// القاطع يتفتح». The ladder above was measured at 2/6/15; the third wait is what carries a pair past a bad minute, so it
+// is 30s now - and it is a list, not a doubling, which is the property this holds.
 test('Go Bus asks its pairs on the measured ladder', () => {
   const src = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
-  assert.match(src, /attempts: 3, backoffMs: \[2000, 6000, 15000\]/, 'the pair ladder is 2s, 6s, 15s')
+  assert.match(src, /attempts: 3, backoffMs: gobusBackoff\(\)/, 'the pair ladder is a list read per request')
+  assert.match(src, /GOBUS_BACKOFF_MS \|\| "2000,8000,30000"/, 'and the list is 2s, 8s, 30s')
 })
