@@ -98,7 +98,13 @@ jobs:
             const [y, m, d] = key.split("-").map(Number);
             return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
           };
-          const hourZ = new Date().getUTCHours() + new Date().getUTCMinutes() / 60;
+          // CLOCK_HOUR_Z exists so a test can name the hour the way CLOCK_TODAY names the day; it is never set in a run.
+          const hourZ = process.env.CLOCK_HOUR_Z !== undefined ? Number(process.env.CLOCK_HOUR_Z) : new Date().getUTCHours() + new Date().getUTCMinutes() / 60;
+          // The last attempt a day has is kept for the end of the day, not spent at noon (main, 29 Dec 2026:
+          // «يوم فاضله محاولة واحدة يتطلبس إلا بعد ٢٠:٠٠Z ... المحاولة اللى بتتحرق الظهر بتضيع على بيانات لسه بتتكوّن»).
+          // The window opens at 02:30Z, which is the first hour the clock reads at all, and the reserved attempt waits
+          // until 20:00Z (22:00 Cairo) - the closest read to the day itself, when the source has finished listing it.
+          const LAST_ATTEMPT_EARLIEST_Z = 20;
 
           // The Cairo date the queue is built on. CLOCK_TODAY exists so a test can name the day instead of waiting
           // for it; it is never set in a run.
@@ -114,6 +120,7 @@ jobs:
           // the first tick after midnight is the probe (scripts/readAttempts.mjs). Counted apart from `acceptedShort`,
           // because a blocked day has not been written off - it is waiting for a door to open.
           const blockedDays = [];
+          const reservedDays = [];
           const blockedForDay = (day) => blockedFor(day, { published: idx, checkpoint: checkpointIdx, state: readState, today });
           let readState = null;
           try {
@@ -155,17 +162,21 @@ jobs:
               const day = addDays(today, i);
               const block = blockedForDay(day);
               if (block) { blockedDays.push({ day, why: block.why || "the source refused every request today" }); continue; }
+              const reserved = attemptsForDay(day) === MAX_ATTEMPTS - 1 && hourZ < LAST_ATTEMPT_EARLIEST_Z;
+              const keepLast = (why) => { reservedDays.push({ day, why: `${why}; last attempt reserved until ${LAST_ATTEMPT_EARLIEST_Z}:00Z` }); };
               const bus = buses[day] || null;
               const train = trains[day] || null;
               const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
               if (!published) {
                 if (attemptsForDay(day) >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: "never published after the cap" }); continue; }
+                if (reserved) { keepLast(i === 0 ? "today is not published" : "not published"); continue; }
                 owed.push({ day, why: i === 0 ? "today is not published" : "not published" });
                 continue;
               }
               if (bus.complete !== true) {
                 const tried = attemptsForDay(day);
                 if (tried >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: `short after ${tried} attempts` }); continue; }
+                if (reserved) { keepLast(`bus side is short (attempt ${tried + 1} of ${MAX_ATTEMPTS})`); continue; }
                 owed.push({ day, why: `bus side is short (attempt ${tried + 1} of ${MAX_ATTEMPTS})` });
                 continue;
               }
@@ -178,12 +189,14 @@ jobs:
                 if (ageHours > 20) {
                   const tried = attemptsForDay(day);
                   if (tried >= MAX_ATTEMPTS) acceptedShort.push({ day, why: `the read for tomorrow is ${Math.round(ageHours)}h old and the cap is spent` });
+                  else if (reserved) keepLast(`the read for tomorrow is ${Math.round(ageHours)}h old`);
                   else owed.push({ day, why: `the read for tomorrow is ${Math.round(ageHours)}h old` });
                 }
               }
             }
             for (const item of acceptedShort) reasons.push(`${item.day} is accepted short: ${item.why}`);
             for (const item of blockedDays) reasons.push(`${item.day} is blocked today, not written off: ${item.why}`);
+            for (const item of reservedDays) reasons.push(`${item.day} keeps its last attempt: ${item.why}`);
             // A day that never published at all is not "accepted short", it is missing, and the app has nothing to
             // show for it. That one stays red until a person looks, however many attempts it took to get there.
             if (acceptedShort.some((x) => x.why === "never published after the cap")) {
@@ -229,7 +242,7 @@ jobs:
           set("openday", startOpenDay ? "true" : "false");
           set("late", late ? "true" : "false");
           set("today", today);
-          console.log(JSON.stringify({ today, pick, startOpenDay, late, attempts: { published: Boolean(idx?.meta?.readAttempts), checkpoint: Boolean(checkpointIdx?.meta?.readAttempts) }, blocked: blockedDays, reasons }, null, 2));
+          console.log(JSON.stringify({ today, pick, startOpenDay, late, attempts: { published: Boolean(idx?.meta?.readAttempts), checkpoint: Boolean(checkpointIdx?.meta?.readAttempts) }, blocked: blockedDays, reserved: reservedDays, reasons }, null, 2));
           '
 
       - name: Is a run already on its way
