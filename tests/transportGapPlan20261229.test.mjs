@@ -65,3 +65,24 @@ test('a day with a named missing origin is never complete', () => {
   assert.match(src, /if \(coverage\.originsMissing\.length\) \{/)
   assert.match(src, /index\.buses\.sets\[day\]\.complete = false/)
 })
+
+// 29 Dec 2026, main reversing its own order an hour later: no repair of a past day. A Go Bus read made today returns
+// today's timetable, so filling 2026-12-27 with it would publish today's fares dated the 27th - worse than the gap.
+test('a past day is never repaired, and today still can be', () => {
+  const days = [
+    { day: '2026-12-27', set: set() },
+    { day: '2026-12-29', set: set('a') },
+    { day: '2026-12-30', set: set('a', 'b') },
+  ]
+  const plan = planGap({ days, baseline, today: '2026-12-29' })
+  assert.equal(plan.day, '2026-12-29', 'the oldest day that has not passed, not the oldest day')
+  const tomorrow = planGap({ days: [{ day: '2026-12-27', set: set() }, { day: '2026-12-30', set: set('a') }], baseline, today: '2026-12-29' })
+  assert.equal(tomorrow.day, '2026-12-30')
+})
+
+test('the workflow cuts the gap at Cairo today, not at the travel day', () => {
+  const yml = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
+  const step = yml.slice(yml.indexOf('name: Read the origins the day is missing'), yml.indexOf('name: Merge the train set'))
+  assert.match(step, /const today = new Intl\.DateTimeFormat\('en-CA', \{ timeZone: 'Africa\/Cairo'/)
+  assert.match(step, /planGap\(\{ days: .*today \}\)/)
+})

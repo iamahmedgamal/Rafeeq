@@ -24,8 +24,14 @@ export function missingOrigins(set, baseline = []) {
  * with a missing origin wins. Days the run cannot see at all are not in the list, and a day with nothing missing is
  * skipped rather than counted as work.
  */
-export function planGap({ days = [], baseline = [], perRun = GAP_PER_RUN } = {}) {
-  const ordered = [...days].sort((a, b) => String(a.day).localeCompare(String(b.day)));
+export function planGap({ days = [], baseline = [], perRun = GAP_PER_RUN, today = '' } = {}) {
+  // A past day is never repaired. 29 Dec 2026, main reversing its own order an hour after giving it: a Go Bus read made
+  // today returns today's timetable, so putting it on 2026-12-27 would publish today's fares dated the 27th - worse
+  // than the gap it fills, and forbidden. The past day stays short, is recorded as missed by name, and does not hold
+  // the queue.
+  const ordered = [...days]
+    .filter((entry) => !today || String(entry.day) >= String(today))
+    .sort((a, b) => String(a.day).localeCompare(String(b.day)));
   for (const entry of ordered) {
     const missing = missingOrigins(entry.set, baseline);
     if (missing.length) {
