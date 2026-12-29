@@ -7,6 +7,8 @@ export const ORIGIN = 'https://tellmetoo.ahmedgamalhq.workers.dev'
 
 const LOCAL = import.meta.env?.DEV ? import.meta.env.VITE_TELLMETOO_ORIGIN : ''
 export const apiOrigin = LOCAL || ORIGIN
+// Where people see their pages. Links go here; calls go to the server above.
+export const siteOrigin = LOCAL || 'https://tellmetoo.pages.dev'
 
 const WORDS = {
   sign_in: 'الجلسة خلصت. اعمل تحديث للصفحة وادخل تاني.',

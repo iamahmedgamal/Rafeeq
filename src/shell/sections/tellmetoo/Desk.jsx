@@ -39,8 +39,8 @@ function usePlace() {
   return [place, go]
 }
 
-export default function Desk({ origin, getToken, readOnly }) {
-  const desk = useMemo(() => createDesk({ origin, getToken, readOnly }), [origin, getToken, readOnly])
+export default function Desk({ origin, site, getToken, readOnly }) {
+  const desk = useMemo(() => createDesk({ origin, site, getToken, readOnly }), [origin, getToken, readOnly])
   const [place, go] = usePlace()
   const [summary, setSummary] = useState(null)
   const [failed, setFailed] = useState('')
@@ -92,9 +92,9 @@ export default function Desk({ origin, getToken, readOnly }) {
           <Problem retry={refresh}>{failed}</Problem>
           {page === 'home' && <Home {...shared} summary={summary} go={go} />}
           {page === 'daily' && <Numbers desk={desk} space={summary?.space} />}
-          {page === 'people' && <People {...shared} origin={origin} key={place.find} start={place.find} open={place.id} tab={place.tab} setOpen={id => go('people', { id, find: place.find })} setTab={tab => go('people', { id: place.id, tab, find: place.find })} onChanged={refresh} />}
+          {page === 'people' && <People {...shared} origin={site} key={place.find} start={place.find} open={place.id} tab={place.tab} setOpen={id => go('people', { id, find: place.find })} setTab={tab => go('people', { id: place.id, tab, find: place.find })} onChanged={refresh} />}
           {page === 'answers' && <Answers {...shared} onOpen={id => go('people', { id })} />}
-          {page === 'reports' && <Reports {...shared} origin={origin} summary={summary} onClosed={refresh} onUser={findUser} />}
+          {page === 'reports' && <Reports {...shared} origin={site} summary={summary} onClosed={refresh} onUser={findUser} />}
           {page === 'bans' && <Bans {...shared} onUser={findUser} />}
           {page === 'controls' && <Controls {...shared} />}
           {page === 'log' && <Log desk={desk} onUser={findUser} />}
