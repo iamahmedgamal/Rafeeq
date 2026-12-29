@@ -54,6 +54,12 @@ export const CARD_TEMPLATE_LIMIT=400
 // alone used to keep it out (129 cards against a 20-card cap), and raising the cap took that away, so the deck's own
 // ids are refused here instead: a published document may not carry a single one of them.
 const DECK_IDS=new Set(DAILY_CARD_DECK.map(card=>card.id))
+// A year bank is not a copy of the frozen deck, it is the deck's successor: 19 of its rows are the same verses with the
+// same id, the same text and the same source as the bundled ones (measured 29 Dec 2026: 19/19 identical on both). The
+// rule below exists to stop the deck being shipped inside a published document, so it keeps refusing any smaller
+// document that carries a deck id, and lets a full bank through. The same number the card reader uses to decide a
+// document can carry a year (src/utils/dailyCards.js BANK_MIN_DAYS); a test pins the two together.
+export const BANK_MIN_DAYS=365
 export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
 
 // 11 Dec 2026: a field with Arabic-Indic digits used to come back empty, so an optional field (the source line
@@ -71,7 +77,8 @@ export function studioCardCopy(template) {
 
 export function cardsStudio(raw) {
   if (raw?.schemaVersion!==1 || !Array.isArray(raw.templates) || raw.templates.length>CARD_TEMPLATE_LIMIT) return null
-  if (raw.templates.some(template=>DECK_IDS.has(String(template?.id||'')))) return null
+  const isYearBank=raw.templates.length>=BANK_MIN_DAYS
+  if (!isYearBank&&raw.templates.some(template=>DECK_IDS.has(String(template?.id||'')))) return null
   const ids=new Set()
   const templates=[]
   for (const template of raw.templates) {

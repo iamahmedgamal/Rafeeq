@@ -7,6 +7,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { DAILY_CARD_BANK, DAILY_CARD_BANK_START } from '../src/data/dailyCardBank.js'
+import { cardsStudio, BANK_MIN_DAYS } from '../src/utils/cardsStudio.js'
 import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
 import { dailyCardOn } from '../src/utils/dailyCards.js'
 
@@ -106,4 +107,25 @@ test('every card in the bank is marked published, and says the day it was verifi
     assert.match(String(card.source || ''), /^https:\/\//, `${card.id} carries no source`)
     assert.ok(String(card.body || '').trim(), `${card.id} carries no text`)
   }
+})
+
+test('a year bank may carry the deck\'s own ids, a smaller document may not', () => {
+  // 29 Dec 2026 (main): the deck-id refusal exists so the frozen deck is never shipped inside a published document.
+  // A year bank is the deck's successor, not a copy: 19 of its rows are the same verses, same id, same text, same
+  // source as the bundled ones (measured 19/19 on both). So the refusal holds below a year and a full bank passes.
+  const row = { id: 'quran-39-53', title: 'الزمر', body: 'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا', source: 'https://quran.com/39/53', palette: 'sand', published: true, kind: 'devotional', updatedAt: '2026-12-27T00:00:00.000Z' }
+  assert.equal(cardsStudio({ schemaVersion: 1, templates: [row] }), null, 'a small document smuggled a deck id through')
+  const year = Array.from({ length: BANK_MIN_DAYS }, (_, i) => ({ ...row, id: `quran-${i + 1}-1` }))
+  year[0] = row
+  const accepted = cardsStudio({ schemaVersion: 1, templates: year })
+  assert.ok(accepted, 'a year bank carrying the deck\'s own verse was refused')
+  assert.equal(accepted.templates.length, BANK_MIN_DAYS)
+})
+
+test('the bank threshold is the same number in the studio and in the reader', () => {
+  assert.equal(BANK_MIN_DAYS, 365)
+  const rows = (n) => Array.from({ length: n }, (_, i) => ({ id: `bank-${i}`, title: 't', body: 'نص', source: 'https://quran.com/1/1', kind: 'devotional', palette: 'nile', published: true }))
+  const start = DAILY_CARD_BANK_START
+  assert.equal(dailyCardOn({ templates: rows(365) }, start).id, 'bank-0', '365 rows did not take the year over')
+  assert.notEqual(dailyCardOn({ templates: rows(364) }, start).id, 'bank-0', '364 rows took the year over')
 })
