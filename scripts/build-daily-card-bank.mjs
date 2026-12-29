@@ -156,10 +156,13 @@ const cards = days.map((day, index) => {
 //
 // `updatedAt` is the day the card's text was verified, not the moment this file was written: a generated timestamp
 // would make the output differ on every run, and `check:generated` compares it byte for byte.
-const PUBLISHED_CARDS = cards.map((card) => ({ ...card, published: true, updatedAt: card.verifiedOn }))
+// `updatedAt` is a full ISO instant because that is what `cardsStudio` keeps: it accepts
+// `YYYY-MM-DDTHH:MM:SS(.sss)Z` and silently drops anything else, so a date-only value would have published a row with
+// no date at all. The day is the verification date; the time is midnight UTC, which makes the output deterministic.
+const PUBLISHED_CARDS = cards.map((card) => ({ ...card, published: true, updatedAt: `${card.verifiedOn}T00:00:00.000Z` }))
 for (const card of PUBLISHED_CARDS) {
   if (card.published !== true) throw new Error(`${card.id} is not marked published: a card without it is saved as a draft`)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(card.updatedAt || ''))) throw new Error(`${card.id} carries no updatedAt date`)
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(String(card.updatedAt || ''))) throw new Error(`${card.id} carries no updatedAt instant`)
 }
 cards.length = 0
 cards.push(...PUBLISHED_CARDS)
