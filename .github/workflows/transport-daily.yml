@@ -315,6 +315,37 @@ jobs:
             --read-kind "${{ steps.core.outputs.kind }}" \
             ${{ inputs.operators && format('--operators {0}', inputs.operators) || '' }}
 
+      - name: Read the origins the day is missing
+        # The gate names the gap by hand; this step asks it by machine. The day's own baseline says which origins it
+        # should have, the set says which ones came back, and the difference is asked - and only the difference, so a
+        # repair costs a handful of pairs instead of the ninety-minute walk the breaker exists to avoid. The breaker
+        # stays on for the normal pass and is off here: this pass is deliberate, not a sweep (main, 29 Dec 2026:
+        # «اسأل الفجوة بس … الـbreaker يفضل شغال للـpass العادى»).
+        if: (inputs.read || 'core') != 'trains'
+        env:
+          TRAVEL: ${{ steps.dates.outputs.travel }}
+          CORE: ${{ steps.core.outputs.origins }}
+        run: |
+          set -euo pipefail
+          gap=$(node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            const day = process.env.TRAVEL
+            const core = String(process.env.CORE || '').split(',').map((s) => s.trim()).filter(Boolean)
+            let index = null
+            try { index = JSON.parse(readFileSync('public/data/transport-prices.index.json', 'utf8')) } catch { index = null }
+            const set = index?.buses?.sets?.[day]
+            const present = new Set((set?.origins || []).map((o) => String(o.originAr || '').trim()))
+            const gap = core.filter((name) => !present.has(name))
+            console.log(gap.join(','))
+          ")
+          if [ -z "$gap" ]; then
+            echo "::notice::no origin is missing for $TRAVEL"
+            exit 0
+          fi
+          echo "::notice::$(echo "$gap" | tr ',' '\n' | wc -l) origin(s) missing for $TRAVEL: $gap"
+          GOBUS_BREAKER=off node scripts/refresh-transport-prices.mjs --pace 400 --date "$TRAVEL" \
+            --origins "$gap" --read-kind gap
+
       - name: Merge the train set into the index
         # Runs even when the read ended red: a source that answered only part of its pairs still read real rows, and the
         # failure is about the pairs it did not get. The check below is what decides whether the result is publishable.

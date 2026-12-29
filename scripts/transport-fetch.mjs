@@ -180,7 +180,12 @@ const ORIGINS_WANTED = String(args.origins || "")
   .filter(Boolean);
 // core | tail: what a limited Go Bus pass means. `core` (the default) is the day's own yardstick; `tail` is the
 // weekly read of the stations beyond it, which never decides `complete` (main, 27 Dec 2026).
-const READ_KIND = String(args["read-kind"] || "core").trim() === "tail" ? "tail" : "core";
+const READ_KIND_RAW = String(args["read-kind"] || "core").trim();
+// `core` is the stations the day is judged on, `tail` the ones beyond them, and `gap` is a repair pass over exactly the
+// origins the day is missing. They are three different claims about a read, so they are three different kinds rather
+// than one kind with a flag: a gap pass must not overwrite the operator's core count with the number it happened to
+// ask (main, 29 Dec 2026: «اسأل الفجوة بس»).
+const READ_KIND = READ_KIND_RAW === "tail" ? "tail" : READ_KIND_RAW === "gap" ? "gap" : "core";
 // The moment of the read, with its time and offset - not a date and not the travel date. `priceFetchedAt` answers
 // "which day did we see this", `priceTravelDate` answers "which day is it for", and a single field cannot do both: the
 // 21 December rows carried 2026-12-21 as their fetch time, which is a day that had not happened yet.
@@ -759,7 +764,10 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
       // backoff of 2/4/8 seconds each is four hours of knocking on a door that is closed. Stop, and say the rate.
       // The breaker stops this pass, and only this pass. It used to throw here, which ended the whole read on a window:
       // on 28 Dec 2026 that is exactly what turned a fifteen-minute rate limit into a lost day, twice.
-      if (pairsAsked >= GOBUS_BREAKER_SAMPLE && refusedSoFar / pairsAsked > GOBUS_BREAKER_RATE) {
+      // A gap pass is a deliberate repair over a handful of origins, not a sweep of the network, so it is not what the
+      // breaker is for: it keeps asking even when most of what it asks is refused, because the alternative is a day
+      // that stays short for a reason nobody wrote down.
+      if (process.env.GOBUS_BREAKER !== "off" && pairsAsked >= GOBUS_BREAKER_SAMPLE && refusedSoFar / pairsAsked > GOBUS_BREAKER_RATE) {
         breakerTripped = true;
         break pass;
       }
@@ -821,6 +829,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   const counts = { [src.name]: fromStations.length };
   const names = { [src.name]: fromStations.map((station) => station.nameAr) };
   const tail = limited && readKind === "tail";
+  const gapPass = limited && readKind === "gap";
   // A tail row is real data and stays in the day, but it is marked so the completeness rule can ignore it: coverage
   // counts the core, and a tail station standing in for an unread core station would hide a real gap.
   if (tail) for (const row of rows) row.tail = true;
@@ -829,7 +838,10 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     // it. Without this a closed source and an empty one print the same line - `refused: false` - which is what sent
     // 28 Dec 2026 looking for a slowdown in our own code (main, 28 Dec 2026).
     pairs: { asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false },
-    ...(limited ? (tail ? { networkTail: counts, networkTailNames: names } : { networkCore: counts, networkCoreNames: names })
+    ...(limited
+      ? (tail ? { networkTail: counts, networkTailNames: names }
+        : gapPass ? { networkGap: counts, networkGapNames: names }
+          : { networkCore: counts, networkCoreNames: names })
       : { network: counts, networkNames: names }) };
 }
 
