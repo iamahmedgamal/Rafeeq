@@ -413,7 +413,14 @@ const NETWORK_BACKOFF_MS = 1_000;
  */
 export async function getJson(url, tokenEnv, options = {}) {
   const attempts = Number(options.attempts) > 0 ? Number(options.attempts) : NETWORK_ATTEMPTS;
+  // A single number doubles from there; a list is the ladder itself. The list exists because 2/4/8 is the right shape
+  // for a dead network and the wrong one for a source that answers 500 while it is under load: 2/6/15 measured on
+  // 29 Dec 2026, where two of six pairs that answered HTTP 500 came back with rows on the next ask.
+  const backoffList = Array.isArray(options.backoffMs) && options.backoffMs.length
+    ? options.backoffMs.map((n) => (Number.isFinite(Number(n)) && Number(n) > 0 ? Number(n) : 0))
+    : null;
   const backoffMs = Number.isFinite(Number(options.backoffMs)) ? Number(options.backoffMs) : NETWORK_BACKOFF_MS;
+  const waitFor = (attempt) => (backoffList ? (backoffList[attempt - 1] ?? backoffList[backoffList.length - 1] ?? 0) : backoffMs * 2 ** (attempt - 1));
   const headers = { Accept: "application/json", "User-Agent": "RafeeqSnapshot/1.0 (+transport prices)" };
   if (tokenEnv && process.env[tokenEnv]) headers.Authorization = `Bearer ${process.env[tokenEnv]}`;
   let last = { ok: false, status: 0, json: null };
@@ -423,7 +430,7 @@ export async function getJson(url, tokenEnv, options = {}) {
       res = await fetch(url, { headers, signal: AbortSignal.timeout(25_000) });
     } catch (err) {
       last = { ok: false, status: 0, json: null, error: String(err && err.message ? err.message : err) };
-      if (attempt < attempts && backoffMs > 0) await sleep(backoffMs * 2 ** (attempt - 1));
+      if (attempt < attempts && waitFor(attempt) > 0) await sleep(waitFor(attempt));
       continue;
     }
     if (!res.ok) {
@@ -432,8 +439,8 @@ export async function getJson(url, tokenEnv, options = {}) {
       // times is a day lost to a rate limit rather than to a real gap. 401/403/429 still stop the source at once
       // (getJsonOrStop), because those are the operator shutting the door, not a moment of load.
       last = { ok: false, status: res.status, json: null };
-      if (res.status >= 500 && attempt < attempts && backoffMs > 0) {
-        await sleep(backoffMs * 2 ** (attempt - 1));
+      if (res.status >= 500 && attempt < attempts && waitFor(attempt) > 0) {
+        await sleep(waitFor(attempt));
         continue;
       }
       return last;
@@ -442,7 +449,7 @@ export async function getJson(url, tokenEnv, options = {}) {
       return { ok: true, status: res.status, json: await res.json() };
     } catch (err) {
       last = { ok: false, status: 0, json: null, error: String(err && err.message ? err.message : err) };
-      if (attempt < attempts && backoffMs > 0) await sleep(backoffMs * 2 ** (attempt - 1));
+      if (attempt < attempts && waitFor(attempt) > 0) await sleep(waitFor(attempt));
     }
   }
   return last;
@@ -722,7 +729,10 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   let breakerTripped = false;
   const ask = async (a, b) => {
     // 2s, 4s, 8s between attempts on the same pair: the source's own rate limit, answered at its own pace.
-    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: 2000, deferStatuses: [429, 503] });
+    // 2s, 6s, 15s: the ladder measured on 29 Dec 2026 against go-bus.com's own 500s, where a pair that answered 500
+    // twice answered 200 with nineteen rows on the next ask, and a pair that answered 500 three times was still 500
+    // an hour later. Three attempts is where a pair stops being "not yet" and becomes an answer we have to name.
+    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: [2000, 6000, 15000], deferStatuses: [429, 503] });
     done += 1;
     await sleep(paceMs());
     if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
