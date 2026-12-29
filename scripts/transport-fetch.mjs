@@ -186,6 +186,12 @@ const gobusRetryWaits = () => String(process.env.GOBUS_RETRY_WAITS_MIN || "5,15,
 // The retries must not outlive the day: past this much of the run the remaining pairs stay refused and the day is
 // recorded short, instead of the run sleeping through the 23:30 Cairo ceiling.
 const gobusRetryBudgetMs = () => Number(process.env.GOBUS_RETRY_BUDGET_MS || 100 * 60 * 1000);
+// The pass stops itself before the step does (main, 29 Dec 2026: «أى step بيعدّى ٩٠ دقيقة لازم يتقسّم — مش تستنى السقف
+// ١٥٠ ويقتله»). On that day the core pass ran for 150 minutes, the step was killed mid-write, and the gate that followed
+// found the day's own chunk files half-written (`bus-1229-*.json does not parse`, 500 problems). A killed process leaves
+// a tree nobody can read; a pass that stops at its own clock leaves a day that is short and says so. 75 minutes, because
+// the deferred rounds still need room inside the same step.
+const gobusPassBudgetMs = () => Number(process.env.GOBUS_PASS_BUDGET_MS || 75 * 60 * 1000);
 // A targeted pass: read only these origins (Arabic name, English name or station id) instead of the whole network.
 // The full Go Bus network is 3,192 pairs and about an hour at 400ms; a day that came back 25 origins short needs
 // those 25 origins and their lines, not another hour of everything. Empty means the whole network, as before.
@@ -801,7 +807,11 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   // block, and the operator's own answer is what decides.
   let width = Math.max(1, Math.min(4, Number(process.env.GOBUS_CONCURRENCY || 2) || 2));
   const rateLimited = (r) => r && !r.ok && (r.status === 429 || r.status === 403 || r.status === 503);
+  // Set when the pass ran out of its own clock: the origins left are `unasked`, not refused, and the next run picks
+  // them up from the checkpoint.
+  let stoppedByClock = false;
   pass: for (const a of fromStations) {
+    if (Date.now() - Date.parse(READ_STARTED_AT) > gobusPassBudgetMs()) { stoppedByClock = true; break pass; }
     const targets = toStations.filter((b) => b.id !== a.id);
     for (let at = 0; at < targets.length; at += width) {
       if (budget && done >= budget) break;
@@ -894,7 +904,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     // What the pass actually did, in the run's own summary: pairs asked, pairs refused, and whether the breaker ended
     // it. Without this a closed source and an empty one print the same line - `refused: false` - which is what sent
     // 28 Dec 2026 looking for a slowdown in our own code (main, 28 Dec 2026).
-    pairs: { asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples },
+    pairs: { asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples, stoppedByClock },
     ...(limited
       ? (tail ? { networkTail: counts, networkTailNames: names }
         : gapPass ? { networkGap: counts, networkGapNames: names }

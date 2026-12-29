@@ -53,6 +53,25 @@ test('a wave of 500s that clears does not end the pass', async () => {
   assert.ok(s.asked.length > 60, `the pass kept asking past the 20-pair sample (asked ${s.asked.length})`)
 })
 
+// 29 Dec 2026: the core pass ran 150 minutes, the step was killed mid-write, and the gate found the day's own chunks
+// half-written (`bus-1229-*.json does not parse`, 500 problems). A pass that stops on its own clock leaves a day that is
+// short and says so; a killed process leaves a tree nobody can read. main: «أى step بيعدّى ٩٠ دقيقة لازم يتقسّم».
+test('the pass stops itself on its own clock instead of being killed', async () => {
+  quiet()
+  process.env.GOBUS_PASS_BUDGET_MS = '0'
+  const s = stub({ body: TRIPS })
+  let error = null
+  let out = null
+  try { out = await fetchGoBus('2026-12-30', 0, null) } catch (e) { error = e }
+  s.restore()
+  delete process.env.GOBUS_PASS_BUDGET_MS
+  assert.equal(error, null, 'running out of time is not a refusal and not a failure to report')
+  assert.equal(out.pairs.stoppedByClock, true, 'and it says which of the two stopped it')
+  // The probe runs first and it is cheap by design (20 pairs over 20 origins): what the budget stops is the pass, so
+  // nothing beyond the probe's sample may be asked.
+  assert.ok(s.asked.length <= 20, `the pass spent no pairs past the probe (asked ${s.asked.length})`)
+})
+
 test('a source that refuses nearly everything still trips the breaker', async () => {
   quiet()
   const s = stub({ status: 500 })
