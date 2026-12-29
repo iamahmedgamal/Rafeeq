@@ -21,3 +21,11 @@
 
 .tmt-missing{margin:0;padding:10px 11px;background:var(--wash);border-inline-start:2px solid var(--cobalt);font-size:12px;line-height:1.9}
 .tmt-next{margin:10px 0 0;font-size:11.5px;line-height:1.9;color:var(--muted)}
+
+/* fill the page height so the footer sits at the bottom, not in the middle of empty paper */
+.tmt{min-height:100%;display:flex;flex-direction:column}
+.tmt-body{flex:1;align-items:start}
+.tmt-register{max-width:620px}
+.tmt-register tbody th{width:104px}
+.tmt-gates{display:flex;flex-direction:column;min-height:100%}
+.tmt-src{margin-top:auto}

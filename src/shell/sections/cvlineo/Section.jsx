@@ -15,9 +15,6 @@ export default function CvlineoSection({ onBack }) {
             <h1>CVLineo</h1>
             <p className="cvl-tagline">{state.summary}</p>
           </div>
-          <dl className="cvl-index">
-            {state.has.map(item => <dt key={item.k}>{item.k}</dt>)}
-          </dl>
         </header>
 
         <div className="cvl-sections">

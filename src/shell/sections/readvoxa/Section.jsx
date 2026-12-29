@@ -10,8 +10,8 @@ export default function ReadVoxaSection({ onBack }) {
   return (
     <article className="rvx" data-app={app.id}>
       <div className="rvx-page">
-        <p className="rvx-ribbon">قيد التطوير · نسخة محلية</p>
         <h1>ReadVoxa</h1>
+        <p className="rvx-ribbon">قيد التطوير · نسخة محلية</p>
         <p className="rvx-intro">{state.summary}</p>
         {state.has.map(item => (
           <section key={item.k} className="rvx-chapter">

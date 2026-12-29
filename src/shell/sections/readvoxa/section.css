@@ -14,3 +14,7 @@
 @media (max-width:820px){.rvx{padding:22px 16px 34px}.rvx-page h1{font-size:24px}}
 
 .rvx-next{margin:10px 0 0;font-size:12.5px;line-height:2;color:var(--ink)}
+
+.rvx{min-height:100%;display:flex}
+.rvx-page{display:flex;flex-direction:column;flex:1}
+.rvx-back{margin-top:auto;align-self:flex-start}
