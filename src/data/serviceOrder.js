@@ -71,3 +71,7 @@ export const SERVICE_PRIORITY = {
 // Sort key: category order first, then priority inside the category. Ids the proposal does not list go last (Array sort is stable, so their catalog order is kept).
 const CATEGORY_ORDER = Object.fromEntries(SERVICE_CATEGORIES.flatMap(c => c.ids.map(id => [id, c.order])))
 export const serviceSortKey = id => Object.hasOwn(SERVICE_PRIORITY, id) ? (CATEGORY_ORDER[id] ?? 98) * 1000 + SERVICE_PRIORITY[id] : 99000
+
+// Where this file's rows come from, in the three states scripts/audit-provenance.mjs reads (main, 29 Dec 2026):
+// external needs a link or a document, internal is something we defined, community came from people. This one:
+export const DATA_PROVENANCE = Object.freeze({ provenance: 'internal', reason: 'ترتيب عرض الخدمات، اقتراحنا في ٢٨ نوفمبر ٢٠٢٦.' })

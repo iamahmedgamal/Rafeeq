@@ -33,6 +33,15 @@ const HTTP = /^https?:\/\//i
 const SOURCE_KEYS = ['source', 'sourceUrl', 'sourceURL', 'link', 'url', 'href', 'documentUrl', 'sources', 'sourceLink']
 const DATE_KEYS = ['checkedAt', 'verifiedAt', 'reviewedAt', 'sourceCheckedAt', 'readAt', 'updatedAt', 'lastChecked', 'sourceDocumentDate', 'date']
 const PLACE_KEYS = ['page', 'documentPage', 'sourcePage']
+// 29 Dec 2026 (main): "no source" is not one state, it is three, and a boolean hides the difference.
+//   external  - a fact from outside: it needs a link on the row, or a file-level document plus the row's place in it.
+//   internal  - we defined it: a join map, a classification, an order, a schema, a registry, the site's own pages.
+//               Forcing a source on it produces an invented source, which is the one thing the rule forbids.
+//   community - it came from people: a tip's source is a thread, not a published url.
+// A file declares its state in an exported `*_PROVENANCE` object with a `reason` in Arabic, one line, in the file
+// itself. A declaration without a reason is a defect and is reported as one; the default stays `external`.
+const STATES = ['external', 'internal', 'community']
+const PROVENANCE_KEYS = ['provenance', 'PROVENANCE']
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
@@ -78,6 +87,17 @@ function declaredSource(exports) {
   return null
 }
 
+function declaredState(exports) {
+  for (const [name, value] of Object.entries(exports)) {
+    if (!isObject(value)) continue
+    const state = String(value.provenance || value.PROVENANCE || '')
+    if (!STATES.includes(state)) continue
+    if (!/_PROVENANCE$/i.test(name)) continue
+    return { state, reason: String(value.reason || '').trim(), name }
+  }
+  return null
+}
+
 function rowSets(exports) {
   const sets = []
   for (const [name, value] of Object.entries(exports)) {
@@ -102,6 +122,8 @@ for (const file of files) {
   const rows = sets.flatMap((set) => set.rows)
   if (!rows.length) continue
   const declared = declaredSource(exports)
+  const state = declaredState(exports)
+  const provenance = state?.state || 'external'
   let withOwnSource = 0
   let dated = 0
   let coveredByFile = 0
@@ -112,9 +134,10 @@ for (const file of files) {
     if (hasDate(row)) dated += 1
     if (own) continue
     if (declared && hasPlace(row)) coveredByFile += 1
+    else if (provenance !== 'external') nothing += 0
     else nothing += 1
   }
-  perFile.push({ file: rel, rows: rows.length, withOwnSource, dated, coveredByFile, nothing, declared })
+  perFile.push({ file: rel, rows: rows.length, withOwnSource, dated, coveredByFile, nothing, declared, provenance, provenanceReason: state?.reason || '', provenanceWithoutReason: provenance !== 'external' && !state?.reason })
 }
 
 const totals = perFile.reduce((acc, entry) => ({
@@ -126,7 +149,10 @@ const totals = perFile.reduce((acc, entry) => ({
   nothing: acc.nothing + entry.nothing,
 }), { files: 0, rows: 0, withOwnSource: 0, dated: 0, coveredByFile: 0, nothing: 0 })
 
-const filesWithNothing = perFile.filter((entry) => entry.withOwnSource === 0 && entry.coveredByFile === 0)
+const filesWithNothing = perFile.filter((entry) => entry.withOwnSource === 0 && entry.coveredByFile === 0 && entry.provenance === 'external')
+const declaredInternal = perFile.filter((entry) => entry.provenance === 'internal')
+const declaredCommunity = perFile.filter((entry) => entry.provenance === 'community')
+const declaredWithoutReason = perFile.filter((entry) => entry.provenanceWithoutReason)
 const rowsWithNothing = perFile.filter((entry) => entry.nothing > 0)
 
 let verified = null
@@ -151,6 +177,9 @@ const result = {
     rowsWithoutSource: totals.nothing,
     rowsSourcedByFileLevelDocument: totals.coveredByFile,
     rowsWithTheirOwnSource: totals.withOwnSource,
+    rowsDeclaredInternal: declaredInternal.reduce((n, e) => n + e.rows, 0),
+    rowsDeclaredCommunity: declaredCommunity.reduce((n, e) => n + e.rows, 0),
+    filesDeclaredWithoutAReason: declaredWithoutReason.map((e) => e.file),
     filesWithoutAnySource: filesWithNothing.length,
     filesWhoseRowsHaveNothing: rowsWithNothing.length,
   },

@@ -65,3 +65,7 @@ export const BRAND_NON_TOKENS = [
   { token: 'Egyptian Rice', kind: 'not-a-brand', why: 'product type' },
   { token: 'بسكويت', kind: 'not-a-brand', why: 'product type (biscuits)' },
 ]
+
+// Where this file's rows come from, in the three states scripts/audit-provenance.mjs reads (main, 29 Dec 2026):
+// external needs a link or a document, internal is something we defined, community came from people. This one:
+export const DATA_PROVENANCE = Object.freeze({ provenance: 'internal', reason: 'كلمات ظهرت في خانة البراند في مستخرجات المصدر وليست براندات. استخرجناها نحن.' })

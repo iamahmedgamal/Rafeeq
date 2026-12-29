@@ -60,3 +60,7 @@ export function importValidatedLocations(rows = []) {
   }
   return { accepted, rejected }
 }
+
+// Where this file's rows come from, in the three states scripts/audit-provenance.mjs reads (main, 29 Dec 2026):
+// external needs a link or a document, internal is something we defined, community came from people. This one:
+export const DATA_PROVENANCE = Object.freeze({ provenance: 'internal', reason: 'سجل بياناتنا: أي ملف بيغذّي أي شاشة.' })

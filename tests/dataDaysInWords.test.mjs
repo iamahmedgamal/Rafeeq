@@ -38,6 +38,9 @@ const MACHINE = new Map([
   ['src/data/busFareCoverage.js', 3],
   ['src/data/cairoBusTariffLines.js', 298],
   ['src/data/cairoCtaRoutes.js', 69],
+  // 29 Dec 2026: PRAYER_COUNTRIES_SOURCE carries the day the country table was checked (20 Dec), so the file holds
+  // one machine day and is registered here rather than left unregistered.
+  ['src/data/prayerCountries.js', 1],
   ['src/data/cairoPrintedStopKinds.js', 1],
   ['src/data/cairoTerminalCoverage.js', 1],
   ['src/data/cairoTerminals.js', 1],

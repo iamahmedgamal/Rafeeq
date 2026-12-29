@@ -97,3 +97,7 @@ export const CAIRO_CURATED_ROUTE_MAP_STATS = {
 
 export const cairoReadRowForCurated = (curatedId) => CAIRO_CURATED_ROUTE_MAP.find((r) => r.curatedId === curatedId) || null
 export const cairoCuratedRowForRead = (readId) => CAIRO_CURATED_ROUTE_MAP.find((r) => r.readId === readId) || null
+
+// Where this file's rows come from, in the three states scripts/audit-provenance.mjs reads (main, 29 Dec 2026):
+// external needs a link or a document, internal is something we defined, community came from people. This one:
+export const DATA_PROVENANCE = Object.freeze({ provenance: 'internal', reason: 'خريطة ربط بين ملفين بتوعنا: صف المسار المطبوع ↔ صف الكتالوج المنسّق. مفيش جهة برّه نشرت الخريطة، ومصدرها الحقيقي إننا وصلنا الصفين.' })

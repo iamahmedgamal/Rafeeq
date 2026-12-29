@@ -951,3 +951,7 @@ export const CAIRO_STOP_KIND_STATS = {
 export const cairoStopKind = (name) => CAIRO_PRINTED_STOP_KINDS[name] || null
 export const cairoStopNamesOfKind = (kind) => Object.keys(CAIRO_PRINTED_STOP_KINDS).filter((n) => CAIRO_PRINTED_STOP_KINDS[n] === kind)
 export const cairoStopFoldOf = (name) => CAIRO_STOP_FOLDS.find((f) => f.canonical === name || f.variants.includes(name)) || null
+
+// Where this file's rows come from, in the three states scripts/audit-provenance.mjs reads (main, 29 Dec 2026):
+// external needs a link or a document, internal is something we defined, community came from people. This one:
+export const DATA_PROVENANCE = Object.freeze({ provenance: 'internal', reason: 'تصنيفنا لأسماء المحطات المطبوعة في مستند الهيئة. الأسماء من المستند، والتصنيف اختيارنا.' })

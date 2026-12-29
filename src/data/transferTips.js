@@ -564,3 +564,7 @@ export const TRANSFER_TIPS = [
     "checkedAt": "2026-11-30"
   }
 ]
+
+// Where this file's rows come from, in the three states scripts/audit-provenance.mjs reads (main, 29 Dec 2026):
+// external needs a link or a document, internal is something we defined, community came from people. This one:
+export const DATA_PROVENANCE = Object.freeze({ provenance: 'community', reason: 'نصايح من مستخدمين على كوريدورات مالهاش خط واحد. المصدر ثريد مستخدم، مش رابط منشور.' })
