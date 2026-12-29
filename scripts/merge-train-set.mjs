@@ -116,7 +116,9 @@ index.meta.trainReads = index.meta.trainReads || {}
 index.meta.trainReads[day] = { state: 'merged', at: new Date().toISOString(), rows: Number(summary.rows) || 0 }
 
 syncDayCopies(index)
-prunePastDays(index, today)
+// The index this script writes is the published one, so every day it carries is published - but the rule still asks
+// for the list, and passing it keeps the guard honest instead of silently disabling the prune.
+prunePastDays(index, today, { publishedDays: new Set(Object.keys(index.buses?.sets || {})) })
 writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n', 'utf8')
 console.log(JSON.stringify({
   merged: day,

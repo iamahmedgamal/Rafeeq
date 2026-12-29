@@ -58,22 +58,44 @@ export function planReadDays({ tomorrow, index, maxExtra = MAX_EXTRA_DAYS }) {
  * hold the clock forever. `MAX_ATTEMPTS` is the same counter `track-read-attempts.mjs` keeps: after it, the day is
  * accepted short and the clock moves on (`READ_ATTEMPTS_MAX`).
  */
-export function chooseDay({ tomorrow, index, maxAttempts = READ_ATTEMPTS_MAX }) {
-  const sets = index?.buses?.sets
-  if (!sets || typeof sets !== 'object' || Array.isArray(sets)) return tomorrow
-  const attempts = index?.meta?.readAttempts || {}
-  const target = assetsTarget(index)
-  // Only the day immediately before tomorrow: the one that just came back short. Anything older is a backlog, and the
-  // extras in planReadDays are what go back for it - otherwise a run whose "tomorrow" is itself a short day would spend
-  // the night on a day from last week and never read tomorrow at all.
-  const justBefore = new Date(Date.parse(`${tomorrow}T12:00:00Z`) - 86400000).toISOString().slice(0, 10)
-  // Short is measured the same way planReadDays measures it - assets against the baseline - and not by the set's own
-  // `complete` flag: 2026-12-28 carries `complete: false` while it holds all 103 origins, so the flag would send a run
-  // back to a day the site already publishes in full.
-  const short = Object.entries(sets)
-    .filter(([day, set]) => day === justBefore && set && assetsOf(set) < target && set.readStartedAt)
-    .filter(([day]) => (Number(attempts?.[day]?.attempts) || 0) < maxAttempts)
-    .map(([day]) => day)
-    .sort()
-  return short.length ? short[0] : tomorrow
+/** The days the queue owes: today and the next QUEUE_DAYS. The same window the clock reads. */
+export const QUEUE_DAYS = 3;
+
+export function queueDays(today, days = QUEUE_DAYS) {
+  const [y, m, d] = String(today).split('-').map(Number);
+  return Array.from({ length: days + 1 }, (_, i) => new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10));
+}
+
+/**
+ * Which day an unnamed run reads: the oldest day in the queue the published index does not carry.
+ *
+ * This used to answer "tomorrow", and then "the day just before tomorrow if its assets are below the target" - a
+ * condition nobody could restate, which on 29 Dec 2026 sent a run at 03:07Z to 2026-12-30 while 2026-12-29 had never
+ * been published at all. The checkpoint then pruned the 29th's files, and the day that users were looking at had no
+ * rows anywhere. Main's rule: the oldest unpublished day wins, and the choice prints the numbers it was made on
+ * (main, 29 Dec 2026: «اليوم = أصغر تاريخ فى الطابور مش موجود فى الفهرس … قرار بلا أرقام = عيب»).
+ *
+ * `published` is the index main serves - the file in the tree the run checks out, before the checkpoint overwrites it.
+ * With no readable published index the old answer (tomorrow) stands, because a blind choice is worse than the rule.
+ */
+export function chooseDay({ tomorrow, today = tomorrow, published = null, days = QUEUE_DAYS } = {}) {
+  const sets = published?.buses?.sets;
+  if (!sets || typeof sets !== 'object' || Array.isArray(sets)) return tomorrow;
+  const horizon = queueDays(today, days);
+  const missing = horizon.filter((day) => !sets[day]);
+  return missing.length ? missing[0] : tomorrow;
+}
+
+/** The numbers the day was chosen on, for the run's log. A choice without them is a choice nobody can check. */
+export function describeDayChoice({ tomorrow, today, published = null, chosen, days = QUEUE_DAYS } = {}) {
+  const sets = published?.buses?.sets;
+  const horizon = queueDays(today, days);
+  return {
+    chosen,
+    today,
+    tomorrow,
+    horizon,
+    published: sets && typeof sets === 'object' ? Object.keys(sets).sort() : null,
+    missing: sets && typeof sets === 'object' ? horizon.filter((day) => !sets[day]) : null,
+  };
 }

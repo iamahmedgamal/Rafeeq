@@ -25,7 +25,10 @@ const before = JSON.parse(readFileSync(INDEX, 'utf8'))
 const busBefore = [...(before.buses?.dates || [])]
 const trainBefore = Object.keys(before.meta?.sets?.trainsByDate || {})
 
-const index = prunePastDays(JSON.parse(readFileSync(INDEX, 'utf8')))
+// This script reads main's own index, so every day in it is a published day: the prune rule keeps a day that was
+// never published, and here there is none to keep.
+const publishedIndex = JSON.parse(readFileSync(INDEX, 'utf8'))
+const index = prunePastDays(publishedIndex, undefined, { publishedDays: new Set(Object.keys(publishedIndex.buses?.sets || {})) })
 const busAfter = [...(index.buses?.dates || [])]
 const trainAfter = Object.keys(index.meta?.sets?.trainsByDate || {})
 

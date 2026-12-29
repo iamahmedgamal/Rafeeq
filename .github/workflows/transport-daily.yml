@@ -136,14 +136,19 @@ jobs:
             const tomorrow = m.cairoTomorrow()
             const pass = m.cairoTomorrow(new Date(Date.now() - 24 * 60 * 60 * 1000))
             let travel = asked
+            // The days main serves, read from the tree this run checked out and printed whether or not a day was
+            // asked for: the writer must never prune a passed day that never reached the site (main, 29 Dec 2026).
+            const { readFileSync } = await import('node:fs')
+            let published = null
+            try { published = JSON.parse(readFileSync('public/data/transport-prices.index.json', 'utf8')) } catch { published = null }
+            console.log('published=' + Object.keys(published?.buses?.sets || {}).sort().join(','))
             if (!travel) {
-              const { chooseDay } = await import(process.cwd() + '/scripts/readPlan.mjs')
-              let index = null
-              try {
-                index = JSON.parse(execFileSync('git', ['show', 'origin/transport-data:public/data/transport-prices.index.json'], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 }))
-              } catch { index = null }
-              travel = chooseDay({ tomorrow, index })
-              if (travel !== tomorrow) console.log('::notice::finishing the short day ' + travel + ' before ' + tomorrow)
+              // The published index, read from the tree this run checked out - main's, before the resume replaces it.
+              // The choice is the oldest day in the queue that index does not carry, and the numbers it was made on
+              // go into the log: a choice without them is a choice nobody can check (main, 29 Dec 2026).
+              const { chooseDay, describeDayChoice } = await import(process.cwd() + '/scripts/readPlan.mjs')
+              travel = chooseDay({ tomorrow, today: pass, published })
+              console.log('::notice::day choice ' + JSON.stringify(describeDayChoice({ tomorrow, today: pass, published, chosen: travel })))
             }
             console.log('travel=' + travel)
             console.log('pass=' + pass)
@@ -308,6 +313,9 @@ jobs:
         # 90 minutes measured, and the job's own ceiling is 180: a bus read that hangs must fail here, by name, instead
         # of eating the whole run and reporting nothing.
         timeout-minutes: 150
+        env:
+          # What main serves, so the writer can tell a passed day that was published from one that never was.
+          PUBLISHED_DAYS: ${{ steps.dates.outputs.published }}
         run: |
           set -euo pipefail
           node scripts/refresh-transport-prices.mjs --pace 400 --date "${{ steps.dates.outputs.travel }}" \
@@ -325,6 +333,7 @@ jobs:
         env:
           TRAVEL: ${{ steps.dates.outputs.travel }}
           CORE: ${{ steps.core.outputs.origins }}
+          PUBLISHED_DAYS: ${{ steps.dates.outputs.published }}
         run: |
           set -euo pipefail
           gap=$(node --input-type=module -e "

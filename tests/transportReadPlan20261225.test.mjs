@@ -5,7 +5,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { planReadDays, chooseDay, MAX_EXTRA_DAYS, READ_ATTEMPTS_MAX } from '../scripts/readPlan.mjs'
+import { planReadDays, chooseDay, describeDayChoice, MAX_EXTRA_DAYS, READ_ATTEMPTS_MAX } from '../scripts/readPlan.mjs'
 import { busCompletenessProblems } from '../scripts/busCompleteness.mjs'
 import { BUS_ASSETS_FLOOR } from '../scripts/dayBaseline.mjs'
 
@@ -49,39 +49,43 @@ test('the gate fails on the day this run read and warns about an older short day
   assert.ok(asOldDay.every(line => line.startsWith('WARNING ')), 'a day this run did not read must not fail it')
 })
 
-// 28 Dec 2026 (main): «٢٩ كامل أهم من ٣٠ في يومه». The read is always tomorrow, so 2026-12-29 sat at 50 of 103 origins
-// while the next dispatch would have read 30 first and reached 29 only as an extra day, if at all. An unnamed day is
-// now chosen from the checkpoint instead: the newest day older than tomorrow that is not complete, whose read started,
-// and that still has attempts left. A named day always wins.
-const short = (origins, extra = {}) => ({ ...day(origins), complete: false, readStartedAt: '2026-12-28T12:57:00.055Z', ...extra })
+// 29 Dec 2026 (main): «اليوم = أصغر تاريخ فى الطابور مش موجود فى الفهرس … شيل الشرط الغامض … قرار بلا أرقام = عيب».
+// The old rule answered "the day just before tomorrow if its assets are below the target", a condition nobody could
+// restate, and at 03:07Z on 29 Dec it sent a run to 2026-12-30 while 2026-12-29 had never been published at all. The
+// choice is now the oldest day in the queue the published index does not carry, and it prints the numbers it used.
+const published = (days) => ({ buses: { sets: Object.fromEntries(days.map((d) => [d, {}])) } })
 
-test('a short day older than tomorrow is read before tomorrow', () => {
-  const idx = index({ '2026-12-28': { ...day(103), complete: true }, '2026-12-29': short(50) }, { rows: 996, assets: 103, day: '2026-12-28' })
-  assert.equal(chooseDay({ tomorrow: '2026-12-30', index: idx }), '2026-12-29')
+test('the oldest day the published index does not carry is the one to read', () => {
+  const pub = published(['2026-12-27', '2026-12-28'])
+  assert.equal(chooseDay({ tomorrow: '2026-12-30', today: '2026-12-29', published: pub }), '2026-12-29')
 })
 
-test('a complete day is not chosen, and an older backlog is left to the read plan extras', () => {
-  const idx = index({ '2026-12-28': { ...day(103), complete: true }, '2026-12-27': short(70), '2026-12-29': short(50) })
-  assert.equal(chooseDay({ tomorrow: '2026-12-30', index: idx }), '2026-12-29', 'the day just before tomorrow')
-  const onlyOld = index({ '2026-12-28': { ...day(103), complete: true }, '2026-12-27': short(70) })
-  assert.equal(chooseDay({ tomorrow: '2026-12-30', index: onlyOld }), '2026-12-30',
-    'a two-day-old short day is a backlog: reading it would leave tomorrow unread')
-  assert.deepEqual(planReadDays({ tomorrow: '2026-12-30', index: onlyOld }).includes('2026-12-27'), true, 'and the extras still go back for it')
-  const whole = index({ '2026-12-29': { ...day(103), complete: true } })
-  assert.equal(chooseDay({ tomorrow: '2026-12-30', index: whole }), '2026-12-30', 'nothing short means tomorrow')
+test('a day the index carries is not chosen, whatever the checkpoint calls it', () => {
+  const pub = published(['2026-12-27', '2026-12-28', '2026-12-29'])
+  assert.equal(chooseDay({ tomorrow: '2026-12-30', today: '2026-12-29', published: pub }), '2026-12-30',
+    'nothing in the queue is missing, so the ordinary read of tomorrow stands')
 })
 
-test('a day that has spent its attempts is accepted short and stops holding the clock', () => {
-  const idx = index({ '2026-12-29': short(50) })
-  idx.meta.readAttempts = { '2026-12-29': { attempts: READ_ATTEMPTS_MAX } }
-  assert.equal(chooseDay({ tomorrow: '2026-12-30', index: idx }), '2026-12-30')
-  idx.meta.readAttempts['2026-12-29'].attempts = READ_ATTEMPTS_MAX - 1
-  assert.equal(chooseDay({ tomorrow: '2026-12-30', index: idx }), '2026-12-29', 'the last attempt is still worth spending')
+test('a gap further along the queue is still found when today is published', () => {
+  const pub = published(['2026-12-27', '2026-12-28', '2026-12-29'])
+  assert.equal(chooseDay({ tomorrow: '2026-12-30', today: '2026-12-29', published: pub, days: 3 }), '2026-12-30')
+  const withTomorrow = published(['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'])
+  assert.equal(chooseDay({ tomorrow: '2026-12-30', today: '2026-12-29', published: withTomorrow }), '2026-12-31',
+    'the next missing day in the queue, not a hardcoded tomorrow')
 })
 
-test('a set whose read never started is not chosen: there is nothing to resume from', () => {
-  const idx = index({ '2026-12-29': { ...day(50), complete: false } })
-  assert.equal(chooseDay({ tomorrow: '2026-12-30', index: idx }), '2026-12-30')
+test('no readable published index means tomorrow, not a blind guess', () => {
+  assert.equal(chooseDay({ tomorrow: '2026-12-30', today: '2026-12-29', published: null }), '2026-12-30')
+  assert.equal(chooseDay({ tomorrow: '2026-12-30', today: '2026-12-29', published: { buses: { sets: [] } } }), '2026-12-30')
+})
+
+test('the choice carries the numbers it was made on', () => {
+  const pub = published(['2026-12-27', '2026-12-28'])
+  const described = describeDayChoice({ tomorrow: '2026-12-30', today: '2026-12-29', published: pub, chosen: '2026-12-29' })
+  assert.equal(described.chosen, '2026-12-29')
+  assert.deepEqual(described.published, ['2026-12-27', '2026-12-28'])
+  assert.deepEqual(described.horizon, ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'])
+  assert.deepEqual(described.missing, described.horizon, 'every day in the queue is missing from this index')
 })
 
 test('a named day wins, and the choice is made before the resume step reads it', () => {
@@ -89,22 +93,9 @@ test('a named day wins, and the choice is made before the resume step reads it',
   const at = workflow.indexOf('- name: Which day this run is for')
   const step = workflow.slice(at, workflow.indexOf('- name: Resume from the last checkpoint', at))
   assert.match(step, /let travel = asked/, 'the date input is the first answer')
-  assert.match(step, /if \(!travel\) \{/, 'the checkpoint only decides when nothing was named')
-  assert.match(step, /chooseDay\(\{ tomorrow, index \}\)/, 'and it is the same rule the plan uses')
-  assert.match(step, /origin\/transport-data:public\/data\/transport-prices\.index\.json/, 'read from the checkpoint branch')
+  assert.match(step, /if \(!travel\) \{/, 'the published index only decides when nothing was named')
+  assert.match(step, /chooseDay\(\{ tomorrow, today: pass, published \}\)/, 'the oldest unpublished day, not tomorrow')
+  assert.match(step, /readFileSync\('public\/data\/transport-prices\.index\.json'/, "the published index, from main's own tree")
+  assert.match(step, /describeDayChoice/, 'and the numbers it was chosen on go into the log')
   assert.ok(at < workflow.indexOf('- name: Resume from the last checkpoint'), 'chosen before the resume step looks it up')
-})
-
-test('the attempt cap the read plan uses is the one the counter keeps', () => {
-  // Not imported from scripts/track-read-attempts.mjs: loading that file counts an attempt, so the number is copied
-  // there and pinned here.
-  const counter = readFileSync(new URL('../scripts/track-read-attempts.mjs', import.meta.url), 'utf8')
-  assert.match(counter, new RegExp(`export const MAX_ATTEMPTS = ${READ_ATTEMPTS_MAX}\\b`))
-})
-
-test('a day that reached the baseline is not re-read just because its set is flagged incomplete', () => {
-  // 2026-12-28 carries complete: false and all 103 origins. Choosing by that flag would send a run back to a day the
-  // site already serves in full, which is how a repair loop starts.
-  const idx = index({ '2026-12-28': { ...day(103), complete: false, readStartedAt: '2026-12-27T12:00:00.000Z' } }, { rows: 996, assets: 103, day: '2026-12-27' })
-  assert.equal(chooseDay({ tomorrow: '2026-12-29', index: idx }), '2026-12-29')
 })

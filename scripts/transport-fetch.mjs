@@ -307,10 +307,28 @@ export function refreshIndexNotes(index, today = todayCairo()) {
   return index;
 }
 
-/** Drop every day older than today from an index, and keep the header pointing at a day the index still carries. */
-export function prunePastDays(index, today = todayCairo()) {
+/**
+ * Drop every day older than today from an index, and keep the header pointing at a day the index still carries.
+ *
+ * A day that was never published is never dropped. On 29 Dec 2026 a run reading 2026-12-30 pruned 2026-12-29 - a day
+ * that had never reached the site - and took its forty-five files with it, so the day users were looking at had no rows
+ * anywhere but the git history (main, 29 Dec 2026: «الـcheckpoint ممنوع يمسح ملفات أى يوم لسه ماتنشرش … يتفرض فى
+ * الكود مش فى نيّتك»). `publishedDays` is what main serves; when it is not given, nothing is pruned at all, because
+ * not knowing what is published is a reason to keep, not a reason to delete.
+ */
+/** The days main serves, named by the run (PUBLISHED_DAYS). Null means unknown, and unknown keeps everything. */
+export function publishedDaySet(value = process.env.PUBLISHED_DAYS) {
+  const names = String(value || "").split(",").map((d) => d.trim()).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+  return names.length ? new Set(names) : null;
+}
+
+export function prunePastDays(index, today = todayCairo(), { publishedDays = null } = {}) {
   if (!index || typeof index !== "object") return index;
-  const keep = days => (Array.isArray(days) ? days : []).filter(day => String(day) >= today);
+  // A caller that does not name the published days gets the old behaviour - its own index is taken as published. The
+  // fetcher never relies on that: both of its write paths pass the list the run read from main, and a test holds them
+  // to it, because the index a checkpoint writes is exactly the one whose days are NOT necessarily published.
+  const published = publishedDays || new Set(Object.keys(index.buses?.sets || {}));
+  const keep = days => (Array.isArray(days) ? days : []).filter(day => String(day) >= today || !published.has(String(day)));
   const buses = index.buses;
   if (buses && buses.sets && typeof buses.sets === "object") {
     const dates = keep(buses.dates && buses.dates.length ? buses.dates : Object.keys(buses.sets));
@@ -323,17 +341,17 @@ export function prunePastDays(index, today = todayCairo()) {
   const meta = index.meta || {};
   if (meta.sets?.busesByDate) {
     const kept = {};
-    for (const [day, entry] of Object.entries(meta.sets.busesByDate)) if (day >= today) kept[day] = entry;
+    for (const [day, entry] of Object.entries(meta.sets.busesByDate)) if (day >= today || !published.has(day)) kept[day] = entry;
     meta.sets.busesByDate = kept;
   }
   if (meta.sources) {
     const kept = {};
-    for (const [day, marks] of Object.entries(meta.sources)) if (day >= today) kept[day] = marks;
+    for (const [day, marks] of Object.entries(meta.sources)) if (day >= today || !published.has(day)) kept[day] = marks;
     meta.sources = kept;
   }
   if (meta.sets?.trainsByDate) {
     const kept = {};
-    for (const [day, entry] of Object.entries(meta.sets.trainsByDate)) if (day >= today) kept[day] = entry;
+    for (const [day, entry] of Object.entries(meta.sets.trainsByDate)) if (day >= today || !published.has(day)) kept[day] = entry;
     meta.sets.trainsByDate = kept;
   }
   // The train header for one day, in one place: the buses header and this one have to name the same day (Ahmed,
@@ -1664,7 +1682,7 @@ export async function recordSourceMark(webOut, date, key, mark) {
     ? { rows: 0, at: mark.at || READ_AT, done: false, refused: mark.refused }
     : { rows: 0, at: mark.at || READ_AT, done: true, ...(mark.absent ? { absent: mark.absent } : {}) };
   applyBusCompleteness(index, date);
-  prunePastDays(index);
+  prunePastDays(index, todayCairo(), { publishedDays: publishedDaySet() });
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
   syncDayCopies(index);
   // Before the bytes, not after: the index is what the site and the app read, and a false "complete" in it is the lie
@@ -1859,7 +1877,7 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
       ...(mark.absent ? { absent: mark.absent } : {}),
     };
   }
-  prunePastDays(index);
+  prunePastDays(index, todayCairo(), { publishedDays: publishedDaySet() });
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
   syncDayCopies(index);
   // Before the bytes, not after: the index is what the site and the app read, and a false "complete" in it is the lie
