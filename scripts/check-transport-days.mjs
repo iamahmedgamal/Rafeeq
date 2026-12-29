@@ -40,6 +40,12 @@ export function transportDayGaps(index, { today, days = 2 } = {}) {
     const sets = index?.[kind]?.sets || {}
     const dates = Array.isArray(index?.[kind]?.dates) ? index[kind].dates : Object.keys(sets)
     for (const day of wanted) {
+      // A day the train read recorded as `notApplicable` cannot have a train set, and saying so is the record's job
+      // (main, 29 Dec 2026: «الحارس اللى بيبلّغ فجوة مش موجودة أسوأ من حارس ساكت»). ENR answers only travel dates after
+      // the day it is asked, so a day read on its own day has no train half - on 29 December this guard reported
+      // `trains 2026-12-29: no set for this day` while meta.trainReads held the reason, written at 08:16Z.
+      // `missing` is NOT exempt: that is a read that could have brought trains and did not.
+      if (kind === 'trains' && index?.meta?.trainReads?.[day]?.state === 'notApplicable') continue
       if (!sets[day]) { problems.push({ kind, day, why: 'no set for this day' }); continue }
       const rows = dayRowCount(sets[day])
       if (rows <= 0) problems.push({ kind, day, why: 'the set has no rows' })
