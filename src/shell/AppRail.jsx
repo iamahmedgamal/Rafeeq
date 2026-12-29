@@ -71,6 +71,11 @@ export default function AppRail({ activeId, onPick, staff }) {
           {staff?.role === 'owner' ? 'مالك' : 'فريق رفيق'}
         </div>
       </div>
+      {/* On a phone the rail is a strip of marks, so the name of the app you are in needs one line of its own. */}
+      <p className="rfq-shell-current">
+        {SHELL_APPS.find(app => app.id === activeId)?.nameAr}
+        <span>{SHELL_APPS.find(app => app.id === activeId)?.state}</span>
+      </p>
     </nav>
   )
 }

@@ -137,6 +137,7 @@
    half-screen of empty paper under a short page. */
 .rfq-shell-main > *{flex:1 0 auto}
 .rfq-shell-boot{padding:40px 32px;font-size:13px;color:var(--shell-muted)}
+.rfq-shell-current{display:none}
 
 /* ---------- no access ---------- */
 .rfq-no-access{max-width:640px;padding:44px 32px;font-family:var(--page-font);color:var(--page-ink)}
@@ -165,7 +166,10 @@
   .rfq-shell-apps li{flex:0 0 auto}
   .rfq-shell-app{grid-template-columns:auto auto;gap:7px;padding:8px 10px;border-inline-start:0;border-bottom:3px solid transparent}
   .rfq-shell-app[aria-current="page"]{border-bottom-color:var(--app-accent)}
-  .rfq-shell-label{opacity:1}
+  .rfq-shell-label{display:none}
+  .rfq-shell-apps{justify-content:space-between;padding:0 10px 4px}
+  .rfq-shell-current{display:block;margin:0;padding:0 14px 10px;font-size:12px;font-weight:600;color:var(--shell-ink)}
+  .rfq-shell-current span{margin-inline-start:6px;font-weight:400;font-size:10.5px;color:var(--shell-muted)}
   .rfq-shell-state,.rfq-shell-lock{display:none}
   .rfq-shell-foot{display:none}
   .rfq-shell-main{min-height:0}

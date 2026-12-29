@@ -419,7 +419,7 @@ export default function AdminOverview({ quotaGate, canCleanNotifications = false
   const prevRow = versionCompare?.previous && numOrNull(versionCompare.previous.n) != null ? versionCompare.previous : null
   const prevShare = prevRow && headlineInstalls ? Math.round((prevRow.n / headlineInstalls) * 100) : null
   const previousFoot = prevRow
-    ? `${prevRow.v ? `v${prevRow.v}` : at('إصدار أقدم من غير رقم مسجل')}${headlineInstalls == null ? at(' · عدّ التثبيتات الكلي لسه ما اتقراش، فمفيش مقام ولا نسبة هنا') : at(' · من {installs} تثبيت فتح التطبيق{share}', { installs: fmtNum(headlineInstalls), share: prevShare == null ? '' : ` · \u200e${prevShare}%\u200e` })}`
+    ? `${prevRow.v ? `v${prevRow.v}` : at('إصدار أقدم من غير رقم مسجل')}${prevShare == null ? at(' · النسبة لسه ما اتقريتش') : at(' · {share}% من كل التثبيتات', { share: `\u200e${prevShare}\u200e` })}`
     : headlineInstalls == null
       ? at('العدّ لسه ما اتقراش')
       : at('مفيش إصدار أقدم مسجل')
