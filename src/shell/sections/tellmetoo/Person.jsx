@@ -4,7 +4,7 @@ import { useAction, useFetched, usePaged } from './hooks'
 import { Answer, Confirm, Empty, Face, Loading, Marks, Name, Paged, Panel, Picture, Problem, Tabs } from './parts'
 import { LogRows } from './Log'
 import { Report } from './Reports'
-import { PLUS_DAYS, THEMES, ago, count, country, percent, plusEnd, when } from './words'
+import { PLUS_DAYS, STOP_DAYS, THEMES, ago, count, country, percent, plusEnd, version, when } from './words'
 
 function Edit({ user, desk, readOnly, onSaved }) {
   const [form, setForm] = useState({ handle: user.handle, name: user.name, prompt: user.prompt, bio: user.bio, paused: user.paused })
@@ -108,8 +108,12 @@ function Explore({ user, desk, readOnly, onSaved }) {
 
 function Suspend({ disabled, onYes }) {
   const [reason, setReason] = useState('')
+  const [days, setDays] = useState(0)
+  const [phones, setPhones] = useState(false)
   return (
-    <Confirm danger label="وقّف الحساب" warn="صفحته هتتقفل وهيخرج من حسابه، ومش هيعرف يدخل بنفس حساب جوجل لحد ما ترجّعه." disabled={disabled} onYes={() => onYes(reason.trim())}>
+    <Confirm danger label="وقّف الحساب" warn={`صفحته هتتقفل وهيخرج من حسابه، ومش هيعرف يدخل بنفس حساب جوجل ${days ? 'لحد ما المدة تخلص' : 'لحد ما ترجّعه'}.`} disabled={disabled} onYes={() => onYes({ status: 'suspended', phones, ...(days ? { days } : {}), ...(reason.trim() ? { reason: reason.trim() } : {}) })}>
+      <label>المدة <select value={days} onChange={event => setDays(Number(event.target.value))}>{STOP_DAYS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+      <label className="tmt-check"><input type="checkbox" checked={phones} onChange={event => setPhones(event.target.checked)} /> امنع أجهزته كمان، عشان ما يرجعش بحساب جوجل تاني</label>
       <label>السبب، للسجل بس<input dir="auto" maxLength={200} value={reason} onChange={event => setReason(event.target.value)} /></label>
     </Confirm>
   )
@@ -153,7 +157,40 @@ function Notes({ user, desk, readOnly, onChanged }) {
 }
 
 const LINES = [{ field: 'messages', label: 'رسايل وصلته', color: INK[0] }, { field: 'replies', label: 'ردود', color: INK[1] }]
-function Summary({ user, desk, readOnly, onChanged }) {
+// The phone they used last, and where from. Every other sign-in is under the devices tab.
+const spot = item => [item.city, item.country && country.of(item.country)].filter(Boolean).join('، ')
+const phone = item => item.model || item.device || (item.client === 'android' ? 'أندرويد' : 'متصفح')
+const using = item => (item.client === 'android' ? `تطبيق أندرويد${item.app ? ` ${version(item.app)}` : ''}` : 'الموقع')
+const connection = item => [
+  ['الجهاز', <bdi key="phone">{phone(item)}</bdi>],
+  ['بيستخدم', using(item)],
+  ['عنوان IP', item.ip ? <bdi key="ip" dir="ltr">{item.ip}</bdi> : 'هيظهر لما يفتح تاني'],
+  ...(spot(item) ? [['المكان التقريبي', spot(item)]] : []),
+  ...(item.isp ? [['شركة النت', <bdi key="isp">{item.isp}</bdi>]] : []),
+]
+const Facts = ({ facts }) => <dl className="tmt-facts">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+const More = ({ onClick, children }) => <button type="button" className="tmt-plain" onClick={onClick}>{children}</button>
+
+function Glance({ load, title, more, children }) {
+  const { data, failed, reload } = useFetched(load)
+  return <Panel title={title} more={more}>{data ? children(data.items) : failed ? <Problem retry={reload}>{failed}</Problem> : <Loading />}</Panel>
+}
+
+// The dashboard says that a message is waiting, never what is in it: private messages are read only when reported.
+const WaitingRows = ({ items }) => (
+  <ul className="tmt-devices">{items.map(item => <li key={item.id}><p><b>{when(item.at)}</b><span>{item.named ? 'سأل باسمه' : 'مجهول'}</span></p><span>{item.box === 'filtered' ? 'في المتفلتر' : item.read ? 'قراها' : 'لسه ما قراهاش'}</span></li>)}</ul>
+)
+function Waiting({ user, desk }) {
+  const list = usePaged(useCallback(cursor => desk.waiting(user.id, cursor), [desk, user.id]))
+  return (
+    <Panel title="رسايل لسه ما ردش عليها">
+      <p className="tmt-soft">الكلام نفسه مش بيظهر هنا، إلا لو الرسالة اتبلّغ عنها.</p>
+      <Paged list={list} empty="رد على كل اللي وصله."><WaitingRows items={list.items} /></Paged>
+    </Panel>
+  )
+}
+
+function Summary({ user, desk, readOnly, onChanged, setTab }) {
   const { data, failed, reload } = useFetched(useCallback(() => desk.activity(user.id), [desk, user.id]))
   const { messages: m } = user
   const facts = [
@@ -176,11 +213,20 @@ function Summary({ user, desk, readOnly, onChanged }) {
         {!data && !failed && <Loading />}
         {data && <><Legend series={LINES} /><Lines title="رسايله وردوده" days={data.days} series={LINES} /></>}
       </Panel>
+      <Glance title="الجهاز والاتصال" load={useCallback(() => desk.devices(user.id), [desk, user.id])} more={user.sessions > 1 && <More onClick={() => setTab('devices')}>كل الأجهزة ({count(user.sessions)})</More>}>
+        {items => (items.length ? <Facts facts={connection(items[0])} /> : <Empty text="مش داخل من أي جهاز دلوقتي." />)}
+      </Glance>
+      <Glance title="آخر ردوده المنشورة" load={useCallback(() => desk.published(user.id), [desk, user.id])} more={user.messages.published > 0 && <More onClick={() => setTab('answers')}>كلهم ({count(user.messages.published)})</More>}>
+        {items => (items.length ? <ul>{items.slice(0, 2).map(item => <Answer key={item.id} item={item} />)}</ul> : <Empty text="مش ناشر أي رد." />)}
+      </Glance>
+      <Glance title="مستني رد" load={useCallback(() => desk.waiting(user.id), [desk, user.id])} more={m.total > m.replied && <More onClick={() => setTab('waiting')}>كلهم ({count(m.total - m.replied)})</More>}>
+        {items => (items.length ? <WaitingRows items={items.slice(0, 5)} /> : <Empty text="رد على كل اللي وصله." />)}
+      </Glance>
       <Panel title="بيعمل إيه في رسايله">
         <Ring title="حالة رسايله" unit="رسالة" empty="لسه ما وصلوش رسايل." parts={[{ label: 'رد ونشر', n: m.published }, { label: 'رد خاص', n: m.replied - m.published }, { label: 'من غير رد', n: m.total - m.replied }]} />
       </Panel>
       {data && <Panel title="زيارات صفحته"><p className="tmt-total"><b>{count(user.visits)}</b> في آخر 30 يوم</p><Lines title="زيارات صفحته" days={data.days} series={[{ field: 'visits', label: 'زيارات', color: INK[0] }]} height={150} /></Panel>}
-      <Panel title="بيانات الحساب"><dl className="tmt-facts">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></Panel>
+      <Panel title="بيانات الحساب"><Facts facts={facts} /></Panel>
       <Panel title="ملاحظات وتنبيهات"><Notes user={user} desk={desk} readOnly={readOnly} onChanged={onChanged} /></Panel>
     </div>
   )
@@ -222,7 +268,7 @@ function Devices({ user, desk, readOnly, onOpen, onChanged }) {
           <ul className="tmt-devices">
             {data.items.map(item => (
               <li key={item.id}>
-                <p><b>{item.client === 'android' ? 'تطبيق أندرويد' : item.device ? <bdi>{item.device}</bdi> : 'متصفح'}</b>{item.country && <span>{country.of(item.country)}</span>}<span>{item.seen ? `آخر استخدام ${ago(item.seen)}` : 'دخل قبل ما نبدأ نسجّل'}</span></p>
+                <p><b><bdi>{phone(item)}</bdi></b><span>{using(item)}</span>{item.ip && <bdi dir="ltr">{item.ip}</bdi>}{spot(item) && <span>{spot(item)}</span>}{item.isp && <span><bdi>{item.isp}</bdi></span>}<span>{item.seen ? `آخر استخدام ${ago(item.seen)}` : 'دخل قبل ما نبدأ نسجّل'}</span></p>
                 <Confirm plain label="خرّجه" warn="هيحتاج يدخل بجوجل تاني على الجهاز ده." disabled={busy || readOnly} onYes={() => end(item)} />
               </li>
             ))}
@@ -243,8 +289,8 @@ function History({ user, desk }) {
   return <Paged list={list} empty="محدش من الإدارة عمل حاجة على الحساب ده."><LogRows desk={desk} rows={list.items} /></Paged>
 }
 
-const known = ['summary', 'answers', 'follows', 'devices', 'reports', 'manage']
-export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack, onChanged, onOpen }) {
+const known = ['summary', 'answers', 'waiting', 'follows', 'devices', 'reports', 'manage']
+export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack, onChanged, onOpen, onNotify }) {
   const { data: user, failed, reload, set } = useFetched(useCallback(() => desk.user(id), [desk, id]))
   const { busy, error, run } = useAction()
   const back = <button type="button" className="tmt-plain" onClick={onBack}>رجوع للناس</button>
@@ -265,21 +311,24 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
         <div>
           <h3>{user.name} <Marks user={badge} />{user.paused && !suspended && <i className="tmt-mark">قافل الاستقبال</i>}</h3>
           <p><bdi dir="ltr">/{user.handle}</bdi>{!suspended && <a href={`${origin}/${user.handle}`} target="_blank" rel="noreferrer">افتح صفحته</a>}</p>
+          {suspended && <p className="tmt-red">{user.suspendedUntil ? `موقوف لحد ${when(user.suspendedUntil)}، وبعدها بيرجع لوحده.` : 'موقوف لحد ما ترجّعه.'}</p>}
           {user.bio && <p dir="auto">{user.bio}</p>}
           {user.prompt && <p className="tmt-soft" dir="auto">السؤال: {user.prompt}</p>}
         </div>
         <div className="tmt-actions">
           {suspended
             ? <button type="button" className="tmt-solid" disabled={busy || readOnly} onClick={() => change({ status: 'active' }, 'الحساب رجع')}>رجّع الحساب</button>
-            : <Suspend disabled={busy || readOnly} onYes={reason => change({ status: 'suspended', ...(reason ? { reason } : {}) }, 'الحساب اتوقف')} />}
+            : <Suspend disabled={busy || readOnly} onYes={how => change(how, 'الحساب اتوقف')} />}
+          {!suspended && <button type="button" className="tmt-line" onClick={() => onNotify(user.handle)}>ابعتله إشعار</button>}
         </div>
         <Problem>{error}</Problem>
       </header>
       <dl className="tmt-tiles tmt-short">{tiles.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
-      <Tabs label="أقسام الحساب" value={at} onChange={setTab} tabs={[['summary', 'ملخص'], ['answers', 'اللي ناشره', user.messages.published], ['follows', 'المتابعة', user.followers], ['devices', 'الأجهزة', user.sessions], ['reports', 'البلاغات والسجل', user.reports.about + user.reports.made], ['manage', 'تعديل وتحكم']]} />
+      <Tabs label="أقسام الحساب" value={at} onChange={setTab} tabs={[['summary', 'ملخص'], ['answers', 'اللي ناشره', user.messages.published], ['waiting', 'مستني رد', user.messages.total - user.messages.replied], ['follows', 'المتابعة', user.followers], ['devices', 'الأجهزة', user.sessions], ['reports', 'البلاغات والسجل', user.reports.about + user.reports.made], ['manage', 'تعديل وتحكم']]} />
       <div className="tmt-tabbed" key={at}>
-        {at === 'summary' && <Summary {...shared} onChanged={reload} />}
+        {at === 'summary' && <Summary {...shared} onChanged={reload} setTab={setTab} />}
         {at === 'answers' && <Published {...shared} onChanged={reload} />}
+        {at === 'waiting' && <Waiting {...shared} />}
         {at === 'follows' && <Follows {...shared} onOpen={onOpen} />}
         {at === 'devices' && <Devices {...shared} onOpen={onOpen} onChanged={reload} />}
         {at === 'reports' && (
