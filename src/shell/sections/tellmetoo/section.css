@@ -1,0 +1,20 @@
+/* TellMeToo: a register, not a dashboard. Tight rows, small caps labels, one blue that only marks state. */
+.tmt{--cobalt:#2748cf;--ink:#12151c;--muted:#4b5263;--line:#d8dde8;--wash:#eef0f7;
+  padding:28px 26px 34px;max-width:1040px;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;color:var(--ink)}
+.tmt-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.tmt-kicker{margin:0 0 6px;font-size:10.5px;letter-spacing:.06em;color:var(--cobalt);text-transform:uppercase}
+.tmt-head h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.2px}
+.tmt-lead{margin:8px 0 0;max-width:58ch;font-size:12.5px;line-height:1.85;color:var(--muted)}
+.tmt-flag{flex:0 0 auto;border:1px solid var(--cobalt);color:var(--cobalt);font-size:10.5px;padding:4px 8px;border-radius:1px;white-space:nowrap}
+.tmt-body{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:30px;margin-top:20px}
+.tmt-register h2,.tmt-gates h2{font-size:11px;letter-spacing:.04em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.tmt-register table{width:100%;border-collapse:collapse;font-size:12.5px}
+.tmt-register th,.tmt-register td{text-align:start;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+.tmt-register thead th{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.04em;border-bottom:1px solid var(--ink)}
+.tmt-register tbody th{width:120px;font-weight:600;color:var(--cobalt);white-space:nowrap}
+.tmt-gates ol{margin:0;padding-inline-start:18px;font-size:12px;line-height:2}
+.tmt-gates li{padding-inline-start:2px}
+.tmt-note{margin:14px 0 0;padding:10px 11px;background:var(--wash);border-inline-start:2px solid var(--cobalt);font-size:11.5px;line-height:1.85}
+.tmt-back{margin-top:14px;padding:5px 10px;font:inherit;font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:2px;cursor:pointer;color:var(--ink)}
+.tmt-src{margin:12px 0 0;font-size:10.5px;color:var(--muted);line-height:1.8;direction:ltr;text-align:right}
+@media (max-width:820px){.tmt{padding:20px 14px 28px}.tmt-body{grid-template-columns:1fr;gap:22px}.tmt-head{flex-wrap:wrap}}

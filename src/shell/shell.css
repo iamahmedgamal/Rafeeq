@@ -24,8 +24,9 @@
 
 /* ---------- rail ---------- */
 .rfq-shell-rail{
-  width:252px;
-  flex:0 0 252px;
+  width:76px;
+  flex:0 0 76px;
+  transition:width .16s ease,flex-basis .16s ease;
   display:flex;
   flex-direction:column;
   background:var(--shell-surface);
@@ -35,8 +36,31 @@
   height:100vh;
   overflow-y:auto;
 }
-.rfq-shell-rail-head{padding:22px 20px 10px}
-.rfq-shell-brand{font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+.rfq-shell-rail[data-pinned="open"],
+.rfq-shell-rail:hover,
+.rfq-shell-rail:focus-within{width:252px;flex-basis:252px}
+.rfq-shell-rail-head{padding:18px 12px 8px}
+.rfq-shell-pin{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  padding:4px 6px;
+  background:none;
+  border:0;
+  font:inherit;
+  color:inherit;
+  text-align:start;
+  cursor:pointer;
+  border-radius:3px;
+}
+.rfq-shell-pin:hover{background:#f2f2ec}
+.rfq-shell-pin-mark{margin-inline-start:auto;font-size:12px;color:var(--shell-muted)}
+.rfq-shell-label{min-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:opacity .12s ease}
+.rfq-shell-rail[data-pinned="open"] .rfq-shell-label,
+.rfq-shell-rail:hover .rfq-shell-label,
+.rfq-shell-rail:focus-within .rfq-shell-label{opacity:1}
+.rfq-shell-brand{font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.2;white-space:nowrap;overflow:hidden;transition:opacity .12s ease}
 .rfq-shell-brand small{display:block;margin-top:3px;font-size:11px;font-weight:400;color:var(--shell-muted)}
 .rfq-shell-apps{list-style:none;margin:0;padding:6px 0 0}
 .rfq-shell-app{
@@ -45,7 +69,7 @@
   align-items:center;
   gap:10px;
   width:100%;
-  padding:10px 18px 10px 16px;
+  padding:10px 14px 10px 12px;
   background:none;
   border:0;
   border-inline-start:3px solid transparent;
@@ -57,6 +81,7 @@
 .rfq-shell-app:hover{background:#f4f4ee}
 .rfq-shell-app[aria-current="page"]{background:#fff;border-inline-start-color:var(--app-accent)}
 .rfq-shell-mark{
+  flex:0 0 26px;
   width:26px;
   height:26px;
   display:grid;
