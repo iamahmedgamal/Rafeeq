@@ -11,7 +11,9 @@
 //
 // Usage: node scripts/merge-train-set.mjs [--set-file /tmp/train-set.json]
 //                                        [--index public/data/transport-prices.index.json] [--today YYYY-MM-DD]
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
 import { prunePastDays } from './transport-fetch.mjs'
 import { syncDayCopies } from './dayRecords.mjs'
 import { cairoTomorrow } from './transport-date.mjs'
@@ -110,16 +112,79 @@ index.meta = index.meta || {}
 index.meta.sets = index.meta.sets || {}
 index.meta.sets.trainsByDate = index.meta.sets.trainsByDate || {}
 index.trains = index.trains || {}
-// A day that is already in the index has nothing for this script to do, and that is not a failure. The nightly run
+// The index is not a source of its own: it describes the files on disk. So every run that writes train chunks rewrites
+// the day's file list from those chunks, on both paths - the day that is new, and the day that is read again.
+//
+// 29 December 2026: the 30th's train chunks were re-read and rewritten, the merge below took the already-read branch
+// and wrote nothing, and the set kept the previous run's sha256. The gate then refused the day with
+// `train-1230-01.json: sha256 is 63ce17b92be4… and the index says 9a65c48cedb8…` - on the 29th and on every run after
+// it, for a day whose buses were short for an unrelated reason. A file written without its index entry is a gate that
+// refuses forever.
+const TRAIN_DIR = path.join(path.dirname(indexFile), 'transportPrices', 'train')
+const stampOf = value => String(value).slice(5).replace('-', '')
+const restampFromDisk = (index, date) => {
+  // Both copies of the day, because syncDayCopies merges them and the gate reads both: the meta copy and the dated one
+  // under trains.sets. Restating one of them leaves the other holding the old digest and the merge puts it back.
+  const copies = [index?.meta?.sets?.trainsByDate?.[date], index?.trains?.sets?.[date]].filter(Boolean)
+  if (!copies.length || !existsSync(TRAIN_DIR)) return null
+  const prefix = `train-${stampOf(date)}-`
+  const names = readdirSync(TRAIN_DIR).filter(name => name.startsWith(prefix) && name.endsWith('.json')).sort()
+  if (!names.length) return null
+  const before = JSON.stringify({ copies: copies.map(set => ({ files: set.files, rows: set.rows })), header: index?.trains?.origins })
+  const files = names.map(name => {
+    const bytes = readFileSync(path.join(TRAIN_DIR, name))
+    const rows = JSON.parse(bytes.toString('utf8'))
+    if (!Array.isArray(rows)) throw new Error(`${name} is not a list of rows`)
+    const first = rows.length ? rows[0] : {}
+    return {
+      name,
+      originAr: String(first?.originAr || ''),
+      origin: String(first?.origin || ''),
+      rows: rows.length,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+    }
+  })
+  for (const set of copies) {
+    set.files = files.map(file => ({ ...file }))
+    set.rows = files.reduce((n, file) => n + file.rows, 0)
+  }
+  // The header set names the same chunks as its own `origins[]`, and on 29 December 2026 the header day was the 30th:
+  // the same file carried the same stale digest in two places, so restating one of them left the gate just as red.
+  const byName = new Map(files.map(file => [file.name, file]))
+  let headerTouched = false
+  for (const origin of Array.isArray(index?.trains?.origins) ? index.trains.origins : []) {
+    const file = byName.get(String(origin?.file || ''))
+    if (!file) continue
+    if (origin.rows !== file.rows || origin.sha256 !== file.sha256) headerTouched = true
+    origin.rows = file.rows
+    origin.sha256 = file.sha256
+  }
+  const rows = copies[0].rows
+  if (JSON.stringify({ copies: copies.map(set => ({ files: set.files, rows: set.rows })), header: index?.trains?.origins }) === before) return null
+  return headerTouched ? { files: files.length, rows, header: true } : { files: files.length, rows }
+}
+
+// A day that is already in the index has nothing for this script to merge, and that is not a failure. The nightly run
 // can land on a day a manual run already covered (a delayed cron did exactly that on 23 December 2026, run
 // 51265404311: both reads completed, the bus step said the day was already read, and this line then failed the job,
-// skipped check/commit/publish and opened an issue that had to be closed by hand). Nothing is written here: the
-// published entry stays exactly as it is, and re-reading a published day stays a person's decision.
+// skipped check/commit/publish and opened an issue that had to be closed by hand). The set itself stays exactly as it
+// is, and re-reading a published day stays a person's decision - but the files it names were rewritten by this run, so
+// its file list is restated from the disk before the gate reads it.
 if (index.meta.sets.trainsByDate[day]) {
-  console.log(JSON.stringify({ merged: null, alreadyRead: day, note: 'the day is already in the index; nothing to merge' }))
+  const restamped = restampFromDisk(index, day)
+  if (restamped) {
+    syncDayCopies(index)
+    writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n', 'utf8')
+    console.log(JSON.stringify({ merged: null, alreadyRead: day, restamped, note: 'the day is already in the index; its file list was restated from the chunks on disk' }))
+  } else {
+    console.log(JSON.stringify({ merged: null, alreadyRead: day, note: 'the day is already in the index; nothing to merge' }))
+  }
   process.exit(0)
 }
 index.meta.sets.trainsByDate[day] = summary
+// The summary names the files the read wrote; the disk is the last word on their bytes and row counts, so the merged
+// day carries what is actually there rather than what the summary expected.
+restampFromDisk(index, day)
 const dates = new Set(Array.isArray(index.trains.dates) ? index.trains.dates : [])
 dates.add(day)
 index.trains.dates = [...dates].sort()

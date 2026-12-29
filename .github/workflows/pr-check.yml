@@ -122,5 +122,10 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Lint
         run: npm run lint
+      # The index describes the files on disk, so every sha256 it carries is checked against the bytes before anything
+      # is published. On 29 Dec 2026 a re-read rewrote the 30th's train chunks and the set kept the old digests, and the
+      # gate refused that day on every run after it; this line makes that state visible in a second instead.
+      - name: Every digest in the index matches the file it names
+        run: node scripts/check-index-digests.mjs
       - name: Unit tests
         run: npm test
