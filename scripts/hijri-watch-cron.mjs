@@ -31,6 +31,11 @@ for (const field of ['project_id', 'client_email', 'private_key']) {
   if (!sa?.[field]) fail(`FCM_SERVICE_ACCOUNT_JSON has no ${field}, so the sighting look cannot run.`)
 }
 
+// The month store reads its credential from FIREBASE_SERVICE_ACCOUNT, not from the FCM variable this repository names.
+// The first dispatch proved it: the route answered 503 `store_unavailable` while the right JSON sat under the other
+// name. Same secret, same shape - only the name differs, and setting it here is what makes the route reach Firestore.
+process.env.FIREBASE_SERVICE_ACCOUNT = raw
+
 // The route answers to a bearer secret and to nothing else. The value is generated here, used in the same request, and
 // never leaves this process; the route still runs its constant-time comparison.
 const CRON = `actions-${process.pid}-${Date.now()}`

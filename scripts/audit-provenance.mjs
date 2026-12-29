@@ -98,6 +98,23 @@ function declaredState(exports) {
   return null
 }
 
+// A file can hold sets of different provenance - one data module carries our own hubs beside rows read from an
+// authority. So a `*_PROVENANCE` export may also be a map keyed by the set's export name:
+// `{ MICROBUS_HUBS: { provenance: 'community', reason: '…' } }`. A set without an entry falls back to the file.
+function setStates(exports) {
+  const out = new Map()
+  for (const [name, value] of Object.entries(exports)) {
+    if (!isObject(value) || !/_PROVENANCE$/i.test(name)) continue
+    for (const [set, entry] of Object.entries(value)) {
+      if (!isObject(entry)) continue
+      const state = String(entry.provenance || '')
+      if (!STATES.includes(state)) continue
+      out.set(set, { state, reason: String(entry.reason || '').trim() })
+    }
+  }
+  return out
+}
+
 function rowSets(exports) {
   const sets = []
   for (const [name, value] of Object.entries(exports)) {
@@ -124,25 +141,32 @@ for (const file of files) {
   const declared = declaredSource(exports)
   const state = declaredState(exports)
   const provenance = state?.state || 'external'
+  const perSet = setStates(exports)
   let withOwnSource = 0
   let dated = 0
   let coveredByFile = 0
   let nothing = 0
   let unconfirmed = 0
-  for (const row of rows) {
-    const own = httpValues(row).length > 0
-    if (own) withOwnSource += 1
-    if (hasDate(row)) dated += 1
-    if (own) continue
-    if (declared && hasPlace(row)) { coveredByFile += 1; continue }
-    if (provenance !== 'external') continue
-    // 29 Dec 2026 (main): a row we know is unconfirmed is a different fact from a row with nothing behind it. It says
-    // so itself (`unconfirmed: true`), and it is counted under its own name instead of being folded into "no source" -
-    // the difference between "we have not checked" and "we have nothing to check against" is the whole point.
-    if (row.unconfirmed === true) unconfirmed += 1
-    else nothing += 1
+  for (const set of sets) {
+    const setState = perSet.get(set.name)
+    const setProvenance = setState?.state || provenance
+    for (const row of set.rows) {
+      const own = httpValues(row).length > 0
+      if (own) withOwnSource += 1
+      if (hasDate(row)) dated += 1
+      if (own) continue
+      if (declared && hasPlace(row)) { coveredByFile += 1; continue }
+      if (setProvenance !== 'external') continue
+      // 29 Dec 2026 (main): a row we know is unconfirmed is a different fact from a row with nothing behind it. It says
+      // so itself (`unconfirmed: true`), and it is counted under its own name instead of being folded into "no source" -
+      // the difference between "we have not checked" and "we have nothing to check against" is the whole point.
+      if (row.unconfirmed === true) unconfirmed += 1
+      else nothing += 1
+    }
   }
-  perFile.push({ file: rel, rows: rows.length, withOwnSource, dated, coveredByFile, nothing, unconfirmed, declared, provenance, provenanceReason: state?.reason || '', provenanceWithoutReason: provenance !== 'external' && !state?.reason })
+  const setRows = new Map(sets.map((set) => [set.name, set.rows.length]))
+  const setDeclarations = [...perSet.entries()].map(([set, entry]) => ({ set, ...entry, rows: setRows.get(set) || 0, withoutReason: !entry.reason }))
+  perFile.push({ file: rel, rows: rows.length, withOwnSource, dated, coveredByFile, nothing, unconfirmed, declared, provenance, provenanceReason: state?.reason || '', provenanceWithoutReason: provenance !== 'external' && !state?.reason, setProvenance: setDeclarations })
 }
 
 const totals = perFile.reduce((acc, entry) => ({
@@ -158,7 +182,7 @@ const totals = perFile.reduce((acc, entry) => ({
 const filesWithNothing = perFile.filter((entry) => entry.withOwnSource === 0 && entry.coveredByFile === 0 && entry.provenance === 'external')
 const declaredInternal = perFile.filter((entry) => entry.provenance === 'internal')
 const declaredCommunity = perFile.filter((entry) => entry.provenance === 'community')
-const declaredWithoutReason = perFile.filter((entry) => entry.provenanceWithoutReason)
+const declaredWithoutReason = perFile.filter((entry) => entry.provenanceWithoutReason || entry.setProvenance.some((set) => set.withoutReason))
 const rowsWithNothing = perFile.filter((entry) => entry.nothing > 0)
 
 let verified = null

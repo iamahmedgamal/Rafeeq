@@ -28,7 +28,8 @@ test('internal and community files are accepted states, not exceptions', () => {
 test('an external row still needs a link or a place in a declared document', () => {
   const report = audit()
   for (const entry of report.perFile.filter((row) => row.provenance === 'external')) {
-    assert.equal(entry.nothing + entry.unconfirmed + entry.withOwnSource + entry.coveredByFile, entry.rows, `${entry.file} adds up`)
+    const declared = entry.setProvenance.reduce((n, set) => n + set.rows, 0)
+    assert.equal(entry.nothing + entry.unconfirmed + entry.withOwnSource + entry.coveredByFile + declared, entry.rows, `${entry.file} adds up`)
   }
   const transit = report.perFile.find((entry) => entry.file.endsWith('src/data/transit.js'))
   assert.ok(transit.nothing > 0, 'a row from an outside document with no link is still counted as missing')
@@ -42,5 +43,7 @@ test('a row marked unconfirmed is counted as unconfirmed, not as a row with no s
   assert.ok(report.split.rowsUnconfirmed > 0, 'the transit rows that say unconfirmed are counted')
   const transit = report.perFile.find((entry) => entry.file.endsWith('src/data/transit.js'))
   assert.ok(transit.unconfirmed > 0, 'transit.js carries them')
-  assert.equal(transit.nothing + transit.unconfirmed + transit.withOwnSource + transit.coveredByFile, transit.rows, 'and the four add up to the file')
+  const declaredRows = transit.setProvenance.reduce((n, set) => n + set.rows, 0)
+  assert.ok(declaredRows > 0, 'the sets declared community/internal are counted, and they are why the file is not all external')
+  assert.equal(transit.nothing + transit.unconfirmed + transit.withOwnSource + transit.coveredByFile + declaredRows, transit.rows, 'and the parts add up to the file')
 })

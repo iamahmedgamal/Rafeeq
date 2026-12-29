@@ -5,6 +5,16 @@
 // RATP Dev Mobility Cairo، وسكك حديد مصر (obs.enr.gov.eg).
 import { TAHYA_MISR_TRAINS } from './tahyaMisrTrains.js'
 
+// Provenance per set, in the three states scripts/audit-provenance.mjs reads (main, 29 Dec 2026). A set that is not
+// named here is `external`: its rows come from an outside document and must carry the link or the page.
+export const TRANSIT_PROVENANCE = Object.freeze({
+  // The microbus hubs are the field's knowledge, gathered from users and from standing at the stands: no authority
+  // publishes a list of them, and inventing one would be the thing the rule forbids.
+  MICROBUS_HUBS: { provenance: 'community', reason: 'مواقف الميكروباص متجمعة من المستخدمين والميدان؛ مفيش جهة ناشرة لقايمة بيها.' },
+  // The train classes are our own labels for the ticket classes the app offers, not a document.
+  TRAIN_CLASSES: { provenance: 'internal', reason: 'تصنيف درجات القطر بأسماء التطبيق، مش مستند منشور.' }
+})
+
 export const TRANSIT_SOURCES={
   metro:{source:'الهيئة القومية للأنفاق (nat.gov.eg) وشركة مترو القاهرة و RATP Dev Mobility Cairo',verifiedAt:'نوفمبر 2026',note:'عدد المحطات العاملة بالخطوط الثلاثة 89 محطة (35 أول + 20 ثاني + 34 ثالث، بينها محطات تبادلية مشتركة). الخط الرابع قيد التنفيذ. مواعيد التوقيت الشتوي من 29 أكتوبر 2026 (الهيئة القومية للأنفاق عبر وزارة النقل): أول قطار 05:15 للخطين الأول والثاني والخط الثالث (05:20 من عدلي منصور نحو محور روض الفرج). آخر قطار: الأول 23:40 من حلوان والمرج الجديدة، الثاني 23:55 من شبرا الخيمة و00:05 من المنيب، الثالث بين 23:29 و23:55 حسب الاتجاه. آخر التقاء لقطارات الخطوط في محطات التبادل: السادات 00:25، جمال عبد الناصر 00:00، العتبة 00:00، جامعة القاهرة 23:45 (نفس جدول التوقيت الشتوي). نصف التذكرة لكبار السن فوق 60 سنة والجيش والشرطة 5/6/8/10 ج حسب الشريحة، وذوو الاحتياجات الخاصة 5 ج ثابتة (cairo.gov.eg، تحديث يونيو 2026)؛ التقاطر على مدار اليوم: الخط الأول 4 دقائق والخط الثاني من 2.45 إلى 3 دقائق (cairometro.gov.eg).'},
   rail:{source:'الهيئة القومية لسكك حديد مصر (obs.enr.gov.eg)',verifiedAt:'غير مؤكد (نوفمبر 2026)',note:'المواعيد والأسعار إرشادية وغير مؤكدة رسميًا؛ راجع موقع/تطبيق الحجز الرسمي قبل السفر.'}
@@ -440,28 +450,28 @@ export function solveLrtOrMonorailRoute(networkId,from,to){
 }
 
 export const TRAIN_STATIONS=[
-  {name:'محطة مصر برمسيس (القاهرة)',lat:30.0632,lng:31.2468},
-  {name:'محطة قطارات صعيد مصر (بشتيل)',lat:30.0685,lng:31.1892},
-  {name:'محطة قطار الجيزة',lat:30.0102,lng:31.2075},
-  {name:'محطة سيدي جابر (الإسكندرية)',lat:31.2189,lng:29.9422},
-  {name:'محطة مصر بالإسكندرية',lat:31.1928,lng:29.9061},
-  {name:'محطة قطار بنها',lat:30.4591,lng:31.1786},
-  {name:'محطة قطار طنطا',lat:30.7828,lng:30.9961},
-  {name:'محطة قطار المنصورة',lat:31.0419,lng:31.3831},
-  {name:'محطة قطار الزقازيق',lat:30.5844,lng:31.5036},
-  {name:'محطة قطار الإسماعيلية',lat:30.5933,lng:32.2694},
-  {name:'محطة قطار بورسعيد',lat:31.2589,lng:32.2889},
-  {name:'محطة قطار السويس',lat:29.9681,lng:32.5489},
-  {name:'محطة قطار دمياط',lat:31.4167,lng:31.8133},
-  {name:'محطة قطار دمنهور',lat:31.0364,lng:30.4686},
-  {name:'محطة قطار مرسى مطروح',lat:31.3489,lng:27.2411},
-  {name:'محطة قطار بني سويف',lat:29.0731,lng:31.0978},
-  {name:'محطة قطار المنيا',lat:28.0961,lng:30.7547},
-  {name:'محطة قطار أسيوط',lat:27.1811,lng:31.1869},
-  {name:'محطة قطار سوهاج',lat:26.5572,lng:31.6956},
-  {name:'محطة قطار قنا',lat:26.1581,lng:32.7189},
-  {name:'محطة قطار الأقصر',lat:25.6967,lng:32.6442},
-  {name:'محطة قطار أسوان',lat:24.0928,lng:32.9011}
+  {name:'محطة مصر برمسيس (القاهرة)',lat:30.0632,lng:31.2468,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطارات صعيد مصر (بشتيل)',lat:30.0685,lng:31.1892,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار الجيزة',lat:30.0102,lng:31.2075,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة سيدي جابر (الإسكندرية)',lat:31.2189,lng:29.9422,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة مصر بالإسكندرية',lat:31.1928,lng:29.9061,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار بنها',lat:30.4591,lng:31.1786,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار طنطا',lat:30.7828,lng:30.9961,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار المنصورة',lat:31.0419,lng:31.3831,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار الزقازيق',lat:30.5844,lng:31.5036,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار الإسماعيلية',lat:30.5933,lng:32.2694,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار بورسعيد',lat:31.2589,lng:32.2889,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار السويس',lat:29.9681,lng:32.5489,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار دمياط',lat:31.4167,lng:31.8133,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار دمنهور',lat:31.0364,lng:30.4686,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار مرسى مطروح',lat:31.3489,lng:27.2411,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار بني سويف',lat:29.0731,lng:31.0978,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار المنيا',lat:28.0961,lng:30.7547,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار أسيوط',lat:27.1811,lng:31.1869,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار سوهاج',lat:26.5572,lng:31.6956,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار قنا',lat:26.1581,lng:32.7189,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار الأقصر',lat:25.6967,lng:32.6442,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'},
+  {name:'محطة قطار أسوان',lat:24.0928,lng:32.9011,sourceUrl:'https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr'}
 ]
 
 export const TRAIN_CLASSES=[

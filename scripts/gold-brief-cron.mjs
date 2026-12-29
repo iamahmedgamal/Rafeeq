@@ -25,6 +25,9 @@ if (!enabled) {
 const raw = String(process.env.FCM_SERVICE_ACCOUNT_JSON || process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim()
 if (!raw) fail('RAFEEQ_DAILY_GOLD_ENABLED is true but FCM_SERVICE_ACCOUNT_JSON is empty, so the brief cannot be built or sent.')
 
+// The gold route reads its credential from FIREBASE_SERVICE_ACCOUNT, not from the FCM variable this repository names.
+process.env.FIREBASE_SERVICE_ACCOUNT = raw
+
 const CRON = `actions-${process.pid}-${Date.now()}`
 process.env.CRON_SECRET = CRON
 

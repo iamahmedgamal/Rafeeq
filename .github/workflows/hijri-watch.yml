@@ -5,19 +5,19 @@
 # watcher nobody can see is a dead watcher. The worker did two things only: ask the authority, and write Firestore. Both
 # work with the Firebase service account already in this repository, so the look moved here.
 #
-# What this schedule really is: GitHub delivered roughly three scheduled fires a day to every workflow in this
-# repository during 27-29 December, whatever its cron said. So this is not a twenty-minute watcher, and the file does not
-# pretend it is. The route itself decides by the sighting window whether there is anything to look at, it is idempotent,
-# and `hijri-clock` still fails when the newest announced month is more than 35 days old.
+# 29 Dec 2026 (main, again): NO SCHEDULE until a person has watched it write once. This job can add a row to the month
+# file every phone reads, so it is dispatch-only until the first run has been inspected - the date, the source and the
+# sourceKind of the row it wrote. The schedule is one block to add back, on the owner's word, and it is written here
+# ready to use:  - cron: '*/20 16-23,0-1 * * *'   (the Cairo sighting window, roughly 18:00-04:00 local, in UTC)
+#
+# What that schedule really is, when it is switched on: GitHub delivered roughly three scheduled fires a day to every
+# workflow in this repository during 27-29 December, whatever its cron said. So it is not a twenty-minute watcher, and
+# the file does not pretend it is. The route decides by the sighting window whether there is anything to look at, it is
+# idempotent, and `hijri-clock` still fails when the newest announced month is more than 35 days old.
 name: hijri watch
 
 on:
-  # 29 Dec 2026 (main): no `schedule:` on this file yet, on purpose. The first run is dispatched by hand and its row in
-  # `automationRuns` is read before any clock is switched on - a watcher that starts on its own before anyone has seen
-  # what it writes is a watcher nobody is watching. When the owner opens the clock, this is the block that comes back:
-  #   schedule:
-  #     # The sighting window in Cairo runs roughly 18:00-04:00 local. Cairo is UTC+2 in winter, so 16:00-02:00 UTC.
-  #     - cron: '*/20 16-23,0-1 * * *'
+  # Dispatch only, on purpose: the first run is watched before this is allowed to repeat. See the header.
   workflow_dispatch:
 
 permissions:
