@@ -68,9 +68,12 @@ on:
       # tail: the Go Bus stations beyond the core, read once a week by transport-weekly-tail.yml. Its rows are marked
       # `tail` and never count as coverage, so a tail station can never stand in for a core station (main, 27 Dec 2026).
       read:
-        description: 'core (the nightly 100), tail (the weekly extra stations) or trains (ENR only)'
+        # gap: only the step that asks the origins a day is missing, and nothing else (main, 29 Dec 2026: «ضيف read=gap
+        # فى الوركفلو وشغّله مرة واحدة للـ٥٠ الباقيين»). A core pass over 57 origins took 150 minutes and was killed
+        # mid-write; the gap pass asks the missing ones and stops on its own clock.
+        description: 'core (the nightly 100), tail (the weekly extra stations), trains (ENR only) or gap (only the missing origins)'
         type: choice
-        options: ['core', 'tail', 'trains']
+        options: ['core', 'tail', 'trains', 'gap']
         default: 'core'
       # 28 Dec 2026: a day that is short on the day itself is re-read by hand, and the nightly run always reads
       # tomorrow - so a manual run needs to name the day it is repairing. Empty keeps the nightly rule (tomorrow).
@@ -287,8 +290,9 @@ jobs:
 
       - name: The day's core
         id: core
-        # Not in a trains-only pass: that read never touches a bus.
-        if: (inputs.read || 'core') != 'trains'
+        # Not in a trains-only pass (that read never touches a bus), and not in a gap pass: a gap pass asks the origins
+        # the day is missing, not the core the day is judged on.
+        if: (inputs.read || 'core') != 'trains' && (inputs.read || 'core') != 'gap'
         # The stations the night is judged on: the 100 baseline origins the index already publishes, passed as a filter
         # so the Go Bus pass reads those and not the operator's whole 3,192-pair network (main, 27 Dec 2026:
         # «النواة اليومية = الـ١٠٠ نقطة قيام الأساسية… دي اللي بتتحكم على complete»). The tail beyond them is read once a
@@ -319,7 +323,8 @@ jobs:
         # Skipped in a trains-only pass (read=trains): the ENR read has its own clock, transport-trains-daily.yml, and it
         # must keep running when the buses are paused - the 27 Dec Go Bus block stopped the whole nightly, trains too,
         # for a source the trains never ask (main, 27 Dec 2026).
-        if: (inputs.read || 'core') != 'trains'
+        # Skipped in a gap pass: the whole point of it is not to spend 57 origins to repair 50.
+        if: (inputs.read || 'core') != 'trains' && (inputs.read || 'core') != 'gap'
         # A refusal from an operator stops the read and exits non-zero, so this step fails instead of reporting a day it
         # only half read. What was read is checkpointed to transport-data before the failure.
         #
@@ -351,7 +356,13 @@ jobs:
         if: (inputs.read || 'core') != 'trains'
         env:
           TRAVEL: ${{ steps.dates.outputs.travel }}
-          GAP_MAX_ORIGINS: '20'
+          # 20 per night in the ordinary run, so the oldest gap always moves; 60 in a gap-only run, because that run was
+          # asked for exactly this and there is no core pass sharing its step budget.
+          GAP_MAX_ORIGINS: ${{ (inputs.read || 'core') == 'gap' && '60' || '20' }}
+          # The breaker stays ON in a gap-only run (main, 29 Dec 2026: «الـbreaker يفضل شغال — مش off. لو Go Bus بدأت
+          # ترفض، نوقف ونكمّل بكرة بدل ما نتحرق»). The nightly repair keeps it off: it asks twenty origins inside a run
+          # that is already reading, and stopping there would leave the day where it was.
+          GOBUS_BREAKER: ${{ (inputs.read || 'core') == 'gap' && 'on' || 'off' }}
           GAP_PACE_MS: '4000'
         run: |
           set -euo pipefail
@@ -382,7 +393,7 @@ jobs:
             exit 0
           fi
           echo "::notice::$(echo "$plan" | jq -r '.missingCount') origin(s) missing for $day; asking $(echo "$plan" | jq -r '.origins | length') now, $(echo "$plan" | jq -r '.remaining') next run"
-          GOBUS_BREAKER=off node scripts/refresh-transport-prices.mjs --pace "$GAP_PACE_MS" --date "$day" \
+          node scripts/refresh-transport-prices.mjs --pace "$GAP_PACE_MS" --date "$day" \
             --origins "$origins" --read-kind gap
 
       - name: Put back the days main publishes
