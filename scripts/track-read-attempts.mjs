@@ -108,8 +108,11 @@ if (write) {
 console.log(JSON.stringify({
   day,
   reset,
-  attempts: next.attempts,
-  maxAttempts: MAX_ATTEMPTS,
+  // Named for what they are (main, 29 Dec 2026): `runsTried` is how many runs tried this day, `clockCap` is the number
+  // of them after which the clock stops dispatching it. `attempts`/`maxAttempts` read as "7 of 3", which is a sentence
+  // nobody can act on.
+  runsTried: next.attempts,
+  clockCap: MAX_ATTEMPTS,
   acceptedShort: next.attempts >= MAX_ATTEMPTS,
   complete: next.complete,
   rows: next.rows,
