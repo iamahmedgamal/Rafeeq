@@ -73,3 +73,14 @@ test('the publish step checks those files out of main before the re-check', () =
   assert.ok(merge > -1 && restore > merge, 'the files come back right after the merge')
   assert.ok(recheck === -1 || restore < recheck, 'and before the snapshot is checked again')
 })
+
+// A failure without a reason is worse than a failure.
+//
+// 29 Dec 2026: `transport-open-day` run 52438456242 failed and the run page carried no annotation at all - the check
+// printed its reasons to stderr and exited 1, so the Actions tab showed a red step with nothing in it.
+test('the snapshot check announces each reason as an annotation', () => {
+  const src = readFileSync(new URL('../scripts/check-transport-snapshot.mjs', import.meta.url), 'utf8')
+  assert.match(src, /::error title=transport snapshot::\$\{problem\}/)
+  assert.match(src, /::error title=transport day::\$\{line\}/)
+  assert.match(src, /and \$\{problems\.length - 20\} more problems/, 'a 262-problem day is capped, not silent')
+})

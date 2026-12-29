@@ -779,7 +779,8 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     done += 1;
     await sleep(paceMs());
     if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
-    return r;
+    // The gap travels with the answer so a refusal can be reported with the interval that preceded it.
+    return { ...r, gapMs };
   };
   // Two pairs at a time by default (main, 28 Dec 2026: "وازي جوه حدود كل مشغّل ... ابدأ بـ٢ وراقب ٤٢٩"). The pace
   // between requests is unchanged - `ask` still sleeps PACE_MS after each one - so this halves the wall clock without
@@ -800,7 +801,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
         refusedSoFar += 1;
         const key = r.status ? String(r.status) : (r.error ? "network" : "other");
         byStatus[key] = (byStatus[key] || 0) + 1;
-        if (refusalSamples.length < 5) refusalSamples.push({ from: a.nameAr, to: b.nameAr, status: r.status || 0, body: r.text || r.error || "", gapMs });
+        if (refusalSamples.length < 5) refusalSamples.push({ from: a.nameAr, to: b.nameAr, status: r.status || 0, body: r.text || r.error || "", gapMs: r.gapMs });
         if (rateLimited(r) && width > 1) width = 1;
       }
       // A circuit breaker on the source's own answer (main, 27 Dec 2026): past a sample of pairs, when more than half

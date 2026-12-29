@@ -38,7 +38,7 @@ test('the pass counts refusals by status and keeps the first few in full', () =>
   const src = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
   assert.match(src, /const byStatus = \{\}/)
   assert.match(src, /byStatus\[key\] = \(byStatus\[key\] \|\| 0\) \+ 1/)
-  assert.match(src, /refusalSamples\.push\(\{ from: a\.nameAr, to: b\.nameAr, status: r\.status \|\| 0, body: r\.text \|\| r\.error \|\| "", gapMs \}\)/)
+  assert.match(src, /refusalSamples\.push\(\{ from: a\.nameAr, to: b\.nameAr, status: r\.status \|\| 0, body: r\.text \|\| r\.error \|\| "", gapMs: r\.gapMs \}\)/)
   assert.match(src, /pairs: \{ asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples \}/)
 })
 

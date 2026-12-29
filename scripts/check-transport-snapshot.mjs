@@ -274,7 +274,13 @@ if (againstAt > -1 && process.argv[againstAt + 1]) {
 
 const summary = { buses: { rows: busRows, origins: busOrigins.size }, trains: { headerRows: trainRows, origins: listedOrigins.size, dated: Object.fromEntries(Object.entries(trainsByDate).map(([d, s]) => [d, Number(s?.rows) || 0])) }, sets: { buses: sets?.buses?.travelDate, trains: sets?.trains?.travelDate } }
 if (problems.length) {
+  // `::error::` and not a bare line on stderr: a step that exits 1 with no annotation tells the Actions tab only that
+  // something failed. On 29 Dec 2026 `transport-open-day` run 52438456242 failed and the run page carried no reason at
+  // all (main: «فشل بلا سبب أسوأ من فشل»). One annotation per problem, capped so a 262-problem day does not drown the
+  // log, plus the first ten lines as ordinary output for whoever reads it in full.
   console.error(`transport snapshot check FAILED (${problems.length}):`)
+  for (const problem of problems.slice(0, 20)) console.error(`::error title=transport snapshot::${problem}`)
+  if (problems.length > 20) console.error(`::error title=transport snapshot::and ${problems.length - 20} more problems, see the log`)
   for (const problem of problems) console.error(' - ' + problem)
   console.error(JSON.stringify(summary))
   process.exit(1)
@@ -300,7 +306,11 @@ const dayProblems = travelDayProblems({
   today: todayHere0
 })
 if (dayProblems.length) {
-  for (const problem of dayProblems) console.error(problem + (problem.startsWith('buses') ? `; the header day is ${busHeaderDay}` : ''))
+  for (const problem of dayProblems) {
+    const line = problem + (problem.startsWith('buses') ? `; the header day is ${busHeaderDay}` : '')
+    console.error(`::error title=transport day::${line}`)
+    console.error(line)
+  }
   process.exit(1)
 }
 // A bus day with no train day of its own. The trains are read by a separate path, so a day of buses arriving first is
