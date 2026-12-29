@@ -47,7 +47,7 @@ test('a set that carries originAr instead of origin is read the same way', () =>
 
 test('a gap read of a past day is allowed, and only a gap read', () => {
   const src = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
-  assert.match(src, /const PAST_DAY_GAP_REPAIR = String\(args\["read-kind"\] \|\| ""\)\.trim\(\) === "gap"/)
+  assert.match(src, /const PAST_DAY_GAP_REPAIR = String\(args\.readKind \|\| ""\)\.trim\(\) === "gap"/)
   assert.match(src, /if \(RUNNING && !PAST_DAY_GAP_REPAIR && args\.date < /)
 })
 
@@ -85,4 +85,14 @@ test('the workflow cuts the gap at Cairo today, not at the travel day', () => {
   const step = yml.slice(yml.indexOf('name: Read the origins the day is missing'), yml.indexOf('name: Merge the train set'))
   assert.match(step, /const today = new Intl\.DateTimeFormat\('en-CA', \{ timeZone: 'Africa\/Cairo'/)
   assert.match(step, /planGap\(\{ days: .*today \}\)/)
+})
+
+// `--read-kind` is camelCased by parseArgs, and for a year the code read `args["read-kind"]` - always undefined - so
+// every limited pass was a core pass and the gap guard below it never fired. 29 Dec 2026: the gap read of a past day
+// was refused by a guard that was supposed to allow exactly that.
+test('the read kind is read from the key the parser actually writes', () => {
+  const src = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
+  assert.equal(src.includes('args["read-kind"]'), false, 'parseArgs camelCases the flag: that key is never set')
+  assert.match(src, /const READ_KIND_RAW = String\(args\.readKind \|\| "core"\)\.trim\(\)/)
+  assert.match(src, /const PAST_DAY_GAP_REPAIR = String\(args\.readKind \|\| ""\)\.trim\(\) === "gap"/)
 })

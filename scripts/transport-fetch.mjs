@@ -141,7 +141,7 @@ if (RUNNING && (!args.date || !/^\d{4}-\d{2}-\d{2}$/.test(args.date))) {
 // Except a gap repair: a published day can be short (2026-12-27 went out with 67 of 90 origins and nobody noticed), and
 // the only way to make it whole is to ask the origins it is missing. A gap read of a past day writes the day it repairs
 // and nothing else, and the publish step still decides whether it may go out (main, 29 Dec 2026).
-const PAST_DAY_GAP_REPAIR = String(args["read-kind"] || "").trim() === "gap" && Boolean(String(args.origins || "").trim());
+const PAST_DAY_GAP_REPAIR = String(args.readKind || "").trim() === "gap" && Boolean(String(args.origins || "").trim());
 if (RUNNING && !PAST_DAY_GAP_REPAIR && args.date < new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())) {
   console.error(`--date ${args.date} has passed: the index carries today and tomorrow only, and a past day cannot be read whole`);
   process.exit(2);
@@ -185,7 +185,10 @@ const ORIGINS_WANTED = String(args.origins || "")
   .filter(Boolean);
 // core | tail: what a limited Go Bus pass means. `core` (the default) is the day's own yardstick; `tail` is the
 // weekly read of the stations beyond it, which never decides `complete` (main, 27 Dec 2026).
-const READ_KIND_RAW = String(args["read-kind"] || "core").trim();
+// parseArgs camelCases the flags (`--read-kind` becomes `readKind`), and for a year this line read
+// the hyphenated key - always undefined - so the kind was always "core" and the weekly tail pass was reading as a
+// core pass. Found on 29 Dec 2026 while wiring the gap pass, which is how the guard below it also never fired.
+const READ_KIND_RAW = String(args.readKind || "core").trim();
 // `core` is the stations the day is judged on, `tail` the ones beyond them, and `gap` is a repair pass over exactly the
 // origins the day is missing. They are three different claims about a read, so they are three different kinds rather
 // than one kind with a flag: a gap pass must not overwrite the operator's core count with the number it happened to
