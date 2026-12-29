@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 
 import { cardsStudio, cardsStudioProblem, CARD_TEMPLATE_LIMIT, BANK_MIN_DAYS, CARD_KINDS, CARD_PALETTES } from '../src/utils/cardsStudio.js'
 import { APP_CARD_KINDS, APP_CARD_PALETTES, APP_BANK_MIN_DAYS, APP_CARD_LIMIT } from '../src/utils/appCardContract.js'
+import { publicationProblem, validatePublication } from '../server/_publishedSettings.js'
 
 const card = (over = {}) => ({
   id: 'quran-11-112', title: 'العمل', body: 'فَٱسْتَقِمْ كَمَآ أُمِرْتَ',
@@ -88,4 +89,17 @@ test('the contract list is the one the app ships', () => {
   const nativeKinds = [...files.matchAll(/"([a-z_]+)"/g)].map((m) => m[1]).filter((kind) => kind.length > 3)
   for (const kind of APP_CARD_KINDS) assert.ok(nativeKinds.includes(kind), `the app knows ${kind} and this contract does not`)
   for (const kind of nativeKinds) assert.ok(APP_CARD_KINDS.includes(kind), `this contract allows ${kind} and the app does not`)
+})
+
+test('the publish door refuses a kind the app refuses, without a second copy of the rules', () => {
+  // 29 Dec 2026 (main): `_publishedSettings.cardTemplatesProblem` re-implemented every field rule and then called the
+  // studio anyway - two copies, and the local one checked kinds against the studio's map (which carries `hadith`).
+  // The refusal has to come from the door itself, with the same sentence, not from a later call that happens to run.
+  // `validatePublication` is the door's yes/no; `publicationProblem` is only the sentence that explains a no.
+  const hadith = doc([card({ id: 'hadith-bukhari-6954', kind: 'hadith' })])
+  assert.equal(validatePublication('cardTemplates', hadith), null, 'the door itself refuses it, not a later call')
+  const problem = publicationProblem('cardTemplates', hadith)
+  assert.match(problem, /hadith/, 'the door names the kind')
+  assert.match(problem, /hadith-bukhari-6954/, 'and the row it is on')
+  assert.ok(validatePublication('cardTemplates', doc([card()])), 'and a document the app accepts still passes')
 })

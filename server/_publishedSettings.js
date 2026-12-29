@@ -3,7 +3,7 @@ import { handleSiteContentPublication } from './_siteContentPublication.js'
 import { handleAppContentPublication } from './_appContentPublication.js'
 import { profileAssets, ASSET_SIZES, isStudioAssetId } from '../src/utils/profileAssets.js'
 import { productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
-import { cardsStudio, cardsStudioProblem, CARD_PALETTES, CARD_KINDS, CARD_TEMPLATE_LIMIT } from '../src/utils/cardsStudio.js'
+import { cardsStudio, cardsStudioProblem } from '../src/utils/cardsStudio.js'
 import { normalizeTransitFares } from '../src/utils/transitFarePublication.js'
 import { isValidHttpsUrl, isValidIsoDate } from '../src/utils/dataValidation.js'
 import { liveCardsWithoutDisabled } from '../src/utils/liveControl.js'
@@ -141,25 +141,13 @@ function profileAssetsProblem(input) {
 }
 
 function cardTemplatesProblem(input) {
-  if (input?.schemaVersion !== 1) return refuse('الحقل schemaVersion في بطاقات رفيق لازم يكون 1.')
-  if (!Array.isArray(input.templates)) return refuse('الحقل templates في بطاقات رفيق لازم يكون مصفوفة.')
-  if (input.templates.length > CARD_TEMPLATE_LIMIT) return refuse(`عدد البطاقات ${input.templates.length} أكتر من الحد ${CARD_TEMPLATE_LIMIT}.`)
-  const seen = new Set()
-  for (let i = 0; i < input.templates.length; i++) {
-    const template = input.templates[i] || {}
-    const label = `البطاقة رقم ${i + 1}${template.id ? ` (${template.id})` : ''}`
-    if (!/^[a-z0-9_-]{1,40}$/.test(String(template.id ?? ''))) return refuse(`المعرّف (id) في ${label} لازم حروف إنجليزية صغيرة وأرقام وشرطات، 40 حرف على الأكثر.`)
-    if (seen.has(template.id)) return refuse(`المعرّف (id) "${template.id}" مكرر في ${label}.`)
-    seen.add(template.id)
-    if (!(typeof template.title === 'string' && template.title.trim())) return refuse(`العنوان (title) ناقص في ${label}.`)
-    if (!(typeof template.body === 'string' && template.body.trim())) return refuse(`النص (body) ناقص في ${label}.`)
-    if (!Object.hasOwn(CARD_PALETTES, template.palette)) return refuse(`اللوحة (palette) "${String(template.palette ?? '')}" في ${label} مش معروفة.`)
-    if (!isValidHttpsUrl(template.source)) return refuse(`المصدر (source) في ${label} لازم يكون لينك https.`)
-    if (template.kind && !Object.hasOwn(CARD_KINDS, template.kind)) return refuse(`النوع (kind) "${template.kind}" في ${label} مش معروف.`)
-  }
-  // 29 Dec 2026 (main): the studio's rules are the app's rules. `cardsStudioProblem` names the row and the reason,
-  // including the kinds and colours the app's reader accepts - a document it would reject is refused here, before a
-  // publish that would silently change nothing.
+  // 29 Dec 2026 (main): one rule, one place. This function used to re-implement every field rule the studio already
+  // enforces - schemaVersion, the array, the cap, the id and its duplicates, the title, the body, the palette, the
+  // https source, the kind - and then call `cardsStudioProblem` anyway. Two copies drifted the moment the app's
+  // contract changed: the local copy checked the colours and kinds against the studio's own maps (which carry
+  // `hadith`), so it accepted a kind the app refuses and only the second call stopped it. The order was the guard,
+  // not the rule. `cardsStudioProblem` names the row and the reason, including the kinds and colours the app's reader
+  // accepts, so this is the whole check now.
   const studioProblem = cardsStudioProblem(input)
   if (studioProblem) return refuse(studioProblem)
   if (input.daily !== undefined && !cardsStudio(input)) return refuse('بطاقات اليوم (daily) فيها حقل مش صالح.')
