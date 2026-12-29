@@ -57,7 +57,21 @@ async function watch(req, res, fetchPage) {
   next.lastRunReason = look.reason || null
   // The state the run read is the state it writes against: a pause written from the panel mid-run wins, and this
   // run's memory is dropped rather than overwriting it.
-  await saveWatchState(next, watchState.revision)
+  // 29 Dec 2026 (main): this write's result was ignored. If it failed, `lastCheckMs` never moved, so the `too_soon` guard
+  // never fired again and the run answered 200 green - a heartbeat written on paper and absent in fact. The result is
+  // published now, and a failed write is a 500: a run that cannot say it happened did not happen. `wrote`/`conflict`
+  // still travel, because the month may have landed even when the state did not.
+  //
+  // The rule this is the first instance of: every `await` of a state write publishes its result or throws. A write that
+  // fails in silence is a dead guard, and the guard it kills is always the one nobody is watching.
+  const stateSaved = await saveWatchState(next, watchState.revision)
+  if (!stateSaved.ok) {
+    return res.status(500).json({
+      error: 'الفحص اتعمل، وحالة النبض ما اتكتبتش. الحارس بتاع «قريب أوي» هيشتغل بذاكرة قديمة لحد ما الكتابة تنجح.',
+      code: stateSaved.conflict ? 'hijri_watch_state_conflict' : 'hijri_watch_state_unwritten',
+      checked: look.checked, reason: look.reason, wrote, conflict,
+    })
+  }
   // The month landed and its audit line did not: the run is not complete, and a green answer would say it was.
   if (auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الفحص تاني عشان يتكتب.', code: 'hijri_audit_missing', checked: look.checked, reason: look.reason, wrote, conflict })
   return res.status(200).json({

@@ -17,9 +17,14 @@
 name: hijri watch
 
 on:
-  # Dispatch only, on purpose: the first run is watched before this is allowed to repeat. See the header.
+  # 29 Dec 2026 (main): the clock is ON. The first run was dispatched by hand and its row was read before this block came
+  # back: `{"checked":false,"reason":"outside_window","window":{"open":false,"hy":1448,"hm":8,"days":["2027-01-08",
+  # "2027-01-09"]},"requests":0,"wrote":false}` - it checks the window before it asks for anything and writes nothing
+  # outside it. The sighting window is 8-9 January, so this fires quietly for ten days and then does its work.
+  schedule:
+    # The sighting window in Cairo runs roughly 18:00-04:00 local. Cairo is UTC+2 in winter, so 16:00-02:00 UTC.
+    - cron: '*/20 16-23,0-1 * * *'
   workflow_dispatch:
-
 permissions:
   contents: read
 

@@ -101,7 +101,10 @@ test('the trigger runs on GitHub Actions, asks only our own route, and its clock
   const code = workflow.split('\n').filter((line) => !line.trim().startsWith('#')).join('\n')
   assert.ok(/hijri-watch-cron\.mjs/.test(code), 'the workflow runs our own cron script')
   assert.ok(!/dar-alifta|alkhawaneej|sunnah\.com/.test(code), 'the workflow never reads an authority itself')
-  assert.ok(!/^\s*schedule:/m.test(code), 'no clock yet: the first run is dispatched by hand and its row is read first')
+  // 29 Dec 2026: the clock came back on after the first hand-dispatched run wrote nothing outside its window
+  // (`outside_window`, requests 0, wrote false). The window it waits for is 8-9 January, so it is quiet until then.
+  assert.ok(/^\s*schedule:/m.test(code), 'the clock is on')
+  assert.ok(/cron: '\*\/20 16-23,0-1 \* \* \*'/.test(code), 'twenty minutes across the Cairo sighting window')
   assert.ok(/workflow_dispatch/.test(code), 'and a person can dispatch it')
   const script = readFileSync(new URL('../scripts/hijri-watch-cron.mjs', import.meta.url), 'utf8')
   assert.ok(script.includes("action: 'hijri_watch_cron'") && script.includes('handleHijriMonths'), 'the script calls our own route, in process, not the authority')
