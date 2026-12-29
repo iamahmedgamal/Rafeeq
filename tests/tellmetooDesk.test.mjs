@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
-import { ago, merge, urgentFirst } from '../src/shell/sections/tellmetoo/words.js'
+import { ago, detail, lines, merge, urgentFirst } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -44,4 +44,18 @@ test('once the server has an address, the browser is allowed to call it', () => 
   if (!ORIGIN) return
   const policy = fs.readFileSync(new URL('../public/_headers', import.meta.url), 'utf8').match(/connect-src ([^;]+)/)[1]
   assert.ok(policy.split(' ').includes(ORIGIN), `${ORIGIN} is missing from connect-src`)
+})
+
+test('searches and cursors are escaped, and empty ones are left out', async () => {
+  const seen = []
+  const desk = make({ fetcher: async (url, init) => { seen.push([init.method, url.replace('https://t.example/api/desk', ''), init.body]); return new Response('{}') } })
+  await desk.users('a&b', '', undefined)
+  await desk.decide(3, 'ban', true)
+  await desk.deleteUser('id/1', 'mona')
+  assert.deepEqual(seen, [['GET', '/users?q=a%26b', undefined], ['POST', '/reports/3', '{"decision":"ban","network":true}'], ['DELETE', '/users/id%2F1', '{"confirm":"mona"}']])
+})
+
+test('word lists drop blanks and repeats, and the log speaks Arabic', () => {
+  assert.deepEqual(lines(' a \n\na\nb c'), ['a', 'b c'])
+  assert.equal(detail('name, sending: off, new_thing'), 'الاسم، قفل الإرسال، new_thing')
 })

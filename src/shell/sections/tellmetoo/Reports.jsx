@@ -1,0 +1,101 @@
+import { useCallback, useState } from 'react'
+import { usePaged, useAction } from './hooks'
+import { Confirm, Paged, Problem } from './parts'
+import { REASONS, ago, count, detail, merge, place, urgentFirst, when } from './words'
+
+const BAN = {
+  message: { ask: 'احظر اللي بعت', warn: 'مش هيقدر يبعت لأي حد على TellMeToo من الجهاز ده لحد ما تفك الحظر.' },
+  page: { ask: 'وقّف الصفحة', warn: 'الصفحة هتتقفل وصاحبها هيخرج من حسابه لحد ما ترجّعه.' },
+}
+
+// No name here, because nobody has one: a random number on the device, and what the network says about it.
+function Sender({ sender }) {
+  const facts = [['الجهاز', sender.device], ['الـIP', sender.ip && <bdi dir="ltr">{sender.ip}</bdi>], ['شركة النت', sender.isp && <bdi>{sender.isp}</bdi>], ['المكان التقريبي', place(sender)],
+    ['بعت', `${count(sender.messages)} رسالة لسه موجودة، على ${count(sender.pages)} صفحة`], ['اتبلّغ عنه', `${count(sender.reports)} مرة`]]
+  return (
+    <details className="tmt-sender">
+      <summary>{sender.stopped ? 'اللي بعت، وواقف دلوقتي' : 'اللي بعت'}{sender.reports > 1 ? `، اتبلّغ عنه ${count(sender.reports)} مرات` : ''}</summary>
+      <dl className="tmt-facts">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value || 'مش معروف'}</dd></div>)}</dl>
+      {sender.stopped?.until && <p>واقف أوتوماتيك لحد {when(sender.stopped.until)}{sender.stopped.note ? `، عشان ${detail(sender.stopped.note)}` : ''}.</p>}
+    </details>
+  )
+}
+
+export function Report({ report, desk, readOnly, onClosed, onUser }) {
+  const { busy, error, run } = useAction()
+  const [network, setNetwork] = useState(false)
+  const ban = BAN[report.kind] || BAN.message
+
+  const decide = async decision => {
+    const done = await run(() => desk.decide(report.id, decision, decision === 'ban' && network).catch(problem => {
+      // Closed from the phone or another tab: the row is stale, not broken.
+      if (problem.code !== 'not_found') throw problem
+      return true
+    }))
+    if (done) onClosed(report)
+  }
+
+  return (
+    <li className="tmt-report" data-reason={report.reason}>
+      <p className="tmt-about">
+        <b>{REASONS[report.reason] || report.reason}</b>
+        <span>
+          {report.kind === 'page' ? 'بلاغ عن صفحة' : 'رسالة وصلت لـ'}{' '}
+          {!report.handle ? 'حساب اتمسح' : onUser ? <button type="button" className="tmt-who" onClick={() => onUser(report.handle)}><bdi dir="ltr">/{report.handle}</bdi></button> : <bdi dir="ltr">/{report.handle}</bdi>}
+        </span>
+        {report.suspended && <span>الحساب موقوف</span>}
+        <time dateTime={new Date(report.at * 1000).toISOString()}>{ago(report.at)}</time>
+      </p>
+
+      {report.kind === 'page' ? (
+        <div className="tmt-text" dir="auto">
+          <p>{report.name}</p>
+          {report.prompt && <p className="tmt-prompt">{report.prompt}</p>}
+        </div>
+      ) : (
+        <p className="tmt-text" dir="auto">{report.text}</p>
+      )}
+
+      {report.sender && <Sender sender={report.sender} />}
+
+      {report.decision ? (
+        <p className="tmt-decided">{report.decision === 'ban' ? (report.kind === 'page' ? 'الصفحة اتوقفت' : 'اللي بعت اتحظر') : 'اتساب من غير إجراء'}{report.closed ? `، ${ago(report.closed)}` : ''}</p>
+      ) : (
+        <div className="tmt-actions">
+          <Confirm danger label={ban.ask} warn={ban.warn} disabled={busy || readOnly} onYes={() => decide('ban')}>
+            {report.sender?.ip && <label className="tmt-check"><input type="checkbox" checked={network} onChange={event => setNetwork(event.target.checked)} /> ووقّف شبكته كمان لمدة يوم. ممكن يمنع ناس تانية على نفس النت.</label>}
+          </Confirm>
+          <button type="button" className="tmt-line" disabled={busy || readOnly} onClick={() => decide('dismiss')}>مفيهاش حاجة</button>
+        </div>
+      )}
+      <Problem>{error}</Problem>
+    </li>
+  )
+}
+
+export default function Reports({ desk, readOnly, summary, onClosed, onUser }) {
+  const [status, setStatus] = useState('open')
+  const load = useCallback(async cursor => {
+    if (cursor || status !== 'open') return desk.reports(status, cursor)
+    const [page, urgent] = await Promise.all([desk.reports('open'), desk.urgent()])
+    return { items: merge(page.items, urgent.items), next: page.next }
+  }, [desk, status])
+  const list = usePaged(load)
+
+  // The server counts once a minute; when the whole queue is on screen, the queue itself is the truer number.
+  const open = status === 'open' && list.items && !list.next ? list.items.length : summary?.reports.open
+  const rows = status === 'open' ? urgentFirst(list.items || []) : list.items || []
+
+  return (
+    <>
+      <div className="tmt-tabs">
+        <button type="button" aria-pressed={status === 'open'} onClick={() => setStatus('open')}>مستنية قرار{open ? ` (${count(open)})` : ''}</button>
+        <button type="button" aria-pressed={status === 'closed'} onClick={() => setStatus('closed')}>اتقفلت</button>
+      </div>
+      <Paged list={list} empty={status === 'open' ? 'مفيش بلاغات مستنية.' : 'لسه مفيش بلاغات اتقفلت.'}>
+        <ul>{rows.map(report => <Report key={report.id} report={report} desk={desk} readOnly={readOnly} onUser={onUser} onClosed={done => { list.remove(done.id); onClosed() }} />)}</ul>
+      </Paged>
+      {status === 'closed' && <p className="tmt-quiet">البلاغ بيتمسح بعد 90 يوم من القرار.</p>}
+    </>
+  )
+}
