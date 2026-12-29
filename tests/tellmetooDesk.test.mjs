@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
 import { appById, mayOpenApp, onlyApp } from '../src/shell/apps.js'
-import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace } from '../src/shell/sections/tellmetoo/words.js'
+import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace, noticeLink, version } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -95,4 +95,14 @@ test('a comparison needs something to compare with, and phones are grouped by th
   assert.deepEqual(openedIn([{ device: 'iPhone, Instagram', n: 2 }, { device: 'Android, Instagram', n: 3 }, { device: 'Android, Chrome', n: 1 }, { device: '', n: 9 }]).map(row => row.n), [9, 5, 1])
   assert.equal(csv([['messages', 'رسايل']], [{ day: '2026-12-29', messages: 4 }]), '\ufeffاليوم,رسايل\r\n2026-12-29,4')
   assert.equal(detail('likes: off, maxMessage: 300, -1'), 'قفل اللايكات، أطول رسالة بقى 300، اتخفى')
+})
+
+test('a notification can only lead somewhere inside the app', () => {
+  assert.equal(noticeLink(''), null)
+  assert.equal(noticeLink('/explore'), '/explore')
+  for (const typed of ['mona.s', '/mona.s', '@Mona.S', 'https://tellmetoo.pages.dev/mona.s?x=1']) assert.equal(noticeLink('page', typed), '/mona.s', typed)
+  for (const typed of ['120', 'a/120', 'https://tellmetoo.pages.dev/a/120/']) assert.equal(noticeLink('answer', typed), '/a/120', typed)
+  for (const typed of ['', 'https://evil.example/x', 'م']) assert.equal(noticeLink('page', typed), undefined, typed)
+  assert.equal(noticeLink('answer', 'mona.s'), undefined)
+  assert.equal(version('3 1.2'), '1.2 (3)')
 })

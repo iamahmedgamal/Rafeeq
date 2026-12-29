@@ -11,13 +11,14 @@ import Home from './Home'
 import Answers from './Answers'
 import Numbers from './Numbers'
 import Log from './Log'
+import Notices from './Notices'
 
 // In the order they are needed: what is happening, who is here, what is wrong, and how the app is set.
 const GROUPS = [
   ['المتابعة', [['home', 'الرئيسية'], ['daily', 'الأرقام']]],
   ['المحتوى', [['people', 'الناس'], ['answers', 'المنشور']]],
   ['الأمان', [['reports', 'البلاغات'], ['bans', 'المحظورين']]],
-  ['التطبيق', [['controls', 'التحكم'], ['log', 'السجل']]],
+  ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['log', 'السجل']]],
 ]
 const PAGES = GROUPS.flatMap(([, pages]) => pages)
 const known = PAGES.map(([id]) => id)
@@ -92,10 +93,11 @@ export default function Desk({ origin, site, getToken, readOnly }) {
           <Problem retry={refresh}>{failed}</Problem>
           {page === 'home' && <Home {...shared} summary={summary} go={go} />}
           {page === 'daily' && <Numbers desk={desk} space={summary?.space} />}
-          {page === 'people' && <People {...shared} origin={site} key={place.find} start={place.find} open={place.id} tab={place.tab} setOpen={id => go('people', { id, find: place.find })} setTab={tab => go('people', { id: place.id, tab, find: place.find })} onChanged={refresh} />}
+          {page === 'people' && <People {...shared} origin={site} key={place.find} start={place.find} open={place.id} tab={place.tab} setOpen={id => go('people', { id, find: place.find })} setTab={tab => go('people', { id: place.id, tab, find: place.find })} onNotify={handle => go('notices', { find: handle })} onChanged={refresh} />}
           {page === 'answers' && <Answers {...shared} onOpen={id => go('people', { id })} />}
           {page === 'reports' && <Reports {...shared} origin={site} summary={summary} onClosed={refresh} onUser={findUser} />}
-          {page === 'bans' && <Bans {...shared} onUser={findUser} />}
+          {page === 'bans' && <Bans {...shared} onUser={findUser} onOpen={id => go('people', { id })} />}
+          {page === 'notices' && <Notices {...shared} key={place.find} start={place.find} onOpen={id => go('people', { id })} />}
           {page === 'controls' && <Controls {...shared} />}
           {page === 'log' && <Log desk={desk} onUser={findUser} />}
         </section>

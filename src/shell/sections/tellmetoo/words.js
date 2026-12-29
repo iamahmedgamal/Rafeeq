@@ -24,6 +24,8 @@ export const ACTIONS = {
   sender_pause: 'جهاز وقف أوتوماتيك',
   sender_unban: 'فك حظر عن حد بيبعت',
   settings: 'غيّر إعدادات التطبيق',
+  notice_send: 'بعت إشعار',
+  notice_remove: 'سحب إشعار',
 }
 
 // The log stores short English keys; anything not listed is shown as it is.
@@ -98,6 +100,19 @@ export const fullness = space => [['الصور', space.pictures], ['الحساب
 export const PLUS_DAYS = [[30, 'شهر'], [90, '3 شهور'], [365, 'سنة']]
 // Time already given is never lost: a new period starts where the current one ends.
 export const plusEnd = (current, days, now = Date.now()) => Math.max(current || 0, Math.floor(now / 1000)) + days * 86400
+
+// Where a notification leads. null is the list of notifications; undefined is something that is not a place in the app.
+export function noticeLink(place, where = '') {
+  if (place !== 'page' && place !== 'answer') return place || null
+  const path = where.trim().replace(/^(https?:\/\/)?[^/\s]+\.(pages|workers)\.dev/i, '').replace(/^[/@]+/, '').replace(/[/?#].*$/, rest => (place === 'answer' ? rest.replace(/[?#].*$/, '') : '')).toLowerCase()
+  if (place === 'page') return /^[a-z0-9][a-z0-9_.]{1,22}[a-z0-9]$/.test(path) ? `/${path}` : undefined
+  const id = path.match(/^(?:a\/)?(\d{1,15})\/?$/)?.[1]
+  return id ? `/a/${id}` : undefined
+}
+
+// '3 1.2' is how the Android app names its version: the build number, then the name people see.
+export const version = app => { const [build, name] = String(app).split(' '); return name ? `${name} (${build})` : build }
+export const STOP_DAYS = [[0, 'على طول'], [1, 'يوم'], [3, '3 أيام'], [7, 'أسبوع'], [30, 'شهر']]
 
 // One word or phrase per line, blanks and repeats dropped.
 export const lines = text => [...new Set(String(text).split('\n').map(line => line.trim()).filter(Boolean))]

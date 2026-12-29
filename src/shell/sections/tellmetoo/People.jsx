@@ -7,7 +7,7 @@ import { ago, count } from './words'
 const STATES = [['', 'الكل'], ['active', 'شغالين'], ['suspended', 'موقوفين'], ['reported', 'اتبلّغ عنهم'], ['verified', 'موثّقين'], ['plus', 'معاهم Plus'], ['featured', 'مقترحين'], ['hidden', 'مخفيين']]
 const SORTS = [['new', 'الأحدث تسجيل'], ['seen', 'آخر ظهور'], ['messages', 'الأكتر رسايل'], ['followers', 'الأكتر متابعين'], ['reports', 'الأكتر بلاغات']]
 
-export default function People({ desk, origin, readOnly, start = '', open, tab, setOpen, setTab, onChanged }) {
+export default function People({ desk, origin, readOnly, start = '', open, tab, setOpen, setTab, onNotify, onChanged }) {
   const [typed, setTyped] = useState(start)
   const [query, setQuery] = useState(start)
   const [status, setStatus] = useState('')
@@ -18,7 +18,7 @@ export default function People({ desk, origin, readOnly, start = '', open, tab, 
   }, [typed])
   const list = usePaged(useCallback(cursor => desk.users(query, status, sort, cursor), [desk, query, status, sort]))
 
-  if (open) return <Person key={open} id={open} tab={tab} setTab={setTab} onOpen={setOpen} desk={desk} origin={origin} readOnly={readOnly} onBack={() => setOpen('')} onChanged={() => { list.reload(); onChanged() }} />
+  if (open) return <Person key={open} id={open} tab={tab} setTab={setTab} onNotify={onNotify} onOpen={setOpen} desk={desk} origin={origin} readOnly={readOnly} onBack={() => setOpen('')} onChanged={() => { list.reload(); onChanged() }} />
   return (
     <>
       <div className="tmt-bar">
