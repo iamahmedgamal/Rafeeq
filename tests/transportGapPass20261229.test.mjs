@@ -21,9 +21,11 @@ test('the breaker is off for the gap pass and on for everything else', () => {
   assert.match(daily, /GOBUS_BREAKER=off node scripts\/refresh-transport-prices\.mjs/)
 })
 
-test('the step asks the difference between the day and its set, and says so when there is none', () => {
-  assert.match(daily, /const gap = core\.filter\(\(name\) => !present\.has\(name\)\)/)
-  assert.match(daily, /no origin is missing for \$TRAVEL/)
+test('the step asks the plan, and says so when nothing is missing anywhere', () => {
+  // The single-day difference became a plan over every index the run can see (main's and the checkpoint's), because a
+  // published day can be the short one: 2026-12-27 went out with 67 of 90 origins. See transportGapPlan20261229.
+  assert.match(daily, /planGap\(\{ days:/)
+  assert.match(daily, /no origin is missing for any day this run can see/)
   assert.match(daily, /--read-kind gap/)
 })
 

@@ -324,41 +324,44 @@ jobs:
             ${{ inputs.operators && format('--operators {0}', inputs.operators) || '' }}
 
       - name: Read the origins the day is missing
-        # The gate names the gap by hand; this step asks it by machine. The day's own baseline says which origins it
-        # should have, the set says which ones came back, and the difference is asked - and only the difference, so a
-        # repair costs a handful of pairs instead of the ninety-minute walk the breaker exists to avoid. The breaker
-        # stays on for the normal pass and is off here: this pass is deliberate, not a sweep (main, 29 Dec 2026:
-        # «اسأل الفجوة بس … الـbreaker يفضل شغال للـpass العادى»).
+        # The gate names the gap by hand; this step asks it by machine. Every index the run can see - main's and the
+        # checkpoint's - is read for the oldest day that is missing an origin, and twenty of them are asked. A published
+        # day can be short (2026-12-27 went out with 67 of 90 origins and nobody noticed), so the repair is not limited
+        # to days still being read: the oldest gap goes first, and the rest stay on the list by name for the next run
+        # (main, 29 Dec 2026: «الأولوية للأقدم … ٢٠ كل رن … الغياب مايبقاش صامت»).
         if: (inputs.read || 'core') != 'trains'
         env:
           TRAVEL: ${{ steps.dates.outputs.travel }}
-          CORE: ${{ steps.core.outputs.origins }}
-          PUBLISHED_DAYS: ${{ steps.dates.outputs.published }}
+          GAP_MAX_ORIGINS: '20'
+          GAP_PACE_MS: '4000'
         run: |
           set -euo pipefail
-          gap=$(node --input-type=module -e "
+          plan=$(node --input-type=module -e "
             import { readFileSync } from 'node:fs'
-            const day = process.env.TRAVEL
-            const core = String(process.env.CORE || '').split(',').map((s) => s.trim()).filter(Boolean)
-            let index = null
-            try { index = JSON.parse(readFileSync('public/data/transport-prices.index.json', 'utf8')) } catch { index = null }
-            const set = index?.buses?.sets?.[day]
-            const present = new Set((set?.origins || []).map((o) => String(o.originAr || '').trim()))
-            const gap = core.filter((name) => !present.has(name))
-            console.log(gap.join(','))
+            import { execFileSync } from 'node:child_process'
+            import { planGap } from './scripts/gap-plan.mjs'
+            const read = (path) => { try { return JSON.parse(readFileSync(path, 'utf8')) } catch { return null } }
+            const working = read('public/data/transport-prices.index.json')
+            let main = null
+            try { main = JSON.parse(execFileSync('git', ['show', 'origin/main:public/data/transport-prices.index.json'], { encoding: 'utf8' })) } catch { main = null }
+            const baseline = (working?.meta?.busesBaseline?.origins || main?.meta?.busesBaseline?.origins || [])
+            const seen = new Map()
+            for (const index of [main, working]) {
+              for (const [day, set] of Object.entries(index?.buses?.sets || {})) if (!seen.has(day)) seen.set(day, set)
+            }
+            const plan = planGap({ days: [...seen].map(([day, set]) => ({ day, set })), baseline, perRun: Number(process.env.GAP_MAX_ORIGINS || 20) })
+            console.log(JSON.stringify(plan))
           ")
-          if [ -z "$gap" ]; then
-            echo "::notice::no origin is missing for $TRAVEL"
+          echo "::notice::gap plan $plan"
+          day=$(echo "$plan" | jq -r '.day')
+          origins=$(echo "$plan" | jq -r '.origins | join(",")')
+          if [ -z "$day" ] || [ -z "$origins" ]; then
+            echo "::notice::no origin is missing for any day this run can see"
             exit 0
           fi
-          total=$(echo "$gap" | tr ',' '\n' | wc -l)
-          # A gap is repaired in stages, not in one run (main, 29 Dec 2026): forty-two origins asked back to back is how
-          # a source closes the door on the whole pass. Ten per run, and four seconds between pairs, so the asking is
-          # slower than the source's patience - the rest stay on the list for the next run, by name.
-          staged=$(echo "$gap" | tr ',' '\n' | head -n "${GAP_MAX_ORIGINS:-10}" | paste -sd, -)
-          echo "::notice::$total origin(s) missing for $TRAVEL; asking $(( $(echo "$staged" | tr ',' '\n' | wc -l) )) now: $staged"
-          GOBUS_BREAKER=off node scripts/refresh-transport-prices.mjs --pace "${GAP_PACE_MS:-4000}" --date "$TRAVEL" \
-            --origins "$staged" --read-kind gap
+          echo "::notice::$(echo "$plan" | jq -r '.missingCount') origin(s) missing for $day; asking $(echo "$plan" | jq -r '.origins | length') now, $(echo "$plan" | jq -r '.remaining') next run"
+          GOBUS_BREAKER=off node scripts/refresh-transport-prices.mjs --pace "$GAP_PACE_MS" --date "$day" \
+            --origins "$origins" --read-kind gap
 
       - name: Merge the train set into the index
         # Runs even when the read ended red: a source that answered only part of its pairs still read real rows, and the

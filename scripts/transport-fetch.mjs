@@ -137,7 +137,12 @@ if (RUNNING && (!args.date || !/^\d{4}-\d{2}-\d{2}$/.test(args.date))) {
 }
 // The index carries today and tomorrow. A past day is refused here rather than read and thrown away, so a wrong
 // --date cannot publish a thin day that no screen marks as thin (Ahmed, 20 Dec 2026).
-if (RUNNING && args.date < new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())) {
+//
+// Except a gap repair: a published day can be short (2026-12-27 went out with 67 of 90 origins and nobody noticed), and
+// the only way to make it whole is to ask the origins it is missing. A gap read of a past day writes the day it repairs
+// and nothing else, and the publish step still decides whether it may go out (main, 29 Dec 2026).
+const PAST_DAY_GAP_REPAIR = String(args["read-kind"] || "").trim() === "gap" && Boolean(String(args.origins || "").trim());
+if (RUNNING && !PAST_DAY_GAP_REPAIR && args.date < new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())) {
   console.error(`--date ${args.date} has passed: the index carries today and tomorrow only, and a past day cannot be read whole`);
   process.exit(2);
 }
@@ -1706,7 +1711,16 @@ export async function recordSourceMark(webOut, date, key, mark) {
   // The coverage of every day the index carries, rewritten on every write: a day that was read to 48 of 90 origins
   // says so, by number and by name, instead of looking like a day.
   index.meta.coverage = index.meta.coverage && typeof index.meta.coverage === 'object' ? index.meta.coverage : {};
-  for (const day of Object.keys(index.buses?.sets || {})) index.meta.coverage[day] = coverageFor(index, day);
+  for (const day of Object.keys(index.buses?.sets || {})) {
+    const coverage = coverageFor(index, day);
+    index.meta.coverage[day] = coverage;
+    // A day with a named missing origin is not complete, whatever the baseline arithmetic said. The flag is what the
+    // app and the clock read, and "complete" over a list of names nobody read is the "9 of 69" main refuses.
+    if (coverage.originsMissing.length) {
+      if (index.buses.sets[day]) index.buses.sets[day].complete = false;
+      if (index.meta.sets?.busesByDate?.[day]) index.meta.sets.busesByDate[day].complete = false;
+    }
+  }
   prunePastDays(index, todayCairo(), { publishedDays: publishedDaySet() });
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
   syncDayCopies(index);

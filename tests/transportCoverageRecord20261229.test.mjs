@@ -31,13 +31,16 @@ test('a day the index does not carry is missing every origin, not zero', () => {
 
 test('the writer records coverage for every day it carries', () => {
   const src = readFileSync(new URL('../scripts/transport-fetch.mjs', import.meta.url), 'utf8')
-  assert.match(src, /index\.meta\.coverage\[day\] = coverageFor\(index, day\)/)
+  assert.match(src, /const coverage = coverageFor\(index, day\)/)
+  assert.match(src, /index\.meta\.coverage\[day\] = coverage/)
 })
 
-test('the gap is repaired ten origins at a time with a pause between pairs', () => {
+test('the gap is repaired in stages with a pause between pairs', () => {
+  // Ten a run was seven runs and seven hours for sixty-five missing origins; main raised it to twenty on 29 Dec 2026,
+  // still with four seconds between pairs. The staging itself is tested in transportGapPlan20261229.
   const yml = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
   const step = yml.slice(yml.indexOf('name: Read the origins the day is missing'), yml.indexOf('name: Merge the train set'))
-  assert.match(step, /head -n "\$\{GAP_MAX_ORIGINS:-10\}"/, 'ten origins a run, the rest stay on the list')
-  assert.match(step, /--pace "\$\{GAP_PACE_MS:-4000\}"/, 'four seconds between pairs, not four hundred milliseconds')
+  assert.match(step, /GAP_MAX_ORIGINS: '20'/)
+  assert.match(step, /GAP_PACE_MS: '4000'/, 'four seconds between pairs, not four hundred milliseconds')
   assert.match(step, /GOBUS_BREAKER=off/)
 })
