@@ -181,8 +181,6 @@ jobs:
         # one already complete, is left alone.
         env:
           TRAVEL: ${{ steps.dates.outputs.travel }}
-        env:
-          TRAVEL: ${{ steps.dates.outputs.travel }}
         run: |
           set -euo pipefail
           if ! git fetch -q origin transport-data 2>/dev/null; then
