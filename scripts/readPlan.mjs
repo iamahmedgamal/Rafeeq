@@ -87,6 +87,30 @@ export function chooseDay({ tomorrow, today = tomorrow, published = null, days =
 }
 
 /** The numbers the day was chosen on, for the run's log. A choice without them is a choice nobody can check. */
+/**
+ * The day the train read is for, and whether it may run at all.
+ *
+ * 29 Dec 2026 (main): the train step was tied to the bus day - it ran only when `travel > pass`. A run reading its own
+ * day therefore skipped the trains entirely, and the 29th's own set (14,204 rows, read and merged on the 28th) was lost
+ * with the branch. Tying a data step to another step's day means it loses its data the moment that one falls behind, and
+ * the loss is permanent: ENR refuses a travel date that has already begun, so a day read on its own day can never be
+ * recovered. The train read targets tomorrow - pass + 1 - always, whatever day the buses are reading.
+ */
+export function trainReadDay({ tomorrow, travel = '', pass = '' }) {
+  return {
+    // What this run reads. Never the bus day: tomorrow, always.
+    day: tomorrow,
+    // Whether the read may run at all. Tomorrow is always after the pass, so this is a guard against a malformed
+    // clock, not a gate that a slow bus line can close.
+    possible: String(tomorrow) > String(pass),
+    // A different question, and the only one the gate asks: does the BUS day owe a train set? Only a day read before
+    // it began can have one, because ENR refuses a travel date that has already started. The 29th read on the 29th
+    // owes nothing and publishes as it stands; the 30th read on the 29th owes a set, and this run reads it.
+    busDayOwesTrains: String(travel) > String(pass),
+    followsBusDay: String(tomorrow) === String(travel),
+  }
+}
+
 export function describeDayChoice({ tomorrow, today, published = null, chosen, days = QUEUE_DAYS } = {}) {
   const sets = published?.buses?.sets;
   const horizon = queueDays(today, days);

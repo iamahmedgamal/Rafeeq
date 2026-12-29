@@ -154,10 +154,16 @@ jobs:
             }
             console.log('travel=' + travel)
             console.log('pass=' + pass)
-            // A travel date that has already begun cannot carry a train set: ENR answers only dates after the day it is
-            // asked (recipes/trains_set_from_enr.py refuses `travel_date <= pass_date`). The train read is skipped, the
-            // day records the half as not applicable, and the gate does not demand it (main, 29 Dec 2026).
-            console.log('trainsPossible=' + (travel > pass ? 'true' : 'false'))
+            // The train read is not the bus day's business. It targets tomorrow - pass + 1 - always, whatever day the
+            // buses are reading, because ENR answers only a date after the day it is asked (recipes/trains_set_from_enr.py
+            // refuses `travel_date <= pass_date`). Tying it to the bus day cost the trains twice: on 28 Dec the 29th's set
+            // was read and merged (14,204 rows) and then thrown away with the branch, and on 29 Dec the step was skipped
+            // outright because `travel > pass` was false for a run reading its own day. A data step tied to another
+            // step's day loses its data the moment that one falls behind. Every step reads its own day (main, 29 Dec 2026).
+            const { trainReadDay } = await import(process.cwd() + '/scripts/readPlan.mjs')
+            const train = trainReadDay({ tomorrow, travel, pass })
+            console.log('train=' + train.day)
+            console.log('trainsDue=' + (train.busDayOwesTrains ? 'true' : 'false'))
           })
           " >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
@@ -260,7 +266,7 @@ jobs:
         # Not in a tail pass: the tail is about the bus stations beyond the core, and the trains are read every night
         # by the core run. Not in an operator-filtered repair either: that run is fixing one bus source, and reading
         # ENR for it would spend a source nobody asked it to touch (28 Dec 2026).
-        if: (inputs.read || 'core') != 'tail' && inputs.operators == '' && steps.dates.outputs.trainsPossible == 'true'
+        if: (inputs.read || 'core') != 'tail' && inputs.operators == ''
         # A hung step is not a slow step. On 28 Dec 2026 the trains step sat for 28 minutes on a read that takes 6,
         # and the day was already lost before the buses were reached - nothing failed, so nothing was counted.
         #
@@ -275,7 +281,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 recipes/trains_set_from_enr.py --repo . \
-            --travel-date "${{ steps.dates.outputs.travel }}" \
+            --travel-date "${{ steps.dates.outputs.train }}" \
             --pass-date "${{ steps.dates.outputs.pass }}" \
             --cache /tmp/enr-cache.jsonl --workers 20
 
@@ -405,7 +411,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/merge-train-set.mjs --set-file /tmp/train-set.json --today "${{ steps.dates.outputs.pass }}" \
-            --travel-date "${{ steps.dates.outputs.travel }}"
+            --travel-date "${{ steps.dates.outputs.train }}"
 
       - name: Keep the train set whatever the reads did
         # The two halves are committed separately (main, 28 Dec 2026: «القطرات والباصات كوميتين منفصلين … اللي نجح
@@ -451,9 +457,22 @@ jobs:
         # through two whole reads with no row) from locking the queue: after three attempts the day is accepted short
         # and the clock moves to the next one.
         if: always()
-        # The train read's outcome travels with the count: no train set means the day is not complete.
-        run: node scripts/track-read-attempts.mjs --day "${{ steps.dates.outputs.travel }}" \
-          --trains-state "${{ (inputs.read || 'core') != 'tail' && inputs.operators == '' && (steps.dates.outputs.trainsPossible == 'true' && (steps.trains.outcome == 'success' && 'merged' || 'missing') || 'notApplicable') || '' }}" --write
+        # The bus day's train half was written the day before it, because the train read targets D+1 (29 Dec 2026). This
+        # run's own train step therefore says nothing about this day: the index does. A day the index holds a train set
+        # for is `merged`; a day it does not is `missing`, whatever this run read.
+        run: |
+          set -euo pipefail
+          trains_state="$(node -e "
+            const j = require('./public/data/transport-prices.index.json');
+            const day = process.argv[1];
+            const held = j?.meta?.sets?.trainsByDate?.[day];
+            const rows = Number(held?.rows) || 0;
+            const files = Array.isArray(held?.files) ? held.files.length : 0;
+            if (process.argv[2] !== 'true') { console.log('notApplicable'); process.exit(0); }
+            console.log(held && (rows > 0 || files > 0) ? 'merged' : 'missing');
+          " "${{ steps.dates.outputs.travel }}" "${{ steps.dates.outputs.trainsDue }}")"
+          echo "trains-state for ${{ steps.dates.outputs.travel }}: $trains_state"
+          node scripts/track-read-attempts.mjs --day "${{ steps.dates.outputs.travel }}" --trains-state "$trains_state" --write
 
       - name: Record the days that never arrived
         # Before the gate, so the gate checks the file that is actually published. The index drops a day that has
@@ -469,7 +488,7 @@ jobs:
         # The gate. It verifies every named file against its sha256, every row count, the dates, the two copies of each
         # day, and the window each set claims. A snapshot that fails here is never committed and never published.
         run: node scripts/check-transport-snapshot.mjs --against HEAD \
-          ${{ ((inputs.read || 'core') != 'tail' && inputs.operators == '' && steps.dates.outputs.trainsPossible == 'true') && format('--require-trains {0}', steps.dates.outputs.travel) || '' }}
+          ${{ ((inputs.read || 'core') != 'tail' && inputs.operators == '' && steps.dates.outputs.trainsDue == 'true') && format('--require-trains {0}', steps.dates.outputs.travel) || '' }}
 
       - name: Copy the published days into the app bundle
         if: always() && steps.check.outcome == 'success'
