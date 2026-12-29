@@ -69,6 +69,37 @@ export function mergeDays(mainIndex, snapshot, { readDay = '' } = {}) {
       }
     }
   }
+  // 29 Dec 2026 (main): the read's own shape carries no train set, so the scalars were written blank (`travelDateTrains:
+  // ""`, and a header naming nothing) BEFORE this merge put the train days back - and the gate then refused the day for
+  // a header that named no day at all. Restoring a day has to restore the header that names it: a blank scalar, or one
+  // naming a day the document no longer carries, takes the newest present day's own record. A valid scalar is never
+  // touched, and no set is invented: the values come from the dated record that is already there.
+  const restoreOpening = (kind, datedKey, scalarKey, fetchedKey) => {
+    const dated = out.meta?.sets?.[datedKey] || {}
+    const present = Object.keys(dated).sort()
+    const newest = present[present.length - 1] || ''
+    if (!newest) return
+    const set = dated[newest] || {}
+    const named = String(out.meta?.[scalarKey] || '')
+    out.meta = out.meta || {}
+    if (!named || !present.includes(named)) {
+      out.meta[scalarKey] = newest
+      if (fetchedKey && set.fetchedAt) out.meta[fetchedKey] = String(set.fetchedAt)
+    }
+    out.meta.sets = out.meta.sets || {}
+    const header = out.meta.sets[kind]
+    if (!header || !header.travelDate || !present.includes(String(header.travelDate))) {
+      out.meta.sets[kind] = {
+        travelDate: newest,
+        fetchedAt: String(set.fetchedAt || ''),
+        fetchedFrom: String(set.fetchedFrom || set.fetchedAt || ''),
+        fetchedTo: String(set.fetchedTo || set.fetchedAt || ''),
+        ...(set.fetchedAtIso ? { fetchedAtIso: set.fetchedAtIso } : {}),
+      }
+    }
+  }
+  restoreOpening('trains', 'trainsByDate', 'travelDateTrains', 'fetchedAtTrains')
+  restoreOpening('buses', 'busesByDate', 'travelDateBuses', 'fetchedAtBuses')
   return { index: out, added, restored }
 }
 

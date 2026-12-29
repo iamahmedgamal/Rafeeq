@@ -39,6 +39,11 @@ const DIR = path.join(path.dirname(INDEX_PATH), 'transportPrices')
 const DIR_LABEL = path.relative(root, DIR) || DIR
 const problems = []
 const fail = message => problems.push(message)
+// --report turns every problem this check finds into a line and exits 0: it is the step that SAYS how short a day is,
+// and a report that fails the run is not a report (main, 29 Dec 2026: «وظيفتها تقول النقص، مش تمنع. تخرج صفر دايمًا»).
+// The gate that refuses a day is the same script without this flag.
+const REPORT_ONLY = process.argv.includes('--report')
+const die = code => process.exit(REPORT_ONLY ? 0 : code)
 // --json prints the problems as one machine-readable line instead of annotations, so a caller can compare two runs
 // of this check instead of reading prose. The publish gate uses it to judge the CHANGE against main (29 Dec 2026).
 const JSON_OUT = process.argv.includes('--json')
@@ -301,7 +306,7 @@ if (problems.length) {
   if (problems.length > 20) console.error(`::error title=transport snapshot::and ${problems.length - 20} more problems, see the log`)
   for (const problem of problems) console.error(' - ' + problem)
   console.error(JSON.stringify(summary))
-  process.exit(1)
+  die(1)
 }
 // 21 Dec 2026: the scalar pair and the set header named two different days, and nothing compared them - a field with
 // no reader has no guard.
@@ -330,7 +335,7 @@ if (dayProblems.length) {
     console.error(`::error title=transport day::${line}`)
     console.error(line)
   }
-  process.exit(1)
+  die(1)
 }
 // A bus day with no train day of its own. The trains are read by a separate path, so a day of buses arriving first is
 // normal - but it is not silent: the section then shows tomorrow's buses beside yesterday's trains, and on 22 December

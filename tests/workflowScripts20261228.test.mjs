@@ -64,3 +64,13 @@ test('every node script embedded in a step parses as javascript', () => {
   }
   assert.deepEqual(broken, [])
 })
+
+// 29 Dec 2026 (main): «خطوة تقرير بتخرج بكود ١ لما اليوم يبقى ناقص. وظيفتها تقول النقص، مش تمنع. تخرج صفر دايمًا».
+// The step that says how short a day is runs the same check as the gate, with --report, so it prints the count and the
+// names and the run stays whatever it was. Without the flag the same script refuses the day and reds the run.
+test('the short-day step reports, it does not refuse', () => {
+  const wf = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
+  const step = wf.split('Say how short the day is')[1] || ''
+  assert.match(step.slice(0, 900), /check-transport-snapshot\.mjs --bus-complete --report/, 'the reporting step passes --report')
+  assert.ok(!/--bus-complete --day/.test(step.slice(0, 900)), 'and it does not run the refusing form')
+})

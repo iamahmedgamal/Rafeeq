@@ -19,7 +19,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 import { commitCheckpoint } from '../scripts/checkpointCommit.mjs'
-import { daysMissingFrom, daysMainPublishes } from '../scripts/merge-main-days.mjs'
+import { daysMissingFrom, daysMainPublishes, mergeDays } from '../scripts/merge-main-days.mjs'
 
 const INDEX = 'public/data/transport-prices.index.json'
 
@@ -183,4 +183,36 @@ test('the publish guard stops a snapshot that drops a day, and passes one that k
 test('the two documents agree on what main publishes', () => {
   assert.equal(daysMainPublishes(MAIN).size, 4)
   assert.deepEqual(daysMissingFrom(MAIN, document({ buses: { '2026-12-29': 345 } })), ['buses 2026-12-27', 'buses 2026-12-28', 'trains 2026-12-27', 'trains 2026-12-28'])
+})
+
+// 29 Dec 2026: the checkpoint kept main's days and left the header that names them blank. The read's own shape has no
+// train set, so the scalars were written as `""` before the merge put the train days back, and the gate refused the
+// day for `meta.sets.trains.travelDate is missing` - the exact message the branch carried. Measured on the branch:
+// `travelDateTrains` went from `2026-12-28` at 1b619ff5 to `""` at 41db71e2 while `trainsByDate` still held both days.
+const trainSet = (day, fetchedAt) => ({ travelDate: day, fetchedAt, fetchedFrom: fetchedAt, fetchedTo: fetchedAt, rows: 100, files: [{ origin: 'القاهرة', name: `train-${day}.json`, rows: 100, sha256: 'a'.repeat(64) }] })
+
+test('a blank header is filled from the days the merge put back, and a valid one is left alone', () => {
+  const main = {
+    buses: { sets: { '2026-12-27': { travelDate: '2026-12-27', rows: 900 }, '2026-12-28': { travelDate: '2026-12-28', rows: 996 } }, dates: ['2026-12-27', '2026-12-28'] },
+    trains: { sets: { '2026-12-27': trainSet('2026-12-27', '2026-12-26'), '2026-12-28': trainSet('2026-12-28', '2026-12-27') }, dates: ['2026-12-27', '2026-12-28'] },
+    meta: { travelDateTrains: '2026-12-28', fetchedAtTrains: '2026-12-27', sets: { trainsByDate: { '2026-12-27': trainSet('2026-12-27', '2026-12-26'), '2026-12-28': trainSet('2026-12-28', '2026-12-27') }, busesByDate: {} } },
+  }
+  const snapshot = {
+    buses: { sets: { '2026-12-29': { travelDate: '2026-12-29', rows: 307 } }, dates: ['2026-12-29'] },
+    trains: { sets: {}, dates: [] },
+    meta: { travelDateTrains: '', fetchedAtTrains: '', travelDateBuses: '2026-12-29', sets: { trains: { travelDate: '', fetchedAt: '', fetchedFrom: '', fetchedTo: '' }, trainsByDate: {}, busesByDate: { '2026-12-29': { travelDate: '2026-12-29', rows: 307 } }, buses: { travelDate: '2026-12-29', fetchedAt: '2026-12-29' } } },
+  }
+  const { index } = mergeDays(main, snapshot, { readDay: '2026-12-29' })
+  assert.equal(index.meta.sets.trains.travelDate, '2026-12-28', 'the header names the newest train day the document holds')
+  assert.equal(index.meta.sets.trains.fetchedAt, '2026-12-27', 'with that day own read time, not an invented one')
+  assert.equal(index.meta.travelDateTrains, '2026-12-28', 'and the scalar that opens the section agrees with it')
+  assert.equal(index.meta.fetchedAtTrains, '2026-12-27')
+  assert.equal(index.meta.sets.buses.travelDate, '2026-12-29', 'the bus header was valid and stays on the day that was read')
+
+  const valid = JSON.parse(JSON.stringify(snapshot))
+  valid.meta.sets.trainsByDate = { '2026-12-27': trainSet('2026-12-27', '2026-12-26') }
+  valid.meta.travelDateTrains = '2026-12-27'
+  valid.meta.sets.trains = { travelDate: '2026-12-27', fetchedAt: '2026-12-26' }
+  const second = mergeDays(main, valid, { readDay: '2026-12-29' }).index
+  assert.equal(second.meta.sets.trains.travelDate, '2026-12-27', 'a header naming a day the document still holds is never overwritten')
 })

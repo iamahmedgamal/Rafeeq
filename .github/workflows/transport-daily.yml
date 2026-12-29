@@ -597,7 +597,7 @@ jobs:
         # pre-publish path on purpose: the snapshot that publishes keeps the rules it was checked under, and this one
         # says what to re-read in the morning, by count and by name.
         if: always()
-        run: node scripts/check-transport-snapshot.mjs --bus-complete --day "${{ steps.dates.outputs.travel }}"
+        run: node scripts/check-transport-snapshot.mjs --bus-complete --report --day "${{ steps.dates.outputs.travel }}"
 
       - name: Say it out loud when the run failed
         # A red run is the record, not a public post. This repository is public: an issue opened here is an
