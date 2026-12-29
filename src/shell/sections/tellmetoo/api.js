@@ -42,6 +42,8 @@ export function createDesk({ origin, getToken, readOnly = false, fetcher = (...a
   }
   return {
     summary: () => call('GET', '/summary'),
+    // A child at risk may be waiting behind fifty older reports, so those are asked for by name.
+    urgent: () => call('GET', '/reports?status=open&reason=minor'),
     reports: (status, cursor) => call('GET', `/reports?status=${status}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`),
     decide: (id, decision) => call('POST', `/reports/${id}`, { decision }),
   }

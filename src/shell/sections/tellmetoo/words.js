@@ -24,3 +24,5 @@ export function ago(at, now = Date.now()) {
 
 // A child at risk is read first, whatever arrived after it. Everything else keeps the server's order.
 export const urgentFirst = items => [...items.filter(r => r.reason === 'minor'), ...items.filter(r => r.reason !== 'minor')]
+
+export const merge = (items, extra = []) => [...items, ...extra.filter(item => !items.some(old => old.id === item.id))]

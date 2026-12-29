@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
-import { ago, urgentFirst } from '../src/shell/sections/tellmetoo/words.js'
+import { ago, merge, urgentFirst } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -36,6 +36,7 @@ test('each failure keeps its own reason', async () => {
 test('a child at risk is read first and the rest keep their order', () => {
   const order = urgentFirst([{ id: 1, reason: 'spam' }, { id: 2, reason: 'threat' }, { id: 3, reason: 'minor' }]).map(r => r.id)
   assert.deepEqual(order, [3, 1, 2])
+  assert.deepEqual(merge([{ id: 1 }, { id: 2 }], [{ id: 2 }, { id: 9 }]).map(r => r.id), [1, 2, 9])
   assert.equal(ago(1000, 1000 * 1000), 'دلوقتي')
 })
 

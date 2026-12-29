@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createDesk, explain } from './api'
-import { REASONS, ago, count, urgentFirst } from './words'
+import { REASONS, ago, count, merge, urgentFirst } from './words'
 
 const BAN = {
   message: { ask: 'احظر اللي بعت', warn: 'مش هيقدر يبعت لأي حد على TellMeToo من الجهاز ده، ومفيش رجوع من هنا.' },
@@ -75,14 +75,14 @@ export default function Desk({ origin, getToken, readOnly }) {
   const load = useCallback(async () => {
     const turn = ++latest.current
     setError('')
-    const [numbers, page] = await Promise.allSettled([desk.summary(), desk.reports(status)])
+    const [numbers, page, urgent] = await Promise.allSettled([desk.summary(), desk.reports(status), status === 'open' ? desk.urgent() : { items: [] }])
     if (turn !== latest.current) return
     if (numbers.status === 'fulfilled') setSummary(numbers.value)
     if (page.status === 'fulfilled') {
-      setList(page.value.items)
+      setList(merge(page.value.items, urgent.value?.items))
       setNext(page.value.next)
     }
-    const failed = [page, numbers].find(result => result.status === 'rejected')
+    const failed = [page, urgent, numbers].find(result => result.status === 'rejected')
     if (failed) setError(explain(failed.reason))
   }, [desk, status])
 
@@ -108,7 +108,7 @@ export default function Desk({ origin, getToken, readOnly }) {
     try {
       const page = await desk.reports(status, next)
       if (turn === latest.current) {
-        setList(items => [...items, ...page.items.filter(item => !items.some(old => old.id === item.id))])
+        setList(items => merge(items, page.items))
         setNext(page.next)
       }
     } catch (problem) {
