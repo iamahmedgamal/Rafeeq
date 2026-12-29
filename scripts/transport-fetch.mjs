@@ -26,6 +26,7 @@
 
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
@@ -1443,6 +1444,33 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   return index;
 }
 
+/**
+ * Are the files a finished mark claims actually on disk?
+ *
+ * A mark in the index is not a file. On 29 Dec 2026 the index said Go Bus had answered for 2026-12-29 (142 rows) and
+ * Blue Bus too (15), while none of their five files existed in the tree: every later run read the marks, skipped both
+ * operators as "already read for this date", rebuilt the day from the 45 files that were there, and the snapshot gate
+ * refused the day again (571 rows claimed, 414 on disk). The read was not short - it never asked.
+ *
+ * So a source is only already read when every file the set lists for it can be parsed. Anything else means the read
+ * asks again, which is what a resume is for.
+ */
+export function sourceFilesOnDisk(webIndex, date, key, dir) {
+  const name = SOURCES[key]?.name;
+  const origins = webIndex?.buses?.sets?.[date]?.origins;
+  if (!name || !Array.isArray(origins)) return false;
+  const files = origins.filter((o) => o && o.operator === name && o.file).map((o) => String(o.file));
+  if (!files.length) return false;
+  return files.every((file) => {
+    try {
+      JSON.parse(readFileSync(join(dir, "transportPrices", "bus", file), "utf8"));
+      return true;
+    } catch {
+      return false;
+    }
+  });
+}
+
 /** Which sources this day already has in the index: a run that was cut off continues instead of starting over. */
 export function sourcesAlreadyRead(webIndex, date) {
   const marks = webIndex?.meta?.sources?.[date];
@@ -1877,9 +1905,13 @@ async function main() {
       report.sources[key] = { error: "unknown operator" };
       continue;
     }
-    if (already[key]) {
+    if (already[key] && sourceFilesOnDisk(webIndex, args.date, key, args.webOut)) {
       report.sources[key] = { skipped: "already read for this date", rows: Number(already[key].rows) || 0 };
       continue;
+    }
+    if (already[key]) {
+      // The index said this operator was done for the day and its files are not there. Read it again.
+      report.reasked = [...(report.reasked || []), key];
     }
     try {
       // The entry exists before the first request, so a source that reports progress can be written while it is still
