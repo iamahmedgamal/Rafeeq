@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 const CACHE_NAME = `rafeeq-v${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).version.split('.')[0]}_${JSON.parse(fs.readFileSync('public/version.json', 'utf8')).build}-app`
 
-test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
+test('no undefined identifiers and no duplicate keys in src, api and server (ESLint no-undef + no-dupe-keys)', () => {
   const r = spawnSync(process.execPath, [fileURLToPath(new URL('./bin/eslint.js', import.meta.resolve('eslint/package.json'))), 'src/**/*.{js,jsx}', 'api/**/*.js', 'server/**/*.js'], { encoding: 'utf8' })
   assert.equal(r.status, 0, r.stdout + r.stderr)
 })

@@ -113,7 +113,7 @@ export function cardsStudio(raw) {
     const body=text(template.body,700)
     // Cards published before the move carry the old Vercel address; show and link the canonical site instead.
     const source=text(template.source,500).replace(/^https:\/\/rafeeq-eg\.vercel\.app(?=\/|$)/,SITE_ORIGIN)
-    if (!/^[a-z0-9_-]{1,40}$/.test(id)||ids.has(id)||!title||!body||!Object.hasOwn(CARD_PALETTES,template.palette)||!isValidHttpsUrl(source)) return null
+    if (!/^[a-z0-9_-]{1,40}$/.test(id)||ids.has(id)||!title||!body||!appCardPaletteOk(template.palette)||!isValidHttpsUrl(source)) return null
     ids.add(id)
     if(template.kind&&!Object.hasOwn(CARD_KINDS,template.kind))return null
     const attribution=text(template.attribution,100)

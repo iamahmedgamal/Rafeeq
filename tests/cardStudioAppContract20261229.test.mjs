@@ -8,7 +8,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-import { cardsStudio, cardsStudioProblem, CARD_TEMPLATE_LIMIT, BANK_MIN_DAYS } from '../src/utils/cardsStudio.js'
+import { cardsStudio, cardsStudioProblem, CARD_TEMPLATE_LIMIT, BANK_MIN_DAYS, CARD_KINDS, CARD_PALETTES } from '../src/utils/cardsStudio.js'
 import { APP_CARD_KINDS, APP_CARD_PALETTES, APP_BANK_MIN_DAYS, APP_CARD_LIMIT } from '../src/utils/appCardContract.js'
 
 const card = (over = {}) => ({
@@ -24,6 +24,14 @@ test('the numbers are one source, not two', () => {
   assert.equal(CARD_TEMPLATE_LIMIT, APP_CARD_LIMIT, 'the studio cap drifted from the app contract')
   assert.equal(BANK_MIN_DAYS, APP_BANK_MIN_DAYS, 'the bank threshold drifted from the app contract')
   assert.deepEqual([...APP_CARD_PALETTES].sort(), ['night', 'nile', 'sand', 'sea'])
+})
+
+test('the studio draws exactly the colours and kinds the contract names, no more and no less', () => {
+  // 29 Dec 2026 (main): the colour list was written twice - here and in the studio's own CARD_PALETTES - and nothing
+  // tied the two together, so the studio could accept a colour the app cannot draw, or refuse one it can. Same defect
+  // the kinds had. The studio's map keeps the colours themselves; its keys are the contract's list, and this pins it.
+  assert.deepEqual(Object.keys(CARD_PALETTES).sort(), [...APP_CARD_PALETTES].sort(), 'the studio palette map drifted from the contract')
+  for (const kind of APP_CARD_KINDS) assert.ok(Object.hasOwn(CARD_KINDS, kind), `the app accepts "${kind}" and the studio cannot draw it`)
 })
 
 test('a kind the app does not know is refused, and the reason names the row and the kind', () => {
