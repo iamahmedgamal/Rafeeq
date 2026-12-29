@@ -1,0 +1,68 @@
+export const REASONS = {
+  minor: 'خطر على طفل',
+  threat: 'تهديد أو ابتزاز',
+  sexual: 'كلام أو طلب جنسي',
+  harassment: 'إهانة أو تنمر',
+  spam: 'إعلانات أو نصب',
+  other: 'سبب تاني',
+}
+
+export const ACTIONS = {
+  report_dismiss: 'قفل بلاغ من غير إجراء',
+  report_ban: 'قفل بلاغ بالحظر',
+  user_edit: 'عدّل بيانات',
+  avatar_remove: 'شال صورة بروفايل',
+  user_suspend: 'وقّف حساب',
+  user_restore: 'رجّع حساب',
+  user_signout: 'خرّج حساب من كل الأجهزة',
+  unpublish: 'شال رد من صفحة',
+  user_delete: 'مسح حساب',
+  sender_pause: 'جهاز وقف أوتوماتيك',
+  sender_unban: 'فك حظر عن حد بيبعت',
+  settings: 'غيّر إعدادات التطبيق',
+}
+
+// The log stores short English keys; anything not listed is shown as it is.
+const DETAILS = {
+  ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'التوثيق', plus_until: 'Plus', notice: 'الإعلان', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
+  'signups: on': 'فتح التسجيل', 'signups: off': 'قفل التسجيل', 'sending: on': 'فتح الإرسال', 'sending: off': 'قفل الإرسال',
+  refused: 'حاول يبعت كلام ممنوع 5 مرات في يوم', reports: '3 أشخاص بلّغوا عنه',
+}
+export const detail = text => text.split(', ').map(part => DETAILS[part] || part).join('، ')
+
+const country = new Intl.DisplayNames(['ar'], { type: 'region' })
+export const place = sender => [sender.city, sender.country && country.of(sender.country)].filter(Boolean).join('، ')
+
+export const count = n => Number(n || 0).toLocaleString('ar-EG-u-nu-latn')
+
+const relative = new Intl.RelativeTimeFormat('ar-EG-u-nu-latn', { numeric: 'auto' })
+const day = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' })
+
+const clock = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' })
+export const when = at => (at ? clock.format(at * 1000) : '—')
+
+// '2026-12-29' is already a Cairo day, so it is printed as it is and never shifted through a time zone.
+const shortDay = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'UTC' })
+export const dayName = value => shortDay.format(new Date(`${value}T00:00:00Z`))
+
+export const PLUS_DAYS = [[30, 'شهر'], [90, '3 شهور'], [365, 'سنة']]
+// Time already given is never lost: a new period starts where the current one ends.
+export const plusEnd = (current, days, now = Date.now()) => Math.max(current || 0, Math.floor(now / 1000)) + days * 86400
+
+// One word or phrase per line, blanks and repeats dropped.
+export const lines = text => [...new Set(String(text).split('\n').map(line => line.trim()).filter(Boolean))]
+
+// `at` is unix seconds, which is what TellMeToo's server stores.
+export function ago(at, now = Date.now()) {
+  const minutes = Math.max(0, Math.round((now / 1000 - at) / 60))
+  if (minutes < 1) return 'دلوقتي'
+  if (minutes < 60) return relative.format(-minutes, 'minute')
+  if (minutes < 60 * 24) return relative.format(-Math.round(minutes / 60), 'hour')
+  if (minutes < 60 * 24 * 14) return relative.format(-Math.round(minutes / 1440), 'day')
+  return day.format(at * 1000)
+}
+
+// A child at risk is read first, whatever arrived after it. Everything else keeps the server's order.
+export const urgentFirst = items => [...items.filter(r => r.reason === 'minor'), ...items.filter(r => r.reason !== 'minor')]
+
+export const merge = (items, extra = []) => [...items, ...extra.filter(item => !items.some(old => old.id === item.id))]
