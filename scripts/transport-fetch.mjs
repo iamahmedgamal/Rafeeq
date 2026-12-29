@@ -387,8 +387,10 @@ export function prunePastDays(index, today = todayCairo(), { publishedDays = nul
     const dates = keep(index.trains.dates || []);
     if (Array.isArray(index.trains.dates)) index.trains.dates = dates;
     if (index.trains.sets && typeof index.trains.sets === "object") {
+      // The same rule as every other day map: a passed day goes only when it reached the site. This one ignored the list
+      // and dropped every past day it held (29 Dec 2026).
       const kept = {};
-      for (const [day, entry] of Object.entries(index.trains.sets)) if (day >= today) kept[day] = entry;
+      for (const [day, entry] of Object.entries(index.trains.sets)) if (String(day) >= today || !published.has(String(day))) kept[day] = entry;
       index.trains.sets = kept;
     }
     // The header names one day's files, so it has to name a day the index still carries. Left pointing at a pruned day

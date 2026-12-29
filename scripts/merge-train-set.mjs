@@ -130,9 +130,13 @@ index.meta.trainReads = index.meta.trainReads || {}
 index.meta.trainReads[day] = { state: 'merged', at: new Date().toISOString(), rows: Number(summary.rows) || 0 }
 
 syncDayCopies(index)
-// The index this script writes is the published one, so every day it carries is published - but the rule still asks
-// for the list, and passing it keeps the guard honest instead of silently disabling the prune.
-prunePastDays(index, today, { publishedDays: new Set(Object.keys(index.buses?.sets || {})) })
+// This merge adds a day; it does not delete one. On 29 Dec 2026 it passed the SNAPSHOT's own days as `publishedDays`,
+// which says every day in the file has reached the site - so merging the 30th's train set dropped 27 and 28, buses and
+// trains, the keep-step then refused the commit ("the snapshot does not hold buses 2026-12-27 ... which main publishes
+// today") and the 19,848 rows that had just been read were thrown away. The step still runs for its other work - the
+// train header, the notes, the bus opening header - with an empty list, which means nothing is treated as published and
+// no day is pruned. Pruning is the publisher's job, and it is the publisher that knows what the site serves.
+prunePastDays(index, today, { publishedDays: new Set() })
 writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n', 'utf8')
 console.log(JSON.stringify({
   merged: day,
