@@ -31,7 +31,7 @@ export function Report({ report, desk, origin, readOnly, onClosed, onUser, as: B
       // Closed from the phone or another tab: the row is stale, not broken.
       if (problem.code !== 'not_found') throw problem
       return true
-    }), decision === 'dismiss' ? 'البلاغ اتقفل من غير إجراء' : report.kind === 'page' ? 'الصفحة اتوقفت' : 'اللي بعت اتحظر')
+    }), decision === 'dismiss' ? 'البلاغ اتقفل من غير إجراء' : decision === 'remove' ? 'الرد اتشال من الصفحة' : report.kind === 'page' ? 'الصفحة اتوقفت' : 'اللي بعت اتحظر')
     if (done) onClosed(report)
   }
 
@@ -40,7 +40,7 @@ export function Report({ report, desk, origin, readOnly, onClosed, onUser, as: B
       <p className="tmt-about">
         <b>{REASONS[report.reason] || report.reason}</b>
         <span>
-          {report.kind === 'page' ? 'بلاغ عن صفحة' : 'رسالة وصلت لـ'}{' '}
+          {report.answer ? 'رد منشور عند' : report.kind === 'page' ? 'بلاغ عن صفحة' : 'رسالة وصلت لـ'}{' '}
           {report.handle ? <Who handle={report.handle} onUser={onUser} /> : 'حساب اتمسح'}
         </span>
         {report.suspended && <span>الحساب موقوف</span>}
@@ -48,7 +48,13 @@ export function Report({ report, desk, origin, readOnly, onClosed, onUser, as: B
         <time dateTime={new Date(report.at * 1000).toISOString()}>{ago(report.at)}</time>
       </p>
 
-      {report.kind === 'page' ? (
+      {report.answer ? (
+        <div className="tmt-text" dir="auto">
+          <p className="tmt-asked">{report.answer.text}</p>
+          {report.answer.reply && <p>{report.answer.reply}</p>}
+          <Picture className="tmt-shot" src={report.answer.pic} alt="الصورة اللي في الرد" />
+        </div>
+      ) : report.kind === 'page' ? (
         <div className="tmt-text" dir="auto">
           <Picture src={report.avatar} alt="صورة الصفحة وقت البلاغ" />
           <p>{report.name}</p>
@@ -61,10 +67,11 @@ export function Report({ report, desk, origin, readOnly, onClosed, onUser, as: B
       {report.sender && <Sender sender={report.sender} open={Box !== 'li'} />}
 
       {report.decision ? (
-        <p className="tmt-decided">{report.decision === 'ban' ? (report.kind === 'page' ? 'الصفحة اتوقفت' : 'اللي بعت اتحظر') : 'اتساب من غير إجراء'}{report.closed ? `، ${ago(report.closed)}` : ''}</p>
+        <p className="tmt-decided">{report.decision === 'remove' ? 'الرد اتشال من الصفحة' : report.decision === 'ban' ? (report.kind === 'page' ? 'الصفحة اتوقفت' : 'اللي بعت اتحظر') : 'اتساب من غير إجراء'}{report.closed ? `، ${ago(report.closed)}` : ''}</p>
       ) : (
         <div className="tmt-actions">
-          <Confirm danger label={ban.ask} warn={ban.warn} disabled={busy || readOnly} onYes={() => decide('ban')}>
+          {report.answer && <Confirm danger label="شيل الرد" warn="الرد هيختفي من صفحته قدام الناس، والحساب هيفضل شغال." disabled={busy || readOnly} onYes={() => decide('remove')} />}
+          <Confirm danger quiet={Boolean(report.answer)} label={ban.ask} warn={ban.warn} disabled={busy || readOnly} onYes={() => decide('ban')}>
             {report.sender?.ip && <label className="tmt-check"><input type="checkbox" checked={network} onChange={event => setNetwork(event.target.checked)} /> ووقّف شبكته كمان لمدة يوم. ممكن يمنع ناس تانية على نفس النت.</label>}
           </Confirm>
           <button type="button" className="tmt-line" disabled={busy || readOnly} onClick={() => decide('dismiss')}>مفيهاش حاجة</button>
@@ -105,7 +112,7 @@ export default function Reports({ desk, origin, readOnly, summary, onClosed, onU
               <li key={report.id}>
                 <button type="button" data-reason={report.reason} aria-current={report === shown || undefined} onClick={() => setPicked(report.id)}>
                   <b>{REASONS[report.reason] || report.reason}</b><time>{ago(report.at)}</time>
-                  <span dir="auto">{report.kind === 'page' ? `صفحة: ${report.name}` : report.text}</span>
+                  <span dir="auto">{report.answer ? `رد: ${report.answer.reply || report.answer.text}` : report.kind === 'page' ? `صفحة: ${report.name}` : report.text}</span>
                 </button>
               </li>
             ))}

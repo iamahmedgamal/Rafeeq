@@ -10,6 +10,7 @@ export const REASONS = {
 export const ACTIONS = {
   report_dismiss: 'قفل بلاغ من غير إجراء',
   report_ban: 'قفل بلاغ بالحظر',
+  report_remove: 'شال رد اتبلّغ عنه',
   user_edit: 'عدّل بيانات',
   avatar_remove: 'شال صورة بروفايل',
   user_suspend: 'وقّف حساب',
