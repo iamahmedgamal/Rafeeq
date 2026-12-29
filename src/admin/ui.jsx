@@ -25,7 +25,7 @@ export function PageHeader({ title, subtitle, actions, equalActions = false }) {
 
 export function Card({ title, subtitle, actions, children, className = '', pad = true, dir }) {
   return (
-    <section dir={dir} className={cx('rf-a-card rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-2', className)}>
+    <section dir={dir} className={cx('rf-a-card rounded-xl border border-line bg-white shadow-[0_1px_2px_rgba(16,40,44,0.04),0_1px_1px_rgba(16,40,44,0.03)] dark:border-night-line dark:bg-night-2 dark:shadow-none', className)}>
       {(title || actions) && (
         <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3 dark:border-night-line">
           <div className="min-w-0">
@@ -77,10 +77,10 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
   const unread = value === '\u2014'
   const numeric = /^[\d.,%+\-\u2014\s]+$/.test(String(value ?? ''))
   return (
-    <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-start gap-2 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
+    <Tag {...(onClick?{type:'button'}:{})} onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-start gap-2 rounded-xl border border-line bg-white p-4 text-start shadow-[0_1px_2px_rgba(16,40,44,0.04),0_1px_1px_rgba(16,40,44,0.03)] dark:border-night-line dark:bg-night-2 dark:shadow-none', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
       <div className="flex min-h-10 items-start gap-1.5">
         {Icon && <Icon size={22} aria-hidden="true" className="shrink-0 rounded-lg bg-mint-wash p-1 text-brand dark:bg-brand/20 dark:text-brand-light" />}
-        <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
+        <p className="rf-a-stat-label text-[13px] font-medium text-slate-500 dark:text-slate-400">{label}</p>
       </div>
       {/* Equal heights are kept on purpose: a row of cards that ends ragged reads as broken. The free space is
           shared above and below the number (my-auto) instead of collecting under the foot, which is what made a
@@ -88,7 +88,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
       <div className="mt-1 min-w-0">
         {unread
           ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">{adminText(lang, 'لسه ما اتحمّلش')}</p>
-          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')} dir={numeric ? 'ltr' : 'rtl'} style={{ textAlign: 'end' }}>{value}</p>}
+          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[32px] leading-none tracking-tight [font-variant-numeric:tabular-nums]' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')} dir={numeric ? 'ltr' : 'rtl'} style={{ textAlign: 'end' }}>{value}</p>}
         {sample && <p className="rf-a-stat-sample mt-1 text-[13px] font-medium leading-tight text-slate-500 dark:text-slate-400">{adminText(lang, 'عينة من {sample}', { sample })}</p>}
         {(delta !== undefined || foot) && (
           <p className="rf-a-stat-foot mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
@@ -220,21 +220,21 @@ export function ColumnChart({ lang = 'ar', data, height = 168, label = '', value
   const max = Math.max(1, ...data.map(d => d.y))
   const W = 640, H = height, padB = 22, padT = 10, padX = 4, padL = 30
   const bw = (W - padL - padX) / data.length
-  const gap = Math.min(4, bw * 0.25)
+  const gap = Math.max(2, Math.min(10, bw * 0.38))
   const y = v => padT + (H - padT - padB) * (1 - v / max)
   const ticks = [0, Math.ceil(max / 2), max]
   const total = data.reduce((s, d) => s + d.y, 0)
   return (
     <figure className="relative" aria-label={label}>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" dir="ltr">
-        {[...new Set(ticks)].map(t => <g key={t}><line x1={padL} x2={W} y1={y(t)} y2={y(t)} className="stroke-line dark:stroke-night-line" strokeWidth="1" /><text x={padL - 6} y={y(t) + 3} textAnchor="end" className="fill-slate-400 text-xs">{fmtNum(t)}</text></g>)}
+        {[...new Set(ticks)].map(t => <g key={t}><line x1={padL} x2={W} y1={y(t)} y2={y(t)} className="stroke-line dark:stroke-night-line" strokeWidth="1" strokeDasharray={t ? "2 4" : undefined} /><text x={padL - 6} y={y(t) + 3} textAnchor="end" className="fill-slate-400 text-xs">{fmtNum(t)}</text></g>)}
         {data.map((d, i) => {
           const h = Math.max(d.y ? 2 : 0, H - padB - y(d.y))
           const x = padL + i * bw + gap / 2
           return (
             <g key={d.x} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               <rect x={padL + i * bw} y={padT} width={bw} height={H - padT - padB} fill="transparent" />
-              <rect x={x} y={H - padB - h} width={Math.max(1, bw - gap)} height={h} rx={Math.min(4, (bw - gap) / 2)} className={hover === i ? 'fill-nile dark:fill-white' : 'fill-brand dark:fill-brand-light'} />
+              <rect x={x} y={H - padB - h} width={Math.max(1, bw - gap)} height={h} rx={Math.min(3, (bw - gap) / 2)} className={cx('transition-[fill,opacity] duration-150', hover === i ? 'fill-nile dark:fill-white' : 'fill-brand dark:fill-brand-light', hover === null ? (i === data.length - 1 ? '' : 'opacity-60') : hover === i ? '' : 'opacity-40')} />
             </g>
           )
         })}
