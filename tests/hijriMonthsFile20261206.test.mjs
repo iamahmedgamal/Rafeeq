@@ -91,20 +91,21 @@ test('the dashboard says exactly what Ahmed approved', () => {
   assert.ok(!source.includes('تحديد يدوي من رفيق'), 'the app name is not in the label')
 })
 
-test('the trigger is a Worker cron, not GitHub Actions, and it only asks our own route', () => {
-  const worker = readFileSync(new URL('../workers/hijri-watch/src/index.js', import.meta.url), 'utf8')
-  const config = readFileSync(new URL('../workers/hijri-watch/wrangler.toml', import.meta.url), 'utf8')
-  assert.ok(/async scheduled\(/.test(worker), 'a scheduled handler')
-  assert.ok(worker.includes('/api/account?action=hijri_watch_cron'), 'calls our route')
-  const code = worker.split('\n').filter(line => !line.trim().startsWith('//')).join('\n')
-  assert.ok(!/dar-alifta/.test(code), 'the Worker never reads the authority itself')
-  // 28 Dec 2026: the same Worker took a second cron, `0 * * * *`, for the dashboard snapshot (main's ruling: the build
-  // lives on Cloudflare next to the numbers, and the night band is the wrong schedule for it). What this test holds is
-  // unchanged - the sighting check is a Worker cron on the twenty-minute night band - so the array is matched with the
-  // night entry in it rather than as the only entry.
-  assert.ok(/crons = \[[^\]]*"\*\/20 15-23 \* \* \*"/.test(config), 'twenty minutes across the Cairo night band')
-  assert.ok(worker.includes('result.missed'), 'a missed night fails the run')
-  assert.throws(() => readFileSync(new URL('../.github/workflows/hijri-watch.yml', import.meta.url), 'utf8'), 'no Actions workflow')
+test('the trigger runs on GitHub Actions, asks only our own route, and its clock is off until a person watches it', () => {
+  // 29 Dec 2026 (main, on Ahmed's rule): the sighting look moved off Cloudflare. The Worker was never deployed - its only
+  // deploy workflow failed at "Check the credentials are present" because the repository has no Cloudflare token - and a
+  // watcher nobody can see is a dead watcher. What this test holds, unchanged in substance: the trigger asks our own
+  // route and never reads the authority itself, a missed night fails the run, and the clock is off until a person has
+  // watched the row it writes. What changed: the host, and the fact that the clock is a schedule block to add later.
+  const workflow = readFileSync(new URL('../.github/workflows/hijri-watch.yml', import.meta.url), 'utf8')
+  const code = workflow.split('\n').filter((line) => !line.trim().startsWith('#')).join('\n')
+  assert.ok(/hijri-watch-cron\.mjs/.test(code), 'the workflow runs our own cron script')
+  assert.ok(!/dar-alifta|alkhawaneej|sunnah\.com/.test(code), 'the workflow never reads an authority itself')
+  assert.ok(!/^\s*schedule:/m.test(code), 'no clock yet: the first run is dispatched by hand and its row is read first')
+  assert.ok(/workflow_dispatch/.test(code), 'and a person can dispatch it')
+  const script = readFileSync(new URL('../scripts/hijri-watch-cron.mjs', import.meta.url), 'utf8')
+  assert.ok(script.includes("action: 'hijri_watch_cron'") && script.includes('handleHijriMonths'), 'the script calls our own route, in process, not the authority')
+  assert.ok(/if \(payload\?\.missed\) fail\(/.test(script), 'a missed night fails the run')
 })
 
 test('a phone that asks again after a write gets the new rows, not five minutes of yesterday', async () => {
