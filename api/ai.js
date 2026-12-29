@@ -102,7 +102,7 @@ export function keepsConversation(user) {
   return Boolean(user && user.uid && isSafeId(user.uid) && !user.isAnonymous)
 }
 
-export function guestKeyFromReq(req) {
+export function guestKeyFromReq(req, day = utcDay()) {
   // The router now writes x-forwarded-for and x-real-ip from the edge's own cf-connecting-ip on Cloudflare, so these
   // headers no longer carry what the caller typed (independent review W1). cf-connecting-ip is still read first, and
   // the socket fallback is gone: req.socket is undefined in the Pages shim, so it only ever produced one shared
@@ -111,7 +111,28 @@ export function guestKeyFromReq(req) {
   // writes its own value and picks a fresh guest key per request, which is a fresh daily allowance per request.
   const edgeIp = req?.cf ? req?.headers?.['cf-connecting-ip'] : ''
   const ip = String(edgeIp || req?.headers?.['x-real-ip'] || req?.headers?.['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
-  return 'guest_' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16)
+  return 'guest_' + crypto.createHash('sha256').update(`${guestSalt(day)}|${ip}`).digest('hex').slice(0, 16)
+}
+
+/**
+ * The salt the guest key is hashed with: one secret, and the day.
+ *
+ * 29 Dec 2026 (main): the key was `sha256(ip)` with no salt, which is an IP stored in all but name - IPv4 is small
+ * enough to invert in minutes, and the same address produced the same key on every day it came back. The counter only
+ * has to work inside one day (the daily limit resets at midnight), so the salt carries the day: the same visitor keeps
+ * one bucket until midnight, and the bucket cannot be turned back into an address or joined to yesterday's.
+ *
+ * The secret comes from `AI_GUEST_SALT`, or `CRON_SECRET` where that is already set; with neither, the day alone still
+ * makes yesterday's key useless today, and this says so rather than pretending the key is salted.
+ */
+export function guestSalt(day = utcDay()) {
+  const secret = String(process.env.AI_GUEST_SALT || process.env.CRON_SECRET || '')
+  return crypto.createHash('sha256').update(`${secret}|${day}`).digest('hex').slice(0, 32)
+}
+
+/** The UTC day the daily counter belongs to - the same day `rateLimits/{ai_uid_day}` is keyed by. */
+export function utcDay(now = Date.now()) {
+  return new Date(now).toISOString().slice(0, 10)
 }
 
 // Who the daily AI limit counts. A signed-in person counts as themselves. An anonymous session counts as its network
