@@ -5,13 +5,14 @@
 // `state` is what the rail says under the name, and every one of them is a fact from that app's own repository:
 //   مباشر        - it is published and people use it
 //   منشور        - its website is live, its dashboard is not built
+//   نسخة تجريبية - a test version is live on the web, nothing is on the stores
 //   قيد التطوير  - no release is out
 //   مصدر داخلي / تجربة داخلية - internal source only, nothing is published
 // Nothing here is a number, because a number on this rail would read as a statistic and there is no statistic behind it.
 
 export const SHELL_APPS = [
   { id: 'rafeeq', path: '/', nameAr: 'رفيق', nameLatin: 'Rafeeq', mark: 'ر', state: 'مباشر', accent: '#0f766e', accentSoft: '#e6f0ee', kind: 'console' },
-  { id: 'tellmetoo', path: '/tellmetoo', nameAr: 'TellMeToo', nameLatin: 'TellMeToo', mark: 'T', state: 'قيد التطوير', accent: '#000000', accentSoft: '#ffc815', kind: 'state' },
+  { id: 'tellmetoo', path: '/tellmetoo', nameAr: 'TellMeToo', nameLatin: 'TellMeToo', mark: 'T', state: 'نسخة تجريبية', accent: '#000000', accentSoft: '#ffc815', kind: 'state' },
   { id: 'cvlineo', path: '/cvlineo', nameAr: 'CVLineo', nameLatin: 'CVLineo', mark: 'CV', state: 'منشور', accent: '#17483f', accentSoft: '#e9efea', kind: 'state' },
   { id: 'readvoxa', path: '/readvoxa', nameAr: 'ReadVoxa', nameLatin: 'ReadVoxa', mark: 'RV', state: 'قيد التطوير', accent: '#963d24', accentSoft: '#f6ece6', kind: 'state' },
   { id: 'kaffini', path: '/kaffini', nameAr: 'كفّيني', nameLatin: 'Kaffini', mark: 'ك', state: 'تجربة داخلية', accent: '#324b32', accentSoft: '#eef0e4', kind: 'state' },

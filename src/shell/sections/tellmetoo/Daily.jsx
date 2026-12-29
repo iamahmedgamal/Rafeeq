@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { explain } from './api'
-import { Problem } from './parts'
-import { count, dayName } from './words'
+import { Loading, Problem } from './parts'
+import { count, dayName, fullness, megabytes } from './words'
 
-const SERIES = [['accounts', 'حسابات جديدة'], ['messages', 'رسايل'], ['reports', 'بلاغات']]
+const SERIES = [['accounts', 'حسابات جديدة'], ['messages', 'رسايل'], ['replies', 'ردود'], ['follows', 'متابعات'], ['reports', 'بلاغات']]
 
 // One measure per chart and one scale per chart: accounts and messages differ by a hundred times, and sharing an axis
 // would flatten the smaller one to nothing. Time runs right to left, like the page.
@@ -27,14 +27,29 @@ function Bars({ title, days, field }) {
   )
 }
 
-export default function Daily({ desk }) {
+function Space({ space }) {
+  return (
+    <section className="tmt-space">
+      <h3>المساحة المجانية</h3>
+      {fullness(space).map(({ name, used, percent }) => (
+        <div key={name}>
+          <p><b>{name}</b> <span>{megabytes(used)} ميجا من {megabytes(space.limit)}</span></p>
+          <div role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><u data-full={percent >= 80 || undefined} style={{ width: `${Math.min(100, Math.max(percent, 0.5))}%` }} /></div>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+export default function Daily({ desk, space, onOpen }) {
   const [span, setSpan] = useState(30)
-  const [days, setDays] = useState(null)
+  const [data, setData] = useState(null)
+  const days = data?.days
   const [failed, setFailed] = useState('')
   const load = useCallback(() => {
     let live = true
     setFailed('')
-    desk.daily(span).then(data => live && setDays(data.days), problem => live && setFailed(explain(problem)))
+    desk.daily(span).then(fresh => live && setData(fresh), problem => live && setFailed(explain(problem)))
     return () => { live = false }
   }, [desk, span])
   useEffect(() => load(), [load])
@@ -42,10 +57,19 @@ export default function Daily({ desk }) {
     <>
       <div className="tmt-tabs">{[7, 30, 90].map(value => <button key={value} type="button" aria-pressed={span === value} onClick={() => setSpan(value)}>آخر {count(value)} يوم</button>)}</div>
       <Problem retry={load}>{failed}</Problem>
-      {!days && !failed && <p className="tmt-quiet">ثانية…</p>}
+      {!days && !failed && <Loading />}
       {days?.length > 0 && (
         <>
-          {SERIES.map(([field, title]) => <Bars key={field} title={title} days={days} field={field} />)}
+          <div className="tmt-charts">
+            {SERIES.map(([field, title]) => <Bars key={field} title={title} days={days} field={field} />)}
+            {space && <Space space={space} />}
+          </div>
+          {data.top?.length > 0 && (
+            <section className="tmt-top">
+              <h3>أكتر صفحات وصلها رسايل</h3>
+              <ol>{data.top.map(user => <li key={user.id}><button type="button" onClick={() => onOpen(user.id)}><b>{user.name}</b><bdi dir="ltr">/{user.handle}</bdi><span>رسايل: {count(user.messages)}</span></button></li>)}</ol>
+            </section>
+          )}
           <p className="tmt-quiet">بنعدّ اللي لسه موجود. الرسالة أو الحساب اللي اتمسح بيخرج من العدد.</p>
           <details className="tmt-table">
             <summary>الأرقام في جدول</summary>

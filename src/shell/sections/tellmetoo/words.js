@@ -24,8 +24,8 @@ export const ACTIONS = {
 
 // The log stores short English keys; anything not listed is shown as it is.
 const DETAILS = {
-  ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'التوثيق', plus_until: 'Plus', notice: 'الإعلان', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
-  'signups: on': 'فتح التسجيل', 'signups: off': 'قفل التسجيل', 'sending: on': 'فتح الإرسال', 'sending: off': 'قفل الإرسال',
+  ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'التوثيق', plus_until: 'Plus', notice: 'الإعلان', question: 'سؤال اليوم', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
+  'signups: on': 'فتح التسجيل', 'signups: off': 'قفل التسجيل', 'sending: on': 'فتح الإرسال', 'sending: off': 'قفل الإرسال', 'pictures: on': 'فتح رفع الصور', 'pictures: off': 'قفل رفع الصور',
   refused: 'حاول يبعت كلام ممنوع 5 مرات في يوم', reports: '3 أشخاص بلّغوا عنه',
 }
 export const detail = text => text.split(', ').map(part => DETAILS[part] || part).join('، ')
@@ -44,6 +44,18 @@ export const when = at => (at ? clock.format(at * 1000) : '—')
 // '2026-12-29' is already a Cairo day, so it is printed as it is and never shifted through a time zone.
 const shortDay = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 export const dayName = value => shortDay.format(new Date(`${value}T00:00:00Z`))
+
+// '#people/3f2a…', '#people?mona.s', '#log'. An unknown page falls back to the reports.
+export function readPlace(hash, known) {
+  const [, page, , id = '', , find = ''] = String(hash).match(/^#(\w+)(\/([\w-]+))?(\?(.*))?$/) || []
+  let text = ''
+  try { text = decodeURIComponent(find) } catch { /* a hand-typed address */ }
+  return known.includes(page) ? { page, id, find: text } : { page: known[0], id: '', find: '' }
+}
+export const writePlace = ({ page, id, find }) => `#${page}${id ? `/${id}` : ''}${find ? `?${encodeURIComponent(find)}` : ''}`
+
+export const megabytes = bytes => (bytes / 1e6).toLocaleString('ar-EG-u-nu-latn', { maximumFractionDigits: 1 })
+export const fullness = space => [['الصور', space.pictures], ['الحسابات والرسايل', space.data]].map(([name, used]) => ({ name, used, percent: Math.round((used / space.limit) * 100) }))
 
 export const PLUS_DAYS = [[30, 'شهر'], [90, '3 شهور'], [365, 'سنة']]
 // Time already given is never lost: a new period starts where the current one ends.

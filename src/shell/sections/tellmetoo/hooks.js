@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { explain } from './api'
 import { merge } from './words'
 
@@ -56,21 +56,28 @@ export function usePaged(load) {
   return { items, next, error, busy, reload, more, remove }
 }
 
-// One button press at a time, with its own error beside it. Resolves to the result, or undefined when it failed.
+// The short line at the bottom of the screen that says a change went through.
+export const Say = createContext(() => {})
+
+// One button press at a time, with its own error beside it and `done` said once it worked. Resolves to the result, or
+// undefined when it failed.
 export function useAction() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const run = useCallback(async work => {
+  const say = useContext(Say)
+  const run = useCallback(async (work, done) => {
     setBusy(true)
     setError('')
     try {
-      return await work()
+      const result = await work()
+      if (done) say(done)
+      return result
     } catch (problem) {
       setError(explain(problem))
       return undefined
     } finally {
       setBusy(false)
     }
-  }, [])
+  }, [say])
   return { busy, error, run }
 }
