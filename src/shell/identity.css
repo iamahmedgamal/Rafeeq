@@ -1,0 +1,59 @@
+/* Each app's own page wears that app's own identity: its colours, its line weight, its font — taken from that
+   app's own brand files, not invented here.
+     TellMeToo  app/web/src/style.css                                  yellow #FFC815 / black, IBM Plex Sans Arabic
+     CVLineo    branding/tokens.json                                   forest #17483F / paper #F8F6EF, Inter + Noto Sans Arabic
+     ReadVox    web/index.html tokens                                  paper #FAF6F0 / ink #241E1B / accent #963D24
+     Kaffini    web/manifest.webmanifest                               olive #324B32 / cream #F9F2E3
+   An app that defines no font of its own (Kaffini, ReadVox) keeps the neutral stack: borrowing a font it
+   never chose would be a look this dashboard made up on its behalf. */
+
+.rfq-app-page[data-app="tellmetoo"],
+.rfq-no-access[data-app="tellmetoo"]{
+  --page-ink:#000;
+  --page-muted:#595959;
+  --page-line:#000;
+  --page-wash:#fff3c9;
+  --page-accent:#ffc815;
+  --page-font:'IBM Plex Sans Arabic','Alexandria',system-ui,sans-serif;
+}
+
+.rfq-app-page[data-app="cvlineo"],
+.rfq-no-access[data-app="cvlineo"]{
+  --page-ink:#172b28;
+  --page-muted:#52635c;
+  --page-line:#d1dad1;
+  --page-wash:#eef1ea;
+  --page-accent:#17483f;
+  --page-font:'Inter','Alexandria',system-ui,sans-serif;
+}
+
+.rfq-app-page[data-app="readvoxa"],
+.rfq-no-access[data-app="readvoxa"]{
+  --page-ink:#241e1b;
+  --page-muted:#645d55;
+  --page-line:#e2d6c9;
+  --page-wash:#f6ece6;
+  --page-accent:#963d24;
+  --page-font:system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+
+.rfq-app-page[data-app="kaffini"],
+.rfq-no-access[data-app="kaffini"]{
+  --page-ink:#2a2620;
+  --page-muted:#6d6350;
+  --page-line:#e0d6c2;
+  --page-wash:#f0e8d6;
+  --page-accent:#324b32;
+  --page-font:system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+
+/* The console is Rafeeq's own screen and brings all of its own chrome; the shell only gives it the page. */
+.rfq-app-page[data-app="rafeeq"],
+.rfq-no-access[data-app="rafeeq"]{
+  --page-ink:#14333a;
+  --page-muted:#52707a;
+  --page-line:#dde8e4;
+  --page-wash:#eef4f2;
+  --page-accent:#0f766e;
+  --page-font:'Alexandria','Segoe UI',Tahoma,sans-serif;
+}
