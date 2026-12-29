@@ -25,6 +25,7 @@ import { postEditAllowed, POST_EDIT_LOCKED_MESSAGE } from '../src/utils/postEdit
 import crypto from 'node:crypto'
 import { newCommunityProfile } from '../server/_communityProfile.js'
 import { applyCors } from '../server/_cors.js'
+import { publicFeed } from '../server/_publicFeed.js'
 import { requireStaff } from '../server/_auth.js'
 import { moderationCapabilities } from '../server/_communityCapabilities.js'
 import { isOwnerEmail, readOwnerGrant } from '../server/_ownerGrants.js'
@@ -491,6 +492,12 @@ async function counterRecount(base, fsHeaders, uid) {
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  // The guest's read-only feed (29 Dec 2026): GET, no sign-in, cached - see server/_publicFeed.js.
+  if (req.method === 'GET' && req.query?.action === 'public_feed') {
+    const feedSa = getServiceAccount()
+    if (!feedSa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
+    return publicFeed(req, res, feedSa)
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'الخدمة غير متاحة على هذا الخادم', code: 'service_unavailable' })
