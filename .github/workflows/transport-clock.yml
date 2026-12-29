@@ -56,10 +56,19 @@ jobs:
         id: decide
         env:
           FORCE: ${{ inputs.force }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # The attempt record lives on the checkpoint branch, written by scripts/track-read-attempts.mjs where the read
+          # commits it. The published index on main has never carried meta.readAttempts (measured 29 Dec 2026: the key
+          # is absent), so a cap read from there is always zero and an unpublished day is retried every twenty minutes.
+          if ! gh api "repos/$GITHUB_REPOSITORY/contents/public/data/transport-prices.index.json?ref=transport-data" \
+               -H "Accept: application/vnd.github.raw" > /tmp/checkpoint-index.json; then
+            echo "::warning::the checkpoint index could not be read; the attempt counter falls back to the published index"
+            echo '{}' > /tmp/checkpoint-index.json
+          fi
           node --input-type=module -e '
-          import { appendFileSync } from "node:fs";
+          import { appendFileSync, readFileSync } from "node:fs";
           const FORCE = process.env.FORCE === "true";
           const INDEX = "https://rafeeq-eg.pages.dev/data/transport-prices.index.json";
           // How far ahead the queue reaches, and why it is 3: measured on 28 December 2026, both operators answer
@@ -81,9 +90,16 @@ jobs:
           };
           const hourZ = new Date().getUTCHours() + new Date().getUTCMinutes() / 60;
 
-          const today = cairo();
+          // The Cairo date the queue is built on. CLOCK_TODAY exists so a test can name the day instead of waiting
+          // for it; it is never set in a run.
+          const today = process.env.CLOCK_TODAY || cairo();
           const rows = (rec) => Number(rec?.rows ?? rec?.total ?? 0);
 
+          const { MAX_ATTEMPTS, attemptsFor } = await import(process.cwd() + "/scripts/readAttempts.mjs");
+          const checkpointIdx = (() => { try { return JSON.parse(readFileSync("/tmp/checkpoint-index.json", "utf8")); } catch { return null; } })();
+          // The later of the two records, and a streak older than the window counts as zero - the cap stops a loop,
+          // it does not write a day off (scripts/readAttempts.mjs).
+          const attemptsForDay = (day) => attemptsFor(day, { published: idx, checkpoint: checkpointIdx });
           let idx = null;
           try {
             const r = await fetch(INDEX + "?t=" + Date.now(), { headers: { "cache-control": "no-cache" } });
@@ -108,22 +124,24 @@ jobs:
             // answered recorded beside it by scripts/track-read-attempts.mjs). Without it, a single origin that never
             // answers keeps the day owed forever and every day behind it waits - Porto South Beach went through two
             // whole reads without a row.
-            const MAX_ATTEMPTS = 3;
-            const attemptsFor = (day) => Number(idx?.meta?.readAttempts?.[day]?.attempts || 0);
             const owed = [];
             const acceptedShort = [];
-            for (let i = 1; i <= HORIZON; i++) {
+            // From today, not from tomorrow. Until 29 Dec 2026 the queue started at D+1, so the moment Cairo passed
+            // midnight the day that had never been published - 2026-12-29 - fell out of it: no read was owed for it
+            // and `late` went false while the app was still serving the 27th and 28th. A day people are looking at
+            // right now is the first day the queue owes.
+            for (let i = 0; i <= HORIZON; i++) {
               const day = addDays(today, i);
               const bus = buses[day] || null;
               const train = trains[day] || null;
               const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
               if (!published) {
-                if (attemptsFor(day) >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: "never published after the cap" }); continue; }
-                owed.push({ day, why: "not published" });
+                if (attemptsForDay(day) >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: "never published after the cap" }); continue; }
+                owed.push({ day, why: i === 0 ? "today is not published" : "not published" });
                 continue;
               }
               if (bus.complete !== true) {
-                const tried = attemptsFor(day);
+                const tried = attemptsForDay(day);
                 if (tried >= MAX_ATTEMPTS) { acceptedShort.push({ day, why: `short after ${tried} attempts` }); continue; }
                 owed.push({ day, why: `bus side is short (attempt ${tried + 1} of ${MAX_ATTEMPTS})` });
                 continue;
@@ -135,7 +153,7 @@ jobs:
                 const readAt = Date.parse(bus.readFinishedAt || bus.fetchedAtIso || bus.fetchedAt || "") || 0;
                 const ageHours = readAt ? (Date.now() - readAt) / 3600000 : Infinity;
                 if (ageHours > 20) {
-                  const tried = attemptsFor(day);
+                  const tried = attemptsForDay(day);
                   if (tried >= MAX_ATTEMPTS) acceptedShort.push({ day, why: `the read for tomorrow is ${Math.round(ageHours)}h old and the cap is spent` });
                   else owed.push({ day, why: `the read for tomorrow is ${Math.round(ageHours)}h old` });
                 }
@@ -187,7 +205,7 @@ jobs:
           set("openday", startOpenDay ? "true" : "false");
           set("late", late ? "true" : "false");
           set("today", today);
-          console.log(JSON.stringify({ today, pick, startOpenDay, late, reasons }, null, 2));
+          console.log(JSON.stringify({ today, pick, startOpenDay, late, attempts: { published: Boolean(idx?.meta?.readAttempts), checkpoint: Boolean(checkpointIdx?.meta?.readAttempts) }, reasons }, null, 2));
           '
 
       - name: Is a run already on its way
@@ -201,14 +219,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          busy() {
-            gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --limit 20 --json status \
-              --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting")] | length'
+          # The run lists carry the start time so a ghost entry can be told from a live read; the rule itself lives
+          # in scripts/clockBusy.mjs, where a test can hold it (28 Dec 2026: the clock skipped the owed day because
+          # this step called a run in flight that had finished two hours earlier).
+          runs() {
+            if ! gh run list --repo "$GITHUB_REPOSITORY" --workflow "$1" --limit 20 \
+                 --json databaseId,status,createdAt \
+                 --jq '[.[] | select(.status == "in_progress" or .status == "queued" or .status == "waiting")]' > "$2"; then
+              echo "::warning::the run list for $1 could not be read; deciding on the checkpoint age alone"
+              echo '[]' > "$2"
+            fi
           }
-          daily=$(busy transport-daily.yml)
-          openday=$(busy transport-open-day.yml)
-          echo "daily=$daily" >> "$GITHUB_OUTPUT"
-          echo "openday=$openday" >> "$GITHUB_OUTPUT"
+          runs transport-daily.yml /tmp/runs-daily.json
+          runs transport-open-day.yml /tmp/runs-openday.json
           # Minutes since the last checkpoint commit. The read commits one after every operator, so a read that is
           # alive is a read that has touched this branch recently, whatever the run list says.
           age=$(gh api "repos/$GITHUB_REPOSITORY/commits/transport-data" --jq '.commit.committer.date' 2>/dev/null || echo "")
@@ -216,11 +239,16 @@ jobs:
           if [ -n "$age" ]; then
             minutes=$(node -e "const t=Date.parse(process.argv[1]);console.log(Number.isFinite(t)?Math.round((Date.now()-t)/60000):'')" "$age")
           fi
-          echo "checkpointAgeMinutes=$minutes" >> "$GITHUB_OUTPUT"
-          reading=0
-          if [ "$daily" != "0" ] || { [ -n "$minutes" ] && [ "$minutes" -lt 30 ]; }; then reading=1; fi
-          echo "reading=$reading" >> "$GITHUB_OUTPUT"
-          echo "in flight: transport-daily=$daily transport-open-day=$openday | last checkpoint ${minutes:-unknown} min ago | reading=$reading"
+          node scripts/clockBusy.mjs --daily /tmp/runs-daily.json --openday /tmp/runs-openday.json --age "${minutes:-}" > /tmp/busy.json
+          cat /tmp/busy.json
+          {
+            echo "daily=$(jq -r '.daily' /tmp/busy.json)"
+            echo "openday=$(jq -r '.openday' /tmp/busy.json)"
+            echo "checkpointAgeMinutes=$minutes"
+            echo "reading=$(jq -r '.reading' /tmp/busy.json)"
+            echo "why=$(jq -r '.why' /tmp/busy.json)"
+          } >> "$GITHUB_OUTPUT"
+          echo "in flight: transport-daily=$(jq -r '.daily' /tmp/busy.json) transport-open-day=$(jq -r '.openday' /tmp/busy.json) | last checkpoint ${minutes:-unknown} min ago | reading=$(jq -r '.reading' /tmp/busy.json) | $(jq -r '.why' /tmp/busy.json)"
 
       - name: Read the day that is owed
         # The day is named, not left to the workflow's default: the default is always tomorrow, and tomorrow may

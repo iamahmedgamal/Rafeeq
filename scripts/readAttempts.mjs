@@ -1,0 +1,42 @@
+// How many times a day has been read, and when the count stops being the truth.
+//
+// The counter is written by scripts/track-read-attempts.mjs into the index it is handed, and the index the clock
+// reads is the published one on main. That index has never carried meta.readAttempts (measured 29 Dec 2026: the key
+// is absent from the published index), so a cap read from there is always zero and can never fire: an unpublished
+// day is retried every twenty minutes, for as long as it stays unpublished. The record does exist on the checkpoint
+// branch, where the read commits it, so the answer is the later of the two.
+//
+// The window is the other half. A cap is there to stop one silent operator from holding the queue forever, not to
+// write a day off: if the source was closed for three reads and answers again an hour later, the fourth read must
+// be allowed. So a streak that has seen no attempt for ATTEMPT_WINDOW_HOURS has expired and counts as zero.
+
+export const MAX_ATTEMPTS = 3;
+export const ATTEMPT_WINDOW_HOURS = 6;
+
+export function attemptRecord(day, index) {
+  const meta = index?.meta?.readAttempts;
+  if (!meta || typeof meta !== "object" || Array.isArray(meta)) return null;
+  const record = meta[day];
+  return record && typeof record === "object" ? record : null;
+}
+
+export function attemptsFor(day, { published = null, checkpoint = null, now = Date.now(), windowHours = ATTEMPT_WINDOW_HOURS } = {}) {
+  const records = [attemptRecord(day, published), attemptRecord(day, checkpoint)].filter(Boolean);
+  if (!records.length) return 0;
+
+  // The later record is the one that knows about the most recent attempt; the other may be a stale copy.
+  let best = records[0];
+  for (const record of records) {
+    const at = Date.parse(record.lastAt || "");
+    const bestAt = Date.parse(best.lastAt || "");
+    if (Number.isFinite(at) && (!Number.isFinite(bestAt) || at > bestAt)) best = record;
+  }
+
+  const lastAt = Date.parse(best.lastAt || "");
+  // A record with no readable time cannot hold a day: the door opens rather than stays shut.
+  if (!Number.isFinite(lastAt)) return 0;
+
+  const ageHours = (now - lastAt) / 3600000;
+  if (ageHours > windowHours) return 0;
+  return Number(best.attempts || 0);
+}
