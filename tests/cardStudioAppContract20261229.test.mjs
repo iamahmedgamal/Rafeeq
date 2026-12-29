@@ -36,13 +36,24 @@ test('the studio draws exactly the colours and kinds the contract names, no more
 })
 
 test('a kind the app does not know is refused, and the reason names the row and the kind', () => {
-  const problem = cardsStudioProblem(doc([card(), card({ id: 'hadith-bukhari-6954', kind: 'hadith' })]))
-  assert.match(problem, /hadith/)
+  // 29 Dec 2026: the refusal used `hadith` as its example while the app refused it. The native reader merged `hadith`
+  // (Rafeeq-native b9157e13), so the example is a kind neither side knows, and `hadith` is accepted on its own below.
+  const problem = cardsStudioProblem(doc([card(), card({ id: 'hadith-bukhari-6954', kind: 'nonsense' })]))
+  assert.match(problem, /nonsense/)
   assert.match(problem, /hadith-bukhari-6954/, 'the reason names the row it is about')
   assert.match(problem, /devotional/, 'and the kinds the app does accept')
-  assert.equal(cardsStudio(doc([card({ id: 'hadith-bukhari-6954', kind: 'hadith' })])), null, 'the document is refused, not just noted')
-  // The same row without the unknown kind is fine: the refusal is about the contract, not about the card.
+  assert.equal(cardsStudio(doc([card({ id: 'hadith-bukhari-6954', kind: 'nonsense' })])), null, 'the document is refused, not just noted')
+  // The same row with a kind both sides know is fine: the refusal is about the contract, not about the card.
   assert.equal(cardsStudioProblem(doc([card({ id: 'hadith-bukhari-6954', kind: 'devotional' })])), '')
+})
+
+test('hadith is a kind the app accepts now, and the cap is the app\'s own ceiling', () => {
+  // The bank carries 157 hadith rows; while the app refused the kind the studio refused the whole document, which is
+  // why the prepared document could not be published. Both numbers come from the native reader (b9157e13).
+  assert.ok(APP_CARD_KINDS.includes('hadith'), 'the contract carries the kind the app accepts')
+  assert.equal(APP_CARD_LIMIT, 365 * 3, 'the ceiling is FULL_BANK * 3, the same product rule the reader enforces')
+  assert.equal(cardsStudioProblem(doc([card({ id: 'hadith-bukhari-6954', kind: 'hadith' })])), '', 'a hadith row is valid card data')
+  assert.ok(cardsStudio(doc([card({ id: 'hadith-bukhari-6954', kind: 'hadith' })])), 'and it builds')
 })
 
 test('a palette outside the four is refused with the four named', () => {
@@ -71,7 +82,7 @@ test('over the cap, and under the bank threshold, are refused as themselves', ()
 test('a year bank of valid rows is accepted, and one bad row inside it is named', () => {
   assert.equal(cardsStudioProblem(doc(bank())), '')
   const bad = bank()
-  bad[200] = card({ id: 'hadith-x-1', kind: 'hadith' })
+  bad[200] = card({ id: 'hadith-x-1', kind: 'nonsense' })
   assert.match(cardsStudioProblem(doc(bad)), /hadith-x-1/)
 })
 
@@ -83,7 +94,9 @@ test('the contract list is the one the app ships', () => {
   try { files = readFileSync(new URL('cards/CardKinds.kt', native), 'utf8') } catch { files = '' }
   if (!files) {
     // No native checkout here: the list is still pinned by value so a change has to be deliberate and visible.
-    assert.deepEqual([...APP_CARD_KINDS], ['devotional', 'information', 'family', 'community', 'product', 'promo'])
+    // 29 Dec 2026: `hadith` joined the list when the native reader merged it (Rafeeq-native b9157e13). The pinned copy
+    // is the reader's KINDS at that commit, so a change on either side has to be deliberate here as well.
+    assert.deepEqual([...APP_CARD_KINDS], ['devotional', 'information', 'family', 'community', 'product', 'promo', 'hadith'])
     return
   }
   const nativeKinds = [...files.matchAll(/"([a-z_]+)"/g)].map((m) => m[1]).filter((kind) => kind.length > 3)
@@ -96,10 +109,10 @@ test('the publish door refuses a kind the app refuses, without a second copy of 
   // studio anyway - two copies, and the local one checked kinds against the studio's map (which carries `hadith`).
   // The refusal has to come from the door itself, with the same sentence, not from a later call that happens to run.
   // `validatePublication` is the door's yes/no; `publicationProblem` is only the sentence that explains a no.
-  const hadith = doc([card({ id: 'hadith-bukhari-6954', kind: 'hadith' })])
-  assert.equal(validatePublication('cardTemplates', hadith), null, 'the door itself refuses it, not a later call')
-  const problem = publicationProblem('cardTemplates', hadith)
-  assert.match(problem, /hadith/, 'the door names the kind')
+  const unknown = doc([card({ id: 'hadith-bukhari-6954', kind: 'nonsense' })])
+  assert.equal(validatePublication('cardTemplates', unknown), null, 'the door itself refuses it, not a later call')
+  const problem = publicationProblem('cardTemplates', unknown)
+  assert.match(problem, /nonsense/, 'the door names the kind')
   assert.match(problem, /hadith-bukhari-6954/, 'and the row it is on')
   assert.ok(validatePublication('cardTemplates', doc([card()])), 'and a document the app accepts still passes')
 })
