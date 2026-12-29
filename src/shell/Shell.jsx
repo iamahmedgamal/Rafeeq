@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback } from 'react'
 import { useAuthRole } from '../adminAuth'
 import { PREVIEW_READONLY } from '../previewReadonly'
-import { appForPath, mayOpenApp, onlyApp, pathForApp, DEFAULT_APP_ID } from './apps'
+import { appForPath, mayKnock, mayOpenApp, onlyApp, pathForApp, DEFAULT_APP_ID } from './apps'
 import { useShellRoute } from './useShellRoute'
 import AppRail from './AppRail'
 import NoAccess from './ui/NoAccess'
@@ -42,7 +42,7 @@ export default function Shell() {
     )
   }
 
-  const allowed = mayOpenApp(app, staff)
+  const allowed = mayOpenApp(app, staff) || mayKnock(app, staff)
 
   return (
     <div className="rfq-shell" dir="rtl">

@@ -1,6 +1,7 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { useAction, usePaged } from './hooks'
-import { Confirm, Face, Name, Paged, Problem } from './parts'
+import { Confirm, Face, Name, Paged, Problem, Tabs } from './parts'
+import Pictures from './Pictures'
 import { ago, count, within } from './words'
 
 function Message({ item, desk, readOnly, onOpen, onDone }) {
@@ -29,7 +30,7 @@ function Message({ item, desk, readOnly, onOpen, onDone }) {
   )
 }
 
-export default function Held({ desk, readOnly, onOpen, onChanged }) {
+function Messages({ desk, readOnly, onOpen, onChanged }) {
   const list = usePaged(useCallback(cursor => desk.held(cursor), [desk]))
   // Stopping a device takes its other messages with it, so the list is read again.
   const done = id => decision => { if (decision === 'ban') list.reload(); else list.remove(id); onChanged() }
@@ -39,6 +40,18 @@ export default function Held({ desk, readOnly, onOpen, onChanged }) {
       <Paged list={list} empty="مفيش رسايل مستنية مراجعة.">
         <ul className="tmt-held">{list.items?.map(item => <Message key={item.id} item={item} desk={desk} readOnly={readOnly} onOpen={onOpen} onDone={done(item.id)} />)}</ul>
       </Paged>
+    </>
+  )
+}
+
+export default function Held({ summary, ...shared }) {
+  const messages = summary?.held?.open || 0
+  const pictures = summary?.pics?.open || 0
+  const [what, setWhat] = useState(!messages && pictures ? 'pictures' : 'messages')
+  return (
+    <>
+      {summary?.pics && <Tabs label="النوع" tabs={[['messages', 'رسايل', messages], ['pictures', 'صور', pictures]]} value={what} onChange={setWhat} />}
+      {what === 'pictures' ? <Pictures {...shared} /> : <Messages {...shared} />}
     </>
   )
 }

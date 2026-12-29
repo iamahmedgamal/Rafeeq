@@ -1,10 +1,21 @@
-import { useCallback, useEffect, useState } from 'react'
-import { useAction, usePaged } from './hooks'
-import { Confirm, Empty, Face, Marks, Name, Paged, Panel, Problem, Tabs } from './parts'
-import { ago, cairoClock, cairoTime, count, noticeLink, percent, when } from './words'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { May, useAction, useFetched, usePaged } from './hooks'
+import { Confirm, Empty, Face, Logo, Marks, Name, Paged, Panel, Problem, Tabs } from './parts'
+import { CROWDS, ago, cairoClock, cairoTime, count, noticeLink, percent, when } from './words'
 
 const PLACES = [['', 'صفحة الإشعارات'], ['/explore', 'Explore'], ['/settings', 'الإعدادات'], ['page', 'صفحة حد'], ['answer', 'رد منشور']]
 const ASKS = { page: ['لينك الصفحة', 'mona.s'], answer: ['لينك الرد', 'tellmetoo.pages.dev/a/120'] }
+
+// A saved path, back as the choice that made it.
+export const placeOf = link => (!link ? { place: '', where: '' } : PLACES.some(([id]) => id === link) ? { place: link, where: '' } : link.startsWith('/a/') ? { place: 'answer', where: link } : { place: 'page', where: link })
+// `link` is what the choice comes to: undefined while what was typed is not a place in the app.
+export const NoticePlace = ({ value: { place, where }, onChange, link, none }) => (
+  <>
+    <label>لما يدوس عليه يفتح<select value={place} onChange={event => onChange({ place: event.target.value, where: '' })}>{PLACES.map(([id, label]) => <option key={id} value={id}>{(!id && none) || label}</option>)}</select></label>
+    {ASKS[place] && <label>{ASKS[place][0]}<input dir="ltr" spellCheck={false} placeholder={ASKS[place][1]} value={where} onChange={event => onChange({ place, where: event.target.value })} /></label>}
+    {where.trim() && link === undefined && <p className="tmt-wide tmt-red">اللينك ده مش بتاع {place === 'page' ? 'صفحة' : 'رد'} على TellMeToo.</p>}
+  </>
+)
 
 // Whoever is picked stays on screen as a person, not as typed text, so a notification cannot go to the wrong page.
 function Pick({ desk, start, user, onPick }) {
@@ -40,6 +51,9 @@ const BLANK = { title: '', text: '', place: '', where: '' }
 function Compose({ desk, readOnly, start, onSent }) {
   const [to, setTo] = useState(start ? 'one' : 'all')
   const [user, setUser] = useState(null)
+  const [group, setGroup] = useState('away7')
+  const crowd = useFetched(useCallback(() => desk.groups(), [desk])).data
+  const may = useContext(May)
   const [form, setForm] = useState(BLANK)
   const [later, setLater] = useState(false)
   const [typed, setTyped] = useState(() => cairoClock(Math.ceil(Date.now() / 36e5) * 3600 + 3600))
@@ -50,26 +64,25 @@ function Compose({ desk, readOnly, start, onSent }) {
   const link = noticeLink(form.place, form.where)
   const at = later ? cairoTime(typed) : null
   const early = later && !(at > Date.now() / 1000)
-  const ready = !early && title && text && link !== undefined && (to === 'all' || user)
+  const ready = !early && title && text && link !== undefined && (to === 'one' ? user : to === 'all' || crowd?.groups[group] > 0)
   const send = async () => {
-    const sent = await run(() => desk.notify({ uid: to === 'all' ? null : user.id, title, text, link, ...(later ? { at } : {}) }), later ? 'الإشعار اتجدول' : 'الإشعار اتبعت')
+    const sent = await run(() => desk.notify({ uid: to === 'one' ? user.id : null, ...(to === 'group' ? { group } : {}), title, text, link, ...(later ? { at } : {}) }), later ? 'الإشعار اتجدول' : 'الإشعار اتبعت')
     if (sent) { setForm(BLANK); onSent() }
   }
   return (
     <Panel wide title="إشعار جديد">
       <form className="tmt-form" onSubmit={event => event.preventDefault()}>
-        <div className="tmt-wide"><Tabs label="لمين" tabs={[['all', 'كل الناس'], ['one', 'حد معيّن']]} value={to} onChange={setTo} /></div>
+        <div className="tmt-wide"><Tabs label="لمين" tabs={[['all', 'كل الناس'], ...(crowd ? [['group', 'مجموعة']] : []), ...(may('people') ? [['one', 'حد معيّن']] : [])]} value={to} onChange={setTo} /></div>
+        {to === 'group' && crowd && <label className="tmt-wide">المجموعة<select value={group} onChange={event => setGroup(event.target.value)}>{Object.entries(CROWDS).filter(([id]) => id in crowd.groups).map(([id, label]) => <option key={id} value={id}>{label} ({count(crowd.groups[id])})</option>)}</select></label>}
         {to === 'one' && <Pick desk={desk} start={start} user={user} onPick={setUser} />}
         <label className="tmt-wide">العنوان<input dir="auto" maxLength={50} value={form.title} onChange={set('title')} /></label>
         <label className="tmt-wide">الكلام<textarea dir="auto" rows={3} maxLength={200} value={form.text} onChange={set('text')} /></label>
-        <label>لما يدوس عليه يفتح<select value={form.place} onChange={event => setForm(old => ({ ...old, place: event.target.value, where: '' }))}>{PLACES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-        {ASKS[form.place] && <label>{ASKS[form.place][0]}<input dir="ltr" spellCheck={false} placeholder={ASKS[form.place][1]} value={form.where} onChange={set('where')} /></label>}
-        {form.where.trim() && link === undefined && <p className="tmt-wide tmt-red">اللينك ده مش بتاع {form.place === 'page' ? 'صفحة' : 'رد'} على TellMeToo.</p>}
+        <NoticePlace value={form} onChange={spot => setForm(old => ({ ...old, ...spot }))} link={link} />
         <div className="tmt-wide"><Tabs label="إمتى" tabs={[[false, 'دلوقتي'], [true, 'في ميعاد']]} value={later} onChange={setLater} /></div>
         {later && <label>الميعاد، بتوقيت القاهرة<input type="datetime-local" dir="ltr" min={cairoClock(Date.now() / 1000)} max={cairoClock(Date.now() / 1000 + 60 * 86400)} value={typed} onChange={event => setTyped(event.target.value)} /></label>}
         {early && <p className="tmt-wide tmt-red">الميعاد ده عدّى.</p>}
         <div className="tmt-actions tmt-wide">
-          <Confirm key={`${to}${user?.id}${title}${text}${link}${at}`} danger label={later ? 'جدوله' : to === 'all' ? 'ابعت لكل الناس' : 'ابعت الإشعار'} yes={later ? 'أيوه، جدوله' : 'أيوه، ابعت'} warn={`${later ? `يوم ${when(at)} ` : ''}هيوصل ${to === 'all' ? 'لكل الحسابات الشغالة. اقرا المعاينة مرة أخيرة.' : `لـ ${user?.name} بس.`}`} disabled={busy || readOnly || !ready} onYes={send} />
+          <Confirm key={`${to}${group}${user?.id}${title}${text}${link}${at}`} danger label={later ? 'جدوله' : to === 'all' ? 'ابعت لكل الناس' : 'ابعت الإشعار'} yes={later ? 'أيوه، جدوله' : 'أيوه، ابعت'} warn={`${later ? `يوم ${when(at)} ` : ''}هيوصل ${to === 'all' ? 'لكل الحسابات الشغالة. اقرا المعاينة مرة أخيرة.' : to === 'group' ? `لـ${count(crowd?.groups[group])} حساب: ${CROWDS[group]}.${later ? ' اللي هيبقوا في المجموعة وقتها هما اللي هيوصلهم.' : ''}` : `لـ ${user?.name} بس.`}`} disabled={busy || readOnly || !ready} onYes={send} />
         </div>
         <Problem>{error}</Problem>
       </form>
@@ -81,7 +94,7 @@ function Compose({ desk, readOnly, start, onSent }) {
 // Close to how a phone draws it: a long text is cut there, so it is judged here first.
 const Preview = ({ title, text }) => (
   <div className="tmt-phone" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><path d="M14 12H86V88H42L14 60Z" /><path d="M14 60H42V88Z" fill="#fff" /></svg>
+    <Logo />
     <div><small>TellMeToo · دلوقتي</small><b dir="auto">{title || 'العنوان'}</b><p dir="auto">{text || 'الكلام اللي هتكتبه هيظهر كده على الموبايل'}</p></div>
   </div>
 )
@@ -94,7 +107,7 @@ function Sent({ item, desk, readOnly, onOpen, onGone }) {
       <p><b dir="auto">{item.title}</b></p>
       <p dir="auto">{item.text}</p>
       <footer>
-        {item.to ? <button type="button" className="tmt-plain" onClick={() => onOpen(item.to.id)}>لـ {item.to.name}</button> : <span>لكل الناس ({count(item.reach)})</span>}
+        {item.to ? <button type="button" className="tmt-plain" onClick={() => onOpen(item.to.id)}>لـ {item.to.name}</button> : <span>{item.group ? CROWDS[item.group] || item.group : 'لكل الناس'} ({count(item.reach)})</span>}
         <span>{ago(item.at)}</span>
         {item.to
           ? <span>{item.opened ? 'فتحه' : item.seen ? 'شافه' : 'لسه ما شافهوش'}</span>
@@ -115,7 +128,7 @@ function Planned({ item, desk, readOnly, onOpen, onGone }) {
       <p dir="auto">{item.text}</p>
       <footer>
         <b>{when(item.at)}</b>
-        {item.to ? <button type="button" className="tmt-plain" onClick={() => onOpen(item.to.id)}>لـ {item.to.name}</button> : <span>لكل الناس</span>}
+        {item.to ? <button type="button" className="tmt-plain" onClick={() => onOpen(item.to.id)}>لـ {item.to.name}</button> : <span>{item.group ? CROWDS[item.group] || item.group : 'لكل الناس'}</span>}
         {item.link && <bdi dir="ltr">{item.link}</bdi>}
         <Confirm plain label="الغيه" warn="مش هيتبعت لحد." disabled={busy || readOnly} onYes={async () => { if (await run(() => desk.unplan(item.id), 'الإشعار اتلغى')) onGone() }} />
       </footer>

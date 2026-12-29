@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createDesk, explain } from './api'
-import { Say } from './hooks'
-import { Problem } from './parts'
+import { May, Say } from './hooks'
+import { Loading, Problem } from './parts'
 import { count, readPlace, writePlace } from './words'
 import Reports from './Reports'
 import People from './People'
@@ -15,16 +15,21 @@ import Notices from './Notices'
 import Questions from './Questions'
 import Held from './Held'
 import Usage from './Usage'
+import Support from './Support'
+import Crashes from './Crashes'
+import Team from './Team'
 
 // In the order they are needed: what is happening, who is here, what is wrong, and how the app is set.
 const GROUPS = [
   ['المتابعة', [['home', 'الرئيسية'], ['daily', 'الأرقام'], ['usage', 'الاستخدام']]],
   ['المحتوى', [['people', 'الناس'], ['answers', 'المنشور'], ['questions', 'بنك الأسئلة']]],
-  ['الأمان', [['reports', 'البلاغات'], ['held', 'المراجعة'], ['bans', 'المحظورين']]],
-  ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['log', 'السجل']]],
+  ['الأمان', [['reports', 'البلاغات'], ['held', 'المراجعة'], ['bans', 'المحظورين'], ['support', 'الدعم']]],
+  ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['crashes', 'الأعطال'], ['team', 'المشرفين'], ['log', 'السجل']]],
 ]
 const PAGES = GROUPS.flatMap(([, pages]) => pages)
 const known = PAGES.map(([id]) => id)
+// Which right opens each page. A page named after its right is not listed.
+const RIGHT = { home: 'numbers', daily: 'numbers', usage: 'numbers', answers: 'content', questions: 'content', reports: 'safety', held: 'safety', bans: 'safety', controls: 'app', crashes: 'app', team: 'owner', log: 'owner' }
 
 // The page and the open person live after the # in the address, so a refresh, the Back button and a copied link all
 // land in the same place. The shell owns the path before it.
@@ -68,18 +73,25 @@ export default function Desk({ origin, site, getToken, readOnly }) {
     return () => window.removeEventListener('focus', refresh)
   }, [refresh])
 
-  const { page } = place
-  const waiting = { reports: summary?.reports.open, held: summary?.held?.open }
+  // The owner has no list of rights, and gets everything.
+  const can = summary?.me?.can
+  const may = useCallback(right => !can || can.includes(right), [can])
+  const opens = id => may(RIGHT[id] || id)
+  const page = opens(place.page) ? place.page : known.find(opens)
+  const waiting = { reports: summary?.reports?.open, held: (summary?.held?.open || 0) + (summary?.pics?.open || 0), support: summary?.support?.open }
   const nav = useRef(null)
   // On a phone the row of pages is wider than the screen, and the open one can be past its edge.
-  useEffect(() => { nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [page, waiting.reports, waiting.held])
+  useEffect(() => { nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [page, waiting.reports, waiting.held, waiting.support])
   const shared = { desk, readOnly }
-  const findUser = handle => go('people', { find: handle })
+  const person = more => (may('people') ? go('people', more) : say('صفحات الناس مش من صلاحياتك'))
+  const findUser = handle => person({ find: handle })
+  const openUser = id => person({ id })
+  if (!summary) return failed ? <div className="tmt-page"><Problem retry={refresh}>{failed}</Problem></div> : <div className="tmt-page"><Loading /></div>
   return (
-    <Say.Provider value={say}>
+    <Say.Provider value={say}><May.Provider value={may}>
       <div className="tmt-frame">
         <nav className="tmt-nav" ref={nav} aria-label="أقسام TellMeToo">
-          {GROUPS.map(([group, pages]) => (
+          {GROUPS.map(([group, all]) => [group, all.filter(([id]) => opens(id))]).filter(([, pages]) => pages.length).map(([group, pages]) => (
             <div key={group} role="group" aria-label={group}>
               <span aria-hidden="true">{group}</span>
               {pages.map(([id, label]) => (
@@ -97,18 +109,21 @@ export default function Desk({ origin, site, getToken, readOnly }) {
           {page === 'home' && <Home {...shared} summary={summary} go={go} />}
           {page === 'daily' && <Numbers desk={desk} space={summary?.space} />}
           {page === 'people' && <People {...shared} origin={site} key={place.find} start={place.find} open={place.id} tab={place.tab} setOpen={id => go('people', { id, find: place.find })} setTab={tab => go('people', { id: place.id, tab, find: place.find })} onNotify={handle => go('notices', { find: handle })} onChanged={refresh} />}
-          {page === 'answers' && <Answers {...shared} onOpen={id => go('people', { id })} />}
+          {page === 'answers' && <Answers {...shared} onOpen={openUser} />}
           {page === 'reports' && <Reports {...shared} origin={site} summary={summary} onClosed={refresh} onUser={findUser} />}
-          {page === 'held' && <Held {...shared} onOpen={id => go('people', { id })} onChanged={refresh} />}
+          {page === 'held' && <Held {...shared} summary={summary} onOpen={openUser} onChanged={refresh} />}
           {page === 'questions' && <Questions {...shared} />}
+          {page === 'support' && <Support {...shared} summary={summary} onOpen={openUser} onChanged={refresh} />}
           {page === 'usage' && <Usage desk={desk} />}
-          {page === 'bans' && <Bans {...shared} onUser={findUser} onOpen={id => go('people', { id })} />}
-          {page === 'notices' && <Notices {...shared} key={place.find} start={place.find} onOpen={id => go('people', { id })} />}
+          {page === 'bans' && <Bans {...shared} onUser={findUser} onOpen={openUser} />}
+          {page === 'notices' && <Notices {...shared} key={place.find} start={place.find} onOpen={openUser} />}
           {page === 'controls' && <Controls {...shared} />}
-          {page === 'log' && <Log desk={desk} onUser={findUser} />}
+          {page === 'crashes' && <Crashes {...shared} onChanged={refresh} />}
+          {page === 'team' && <Team {...shared} onOpen={openUser} onLog={id => go('log', { find: id })} />}
+          {page === 'log' && <Log desk={desk} key={place.find} start={place.find} onUser={findUser} />}
         </section>
       </div>
       <p className="tmt-said" role="status" data-on={said ? '' : undefined} key={said?.at}>{said?.text}</p>
-    </Say.Provider>
+    </May.Provider></Say.Provider>
   )
 }
