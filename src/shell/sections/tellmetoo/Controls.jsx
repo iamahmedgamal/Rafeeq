@@ -101,7 +101,17 @@ const FEATURES = [
   ['explore', 'Explore', 'صفحة اكتشاف الردود والناس.'],
   ['likes', 'اللايكات', 'الإعجاب بالردود المنشورة.'],
   ['follows', 'المتابعة', 'متابعة ناس جديدة.'],
-  ['daily', 'سؤال اليوم', 'اقتراح سؤال جديد كل يوم لصاحب الصفحة.'],
+  ['voice', 'الرد بالصوت', 'لمشتركين Plus.'],
+  ['reactions', 'التفاعل بالإيموجي', 'ضحك وتصفيق وغيره على الردود المنشورة.'],
+  ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
+]
+const HABITS = [
+  ['daily', 'الأسئلة اليومية', 'سؤال جديد كل يوم لكل واحد من بنك الأسئلة.'],
+  ['streak', 'الستريك', 'عدد الأيام ورا بعض اللي رد فيها على سؤال.'],
+  ['streakAds', 'رجوع الستريك بإعلان', 'سيبه مقفول لحد ما الإعلانات تتركّب في التطبيق.'],
+  ['badges', 'الأوسمة', 'على الردود واللايكات والستريك والدعوات.'],
+  ['visitors', 'عدد الزوار', 'صاحب Plus بيشوف كام حد فتح صفحته، من غير أسماء.'],
+  ['invites', 'الدعوات', 'اللي يجيب صاحبه بياخد مكافأة أول ما صاحبه يرد على سؤال.'],
 ]
 
 export default function Controls({ desk, readOnly }) {
@@ -115,10 +125,18 @@ export default function Controls({ desk, readOnly }) {
       <p className="tmt-soft">أي تغيير هنا بيوصل للموقع والتطبيق في خلال دقيقة، من غير تحديث.</p>
       <div className="tmt-board tmt-controls">
         <Panel title="تشغيل وقفل">{FEATURES.map(([key, title, about, warn]) => <Switch key={key} title={title} about={about} warn={warn} on={settings[key]} {...shared(key)} />)}</Panel>
+        <Panel title="الستريك والمكافآت">
+          {HABITS.map(([key, title, about]) => <Switch key={key} title={title} about={about} on={settings[key]} {...shared(key)} />)}
+          <Amount key={`x${settings.streakMaxDays}`} title="أيام ينفع ترجع" about="لو فوّت أكتر من كده، الستريك مش بيرجع غير من عندك." value={settings.streakMaxDays} low={0} high={7} {...shared('streakMaxDays')} />
+          <Amount key={`z${settings.plusFreezes}`} title="أيام حماية مع Plus" about="في الشهر. بتتحسب لوحدها لما يفوّت يوم." value={settings.plusFreezes} low={0} high={10} {...shared('plusFreezes')} />
+          <Amount key={`i${settings.inviteFreezes}`} title="مكافأة الدعوة: أيام حماية" about="لكل صاحب سجّل ورد على سؤال." value={settings.inviteFreezes} low={0} high={5} {...shared('inviteFreezes')} />
+          <Amount key={`p${settings.invitePlusDays}`} title="مكافأة الدعوة: أيام Plus" about="0 يعني من غير Plus." value={settings.invitePlusDays} low={0} high={30} {...shared('invitePlusDays')} />
+        </Panel>
         <div className="tmt-stack">
           <Panel title="ألوان الصفحات"><p className="tmt-soft">الألوان اللي أصحاب الصفحات يقدروا يختاروا منها.</p><Colours themes={settings.themes} {...shared('themes')} /></Panel>
           <Panel title="حدود">
             <Amount key={`m${settings.maxMessage}`} title="أطول رسالة" about="عدد الحروف في الرسالة الواحدة." value={settings.maxMessage} low={50} high={500} {...shared('maxMessage')} />
+            <Amount key={`v${settings.voiceSeconds}`} title="أطول رد صوتي" about="بالثواني." value={settings.voiceSeconds} low={5} high={60} {...shared('voiceSeconds')} />
             <Amount key={`d${settings.sendsPerDay}`} title="رسايل الجهاز في اليوم" about="بعدها الجهاز بيستنى لبكرة." value={settings.sendsPerDay} low={5} high={500} {...shared('sendsPerDay')} />
             <Amount key={`s${settings.autoStrikes}`} title="محاولات كلام ممنوع" about="لو جهاز وصل للعدد ده في يوم، بيقف يوم كامل." value={settings.autoStrikes} low={2} high={50} {...shared('autoStrikes')} />
             <Amount key={`r${settings.autoReporters}`} title="ناس بلّغت عن نفس الجهاز" about="لو وصلوا للعدد ده في شهر، بيقف أسبوع." value={settings.autoReporters} low={2} high={50} {...shared('autoReporters')} />
@@ -128,10 +146,12 @@ export default function Controls({ desk, readOnly }) {
         <Both key={`h${JSON.stringify(settings.headline)}`} title="الجملة الرئيسية" about="الكلام الكبير في أول شاشة في الموقع والتطبيق." preview={Poster} max={60} put="انشر الجملة" take="رجّع الأصلية" now={settings.headline} {...shared('headline')} />
         <div className="tmt-stack">
         <Both key={`n${JSON.stringify(settings.notice)}`} title="إعلان لكل الناس" about="بيظهر فوق في الموقع والتطبيق لحد ما تشيله." max={200} put="انشر الإعلان" take="شيل الإعلان" now={settings.notice} {...shared('notice')} />
-        <Both key={`q${JSON.stringify(settings.question)}`} title="سؤال اليوم" about="التطبيق بيقترح سؤال جديد كل يوم لوحده. لو كتبت سؤال هنا، هيظهر مكانه لحد ما تشيله." max={100} put="انشر السؤال" take="رجّع الأسئلة اليومية" now={settings.question} {...shared('question')} />
+        <Both key={`q${JSON.stringify(settings.question)}`} title="سؤال مقترح للصفحات" about="التطبيق بيقترح على صاحب الصفحة سؤال يكتبه للناس. لو كتبت سؤال هنا، هيظهر هو الأول لحد ما تشيله." max={100} put="انشر السؤال" take="شيله" now={settings.question} {...shared('question')} />
         </div>
+        <div className="tmt-stack">
         <Words key={`b${settings.blockWords.join('|')}`} title="كلمات بتمنع الرسالة" about="الرسالة اللي فيها كلمة من دول مش بتتبعت أصلًا. دي زيادة على القايمة الموجودة في السيرفر." words={settings.blockWords} {...shared('blockWords')} />
-        <Words key={`f${settings.filterWords.join('|')}`} title="كلمات بتودّي للمتفلتر" about="الرسالة بتوصل، بس في المتفلتر بدل الرسايل العادية." words={settings.filterWords} {...shared('filterWords')} />
+        <Words key={`f${settings.filterWords.join('|')}`} title="كلمات محتاجة مراجعة" about="الرسالة بتقف في المراجعة لحد ما تقرر. لو المراجعة مقفولة، بتروح للمتفلتر." words={settings.filterWords} {...shared('filterWords')} />
+        </div>
       </div>
     </>
   )

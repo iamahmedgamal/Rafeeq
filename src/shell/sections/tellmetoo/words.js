@@ -26,18 +26,30 @@ export const ACTIONS = {
   settings: 'غيّر إعدادات التطبيق',
   notice_send: 'بعت إشعار',
   notice_remove: 'سحب إشعار',
+  notice_plan: 'جدول إشعار',
+  notice_cancel: 'لغى إشعار متجدول',
+  held_inbox: 'وصّل رسالة بعد المراجعة',
+  held_filtered: 'ودّى رسالة للمتفلتر',
+  held_delete: 'مسح رسالة في المراجعة',
+  held_ban: 'منع جهاز من المراجعة',
+  streak: 'غيّر ستريك',
+  question_add: 'ضاف أسئلة',
+  question_edit: 'عدّل سؤال',
+  question_remove: 'مسح سؤال',
 }
 
 // The log stores short English keys; anything not listed is shown as it is.
 const DETAILS = {
   ...REASONS, name: 'الاسم', prompt: 'السؤال', paused: 'الاستقبال', handle: 'اللينك', verified: 'التوثيق', plus_until: 'Plus', notice: 'الإعلان', question: 'سؤال اليوم', blockWords: 'كلمات بتمنع', filterWords: 'كلمات للمتفلتر',
   'signups: on': 'فتح التسجيل', 'signups: off': 'قفل التسجيل', 'sending: on': 'فتح الإرسال', 'sending: off': 'قفل الإرسال', 'pictures: on': 'فتح رفع الصور', 'pictures: off': 'قفل رفع الصور',
-  refused: 'حاول يبعت كلام ممنوع كذا مرة في يوم', reports: 'كذا حد بلّغ عنه', bio: 'النبذة', headline: 'الجملة الرئيسية', themes: 'ألوان الصفحات',
+  refused: 'حاول يبعت كلام ممنوع كذا مرة في يوم', reports: 'كذا حد بلّغ عنه', bio: 'النبذة', named_only: 'الأسئلة بالاسم بس', headline: 'الجملة الرئيسية', themes: 'ألوان الصفحات',
   1: 'بقى مقترح', 0: 'رجع عادي', '-1': 'اتخفى',
 }
-const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم' }
-const NUMBERS = { minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم' }
+const SWITCHED = { explore: 'Explore', likes: 'اللايكات', follows: 'المتابعة', daily: 'سؤال اليوم', voice: 'الرد بالصوت', streak: 'الستريك', streakAds: 'رجوع الستريك بإعلان', holdFlagged: 'مراجعة الشتيمة', badges: 'الأوسمة', visitors: 'عدد الزوار', invites: 'الدعوات', reactions: 'التفاعل بالإيموجي' }
+const NUMBERS = { minAndroid: 'أقل نسخة أندرويد', maxMessage: 'أطول رسالة', autoStrikes: 'حد الكلام الممنوع', autoReporters: 'حد المبلّغين', sendsPerDay: 'رسايل الجهاز في اليوم', voiceSeconds: 'ثواني الرد الصوتي', streakMaxDays: 'أيام رجوع الستريك', plusFreezes: 'أيام حماية Plus', inviteFreezes: 'أيام حماية الدعوة', invitePlusDays: 'أيام Plus للدعوة' }
 const spoken = part => {
+  const [, from, to] = part.match(/^(\d+) > (\d+)$/) || []
+  if (to) return `من ${from} لـ${to}`
   if (Object.hasOwn(DETAILS, part)) return DETAILS[part]
   const [, key, value] = part.match(/^(\w+): (on|off|\d+)$/) || []
   if (SWITCHED[key]) return `${value === 'on' ? 'فتح' : 'قفل'} ${SWITCHED[key]}`
@@ -101,6 +113,41 @@ export const PLUS_DAYS = [[30, 'شهر'], [90, '3 شهور'], [365, 'سنة']]
 // Time already given is never lost: a new period starts where the current one ends.
 export const plusEnd = (current, days, now = Date.now()) => Math.max(current || 0, Math.floor(now / 1000)) + days * 86400
 
+export const KINDS = { me: 'عن نفسك', memory: 'ذكريات', fun: 'خفيف', honest: 'بصراحة', opinion: 'رأيك', whatif: 'لو' }
+// A pasted list: Arabic, a bar, English. `wrong` holds the numbers of the lines that cannot be used.
+export function pairs(text) {
+  const items = [], wrong = []
+  String(text).split('\n').forEach((line, i) => {
+    if (!line.trim()) return
+    const parts = line.split('|').map(part => part.trim())
+    if (parts.length === 2 && parts.every(part => part && [...part].length <= 140)) items.push({ ar: parts[0], en: parts[1] })
+    else wrong.push(i + 1)
+  })
+  return { items, wrong }
+}
+
+// Of everyone who joined, how many were back k weeks later. Only weeks that are over for the whole group count.
+export function returning(cohorts) {
+  const list = []
+  for (let k = 0; k < cohorts.length; k++) {
+    const old = cohorts.filter(row => row.joined && row.weeks.length > k + 1)
+    const joined = old.reduce((sum, row) => sum + row.joined, 0)
+    if (joined) list.push({ week: k, share: Math.round((old.reduce((sum, row) => sum + row.weeks[k], 0) / joined) * 100) })
+  }
+  return list
+}
+export const hourName = hour => `${hour % 12 || 12} ${hour < 4 ? 'بالليل' : hour < 12 ? 'الصبح' : hour < 17 ? 'الضهر' : 'بالليل'}`
+
+// '2026-12-30T20:00' as a Cairo clock reads it, in unix seconds, wherever the person sitting here is.
+const parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Cairo', dateStyle: 'short', timeStyle: 'short' })
+export const cairoClock = at => parts.format(at * 1000).replace(' ', 'T')
+export function cairoTime(typed) {
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(typed)) return null
+  const wall = Date.parse(`${typed}:00Z`) / 1000
+  if (!Number.isFinite(wall)) return null
+  return [wall - 7200, wall - 10800].find(at => cairoClock(at) === typed) ?? wall - 7200
+}
+
 // Where a notification leads. null is the list of notifications; undefined is something that is not a place in the app.
 export function noticeLink(place, where = '') {
   if (place !== 'page' && place !== 'answer') return place || null
@@ -126,6 +173,8 @@ export function ago(at, now = Date.now()) {
   if (minutes < 60 * 24 * 14) return relative.format(-Math.round(minutes / 1440), 'day')
   return day.format(at * 1000)
 }
+
+export const within = (at, now = Date.now()) => { const minutes = Math.round((at - now / 1000) / 60); return minutes < 1 ? 'دلوقتي' : minutes < 60 ? relative.format(minutes, 'minute') : relative.format(Math.round(minutes / 60), 'hour') }
 
 // A child at risk is read first, whatever arrived after it. Everything else keeps the server's order.
 export const urgentFirst = items => [...items.filter(r => r.reason === 'minor'), ...items.filter(r => r.reason !== 'minor')]

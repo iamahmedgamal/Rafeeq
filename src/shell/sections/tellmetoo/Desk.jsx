@@ -12,12 +12,15 @@ import Answers from './Answers'
 import Numbers from './Numbers'
 import Log from './Log'
 import Notices from './Notices'
+import Questions from './Questions'
+import Held from './Held'
+import Usage from './Usage'
 
 // In the order they are needed: what is happening, who is here, what is wrong, and how the app is set.
 const GROUPS = [
-  ['المتابعة', [['home', 'الرئيسية'], ['daily', 'الأرقام']]],
-  ['المحتوى', [['people', 'الناس'], ['answers', 'المنشور']]],
-  ['الأمان', [['reports', 'البلاغات'], ['bans', 'المحظورين']]],
+  ['المتابعة', [['home', 'الرئيسية'], ['daily', 'الأرقام'], ['usage', 'الاستخدام']]],
+  ['المحتوى', [['people', 'الناس'], ['answers', 'المنشور'], ['questions', 'بنك الأسئلة']]],
+  ['الأمان', [['reports', 'البلاغات'], ['held', 'المراجعة'], ['bans', 'المحظورين']]],
   ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['log', 'السجل']]],
 ]
 const PAGES = GROUPS.flatMap(([, pages]) => pages)
@@ -66,10 +69,10 @@ export default function Desk({ origin, site, getToken, readOnly }) {
   }, [refresh])
 
   const { page } = place
-  const waiting = summary?.reports.open
+  const waiting = { reports: summary?.reports.open, held: summary?.held?.open }
   const nav = useRef(null)
   // On a phone the row of pages is wider than the screen, and the open one can be past its edge.
-  useEffect(() => { nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [page, waiting])
+  useEffect(() => { nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [page, waiting.reports, waiting.held])
   const shared = { desk, readOnly }
   const findUser = handle => go('people', { find: handle })
   return (
@@ -81,7 +84,7 @@ export default function Desk({ origin, site, getToken, readOnly }) {
               <span aria-hidden="true">{group}</span>
               {pages.map(([id, label]) => (
                 <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
-                  {label}{id === 'reports' && waiting > 0 && <em aria-label={`${count(waiting)} مستنية قرار`}>{count(waiting)}</em>}
+                  {label}{waiting[id] > 0 && <em aria-label={`${count(waiting[id])} مستنية قرار`}>{count(waiting[id])}</em>}
                 </button>
               ))}
             </div>
@@ -96,6 +99,9 @@ export default function Desk({ origin, site, getToken, readOnly }) {
           {page === 'people' && <People {...shared} origin={site} key={place.find} start={place.find} open={place.id} tab={place.tab} setOpen={id => go('people', { id, find: place.find })} setTab={tab => go('people', { id: place.id, tab, find: place.find })} onNotify={handle => go('notices', { find: handle })} onChanged={refresh} />}
           {page === 'answers' && <Answers {...shared} onOpen={id => go('people', { id })} />}
           {page === 'reports' && <Reports {...shared} origin={site} summary={summary} onClosed={refresh} onUser={findUser} />}
+          {page === 'held' && <Held {...shared} onOpen={id => go('people', { id })} onChanged={refresh} />}
+          {page === 'questions' && <Questions {...shared} />}
+          {page === 'usage' && <Usage desk={desk} />}
           {page === 'bans' && <Bans {...shared} onUser={findUser} onOpen={id => go('people', { id })} />}
           {page === 'notices' && <Notices {...shared} key={place.find} start={place.find} onOpen={id => go('people', { id })} />}
           {page === 'controls' && <Controls {...shared} />}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useAction, usePaged } from './hooks'
 import { Confirm, Empty, Face, Marks, Name, Paged, Panel, Problem, Tabs } from './parts'
-import { ago, count, noticeLink, percent } from './words'
+import { ago, cairoClock, cairoTime, count, noticeLink, percent, when } from './words'
 
 const PLACES = [['', 'صفحة الإشعارات'], ['/explore', 'Explore'], ['/settings', 'الإعدادات'], ['page', 'صفحة حد'], ['answer', 'رد منشور']]
 const ASKS = { page: ['لينك الصفحة', 'mona.s'], answer: ['لينك الرد', 'tellmetoo.pages.dev/a/120'] }
@@ -41,14 +41,18 @@ function Compose({ desk, readOnly, start, onSent }) {
   const [to, setTo] = useState(start ? 'one' : 'all')
   const [user, setUser] = useState(null)
   const [form, setForm] = useState(BLANK)
+  const [later, setLater] = useState(false)
+  const [typed, setTyped] = useState(() => cairoClock(Math.ceil(Date.now() / 36e5) * 3600 + 3600))
   const { busy, error, run } = useAction()
   const set = key => event => setForm(old => ({ ...old, [key]: event.target.value }))
   const title = form.title.trim()
   const text = form.text.trim()
   const link = noticeLink(form.place, form.where)
-  const ready = title && text && link !== undefined && (to === 'all' || user)
+  const at = later ? cairoTime(typed) : null
+  const early = later && !(at > Date.now() / 1000)
+  const ready = !early && title && text && link !== undefined && (to === 'all' || user)
   const send = async () => {
-    const sent = await run(() => desk.notify({ uid: to === 'all' ? null : user.id, title, text, link }), 'الإشعار اتبعت')
+    const sent = await run(() => desk.notify({ uid: to === 'all' ? null : user.id, title, text, link, ...(later ? { at } : {}) }), later ? 'الإشعار اتجدول' : 'الإشعار اتبعت')
     if (sent) { setForm(BLANK); onSent() }
   }
   return (
@@ -61,8 +65,11 @@ function Compose({ desk, readOnly, start, onSent }) {
         <label>لما يدوس عليه يفتح<select value={form.place} onChange={event => setForm(old => ({ ...old, place: event.target.value, where: '' }))}>{PLACES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
         {ASKS[form.place] && <label>{ASKS[form.place][0]}<input dir="ltr" spellCheck={false} placeholder={ASKS[form.place][1]} value={form.where} onChange={set('where')} /></label>}
         {form.where.trim() && link === undefined && <p className="tmt-wide tmt-red">اللينك ده مش بتاع {form.place === 'page' ? 'صفحة' : 'رد'} على TellMeToo.</p>}
+        <div className="tmt-wide"><Tabs label="إمتى" tabs={[[false, 'دلوقتي'], [true, 'في ميعاد']]} value={later} onChange={setLater} /></div>
+        {later && <label>الميعاد، بتوقيت القاهرة<input type="datetime-local" dir="ltr" min={cairoClock(Date.now() / 1000)} max={cairoClock(Date.now() / 1000 + 60 * 86400)} value={typed} onChange={event => setTyped(event.target.value)} /></label>}
+        {early && <p className="tmt-wide tmt-red">الميعاد ده عدّى.</p>}
         <div className="tmt-actions tmt-wide">
-          <Confirm key={`${to}${user?.id}${title}${text}${link}`} danger label={to === 'all' ? 'ابعت لكل الناس' : 'ابعت الإشعار'} yes="أيوه، ابعت" warn={to === 'all' ? 'هيوصل لكل الحسابات الشغالة. اقرا المعاينة مرة أخيرة قبل ما تبعت.' : `هيوصل لـ ${user?.name} بس.`} disabled={busy || readOnly || !ready} onYes={send} />
+          <Confirm key={`${to}${user?.id}${title}${text}${link}${at}`} danger label={later ? 'جدوله' : to === 'all' ? 'ابعت لكل الناس' : 'ابعت الإشعار'} yes={later ? 'أيوه، جدوله' : 'أيوه، ابعت'} warn={`${later ? `يوم ${when(at)} ` : ''}هيوصل ${to === 'all' ? 'لكل الحسابات الشغالة. اقرا المعاينة مرة أخيرة.' : `لـ ${user?.name} بس.`}`} disabled={busy || readOnly || !ready} onYes={send} />
         </div>
         <Problem>{error}</Problem>
       </form>
@@ -100,14 +107,35 @@ function Sent({ item, desk, readOnly, onOpen, onGone }) {
   )
 }
 
+function Planned({ item, desk, readOnly, onOpen, onGone }) {
+  const { busy, error, run } = useAction()
+  return (
+    <li>
+      <p><b dir="auto">{item.title}</b></p>
+      <p dir="auto">{item.text}</p>
+      <footer>
+        <b>{when(item.at)}</b>
+        {item.to ? <button type="button" className="tmt-plain" onClick={() => onOpen(item.to.id)}>لـ {item.to.name}</button> : <span>لكل الناس</span>}
+        {item.link && <bdi dir="ltr">{item.link}</bdi>}
+        <Confirm plain label="الغيه" warn="مش هيتبعت لحد." disabled={busy || readOnly} onYes={async () => { if (await run(() => desk.unplan(item.id), 'الإشعار اتلغى')) onGone() }} />
+      </footer>
+      <Problem>{error}</Problem>
+    </li>
+  )
+}
+
 export default function Notices({ desk, readOnly, start = '', onOpen }) {
-  const list = usePaged(useCallback(cursor => desk.notices(cursor), [desk]))
+  const [planned, setPlanned] = useState([])
+  const list = usePaged(useCallback(async cursor => { const page = await desk.notices(cursor); if (page.planned) setPlanned(page.planned); return page }, [desk]))
   return (
     <>
       <p className="tmt-soft">بيظهر في صفحة الإشعارات جوه التطبيق والموقع على طول، وعلى موبايلات أندرويد في خلال ربع ساعة تقريبًا، للي مشغّل الإشعارات.</p>
       <div className="tmt-board tmt-notices">
         <Compose desk={desk} readOnly={readOnly} start={start} onSent={list.reload} />
+        <div className="tmt-stack">
+        {planned.length > 0 && <Panel title="مستني ميعاده"><ul className="tmt-notes">{planned.map(item => <Planned key={item.id} item={item} desk={desk} readOnly={readOnly} onOpen={onOpen} onGone={list.reload} />)}</ul></Panel>}
         <Panel title="اللي اتبعت"><Paged list={list} empty="لسه ما بعتش إشعارات."><ul className="tmt-notes">{list.items?.map(item => <Sent key={item.id} item={item} desk={desk} readOnly={readOnly} onOpen={onOpen} onGone={list.reload} />)}</ul></Paged></Panel>
+        </div>
       </div>
     </>
   )

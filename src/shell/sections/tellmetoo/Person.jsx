@@ -7,9 +7,9 @@ import { Report } from './Reports'
 import { PLUS_DAYS, STOP_DAYS, THEMES, ago, count, country, percent, plusEnd, version, when } from './words'
 
 function Edit({ user, desk, readOnly, onSaved }) {
-  const [form, setForm] = useState({ handle: user.handle, name: user.name, prompt: user.prompt, bio: user.bio, paused: user.paused })
+  const [form, setForm] = useState({ handle: user.handle, name: user.name, prompt: user.prompt, bio: user.bio, paused: user.paused, namedOnly: !!user.namedOnly })
   const { busy, error, run } = useAction()
-  const changes = Object.fromEntries(Object.entries(form).filter(([key, value]) => value !== user[key]))
+  const changes = Object.fromEntries(Object.entries(form).filter(([key, value]) => value !== (key === 'namedOnly' ? !!user[key] : user[key])))
   const dirty = Object.keys(changes).length > 0
   const set = key => event => setForm(old => ({ ...old, [key]: event.target.value }))
 
@@ -25,6 +25,7 @@ function Edit({ user, desk, readOnly, onSaved }) {
       <label className="tmt-wide">السؤال اللي على الصفحة<input dir="auto" value={form.prompt} maxLength={100} onChange={set('prompt')} /></label>
       <label className="tmt-wide">النبذة<textarea dir="auto" rows={2} value={form.bio} maxLength={160} onChange={set('bio')} /></label>
       <label className="tmt-check tmt-wide"><input type="checkbox" checked={form.paused} onChange={event => setForm(old => ({ ...old, paused: event.target.checked }))} /> الصفحة مش بتستقبل رسايل دلوقتي</label>
+      <label className="tmt-check tmt-wide"><input type="checkbox" checked={form.namedOnly} onChange={event => setForm(old => ({ ...old, namedOnly: event.target.checked }))} /> يستقبل من ناس بأساميها بس، من غير مجهولين</label>
       {form.handle !== user.handle && <p className="tmt-wide">لينكه القديم هيبطل يشتغل، حتى اللي حطه في الستوري.</p>}
       <button className="tmt-solid" disabled={busy || readOnly || !dirty}>{busy ? 'ثانية…' : 'احفظ التعديل'}</button>
       <Problem>{error}</Problem>
@@ -52,6 +53,33 @@ function Badges({ user, desk, readOnly, onSaved }) {
         <button type="button" className="tmt-line" disabled={off} onClick={() => change({ plusUntil: plusEnd(user.plusUntil, days) }, plus ? 'المدة زادت' : 'بقى معاه Plus')}>{plus ? 'زوّد المدة' : 'اديله Plus'}</button>
         {plus && <Confirm label="شيل Plus" warn="هيخسر المدة اللي فاضلة كلها." disabled={off} onYes={() => change({ plusUntil: null }, 'Plus اتشال')} />}
       </div>
+      <Problem>{error}</Problem>
+    </>
+  )
+}
+
+const FILLED = { staff: 'من الإدارة', ad: 'بإعلان', freeze: 'بـPlus', gift: 'من دعوة' }
+function Streak({ user, desk, readOnly, onSaved }) {
+  const { days, today, gap, freezes, filled } = user.streak
+  const [typed, setTyped] = useState(String(days))
+  const { busy, error, run } = useAction()
+  const off = busy || readOnly
+  const next = Number(typed)
+  const wrong = typed.trim() === '' || !Number.isInteger(next) || next < 0 || next > 1000
+  const change = async (what, done) => { const saved = await run(() => desk.setStreak(user.id, what), done); if (saved) onSaved(saved) }
+  const kept = Object.entries(filled).filter(([, n]) => n > 0)
+  return (
+    <>
+      <p className="tmt-total"><b>{count(days)}</b> يوم ورا بعض. {today ? 'رد النهارده.' : 'لسه ما ردش النهارده.'}</p>
+      <p className="tmt-soft">معاه {count(freezes)} يوم حماية.{kept.length > 0 && ` أيام اتعوّضت: ${kept.map(([how, n]) => `${count(n)} ${FILLED[how] || how}`).join('، ')}.`}</p>
+      {gap && <p className="tmt-gap">قبلها كان عنده {count(gap.was)} يوم، وفوّت {count(gap.days)}.</p>}
+      <div className="tmt-actions">
+        {gap && <Confirm label="رجّعله اللي ضاع" warn={`الأيام اللي فوّتها هتتحسب، والستريك هيبقى ${count(gap.was + gap.days + days)}.`} disabled={off} onYes={() => change({ restore: true }, 'الستريك رجع')} />}
+      </div>
+      <form className="tmt-actions tmt-gap" onSubmit={event => { event.preventDefault(); change({ days: next }, 'الستريك اتغيّر') }}>
+        <label>خلّيه <input className="tmt-tiny" type="number" inputMode="numeric" min={0} max={1000} value={typed} disabled={readOnly} onChange={event => setTyped(event.target.value)} /> يوم</label>
+        <button className="tmt-line" disabled={off || wrong || next === days}>احفظ</button>
+      </form>
       <Problem>{error}</Problem>
     </>
   )
@@ -199,6 +227,8 @@ function Summary({ user, desk, readOnly, onChanged, setTab }) {
     ['آخر ظهور', user.seen ? ago(user.seen) : 'من قبل ما نبدأ نعدّ'],
     ['آخر رسالة وصلته', m.last ? ago(m.last) : 'لسه'],
     ['آخر رد', m.lastReply ? ago(m.lastReply) : 'لسه'],
+    ...(user.streak ? [['الستريك', `${count(user.streak.days)} يوم`]] : []),
+    ...(user.namedOnly ? [['بيستقبل', 'من ناس بأساميها بس']] : []),
     ['لون الصفحة', THEMES[user.theme]?.[0] || user.theme],
     ['ما اتقرتش', count(m.unread)],
     ['في المتفلتر', count(m.filtered)],
@@ -339,9 +369,10 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
         )}
         {at === 'manage' && (
           <div className="tmt-board">
-            <Panel title="البيانات"><Edit key={`${user.handle}|${user.name}|${user.prompt}|${user.bio}|${user.paused}`} {...shared} onSaved={saved} /></Panel>
+            <Panel title="البيانات"><Edit key={`${user.handle}|${user.name}|${user.prompt}|${user.bio}|${user.paused}|${user.namedOnly}`} {...shared} onSaved={saved} /></Panel>
             <Panel title="التوثيق وPlus"><Badges {...shared} onSaved={saved} /></Panel>
-            <Panel title="Explore"><Explore {...shared} onSaved={saved} /></Panel>
+            {user.streak && <Panel title="الستريك"><Streak key={`${user.streak.days}|${user.streak.gap?.days}`} {...shared} onSaved={saved} /></Panel>}
+            <Panel wide={Boolean(user.streak)} title="Explore"><Explore {...shared} onSaved={saved} /></Panel>
             <Panel title="حذف">
               <div className="tmt-actions">
                 {user.avatar && <Confirm label="شيل صورته" warn="الصورة هتتمسح، ويقدر يحط غيرها." disabled={busy || readOnly} onYes={() => change({ avatar: null }, 'الصورة اتشالت')} />}

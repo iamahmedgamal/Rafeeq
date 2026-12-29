@@ -183,6 +183,20 @@
 .tmt-phone p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 .tmt-notes li[data-gone]>p{color:var(--soft);text-decoration:line-through}
 
+/* Questions, review, usage */
+.tmt-split{align-items:start}
+.tmt-gap-end{margin-bottom:6px}
+.tmt-en{color:var(--soft);text-align:left}
+.tmt-notes li[data-off]>p{opacity:.55}
+.tmt .tmt-tiny{width:92px;text-align:center}
+.tmt label:has(>.tmt-tiny){display:flex;align-items:center;gap:8px}
+.tmt-voice{display:block;width:100%;max-width:340px;height:40px;margin:10px 0}
+.tmt-held{display:grid;gap:14px;max-width:860px}
+.tmt-held .tmt-by-line{margin:0}
+.tmt-held .tmt-text{margin-block:12px 10px}
+.tmt-halves>:nth-child(n){grid-column:span 6}
+.tmt-pairs small{display:inline-block;min-width:3em;font-size:13.5px;font-weight:400;color:var(--soft);text-align:end}
+
 /* Reports: the queue on one side, the case on the other */
 .tmt-desk{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:18px;align-items:start}
 .tmt-queue{padding:0!important;overflow:auto;max-height:calc(100vh - 60px)}
