@@ -148,7 +148,9 @@ jobs:
               // go into the log: a choice without them is a choice nobody can check (main, 29 Dec 2026).
               const { chooseDay, describeDayChoice } = await import(process.cwd() + '/scripts/readPlan.mjs')
               travel = chooseDay({ tomorrow, today: pass, published })
-              console.log('::notice::day choice ' + JSON.stringify(describeDayChoice({ tomorrow, today: pass, published, chosen: travel })))
+              // stderr, not stdout: everything this block prints to stdout is captured into $GITHUB_OUTPUT, and a
+              // `::notice::` line there is an invalid output, not a notice (29 Dec 2026: the run died on it).
+              console.error('day choice ' + JSON.stringify(describeDayChoice({ tomorrow, today: pass, published, chosen: travel })))
             }
             console.log('travel=' + travel)
             console.log('pass=' + pass)

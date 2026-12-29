@@ -99,3 +99,13 @@ test('a named day wins, and the choice is made before the resume step reads it',
   assert.match(step, /describeDayChoice/, 'and the numbers it was chosen on go into the log')
   assert.ok(at < workflow.indexOf('- name: Resume from the last checkpoint'), 'chosen before the resume step looks it up')
 })
+
+// 29 Dec 2026: the day choice printed a `::notice::` line to stdout, the step captures stdout into $GITHUB_OUTPUT, and
+// the run died on "Invalid format" before it read anything. A notice belongs on stderr, where the log sees it and the
+// output file does not.
+test('the day choice is logged on stderr, not into the outputs file', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
+  const step = workflow.slice(workflow.indexOf('- name: Which day this run is for'), workflow.indexOf('- name: Resume from the last checkpoint'))
+  assert.doesNotMatch(step, /console\.log\('::notice::day choice/, 'a notice on stdout is an invalid output')
+  assert.match(step, /console\.error\('day choice '/)
+})
