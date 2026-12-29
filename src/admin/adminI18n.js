@@ -71,6 +71,7 @@ export const ADMIN_EN = {
   // that mixed a share of the loaded rows with a whole-collection counter.
   'فتحوا على آخر إصدار منشور': 'Opened on the latest published release',
   '{n} من {total}': '{n} of {total}',
+  'الأرقام دي بتتعد إزاي؟': 'How are these counted?',
   'الأرقام دي بتعد حاجات مختلفة: {all} سجل جهاز — كل تثبيت أو إعادة تثبيت بيسيب سجل جديد — منهم {native} تثبيت شغّال دلوقتي، و{withVer} سجل فيه رقم إصدار مقروء. الفرق بين السجلات واللي برقم إصدار {gap} سجل من غير رقم إصدار مقروء.': 'These numbers count different things: {all} device records - every install or reinstall leaves a new record - of which {native} are running now, and {withVer} records carry a readable version. The difference between the records and the ones with a version is {gap} records with no readable version.',
   '{provider} — من الصفوف المحمّلة ({loaded} صف): {rows}{share}{more}': '{provider} - of the loaded rows ({loaded} rows): {rows}{share}{more}',
   ' · {share}% من المحمّل': ' · {share}% of the loaded rows',
