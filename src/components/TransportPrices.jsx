@@ -176,6 +176,11 @@ export default function TransportPrices({kind}){
           instead of falling over on a missing file. */}
       {/* The refresh can stop without an error: a missed dispatch, a dead scheduler. A file that is more than a day old
           must say so on the screen instead of showing yesterday's numbers as today's (Ahmed, 23 Dec 2026). */}
+      {/* What day these prices are for, said plainly. The index carries `dataThrough` (the newest day it serves) and
+          `todayCairo` (the day it is in Cairo), so the screen compares two strings instead of running its own clock.
+          When they differ the screen says the date it is serving and that there is nothing for today - it never shows a
+          past day as today (main, 29 Dec 2026: «أسعار {التاريخ} … مش «النهاردة» على بيانات أمبارح»). */}
+      {index&&index.meta?.dataThrough&&index.meta?.todayCairo&&index.meta.dataThrough<index.meta.todayCairo&&<p role="status" data-testid="transport-data-through" className="mt-2 rounded-xl bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{ts('الأسعار دي ليوم {date} — مفيش قراية لليوم لسه. مكتوب التاريخ عشان ماتحسبهاش أسعار النهاردة.',{date:arDate(index.meta.dataThrough)})}</p>}
       {readIsStale(index)&&<p role="status" data-testid="transport-stale-read" className="mt-2 rounded-xl bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{ts('آخر قراية للأسعار دي كانت قبل {hours} ساعة، فالأرقام مش النهاردة. راجعها قبل ما تعتمد عليها.',{hours:Math.floor(readAgeHours(index)||0)})}</p>}
       {rowsErr&&dates&&dates.travelDate&&<p role="status" className="mt-2 text-amber-800 dark:text-amber-200">{ts('داتا يوم {date} مش متاحة دلوقتي — جرّب يوم تاني من «يوم السفر».',{date:arDate(dates.travelDate)})}</p>}
     {!index&&!err&&<p role="status" className="mt-2 text-slate-500">{ts('جاري التحميل…')}</p>}
