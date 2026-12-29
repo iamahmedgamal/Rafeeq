@@ -475,10 +475,10 @@ jobs:
             # The committed test fixture is generated from the index and travels in the same commit, so nobody has to
             # run a generator to make the tests pass on a fresh clone (25 Dec 2026).
             node scripts/gen-transport-set-dates.mjs
-            paths="public/data/transport-prices.index.json public/data/transportPrices src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json"
+            paths="public/data/transport-prices.index.json public/data/transportPrices public/data/transport-read-state.json src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json"
             message="transport: the daily snapshot, read $(date -u +%Y-%m-%d)"
           else
-            paths="public/data/transport-prices.index.json public/data/transportPrices"
+            paths="public/data/transport-prices.index.json public/data/transportPrices public/data/transport-read-state.json"
             message="transport: the read of $(date -u +%Y-%m-%d), kept after the gate refused the day"
           fi
           # Built on top of the branch, and only the data paths: a force-push of this run's whole tree carries main's

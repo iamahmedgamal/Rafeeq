@@ -78,6 +78,9 @@ jobs:
           import { appendFileSync, readFileSync } from "node:fs";
           const FORCE = process.env.FORCE === "true";
           const INDEX = "https://rafeeq-eg.pages.dev/data/transport-prices.index.json";
+          // The attempt counts live in their own file, not in the index: the index only reaches main when the gate
+          // passes, and the gate refusing is exactly the case the counter exists for.
+          const STATE = "https://rafeeq-eg.pages.dev/data/transport-read-state.json";
           // How far ahead the queue reaches, and why it is 3: measured on 28 December 2026, both operators answer
           // past D+5 with real dated trips (Go Bus 26 trips for 2027-01-02, High Jet 2), so a read for D+2 is not a
           // ninety-minute walk into an empty day. Three days is the buffer: the machine can be off for two days and
@@ -106,7 +109,13 @@ jobs:
           const checkpointIdx = (() => { try { return JSON.parse(readFileSync("/tmp/checkpoint-index.json", "utf8")); } catch { return null; } })();
           // The later of the two records, and a streak older than the window counts as zero - the cap stops a loop,
           // it does not write a day off (scripts/readAttempts.mjs).
-          const attemptsForDay = (day) => attemptsFor(day, { published: idx, checkpoint: checkpointIdx });
+          const attemptsForDay = (day) => attemptsFor(day, { published: idx, checkpoint: checkpointIdx, state: readState });
+          let readState = null;
+          try {
+            const rs = await fetch(STATE + "?t=" + Date.now(), { headers: { "cache-control": "no-cache" } });
+            if (rs.ok) readState = await rs.json();
+          } catch { readState = null; }
+
           let idx = null;
           try {
             const r = await fetch(INDEX + "?t=" + Date.now(), { headers: { "cache-control": "no-cache" } });

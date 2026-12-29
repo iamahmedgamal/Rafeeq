@@ -16,6 +16,7 @@
 //
 // Run: node scripts/mark-missed-days.mjs [--file public/data/transport-prices.index.json] [--write]
 import fs from 'node:fs'
+import { readState, writeState, STATE_PATH } from './transportStateFile.mjs'
 import { cairoTomorrow } from './transport-date.mjs'
 
 const arg = (name, fallback) => {
@@ -60,10 +61,25 @@ for (let day = floor; day < today; day = addDays(day, 1)) {
 const next = [...missed].filter((d) => d >= floor).sort()
 const changed = added.length > 0 || !Array.isArray(meta.missedDays) || JSON.stringify(next) !== JSON.stringify(meta.missedDays) || meta.firstPublishedDay !== firstPublishedDay
 
+// The newest day the published index actually serves, and the day it is in Cairo. A surface compares the two and
+// says "prices for 28 December" instead of presenting a past day as today. Both live in the index because the app
+// already loads it, and the same two go to the state file for the clocks (automation agent, 29 Dec 2026).
+meta.dataThrough = served[served.length - 1] || ''
+meta.todayCairo = today
+
 if (changed) {
   meta.firstPublishedDay = firstPublishedDay
   meta.missedDays = next
-  if (write) fs.writeFileSync(file, JSON.stringify(index, null, 1) + '\n')
+}
+
+if (write) {
+  fs.writeFileSync(file, JSON.stringify(index, null, 1) + '\n')
+  // Always, changed or not: dataThrough moves every day, and the state file is how a surface knows the day is behind.
+  const state = readState(STATE_PATH)
+  state.missedDays = next
+  state.dataThrough = meta.dataThrough
+  state.todayCairo = today
+  writeState(state, STATE_PATH)
 }
 
 console.log(JSON.stringify({ file, today, firstPublishedDay, servedDays: served.length, added, missedDays: next.length, changed, written: changed && write }))

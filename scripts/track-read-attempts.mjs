@@ -14,8 +14,11 @@
 //
 // Run: node scripts/track-read-attempts.mjs --day 2026-12-29 [--write]
 import fs from 'node:fs'
+import { readState, writeState, STATE_PATH } from './transportStateFile.mjs'
 
 export const MAX_ATTEMPTS = 3
+
+const cairoToday = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(name)
@@ -23,6 +26,7 @@ const arg = (name, fallback) => {
 }
 const file = arg('--file', 'public/data/transport-prices.index.json')
 const write = process.argv.includes('--write')
+const stateFile = arg('--state-file', STATE_PATH)
 const keep = Number(arg('--keep', 14))
 // What the train read did this run: `merged`, `missing` or empty when the run never asked for trains (a buses-only or
 // an operator-filtered repair). Recorded beside the bus count so a day cannot be called whole while one half never ran.
@@ -83,6 +87,17 @@ kept[day] = next
 meta.readAttempts = kept
 
 if (write) fs.writeFileSync(file, JSON.stringify(index, null, 1) + '\n')
+
+// The same entry goes to the state file, which is committed on main whether the gate passed or refused the day.
+// Without this the counter only ever reached `transport-data`, and the clock - which reads what main serves - never
+// saw an attempt at all (automation agent, 29 Dec 2026: `readAttempts` was empty in the published index after twenty
+// refused runs).
+if (write) {
+  const state = readState(stateFile)
+  state.days = { ...state.days, [day]: next }
+  state.todayCairo = cairoToday()
+  writeState(state, stateFile)
+}
 
 console.log(JSON.stringify({
   day,

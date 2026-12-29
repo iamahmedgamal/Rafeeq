@@ -25,7 +25,9 @@ test('a day that keeps failing is accepted short after three attempts instead of
   // carries meta.readAttempts and a count read from there is always zero: the cap could not fire. The rule the test
   // is about is unchanged - three attempts, then the day is accepted short, and a day that never published stays red.
   assert.match(clock, /const \{ MAX_ATTEMPTS, attemptsFor \} = await import\(process\.cwd\(\) \+ "\/scripts\/readAttempts\.mjs"\)/)
-  assert.match(clock, /const attemptsForDay = \(day\) => attemptsFor\(day, \{ published: idx, checkpoint: checkpointIdx \}\)/)
+  // The state file joined the two indexes as a source on 29 Dec 2026: the counter has to survive a refused publish,
+  // and the published index is exactly what a refused publish never reaches (automation agent).
+  assert.match(clock, /const attemptsForDay = \(day\) => attemptsFor\(day, \{ published: idx, checkpoint: checkpointIdx, state: readState \}\)/)
   assert.match(clock, /if \(tried >= MAX_ATTEMPTS\) \{ acceptedShort\.push/)
   assert.match(clock, /never published after the cap/, 'a day that never published stays red, it is not accepted short')
 })

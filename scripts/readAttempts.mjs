@@ -13,6 +13,11 @@
 export const MAX_ATTEMPTS = 3;
 export const ATTEMPT_WINDOW_HOURS = 6;
 
+export function stateRecord(day, state) {
+  const record = state?.days?.[day];
+  return record && typeof record === "object" ? record : null;
+}
+
 export function attemptRecord(day, index) {
   const meta = index?.meta?.readAttempts;
   if (!meta || typeof meta !== "object" || Array.isArray(meta)) return null;
@@ -20,8 +25,11 @@ export function attemptRecord(day, index) {
   return record && typeof record === "object" ? record : null;
 }
 
-export function attemptsFor(day, { published = null, checkpoint = null, now = Date.now(), windowHours = ATTEMPT_WINDOW_HOURS } = {}) {
-  const records = [attemptRecord(day, published), attemptRecord(day, checkpoint)].filter(Boolean);
+export function attemptsFor(day, { published = null, checkpoint = null, state = null, now = Date.now(), windowHours = ATTEMPT_WINDOW_HOURS } = {}) {
+  // Three places the count can live: the published index, the checkpoint's index, and the state file that is committed
+  // on main whether the gate passed or refused. The state file is the one that survives a refusal, which is the only
+  // case the counter exists for (automation agent, 29 Dec 2026).
+  const records = [attemptRecord(day, published), attemptRecord(day, checkpoint), stateRecord(day, state)].filter(Boolean);
   if (!records.length) return 0;
 
   // The later record is the one that knows about the most recent attempt; the other may be a stale copy.
