@@ -52,3 +52,21 @@ test('a day with no prior count starts at one when nothing refused', () => {
   const after = run(indexWith({}, null))
   assert.equal(after.attempts, 1)
 })
+
+// 29 Dec 2026 (main): the day's record carried 44 present, 103 baseline, missingCount 48 and 40 names. The list was cut
+// to 40 and the count was not, and nothing said how many present origins the baseline does not know. One set produces
+// all of them now, so the numbers cannot disagree with each other.
+test('the count, the names and the present figure come from one set and cannot contradict each other', () => {
+  const origins = Array.from({ length: 103 }, (_, i) => `origin-${i + 1}`)
+  const presentOrigins = origins.slice(0, 55).map((origin) => ({ origin })).concat([{ origin: 'اسم جديد مش في الأساس' }])
+  const doc = {
+    buses: { dates: [DAY], total: 307, sets: { [DAY]: { rows: 307, complete: false, origins: presentOrigins } } },
+    meta: { busesBaseline: { origins }, sets: { busesByDate: { [DAY]: { rows: 307, complete: false, origins: presentOrigins } } } },
+  }
+  const after = run(doc)
+  assert.equal(after.missingCount, after.missing.length, 'the count IS the length of the list')
+  assert.equal(after.missingCount, 48, 'and it is the baseline minus what came back')
+  assert.equal(after.presentInBaseline + after.missingCount, after.baselineSize, 'present + missing = baseline, by construction')
+  assert.equal(after.presentCount, 56, 'the present figure counts what the day holds, including a name the baseline does not know')
+  assert.deepEqual(after.missing.slice(0, 2), ['origin-56', 'origin-57'], 'and the names are the ones actually missing')
+})

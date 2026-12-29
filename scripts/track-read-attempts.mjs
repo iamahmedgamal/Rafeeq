@@ -71,8 +71,15 @@ const next = {
   ...(refused ? { lastRefusal: refusedBy[0] } : {}),
   lastAt: new Date().toISOString(),
   baselineSize,
-  missing: missing.slice(0, 40),
+  // 29 Dec 2026 (main): the record carried three numbers that disagreed - 44 present, 103 baseline, missingCount 48 and
+  // 40 names - because the list was cut to 40 and the count was not, and nothing said how many present origins the
+  // baseline does not know. One set now produces all of them: `missing` IS the list, `missingCount` IS its length, and
+  // `presentInBaseline + missingCount = baselineSize` by construction. A sentence cannot contradict its own numbers
+  // when they come from the same set.
+  missing,
   missingCount: missing.length,
+  presentInBaseline: baseline.length - missing.length,
+  presentCount: present.size,
   // The day is whole only when both halves finished: a bus day read end to end with no train set is not complete.
   complete: record?.complete === true && trainsState !== 'missing',
   rows: Number(record?.rows ?? record?.total ?? 0),
