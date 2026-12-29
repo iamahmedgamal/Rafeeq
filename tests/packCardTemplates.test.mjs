@@ -13,7 +13,6 @@ import { PACK_CLASSES } from '../src/utils/packManifest.js'
 import { PACK_DOCUMENT_KINDS, storedCopyIsEnough } from '../src/utils/packDocuments.js'
 import { PACK_DOCUMENTS, renderPacks } from '../server/_packs.js'
 import { publicCardsStudio, STARTER_CARDS } from '../src/utils/cardsStudio.js'
-import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
 
 const good = () => ({ schemaVersion: 1, templates: STARTER_CARDS.slice(0, 2).map(card => ({ ...card })) })
 
@@ -31,7 +30,9 @@ test('the reader validator is the publication normalizer, so junk cannot land on
     { schemaVersion: 1, templates: [{}] },
     { schemaVersion: 1, templates: [{ ...STARTER_CARDS[0], id: 'BAD ID' }] },
     { schemaVersion: 1, templates: [STARTER_CARDS[0], STARTER_CARDS[0]] },
-    { schemaVersion: 1, templates: [{ ...STARTER_CARDS[0], id: DAILY_CARD_DECK[0].id }] }
+    // 29 Dec 2026: the deck-id refusal was dropped by owner decision («شرط «id مش من ids المحمّل» بيتشال خالص من الاتنين»),
+    // so junk here is a colour the app cannot draw.
+    { schemaVersion: 1, templates: [{ ...STARTER_CARDS[0], palette: 'gold' }] }
   ]
   for (const value of junk) assert.equal(publicCardsStudio(value), null, `refused: ${JSON.stringify(value).slice(0, 80)}`)
   const source = readFileSync(new URL('../src/utils/packDocuments.js', import.meta.url), 'utf8')

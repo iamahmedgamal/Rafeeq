@@ -1,7 +1,6 @@
 import { isValidHttpsUrl } from './dataValidation.js'
 import { toLatinDigits } from './fees.js'
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
-import { DAILY_CARD_DECK } from '../data/dailyCardDeck.js'
 import { normalizeDailyCards } from './dailyCards.js'
 import { APP_CARD_KINDS, APP_CARD_PALETTES, APP_BANK_MIN_DAYS, APP_CARD_LIMIT, appCardKindOk, appCardPaletteOk } from './appCardContract.js'
 
@@ -52,15 +51,10 @@ export const STARTER_CARDS = [
 // المستند يتقفل؛ بعد كده الحد الفعلي هو حد مستند فايرستور نفسه (1 ميجابايت)، واختبار السعة بيقيس الحجم.
 // One number, from src/utils/appCardContract.js: the cap is part of the app's contract, not a local taste.
 export const CARD_TEMPLATE_LIMIT=APP_CARD_LIMIT
-// The bundled deck is frozen in the APK and merged at render time; it is never the published document. The ceiling
-// alone used to keep it out (129 cards against a 20-card cap), and raising the cap took that away, so the deck's own
-// ids are refused here instead: a published document may not carry a single one of them.
-const DECK_IDS=new Set(DAILY_CARD_DECK.map(card=>card.id))
-// A year bank is not a copy of the frozen deck, it is the deck's successor: 19 of its rows are the same verses with the
-// same id, the same text and the same source as the bundled ones (measured 29 Dec 2026: 19/19 identical on both). The
-// rule below exists to stop the deck being shipped inside a published document, so it keeps refusing any smaller
-// document that carries a deck id, and lets a full bank through. The same number the card reader uses to decide a
-// document can carry a year (src/utils/dailyCards.js BANK_MIN_DAYS); a test pins the two together.
+// 29 Dec 2026 (main): the rule that refused the bundled deck's own ids is gone from both sides. The app's reader dropped
+// it (the bank carries 19 of them), and with it in place the only validator-legal bank was 350 rows - below the 365 the
+// reader needs - so the bank could never take over. The deck's ids are ordinary ids again: the library dedupes against
+// the deck, and those 19 rows are the same verses, same text, same source (measured 19/19).
 export const BANK_MIN_DAYS=APP_BANK_MIN_DAYS
 export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
 
@@ -86,9 +80,6 @@ export function cardsStudioProblem(raw) {
   if (raw?.schemaVersion!==1) return 'بطاقات رفيق لازم تكون schemaVersion = 1.'
   if (!Array.isArray(raw.templates)) return 'حقل templates في بطاقات رفيق لازم يكون مصفوفة.'
   if (raw.templates.length>CARD_TEMPLATE_LIMIT) return `عدد البطاقات ${raw.templates.length} أكتر من الحد ${CARD_TEMPLATE_LIMIT}.`
-  const isYearBank=raw.templates.length>=BANK_MIN_DAYS
-  const deckHit=raw.templates.find(template=>DECK_IDS.has(String(template?.id||'')))
-  if (!isYearBank&&deckHit) return `البطاقة «${deckHit.id}» من الديك المحمّل، ومستند أصغر من ${BANK_MIN_DAYS} بطاقة مايحملش id منها.`
   const ids=new Set()
   for (const [index, template] of raw.templates.entries()) {
     const id=text(template?.id,40)

@@ -145,9 +145,11 @@ test('the daily reminder routes to the same card the screen shows', () => {
 })
 
 test('the deck stays bundled and never becomes the published cardTemplates document', () => {
-  // The deck is frozen in the APK and merged at render time, never published as templates. The 20-card ceiling used to
-  // keep it out by size; the ceiling is 200 now, so src/utils/cardsStudio.js refuses the deck's own ids instead.
-  assert.equal(cardsStudio({ schemaVersion: 1, templates: DAILY_CARD_DECK }), null, 'the deck is not a publishable document')
+  // The deck is frozen in the APK and merged at render time, never published as templates. What keeps it out is that
+  // nothing publishes it: the studio edits published cards, the gallery never writes settings.
+  // 29 Dec 2026: the owner dropped the id rule entirely - «شرط «id مش من ids المحمّل» بيتشال خالص من الاتنين» - so the
+  // studio no longer refuses the deck's own ids, and the deck now reads as valid card data rather than a refused document.
+  assert.ok(cardsStudio({ schemaVersion: 1, templates: DAILY_CARD_DECK }), 'the deck is valid card data, not a refused document')
   assert.equal(dailyCardLibrary({ templates: [] }).length, DAILY_CARD_ROTATION.length, 'the deck still renders with an empty published doc')
   const admin = fs.readFileSync(new URL('../src/admin/AdminCardsStudio.jsx', import.meta.url), 'utf8')
   assert.ok(!/dailyCardLibrary|DAILY_CARD_DECK/.test(admin), 'the studio edits published cards only, never the bundled deck')

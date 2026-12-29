@@ -7,7 +7,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { DAILY_CARD_BANK, DAILY_CARD_BANK_START } from '../src/data/dailyCardBank.js'
-import { cardsStudio, BANK_MIN_DAYS } from '../src/utils/cardsStudio.js'
+import { cardsStudio, cardsStudioProblem, BANK_MIN_DAYS } from '../src/utils/cardsStudio.js'
 import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
 import { dailyCardOn } from '../src/utils/dailyCards.js'
 
@@ -109,12 +109,13 @@ test('every card in the bank is marked published, and says the day it was verifi
   }
 })
 
-test('a year bank may carry the deck\'s own ids, a smaller document may not', () => {
-  // 29 Dec 2026 (main): the deck-id refusal exists so the frozen deck is never shipped inside a published document.
-  // A year bank is the deck's successor, not a copy: 19 of its rows are the same verses, same id, same text, same
-  // source as the bundled ones (measured 19/19 on both). So the refusal holds below a year and a full bank passes.
+test('a document may carry the deck\'s own ids, of any size', () => {
+  // 29 Dec 2026 (main): the deck-id refusal is gone from both sides. The app's reader dropped it (the bank carries 19
+  // of those ids), and with it in place the only validator-legal bank was 350 rows - below the 365 the reader needs - so
+  // the bank could never take over. The 19 rows are the same verses, same id, same text, same source (measured 19/19).
   const row = { id: 'quran-39-53', title: 'الزمر', body: 'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا', source: 'https://quran.com/39/53', palette: 'sand', published: true, kind: 'devotional', updatedAt: '2026-12-27T00:00:00.000Z' }
-  assert.equal(cardsStudio({ schemaVersion: 1, templates: [row] }), null, 'a small document smuggled a deck id through')
+  assert.equal(cardsStudioProblem({ schemaVersion: 1, templates: [row] }), '', 'a small document carrying a deck id is accepted now')
+  assert.ok(cardsStudio({ schemaVersion: 1, templates: [row] }), 'and builds')
   const year = Array.from({ length: BANK_MIN_DAYS }, (_, i) => ({ ...row, id: `quran-${i + 1}-1` }))
   year[0] = row
   const accepted = cardsStudio({ schemaVersion: 1, templates: year })
