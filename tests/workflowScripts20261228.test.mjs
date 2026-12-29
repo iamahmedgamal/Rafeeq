@@ -49,7 +49,10 @@ test('every node script embedded in a step parses as javascript', () => {
     let m
     while ((m = re.exec(s.run))) blocks.push({ ...s, js: m[1] })
   }
-  assert.ok(blocks.length > 5, `embedded node blocks found: ${blocks.length}`)
+  // A floor, not a count: it is here to prove the extractor found the blocks at all. It moved from >5 to >=5 on
+  // 29 Dec 2026 when the publish guard became scripts/publish-keeps-days.mjs - one inline `node -e` block fewer, and
+  // every remaining block still has to parse. The substance of this test is the loop below, not the number.
+  assert.ok(blocks.length >= 5, `embedded node blocks found: ${blocks.length}`)
   const broken = []
   for (const b of blocks) {
     // An apostrophe inside the single-quoted argument ends it early: bash then expands the rest, which is what broke

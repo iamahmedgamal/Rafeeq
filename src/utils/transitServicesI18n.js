@@ -1388,6 +1388,8 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "اكتب الوقت زي 10:00 أو 7:30 م، وهنرتّب القطارات على أساسه.": "Type the time like 10:00 or 7:30 pm, and we will sort the trains by it.",
   "الأجرة غير متاحة": "Fare not available",
   "الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.": "Prices and times can change - check the official source.",
+  // 29 Dec 2026: the banner that prints the day the prices are for, added with the string and its English together.
+  "الأسعار دي ليوم {date} — مفيش قراية لليوم لسه. مكتوب التاريخ عشان ماتحسبهاش أسعار النهاردة.": "These prices are for {date}. There is no read for today yet, and the date is printed so you do not read them as today's.",
   "الأوراق:": "Papers:",
   "الإجمالي:": "Total:",
   "الانطلاق:": "Departure:",
