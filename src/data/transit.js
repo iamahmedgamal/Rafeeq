@@ -70,8 +70,7 @@ export const METRO_STATIONS=[
   {name:'المطبعة',lines:['line4'],lat:29.9998,lng:31.1739,coordsUnconfirmed:true},{name:'الطالبية',lines:['line4'],lat:30.0024,lng:31.1821,coordsUnconfirmed:true},
   {name:'مدكور',lines:['line4'],lat:30.0051,lng:31.1904,coordsUnconfirmed:true},{name:'المساحة',lines:['line4'],lat:30.0079,lng:31.1988,coordsUnconfirmed:true},
   {name:'ميدان الجيزة',lines:['line4'],lat:30.0132,lng:31.2125,coordsUnconfirmed:true},{name:'الروضة',lines:['line4'],lat:30.0158,lng:31.2234,coordsUnconfirmed:true},
-  {name:'الفسطاط',lines:['line4'],lat:30.0068,lng:31.2361,coordsUnconfirmed:true}
-]
+  {name:'الفسطاط',lines:['line4'],lat:30.0068,lng:31.2361,coordsUnconfirmed:true}]
 
 export function solveMetroRoute(from,to,includeLine4=false){
   if(!from||!to||from===to)return null
@@ -154,7 +153,15 @@ export function solveBrtRoute(from,to){
 
 // Per-station provenance projected from TRANSIT_SOURCES.metro. The source and the month are
 // dataset-level (one read for the whole station list), not a separate read per station.
-export const METRO_STATIONS_SOURCED = METRO_STATIONS.map(s => ({ ...s, source: TRANSIT_SOURCES.metro.source, datasetCheckedAt: TRANSIT_SOURCES.metro.verifiedAt }))
+// 29 Dec 2026: the source was a name in words with no address, so the provenance audit counted all 99 stations as
+// having nothing behind them. The address is the operations page of the line the station sits on - the page where the
+// authority prints that line's station list - and it comes from METRO_LINES itself, not from a guess.
+export const METRO_STATIONS_SOURCED = METRO_STATIONS.map(s => ({
+  ...s,
+  source: TRANSIT_SOURCES.metro.source,
+  sourceUrl: (METRO_LINES[s.lines && s.lines[0]] && METRO_LINES[s.lines[0]].officialSource) || 'https://www.cairometro.gov.eg/',
+  datasetCheckedAt: TRANSIT_SOURCES.metro.verifiedAt
+}))
 
 export const LRT_AND_MONORAIL=[
   {
