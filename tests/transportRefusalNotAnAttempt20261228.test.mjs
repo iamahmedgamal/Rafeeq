@@ -33,11 +33,28 @@ const run = (doc) => {
   return JSON.parse(readFileSync(file, 'utf8')).meta.readAttempts[DAY]
 }
 
-test('a refusal does not consume an attempt, and it is recorded by name', () => {
+// 29 Dec 2026 (main), which narrows the ruling above: «الرفض الكامل مايزودش العدّاد ... يوم فيه ٥٠٠ وفيه صفوف → العدّاد
+// يزيد». So the counter is held back by a refusal that brought NOTHING back - the source said no and there is no read to
+// judge - and it moves when the day still came back with rows, because then the source did answer something and the
+// day's shape can still change. The refusal is recorded by name in both cases, which is what the rest of this file is
+// about. (Flagged to main as a conflict with the 28 Dec ruling: a partial refusal now charges the day.)
+test('a refusal that brought nothing back does not consume an attempt, and it is recorded by name', () => {
+  const refused = { gobus: { rows: 0, at: '2026-12-28T13:44:00.000Z', done: false, refused: { why: 'gobus: 57 من 113 زوج مرفوض (50%)', at: '2026-12-28T13:44:00.000Z' } } }
+  const empty = indexWith(refused, 1)
+  empty.buses.sets[DAY].rows = 0
+  empty.meta.sets.busesByDate[DAY].rows = 0
+  const after = run(empty)
+  assert.equal(after.attempts, 1, 'the count stays where it was: the source closed the door')
+  assert.equal(after.blocked?.why ? true : false, true, 'and the day is blocked for the rest of the Cairo day')
+  assert.equal(after.lastRefusal.operator, 'gobus')
+  assert.match(after.lastRefusal.why, /57 من 113/)
+})
+
+test('a refusal that still brought rows is a read of the day, so it counts', () => {
   const refused = { gobus: { rows: 0, at: '2026-12-28T13:44:00.000Z', done: false, refused: { why: 'gobus: 57 من 113 زوج مرفوض (50%)', at: '2026-12-28T13:44:00.000Z' } } }
   const after = run(indexWith(refused, 1))
-  assert.equal(after.attempts, 1, 'the count stays where it was')
-  assert.equal(after.lastRefusal.operator, 'gobus')
+  assert.equal(after.attempts, 2, '414 rows came back: the source answered something')
+  assert.equal(after.blocked, undefined)
   assert.match(after.lastRefusal.why, /57 من 113/)
 })
 

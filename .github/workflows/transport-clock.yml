@@ -105,11 +105,16 @@ jobs:
           const today = process.env.CLOCK_TODAY || cairo();
           const rows = (rec) => Number(rec?.rows ?? rec?.total ?? 0);
 
-          const { MAX_ATTEMPTS, attemptsFor } = await import(process.cwd() + "/scripts/readAttempts.mjs");
+          const { MAX_ATTEMPTS, attemptsFor, blockedFor } = await import(process.cwd() + "/scripts/readAttempts.mjs");
           const checkpointIdx = (() => { try { return JSON.parse(readFileSync("/tmp/checkpoint-index.json", "utf8")); } catch { return null; } })();
           // The later of the two records, and a streak older than the window counts as zero - the cap stops a loop,
           // it does not write a day off (scripts/readAttempts.mjs).
           const attemptsForDay = (day) => attemptsFor(day, { published: idx, checkpoint: checkpointIdx, state: readState });
+          // A day the source closed the door on is not owed again today: it is blocked until the next Cairo day, and
+          // the first tick after midnight is the probe (scripts/readAttempts.mjs). Counted apart from `acceptedShort`,
+          // because a blocked day has not been written off - it is waiting for a door to open.
+          const blockedDays = [];
+          const blockedForDay = (day) => blockedFor(day, { published: idx, checkpoint: checkpointIdx, state: readState, today });
           let readState = null;
           try {
             const rs = await fetch(STATE + "?t=" + Date.now(), { headers: { "cache-control": "no-cache" } });
@@ -148,6 +153,8 @@ jobs:
             // right now is the first day the queue owes.
             for (let i = 0; i <= HORIZON; i++) {
               const day = addDays(today, i);
+              const block = blockedForDay(day);
+              if (block) { blockedDays.push({ day, why: block.why || "the source refused every request today" }); continue; }
               const bus = buses[day] || null;
               const train = trains[day] || null;
               const published = Boolean(bus && train && (rows(bus) > 0 || rows(train) > 0));
@@ -176,6 +183,7 @@ jobs:
               }
             }
             for (const item of acceptedShort) reasons.push(`${item.day} is accepted short: ${item.why}`);
+            for (const item of blockedDays) reasons.push(`${item.day} is blocked today, not written off: ${item.why}`);
             // A day that never published at all is not "accepted short", it is missing, and the app has nothing to
             // show for it. That one stays red until a person looks, however many attempts it took to get there.
             if (acceptedShort.some((x) => x.why === "never published after the cap")) {
@@ -221,7 +229,7 @@ jobs:
           set("openday", startOpenDay ? "true" : "false");
           set("late", late ? "true" : "false");
           set("today", today);
-          console.log(JSON.stringify({ today, pick, startOpenDay, late, attempts: { published: Boolean(idx?.meta?.readAttempts), checkpoint: Boolean(checkpointIdx?.meta?.readAttempts) }, reasons }, null, 2));
+          console.log(JSON.stringify({ today, pick, startOpenDay, late, attempts: { published: Boolean(idx?.meta?.readAttempts), checkpoint: Boolean(checkpointIdx?.meta?.readAttempts) }, blocked: blockedDays, reasons }, null, 2));
           '
 
       - name: Is a run already on its way

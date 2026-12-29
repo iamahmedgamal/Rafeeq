@@ -63,12 +63,25 @@ const missing = baseline.filter((name) => !present.has(String(name).trim()))
 const refusedBy = Object.entries(meta?.sources?.[day] || {})
   .filter(([, mark]) => mark && mark.refused)
   .map(([key, mark]) => ({ operator: key, why: String(mark.refused?.why || ''), at: String(mark.refused?.at || mark.at || '') }))
-const refused = refusedBy.length > 0
+// A refusal that brought nothing back is not a read of the day at all: it is the source saying no. It does not move the
+// counter, and it stops the clock for the rest of the Cairo day (main, 29 Dec 2026: «الرفض الكامل مايزودش العدّاد،
+// ويعلّم اليوم blocked، ويوقف أى dispatch لبقية اليوم» و«المحاولة اللى كلها ٥٠٠ مش محاولة، هى فشل واحد»).
+//
+// A refusal that still brought rows is a partial read: the rows that came back are kept and the read counts as an
+// attempt, because the source did answer something and the day's shape can still change. Before this the refusal flag
+// alone held the counter back, so a day whose one operator refused a fifth of its pairs sat at "1 of 3" while five
+// runs went at it.
+const rowsThisRead = Number(record?.rows ?? record?.total ?? 0)
+const refusedAll = refusedBy.length > 0 && rowsThisRead === 0
+const blocked = refusedAll
+  ? { day: cairoToday(), at: new Date().toISOString(), why: `every request this read made was refused: ${refusedBy.map((r) => r.operator).join(', ')}` }
+  : null
 
 const next = {
   // Not incremented on a refusal: the day is still owed, and it is owed to the source, not to us.
-  attempts: refused ? count : count + 1,
-  ...(refused ? { lastRefusal: refusedBy[0] } : {}),
+  attempts: refusedAll ? count : count + 1,
+  ...(refusedBy.length ? { lastRefusal: refusedBy[0] } : {}),
+  ...(blocked ? { blocked } : {}),
   lastAt: new Date().toISOString(),
   baselineSize,
   // 29 Dec 2026 (main): the record carried three numbers that disagreed - 44 present, 103 baseline, missingCount 48 and

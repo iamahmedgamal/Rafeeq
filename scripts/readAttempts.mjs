@@ -25,8 +25,7 @@ export function attemptRecord(day, index) {
   return record && typeof record === "object" ? record : null;
 }
 
-export function attemptsFor(day, { published = null, checkpoint = null, state = null, now = Date.now(), windowHours = ATTEMPT_WINDOW_HOURS } = {}) {
-  // Three places the count can live: the published index, the checkpoint's index, and the state file that is committed
+export function attemptsFor(day, { published = null, checkpoint = null, state = null, now = Date.now(), windowHours = ATTEMPT_WINDOW_HOURS } = {}) {  // Three places the count can live: the published index, the checkpoint's index, and the state file that is committed
   // on main whether the gate passed or refused. The state file is the one that survives a refusal, which is the only
   // case the counter exists for (automation agent, 29 Dec 2026).
   const records = [attemptRecord(day, published), attemptRecord(day, checkpoint), stateRecord(day, state)].filter(Boolean);
@@ -47,4 +46,25 @@ export function attemptsFor(day, { published = null, checkpoint = null, state = 
   const ageHours = (now - lastAt) / 3600000;
   if (ageHours > windowHours) return 0;
   return Number(best.attempts || 0);
+}
+
+// A day the source closed the door on for a whole read is blocked for the rest of that Cairo day, and the clock does
+// not dispatch it again until tomorrow (main, 29 Dec 2026: «الرفض الكامل ... يوقف أى dispatch لبقية اليوم», and «المحاولة
+// اللى كلها ٥٠٠ مش محاولة، هى فشل واحد»). Without this the clock spent five runs on 29 December asking a source that
+// answered 500 to every pair - the count is what stops a SHORT day, it was never meant to be the thing that stops a
+// closed one.
+//
+// The block expires by itself: `blocked.day` is the Cairo date it was set on, so the first tick after midnight (and the
+// clock does not read before 02:30Z) is the probe that asks the source whether it has opened.
+export function blockedFor(day, { published = null, checkpoint = null, state = null, today = null } = {}) {
+  const records = [stateRecord(day, state), attemptRecord(day, checkpoint), attemptRecord(day, published)].filter(Boolean);
+  for (const record of records) {
+    const blocked = record.blocked;
+    if (!blocked || typeof blocked !== 'object') continue;
+    // A block with no day is a block that never expires, which is a day written off. It is ignored rather than obeyed.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(blocked.day || ''))) continue;
+    if (today && String(blocked.day) !== String(today)) continue;
+    return blocked;
+  }
+  return null;
 }
