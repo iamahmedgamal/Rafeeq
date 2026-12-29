@@ -1,0 +1,34 @@
+# The daily gold brief: prepared, and switched off.
+#
+# 29 Dec 2026 (main): prepare the path, do not switch it on. This sends a notification to people, and that is the
+# owner's decision. There is no `schedule:` here on purpose - the only way to run it is a person dispatching it, and the
+# gate below has to be turned on in the same commit before it does anything at all.
+#
+# To switch it on, on the owner's word: set RAFEEQ_DAILY_GOLD_ENABLED to 'true' below, add a `schedule:` for the agreed
+# window (the prepared proposal is 11-12 Cairo), and dispatch it once by hand to watch what it sends.
+name: gold brief
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gold-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the brief, and send it only if the gate is on
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          RAFEEQ_DAILY_GOLD_ENABLED: 'false'
+        run: node scripts/gold-brief-cron.mjs

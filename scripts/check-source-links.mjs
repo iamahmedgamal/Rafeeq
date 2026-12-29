@@ -3,6 +3,9 @@
 // Open Food Facts product pages are skipped on purpose (they are cited, not polled, to respect their rate limits).
 import fs from 'node:fs'
 import path from 'node:path'
+import { recordRun } from './automationRun.mjs'
+
+const startedAt = Date.now()
 const dir = path.resolve('src/data')
 const urls = new Set()
 for (const f of fs.readdirSync(dir)) {
@@ -31,7 +34,33 @@ await Promise.all([worker(), worker(), worker(), worker()])
 // 404/410 = dead link. 0 (no answer), 403, 429 and 5xx = could not be verified from this network (many .gov.eg sites block foreign/cloud IPs): listed apart, never called dead.
 const bad = out.filter(x => !x.ok && [404, 410].includes(x.status))
 const unverified = out.filter(x => !x.ok && ![404, 410].includes(x.status))
+const checkedAt = new Date().toISOString()
 fs.mkdirSync('reports', { recursive: true })
-fs.writeFileSync('reports/source-links.json', JSON.stringify({ checkedAt: new Date().toISOString(), total: out.length, dead: bad, unverified }, null, 2))
+fs.writeFileSync('reports/source-links.json', JSON.stringify({ checkedAt, total: out.length, dead: bad, unverified }, null, 2))
 console.log(`checked ${out.length}, dead ${bad.length}, unverified ${unverified.length}`)
-for (const b of bad) console.log('DEAD', b.status, b.url)
+
+// 29 Dec 2026 (main, on Ahmed's rule): a 404 that only exists inside an artifact is a source that was quietly dropped
+// from the census. Every dead link is named in the run itself, and a dead link fails the run.
+for (const b of bad.slice(0, 25)) console.error(`::error::cited source answers ${b.status}: ${b.url}`)
+if (bad.length > 25) console.error(`::error::and ${bad.length - 25} more dead source(s): see reports/source-links.json`)
+for (const u of unverified.slice(0, 10)) console.warn(`::warning::could not be verified from this runner (${u.status || 'no answer'}): ${u.url}`)
+if (unverified.length > 10) console.warn(`::warning::and ${unverified.length - 10} more unverified source(s): see reports/source-links.json`)
+
+// One row in the dashboard's own run history, so the census is a job that ran rather than a file someone has to open.
+await recordRun({
+  jobId: 'source_links',
+  status: bad.length ? 'warning' : 'success',
+  processedCount: out.length,
+  durationMs: Date.now() - startedAt,
+  summary: {
+    dead: bad.length,
+    unverified: unverified.length,
+    report: 'reports/source-links.json',
+    note: 'فحص صفحات المصادر المذكورة في الكتالوج. 404/410 = رابط ميت؛ 403/429/5xx = تعذّر التحقق من شبكة الـrunner وليست ميتة.'
+  }
+})
+
+if (bad.length) {
+  console.error(`::error::${bad.length} cited source(s) answer 404/410. A fee or a price that cites a dead page cannot be checked by anyone.`)
+  process.exit(1)
+}

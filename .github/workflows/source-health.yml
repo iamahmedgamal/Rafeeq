@@ -1,0 +1,41 @@
+# The census of the pages the fees and prices are cited from: daily, on GitHub Actions, with no secret of its own.
+#
+# 29 Dec 2026 (main, on Ahmed's rule): the sources behind the services and products had a checker that had never run on a
+# schedule - `source-links.yml` is workflow_dispatch only and has 0 runs - so a cited page could answer 404 for months
+# while nothing said so. This runs it every day, and a dead link is now a red run instead of a line in an artifact.
+#
+# `source_health` in /api/automation is deliberately NOT used here: the route refuses that job to a cron caller
+# (`Manual review only`, api/automation.js line 47). That decision stays the owner's; this workflow does not override it.
+name: source health
+
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-health
+  cancel-in-progress: false
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every cited source
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/check-source-links.mjs
+      - name: Keep the census
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-links-report
+          path: reports/source-links.json

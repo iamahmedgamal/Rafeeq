@@ -1,0 +1,42 @@
+# The sighting look, on GitHub Actions, with the credential the repository already holds.
+#
+# 29 Dec 2026 (main, on Ahmed's rule): the month watcher lived on a Cloudflare Worker that was never deployed - its only
+# deploy workflow failed at "Check the credentials are present" because the repository has no Cloudflare token - and a
+# watcher nobody can see is a dead watcher. The worker did two things only: ask the authority, and write Firestore. Both
+# work with the Firebase service account already in this repository, so the look moved here.
+#
+# What this schedule really is: GitHub delivered roughly three scheduled fires a day to every workflow in this
+# repository during 27-29 December, whatever its cron said. So this is not a twenty-minute watcher, and the file does not
+# pretend it is. The route itself decides by the sighting window whether there is anything to look at, it is idempotent,
+# and `hijri-clock` still fails when the newest announced month is more than 35 days old.
+name: hijri watch
+
+on:
+  # 29 Dec 2026 (main): no `schedule:` on this file yet, on purpose. The first run is dispatched by hand and its row in
+  # `automationRuns` is read before any clock is switched on - a watcher that starts on its own before anyone has seen
+  # what it writes is a watcher nobody is watching. When the owner opens the clock, this is the block that comes back:
+  #   schedule:
+  #     # The sighting window in Cairo runs roughly 18:00-04:00 local. Cairo is UTC+2 in winter, so 16:00-02:00 UTC.
+  #     - cron: '*/20 16-23,0-1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hijri-watch
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ask the authority, and write the month if it was announced
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/hijri-watch-cron.mjs
