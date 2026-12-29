@@ -1,0 +1,39 @@
+# A wake that costs nothing: the clock looks again whenever something happens.
+#
+# 29 Dec 2026, measured on this repository: the daily clock's cron fired ONCE in six days (and 99 minutes late when it
+# did), and the twenty-minute clock delivered about 8% of its ticks. So the schedule cannot be the only trigger - but a
+# free trigger already exists: pushes. This repository took 66 of them in 36 hours, and every one of them is a moment
+# when a person or a workflow was already awake.
+#
+# This file does not decide anything. It asks transport-clock to look again, and the clock's decision is computed from
+# the published index every time, so a tick that finds nothing reads nothing and dispatches nothing. One decision, in one
+# place, with more chances to be asked.
+#
+# It never triggers on transport-clock itself: that would be a clock waking itself.
+name: transport wake
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["transport daily", "transport guard"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write   # to ask the clock for a tick
+  contents: read
+
+concurrency:
+  group: transport-wake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the clock to look again
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run transport-clock.yml --repo "${{ github.repository }}"
