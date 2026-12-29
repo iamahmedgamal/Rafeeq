@@ -34,9 +34,14 @@ export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts=
   if(unresolved&&(isUnsettledBoundary(hijriDateStr)||hDay<=2||hDay>=28))
     return{title:wt("راجع إعلان دار الإفتاء"),detail:wt("بداية الشهر لم تُحسم بعد؛ تأكد من الإعلان قبل ما تقرر الصيام."),kind:'boundary'}
   // 28 Dec 2026: this line fired on EVERY day of Ramadan, because the condition was the month and not the day.
-  // The reminder is said the night before, so it belongs to the night whose tomorrow is 1 Ramadan - and nowhere else.
-  // A person opening the site on 14 Ramadan was being told «بكرة أول يوم رمضان».
-  if(hMonth===9&&hDay===1)return{title:wt("بكرة أول يوم رمضان"),detail:wt("جهّز سحورك، وتقبل الله صيامكم وقيامكم."),kind:'ramadan'}
+  // 29 Dec 2026 (main): it still fired on the FIRST day, telling a person who is already fasting that the month starts
+  // tomorrow. The sentence belongs to the evening whose tomorrow is 1 Ramadan, and that is a fact about the caller, not
+  // about the date it hands in: `opts.about === 'tomorrow'` says "this date is the one the notice is about". Without it
+  // the date is the day the person is living, and the first of Ramadan gets the month's own line.
+  if(hMonth===9&&hDay===1){
+    if(opts?.about==='tomorrow')return{title:wt("بكرة أول يوم رمضان"),detail:wt("جهّز سحورك، وتقبل الله صيامكم وقيامكم."),kind:'ramadan'}
+    return{title:wt("شهر رمضان المبارك"),detail:wt("تقبل الله صيامك وقيامك."),kind:'ramadan'}
+  }
   // Arafah only on a day Egypt's own announcement resolves: a fast on the wrong day is harmless, a fast on
   // Eid is a sin, and an unresolved Dhul-Hijjah day could be either.
   if(hMonth===12&&hDay===9&&!unresolved)return{title:wt("صيام يوم عرفة"),detail:wt("يكفّر سنة قبله وسنة بعده بإذن الله."),kind:'arafah'}

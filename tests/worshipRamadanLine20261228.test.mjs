@@ -17,7 +17,11 @@ const card = (hijri, opts) => fastingForDay(hijri, noon, 'UTC', opts)
 const RAMADAN_FIRST = 'بكرة أول يوم رمضان'
 
 test('the night before the first of Ramadan is the only night that says Ramadan starts tomorrow', () => {
-  assert.equal(night('01-09-1448').title, RAMADAN_FIRST)
+  // 29 Dec 2026 (main): a date alone does not say whether it is the day being lived or the day the notice is about.
+  // The caller that hands in TOMORROW's date says so with `about: 'tomorrow'`; without it the date is today, and the
+  // first of Ramadan is a day already being fasted - «بكرة أول يوم رمضان» there tells a person the month has not begun.
+  assert.equal(night('01-09-1448', { about: 'tomorrow' }).title, RAMADAN_FIRST)
+  assert.equal(night('01-09-1448').title, 'شهر رمضان المبارك')
   // Every other day of the month: the old code answered the same sentence to all of them.
   for (const day of ['02', '03', '07', '14', '21', '27', '29', '30']) {
     const line = night(`${day}-09-1448`)

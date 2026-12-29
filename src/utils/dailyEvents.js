@@ -75,7 +75,9 @@ export function fastingNotice({ dateKey, tomorrowKey, tomorrowHijri, settled = t
   // getFastingReminder reads the Hijri day it is given and the weekday of `now`. `now` is the evening the
   // notice goes out, because the Monday/Thursday rule speaks about tomorrow («صيام غدًا الاثنين») and fires
   // on the Sunday and Wednesday evenings. Passing tomorrow's own noon made that rule never fire at all.
-  const reminder = getFastingReminder(tomorrowHijri, noon, 'UTC')
+  // `about: 'tomorrow'`: the date handed in is the day this notice is about, not the day the person is living. That is
+  // what makes «بكرة أول يوم رمضان» land on the last night of Sha'ban and never on the first of Ramadan (29 Dec 2026).
+  const reminder = getFastingReminder(tomorrowHijri, noon, 'UTC', { about: 'tomorrow' })
   if (!reminder || reminder.kind === 'boundary') return null
   // That rule also speaks about "tomorrow" on a Sunday and a Wednesday, which would be a day later
   // than the day this notification is about. Only the day's own occasions are kept here.
