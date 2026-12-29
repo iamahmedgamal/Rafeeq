@@ -4400,7 +4400,7 @@
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "2026-12-28T08:21:41.276Z",
     "assembledAt": "2026-12-28T08:30:00Z",
-    "complete": false,
+    "complete": true,
     "rows": 996,
     "total": 996,
     "origins": [

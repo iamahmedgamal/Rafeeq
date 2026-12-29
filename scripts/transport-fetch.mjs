@@ -32,7 +32,7 @@ import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
 import { expectedBusOperators } from './busOperators.mjs'
 import { defaultTravelDay, syncDayCopies, syncBusOpeningHeader } from './dayRecords.mjs'
-import { COMPLETE_SHARE as DAY_COMPLETE_SHARE, BUS_ASSETS_FLOOR, markDaysComplete, baselineOf, setBaseline } from './dayBaseline.mjs';
+import { COMPLETE_SHARE as DAY_COMPLETE_SHARE, BUS_ASSETS_FLOOR, markDaysComplete, baselineOf, setBaseline, markBaselineSeed } from './dayBaseline.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = dirname(HERE);
@@ -1422,6 +1422,29 @@ export function markBusDayComplete(sets, expected = expectedBusOperators(), base
       // The core is what the day is judged on (main, 27 Dec 2026): the 100 baseline origins, not the operator's whole
       // published network. The tail beyond them is read weekly and is an improvement, never a gap - so a station the
       // core does not carry cannot hold the flag false for ever, and a missing core station still does.
+      // The numbers travel with the day whether or not they decide the flag: main, 29 Dec 2026 - «عايز الرقمين مع بعض فى
+      // التقرير دايمًا: الـcore كام من كام، وفيه كام وجهة لسه unasked».
+      set.operatorCoverage = counts;
+      // A day is complete when every core origin answered, by whichever operator runs it. main, 29 Dec 2026: «complete =
+      // كل وجهات الـcore اتردّت ... وأى إصلاح بيخلّى ٢٧ تطلع true وهو فيه ٢٣ ناقصة مرفوض».
+      //
+      // The per-operator test below is not the flag any more: it compares a day against each operator's WHOLE published
+      // network (Super Jet 56) while a core day reads only the stations the baseline carries (41 of Super Jet's), a bar
+      // no core read can reach - which is why no bus day had ever been complete. It stays as evidence in
+      // `operatorCoverage`, and it still decides for an index that has no published baseline.
+      const coreOrigins = Array.isArray(baseline?.origins) ? baseline.origins.map((name) => String(name).trim()).filter(Boolean) : [];
+      // A baseline seeded from the day being judged is that day's own list: "every origin in it came back" would be true
+      // by construction, and on 29 Dec 2026 that turned a fixture with 50 of 57 Go Bus origins into complete:true.
+      const seededHere = baseline?.seededFrom && set?.travelDate && String(baseline.seededFrom) === String(set.travelDate);
+      if (coreOrigins.length && !seededHere) {
+        const presentOrigins = new Set((set?.origins || []).map((origin) => String(origin?.origin || '').trim()).filter(Boolean));
+        const missingCore = coreOrigins.filter((name) => !presentOrigins.has(name));
+        set.coreOrigins = coreOrigins.length;
+        set.corePresent = coreOrigins.length - missingCore.length;
+        set.missingCore = missingCore.length;
+        set.missingCoreNames = missingCore.slice(0, 60);
+        return missingCore.length === 0;
+      }
       return Object.entries(judgedNetwork).every(([operator, n]) => !wanted.includes(operator) || (counts[operator] || 0) >= (Number(n) || 0));
     },
   });
@@ -1498,6 +1521,8 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   // (25 Dec 2026: Go Bus at 42 of 57 origins, the index written complete:true). One rule, applied where it is written.
   setBaseline(index, 'buses', markBusDayComplete(block.sets, expectedBusOperators().filter(operator => !absentHere.has(operator)),
     baselineOf(index, 'buses'), { network: index?.meta?.busesNetwork?.operators || null, networkCore: index?.meta?.busesNetwork?.core || null, networkRequired: true }).baseline);
+  // Which day seeded the baseline, so the day that seeded it is never judged against its own list (scripts/dayBaseline.mjs).
+  markBaselineSeed(index, 'buses', date);
   index.meta.sets.busesByDate = index.meta.sets.busesByDate || {};
   // The per-date record keeps what it already carried. It used to be replaced wholesale, so a writer that ran after
   // another one dropped `origins`, `total` and `assembledAt` from it - on 28 Dec 2026 a Horus publish turned the day's

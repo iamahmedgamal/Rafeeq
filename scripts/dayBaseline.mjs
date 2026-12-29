@@ -38,7 +38,21 @@ export function baselineOf(index, kind) {
 export function setBaseline(index, kind, baseline) {
   if (!baseline) return index
   index.meta = index.meta || {}
-  index.meta[BASELINE_KEY[kind]] = baseline
+  // A baseline is seeded from the first day that has none, and that day cannot then be judged against it: the list is
+  // the day's own origins, so "every origin in the baseline came back" is true by construction (main, 29 Dec 2026: a
+  // fixture with no baseline turned every day complete and the writer refused it). The day it came from is written
+  // beside it, and the core test ignores a baseline that was seeded from the day being judged.
+  const previous = index.meta[BASELINE_KEY[kind]]
+  const seededFrom = baseline.seededFrom || (previous && previous.seededFrom) || null
+  index.meta[BASELINE_KEY[kind]] = seededFrom ? { ...baseline, seededFrom } : baseline
+  return index
+}
+
+/** Record which day seeded the baseline, once, at the moment it is first written. */
+export function markBaselineSeed(index, kind, day) {
+  const stored = index?.meta?.[BASELINE_KEY[kind]]
+  if (!stored || stored.seededFrom || !day) return index
+  index.meta[BASELINE_KEY[kind]] = { ...stored, seededFrom: String(day) }
   return index
 }
 
