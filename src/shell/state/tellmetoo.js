@@ -1,16 +1,13 @@
-// TellMeToo as it actually is on 27 Dec 2026, taken from its own README.md.
-// `has` is what exists and runs today; `missing` is the one sentence that says what does not exist yet; `next` is the
-// real next step named in that repository. No counts anywhere: there is no data behind a count, so there is no count.
+// TellMeToo as it is on 29 Dec 2026, taken from app/ in its own repository. Shown only until its server is deployed;
+// after that the section reads the live numbers and reports instead.
 export default {
-  summary: 'أسئلة وأجوبة اجتماعية عربية أولاً، مع مساحة اعترافات خاصة وأحداث مُدارة. تجربة داخلية بمحتوى تجريبي.',
+  summary: 'لينك لكل واحد، والناس تبعتله رسايل من غير ما تقول هي مين.',
+  missing: 'لسه ما اتنشرش',
+  next: 'أول ما السيرفر يتنشر، هتلاقي هنا عدد الحسابات والرسايل والبلاغات اللي مستنية قرارك.',
   has: [
-    { k: 'الويب', v: 'PWA بالعربي والإنجليزي، بيتبني وبيتشاف محليًا' },
-    { k: 'الخدمة', v: 'Workerd + D1 محلي، ومايجريشنز جاهزة' },
-    { k: 'الدخول', v: 'مُتحقِّق Firebase اتعمل واتجرّب محليًا' },
-    { k: 'الأندرويد', v: 'بروتوتايب Compose' },
+    { k: 'الموقع', v: 'جاهز ومتجرّب محليًا، عربي وإنجليزي' },
+    { k: 'السيرفر', v: 'جاهز ومتجرّب محليًا، ومستني النشر' },
+    { k: 'الأندرويد', v: 'تطبيق Kotlin تحت التجربة' },
   ],
-  missing: 'مفيش نسخة منشورة ولا مستخدمين حقيقيين، فمفيش لوحة إشراف تتفتح.',
-  next: 'أول ما يبقى فيه نشر وقاعدة بيانات حيّة، القسم ده يبقى طابور بلاغات ومراجعة محتوى.',
-  source: 'iamahmedgamal/TellMeToo · README.md',
-  updated: '٢٧ ديسمبر ٢٠٢٦',
+  updated: '29 ديسمبر 2026',
 }

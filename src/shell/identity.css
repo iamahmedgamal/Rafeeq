@@ -1,20 +1,20 @@
 /* Each app's own page wears that app's own identity: its colours, its line weight, its font — taken from that
    app's own brand files, not invented here.
-     TellMeToo  docs/TELLMETOO-BRAND.md and web/src/brand-tokens.css  cobalt #2748CF / ink #12151C / off-white #F7F7F2
+     TellMeToo  app/web/src/style.css                                  yellow #FFC815 / black, IBM Plex Sans Arabic
      CVLineo    branding/tokens.json                                   forest #17483F / paper #F8F6EF, Inter + Noto Sans Arabic
      ReadVox    web/index.html tokens                                  paper #FAF6F0 / ink #241E1B / accent #963D24
      Kaffini    web/manifest.webmanifest                               olive #324B32 / cream #F9F2E3
-   An app that defines no font of its own (TellMeToo, Kaffini, ReadVox) keeps the neutral stack: borrowing a font it
+   An app that defines no font of its own (Kaffini, ReadVox) keeps the neutral stack: borrowing a font it
    never chose would be a look this dashboard made up on its behalf. */
 
 .rfq-app-page[data-app="tellmetoo"],
 .rfq-no-access[data-app="tellmetoo"]{
-  --page-ink:#12151c;
-  --page-muted:#4b5263;
-  --page-line:#d8dde8;
-  --page-wash:#eef0f7;
-  --page-accent:#2748cf;
-  --page-font:system-ui,'Segoe UI',Tahoma,sans-serif;
+  --page-ink:#000;
+  --page-muted:#595959;
+  --page-line:#000;
+  --page-wash:#fff3c9;
+  --page-accent:#ffc815;
+  --page-font:'IBM Plex Sans Arabic','Alexandria',system-ui,sans-serif;
 }
 
 .rfq-app-page[data-app="cvlineo"],

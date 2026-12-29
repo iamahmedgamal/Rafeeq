@@ -11,7 +11,7 @@
 
 export const SHELL_APPS = [
   { id: 'rafeeq', path: '/', nameAr: 'رفيق', nameLatin: 'Rafeeq', mark: 'ر', state: 'مباشر', accent: '#0f766e', accentSoft: '#e6f0ee', kind: 'console' },
-  { id: 'tellmetoo', path: '/tellmetoo', nameAr: 'TellMeToo', nameLatin: 'TellMeToo', mark: 'T', state: 'مصدر داخلي', accent: '#2748cf', accentSoft: '#e8ebf9', kind: 'state' },
+  { id: 'tellmetoo', path: '/tellmetoo', nameAr: 'TellMeToo', nameLatin: 'TellMeToo', mark: 'T', state: 'قيد التطوير', accent: '#000000', accentSoft: '#ffc815', kind: 'state' },
   { id: 'cvlineo', path: '/cvlineo', nameAr: 'CVLineo', nameLatin: 'CVLineo', mark: 'CV', state: 'منشور', accent: '#17483f', accentSoft: '#e9efea', kind: 'state' },
   { id: 'readvoxa', path: '/readvoxa', nameAr: 'ReadVoxa', nameLatin: 'ReadVoxa', mark: 'RV', state: 'قيد التطوير', accent: '#963d24', accentSoft: '#f6ece6', kind: 'state' },
   { id: 'kaffini', path: '/kaffini', nameAr: 'كفّيني', nameLatin: 'Kaffini', mark: 'ك', state: 'تجربة داخلية', accent: '#324b32', accentSoft: '#eef0e4', kind: 'state' },
