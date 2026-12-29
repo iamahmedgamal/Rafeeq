@@ -36,7 +36,7 @@ test('a state word in a stat fits on one line, and a number keeps the big type',
   // at 1440 and 390. The guarantee kept: a state word stays on one line, and a number keeps the big type.
   assert.ok(ui.includes('whitespace-nowrap text-[19px] leading-tight'), 'words get a size that fits the cell on one line')
   assert.ok(ui.includes("String(value ?? '')"), 'the value is classified before it is sized')
-  assert.ok(ui.includes("'text-[30px] leading-none'"), 'numbers keep the big type')
+  assert.ok(ui.includes("'text-[32px] leading-none tracking-tight [font-variant-numeric:tabular-nums]'"), 'numbers keep the big type, in tabular figures')
 })
 
 test('the stat values are short state words, with the reason in the foot', () => {
