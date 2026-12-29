@@ -516,6 +516,11 @@ jobs:
           # A publish must never cost a day main already serves. Compare the days, not the bytes: the index is
           # regenerated on both sides, and only a day that would disappear is a real loss.
           git show origin/main:public/data/transport-prices.index.json > /tmp/main-index.json
+          # A day does not go out ahead of one it follows (main, 29 Dec 2026). Publishing 30 over a missing 29 would
+          # leave the site serving 27, 28, 30 - a hole exactly where the day people are living in should be. The check
+          # names the missing day and stops before the push; the read itself stays on transport-data.
+          node scripts/publish-contiguity.mjs --day "${{ steps.dates.outputs.travel }}" \
+            --index /tmp/main-index.json --snapshot public/data/transport-prices.index.json
           node -e '
             const fs = require("fs");
             const days = (path) => {
