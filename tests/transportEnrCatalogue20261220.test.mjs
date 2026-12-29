@@ -92,7 +92,13 @@ test('the patched snapshot carries the dated train sets the index keeps, and eve
   // 29 Dec 2026: the rule used to be "the newest day is older than today", which fires every night between midnight
   // and the 02:35 Cairo read - this test went red at 00:50 with the newest day 28 and today 29, on a healthy file. The
   // question is whether the read that was due has happened, so the index answers from its own readFinishedAt.
-  assert.equal(indexRefreshStopped(index), false, `the last finished read is ${index?.meta?.readFinishedAt}: the refresh has stopped`)
+  // `now` is pinned to an hour after the file's own read, not to the wall clock. The rule being tested is "a read
+  // that landed inside its grace window is not a stopped refresh"; whether the committed file is fresh TODAY is a
+  // question for the deploy check, and asking it here made this test fail at 03:37Z on 29 Dec 2026 for a file that
+  // had simply aged - a test that goes red with the clock is a trap for whoever runs main tomorrow.
+  const readAt = Date.parse(index?.meta?.readFinishedAt || '')
+  const now = Number.isFinite(readAt) ? readAt + 60 * 60 * 1000 : Date.parse('2026-12-21T12:00:00.000Z')
+  assert.equal(indexRefreshStopped(index, now), false, `the last finished read is ${index?.meta?.readFinishedAt}: the refresh has stopped`)
   // The day is the newest one the index carries, not a hardcoded 21 December: on 22 December the index dropped the
   // 21st (a passed day goes with its files) and this test failed on a missing key rather than on anything wrong with
   // the trains. Its rows were 19924 that day; what matters is that the set has rows and that they are train rows.
