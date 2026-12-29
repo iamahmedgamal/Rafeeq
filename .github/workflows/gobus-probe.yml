@@ -1,0 +1,79 @@
+# A throwaway probe: does go-bus.com refuse this runner's requests because of how many arrive, or because of where
+# they come from? Same endpoint, same User-Agent as scripts/transport-fetch.mjs, and the only thing that changes
+# between runs is the gap between requests. Delete this file once the answer is written down.
+name: gobus probe
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: how many pairs to ask
+        default: '4'
+      gap_ms:
+        description: milliseconds between requests
+        default: '5000'
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ask Go Bus and count the refusals
+        env:
+          PAIRS: ${{ inputs.pairs }}
+          GAP_MS: ${{ inputs.gap_ms }}
+        run: |
+          node --input-type=module -e '
+          const UA = "RafeeqSnapshot/1.0 (+transport prices)";
+          const headers = { Accept: "application/json", "User-Agent": UA };
+          const pairsWanted = Number(process.env.PAIRS || 4);
+          const gap = Number(process.env.GAP_MS || 5000);
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          const net = await fetch("https://go-bus.com/api/regionsWithStations", { headers });
+          const netText = await net.text();
+          let regions = [];
+          try { regions = JSON.parse(netText); } catch {}
+          const froms = [];
+          for (const region of regions) for (const s of region.Stations || []) if (s.IsShowFromWeb_Cust_From) froms.push(s.Code);
+          const tos = [];
+          for (const region of regions) for (const s of region.Stations || []) if (s.IsShowFromWeb_Cust_To) tos.push(s.Code);
+
+          const pairs = [];
+          for (let i = 0; pairs.length < pairsWanted && i < 400; i++) {
+            const from = froms[i % froms.length];
+            const to = tos[(i * 7 + 3) % tos.length];
+            if (from === to) continue;
+            if (pairs.some((p) => p.from === from && p.to === to)) continue;
+            pairs.push({ from, to });
+          }
+
+          const results = [];
+          for (const pair of pairs) {
+            const url = `https://go-bus.com/api/getTrips?from=${pair.from}&to=${pair.to}&tripDate=30/12/2026`;
+            const started = Date.now();
+            let status = 0, bytes = 0, rows = null, body = "";
+            try {
+              const res = await fetch(url, { headers, signal: AbortSignal.timeout(25000) });
+              status = res.status;
+              const text = await res.text();
+              bytes = text.length;
+              try { const parsed = JSON.parse(text); rows = Array.isArray(parsed) ? parsed.length : null; } catch { rows = null; }
+              if (status !== 200) body = text.slice(0, 160);
+            } catch (err) {
+              body = String(err && err.message || err).slice(0, 160);
+            }
+            results.push({ from: pair.from, to: pair.to, status, bytes, rows, ms: Date.now() - started, body });
+            if (gap) await sleep(gap);
+          }
+
+          const refused = results.filter((r) => r.status !== 200 || !r.rows).length;
+          console.log(JSON.stringify({
+            network: { status: net.status, bytes: netText.length, regions: regions.length },
+            pairs: results.length,
+            gapMs: gap,
+            refused,
+            results,
+          }, null, 2));
+          '
