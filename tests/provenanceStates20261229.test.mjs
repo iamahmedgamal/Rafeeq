@@ -28,9 +28,19 @@ test('internal and community files are accepted states, not exceptions', () => {
 test('an external row still needs a link or a place in a declared document', () => {
   const report = audit()
   for (const entry of report.perFile.filter((row) => row.provenance === 'external')) {
-    assert.equal(entry.nothing + entry.withOwnSource + entry.coveredByFile, entry.rows, `${entry.file} adds up`)
+    assert.equal(entry.nothing + entry.unconfirmed + entry.withOwnSource + entry.coveredByFile, entry.rows, `${entry.file} adds up`)
   }
   const transit = report.perFile.find((entry) => entry.file.endsWith('src/data/transit.js'))
   assert.ok(transit.nothing > 0, 'a row from an outside document with no link is still counted as missing')
   assert.equal(transit.provenance, 'external', 'and the default state is external')
+})
+
+// 29 Dec 2026 (main): a row we know is unconfirmed is a different fact from a row with nothing behind it - "we have not
+// checked" against "we have nothing to check against". It says so itself and it is counted under its own name.
+test('a row marked unconfirmed is counted as unconfirmed, not as a row with no source', () => {
+  const report = audit()
+  assert.ok(report.split.rowsUnconfirmed > 0, 'the transit rows that say unconfirmed are counted')
+  const transit = report.perFile.find((entry) => entry.file.endsWith('src/data/transit.js'))
+  assert.ok(transit.unconfirmed > 0, 'transit.js carries them')
+  assert.equal(transit.nothing + transit.unconfirmed + transit.withOwnSource + transit.coveredByFile, transit.rows, 'and the four add up to the file')
 })

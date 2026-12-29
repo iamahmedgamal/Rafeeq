@@ -128,16 +128,21 @@ for (const file of files) {
   let dated = 0
   let coveredByFile = 0
   let nothing = 0
+  let unconfirmed = 0
   for (const row of rows) {
     const own = httpValues(row).length > 0
     if (own) withOwnSource += 1
     if (hasDate(row)) dated += 1
     if (own) continue
-    if (declared && hasPlace(row)) coveredByFile += 1
-    else if (provenance !== 'external') nothing += 0
+    if (declared && hasPlace(row)) { coveredByFile += 1; continue }
+    if (provenance !== 'external') continue
+    // 29 Dec 2026 (main): a row we know is unconfirmed is a different fact from a row with nothing behind it. It says
+    // so itself (`unconfirmed: true`), and it is counted under its own name instead of being folded into "no source" -
+    // the difference between "we have not checked" and "we have nothing to check against" is the whole point.
+    if (row.unconfirmed === true) unconfirmed += 1
     else nothing += 1
   }
-  perFile.push({ file: rel, rows: rows.length, withOwnSource, dated, coveredByFile, nothing, declared, provenance, provenanceReason: state?.reason || '', provenanceWithoutReason: provenance !== 'external' && !state?.reason })
+  perFile.push({ file: rel, rows: rows.length, withOwnSource, dated, coveredByFile, nothing, unconfirmed, declared, provenance, provenanceReason: state?.reason || '', provenanceWithoutReason: provenance !== 'external' && !state?.reason })
 }
 
 const totals = perFile.reduce((acc, entry) => ({
@@ -147,7 +152,8 @@ const totals = perFile.reduce((acc, entry) => ({
   dated: acc.dated + entry.dated,
   coveredByFile: acc.coveredByFile + entry.coveredByFile,
   nothing: acc.nothing + entry.nothing,
-}), { files: 0, rows: 0, withOwnSource: 0, dated: 0, coveredByFile: 0, nothing: 0 })
+  unconfirmed: acc.unconfirmed + entry.unconfirmed,
+}), { files: 0, rows: 0, withOwnSource: 0, dated: 0, coveredByFile: 0, nothing: 0, unconfirmed: 0 })
 
 const filesWithNothing = perFile.filter((entry) => entry.withOwnSource === 0 && entry.coveredByFile === 0 && entry.provenance === 'external')
 const declaredInternal = perFile.filter((entry) => entry.provenance === 'internal')
@@ -177,6 +183,7 @@ const result = {
     rowsWithoutSource: totals.nothing,
     rowsSourcedByFileLevelDocument: totals.coveredByFile,
     rowsWithTheirOwnSource: totals.withOwnSource,
+    rowsUnconfirmed: totals.unconfirmed,
     rowsDeclaredInternal: declaredInternal.reduce((n, e) => n + e.rows, 0),
     rowsDeclaredCommunity: declaredCommunity.reduce((n, e) => n + e.rows, 0),
     filesDeclaredWithoutAReason: declaredWithoutReason.map((e) => e.file),
