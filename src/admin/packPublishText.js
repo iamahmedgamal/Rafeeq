@@ -17,6 +17,7 @@ export const PACK_LABELS = Object.freeze({
   transitData: 'بيانات المواصلات',
   intercityData: 'بيانات السفر بين المحافظات',
   cardTemplates: 'البطاقات اليومية',
+  productVerdicts: 'أحكام المقاطعة على المنتجات',
   profileAssets: 'ملفات البروفايل',
   customAvatars: 'أفاتار مخصصة',
 })
@@ -30,6 +31,7 @@ const PACK_LABELS_EN = Object.freeze({
   transitData: 'Transport data',
   intercityData: 'Intercity travel data',
   cardTemplates: 'Daily cards',
+  productVerdicts: 'Product boycott verdicts',
   profileAssets: 'Profile assets',
   customAvatars: 'Custom avatars'
 })

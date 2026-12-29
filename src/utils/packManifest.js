@@ -4,7 +4,27 @@
 //
 // It is deliberately NOT the kill-switch. A section the owner withdraws because it is wrong must not wait up to a
 // day for the next manifest fetch; that path is liveControlClient.js with its own minutes-long TTL.
-export const PACK_CLASSES = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'prayerCard', 'profileAssets', 'customAvatars', 'services', 'transitData', 'intercityData'])
+// `productVerdicts` was added to the server's publish list on 21 Dec 2026 and never to this one, so the publisher wrote
+// a version the reader could not ask for: handlePack rejects a name that is not a class, and the manifest is rendered
+// from the classes. The verdicts were published, priced and never fetched (29 Dec 2026).
+export const PACK_CLASSES = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'prayerCard', 'productVerdicts', 'profileAssets', 'customAvatars', 'services', 'transitData', 'intercityData'])
+// The packs the native app installs: DataPacks.kt `DOCUMENT_PACK_IDS` (seven on 29 Dec 2026). Written down here so the
+// two lists can be compared instead of drifting: a name the app installs that this side never publishes is a pack that
+// never arrives, and a name this side publishes that the app never installs is work nobody receives. `published: false`
+// is not a pass - it is a named gap with a reason, and the test insists the reason is there.
+export const APP_DOCUMENT_PACKS = Object.freeze([
+  { id: 'prayerCard', published: true },
+  { id: 'cardTemplates', published: true },
+  { id: 'services', published: true },
+  { id: 'transitData', published: true },
+  { id: 'appContent', published: true },
+  { id: 'productVerdicts', published: true },
+  {
+    id: 'officesData',
+    published: false,
+    reason: 'the app installs it and the web has no source for it: no class, no settings document and no catalogue file (29 Dec 2026)',
+  },
+])
 // Five minutes, not a day. The owner edits a price in the dashboard and the promise is that the reader sees it
 // in minutes; a manifest cached for a day turned that promise into «tomorrow». The endpoint already answers with
 // `Cache-Control` for MANIFEST_CACHE_SECONDS = 300 (server/_packs.js), so asking this often costs the database a
