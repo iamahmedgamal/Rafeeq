@@ -103,6 +103,7 @@ const FEATURES = [
   ['follows', 'المتابعة', 'متابعة ناس جديدة.'],
   ['voice', 'الرد بالصوت', 'لمشتركين Plus.'],
   ['reactions', 'التفاعل بالإيموجي', 'ضحك وتصفيق وغيره على الردود المنشورة.'],
+  ['polls', 'الاستطلاعات', 'سؤال باختيارات أو صور، والتصويت مجهول.'],
   ['holdFlagged', 'مراجعة الشتيمة', 'الرسايل اللي فيها شتيمة بتستنى قرارك يوم. لو قفلته بتروح للمتفلتر على طول.'],
 ]
 const HABITS = [
@@ -124,7 +125,7 @@ export default function Controls({ desk, readOnly }) {
     <>
       <p className="tmt-soft">أي تغيير هنا بيوصل للموقع والتطبيق في خلال دقيقة، من غير تحديث.</p>
       <div className="tmt-board tmt-controls">
-        <Panel title="تشغيل وقفل">{FEATURES.map(([key, title, about, warn]) => <Switch key={key} title={title} about={about} warn={warn} on={settings[key]} {...shared(key)} />)}</Panel>
+        <Panel title="تشغيل وقفل">{FEATURES.filter(([key]) => key in settings).map(([key, title, about, warn]) => <Switch key={key} title={title} about={about} warn={warn} on={settings[key]} {...shared(key)} />)}</Panel>
         <Panel title="الستريك والمكافآت">
           {HABITS.map(([key, title, about]) => <Switch key={key} title={title} about={about} on={settings[key]} {...shared(key)} />)}
           <Amount key={`x${settings.streakMaxDays}`} title="أيام ينفع ترجع" about="لو فوّت أكتر من كده، الستريك مش بيرجع غير من عندك." value={settings.streakMaxDays} low={0} high={7} {...shared('streakMaxDays')} />

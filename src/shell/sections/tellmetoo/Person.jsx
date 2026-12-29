@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { INK, Legend, Lines, Ring } from './charts'
 import { useAction, useFetched, usePaged } from './hooks'
 import { Answer, Confirm, Empty, Face, Loading, Marks, Name, Paged, Panel, Picture, Problem, Tabs } from './parts'
+import Polls from './Polls'
 import { LogRows } from './Log'
 import { Report } from './Reports'
 import { PLUS_DAYS, STOP_DAYS, THEMES, ago, count, country, percent, plusEnd, version, when } from './words'
@@ -266,9 +267,13 @@ function Summary({ user, desk, readOnly, onChanged, setTab }) {
 function Published({ user, desk, readOnly, onChanged }) {
   const list = usePaged(useCallback(cursor => desk.published(user.id, cursor), [desk, user.id]))
   return (
+    <>
     <Paged list={list} empty="مش ناشر أي رد.">
       <ul className="tmt-wall tmt-panel">{list.items?.map(item => <Answer key={item.id} item={item} desk={desk} readOnly={readOnly} onGone={() => { list.remove(item.id); onChanged() }} />)}</ul>
     </Paged>
+    <h3>استطلاعاته</h3>
+    <Polls desk={desk} readOnly={readOnly} uid={user.id} />
+    </>
   )
 }
 
