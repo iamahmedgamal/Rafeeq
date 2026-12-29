@@ -39,6 +39,10 @@ const DIR = path.join(path.dirname(INDEX_PATH), 'transportPrices')
 const DIR_LABEL = path.relative(root, DIR) || DIR
 const problems = []
 const fail = message => problems.push(message)
+// --json prints the problems as one machine-readable line instead of annotations, so a caller can compare two runs
+// of this check instead of reading prose. The publish gate uses it to judge the CHANGE against main (29 Dec 2026).
+const JSON_OUT = process.argv.includes('--json')
+const emitJson = (list) => { if (JSON_OUT) console.log(JSON.stringify({ problems: list })) }
 
 const at = (file) => path.isAbsolute(file) ? file : path.join(root, file)
 const readJson = file => JSON.parse(readFileSync(at(file), 'utf8'))
@@ -153,7 +157,12 @@ const REQUIRE_TRAINS = (() => { const at = process.argv.indexOf('--require-train
 if (REQUIRE_TRAINS) {
   const set = index?.meta?.sets?.trainsByDate?.[REQUIRE_TRAINS] || null
   const read = index?.meta?.trainReads?.[REQUIRE_TRAINS] || null
-  if (!set) {
+  // 29 Dec 2026 (main): a day read on its own day has no train half and cannot have one - ENR refuses a same-day travel
+  // date - so the record says `notApplicable` and the gate does not ask for it. The rule is about a read that could
+  // have brought trains and did not, not about a half that never applied.
+  if (read?.state === 'notApplicable') {
+    // nothing to demand
+  } else if (!set) {
     fail(`the day ${REQUIRE_TRAINS} has no train set: the train read did not finish, and a day with one half missing is not published whole`)
   } else if (read?.state === 'missing') {
     fail(`the train read for ${REQUIRE_TRAINS} is recorded as missing at ${read.at || 'an unrecorded time'}, so the day is not whole`)
@@ -282,6 +291,7 @@ if (againstAt > -1 && process.argv[againstAt + 1]) {
 
 const summary = { buses: { rows: busRows, origins: busOrigins.size }, trains: { headerRows: trainRows, origins: listedOrigins.size, dated: Object.fromEntries(Object.entries(trainsByDate).map(([d, s]) => [d, Number(s?.rows) || 0])) }, sets: { buses: sets?.buses?.travelDate, trains: sets?.trains?.travelDate } }
 if (problems.length) {
+  emitJson(problems)
   // `::error::` and not a bare line on stderr: a step that exits 1 with no annotation tells the Actions tab only that
   // something failed. On 29 Dec 2026 `transport-open-day` run 52438456242 failed and the run page carried no reason at
   // all (main: «فشل بلا سبب أسوأ من فشل»). One annotation per problem, capped so a 262-problem day does not drown the
@@ -314,6 +324,7 @@ const dayProblems = travelDayProblems({
   today: todayHere0
 })
 if (dayProblems.length) {
+  emitJson([...problems, ...dayProblems])
   for (const problem of dayProblems) {
     const line = problem + (problem.startsWith('buses') ? `; the header day is ${busHeaderDay}` : '')
     console.error(`::error title=transport day::${line}`)
@@ -333,4 +344,5 @@ for (const day of heldBusDays) {
 }
 
 
+emitJson([])
 console.log('transport snapshot ok ' + JSON.stringify(summary))

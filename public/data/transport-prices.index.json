@@ -3437,6 +3437,7 @@
     "fetchedAtIso": "2026-12-28T11:41:20.173Z",
     "readStartedAt": "2026-12-27T09:38:01.144Z",
     "readFinishedAt": "2026-12-28T08:21:41.276Z",
+    "rows": 996,
     "total": 996,
     "origins": [
      {

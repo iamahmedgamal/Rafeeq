@@ -59,6 +59,20 @@ if (!existsSync(setFile)) {
     console.log(JSON.stringify({ merged: null, trainRead: 'kept', day: missingDay, previous: 'merged' }))
     process.exit(0)
   }
+  // 29 Dec 2026 (main): ENR refuses a travel date that is today or past - `travel_date <= pass_date` in
+  // recipes/trains_set_from_enr.py - so a day read on its own day can never carry a train set. That is not a short day,
+  // it is a half that does not apply, and it is written down as its own state: `missing` would have the gate demand the
+  // impossible every run and the coverage record chase a train set that cannot exist.
+  if (missingDay <= today) {
+    index.meta.trainReads[missingDay] = {
+      state: 'notApplicable',
+      at: new Date().toISOString(),
+      why: `the read ran on ${today} for ${missingDay}: ENR answers only travel dates after the day it is asked, so no train set for this day could be read`,
+    }
+    writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n', 'utf8')
+    console.log(JSON.stringify({ merged: null, trainRead: 'notApplicable', day: missingDay, today }))
+    process.exit(0)
+  }
   index.meta.trainReads[missingDay] = {
     state: 'missing',
     at: new Date().toISOString(),

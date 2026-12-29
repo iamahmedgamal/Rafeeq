@@ -47,7 +47,10 @@ const run = (args, opts = {}) => {
 
 test('a missing train set is recorded as missing, not merged as an empty set', () => {
   const { dir, file } = tree(emptyIndex())
-  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY], { cwd: dir })
+  // --today is the day the read ran, and it is the day BEFORE the travel date on purpose: ENR only answers travel dates
+  // that have not begun, so a train read is for tomorrow. A same-day read is the other state - `notApplicable`, which
+  // its own test below covers (main, 29 Dec 2026).
+  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY, '--today', '2026-12-28'], { cwd: dir })
   assert.equal(code, 0, 'a missing set no longer fails the step that runs before the buses')
   assert.equal(JSON.parse(out).trainRead, 'missing')
   const after = JSON.parse(readFileSync(file, 'utf8'))
@@ -209,8 +212,31 @@ test('a failed re-read does not write missing over a set that is already merged'
 
 test('with nothing merged before, a missing set is still recorded as missing', () => {
   const { dir, file } = tree(emptyIndex())
-  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY], { cwd: dir })
+  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY, '--today', '2026-12-28'], { cwd: dir })
   assert.equal(code, 0)
   assert.equal(JSON.parse(out).trainRead, 'missing')
   assert.equal(JSON.parse(readFileSync(file, 'utf8')).meta.trainReads[DAY].state, 'missing')
+})
+
+test('a day read on its own day records the train half as not applicable, not as missing', () => {
+  // 29 Dec 2026 (main): «القطارات دايماً تتقرا لبكرة … لو قراءة اليوم نفسه، القطارات مش شرط - لأنها مستحيلة مش لأنها
+  // ناقصة». recipes/trains_set_from_enr.py refuses `travel_date <= pass_date`, so a train set for a day read on that day
+  // could not exist at all. The record says so by name, and the gate stops demanding it.
+  const { dir, file } = tree(emptyIndex())
+  const { code, out } = run([MERGE, '--set-file', path.join(dir, 'no-such-set.json'), '--index', 'public/data/transport-prices.index.json', '--travel-date', DAY, '--today', DAY], { cwd: dir })
+  assert.equal(code, 0)
+  assert.equal(JSON.parse(out).trainRead, 'notApplicable')
+  const after = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(after.meta.trainReads[DAY].state, 'notApplicable')
+  assert.match(after.meta.trainReads[DAY].why, /ENR answers only travel dates after the day it is asked/)
+  assert.equal(after.meta.sets.trainsByDate[DAY], undefined, 'and still no stub set')
+})
+
+test('the gate does not demand a train set for a day whose train half never applied', () => {
+  const index = emptyIndex()
+  index.meta.trainReads = { [DAY]: { state: 'notApplicable', at: '2026-12-29T06:00:00.000Z', why: 'same day' } }
+  const { dir, file } = tree(index)
+  const { err } = run([CHECK, '--require-trains', DAY], { cwd: dir, env: { ...process.env, TRANSPORT_INDEX: file } })
+  assert.ok(!err.includes('has no train set'), 'a half that never applied is not a half that is missing')
+  assert.ok(!err.includes('recorded as missing'))
 })

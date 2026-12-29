@@ -154,6 +154,10 @@ jobs:
             }
             console.log('travel=' + travel)
             console.log('pass=' + pass)
+            // A travel date that has already begun cannot carry a train set: ENR answers only dates after the day it is
+            // asked (recipes/trains_set_from_enr.py refuses `travel_date <= pass_date`). The train read is skipped, the
+            // day records the half as not applicable, and the gate does not demand it (main, 29 Dec 2026).
+            console.log('trainsPossible=' + (travel > pass ? 'true' : 'false'))
           })
           " >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
@@ -249,7 +253,7 @@ jobs:
         # Not in a tail pass: the tail is about the bus stations beyond the core, and the trains are read every night
         # by the core run. Not in an operator-filtered repair either: that run is fixing one bus source, and reading
         # ENR for it would spend a source nobody asked it to touch (28 Dec 2026).
-        if: (inputs.read || 'core') != 'tail' && inputs.operators == ''
+        if: (inputs.read || 'core') != 'tail' && inputs.operators == '' && steps.dates.outputs.trainsPossible == 'true'
         # A hung step is not a slow step. On 28 Dec 2026 the trains step sat for 28 minutes on a read that takes 6,
         # and the day was already lost before the buses were reached - nothing failed, so nothing was counted.
         #
@@ -421,7 +425,7 @@ jobs:
         if: always()
         # The train read's outcome travels with the count: no train set means the day is not complete.
         run: node scripts/track-read-attempts.mjs --day "${{ steps.dates.outputs.travel }}" \
-          --trains-state "${{ (inputs.read || 'core') != 'tail' && inputs.operators == '' && (steps.trains.outcome == 'success' && 'merged' || 'missing') || '' }}" --write
+          --trains-state "${{ (inputs.read || 'core') != 'tail' && inputs.operators == '' && (steps.dates.outputs.trainsPossible == 'true' && (steps.trains.outcome == 'success' && 'merged' || 'missing') || 'notApplicable') || '' }}" --write
 
       - name: Record the days that never arrived
         # Before the gate, so the gate checks the file that is actually published. The index drops a day that has
@@ -437,7 +441,7 @@ jobs:
         # The gate. It verifies every named file against its sha256, every row count, the dates, the two copies of each
         # day, and the window each set claims. A snapshot that fails here is never committed and never published.
         run: node scripts/check-transport-snapshot.mjs --against HEAD \
-          ${{ ((inputs.read || 'core') != 'tail' && inputs.operators == '') && format('--require-trains {0}', steps.dates.outputs.travel) || '' }}
+          ${{ ((inputs.read || 'core') != 'tail' && inputs.operators == '' && steps.dates.outputs.trainsPossible == 'true') && format('--require-trains {0}', steps.dates.outputs.travel) || '' }}
 
       - name: Copy the published days into the app bundle
         if: always() && steps.check.outcome == 'success'
@@ -542,8 +546,14 @@ jobs:
           # The rule lives in scripts/merge-main-days.mjs, where the checkpoint applies it too: a rule kept in two
           # places drifts, and this one is what stops a publish from costing a day main already serves.
           node scripts/publish-keeps-days.mjs --main /tmp/main-index.json --snapshot public/data/transport-prices.index.json
-          # The check runs on the tree that is about to be pushed, against the main it is going onto.
-          node scripts/check-transport-snapshot.mjs --against origin/main
+          # The check runs on the tree that is about to be pushed, against the main it is going onto - and it judges the
+          # CHANGE (main, 29 Dec 2026). main carries three problems of its own on 2026-12-28, and a gate that re-judges a
+          # state already published would refuse every future publish. main's public/data is extracted and checked the
+          # same way; only a problem this snapshot ADDS stops the push.
+          rm -rf /tmp/main-data && mkdir -p /tmp/main-data
+          git archive origin/main public/data | tar -x -C /tmp/main-data
+          node scripts/publish-gate-delta.mjs --main-dir /tmp/main-data \
+            --snapshot public/data/transport-prices.index.json --against origin/main
           git commit -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)"
           git push origin HEAD:main
           echo "::notice::Published to main; the site deploys from there."
