@@ -100,7 +100,9 @@ test('every card in the bank is marked published, and says the day it was verifi
   assert.equal(DAILY_CARD_BANK.length, 369)
   for (const card of DAILY_CARD_BANK) {
     assert.equal(card.published, true, `${card.id} would be saved as a draft`)
-    assert.match(String(card.updatedAt || ''), /^\d{4}-\d{2}-\d{2}$/, `${card.id} carries no updatedAt date`)
+    // The reader keeps only a full ISO instant (`YYYY-MM-DDTHH:MM:SS(.sss)Z`) and drops any other shape, so a
+    // date-only value would have published a row with no date at all (29 Dec 2026).
+    assert.match(String(card.updatedAt || ''), /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/, `${card.id} carries no updatedAt instant`)
     assert.match(String(card.source || ''), /^https:\/\//, `${card.id} carries no source`)
     assert.ok(String(card.body || '').trim(), `${card.id} carries no text`)
   }
