@@ -52,6 +52,21 @@ export const buildVerdictPack = (items, floor) => {
 }
 export const verdictDocument = (items, floor) => buildVerdictPack(items, floor).document
 
+// The document a build produces from the catalogue in the repository, for the case where nobody has ever saved an edit
+// (29 Dec 2026: the pack had a class, a floor and a validator and no content, because the only writer was the screen).
+// It fills the empty case only - a document a person saved is never touched - and it reports the three numbers a reader
+// needs: what travelled, what could not, and how many products carry no verdict at all.
+export const verdictSeedFromCatalogue = (rows) => {
+  const catalogue = Array.isArray(rows) ? rows : []
+  const withVerdict = catalogue.filter(row => row && typeof row.verdict === 'string' && row.verdict.trim())
+  // The stated floor is what the build could carry, not what the file holds: 18 of the catalogue's verdict rows have a
+  // seven-digit code the device refuses, so a floor of "every verdict row" makes a complete pack look short and the
+  // publisher refuses it. Build once to learn the count, then state it.
+  const carried = buildVerdictPack(withVerdict, 0).document.count
+  const { document, skipped } = buildVerdictPack(withVerdict, carried)
+  return { document, skipped, withoutVerdict: catalogue.length - withVerdict.length }
+}
+
 const stamp = (row, edit, who, when) => ({
   ...row,
   ...('verdict' in edit ? { verdict: edit.verdict } : {}),

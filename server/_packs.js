@@ -234,10 +234,13 @@ export function verdictPackRows(document) {
 }
 // The floor under a published verdict pack is our number, not the publisher's. The document may state the count it
 // started from, but a document that states 0 - or states nothing - must not be able to empty the pack and quietly
-// undo every verdict on the phone. This is the number of verdict rows the bundled catalogue carries, which is the
-// floor the pack sits on: 5,192 at 25 Dec 2026 (3,768 `no` + 1,424 `yes` on public/data/products.json).
+// undo every verdict on the phone. This is the number of verdict rows the device can actually apply, which is the floor
+// the pack sits on: 5,174 at 29 Dec 2026. The catalogue carries 5,192 verdict rows, and 18 of them have a seven-digit
+// code - the device contract is eight to fourteen - so they can never travel in the pack and stay on the bundled floor
+// where they already are. The floor was 5,192, the count that includes them, which made a complete pack look short and
+// refused every publish of the whole catalogue (measured 29 Dec 2026: 5,192 with a verdict, 5,174 publishable).
 // tests/reviewBatch2.test.mjs fails if the catalogue ever drops below it, so the constant cannot drift unnoticed.
-export const PRODUCT_VERDICT_FLOOR = 5192
+export const PRODUCT_VERDICT_FLOOR = 5174
 // The rows travel under `items`, which is the name the device reader looks for (21 Dec 2026 contract); `rows` is accepted
 // as an alias so a publisher written against the first draft still produces a readable pack.
 export function verdictPackProblem(document) {
