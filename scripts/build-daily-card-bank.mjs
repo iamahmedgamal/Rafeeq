@@ -148,6 +148,22 @@ const cards = days.map((day, index) => {
     palette,
   }
 })
+// 29 Dec 2026 (main): a bank row that does not say it is published is a row the publisher saves as a draft.
+// `cardsStudio` keeps `published: template.published === true`, so a bank built without the flag would have gone in as
+// 369 drafts - and `dailyCardBankFor` filters on `published`, so the app would have stayed on its bundled 24-card
+// rotation and the web gallery would have lost the bank it already shows. The flag is part of the card now, and a row
+// without it fails the build instead of reaching a publisher.
+//
+// `updatedAt` is the day the card's text was verified, not the moment this file was written: a generated timestamp
+// would make the output differ on every run, and `check:generated` compares it byte for byte.
+const PUBLISHED_CARDS = cards.map((card) => ({ ...card, published: true, updatedAt: card.verifiedOn }))
+for (const card of PUBLISHED_CARDS) {
+  if (card.published !== true) throw new Error(`${card.id} is not marked published: a card without it is saved as a draft`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(card.updatedAt || ''))) throw new Error(`${card.id} carries no updatedAt date`)
+}
+cards.length = 0
+cards.push(...PUBLISHED_CARDS)
+
 const cardIds = new Set(cards.map((card) => card.id))
 if (cardIds.size !== cards.length) throw new Error('two days produce the same card id')
 for (const card of cards) {

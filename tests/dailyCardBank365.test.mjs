@@ -92,3 +92,16 @@ test('a personal card keeps its place and never runs two days in a row', () => {
   assert.ok(personalDays.length >= 3 && personalDays.length <= 5, `the personal card appeared ${personalDays.length} times in 60 days`)
   for (let i = 1; i < cards.length; i += 1) assert.notEqual(cards[i].id, cards[i - 1].id, `${days[i]}: the same card two days in a row`)
 })
+
+test('every card in the bank is marked published, and says the day it was verified', () => {
+  // 29 Dec 2026: the published document carries `published` per row, and `cardsStudio` keeps
+  // `published: template.published === true`. A bank built without the flag went in as 369 drafts, and
+  // `dailyCardBankFor` filters on it - so the app kept its bundled 24-card rotation and the web gallery lost the bank.
+  assert.equal(DAILY_CARD_BANK.length, 369)
+  for (const card of DAILY_CARD_BANK) {
+    assert.equal(card.published, true, `${card.id} would be saved as a draft`)
+    assert.match(String(card.updatedAt || ''), /^\d{4}-\d{2}-\d{2}$/, `${card.id} carries no updatedAt date`)
+    assert.match(String(card.source || ''), /^https:\/\//, `${card.id} carries no source`)
+    assert.ok(String(card.body || '').trim(), `${card.id} carries no text`)
+  }
+})
