@@ -5,7 +5,7 @@
 // statement throws, which marks the cron run failed and shows up in the Workers dashboard the same night.
 // The hourly trigger rebuilds the dashboard snapshot. Same Worker, same secret, different cron: the build lives on
 // Cloudflare next to the numbers it counts, so it needs no second secret and no GitHub copy of one (main, 28 Dec 2026).
-import { TRANSPORT_CRONS, dispatchTransportDaily } from './transport-cron.js'
+import { TRANSPORT_CRON, dispatchTransportDaily } from './transport-cron.js'
 
 export const SNAPSHOT_CRON = '0 * * * *'
 
@@ -34,8 +34,8 @@ export async function rebuildSnapshot(env, fetchImpl = fetch) {
 
 export default {
   async scheduled(event, env, ctx) {
-    // The transport read: two fires a day, on a clock that actually delivers (workers/hijri-watch/src/transport-cron.js).
-    if (TRANSPORT_CRONS.includes(String(event?.cron || '').trim())) return dispatchTransportDaily(env)
+    // The transport read: four fires a day, on a clock that actually delivers (workers/hijri-watch/src/transport-cron.js).
+    if (String(event?.cron || '').trim() === TRANSPORT_CRON) return dispatchTransportDaily(env)
     if (String(event?.cron || '').trim() === SNAPSHOT_CRON) return rebuildSnapshot(env)
     const base = String(env.API_BASE || '').replace(/\/+$/, '')
     if (!base || !env.CRON_SECRET) {

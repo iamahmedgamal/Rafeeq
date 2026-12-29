@@ -6,7 +6,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { TRANSPORT_CRONS, dispatchTransportDaily } from '../workers/hijri-watch/src/transport-cron.js'
+import { TRANSPORT_CRON, dispatchTransportDaily } from '../workers/hijri-watch/src/transport-cron.js'
 
 const workflow = readFileSync(new URL('../workers/hijri-watch/wrangler.toml', import.meta.url), 'utf8')
 
@@ -25,9 +25,18 @@ function stub(answers) {
   return { calls, fetchImpl }
 }
 
-test('the two transport schedules are on the Worker that already has crons', () => {
-  for (const cron of TRANSPORT_CRONS) assert.ok(workflow.includes(`"${cron}"`), `${cron} is not in wrangler.toml`)
+test('the four transport fires are one cron on the Worker that already has crons', () => {
+  assert.equal(TRANSPORT_CRON, '0 5,8,14,20 * * *')
+  assert.ok(workflow.includes(`"${TRANSPORT_CRON}"`), `${TRANSPORT_CRON} is not in wrangler.toml`)
   assert.match(workflow, /crons = \[[^\]]*"\*\/20 15-23 \* \* \*"/, 'the sighting-night schedule stays')
+  // A Free-plan account gets five cron triggers in total and the Worker already spends two, so the transport read is
+  // one trigger however many hours it fires on. A sixth cron would fail to deploy, not fail quietly.
+  // Quoted strings, not a comma split: the transport expression itself contains commas (`0 5,8,14,20 * * *`).
+  const crons = [...workflow.match(/crons = \[[^\]]*\]/)[0].matchAll(/"([^"]+)"/g)].map((m) => m[1])
+  assert.equal(crons.length, 3, `wrangler.toml declares ${crons.length} crons; three is the whole budget`)
+  // Each hour is a separate fire, and the handler must know all four.
+  const src = readFileSync(new URL('../workers/hijri-watch/src/transport-cron.js', import.meta.url), 'utf8')
+  for (const hour of ['5', '8', '14', '20']) assert.match(src, new RegExp(`^//   ${hour.padStart(2, '0')}:00Z`, 'm'), `hour ${hour} has no reason written next to it`)
 })
 
 test('an idle repository gets one dispatch', async () => {

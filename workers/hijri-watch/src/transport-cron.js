@@ -13,12 +13,19 @@
 // What this file does and does not do: it starts the workflow and nothing else. The read, the gate and the publish all
 // live in .github/workflows/transport-daily.yml, and the clock inside it (transport-clock) still decides which day is
 // owed. This is a trigger with a dedupe, not a second scheduler with its own opinion about days.
-export const TRANSPORT_CRONS = ['0 5 * * *', '0 14 * * *']
+// Four fires, one expression. A Free-plan account gets **5 cron triggers in total** (developers.cloudflare.com/workers/
+// platform/limits, read 29 Dec 2026: "Number of Cron Triggers per account | 5"), and this Worker already spends two of
+// them (the sighting night and the hourly snapshot). Four separate transport crons would make six. One expression with
+// four hours costs one, and the handler compares the whole string, so the hours stay distinguishable from the others.
+export const TRANSPORT_CRON = '0 5,8,14,20 * * *'
 
-// 05:00Z is 07:00 in Cairo - past the 02:30Z floor the source needs before a read is worth starting, and early enough
-// that a slow night still finishes inside the day. 14:00Z is the safety net: if the first fire died (or the read it
-// started failed), the second one asks again. Running twice costs a checkout and a decision, because the workflow skips
-// a day the index already holds.
+// Why these hours (main, 29 Dec 2026, after the measurement that a passed travel date answers `[]` for ever):
+//   05:00Z = 07:00 Cairo - past the 02:30Z floor the source needs, and early enough that a slow read still finishes.
+//   08:00Z = 10:00 Cairo - the second morning attempt. One attempt in the morning is not a plan when a failure costs
+//                           the whole day: the day is only readable until Cairo midnight.
+//   14:00Z = 16:00 Cairo - the afternoon repair, for a morning that died half way.
+//   20:00Z = 22:00 Cairo - the last dispatch that can still finish before midnight (75-minute pass budget + 15 minutes
+//                           of margin), which is also the earliest hour the workflow allows a day's last attempt.
 export const GH_REPO = 'iamahmedgamal/Rafeeq'
 export const GH_WORKFLOW = 'transport-daily.yml'
 export const GH_REF = 'main'
