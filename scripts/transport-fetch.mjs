@@ -1574,6 +1574,27 @@ export function dropOtherDaySources(webOut, date, today = new Date().toISOString
 }
 
 /** Recompute every bus day's completeness in an index, honouring the absences recorded for that day. */
+/**
+ * What a day's coverage actually is, in numbers and in names.
+ *
+ * 29 Dec 2026: 2026-12-30 was written with 458 rows over 48 origins while 42 origins never answered, and the index said
+ * nothing about it - the day looked like a day, and only the gate's refusal line knew the difference (main, 29 Dec 2026:
+ * «الفهرس يسجّل التغطية بالسنت مش بالكلام … الغياب مايبقاش صامت»). Every day now carries the count it was read to and
+ * the names it is missing, so a short day is short in writing.
+ */
+export function coverageFor(index, day) {
+  const baseline = (index?.meta?.busesBaseline?.origins || []).map((name) => String(name).trim()).filter(Boolean);
+  const set = index?.buses?.sets?.[day] || null;
+  const names = new Set((set?.origins || []).map((o) => String(o.origin || o.originAr || '').trim()).filter(Boolean));
+  const missing = baseline.filter((name) => !names.has(name));
+  return {
+    rows: Number(set?.total ?? set?.rows ?? 0),
+    originsRead: names.size,
+    originsExpected: baseline.length,
+    originsMissing: missing,
+  };
+}
+
 export function applyBusCompleteness(index, date, completenessOptions = {}) {
   const sets = index?.buses?.sets;
   if (!sets) return index;
@@ -1682,6 +1703,10 @@ export async function recordSourceMark(webOut, date, key, mark) {
     ? { rows: 0, at: mark.at || READ_AT, done: false, refused: mark.refused }
     : { rows: 0, at: mark.at || READ_AT, done: true, ...(mark.absent ? { absent: mark.absent } : {}) };
   applyBusCompleteness(index, date);
+  // The coverage of every day the index carries, rewritten on every write: a day that was read to 48 of 90 origins
+  // says so, by number and by name, instead of looking like a day.
+  index.meta.coverage = index.meta.coverage && typeof index.meta.coverage === 'object' ? index.meta.coverage : {};
+  for (const day of Object.keys(index.buses?.sets || {})) index.meta.coverage[day] = coverageFor(index, day);
   prunePastDays(index, todayCairo(), { publishedDays: publishedDaySet() });
   // One day, one record: the dated copy and the set are written from the same builder, never independently.
   syncDayCopies(index);
