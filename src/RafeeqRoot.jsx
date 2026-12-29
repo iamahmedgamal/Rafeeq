@@ -17,7 +17,10 @@ const AndroidApp = LANDING_ONLY ? null : lazy(() => import('./App'))
 const CardsGallery = LANDING_ONLY ? null : lazy(() => import('./components/CardsGallery'))
 const ProductsDirectory = LANDING_ONLY ? null : lazy(() => import('./components/ProductsDirectory'))
 const PLAY_BUILD = import.meta.env.VITE_PLAY_BUILD === '1'
-const Admin = LANDING_ONLY || PLAY_BUILD ? null : lazy(() => import('./Admin'))
+// 29 Dec 2026: the console is now one section inside the dashboard shell, the frame that switches between the apps
+// (Rafeeq, TellMeToo, CVLineo, ReadVox, Kaffini). The console itself is unchanged; the shell only decides which app's
+// section the address asks for. LANDING_ONLY and PLAY_BUILD still build without either of them.
+const Shell = LANDING_ONLY || PLAY_BUILD ? null : lazy(() => import('./shell/Shell'))
 
 // The admin preview shows the app as a user first sees it: the app's own default (light), never the
 // dashboard's saved theme. It also never writes the shared 'theme' key, or opening the preview would change the dashboard.
@@ -160,7 +163,7 @@ export default function RafeeqRoot() {
   }
   return <ErrorBoundary>
     <Suspense fallback={<LoadingScreen admin={admin}/>}>
-      {admin && Admin ? <Admin/> : native ? <AndroidApp theme={theme} setTheme={setTheme}/> : <AppPreview theme={theme} setTheme={setTheme}/>}
+      {admin && Shell ? <Shell/> : native ? <AndroidApp theme={theme} setTheme={setTheme}/> : <AppPreview theme={theme} setTheme={setTheme}/>}
     </Suspense>
   </ErrorBoundary>
 }

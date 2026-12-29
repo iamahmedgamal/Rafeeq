@@ -439,6 +439,13 @@ function noStore(response) {
   }
 }
 
+// The panel hosts, mirrored from PANEL_HOST_NAMES in src/utils/panelHosts.js: a rename has to happen in both places.
+const PANEL_HOST_NAMES = ["ijimmy", "rafeeq-panel"];
+
+// Every app on the dashboard lives at its own path (src/shell/apps.js owns the same list for the client). A path
+// missing here answers 404 before React runs, so adding an app means a line here and a line in apps.js.
+const SHELL_APP_PATHS = new Set(["/tellmetoo", "/cvlineo", "/readvox", "/kaffini"]);
+
 export async function onRequest(context) {
   const path = (() => { try { const p = new URL(context.request.url).pathname; return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p; } catch { return ""; } })();
   const watched = NO_STORE_PATHS.has(path);
@@ -468,6 +475,17 @@ async function handle(context) {
   if (path === "/en") {
     const shell = await context.env.ASSETS.fetch(new URL("/index.html", url));
     if (shell.ok) return shell;
+  }
+
+  // 29 Dec 2026: the dashboard holds every app at its own path on one origin (Ahmed's decision: one navigation, one
+  // deploy, one sign-in). These addresses are not pages of the public site - that site is a download page and nothing
+  // else - so they answer with the app shell on a panel host and fall through to the 404 page everywhere else.
+  if (SHELL_APP_PATHS.has(path)) {
+    const host = url.hostname.toLowerCase();
+    if (PANEL_HOST_NAMES.some(name => host === `${name}.pages.dev` || host.endsWith(`.${name}.pages.dev`))) {
+      const shell = await context.env.ASSETS.fetch(new URL("/index.html", url));
+      if (shell.ok) return shell;
+    }
   }
 
   if (/^\/admin(\/|$)/i.test(path)) {
