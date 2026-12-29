@@ -46,6 +46,7 @@ export function Answer({ item, desk, readOnly, onOpen, onGone }) {
       <p className="tmt-asked" dir="auto">{item.text}</p>
       {item.reply && <p className="tmt-replied" dir="auto">{item.reply}</p>}
       <Picture className="tmt-shot" src={item.pic} alt="الصورة اللي رد بيها" />
+      {item.voice && <audio className="tmt-voice" controls preload="none" src={item.voice} aria-label={`رد صوتي، ${count(item.secs)} ثانية`} />}
       <footer><span>لايكات: {count(item.likes)}</span><span>{ago(item.at)}</span>
         {onGone && <Confirm plain label="شيله من الصفحة" warn="هيختفي من صفحته قدام الناس، وهيفضل موجود عنده في رسايله." disabled={busy || readOnly} onYes={take} />}
       </footer>

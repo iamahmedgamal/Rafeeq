@@ -41,7 +41,8 @@ export function curve(points) {
 }
 
 // Lines on one scale. Time runs left to right, as people read a chart whatever language is around it.
-export function Lines({ title, days, series, height = 220 }) {
+// `name` says what a point stands for when it is not a calendar day.
+export function Lines({ title, days, series, height = 220, name = day => dayName(day.day), unit = '' }) {
   const [box, width] = useWidth()
   const [at, setAt] = useState(null)
   const fill = useId()
@@ -66,16 +67,16 @@ export function Lines({ title, days, series, height = 220 }) {
   return (
     <div className="tmt-chart" dir="ltr" ref={box} style={{ height }}>
       {width > 0 && (
-        <svg width={width} height={height} role="img" tabIndex={0} aria-label={`${title}. ${series.map(line => `${line.label}: ${count(days.reduce((sum, day) => sum + day[line.field], 0))}`).join('، ')}`}
+        <svg width={width} height={height} role="img" tabIndex={0} aria-label={`${title}. ${series.map(line => `${line.label}: ${unit ? days.map(day => `${name(day)} ${count(day[line.field])}${unit}`).join('، ') : count(days.reduce((sum, day) => sum + day[line.field], 0))}`).join('، ')}`}
           onPointerMove={point} onPointerDown={point} onPointerLeave={() => setAt(null)} onKeyDown={keys} onBlur={() => setAt(null)}>
           <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffc815" stopOpacity=".42" /><stop offset="1" stopColor="#ffc815" stopOpacity="0" /></linearGradient>
           {[0, 0.5, 1].map(part => (
             <g key={part}>
               <line className="tmt-grid" x1={pad.left} x2={width - pad.right} y1={y(top * part)} y2={y(top * part)} />
-              <text x={pad.left - 8} y={y(top * part) + 4} textAnchor="end">{count(top * part)}</text>
+              <text x={pad.left - 8} y={y(top * part) + 4} textAnchor="end">{count(top * part)}{unit}</text>
             </g>
           ))}
-          {ticks.map(i => <text key={i} x={x(i)} y={height - 6} textAnchor={i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle'}>{`\u2067${dayName(days[i].day)}\u2069`}</text>)}
+          {ticks.map(i => <text key={i} x={x(i)} y={height - 6} textAnchor={i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle'}>{`\u2067${name(days[i])}\u2069`}</text>)}
           {series.map((line, i) => {
             const path = curve(days.map((day, index) => [x(index), y(day[line.field])]))
             return (
@@ -91,8 +92,8 @@ export function Lines({ title, days, series, height = 220 }) {
       )}
       {shown && (
         <div className="tmt-tip" dir="rtl" style={x(at) > width / 2 ? { right: width - x(at) + 12 } : { left: x(at) + 12 }}>
-          <span>{dayName(shown.day)}</span>
-          {series.map(line => <p key={line.field}><i style={{ background: line.color }} /><b>{count(shown[line.field])}</b> {line.label}</p>)}
+          <span>{name(shown)}</span>
+          {series.map(line => <p key={line.field}><i style={{ background: line.color }} /><b>{count(shown[line.field])}{unit}</b> {line.label}</p>)}
         </div>
       )}
     </div>

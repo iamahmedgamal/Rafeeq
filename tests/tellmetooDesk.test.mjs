@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
 import { appById, mayOpenApp, onlyApp } from '../src/shell/apps.js'
-import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace, noticeLink, version } from '../src/shell/sections/tellmetoo/words.js'
+import { ago, change, csv, detail, openedIn, lines, merge, plusEnd, readPlace, urgentFirst, writePlace, noticeLink, version, cairoClock, cairoTime, pairs, returning } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -105,4 +105,23 @@ test('a notification can only lead somewhere inside the app', () => {
   for (const typed of ['', 'https://evil.example/x', 'م']) assert.equal(noticeLink('page', typed), undefined, typed)
   assert.equal(noticeLink('answer', 'mona.s'), undefined)
   assert.equal(version('3 1.2'), '1.2 (3)')
+})
+
+test('a planned time is read on Cairo’s clock, summer and winter', () => {
+  assert.equal(cairoTime('2026-12-30T20:00'), Date.UTC(2026, 11, 30, 18) / 1000)
+  assert.equal(cairoTime('2026-07-01T20:00'), Date.UTC(2026, 6, 1, 17) / 1000)
+  assert.equal(cairoClock(cairoTime('2026-07-01T00:30')), '2026-07-01T00:30')
+  assert.equal(cairoTime(''), null)
+})
+
+test('a pasted list of questions names the lines that cannot be used', () => {
+  assert.deepEqual(pairs('أ | a\n\nب\nج | c | d\nد|d'), { items: [{ ar: 'أ', en: 'a' }, { ar: 'د', en: 'd' }], wrong: [3, 4] })
+  assert.deepEqual(pairs(`${'ا'.repeat(141)} | a`).wrong, [1])
+})
+
+test('people who came back are counted only over weeks that have ended', () => {
+  const cohorts = [{ joined: 10, weeks: [10, 4, 1] }, { joined: 30, weeks: [30, 12] }, { joined: 5, weeks: [5] }]
+  assert.deepEqual(returning(cohorts), [{ week: 0, share: 100 }, { week: 1, share: 40 }])
+  assert.deepEqual(returning([{ joined: 5, weeks: [5] }]), [])
+  assert.equal(detail('3 > 11, holdFlagged: off, voiceSeconds: 20'), 'من 3 لـ11، قفل مراجعة الشتيمة، ثواني الرد الصوتي بقى 20')
 })

@@ -53,7 +53,9 @@ export function usePaged(load) {
     setItems(old => old.filter(item => item.id !== id))
   }
 
-  return { items, next, error, busy, reload, more, remove }
+  const change = fresh => setItems(old => old.map(item => (item.id === fresh.id ? fresh : item)))
+
+  return { items, next, error, busy, reload, more, remove, change }
 }
 
 // One answer from the server. `load` must be stable (useCallback). While a new one is on its way the old one stays on
