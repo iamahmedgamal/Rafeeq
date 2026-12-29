@@ -379,6 +379,23 @@ jobs:
           GOBUS_BREAKER=off node scripts/refresh-transport-prices.mjs --pace "$GAP_PACE_MS" --date "$day" \
             --origins "$origins" --read-kind gap
 
+      - name: Put back the days main publishes
+        # 29 Dec 2026, measured on run 52465203907: the read's last write prunes a day that has passed, so the working
+        # index held only 2026-12-29 while the branch's last checkpoint held 27, 28 and both train sets. The commit that
+        # keeps the train set then re-added that pruned index on top of the branch and the branch lost the two days
+        # again - the publish guard caught it ("the snapshot does not hold buses 2026-12-27 ... Not publishing"), so
+        # nothing bad went live, but the branch is the resume for the next run and it must not carry the hole.
+        #
+        # The checkpoint re-merges main's days after every operator; this is the same merge once, at the end, for the
+        # commit steps that run after the reads are over.
+        if: always()
+        env:
+          TRAVEL: ${{ steps.dates.outputs.travel }}
+        run: |
+          set -euo pipefail
+          node scripts/merge-main-days.mjs --day "$TRAVEL"
+          if [ -s /tmp/keep-files.txt ]; then xargs -a /tmp/keep-files.txt git checkout origin/main -- ; fi
+
       - name: Merge the train set into the index
         # Runs even when the read ended red: a source that answered only part of its pairs still read real rows, and the
         # failure is about the pairs it did not get. The check below is what decides whether the result is publishable.
@@ -420,6 +437,10 @@ jobs:
             echo "The train set did not change; nothing to commit."
             exit 0
           fi
+          # The same rule as every other commit to this branch: a day main publishes never disappears from it. This step
+          # re-adds the working index, so it is the one that put a pruned index back over a good checkpoint.
+          git show origin/main:public/data/transport-prices.index.json > /tmp/branch-main-index.json
+          node scripts/publish-keeps-days.mjs --main /tmp/branch-main-index.json --snapshot public/data/transport-prices.index.json
           commit=$(git commit-tree "$tree" -p origin/transport-data -m "transport: train set for ${{ steps.dates.outputs.travel }} (read ${{ steps.dates.outputs.pass }})")
           git push origin "$commit:refs/heads/transport-data"
           echo "::notice::Kept the train set on transport-data."
