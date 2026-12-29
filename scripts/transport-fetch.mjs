@@ -469,7 +469,12 @@ export async function getJson(url, tokenEnv, options = {}) {
       // 27 Dec 2026: a targeted Go Bus pass answered HTTP 500 to 1,205 of its 1,512 pairs, and a refusal retried zero
       // times is a day lost to a rate limit rather than to a real gap. 401/403/429 still stop the source at once
       // (getJsonOrStop), because those are the operator shutting the door, not a moment of load.
-      last = { ok: false, status: res.status, json: null };
+      // The first 200 characters of a refusal, because the status alone does not say what happened: 429 is pace, 403 is
+      // headers, an HTML captcha page is a block, and a 200 with an empty timetable is the origin, not the door
+      // (main, 29 Dec 2026: «سجّل سبب كل رفض، بالسنت … ممنوع تخمين السبب»).
+      let refusalText = "";
+      try { refusalText = (await res.text()).slice(0, 200); } catch { refusalText = ""; }
+      last = { ok: false, status: res.status, json: null, text: refusalText };
       if (res.status >= 500 && attempt < attempts && waitFor(attempt) > 0) {
         await sleep(waitFor(attempt));
         continue;
@@ -755,10 +760,17 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     return trips.length;
   };
   let refusedSoFar = 0;
+  // Refusals by status, and the first few in full: a run that says "12 refused" tells nobody whether to slow down,
+  // change a header, or stop.
+  const byStatus = {};
+  const refusalSamples = [];
+  let lastRequestAt = 0;
   // Set when the breaker stops the pass: the pairs still to ask are not asked, and the ones already refused are retried
   // on a clock instead of being written off.
   let breakerTripped = false;
   const ask = async (a, b) => {
+    const gapMs = lastRequestAt ? Date.now() - lastRequestAt : null;
+    lastRequestAt = Date.now();
     // 2s, 4s, 8s between attempts on the same pair: the source's own rate limit, answered at its own pace.
     // 2s, 6s, 15s: the ladder measured on 29 Dec 2026 against go-bus.com's own 500s, where a pair that answered 500
     // twice answered 200 with nineteen rows on the next ask, and a pair that answered 500 three times was still 500
@@ -784,7 +796,13 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
       const answers = await Promise.all(slice.map(async (b) => ({ b, r: await ask(a, b) })));
       for (const { b, r } of answers) {
       pairsAsked += 1;
-      if (r.ok) answeredOrigins.add(a.nameAr); else { refusedSoFar += 1; if (rateLimited(r) && width > 1) width = 1; }
+      if (r.ok) answeredOrigins.add(a.nameAr); else {
+        refusedSoFar += 1;
+        const key = r.status ? String(r.status) : (r.error ? "network" : "other");
+        byStatus[key] = (byStatus[key] || 0) + 1;
+        if (refusalSamples.length < 5) refusalSamples.push({ from: a.nameAr, to: b.nameAr, status: r.status || 0, body: r.text || r.error || "", gapMs });
+        if (rateLimited(r) && width > 1) width = 1;
+      }
       // A circuit breaker on the source's own answer (main, 27 Dec 2026): past a sample of pairs, when more than half
       // are refused, this is the operator limiting us, not a gap in the data - and grinding through 1,500 pairs at a
       // backoff of 2/4/8 seconds each is four hours of knocking on a door that is closed. Stop, and say the rate.
@@ -863,7 +881,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     // What the pass actually did, in the run's own summary: pairs asked, pairs refused, and whether the breaker ended
     // it. Without this a closed source and an empty one print the same line - `refused: false` - which is what sent
     // 28 Dec 2026 looking for a slowdown in our own code (main, 28 Dec 2026).
-    pairs: { asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false },
+    pairs: { asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples },
     ...(limited
       ? (tail ? { networkTail: counts, networkTailNames: names }
         : gapPass ? { networkGap: counts, networkGapNames: names }
