@@ -19,7 +19,11 @@ test('buses are one dated set per travel date, each carrying its own origins', (
   const days = sets.map(s => s.date)
   // The same midnight correction as the trains (29 Dec 2026): the index answers from its own readFinishedAt instead of
   // comparing its newest day with today, which is a false alarm every night until the 02:35 Cairo read lands.
-  assert.equal(indexRefreshStopped(idx), false, `the last finished read is ${idx?.meta?.readFinishedAt}: the refresh has stopped`)
+  // Pinned to an hour after the file's own read, for the reason in transportEnrCatalogue20261220: a test that asks the
+  // wall clock goes red for a healthy file the moment its grace window passes.
+  const readAt = Date.parse(idx?.meta?.readFinishedAt || '')
+  const now = Number.isFinite(readAt) ? readAt + 3600000 : Date.parse('2026-12-21T12:00:00.000Z')
+  assert.equal(indexRefreshStopped(idx, now), false, `the last finished read is ${idx?.meta?.readFinishedAt}: the refresh has stopped`)
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
