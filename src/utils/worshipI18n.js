@@ -9,6 +9,11 @@ import { getSavedLang } from './i18nData.js'
 
 export const EN_WORSHIP_CHROME = {
   "تعذّر عرض الصفحة. حاول تاني.": "Could not display this page. Try again.",
+  // 29 Dec 2026: the three Ramadan lines the fasting card prints had no English. Same placeholders ({day}), same
+  // meaning: the first day, the nth day, and the closing wish.
+  "أول يوم رمضان": "The first day of Ramadan",
+  "اليوم {day} من رمضان": "Day {day} of Ramadan",
+  "تقبل الله صيامك وقيامك.": "May God accept your fast and your night prayers.",
   // 28 Dec 2026: the native dictionary's own keys and its own English, copied pair for pair so the mirror tests
   // compare text and not just presence. Generated from the native source, never retyped.
   "المواقيت دي محفوظة من آخر تحديث ومش مؤكدة للمكان والإعدادات المختارة: {place}": "These prayer times are saved from the last update and are not confirmed for the selected location and settings: {place}",

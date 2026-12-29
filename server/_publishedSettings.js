@@ -3,7 +3,7 @@ import { handleSiteContentPublication } from './_siteContentPublication.js'
 import { handleAppContentPublication } from './_appContentPublication.js'
 import { profileAssets, ASSET_SIZES, isStudioAssetId } from '../src/utils/profileAssets.js'
 import { productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
-import { cardsStudio, CARD_PALETTES, CARD_KINDS, CARD_TEMPLATE_LIMIT } from '../src/utils/cardsStudio.js'
+import { cardsStudio, cardsStudioProblem, CARD_PALETTES, CARD_KINDS, CARD_TEMPLATE_LIMIT } from '../src/utils/cardsStudio.js'
 import { normalizeTransitFares } from '../src/utils/transitFarePublication.js'
 import { isValidHttpsUrl, isValidIsoDate } from '../src/utils/dataValidation.js'
 import { liveCardsWithoutDisabled } from '../src/utils/liveControl.js'
@@ -157,6 +157,11 @@ function cardTemplatesProblem(input) {
     if (!isValidHttpsUrl(template.source)) return refuse(`المصدر (source) في ${label} لازم يكون لينك https.`)
     if (template.kind && !Object.hasOwn(CARD_KINDS, template.kind)) return refuse(`النوع (kind) "${template.kind}" في ${label} مش معروف.`)
   }
+  // 29 Dec 2026 (main): the studio's rules are the app's rules. `cardsStudioProblem` names the row and the reason,
+  // including the kinds and colours the app's reader accepts - a document it would reject is refused here, before a
+  // publish that would silently change nothing.
+  const studioProblem = cardsStudioProblem(input)
+  if (studioProblem) return refuse(studioProblem)
   if (input.daily !== undefined && !cardsStudio(input)) return refuse('بطاقات اليوم (daily) فيها حقل مش صالح.')
   return refuse(`بطاقات رفيق فيها حقل مش صالح من (${KIND_FIELDS.cardTemplates}).`)
 }

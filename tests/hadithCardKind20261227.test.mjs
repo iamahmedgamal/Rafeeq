@@ -3,7 +3,7 @@
 // own words, never a paraphrase. This file locks the card-side rules; the text/source diff lives with the bank.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { CARD_KINDS, CARD_PALETTES, STARTER_CARDS, cardsStudio, studioCardCopy } from '../src/utils/cardsStudio.js'
+import { CARD_KINDS, CARD_PALETTES, STARTER_CARDS, cardsStudio, cardsStudioProblem, studioCardCopy } from '../src/utils/cardsStudio.js'
 import { cardSourceSize, studioCardKind } from '../src/utils/studioCardImage.js'
 
 const card = {
@@ -36,11 +36,20 @@ test('the source line under a hadith is the collection and its number, never a b
   assert.ok(cardSourceSize(30, true) >= 36, 'never below 36px on a 1080px card')
 })
 
-test('the studio publishes a hadith card and keeps its source line', () => {
-  const doc = cardsStudio({ schemaVersion: 1, templates: [{ ...card, palette: Object.keys(CARD_PALETTES)[0] }] })
-  assert.ok(doc, 'a hadith card is publishable')
-  assert.equal(doc.templates[0].kind, 'hadith')
-  assert.equal(doc.templates[0].attribution, '(صحيح البخاري، 13)')
-  assert.equal(doc.templates[0].source, 'https://sunnah.com/bukhari:13')
+test('a hadith card keeps its source line, and the studio refuses it until the app can draw it', () => {
+  // 29 Dec 2026 (main): «الاستوديو لازم يرفض المستند قبل النشر لو التطبيق هيرفضه - ويقول السبب». The app's reader does
+  // not know `hadith` yet and rejects the WHOLE document when it meets it, so the studio refuses it here instead of
+  // letting a publish that silently changes nothing. What this test still holds: the row keeps its source line and its
+  // attribution - the refusal is about the kind, not about the card's credit.
+  const refused = cardsStudio({ schemaVersion: 1, templates: [{ ...card, palette: Object.keys(CARD_PALETTES)[0] }] })
+  assert.equal(refused, null, 'a hadith card is not publishable while the app cannot draw it')
+  const problem = cardsStudioProblem({ schemaVersion: 1, templates: [{ ...card, palette: Object.keys(CARD_PALETTES)[0] }] })
+  assert.match(problem, /hadith/)
+  assert.match(problem, /devotional/, 'the refusal names the kinds the app does accept')
+  // The same row with a kind the app accepts goes through with its credit intact, so the builder is not what refused it.
+  const accepted = cardsStudio({ schemaVersion: 1, templates: [{ ...card, kind: 'devotional', palette: Object.keys(CARD_PALETTES)[0] }] })
+  assert.ok(accepted, 'the same row is publishable once its kind is one the app knows')
+  assert.equal(accepted.templates[0].attribution, '(صحيح البخاري، 13)')
+  assert.equal(accepted.templates[0].source, 'https://sunnah.com/bukhari:13')
   assert.ok(!STARTER_CARDS.some(row => row.kind === 'hadith'), 'no hadith ships before Ahmed has seen three of them')
 })

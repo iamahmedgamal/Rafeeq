@@ -3,6 +3,7 @@ import { toLatinDigits } from './fees.js'
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
 import { DAILY_CARD_DECK } from '../data/dailyCardDeck.js'
 import { normalizeDailyCards } from './dailyCards.js'
+import { APP_CARD_KINDS, APP_CARD_PALETTES, APP_BANK_MIN_DAYS, APP_CARD_LIMIT, appCardKindOk, appCardPaletteOk } from './appCardContract.js'
 
 export const CARD_PALETTES = Object.freeze({
   nile:{ label:'النيل', background:'#F0F8F4', accent:'#123F46' },
@@ -49,7 +50,8 @@ export const STARTER_CARDS = [
 
 // سقف عدد البطاقات في المستند الواحد. اترفع من 20 لـ200 عشان البطاقة اليومية تفضل تزيد كل يوم من غير ما
 // المستند يتقفل؛ بعد كده الحد الفعلي هو حد مستند فايرستور نفسه (1 ميجابايت)، واختبار السعة بيقيس الحجم.
-export const CARD_TEMPLATE_LIMIT=400
+// One number, from src/utils/appCardContract.js: the cap is part of the app's contract, not a local taste.
+export const CARD_TEMPLATE_LIMIT=APP_CARD_LIMIT
 // The bundled deck is frozen in the APK and merged at render time; it is never the published document. The ceiling
 // alone used to keep it out (129 cards against a 20-card cap), and raising the cap took that away, so the deck's own
 // ids are refused here instead: a published document may not carry a single one of them.
@@ -59,7 +61,7 @@ const DECK_IDS=new Set(DAILY_CARD_DECK.map(card=>card.id))
 // rule below exists to stop the deck being shipped inside a published document, so it keeps refusing any smaller
 // document that carries a deck id, and lets a full bank through. The same number the card reader uses to decide a
 // document can carry a year (src/utils/dailyCards.js BANK_MIN_DAYS); a test pins the two together.
-export const BANK_MIN_DAYS=365
+export const BANK_MIN_DAYS=APP_BANK_MIN_DAYS
 export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
 
 // 11 Dec 2026: a field with Arabic-Indic digits used to come back empty, so an optional field (the source line
@@ -75,10 +77,43 @@ export function studioCardCopy(template) {
   return {title:template.kind==='devotional'||template.kind==='hadith'?'':template.title,body}
 }
 
-export function cardsStudio(raw) {
-  if (raw?.schemaVersion!==1 || !Array.isArray(raw.templates) || raw.templates.length>CARD_TEMPLATE_LIMIT) return null
+// 29 Dec 2026 (main): a document the app will refuse must be refused HERE, with the reason, before anything is
+// published. The app's reader rejects the whole document when it meets a kind it does not know, so a save that passes
+// this studio and fails there is a publish that silently changes nothing - the dashboard says it saved, the app keeps
+// its own rotation, and nobody knows. `cardsStudioProblem` is the reason; `cardsStudio` keeps returning null so every
+// existing caller behaves exactly as before.
+export function cardsStudioProblem(raw) {
+  if (raw?.schemaVersion!==1) return 'بطاقات رفيق لازم تكون schemaVersion = 1.'
+  if (!Array.isArray(raw.templates)) return 'حقل templates في بطاقات رفيق لازم يكون مصفوفة.'
+  if (raw.templates.length>CARD_TEMPLATE_LIMIT) return `عدد البطاقات ${raw.templates.length} أكتر من الحد ${CARD_TEMPLATE_LIMIT}.`
   const isYearBank=raw.templates.length>=BANK_MIN_DAYS
-  if (!isYearBank&&raw.templates.some(template=>DECK_IDS.has(String(template?.id||'')))) return null
+  const deckHit=raw.templates.find(template=>DECK_IDS.has(String(template?.id||'')))
+  if (!isYearBank&&deckHit) return `البطاقة «${deckHit.id}» من الديك المحمّل، ومستند أصغر من ${BANK_MIN_DAYS} بطاقة مايحملش id منها.`
+  const ids=new Set()
+  for (const [index, template] of raw.templates.entries()) {
+    const id=text(template?.id,40)
+    const label=`البطاقة رقم ${index+1}${id?` (${id})`:''}`
+    if (!/^[a-z0-9_-]{1,40}$/.test(id)) return `المعرّف (id) في ${label} لازم حروف إنجليزية صغيرة وأرقام وشرطات، 40 حرف على الأكثر.`
+    if (ids.has(id)) return `المعرّف (id) "${id}" مكرر في ${label}.`
+    if (!text(template?.title,64)) return `العنوان (title) ناقص في ${label}.`
+    if (!text(template?.body,700)) return `النص (body) ناقص في ${label}.`
+    if (!appCardPaletteOk(template?.palette)) return `اللوحة (palette) "${String(template?.palette??'')}" في ${label} مش من الأربعة اللي التطبيق بيرسمها (${APP_CARD_PALETTES.join('، ')}).`
+    if (!isValidHttpsUrl(text(template?.source,500).replace(/^https:\/\/rafeeq-eg\.vercel\.app(?=\/|$)/,SITE_ORIGIN))) return `المصدر (source) في ${label} لازم يكون لينك https.`
+    // The app's list, not the studio's: `hadith` is a kind the studio can render and the app's reader does not know,
+    // and one unknown kind costs the whole document.
+    if (template?.kind && !appCardKindOk(template.kind)) return `النوع (kind) "${String(template.kind)}" في ${label} مش من الأنواع اللي التطبيق بيقبلها (${APP_CARD_KINDS.join('، ')}).`
+    ids.add(id)
+  }
+  if (raw.daily && normalizeDailyCards(raw.daily, raw.templates.map(template=>({id:text(template?.id,40),published:template?.published===true})))===null) {
+    const pin=String(raw.daily?.pin||'')
+    if (pin && !raw.templates.some(template=>text(template?.id,40)===pin && template?.published===true)) return `بطاقة اليوم المثبّتة «${pin}» مش موجودة في المستند كبطاقة منشورة.`
+    return 'إعدادات بطاقة اليوم (daily) فيها حقل مش صالح: الساعة 7–21، والتكرار 1 أو 2 أو 3 أو 7، والتواريخ yyyy-mm-dd.'
+  }
+  return ''
+}
+
+export function cardsStudio(raw) {
+  if (cardsStudioProblem(raw)) return null
   const ids=new Set()
   const templates=[]
   for (const template of raw.templates) {
