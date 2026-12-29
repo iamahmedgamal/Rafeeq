@@ -1,5 +1,4 @@
-// TellMeToo reads like a moderation desk: a register of components with their state, and the gates that stand
-// between it and a console. Dense rows, small labels, nothing decorative — the vocabulary of a review queue.
+// TellMeToo reads like a moderation desk: a register of what is actually running, and one line for what is not.
 import { appById } from '../../apps'
 import state from '../../state/tellmetoo'
 import './section.css'
@@ -10,7 +9,7 @@ export default function TellMeTooSection({ onBack }) {
     <article className="tmt" data-app={app.id}>
       <header className="tmt-head">
         <div>
-          <p className="tmt-kicker">سجل حالة · مصدر داخلي</p>
+          <p className="tmt-kicker">مصدر داخلي · تجربة بمحتوى تجريبي</p>
           <h1>TellMeToo</h1>
           <p className="tmt-lead">{state.summary}</p>
         </div>
@@ -19,16 +18,13 @@ export default function TellMeTooSection({ onBack }) {
 
       <div className="tmt-body">
         <section className="tmt-register">
-          <h2>سجل المكوّنات</h2>
+          <h2>شغال دلوقتي</h2>
           <table>
-            <thead>
-              <tr><th>المكوّن</th><th>الحالة</th></tr>
-            </thead>
             <tbody>
-              {state.facts.map(fact => (
-                <tr key={fact.k}>
-                  <th scope="row">{fact.k}</th>
-                  <td>{fact.v}</td>
+              {state.has.map(item => (
+                <tr key={item.k}>
+                  <th scope="row">{item.k}</th>
+                  <td>{item.v}</td>
                 </tr>
               ))}
             </tbody>
@@ -36,14 +32,9 @@ export default function TellMeTooSection({ onBack }) {
         </section>
 
         <aside className="tmt-gates">
-          <h2>بوابات قبل أي إشراف</h2>
-          <ol>
-            <li>نشر حقيقي، مش بناء محلي</li>
-            <li>قاعدة بيانات حيّة بدل الـD1 المحلي</li>
-            <li>تهيئة Firebase حقيقية بدل المُتحقِّق المحلي</li>
-            <li>بعد كده: طابور بلاغات ومراجعة محتوى</li>
-          </ol>
-          <p className="tmt-note">{state.verdict}</p>
+          <h2>اللي واقف</h2>
+          <p className="tmt-missing">{state.missing}</p>
+          <p className="tmt-next">{state.next}</p>
           <button type="button" className="tmt-back" onClick={onBack}>رجوع لرفيق</button>
           <p className="tmt-src">{state.source} · {state.updated}</p>
         </aside>

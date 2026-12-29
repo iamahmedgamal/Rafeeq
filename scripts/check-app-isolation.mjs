@@ -23,7 +23,7 @@ import { join, relative, resolve, dirname } from 'node:path'
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname)
 const SHELL = join(ROOT, 'src/shell')
-const APPS = ['rafeeq', 'tellmetoo', 'cvlineo', 'readvox', 'kaffini']
+const APPS = ['rafeeq', 'tellmetoo', 'cvlineo', 'readvoxa', 'kaffini']
 
 const problems = []
 const fail = (file, message) => problems.push(`${relative(ROOT, file)}: ${message}`)

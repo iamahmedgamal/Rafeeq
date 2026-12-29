@@ -13,7 +13,7 @@ const SECTIONS = {
   rafeeq: lazy(() => import('./sections/rafeeq/Console')),
   tellmetoo: lazy(() => import('./sections/tellmetoo/Section')),
   cvlineo: lazy(() => import('./sections/cvlineo/Section')),
-  readvox: lazy(() => import('./sections/readvox/Section')),
+  readvoxa: lazy(() => import('./sections/readvoxa/Section')),
   kaffini: lazy(() => import('./sections/kaffini/Section')),
 }
 

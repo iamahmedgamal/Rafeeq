@@ -27,8 +27,8 @@
   --page-font:'Inter','Alexandria',system-ui,sans-serif;
 }
 
-.rfq-app-page[data-app="readvox"],
-.rfq-no-access[data-app="readvox"]{
+.rfq-app-page[data-app="readvoxa"],
+.rfq-no-access[data-app="readvoxa"]{
   --page-ink:#241e1b;
   --page-muted:#645d55;
   --page-line:#e2d6c9;

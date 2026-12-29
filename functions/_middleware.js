@@ -444,7 +444,7 @@ const PANEL_HOST_NAMES = ["ijimmy", "rafeeq-panel"];
 
 // Every app on the dashboard lives at its own path (src/shell/apps.js owns the same list for the client). A path
 // missing here answers 404 before React runs, so adding an app means a line here and a line in apps.js.
-const SHELL_APP_PATHS = new Set(["/tellmetoo", "/cvlineo", "/readvox", "/kaffini"]);
+const SHELL_APP_PATHS = new Set(["/tellmetoo", "/cvlineo", "/readvoxa", "/kaffini"]);
 
 export async function onRequest(context) {
   const path = (() => { try { const p = new URL(context.request.url).pathname; return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p; } catch { return ""; } })();
