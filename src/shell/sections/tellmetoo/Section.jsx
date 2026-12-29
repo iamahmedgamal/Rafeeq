@@ -11,7 +11,7 @@ export default function TellMeTooSection({ getToken, readOnly }) {
           <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 12H86V88H42L14 60Z" /><path d="M14 60H42V88Z" fill="#fff" /></svg>
           TellMeToo
         </h1>
-        <p>لينك لكل واحد، والناس تبعتله رسايل من غير ما تقول هي مين.</p>
+        <a href={apiOrigin} target="_blank" rel="noreferrer">افتح التطبيق</a>
       </header>
 
       <Desk origin={apiOrigin} getToken={getToken} readOnly={readOnly} />

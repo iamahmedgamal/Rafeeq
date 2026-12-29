@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback } from 'react'
 import { useAuthRole } from '../adminAuth'
 import { PREVIEW_READONLY } from '../previewReadonly'
-import { appForPath, mayOpenApp, pathForApp, DEFAULT_APP_ID } from './apps'
+import { appForPath, mayOpenApp, onlyApp, pathForApp, DEFAULT_APP_ID } from './apps'
 import { useShellRoute } from './useShellRoute'
 import AppRail from './AppRail'
 import NoAccess from './ui/NoAccess'
@@ -23,7 +23,7 @@ const boot = message => <div className="rfq-shell"><div className="rfq-shell-mai
 export default function Shell() {
   const staff = useAuthRole()
   const { path, go } = useShellRoute()
-  const app = appForPath(path)
+  const app = onlyApp(staff) || appForPath(path)
   const Section = SECTIONS[app.id]
 
   // A section that has a server of its own proves who is asking with this sign-in, so it never needs Firebase itself.
