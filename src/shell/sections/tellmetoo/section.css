@@ -99,6 +99,7 @@
 .tmt-table th,.tmt-table td{padding:7px 0;border-bottom:1px solid #d9d9d9;text-align:start;font-weight:400}
 .tmt-table thead th{border-color:var(--ink);font-weight:600}
 
+.tmt-small-note{font-size:13px;color:var(--soft)}
 .tmt-answer{padding:14px 0;border-bottom:1px solid #d9d9d9;overflow-wrap:anywhere}
 .tmt-answer .tmt-line,.tmt-answer .tmt-confirm{margin-top:10px}
 .tmt-sender{margin-bottom:16px}

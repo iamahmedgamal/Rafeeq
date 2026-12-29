@@ -91,7 +91,36 @@ function Published({ user, desk, readOnly, onChanged }) {
   )
 }
 
-function Person({ id, desk, readOnly, onBack, onChanged }) {
+function Follows({ user, desk, onOpen }) {
+  const [side, setSide] = useState('followers')
+  const load = useCallback(cursor => desk.follows(user.id, side, cursor), [desk, user.id, side])
+  const list = usePaged(load)
+  return (
+    <>
+      <div className="tmt-tabs">
+        <button type="button" aria-pressed={side === 'followers'} onClick={() => setSide('followers')}>بيتابعوه ({count(user.followers)})</button>
+        <button type="button" aria-pressed={side === 'following'} onClick={() => setSide('following')}>هو بيتابعهم ({count(user.following)})</button>
+      </div>
+      <Paged list={list} empty={side === 'followers' ? 'محدش بيتابعه لسه.' : 'مش بيتابع حد.'}>
+        <ul className="tmt-people">
+          {list.items?.map(other => (
+            <li key={other.id}>
+              <button type="button" onClick={() => onOpen(other.id)}>
+                <b>{other.name}</b>
+                <bdi dir="ltr">/{other.handle}</bdi>
+                <span>{other.status === 'suspended' ? 'موقوف' : ''}</span>
+                <span />
+                <span>{ago(other.created)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Paged>
+    </>
+  )
+}
+
+function Person({ id, desk, readOnly, onBack, onChanged, onOpen }) {
   const [user, setUser] = useState(null)
   const [failed, setFailed] = useState('')
   const { busy, error, run } = useAction()
@@ -149,6 +178,10 @@ function Person({ id, desk, readOnly, onBack, onChanged }) {
       </div>
       <Problem>{error}</Problem>
 
+      <h4>المتابعة</h4>
+      <p className="tmt-small-note">الأسامي دي ليك إنت بس. صاحب الحساب بيشوف العدد من غير ما يعرف مين.</p>
+      <Follows user={user} desk={desk} onOpen={onOpen} />
+
       <h4>اللي ناشره على صفحته</h4>
       <Published user={user} desk={desk} readOnly={readOnly} onChanged={load} />
 
@@ -170,10 +203,10 @@ export default function People({ desk, readOnly, start = '', onChanged }) {
   const load = useCallback(cursor => desk.users(query, status, cursor), [desk, query, status])
   const list = usePaged(load)
 
-  if (open) return <Person id={open} desk={desk} readOnly={readOnly} onBack={() => setOpen(null)} onChanged={() => { list.reload(); onChanged() }} />
+  if (open) return <Person key={open} id={open} onOpen={setOpen} desk={desk} readOnly={readOnly} onBack={() => setOpen(null)} onChanged={() => { list.reload(); onChanged() }} />
   return (
     <>
-      <input className="tmt-search" type="search" dir="auto" placeholder="اسم أو لينك" aria-label="دوّر على يوزر" value={typed} onChange={event => setTyped(event.target.value)} />
+      <input className="tmt-search" type="search" dir="auto" placeholder="اسم أو لينك أو إيميل" aria-label="دوّر على يوزر" value={typed} onChange={event => setTyped(event.target.value)} />
       <div className="tmt-tabs">{STATES.map(([value, label]) => <button key={value} type="button" aria-pressed={status === value} onClick={() => setStatus(value)}>{label}</button>)}</div>
       <Paged list={list} empty={query ? 'مفيش حد بالاسم ده.' : 'لسه مفيش حسابات.'}>
         <ul className="tmt-people">

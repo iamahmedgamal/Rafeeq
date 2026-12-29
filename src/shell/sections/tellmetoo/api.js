@@ -62,6 +62,7 @@ export function createDesk({ origin, getToken, readOnly = false, fetcher = (...a
     editUser: (id, changes) => call('PATCH', `/users/${encodeURIComponent(id)}`, changes),
     signOutUser: id => call('POST', `/users/${encodeURIComponent(id)}/signout`, {}),
     deleteUser: (id, confirm) => call('DELETE', `/users/${encodeURIComponent(id)}`, { confirm }),
+    follows: (id, side, cursor) => call('GET', `/users/${encodeURIComponent(id)}/${side}?${query({ cursor })}`),
     published: (id, cursor) => call('GET', `/users/${encodeURIComponent(id)}/published?${query({ cursor })}`),
     unpublish: id => call('POST', `/messages/${id}/unpublish`, {}),
     bans: cursor => call('GET', `/bans?${query({ cursor })}`),
