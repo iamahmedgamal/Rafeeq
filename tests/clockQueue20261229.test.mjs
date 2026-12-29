@@ -87,3 +87,13 @@ test("an expired streak does not keep the door shut: the day is owed again", () 
   });
   assert.equal(got.day, "2026-12-29");
 });
+
+// Run 52434886061 failed on exactly this: the clock job had never needed the repository, so it ran the queue rule
+// with no tree under it and node could not find scripts/readAttempts.mjs.
+test("the job checks the tree out before it runs a script from it", () => {
+  const lines = readFileSync(new URL("../.github/workflows/transport-clock.yml", import.meta.url), "utf8").split("\n");
+  const checkout = lines.findIndex((line) => line.includes("actions/checkout"));
+  const firstScript = lines.findIndex((line) => line.includes("scripts/clockBusy.mjs") || line.includes("scripts/readAttempts.mjs"));
+  assert.ok(checkout > -1, "the job must check the repository out");
+  assert.ok(checkout < firstScript, "the checkout has to come before anything that runs a script from the tree");
+});

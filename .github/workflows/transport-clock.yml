@@ -48,6 +48,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      # The decision reads two files that live in the repository - the queue rule's helpers and the checkpoint
+      # branch's index - so the job needs the tree. A shallow clone is enough.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -56,14 +62,15 @@ jobs:
         id: decide
         env:
           FORCE: ${{ inputs.force }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # The attempt record lives on the checkpoint branch, written by scripts/track-read-attempts.mjs where the read
           # commits it. The published index on main has never carried meta.readAttempts (measured 29 Dec 2026: the key
           # is absent), so a cap read from there is always zero and an unpublished day is retried every twenty minutes.
-          if ! gh api "repos/$GITHUB_REPOSITORY/contents/public/data/transport-prices.index.json?ref=transport-data" \
-               -H "Accept: application/vnd.github.raw" > /tmp/checkpoint-index.json; then
+          if git fetch -q --depth=1 origin transport-data \
+             && git show FETCH_HEAD:public/data/transport-prices.index.json > /tmp/checkpoint-index.json; then
+            :
+          else
             echo "::warning::the checkpoint index could not be read; the attempt counter falls back to the published index"
             echo '{}' > /tmp/checkpoint-index.json
           fi

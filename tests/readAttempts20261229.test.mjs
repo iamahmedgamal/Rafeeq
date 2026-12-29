@@ -55,6 +55,7 @@ test("the cap is still three, and the clock asks the module instead of counting 
   assert.equal(MAX_ATTEMPTS, 3);
   const yml = readFileSync(new URL("../.github/workflows/transport-clock.yml", import.meta.url), "utf8");
   assert.match(yml, /scripts\/readAttempts\.mjs/, "the clock must take the attempt count from scripts/readAttempts.mjs");
-  assert.match(yml, /contents\/public\/data\/transport-prices\.index\.json\?ref=transport-data/, "the checkpoint index is where the record lives");
+  assert.match(yml, /git fetch -q --depth=1 origin transport-data/, "the checkpoint branch is where the record lives");
+  assert.match(yml, /git show FETCH_HEAD:public\/data\/transport-prices\.index\.json/, "the record is read from that branch's own index");
   assert.doesNotMatch(yml, /const attemptsFor = \(day\) => Number\(idx\?\.meta\?\.readAttempts/, "the old rule could only ever return zero");
 });
