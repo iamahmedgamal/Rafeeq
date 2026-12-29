@@ -26,3 +26,15 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 deploy
+      # The transport read's clock needs a GitHub token, and it lives on the Worker - not in this repository and not in
+      # a workflow file (main, 29 Dec 2026: «متحطش توكن فى الريبو — secret فى الـWorker بس»). The repository secret
+      # below is the transport: it exists so a deploy can hand the value over, and it is never printed.
+      - name: Give the Worker its GitHub token
+        working-directory: workers/hijri-watch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DISPATCH_TOKEN: ${{ secrets.TRANSPORT_DISPATCH_TOKEN }}
+        run: |
+          test -n "$DISPATCH_TOKEN" || { echo "TRANSPORT_DISPATCH_TOKEN is not set: create a fine-grained token with Actions: write on this repository, then run this workflow again"; exit 1; }
+          printf '%s' "$DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GH_TOKEN --name rafeeq-hijri-watch
