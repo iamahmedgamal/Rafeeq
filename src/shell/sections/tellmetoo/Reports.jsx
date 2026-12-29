@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { usePaged, useAction } from './hooks'
-import { Confirm, Paged, Problem } from './parts'
+import { Confirm, Paged, Picture, Problem, Who } from './parts'
 import { REASONS, ago, count, detail, merge, place, urgentFirst, when } from './words'
 
 const BAN = {
@@ -21,7 +21,7 @@ function Sender({ sender }) {
   )
 }
 
-export function Report({ report, desk, readOnly, onClosed, onUser }) {
+export function Report({ report, desk, origin, readOnly, onClosed, onUser }) {
   const { busy, error, run } = useAction()
   const [network, setNetwork] = useState(false)
   const ban = BAN[report.kind] || BAN.message
@@ -31,7 +31,7 @@ export function Report({ report, desk, readOnly, onClosed, onUser }) {
       // Closed from the phone or another tab: the row is stale, not broken.
       if (problem.code !== 'not_found') throw problem
       return true
-    }))
+    }), decision === 'dismiss' ? 'البلاغ اتقفل من غير إجراء' : report.kind === 'page' ? 'الصفحة اتوقفت' : 'اللي بعت اتحظر')
     if (done) onClosed(report)
   }
 
@@ -41,15 +41,16 @@ export function Report({ report, desk, readOnly, onClosed, onUser }) {
         <b>{REASONS[report.reason] || report.reason}</b>
         <span>
           {report.kind === 'page' ? 'بلاغ عن صفحة' : 'رسالة وصلت لـ'}{' '}
-          {!report.handle ? 'حساب اتمسح' : onUser ? <button type="button" className="tmt-who" onClick={() => onUser(report.handle)}><bdi dir="ltr">/{report.handle}</bdi></button> : <bdi dir="ltr">/{report.handle}</bdi>}
+          {report.handle ? <Who handle={report.handle} onUser={onUser} /> : 'حساب اتمسح'}
         </span>
         {report.suspended && <span>الحساب موقوف</span>}
+        {report.kind === 'page' && report.handle && !report.suspended && <a href={`${origin}/${report.handle}`} target="_blank" rel="noreferrer">افتح الصفحة</a>}
         <time dateTime={new Date(report.at * 1000).toISOString()}>{ago(report.at)}</time>
       </p>
 
       {report.kind === 'page' ? (
         <div className="tmt-text" dir="auto">
-          {report.avatar && <img className="tmt-face" src={report.avatar} alt="صورة الصفحة وقت البلاغ" />}
+          <Picture src={report.avatar} alt="صورة الصفحة وقت البلاغ" />
           <p>{report.name}</p>
           {report.prompt && <p className="tmt-prompt">{report.prompt}</p>}
         </div>
@@ -74,7 +75,7 @@ export function Report({ report, desk, readOnly, onClosed, onUser }) {
   )
 }
 
-export default function Reports({ desk, readOnly, summary, onClosed, onUser }) {
+export default function Reports({ desk, origin, readOnly, summary, onClosed, onUser }) {
   const [status, setStatus] = useState('open')
   const load = useCallback(async cursor => {
     if (cursor || status !== 'open') return desk.reports(status, cursor)
@@ -94,7 +95,7 @@ export default function Reports({ desk, readOnly, summary, onClosed, onUser }) {
         <button type="button" aria-pressed={status === 'closed'} onClick={() => setStatus('closed')}>اتقفلت</button>
       </div>
       <Paged list={list} empty={status === 'open' ? 'مفيش بلاغات مستنية.' : 'لسه مفيش بلاغات اتقفلت.'}>
-        <ul>{rows.map(report => <Report key={report.id} report={report} desk={desk} readOnly={readOnly} onUser={onUser} onClosed={done => { list.remove(done.id); onClosed() }} />)}</ul>
+        <ul>{rows.map(report => <Report key={report.id} report={report} desk={desk} origin={origin} readOnly={readOnly} onUser={onUser} onClosed={done => { list.remove(done.id); onClosed() }} />)}</ul>
       </Paged>
       {status === 'closed' && <p className="tmt-quiet">البلاغ بيتمسح بعد 90 يوم من القرار.</p>}
     </>

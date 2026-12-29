@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { ORIGIN, createDesk, explain } from '../src/shell/sections/tellmetoo/api.js'
-import { ago, detail, lines, merge, plusEnd, urgentFirst } from '../src/shell/sections/tellmetoo/words.js'
+import { ago, detail, lines, merge, plusEnd, readPlace, urgentFirst, writePlace } from '../src/shell/sections/tellmetoo/words.js'
 
 const reply = (status, data) => async () => new Response(JSON.stringify(data), { status })
 const make = over => createDesk({ origin: 'https://t.example', getToken: async () => 'tok', ...over })
@@ -67,4 +67,11 @@ test('more Plus is added after what is left, and a refused person can read their
   const token = `x.${Buffer.from('{"sub":"uid-1"}').toString('base64url')}.y`
   assert.equal(await make({ getToken: async () => token }).myId(), 'uid-1')
   assert.equal(await make({ getToken: async () => null }).myId(), '')
+})
+
+test('the address after # opens the same page and person again', () => {
+  const known = ['reports', 'people', 'log']
+  for (const place of [{ page: 'people', id: '3f-2a', find: '' }, { page: 'people', id: '', find: 'منى س' }, { page: 'people', id: '3f', find: 'a?b/c' }, { page: 'log', id: '', find: '' }])
+    assert.deepEqual(readPlace(writePlace(place), known), place)
+  for (const bad of ['', '#', '#nope', '#people/a b', '#people?%E0%A4%A']) assert.ok(known.includes(readPlace(bad, known).page))
 })
