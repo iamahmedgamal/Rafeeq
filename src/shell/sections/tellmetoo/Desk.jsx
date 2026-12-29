@@ -40,7 +40,7 @@ function usePlace() {
 }
 
 export default function Desk({ origin, site, getToken, readOnly }) {
-  const desk = useMemo(() => createDesk({ origin, site, getToken, readOnly }), [origin, getToken, readOnly])
+  const desk = useMemo(() => createDesk({ origin, getToken, readOnly }), [origin, getToken, readOnly])
   const [place, go] = usePlace()
   const [summary, setSummary] = useState(null)
   const [failed, setFailed] = useState('')
