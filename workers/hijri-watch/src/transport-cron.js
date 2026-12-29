@@ -17,15 +17,19 @@
 // platform/limits, read 29 Dec 2026: "Number of Cron Triggers per account | 5"), and this Worker already spends two of
 // them (the sighting night and the hourly snapshot). Four separate transport crons would make six. One expression with
 // four hours costs one, and the handler compares the whole string, so the hours stay distinguishable from the others.
-export const TRANSPORT_CRON = '0 5,8,14,20 * * *'
+export const TRANSPORT_CRON = '30 5,8,14,20 * * *'
 
 // Why these hours (main, 29 Dec 2026, after the measurement that a passed travel date answers `[]` for ever):
-//   05:00Z = 07:00 Cairo - past the 02:30Z floor the source needs, and early enough that a slow read still finishes.
-//   08:00Z = 10:00 Cairo - the second morning attempt. One attempt in the morning is not a plan when a failure costs
+//   05:30Z = 07:30 Cairo - past the 02:30Z floor the source needs, and early enough that a slow read still finishes.
+//   08:30Z = 10:30 Cairo - the second morning attempt. One attempt in the morning is not a plan when a failure costs
 //                           the whole day: the day is only readable until Cairo midnight.
-//   14:00Z = 16:00 Cairo - the afternoon repair, for a morning that died half way.
-//   20:00Z = 22:00 Cairo - the last dispatch that can still finish before midnight (75-minute pass budget + 15 minutes
-//                           of margin), which is also the earliest hour the workflow allows a day's last attempt.
+//   14:30Z = 16:30 Cairo - the afternoon repair, for a morning that died half way.
+//   20:30Z = 22:30 Cairo - the last dispatch that can still finish before midnight (75-minute pass budget + 15 minutes
+//                           of margin), and past the 20:00Z hour the workflow allows a day's last attempt.
+//
+// All four are at :30 past. Cairo is UTC+2 in winter and UTC+3 under the DST Egypt restored in 2023, so a fixed UTC hour
+// is only right for half the year: when the clocks go forward the last fire has to become 19:30Z, or it lands at 23:30
+// Cairo with half an hour to midnight. Written here so the next person changes one number rather than discovering it.
 export const GH_REPO = 'iamahmedgamal/Rafeeq'
 export const GH_WORKFLOW = 'transport-daily.yml'
 export const GH_REF = 'main'

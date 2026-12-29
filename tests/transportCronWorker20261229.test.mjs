@@ -26,7 +26,7 @@ function stub(answers) {
 }
 
 test('the four transport fires are one cron on the Worker that already has crons', () => {
-  assert.equal(TRANSPORT_CRON, '0 5,8,14,20 * * *')
+  assert.equal(TRANSPORT_CRON, '30 5,8,14,20 * * *')
   assert.ok(workflow.includes(`"${TRANSPORT_CRON}"`), `${TRANSPORT_CRON} is not in wrangler.toml`)
   assert.match(workflow, /crons = \[[^\]]*"\*\/20 15-23 \* \* \*"/, 'the sighting-night schedule stays')
   // A Free-plan account gets five cron triggers in total and the Worker already spends two, so the transport read is
@@ -36,7 +36,7 @@ test('the four transport fires are one cron on the Worker that already has crons
   assert.equal(crons.length, 3, `wrangler.toml declares ${crons.length} crons; three is the whole budget`)
   // Each hour is a separate fire, and the handler must know all four.
   const src = readFileSync(new URL('../workers/hijri-watch/src/transport-cron.js', import.meta.url), 'utf8')
-  for (const hour of ['5', '8', '14', '20']) assert.match(src, new RegExp(`^//   ${hour.padStart(2, '0')}:00Z`, 'm'), `hour ${hour} has no reason written next to it`)
+  for (const hour of ['5', '8', '14', '20']) assert.match(src, new RegExp(`^//   ${hour.padStart(2, '0')}:30Z`, 'm'), `hour ${hour} has no reason written next to it`)
 })
 
 test('an idle repository gets one dispatch', async () => {

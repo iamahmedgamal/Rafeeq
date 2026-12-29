@@ -14,14 +14,14 @@ compatibility_date = "2026-12-01"
 # has nothing to do with the night, and putting it on the night schedule would update the numbers for eight hours a day
 # and leave them stale for sixteen (main, 28 Dec 2026). Cloudflare allows more than one cron on one Worker, so this is
 # one Worker with two schedules rather than a second deployment to keep an eye on.
-# The third schedule is the transport read (main, 29 Dec 2026: «القرار: كلاودفلير كرون ... صفر إيد بشر»): 05:00Z (07:00
-# Cairo, past the 02:30Z floor), 08:00Z (the second morning attempt), 14:00Z (the afternoon repair) and 20:00Z (the last
-# dispatch that can finish before Cairo midnight). GitHub's own cron started none of the last thirty transport-daily runs,
+# The third schedule is the transport read (main, 29 Dec 2026: «القرار: كلاودفلير كرون ... صفر إيد بشر»): 05:30Z (07:30
+# Cairo, past the 02:30Z floor), 08:30Z (the second morning attempt), 14:30Z (the afternoon repair) and 20:30Z (22:30
+# Cairo: the last dispatch that can finish before midnight). GitHub's own cron started none of the last thirty transport-daily runs,
 # so the clock had to live somewhere that keeps its word.
 #
 # The four hours share one expression on purpose: a Free-plan account gets five cron triggers in total
 # (developers.cloudflare.com/workers/platform/limits, 29 Dec 2026) and the two above already use two of them.
-crons = ["*/20 15-23 * * *", "0 * * * *", "0 5,8,14,20 * * *"]
+crons = ["*/20 15-23 * * *", "0 * * * *", "30 5,8,14,20 * * *"]
 
 [vars]
 API_BASE = "https://rafeeq-eg.pages.dev"
