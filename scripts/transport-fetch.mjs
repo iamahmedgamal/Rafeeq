@@ -1539,6 +1539,33 @@ export function sourceFilesOnDisk(webIndex, date, key, dir) {
 }
 
 /** Which sources this day already has in the index: a run that was cut off continues instead of starting over. */
+/**
+ * Each operator's own origin list, taken from the newest day before `date` that holds it in full. A source is only
+ * "already read" for a day when its own origins are all in that day's set: on 29 Dec 2026 Go Bus held 1 of its 51
+ * origins and the run skipped it as "already read for this date", so the day could never be repaired except by the
+ * twenty-origin gap pass - and the clock kept the queue moving over a day that was never going to fill (main,
+ * 29 Dec 2026: «الشرط يبقى على المصدر نفسه … Go Bus ناقص → يتسأل تانى، هو بس»).
+ */
+export function operatorBaseline(webIndex, date) {
+  const sets = webIndex?.buses?.sets || {};
+  const earlier = Object.keys(sets).filter((day) => String(day) < String(date)).sort().reverse();
+  const out = {};
+  for (const day of earlier) {
+    const set = sets[day];
+    const byOperator = {};
+    for (const origin of Array.isArray(set?.origins) ? set.origins : []) {
+      const name = origin?.operator;
+      const key = String(origin?.origin ?? origin?.originAr ?? "").trim();
+      if (!name || !key) continue;
+      (byOperator[name] = byOperator[name] || new Set()).add(key);
+    }
+    for (const [name, origins] of Object.entries(byOperator)) {
+      if (!out[name] || origins.size > out[name].size) out[name] = origins;
+    }
+  }
+  return out;
+}
+
 export function sourcesAlreadyRead(webIndex, date, today = new Date().toISOString().slice(0, 10)) {
   const marks = webIndex?.meta?.sources?.[date];
   if (!marks || typeof marks !== "object") return {};
@@ -1549,7 +1576,25 @@ export function sourcesAlreadyRead(webIndex, date, today = new Date().toISOStrin
   // read dates in one set, and the snapshot gate refuses it for exactly that ("dates its read 2026-12-29 but its
   // oldest source answered on 2026-12-28"). A row read yesterday is not a row for today's read (main, 29 Dec 2026:
   // «الصفوف اللي مصدرها اتقرا فى يوم تانى تتشال وتتسأل من جديد»).
-  return Object.fromEntries(Object.entries(marks).filter(([, mark]) => mark && mark.done === true && String(mark.at || '').slice(0, 10) === today));
+  const set = webIndex?.buses?.sets?.[date];
+  const have = {};
+  for (const origin of Array.isArray(set?.origins) ? set.origins : []) {
+    const name = origin?.operator;
+    const key = String(origin?.origin ?? origin?.originAr ?? '').trim();
+    if (!name || !key) continue;
+    (have[name] = have[name] || new Set()).add(key);
+  }
+  const baseline = operatorBaseline(webIndex, date);
+  return Object.fromEntries(Object.entries(marks).filter(([key, mark]) => {
+    if (!(mark && mark.done === true && String(mark.at || '').slice(0, 10) === today)) return false;
+    // The source's own origins, not the day's: a source that is short today is asked again, and the ones that are
+    // whole are left alone so the run spends its time on the gap.
+    const name = (SOURCES[key] || {}).name;
+    const want = name ? baseline[name] : null;
+    if (!want || !want.size) return true;
+    const got = have[name] || new Set();
+    return [...want].every((origin) => got.has(origin));
+  }));
 }
 
 /**
