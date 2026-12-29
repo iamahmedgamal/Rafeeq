@@ -58,7 +58,18 @@ export const verdictDocument = (items, floor) => buildVerdictPack(items, floor).
 // needs: what travelled, what could not, and how many products carry no verdict at all.
 export const verdictSeedFromCatalogue = (rows) => {
   const catalogue = Array.isArray(rows) ? rows : []
-  const withVerdict = catalogue.filter(row => row && typeof row.verdict === 'string' && row.verdict.trim())
+  // Only the fields a verdict needs travel: the device already carries the catalogue, and the pack is merged over it by
+  // gtin. Measured 29 Dec 2026 - whole rows made a 1,763,610-byte document, over Firestore's 1 MiB limit, so the write
+  // failed; the five fields a reader applies come to 690,940 bytes and fit both the document limit and the pack's.
+  const withVerdict = catalogue
+    .filter(row => row && typeof row.verdict === 'string' && row.verdict.trim())
+    .map(row => ({
+      gtin: row.gtin,
+      verdict: row.verdict,
+      verdictBasis: row.verdictBasis,
+      source: row.source,
+      ...(row.sourceStatus ? { sourceStatus: row.sourceStatus } : {}),
+    }))
   // The stated floor is what the build could carry, not what the file holds: 18 of the catalogue's verdict rows have a
   // seven-digit code the device refuses, so a floor of "every verdict row" makes a complete pack look short and the
   // publisher refuses it. Build once to learn the count, then state it.

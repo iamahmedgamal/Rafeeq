@@ -30,6 +30,15 @@ test('the seed passes the publisher own gates, which the old floor did not allow
   assert.equal(PRODUCT_VERDICT_FLOOR, 5174, 'the floor is the number the device can apply, not the number the file holds')
 })
 
+test('the document fits the limits it has to travel under', () => {
+  // 29 Dec 2026: whole rows made a 1,763,610-byte document and Firestore refused the write (1 MiB limit). The fields a
+  // reader applies are five, and the device already carries the catalogue these rows are merged over.
+  const { document } = verdictSeedFromCatalogue(list)
+  const bytes = JSON.stringify(document).length
+  assert.ok(bytes < 900000, `the pack body limit is 900,000 bytes, the document is ${bytes}`)
+  assert.deepEqual(Object.keys(document.items[0]).sort(), ['gtin', 'source', 'verdict', 'verdictBasis'])
+})
+
 test('a product with no verdict is never given one', () => {
   const { document } = verdictSeedFromCatalogue([{ gtin: '12345678', verdict: 'no', verdictBasis: 'source', source: 'https://x.test' }, { gtin: '87654321', name: 'بلا حكم' }])
   assert.equal(document.count, 1)
