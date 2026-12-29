@@ -4,6 +4,9 @@
 # clock is the first belt; this is the second, and it does one thing only - it reads the index the site actually serves
 # and fails when a day is missing. It never repairs: a guard that fixes what it finds is a guard nobody hears.
 #
+# 29 Dec 2026: a red run in the Actions tab is not "heard" either - nobody opens that tab. The guard now writes its
+# verdict into the index the dashboard and the app already load (`meta.guard`) and into the pipeline's state file.
+#
 # It runs twice a day, after the nightly read has had time to finish and publish, and again in the evening so a day
 # that never arrived is caught the same day rather than the next morning.
 name: transport guard
@@ -15,7 +18,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # Write, because the verdict has to leave this run: it is committed to main as one field in the index and one in the
+  # state file. No prices and no days are written here.
+  contents: write
 
 concurrency:
   group: transport-guard
@@ -32,4 +37,41 @@ jobs:
           node-version: 20
       # No secret, no service account, nothing to configure: the check reads a public file and compares two dates.
       - name: Today and tomorrow are served
-        run: node scripts/check-transport-days.mjs
+        id: check
+        # `tee` keeps the exact lines the check printed, for the step below. pipefail keeps the check's own exit code:
+        # without it the pipeline would answer with tee's status and a real gap would look like a pass.
+        run: |
+          set -o pipefail
+          node scripts/check-transport-days.mjs 2>&1 | tee /tmp/guard.txt
+
+      - name: Say it where a person will see it
+        # `always()`: a green guard records its recovery, a red one records the gaps. The job still ends red when the
+        # check failed - the recording step does not swallow that.
+        if: always()
+        env:
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          set -euo pipefail
+          git config user.name "rafeeq guard"
+          git config user.email "guard@rafeeq.local"
+          # Rebase first, so the field is written onto main as it is now and not onto a checkout from 15 minutes ago.
+          git fetch -q origin main
+          git rebase origin/main
+          STATUS=failed
+          if [ "$CHECK_OUTCOME" = "success" ]; then STATUS=ok; fi
+          node scripts/transportGuardRecord.mjs --status "$STATUS" --log /tmp/guard.txt --write
+          git add public/data/transport-read-state.json public/data/transport-prices.index.json
+          if git diff --cached --quiet; then
+            echo "::notice::the guard's verdict did not change; nothing to record"
+            exit 0
+          fi
+          if [ "$STATUS" = "ok" ]; then
+            git commit -m "transport: the guard is green again"
+          else
+            git commit -m "transport: the guard says a day is missing"
+          fi
+          # Never force: a guard that fails to record is better than a guard that overwrites someone else's commit.
+          if ! git push origin HEAD:main; then
+            echo "::error::the guard could not record its verdict on main; the run above is still the record"
+            exit 1
+          fi
