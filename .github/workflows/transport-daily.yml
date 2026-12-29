@@ -201,6 +201,17 @@ jobs:
             # operator files derived from them. main's other days are re-merged at publish time (merge-main-days.mjs).
             git checkout origin/transport-data -- public/data src/data/transportPrices src/data/transportPrices.index.json src/data/transportOperators.json tests/fixtures/transportSetDates.json
             echo "::notice::resumed from the transport-data checkpoint"
+            # A day built from one read yesterday and another today holds two read dates in one set, and the gate
+            # refuses it for exactly that. So the rows from yesterday's read go, files and index together, and the
+            # read that follows asks those operators again (main, 29 Dec 2026: «الصفوف اللي مصدرها اتقرا فى يوم تانى
+            # تتشال وتتسأل من جديد»).
+            node --input-type=module -e "
+              import { dropOtherDaySources } from './scripts/transport-fetch.mjs'
+              const day = process.env.TRAVEL
+              const today = new Date().toISOString().slice(0, 10)
+              const out = dropOtherDaySources('public/data', day, today)
+              console.log('other-day rows dropped: ' + (out.dropped.join(', ') || 'none') + ' (' + out.files + ' files)' + (out.reason ? ' — ' + out.reason : ''))
+            "
           fi
 
       - name: Too late in the day to start a whole read

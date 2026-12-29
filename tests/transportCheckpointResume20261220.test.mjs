@@ -68,14 +68,18 @@ test('the header names the day the section opens on, and width does not move it'
 
 test('a run continues from the operators the index already holds for that day', () => {
   const index = { meta: { sources: { '2026-12-20': { gobus: { rows: 40, at: '2026-12-20', done: true } } } } }
-  assert.deepEqual(Object.keys(sourcesAlreadyRead(index, '2026-12-20')), ['gobus'])
+  // `today` is the run's own day. It is passed explicitly here because the rule now needs it: a mark from another day
+  // is not a reason to skip (main, 29 Dec 2026: «الصفوف اللي مصدرها اتقرا فى يوم تانى تتشال وتتسأل من جديد»), and a
+  // test that relied on the default would pass only on the day it was written.
+  assert.deepEqual(Object.keys(sourcesAlreadyRead(index, '2026-12-20', '2026-12-20')), ['gobus'])
+  assert.deepEqual(Object.keys(sourcesAlreadyRead(index, '2026-12-20', '2026-12-21')), [], 'yesterday is asked again')
   assert.deepEqual(sourcesAlreadyRead(index, '2026-12-21'), {})
   assert.deepEqual(sourcesAlreadyRead(null, '2026-12-20'), {})
   // A checkpoint taken in the middle of an operator's read has rows but no `done`: the next run reads that operator
   // again rather than keeping half of it and calling the day read. (The rule changed on 20 Dec 2026, when a 5-minute
   // checkpoint on Super Jet would have marked 100 of its rows as the whole operator.)
   const partial = { meta: { sources: { '2026-12-20': { gobus: { rows: 40, at: '2026-12-20', done: true }, superjet: { rows: 100, at: '2026-12-20', done: false } } } } }
-  assert.deepEqual(Object.keys(sourcesAlreadyRead(partial, '2026-12-20')), ['gobus'])
+  assert.deepEqual(Object.keys(sourcesAlreadyRead(partial, '2026-12-20', '2026-12-20')), ['gobus'])
 })
 
 test('the read checkpoints after every operator and the job has its own ceiling', () => {

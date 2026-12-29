@@ -26,7 +26,7 @@
 
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
@@ -1482,12 +1482,65 @@ export function sourceFilesOnDisk(webIndex, date, key, dir) {
 }
 
 /** Which sources this day already has in the index: a run that was cut off continues instead of starting over. */
-export function sourcesAlreadyRead(webIndex, date) {
+export function sourcesAlreadyRead(webIndex, date, today = new Date().toISOString().slice(0, 10)) {
   const marks = webIndex?.meta?.sources?.[date];
   if (!marks || typeof marks !== "object") return {};
   // Only an operator that finished is skipped. A mark without `done` is a checkpoint from the middle of a read, and
   // skipping it would keep a sample and report the day as read.
-  return Object.fromEntries(Object.entries(marks).filter(([, mark]) => mark && mark.done === true));
+  //
+  // And only an operator that finished TODAY: a day built from one read on the 28th and another on the 29th holds two
+  // read dates in one set, and the snapshot gate refuses it for exactly that ("dates its read 2026-12-29 but its
+  // oldest source answered on 2026-12-28"). A row read yesterday is not a row for today's read (main, 29 Dec 2026:
+  // «الصفوف اللي مصدرها اتقرا فى يوم تانى تتشال وتتسأل من جديد»).
+  return Object.fromEntries(Object.entries(marks).filter(([, mark]) => mark && mark.done === true && String(mark.at || '').slice(0, 10) === today));
+}
+
+/**
+ * Drop the day's rows that came from an earlier day's read, files and index together, so the read that follows asks
+ * those operators again instead of carrying yesterday's rows into today's set.
+ *
+ * Called on the checkpoint the resume just restored. Returns the operators it dropped and how many files went with
+ * them, so the run's log names what it is re-asking rather than silently starting from a smaller number.
+ */
+export function dropOtherDaySources(webOut, date, today = new Date().toISOString().slice(0, 10)) {
+  const indexPath = join(webOut, "transport-prices.index.json");
+  let index;
+  try {
+    index = JSON.parse(readFileSync(indexPath, "utf8"));
+  } catch {
+    return { dropped: [], files: 0, reason: "no index" };
+  }
+  const marks = index?.meta?.sources?.[date];
+  const set = index?.buses?.sets?.[date];
+  if (!marks || typeof marks !== "object" || !set || !Array.isArray(set.origins)) return { dropped: [], files: 0, reason: "nothing to drop" };
+  const dropped = Object.entries(marks)
+    .filter(([, mark]) => mark && String(mark.at || "").slice(0, 10) !== today)
+    .map(([key]) => key);
+  if (!dropped.length) return { dropped: [], files: 0 };
+  const names = new Set(dropped.map((key) => (SOURCES[key] || {}).name).filter(Boolean));
+  const dir = join(webOut, "transportPrices", "bus");
+  const kept = [];
+  let files = 0;
+  for (const origin of set.origins) {
+    if (names.has(origin.operator)) {
+      try {
+        unlinkSync(join(dir, String(origin.file)));
+        files += 1;
+      } catch {}
+      continue;
+    }
+    kept.push(origin);
+  }
+  set.origins = kept;
+  set.rows = kept.reduce((n, o) => n + (Number(o.rows) || 0), 0);
+  set.total = set.rows;
+  for (const key of dropped) delete marks[key];
+  try {
+    writeFileSync(indexPath, JSON.stringify(index, null, 1) + "\n", "utf8");
+  } catch {
+    return { dropped, files, reason: "could not write the index" };
+  }
+  return { dropped, files };
 }
 
 /** Recompute every bus day's completeness in an index, honouring the absences recorded for that day. */

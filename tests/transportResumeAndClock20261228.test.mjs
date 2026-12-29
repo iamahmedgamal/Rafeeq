@@ -8,9 +8,14 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 // started at 08:31Z and was checkpointing every sixteen minutes. "حمرا تبقى بس لما مفيش قراءة شغالة واليوم مش منشور."
 test('the clock is red only when nothing is reading', () => {
   const clock = read('.github/workflows/transport-clock.yml')
-  assert.match(clock, /reading=1/, 'the busy step does not decide whether a read is under way')
+  // The rule moved into scripts/clockBusy.mjs on 29 Dec 2026, when a run listed as in flight two hours after it had
+  // finished skipped the owed day: the step now hands the script the run list and the checkpoint age, and the script
+  // answers. What the test is about is unchanged - a read alive between checkpoints is still seen, still with a
+  // thirty-minute window, and a late day with a read in flight is still said out loud instead of going red.
+  assert.match(clock, /node scripts\/clockBusy\.mjs --daily /, 'the busy step does not decide whether a read is under way')
   assert.match(clock, /commits\/transport-data/, 'a read alive between checkpoints cannot be seen')
-  assert.match(clock, /-lt 30/, 'the checkpoint age has no threshold')
+  const busy = read('scripts/clockBusy.mjs')
+  assert.match(busy, /CHECKPOINT_ALIVE_MINUTES = 30/, 'the checkpoint age has no threshold')
   assert.match(clock, /steps\.decide\.outputs\.late == 'true' && steps\.busy\.outputs\.reading != '1'/, 'the red step still fires while a read is running')
   assert.match(clock, /Say a read is still running/, 'a late day with a read in flight is silent instead of saying so')
 })

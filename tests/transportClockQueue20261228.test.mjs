@@ -21,8 +21,11 @@ test('the horizon is three days, because the source answered for D+2 and D+3', (
 })
 
 test('a day that keeps failing is accepted short after three attempts instead of locking the queue', () => {
-  assert.match(clock, /const MAX_ATTEMPTS = 3/)
-  assert.match(clock, /const attemptsFor = \(day\) => Number\(idx\?\.meta\?\.readAttempts\?\.\[day\]\?\.attempts \|\| 0\)/)
+  // The cap and the counter moved into scripts/readAttempts.mjs on 29 Dec 2026, because the published index never
+  // carries meta.readAttempts and a count read from there is always zero: the cap could not fire. The rule the test
+  // is about is unchanged - three attempts, then the day is accepted short, and a day that never published stays red.
+  assert.match(clock, /const \{ MAX_ATTEMPTS, attemptsFor \} = await import\(process\.cwd\(\) \+ "\/scripts\/readAttempts\.mjs"\)/)
+  assert.match(clock, /const attemptsForDay = \(day\) => attemptsFor\(day, \{ published: idx, checkpoint: checkpointIdx \}\)/)
   assert.match(clock, /if \(tried >= MAX_ATTEMPTS\) \{ acceptedShort\.push/)
   assert.match(clock, /never published after the cap/, 'a day that never published stays red, it is not accepted short')
 })
