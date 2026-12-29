@@ -73,6 +73,27 @@ export function mergeDays(mainIndex, snapshot, { readDay = '' } = {}) {
 }
 
 /**
+ * Every `kind day` a document publishes, as a Set. The one spelling of "what main serves" that the checkpoint and the
+ * publish both compare against: a rule kept in two places drifts (29 Dec 2026).
+ */
+export function daysMainPublishes(index) {
+  const out = new Set()
+  for (const kind of KINDS) {
+    for (const day of Object.keys(index?.[kind]?.sets || {})) out.add(`${kind} ${day}`)
+  }
+  return out
+}
+
+/**
+ * The `kind day` entries main publishes that the snapshot does not hold at all. Empty means nothing main serves would
+ * disappear. A day that is there with fewer rows is not missing - `mergeDays` restores those numbers.
+ */
+export function daysMissingFrom(mainIndex, snapshot) {
+  const ours = daysMainPublishes(snapshot)
+  return [...daysMainPublishes(mainIndex)].filter((entry) => !ours.has(entry))
+}
+
+/**
  * The chunk files the named days point at, as repository paths. `buses 2026-12-27` and `trains 2026-12-27` are the
  * shapes `added`/`restored` use; the file names live on the set itself.
  */

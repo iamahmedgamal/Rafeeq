@@ -48,7 +48,12 @@ test('the read is for tomorrow in Cairo, and every checkpoint is committed to th
   assert.equal(diff, 1, `read date ${tomorrow} is not the day after ${cairoToday}`)
   const wrapper = read('scripts/refresh-transport-prices.mjs')
   assert.match(wrapper, /RAFEEQ_CHECKPOINT_FILE/, 'the read does not announce its checkpoints')
-  assert.match(wrapper, /HEAD:refs\/heads\/transport-data/, 'a checkpoint is never pushed')
+  // 29 Dec 2026: the commit and its push moved into scripts/checkpointCommit.mjs so a test can call them - the keep of
+  // main's days was called with an identifier that does not exist and the catch turned it into a warning. The rule is
+  // unchanged: a checkpoint goes to the branch, and the read hands it the day it is for.
+  const checkpoint = read('scripts/checkpointCommit.mjs')
+  assert.match(checkpoint, /HEAD:refs\/heads\/transport-data/, 'a checkpoint is pushed to the branch')
+  assert.match(wrapper, /commitCheckpointOnBranch\(\{ root, readDay: date \}\)/, 'and the read hands it the day it is for')
   assert.match(wrapper, /setInterval/, 'nothing watches the checkpoints while the read runs')
   // The job still refuses a partial day: no cap is passed to the read.
   assert.doesNotMatch(wrapper, /'--limit', '400'/)

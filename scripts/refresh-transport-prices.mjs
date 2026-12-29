@@ -9,7 +9,7 @@
 //
 // Usage: node scripts/refresh-transport-prices.mjs [--date YYYY-MM-DD] [--dry-run] [--limit N] [--pace MS] [--origins a,b] [--read-kind core|tail]
 import { existsSync, readFileSync } from 'node:fs'
-import { execFileSync, spawn } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { cairoTomorrow } from './transport-date.mjs'
 import { BUS_ASSETS_FLOOR } from './dayBaseline.mjs'
 import { planReadDays, assetsOf, assetsTarget } from './readPlan.mjs'
-import { mergeMainDaysIntoSnapshot } from './merge-main-days.mjs'
+import { commitCheckpoint as commitCheckpointOnBranch } from './checkpointCommit.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const fetcher = path.join(root, 'scripts/transport-fetch.mjs')
@@ -73,27 +73,15 @@ const checkpointFile = path.join(os.tmpdir(), `rafeeq-transport-checkpoint-${pro
 const commitCheckpoint = () => {
   // 28 Dec 2026 (main): a checkpoint keeps every day main publishes. The read prunes a day that has passed, and the
   // publish step refuses a snapshot that drops one, so without this a repair for today could never be published.
-  try {
-    const kept = mergeMainDaysIntoSnapshot({ root, readDay: args.date })
-    if (kept.added?.length) console.log(`::notice::checkpoint keeps ${kept.added.length} day(s) main publishes: ${kept.added.join(', ')}`)
-  } catch (error) {
-    console.error(`::warning::could not keep main's days in the checkpoint: ${String(error?.message || error)}`)
-  }
-  try {
-    execFileSync('git', ['config', 'user.name'], { cwd: root, stdio: 'ignore' })
-  } catch {
-    execFileSync('git', ['config', 'user.name', 'rafeeq transport'], { cwd: root })
-    execFileSync('git', ['config', 'user.email', 'transport@rafeeq.local'], { cwd: root })
-  }
-  execFileSync('git', ['add', 'public/data/transport-prices.index.json', 'public/data/transportPrices'], { cwd: root })
-  const changed = (() => {
-    try { execFileSync('git', ['diff', '--cached', '--quiet'], { cwd: root }); return false } catch { return true }
-  })()
-  if (!changed) return false
-  execFileSync('git', ['commit', '-m', `transport: checkpoint ${date}, read ${new Date().toISOString().slice(0, 10)}`], { cwd: root, stdio: 'ignore' })
-  // The branch stays one reviewable snapshot: each checkpoint replaces the previous one instead of stacking.
-  execFileSync('git', ['push', '--force', 'origin', 'HEAD:refs/heads/transport-data'], { cwd: root, stdio: 'ignore' })
-  return true
+  //
+  // 29 Dec 2026: this call named the day through `args`, a variable that does not exist in this script (the argument
+  // is `date`) -
+  // so the keep threw on every checkpoint and the catch printed a warning. The checkpoint then went out with only the
+  // day the read touched and no trains, and every resume started from that hole. The keep, the guard that compares the
+  // tree with main's index, and the reason a checkpoint is never pushed when it drops a day all live in
+  // scripts/checkpointCommit.mjs, where a test can call them.
+  const result = commitCheckpointOnBranch({ root, readDay: date })
+  return result.committed
 }
 
 let lastCheckpoint = ''

@@ -539,23 +539,9 @@ jobs:
           # names the missing day and stops before the push; the read itself stays on transport-data.
           node scripts/publish-contiguity.mjs --day "${{ steps.dates.outputs.travel }}" \
             --index /tmp/main-index.json --snapshot public/data/transport-prices.index.json
-          node -e '
-            const fs = require("fs");
-            const days = (path) => {
-              const index = JSON.parse(fs.readFileSync(path, "utf8"));
-              const out = new Set();
-              for (const kind of ["buses", "trains"]) for (const day of Object.keys(index?.[kind]?.sets || {})) out.add(`${kind} ${day}`);
-              return out;
-            };
-            const onMain = days("/tmp/main-index.json");
-            const inSnapshot = days("public/data/transport-prices.index.json");
-            const lost = [...onMain].filter((day) => !inSnapshot.has(day));
-            if (lost.length) {
-              console.error(`::error::the snapshot does not hold ${lost.join(", ")}, which main publishes today. Not publishing: a day would disappear.`);
-              process.exit(1);
-            }
-            console.log(`every day on main is in the snapshot (${onMain.size} checked)`);
-          '
+          # The rule lives in scripts/merge-main-days.mjs, where the checkpoint applies it too: a rule kept in two
+          # places drifts, and this one is what stops a publish from costing a day main already serves.
+          node scripts/publish-keeps-days.mjs --main /tmp/main-index.json --snapshot public/data/transport-prices.index.json
           # The check runs on the tree that is about to be pushed, against the main it is going onto.
           node scripts/check-transport-snapshot.mjs --against origin/main
           git commit -m "transport: the daily snapshot, read $(date -u +%Y-%m-%d)"

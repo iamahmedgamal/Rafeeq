@@ -174,7 +174,10 @@ test('a read the gate refused is still checkpointed, and main is still the gate\
   assert.equal(condition.trim(), 'if: always()', 'the read is kept whatever the gate said')
   assert.ok(!condition.includes('steps.check.outcome'), 'the gate decides publishing, not keeping')
   assert.match(step, /if \[ "\$CHECK" = "success" \]/, 'the green path keeps the bundle and the fixture with the index')
-  const redLine = step.split('\n').find((line) => line.includes('paths="public/data/transport-prices.index.json public/data/transportPrices"'))
+  // 29 Dec 2026: the read also writes public/data/transport-read-state.json (the attempt counter and the missing
+  // origins), so the red path carries it too. The rule this asserts is unchanged: what the read wrote is kept, and
+  // what a publish derives is not.
+  const redLine = step.split('\n').find((line) => line.includes('paths="public/data/transport-prices.index.json public/data/transportPrices public/data/transport-read-state.json"'))
   assert.ok(redLine, 'the red path names the paths the read itself wrote')
   assert.ok(!redLine.includes('src/data'), 'no bundle copy is committed from a red gate')
   assert.ok(!redLine.includes('tests/fixtures'), 'and no fixture generated from a day the gate refused')

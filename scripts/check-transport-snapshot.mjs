@@ -25,16 +25,24 @@ import { compareDayCopies } from './dayRecords.mjs'
 import { busCompletenessProblems } from './busCompleteness.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-// TRANSPORT_INDEX lets a test point this check at a copy of the index and prove a contradictory file goes red. It
-// changes which file is read and nothing else: the chunk files are still resolved from the repository.
+// TRANSPORT_INDEX lets a test point this check at a copy of the index and prove a contradictory file goes red. The
+// chunk files belong to the index they describe - a snapshot is one document and the directory beside it - so the
+// directory follows the index. With the default index that is public/data/transportPrices, exactly as before; with
+// TRANSPORT_INDEX pointing at a copy, the copy is checked on its own terms instead of being mixed with this
+// repository's files. 29 Dec 2026: two tests that point the check at an empty index were flooded with 254 orphan
+// problems from the real directory, and the train rule they exist to prove was pushed off the end of the list
+// (`and 236 more problems, see the log`), so they failed for a reason that had nothing to do with what they assert.
 const INDEX = process.env.TRANSPORT_INDEX || 'public/data/transport-prices.index.json'
 const INDEX_PATH = path.isAbsolute(INDEX) ? INDEX : path.join(root, INDEX)
-const DIR = 'public/data/transportPrices'
+const DIR = path.join(path.dirname(INDEX_PATH), 'transportPrices')
+// Messages name the directory the way a reader of the repository knows it, not as an absolute runner path.
+const DIR_LABEL = path.relative(root, DIR) || DIR
 const problems = []
 const fail = message => problems.push(message)
 
-const readJson = file => JSON.parse(readFileSync(path.isAbsolute(file) ? file : path.join(root, file), 'utf8'))
-const sha256 = file => createHash('sha256').update(readFileSync(path.join(root, file))).digest('hex')
+const at = (file) => path.isAbsolute(file) ? file : path.join(root, file)
+const readJson = file => JSON.parse(readFileSync(at(file), 'utf8'))
+const sha256 = file => createHash('sha256').update(readFileSync(at(file))).digest('hex')
 
 if (!existsSync(INDEX_PATH)) {
   console.error(`${INDEX} is missing`)
@@ -63,7 +71,7 @@ for (const section of ['buses', 'trains']) {
 // Counted per SET, not per directory: the directory keeps every day that was ever read, so a whole-directory sum can
 // only ever match one day's total. The first morning this job read two days, that comparison would have called a good
 // snapshot broken - and the opposite mistake (a file nobody can select) is what the 6 Dec refresh shipped.
-const busDir = path.join(root, DIR, 'bus')
+const busDir = path.join(DIR, 'bus')
 let busRows = 0
 const busOrigins = new Set()
 const busDates = new Set(Array.isArray(index?.buses?.dates) ? index.buses.dates : [])
@@ -72,7 +80,7 @@ const busSets = index?.buses?.sets && !Array.isArray(index.buses.sets) ? index.b
 
 const listedBusFiles = new Set()
 const rowsByDate = {}
-if (!existsSync(busDir)) fail(`${DIR}/bus is missing`)
+if (!existsSync(busDir)) fail(`${DIR_LABEL}/bus is missing`)
 else {
   for (const [date, set] of Object.entries(busSets)) {
     if (sameInstant(set)) fail(`the bus set for ${date} says it was read from ${set.readStartedAt} to the same instant, so the window is a copied timestamp and not a measured read`)
@@ -163,25 +171,25 @@ if (busOrigins.size && Array.isArray(index?.buses?.origins) && index.buses.origi
 // ---- trains: the header set names a file per origin, and each dated set in meta.sets.trainsByDate owns the files
 // named for its day. Counted per set, never over the whole directory: the directory keeps every day ever read, so a
 // whole-directory sum can only match one day's total - and the day it stops matching is the day the job works.
-const trainDir = path.join(root, DIR, 'train')
+const trainDir = path.join(DIR, 'train')
 let trainRows = 0
 const trainOrigins = new Set()
 const listedOrigins = new Set()
 const trainsByDate = sets?.trainsByDate && typeof sets.trainsByDate === 'object' ? sets.trainsByDate : {}
 const trainFilesSeen = new Set()
 const trainStamp = date => String(date).slice(5).replace('-', '')
-if (!existsSync(trainDir)) fail(`${DIR}/train is missing`)
+if (!existsSync(trainDir)) fail(`${DIR_LABEL}/train is missing`)
 else {
   const listed = Array.isArray(index?.trains?.origins) ? index.trains.origins : []
   for (const entry of listed) {
-    const rel = `${DIR}/train/${entry.file}`
-    if (!existsSync(path.join(root, rel))) { fail(`trains origin «${entry.origin}» names ${entry.file}, which is not there`); continue }
+    const rel = path.join(DIR, 'train', entry.file)
+    if (!existsSync(rel)) { fail(`trains origin «${entry.origin}» names ${entry.file}, which is not there`); continue }
     listedOrigins.add(entry.origin)
     trainFilesSeen.add(entry.file)
     const digest = sha256(rel)
     if (entry.sha256 && digest !== entry.sha256) fail(`${entry.file}: sha256 is ${digest.slice(0, 12)}… and the index says ${String(entry.sha256).slice(0, 12)}…`)
     let rows
-    try { rows = JSON.parse(readFileSync(path.join(root, rel), 'utf8')) } catch { fail(`${entry.file} does not parse`); continue }
+    try { rows = JSON.parse(readFileSync(rel, 'utf8')) } catch { fail(`${entry.file} does not parse`); continue }
     if (!Array.isArray(rows)) { fail(`${entry.file} is not a list of rows`); continue }
     if (Number.isFinite(entry.rows) && rows.length !== entry.rows) fail(`${entry.file}: the index says ${entry.rows} rows and the file holds ${rows.length}`)
     trainRows += rows.length
