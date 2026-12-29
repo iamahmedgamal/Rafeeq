@@ -359,7 +359,6 @@ export const ADMIN_EN_COMMUNITY = {
   "ألفاظ التشابه المحتمل للمراجعة (افصل بفاصلة)": "Possible-similarity words for review (separate with a comma)",
   "الألفاظ الإضافية بتدخل فلتر المراجعة دائماً، مش بتعمل عقوبة. استخدم القائمة البيضاء لاستثناء الألفاظ المسموحة.": "Extra words always enter the review filter; they do not create a penalty. Use the whitelist to exempt allowed words.",
   "ألفاظ مراجعة المجتمع": "Community review words",
-  "الاستثناءات": "Exceptions",
   "استثناءات مراجعة المجتمع": "Community review exceptions",
   "كلمات مسموحة حتى لو تشابهت...": "Words allowed even if similar...",
   "اليوزرات المحجوزة للإدارة فقط (Reserved Usernames)": "Usernames reserved for admins only (Reserved Usernames)",

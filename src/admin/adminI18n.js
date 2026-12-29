@@ -752,7 +752,6 @@ export const ADMIN_EN = {
   "رقم البناء": "Build number",
   "لازم يكون أكبر من الإصدار الحالي عشان التحديث يظهر": "Must be greater than the current release for the update to appear",
   "رابط ملف APK": "APK file link",
-  "بصمة الملف": "File fingerprint",
   "اختياري — للتأكد إن الملف المتحمّل هو الأصلي": "Optional — to verify the downloaded file is the original",
   "طريقة ظهور التحديث": "How the update appears",
   "اختياري (المستخدم يقدر يأجله)": "Optional (user can postpone)",
