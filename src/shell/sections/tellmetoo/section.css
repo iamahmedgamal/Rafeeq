@@ -349,6 +349,7 @@ li .tmt-text{font-size:16px!important}
 .tmt :is(.tmt-switch,.tmt-amount):last-child{border:0;padding-bottom:0}
 .tmt :is(.tmt-switch,.tmt-amount) label{display:flex;justify-content:space-between;align-items:center;gap:18px}
 .tmt :is(.tmt-switch,.tmt-amount) small{display:block;font-size:13.5px;color:var(--soft)}
+.tmt .tmt-switch+.tmt-soft{margin-top:12px}
 .tmt-switch label{cursor:pointer}
 .tmt-switch input{appearance:none;flex:none;position:relative;width:50px;height:28px;margin:0;background:var(--field);border-radius:14px;cursor:pointer;transition:background-color .15s}
 .tmt-switch input::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:inset-inline-start .15s}

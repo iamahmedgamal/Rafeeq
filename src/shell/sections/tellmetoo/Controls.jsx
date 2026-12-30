@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react'
-import { useAction, useFetched } from './hooks'
+import { useCallback, useContext, useState } from 'react'
+import { May, useAction, useFetched } from './hooks'
 import { Confirm, Loading, Panel, Problem, Tabs } from './parts'
 import { NoticePlace, placeOf } from './Notices'
 import { THEMES, cairoClock, cairoTime, count, lines, noticeLink, versionName } from './words'
@@ -189,7 +189,6 @@ const SOCIAL = [
 const HABITS = [
   ['daily', 'الأسئلة اليومية', 'سؤال جديد كل يوم لكل واحد من بنك الأسئلة.'],
   ['streak', 'الستريك', 'عدد الأيام ورا بعض اللي رد فيها على سؤال.'],
-  ['streakAds', 'رجوع الستريك بإعلان', 'سيبه مقفول لحد ما الإعلانات تتركّب في التطبيق.'],
 ]
 const REWARDS = [
   ['badges', 'الأوسمة', 'على الردود واللايكات والستريك والدعوات.'],
@@ -207,10 +206,41 @@ const GUARDS = [
   ['photoCheck', 'مراجعة الصور', 'برنامج ببلاش بيبص على الصور المنشورة، واللي يشك فيها بتستخبى لحد قرارك.'],
 ]
 const REPORTING = [['crashes', 'تقارير الأعطال', 'التطبيق يبعتلك لو وقع، من غير بيانات اليوزر.']]
-const PAGES = [['features', 'المميزات'], ['look', 'الشكل والكلام'], ['guard', 'الحماية'], ['app', 'الحدود والتحديث']]
+const ADS = [
+  ['ads', 'الإعلانات', 'بانر صغير في Explore، وإعلان بمكافأة. مشتركين Plus مش بيشوفوا إعلانات.'],
+  ['streakAds', 'رجوع الستريك بإعلان', 'اللي يتفرج على إعلان يرجّع يوم فاته. محتاج الإعلانات تكون مفتوحة.'],
+]
+const SALE = [['plusSale', 'بيع Plus', 'زرار الاشتراك في تطبيق أندرويد. الدفع بيحصل من Google Play.']]
+const PAGES = [['features', 'المميزات'], ['look', 'الشكل والكلام'], ['guard', 'الحماية'], ['app', 'الحدود والتحديث'], ['money', 'الإعلانات وPlus']]
+
+// Google gives everyone the same practice codes under this number. They show a sample ad and earn nothing.
+const PRACTICE = 'ca-app-pub-3940256099942544/'
+const CODE = /^ca-app-pub-\d{16}\/\d{10}$/
+function AdCodes({ settings, readOnly, save }) {
+  const [form, setForm] = useState({ adBanner: settings.adBanner, adRewarded: settings.adRewarded })
+  const { busy, error, run } = useAction()
+  const keys = Object.keys(form)
+  const next = Object.fromEntries(keys.map(key => [key, form[key].trim()]))
+  const wrong = keys.some(key => !CODE.test(next[key]))
+  const same = keys.every(key => next[key] === settings[key])
+  const field = (key, title) => <label className="tmt-wide">{title}<input dir="ltr" spellCheck="false" autoComplete="off" maxLength={60} value={form[key]} disabled={readOnly} onChange={event => setForm({ ...form, [key]: event.target.value })} /></label>
+  return (
+    <Panel title="أكواد AdMob">
+      <p className="tmt-soft">{keys.some(key => settings[key].startsWith(PRACTICE)) ? 'دلوقتي فيه أكواد تجريبية من جوجل: بتعرض إعلان للتجربة ومش بتجيب فلوس. حط أكوادك من حساب AdMob قبل ما تفتح الإعلانات للناس.' : 'الأكواد دي من حساب AdMob بتاعك.'}</p>
+      <form className="tmt-form" onSubmit={event => { event.preventDefault(); run(() => save(next), 'الأكواد اتحفظت') }}>
+        {field('adBanner', 'كود البانر')}
+        {field('adRewarded', 'كود الإعلان بمكافأة')}
+        {wrong && <p className="tmt-wide tmt-red">الكود بيبقى كده: ca-app-pub وبعدها 16 رقم، وشرطة مايلة، وبعدها 10 أرقام.</p>}
+        <button className="tmt-solid" disabled={busy || readOnly || same || wrong}>احفظ الأكواد</button>
+        <Problem>{error}</Problem>
+      </form>
+    </Panel>
+  )
+}
 
 export default function Controls({ desk, readOnly, tab, setTab }) {
   const { data: settings, failed, reload, set } = useFetched(useCallback(() => desk.settings(), [desk]))
+  const may = useContext(May)
   if (!settings) return failed ? <Problem retry={reload}>{failed}</Problem> : <Loading />
 
   const save = key => async value => { set(await desk.saveSettings({ [key]: value })) }
@@ -219,10 +249,12 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
   // Typed again from the server's value after each save, so the box never shows a number that was not kept.
   const amount = (key, title, about, low, high) => key in settings && <Amount key={`${key}${settings[key]}`} title={title} about={about} value={settings[key]} low={low} high={high} {...shared(key)} />
   const words = (key, title, about) => settings[key] && <Words key={`${key}${settings[key].join('|')}`} title={title} about={about} words={settings[key]} {...shared(key)} />
-  const at = PAGES.some(([id]) => id === tab) ? tab : 'features'
+  // Where the money comes from is the owner's alone; the server refuses anyone else.
+  const pages = PAGES.filter(([id]) => id !== 'money' || (may('owner') && 'ads' in settings))
+  const at = pages.some(([id]) => id === tab) ? tab : 'features'
   return (
     <>
-      <Tabs label="أقسام التحكم" tabs={PAGES} value={at} onChange={setTab} />
+      <Tabs label="أقسام التحكم" tabs={pages} value={at} onChange={setTab} />
       <p className="tmt-soft">أي تغيير هنا بيوصل للموقع والتطبيق في خلال دقيقة، من غير تحديث.</p>
       {at === 'features' && (
         <div className="tmt-board tmt-controls">
@@ -263,6 +295,21 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
           </Panel>
           {words('blockWords', 'كلمات بتمنع الرسالة', 'الرسالة اللي فيها كلمة من دول مش بتتبعت أصلًا. دي زيادة على القايمة الموجودة في السيرفر.')}
           {words('filterWords', 'كلمات محتاجة مراجعة', 'الرسالة بتقف في المراجعة لحد ما تقرر. لو المراجعة مقفولة، بتروح للمتفلتر.')}
+        </div>
+      )}
+      {at === 'money' && (
+        <div className="tmt-board tmt-controls">
+          <div className="tmt-stack">
+            <Panel title="الإعلانات">
+              {switches(ADS)}
+              <p className="tmt-soft">سيبها مقفولة لحد ما تعمل حساب AdMob وتحط أكواده هنا.</p>
+            </Panel>
+            <Panel title="Plus">
+              {switches(SALE)}
+              <p className="tmt-soft">سيبه مقفول لحد ما اشتراك Plus يتعمل في حساب Google Play. السعر بيتحدد هناك.</p>
+            </Panel>
+          </div>
+          <AdCodes key={`${settings.adBanner}${settings.adRewarded}`} settings={settings} readOnly={readOnly} save={async changes => set(await desk.saveSettings(changes))} />
         </div>
       )}
       {at === 'app' && (
