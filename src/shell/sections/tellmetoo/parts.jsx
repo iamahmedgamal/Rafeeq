@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAction } from './hooks'
 import { ago, count } from './words'
 
@@ -32,12 +32,21 @@ export const Marks = ({ user }) => (
 )
 export const Name = ({ user }) => <span className="tmt-name"><b>{user.name}</b><bdi dir="ltr">/{user.handle}</bdi></span>
 
-export const Tabs = ({ label, tabs, value, onChange }) => (
-  <div className="tmt-tabs" role="group" aria-label={label}>{tabs.map(([id, text, n]) => <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>{text}{n > 0 && <em>{count(n)}</em>}</button>)}</div>
-)
+// On a phone a long row scrolls sideways, so the chosen one is brought into sight.
+export function Tabs({ label, tabs, value, onChange }) {
+  const row = useRef(null)
+  useEffect(() => {
+    const bar = row.current
+    const chosen = bar.querySelector('[aria-pressed=true]')
+    if (!chosen || bar.scrollWidth <= bar.clientWidth) return
+    const [a, b] = [chosen.getBoundingClientRect(), bar.getBoundingClientRect()]
+    bar.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2
+  }, [value])
+  return <div className="tmt-tabs" role="group" aria-label={label} ref={row}>{tabs.map(([id, text, n]) => <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>{text}{n > 0 && <em>{count(n)}</em>}</button>)}</div>
+}
 
 // Every empty list says so through here. Rafeeq's own EmptyState belongs to its app and a section may not import it.
-export const Empty = ({ text }) => <p className="tmt-quiet">{text}</p>
+export const Empty = ({ text }) => <p className="tmt-empty">{text}</p>
 
 export const Panel = ({ title, more, wide, children }) => <section className="tmt-panel" data-wide={wide || undefined}>{title && <header><h3>{title}</h3>{more}</header>}{children}</section>
 

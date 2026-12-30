@@ -19,6 +19,7 @@
 .tmt :is(ul,ol){list-style:none}
 .tmt button{font:inherit;color:inherit;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
 .tmt button:disabled{cursor:default;opacity:.45}
+.tmt :is(.tmt-solid,.tmt-ban):disabled{background:var(--chip);border-color:var(--chip);color:var(--soft);opacity:1}
 .tmt :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tmt a{color:inherit;text-decoration:underline;text-underline-offset:.25em}
 .tmt h2{font-size:24px;font-weight:700;line-height:1.4}
@@ -28,9 +29,9 @@
 .tmt-head{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--y);color:#111;padding:14px 28px}
 .tmt-head h1{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;line-height:1.2}
 .tmt-head svg{width:30px;height:30px}
-.tmt-head a{font-weight:600}
-.tmt-head>div{display:flex;align-items:center;gap:20px}
-.tmt .tmt-look{display:flex;align-items:center;gap:7px;min-height:36px;padding:0;background:none;border:0;font-weight:600}
+.tmt-head>div{display:flex;align-items:center;gap:8px}
+.tmt .tmt-head :is(a,.tmt-look){display:flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;background:none;border:1.5px solid #111;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.tmt .tmt-head :is(a,.tmt-look):hover{background:#111;color:#ffc815}
 .tmt-look svg{width:18px;height:18px}
 .tmt-head :focus-visible{outline-color:#111}
 
@@ -63,7 +64,6 @@
 
 .tmt .tmt-panel{min-width:0;padding:18px 20px 20px;background:var(--card);border:1px solid var(--rule);border-radius:8px}
 .tmt-panel>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-bottom:14px}
-.tmt-panel>header .tmt-plain{min-height:0}
 .tmt-panel header .tmt-tabs button{padding:2px 11px;font-size:13.5px}
 .tmt-board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch}
 .tmt-board>*{grid-column:span 4}
@@ -72,7 +72,7 @@
 .tmt-tabbed>.tmt-board:has(>:nth-child(2):last-child,>:nth-child(4):last-child)>*{grid-column:span 6}
 
 /* What needs a person */
-.tmt-needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.tmt-needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tmt-needs button{display:grid;width:100%;height:100%;padding:12px 14px;background:var(--wash);border:0;border-radius:6px;text-align:start}
 .tmt-needs button:hover{background:var(--wash-more)}
 .tmt-needs span{font-size:13.5px;color:var(--soft)}
@@ -157,11 +157,11 @@
 .tmt-someone{display:flex;align-items:center;gap:12px;min-width:0}
 
 /* One person */
-.tmt-person>.tmt-plain{justify-self:start;padding:0;min-height:0}
-.tmt-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:20px 22px;background:var(--card);border:1px solid var(--rule);border-top:6px solid;border-radius:8px}
+.tmt-person>.tmt-plain{justify-self:start}
+.tmt-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:20px 22px;background:var(--card);border:1px solid var(--rule);border-radius:8px}
 .tmt-card>div:nth-child(2){flex:1 1 300px;min-width:0;overflow-wrap:anywhere}
 .tmt-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:23px;line-height:1.4}
-.tmt-card a{margin-inline-start:14px}
+.tmt-card a{margin-inline-start:12px}
 .tmt-card .tmt-confirm{max-width:420px}
 .tmt-facts div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--rule)}
 .tmt-facts div:last-child{border:0}
@@ -172,11 +172,11 @@
 .tmt-notes li{margin-top:14px;padding:12px 14px;background:var(--ground);border-radius:6px}
 .tmt-notes li[data-kind=warning]{background:var(--bad-wash)}
 .tmt-notes p{white-space:pre-wrap;overflow-wrap:anywhere}
-.tmt :is(.tmt-notes,.tmt-answer) footer{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:13px;color:var(--soft)}
-.tmt footer .tmt-plain{min-height:32px;padding:0}
-.tmt-devices li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.tmt :is(.tmt-notes,.tmt-answer) footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;font-size:13px;color:var(--soft)}
+.tmt-devices li{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.tmt-devices li:has(.tmt-confirm){flex-wrap:wrap}
 .tmt-devices li:last-child{border:0}
-.tmt-devices p{display:flex;flex-wrap:wrap;gap:0 14px}
+.tmt-devices p{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 14px}
 .tmt-devices span{color:var(--soft)}
 .tmt-choice{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px!important}
 .tmt-choice legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -184,7 +184,8 @@
 .tmt .tmt-choice input{width:19px;height:19px;min-height:0;margin:0;accent-color:var(--ink)}
 
 /* Published answers */
-.tmt-wall{columns:340px;column-gap:40px}
+.tmt-wall{columns:320px;column-gap:14px;margin-bottom:-14px!important}
+.tmt .tmt-wall>:nth-child(n){margin-bottom:14px;padding:14px 16px;border:1px solid var(--rule);border-radius:8px}
 .tmt-answer{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 .tmt-by-line{display:flex;align-items:center;gap:10px;max-width:100%;margin-bottom:8px;padding:0;background:none;border:0;text-align:start}
 .tmt-by-line:hover b{text-decoration:underline;text-underline-offset:.25em}
@@ -234,8 +235,7 @@
 .tmt-votes img{width:56px;height:56px;object-fit:cover;border-radius:4px}
 .tmt-votes span{flex:1;min-width:0;overflow-wrap:anywhere}
 .tmt-votes small{min-width:2.4em;color:var(--soft);text-align:end}
-.tmt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:13px;color:var(--soft)}
-.tmt-foot .tmt-plain{min-height:32px;padding:0}
+.tmt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--soft)}
 
 /* Notifications */
 .tmt-notices{align-items:start}
@@ -252,7 +252,7 @@
 /* Questions, review, usage */
 .tmt-split{align-items:start}
 .tmt-gap-end{margin-bottom:6px}
-.tmt-en{color:var(--soft);text-align:left}
+.tmt-en{color:var(--soft);text-align:right}
 .tmt-notes li[data-off]>p{opacity:.55}
 .tmt .tmt-tiny{width:92px;text-align:center}
 .tmt label:has(>.tmt-tiny){display:flex;align-items:center;gap:8px}
@@ -267,9 +267,9 @@
 .tmt-desk{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:18px;align-items:start}
 .tmt-queue{padding:0!important;overflow:auto;max-height:calc(100vh - 60px)}
 .tmt-queue li+li{border-top:1px solid var(--rule)}
-.tmt-queue button{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;padding:12px 16px;background:none;border:0;border-inline-start:4px solid transparent;text-align:start}
+.tmt-queue button{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;padding:12px 16px;background:none;border:0;text-align:start}
 .tmt-queue button:hover{background:var(--ground)}
-.tmt-queue button[aria-current]{background:var(--wash);border-color:var(--y)}
+.tmt-queue button[aria-current]{background:var(--wash)}
 .tmt-queue button[data-reason=minor] b{color:var(--red)}
 .tmt-queue time{font-size:13px;color:var(--soft)}
 .tmt-queue span{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
@@ -302,8 +302,23 @@ li .tmt-text{font-size:16px!important}
 .tmt .tmt-line:enabled:hover{background:var(--wash)}
 .tmt .tmt-ban{background:var(--bad);border-color:var(--bad);color:#fff}
 .tmt .tmt-ban:enabled:hover{background:var(--bad-more)}
-.tmt-plain{background:none;border:0;min-height:42px;padding:0 6px;text-decoration:underline;text-underline-offset:.25em}
-.tmt-who{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.25em}
+/* The smaller button: what can be done to one row, and the way to a longer list. */
+.tmt :is(.tmt-plain,.tmt-card a){display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:1px 12px;background:var(--card);border:1px solid var(--edge);border-radius:6px;color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.tmt :is(.tmt-plain,.tmt-card a):not(:disabled):hover{border-color:var(--ink);background:var(--hover)}
+.tmt .tmt-card a{min-height:26px;padding-inline:10px;margin-block:4px;font-size:13px}
+.tmt .tmt-plain.tmt-red{border-color:currentColor;color:var(--red)}
+.tmt :is(.tmt-actions,.tmt-confirm)>.tmt-plain{min-height:42px;padding-inline:18px;font-size:inherit}
+.tmt-plain svg{width:16px;height:16px}
+.tmt-who{background:none;border:0;padding:0;font-weight:600}
+.tmt-who:hover{text-decoration:underline;text-underline-offset:.25em}
+@media (min-width:901px){.tmt :is(footer,.tmt-foot)>:not(.tmt-plain)+.tmt-plain{margin-inline-start:auto}}
+.tmt summary{display:flex;align-items:center;gap:8px;list-style:none}
+.tmt summary::-webkit-details-marker{display:none}
+.tmt summary::before{content:'';flex:none;width:7px;height:7px;margin-inline-start:2px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(135deg);transition:transform .15s}
+.tmt details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+.tmt .tmt-empty{padding:26px 18px;background:var(--card);border:1px solid var(--rule);border-radius:8px;color:var(--soft);text-align:center}
+.tmt .tmt-panel .tmt-empty{background:var(--ground);border:0;border-radius:6px}
+.tmt .tmt-panel>.tmt-soft+:is(ul,ol,dl,div){margin-top:10px}
 .tmt-more{justify-self:start}
 .tmt :is(input:not([type=checkbox],[type=radio]),textarea,select){min-height:42px;padding:7px 12px;border:1.5px solid var(--field);border-radius:6px;background:var(--card);color:inherit;font:inherit}
 .tmt :is(input:not([type=checkbox],[type=radio]),textarea){width:100%}
@@ -397,6 +412,12 @@ li .tmt-text{font-size:16px!important}
 }
 @media (max-width:900px){
   .tmt-head{padding:12px 16px}
+  .tmt .tmt-head :is(a,.tmt-look){min-height:36px;padding:0 10px;font-size:13px}
+  .tmt-needs{grid-template-columns:minmax(0,1fr)}
+  .tmt .tmt-plain{min-height:36px}
+  /* The buttons of a row stay together on a line of their own. */
+  .tmt-notes footer::before{content:'';order:1;flex-basis:100%;height:0}
+  .tmt-notes footer>:is(.tmt-plain,.tmt-confirm){order:2}
   .tmt-frame{grid-template-columns:minmax(0,1fr)}
   /* Seventeen pages do not fit across a phone, so they fold into a menu that keeps their groups. */
   .tmt-nav{z-index:20;max-height:none;padding:0;background:var(--card);border-bottom:1px solid var(--edge);overflow:visible}
@@ -433,6 +454,5 @@ li .tmt-text{font-size:16px!important}
   .tmt-log time{flex-basis:100%}
   .tmt-actions>button{flex:1 1 auto}
 }
-.tmt :is(.tmt-board,.tmt-panel) .tmt-answer:last-child{border:0;padding-bottom:0}
-.tmt-panel>.tmt-wall .tmt-answer:first-child{padding-top:0}
+.tmt .tmt-board :not(.tmt-wall)>.tmt-answer:last-child{border:0;padding-bottom:0}
 .tmt-board .tmt-shot{max-height:130px}
