@@ -30,8 +30,11 @@
   font-family:'Alexandria','Segoe UI',Tahoma,sans-serif;
 }
 
-/* An app whose own page has a dark look says so with data-look, and the frame around it follows. */
-.rfq-shell:has([data-look="dark"]){
+/* An app whose own page has a dark look says so with data-look, and the frame around it follows. Rafeeq's console
+   keeps its own theme switch on the root element, and only while it is mounted (rf-admin-root), so its night mode is
+   read from there: the rail used to stay white beside a dark console. */
+.rfq-shell:has([data-look="dark"]),
+html.dark.rf-admin-root .rfq-shell{
   color-scheme:dark;
   --shell-paper:#121212;
   --shell-surface:#1c1c1c;
@@ -180,15 +183,18 @@
   .rfq-shell-rail[data-pinned="open"] .rfq-shell-rail-inner,
   .rfq-shell-rail:hover .rfq-shell-rail-inner,
   .rfq-shell-rail:focus-within .rfq-shell-rail-inner{width:100%;box-shadow:none}
-  .rfq-shell-rail-head{padding:12px 14px 6px}
+  /* The head only pins the names open, which a phone strip cannot do, and it cost ~50px of the screen. */
+  .rfq-shell-rail-head{display:none}
   .rfq-shell-apps{display:flex;overflow-x:auto;padding:0 8px 6px;gap:2px}
   .rfq-shell-apps li{flex:0 0 auto}
   .rfq-shell-app{grid-template-columns:auto auto;gap:7px;padding:8px 10px;border-inline-start:0;border-bottom:3px solid transparent}
   .rfq-shell-app[aria-current="page"]{border-bottom-color:var(--app-accent)}
   .rfq-shell-label{display:none}
-  .rfq-shell-apps{justify-content:space-between;padding:0 10px 4px}
-  .rfq-shell-current{display:block;margin:0;padding:0 14px 10px;font-size:12px;font-weight:600;color:var(--shell-ink)}
+  .rfq-shell-apps{justify-content:space-between;padding:0 10px}
+  .rfq-shell-current{display:block;margin:0;padding:6px 14px 8px;font-size:12px;font-weight:600;color:var(--shell-ink)}
   .rfq-shell-current span{margin-inline-start:6px;font-weight:400;font-size:10.5px;color:var(--shell-muted)}
+  /* Rafeeq's console opens with a bar of its own that names it, so the line would say the same thing twice. */
+  html.rf-admin-root .rfq-shell-current{display:none}
   .rfq-shell-state,.rfq-shell-lock{display:none}
   .rfq-shell-foot{display:none}
   .rfq-shell-main{min-height:0}

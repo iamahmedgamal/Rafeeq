@@ -16,7 +16,8 @@
 //
 // Run: node scripts/mark-missed-days.mjs [--file public/data/transport-prices.index.json] [--write]
 import fs from 'node:fs'
-import { readState, writeState, STATE_PATH } from './transportStateFile.mjs'
+import path from 'node:path'
+import { readState, writeState } from './transportStateFile.mjs'
 import { cairoTomorrow } from './transport-date.mjs'
 
 const arg = (name, fallback) => {
@@ -24,6 +25,8 @@ const arg = (name, fallback) => {
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback
 }
 const file = arg('--file', 'public/data/transport-prices.index.json')
+// The state file sits beside the index it describes, so a run on a fixture never writes the repository's own record.
+const statePath = arg('--state-file', path.join(path.dirname(file), 'transport-read-state.json'))
 const write = process.argv.includes('--write')
 const KEEP_DAYS = 120
 
@@ -75,11 +78,11 @@ if (changed) {
 if (write) {
   fs.writeFileSync(file, JSON.stringify(index, null, 1) + '\n')
   // Always, changed or not: dataThrough moves every day, and the state file is how a surface knows the day is behind.
-  const state = readState(STATE_PATH)
+  const state = readState(statePath)
   state.missedDays = next
   state.dataThrough = meta.dataThrough
   state.todayCairo = today
-  writeState(state, STATE_PATH)
+  writeState(state, statePath)
 }
 
 console.log(JSON.stringify({ file, today, firstPublishedDay, servedDays: served.length, added, missedDays: next.length, changed, written: changed && write }))

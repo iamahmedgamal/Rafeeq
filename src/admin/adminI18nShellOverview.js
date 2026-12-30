@@ -7,6 +7,8 @@ export const ADMIN_EN_SHELL_OVERVIEW = {
   'آخر قراءة ناجحة: ': 'Last successful read: ',
   'آخر قراءة: ': 'Last read: ',
   'بتوقيت القاهرة': 'Cairo time',
+  ' · النسبة لسه ما اتقريتش': ' · share not read yet',
+  ' · {share}% من كل التثبيتات': ' · {share}% of all installs',
   // Overview queues
   'تذاكر دعم مفتوحة': 'Open support tickets',
   'رد على عميل أو إغلاق': 'a reply to a customer or closing',

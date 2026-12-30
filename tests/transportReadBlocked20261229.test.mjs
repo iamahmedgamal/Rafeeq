@@ -14,6 +14,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 import { blockedFor, attemptsFor } from '../scripts/readAttempts.mjs'
+import { cairoTomorrow } from '../scripts/transport-date.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const DAY = '2026-12-29'
@@ -62,7 +63,7 @@ test('a read that brought nothing and was refused everywhere does not move the c
 
   // The clock's own question, asked the way the clock asks it.
   assert.ok(blockedFor(DAY, { state, today: cairoToday() }), 'today the day is blocked')
-  assert.equal(blockedFor(DAY, { state, today: '2026-12-30' }), null, 'tomorrow the block has expired and the probe may run')
+  assert.equal(blockedFor(DAY, { state, today: cairoTomorrow() }), null, 'tomorrow the block has expired and the probe may run')
 })
 
 test('a refusal that still brought rows keeps the rows and counts as an attempt, and blocks nothing', () => {

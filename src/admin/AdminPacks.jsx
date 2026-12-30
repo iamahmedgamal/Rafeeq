@@ -143,7 +143,7 @@ export default function AdminPacks({ publishedBuild = null, lang = 'ar' }) {
       {previewState === 'error' && <div role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200"><p>{at('أعداد السجلات ما اتقرأتش، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد ما القراءة تنجح.')}</p><Button variant="primary" className="mt-2" disabled={busy} onClick={read}>{at('اقرأ أعداد السجلات')}</Button></div>}
       {previewState === 'ready' && <>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[420px] text-sm">
             <thead><tr className="text-xs font-extrabold text-slate-600 dark:text-slate-300"><th className="py-2 text-start">{at('الباكدج')}</th><th className="py-2 text-start">{at('عدد السجلات')}</th><th className="py-2 text-start">{at('الحد')}</th></tr></thead>
             <tbody>
               {collections.map(item => <tr key={item.name} className="border-t border-line dark:border-night-line">
@@ -151,7 +151,7 @@ export default function AdminPacks({ publishedBuild = null, lang = 'ar' }) {
                     printed beside the label in a second language. */}
                 <td className="py-2" title={at('مفتاح القسم في البيانات: {name}', { name: item.name })}>{at(packLabel(item.name))}</td>
                 <td className={'py-2 font-bold ' + (Number(item.rows) > PACK_ROW_CAP ? 'text-rose-700 dark:text-rose-300' : '')}>{countText(item.rows, lang)}{Number(item.rows) === 0 && <span className="block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">{emptyPackNote(item.name, lang)}</span>}</td>
-                <td className="py-2">{PACK_ROW_CAP}</td>
+                <td className="whitespace-nowrap py-2">{PACK_ROW_CAP}</td>
               </tr>)}
               {documents.map(item => <tr key={item.name} className="border-t border-line dark:border-night-line">
                 {/* The Arabic label is the title; the collection key stays as the diagnostic behind it instead of being
@@ -179,7 +179,7 @@ export default function AdminPacks({ publishedBuild = null, lang = 'ar' }) {
         {publishedCount === 0 && <p className="mt-2 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{at('مفيش أي باكدج منشورة لسه. القناة فاضية، والأجهزة بتستخدم اللي عندها.')}</p>}
         <p className="mt-1 text-sm">{at('منشور {n} من {total} باكدج.', { n: publishedCount, total: rows.length })}</p>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[560px] text-sm">
             <thead><tr className="text-xs font-extrabold text-slate-600 dark:text-slate-300"><th className="py-2 text-start">{at('الباكدج')}</th><th className="py-2 text-start">{at('المنشور')}</th><th className="py-2 text-start">{at('اللي الخادم بيخدّمه')}</th><th className="py-2 text-start">{at('حالة الصف')}</th></tr></thead>
             <tbody>{rows.map(row => <tr key={row.name} className="border-t border-line dark:border-night-line">
               <td className="py-2">{at(row.label)} <bdi className="text-xs text-slate-500 dark:text-slate-400">{row.name}</bdi></td>

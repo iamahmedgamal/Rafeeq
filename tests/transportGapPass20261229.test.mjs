@@ -18,7 +18,7 @@ test('a gap pass is a third kind of limited read, not a core read with a flag', 
 
 test('the breaker is off for the gap pass and on for everything else', () => {
   assert.match(fetcher, /process\.env\.GOBUS_BREAKER !== "off" && pairsAsked >= GOBUS_BREAKER_SAMPLE/)
-  assert.match(daily, /GOBUS_BREAKER=off node scripts\/refresh-transport-prices\.mjs/)
+  assert.match(daily, /GOBUS_BREAKER: \$\{\{ \(inputs\.read \|\| 'core'\) == 'gap' && 'on' \|\| 'off' \}\}/)
 })
 
 test('the step asks the plan, and says so when nothing is missing anywhere', () => {

@@ -798,6 +798,8 @@ button:disabled { cursor: not-allowed; }
 .rf-admin-shell { min-height: 100vh; min-height: 100dvh; }
 .rf-admin-main table { width: 100%; border-collapse: collapse; }
 .rf-admin-main th { text-align: start; white-space: nowrap; }
+/* A row's own heading is a sentence, not a column label: kept on one line it ran over the cells beside it. */
+.rf-admin-main tbody th, .rf-admin-main thead th.whitespace-normal { white-space: normal; }
 .rf-admin-main th, .rf-admin-main td { padding: 12px 14px; vertical-align: middle; }
 .rf-admin-scroll { overscroll-behavior: contain; scrollbar-width: thin; }
 .dark :focus-visible { outline-color: rgb(var(--c-brand-light)); }
@@ -1121,6 +1123,8 @@ html.amoled .rf-sheet-surface { background-color: rgb(var(--c-night-2)); }
    the native chrome stay dark there too. The :has() rules stay and win where they are understood. */
 html.rf-admin-root { color-scheme: dark; background-color: #0a1a1c; }
 :root:has(.rf-admin-shell) { color-scheme: dark; background-color: #0a1a1c; }
+/* In day mode the same declaration painted every native checkbox black and left a dark scrollbar beside a white page. */
+html.rf-admin-root:not(.dark) { color-scheme: light; background-color: rgb(var(--c-paper)); }
 /* The public website is a dark surface end to end. Declaring it here keeps the browser's own
    chrome (scrollbars, overscroll, native controls) dark instead of light under a dark page. */
 html.rs-site-root { color-scheme: dark; background-color: #061418; }

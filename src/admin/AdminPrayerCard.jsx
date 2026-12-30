@@ -282,7 +282,7 @@ export default function AdminPrayerCard({ lang = 'ar' } = {}) {
         </div>
       </Card>
 
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
       <Card title={at('المعاينة')} subtitle={at('اللي هيظهر النهارده ({today} بتوقيت القاهرة): {label}', { today, label: activeLabel })}>
         <CardLook src={active?.src || ''} label={activeLabel} heading={at('معاينة حية لكارت الصلاة')} countdownLabel={at('العد التنازلي للصلاة الجاية')} />
         {dirty && <p role="status" className="mt-3 rounded-xl bg-amber-50 p-2 text-xs font-bold text-amber-800 dark:bg-night dark:text-amber-200">{at('فيه تغييرات مش منشورة. المعاينة فوق بتعرض اللي هيظهر بعد النشر.')}</p>}
