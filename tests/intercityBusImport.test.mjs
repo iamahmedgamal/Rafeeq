@@ -72,7 +72,9 @@ test('every imported row carries the Arabic names its own operator published', (
   // Horus joined on 28 Dec 2026, read from the Otobeas marketplace because it publishes no booking API of its own
   // (scripts/otobeas-horus.mjs). Its rows carry the operator's own page as `sourceUrl` and the marketplace query as
   // `dataSource`, which is the same split the Blue Bus rows use for their distributor.
-  assert.deepEqual(operators, ['Blue Bus', 'Go Bus', 'High Jet', 'Horus', 'Super Jet (Arab Union for Land Transport)'])
+  // Horus is read by hand and only 2026-12-28 carries it, so it leaves the bundle with that day (30 Dec 2026). The four
+  // the nightly job reads are always there; Horus may be; anybody else is a failure.
+  assert.deepEqual(operators.filter(name => name !== 'Horus'), ['Blue Bus', 'Go Bus', 'High Jet', 'Super Jet (Arab Union for Land Transport)'])
   for (const r of imported.filter(row => row.operator === 'Horus')) {
     assert.match(r.sourceUrl, /^https:\/\/horustrans\.com\//, r.id)
     assert.match(String(r.dataSource || ''), /otobeas\.com/, r.id)
