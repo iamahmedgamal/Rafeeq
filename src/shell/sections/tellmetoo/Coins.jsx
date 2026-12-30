@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { INK, Legend, Lines, Ring } from './charts'
 import { Amount, Switch } from './Controls'
 import { useAction, useFetched, usePaged } from './hooks'
-import { Confirm, Empty, Loading, Paged, Panel, Picture, Problem, Who } from './parts'
+import { Confirm, Empty, Loading, Paged, Panel, Picture, Problem, Tabs, Who } from './parts'
 import { GIFTS, MOVES, ago, count, packLine, packs, when } from './words'
 
 const SPENT = [{ field: 'gift', label: 'هدايا', color: INK[0] }, { field: 'boost', label: 'ظهور في Explore', color: INK[1] }]
@@ -96,28 +96,38 @@ function Shop({ desk, readOnly }) {
   )
 }
 
-function AllMoves({ desk, first, onOpen }) {
-  const list = usePaged(useCallback(cursor => (cursor ? desk.coinMoves(cursor) : Promise.resolve(first)), [desk, first]))
+function AllMoves({ desk, onOpen }) {
+  const list = usePaged(useCallback(cursor => desk.coinMoves(cursor), [desk]))
   return <Paged list={list} empty="لسه مفيش عملات اتحركت."><Moves rows={list.items} onOpen={onOpen} /></Paged>
 }
 
-export default function Coins({ desk, readOnly, onOpen }) {
+function Spent({ desk, readOnly, onOpen }) {
   const { data, failed, reload, set } = useFetched(useCallback(() => desk.coins(), [desk]))
   if (!data) return failed ? <Problem retry={reload}>{failed}</Problem> : <Loading />
   const sum = why => Math.abs(data.sums.find(row => row.why === why)?.coins || 0)
-  const tiles = [['عملات عند الناس', data.held.coins], ['ناس عندها عملات', data.held.people], ['اتصرف على هدايا', sum('gift')], ['اتصرف على الظهور', sum('boost')], ['إنت إدّيتها', sum('grant')]]
+  const tiles = [['عملات عند الناس', data.held.coins], ['ناس عندها عملات', data.held.people], ['اتصرف على هدايا', sum('gift')], ['اتصرف على الظهور', sum('boost')], ['خدوها من الإدارة', sum('grant')]]
   return (
     <>
       <p className="tmt-soft">الصرف محسوب في آخر 30 يوم. العملات هنا مش فلوس لحد ما الدفع يتفعّل.</p>
-      <dl className="tmt-tiles tmt-short">{tiles.map(([name, n]) => <div key={name}><dt>{name}</dt><dd>{count(n)}</dd></div>)}</dl>
+      <dl className="tmt-tiles tmt-short tmt-five">{tiles.map(([name, n]) => <div key={name}><dt>{name}</dt><dd>{count(n)}</dd></div>)}</dl>
       <div className="tmt-board">
         <Panel wide title="العملات اللي اتصرفت"><Legend series={SPENT} /><Lines title="العملات اللي اتصرفت" days={data.days} series={SPENT} /></Panel>
         <Panel title="أكتر هدايا"><Ring title="أنواع الهدايا" unit="هدية" empty="لسه محدش بعت هدية." parts={data.kinds.map(row => ({ label: GIFTS[row.kind] || row.kind, n: row.n }))} /></Panel>
       </div>
-      <Panel title="ظاهر دلوقتي في أول Explore">{data.boosts.length ? <ul>{data.boosts.map(boost => <Boost key={boost.id} boost={boost} desk={desk} readOnly={readOnly} onOpen={onOpen} onStopped={set} />)}</ul> : <Empty text="محدش مروّج رد دلوقتي." />}</Panel>
-      <h3>الأسعار والتشغيل</h3>
-      <Shop desk={desk} readOnly={readOnly} />
-      <Panel title="حركة العملات"><p className="tmt-soft">عشان تدّي حد عملات، افتح صفحته واختار العملات.</p><AllMoves desk={desk} first={data.moves} onOpen={onOpen} /></Panel>
+      <Panel title="ظاهر دلوقتي في أول Explore">{data.boosts.length ? <ul className="tmt-wall">{data.boosts.map(boost => <Boost key={boost.id} boost={boost} desk={desk} readOnly={readOnly} onOpen={onOpen} onStopped={set} />)}</ul> : <Empty text="محدش مروّج رد دلوقتي." />}</Panel>
+    </>
+  )
+}
+
+const PAGES = [['spent', 'نظرة عامة'], ['prices', 'الأسعار والتشغيل'], ['moves', 'حركة العملات']]
+export default function Coins({ desk, readOnly, onOpen, tab, setTab }) {
+  const at = PAGES.some(([id]) => id === tab) ? tab : 'spent'
+  return (
+    <>
+      <Tabs label="أقسام العملات" tabs={PAGES} value={at} onChange={setTab} />
+      {at === 'spent' && <Spent desk={desk} readOnly={readOnly} onOpen={onOpen} />}
+      {at === 'prices' && <Shop desk={desk} readOnly={readOnly} />}
+      {at === 'moves' && <><p className="tmt-soft">عشان تدّي حد عملات، افتح صفحته واختار العملات.</p><Panel><AllMoves desk={desk} onOpen={onOpen} /></Panel></>}
     </>
   )
 }

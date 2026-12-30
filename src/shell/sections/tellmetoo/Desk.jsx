@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { BarChart3, Bell, ChevronDown, Coins as CoinsIcon, Eye, Flag, HelpCircle, Home as HomeIcon, LifeBuoy, ListChecks, Menu, MessageSquare, ShieldOff, SlidersHorizontal, TrendingUp, TriangleAlert, UserCog, Users } from 'lucide-react'
 import { createDesk, explain } from './api'
 import { May, Say } from './hooks'
 import { Loading, Problem } from './parts'
@@ -27,6 +28,7 @@ const GROUPS = [
   ['الأمان', [['reports', 'البلاغات'], ['held', 'المراجعة'], ['bans', 'المحظورين'], ['support', 'الدعم']]],
   ['التطبيق', [['notices', 'الإشعارات'], ['controls', 'التحكم'], ['coins', 'العملات والهدايا'], ['crashes', 'الأعطال'], ['team', 'المشرفين'], ['log', 'السجل']]],
 ]
+const ICONS = { home: HomeIcon, daily: BarChart3, usage: TrendingUp, people: Users, answers: MessageSquare, questions: HelpCircle, reports: Flag, held: Eye, bans: ShieldOff, support: LifeBuoy, notices: Bell, controls: SlidersHorizontal, coins: CoinsIcon, crashes: TriangleAlert, team: UserCog, log: ListChecks }
 const PAGES = GROUPS.flatMap(([, pages]) => pages)
 const known = PAGES.map(([id]) => id)
 // Which right opens each page. A page named after its right is not listed.
@@ -80,9 +82,17 @@ export default function Desk({ origin, site, getToken, readOnly }) {
   const opens = id => may(RIGHT[id] || id)
   const page = opens(place.page) ? place.page : known.find(opens)
   const waiting = { reports: summary?.reports?.open, held: (summary?.held?.open || 0) + (summary?.pics?.open || 0), support: summary?.support?.open }
+  // On a phone the pages are folded behind one button.
+  const [menu, setMenu] = useState(false)
   const nav = useRef(null)
-  // On a phone the row of pages is wider than the screen, and the open one can be past its edge.
-  useEffect(() => { nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [page, waiting.reports, waiting.held, waiting.support])
+  useEffect(() => {
+    if (!menu) return undefined
+    const away = event => { if (event.key === 'Escape' || (event.type === 'pointerdown' && !nav.current?.contains(event.target))) setMenu(false) }
+    window.addEventListener('keydown', away)
+    window.addEventListener('pointerdown', away)
+    return () => { window.removeEventListener('keydown', away); window.removeEventListener('pointerdown', away) }
+  }, [menu])
+  const all = Object.entries(waiting).reduce((sum, [id, n]) => sum + (opens(id) && n > 0 ? n : 0), 0)
   const shared = { desk, readOnly }
   const person = more => (may('people') ? go('people', more) : say('صفحات الناس مش من صلاحياتك'))
   const findUser = handle => person({ find: handle })
@@ -91,17 +101,20 @@ export default function Desk({ origin, site, getToken, readOnly }) {
   return (
     <Say.Provider value={say}><May.Provider value={may}>
       <div className="tmt-frame">
-        <nav className="tmt-nav" ref={nav} aria-label="أقسام TellMeToo">
+        <nav className="tmt-nav" ref={nav} data-open={menu || undefined} aria-label="أقسام TellMeToo">
+          <button type="button" className="tmt-open" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu aria-hidden="true" />{PAGES.find(([id]) => id === page)[1]}{all > 0 && <em aria-label={`${count(all)} مستنية قرار`}>{count(all)}</em>}<ChevronDown aria-hidden="true" /></button>
+          <section>
           {GROUPS.map(([group, all]) => [group, all.filter(([id]) => opens(id))]).filter(([, pages]) => pages.length).map(([group, pages]) => (
             <div key={group} role="group" aria-label={group}>
               <span aria-hidden="true">{group}</span>
-              {pages.map(([id, label]) => (
-                <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
-                  {label}{waiting[id] > 0 && <em aria-label={`${count(waiting[id])} مستنية قرار`}>{count(waiting[id])}</em>}
+              {pages.map(([id, label]) => { const Icon = ICONS[id]; return (
+                <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => { setMenu(false); go(id) }}>
+                  <Icon aria-hidden="true" />{label}{waiting[id] > 0 && <em aria-label={`${count(waiting[id])} مستنية قرار`}>{count(waiting[id])}</em>}
                 </button>
-              ))}
+              ) })}
             </div>
           ))}
+          </section>
         </nav>
         <section className="tmt-page" key={page}>
           {!(page === 'people' && place.id) && <h2>{PAGES.find(([id]) => id === page)[1]}</h2>}
@@ -118,8 +131,8 @@ export default function Desk({ origin, site, getToken, readOnly }) {
           {page === 'usage' && <Usage desk={desk} />}
           {page === 'bans' && <Bans {...shared} onUser={findUser} onOpen={openUser} />}
           {page === 'notices' && <Notices {...shared} key={place.find} start={place.find} onOpen={openUser} />}
-          {page === 'controls' && <Controls {...shared} />}
-          {page === 'coins' && <Coins {...shared} onOpen={openUser} />}
+          {page === 'controls' && <Controls {...shared} tab={place.id} setTab={id => go('controls', { id })} />}
+          {page === 'coins' && <Coins {...shared} tab={place.id} setTab={id => go('coins', { id })} onOpen={openUser} />}
           {page === 'crashes' && <Crashes {...shared} onChanged={refresh} />}
           {page === 'team' && <Team {...shared} onOpen={openUser} onLog={id => go('log', { find: id })} />}
           {page === 'log' && <Log desk={desk} key={place.find} start={place.find} onUser={findUser} />}
