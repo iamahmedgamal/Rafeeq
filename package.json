@@ -48,7 +48,7 @@
     "check:days": "node scripts/sync-day-copies.mjs --check",
     "check:apk-hash": "node scripts/check-apk-hash.mjs",
     "check:panel-shell": "node scripts/check-panel-shell.mjs",
-    "hooks:install": "git config core.hooksPath scripts/git-hooks",
+    "hooks:install": "git config core.hooksPath .githooks",
     "build:full": "npm run sync:bundle && npm run generate:pages && npm run licences && vite build"
   },
   "dependencies": {

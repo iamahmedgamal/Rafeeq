@@ -352,7 +352,7 @@ test('the member form: a phone photo is shrunk and sent, an unreadable one says 
     setValue(payer, 'payer@instapay')
     await settle(20)
     click(buttonWith('تأكيد إرسال إثبات الدفع'))
-    await waitFor(() => /اتسجل طلب الدفع/.test(text()), 'the submitted message')
+    await waitFor(() => /طلب الدفع .*اتسجل للمراجعة/.test(text()), 'the submitted message')
     assert.equal(calls.length, 1)
     const sent = calls[0].body
     assert.equal(sent.action, 'submit_payment_proof')
