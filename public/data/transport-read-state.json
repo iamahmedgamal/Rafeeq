@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2026-12-29T23:47:41.737Z",
+ "updatedAt": "2026-12-30T09:35:30.267Z",
  "days": {
   "2026-12-29": {
    "attempts": 1,
-   "lastAt": "2026-12-29T09:05:09.324Z",
+   "lastAt": "2026-12-30T09:35:30.257Z",
    "baselineSize": 103,
    "missing": [
     "origin-56",
@@ -65,10 +65,11 @@
  },
  "missedDays": [
   "2026-12-25",
-  "2026-12-26"
+  "2026-12-26",
+  "2026-12-29"
  ],
  "dataThrough": "2026-12-28",
- "todayCairo": "2026-12-29",
+ "todayCairo": "2026-12-30",
  "guard": {
   "ok": false,
   "failedAt": "2026-12-29T23:47:41.737Z",
