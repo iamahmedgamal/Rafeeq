@@ -1,15 +1,15 @@
-// ReadVoxa as it actually is on 15 Dec 2026, from the rawi-reader repository (README.md, docs/HANDOFF.md).
-// The repo calls it ReadVoxa; that is the name this section carries, and the path (/readvoxa) comes from the same
-// entry in src/shell/apps.js, so a rename is one line there and one line in the Pages middleware.
+// ReadVoxa as it actually is on 26 Dec 2026, from the rawi-reader repository (README.md, docs/HANDOFF.md).
+// The path (/readvoxa) comes from src/shell/apps.js, so a rename is one line there and one in the Pages middleware.
 export default {
-  summary: 'قارئ PDF و EPUB و DOCX بصوت طبيعي: يفتح ملف المستخدم نفسه، والتعرّف على النص والقراءة بيشتغلوا على الجهاز.',
+  repo: 'iamahmedgamal/rawi-reader',
+  short: 'بيقرا الكتب والملفات بصوت',
+  summary: 'بيفتح ملف PDF أو EPUB أو Word من على الموبايل ويقراه بصوت. القراءة بتحصل على الجهاز نفسه.',
   has: [
-    { k: 'الملفات', v: 'PDF و EPUB و DOCX والمقالات، من ملفات المستخدم نفسه' },
-    { k: 'التشغيل', v: 'OCR ومعالجة الملفات على الجهاز، من غير سيرفر' },
-    { k: 'البناء', v: 'إصدارات محلية بتتثبّت على الموبايل للتجربة' },
+    ['الملفات', 'PDF و EPUB و Word والمقالات من لينك'],
+    ['من غير نت', 'قراية الصور والملفات على الموبايل، من غير سيرفر'],
+    ['التجربة', 'نسخ بتتثبّت على الموبايل بإيدنا'],
   ],
-  missing: 'مفيش نسخة على المتجر ولا مستخدمين، فمفيش لوحة بيانات.',
-  next: 'الخطوة اللي واقف عليها: اعتماد الصوت الطبيعي على جهاز حقيقي، وبعدها النشر.',
-  source: 'iamahmedgamal/rawi-reader · README.md · docs/HANDOFF.md',
-  updated: '١٥ ديسمبر ٢٠٢٦',
+  missing: 'مش على المتجر، ومفيش مستخدمين لسه.',
+  next: 'نسمع الصوت الطبيعي على موبايل حقيقي ونعتمده. بعدها ينزل على جوجل بلاي.',
+  updated: '26 ديسمبر 2026',
 }

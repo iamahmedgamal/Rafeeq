@@ -1,6 +1,6 @@
 {
-  "name": "لوحة تحكم رفيق",
-  "short_name": "لوحة رفيق",
+  "name": "iJimmy، كل التطبيقات",
+  "short_name": "iJimmy",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

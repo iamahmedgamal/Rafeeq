@@ -11,25 +11,25 @@
 // Nothing here is a number, because a number on this rail would read as a statistic and there is no statistic behind it.
 
 export const SHELL_APPS = [
-  { id: 'rafeeq', path: '/', nameAr: 'رفيق', nameLatin: 'Rafeeq', mark: 'ر', state: 'مباشر', accent: '#0f766e', accentSoft: '#e6f0ee', kind: 'console' },
-  { id: 'tellmetoo', path: '/tellmetoo', nameAr: 'TellMeToo', nameLatin: 'TellMeToo', mark: 'T', state: 'نسخة تجريبية', accent: '#000000', accentSoft: '#ffc815', kind: 'state' },
-  { id: 'cvlineo', path: '/cvlineo', nameAr: 'CVLineo', nameLatin: 'CVLineo', mark: 'CV', state: 'منشور', accent: '#17483f', accentSoft: '#e9efea', kind: 'state' },
-  { id: 'readvoxa', path: '/readvoxa', nameAr: 'ReadVoxa', nameLatin: 'ReadVoxa', mark: 'RV', state: 'قيد التطوير', accent: '#963d24', accentSoft: '#f6ece6', kind: 'state' },
-  { id: 'kaffini', path: '/kaffini', nameAr: 'كفّيني', nameLatin: 'Kaffini', mark: 'ك', state: 'تجربة داخلية', accent: '#324b32', accentSoft: '#eef0e4', kind: 'state' },
+  { id: 'rafeeq', path: '/rafeeq', nameAr: 'رفيق', nameLatin: 'Rafeeq', state: 'مباشر', accent: '#0f766e', accentDark: '#7fd1bf' },
+  { id: 'tellmetoo', path: '/tellmetoo', nameAr: 'TellMeToo', nameLatin: 'TellMeToo', state: 'نسخة تجريبية', accent: '#8a6400', accentDark: '#ffc815' },
+  { id: 'cvlineo', path: '/cvlineo', nameAr: 'CVLineo', nameLatin: 'CVLineo', state: 'منشور', accent: '#17483f', accentDark: '#a5cdbf' },
+  { id: 'readvoxa', path: '/readvoxa', nameAr: 'ReadVoxa', nameLatin: 'ReadVoxa', state: 'قيد التطوير', accent: '#963d24', accentDark: '#f0a088' },
+  { id: 'kaffini', path: '/kaffini', nameAr: 'كفّيني', nameLatin: 'Kaffini', state: 'تجربة داخلية', accent: '#324b32', accentDark: '#b5cca6' },
 ]
 
+// 30 Dec 2026 (Ahmed): the root belongs to all the apps, and Rafeeq is one of them at /rafeeq like the others.
+export const HUB_PATH = '/'
 export const DEFAULT_APP_ID = 'rafeeq'
 
 export function appById(id) {
   return SHELL_APPS.find(app => app.id === id) || SHELL_APPS[0]
 }
 
-// Trailing slashes and an unknown path both land on the default app: a hand-typed address should open
-// Rafeeq's console, which is what the dashboard has always been at the root.
+// null is the page of all the apps: the root, and any address that names no app.
 export function appForPath(pathname) {
   const path = '/' + String(pathname || '/').split('/').filter(Boolean).join('/')
-  if (path === '/') return appById(DEFAULT_APP_ID)
-  return SHELL_APPS.find(app => app.path === path) || appById(DEFAULT_APP_ID)
+  return SHELL_APPS.find(app => app.path === path) || null
 }
 
 export function pathForApp(id) {
@@ -65,3 +65,5 @@ export function mayOpenApp(app, staff) {
   if (staff.role === 'owner') return true
   return staff.perms?.[`app:${app.id}`] === true
 }
+
+export const openApps = staff => SHELL_APPS.filter(app => mayOpenApp(app, staff))

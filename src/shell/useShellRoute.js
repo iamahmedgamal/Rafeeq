@@ -17,10 +17,11 @@ export function useShellRoute() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  const go = nextPath => {
+  // `to` can name a place inside the app: a hash (TellMeToo) or a piece of history state (Rafeeq's console tab).
+  const go = (nextPath, to = {}) => {
     const next = normalise(nextPath)
-    if (next === path) return
-    window.history.pushState({ ...(window.history.state || {}) }, '', next + window.location.search)
+    if (next === path && !to.hash && !to.state) return
+    window.history.pushState({ ...(window.history.state || {}), ...to.state }, '', next + window.location.search + (to.hash ? `#${to.hash}` : ''))
     setPath(next)
     window.scrollTo({ top: 0 })
   }

@@ -6,8 +6,8 @@
 //
 // The rules, all of them enforced here rather than trusted to review:
 //   1. A section (src/shell/sections/<app>/) may import: its own folder, the shell's shared presentation
-//      (src/shell/ui/, src/shell/apps.js, src/shell/useShellRoute.js), and its OWN state record.
-//      Rafeeq's console may also import the existing console at src/Admin - it is that console.
+//      (src/shell/ui/, src/shell/apps.js, src/shell/useShellRoute.js, src/shell/look.js), and its OWN state record.
+//      Rafeeq's section may also import what is outside src/shell: that is Rafeeq's own app and console.
 //   2. A state record (src/shell/state/<app>.js) imports nothing at all. It is a written record of what an app is,
 //      not a query.
 //   3. Shell chrome (src/shell/*.js, src/shell/*.jsx at the top level) imports no app's state record, no app's
@@ -142,8 +142,9 @@ for (const file of files) {
         targetRel.startsWith('ui/') ||
         targetRel === 'apps.js' ||
         targetRel === 'useShellRoute.js' ||
+        targetRel === 'look.js' ||
         targetRel === 'state/' + `${owner}.js` ||
-        (owner === 'rafeeq' && /^Admin(\.jsx)?$/.test(relative(join(ROOT, 'src'), target || '').replace(/\\/g, '/')))
+        (owner === 'rafeeq' && targetRel.startsWith('../'))
       if (!allowed) {
         fail(file, `imports "${spec}" which a section is not allowed to reach (${targetRel || 'unresolved'})`)
       }

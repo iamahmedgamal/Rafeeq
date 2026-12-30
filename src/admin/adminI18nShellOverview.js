@@ -259,6 +259,7 @@ export const ADMIN_EN_SHELL = {
   'لوحة رفيق — الإدارة': 'Rafeeq dashboard — Admin',
   'جاري التحميل…': 'Loading…',
   'لوحة تحكم رفيق': 'Rafeeq dashboard',
+  'كل تطبيقاتك من مكان واحد. للفريق المصرّح له فقط.': 'All your apps in one place. For authorised staff only.',
   'للفريق المصرّح له فقط': 'For the authorized team only',
   'الدخول بحساب Google': 'Sign in with Google',
   'جوجل بتراجع هويتك، ومفيش كلمة سر بتوصلنا أو بتتخزن عندنا.': 'Google verifies your identity; no password reaches us or is stored with us.',
