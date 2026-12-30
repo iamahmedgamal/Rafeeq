@@ -15,6 +15,7 @@
 import { execFileSync } from 'node:child_process'
 
 import { mergeMainDaysIntoSnapshot, daysMainPublishes, daysMissingFrom } from './merge-main-days.mjs'
+import { keepBranchDays } from './keep-branch-days.mjs'
 
 const INDEX = 'public/data/transport-prices.index.json'
 
@@ -44,6 +45,7 @@ export function commitCheckpoint({
   merge = mergeMainDaysIntoSnapshot,
   mainDays = daysMainPublishes,
   missingDays = daysMissingFrom,
+  keepBranch = keepBranchDays,
 } = {}) {
   const fail = (reason, line) => {
     log.error(`::error::${line}`)
@@ -92,6 +94,16 @@ export function commitCheckpoint({
       return fail('drops-day', `the checkpoint does not hold ${missing.join(', ')}, which main publishes. Not pushed: a day would disappear from the branch.`)
     }
     log.log(`::notice::every day on main is in the checkpoint (${mainDays(mainIndex).size} checked)`)
+  }
+
+  // A day that was read but not published yet lives only on the branch, and the push below replaces the branch
+  // (30 Dec 2026: 2026-12-31 was lost this way). If it cannot be kept, the branch keeps its last good state.
+  try {
+    const { kept: own } = keepBranch({ root, git })
+    if (own.length) log.log(`::notice::checkpoint keeps ${own.length} unpublished day(s) only the branch holds: ${own.join(', ')}`)
+  } catch (cause) {
+    try { git('git', ['reset'], { cwd: root, stdio: 'ignore' }) } catch { /* nothing staged to unstage */ }
+    return fail('keep-branch-failed', `the checkpoint could not keep the unpublished days transport-data holds (${String(cause?.message || cause)}). Not pushed: a day would disappear from the branch.`)
   }
 
   git('git', ['commit', '-m', `transport: checkpoint ${readDay}, read ${new Date().toISOString().slice(0, 10)}`], { cwd: root, stdio: 'ignore' })

@@ -462,6 +462,7 @@ jobs:
           git fetch origin transport-data
           git read-tree origin/transport-data
           git add public/data/transportPrices/train public/data/transport-prices.index.json
+          node scripts/keep-branch-days.mjs
           tree=$(git write-tree)
           if [ "$tree" = "$(git rev-parse origin/transport-data^{tree})" ]; then
             echo "The train set did not change; nothing to commit."
@@ -562,6 +563,8 @@ jobs:
           git fetch origin transport-data
           git read-tree origin/transport-data
           git add $paths
+          # A day read but not published yet lives only on this branch; staging this run's tree would drop it (30 Dec).
+          node scripts/keep-branch-days.mjs
           tree=$(git write-tree)
           if [ "$tree" = "$(git rev-parse origin/transport-data^{tree})" ]; then
             echo "The snapshot did not change; nothing to commit."
