@@ -67,17 +67,11 @@ test('the five sections are introduced, and no stale screenshot is shown', () =>
   }
 })
 
-test('support is two big buttons at the foot of the page, with the real logos and links', () => {
-  assert.ok(landing.includes('id="support"'))
-  assert.ok(landing.includes('<InstaPayLogo'))
-  assert.ok(landing.includes('<PayPalLogo'))
-  // Muse 17 Dec: the buttons keep their real logos, and their destinations now come from the site's own two fields
-  // (supportInstapayUrl / supportPaypalUrl). The page stopped resolving a destination from the dashboard's price
-  // document, so the old *UrlFor(pricing) call is what must not come back.
-  assert.ok(landing.includes('href={supportInstapayUrl}'))
-  assert.ok(landing.includes('href={supportPaypalUrl}'))
-  assert.ok(landing.indexOf('id="support"') > landing.indexOf('id="faq"'), 'support sits at the foot of the page')
-  assert.ok(landing.indexOf('id="support"') < landing.indexOf('rs-footer'), 'support sits above the footer')
+test('no support section: Google Play is the only way in, with a QR code for a visitor on a computer', () => {
+  assert.ok(!landing.includes('id="support"'))
+  assert.ok(!landing.includes('<InstaPayLogo') && !landing.includes('<PayPalLogo'))
+  assert.ok(landing.includes('/brand/play-qr.svg'), 'the Play QR is on the page')
+  assert.ok(existsSync(new URL('../public/brand/play-qr.svg', import.meta.url)))
 })
 
 test('no removed section and no paid-tier wording on the public site', () => {

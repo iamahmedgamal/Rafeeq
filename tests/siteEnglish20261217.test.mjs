@@ -24,7 +24,8 @@ test('landing reads the saved language and offers a switcher', () => {
 test('every tx pair on the landing has a non-Arabic English side', () => {
   const src = read('src/site/SiteLanding.jsx')
   const pairs = [...src.matchAll(/tx\('((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'\)/g)]
-  assert.ok(pairs.length >= 100, `expected 100+ translated strings, found ${pairs.length}`)
+  // The «ادعم رفيق» section left with its eight strings (29 Dec 2026), so the floor is 90.
+  assert.ok(pairs.length >= 90, `expected 90+ translated strings, found ${pairs.length}`)
   for (const [, ar, en] of pairs) {
     assert.ok(en.trim(), `empty English for: ${ar}`)
     // The switcher names the target language in that language, by design.
