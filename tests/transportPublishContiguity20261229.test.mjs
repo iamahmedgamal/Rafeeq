@@ -5,7 +5,10 @@
 // from two read dates, wearing different clothes.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawnSync } from 'node:child_process'
 import { firstGap, dayAfter } from '../scripts/publish-contiguity.mjs'
 
 test('a gap before the day being published is named', () => {
@@ -29,6 +32,25 @@ test('the month and year edges are stepped over, not skipped', () => {
 
 test('an empty index is not a gap: the first day may be any day', () => {
   assert.equal(firstGap({ day: '2026-12-29', days: [] }), null)
+})
+
+// 30 Dec 2026: the 30th was never read for the buses. Once it was over, nothing could fill it, and the rule above would
+// have refused the 31st, the 1st and every day after them.
+test('a missing day that is already over does not hold back the days after it', () => {
+  const days = ['2026-12-27', '2026-12-28', '2026-12-29']
+  assert.equal(firstGap({ day: '2026-12-31', days, today: '2026-12-30' }), '2026-12-30', 'today is still owed')
+  assert.equal(firstGap({ day: '2026-12-31', days, today: '2026-12-31' }), null, 'yesterday is not')
+  assert.equal(firstGap({ day: '2027-01-02', days: [...days, '2026-12-31'], today: '2026-12-31' }), '2027-01-01', 'a day ahead still is')
+})
+
+test('the command line applies the same day in Cairo', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'contiguity-'))
+  const file = join(dir, 'index.json')
+  writeFileSync(file, JSON.stringify({ buses: { sets: { '2026-12-28': {}, '2026-12-29': {} } } }))
+  const run = (today) => spawnSync(process.execPath, ['scripts/publish-contiguity.mjs', '--day', '2026-12-31', '--today', today, '--index', file, '--snapshot', file], { encoding: 'utf8' })
+  assert.equal(run('2026-12-30').status, 1)
+  assert.match(run('2026-12-30').stderr, /2026-12-30 is missing/)
+  assert.equal(run('2026-12-31').status, 0)
 })
 
 test('the publish step refuses before it pushes', () => {
