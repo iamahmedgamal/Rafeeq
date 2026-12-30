@@ -63,3 +63,26 @@ test('a day the pipeline has not read is refused rather than created', async () 
   assert.equal(report.wrote, false)
   assert.match(report.refused, /no set for this date/)
 })
+
+test('the daily run asks a handful of lines, and in a few days it has asked them all', async () => {
+  const { gentlePairs, HORUS_CANDIDATES, HORUS_LINES } = await import('../scripts/fetch-otobeas-horus.mjs')
+  const seen = new Set()
+  for (let turn = 0; turn < 8; turn++) {
+    const pairs = gentlePairs({ held: ['1-5'], turn }).map(p => p.join('-'))
+    assert.ok(pairs.length <= 10, 'well under the forty an hour that closed the site')
+    assert.deepEqual(pairs.slice(0, 3), [...HORUS_LINES, '1-5'], 'known lines, and one found earlier, are asked every time')
+    for (const p of pairs) seen.add(p)
+  }
+  for (const p of HORUS_CANDIDATES) assert.ok(seen.has(p), `${p} never had a turn`)
+})
+
+test('the daily run cannot be stopped by Horus, and puts the day back when the gate refuses it', async () => {
+  const { readFileSync } = await import('node:fs')
+  const yml = readFileSync(new URL('../.github/workflows/transport-daily.yml', import.meta.url), 'utf8')
+  const from = yml.indexOf('name: Add the Horus buses')
+  const step = yml.slice(from).split('\n      - name:')[0]
+  assert.ok(from < yml.indexOf('name: Check the snapshot before anything is published'), 'before the gate that decides')
+  assert.match(step, /continue-on-error: true/)
+  assert.match(step, /--gentle --write/)
+  assert.match(step, /if ! gate; then\s+back/)
+})

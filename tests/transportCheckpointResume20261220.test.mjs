@@ -141,10 +141,10 @@ test('a long operator checkpoints while it is still reading, not only when it fi
     assert.match(script, new RegExp(`async function ${fn}\\(date, budget, onProgress = null[,)]`), `${fn} cannot report progress`)
   }
   // Every pair loop that can run long hands its rows over at the boundary.
-  const handovers = script.match(/if \(onProgress && done % FLUSH_EVERY === 0\) await onProgress\(rows\)/g) || []
+  const handovers = script.match(/if \(onProgress && done % FLUSH_EVERY === 0\) await onProgress\(rows[,)]/g) || []
   assert.ok(handovers.length >= 3, `only ${handovers.length} pair loops checkpoint while reading`)
   // And the writer is wired to it: the entry exists before the first request and is flushed on progress.
-  assert.match(script, /const onProgress = async \(rows\) => \{/)
+  assert.match(script, /const onProgress = async \(rows[^)]*\) => \{/)
   assert.match(script, /collected\.push\(entry\)/)
   assert.match(script, /report\.sources\[key\] = \{ rows: entry\.rows\.length, refused: false, partial: true \}/)
 })

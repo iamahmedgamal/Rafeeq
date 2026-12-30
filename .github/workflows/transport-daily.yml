@@ -366,8 +366,17 @@ jobs:
         # day can be short (2026-12-27 went out with 67 of 90 origins and nobody noticed), so the repair is not limited
         # to days still being read: the oldest gap goes first, and the rest stay on the list by name for the next run
         # (main, 29 Dec 2026: «الأولوية للأقدم … ٢٠ كل رن … الغياب مايبقاش صامت»).
-        if: (inputs.read || 'core') != 'trains'
+        # `!cancelled()`: without a status function this step is skipped whenever the read above ended red, and a read with
+        # one pair unanswered ends red - so the repair never ran on the days that needed it (30 Dec 2026). It still waits
+        # for a run that was allowed to start: the hour check above refuses a read that cannot finish today.
+        if: ${{ !cancelled() && steps.late.outcome == 'success' && (inputs.read || 'core') != 'trains' }}
+        timeout-minutes: 100
         env:
+          # Inside the nightly run the repair is minutes, not a second read: the job has 180 and the reads have used most.
+          GOBUS_PASS_BUDGET_MS: ${{ (inputs.read || 'core') == 'gap' && '4500000' || '900000' }}
+          # And it asks Go Bus only: the other companies were asked in full a moment ago, and Super Jet has no way to be
+          # asked for a few stations - it would walk its whole network again for 45 minutes.
+          GAP_OPERATORS: ${{ (inputs.read || 'core') == 'gap' && 'superjet,gobus,highjet,bluebus' || 'gobus' }}
           TRAVEL: ${{ steps.dates.outputs.travel }}
           # 20 per night in the ordinary run, so the oldest gap always moves; 60 in a gap-only run, because that run was
           # asked for exactly this and there is no core pass sharing its step budget.
@@ -407,7 +416,7 @@ jobs:
           fi
           echo "::notice::$(echo "$plan" | jq -r '.missingCount') origin(s) missing for $day; asking $(echo "$plan" | jq -r '.origins | length') now, $(echo "$plan" | jq -r '.remaining') next run"
           node scripts/refresh-transport-prices.mjs --pace "$GAP_PACE_MS" --date "$day" \
-            --origins "$origins" --read-kind gap
+            --origins "$origins" --operators "$GAP_OPERATORS" --read-kind gap
 
       - name: Put back the days main publishes
         # 29 Dec 2026, measured on run 52465203907: the read's last write prunes a day that has passed, so the working
@@ -475,6 +484,41 @@ jobs:
           commit=$(git commit-tree "$tree" -p origin/transport-data -m "transport: train set for ${{ steps.dates.outputs.travel }} (read ${{ steps.dates.outputs.pass }})")
           git push origin "$commit:refs/heads/transport-data"
           echo "::notice::Kept the train set on transport-data."
+
+      - name: Add the Horus buses, a few lines at a time
+        # Horus is one more company, never a reason for a day to be late: about ten requests, twenty seconds apart, to a
+        # marketplace that closes after forty an hour. It is written only when the day still passes the gate with it; if
+        # it does not, the day goes on exactly as it was. Nothing here can fail the run.
+        if: ${{ !cancelled() && steps.late.outcome == 'success' && inputs.operators == '' && ((inputs.read || 'core') == 'core' || inputs.read == 'gap') }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          DAY: ${{ steps.dates.outputs.travel }}
+          OTOBEAS_PAUSE_MS: '20000'
+          GATE: scripts/check-transport-snapshot.mjs
+        run: |
+          set -euo pipefail
+          gate() { node "$GATE" --against HEAD > /tmp/horus-gate.txt 2>&1; }
+          if ! gate; then
+            echo "::notice::the day does not pass the gate on its own yet; Horus waits for a run where it does"
+            exit 0
+          fi
+          rm -rf /tmp/before-horus && mkdir /tmp/before-horus
+          cp public/data/transport-prices.index.json /tmp/before-horus/index.json
+          cp -r public/data/transportPrices/bus /tmp/before-horus/bus
+          back() {
+            rm -rf public/data/transportPrices/bus
+            cp -r /tmp/before-horus/bus public/data/transportPrices/bus
+            cp /tmp/before-horus/index.json public/data/transport-prices.index.json
+          }
+          # Killed halfway is the same as refused: the day goes back to what it was.
+          trap 'back' TERM INT
+          if ! node scripts/fetch-otobeas-horus.mjs --date "$DAY" --gentle --write; then
+            back; echo "::warning::the Horus read failed; the day is as it was"; exit 0
+          fi
+          if ! gate; then
+            back; tail -5 /tmp/horus-gate.txt; echo "::warning::the day did not pass the gate with Horus in it; the day is as it was"
+          fi
 
       - name: Count the attempt and name the origins that did not answer
         # `always()`: a read that died before it merged is still an attempt, and a day that keeps failing has to reach
@@ -644,6 +688,20 @@ jobs:
         # says what to re-read in the morning, by count and by name.
         if: always()
         run: node scripts/check-transport-snapshot.mjs --bus-complete --report --day "${{ steps.dates.outputs.travel }}"
+
+      - name: Tell the owner when a travel day did not reach the site
+        # At the end of every run, on what main holds after it: quiet when today and tomorrow are there, one message to
+        # one person when they are not (scripts/transport-alert.mjs). A message that fails to go out is an error in the
+        # log and never the reason a good snapshot's run turns red.
+        if: always() && steps.dates.outcome == 'success'
+        continue-on-error: true
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          git show origin/main:public/data/transport-prices.index.json > /tmp/alert-index.json
+          node scripts/transport-alert.mjs --index /tmp/alert-index.json
 
       - name: Say it out loud when the run failed
         # A red run is the record, not a public post. This repository is public: an issue opened here is an
