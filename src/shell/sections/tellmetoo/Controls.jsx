@@ -210,6 +210,28 @@ const ADS = [
   ['ads', 'الإعلانات', 'بانر صغير في Explore، وإعلان بمكافأة. مشتركين Plus مش بيشوفوا إعلانات.'],
   ['streakAds', 'رجوع الستريك بإعلان', 'اللي يتفرج على إعلان يرجّع يوم فاته. محتاج الإعلانات تكون مفتوحة.'],
 ]
+const SENDERS = [
+  ['replyPush', 'قولّي لما يرد', 'اللي بيبعت من الموقع يقدر يطلب إشعار في المتصفح لما صاحب الصفحة يرد.'],
+  ['appPrompt', 'زرار "حمّل التطبيق"', 'بيظهر للي بيبعت من الموقع بعد ما يبعت. سيبه مقفول طول ما التطبيق في الاختبار المقفول.'],
+]
+const STORE = /^https:\/\/(play\.google\.com\/|tellmetoo\.pages\.dev\/)/
+
+// Where the "get the app" button goes. Only Google Play or our own site, so nobody is sent somewhere strange.
+function AppLink({ now, readOnly, save }) {
+  const [typed, setTyped] = useState(now)
+  const { busy, error, run } = useAction()
+  const next = typed.trim()
+  const wrong = !STORE.test(next) || next.length > 200
+  return (
+    <form className="tmt-form" onSubmit={event => { event.preventDefault(); run(() => save(next), 'اللينك اتحفظ') }}>
+      <label className="tmt-wide">لينك الزرار<input dir="ltr" type="url" spellCheck="false" autoComplete="off" maxLength={200} value={typed} disabled={readOnly} onChange={event => setTyped(event.target.value)} /></label>
+      {wrong && <p className="tmt-wide tmt-red">لازم يبدأ بـ https://play.google.com/ أو https://tellmetoo.pages.dev/</p>}
+      <button className="tmt-solid" disabled={busy || readOnly || wrong || next === now}>احفظ اللينك</button>
+      <Problem>{error}</Problem>
+    </form>
+  )
+}
+
 const SALE = [['plusSale', 'بيع Plus', 'زرار الاشتراك في تطبيق أندرويد. الدفع بيحصل من Google Play.']]
 const PAGES = [['features', 'المميزات'], ['look', 'الشكل والكلام'], ['guard', 'الحماية'], ['app', 'الحدود والتحديث'], ['money', 'الإعلانات وPlus']]
 
@@ -275,6 +297,12 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
             {amount('invitePlusDays', 'مكافأة الدعوة: أيام Plus', '0 يعني من غير Plus.', 0, 30)}
           </Panel>
           {'widget' in settings && <Panel title="تطبيق أندرويد">{switches(PHONE)}</Panel>}
+          {'replyPush' in settings && (
+            <Panel title="اللي بيبعت من الموقع">
+              {switches(SENDERS)}
+              {settings.appPrompt && 'appUrl' in settings && <AppLink key={settings.appUrl} now={settings.appUrl} {...shared('appUrl')} />}
+            </Panel>
+          )}
         </div>
       )}
       {at === 'look' && (
@@ -282,6 +310,7 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
           <Both key={`h${JSON.stringify(settings.headline)}`} title="الجملة الرئيسية" about="الكلام الكبير في أول شاشة في الموقع والتطبيق." preview={Poster} max={60} put="انشر الجملة" take="رجّع الأصلية" now={settings.headline} {...shared('headline')} />
           <Banner key={`n${JSON.stringify(settings.notice)}`} now={settings.notice} {...shared('notice')} />
           <Both key={`q${JSON.stringify(settings.question)}`} title="سؤال مقترح للصفحات" about="التطبيق بيقترح على صاحب الصفحة سؤال يكتبه للناس. لو كتبت سؤال هنا، هيظهر هو الأول لحد ما تشيله." max={100} put="انشر السؤال" take="شيله" now={settings.question} {...shared('question')} />
+          {'senderNote' in settings && <Both key={`s${JSON.stringify(settings.senderNote)}`} title="سطر للي بيبعت من الموقع" about="سطر زيادة بيظهر للي بيبعت سؤال من الموقع، تحت مكان الكتابة. مثلًا تنبيه أو نصيحة." max={200} put="انشر السطر" take="شيله" now={settings.senderNote} {...shared('senderNote')} />}
           <Panel title="ألوان الصفحات"><p className="tmt-soft">الألوان اللي أصحاب الصفحات يقدروا يختاروا منها.</p><Colours themes={settings.themes} {...shared('themes')} /></Panel>
         </div>
       )}
