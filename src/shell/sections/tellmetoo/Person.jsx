@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { Wallet } from './Coins'
 import { useCallback, useContext, useState } from 'react'
 import { INK, Legend, Lines, Ring } from './charts'
@@ -383,7 +384,7 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
   const { data: user, failed, reload, set } = useFetched(useCallback(() => desk.user(id), [desk, id]))
   const { busy, error, run } = useAction()
   const may = useContext(May)
-  const back = <button type="button" className="tmt-plain" onClick={onBack}>رجوع للناس</button>
+  const back = <button type="button" className="tmt-plain" onClick={onBack}><ArrowRight aria-hidden="true" />رجوع للناس</button>
   if (!user) return <>{back}{failed ? <Problem retry={reload}>{failed}</Problem> : <Loading />}</>
 
   const suspended = user.status === 'suspended'
@@ -396,7 +397,7 @@ export default function Person({ id, tab, setTab, desk, origin, readOnly, onBack
   return (
     <div className="tmt-person">
       {back}
-      <header className="tmt-card" style={{ borderColor: THEMES[user.theme]?.[1] }}>
+      <header className="tmt-card">
         {user.avatar ? <Picture className="tmt-portrait" src={user.avatar} alt="صورة البروفايل" /> : <Face big user={user} />}
         <div>
           <h3>{user.name} <Marks user={badge} />{user.paused && !suspended && <i className="tmt-mark">قافل الاستقبال</i>}</h3>
