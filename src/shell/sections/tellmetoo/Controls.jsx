@@ -319,6 +319,7 @@ export default function Controls({ desk, readOnly, tab, setTab }) {
             {amount('voiceSeconds', 'أطول رد صوتي', 'بالثواني.', 5, 60)}
             {amount('handleMin', 'أقصر لينك', 'للحسابات الجديدة. اللي عنده أقصر بيفضل شغال.', 3, 10)}
             {amount('handleMax', 'أطول لينك', 'للحسابات الجديدة.', 12, 24)}
+            {amount('handleDays', 'تغيير اللينك', 'كل كام يوم اليوزر يقدر يغيّر لينكه. 0 يقفل التغيير.', 0, 365)}
             {switches(REPORTING)}
           </Panel>
           {'updateText' in settings && <Update key={`u${settings.minAndroid}${JSON.stringify(settings.updateText)}`} desk={desk} settings={settings} readOnly={readOnly} save={async changes => set(await desk.saveSettings(changes))} />}
