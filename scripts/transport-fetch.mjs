@@ -32,6 +32,7 @@ import { fileURLToPath } from "node:url";
 import { stripRetailerId } from '../src/utils/sourceQuery.js'
 import { expectedBusOperators } from './busOperators.mjs'
 import { defaultTravelDay, syncDayCopies, syncBusOpeningHeader } from './dayRecords.mjs'
+import { createGate, knownGoBusPairs, planGoBusPairs, GOBUS_PER_MINUTE } from './gobusPlan.mjs'
 import { COMPLETE_SHARE as DAY_COMPLETE_SHARE, BUS_ASSETS_FLOOR, markDaysComplete, baselineOf, setBaseline, markBaselineSeed } from './dayBaseline.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -192,6 +193,10 @@ const gobusRetryBudgetMs = () => Number(process.env.GOBUS_RETRY_BUDGET_MS || 100
 // a tree nobody can read; a pass that stops at its own clock leaves a day that is short and says so. 75 minutes, because
 // the deferred rounds still need room inside the same step.
 const gobusPassBudgetMs = () => Number(process.env.GOBUS_PASS_BUDGET_MS || 75 * 60 * 1000);
+// Exploring pairs that have never carried a trip stops earlier: it is worth minutes that are spare, not the day's.
+const gobusExploreBudgetMs = () => Math.min(gobusPassBudgetMs(), Number(process.env.GOBUS_EXPLORE_BUDGET_MS || 60 * 60 * 1000));
+// The gate is on for the program and off for an import: a test that stubs the network must not wait real minutes.
+const gobusPerMinute = () => Number(process.env.GOBUS_PER_MINUTE ?? (RUNNING ? GOBUS_PER_MINUTE : 0)) || 0;
 // A targeted pass: read only these origins (Arabic name, English name or station id) instead of the whole network.
 // The full Go Bus network is 3,192 pairs and about an hour at 400ms; a day that came back 25 origins short needs
 // those 25 origins and their lines, not another hour of everything. Empty means the whole network, as before.
@@ -475,8 +480,10 @@ export async function getJson(url, tokenEnv, options = {}) {
   let last = { ok: false, status: 0, json: null };
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     let res;
+    if (options.gate) await options.gate.take();
     try {
       res = await fetch(url, { headers, signal: AbortSignal.timeout(25_000) });
+      if (options.gate) options.gate.answered(res.ok);
     } catch (err) {
       last = { ok: false, status: 0, json: null, error: String(err && err.message ? err.message : err) };
       if (attempt < attempts && waitFor(attempt) > 0) await sleep(waitFor(attempt));
@@ -706,7 +713,7 @@ export function gobusProbeVerdict({ probePairs = 0, answered = 0, refused = 0, t
   };
 }
 
-export async function fetchGoBus(date, budget, onProgress = null, origins = [], readKind = "core") {
+export async function fetchGoBus(date, budget, onProgress = null, origins = [], readKind = "core", options = {}) {
   const src = SOURCES.gobus;
   const net = await getJsonOrStop(src.network, src.tokenEnv, "gobus network");
   if (!net.ok || !net.json) throw new Error(`gobus network: no usable answer (HTTP ${net.status})`);
@@ -717,13 +724,19 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   const toStations = uniq.filter((s) => s.to);
   const rows = [];
   const unanswered = [];
+  // The pass's own clock. It used to be counted from the start of the whole run, so the 45 minutes Super Jet takes came
+  // out of Go Bus's 75 and the pass stopped after 627 of its pairs (run 52785479131, 30 Dec 2026).
+  const passStartedAt = Date.now();
+  const passSpent = () => Date.now() - passStartedAt;
+  const gate = options.gate || (gobusPerMinute() > 0 ? createGate({ perWindow: gobusPerMinute() }) : null);
+  const known = gate ? (options.known || knownGoBusPairs({ busDir: args.webOut ? join(String(args.webOut), "transportPrices", "bus") : null })) : new Set();
   // The probe: one pair per origin, across the first GOBUS_PROBE_PAIRS origins. It asks at the same pace as the read, so
   // it cannot be the thing that gets the run blocked, and it answers one question - has this operator published
   // anything for this date at all?
   if (fromStations.length >= GOBUS_PROBE_MIN_ORIGINS) {
     const probe = [];
     for (const a of fromStations) {
-      const b = toStations.find((x) => x.id !== a.id);
+      const b = toStations.find((x) => known.has(`${a.id}-${x.id}`)) || toStations.find((x) => x.id !== a.id);
       if (b) probe.push([a, b]);
       if (probe.length >= GOBUS_PROBE_PAIRS) break;
     }
@@ -731,7 +744,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     for (const [a, b] of probe) {
       // getJson, not getJsonOrStop: a 429 here is one answer to the probe, not the end of the read - the pass below
       // decides what a refusal means, and it is the thing that has to report it.
-      const r = await getJson(src.trips(a.id, b.id, date), src.tokenEnv, { attempts: 1 });
+      const r = await getJson(src.trips(a.id, b.id, date), src.tokenEnv, { attempts: 1, gate });
       await sleep(paceMs());
       if (!r.ok) { refused += 1; continue; }
       answered += 1;
@@ -783,6 +796,14 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   const byStatus = {};
   const refusalSamples = [];
   let lastRequestAt = 0;
+  // Behind the gate a pass knows which pairs carry the operator's trips, so an origin is answered when all of those
+  // answered - not when any one pair did. Without the gate every pair is asked and the older rule stands.
+  const owed = new Map();
+  const answeredNow = () => [...answeredOrigins].filter((name) => !owed.get(name));
+  const settle = (a) => {
+    answeredOrigins.add(a.nameAr);
+    if (owed.get(a.nameAr)) owed.set(a.nameAr, owed.get(a.nameAr) - 1);
+  };
   // Set when the breaker stops the pass: the pairs still to ask are not asked, and the ones already refused are retried
   // on a clock instead of being written off.
   let breakerTripped = false;
@@ -793,10 +814,12 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
     // 2s, 6s, 15s: the ladder measured on 29 Dec 2026 against go-bus.com's own 500s, where a pair that answered 500
     // twice answered 200 with nineteen rows on the next ask, and a pair that answered 500 three times was still 500
     // an hour later. Three attempts is where a pair stops being "not yet" and becomes an answer we have to name.
-    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: gobusBackoff(), deferStatuses: [429, 503] });
+    const r = await getJsonOrStop(src.trips(a.id, b.id, date), src.tokenEnv, "gobus trips", { attempts: 3, backoffMs: gobusBackoff(), deferStatuses: [429, 503], gate });
     done += 1;
     await sleep(paceMs());
-    if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows);
+    if (onProgress && done % FLUSH_EVERY === 0) await onProgress(rows, answeredNow());
+    // Behind the gate 300 requests are 25 minutes, which is long to lose and long to look silent: hand over every 100.
+    else if (onProgress && gate && done % 100 === 0) await onProgress(rows, answeredNow());
     // The gap travels with the answer so a refusal can be reported with the interval that preceded it.
     return { ...r, gapMs };
   };
@@ -806,20 +829,37 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   // that looks like rate limiting drops it back to one for the rest of the run: a faster read is never worth a longer
   // block, and the operator's own answer is what decides.
   let width = Math.max(1, Math.min(4, Number(process.env.GOBUS_CONCURRENCY || 2) || 2));
+  // Behind the gate the rate is the gate's, and a second pair in flight is only a second pair to lose when it closes.
+  if (gate) width = 1;
   const rateLimited = (r) => r && !r.ok && (r.status === 429 || r.status === 403 || r.status === 503);
   // Set when the pass ran out of its own clock: the origins left are `unasked`, not refused, and the next run picks
   // them up from the checkpoint.
   let stoppedByClock = false;
-  pass: for (const a of fromStations) {
-    if (Date.now() - Date.parse(READ_STARTED_AT) > gobusPassBudgetMs()) { stoppedByClock = true; break pass; }
-    const targets = toStations.filter((b) => b.id !== a.id);
-    for (let at = 0; at < targets.length; at += width) {
+  // Every pair in network order, or - behind the gate, where the night cannot hold them all - the known ones first and
+  // then a slice of the rest. A repair of a few named origins asks all of theirs.
+  const queue = gate
+    ? planGoBusPairs({ fromStations, toStations, known, date, everything: readKind !== "core" || fromStations.length < GOBUS_PROBE_MIN_ORIGINS })
+    : fromStations.flatMap((a) => toStations.filter((b) => b.id !== a.id).map((b) => ({ a, b, explore: false })));
+  if (gate) for (const p of queue) if (!p.explore) owed.set(p.a.nameAr, (owed.get(p.a.nameAr) || 0) + 1);
+  let explored = 0;
+  let exploreMisses = 0;
+  pass: for (let at = 0; at < queue.length; at += width) {
       if (budget && done >= budget) break;
-      const slice = targets.slice(at, at + width);
-      const answers = await Promise.all(slice.map(async (b) => ({ b, r: await ask(a, b) })));
-      for (const { b, r } of answers) {
+      const slice = queue.slice(at, at + width);
+      if (slice[0].explore) {
+        // Spare minutes only: the clock or three misses in a row end the exploring, and neither makes the day short.
+        if (passSpent() >= gobusExploreBudgetMs() || exploreMisses >= 3) break pass;
+      } else if (passSpent() >= gobusPassBudgetMs()) { stoppedByClock = true; break pass; }
+      const answers = await Promise.all(slice.map(async (p) => ({ ...p, r: await ask(p.a, p.b) })));
+      for (const { a, b, explore, r } of answers) {
+      if (explore) {
+        explored += 1;
+        exploreMisses = r.ok ? 0 : exploreMisses + 1;
+        if (r.ok) { answeredOrigins.add(a.nameAr); takeRows(a, b, r.json); }
+        continue;
+      }
       pairsAsked += 1;
-      if (r.ok) answeredOrigins.add(a.nameAr); else {
+      if (r.ok) settle(a); else {
         refusedSoFar += 1;
         const key = r.status ? String(r.status) : (r.error ? "network" : "other");
         byStatus[key] = (byStatus[key] || 0) + 1;
@@ -843,13 +883,14 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
       if (!r.ok) { unanswered.push({ a, b, status: r.status, error: r.error || "" }); continue; }
       takeRows(a, b, r.json);
       }
-    }
   }
   if (unanswered.length) {
     const retry = [];
     for (const miss of unanswered) {
+      // The second ask has its own end too: a site that is down must not hold the step past its clock.
+      if (gate && passSpent() >= gobusPassBudgetMs() + 10 * 60 * 1000) { retry.push(miss); continue; }
       const r = await ask(miss.a, miss.b);
-      if (r.ok) { answeredOrigins.add(miss.a.nameAr); takeRows(miss.a, miss.b, r.json); }
+      if (r.ok) { settle(miss.a); takeRows(miss.a, miss.b, r.json); }
       else retry.push({ ...miss, status: r.status, error: r.error || "" });
     }
     unanswered.length = 0;
@@ -867,7 +908,7 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
       for (const miss of unanswered) {
         const r = await ask(miss.a, miss.b);
         asked += 1;
-        if (r.ok) { answeredOrigins.add(miss.a.nameAr); takeRows(miss.a, miss.b, r.json); }
+        if (r.ok) { settle(miss.a); takeRows(miss.a, miss.b, r.json); }
         else { refusedNow += 1; still.push({ ...miss, status: r.status, error: r.error || "" }); }
       }
       unanswered.length = 0;
@@ -876,15 +917,17 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
       if (asked >= GOBUS_BREAKER_SAMPLE && refusedNow / asked > GOBUS_BREAKER_RATE) break;
     }
   }
+  // The error carries which origins did answer, so the writer keeps the earlier rows of the ones that did not.
+  const withAnswered = (err) => Object.assign(err, { answeredOrigins: answeredNow() });
   if (unanswered.length && breakerTripped) {
     // Still the source's answer, not our failure, so it stays `Refused`: that is what the caller records as a refusal
     // and what the attempt counter refuses to charge (main, 28 Dec 2026: «الرفض من المصدر مايستهلكش محاولة»).
-    throw new Refused(`gobus: ${unanswered.length} من ${pairsAsked} زوج مرفوض بعد إعادة المحاولة (${gobusRetryWaits().join("/")} دقيقة) — المصدر بيحدّنا، فوقفنا بدل ما نكمّل`);
+    throw withAnswered(new Refused(`gobus: ${unanswered.length} من ${pairsAsked} زوج مرفوض بعد إعادة المحاولة (${gobusRetryWaits().join("/")} دقيقة) — المصدر بيحدّنا، فوقفنا بدل ما نكمّل`));
   }
   if (unanswered.length) {
     const named = unanswered.slice(0, 20).map((m) => `${m.a.nameAr}→${m.b.nameAr} (HTTP ${m.status}${m.error ? `, ${m.error}` : ""})`);
     const more = unanswered.length > named.length ? ` و${unanswered.length - named.length} غيرها` : "";
-    throw new Unanswered(`gobus: ${unanswered.length} من ${pairsAsked} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered);
+    throw withAnswered(new Unanswered(`gobus: ${unanswered.length} من ${pairsAsked} زوج محطات ماردش — ${named.join(" · ")}${more}`, unanswered));
   }
   // The station NAMES, not only the count: the day is judged per operator against the list that operator publishes,
   // and a station no operator serves is `not_served` rather than missing (main, 27 Dec 2026).
@@ -900,11 +943,15 @@ export async function fetchGoBus(date, budget, onProgress = null, origins = [], 
   // A tail row is real data and stays in the day, but it is marked so the completeness rule can ignore it: coverage
   // counts the core, and a tail station standing in for an unread core station would hide a real gap.
   if (tail) for (const row of rows) row.tail = true;
-  return { rows, coverage: null, answeredOrigins: [...answeredOrigins],
+  return { rows, coverage: null, answeredOrigins: answeredNow(),
+    // Known pairs the clock left unasked: the rows are real, and the source is not finished for this day.
+    partial: stoppedByClock && Boolean(gate),
     // What the pass actually did, in the run's own summary: pairs asked, pairs refused, and whether the breaker ended
     // it. Without this a closed source and an empty one print the same line - `refused: false` - which is what sent
     // 28 Dec 2026 looking for a slowdown in our own code (main, 28 Dec 2026).
     pairs: { asked: pairsAsked, refused: refusedSoFar, breaker: breakerTripped, probe: false, byStatus, refusals: refusalSamples, stoppedByClock },
+    // How often the site closed on us, and how many never-seen pairs the spare minutes asked.
+    ...(gate ? { gate: { explored, sitePauses: gate.pauses } } : {}),
     ...(limited
       ? (tail ? { networkTail: counts, networkTailNames: names }
         : gapPass ? { networkGap: counts, networkGapNames: names }
@@ -1491,6 +1538,9 @@ export function mergeWebSet(index, mode, date, origins, readAt, { replaceOperato
   // held 3). One field that a reader uses, carried on purpose.
   block.sets[date] = {
     ...(previous?.assembledAt ? { assembledAt: previous.assembledAt } : {}),
+    // Which stations are carried over from an earlier read stays true when another company's rows are written after
+    // them: without this the next operator's write erased the mark, and a carried station counted as an answer.
+    ...(previous?.carried?.length ? { carried: previous.carried } : {}),
     travelDate: date,
     // The DAY of the read, with the moment beside it: every date field in the index is a date, because the screen
     // prints it and readRange refuses a read stamped on or after the day it is for (which is what an instant in this
@@ -1941,8 +1991,16 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
     for (const entry of previous) {
       try {
         const rows = JSON.parse(await readFile(join(dir, entry.file), 'utf8'));
-        if (Array.isArray(rows)) { kept.push(...rows); carriedOrigins.push(entry.origin); }
+        // A pair this read did answer replaces its older row even when the station as a whole is still owed some.
+        const fresh = new Set(webRows.map((row) => `${row.originAr}|${row.destinationAr}`));
+        if (Array.isArray(rows)) { kept.push(...rows.filter((row) => !fresh.has(`${row.originAr || row.origin}|${row.destinationAr || row.destination}`))); carriedOrigins.push(entry.origin); }
       } catch {}
+    }
+    // A gap pass asks a few origins by name and leaves the rest alone on purpose, so the ones it left are still this
+    // day's own answer. Only a station that was already carried stays marked as carried.
+    if (mark?.gap) {
+      const before = new Set(index?.buses?.sets?.[date]?.carried || []);
+      carriedOrigins.splice(0, carriedOrigins.length, ...carriedOrigins.filter((name) => before.has(name)));
     }
     // Counted, not just excluded: "how much of this day is carried over" has to be a number someone can read.
     if (carriedOrigins.length) console.error(`carried ${carriedOrigins.length} origin(s) that did not answer: ${carriedOrigins.join(', ')}`);
@@ -1986,11 +2044,15 @@ export async function writeWebShape(webOut, mode, date, rows, readAt, mark = nul
   mergeWebSet(index, mode, date, origins, readAt, { replaceOperator: operator, readStartedAt: READ_STARTED_AT, readFinishedAt: mark && mark.finished ? (mark.finishedAt || new Date().toISOString()) : "" });
   // The origins carried over from a previous read are named on the day, in both shapes the readers use: they are rows
   // that exist, but they are not an answer for this date, so the completeness rule must not count them as one.
-  if (mode === "bus" && carriedOrigins.length) {
+  if (mode === "bus" && answered) {
     const set = index?.buses?.sets?.[date];
-    if (set) set.carried = carriedOrigins.slice();
     const entry = index?.meta?.sets?.busesByDate?.[date];
-    if (entry) { entry.carried = carriedOrigins.slice(); entry.carriedCount = carriedOrigins.length; }
+    for (const holder of [set, entry]) {
+      if (!holder) continue;
+      // Restated by the write that knows, so a station that has answered since stops being called carried.
+      if (carriedOrigins.length) holder.carried = carriedOrigins.slice(); else delete holder.carried;
+    }
+    if (entry) { if (carriedOrigins.length) entry.carriedCount = carriedOrigins.length; else delete entry.carriedCount; }
   }
   // The operator's own network size, from the source it was read from - not a number in the code. A fixed 123 goes
   // stale the first time an operator adds a station, and nobody would know why the day stopped reading complete.
@@ -2130,7 +2192,7 @@ async function main() {
       for (const c of collected) {
         if (c.rows.length === 0) continue;
         try {
-          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}), ...(c.answered ? { answered: c.answered } : {}), ...(c.network ? { network: c.network } : {}), ...(c.networkCore ? { networkCore: c.networkCore } : {}), ...(c.networkTail ? { networkTail: c.networkTail } : {}), ...(c.networkNames ? { networkNames: c.networkNames } : {}) });
+          const written = await writeWebShape(args.webOut, c.train ? "train" : "bus", args.date, c.rows, READ_AT, { key: c.key, rows: c.rows.length, finished, done: c.done === true, ...(finished ? { finishedAt } : {}), ...(c.absent ? { absent: c.absent } : {}), ...(c.answered ? { answered: c.answered } : {}), ...(c.gap ? { gap: true } : {}), ...(c.network ? { network: c.network } : {}), ...(c.networkCore ? { networkCore: c.networkCore } : {}), ...(c.networkTail ? { networkTail: c.networkTail } : {}), ...(c.networkNames ? { networkNames: c.networkNames } : {}) });
           report.web[c.key] = written.skipped ? { skipped: written.skipped, rows: c.rows.length } : { chunks: written.chunks, rows: c.rows.length };
         } catch (err) {
           report.checkpoints.push({ after: label, shape: "web", source: c.key, error: String(err?.message || err) });
@@ -2164,8 +2226,10 @@ async function main() {
       // reading: Super Jet alone is 2,712 pairs, and a checkpoint that waits for it to finish is no checkpoint at all.
       const entry = { key, operator: src.operator, rows: [], done: false };
       collected.push(entry);
-      const onProgress = async (rows) => {
+      if (READ_KIND === "gap") entry.gap = true;
+      const onProgress = async (rows, answered) => {
         entry.rows = Array.isArray(rows) ? rows.slice() : [];
+        if (Array.isArray(answered)) entry.answered = answered;
         report.sources[key] = { rows: entry.rows.length, refused: false, partial: true };
         await flush(key);
       };
@@ -2178,7 +2242,9 @@ async function main() {
       entry.rows = out.rows;
       // Only a source that returned normally is "done": a checkpoint written mid-read carries its rows but not the
       // mark, because a resumed run must read that source again instead of trusting half of it.
-      entry.done = true;
+      entry.done = out.partial !== true;
+      // A gap pass of Go Bus asks a few stations, so it cannot finish the source: it leaves the mark as it found it.
+      if (entry.gap && key === "gobus") entry.done = webIndex?.meta?.sources?.[args.date]?.gobus?.done === true;
       // A source that answers with nothing writes nothing: the rows the index already holds for it stay, and the
       // report says so. Zero written into the data is worse than zero left out - someone reads the zero and builds on
       // it (Ahmed, 20 Dec 2026).
@@ -2204,6 +2270,7 @@ async function main() {
         : out.absent
           ? { rows: 0, refused: false, absent: true, ...pairs, why: out.absent.why, evidence: out.absent.evidence, note: `${src.name} published no trips for this day; the day is marked as missing it` }
           : { rows: 0, refused: false, ...pairs, keptPrevious: true, note: `${src.name}: the source answered with no rows; the rows already in the index are left as they are` };
+      if (out.gate) report.sources[key].gate = out.gate;
       if (out.coverage) {
         // A failed coverage write must never cost the rows: it is a side file, not the snapshot.
         try {
@@ -2224,6 +2291,7 @@ async function main() {
       const read = collected.find((c) => c.key === key)
       report.sources[key] = { rows: read ? read.rows.length : 0, refused: err instanceof Refused, error: String(err.message || err) };
       if (err instanceof Unanswered) report.sources[key].unanswered = err.pairs.length;
+      if (read && Array.isArray(err?.answeredOrigins)) read.answered = err.answeredOrigins;
       if (read && read.rows.length) await flush(key);
       // An unanswered pair does not stop the other operators - the day is still worth as much as it can get - but it
       // is remembered here so the job ends failed instead of reporting a short day as a finished one.

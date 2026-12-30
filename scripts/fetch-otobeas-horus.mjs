@@ -16,11 +16,13 @@
 // Usage:
 //   node scripts/fetch-otobeas-horus.mjs --date 2026-12-28            # dry run: prints the counter impact
 //   node scripts/fetch-otobeas-horus.mjs --date 2026-12-28 --write    # writes chunks, index and source metadata
+//   node scripts/fetch-otobeas-horus.mjs --date 2026-12-28 --gentle --write   # what the daily run uses, see gentlePairs
 import { readFile, writeFile, readdir, unlink, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { horusRows, OTOBEAS_SOURCE } from './otobeas-horus.mjs'
+import { syncDayCopies } from './dayRecords.mjs'
 import { mergeWebSet, webChunkName, fileSlug } from './transport-fetch.mjs'
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)))
@@ -52,7 +54,7 @@ export class Throttled extends Error {
   constructor (url) { super(`throttled by ${url}`); this.name = 'Throttled' }
 }
 
-async function getJson (url, { pauseMs = 1200 } = {}) {
+async function getJson (url, { pauseMs = Number(process.env.OTOBEAS_PAUSE_MS || 1200) } = {}) {
   const response = await fetch(url, { headers: HEADERS })
   if (response.status === 429) throw new Throttled(url)
   if (!response.ok) throw new Error(`${url} answered ${response.status}`)
@@ -120,6 +122,43 @@ async function clearOperatorFiles (date) {
   return removed
 }
 
+// The marketplace lists more than a hundred cities, so walking every pair is thousands of requests against a site that
+// closes after about forty an hour. The daily run asks a handful instead: the line Horus is known to run (Cairo and
+// Hurghada, both ways, seen on 28 and 31 Dec 2026), every pair today's files already hold for it, and a few of the
+// lines a coach company from Cairo or Hurghada could plausibly open. A line found that way is in the day's files, so
+// the next run asks it every time without anyone adding it here.
+export const HORUS_LINES = ['1-3', '3-1']
+const FROM_CAIRO = [2, 4, 5, 7, 19, 38, 42, 43, 44, 46, 49, 50, 59, 60, 61, 64]
+const FROM_HURGHADA = [2, 5, 11, 22, 42, 43, 44, 61]
+export const HORUS_CANDIDATES = [...FROM_CAIRO.flatMap(c => [`1-${c}`, `${c}-1`]), ...FROM_HURGHADA.flatMap(c => [`3-${c}`, `${c}-3`])]
+export const EXPLORE_PER_RUN = 6
+
+/** Known lines first, then the slice whose turn it is; `turn` moves by one every six hours. */
+export function gentlePairs ({ held = [], turn = Math.floor(Date.now() / 21_600_000) } = {}) {
+  const known = [...new Set([...HORUS_LINES, ...held])].slice(0, 14)
+  const rest = HORUS_CANDIDATES.filter(pair => !known.includes(pair))
+  const slices = Math.ceil(rest.length / EXPLORE_PER_RUN) || 1
+  const at = (turn % slices) * EXPLORE_PER_RUN
+  return [...known, ...rest.slice(at, at + EXPLORE_PER_RUN)].map(pair => pair.split('-').map(Number))
+}
+
+/** The pairs the Horus files on disk were read from, whatever day they are for. */
+async function heldPairs () {
+  const held = new Set()
+  let names = []
+  try { names = await readdir(PUBLIC_DIR) } catch { return [] }
+  for (const name of names) {
+    if (!name.includes(`-${fileSlug(OPERATOR)}-`) || !name.endsWith('.json')) continue
+    try {
+      for (const row of JSON.parse(await readFile(join(PUBLIC_DIR, name), 'utf8'))) {
+        const m = /[?&]from=(\d+)&to=(\d+)/.exec(String(row?.dataSource || ''))
+        if (m) held.add(`${m[1]}-${m[2]}`)
+      }
+    } catch {}
+  }
+  return [...held]
+}
+
 /** The pairs to read: an explicit --pairs list, then the cache, then a fresh walk of the city lists. */
 async function pairsFor (override) {
   if (override) {
@@ -144,7 +183,7 @@ async function main () {
     console.log(JSON.stringify({ date, refused: 'no set for this date - the pipeline has not read it', wrote: false }, null, 2))
     return
   }
-  const read = await readDay(date, { pairs: await pairsFor(argOf('pairs')) })
+  const read = await readDay(date, { pairs: process.argv.includes('--gentle') ? gentlePairs({ held: await heldPairs() }) : await pairsFor(argOf('pairs')) })
   const byOrigin = new Map()
   for (const row of read.rows) {
     const key = row.originAr || row.origin
@@ -187,14 +226,17 @@ async function main () {
     await writeFile(join(PUBLIC_DIR, file), body, 'utf8')
     origins.push({ origin, file, rows: list.length, operator: OPERATOR, sha256: createHash('sha256').update(body).digest('hex') })
   }
-  mergeWebSet(index, 'bus', date, origins, new Date().toISOString(), { replaceOperator: OPERATOR })
+  // These rows were read after the day's own read finished, so the finish moves with them: a day cannot say it was done
+  // reading before its newest source answered. A day with no finish yet stays without one.
+  const wroteAt = new Date().toISOString()
+  mergeWebSet(index, 'bus', date, origins, wroteAt, { replaceOperator: OPERATOR, readFinishedAt: set.readFinishedAt ? wroteAt : '' })
   index.meta.sources = index.meta.sources || {}
   index.meta.sources[date] = index.meta.sources[date] || {}
   // The read's health is recorded whether it worked or not: `done: false` is what stops a quiet three-day gap, and
   // provider errors are the marketplace telling us a company did not answer - not that it runs nothing.
   index.meta.sources[date].otobeas = {
     rows: read.rows.length,
-    at: new Date().toISOString(),
+    at: wroteAt,
     done: read.done,
     operator: OPERATOR,
     pairs: read.pairs,
@@ -203,6 +245,9 @@ async function main () {
     ...(read.providerErrors.length ? { providerErrors: read.providerErrors.slice(0, 10) } : {}),
     source: OTOBEAS_SOURCE
   }
+  // One day, one record: the dated copy is restated from the set, as the main writer does.
+  syncDayCopies(index)
+  if (set.readFinishedAt && !(Date.parse(index.meta.readFinishedAt) > Date.parse(wroteAt))) index.meta.readFinishedAt = wroteAt
   await writeFile(PUBLIC_INDEX, JSON.stringify(index, null, 1) + '\n', 'utf8')
   console.log(JSON.stringify({ ...report, wrote: true, filesRemoved: removed, filesWritten: origins.length }, null, 2))
 }

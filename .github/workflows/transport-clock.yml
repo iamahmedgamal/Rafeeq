@@ -301,6 +301,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run transport-open-day.yml --repo "$GITHUB_REPOSITORY" --ref main
 
+      - name: Tell the owner when a travel day did not reach the site
+        # The reads say it when they end; this says it when no read ran at all. One message per day and stage, whoever
+        # gets there first (scripts/transport-alert.mjs).
+        if: always() && steps.decide.outcome == 'success'
+        continue-on-error: true
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          READING: ${{ steps.busy.outputs.reading }}
+        run: node scripts/transport-alert.mjs --index public/data/transport-prices.index.json
+
       - name: Say which day is late
         # After the dispatch, never before it: a red run here means a day that people are owed is still missing, and
         # the run above it may already be reading that day.
