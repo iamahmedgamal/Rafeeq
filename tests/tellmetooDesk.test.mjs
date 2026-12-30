@@ -140,7 +140,7 @@ test('new refusals are explained, a picture is sent as it is, and the log says w
   assert.equal(seen.init.headers['Content-Type'], 'image/jpeg')
   assert.equal(seen.init.body, blob)
   assert.equal(detail('ask'), 'سأل')
-  assert.equal(detail('handleMin: 6, reservedNames'), 'أقصر لينك بقى 6، أسامي محجوزة')
+  assert.equal(detail('handleMin: 6, reservedNames'), 'أقصر يوزرنيم بقى 6، أسامي محجوزة')
 })
 
 test('coin packs are read a line at a time, and one bad line stops the lot', () => {
