@@ -5,7 +5,7 @@
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpLeft, BookOpen, Check, ChevronDown, Download, Heart, Landmark, ShieldCheck, Train, Users, Wallet, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, ChevronDown, Download, Landmark, ShieldCheck, Train, Users, Wallet, X } from 'lucide-react'
 import { doc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { downloadOnce, eventDocId, eventMeta, forgetDownloadClick } from '../utils/eventMeta.js'
@@ -13,8 +13,6 @@ import { APK_URL, SHOW_DIRECT_APK } from '../config'
 import { PLAY_LISTING_URL } from '../utils/playListing'
 import { landingFaqFor } from './helpFaq.js'
 import { isValidHttpsUrl } from '../utils/dataValidation'
-import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
-import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import { resolveLandingSettings, siteSettingsFrom } from './settings'
 import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
@@ -172,12 +170,8 @@ export default function SiteLanding() {
   const live=usePublishedConfig('liveControl',liveConfiguration)
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowFaq: true, landingShowSupport: true })
-  // Muse 17 Dec: «ادعم رفيق» stays on the public site. It is switched by landingShowSupport alone, and its two
-  // destinations are site fields (supportInstapayUrl / supportPaypalUrl). The dashboard's price document is never
-  // read here and never stored on a visitor's device (Ahmed 2026-12-17: no prices and no paid tier on the public
-  // site). A missing or invalid site field falls back to the built-in official link, so no button is ever dead.
-  const supportInstapayUrl = isValidHttpsUrl(cfg.supportInstapayUrl) ? cfg.supportInstapayUrl : instapayUrlFor(null)
-  const supportPaypalUrl = isValidHttpsUrl(cfg.supportPaypalUrl) ? cfg.supportPaypalUrl : paypalUrlFor(null)
+  // «ادعم رفيق» left the public site (Ahmed, 29 Dec 2026): Google Play is the only channel, so the page carries no
+  // InstaPay or PayPal and no section for them, whatever the dashboard's landingShowSupport says.
   const [androidRelease,setAndroidRelease]=useState(null)
   // The first two answers start open: one open row next to a list of closed ones reads as a broken accordion, and the
   // two that matter to a first-time visitor are the first two (24 Dec 2026).
@@ -308,7 +302,8 @@ export default function SiteLanding() {
     showMockups && ['#screens', tx('شوف التطبيق', 'See the app')],
     ['#how', tx('إزاي تبدأ', 'Get started')],
     cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')],
-    cfg.landingShowSupport !== false && ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
+    // «ادعم رفيق» is gone (Ahmed, 29 Dec 2026): the site is a marketing page whose one way in is Google Play.
+    false
   ].filter(Boolean)
 
   // The four the landing shows come from the one list the help page prints in full (src/site/helpFaq.js), so the two
@@ -333,7 +328,6 @@ export default function SiteLanding() {
   </> : null
 
   // Support goes straight to the payment services through the site's own two fields (Muse 17 Dec).
-  const showSupport = cfg.landingShowSupport !== false
 
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
@@ -497,41 +491,14 @@ export default function SiteLanding() {
               : SHOW_DIRECT_APK && dlUrl ? <a className="rs-cta rs-cta-lg" href={dlUrl} target="_blank" rel="noreferrer" onClick={trackDl}>{dlLabel}</a> : null}
           </div>
           {playHref && apkNote && <p className="rs-cta-note rs-apk-note">{apkNote}</p>}
+          {/* A visitor on a computer scans this with the phone that will run the app (30 Dec 2026). */}
+          <div className="rs-qr" aria-hidden="false">
+            <img src="/brand/play-qr.svg" width="132" height="132" alt={tx('كود QR لصفحة رفيق على جوجل بلاي', 'QR code for Rafeeq on Google Play')} />
+            <p>{tx('على الكمبيوتر؟ امسح الكود بكاميرا موبايلك وهيفتحلك رفيق على جوجل بلاي.', 'On a computer? Scan the code with your phone camera to open Rafeeq on Google Play.')}</p>
+          </div>
         </div>
       </section>
 
-      {showSupport && <section id="support" className="rs-support" tabIndex={-1}>
-        <div className="rs-wrap">
-          <header className="rs-support-head rs-reveal">
-            <span className="rs-support-heart"><Heart size={22} aria-hidden="true" /></span>
-            <h2 className="rs-h2">{tx('ادعم رفيق', 'Support Rafeeq')}</h2>
-            <p>{tx('تحميل رفيق واستخدامه الأساسي مجانًا، وبيتطوّر باستمرار. لو حابب تدعم المطوّر، اختار وسيلة، والدفع هيفتح على طول. الدعم اختياري ومن غير مقابل.', 'Downloading Rafeeq and using its basic features are free, and it keeps improving. If you would like to support the developer, pick a method, and payment opens right away. Support is optional, with nothing in return.')}</p>
-          </header>
-          <div className="rs-support-grid">
-            {supportInstapayUrl && (
-              <a className="rs-support-btn rs-reveal" href={supportInstapayUrl} target="_blank" rel="noreferrer">
-                <span className="rs-support-logo"><InstaPayLogo className="rs-instapay-logo" /></span>
-                <span className="rs-support-text">
-                  <strong>{tx('ادعم بـ InstaPay', 'Support with InstaPay')}</strong>
-                  <small>{tx('من تطبيق إنستا باي على موبايلك', 'From the InstaPay app on your phone')}</small>
-                </span>
-                <ArrowUpLeft size={22} aria-hidden="true" className="rs-support-arrow" />
-              </a>
-            )}
-            {supportPaypalUrl && (
-              <a className="rs-support-btn rs-reveal" href={supportPaypalUrl} target="_blank" rel="noreferrer">
-                <span className="rs-support-logo"><PayPalLogo className="rs-paypal-logo" /></span>
-                <span className="rs-support-text">
-                  <strong>{tx('ادعم بـ PayPal', 'Support with PayPal')}</strong>
-                  <small>{tx('من حسابك على PayPal', 'From your PayPal account')}</small>
-                </span>
-                <ArrowUpLeft size={22} aria-hidden="true" className="rs-support-arrow" />
-              </a>
-            )}
-          </div>
-          <p className="rs-support-note rs-reveal">{tx('راجع المستلم والمبلغ في وسيلة الدفع قبل ما تأكد. رفيق مش بيطلب منك بيانات دفع هنا.', 'Check the recipient and amount in the payment service before you confirm. Rafeeq never asks for payment details here.')}</p>
-        </div>
-      </section>}
 
       </main>
       <footer className="rs-footer">
