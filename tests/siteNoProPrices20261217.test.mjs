@@ -54,11 +54,8 @@ test('help, about and the services download card state the free claim precisely,
   const gen = read('scripts/gen-seo.mjs')
   assert.ok(gen.includes(ar) && gen.includes(en), 'generator carries both lines, so regeneration keeps the claim')
 })
-test('support stays: the two donation buttons are not prices', () => {
+test('no donation buttons and no prices on the public site (29 Dec 2026)', () => {
   const landing = read('src/site/SiteLanding.jsx')
-  assert.ok(landing.includes('id="support"'))
-  // Muse 17 Dec: the section stays, but its destinations come from the site's own fields now, not from the
-  // dashboard's price document — that document is no longer read by the public page at all.
-  assert.ok(landing.includes('supportInstapayUrl') && landing.includes('supportPaypalUrl'))
+  assert.ok(!landing.includes('id="support"'))
   assert.equal(landing.includes('pricing'), false)
 })
