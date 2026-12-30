@@ -21,9 +21,12 @@ const sample = rows.find(row => {
 test('a station or train number is matched whatever digits or spelling it was typed in', () => {
   assert.equal(railKey('٨۸'), '88')
   assert.equal(railKey('أسيوط'), railKey('اسيوط'))
-  const byNumber = searchRailJourneys(rows, {number: '١٨٧'})
+  // The number comes from the file, typed in Arabic digits: 187 was pinned here until 30 Dec 2026, when the read of
+  // 2026-12-31 recorded it from other stations and this station's file no longer carried it.
+  const number = String(rows.find(row => (row.stopsAr || []).length > 2).trainNumber)
+  const byNumber = searchRailJourneys(rows, {number: number.replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit])})
   assert.ok(byNumber.length > 0)
-  assert.ok(byNumber.every(journey => journey.trainNumber === '187'))
+  assert.ok(byNumber.every(journey => journey.trainNumber === number))
   assert.ok(byNumber.some(journey => journey.stopsAr.length > 2))
 })
 
