@@ -43,3 +43,34 @@ test('a merged train day keeps its files through the bus read, and an unnamed on
   await pruneChunkFiles(base, unnamed)
   assert.ok(!existsSync(file), 'which is what the bus read did before the day was named')
 })
+
+test('a smaller second read of a held train day does not replace the fuller one', () => {
+  const base = mkdtempSync(path.join(tmpdir(), 'trains-held-'))
+  const dir = path.join(base, 'transportPrices', 'train')
+  mkdirSync(dir, { recursive: true })
+  const file = path.join(dir, 'train-1231-01.json')
+  const row = { originAr: 'القاهرة', origin: 'CAIRO', priceTravelDate: '2026-12-31' }
+  writeFileSync(file, JSON.stringify([row, row, row]))
+  const set = { travelDate: '2026-12-31', fetchedAt: '2026-12-30', readStartedAt: '2026-12-30T08:41:41Z', readFinishedAt: '2026-12-30T08:47:20Z', complete: true, rows: 3, files: [{ name: 'train-1231-01.json', rows: 3 }] }
+  const indexFile = path.join(base, 'transport-prices.index.json')
+  writeFileSync(indexFile, JSON.stringify({ meta: { sets: { busesByDate: {}, trainsByDate: { '2026-12-31': set } } }, buses: { dates: [], sets: {}, total: 0 }, trains: { dates: ['2026-12-31'], sets: { '2026-12-31': set }, origins: [], total: 3 } }))
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], { cwd: base, stdio: 'ignore' })
+  git('init'); git('add', '.'); git('commit', '-m', 'held')
+
+  // The second read: one origin came back with fewer rows, and an extra chunk appeared.
+  writeFileSync(file, JSON.stringify([row]))
+  const extra = path.join(dir, 'train-1231-02.json')
+  writeFileSync(extra, JSON.stringify([row]))
+  const setFile = path.join(base, 'train-set.json')
+  writeFileSync(setFile, JSON.stringify({ ...set, rows: 2, files: [{ name: 'train-1231-01.json', rows: 1 }, { name: 'train-1231-02.json', rows: 1 }] }))
+  const run = () => execFileSync('node', ['scripts/merge-train-set.mjs', '--set-file', setFile, '--index', indexFile, '--today', '2026-12-30', '--travel-date', '2026-12-31'], { encoding: 'utf8' })
+  assert.match(run(), /the fuller read is kept/)
+  assert.equal(JSON.parse(readFileSync(file, 'utf8')).length, 3)
+  assert.ok(!existsSync(extra))
+  assert.equal(JSON.parse(readFileSync(indexFile, 'utf8')).meta.sets.trainsByDate['2026-12-31'].rows, 3)
+
+  // A read that came back fuller does replace it.
+  writeFileSync(file, JSON.stringify([row, row, row, row]))
+  assert.doesNotMatch(run(), /the fuller read is kept/)
+  assert.equal(JSON.parse(readFileSync(indexFile, 'utf8')).meta.sets.trainsByDate['2026-12-31'].rows, 4)
+})

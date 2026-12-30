@@ -12,7 +12,8 @@
 // Usage: node scripts/merge-train-set.mjs [--set-file /tmp/train-set.json]
 //                                        [--index public/data/transport-prices.index.json] [--today YYYY-MM-DD]
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { prunePastDays } from './transport-fetch.mjs'
 import { syncDayCopies } from './dayRecords.mjs'
@@ -164,6 +165,35 @@ const restampFromDisk = (index, date) => {
   return headerTouched ? { files: files.length, rows, header: true } : { files: files.length, rows }
 }
 
+// A second read of a day that came back smaller is a partial read, and it does not replace the fuller one (30 December
+// 2026, run 52748546811: the 31st was held with 19,910 rows, a later run read 18,242, wrote them over the held files,
+// and the gate then rightly refused the whole day - so the fuller read that was already in hand was never published).
+// The held files come back from the commit that holds them. No git, or no held day, changes nothing.
+const restoreFullerRead = date => {
+  if (!existsSync(TRAIN_DIR)) return null
+  const cwd = path.dirname(path.resolve(indexFile))
+  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })
+  const prefix = `train-${stampOf(date)}-`
+  const onDisk = () => readdirSync(TRAIN_DIR).filter(name => name.startsWith(prefix) && name.endsWith('.json'))
+  // The checkpoint branch first: a resumed run has the held day there before any commit of its own names it.
+  let best = null
+  for (const ref of ['origin/transport-data', 'HEAD']) {
+    try {
+      const index = JSON.parse(git('show', `${ref}:./${path.basename(indexFile)}`))
+      const set = index?.meta?.sets?.trainsByDate?.[date] || index?.trains?.sets?.[date]
+      const rows = Number(set?.rows)
+      if (Array.isArray(set?.files) && set.files.length && rows > (best?.rows || 0)) best = { ref, rows, files: set.files }
+    } catch { /* no such ref, or no index at it: nothing is held there */ }
+  }
+  if (!best) return null
+  const read = onDisk().reduce((n, name) => n + JSON.parse(readFileSync(path.join(TRAIN_DIR, name), 'utf8')).length, 0)
+  if (read >= best.rows) return null
+  const names = best.files.map(file => String(file.name))
+  git('checkout', best.ref, '--', ...names.map(name => `./transportPrices/train/${name}`))
+  for (const name of onDisk()) if (!names.includes(name)) unlinkSync(path.join(TRAIN_DIR, name))
+  return { read, kept: best.rows }
+}
+
 // A day that is already in the index has nothing for this script to merge, and that is not a failure. The nightly run
 // can land on a day a manual run already covered (a delayed cron did exactly that on 23 December 2026, run
 // 51265404311: both reads completed, the bus step said the day was already read, and this line then failed the job,
@@ -171,6 +201,8 @@ const restampFromDisk = (index, date) => {
 // is, and re-reading a published day stays a person's decision - but the files it names were rewritten by this run, so
 // its file list is restated from the disk before the gate reads it.
 if (index.meta.sets.trainsByDate[day]) {
+  const fuller = restoreFullerRead(day)
+  if (fuller) console.log(`::warning::trains ${day}: this read brought ${fuller.read} rows and ${fuller.kept} were already held; the fuller read is kept`)
   const restamped = restampFromDisk(index, day)
   if (restamped) {
     syncDayCopies(index)
